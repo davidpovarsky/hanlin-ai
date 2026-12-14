@@ -1,0 +1,22 @@
+{
+  "classification": "RAW_GH_JSON_NEED_NOT_END_IN_NEWLINE",
+  "correction": "Require terminal newlines only on the four original generated receipt files; raw gh JSON remains strictly UTF-8/JSON parsed and exact hash/size bound.",
+  "firstReaderOutputRootCreated": false,
+  "originalRefreshFilesChanged": false,
+  "retainedToolStructuredResult": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2350fd093e2f4ee6876644cc9774e11d/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.06,
+    "hub_request_id": "hreq_a033852b95114f5d",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2350fd093e2f4ee6876644cc9774e11d/script.py\", line 88, in <module>\n    if name.endswith('.json'):check(actual_bytes[name].endswith(b'\\n'),'retained JSON terminal newline '+name)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2350fd093e2f4ee6876644cc9774e11d/script.py\", line 26, in check\n    if not ok: raise AssertionError(label)\nAssertionError: retained JSON terminal newline app160-base.stdout.json",
+    "returncode": 1,
+    "sudo": false
+  },
+  "scope": "Reviewer-only text-format assumption; no actual refresh failure and no requests or job replay."
+}

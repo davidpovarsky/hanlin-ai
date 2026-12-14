@@ -1,0 +1,663 @@
+{
+  "mcpSelectedSource": [
+    {
+      "firstLine": 111,
+      "text": "createInterface({input:process.stdin}).on('line',line=>{\n  const frame=JSON.parse(line);\n  appendFileSync(path.join(directory,'requests.ndjson'),JSON.stringify(frame)+'\\n');\n  output({jsonrpc:'2.0',method:'notifications/fixture-observed',params:{frame}});\n  if(!Object.hasOwn(frame,'id'))return;\n  const result=frame.method==='initialize'\n    ?{protocolVersion:frame.params.protocolVersion,capabilities:{tools:{}},serverInfo:{name:'original-ordering-fixture',version:'1'}}\n    :{content:[{type:'text',text:frame.params?.arguments?.label??'echo'}]};\n  output({jsonrpc:'2.0',id:frame.id,result});\n});\n`;"
+    },
+    {
+      "firstLine": 120,
+      "text": "});\n`;\n\nasync function fixture(t,label) {\n  const root=await fs.mkdtemp(path.join(os.tmpdir(),'hanlin-mcp-ordering-'));\n  const serverID=randomUUID(),token=randomUUID(),ready=path.join(root,'ready.json');\n  const packageRoot=path.join(root,'packages','mcp',serverID),entryPoint=path.join(packageRoot,'server.mjs');\n  await fs.mkdir(packageRoot,{recursive:true});\n  await fs.writeFile(path.join(packageRoot,'package.json'),JSON.stringify({name:'original-ordering-fixture',version:'1.0.0',type:'module'}));\n  await fs.writeFile(entryPoint,serverSource);\n  const preload=path.join(root,'ordering-preload.mjs');"
+    },
+    {
+      "firstLine": 173,
+      "text": "    return receipt.value;\n  };\n  const observed=async predicate=>(await frames.matching(\n    frame=>frame.method==='notifications/fixture-observed'&&predicate(frame.params.frame),\n    'The actual Worker did not observe the expected MCP frame')).params.frame;\n  const submit=async(frame,executionID=randomUUID())=>{\n    const data=Buffer.from(JSON.stringify(frame)+'\\n');\n    const header=await post('/v1/servers/'+serverID+'/stdin',\n      {executionID,generation,data:data.toString('base64'),detached:true});\n    jobs.add(executionID);\n    assert.equal(header.executionID,executionID);"
+    },
+    {
+      "firstLine": 241,
+      "text": "        const requests=path.join(packageRoot,'requests.ndjson');\n        try{await fs.copyFile(requests,path.join(target,'requests.ndjson'));}\n        catch(error){if(error.code!=='ENOENT')throw error;}\n        await fs.writeFile(path.join(target,'ownership.json'),JSON.stringify({\n          serverID,generation,node:process.version,host:fileURLToPath(new URL('../host.mjs',import.meta.url)),\n          jobs:[...jobs],childExit:{code:child.exitCode,signal:child.signalCode},\n          cleanupErrors:errors.map(error=>String(error))\n        },null,2)+'\\n');\n      }\n    } finally {await fs.rm(root,{recursive:true,force:true});}\n    if(errors.length)throw new AggregateError(errors,'Original owned fixture cleanup did not fully complete');"
+    },
+    {
+      "firstLine": 244,
+      "text": "        await fs.writeFile(path.join(target,'ownership.json'),JSON.stringify({\n          serverID,generation,node:process.version,host:fileURLToPath(new URL('../host.mjs',import.meta.url)),\n          jobs:[...jobs],childExit:{code:child.exitCode,signal:child.signalCode},\n          cleanupErrors:errors.map(error=>String(error))\n        },null,2)+'\\n');\n      }\n    } finally {await fs.rm(root,{recursive:true,force:true});}\n    if(errors.length)throw new AggregateError(errors,'Original owned fixture cleanup did not fully complete');\n  }\n  t.after(close);\n  const readyMessage=await ipc.matching(message=>message.type==='host-ready','Original Host did not publish readiness: '+diagnostics);"
+    },
+    {
+      "firstLine": 275,
+      "text": "\nconst work=id=>({jsonrpc:'2.0',id,method:'tools/call',params:{name:'fixture_echo',arguments:{label:id}}});\nconst cancellation=id=>({jsonrpc:'2.0',method:'notifications/cancelled',params:{requestId:id,reason:'Owned fixture cancellation'}});\nconst seen=f=>f.frames.messages.filter(message=>message.method==='notifications/fixture-observed').map(message=>message.params.frame);\n\ntest('a real Host POST header alone does not order an unentered stdin job before a later cancellation', {timeout:30000}, async t=>{\n  const f=await fixture(t,'header-is-not-submission'),operationID=randomUUID(),requestID=randomUUID();\n  await f.hold(operationID);\n  const pending=await f.submit(work(requestID),operationID);\n  await f.held(operationID);\n  assert.equal(pending.header.state,'queued');"
+    }
+  ],
+  "receiptShapes": {
+    "g4-node-lifecycle": {
+      "-intent.json": {
+        "keys": [
+          "actualDesktopNodeVersion",
+          "automaticRetry",
+          "callerCancellationDeadlineSeconds",
+          "command",
+          "currentQualifiedHostRevision",
+          "declaredHostNodeVersion",
+          "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+          "environment",
+          "hostTree",
+          "initialFreeDiskBytes",
+          "initialMemoryFreePercent",
+          "latestSourceReconciliationSHA256",
+          "materializedHostRevision",
+          "newTestHarness",
+          "nodeSHA256",
+          "npmInstallOperationSHA256",
+          "operation",
+          "performanceComparisonAcceptance",
+          "profile",
+          "schema",
+          "sourceManifestSHA256",
+          "sourceTestsModified",
+          "startedUTC",
+          "status",
+          "timeoutSeconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+          ],
+          "environment": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "en_US.UTF-8",
+            "LC_ALL": "C",
+            "NPM_CONFIG_CACHE": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "NPM_CONFIG_GLOBALCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+            "NPM_CONFIG_USERCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+            "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1",
+            "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+          },
+          "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+          "status": "STARTED"
+        }
+      },
+      "-running.json": {
+        "keys": [
+          "command",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+          ],
+          "owned_pid": 2736,
+          "owned_process_group": 2736,
+          "started_at": "2026-12-09T01:13:20.618719+00:00"
+        }
+      },
+      ".json": {
+        "keys": [
+          "command",
+          "duration_seconds",
+          "exit",
+          "finished_at",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "stderr_sha256",
+          "stdout_sha256",
+          "timed_out",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+          ],
+          "owned_pid": 2736,
+          "owned_process_group": 2736,
+          "started_at": "2026-12-09T01:13:20.618719+00:00"
+        }
+      }
+    },
+    "g4-node-mcp-ordering": {
+      "-intent.json": {
+        "keys": [
+          "actualDesktopNodeVersion",
+          "automaticRetry",
+          "callerCancellationDeadlineSeconds",
+          "command",
+          "currentQualifiedHostRevision",
+          "declaredHostNodeVersion",
+          "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+          "environment",
+          "hostTree",
+          "initialFreeDiskBytes",
+          "initialMemoryFreePercent",
+          "latestSourceReconciliationSHA256",
+          "materializedHostRevision",
+          "newTestHarness",
+          "nodeSHA256",
+          "npmInstallOperationSHA256",
+          "operation",
+          "performanceComparisonAcceptance",
+          "profile",
+          "schema",
+          "sourceManifestSHA256",
+          "sourceTestsModified",
+          "startedUTC",
+          "status",
+          "timeoutSeconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs"
+          ],
+          "environment": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "HANLIN_MCP_ORDERING_EVIDENCE": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence",
+            "LANG": "en_US.UTF-8",
+            "LC_ALL": "C",
+            "NPM_CONFIG_CACHE": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "NPM_CONFIG_GLOBALCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+            "NPM_CONFIG_USERCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+            "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1",
+            "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+          },
+          "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+          "status": "STARTED"
+        }
+      },
+      "-running.json": {
+        "keys": [
+          "command",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs"
+          ],
+          "owned_pid": 5019,
+          "owned_process_group": 5019,
+          "started_at": "2026-12-09T01:19:04.815862+00:00"
+        }
+      },
+      ".json": {
+        "keys": [
+          "command",
+          "duration_seconds",
+          "exit",
+          "finished_at",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "stderr_sha256",
+          "stdout_sha256",
+          "timed_out",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs"
+          ],
+          "owned_pid": 5019,
+          "owned_process_group": 5019,
+          "started_at": "2026-12-09T01:19:04.815862+00:00"
+        }
+      }
+    },
+    "g4-node-typescript": {
+      "-intent.json": {
+        "keys": [
+          "actualDesktopNodeVersion",
+          "automaticRetry",
+          "callerCancellationDeadlineSeconds",
+          "command",
+          "currentQualifiedHostRevision",
+          "declaredHostNodeVersion",
+          "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+          "environment",
+          "hostTree",
+          "initialFreeDiskBytes",
+          "initialMemoryFreePercent",
+          "latestSourceReconciliationSHA256",
+          "materializedHostRevision",
+          "newTestHarness",
+          "nodeSHA256",
+          "npmInstallOperationSHA256",
+          "operation",
+          "performanceComparisonAcceptance",
+          "profile",
+          "schema",
+          "sourceManifestSHA256",
+          "sourceTestsModified",
+          "startedUTC",
+          "status",
+          "timeoutSeconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+          ],
+          "environment": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "en_US.UTF-8",
+            "LC_ALL": "C",
+            "NPM_CONFIG_CACHE": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "NPM_CONFIG_GLOBALCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+            "NPM_CONFIG_USERCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+            "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1",
+            "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+          },
+          "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+          "status": "STARTED"
+        }
+      },
+      "-running.json": {
+        "keys": [
+          "command",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+          ],
+          "owned_pid": 5205,
+          "owned_process_group": 5205,
+          "started_at": "2026-12-09T01:20:12.424357+00:00"
+        }
+      },
+      ".json": {
+        "keys": [
+          "command",
+          "duration_seconds",
+          "exit",
+          "finished_at",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "stderr_sha256",
+          "stdout_sha256",
+          "timed_out",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-reporter=tap",
+            "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+          ],
+          "owned_pid": 5205,
+          "owned_process_group": 5205,
+          "started_at": "2026-12-09T01:20:12.424357+00:00"
+        }
+      }
+    },
+    "g4-npm-install": {
+      "-intent.json": {
+        "keys": [
+          "actualDesktopNode",
+          "callerCancellationDeadlineSeconds",
+          "command",
+          "commandTimeoutSeconds",
+          "declaredHostNodeVersion",
+          "dependencyInstallScriptsAllowed",
+          "embeddedOrProductOrDistributionAcceptance",
+          "environment",
+          "hostRevision",
+          "hostTree",
+          "initialFreeDiskBytes",
+          "initialMemoryFreePercent",
+          "nodeSHA256",
+          "npmPackageSHA256",
+          "npmVersion",
+          "operation",
+          "originalGuardSHA256",
+          "originalLauncherSHA256",
+          "retryCount",
+          "schema",
+          "sourceFilesBefore",
+          "sourceManifestSHA256",
+          "startedUTC",
+          "status",
+          "testsExecuted"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+            "--prefix",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+            "--cache",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "--userconfig=/dev/null",
+            "--globalconfig=/dev/null",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--fetch-retries=0",
+            "--fetch-timeout=20000",
+            "--maxsockets=2"
+          ],
+          "environment": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "en_US.UTF-8",
+            "LC_ALL": "C",
+            "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1",
+            "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+          },
+          "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+          "status": "STARTED"
+        }
+      },
+      "-running.json": {
+        "keys": [
+          "command",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+            "--prefix",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+            "--cache",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "--userconfig=/dev/null",
+            "--globalconfig=/dev/null",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--fetch-retries=0",
+            "--fetch-timeout=20000",
+            "--maxsockets=2"
+          ],
+          "owned_pid": 99987,
+          "owned_process_group": 99987,
+          "started_at": "2026-12-09T01:03:42.036132+00:00"
+        }
+      },
+      ".json": {
+        "keys": [
+          "command",
+          "duration_seconds",
+          "exit",
+          "finished_at",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "stderr_sha256",
+          "stdout_sha256",
+          "timed_out",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+            "--prefix",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+            "--cache",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "--userconfig=/dev/null",
+            "--globalconfig=/dev/null",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--fetch-retries=0",
+            "--fetch-timeout=20000",
+            "--maxsockets=2"
+          ],
+          "owned_pid": 99987,
+          "owned_process_group": 99987,
+          "started_at": "2026-12-09T01:03:42.036132+00:00"
+        }
+      }
+    },
+    "g4-npm-install-r2": {
+      "-intent.json": {
+        "keys": [
+          "actualDesktopNode",
+          "callerCancellationDeadlineSeconds",
+          "command",
+          "commandTimeoutSeconds",
+          "declaredHostNodeVersion",
+          "dependencyInstallScriptsAllowed",
+          "embeddedOrProductOrDistributionAcceptance",
+          "environment",
+          "explicitAttempt",
+          "hostRevision",
+          "hostTree",
+          "initialFreeDiskBytes",
+          "initialMemoryFreePercent",
+          "nodeSHA256",
+          "npmPackageSHA256",
+          "npmVersion",
+          "operation",
+          "originalGuardSHA256",
+          "originalLauncherSHA256",
+          "previousFailureRetained",
+          "retryCount",
+          "schema",
+          "sourceFilesBefore",
+          "sourceManifestSHA256",
+          "startedUTC",
+          "status",
+          "testsExecuted"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+            "--prefix",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+            "--cache",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+            "--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--fetch-retries=0",
+            "--fetch-timeout=20000",
+            "--maxsockets=2"
+          ],
+          "environment": {
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_TERMINAL_PROMPT": "0",
+            "LANG": "en_US.UTF-8",
+            "LC_ALL": "C",
+            "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONNOUSERSITE": "1",
+            "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+          },
+          "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+          "status": "STARTED"
+        }
+      },
+      "-running.json": {
+        "keys": [
+          "command",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+            "--prefix",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+            "--cache",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+            "--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--fetch-retries=0",
+            "--fetch-timeout=20000",
+            "--maxsockets=2"
+          ],
+          "owned_pid": 1732,
+          "owned_process_group": 1732,
+          "started_at": "2026-12-09T01:07:37.266647+00:00"
+        }
+      },
+      ".json": {
+        "keys": [
+          "command",
+          "duration_seconds",
+          "exit",
+          "finished_at",
+          "owned_pid",
+          "owned_process_group",
+          "started_at",
+          "stderr_sha256",
+          "stdout_sha256",
+          "timed_out",
+          "timeout_seconds"
+        ],
+        "value": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+            "--prefix",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+            "--cache",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+            "--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--fetch-retries=0",
+            "--fetch-timeout=20000",
+            "--maxsockets=2"
+          ],
+          "owned_pid": 1732,
+          "owned_process_group": 1732,
+          "started_at": "2026-12-09T01:07:37.266647+00:00"
+        }
+      }
+    }
+  },
+  "scope": "Saved public source and receipt text only; no imports/runtime/process probes",
+  "typescriptSelectedLines": {
+    "firstLine": 59,
+    "text": "test('actual project compiler preserves >128 argv values, emits files and reports locked compiler identity',async t=>{\n  const {root,jobs}=await fixture(t),id=randomUUID();\n  await fs.writeFile(path.join(root,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'ESNext',types:[],skipLibCheck:true,outDir:'dist'},include:['source.ts']}));\n  await fs.writeFile(path.join(root,'source.ts'),'export const projectNonce: number = 317;');\n  const args=Array.from({length:70},()=>['--pretty','false']).flat();\n  await jobs.start({executionID:id,workspace:root,moduleKind:'esm',\n    source:compilerSource(root,id,{workspace:root,arguments:args},true)});\n  const finished=await jobs.wait(id);\n  assert.equal(finished.result.value.succeeded,true,finished.result.stderr);\n  assert.equal(finished.result.value.compilerVersion,'6.0.3');\n  assert.match(finished.result.value.compilerIntegrity,/^sha512-/);\n  assert.deepEqual(finished.result.value.emittedFiles,[path.join('dist','source.js')]);\n  assert.match(await fs.readFile(path.join(root,'dist','source.js'),'utf8'),/projectNonce = 317/);\n});\n\ntest('compiler diagnostics are preserved with actual failing exit and no emitted JavaScript',async t=>{\n  const {root,jobs}=await fixture(t),id=randomUUID();\n  await jobs.start({executionID:id,workspace:root,moduleKind:'esm',source:compilerSource(root,id,{\n    source:'export const invalidValue: string = 17;',tsconfig:{compilerOptions:{types:[],skipLibCheck:true}}})});\n  const finished=await jobs.wait(id);\n  assert.equal(finished.result.exitCode,1);\n  assert.equal(finished.result.value.succeeded,false);\n  assert.equal(finished.result.value.javaScript,null);\n  assert.ok(finished.result.value.diagnostics.some(item=>item.code===2322));\n  assert.deepEqual(JSON.parse(await fs.readFile(finished.result.outputFiles.stdout.path)),finished.result.value);\n});"
+  }
+}

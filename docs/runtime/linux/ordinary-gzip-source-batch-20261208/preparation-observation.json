@@ -1,0 +1,32 @@
+{
+  "actualRequests": 0,
+  "allFutureOutputsAbsent": true,
+  "analysis": "Immutable Git text reads, literal metadata binding, static AST and exact text comparison only.",
+  "archiveParses": 0,
+  "baseHEAD": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+  "collectorImports": 0,
+  "createdUTC": "2026-12-08T23:47:17.483781+00:00",
+  "excludedInputCount": 7,
+  "installedPackageCount": 6,
+  "profileCount": 4,
+  "schema": 1,
+  "sourceState": "SOURCE_ONLY_NOT_RUN",
+  "testsExecuted": 0,
+  "unchangedDefinitionCountPerProfile": 14,
+  "unchangedDefinitionsPerProfile": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive"
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "HDRReuse": {
+    "collectProfileReversal": {
+      "exactBytesRestored": true,
+      "from": "ORIGINAL_LLHTTP_NODE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "occurrences": 1,
+      "to": "ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+    },
+    "fourteenHelperClassDefinitionsByteEqualAcrossAllThreeSources": true,
+    "mainExactBytesRestored": true,
+    "mainNotExecutedByInherited17Methods": true,
+    "mainProfileReversals": [
+      {
+        "from": "collect_llhttp_source.py",
+        "occurrences": 2,
+        "to": "collect_hdrhistogram_c_source.py"
+      },
+      {
+        "from": "UNIT7_LLHTTP_STRICT_REDIRECT_SOURCE_R2",
+        "occurrences": 1,
+        "to": "UNIT7_HDRHISTOGRAM_C_STRICT_REDIRECT_SOURCE_R2"
+      }
+    ],
+    "newCollectSHA256": "a908026f065a4b2bc6ca9a1dc0eb4da8a123ad6513dafba33cc690e91bcad617",
+    "newMainSHA256": "f31651087e4f644453bf920f83d025d8952e6e951a50422c2aba9fa68862f2c7",
+    "originalCollectSHA256": "9ffaefa40294af15271d22d90c3c0343ae95696dc28500222e0049263d8a3ee3",
+    "originalLLHTTPExceptionFinallyReturnAndEntrypointTailByteEqual": true,
+    "originalLLHTTPTailSHA256": "9713010ecb39f3957541324f7164c27af285f8c2705da813a2ca09f5c3353e9c",
+    "originalMainSHA256": "f95d44bb0cc59cab5e848cd80ae1006e0e1e5a90c4054a7a4bcd5785be608c85",
+    "sourceSHA256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+  },
+  "archiveBodyReadsHashesOrParses": 0,
+  "changeCount": 7,
+  "changedOriginalAssignmentNames": [
+    "REPO",
+    "PREFIX",
+    "OUTPUT"
+  ],
+  "changes": [
+    {
+      "afterBytes": 85,
+      "afterSHA256": "c286ec29ff4722588143eccebbb4875b435a19b06a608c94790f586f9ec22ccf",
+      "beforeBytes": 86,
+      "beforeSHA256": "600026d4d09fcc228fce366d6a4d616d56ec9255b09c347f0226362fd8e1e6b6",
+      "label": "description"
+    },
+    {
+      "afterBytes": 76,
+      "afterSHA256": "7f0576626d86d1e42a4f2db1b2ca7d07a171c9a69ec8f7122650085b83f963c7",
+      "beforeBytes": 75,
+      "beforeSHA256": "1535ad03bc05fe6a16220caec0010432ecd0e8706614d515bb3aaa25afbe7d2f",
+      "label": "source repository"
+    },
+    {
+      "afterBytes": 61,
+      "afterSHA256": "d7d0f3dfe825b49dc76598cd068a8710e5e990541901fa6e3d09118b7e85634a",
+      "beforeBytes": 60,
+      "beforeSHA256": "857e335842a0088e069ff39927a4b7917c8e9565643091a0efbbba72f651ea8a",
+      "label": "source prefix"
+    },
+    {
+      "afterBytes": 73,
+      "afterSHA256": "cf6db0ce5c0e1fe54ed93e3eef5cff2457bd4493a48bf6260bf7e3fbdc7e763d",
+      "beforeBytes": 73,
+      "beforeSHA256": "f0634de00788c2ffe235f194c624f868c85bcaab5c9a3e56ddc5b0348049bded",
+      "label": "distinct r2 output"
+    },
+    {
+      "afterBytes": 275,
+      "afterSHA256": "30b2bea7219dede036ba325c1b9908d9fe80bb02e03a00db593be9659e050ebb",
+      "beforeBytes": 25,
+      "beforeSHA256": "f747f8b1bfaaa5d3e7daf814a5e70e86e2729c267689a17eb58c97cc73b0b960",
+      "label": "fixed redirect constants"
+    },
+    {
+      "afterBytes": 10499,
+      "afterSHA256": "a908026f065a4b2bc6ca9a1dc0eb4da8a123ad6513dafba33cc690e91bcad617",
+      "beforeBytes": 4490,
+      "beforeSHA256": "18ff37e0344a21a01ffbf2c11a67ed82f5c74217518b5971d06a59c6e40b426b",
+      "label": "closed HDR collect with llhttp success label"
+    },
+    {
+      "afterBytes": 5270,
+      "afterSHA256": "f31651087e4f644453bf920f83d025d8952e6e951a50422c2aba9fa68862f2c7",
+      "beforeBytes": 4501,
+      "beforeSHA256": "16aa0dbca01572492ca584edf40bcafe862908e6ef0145190a72c8bede0b55e5",
+      "label": "closed HDR main with llhttp unit and filename"
+    }
+  ],
+  "definitionAccounting": {
+    "changedDefinitions": [
+      "collect",
+      "main"
+    ],
+    "newDefinitions": [],
+    "unchangedAuthenticatorDefinitions": 1,
+    "unchangedHelperOrClassDefinitions": 14
+  },
+  "fullReverseOriginalBytes": 31634,
+  "fullReverseToOriginalBytesEqual": true,
+  "importsByteEqualToOriginalLLHTTPAndHDR": true,
+  "importsSHA256": "c7b18b6b550846c1979f84ffafbeb410fa37bbeb2f4931d7920db593cecc5b80",
+  "newCollectorSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+  "newFixedPolicyAssignmentNames": [
+    "MAX_GET_ATTEMPTS",
+    "MAX_REDIRECTS",
+    "LOCATION_CAP",
+    "REDIRECT_TARGETS"
+  ],
+  "originalCapAndSafeHeaderAssignmentsASTUnchanged": [
+    "MIB",
+    "COMPRESSED_CAP",
+    "EXPANDED_CAP",
+    "STORAGE_CAP",
+    "METADATA_CAP",
+    "NOTICE_CAP",
+    "NOTICE_FILE_CAP",
+    "MAX_MEMBERS",
+    "MAX_NOTICE_FILES",
+    "TOTAL_SECONDS",
+    "WORK_SECONDS",
+    "REQUEST_SECONDS",
+    "SAFE_HEADERS"
+  ],
+  "originalCollectorSHA256": "c87ddf4ecdb3cd50e5654038111c64460def414499f7bc90f5d068cc5eb08967",
+  "redirectTargetMap": {
+    "https://codeload.github.com/nodejs/node/tar.gz/e9c277643b0249c50f6e6de5413be8a88ea11b6a": "/nodejs/node/tar.gz/e9c277643b0249c50f6e6de5413be8a88ea11b6a"
+  },
+  "requests": 0,
+  "runtimePolicyComparedKeys": [
+    "initialURL",
+    "allowedRedirectStatus",
+    "maximumGETAttempts",
+    "maximumRedirects",
+    "maximumLocationBytes",
+    "sharedTransportSeconds",
+    "allowedNextLocations"
+  ],
+  "schema": 1,
+  "sourceOnly": true,
+  "targetImports": 0,
+  "testsRun": 0,
+  "unchangedDefinitions": [
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 35,
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 86,
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 79,
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 107,
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 284,
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 480,
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 444,
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 306,
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 810,
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 521,
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 457,
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 1719,
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 6061,
+      "name": "inspect_archive",
+      "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 9030,
+      "name": "authenticate_references",
+      "sha256": "f054cf0b76c4a4a9b7c34fbc72a018a1aba20ae92d29f0c5e4d11be1db727715"
+    }
+  ],
+  "unchangedOriginalAssignmentNames": [
+    "APORTS_REVISION",
+    "ARCHIVE_NAME",
+    "COMPRESSED_CAP",
+    "EXPANDED_CAP",
+    "EXPECTED_SHA512",
+    "HTTP_PATH",
+    "LEDGER_PATH",
+    "LEDGER_REFERENCE",
+    "MAX_MEMBERS",
+    "MAX_NOTICE_FILES",
+    "METADATA_CAP",
+    "MIB",
+    "NOTICE_CAP",
+    "NOTICE_FILE_CAP",
+    "ORIGINAL_VERSION",
+    "REFERENCE",
+    "REF_PREFIX",
+    "REQUEST_SECONDS",
+    "ROOT_NAME",
+    "SAFE_HEADERS",
+    "STORAGE_CAP",
+    "TOTAL_SECONDS",
+    "URL",
+    "WORK_SECONDS"
+  ]
+}

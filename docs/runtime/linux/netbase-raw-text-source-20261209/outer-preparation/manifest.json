@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "bytes": 1752,
+      "path": "README.md",
+      "sha256": "ffb27f26edd96ccccd511ba3e1a714c1e101eafc27239578fd80431edf2c169b"
+    },
+    {
+      "bytes": 4582,
+      "path": "netbase-protocols/dispatch.py",
+      "sha256": "d7d33a5d06e92394dd9c2d2600e3203ece2c120627af9394bbf7814e6de4c658"
+    },
+    {
+      "bytes": 4540,
+      "path": "netbase-protocols/outer-delta.patch",
+      "sha256": "39d9b8b42c41eb352b021c06cd07d4cb84cee27fe2a2ed6688b48d203c71406a"
+    },
+    {
+      "bytes": 4438,
+      "path": "netbase-protocols/reuse.json",
+      "sha256": "fcb968cc2bf312e55065eb6c140d5d35588616965e040e3b5ffd4cd2c2bd1e53"
+    },
+    {
+      "bytes": 4576,
+      "path": "netbase-services/dispatch.py",
+      "sha256": "8ad215a93fdc53d964be3517462772b510a43fe73888722c3634f496ff97357b"
+    },
+    {
+      "bytes": 4533,
+      "path": "netbase-services/outer-delta.patch",
+      "sha256": "c76334d015b43fe205928b102bad280cff86ed54db773f5f4877490adddfffca"
+    },
+    {
+      "bytes": 4430,
+      "path": "netbase-services/reuse.json",
+      "sha256": "1965be4baf8b33ed81502dd77c57089c81fa517e92a7578f661523be7d8026cc"
+    },
+    {
+      "bytes": 4355,
+      "path": "original-unit7-dispatch.py.txt",
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    {
+      "bytes": 5703,
+      "path": "plan.json",
+      "sha256": "55477a5364e1612cc37d47a87f3d203946b16724fcc21cb6068d49d06e6cc1d1"
+    },
+    {
+      "bytes": 17032,
+      "path": "prepare_outers.py.txt",
+      "sha256": "7af14c49a17c106605b259d4f516ab3555ebdc90841adc8326f0e1e71f9db308"
+    }
+  ],
+  "payloadBytes": 55941,
+  "payloadFiles": 10,
+  "schema": 1,
+  "scope": "Two original source-only outer preparations; no operations"
+}

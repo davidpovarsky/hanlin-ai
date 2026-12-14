@@ -1,0 +1,32 @@
+{
+  "actualSourceFormatCheck": {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".github/workflows/check-runtime-dependency-updates.yml",
+      "Scripts/Runtime/Tests/test_updater_dispatcher.py"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "allStagedFormatCheck": {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exitCode": 2,
+    "stderr": "",
+    "stdout": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/delta.patch:20: trailing whitespace.\n+ \ndocs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/delta.patch:62: trailing whitespace.\n+ \ndocs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/delta.patch:83: trailing whitespace.\n+ \ndocs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/delta.patch:84: trailing whitespace.\n+ \n"
+  },
+  "disposition": "Only retained raw Git patch blank context lines contain their mandatory context-prefix space; raw diff is preserved byte-for-byte. Actual changed source files have no whitespace errors.",
+  "schemaVersion": 1,
+  "testExecutionRepeated": false
+}

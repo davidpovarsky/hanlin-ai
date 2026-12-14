@@ -1,0 +1,84 @@
+{
+  "acceptedRowsAdded": 0,
+  "boundOuter": {
+    "bytes": 4498,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "1c6b467520b90484f825c489eab55615730568dc9a2a52118b876f04391212a9"
+  },
+  "currentRootCustodyRecomputedOrRelabeled": false,
+  "executionStatus": "NOT_RUN",
+  "historicalSourceAcceptedRows": 222,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 18081,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "logicalName": "sqlite-archive-source-review.json",
+    "manifest": {
+      "bytes": 493,
+      "sha256": "162c4346a6a9648d5afc1c5826532823c2627af7a526bee9d31b50d9223d8621"
+    },
+    "sha256": "2d74b9487da31576056da7c28eab644e7c0a41238d593a343452f075f65af966"
+  },
+  "originalControlsPreserved": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared fresh output/outer paths are held in private bindings. They were not probed or created. The source delta uses one absolute fixed operand in the original Path join expression.",
+  "preparedAtUTC": "2026-12-09T06:59:59.504575+00:00",
+  "rootOwnsFutureAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "sourceCommit": "5555807e201888e4677ea86c3916ab50dc09f8e3",
+  "sourceReferences": {
+    "collect_sqlite_source.py": {
+      "bytes": 31756,
+      "gitBlobID": "b84e1508c16a3b5a0d868f190959d4ca396f6bbd",
+      "logicalPath": "docs/runtime/linux/sqlite-archive-source-20261209/collect_sqlite_source.py",
+      "sha256": "f8114b7d82e808d926a9daab54b47aedae35127b547fc03e1cc0e5597b69396d"
+    },
+    "collector-delta.patch": {
+      "bytes": 14607,
+      "gitBlobID": "ea2a0026f76ed3fadf6afa9b78d2d2e108271fef",
+      "logicalPath": "docs/runtime/linux/sqlite-archive-source-20261209/collector-delta.patch",
+      "sha256": "456239137c09d198ff1c9fbf79c46b7a80411eacf42ada3eb271981cd5bfd5f3"
+    },
+    "manifest.json": {
+      "bytes": 1796,
+      "gitBlobID": "c82e7e21b355a0a114ff1e43c52f129a38d38d65",
+      "logicalPath": "docs/runtime/linux/sqlite-archive-source-20261209/manifest.json",
+      "sha256": "3999650e12b554722f62ec8c1db144f454387886a95c217808f3bd4ea2349cce"
+    },
+    "plan.json": {
+      "bytes": 8430,
+      "gitBlobID": "fdc140456fe8be217f7868d6c784298ad782c799",
+      "logicalPath": "docs/runtime/linux/sqlite-archive-source-20261209/plan.json",
+      "sha256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a"
+    }
+  },
+  "sqliteBoundary": {
+    "allSourceAndNoticeObligationsEstablished": false,
+    "excludedZIPLicenseMDGapPreserved": true,
+    "separateZIPExcluded": true,
+    "tarOnly": true
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureRootAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "maximumOwnedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_SQLITE_ORIGINAL_SOURCE"
+}

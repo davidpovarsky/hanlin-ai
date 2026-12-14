@@ -1,0 +1,111 @@
+from pathlib import Path
+import subprocess,os,json,hashlib,ast,copy,difflib
+repo=Path("/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81")
+rev="50e3ad1d00186ee1352b26899f11b6e7c7ad2113";prefix="docs/runtime/linux/nodejs-template-source-20261209"
+out=Path("/Users/m1/builds/hanlin-linux-nodejs-template-source-review-ff770f81")
+qual=Path("/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81")
+env=dict(os.environ);env["GIT_OPTIONAL_LOCKS"]="0"
+def git(*args):
+ p=subprocess.run(["/usr/bin/git","-C",str(repo),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=10)
+ assert not p.stderr
+ return p.stdout
+def sha(b):return hashlib.sha256(b).hexdigest()
+def blob(b):return hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()
+def get(path):return git("show",rev+":"+prefix+"/"+path)
+manifest_raw=get("manifest.json")
+assert sha(manifest_raw)=="9283dd9137dc3f3ffbcaac7a02c321332bf8f679589650e41165dc8dca0b0064"
+manifest=json.loads(manifest_raw);entries=manifest["files"];names=[x["path"] for x in entries]
+assert len(names)==12 and len(set(names))==12
+observed=[];files={}
+for entry in entries+[{"path":"manifest.json","bytes":len(manifest_raw),"sha256":sha(manifest_raw)}]:
+ rel=entry["path"]
+ assert not rel.startswith("/") and ".." not in Path(rel).parts
+ raw=get(rel);actual=repo/prefix/rel
+ assert len(raw)==entry["bytes"] and sha(raw)==entry["sha256"]
+ assert not actual.is_symlink() and actual.is_file()
+ assert all(not p.is_symlink() for p in actual.parents if p!=repo.parent)
+ assert actual.read_bytes()==raw
+ raw.decode("utf-8");files[rel]=raw
+ observed.append({"path":prefix+"/"+rel,"bytes":len(raw),"sha256":sha(raw),"gitBlob":blob(raw),"worktreeEqualsGit":True})
+assert sum(x["bytes"] for x in observed)==115062
+tree=git("ls-tree","-r",rev,"--",prefix).decode().splitlines()
+tree_paths=[line.split("\t",1)[1] for line in tree]
+assert sorted(tree_paths)==sorted(x["path"] for x in observed)
+assert all(line.split()[0] in ("100644","100755") for line in tree)
+old=(qual/"inputs/old-node15/collect_support.py").read_bytes()
+assert sha(old)=="bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496"
+unit6=git("show","8d0ae363524dfd3f16233b7bad224a4143b963a6:docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py")
+assert sha(unit6)=="6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+new=files["collect_support.py"];assert sha(new)=="48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+def parsed(raw):
+ text=raw.decode();lines=text.splitlines(keepends=True);tree=ast.parse(text)
+ defs={n.name:(n,"".join(lines[n.lineno-1:n.end_lineno]).encode()) for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+ imports=b"".join("".join(lines[n.lineno-1:n.end_lineno]).encode() for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom)))
+ return tree,defs,imports
+ot,od,oi=parsed(old);nt,nd,ni=parsed(new);ut,ud,ui=parsed(unit6)
+assert set(od)==set(nd) and oi==ni==ui
+helpers=[]
+for name in od:
+ if name in ("validate_spec","run"):continue
+ assert od[name][1]==nd[name][1]==ud[name][1]
+ assert ast.dump(od[name][0],include_attributes=False)==ast.dump(nd[name][0],include_attributes=False)==ast.dump(ud[name][0],include_attributes=False)
+ helpers.append({"name":name,"bytes":len(nd[name][1]),"sha256":sha(nd[name][1]),"byteAndASTEqualToNode15AndUnit6":True})
+assert len(helpers)==18
+class Strings(ast.NodeTransformer):
+ def visit_Constant(self,node):
+  return ast.copy_location(ast.Constant(value="<string>"),node) if type(node.value) is str else node
+assert ast.dump(Strings().visit(copy.deepcopy(od["run"][0])),include_attributes=False)==ast.dump(Strings().visit(copy.deepcopy(nd["run"][0])),include_attributes=False)
+old_str=[n.value for n in ast.walk(od["run"][0]) if isinstance(n,ast.Constant) and type(n.value) is str]
+new_str=[n.value for n in ast.walk(nd["run"][0]) if isinstance(n,ast.Constant) and type(n.value) is str]
+assert len(old_str)==len(new_str)
+diff_strings=[{"old":a,"new":b} for a,b in zip(old_str,new_str) if a!=b]
+assert len(diff_strings)==3
+assert nd["run"][1]==od["run"][1].replace(b"Exact 15-file completion required",b"Exact 1-file completion required").replace(b"ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",b"ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED")
+def assignments(t):
+ return {n.targets[0].id:n for n in t.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)}
+oa,na=assignments(ot),assignments(nt)
+assert set(oa)==set(na)
+changed_assign=[k for k in oa if ast.dump(oa[k],include_attributes=False)!=ast.dump(na[k],include_attributes=False)]
+assert set(changed_assign)=={"PREFIX","REPOSITORY","OUTPUT","MAX_REQUESTS","ALLOWED_FILES"}
+assert len(ot.body)==len(nt.body)
+for a,b in zip(ot.body,nt.body):
+ if isinstance(a,ast.Expr) and isinstance(a.value,ast.Constant) and type(a.value.value) is str:continue
+ if isinstance(a,ast.Assign) and isinstance(a.targets[0],ast.Name) and a.targets[0].id in changed_assign:continue
+ if isinstance(a,ast.FunctionDef) and a.name in ("validate_spec","run"):continue
+ assert ast.dump(a,include_attributes=False)==ast.dump(b,include_attributes=False)
+computed_delta="".join(difflib.unified_diff(old.decode().splitlines(keepends=True),new.decode().splitlines(keepends=True),fromfile="original-node15/collect_support.py",tofile="nodejs-template/collect_support.py")).encode()
+assert computed_delta==files["collector-delta.patch"]
+spec=json.loads(files["specification.json"])
+old_spec=json.loads((qual/"inputs/old-node15/specification.json").read_bytes())
+expected_limits=dict(old_spec["limits"]);expected_limits["maximum_requests"]=1
+assert spec["limits"]==expected_limits and spec["collector_sha256"]==sha(new)
+plan=json.loads(files["plan.json"]);binding=json.loads(files["literal-template-binding.json"])
+map_raw=(qual/"analysis/one-name-source-map.json").read_bytes()
+assert sha(map_raw)=="7a60a42fe38259dfce8cbac413e4080683a9f2fa878add4045740392942ddfd1"
+source_map=json.loads(map_raw)
+assert binding["completeOriginalChecksumUniverse"]==source_map["entireChecksumUniverse"]
+assert binding["rawCompleteSourceDeclaration"]==source_map["rawSourceDeclaration"]["text"]
+assert binding["excludedPrior15AlreadyReferenced"]==source_map["historicalNode15LiteralNames"]
+assert spec["literal_template_binding"]==binding["literalBinding"]==plan["literalTemplateBinding"]
+request=json.loads((qual/"candidate-request.json").read_bytes())
+expected_input={k:request[k] for k in ("filename","path","url","expectedSHA512FromExactRecipe","expectedBytes","expectedSHA256")}
+expected_input["status"]="NOT_REQUESTED"
+assert spec["inputs"]==[expected_input]==plan["inputs"]
+assert plan["limits"]==spec["limits"] and plan["maximumRequests"]==1 and plan["fixedOrder"]==["nodejs.pc.in"]
+assert plan["actualDispatchAuthorization"]=="NOT_PROVIDED" and plan["actualOutputOrOuterCreatedOrProbed"] is False
+assert all(v is False for v in plan["gates"].values())
+observation={
+ "schema":1,"sourceCommit":rev,"all13SourceManifestGitWorktreeBindings":observed,"totalBytes":sum(x["bytes"] for x in observed),
+ "importsSHA256":sha(ni),"helpers":helpers,"changedDefinitions":["validate_spec","run"],"changedTopLevelAssignments":changed_assign,
+ "allOtherTopLevelASTEqual":True,"runNonStringASTEqual":True,"runExactlyThreeStringChanges":diff_strings,
+ "actualDeltaMatchesRetainedPatch":True,
+ "fixedSpec":{"sha256":sha(files["specification.json"]),"inputs":spec["inputs"],"limits":spec["limits"],"literalTemplateBinding":spec["literal_template_binding"]},
+ "rawDeclarationAndAll17ChecksumBindingsEqualOwnClosedQualification":True,
+ "oldNode15ExcludedNamesExactlyMatch":True,"prospectiveOutputNotProbed":True,
+ "operations":{"collectorImport":0,"collectorExecution":0,"test":0,"network":0,"capacityOrProcessProbe":0,"runtime":0,"rootOrOwnerMutation":0},
+ "readHistory":{"initialCombinedDisplayTruncated":True,"originalStructuredResultRetained":True,"missingDisplayRecoveredFromStoredResultWithoutSourceReplay":True}
+}
+b=(json.dumps(observation,indent=2,sort_keys=True)+"\n").encode()
+path=out/"observations/02-source-bindings-and-static-parity.json"
+with path.open("xb") as f:f.write(b)
+print(json.dumps({"observation":{"path":str(path),"bytes":len(b),"sha256":sha(b)},"sourceFiles":len(observed),"sourceBytes":sum(x["bytes"] for x in observed),"helpers":len(helpers),"runStringChanges":diff_strings,"all17AndExactInputBinding":True,"importsAndOtherControlUnchanged":True,"requestsOrRuntime":0}))

@@ -1,0 +1,54 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/git-package-source-ci-20261210/collect_git_package_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+    "--expected-plan-sha256",
+    "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+  ],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 4245,
+    "sha256": "e85ae469a79fc5db80d1975e453fd0d456e78830303434982dba1d2049730c37"
+  },
+  "collectorSHA256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119",
+  "cwd": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "elapsedSeconds": 0.22249478600000216,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "exitCode": 1,
+  "expectedCommit": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+  "finishedUTC": "2026-12-13T04:49:37.653368+00:00",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "pgid": 2512,
+  "pid": 2512,
+  "planSHA256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8",
+  "planUnchangedAfter": true,
+  "retryCount": 0,
+  "rootReviewSHA256": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162",
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-13T04:49:37.430874+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1"
+}

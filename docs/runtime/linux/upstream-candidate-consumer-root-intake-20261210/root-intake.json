@@ -1,0 +1,88 @@
+{
+  "baseCommit": "1ecccf490e4ba644207bd91057c861e7910c519a",
+  "custody": {
+    "authorityBytes": 8510,
+    "authoritySHA256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e",
+    "newCustodyRows": 0,
+    "rowsWithCustody": 238,
+    "totalRecipeRows": 266,
+    "unresolved": 28
+  },
+  "decision": "EVIDENCE_ONLY_NO_PRODUCT_OR_CUSTODY_ACCEPTANCE",
+  "files": [
+    {
+      "bytes": 9747,
+      "path": "docs/runtime/linux/upstream-candidate-consumer-results-20261210/outcome.json",
+      "sha256": "207d04d8de3fc42f038be52a08c44a66d647ecf1a8fa51c8a0e03bc67e456fc0"
+    },
+    {
+      "bytes": 61088,
+      "path": "docs/runtime/linux/upstream-candidate-consumer-results-20261210/provenance.json",
+      "sha256": "040435d20721b2d1a961905a26d7b2dcecad1f53a6a1ed9e998ab7f5fe7c6db9"
+    },
+    {
+      "bytes": 476,
+      "path": "docs/runtime/linux/upstream-candidate-consumer-results-20261210/manifest.json",
+      "sha256": "daa508b750fab4c1b7f8443fc15ef0edda8ee0014a32461521a0e4b14639f1d8"
+    },
+    {
+      "bytes": 15137,
+      "path": "docs/runtime/linux/upstream-candidate-consumer-results-peer-20261210/candidate-consumer-outcomes-independent-review.json",
+      "sha256": "dc6ec012bd5cfdc28a92451101097b8b47f42101726083396cebbce192922978"
+    },
+    {
+      "bytes": 332,
+      "path": "docs/runtime/linux/upstream-candidate-consumer-results-peer-20261210/manifest.json",
+      "sha256": "7b550d7a9347bd46fee5dd0371c4096baf3bd73bc3de60becf2d0377620158e9"
+    }
+  ],
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "engineComparisonAcceptance": false,
+    "legalProductDistributionAcceptance": false,
+    "nativeBinaryBuildOrDeviceAcceptance": false,
+    "signedBuildOrTestFlight": false
+  },
+  "qualification": {
+    "actualHostAccounting": {
+      "durationMillisecondsLexeme": "72387.439375",
+      "fail": 0,
+      "pass": 152,
+      "skipped": 1,
+      "tests": 153
+    },
+    "automaticParentConsumer": "NOT_APPLICABLE",
+    "candidate": "EXECUTED_PASS",
+    "credentialFreeHostSuite": "NOT_RUN",
+    "directHostStage": "REUSED_VERIFIED_PASS_ZERO_FRESH_TESTS",
+    "laterSourceAssessment": "Separate existing-original-implementation assessment; not retroactively inserted in this cohort.",
+    "manualConsumer": "REJECTED",
+    "mergePerformed": false,
+    "producerLineage": "VERIFIED_GITHUB_RUN_ATTEMPT_LINEAGE",
+    "proofVerified": false,
+    "sourceCredentialCause": "UNRESOLVED_BY_THIS_HISTORICAL_SAVED_COHORT"
+  },
+  "review": {
+    "archivesReopenedForThisIntake": false,
+    "blockingFindings": [],
+    "derivedAnnotations": 1,
+    "differentAuthorPeerRead": true,
+    "independentPeer": "dc6ec012bd5cfdc28a92451101097b8b47f42101726083396cebbce192922978",
+    "originalOperationsReplayed": false,
+    "privateNumericCatalogue": 205,
+    "projectedNumericTokens": 36,
+    "publicBytesCopiedWithoutReserialization": true,
+    "publicOutcomeRead": true,
+    "publicProvenanceMappingsReviewed": true,
+    "rawOriginalsAndNumericLexemesUnchanged": true,
+    "textAndEmbeddedValueExtractions": 10,
+    "typedMappings": 147
+  },
+  "reviewedAtUTC": "2026-12-10T03:29:56.615225+00:00",
+  "rootConversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "schemaVersion": 1,
+  "scope": "Exact frozen public original candidate/consumer outcomes, provenance and different-author saved-data peer. Historical pending labels remain unchanged.",
+  "state": "ACCEPTED_SAFE_EVIDENCE_FOR_CANONICAL_INTAKE"
+}

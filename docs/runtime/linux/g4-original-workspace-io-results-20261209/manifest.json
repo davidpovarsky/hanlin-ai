@@ -1,0 +1,40 @@
+{
+  "fileCount": 6,
+  "files": [
+    {
+      "bytes": 6658,
+      "path": "workspace-io-result-review.json",
+      "sha256": "7126ae967aa55958932a5a8a2a30d539d404d2d1fa6835bf96f5de40a275d2b2"
+    },
+    {
+      "bytes": 1223,
+      "path": "test-results.json",
+      "sha256": "cfd5bac0bd1c92a44831d4002c7c8198513114ca7f12acbf4c83399257f25bf7"
+    },
+    {
+      "bytes": 2279,
+      "path": "input-provenance.json",
+      "sha256": "2dacc5897eb299c4bf59b291af5e7c2b548addf825c384d849a5fcf47b342cea"
+    },
+    {
+      "bytes": 2077,
+      "path": "sampled-resource-scope.json",
+      "sha256": "eb8c34e3b46f476a98ebd487692428eb69cf63abf21165b222b558bc7a820fd9"
+    },
+    {
+      "bytes": 7544,
+      "path": "private-record-bindings.json",
+      "sha256": "14f8b83d6ffbe77b4ea181960e5cca98905c40ac39f36fdd7d3f4c8aa300dc8f"
+    },
+    {
+      "bytes": 1128,
+      "path": "reviewer-history.json",
+      "sha256": "f48201b6dfdcab2e77e2aaa0d4932ec31234ea2e47ccd2f39be001e465474307"
+    }
+  ],
+  "rawPrivatePayloadsIncluded": false,
+  "rootOwnsCanonicalIntake": true,
+  "schema": 1,
+  "scope": "Public-safe retained-result peer projection only. Raw PID/argument/environment/terminal records remain in the private sibling.",
+  "totalBytes": 20909
+}

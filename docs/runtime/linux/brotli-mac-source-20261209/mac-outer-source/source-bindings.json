@@ -1,0 +1,47 @@
+{
+  "actualCollectionExecuted": false,
+  "collector": {
+    "bytes": 38769,
+    "relativePath": "docs/runtime/linux/brotli-mac-source-20261209/collect_brotli_source.py",
+    "sha256": "5d20d1d2f7229115451d991815bcc0017a692c0654315978ea695b97564f029b"
+  },
+  "collectorDelta": {
+    "bytes": 1461,
+    "relativePath": "docs/runtime/linux/brotli-mac-source-20261209/collector-delta.patch",
+    "sha256": "d924f7c8364a558eceb437e718af3272cc35e0b994190de1e38675b25ae1795f"
+  },
+  "independentProfilePeer": {
+    "copiedIntoSafeBundle": false,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "manifestBytes": 318,
+    "manifestSHA256": "ad5f9d0cdb1faaad275a7da4a692a7983de4de974e6db0a842ade7dfa64bf8e2",
+    "reportBytes": 17824,
+    "reportSHA256": "4db35a4b2f496e1ff8b3dcf289591eda576177891922c92eaaf22122b83c405e",
+    "sourceCommit": "6ff964b27e3aaac195b81af6e1ba8ca61b150e03"
+  },
+  "noticeGuardsPreservedByExactCollectorIdentity": true,
+  "originalProfileHistoryPreserved": true,
+  "plan": {
+    "bytes": 10333,
+    "relativePath": "docs/runtime/linux/brotli-mac-source-20261209/plan.json",
+    "sha256": "f89e9a0af51f28ae1344d66513df03fe65cc85d286ee9c37b7c2f31d4d0ad971"
+  },
+  "positiveReferenceAuthentication": {
+    "authenticatorCalls": 0,
+    "closedFourProfileControlsCoverThisProfile": false,
+    "resultInferred": false,
+    "state": "NOT_RUN",
+    "twoCaseHarnessIsSeparateSourceWork": true
+  },
+  "schema": 1,
+  "sourceCommit": "6ff964b27e3aaac195b81af6e1ba8ca61b150e03",
+  "sourceFrozenStatePreserved": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+  "sourceManifest": {
+    "bytes": 3088,
+    "sha256": "9d176437010fd0c95b40b8d5bd661df7780a565e5a0b3447739e21622f044f6d"
+  },
+  "sourceParent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+  "sourcePrefix": "docs/runtime/linux/brotli-mac-source-20261209",
+  "sourceReferenceAuthenticationRepeated": false,
+  "sourceWorktreeMutated": false
+}

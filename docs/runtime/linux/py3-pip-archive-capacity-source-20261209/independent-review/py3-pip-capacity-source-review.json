@@ -1,0 +1,409 @@
+{
+  "capacityChange": [
+    {
+      "afterBytes": 33554432,
+      "afterMiB": 32,
+      "beforeMiB": 8,
+      "constant": "COMPRESSED_CAP"
+    },
+    {
+      "afterBytes": 268435456,
+      "afterMiB": 256,
+      "beforeMiB": 64,
+      "constant": "EXPANDED_CAP"
+    },
+    {
+      "afterBytes": 402653184,
+      "afterMiB": 384,
+      "beforeMiB": 96,
+      "constant": "STORAGE_CAP"
+    }
+  ],
+  "conclusion": {
+    "blockingFindings": [],
+    "currentCapacityOrFreshOwnershipObserved": false,
+    "fitGuaranteed": false,
+    "measuredCompleteArchiveOrExpandedSizeKnown": false,
+    "newOperationAuthorizedByThisReview": false,
+    "rootOwnsFutureBoundOuterInputResourceAndExecutionDecision": true,
+    "sourceDeltaIsExactlyAuthorizedFiniteProposal": true
+  },
+  "controlledFixtureReuse": {
+    "newTestsAuthoredOrExecuted": 0,
+    "previousHDRMethods": 17,
+    "rerun": false,
+    "scope": "Previously closed controlled transport evidence is referenced through the original source qualification. It proves no new capacity fit, Pip profile authentication, real response or archive custody."
+  },
+  "custodyAndFailure": {
+    "acceptedCertifiPatchRefetchedAppliedOrRecounted": false,
+    "addedByThisSourceOrReview": 0,
+    "archiveInspectionReached": false,
+    "closedIndependentR2PeerSHA256": "648f045cbaea49c908d57e1d203277e01f18cc36e745b524a58f830ecdb57eea",
+    "closedPriorFailure": {
+      "bytes": 3128,
+      "gitBlobID": "3c3930add20b4c062e4b5f4c5f407a6147f4bc2c",
+      "gitCommit": "e2a7e8552a232f33b8450ffed17f03c494b096b8",
+      "path": "docs/runtime/linux/py3-pip-redirect-results-20261209/closure.json",
+      "sha256": "9a63aa2d347a01f1e8c14b2a8ff8df52af9fca8267a0e563723806ab864bfcf1"
+    },
+    "closedPriorIntake": {
+      "bytes": 8377,
+      "gitBlobID": "5c2a96557661205b070534ba0f3495d3a2c55128",
+      "gitCommit": "e2a7e8552a232f33b8450ffed17f03c494b096b8",
+      "path": "docs/runtime/linux/py3-pip-redirect-results-20261209/root-intake.json",
+      "sha256": "cf41f095fd1ba2e465201882fd4487dfd1f90f5fdd92f3493788151d483772af"
+    },
+    "completeBodyEstablished": false,
+    "currentAcceptedAtThisSourceFreeze": 237,
+    "currentAuthority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "full237SetReconstructed": false,
+    "historicalFirstSourceAccepted": 234,
+    "historicalLabelsAndOriginalFailuresUnmodified": true,
+    "historicalStrictRedirectSourceAccepted": 235,
+    "r2Outcome": "FAILED at compressed-cap completion guard after one permitted follow and two requests",
+    "r2PrefixOnly": {
+      "basis": "Inherited accepted safe record; not reopened, rehashed or accepted as a complete archive",
+      "bytes": 8388608,
+      "sha256": "4286333c8de2d72a8e97a34dd6cb6354bde916e4d7218e7398257707b746a93f"
+    },
+    "recipeSHA512Qualified": false,
+    "totalLiteralRows": 266,
+    "unresolved": 29
+  },
+  "historicalPolicyDisposition": {
+    "historicalPolicySHA256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6",
+    "historicalPreservedCapacitiesMiB": [
+      8,
+      64,
+      96
+    ],
+    "meaning": "The old policy remains historical evidence. The distinct proposal changes only the three capacities and does not silently widen transport destinations, status, counts or time.",
+    "noAutomaticFurtherExpansionOrRetry": true,
+    "successorCapacitiesMiB": [
+      32,
+      256,
+      384
+    ],
+    "unchangedPolicyBytes": 3553
+  },
+  "independentSourceProof": {
+    "allThirteenManifestPayloadsAndExactFourteenFileScopeVerified": true,
+    "authenticatorHasNoCapacityConstantDependency": true,
+    "baseline": {
+      "bytes": 37764,
+      "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+      "gitCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+      "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+    },
+    "changedGlobals": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "COMPRESSED_CAP",
+      "EXPANDED_CAP",
+      "STORAGE_CAP"
+    ],
+    "definitionCountMeaning": "The original fourteen helper/class definitions plus authenticate_references and collect are exact. main differs only in one unit string.",
+    "fixedRedirectPolicyExactHistoricalBytes": true,
+    "fullByteInverse": {
+      "bytes": 37764,
+      "matchesOriginal": true,
+      "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+    },
+    "identityRoles": [
+      "owned source worktree",
+      "source prefix",
+      "distinct r3 output name",
+      "receipt unit label"
+    ],
+    "importsByteAndASTEqual": true,
+    "mainOnlyUnitStringChanged": true,
+    "noOtherTokenOrControlFlowChange": true,
+    "privateIdentityValuesPublished": false,
+    "referenceBindingsExactOriginalBytes": true,
+    "tokenChanges": {
+      "identityStringLiterals": 4,
+      "numericCapacityLiterals": 3,
+      "total": 7
+    },
+    "unchangedDefinitionCount": 16,
+    "unchangedDefinitions": [
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 6060,
+        "name": "inspect_archive",
+        "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 8296,
+        "name": "authenticate_references",
+        "sha256": "1fa669dbddc8dfc0d3e38e595cd423ec5a829e9c4922bec6f5b599ca38366417"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 10500,
+        "name": "collect",
+        "sha256": "20ede51f6559555f6025b8931fcafee466446422f64ffb0497d98ec8a38de7fe"
+      }
+    ]
+  },
+  "limitsAndOpenOutcomes": [
+    "A future response may still fail status, exact redirect, completion, SHA512, gzip/tar/root, path/link/type, cardinality, notice, storage or deadline checks.",
+    "32 MiB and 256 MiB are selected ceilings, not observed complete compressed/expanded sizes or a ratio inferred from the earlier prefix.",
+    "The unchanged free-space formula requires 448 MiB for this collector; root still needs independent current ownership/capacity and exact source/outer authorization.",
+    "No actual r3 output existence, resource, process, device or job state was observed.",
+    "No source-to-installed-build, signature, product, security, legal, distribution or complete-notice acceptance follows. G0/G1/G6 remain open."
+  ],
+  "operations": {
+    "HTTPRequests": 0,
+    "actualPathProbes": 0,
+    "archiveBodyReads": 0,
+    "archiveParsingOrHashing": 0,
+    "deviceQueries": 0,
+    "jobQueries": 0,
+    "oldAuditOrCollectorReplay": 0,
+    "processQueries": 0,
+    "resourceProbes": 0,
+    "rootMutations": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "privateProofReferences": [
+    {
+      "bytes": 181508,
+      "path": "00-frozen-source-snapshot.json",
+      "sha256": "e0c76eceabb61e60b336092ff5a5f48153e21e195c4c84d53e0971a605d33579"
+    },
+    {
+      "bytes": 61222,
+      "path": "01-source-context.json",
+      "sha256": "519d3e94c0c3f65a3c5d7e8d566722d9e1bbb0235d67f84fc3292b4e911effba"
+    },
+    {
+      "bytes": 123148,
+      "path": "02-original-baseline-and-accepted-references.json",
+      "sha256": "c55df1f2b26ebdcc56277c8a0a61ebbca982fec365c76df1c282d4c2aa485998"
+    },
+    {
+      "bytes": 13087,
+      "path": "02-focused-delta-validation.json",
+      "sha256": "fe8ec8fe8561476b8a9dabad791d57b426bcd26097b841eb70a4d632cd0b6132"
+    }
+  ],
+  "publicationSafety": {
+    "onlyThisReportAndItsManifestArePublic": true,
+    "privateReadersAndSnapshotsRemainPrivate": true,
+    "rawOperationalValuesOrPrivatePathsCopied": false
+  },
+  "recordedUTC": "2026-12-09T12:09:11.377913+00:00",
+  "reviewKind": "INDEPENDENT_FOCUSED_SOURCE_ONLY",
+  "reviewer": "quality_upstream",
+  "reviewerHistory": {
+    "authorOriginalStopsReplayed": false,
+    "readerFailures": 0,
+    "sourceEdits": 0
+  },
+  "schema": 1,
+  "scope": "Seven literal source changes against the already reviewed strict-redirect Pip collector, related capacity metadata and existing accepted custody references. No repeated recipe/API/ledger-set audit or original result replay.",
+  "status": "SOURCE_ONLY_NO_BLOCKING_FINDING_PENDING_ROOT_ADMISSION_AND_BOUND_DISPATCH",
+  "storageArithmetic": {
+    "additionalFreeMarginBytes": 67108864,
+    "additionalMarginUnchanged": true,
+    "collectorFormulaIsNotRootResourceAdmission": true,
+    "collectorOwnEnvelopePlusMarginBytes": 469762048,
+    "collectorOwnEnvelopePlusMarginMiB": 448,
+    "compressedMiB": 32,
+    "expandedMiB": 256,
+    "interpretation": "The 300 MiB components and 84 MiB remaining allowance are finite policy arithmetic, not a measurement of peak allocation or proof that this archive fits.",
+    "inventoryMiB": 8,
+    "listedStorageComponentsSumBytes": 314572800,
+    "listedStorageComponentsSumMiB": 300,
+    "noticeAggregateMiB": 4,
+    "originalAdditionalFreeMarginMiB": 64,
+    "ownedCapBytes": 402653184,
+    "ownedCapMiB": 384,
+    "remainingWithinOwnedCapBytes": 88080384,
+    "remainingWithinOwnedCapMiB": 84
+  },
+  "subject": {
+    "bytes": 130687,
+    "collector": {
+      "bytes": 37792,
+      "gitBlobID": "75283e2e16d0286ac3fce31953ab81780e79ca74",
+      "gitCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+      "gitPath": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209/collect_py3_pip_source.py",
+      "path": "collect_py3_pip_source.py",
+      "sha256": "d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245"
+    },
+    "commit": "5e926ec4bea8472403915e2302eea936d12171a3",
+    "directParent": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+    "files": 14,
+    "manifest": {
+      "bytes": 2124,
+      "gitBlobID": "9248694c4fb068e95c4d68b1523ec4a5275b5ec7",
+      "gitCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+      "gitPath": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209/manifest.json",
+      "path": "manifest.json",
+      "sha256": "8e434c28db81622607ace17fb0ee853364aab4dd4ad223164544d19a16480dde"
+    },
+    "plan": {
+      "bytes": 17392,
+      "gitBlobID": "d1d91fec7280d74a09af11b2378be5b15e4a4dcf",
+      "gitCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+      "gitPath": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209/plan.json",
+      "path": "plan.json",
+      "sha256": "5a8893b3247d7ad11cfa1bff13fd84f61991359f106cb1eca3b3f42972b5e174"
+    },
+    "prefix": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209"
+  },
+  "unchangedBehavior": {
+    "alternateURLSelection": false,
+    "capacityConsumers": {
+      "COMPRESSED_CAP": [
+        "digest_file",
+        "collect"
+      ],
+      "EXPANDED_CAP": [
+        "physical_tar_inventory",
+        "inspect_archive"
+      ],
+      "STORAGE_CAP": [
+        "storage_observation",
+        "collect"
+      ]
+    },
+    "cardinality": {
+      "maximumArchiveMembersAndPhysicalHeadersEach": 10000,
+      "maximumArchivePathUTF8Bytes": 4096,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedOutputPaths": 100
+    },
+    "cardinalityInterpretation": "100 counts owned filesystem output paths. It is not the archive-member ceiling: the independent original member/physical-header ceiling is 10000, and archive path UTF-8 length is 4096 bytes.",
+    "closeoutReserveSeconds": 30,
+    "collectorTotalSeconds": 600,
+    "completionAtCap": "Still refuses at the compressed cap when exact declared completion is absent. No extra probing read or inferred EOF was introduced.",
+    "firstRedirectStatus": 302,
+    "futureOuterSecondsInUnchangedPlan": 600,
+    "futureSentinelSecondsInUnchangedPlan": 660,
+    "initialURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+    "maximumErrorResponsePrefixBytes": 65536,
+    "maximumExactFollows": 1,
+    "maximumGETAttempts": 2,
+    "maximumHeaderCharacterAccounting": 65536,
+    "maximumInventoryBytes": 8388608,
+    "maximumLocationUTF8Bytes": 8192,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "normalization": false,
+    "outerWasExecutedOrNewlyVerifiedHere": false,
+    "recipeSHA512RootPathLinkTypeNoticeAndStorageGuards": "Same original functions and predicates; three capacity variables have the expressly selected new values.",
+    "retries": 0,
+    "secondRedirectAllowed": false,
+    "sharedRequestSeconds": 120,
+    "soleExactPermittedLocation": "https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1",
+    "workSeconds": 570
+  }
+}

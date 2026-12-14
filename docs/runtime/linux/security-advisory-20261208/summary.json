@@ -1,0 +1,1491 @@
+{
+  "observedAtUTC": "2026-12-08T11:40:35.022256+00:00",
+  "status": "LOOKUP_COMPLETE",
+  "securityAcceptance": false,
+  "queryCount": 39,
+  "unassessed": [
+    "Go linked-package reachability",
+    "kernel fork/configuration",
+    "C/C++ libraries and all build system packages",
+    "Apple SDK and platform",
+    "Hanlin product integration and untrusted runtime security"
+  ],
+  "methodReferences": [
+    "https://google.github.io/osv.dev/post-v1-querybatch/",
+    "https://ossf.github.io/osv-schema/#affectedpackage-field"
+  ],
+  "coverageIndex": {
+    "httpStatus": 200,
+    "Go": true,
+    "Alpine:v3.25": false
+  },
+  "pages": 1,
+  "uniqueAdvisories": 32,
+  "details": {
+    "GO-2026-6179": {
+      "id": "GO-2026-6179",
+      "aliases": [
+        "BIT-golang-2026-56865",
+        "CVE-2026-56865"
+      ],
+      "summary": "Fix transparency log tile verification bypass in golang.org/x/mod/sumdb/tlog",
+      "published": "2026-08-13T21:43:54Z",
+      "modified": "2026-08-19T12:25:40.780492871Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/80744"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/94pEornpRlI"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/814960"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/815020"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6180": {
+      "id": "GO-2026-6180",
+      "aliases": [
+        "BIT-golang-2026-56864",
+        "CVE-2026-56864"
+      ],
+      "summary": "Ignore unrelated, unauthenticated hashes in Lookup in golang.org/x/mod/sumdb",
+      "published": "2026-08-13T21:43:54Z",
+      "modified": "2026-08-19T12:25:49.995487491Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/80745"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/94pEornpRlI"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/815000"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/815020"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6599": {
+      "id": "GO-2026-6599",
+      "aliases": [
+        "BIT-golang-2026-94448",
+        "CVE-2026-94448"
+      ],
+      "summary": "Reset context tracking on consecutive template expressions in html/template",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-23T21:12:28.554776644Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/839866"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81821"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6600": {
+      "id": "GO-2026-6600",
+      "aliases": [
+        "BIT-golang-2026-97030",
+        "CVE-2026-97030"
+      ],
+      "summary": "Recognize yield as regexp preceder keyword in html/template",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-25T10:42:41.066275144Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/840925"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81823"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6601": {
+      "id": "GO-2026-6601",
+      "aliases": [
+        "BIT-golang-2026-94444",
+        "CVE-2026-94444"
+      ],
+      "summary": "Checksum bypass for golang.org/fips140 in cmd/go",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-23T21:12:29.851261638Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/840685"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81833"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6602": {
+      "id": "GO-2026-6602",
+      "aliases": [
+        "BIT-golang-2026-94447",
+        "CVE-2026-94447"
+      ],
+      "summary": "Checksum database bypass for golang.org/toolchain in cmd/go",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-23T21:12:29.783487193Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/840785"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81834"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6603": {
+      "id": "GO-2026-6603",
+      "aliases": [
+        "BIT-golang-2026-78659",
+        "CVE-2026-78659"
+      ],
+      "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-12-04T10:27:31.338876789Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847185"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847314"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81857"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6604": {
+      "id": "GO-2026-6604",
+      "aliases": [
+        "BIT-golang-2026-56857",
+        "CVE-2026-56857"
+      ],
+      "summary": "Root.Mkdir(All) can follow junctions out of the root on Windows in os",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-10-16T09:55:42.275912220Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847305"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81739"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6605": {
+      "id": "GO-2026-6605",
+      "aliases": [
+        "BIT-golang-2026-56866",
+        "CVE-2026-56866"
+      ],
+      "summary": "HTTP/1 client connection desynchronization after CONNECT rejection in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-23T21:12:29.041759435Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847306"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81740"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6607": {
+      "id": "GO-2026-6607",
+      "aliases": [
+        "BIT-golang-2026-97031",
+        "CVE-2026-97031"
+      ],
+      "summary": "Reject malformed ECH outer extension references in crypto/tls",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-12-04T10:27:31.422734995Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847312"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81855"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6608": {
+      "id": "GO-2026-6608",
+      "aliases": [
+        "BIT-golang-2026-94440",
+        "CVE-2026-94440"
+      ],
+      "summary": "Memory limit bypass when parsing MIME headers in net/textproto, mime/multipart",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-12-04T10:27:31.302622764Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847307"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81741"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6609": {
+      "id": "GO-2026-6609",
+      "aliases": [
+        "BIT-golang-2026-78667",
+        "CVE-2026-78667"
+      ],
+      "summary": "Lack of limit on size of parsed Range headers in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-12-04T10:27:30.913992640Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847309"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81858"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6610": {
+      "id": "GO-2026-6610",
+      "aliases": [
+        "BIT-golang-2026-78660",
+        "CVE-2026-78660"
+      ],
+      "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-12-03T10:27:22.293635566Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/835145"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/836385"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81115"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6611": {
+      "id": "GO-2026-6611",
+      "aliases": [
+        "BIT-golang-2026-78669",
+        "CVE-2026-78669"
+      ],
+      "summary": "Excessive CPU consumption from repeated initial window changes in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-12-08T03:42:33.079742424Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847186"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847308"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81742"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6612": {
+      "id": "GO-2026-6612",
+      "aliases": [
+        "BIT-golang-2026-78663",
+        "CVE-2026-78663"
+      ],
+      "summary": "Double flow control refund on HTTP/2 server streams in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-23T21:12:28.295006823Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847187"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847310"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81743"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6613": {
+      "id": "GO-2026-6613",
+      "aliases": [
+        "BIT-golang-2026-94439",
+        "CVE-2026-94439"
+      ],
+      "summary": "HTTP/1 server connection desynchronization after 2xx CONNECT response in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-23T21:12:29.108905196Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847311"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81744"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6617": {
+      "id": "GO-2026-6617",
+      "aliases": [
+        "BIT-golang-2026-97032",
+        "CVE-2026-97032"
+      ],
+      "summary": "HTTP/2 server crash due to HPACK encoder race in net/http",
+      "published": "2026-10-08T22:31:09Z",
+      "modified": "2026-11-23T21:12:28.960393562Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847188"
+        },
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/847313"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/81867"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/U2fTuyDJznI"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/ZPwCyRUuGBs"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6809": {
+      "id": "GO-2026-6809",
+      "aliases": [
+        "BIT-golang-2026-111943",
+        "CVE-2026-111943",
+        "RUSTSEC-2026-0381",
+        "RUSTSEC-2026-0382",
+        "RUSTSEC-2026-0383"
+      ],
+      "summary": "Distrust compromised intermediate certificates in crypto/x509",
+      "published": "2026-10-21T00:27:29Z",
+      "modified": "2026-12-02T10:27:29.867790205Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/851047"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82345"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/66pojueaQek"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6848": {
+      "id": "GO-2026-6848",
+      "aliases": [
+        "BIT-golang-2026-97043",
+        "CVE-2026-97043"
+      ],
+      "summary": "Unexpected code execution via escaped quotes in //go:cgo_ldflag in cmd/go and cmd/compile",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:56:01.611581909Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862156"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82567"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6849": {
+      "id": "GO-2026-6849",
+      "aliases": [
+        "CVE-2026-97042"
+      ],
+      "summary": "Linker flag injection via cgo_import_dynamic and PE DLL names in cmd/cgo, cmd/compile, and cmd/link",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-25T10:42:40.349011213Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862155"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82568"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6850": {
+      "id": "GO-2026-6850",
+      "aliases": [
+        "CVE-2026-97041"
+      ],
+      "summary": "Host linker flag injection via //go:cgo_* directives in cmd/compile and cmd/link",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-25T10:42:40.764428210Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862154"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82569"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6851": {
+      "id": "GO-2026-6851",
+      "aliases": [
+        "CVE-2026-97040"
+      ],
+      "summary": "Cgo directive injection via .syso files disguised as Go object files in cmd/go and cmd/link",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-25T10:42:40.330940429Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862153"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82570"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6852": {
+      "id": "GO-2026-6852",
+      "aliases": [
+        "BIT-golang-2026-97039",
+        "CVE-2026-97039"
+      ],
+      "summary": "Flag sanitization bypass via \"#cgo pkg-config:\" directives in cmd/go",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:56:07.171404694Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862152"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82571"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6853": {
+      "id": "GO-2026-6853",
+      "aliases": [
+        "BIT-golang-2026-97038",
+        "CVE-2026-97038"
+      ],
+      "summary": "Arbitrary code execution via crafted .syso files and cgo linker input files in cmd/go",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:55:51.201742235Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862151"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82572"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6854": {
+      "id": "GO-2026-6854",
+      "aliases": [
+        "BIT-golang-2026-97037",
+        "CVE-2026-97037"
+      ],
+      "summary": "Linker script injection via split -Wl, flags and Darwin or symbol linker flags in cgo in cmd/go",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:56:08.449176851Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862150"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82573"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6855": {
+      "id": "GO-2026-6855",
+      "aliases": [
+        "BIT-golang-2026-97036",
+        "CVE-2026-97036"
+      ],
+      "summary": "Arbitrary code execution during build on darwin via \"-l to_library\" in cgo in cmd/go",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:55:56.208280660Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862149"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82574"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6856": {
+      "id": "GO-2026-6856",
+      "aliases": [
+        "BIT-golang-2026-97035",
+        "CVE-2026-97035"
+      ],
+      "summary": "Unexpected code execution and arbitrary file write via Clang -gen-* and GCC -gnat* flags in cgo in cmd/go",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:56:07.788420559Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862148"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82575"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6857": {
+      "id": "GO-2026-6857",
+      "aliases": [
+        "BIT-golang-2026-97034",
+        "CVE-2026-97034"
+      ],
+      "summary": "Arbitrary command execution via GCC spec files in cgo linker search directories in cmd/go",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:56:12.290098358Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862147"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82576"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6858": {
+      "id": "GO-2026-6858",
+      "aliases": [
+        "BIT-golang-2026-97033",
+        "CVE-2026-97033"
+      ],
+      "summary": "Unexpected code execution via --sysroot, -target, -isysroot, -Wl,-syslibroot, and -x cgo flags in cmd/go",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:55:51.271877962Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862146"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82577"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6859": {
+      "id": "GO-2026-6859",
+      "aliases": [
+        "BIT-golang-2026-97054",
+        "CVE-2026-97054"
+      ],
+      "summary": "HTTP/1 server crash due to MaxBytesReader header race in net/http",
+      "published": "2026-11-11T02:51:11Z",
+      "modified": "2026-11-27T06:55:58.276140706Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/862185"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82563"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6860": {
+      "id": "GO-2026-6860",
+      "aliases": [
+        "CVE-2026-78661"
+      ],
+      "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net",
+      "published": "2026-10-27T21:16:18Z",
+      "modified": "2026-12-08T03:42:32.982878199Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/849365"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82224"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        }
+      ],
+      "severity": []
+    },
+    "GO-2026-6866": {
+      "id": "GO-2026-6866",
+      "aliases": [
+        "CVE-2026-97045"
+      ],
+      "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net",
+      "published": "2026-10-27T21:16:18Z",
+      "modified": "2026-10-27T21:45:08.978077289Z",
+      "withdrawn": null,
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://go.dev/cl/855121"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://go.dev/issue/82622"
+        },
+        {
+          "type": "WEB",
+          "url": "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        }
+      ],
+      "severity": []
+    }
+  },
+  "rows": [
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/miekg/dns",
+          "ecosystem": "Go"
+        },
+        "version": "v1.1.72"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/gomobile",
+          "ecosystem": "Go"
+        },
+        "version": "v0.1.13"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/sing",
+          "ecosystem": "Go"
+        },
+        "version": "v0.9.7-0.20261110095940-27b73774b240"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/sing-tun",
+          "ecosystem": "Go"
+        },
+        "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/sync",
+          "ecosystem": "Go"
+        },
+        "version": "v0.20.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/sys",
+          "ecosystem": "Go"
+        },
+        "version": "v0.47.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/florianl/go-nfqueue/v2",
+          "ecosystem": "Go"
+        },
+        "version": "v2.1.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/fsnotify/fsnotify",
+          "ecosystem": "Go"
+        },
+        "version": "v1.9.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/go-ole/go-ole",
+          "ecosystem": "Go"
+        },
+        "version": "v1.3.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/google/btree",
+          "ecosystem": "Go"
+        },
+        "version": "v1.1.3"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/google/go-cmp",
+          "ecosystem": "Go"
+        },
+        "version": "v0.7.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/mdlayher/netlink",
+          "ecosystem": "Go"
+        },
+        "version": "v1.11.2"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/mdlayher/socket",
+          "ecosystem": "Go"
+        },
+        "version": "v0.6.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/fswatch",
+          "ecosystem": "Go"
+        },
+        "version": "v0.1.2"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/gvisor",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20260727.0-sing-box-mod.1"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/netlink",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20261125120807-b006b90aa077"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/sagernet/nftables",
+          "ecosystem": "Go"
+        },
+        "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "github.com/vishvananda/netns",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.4"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "go4.org/netipx",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20231129151722-fdeea329fbba"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/exp",
+          "ecosystem": "Go"
+        },
+        "version": "v0.0.0-20250711185948-6ae5c78190dc"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/mod",
+          "ecosystem": "Go"
+        },
+        "version": "v0.31.0"
+      },
+      "result": "MATCHES_FOUND",
+      "advisories": [
+        "GO-2026-6179",
+        "GO-2026-6180"
+      ],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/net",
+          "ecosystem": "Go"
+        },
+        "version": "v0.57.0"
+      },
+      "result": "MATCHES_FOUND",
+      "advisories": [
+        "GO-2026-6603",
+        "GO-2026-6610",
+        "GO-2026-6611",
+        "GO-2026-6612",
+        "GO-2026-6617",
+        "GO-2026-6860",
+        "GO-2026-6866"
+      ],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/time",
+          "ecosystem": "Go"
+        },
+        "version": "v0.15.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-root-requirement",
+      "query": {
+        "package": {
+          "name": "golang.org/x/tools",
+          "ecosystem": "Go"
+        },
+        "version": "v0.40.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-bootstrap-distinct-version",
+      "query": {
+        "package": {
+          "name": "golang.org/x/mod",
+          "ecosystem": "Go"
+        },
+        "version": "v0.27.0"
+      },
+      "result": "MATCHES_FOUND",
+      "advisories": [
+        "GO-2026-6179",
+        "GO-2026-6180"
+      ],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-bootstrap-distinct-version",
+      "query": {
+        "package": {
+          "name": "golang.org/x/sync",
+          "ecosystem": "Go"
+        },
+        "version": "v0.16.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "producer-bootstrap-distinct-version",
+      "query": {
+        "package": {
+          "name": "golang.org/x/tools",
+          "ecosystem": "Go"
+        },
+        "version": "v0.36.0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "compiler-standard-library",
+      "query": {
+        "package": {
+          "name": "stdlib",
+          "ecosystem": "Go"
+        },
+        "version": "1.26.8"
+      },
+      "result": "MATCHES_FOUND",
+      "advisories": [
+        "GO-2026-6599",
+        "GO-2026-6600",
+        "GO-2026-6603",
+        "GO-2026-6604",
+        "GO-2026-6605",
+        "GO-2026-6607",
+        "GO-2026-6608",
+        "GO-2026-6609",
+        "GO-2026-6610",
+        "GO-2026-6611",
+        "GO-2026-6612",
+        "GO-2026-6613",
+        "GO-2026-6617",
+        "GO-2026-6809",
+        "GO-2026-6859"
+      ],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "compiler-toolchain",
+      "query": {
+        "package": {
+          "name": "toolchain",
+          "ecosystem": "Go"
+        },
+        "version": "1.26.8"
+      },
+      "result": "MATCHES_FOUND",
+      "advisories": [
+        "GO-2026-6601",
+        "GO-2026-6602",
+        "GO-2026-6848",
+        "GO-2026-6849",
+        "GO-2026-6850",
+        "GO-2026-6851",
+        "GO-2026-6852",
+        "GO-2026-6853",
+        "GO-2026-6854",
+        "GO-2026-6855",
+        "GO-2026-6856",
+        "GO-2026-6857",
+        "GO-2026-6858"
+      ],
+      "ecosystemExportPresent": true
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "alpine-release"
+      ],
+      "query": {
+        "package": {
+          "name": "alpine-base",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.25.0-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "alpine-baselayout",
+        "alpine-baselayout-data"
+      ],
+      "query": {
+        "package": {
+          "name": "alpine-baselayout",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.8.0-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "alpine-keys"
+      ],
+      "query": {
+        "package": {
+          "name": "alpine-keys",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "2.6-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "apk-tools",
+        "libapk"
+      ],
+      "query": {
+        "package": {
+          "name": "apk-tools",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.0.11-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "busybox",
+        "busybox-binsh",
+        "ssl_client"
+      ],
+      "query": {
+        "package": {
+          "name": "busybox",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.38.0-r9"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "ca-certificates-bundle"
+      ],
+      "query": {
+        "package": {
+          "name": "ca-certificates",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "20261020-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "musl",
+        "musl-utils"
+      ],
+      "query": {
+        "package": {
+          "name": "musl",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.2.6-r7"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "libcrypto3",
+        "libssl3"
+      ],
+      "query": {
+        "package": {
+          "name": "openssl",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "3.5.10-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "scanelf"
+      ],
+      "query": {
+        "package": {
+          "name": "pax-utils",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.3.11-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    },
+    {
+      "category": "rootfs-source-package",
+      "binaryPackages": [
+        "zlib"
+      ],
+      "query": {
+        "package": {
+          "name": "zlib",
+          "ecosystem": "Alpine:v3.25"
+        },
+        "version": "1.4-r0"
+      },
+      "result": "NO_MATCHES_RETURNED",
+      "advisories": [],
+      "ecosystemExportPresent": false
+    }
+  ],
+  "limitation": "Package/version advisory lookup only. Empty results are not a safety or coverage guarantee, especially when an ecosystem is absent from the current export index. No call-graph reachability or exploit/security acceptance is claimed.",
+  "finishedAtUTC": "2026-12-08T11:40:37.252382+00:00"
+}

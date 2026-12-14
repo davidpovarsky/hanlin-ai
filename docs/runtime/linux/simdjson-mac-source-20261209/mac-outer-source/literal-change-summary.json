@@ -1,0 +1,155 @@
+{
+  "all24NonStringConstantsUnchanged": true,
+  "changedStringSites": 13,
+  "changes": [
+    {
+      "afterLiteralUTF8": {
+        "bytes": 58,
+        "sha256": "77c8e20debe6b55034c0924965b575ec07393ee05d2895985f6fa4bbdd556c99"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 53,
+        "sha256": "fd0963777aa1ffc4afd6bb84848c082e648524b8f0048fb382afaf68eeb559d1"
+      },
+      "label": "repository",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 74,
+        "sha256": "ab4d48ca878289ae146d388fbb1eaf38fd7df31d1a0f477f41d2d287437688fe"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "fa30b43b7f5c9d507422cf8b54d9700ba8621ebb81f9ebbfc5a20cd182b1f9af"
+      },
+      "label": "collector-relative-path",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 40,
+        "sha256": "d67dbdfebdf7496762446984cd8f0bb7caf26850c4f60cea388eaefe8536ba7f"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 40,
+        "sha256": "5486e4a0350c4a679901dfad4c9562dfd104dbf6bedd59f1fb4fe7b14281b88d"
+      },
+      "label": "expected-source-head",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "46d9fc130d154210fdc1c1b3ab1e2241b5ea98bc3dbf71309449f8ef6dd11f42"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "b4cc6bccdc67779c1419fdd87aa31687cbbfe04563b8261b192b361d75ed1ff0"
+      },
+      "label": "expected-collector-sha256",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "ec11daebaf9fd25bdab176b9d1323a70e360acde1e8101dddcd0ab0958cf0f11"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "9eead8a420c635626b9c55e04ad5484d103809ac85f04016327f69a92c7d1080"
+      },
+      "label": "expected-plan-sha256",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "c798b4d06001749d5f115c2a77c2bff4d959c561de3dfef4c1f3332f0a45b474"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 59,
+        "sha256": "1e0b89fc1c5469e18cefc6f073003eae9d6afd1ad9e0ee08b3e1fb6c10a004ba"
+      },
+      "label": "owned-output",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 63,
+        "sha256": "9a8b4e910f5bca5ed8eee7c6da60aaaa285e0955da062fbed4fa9bc6c8f60b2f"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 58,
+        "sha256": "9881895f33cf595a45ea4ce08e340607bc2c7ed39c2790b9f3512fe7d7f57075"
+      },
+      "label": "owned-outer",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 102,
+        "sha256": "96eacbe9bb7e81ada748baf018a7d89b7802cfeb6e748621ef28b6f2e36a0e17"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 92,
+        "sha256": "777bd9508fcc366f8c5b5242bb1d94e6a76aadfb647f2a6cbfd56b98d8c2d984"
+      },
+      "label": "closed-profile-peer-path",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 128,
+        "sha256": "5f1340d0f472039b9ca3c87f5cf1d7b381d53798fa07157558c2050c9336ec01"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 118,
+        "sha256": "2b91a38d91a8b2e664159d6f156a4179675a7309a0b1626721b4932bb10562aa"
+      },
+      "label": "fixed-source-delta-path",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "bee839248df3c67d29f6d32c5c41361f081d4ed83817ea188962182300e47119"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "243961596c9723e1f50d3d62b486e0e0cb7780c6a3116953d1b45c782c6982ba"
+      },
+      "label": "closed-profile-peer-sha256",
+      "sites": 2
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "56eca82093dfe4187dacee25e0393c199de695242c47ed25a97d72af2c3ecc30"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 64,
+        "sha256": "8c3e46a289929890742e7ae881cc8e8b34d263f14b5ee8c9326abe2b091a0ccb"
+      },
+      "label": "expected-source-delta-sha256",
+      "sites": 1
+    },
+    {
+      "afterLiteralUTF8": {
+        "bytes": 46,
+        "sha256": "e83739e137a583eb52830caf5cd6562cee72964cec1cf7fd8193dc593f427d04"
+      },
+      "beforeLiteralUTF8": {
+        "bytes": 41,
+        "sha256": "cc61ebec27389a13d23c3fd50fd3f98cf6735119341c736d2d18a8ca049e8392"
+      },
+      "label": "receipt-unit",
+      "sites": 1
+    }
+  ],
+  "fullInverseToImmediateAndUNIT7": true,
+  "literalClasses": 12,
+  "noControlFlowOrPredicateChange": true,
+  "rawLiteralValuesPrivate": true,
+  "schema": 1
+}

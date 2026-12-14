@@ -1,0 +1,124 @@
+{
+  "G0Approved": false,
+  "archivePayloadOperations": 0,
+  "collectorBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "collectorImportsOrExecutions": 0,
+  "completeCorrespondingSource": false,
+  "currentCoverage": {
+    "reference": {
+      "bytes": 8991,
+      "gitBlobID": "2b71c40e18c919ca5aa57af96e6aa43b357e3dbf",
+      "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+      "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+      "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+    },
+    "total": 266,
+    "withReferencedCustody": 97,
+    "withoutReferencedCustody": 169
+  },
+  "distributionAllowed": false,
+  "eachOuterOriginalTimeoutSeconds": 600,
+  "envelopeMeaning": "192MiB maximum own outputs plus original64MiB margin; no current capacity observation or guarantee.",
+  "excludedUpstreamPatchCount": 3,
+  "excludedUpstreamPatches": [
+    {
+      "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+      "filename": "readline83-001.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    },
+    {
+      "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+      "filename": "readline83-002.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    },
+    {
+      "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+      "filename": "readline83-003.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    }
+  ],
+  "fixedInitialLocalInputsQualified": true,
+  "legalClearance": false,
+  "limitsPerProfile": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "maximumOwnRetainedStorageBytesAcrossProfiles": 201326592,
+  "maximumPotentialAdditionalRowsOnlyAfterActualVerifiedCustody": 9,
+  "maximumProfiles": 3,
+  "maximumTotalCollectorTimeSecondsIfAllThreePass": 1800,
+  "maximumTotalRequestsIfAllPredecessorsPass": 9,
+  "newBatchRunnerOrScheduler": false,
+  "newRowsAfterPreparation": 0,
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "outerKillGraceSeconds": 5,
+  "outerTerminationGraceSeconds": 10,
+  "priorFrozenSourceOrResultFilesChanged": false,
+  "productAcceptance": false,
+  "profilesInRootDecisionOrder": [
+    {
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "collectorSHA256": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+      "inputCount": 6,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1",
+      "planSHA256": "c6e7aa293e12104cf00f22a8c243cc5b837d8d3723ceac40f0ec0aeea51bed3c",
+      "profile": "bzip2",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "specificationSHA256": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e"
+    },
+    {
+      "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "collectorSHA256": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95",
+      "inputCount": 1,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-ff770f81-r1",
+      "planSHA256": "c81f8a6c1e40140f41be3a81f6b50e62a044d9b091efd31ef832fd6c1620c1e2",
+      "profile": "ncurses",
+      "recipeSHA256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+      "specificationSHA256": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964"
+    },
+    {
+      "aportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "collectorSHA256": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875",
+      "inputCount": 2,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-ff770f81-r1",
+      "planSHA256": "e9fae44a1223f703f72b498448d455ec52044366ec913c78e8ecaa1490be3668",
+      "profile": "readline",
+      "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "specificationSHA256": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939"
+    }
+  ],
+  "proposedBatchFreeSpaceEnvelopeBytes": 268435456,
+  "rootAloneDispatchesEachOriginalOuter": true,
+  "schema": 1,
+  "securityClearance": false,
+  "serialOnly": true,
+  "sizesAreProposedCapsNotObservedDownloads": true,
+  "sourceAppendLoopEvaluated": false,
+  "sourcePreparationRequests": 0,
+  "status": "SOURCE_PREPARED_ACTUAL_NOT_RUN",
+  "stopAfterFirstNonAcceptingOrUnknownOutcome": true,
+  "testsExecuted": 0
+}

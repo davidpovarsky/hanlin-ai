@@ -1,0 +1,36 @@
+{
+  "approvedOutputDirectory": "/Users/m1/builds/hanlin-linux-apk-tools-source-ff770f81-r1",
+  "clearedSourceCommit": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
+  "collectorBytes": 25381,
+  "collectorExecutionsByReviewer": 0,
+  "collectorSHA256": "6e817f9b30604416f945ec2343fb94cc6a4d883e5054e7ad59b976f7cb7f5815",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "dispatchInstruction": "Execute this one frozen unit after existing absent-output/reference/hash checks; root owns archival/publication. Preserve terminal outcome and never redispatch after failure.",
+  "disposition": "CLEARED_FOR_ONE_SCOPED_SOURCE_CUSTODY_REQUEST",
+  "distributionAllowed": false,
+  "initialFullSourceReviewed": "596dea0136837c6a08d590d72b03831da8cbfd65",
+  "legalAcceptance": false,
+  "networkRequestsByReviewer": 0,
+  "planSHA256": "294a0f217421c5e392e75a993574b68b0116fcbb301c042c9a4f0e49bac97d60",
+  "referenceBindingsSHA256": "ddb15f2858a023493a8e702721ccb1c88808b2ad6ce1408f000178c05ec807ea",
+  "resolvedFinding": {
+    "correction": "Explicit ok=False in except BaseException",
+    "exactOneLineCollectorDeltaVerified": true,
+    "issue": "Cancellation caught after successful ok assignment could leave FAILED receipt with exit0"
+  },
+  "reviewedAtUTC": "2026-12-08T20:55:39.839730+00:00",
+  "reviewedControls": [
+    "Exact frozen recipe/API/tag and21 prior member identities",
+    "Single direct TLS HTTPS request to exact recipe URL, no proxy/credentials/redirect/retry/substitution",
+    "120s request;570s work plus30s bounded closeout",
+    "32MiB compressed;128MiB expanded including all headers;20000physical and logical members;192MiB owned storage",
+    "Require declared SHA512 before any gzip/tar inspection; retain new wholeSHA256",
+    "No member extraction, link following, shell evaluation, compile, install, signature, native or tests",
+    "Bounds and failures preserved; complete source/no notice or legal clearance not inferred"
+  ],
+  "reviewer": "/root",
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "testsByReviewer": 0,
+  "unresolvedFindings": []
+}

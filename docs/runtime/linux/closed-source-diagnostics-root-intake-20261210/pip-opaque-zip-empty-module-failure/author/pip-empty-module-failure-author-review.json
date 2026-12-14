@@ -1,0 +1,91 @@
+{
+  "authorMetadataStops": 0,
+  "authorityContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied only",
+    "denominator": 266,
+    "newRows": 0,
+    "qualifiedRows": 239,
+    "remainingRows": 27
+  },
+  "correspondence": {
+    "derivedMetadataChecks": 7,
+    "everyOriginalScalarMappedOrPrivatelyRetained": true,
+    "executionRecordNumericTokens": 257,
+    "inventoryMetadataNumericTokens": 80,
+    "largeNanosecondMappings": 4,
+    "nestedEnvelopeNumbersChecked": 11,
+    "numericMappings": 190,
+    "originalNativeNumericTokens": 337,
+    "providerOuterNumericTokens": 11,
+    "providerOuterScalarTokens": 43,
+    "publicOutcomeNumericTokens": 205,
+    "receiptStdoutNumericTokens": 116,
+    "receiptStdoutScalarTokens": 213,
+    "rootFileBindings": 5,
+    "typedMappings": 344
+  },
+  "findings": [
+    "The provider and outer exit 1, and the receipt remains FAILED with the exact no-original-inner-notice-candidates Refusal. Diagnostic completion is false.",
+    "Both recorded ZIP containers completed five member identities. The inventory records ten identities, including two exact allowed empty-module EOF identities.",
+    "Zero selected inner notices and zero selected-notice payload reads are recorded. The unchanged selector did not select METADATA, RECORD, RECORD.jws, WHEEL or the exact empty Python module.",
+    "The original archive-relative candidates are under tests/data/packages and were outer-filename-selected opaque candidates. The current ZIP/member identity observations do not establish that they are license text or that unread metadata lacks licensing information.",
+    "Inventory metadata sums to 1,058 and 1,024 declared expanded bytes, matching the recorded aggregate 2,082; all ten selected-notice flags are false.",
+    "The saved census, prior empty-member failure and fixed binary input checks are recorded before/after as verified. Historical failure and source-stage policy labels remain unchanged.",
+    "All seven saved file identities, original source/plan/peer bindings, receipt/stdout and nested provider-output tokens, and five root execution-file bindings agree.",
+    "The exact 19-digit nanosecond token is retained in four public mappings and in the complete private numeric catalogue. No original numeric token was converted through a JavaScript number.",
+    "Two saved known-leader/group absence observations, no original outer actions and zero root signals are limited to the recorded process scope."
+  ],
+  "history": "Original UTF8 failures, the prior empty-member refusal, census, fixed binary bytes and source remain unchanged. Completed current member checks are kept distinct from the overall FAILED result.",
+  "inputs": {
+    "allSevenOriginalsByteIdentical": true,
+    "binaryOrMemberPayloadsRead": false,
+    "generatedInventoryMetadataBytes": 3840,
+    "generatedInventoryMetadataCount": 1,
+    "originalExecutionRecordBytes": 26012,
+    "originalExecutionRecordCount": 6,
+    "originalsReserialized": false
+  },
+  "limits": {
+    "diagnosticComplete": false,
+    "differentAuthorPeerComplete": false,
+    "legalNativeProductDistributionAcceptance": false,
+    "newActual": false,
+    "newSelectorOrPolicy": false,
+    "noticeCompleteness": false,
+    "overallActualSucceeded": false,
+    "rootIntakeComplete": false,
+    "sourceCustodyAdded": 0
+  },
+  "outcome": {
+    "bytes": 20747,
+    "file": "outcome.json",
+    "sha256": "c491f5fff0b1b0a5724326d63f1e29e91cadbaf8ca095e73893bb60397e380ae"
+  },
+  "privateSourceInputMapIdentity": {
+    "bytes": 4052,
+    "sha256": "f2df645efc672070b0cd7ff3f1feeabb93a8fb0a2ded78faf20f4e07530535ce"
+  },
+  "privateValidationIdentity": {
+    "bytes": 433358,
+    "sha256": "eb0311a6419d02b023b29d27240ed948dd813115acd284eef2b0bd7e77be8dd5"
+  },
+  "provenance": {
+    "bytes": 156969,
+    "file": "provenance.json",
+    "sha256": "c73b9a30813336c963096f2e47abc17323f0a0bea2e137645bf7e1827cf599d1"
+  },
+  "recordType": "AUTHORING_REVIEW_NOT_DIFFERENT_AUTHOR_PEER",
+  "recordedElapsedNumericLexemes": {
+    "outerElapsed": "0.21624742995481938",
+    "providerCreatedAt": "1796881838.102204",
+    "providerDuration": "0.35",
+    "receiptElapsed": "0.06368272798135877",
+    "receiptWorkElapsed": "0.06324084894731641"
+  },
+  "schemaVersion": 1,
+  "status": "FROZEN_SAFE_AUTHOR_COHORT_PENDING_DIFFERENT_AUTHOR_PEER_AND_ROOT_INTAKE",
+  "subject": "Closed Pip fixed opaque ZIP empty-module inner-notice failure"
+}

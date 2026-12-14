@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+    "--project",
+    "Hanlin AI",
+    "--profile",
+    "incremental",
+    "--need-gib",
+    "1",
+    "--margin-gib",
+    "1",
+    "--",
+    "/usr/bin/python3",
+    "-u",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/commands/build-comparator.py"
+  ],
+  "exitCode": 64,
+  "startedAt": "2026-12-08T10:37:46.139997+00:00",
+  "durationSeconds": 3.6520390000000003,
+  "stdout": {
+    "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/evidence/managed-build.stdout.log",
+    "bytes": 537,
+    "sha256": "8445db910f10cb798476354bc09ab66c95218737f8d4ab2544c88cae4e9f9c89"
+  },
+  "stderr": {
+    "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/evidence/managed-build.stderr.log",
+    "bytes": 19771,
+    "sha256": "bedae5d333f1f9ec726e57051296a176fd979b3ca840b9c57bb695d6ba1ae66e"
+  }
+}

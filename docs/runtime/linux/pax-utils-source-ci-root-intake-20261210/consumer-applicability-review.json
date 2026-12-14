@@ -1,0 +1,134 @@
+{
+  "actualApplicability": {
+    "applicableCandidateGateAccepted": false,
+    "candidateHeadSelected": false,
+    "consumerInvoked": true,
+    "exactNotApplicablePredicate": "Not emitted in the observed summary; not inferred without the retained receipt or source path review.",
+    "greenRunMeaning": "The consumer completed successfully with an explicit NOT_APPLICABLE result. This is a successful non-applicability outcome, not candidate acceptance.",
+    "mergePerformed": false,
+    "pullRequestSelected": false,
+    "wholeConsumerJobSkipped": false
+  },
+  "artifactMetadataFromLogOnly": {
+    "bytes": "2658",
+    "id": "16433436912",
+    "name": "upstream-consumer-48605668757",
+    "receiptContentReviewed": false,
+    "reportedFiles": "2",
+    "scope": "The action log reports successful artifact finalization. No artifact-list API, archive download, content parse or independent payload hash was performed.",
+    "sha256": "20fe157f922017dba214227c982913f9086682b601cb757fb432638b047a13aa",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48605668757/artifacts/16433436912"
+  },
+  "consumer": {
+    "conclusionAuthority": "Root-supplied run and jobs metadata; not fetched again by this reviewer.",
+    "jobID": "149363774362",
+    "reportedRunAndJobConclusion": "success",
+    "runID": "48605668757",
+    "workflowID": "423297155",
+    "workflowMainHead": {
+      "authority": "Root-supplied prefix; not a reconstructed complete commit.",
+      "prefixOnly": "1900ede"
+    },
+    "workflowPath": ".github/workflows/upstream-candidate-proof.yml"
+  },
+  "consumerResult": {
+    "head": null,
+    "mergePerformed": false,
+    "pullRequest": null,
+    "status": "NOT_APPLICABLE"
+  },
+  "consumerResultTimestampUTC": "2026-12-10T17:33:56.7464380Z",
+  "custody": {
+    "acceptedAtTaskCutoff": 240,
+    "deltaFromThisReview": 0,
+    "remainingAtTaskCutoff": 26,
+    "total": 266
+  },
+  "distributionLegalNativeProductOrSecurityGateCredit": false,
+  "evidenceMap": [
+    {
+      "bytes": 22326,
+      "role": "Exact decoded consumer job log",
+      "sha256": "4d33381ed47630252cbb6e47e83c179963acee39e4afe99177400efec8b2e89a"
+    },
+    {
+      "bytes": 15082,
+      "role": "Private typed and lexical field correspondence",
+      "sha256": "46d52db0cf97eba33a3638479f8910ed216db5e6ab99bb9850baac4ae83db9bb"
+    },
+    {
+      "bytes": 638,
+      "role": "Normalized request and observation metadata",
+      "sha256": "a5beb441019c4d5b4f7f13eb6467988fa0acac2bb8d7890365151e859cef257d"
+    },
+    {
+      "bytes": 693,
+      "role": "Explicit parent-supplied context",
+      "sha256": "8dabeaa13f38bd3a34017c4585a483afd489929c06c67f3299a9a6e775493669"
+    }
+  ],
+  "finding": "SUCCESSFUL_CONSUMER_NOT_APPLICABLE_NO_CANDIDATE_ACCEPTANCE",
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN"
+  },
+  "kind": "IndependentConsumerActualApplicabilityReview",
+  "linkedProducer": {
+    "WAuthority": "Root publication and actual handoff",
+    "allLoggedOccurrencesAgree": true,
+    "expectedAttempt": "1",
+    "proof": "The exact consumer log repeatedly names the producer run and expected attempt, including the environment of the actual consumer invocation.",
+    "runID": "48605572226",
+    "workflowCommitW": "9a291c687ec2ab77c787378fe2cff554b49fb6cc"
+  },
+  "observation": {
+    "afterUTC": "2026-12-10 17:40:16 UTC",
+    "beforeUTC": "2026-12-10 17:40:15 UTC",
+    "decodedLogIdentity": {
+      "bytes": 22326,
+      "sha256": "4d33381ed47630252cbb6e47e83c179963acee39e4afe99177400efec8b2e89a"
+    },
+    "exactDecodedCharacters": 22324,
+    "method": "One original GitHub job-log fetch",
+    "rawResponseQualification": "Tool-decoded UTF8 log string retained exactly, including BOM, timestamps, ANSI sequences and final newline. Not a claim of raw HTTP wire-byte retention.",
+    "requestURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/149363774362/logs"
+  },
+  "previousAuthorizationBlockers": {
+    "administrationOrProtectionReadSucceededEstablished": false,
+    "noNewCredentialOrAdministrationQuery": true,
+    "observedCredentialBoundary": "The logged protection-read credential input is empty and the standard credential input is masked. This does not establish secret existence, identity, permissions or an administration grant.",
+    "original403RepairEstablished": false,
+    "originalDesiredTrustedPinResolutionEstablished": false,
+    "protectionCredentialClearanceEstablished": false,
+    "reason": "No applicable candidate acceptance or successful protection-administration check is demonstrated by this log. A green NOT_APPLICABLE outcome cannot clear the prior independent authorization and pin questions.",
+    "status": "SEPARATE_NOT_CLEARED_BY_THIS_NOT_APPLICABLE_RUN"
+  },
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewerActions": {
+    "artifactDownloads": 0,
+    "artifactQueries": 0,
+    "consumerDispatchesOrReruns": 0,
+    "jobLogFetches": 1,
+    "runJobsMetadataRefetches": 0,
+    "sourceCredentialProtectionOrGitChanges": 0,
+    "targetExecutionsOrTests": 0
+  },
+  "rootSoleIntakeAndDurableRetention": true,
+  "schemaVersion": 1,
+  "sourceCollectorCustodyReview": "Separate root-assigned lane; no finding here promotes or revises it.",
+  "sourceURLs": {
+    "consumer": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48605668757",
+    "consumerJob": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48605668757/job/149363774362",
+    "producer": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48605572226",
+    "trustedSourceCommit": "https://github.com/davidpovarsky/hanlin-ai/commit/884c41d039dfbf276af4c12299d84ac4c981e082"
+  },
+  "status": "CLOSED",
+  "trustedSourceObservation": {
+    "commit": "884c41d039dfbf276af4c12299d84ac4c981e082",
+    "configuredAndCheckedOutInThisRun": true,
+    "loggedHeadAgrees": true,
+    "originalDesiredPinActivationEstablished": false,
+    "qualification": "This is a new observed execution of the configured trusted source. It does not rewrite historical UNUSED or NOT_RUN labels or establish that a separately intended original trusted-pin target was activated."
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "bounds": {
+    "automaticRetries": 0,
+    "maxSpecifiedSubprocessWaitSeconds": 56,
+    "noSelfContainedOverallWallDeadlineClaim": true,
+    "perSubprocessTimeoutSeconds": 8,
+    "responseByteCapAdded": false,
+    "rootOuterTimeoutRequired": true,
+    "separateNamesOnlyGETs": 1,
+    "sequentialMetadataGETs": 6,
+    "suggestedRootOuterTimeoutSeconds": 90
+  },
+  "command": [
+    "python3",
+    "-B",
+    "/Users/m1/builds/hanlin-linux-current-g4-publication-preparation-ff770f81/capture-source.py"
+  ],
+  "dispatchConditions": [
+    "Root alone executes once under a finite outer timeout.",
+    "Verify the prepared source SHA and exact endpoint-input SHA.",
+    "Keep Python assertions enabled; do not use -O.",
+    "Require the actual output root to be absent.",
+    "Preserve partial raw records and terminal error if a request or parsing fails.",
+    "A newer latest response does not automatically replace the fixed 0804 tag or fixed binary-release checks."
+  ],
+  "endpointInput": {
+    "bytes": 2763,
+    "gitBlob": "c9cc921849c07114405f445266c4b576c6ba84ae",
+    "gitRevision": "edd8f75bcfd8591b0cb055273db1a075360f77f7",
+    "path": "/Users/m1/builds/hanlin-linux-admission-ff770f81/docs/runtime/linux/current-candidate-publication-r4-20261208/request-records.json",
+    "requireSameSHAAtDispatch": true,
+    "sha256": "f5e99e7bd402b85c1bbb8a4bff0740ff7c8ae7999e562d73e1e92cb8a640f141",
+    "workingFileExactAtSourceRead": true
+  },
+  "literalDelta": [
+    {
+      "astPath": "module.body[2].value.args[0]",
+      "new": "/Users/m1/builds/hanlin-linux-current-g4-publication-ff770f81",
+      "old": "/Users/m1/builds/hanlin-linux-current-gates-r5-ff770f81"
+    }
+  ],
+  "metadataRequests": [
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/releases/latest",
+      "name": "kit-latest"
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/git/ref/tags/0.2.2026120804",
+      "name": "kit-0804-tag"
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/git/ref/heads/main",
+      "name": "kit-main"
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/releases/tags/binary.b5c4478e10b3",
+      "name": "kit-binary"
+    },
+    {
+      "endpoint": "repos/davidpovarsky/hanlin-ai/pulls/48",
+      "name": "own-pr48"
+    },
+    {
+      "endpoint": "repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/hanlin-app160-original-host-20261208",
+      "name": "app160-base"
+    }
+  ],
+  "nonChangedASTFieldsExact": true,
+  "notPerformed": {
+    "artifactDownload": true,
+    "nativeOperation": true,
+    "networkRefresh": true,
+    "publication": true,
+    "rootGitMutation": true,
+    "secretValueRead": true,
+    "sourceCollector": true,
+    "test": true
+  },
+  "observationsOnly": {
+    "metadataDoesNotEstablishRuntimeAcceptance": true,
+    "noOrganizationEnvironmentOrEffectiveJobPermissionInference": true,
+    "rawSecretNamesPrivate": true,
+    "refObjectTypeMustBeReadFromRetainedRawBeforeInterpretingSHA": true,
+    "samePinNotAssertedWithoutNewResults": true
+  },
+  "original": {
+    "bytes": 3686,
+    "gitBlob": "fed46246af78aa425f5e2e54b2dfd7bd04bf13ed",
+    "gitRevision": "edd8f75bcfd8591b0cb055273db1a075360f77f7",
+    "path": "docs/runtime/linux/current-candidate-gates-r5-20261209/capture-source.py",
+    "sha256": "b5dfc578c23c1eeebc929a5a8acc69a3269c3cd76b105141bd7aafdf1115eac7"
+  },
+  "originalHistoricalRequestReceipt": {
+    "bytes": 2763,
+    "endpointNamesAndOrderEqual": true,
+    "gitBlob": "992555f1ac0aaa4a17ff62eeea1b22546a74d5aa",
+    "gitRevision": "edd8f75bcfd8591b0cb055273db1a075360f77f7",
+    "path": "docs/runtime/linux/current-candidate-gates-r5-20261209/request-records.json",
+    "sha256": "d8b8488464c7b318036ee97c205d9bf7d6be0598f0f921dc06111345f7009bd5"
+  },
+  "originalOptionalNamesOnlyRequest": {
+    "enabledAsOriginal": true,
+    "endpoint": "repos/davidpovarsky/hanlin-ai/actions/secrets?per_page=100",
+    "jq": "{total_count, names: [.secrets[].name]}",
+    "rawNamesRemainPrivate": true,
+    "secretValuesRequested": false
+  },
+  "prepared": {
+    "bytes": 3692,
+    "outputRoot": "/Users/m1/builds/hanlin-linux-current-g4-publication-ff770f81",
+    "outputRootAbsentAtPreparation": true,
+    "path": "/Users/m1/builds/hanlin-linux-current-g4-publication-preparation-ff770f81/capture-source.py",
+    "sha256": "8364fcac2037815c04db6afccdfd0275a1a00968ba148764dac4649385873749"
+  },
+  "preparedAtUTC": "2026-12-09T02:10:06.283954+00:00",
+  "reversalIsOriginalBytes": true,
+  "schema": "hanlin.original-candidate-metadata-refresh-source-reuse.v1",
+  "status": "SOURCE_PREPARED_NOT_EXECUTED"
+}

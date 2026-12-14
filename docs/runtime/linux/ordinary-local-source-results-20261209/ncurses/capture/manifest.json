@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 30315,
+      "path": "collector.py",
+      "sha256": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95"
+    },
+    {
+      "bytes": 1533,
+      "path": "one-campaign-marker.json",
+      "sha256": "b79b36dc984220e26e208e7c445fe7862b3e9d89f72e8cb5d19ae137a8acc17b"
+    },
+    {
+      "bytes": 1621,
+      "path": "requests/01-cleanup-pkgconfig-ldflags.patch/authenticated-source.json",
+      "sha256": "97b2ab71e1a49e7c5db7a0e79e2b1e53d04f744f880c27896c31cfe1310d3704"
+    },
+    {
+      "bytes": 1025,
+      "path": "requests/01-cleanup-pkgconfig-ldflags.patch/decoded-source.txt",
+      "sha256": "c19b803b176a950935893aaa78e6330044ad4e953c2061ecc884857a0cd8b8a8"
+    },
+    {
+      "bytes": 885,
+      "path": "requests/01-cleanup-pkgconfig-ldflags.patch/request.json",
+      "sha256": "2bb5b4c534846d9293eb8138199382ce0733b6b30e4b00a8f078f1b53adacb82"
+    },
+    {
+      "bytes": 2148,
+      "path": "requests/01-cleanup-pkgconfig-ldflags.patch/response-receipt.json",
+      "sha256": "3dee0b04bf87a45126f2da280b3488b05bd81a438d355a756265f38d95930743"
+    },
+    {
+      "bytes": 1845,
+      "path": "requests/01-cleanup-pkgconfig-ldflags.patch/response.body",
+      "sha256": "e4a6c567e2eac6bb8f633695a646ff52dffff8ac52eb6e7ef064ae45f332019b"
+    },
+    {
+      "bytes": 1263,
+      "path": "specification.json",
+      "sha256": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964"
+    },
+    {
+      "bytes": 2026,
+      "path": "summary.json",
+      "sha256": "014bccb2342b884a4c8f981cfcfaecdeea7e8132027a508b17228bcdaea0e8fa"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

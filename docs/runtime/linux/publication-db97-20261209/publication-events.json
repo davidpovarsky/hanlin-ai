@@ -1,0 +1,207 @@
+{
+  "events": [
+    {
+      "auditExists": false,
+      "classification": "Exact owner-ref equality failed after MiniApps advanced from the expected revision; this audit did not qualify publication.",
+      "event": "FIRST_AUDIT_STOPPED",
+      "expectedMiniApps": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "failureKind": "AssertionError",
+      "job": {
+        "durationSeconds": 1.56,
+        "exitCode": 1,
+        "finishedUTC": "2026-12-09T02:43:04.679701+00:00",
+        "jobID": "job_a9bfa15d6d95",
+        "outputTruncated": false,
+        "recordIdentity": {
+          "bytes": 1133,
+          "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81/sentinel-job.json",
+          "sha256": "25f493352b7094a0d40f2edf9c387c977f7db374cf3437ce71789609a15b5f44"
+        },
+        "startedUTC": "2026-12-09T02:43:03.124527+00:00",
+        "status": "failed",
+        "timeoutSeconds": 240
+      },
+      "observedMiniApps": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+      "publicationDispatched": false,
+      "sequence": 1,
+      "stderrIdentity": {
+        "bytes": 233,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81/stderr",
+        "sha256": "f1fa2b8cad59d4dad6d60f227869ec60636720a16bc58ee8b9e9e07145297cee"
+      },
+      "terminalIdentity": {
+        "bytes": 394,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81/terminal.json",
+        "sha256": "570df43433297bcb73fb4b89a162d53d94bfaf4e3d7bf12f50f562fec20c524a"
+      },
+      "timedOut": false
+    },
+    {
+      "entireHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+      "event": "EXACT_SOURCE_RECONCILIATION_CLOSED",
+      "historicalConditionalFetchCount": 1,
+      "interpretation": "This is the already closed original source-only observation. This closure did not repeat its reader, conditional fetch, or any test.",
+      "job": {
+        "durationSeconds": 1.19,
+        "exitCode": 0,
+        "finishedUTC": "2026-12-09T02:45:11.167100+00:00",
+        "jobID": "job_5c64f284788a",
+        "outputTruncated": false,
+        "recordIdentity": {
+          "bytes": 21866,
+          "path": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reader-preparation-ff770f81-2b9/sentinel-job.json",
+          "sha256": "9c2faf37e61e6d2aa5d0f5de4f1afd8e180cd152b34ed64286c2570208180a80"
+        },
+        "startedUTC": "2026-12-09T02:45:09.978097+00:00",
+        "status": "succeeded",
+        "timeoutSeconds": 300
+      },
+      "manifestIdentity": {
+        "bytes": 19192,
+        "path": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/manifest.json",
+        "sha256": "d78d9876db98ce6bb58a3550c0f2b545fba00972dbc10c6c8f0a71d92f7493bd"
+      },
+      "newTestsExecuted": 0,
+      "reportIdentity": {
+        "bytes": 27330,
+        "path": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/reconciliation.json",
+        "sha256": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19"
+      },
+      "runtimeAcceptanceTransferred": false,
+      "sequence": 2,
+      "sixSelectedSources": [
+        {
+          "byteEqual": true,
+          "bytes": 23830,
+          "newRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+          "oldRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+          "role": "executed-worker-fixture",
+          "runtimeAcceptanceTransferred": false,
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        {
+          "byteEqual": true,
+          "bytes": 17905,
+          "newRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+          "oldRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+          "role": "executed-mcp-fixture",
+          "runtimeAcceptanceTransferred": false,
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        {
+          "byteEqual": true,
+          "bytes": 7594,
+          "newRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+          "oldRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+          "role": "executed-typescript-fixture",
+          "runtimeAcceptanceTransferred": false,
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        {
+          "byteEqual": true,
+          "bytes": 1726,
+          "newRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+          "oldRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+          "role": "proposed-cli-fixture",
+          "runtimeAcceptanceTransferred": false,
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        {
+          "byteEqual": true,
+          "bytes": 228084,
+          "newRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+          "oldRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+          "role": "ios-build-workflow",
+          "runtimeAcceptanceTransferred": false,
+          "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+        },
+        {
+          "byteEqual": true,
+          "bytes": 28769,
+          "newRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+          "oldRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "path": ".github/workflows/check-runtime-dependency-updates.yml",
+          "role": "runtime-update-workflow",
+          "runtimeAcceptanceTransferred": false,
+          "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+        }
+      ],
+      "sourceQualification": "LATEST_ENTIRE_HOST_TREE_IDENTICAL_NO_RESTAGING_NEEDED"
+    },
+    {
+      "auditExists": true,
+      "auditPublishedFieldPreserved": false,
+      "auditRecordIdentity": {
+        "bytes": 286676,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/publication-audit-g4-cohort.json",
+        "sha256": "0b1959013e9c8ee90edacab99af8283e4ba8bb7061def07182677e59b44dfd55"
+      },
+      "event": "FOLLOWUP_AUDIT_ACCEPTED",
+      "job": {
+        "durationSeconds": 2.56,
+        "exitCode": 0,
+        "finishedUTC": "2026-12-09T02:53:35.399126+00:00",
+        "jobID": "job_bc89a013c8cd",
+        "outputTruncated": false,
+        "recordIdentity": {
+          "bytes": 35969,
+          "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81-2b9/sentinel-job.json",
+          "sha256": "85864fae769aa5763a43bb97deaef7ca2810fc6b002262bdab6bb77e6da6efca"
+        },
+        "startedUTC": "2026-12-09T02:53:32.840838+00:00",
+        "status": "succeeded",
+        "timeoutSeconds": 240
+      },
+      "publicationDispatched": false,
+      "sequence": 3,
+      "terminalIdentity": {
+        "bytes": 394,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81-2b9/terminal.json",
+        "sha256": "93156a83a053840fb5bdaef8be1ed8e1b816c6aeb3af1169a00b3c404835ddfc"
+      },
+      "timedOut": false
+    },
+    {
+      "draft": true,
+      "event": "NORMAL_PUBLICATION_AND_READBACK_VERIFIED",
+      "exitCode": 0,
+      "head": "db97a082004248672ec99e5380e43da5590c5527",
+      "job": {
+        "durationSeconds": 7.22,
+        "exitCode": 0,
+        "finishedUTC": "2026-12-09T02:54:49.309853+00:00",
+        "id": "job_b7bf21ce0dcb",
+        "outputTruncated": false,
+        "startedUTC": "2026-12-09T02:54:42.090101+00:00",
+        "timeoutSeconds": 240
+      },
+      "mergeOrReleasePerformed": false,
+      "outerTerminalIdentity": {
+        "bytes": 422,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-dispatch-ff770f81-2b9/terminal.json",
+        "sha256": "c2c19023dfd79347a27dcbf16ec19932cc1569c4033a04c633e630d7b591a441"
+      },
+      "savedJobIdentity": {
+        "bytes": 1472,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-dispatch-ff770f81-2b9/sentinel-job.json",
+        "sha256": "e68d1909ee1a304123c9b6024fb03e027268493ee1094aec5b5ae8a9ef67bc77"
+      },
+      "sequence": 4,
+      "state": "open",
+      "terminalIdentity": {
+        "bytes": 534,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/terminal.json",
+        "sha256": "cc3207566821df5dee2b671c7e45cf442f07e9c27393648ebc357128830b555a"
+      },
+      "timedOut": false
+    }
+  ],
+  "kind": "SAFE_SAVED_EVENT_PROJECTION",
+  "rawRecordStatusPreserved": true,
+  "schema": 1
+}

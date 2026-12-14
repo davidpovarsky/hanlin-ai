@@ -1,0 +1,597 @@
+{
+  "schema": "hanlin-independent-openssl-first-failure-result-review-v1",
+  "reviewer": "quality_upstream",
+  "closedAtUTC": "2026-12-09T08:35:45.597451+00:00",
+  "disposition": "OPENSSL_FIRST_HTTP302_FAILURE_AND_SAFE_PROJECTION_CONSISTENT",
+  "blockingFindings": [],
+  "scope": "Independent review of immutable saved text and canonical metadata only. The original collector, source review, earlier accepted-set investigation and original operation were not repeated.",
+  "result": {
+    "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+    "parent": "3d62e360a9ff79b9d62c3c3e052c3a57ab4b212e",
+    "prefix": "docs/runtime/linux/openssl-archive-failure-20261209",
+    "filesIncludingManifest": 15,
+    "totalBytes": 86250,
+    "manifest": {
+      "bytes": 2547,
+      "sha256": "3262db2ed7be83a1efa117512b8b66fdbffc5a6585b006d5a7ccee3cbc230af3"
+    },
+    "closure": {
+      "bytes": 2176,
+      "sha256": "6be0866001e3f2b1cd1a4b3806cdce35486342a2cb3194d0f9f131127c2f205f"
+    },
+    "ledger": {
+      "bytes": 2779,
+      "sha256": "d64fff5cbcbd0e62190409bface4458920a33e458cc5b90261cd31121b0f27d0"
+    },
+    "correspondence": {
+      "bytes": 49684,
+      "sha256": "40a916a11ffaf15e42a73e1ea59ac9265f50cd6fcf10d9ab8a6db25e98a8aee0"
+    },
+    "safePrefixOnly": true,
+    "exactParentVerified": true,
+    "cleanAtSavedObservation": true,
+    "worktreeAndGitBlobParity": true,
+    "historicalPendingFieldsUnchanged": true
+  },
+  "source": {
+    "executedCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+    "collectorSHA256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e",
+    "outerSourceSHA256": "383159fb1f1a167f4c8bff340ecc7ac19ddeae19fe5628765a948479bb57c311",
+    "planSHA256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2",
+    "sourcePeerSHA256": "2089beb495701a32a585f6668df726dd0883cc3c691ca01b082daa7ba049ffa6",
+    "authorizationSHA256": "39f2802ef5b9888ad493d31c57613c622575ef2f59ea64bd07ae2110fb405d90",
+    "rootSourceIntakeSHA256": "006f4950d4c127fbb15831ef5097007c69fcd4255e8dda552385698aee928efd",
+    "sourceAndPlanUnchangedAfter": true,
+    "canonicalMetadataTextRecordsVerified": 14,
+    "canonicalCollectorGitPointerMatchedWithoutBodyRead": true,
+    "historicalRecipeReferenceBindingsReused": 7,
+    "sourceBodyReadOrReaudited": false,
+    "capturedPlanAndReferencesByteIdentical": true,
+    "sourceTimeAcceptedRows": 234,
+    "sourceTimeUnresolvedRows": 32
+  },
+  "actualOutcome": {
+    "archiveParsed": false,
+    "collectorDurationSeconds": "0.447785",
+    "failure": {
+      "message": "HTTP status refused without retry: 302",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-09T08:02:50.855391+00:00",
+    "httpStatus": 302,
+    "outerDurationSeconds": "0.718853791",
+    "outerExitCode": 1,
+    "recipeArchiveSHA512Verified": false,
+    "redirectLocationValueRetainedOrInferred": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "responseBodyBytes": 0,
+    "retries": 0,
+    "startedUTC": "2026-12-09T08:02:50.010767+00:00",
+    "status": "FAILED",
+    "terminalDurationSeconds": "0.84",
+    "terminalExitCode": 1,
+    "firstOutcomePreserved": true,
+    "zeroBodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zeroBodyIdentityBasis": "Original saved receipt and root-verified failed-capture manifest; zero-length artifact was not reopened.",
+    "archiveReceived": false,
+    "archiveInventoryCreated": false,
+    "archiveMembersExtracted": 0,
+    "noticeFilesRetained": 0,
+    "sourceCustodyQualified": false,
+    "sourceGitRevisionAsserted": false,
+    "signatureVerified": false,
+    "alternativeRequestPerformed": false,
+    "actualOutputOrCapacityProbedDuringReview": false
+  },
+  "correspondence": {
+    "fieldMappings": 181,
+    "exactJSONValueMappings": 180,
+    "derivedMappings": [
+      {
+        "publicPath": "dispatch/cleanup-projection.json",
+        "publicPointer": "/savedLaterNumericPIDAbsent",
+        "method": "EXPLICIT_EMPTY_PROBE_EXIT1_BOOLEAN"
+      }
+    ],
+    "originalNumericTokensVerified": [
+      {
+        "originalJSONNumber": "0.4463359579999999",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/workElapsedSeconds",
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.447785",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.718853791",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/outer-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.84",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/terminal-projection.json",
+        "publicPointer": "/duration_s",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.447785",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/cleanup-projection.json",
+        "publicPointer": "/collectorSeconds",
+        "sourcePointer": "/collectorSeconds",
+        "sourceRecord": "root-closeout.json"
+      },
+      {
+        "originalJSONNumber": "0.84",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/terminalDurationSeconds",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.718853791",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/outerDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.447785",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/collectorDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      }
+    ],
+    "rawIdentityRows": 12,
+    "savedRawTextRecordsHashed": 11,
+    "captureManifestFiles": 5,
+    "captureManifestBytes": 15436,
+    "captureTextFilesHashVerifiedFromSnapshots": 4,
+    "zeroBodyIdentityInheritedNotReopened": true,
+    "stdoutEqualsReceiptPlusExactIdentityAttachment": true,
+    "terminalAndOuter": {
+      "parsedJSONAndNumericLexemesEqual": true,
+      "rawSerializationByteEqualityClaimed": false,
+      "embeddedOutputBytes": 1800,
+      "embeddedOutputSHA256": "f0a04cdd9c573c69bbbf67486aee59421efeacf1dbec8d8fab207fadd5e6a5e4",
+      "savedOuterBytes": 1961,
+      "savedOuterSHA256": "c750495d4ecdadfa79eb613d7399eab95686c10df0d8c622fdae3b299266e6e4"
+    },
+    "terminalAgreementInterpretation": "The author boolean terminalOutputEqualsSavedOuterRecord is verified as parsed JSON and exact numeric-token agreement. The embedded terminal output and saved outer record have different serializations and distinct cryptographic identities.",
+    "rawOperationalFieldsPublished": false
+  },
+  "actualChronology": {
+    "authorityObservedUTC": "2026-12-09T08:02:41.890449+00:00",
+    "terminalStartedUTC": "2026-12-09T08:02:50.010767+00:00",
+    "outerStartedUTC": "2026-12-09T08:02:50.117226+00:00",
+    "collectorStartedUTC": "2026-12-09T08:02:50.316031+00:00",
+    "requestStartedUTC": "2026-12-09T08:02:50.503187+00:00",
+    "workFinishedUTC": "2026-12-09T08:02:50.762315+00:00",
+    "collectorFinishedUTC": "2026-12-09T08:02:50.763794+00:00",
+    "outerFinishedUTC": "2026-12-09T08:02:50.836083+00:00",
+    "terminalFinishedUTC": "2026-12-09T08:02:50.855391+00:00",
+    "rootCloseoutUTC": "2026-12-09T08:04:11.444196+00:00",
+    "ordered": true,
+    "originalDurationTokens": {
+      "work": "0.4463359579999999",
+      "collector": "0.447785",
+      "outer": "0.718853791",
+      "terminal": "0.84"
+    },
+    "durationTokensAreStringsToPreserveOriginalJSONSpelling": true
+  },
+  "limitsAndObservedControl": {
+    "originalPlanBounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "outerSeconds": 600,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10,
+    "killGraceSeconds": 5,
+    "actualArgvMatchesOriginalBoundOuterPlan": true,
+    "originalNineVariableEnvironmentKeySetMatched": true,
+    "rawCommandAndEnvironmentRemainPrivate": true,
+    "recordedSourceAndPlanUnchanged": true,
+    "recordedLogicalAndAllocatedBytesWithin96MiBCap": true,
+    "oneRequestNoRedirectRetryOrAlternate": true,
+    "limitsReadFromSavedPlanNotExercisedAgain": true
+  },
+  "cleanup": {
+    "normalLeaderReaped": true,
+    "oneLaterSavedNumericPIDObservation": {
+      "exitCode": 1,
+      "stdoutEmpty": true,
+      "stderrEmpty": true
+    },
+    "ownedTemporaryDirectoryRecordedEmpty": true,
+    "sourceAndPlanUnchanged": true,
+    "rootAcceptedForSerialNextDecision": true,
+    "arbitraryDescendantClearanceClaimed": false,
+    "freshProcessObservationByReviewer": false,
+    "scope": "Saved normal leader reap, one later numeric PID absence and empty owned temporary directory only. Serial scheduling closeout is not source acceptance."
+  },
+  "accounting": {
+    "before": 235,
+    "after": 235,
+    "unresolvedBefore": 31,
+    "unresolvedAfter": 31,
+    "total": 266,
+    "added": 0,
+    "priorAuxvNotRecounted": true,
+    "sourceTime234Preserved": true,
+    "sourceTimeUnresolved32Preserved": true,
+    "acceptedSQLiteAdditionBoundSeparately": true,
+    "newOpenSSLIdentityDistinctFromSQLite": true,
+    "full235SetNotReconstructed": true,
+    "sourcePeerTwoKeyMembershipReused": {
+      "acceptedSetCount": 234,
+      "archive": {
+        "identity": [
+          "openssl",
+          "openssl-3.5.10.tar.gz",
+          "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd"
+        ],
+        "inAccepted234": false,
+        "inRemaining32": true
+      },
+      "ledgerChainReconstructed": false,
+      "localPatch": {
+        "identity": [
+          "openssl",
+          "auxv.patch",
+          "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62"
+        ],
+        "inAccepted234": true,
+        "inRemaining32": false
+      },
+      "savedObservationIdentity": {
+        "bytes": 654854,
+        "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+      },
+      "unresolvedSetCount": 32
+    },
+    "current235RootAuthoritySHA256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+    "selectedArchive": {
+      "declaredSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+      "filename": "openssl-3.5.10.tar.gz",
+      "originPackage": "openssl"
+    },
+    "priorAcceptedLocalInput": {
+      "alreadyAcceptedInClosed234Set": true,
+      "identity": [
+        "openssl",
+        "auxv.patch",
+        "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62"
+      ],
+      "retrievedOrAppliedOrRecountedByThisProfile": false
+    },
+    "current235Authority": {
+      "acceptedCount": 235,
+      "acceptedSQLiteAddition": [
+        "sqlite",
+        "sqlite-autoconf-3540100.tar.gz",
+        "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+      ],
+      "canonicalReference": {
+        "bytes": 11089,
+        "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+        "gitCommit": "3d62e360a9ff79b9d62c3c3e052c3a57ab4b212e",
+        "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+        "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+      },
+      "newDistinctSQLiteRows": 1,
+      "priorCount": 234,
+      "status": "ORIGINAL_SQLITE_SINGLE_ARCHIVE_CUSTODY_ACCEPTED_AFTER_INDEPENDENT_RESULT_REVIEW"
+    },
+    "source234CheckpointPreserved": true,
+    "selectedArchiveChecksumAccepted": false,
+    "otherPendingRowsPromoted": false
+  },
+  "canonicalRecordIdentities": [
+    {
+      "role": "accepted235-ledger-delta.json",
+      "bytes": 4404,
+      "sha256": "83b989ba3a6feeed8c9e9ed57dcfa51b57836dc92cdbf89b4931c69502602dae",
+      "gitBlob": "d4213563d321cee2bba346ff9a3b17dd730bca22"
+    },
+    {
+      "role": "accepted235-root-intake.json",
+      "bytes": 11089,
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+      "gitBlob": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571"
+    },
+    {
+      "role": "bound-outer-preparation/manifest.json",
+      "bytes": 1081,
+      "sha256": "d8d3b1e05205fab9b331a2a77e77badac1e05f9e9116adc3c6ff7228455cff3b",
+      "gitBlob": "387ee7f6b060f4a2f2760f3eb1c4527854fd5fc1"
+    },
+    {
+      "role": "bound-outer-preparation/outer-preparation.json",
+      "bytes": 3910,
+      "sha256": "32518be2f48752d9950dad777ce7d1201581d1134d6d8d1d0203eddd05b1bf58",
+      "gitBlob": "d51bdd9af3e93b8594cdb65f9146ce7af9425e1f"
+    },
+    {
+      "role": "bound-outer-preparation/reuse-proof.json",
+      "bytes": 1044,
+      "sha256": "7eb89205f49759ab6954c110343cd86e333afe9d88fbb17c06b67617bc0075a5",
+      "gitBlob": "6a891be67cd0b22ce3a60f2c040703cb2962e7ba"
+    },
+    {
+      "role": "manifest.json",
+      "bytes": 1807,
+      "sha256": "cd41165893e4db756641596779c5e6ca8a82c46b5040c55cb5bfec26a751fad5",
+      "gitBlob": "c21a06ae0b92345ee86d9be0b1236b09cbf4b189"
+    },
+    {
+      "role": "plan.json",
+      "bytes": 7566,
+      "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2",
+      "gitBlob": "98fc99b77ee5830f7429bb3717c2d9ee5fdb232c"
+    },
+    {
+      "role": "preparation.json",
+      "bytes": 896,
+      "sha256": "2b2452ae52e8d8b2506df4c2e2a5a30d13a60adf91e556d91e3c076423b81c39",
+      "gitBlob": "9ed4c826456ca2b8d0d0a1043fd90b6805ce9926"
+    },
+    {
+      "role": "reference-bindings.json",
+      "bytes": 2706,
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614",
+      "gitBlob": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc"
+    },
+    {
+      "role": "root-intake.json",
+      "bytes": 8400,
+      "sha256": "006f4950d4c127fbb15831ef5097007c69fcd4255e8dda552385698aee928efd",
+      "gitBlob": "6952526122ace3b4a5b155a518a9690e9c08341f"
+    },
+    {
+      "role": "root-manifest.json",
+      "bytes": 7766,
+      "sha256": "5126a03b76061dbf962fef40dcb27d89911ea045c5245cd6ba46b087cdc151bc",
+      "gitBlob": "36a929904aec67b6ac6e9991e797112388333b37"
+    },
+    {
+      "role": "source-review/closed/manifest.json",
+      "bytes": 460,
+      "sha256": "5e1f1ad61e0e58ea78d0a04c33e0e1c4e45c8c92a583c1f49abf7dd5d2f6ed77",
+      "gitBlob": "353f8d353be01ab247dce5a86d541c4331ca4c9a"
+    },
+    {
+      "role": "source-review/closed/openssl-archive-source-review.json",
+      "bytes": 27273,
+      "sha256": "2089beb495701a32a585f6668df726dd0883cc3c691ca01b082daa7ba049ffa6",
+      "gitBlob": "3eef31a5040785307bf19e06fffead4f9eee9f61"
+    },
+    {
+      "role": "source-scope.json",
+      "bytes": 4761,
+      "sha256": "e605fe5a7d0de4918464e426549b839c0df4725fb911cf54f3528c9d36b1f3fc",
+      "gitBlob": "d6d93dd5d78fc42f812aa1ba6e0a188fee61377d"
+    }
+  ],
+  "privateOriginalRecordIdentities": [
+    {
+      "logicalLabel": "authorization.json",
+      "bytes": 2573,
+      "sha256": "39f2802ef5b9888ad493d31c57613c622575ef2f59ea64bd07ae2110fb405d90"
+    },
+    {
+      "logicalLabel": "collector.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "logicalLabel": "collector.stdout",
+      "bytes": 4409,
+      "sha256": "31d74a54dc99d5e2cfedecda3c95544d64494776215d4e0a2344960ac3d69203"
+    },
+    {
+      "logicalLabel": "dispatch-result.json",
+      "bytes": 1961,
+      "sha256": "c750495d4ecdadfa79eb613d7399eab95686c10df0d8c622fdae3b299266e6e4"
+    },
+    {
+      "logicalLabel": "failed-capture-manifest.json",
+      "bytes": 1177,
+      "sha256": "87862e6d1b1099165ce1071e05cf48c2098c66b64142317a5eb463436d31c009"
+    },
+    {
+      "logicalLabel": "frozen-plan.json",
+      "bytes": 7566,
+      "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+    },
+    {
+      "logicalLabel": "one-request-marker.json",
+      "bytes": 247,
+      "sha256": "4adbf9eaa35547d6e9d987b6bf82f781b823b9e08f3c5761ae63edd8de3be31c"
+    },
+    {
+      "logicalLabel": "receipt.json",
+      "bytes": 4917,
+      "sha256": "703bbce1af6bc8b19e2def58a3d25e5a2fc1434d693b7d3c9ffedebb81f8397c"
+    },
+    {
+      "logicalLabel": "reference-bindings.json",
+      "bytes": 2706,
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+    },
+    {
+      "logicalLabel": "root-closeout.json",
+      "bytes": 1675,
+      "sha256": "25bccc333d8e3a72fdb1d846f720720cd04888ae13394793cb9134d30b3f532a"
+    },
+    {
+      "logicalLabel": "sentinel-job.json",
+      "bytes": 2430,
+      "sha256": "9edaa3763da457d27d24654a2a1d4e6876fe2b70c2d705767adfeccb89efdd2a"
+    },
+    {
+      "logicalLabel": "response-body.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "reviewFindings": [
+    {
+      "id": "OPENSSL-RESULT-001",
+      "status": "CONSISTENT",
+      "finding": "All 15 safe Git blobs match the frozen clean result, exact parent and permitted prefix. The manifest binds all 14 payloads."
+    },
+    {
+      "id": "OPENSSL-RESULT-002",
+      "status": "CONSISTENT",
+      "finding": "All 181 explicit field mappings and eight original numeric tokens match saved source records. The one derived boolean is supported by the saved empty-stream, exit-1 numeric PID observation."
+    },
+    {
+      "id": "OPENSSL-RESULT-003",
+      "status": "CONSISTENT",
+      "finding": "The first HTTP response was 302 and was refused. No redirect, retry, alternate request, archive or notice inspection followed. The zero-length response identity is inherited without reopening the body artifact."
+    },
+    {
+      "id": "OPENSSL-RESULT-004",
+      "status": "CONSISTENT",
+      "finding": "Collector stdout equals the saved receipt plus its exact identity attachment. Terminal and outer records agree structurally and by numeric token, not by raw serialization."
+    },
+    {
+      "id": "OPENSSL-RESULT-005",
+      "status": "CONSISTENT",
+      "finding": "Saved authorization, source intake, source peer, collector identity, original outer and plan bindings agree. Canonical metadata pointers and text hashes match without reopening the collector."
+    },
+    {
+      "id": "OPENSSL-RESULT-006",
+      "status": "CONSISTENT",
+      "finding": "The historical 234-row source checkpoint is preserved. The separately accepted SQLite row establishes the operational 235-row checkpoint; OpenSSL contributes zero and auxv.patch is not fetched, applied or recounted."
+    },
+    {
+      "id": "OPENSSL-RESULT-007",
+      "status": "LIMITED_CLEANUP_SCOPE_PRESERVED",
+      "finding": "Cleanup evidence supports normal leader reap, one saved numeric PID absence and empty owned temporary directory. It does not establish arbitrary descendant clearance."
+    },
+    {
+      "id": "OPENSSL-RESULT-008",
+      "status": "SAFE_PROJECTION_BOUNDARY_PRESERVED",
+      "finding": "No private host, job, process, command, environment, header or capacity values are present in the safe result. Original raw records, reader history and zero-length body remain private."
+    }
+  ],
+  "reviewerHistory": [
+    {
+      "classification": "DISPLAY_TRUNCATION_ONLY",
+      "detail": "One tool presentation was truncated after the complete private-snapshot response had been saved and parsed. Subsequent inspection used the retained structured result; the snapshot reader and original operation were not repeated."
+    },
+    {
+      "classification": "NO_REVIEWER_EXECUTION_FAILURE",
+      "detail": "Both substantive mapping/outcome and canonical/accounting/privacy readers completed on their first invocation. They consumed saved text and Git identities only."
+    }
+  ],
+  "historicalAuthoring": {
+    "sourcePreparationHistoryPreserved": true,
+    "resultAuthorReportedStops": [],
+    "sourcePreparationAuthoringStops": [],
+    "priorProfileHistoriesReplayed": false,
+    "frozenSourceAndResultRecordsChanged": false
+  },
+  "privateObservationIdentities": [
+    {
+      "role": "00-safe-result-snapshot.json",
+      "bytes": 101446,
+      "sha256": "85bfa96f937131b26d14a8de54835a2d9046fe6d92f4750c8ebdf507356450b9",
+      "publicFullCopy": false
+    },
+    {
+      "role": "01-closed-private-snapshots.json",
+      "bytes": 179550,
+      "sha256": "951573ff0ba566c8f91e4fe9806b87dbe957858d89ac934c7b737e8a1af37cdd",
+      "publicFullCopy": false
+    },
+    {
+      "role": "02-independent-correspondence-and-outcome-proof.json",
+      "bytes": 4535,
+      "sha256": "744210d8731ff8ab4b2dd503f8fd3a4b12b34a940cffc1e2a8b4a82be1e0a685",
+      "publicFullCopy": false
+    },
+    {
+      "role": "03-canonical-bindings-ledger-and-privacy.json",
+      "bytes": 6916,
+      "sha256": "7408cb80b5d366555d0fa56d82cc70b65075f3398a7656d1077bd5aa9fcd78f2",
+      "publicFullCopy": false
+    }
+  ],
+  "privateReviewManifest": {
+    "bytes": 2610,
+    "sha256": "08fdd3500e93c5b6c2f6b145e95178e935ba6651c31c25705cc59b421797a03e"
+  },
+  "actions": {
+    "savedTextOnly": true,
+    "targetImports": 0,
+    "targetFunctionCalls": 0,
+    "collectorRuns": 0,
+    "sourceAuditReplays": 0,
+    "requestsIncludingHEAD": 0,
+    "archiveBodyReads": 0,
+    "archiveHashesOrParses": 0,
+    "zeroBodyReopens": 0,
+    "tests": 0,
+    "nativeBuildsOrRuns": 0,
+    "processDeviceOrJobQueries": 0,
+    "signatureOrKeyOperations": 0,
+    "capacityOrActualOutputProbes": 0,
+    "rootOrOwnerSourceWrites": 0,
+    "acceptedCustodyRows": 0
+  },
+  "acceptance": {
+    "resultConsistencyReviewed": true,
+    "rootOwnsSoleCanonicalIntake": true,
+    "sourceCustodyAdded": 0,
+    "originalOperationSucceeded": false,
+    "archiveChecksumAcceptance": false,
+    "noticeInventoryComplete": false,
+    "completeCorrespondingSource": false,
+    "sourceToBinaryCorrespondence": false,
+    "legalClearance": false,
+    "securityClearance": false,
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false
+  }
+}

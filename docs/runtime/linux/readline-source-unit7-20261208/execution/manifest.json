@@ -1,0 +1,131 @@
+{
+  "distributionAllowed": false,
+  "fileCount": 24,
+  "files": [
+    {
+      "bytes": 2794,
+      "path": "README.md",
+      "sha256": "406f8bf0a90d1e710d6734ed28941626ac56fba6e594899a000b83ffa2a48bf0"
+    },
+    {
+      "bytes": 8458,
+      "path": "capture/custody-manifest.json",
+      "sha256": "fe08b593af69834bad3df24d26cd05e4fcb216ef5bb2897eae539e60c90a0b47"
+    },
+    {
+      "bytes": 7776,
+      "path": "capture/frozen-plan.json",
+      "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+    },
+    {
+      "bytes": 34601,
+      "path": "capture/members.jsonl",
+      "sha256": "bd7378fdcbb83b6eec6035a3ebd2ae9f8613254930ca1088c085bea79cd6c296"
+    },
+    {
+      "bytes": 35147,
+      "path": "capture/notice-text/0000.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "bytes": 8146,
+      "path": "capture/notice-text/0001.txt",
+      "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+    },
+    {
+      "bytes": 210,
+      "path": "capture/one-request-marker.json",
+      "sha256": "c762cd3849f2a3eac6501bf775fdb762a7a9b16b9288f4a1af258dc2f96ab56b"
+    },
+    {
+      "bytes": 6714,
+      "path": "capture/receipt.json",
+      "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+    },
+    {
+      "bytes": 2787,
+      "path": "capture/reference-bindings.json",
+      "sha256": "417f1655808dd8b516ac1d903e7f3f05fb07e7ab48f402eb01134647cbf64bb8"
+    },
+    {
+      "bytes": 9897,
+      "path": "closure.json",
+      "sha256": "c397a7272667bc6a2671c58e5da6c795a5ce9a312e8bcc4a44361b14104be8d4"
+    },
+    {
+      "bytes": 305,
+      "path": "dispatch/cleanup-observation.json",
+      "sha256": "1b6307c02bf5f03327b42d43e473a8a98143809bbb97a071af926b8d9d840c99"
+    },
+    {
+      "bytes": 22100,
+      "path": "dispatch/closeout-reader.py",
+      "sha256": "779082305fa3d3588533f8dfae7fdd482ad33fc5317a68dcd0f1ceea0e48927a"
+    },
+    {
+      "bytes": 0,
+      "path": "dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5992,
+      "path": "dispatch/collector.stdout",
+      "sha256": "d21f4b041aec5159a7e7ed6bf4a2ae2b1ded02ef1de50620cc1ad837d9eba0b6"
+    },
+    {
+      "bytes": 1946,
+      "path": "dispatch/dispatch-result.json",
+      "sha256": "d251cbc927aaeaf5a08f81d62e0954ad6d1e45c57aebd1825afab25175897468"
+    },
+    {
+      "bytes": 1457,
+      "path": "dispatch/dispatch-start.json",
+      "sha256": "29e9882f5568702ecdf1c44a047a9b601484130ac7aee75ce42c9ef5ea85dd2a"
+    },
+    {
+      "bytes": 4355,
+      "path": "dispatch/dispatch.py",
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    {
+      "bytes": 2562,
+      "path": "dispatch/sentinel-job.json",
+      "sha256": "7ea6955e0b5a0d5beba401207c9fdfc0f18f4a43bb0595702f366238e84bd221"
+    },
+    {
+      "bytes": 3598,
+      "path": "ledger-delta.json",
+      "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+    },
+    {
+      "bytes": 4355,
+      "path": "root-review/approved-dispatch.py",
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    {
+      "bytes": 3057,
+      "path": "root-review/authorization.json",
+      "sha256": "0fef93f5f9481fa8eb47d8f5363e7015cbf7e7f455c89e5771bf4c75ce8582ba"
+    },
+    {
+      "bytes": 9634,
+      "path": "root-review/review_source.py",
+      "sha256": "4e787580956cded033de2279af7815001fec77eb68564b0e3f2a9e79d649823d"
+    },
+    {
+      "bytes": 11835,
+      "path": "root-review/source-delta.patch",
+      "sha256": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+    },
+    {
+      "bytes": 8257,
+      "path": "root-review/source-review.json",
+      "sha256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+    }
+  ],
+  "productAcceptance": false,
+  "schema": 1,
+  "scope": "All retained original/derived result text except this manifest itself; binary archive stays private.",
+  "totalBytes": 195983,
+  "unit": "UNIT7_READLINE_ORIGINAL_SOURCE"
+}

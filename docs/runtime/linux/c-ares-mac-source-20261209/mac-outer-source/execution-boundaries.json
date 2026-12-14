@@ -1,0 +1,53 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "collectorBounds": {
+    "closeoutSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "freeMarginBytes": 67108864,
+    "inventoryBytes": 8388608,
+    "noticeAggregateBytes": 4194304,
+    "noticeCount": 32,
+    "noticePerFileBytes": 262144,
+    "ownedBytes": 100663296,
+    "physicalHeadersAndLogicalMembersEach": 10000,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "collectorTransport": {
+    "acceptedStatus": 200,
+    "alternateArtifact": false,
+    "maximumGETs": 1,
+    "redirects": 0,
+    "retries": 0
+  },
+  "expectedRoot": {
+    "archiveContentObserved": false,
+    "basis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "value": "c-ares-1.34.9"
+  },
+  "historicalSourceAcceptedRows": 237,
+  "historicalSourceUnresolvedRows": 29,
+  "newCustodyRows": 0,
+  "outerBounds": {
+    "KILLGraceSeconds": 5,
+    "TERMGraceSeconds": 10,
+    "externalBoundOwnedByRoot": true,
+    "externalSentinelSeconds": 660,
+    "waitSeconds": 600
+  },
+  "positiveOriginalReferenceAuthentication": "NOT_RUN",
+  "productAcceptance": false,
+  "rootAdmission": {
+    "archiveFreeSpaceFloorBytes": 19327352832,
+    "freshResourceAndOwnerCoordinationRequired": true,
+    "noAdmissionLogicAddedToOriginalOuter": true,
+    "notObservedOrGrantedHere": true,
+    "required": true
+  },
+  "schema": 1,
+  "state": "SOURCE_ONLY_NOT_RUN_NOT_ADMISSION",
+  "totalRows": 266
+}

@@ -1,0 +1,884 @@
+{
+  "coordinationCapturedUTC": "2026-12-09T01:39:45Z",
+  "exact2450DesktopInstalledOrExecuted": false,
+  "files": [
+    {
+      "bytes": 19922,
+      "path": "maintained-source/closed-manifest.json",
+      "sha256": "930002cc39802b9bda7c3e4bec0fbf02cba0987c920d6af7155c82d48ba3efcd",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/closed-manifest.json"
+    },
+    {
+      "bytes": 1383,
+      "path": "maintained-source/README.md",
+      "sha256": "a2e63b4f5d4c665760df2718f76e07c547e692ed612648b9410e5c0f805240ed",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/README.md"
+    },
+    {
+      "bytes": 813,
+      "path": "maintained-source/commands/executed-mcp-fixture-new-tree.json",
+      "sha256": "615919ba17e234a82a1e0255201c38cc4f84861ae0667021d40c6fad654f45b5",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-new-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-mcp-fixture-new-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-new-tree.stderr"
+    },
+    {
+      "bytes": 134,
+      "path": "maintained-source/commands/executed-mcp-fixture-new-tree.stdout",
+      "sha256": "c68de80242592c6e44ce81075f6b48e9efa7fedfa8e374c63f403b9101d41904",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-new-tree.stdout"
+    },
+    {
+      "bytes": 720,
+      "path": "maintained-source/commands/executed-mcp-fixture-new.json",
+      "sha256": "d5873b977bf3fb8dbc9053703b5ac2ca7955b47bc5b15cf55532e576bc5920e8",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-new.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-mcp-fixture-new.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-new.stderr"
+    },
+    {
+      "bytes": 17905,
+      "path": "maintained-source/commands/executed-mcp-fixture-new.stdout",
+      "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-new.stdout"
+    },
+    {
+      "bytes": 813,
+      "path": "maintained-source/commands/executed-mcp-fixture-old-tree.json",
+      "sha256": "084825b46a8ea5d00b408ad271aa25558112236b45b8eb325045c56f0c1e52f9",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-old-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-mcp-fixture-old-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-old-tree.stderr"
+    },
+    {
+      "bytes": 134,
+      "path": "maintained-source/commands/executed-mcp-fixture-old-tree.stdout",
+      "sha256": "c68de80242592c6e44ce81075f6b48e9efa7fedfa8e374c63f403b9101d41904",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-old-tree.stdout"
+    },
+    {
+      "bytes": 721,
+      "path": "maintained-source/commands/executed-mcp-fixture-old.json",
+      "sha256": "d642ee58a60521388c5a6a33a833eb6e55e62c02bcb8a55a15a1512c53b867ee",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-old.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-mcp-fixture-old.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-old.stderr"
+    },
+    {
+      "bytes": 17905,
+      "path": "maintained-source/commands/executed-mcp-fixture-old.stdout",
+      "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-mcp-fixture-old.stdout"
+    },
+    {
+      "bytes": 817,
+      "path": "maintained-source/commands/executed-typescript-fixture-new-tree.json",
+      "sha256": "d19b9d4c41548dbae1bdd23bb4ea4463182013bf82c34dc2ee125dc7e503d23b",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-new-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-typescript-fixture-new-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-new-tree.stderr"
+    },
+    {
+      "bytes": 124,
+      "path": "maintained-source/commands/executed-typescript-fixture-new-tree.stdout",
+      "sha256": "a1a31a2ad9cd776aca3e3f418062b70d30a962cf86f0f3fec634654661ee50a9",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-new-tree.stdout"
+    },
+    {
+      "bytes": 733,
+      "path": "maintained-source/commands/executed-typescript-fixture-new.json",
+      "sha256": "8e189fdbed1b4c98eb9853840b19dd6bdee96a49a12bab5e819ed49f405990c0",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-new.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-typescript-fixture-new.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-new.stderr"
+    },
+    {
+      "bytes": 7594,
+      "path": "maintained-source/commands/executed-typescript-fixture-new.stdout",
+      "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-new.stdout"
+    },
+    {
+      "bytes": 818,
+      "path": "maintained-source/commands/executed-typescript-fixture-old-tree.json",
+      "sha256": "d3159adf57ca4f6e6459c192aacd347fcb19325a7fcc560f2bf8569293243895",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-old-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-typescript-fixture-old-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-old-tree.stderr"
+    },
+    {
+      "bytes": 124,
+      "path": "maintained-source/commands/executed-typescript-fixture-old-tree.stdout",
+      "sha256": "a1a31a2ad9cd776aca3e3f418062b70d30a962cf86f0f3fec634654661ee50a9",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-old-tree.stdout"
+    },
+    {
+      "bytes": 734,
+      "path": "maintained-source/commands/executed-typescript-fixture-old.json",
+      "sha256": "8eea71eb700cf70d49bc7b9a3d15584725a5396ed7c8d44a8ee3ac3a98bb4b9f",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-old.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-typescript-fixture-old.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-old.stderr"
+    },
+    {
+      "bytes": 7594,
+      "path": "maintained-source/commands/executed-typescript-fixture-old.stdout",
+      "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-typescript-fixture-old.stdout"
+    },
+    {
+      "bytes": 809,
+      "path": "maintained-source/commands/executed-worker-fixture-new-tree.json",
+      "sha256": "126de99f9423de0e7acc514f127284d4e08dba7f7a98cbd0bd1fb517f520b359",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-new-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-worker-fixture-new-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-new-tree.stderr"
+    },
+    {
+      "bytes": 123,
+      "path": "maintained-source/commands/executed-worker-fixture-new-tree.stdout",
+      "sha256": "2c0435ac07b78b8ce5725639c37e78c6d5f46dc4c937b558a3e9c8e6c2a71910",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-new-tree.stdout"
+    },
+    {
+      "bytes": 727,
+      "path": "maintained-source/commands/executed-worker-fixture-new.json",
+      "sha256": "f3609730956bf46d4f659c86b3137d9f8b099dcc98447430922e2abe90b7060c",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-new.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-worker-fixture-new.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-new.stderr"
+    },
+    {
+      "bytes": 23830,
+      "path": "maintained-source/commands/executed-worker-fixture-new.stdout",
+      "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-new.stdout"
+    },
+    {
+      "bytes": 809,
+      "path": "maintained-source/commands/executed-worker-fixture-old-tree.json",
+      "sha256": "eb098000f7383589efe46f18d5f02f8823c1bd5dad535578a552a4fb2344ac0d",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-old-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-worker-fixture-old-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-old-tree.stderr"
+    },
+    {
+      "bytes": 123,
+      "path": "maintained-source/commands/executed-worker-fixture-old-tree.stdout",
+      "sha256": "2c0435ac07b78b8ce5725639c37e78c6d5f46dc4c937b558a3e9c8e6c2a71910",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-old-tree.stdout"
+    },
+    {
+      "bytes": 727,
+      "path": "maintained-source/commands/executed-worker-fixture-old.json",
+      "sha256": "c70e1d45016258d369e0d74e4843e0ad0bfc3e5f46ffda0aba1e75e5d6580425",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-old.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/executed-worker-fixture-old.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-old.stderr"
+    },
+    {
+      "bytes": 23830,
+      "path": "maintained-source/commands/executed-worker-fixture-old.stdout",
+      "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/executed-worker-fixture-old.stdout"
+    },
+    {
+      "bytes": 642,
+      "path": "maintained-source/commands/head-after.json",
+      "sha256": "5b5a8d3e694e6746343e5c5b43c33792026f00a8513ed2875fbda04e759db328",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/head-after.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/head-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/head-after.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "maintained-source/commands/head-after.stdout",
+      "sha256": "de0d2bfe05e748784b444fdbf0aa535d90fc09c39a22c5baab8247909e68bdfa",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/head-after.stdout"
+    },
+    {
+      "bytes": 645,
+      "path": "maintained-source/commands/head-before.json",
+      "sha256": "6ce2bbc827b04e40a3ce235500792049b6f45b200e3398c48397222988d78d13",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/head-before.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/head-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/head-before.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "maintained-source/commands/head-before.stdout",
+      "sha256": "de0d2bfe05e748784b444fdbf0aa535d90fc09c39a22c5baab8247909e68bdfa",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/head-before.stdout"
+    },
+    {
+      "bytes": 843,
+      "path": "maintained-source/commands/host-incremental-paths.json",
+      "sha256": "961ad61f485b4e6714da5d7ec7c981a148e456367502d8ac11c35342ed7ef1d7",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/host-incremental-paths.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/host-incremental-paths.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/host-incremental-paths.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/host-incremental-paths.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/host-incremental-paths.stdout"
+    },
+    {
+      "bytes": 778,
+      "path": "maintained-source/commands/incremental-paths.json",
+      "sha256": "f05b7a5846b7611af42176d424f406b65933f45b1aea48310ec355dc5ceee6b0",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/incremental-paths.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/incremental-paths.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/incremental-paths.stderr"
+    },
+    {
+      "bytes": 4399,
+      "path": "maintained-source/commands/incremental-paths.stdout",
+      "sha256": "fb2b3b85367cebf75f6ec32ea6bd0936a3aae56184cf6d73aeaee87416c009c3",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/incremental-paths.stdout"
+    },
+    {
+      "bytes": 776,
+      "path": "maintained-source/commands/ios-build-workflow-new-tree.json",
+      "sha256": "785a34f2eafe4d50cc602acefabe918955659cc2141377d7e9e8cff4c9054fa4",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-new-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/ios-build-workflow-new-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-new-tree.stderr"
+    },
+    {
+      "bytes": 100,
+      "path": "maintained-source/commands/ios-build-workflow-new-tree.stdout",
+      "sha256": "31055bc4e2a541254f294b46d254123d9302fe3c70280454a31187ddb3415733",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-new-tree.stdout"
+    },
+    {
+      "bytes": 718,
+      "path": "maintained-source/commands/ios-build-workflow-new.json",
+      "sha256": "35a19e02f8f5df8424f3f1f61cfc6a6ccc088dc54018d6a852c64e3a248f7d5a",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-new.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/ios-build-workflow-new.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-new.stderr"
+    },
+    {
+      "bytes": 228084,
+      "path": "maintained-source/commands/ios-build-workflow-new.stdout",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-new.stdout"
+    },
+    {
+      "bytes": 776,
+      "path": "maintained-source/commands/ios-build-workflow-old-tree.json",
+      "sha256": "00d0cd410f78c7b5450c856d9252202646c84801dcbae779a1b5d246ede94e48",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-old-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/ios-build-workflow-old-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-old-tree.stderr"
+    },
+    {
+      "bytes": 100,
+      "path": "maintained-source/commands/ios-build-workflow-old-tree.stdout",
+      "sha256": "31055bc4e2a541254f294b46d254123d9302fe3c70280454a31187ddb3415733",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-old-tree.stdout"
+    },
+    {
+      "bytes": 718,
+      "path": "maintained-source/commands/ios-build-workflow-old.json",
+      "sha256": "db7ea8046ff32a9ac90618caa458aea9f6f31b8b33cea230e9ed60ab596a0dd6",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-old.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/ios-build-workflow-old.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-old.stderr"
+    },
+    {
+      "bytes": 228084,
+      "path": "maintained-source/commands/ios-build-workflow-old.stdout",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/ios-build-workflow-old.stdout"
+    },
+    {
+      "bytes": 725,
+      "path": "maintained-source/commands/new-host-tree.json",
+      "sha256": "dd5793ae28d32a760c21be2075912be3cf2c0b8e71c05e798a5c2121ae200f1d",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-host-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/new-host-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-host-tree.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "maintained-source/commands/new-host-tree.stdout",
+      "sha256": "8d5ce059e9c0684c00284d4303d3cf6dc5ea119617fe37efa94d24c8379ea590",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-host-tree.stdout"
+    },
+    {
+      "bytes": 825,
+      "path": "maintained-source/commands/new-object-after.json",
+      "sha256": "9dba5b25b62e22943cb884305c500648c73428f8ac7a94bc0926ee8488551354",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-after.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/new-object-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-after.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "maintained-source/commands/new-object-after.stdin",
+      "sha256": "d63625f16b946b06746be1b06cd9cc96a7ef9ed81a5e5e16656e3f1cace5c4f8",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-after.stdin"
+    },
+    {
+      "bytes": 52,
+      "path": "maintained-source/commands/new-object-after.stdout",
+      "sha256": "f1ac4145ae852a14f7e836c9c678b6466760145513a9402934ebe0d67f73e047",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-after.stdout"
+    },
+    {
+      "bytes": 829,
+      "path": "maintained-source/commands/new-object-before.json",
+      "sha256": "aceae17319da81ae9de83cb77dac1d76b2d43ea68b13337446683e9c06b7d2be",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-before.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/new-object-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-before.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "maintained-source/commands/new-object-before.stdin",
+      "sha256": "d63625f16b946b06746be1b06cd9cc96a7ef9ed81a5e5e16656e3f1cace5c4f8",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-before.stdin"
+    },
+    {
+      "bytes": 49,
+      "path": "maintained-source/commands/new-object-before.stdout",
+      "sha256": "0f98ee2a9039e6b11bc114ecefdf7e193c809fed849f6c6ae8ac8d7e28360c4c",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/new-object-before.stdout"
+    },
+    {
+      "bytes": 725,
+      "path": "maintained-source/commands/old-host-tree.json",
+      "sha256": "22e6584a50727b1bef23a3d4de4831c1777fd8a32bb546e55e715a9568f70bd2",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/old-host-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/old-host-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/old-host-tree.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "maintained-source/commands/old-host-tree.stdout",
+      "sha256": "8d5ce059e9c0684c00284d4303d3cf6dc5ea119617fe37efa94d24c8379ea590",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/old-host-tree.stdout"
+    },
+    {
+      "bytes": 799,
+      "path": "maintained-source/commands/old-object.json",
+      "sha256": "c6dd72a9c964bb0fd45db5fe29f6fca2973ffce12f5552778858a8a17c571b28",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/old-object.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/old-object.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/old-object.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "maintained-source/commands/old-object.stdin",
+      "sha256": "00ab1b3b6c2216b503fc39d6980d1820e64aa6192be147561db21d6f7984338a",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/old-object.stdin"
+    },
+    {
+      "bytes": 52,
+      "path": "maintained-source/commands/old-object.stdout",
+      "sha256": "a6c4d5468c44787ccdba4678b885fb2241e3cb15149301fe6aa5392d583682cb",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/old-object.stdout"
+    },
+    {
+      "bytes": 780,
+      "path": "maintained-source/commands/one-exact-fetch.json",
+      "sha256": "8a72ed5cf2206ed0503a29a69da6b6b17b0216de529567560a0d3ec0f8f6e1ba",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/one-exact-fetch.json"
+    },
+    {
+      "bytes": 159,
+      "path": "maintained-source/commands/one-exact-fetch.stderr",
+      "sha256": "8e246eb3fd5b8ba6b14576189df259f4d4400ba4a1b4988f583897999e9613bb",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/one-exact-fetch.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/one-exact-fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/one-exact-fetch.stdout"
+    },
+    {
+      "bytes": 721,
+      "path": "maintained-source/commands/owned-ref-before.json",
+      "sha256": "e27fe14aba1160eae0f77795371898a2de906b8f8286c7cdb9de193c84aa8be1",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/owned-ref-before.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/owned-ref-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/owned-ref-before.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/owned-ref-before.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/owned-ref-before.stdout"
+    },
+    {
+      "bytes": 809,
+      "path": "maintained-source/commands/proposed-cli-fixture-new-tree.json",
+      "sha256": "e2d2c69acd8d949321b10784b6f1c7fa414de68e6c76a5dfe2516c90db98c6f3",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-new-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/proposed-cli-fixture-new-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-new-tree.stderr"
+    },
+    {
+      "bytes": 129,
+      "path": "maintained-source/commands/proposed-cli-fixture-new-tree.stdout",
+      "sha256": "1a2e5e14a1c20d5d49c2a1be33241fc1374b0d0c3a4062362f010cd03825b473",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-new-tree.stdout"
+    },
+    {
+      "bytes": 720,
+      "path": "maintained-source/commands/proposed-cli-fixture-new.json",
+      "sha256": "28d3a1a3bfa5f7a9fd7bbdf00ae444905cdc304ad8bc376ce22374bc346ec32b",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-new.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/proposed-cli-fixture-new.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-new.stderr"
+    },
+    {
+      "bytes": 1726,
+      "path": "maintained-source/commands/proposed-cli-fixture-new.stdout",
+      "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-new.stdout"
+    },
+    {
+      "bytes": 809,
+      "path": "maintained-source/commands/proposed-cli-fixture-old-tree.json",
+      "sha256": "2661aa53dfc79a40677cdc469b21e617a420840c7cd687dc1b86f48b806c9f54",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-old-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/proposed-cli-fixture-old-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-old-tree.stderr"
+    },
+    {
+      "bytes": 129,
+      "path": "maintained-source/commands/proposed-cli-fixture-old-tree.stdout",
+      "sha256": "1a2e5e14a1c20d5d49c2a1be33241fc1374b0d0c3a4062362f010cd03825b473",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-old-tree.stdout"
+    },
+    {
+      "bytes": 720,
+      "path": "maintained-source/commands/proposed-cli-fixture-old.json",
+      "sha256": "91d50df40c905f07885157669eb1230e9ef6aa3840ebad5eb38011416e1ca9f7",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-old.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/proposed-cli-fixture-old.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-old.stderr"
+    },
+    {
+      "bytes": 1726,
+      "path": "maintained-source/commands/proposed-cli-fixture-old.stdout",
+      "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/proposed-cli-fixture-old.stdout"
+    },
+    {
+      "bytes": 794,
+      "path": "maintained-source/commands/runtime-update-workflow-new-tree.json",
+      "sha256": "5f19b76d535a6adae89112093cbe62f5f32fe8147f4faa3e99cdaa9730959023",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-new-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/runtime-update-workflow-new-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-new-tree.stderr"
+    },
+    {
+      "bytes": 108,
+      "path": "maintained-source/commands/runtime-update-workflow-new-tree.stdout",
+      "sha256": "4db74f5485535554afc3bea39400595e9b3bd8f33d6822c96d230311fadb70b0",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-new-tree.stdout"
+    },
+    {
+      "bytes": 727,
+      "path": "maintained-source/commands/runtime-update-workflow-new.json",
+      "sha256": "87e038c8879d41a82d5c92de058228808e615052117efc65e14c31e217726e7c",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-new.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/runtime-update-workflow-new.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-new.stderr"
+    },
+    {
+      "bytes": 28769,
+      "path": "maintained-source/commands/runtime-update-workflow-new.stdout",
+      "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-new.stdout"
+    },
+    {
+      "bytes": 793,
+      "path": "maintained-source/commands/runtime-update-workflow-old-tree.json",
+      "sha256": "744d2b4ae1b9aae78ce3793dce65f33c83523e7c8d73f847072395a7a07a6f56",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-old-tree.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/runtime-update-workflow-old-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-old-tree.stderr"
+    },
+    {
+      "bytes": 108,
+      "path": "maintained-source/commands/runtime-update-workflow-old-tree.stdout",
+      "sha256": "4db74f5485535554afc3bea39400595e9b3bd8f33d6822c96d230311fadb70b0",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-old-tree.stdout"
+    },
+    {
+      "bytes": 726,
+      "path": "maintained-source/commands/runtime-update-workflow-old.json",
+      "sha256": "0a9c133e3fa5d783015dca3d1e34730e0ee5713166aa6cc54205fbda29fe8158",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-old.json"
+    },
+    {
+      "bytes": 0,
+      "path": "maintained-source/commands/runtime-update-workflow-old.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-old.stderr"
+    },
+    {
+      "bytes": 28769,
+      "path": "maintained-source/commands/runtime-update-workflow-old.stdout",
+      "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/commands/runtime-update-workflow-old.stdout"
+    },
+    {
+      "bytes": 19191,
+      "path": "maintained-source/manifest.json",
+      "sha256": "fdd8fec7ddfa817cda25d6c4a137526339d60fd1dfb9f7dc4f95030f4f1fc13f",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/manifest.json"
+    },
+    {
+      "bytes": 311,
+      "path": "maintained-source/parent-source-refs.stdout",
+      "sha256": "1be9cfb085bcf5f1b130e6a343f50579a77c81b816661cf41eefadd58ebc492a",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/parent-source-refs.stdout"
+    },
+    {
+      "bytes": 18304,
+      "path": "maintained-source/reconciliation.json",
+      "sha256": "f43b0c49869de5a6a2e02bf664639067bc7cef72934618ad2c441375c75f12c7",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/reconciliation.json"
+    },
+    {
+      "bytes": 10963,
+      "path": "maintained-source/retained-reader-source.py",
+      "sha256": "f433035f45f4c569eb2cd3d4ff5108f10d89c8a40b6647a0f13ba4514ca99c37",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/retained-reader-source.py"
+    },
+    {
+      "bytes": 12817,
+      "path": "maintained-source/saved-workflow-context.json",
+      "sha256": "07fdb6298dc6a1e4be79856886665160d37297c33c9f5143e4b40452cf85116f",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/saved-workflow-context.json"
+    },
+    {
+      "bytes": 3013,
+      "path": "maintained-source/source-context.json",
+      "sha256": "a19f93ac00194544d5761f5fb5f409c05e72c9f5081bd7c9cf5f8226acdbb8a1",
+      "source": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/source-context.json"
+    },
+    {
+      "bytes": 3472,
+      "path": "exact-node-cli-source/closed/g4-exact-node-cli-source-qualification-manifest.json",
+      "sha256": "3e4e0f2881f9da7ad8a523eacce4d3a885c8f739e973871fd526be3d519631b7",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/closed/g4-exact-node-cli-source-qualification-manifest.json"
+    },
+    {
+      "bytes": 11751,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodePaths.stdout.json",
+      "sha256": "0a56ef730424215e2e0b4d0ed7cee96d5760f4b25bac9ba38f3d623867369a19",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodePaths.stdout.json"
+    },
+    {
+      "bytes": 444,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodePaths.invocation.json",
+      "sha256": "08a72d4404d93073178c3a6308f29ca52a4f07bf9d085e1fe9fd0d30a88ff244",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodePaths.invocation.json"
+    },
+    {
+      "bytes": 1059,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodePaths.reader.py",
+      "sha256": "8da49426c16e727dc4059dde106b4b6cebee01a704a1499ea8b21a04af2f4ed0",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodePaths.reader.py"
+    },
+    {
+      "bytes": 18162,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/exact-node-retained-recipes.stdout.json",
+      "sha256": "8f1a8ab83a0ad1db7be64e12808fc7415fbbda1b62fd19552107d2ca782c06a4",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/exact-node-retained-recipes.stdout.json"
+    },
+    {
+      "bytes": 444,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/exact-node-retained-recipes.invocation.json",
+      "sha256": "0d4483556cc146ac035669368077f46cfc9847f21f777bea8244d481907d15d3",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/exact-node-retained-recipes.invocation.json"
+    },
+    {
+      "bytes": 1136,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/exact-node-retained-recipes.reader.py",
+      "sha256": "af64f6bf7abf8a49476693254b7df570b9df64bda2d4c6642aecdeefbb514d00",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/exact-node-retained-recipes.reader.py"
+    },
+    {
+      "bytes": 23575,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/candidate-cli-fixtures.stdout.json",
+      "sha256": "c4f85fc9953ac4c39646dae4be367ddef7e00f88e3471758073a785b38a0e022",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/candidate-cli-fixtures.stdout.json"
+    },
+    {
+      "bytes": 443,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/candidate-cli-fixtures.invocation.json",
+      "sha256": "feaea25d934bb6009a35d30d11f07fed22f08a4abd699019ced5990d3c9ba2bc",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/candidate-cli-fixtures.invocation.json"
+    },
+    {
+      "bytes": 1066,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/candidate-cli-fixtures.reader.py",
+      "sha256": "d157206af352108b6553233456493107796f288990d0df0d041d9ffe3a33ca9d",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/candidate-cli-fixtures.reader.py"
+    },
+    {
+      "bytes": 12368,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodeWorkflow.stdout.json",
+      "sha256": "2aed499c395701bfdc71875eb39b25b5ead6d946a045951ad9ee8bc85836719f",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodeWorkflow.stdout.json"
+    },
+    {
+      "bytes": 444,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodeWorkflow.invocation.json",
+      "sha256": "53da916be9f59a522f1b348de0541dbf26990640010b524185884686e7bfa2da",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodeWorkflow.invocation.json"
+    },
+    {
+      "bytes": 876,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodeWorkflow.reader.py",
+      "sha256": "7983deb7a61d3ef02807a334818a971c4dc2853d2a201b840482afb8434b1234",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodeWorkflow.reader.py"
+    },
+    {
+      "bytes": 14310,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.stdout.json",
+      "sha256": "67fa830d1f123c5297ae5e11373a99df25003f8bcd3391b61295cc223bad70b1",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.stdout.json"
+    },
+    {
+      "bytes": 444,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.invocation.json",
+      "sha256": "8270235f346451959ca6bd204c23ff10677bf2889dede0ad90c356a6e9290fba",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.invocation.json"
+    },
+    {
+      "bytes": 1776,
+      "path": "exact-node-cli-source/g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.reader.py",
+      "sha256": "8242b3b78bc730a04d7ab4ed94262f2145781d0be3ba40f5a9516eec5ce7a699",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.reader.py"
+    },
+    {
+      "bytes": 11342,
+      "path": "exact-node-cli-source/closed/g4-exact-node-cli-source-qualification.json",
+      "sha256": "d3a53965a85e77c99c0f72cd23347bfbc339f01c64c9c010f679bf043f694167",
+      "source": "/Users/m1/builds/hanlin-linux-g4-exact-node-cli-qualification-ff770f81/closed/g4-exact-node-cli-source-qualification.json"
+    },
+    {
+      "bytes": 11081,
+      "path": "coordination/coordination-public-r2.json",
+      "sha256": "ec9910f4bb38b0468fb41d1ab508c9be9c90b0d71b210df5a8d41d634a2a9d95",
+      "source": "/Users/m1/builds/hanlin-linux-g4-followup-coordination-public-ff770f81/coordination-public-r2.json"
+    },
+    {
+      "bytes": 2767,
+      "path": "coordination/capture_coordination_r2.py",
+      "sha256": "5335d0bbb618284cce3d68286070e7fdb1c88786fc7f76b4480320b05dc069ad",
+      "source": "/Users/m1/builds/hanlin-linux-g4-followup-coordination-public-ff770f81/capture_coordination_r2.py"
+    },
+    {
+      "bytes": 752,
+      "path": "coordination/inbox.command.json",
+      "sha256": "494057f0cfbbda31cea38a51f2235251abd533a54b8470964016776e129ee5be",
+      "source": "/Users/m1/builds/hanlin-linux-g4-followup-coordination-public-ff770f81/inbox.command.json"
+    },
+    {
+      "bytes": 0,
+      "path": "coordination/inbox.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-g4-followup-coordination-public-ff770f81/inbox.stderr"
+    },
+    {
+      "bytes": 6469,
+      "path": "coordination/select_coordination_r2.py",
+      "sha256": "077393e15593e7ffc40d14080f4db3e9593ec2e8f68c94b2168552aa9c3d3ef2",
+      "source": "/Users/m1/builds/hanlin-linux-g4-followup-coordination-public-ff770f81/select_coordination_r2.py"
+    },
+    {
+      "bytes": 619,
+      "path": "coordination/heartbeat-capture.json",
+      "sha256": "4a49e06c1464731bc97fb642ae0c29acd16fbece30e82c8a5fe734ce197d6cf6",
+      "source": "/Users/m1/builds/hanlin-linux-g4-followup-coordination-public-ff770f81/heartbeat-capture.json"
+    },
+    {
+      "bytes": 776,
+      "path": "source-refs/source-refs.command.json",
+      "sha256": "7c3aaa7cb095919325bee69e5a620adb721c89bd66b6c1547af8fb73a819587b",
+      "source": "/Users/m1/builds/hanlin-linux-freshness-g4-followup-ff770f81/source-refs.command.json"
+    },
+    {
+      "bytes": 311,
+      "path": "source-refs/source-refs.stdout",
+      "sha256": "1be9cfb085bcf5f1b130e6a343f50579a77c81b816661cf41eefadd58ebc492a",
+      "source": "/Users/m1/builds/hanlin-linux-freshness-g4-followup-ff770f81/source-refs.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "source-refs/source-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/hanlin-linux-freshness-g4-followup-ff770f81/source-refs.stderr"
+    },
+    {
+      "bytes": 2973,
+      "path": "source-refs/capture_refs.py",
+      "sha256": "352d92f7d2fb4385c2a80e58df2c3e53553a9772cecb35d893831341ca64940d",
+      "source": "/Users/m1/builds/hanlin-linux-freshness-g4-followup-ff770f81/capture_refs.py"
+    }
+  ],
+  "frozenBytes": 863653,
+  "frozenFiles": 143,
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "latestObservedMiniApps": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "latestSeparateOfficialMetadataCaptureUTC": "2026-12-09T00:19:42Z",
+  "oldReusedMetadataCopyOmitted": true,
+  "originalOfficialMetadataNotRefetched": true,
+  "otherOwnerActiveQualificationNotReplayed": true,
+  "parentRootCommit": "c3165411a8b968eaceab43ed6cfe2b21871250dd",
+  "physicalReadinessClaimed": false,
+  "privateCoordinationCustodySHA256": "519ca38e02f46f98ca4790e009ced0137bfb7a313233ba16f658d828dd2a1fc6",
+  "productOrDistributionAcceptance": false,
+  "rawHeartbeatOrInboxPublished": false,
+  "retainedUTC": "2026-12-09T01:57:35.814967+00:00",
+  "schema": 1,
+  "sourceRefsCapturedUTC": "2026-12-09T01:39:49Z",
+  "status": "RETAINED_SOURCE_AND_COORDINATION_OBSERVATIONS_NO_RUNTIME_REPLAY",
+  "threeProposedCLITestsExecuted": false,
+  "wholeHostTreeEqualToPriorMaintainedSource": true,
+  "wholeRootHostTreeEqualityClaimed": false
+}

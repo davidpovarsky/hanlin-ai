@@ -1,0 +1,42 @@
+{
+  "assessedRootSnapshot": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+  "buildsTestsDevicesOrInventory": 0,
+  "commands": {
+    "source-refs": {
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+        "refs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36",
+        "refs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+      "elapsedSeconds": 0.41889774999999996,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T00:33:10.990387+00:00",
+      "launchError": null,
+      "startedUTC": "2026-12-09T00:33:10.571351+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 311,
+      "stdoutSHA256": "bffcecd5f296062568c4f40a3ba01ce50c56bd65d8a6f71f0fbd098e4aa6818a",
+      "timedOut": false,
+      "timeoutSeconds": 20
+    }
+  },
+  "newFetches": 0,
+  "observedUTC": "2026-12-09T00:33:10.990908+00:00",
+  "previousCheckpointSHA256": "175e8e256d6bde8c5158765ee8a5b45e11f307e4b871e6d30ae602c056d9cd4e",
+  "reusedMetadata": {
+    "bytes": 5135,
+    "originalAtUTC": "2026-12-08T23:42:19.821027+00:00",
+    "path": "/Users/m1/builds/hanlin-linux-current-publication-r4-ff770f81/current-metadata.json",
+    "sha256": "6d1120853aec6275fc1b294ef9cebf1d34e5286847cd6e39228271268535b3fe",
+    "sixGETsRepeated": false
+  },
+  "rootHeadAtFinish": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+  "rootHeadAtStart": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+  "schema": 1,
+  "sourceOrOwnerFilesModified": false
+}

@@ -1,0 +1,181 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/libunistring-source-ci-20261210/collect_libunistring_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf"
+  ],
+  "collectorDelta": {
+    "bytes": 1510,
+    "sha256": "c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "existingExternalAndClosureContract": {
+    "artifactRetention": "Preserve raw stdout/stderr and numeric external status even on failure. Existing upload includes hidden evidence and compression-level0.",
+    "attempt": 1,
+    "closure": "Require the original saved result, pid==pgid and ownedLeaderExited, then read-only leader/group absence twice1s apart. Only ProcessLookupError establishes absence; missing/alive/denied/error is FAIL or UNKNOWN. No uncertain or foreign signals.",
+    "externalArgvTemplate": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "655s",
+      "/usr/bin/python3",
+      "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-bound-ff770f81-r1/dispatch.py"
+    ],
+    "externalScheduleSeconds": 660,
+    "forecastsAreQuotas": false,
+    "freshDiskForecastBytes": 167772160,
+    "freshMemAvailableForecastBytes": 1073741824,
+    "notAuthoredOrExecutedHere": true
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "allSevenSavedOriginalBodiesExact": true,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "hostedObjectPresenceEstablished": false,
+    "nativeExporterAuthored": false,
+    "otherPackagePackSubstitutionAllowed": false,
+    "packIdentity": null,
+    "referenceBindings": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    "rootOwnsPackCreationAndImport": true,
+    "savedReferenceBytes": 625161,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "historicalProfilesAndAttemptsQualification": "Original Mac1 and local profiles, attempts, refusals and source/NOT_RUN labels remain immutable. This is a separately selected hosted source profile; no automatic retry or fallback and no first-ever Libunistring execution claim.",
+  "historicalProfilesAndPermissionStopsPreserved": true,
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "currentEntryTextSites": 1,
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine new hosted Libunistring source commit S4; not historical source/context, a caller-selected branch or a dynamically read HEAD."
+    },
+    {
+      "currentOuterTextSites": null,
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "qualification": "No outer template is authored in this cohort; future original outer binding must be separately counted and reviewed.",
+      "requiredValue": "Exact digest of the future closed different-author hosted Libunistring source peer, for the separately prepared original outer."
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "Existing original absolute-path/delta join is a future binding prerequisite; no outer source is changed or authored here.",
+  "originalSelfCopyPreserved": "Existing original supervisor self-copy is a future binding prerequisite. The future dispatcher must be staged outside the clean S4 checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerMechanismLineage": {
+    "closedHostedFreeze": {
+      "bytes": 5978,
+      "sha256": "d91b52a70841d3b92247ed8c153aab042074d7d9c0f56fc0e36ee89b175ea59b"
+    },
+    "closedHostedPeer": {
+      "bytes": 18452,
+      "sha256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa"
+    },
+    "originalBindingContract": {
+      "bytes": 7131,
+      "sha256": "a9f207799124aacdf78b5cd6a77ffa100e5254376ad1cd1175b847779dcb0c63"
+    },
+    "thisCohortDoesNotClaimAnOuterExists": true
+  },
+  "outerPreparationState": "NOT_AUTHORED; root must separately bind the existing original UNIT7 hosted mechanism.",
+  "outerTemplate": null,
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109",
+  "rootSelectedParentQualification": "Root-supplied assignment context only. Root must freshly verify the actual canonical parent before any genuine stage. This source preparation changes no custody and does not imply the context remains current.",
+  "rootSelectedWorkflowSequence": [
+    "Root freshly verifies the canonical parent and genuinely publishes the exact Libunistring runtime profile as S4.",
+    "After S4 and the different-author hosted source peer exist, root separately binds and reviews the existing original UNIT7 supervisor.",
+    "Root separately publishes the reviewed fixed existing-workflow mapping, outer and genuine reference pack at a later workflow commit W; no arbitrary ref or package input is authorized here.",
+    "The existing W checkout stages exact outer, peer, delta and genuine pack into the fixed sibling binding directory, outside the source checkout.",
+    "The existing fixed-S4 checkout remains clean and receives only the separately qualified original offline native object import.",
+    "After all original fresh prerequisites, root may select one original outer invocation with expectedHead=S4. This source cohort neither dispatches nor authorizes that operation."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 34838,
+      "sha256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532"
+    },
+    "entry": {
+      "bytes": 6783,
+      "sha256": "aa32c766c337504329df8184d075668614f1c876e3d2a95382d3e0479b153e94"
+    },
+    "plan": {
+      "bytes": 11516,
+      "sha256": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf"
+    },
+    "prefix": "docs/runtime/linux/libunistring-source-ci-20261210",
+    "referenceBindings": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_libunistring_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitLabel": "S4",
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_LIBUNISTRING_INITIAL_HOSTED_PROFILE_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "Root owns any separately selected existing-workflow binding and actual. This cohort changes no workflow, test, native exporter or dispatcher and replays no historical controls."
+}

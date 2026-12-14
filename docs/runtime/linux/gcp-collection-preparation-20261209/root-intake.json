@@ -1,0 +1,235 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "KILLSeconds": 5,
+  "TERMSeconds": 10,
+  "actualArchiveCollectionExecuted": false,
+  "actualMetadataCopy": {
+    "GitTransferExecuted": false,
+    "baselineBytes": 12610,
+    "baselineFiles": 4,
+    "collectorsExecuted": false,
+    "custodyAdded": 0,
+    "identity": {
+      "bytes": 14248,
+      "sha256": "5fb96466a02f192ec95559e7365762b439e41a5487eb9c9843acdb4f605c2e16"
+    },
+    "metadataBytes": 144102,
+    "metadataFiles": 40,
+    "status": "EXACT_METADATA_AND_FOUR_PRIVATE_BASELINE_COPIES_VERIFIED"
+  },
+  "allOuterInterpreterChangesOnlyLiteralPlusFixedIdentities": true,
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 2060,
+      "path": "outer-bindings/py3-pip/bindings.json",
+      "sha256": "b2af7162f624311e15f8784917368fabb33dd701d12b0cc85349c3684ba5e92c"
+    },
+    {
+      "bytes": 1072,
+      "path": "outer-bindings/py3-pip/lineage.json",
+      "sha256": "089151c976e54440c00d6822170d8113192dd5435e8cc17bcf7751c972df7b21"
+    },
+    {
+      "bytes": 959,
+      "path": "outer-bindings/py3-pip/manifest.json",
+      "sha256": "e11797034d93f9df1478c7150d84371dcb66347d3532429b7cc747a97fe21e8e"
+    },
+    {
+      "bytes": 355,
+      "path": "outer-bindings/py3-pip/no-run-qualification.json",
+      "sha256": "b00c9b74104abdcadc90b36ee6856f3f1d9947cc721b0d3080e173ea97988246"
+    },
+    {
+      "bytes": 1482,
+      "path": "outer-bindings/py3-pip/plan.json",
+      "sha256": "4a443323ab8531494b069eb936b04feb0c14fc37982d8605724dcaf73b908bab"
+    },
+    {
+      "bytes": 374,
+      "path": "outer-bindings/py3-pip/preparation.json",
+      "sha256": "369ba09a0312d7e97e73eedc8f49f5afeb45de4c76345d6d5d6aab2ab7ead352"
+    },
+    {
+      "bytes": 1518,
+      "path": "outer-bindings/py3-pip/reuse-analysis.json",
+      "sha256": "755db43cbe7d6d39b48e2387e283436c3ab6f137cf5e37b7d0c787a863b87a33"
+    },
+    {
+      "bytes": 2010,
+      "path": "outer-bindings/nodejs/bindings.json",
+      "sha256": "38bf63e6037fa51f6d6f818b2da16af07ff5991dbb8bec91533b9d7314d96667"
+    },
+    {
+      "bytes": 1075,
+      "path": "outer-bindings/nodejs/lineage.json",
+      "sha256": "0af751dd44432f80d12ff15c1de1daeced72341cb1a9b6f687055375a78cd428"
+    },
+    {
+      "bytes": 959,
+      "path": "outer-bindings/nodejs/manifest.json",
+      "sha256": "63f7cd86e6344b5407a1de80fe36267a9d74076939b2a5fd8c548ec61ff72b72"
+    },
+    {
+      "bytes": 398,
+      "path": "outer-bindings/nodejs/no-run-qualification.json",
+      "sha256": "76aced2a6c6556b7a326ae44516a1010f72f84ff8306d0e0cabf2d94750e7714"
+    },
+    {
+      "bytes": 1926,
+      "path": "outer-bindings/nodejs/plan.json",
+      "sha256": "4de3da7a9cede900d457ee2cc432833917a80e803bef0f9f74bff231a5c8ace4"
+    },
+    {
+      "bytes": 397,
+      "path": "outer-bindings/nodejs/preparation.json",
+      "sha256": "b19541869bec67e01ebbcccad79a6877f496fa2c7199aa694b0433cf8cb3a5aa"
+    },
+    {
+      "bytes": 1509,
+      "path": "outer-bindings/nodejs/reuse-analysis.json",
+      "sha256": "c8afdc3a078009fc5aaccd843a1e5a494dabb0695884e19e2273f54cf7b90544"
+    },
+    {
+      "bytes": 2011,
+      "path": "outer-bindings/llhttp/bindings.json",
+      "sha256": "1e42de096d4194d3a18cd61948bd7912342e660887918d5c0abfe0eb1d884ef2"
+    },
+    {
+      "bytes": 1075,
+      "path": "outer-bindings/llhttp/lineage.json",
+      "sha256": "808e30b79b9d65bd03e7a9baa88d1a9a95486a8338f6db1e4c1b9ebab9f90232"
+    },
+    {
+      "bytes": 959,
+      "path": "outer-bindings/llhttp/manifest.json",
+      "sha256": "3366db01fd7f9c784343d8ebbef1b6b437e86182b820703d142bad7d0d0a9d39"
+    },
+    {
+      "bytes": 398,
+      "path": "outer-bindings/llhttp/no-run-qualification.json",
+      "sha256": "76aced2a6c6556b7a326ae44516a1010f72f84ff8306d0e0cabf2d94750e7714"
+    },
+    {
+      "bytes": 2107,
+      "path": "outer-bindings/llhttp/plan.json",
+      "sha256": "2591688e8f854d3f500007d11d6c479e8b3415e388ee20d69cf6bdafa6260bf4"
+    },
+    {
+      "bytes": 397,
+      "path": "outer-bindings/llhttp/preparation.json",
+      "sha256": "7b6196589532d555fa046d51b6a9d87731111705d52c5c0ed83526b195e3160d"
+    },
+    {
+      "bytes": 1509,
+      "path": "outer-bindings/llhttp/reuse-analysis.json",
+      "sha256": "9613d31fc9ebb94a99b9834f27399e6d55ecefc082bd61b23690181c65b8f95c"
+    },
+    {
+      "bytes": 2042,
+      "path": "outer-bindings/openssl/bindings.json",
+      "sha256": "5a97e464571f7b7bb2132ba7f16e67415d1a88964c6c36437e98295a35730b8b"
+    },
+    {
+      "bytes": 1081,
+      "path": "outer-bindings/openssl/lineage.json",
+      "sha256": "ea3c1f88d19293177a5d02c96edef288d340331560be7edd87ca40b09beca84e"
+    },
+    {
+      "bytes": 959,
+      "path": "outer-bindings/openssl/manifest.json",
+      "sha256": "8494ceede0fd76145f9d29571874416f428e3b957893cfbaee4c27f5a755a7f3"
+    },
+    {
+      "bytes": 398,
+      "path": "outer-bindings/openssl/no-run-qualification.json",
+      "sha256": "76aced2a6c6556b7a326ae44516a1010f72f84ff8306d0e0cabf2d94750e7714"
+    },
+    {
+      "bytes": 2111,
+      "path": "outer-bindings/openssl/plan.json",
+      "sha256": "ce74c685084cdfc8fc8fa6e786f842583fc9eed667a0487f177fd4dd0eb97260"
+    },
+    {
+      "bytes": 403,
+      "path": "outer-bindings/openssl/preparation.json",
+      "sha256": "2652eac4e555072b8df980e4503486973733328a5cd6291254d71a9a7de01a5b"
+    },
+    {
+      "bytes": 1509,
+      "path": "outer-bindings/openssl/reuse-analysis.json",
+      "sha256": "410ecba9feb9cda945b3f41221c8aac042ad4dc35eda17af747ed427172b406c"
+    },
+    {
+      "bytes": 305,
+      "path": "offline-controls-review/manifest.json",
+      "sha256": "320e3c4ab3957dbec2e43948362e09a916ca518ee48e8d887931c600ee1766e9"
+    },
+    {
+      "bytes": 13957,
+      "path": "offline-controls-review/openssl-live-controls-result-review.json",
+      "sha256": "d675eb10cebb1048073b118c6b0661de667f7caaa0aef7e0088381d066b8ff52"
+    },
+    {
+      "bytes": 28222,
+      "path": "fixed-input-map/required-git-objects.json",
+      "sha256": "4a2c938af032f3fbdbd4d629ff61e0f582d36cb2adea1624833eafcd1b05b738"
+    },
+    {
+      "bytes": 14198,
+      "path": "fixed-input-map/profile-input-map.json",
+      "sha256": "3f07c28716c0f5ee0ac8543b9bb4278ef140d34774ac7682d2f1bc7ca0bd05c6"
+    },
+    {
+      "bytes": 2574,
+      "path": "fixed-input-map/README.md",
+      "sha256": "2c9df7802895a80aaf66643e7c2ee81a6ba07865e4e388ff9f978b2623a392f9"
+    },
+    {
+      "bytes": 577,
+      "path": "fixed-input-map/manifest.json",
+      "sha256": "6278a113acdb20dd82b1f51e59df0448c6cf435c3cfde2131bd5ef1dddef0af3"
+    }
+  ],
+  "fixedGitInputMap": {
+    "actualTargetGitValidationExecuted": false,
+    "allFiles": 40,
+    "allLogicalBytes": 983538,
+    "authorityFiles": 25,
+    "runtimeFiles": 38,
+    "runtimeLogicalBytes": 976343,
+    "sourceMainInputs": 13,
+    "supportingPolicies": 2
+  },
+  "newCustodyRows": 0,
+  "originalControlledResult": {
+    "actualCustodyAdded": 0,
+    "bytes": 13957,
+    "methods": 12,
+    "rawRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+    "reportSHA256": "d675eb10cebb1048073b118c6b0661de667f7caaa0aef7e0088381d066b8ff52",
+    "rootRead": true,
+    "skips": 0
+  },
+  "originalProcessCleanupSuffixAndEnvironmentUnchanged": true,
+  "originalTimingLexemesAndRecordsUnmodified": true,
+  "outerProfiles": 4,
+  "outerSeconds": 600,
+  "outerSourceOnly": true,
+  "parentRootCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+  "payloadBytes": 92886,
+  "payloadFiles": 34,
+  "privateRawCopiedRecordsPublished": false,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T14:23:54.132154+00:00",
+  "schema": 1,
+  "separateRootSentinelSeconds": 660,
+  "source1935Selectors39CIInputsFiveProductScopesUnchanged": true,
+  "status": "FOUR_ORIGINAL_GCP_OUTER_BINDINGS_AND_ROOT12_SAVED_RESULT_PEER_RETAINED",
+  "testsOrOriginalOperationsReplayed": false,
+  "unresolved": 29
+}

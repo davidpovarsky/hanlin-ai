@@ -1,0 +1,208 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "boundOuterSafeFiles": 7,
+  "bundledNoticesNotAcceptedAsComplete": true,
+  "currentCustodyAuthoritySHA256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 3704,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "de59e28146e73b2ff22255f59d7cfcbe6896aa49"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/README.md",
+      "sha256": "c35479a5bde85c3337253ffa778b18c43f699569e60e9bf541151a9a32c5f8dd"
+    },
+    {
+      "bytes": 8890,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "24cddbff5abf4bf328976200caab169494436e75"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/authentication-template-delta.patch",
+      "sha256": "0ba9dd240a8334e8cc779a896a34926613446892db284ba0a8516392c72d2305"
+    },
+    {
+      "bytes": 31634,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "0be6b3ab7f7fb08f91037d861eb92aeec717c37c"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/collect_llhttp_source.py",
+      "sha256": "c87ddf4ecdb3cd50e5654038111c64460def414499f7bc90f5d068cc5eb08967"
+    },
+    {
+      "bytes": 14389,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "a6fc7b766e9f9b9654f33b53c159d2926de74c40"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/collector-delta.patch",
+      "sha256": "fb93048ea9dfb006838debf97ac5e045080deb5c3e9951d144e7d0c9343d3d5d"
+    },
+    {
+      "bytes": 1805,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "0dc908ab86033d489b9b89b58a1753aa71c573fc"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/manifest.json",
+      "sha256": "c2fe964b5ee9d1ae66070dc1518f2356ed9491cf87e131c7ada1bc1bb0deb83a"
+    },
+    {
+      "bytes": 8200,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "a64e6b9a0b31097db6081c0ca197fd49c49422f3"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/plan.json",
+      "sha256": "c16b5e4662a6c7ea28e4b882a83e7a41c68df689e66461d53b6ba5659428316f"
+    },
+    {
+      "bytes": 877,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "f4149809d1bcbba9d7f560c08cda1edb0e2ba6f0"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/preparation.json",
+      "sha256": "bcdfe2d8506e4c4f483ed959cba7ce81c0f402aebd3ad90c1fa469c9760a2715"
+    },
+    {
+      "bytes": 8506,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "0505209ab7b9669d483cd4db6ea34298ae3d8717"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/qualification-bindings.json",
+      "sha256": "8483d43d62e100a381c253963e984f58c09b84b2c11b37599e01325c10521336"
+    },
+    {
+      "bytes": 2698,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "9949eac34f8207d039f6c2fa604349e52a6b7b33"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/reference-bindings.json",
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+    },
+    {
+      "bytes": 4754,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "3748eb6c010d14ec3e37ecfd19b5c92fd2726f54"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/reuse-analysis.json",
+      "sha256": "8474853e9ba14d2cb9fa72f454aa796d5b50447a5c8b09b5f39425b82383ff2a"
+    },
+    {
+      "bytes": 6226,
+      "origin": {
+        "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+        "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/source-scope.json",
+      "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+    },
+    {
+      "bytes": 21084,
+      "origin": {
+        "safeBundleFile": "source-review/closed/llhttp-archive-source-review.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/source-review/closed/llhttp-archive-source-review.json",
+      "sha256": "4a6a74d34fffdd1485a653f9741349f5b7cf983787a5e11378d8138b171539ad"
+    },
+    {
+      "bytes": 491,
+      "origin": {
+        "safeBundleManifest": "source-review/closed/manifest.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/source-review/closed/manifest.json",
+      "sha256": "53276581275e6779f7cc8c616ef3bba94f0349129c15f57ccd59b6a3fb5d1c71"
+    },
+    {
+      "bytes": 2323,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/README.md"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/bound-outer-preparation/README.md",
+      "sha256": "d7d77417a45001ec20eb6e1f0ae40ebfb255444dee1efa5887bee27bc6ebaf1b"
+    },
+    {
+      "bytes": 5247,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/literal-delta.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/bound-outer-preparation/literal-delta.json",
+      "sha256": "bb674ba2da47d8b1d8967661f26a425fd2c522604bcca17a55f3e46ad4ceb021"
+    },
+    {
+      "bytes": 812,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/no-run-qualification.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/bound-outer-preparation/no-run-qualification.json",
+      "sha256": "a9595c8d6710cd11efa2c6461a82a1e2a85cae086263a874c86d2702d4a66be3"
+    },
+    {
+      "bytes": 3969,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/outer-preparation.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/bound-outer-preparation/outer-preparation.json",
+      "sha256": "4ba52f9f7f0bb709f74ca3325a22081eed0bb533462811da89b61b2923401fd8"
+    },
+    {
+      "bytes": 583,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/private-source-identities.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/bound-outer-preparation/private-source-identities.json",
+      "sha256": "7c9f5a4cda0d015b41743757c0fe1292ab2c22e524e7f96e1dc7d9a9ace913b1"
+    },
+    {
+      "bytes": 1044,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/reuse-proof.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/bound-outer-preparation/reuse-proof.json",
+      "sha256": "9f70c6500e851e9b286c346a2caaca54dc3b82d2cf0cf95af1108da288cbb9e4"
+    },
+    {
+      "bytes": 1081,
+      "origin": {
+        "safeBundleManifest": "bound-outer-preparation/manifest.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/bound-outer-preparation/manifest.json",
+      "sha256": "3b63a084d7d0e450c3781160c8e93a3da86bee43a3e6b766dbd29b62f7876a0f"
+    }
+  ],
+  "fullAncestorIntake": false,
+  "independentSourceReviewFiles": 2,
+  "newCustodyRows": 0,
+  "newNetworkRequests": 0,
+  "noOtherDeclaredRecipeInputsOrLocalRows": true,
+  "originalCollectorImportsOrExecutions": 0,
+  "originalFourteenHelpersAndArchiveBoundsUnchanged": true,
+  "outerSourceSHA256": "58e6cbe9d6c43fa5d4185cb9609479f0dce8f880d69af2b261f32e2bd1d06684",
+  "parentRootCommit": "bc6b662a284619e6c3849626d5e8575d537148b1",
+  "payloadBytes": 128317,
+  "payloadFiles": 20,
+  "private48054And67937AncestorsAbsent": true,
+  "privateOperationalSourcesAndPeerReadersExcluded": true,
+  "productAcceptance": false,
+  "referencedCustodyRemains": 235,
+  "retainedUTC": "2026-12-09T08:43:42.109590+00:00",
+  "schema": 1,
+  "sourceCommit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+  "sourceFiles": 11,
+  "sourceOnlyPreparationStopsPreserved": true,
+  "sourceOwnerWorktreeModified": false,
+  "sourceReviewSHA256": "4a6a74d34fffdd1485a653f9741349f5b7cf983787a5e11378d8138b171539ad",
+  "sourceTime235AndHistorical234LabelsPreserved": true,
+  "status": "ORIGINAL_LLHTTP_ARCHIVE_SOURCE_AND_BOUND_OUTER_ACCEPTED_NO_NEW_CUSTODY",
+  "unresolvedRemains": 31,
+  "wholeOneChecksumUniverseBound": true
+}

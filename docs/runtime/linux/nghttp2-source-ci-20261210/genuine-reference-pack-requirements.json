@@ -1,0 +1,142 @@
+{
+  "PaxOrCurlPackEstablishedAsSufficient": false,
+  "actualObjectCount": null,
+  "documents": [
+    {
+      "bytes": 1909,
+      "gitBlobID": "4854a8dd12e88a6e6672f663b55b9f31d015a9ac",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main/APKBUILD",
+      "sha256": "4211a7593ef71e0f1461a79e0289856d724174013e1d92c875bb29a2687ab1eb"
+    },
+    {
+      "bytes": 2979,
+      "gitBlobID": "623ca56952757fba77bab304da873bf0fc67063a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main/response.body",
+      "sha256": "cbb1a360bfce92f4f72087dfc9bba8e5f8cbd15faef4c4d91450df930be199b9"
+    },
+    {
+      "bytes": 1922,
+      "gitBlobID": "33854894a22ad51c345b199d1523bc88b40f4b7a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main/response-receipt.json",
+      "sha256": "c20461b8fbeb5ce3c5af581d7424337d108f0ed3b1d247e5bb3ba629666fbb70"
+    },
+    {
+      "bytes": 705,
+      "gitBlobID": "6590082edbf7049c9a91ce0bc26a404d9fb79254",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main/request.json",
+      "sha256": "3cce1b26e3648decf6949efc28d0ffbe23868419f23d247f173987ce7467ceb8"
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "436c589762e1b6051060f6ffbbbf3a1e82ca813b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main/authenticated-source.json",
+      "sha256": "c2c7c247bb8a22552c54765196a9e47b2a9002754df2e35589afb7f93efa71c9"
+    },
+    {
+      "bytes": 5342,
+      "gitBlobID": "60b392a8d32bad54dd1e7a49fab28955fbc31d92",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main/lexical-declarations.json",
+      "sha256": "492980ab3b656cbe699be51a3457c9f6cb8b7c858f50eeb261d5845a5ef1fcef"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "nativeExecutionOccurred": false,
+  "newCustodyRows": 0,
+  "noCopiedJSONOrMockReferenceAuthentication": true,
+  "originalRuntimeReads": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "UNBOUND_PENDING_GENUINE_NGHTTP2_PACK",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "syntheticAuthenticationAllowed": false
+  },
+  "packBytes": null,
+  "packCreatedOrImportedByThisPreparation": false,
+  "packCreationOwner": "SEPARATELY_ASSIGNED_ORIGINAL_GENUINE_NATIVE_EXPORT_ROOT_ACTUAL_ONLY",
+  "packGitBlobID": null,
+  "packSHA256": null,
+  "packTrailerSHA1": null,
+  "packageSpecificLeafPath": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main",
+  "packageSpecificLeafTreeID": null,
+  "pathTreeObjectIDs": null,
+  "prospectiveCommittedPackPath": "docs/runtime/linux/nghttp2-source-ci-20261210/nghttp2-source-objects.pack",
+  "prospectiveExternalPackPath": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1/nghttp2-source-objects.pack",
+  "referenceBindings": {
+    "bytes": 2848,
+    "sha256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94"
+  },
+  "referenceBytes": 627256,
+  "referenceCount": 7,
+  "requiredBlobObjectIDs": [
+    "4854a8dd12e88a6e6672f663b55b9f31d015a9ac",
+    "623ca56952757fba77bab304da873bf0fc67063a",
+    "33854894a22ad51c345b199d1523bc88b40f4b7a",
+    "6590082edbf7049c9a91ce0bc26a404d9fb79254",
+    "436c589762e1b6051060f6ffbbbf3a1e82ca813b",
+    "60b392a8d32bad54dd1e7a49fab28955fbc31d92",
+    "965e7628836e00c6701be858451e58509774c03d"
+  ],
+  "requiredCommitObjectIDs": [
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+  ],
+  "requiredPathTreeClosure": "The original native exporter must qualify both genuine commit objects and every tree on the seven fixed commit:path routes. No tree bodies, object count, pack bytes or parent ancestry are fabricated here.",
+  "schemaVersion": 1,
+  "setupContract": {
+    "alternateFlagsOrCredentialRouteAllowed": false,
+    "callTimeoutSeconds": 10,
+    "environment": {
+      "GIT_ALLOW_PROTOCOL": "",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_NO_REPLACE_OBJECTS": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "fullParentAncestryClosureClaimed": false,
+    "noCollectorEnvironmentChanges": true,
+    "oneImport": [
+      "git",
+      "index-pack",
+      "--stdin"
+    ],
+    "requireExactObjectsTypesLengthsHashesAndSevenCommitPathJoins": true,
+    "retryAllowed": false,
+    "selectedExistingGit": "/usr/bin/git"
+  },
+  "sharedLedgerQualification": "The exact613061-byte ledger identity is common; nghttp2 requires its own six14195-byte original recipe/API objects and path-tree closure. Shared objects alone are not a complete nghttp2 pack.",
+  "state": "FIXED_SEVEN_REFERENCE_REQUIREMENTS_PACK_UNBOUND",
+  "transportLineage": {
+    "qualification": "Original LOCAL native Pax transport smoke only, not a nghttp2 native import, hosted check or target authentication.",
+    "savedSuccessfulEntry": {
+      "bytes": 2929,
+      "sha256": "1188482d0d729db9780f2c28b582c20bae185c843bcb7e5400a1d4b43305f1f7"
+    }
+  },
+  "wholeLedgerBodyReadByThisPreparation": false
+}

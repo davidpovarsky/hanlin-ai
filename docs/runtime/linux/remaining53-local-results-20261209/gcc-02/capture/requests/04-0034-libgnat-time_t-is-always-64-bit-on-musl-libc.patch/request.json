@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "expectedPath": "main/gcc/0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+  "expectedRecipeSHA512": "4f8f7876bf8647cda47cbd2b145ff31efe2a7ac21c012c4134174f93482aad1fbab2592c66aacc3b05fccd1a694ff97511b794139db4aac719e243c114373240",
+  "method": "GET",
+  "number": 4,
+  "origin": "gcc",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:54:45.453867+00:00",
+  "startedMonotonic": 0.924064583,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+}

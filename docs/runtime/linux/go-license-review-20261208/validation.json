@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-12-08T11:55:07.499283+00:00",
+  "head_before_commit": "d5f6dde70d08b8b17f5c6f18f232ca84b85202d3",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "24 archives and 41 legal-candidate saved identities",
+      "status": "PASS"
+    },
+    {
+      "check": "73 exact inline notice prefixes saved identities",
+      "status": "PASS"
+    },
+    {
+      "check": "2 contribution-policy texts saved identities",
+      "status": "PASS"
+    },
+    {
+      "check": "bounded review cannot assert module SPDX or distribution clearance",
+      "status": "PASS"
+    },
+    {
+      "check": "exact original producer and CI execution binding",
+      "status": "PASS"
+    },
+    {
+      "check": "all documentation evidence links resolve",
+      "status": "PASS"
+    }
+  ],
+  "engine_runs": 0,
+  "dependency_downloads": 0,
+  "note": "Evidence consistency checks; no product, device, signature or legal-approval claim."
+}

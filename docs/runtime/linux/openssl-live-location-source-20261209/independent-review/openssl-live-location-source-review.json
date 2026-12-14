@@ -1,0 +1,649 @@
+{
+  "boundaries": {
+    "aggregateNoticesMiB": 4,
+    "closeoutReserveSeconds": 30,
+    "componentCeilingsMiB": 588,
+    "compressedMiB": 64,
+    "expandedMiB": 512,
+    "freeMarginMiB": 64,
+    "headerAccountingBytes": 65536,
+    "headroomInsideOwnedMiB": 180,
+    "interpretation": "Finite policy ceilings and arithmetic only. Archive/expanded size and fit remain unobserved. Original storage, body, notice/path, deadline and first-failure cleanup controls remain; root's separate fresh coordination/capacity decision is required.",
+    "inventoryMiB": 8,
+    "maximumLocationLogicalUTF8Bytes": 8192,
+    "maximumMembersAndPhysicalHeadersEach": 10000,
+    "maximumNotices": 32,
+    "maximumOwnedPaths": 100,
+    "ownedMiB": 768,
+    "ownedPlusMarginMiB": 832,
+    "perNoticeKiB": 256,
+    "requestSeconds": 120,
+    "totalSeconds": 600,
+    "workSeconds": 570
+  },
+  "closedProvenance": {
+    "currentAuthority": {
+      "bytes": 10890,
+      "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+      "logicalRecord": "canonical-current-237-authority",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "originalCollector": {
+      "bytes": 33152,
+      "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+      "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+      "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+      "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+    },
+    "originalPlan": {
+      "bytes": 11947,
+      "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+      "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+      "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
+      "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+    },
+    "privateRecordIdentities": [
+      {
+        "bytes": 2787,
+        "role": "proposal",
+        "sha256": "dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188"
+      },
+      {
+        "bytes": 1543,
+        "role": "trace",
+        "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
+      },
+      {
+        "bytes": 5526,
+        "role": "receipt",
+        "sha256": "9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52"
+      },
+      {
+        "bytes": 2754,
+        "role": "closeout",
+        "sha256": "371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0"
+      }
+    ],
+    "strictCollector": {
+      "bytes": 38221,
+      "gitBlobID": "d8970b663d758c3f06255ff9781f2b24d0a76e62",
+      "gitCommit": "6932b89c7b65b3f2767a36b9bbf3ab538d83cf87",
+      "gitPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collect_hdrhistogram_c_source.py",
+      "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+    }
+  },
+  "collectorAssessment": {
+    "artifact": "The original OpenSSL3.5.10 release-asset URL, whole archive identity, root directory and authenticated recipe SHA512 remain required. No codeload, alternate release, subtree or artifact substitution is introduced.",
+    "baseline": "Four exactly sized/hash-bound private records establish the saved original source/plan/failed receipt/closeout and the fixed path/non-time identities. The old proposal stays unauthorised and the expired full saved target is neither requested nor used as fallback.",
+    "entry": "Four actual inputs\u2014collector, plan, reference bindings and live policy\u2014are compared with their pinned Git blobs. Root supplies exact commit and plan SHA. The policy's complete bytes/hash/embedded value and actual transport, authority, query, token and time constants are then checked before collect. No obsolete plan key or undefined REDIRECT_TARGETS remains.",
+    "lineage": "Full10-transform inverse reconstructs the exact33152-byte5cac OpenSSL collector. An independent eight-transform collect inverse and explicit two-admission-edit plus identity main inverse reconstruct the original strict HDR templates. This is structural reuse, not whole-module AST equality.",
+    "unchangedOriginal": "Fifteen original definitions, including the OpenSSL authenticator and14 ordinary helper/class definitions, plus imports, remain byte/AST equal. Twenty-six collector definitions and all transport/helper code are unchanged from a4d8; only main changed for the observed schema defect."
+  },
+  "conclusion": "The final frozen successor resolves both source-review findings. It admits the actual live policy at main entry and its main-entry fixtures preserve the real plan/output identity. The new follow remains limited to one fresh response from the original recipe URL, one fixed asset path and narrowly declared query/time roles. All12 focused methods remain NOT_RUN. This peer is source qualification only, not authorization or an actual transport/custody result.",
+  "controlledFixtureAssessment": {
+    "coverage": [
+      "Closed baseline binding without reviving old time authority.",
+      "Five permitted variable roles and exact raw request preservation.",
+      "Authority, path, query order/schema, duplicates, blanks and encoding refusals.",
+      "Every fixed query identity and raw representation.",
+      "JWT/signature structure, fixed claims and malformed types/duplicate/nonfinite data.",
+      "Remaining-budget and finite declared interval boundaries.",
+      "Direct200 with an owned synthetic archive and real original fixture inspector.",
+      "New302 private retention before second GET with shrinking shared timeout.",
+      "Missing/ambiguous/oversized Location and second-redirect refusal.",
+      "Shared-deadline expiry and private write/cancellation failure before follow.",
+      "Real frozen-plan/policy main-entry admission to a mocked collect boundary.",
+      "Policy hash, embedded-value and code-constant mismatches refused before collect."
+    ],
+    "inputAdmission": "Future explicit harness invocation requires --run-controlled-fixtures, --collector, --plan and --expected-plan-sha256. Exact collector bytes/SHA and the root-supplied adjacent plan SHA are checked before import; reference/policy files are bounded to256KiB and checked through the frozen plan. The real four input byte strings are copied only into owned temporary fixture paths.",
+    "isolation": "Synthetic queries/tokens/clocks/records, fake HTTPS and socket/DNS tripwires. Tripwires are installed in setUp after the hash-checked module import; reviewed module top level contains ordinary imports/constants/definitions and a guarded entry point.",
+    "limits": [
+      "No method has run, so this is not a controlled PASS result.",
+      "Original authentication is mocked in collect integration. Real networking, provider issuance, token signatures, clock accuracy, resource/process/device handling and real archive success remain outside this evidence.",
+      "The final pre-second-GET time-check placement is source-reviewed. The existing delayed-write fixture demonstrates shared-deadline refusal before qualification, not an independent execution proof of that final placement.",
+      "The prior17/8/8 control results do not automatically cover these new helpers or main cases.",
+      "Root alone chooses and runs any controlled command and later considers a distinct actual operation."
+    ],
+    "mainFixture": "The final helper preserves the actual OUTPUT constant for string identity, mocks collect/Git/signal/umask and records no output-created flag. Main's finally therefore skips actual output-path actions. The positive case checks receipt/call/input identities; the negative cases operate only on owned copied policy/plan bytes.",
+    "methods": 12,
+    "originalTen": "All ten new live-policy test methods remain unchanged from the first freeze. Four fixture infrastructure definitions are exact copies of the closed HDR source, and the saved-chain fixture class is exact from the expired-target harness. No old test methods were copied or replayed.",
+    "status": "NOT_RUN"
+  },
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_SUCCESSOR",
+  "findings": [],
+  "frozenSource": {
+    "cleanAtImmutableRead": true,
+    "commit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
+    "fileCount": 19,
+    "files": [
+      {
+        "bytes": 5733,
+        "gitBlobID": "7eb30c0cd0aaf1c745e208a19a649290f7f3188c",
+        "path": "README.md",
+        "sha256": "63ab5e6b2cf32f22d13508c93a889fc00cad9a492e9b60fd112e38d8d6d4e2dc"
+      },
+      {
+        "bytes": 3226,
+        "gitBlobID": "031dc3c719f3cf96729ec7d647ef50b048ae8b05",
+        "path": "authoring-history.json",
+        "sha256": "2668d4dc2d5b21561c7cae308a6c4969bc0d75c5ed6d792bf3770554b0ce0aaf"
+      },
+      {
+        "bytes": 2723,
+        "gitBlobID": "1e7e4b62c8e87297437e67e146ecc4b62260d49d",
+        "path": "closed-chain-bindings.json",
+        "sha256": "62d0e2993582c1e1954db08ad170a2d9da864053f9e7c15f0821df6a2e7b15ee"
+      },
+      {
+        "bytes": 61366,
+        "gitBlobID": "bf94000b5f599bd225117cd4209a266faf299fbc",
+        "path": "collect_openssl_source.py",
+        "sha256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a"
+      },
+      {
+        "bytes": 44138,
+        "gitBlobID": "9f897b9b138d62ef74e1bfd3d4affa349e23b24a",
+        "path": "collector-delta.patch",
+        "sha256": "acaf0a81bc97c4b8eb11320409c96f7fee0fc2ffa724691980291f32d2a2d4c0"
+      },
+      {
+        "bytes": 4964,
+        "gitBlobID": "36dca930e184faa106a91b17eb26c26e71ec405b",
+        "path": "fixture-controls.json",
+        "sha256": "b1ecc4c2b286791bdb876ca1153d1bec72a0c9ff2e4011fed9225e40f6a8be90"
+      },
+      {
+        "bytes": 9040,
+        "gitBlobID": "d801680d17a26a173e78b8d8e9a9fca4fd08e405",
+        "path": "live-location-policy.json",
+        "sha256": "34593779f258453108466395464239de43c1cca96371df03ee3e608169153c9a"
+      },
+      {
+        "bytes": 2533,
+        "gitBlobID": "09576b24eadf5a68f50d2bc15c494cf981787f75",
+        "path": "main-admission-correction.json",
+        "sha256": "97f24a1df7ccb0a5eaaeef2d640abaf2bbae1239da52a63f6e59d9efd1196f1a"
+      },
+      {
+        "bytes": 5504,
+        "gitBlobID": "51926df7af7c1f8cd14f7b3f040bc7d74961a3fa",
+        "path": "main-admission-correction.patch",
+        "sha256": "1d546517a60ba6602da7cc3e715a2379523449a3c435badd93637a2cd872d6a8"
+      },
+      {
+        "bytes": 653,
+        "gitBlobID": "b4063b07220e55bd38d63250fe6795c1531e283d",
+        "path": "main-entry-fixture-correction.patch",
+        "sha256": "d69728ed4f934d42092ad0e7e078b2ad9a138966883698c952ebc6d7363b77a7"
+      },
+      {
+        "bytes": 2920,
+        "gitBlobID": "04fa528fe985037622109a40c26d5057f267ad89",
+        "path": "manifest.json",
+        "sha256": "6e0994a196fac4830ce96222b0bd7462b474e59692525e86894197619d232846"
+      },
+      {
+        "bytes": 31837,
+        "gitBlobID": "c58005965e4d2a93950879886f173169f8232652",
+        "path": "plan-delta.patch",
+        "sha256": "deb708cd0b3e65e74ae2daebb4a6e8f3dbb11e200286fb68bb4ea743d2f156c0"
+      },
+      {
+        "bytes": 27359,
+        "gitBlobID": "e33d3b8d2d923d60aa2dd0afe1a35b7e8d759619",
+        "path": "plan.json",
+        "sha256": "2bd8ea4b69783ae59d00bcf11ccac80835810ba8d578b27ddd359a3610f84b38"
+      },
+      {
+        "bytes": 2706,
+        "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+        "path": "reference-bindings.json",
+        "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+      },
+      {
+        "bytes": 6077,
+        "gitBlobID": "1046fbc8cf229de4a6438e427f77d3e0157eb8d1",
+        "path": "reuse-analysis.json",
+        "sha256": "cedb10b638784ac9af8aaa9e99e13e841b19998e7ca66f68c209bc19683438ed"
+      },
+      {
+        "bytes": 2095,
+        "gitBlobID": "5051cbf0e1bb1e1561d266237cc0a121e0254175",
+        "path": "source-scope.json",
+        "sha256": "e96211229a793dc8a7e1d2a22b865fe2d2a55822054fe758b586f9a8ae7fca32"
+      },
+      {
+        "bytes": 62679,
+        "gitBlobID": "48e5ca9ae5f8e5ce16b29f3dfc65ea8e63f84865",
+        "path": "source-transform.json",
+        "sha256": "fa97394112d240db062459f7c70ef2012ee8ebac78767232e38853633339ed5d"
+      },
+      {
+        "bytes": 5770,
+        "gitBlobID": "e0dffdc85ce0fd22832a683ecb0cf974634ecce4",
+        "path": "strict-transport-delta.patch",
+        "sha256": "bcdcfc5dad7abd176d0f91f5e00da52480699b2e8869bce6e1cf9cc4f77da6c9"
+      },
+      {
+        "bytes": 38998,
+        "gitBlobID": "c546f30cc81f8e9f63fdec1700af39b8a71f989d",
+        "path": "test_openssl_live_location.py",
+        "sha256": "b3981e509aed9b10209ff63cf81538ac4b5db69ed3dcb0f3efa075008747cd40"
+      }
+    ],
+    "parent": "0824efe03582b5686a2ad4a8f776a6ece9932375",
+    "prefix": "docs/runtime/linux/openssl-live-location-source-20261209",
+    "solePrefixChanged": true,
+    "totalBytes": 320321
+  },
+  "livePolicyAssessment": {
+    "accounting": "requestCount and redirectsFollowed are attempt-entry counters, which can advance before the new final pre-request time check. They do not by themselves prove bytes were sent or received by a server.",
+    "evidence": "New raw Location values, declared absolute times and full hop traces stay private. Receipt summaries expose selected identity/status data only. Source review does not declare all future raw receipts or operational streams public-safe.",
+    "fallbacks": 0,
+    "follow": {
+      "assetPathBytes": 77,
+      "assetPathSHA256": "4d4ae4e328baad35aadf241699963f2a6d526d2c27016420e2e8d33d4c254158",
+      "explicitPort": false,
+      "fragment": false,
+      "host": "release-assets.githubusercontent.com",
+      "scheme": "https",
+      "userinfo": false
+    },
+    "initial200": "Retains the original complete-body, recipe-SHA512 and archive-inspection path, with one GET and no follow.",
+    "initial302": "Exactly one complete new Location is required. It is retained in an exclusive owned private file after header admission and before qualification/follow. Its complete logical UTF8 value must fit8192bytes. Missing, multiple, oversized or invalid values refuse without a fallback. A302 body is not read.",
+    "initialURL": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+    "maximumFollows": 1,
+    "maximumGETAttempts": 2,
+    "newBudgetPerHop": false,
+    "query": "The exact17-key order is required, with no duplicate/unknown/blank keys. Twelve raw fixed representations and decoded identities match the closed saved assessment. Only se/skt/ske/sig/jwt values may vary. Read-only/blob/HTTPS scope and both artifact content disposition/type relationships remain fixed.",
+    "queryVariableRoles": [
+      "se",
+      "skt",
+      "ske",
+      "sig",
+      "jwt"
+    ],
+    "rawRequest": "The exact new path/query substring is used for the second GET. Parsing does not reconstruct, reorder, normalize or re-encode the request.",
+    "retries": 0,
+    "secondRedirect": "Refuse. No third GET or alternate target.",
+    "sharedRequestSeconds": 120,
+    "timeLimits": "The interval ceilings are conservative values from the closed saved observation. They can refuse a later legitimate provider representation. No automatic widening, clock-accuracy claim, cryptographic time authentication or remote-usability guarantee is made.",
+    "timing": "The shared original monotonic deadline is positive and at most120seconds remaining. New claims must obey skt<=nbf<=localNow and localNow+remainingBudget<exp<=se<=ske, with positive JWT and delegation intervals bounded by1800 and3604seconds. Qualification and immediate pre-second-GET checks both use the remaining original budget.",
+    "token": "Three canonical base64url segments, fixed HS256/JWT header, exact six-claim schema and four fixed non-time claims are required. nbf/exp must be JSON integers. Duplicate/unknown/nonfinite token JSON is refused. SAS and JWT signature values are structurally constrained32-byte opaque fields; no signature is authenticated."
+  },
+  "mechanicalBindings": {
+    "actualPolicyFileHashEmbeddedValueAndCodeConstantAdmissionMatches": true,
+    "archiveBodyReads": 0,
+    "closedPolicyProofReused": {
+      "bytes": 6701,
+      "sha256": "2608c53aafb4e3eb2742182b5d9423ef9e8c158f141aefcd40b0be0a8f36f77f"
+    },
+    "collectorSHA256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
+    "controlsState": "NOT_RUN",
+    "currentAccepted": 237,
+    "disposition": "NO_REMAINING_BLOCKING_SOURCE_FINDINGS",
+    "frozenBytes": 320321,
+    "frozenFileCount": 19,
+    "frozenTextPrivacyChecks": 19,
+    "harnessFix": {
+      "all12MethodsByteUnchangedFrom0824": true,
+      "collectAndGitSignalUmaskControlledInFutureMainCases": true,
+      "first10MethodsByteUnchangedFromA4d8": true,
+      "realFrozenPlanOutputIdentityPreserved": true,
+      "singleOutputPatchRemoval": true
+    },
+    "harnessSHA256": "b3981e509aed9b10209ff63cf81538ac4b5db69ed3dcb0f3efa075008747cd40",
+    "importsByteASTUnchanged": true,
+    "liveResourceProcessDeviceJobQueries": 0,
+    "mainAdmissionCorrectionInverseCount": 2,
+    "mainInputs": [
+      {
+        "bytes": 61366,
+        "name": "collect_openssl_source.py",
+        "sha256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a"
+      },
+      {
+        "bytes": 27359,
+        "name": "plan.json",
+        "sha256": "2bd8ea4b69783ae59d00bcf11ccac80835810ba8d578b27ddd359a3610f84b38"
+      },
+      {
+        "bytes": 2706,
+        "name": "reference-bindings.json",
+        "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+      },
+      {
+        "bytes": 9040,
+        "name": "live-location-policy.json",
+        "sha256": "34593779f258453108466395464239de43c1cca96371df03ee3e608169153c9a"
+      }
+    ],
+    "mainMissingKeys": [],
+    "mainPlanKeys": [
+      "expectedSHA512",
+      "liveLocationPolicy",
+      "liveLocationPolicySHA256",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "mainUnresolvedNames": [],
+    "methods": [
+      "test_01_closed_chain_supplies_fixed_identities_without_reviving_old_time_grant",
+      "test_02_five_variable_roles_are_validated_and_original_new_bytes_preserved",
+      "test_03_authority_asset_path_schema_duplicates_blanks_and_escaping_fail_closed",
+      "test_04_every_nonvariable_query_identity_and_fixed_representation_are_bound",
+      "test_05_jwt_and_signature_shapes_and_fixed_claims_are_explicit",
+      "test_06_new_claims_must_cover_remaining_shared_budget_and_finite_intervals",
+      "test_07_original_direct200_path_remains_one_request_with_real_fixture_inspection",
+      "test_08_new302_value_is_persisted_before_exact_second_get_and_no_budget_reset",
+      "test_09_missing_ambiguous_oversize_and_second_redirect_never_get_a_fallback",
+      "test_10_shared_expiry_and_private_write_failure_or_cancellation_stop_before_follow",
+      "test_11_main_accepts_real_frozen_plan_and_policy_before_controlled_collect_boundary",
+      "test_12_main_refuses_policy_hash_embedded_value_and_constant_mismatch_before_collect"
+    ],
+    "newCustodyRows": 0,
+    "originalFullInverse": {
+      "bytes": 33152,
+      "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
+      "transformCount": 10
+    },
+    "parent": "0824efe03582b5686a2ad4a8f776a6ece9932375",
+    "planSHA256": "2bd8ea4b69783ae59d00bcf11ccac80835810ba8d578b27ddd359a3610f84b38",
+    "rawTargetQueryOpaqueIDsAbsoluteTimesRemainPrivate": true,
+    "requests": 0,
+    "resolvedFindings": [
+      {
+        "kind": "main admission schema mismatch",
+        "priorCommit": "a4d8ccb1e0f45df53387891f5bad1cb79272bc7c",
+        "resolvedAt": "0824efe03582b5686a2ad4a8f776a6ece9932375"
+      },
+      {
+        "kind": "main-entry fixture OUTPUT identity mismatch",
+        "priorCommit": "0824efe03582b5686a2ad4a8f776a6ece9932375",
+        "resolvedAt": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac"
+      }
+    ],
+    "schema": 1,
+    "sourceCommit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
+    "sourceOrRootMutation": 0,
+    "strictCollectInverseExact": true,
+    "strictMainInverseExact": true,
+    "targetImports": 0,
+    "tests": 0,
+    "total": 266,
+    "unchangedFromInitialCollectorDefinitions": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive",
+      "authenticate_references",
+      "read_saved_binding_record",
+      "decode_fixed_query_value",
+      "parse_fixed_release_location",
+      "parse_release_utc",
+      "decode_release_jwt",
+      "decode_release_signature",
+      "release_time_claims",
+      "require_live_location_window",
+      "qualify_new_release_location",
+      "load_live_policy_baseline",
+      "collect"
+    ],
+    "unchangedOriginalDefinitions": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive",
+      "authenticate_references"
+    ],
+    "unresolved": 29
+  },
+  "policyBindingEvidence": {
+    "fixedFieldComparisons": [
+      {
+        "decodedSHA256": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "decodedUTF8Bytes": 1,
+        "key": "sp",
+        "rawSHA256": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "rawUTF8Bytes": 1
+      },
+      {
+        "decodedSHA256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80",
+        "decodedUTF8Bytes": 10,
+        "key": "sv",
+        "rawSHA256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80",
+        "rawUTF8Bytes": 10
+      },
+      {
+        "decodedSHA256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "decodedUTF8Bytes": 1,
+        "key": "sr",
+        "rawSHA256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "rawUTF8Bytes": 1
+      },
+      {
+        "decodedSHA256": "3e1943522517e81328e3f3f7ea1f0d7fc2ca886dfe1639a7fa6508760d1cee3a",
+        "decodedUTF8Bytes": 5,
+        "key": "spr",
+        "rawSHA256": "3e1943522517e81328e3f3f7ea1f0d7fc2ca886dfe1639a7fa6508760d1cee3a",
+        "rawUTF8Bytes": 5
+      },
+      {
+        "decodedSHA256": "7c777e300ebd955657ff3b96b319f334192ace62ff3216a31342b0315855bb3e",
+        "decodedUTF8Bytes": 42,
+        "key": "rscd",
+        "rawSHA256": "12c72c0eaed92ad6904b7b56cb4e39bd25497e7d708a6ce4774ff3b7f535b2cd",
+        "rawUTF8Bytes": 46
+      },
+      {
+        "decodedSHA256": "1e86d1bc52f24f75cdba3765b30e79519a49e5dc5c0d27605048b15591e07892",
+        "decodedUTF8Bytes": 24,
+        "key": "rsct",
+        "rawSHA256": "9a84483539bbfd9b071fe47353dbb88443731b98b5d93fd22e5736195768e5aa",
+        "rawUTF8Bytes": 26
+      },
+      {
+        "decodedSHA256": "36a11f8045ba1bd050c645e5011971c219c35fa9844d66119d2c0a6e06ebf3b3",
+        "decodedUTF8Bytes": 36,
+        "key": "skoid",
+        "rawSHA256": "36a11f8045ba1bd050c645e5011971c219c35fa9844d66119d2c0a6e06ebf3b3",
+        "rawUTF8Bytes": 36
+      },
+      {
+        "decodedSHA256": "f4c99f7fce1fc7260822d6552b8e0508dd0335a03d66c5eafe36666b2b4a9375",
+        "decodedUTF8Bytes": 36,
+        "key": "sktid",
+        "rawSHA256": "f4c99f7fce1fc7260822d6552b8e0508dd0335a03d66c5eafe36666b2b4a9375",
+        "rawUTF8Bytes": 36
+      },
+      {
+        "decodedSHA256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "decodedUTF8Bytes": 1,
+        "key": "sks",
+        "rawSHA256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "rawUTF8Bytes": 1
+      },
+      {
+        "decodedSHA256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80",
+        "decodedUTF8Bytes": 10,
+        "key": "skv",
+        "rawSHA256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80",
+        "rawUTF8Bytes": 10
+      },
+      {
+        "decodedSHA256": "7c777e300ebd955657ff3b96b319f334192ace62ff3216a31342b0315855bb3e",
+        "decodedUTF8Bytes": 42,
+        "key": "response-content-disposition",
+        "rawSHA256": "c48ce4b3d95a34892d8011d8c18aa9917686b0766a787b5b7ea55a494e9ea69a",
+        "rawUTF8Bytes": 48
+      },
+      {
+        "decodedSHA256": "1e86d1bc52f24f75cdba3765b30e79519a49e5dc5c0d27605048b15591e07892",
+        "decodedUTF8Bytes": 24,
+        "key": "response-content-type",
+        "rawSHA256": "9a84483539bbfd9b071fe47353dbb88443731b98b5d93fd22e5736195768e5aa",
+        "rawUTF8Bytes": 26
+      }
+    ],
+    "policyBytes": 9040,
+    "policySHA256": "34593779f258453108466395464239de43c1cca96371df03ee3e608169153c9a",
+    "queryKeys": [
+      "sp",
+      "sv",
+      "sr",
+      "spr",
+      "se",
+      "rscd",
+      "rsct",
+      "skoid",
+      "sktid",
+      "skt",
+      "ske",
+      "sks",
+      "skv",
+      "sig",
+      "jwt",
+      "response-content-disposition",
+      "response-content-type"
+    ],
+    "savedIntervalBasisSeconds": {
+      "JWT": 1800,
+      "delegation": 3604
+    },
+    "sourceAndPrivateBindingObservation": {
+      "bytes": 6701,
+      "sha256": "2608c53aafb4e3eb2742182b5d9423ef9e8c158f141aefcd40b0be0a8f36f77f"
+    }
+  },
+  "preservedAcceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "executionAuthorizedByPeer": false,
+    "expiredSavedTargetCommit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+    "expiredSavedTargetControls": "8_NOT_RUN",
+    "expiredSavedTargetState": "NO_DISPATCH",
+    "historicalFirstFailureAcceptedRows": 235,
+    "historicalSourceAcceptedRows": 234,
+    "legalClearance": false,
+    "newCustodyRows": 0,
+    "noticeInventoryComplete": false,
+    "previousFailuresRewritten": false,
+    "priorAuxvPatchRecounted": false,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceCheckpointAcceptedRows": 237,
+    "sourceToBinaryProof": false,
+    "totalRows": 266,
+    "unresolvedRows": 29
+  },
+  "privacy": {
+    "frozenSourcePrivacyCheck": "All19 final text blobs were checked against the exact saved target/query/path, signature/JWT/object/tenant values and absolute timestamps; no such private value is embedded.",
+    "keptPrivate": "Complete saved or future Location/query, signatures, opaque asset/object/tenant identifiers, absolute declared times, raw operational argv/environment/PID/job data, reader snapshots and tool records.",
+    "published": "Source identities, logical record roles, safe policy constraints, byte counts/digests, findings and bounded control limitations."
+  },
+  "reviewObservationIdentities": [
+    {
+      "bytes": 286001,
+      "logicalName": "initial-source-snapshot",
+      "sha256": "a1d752042c9a7b73a6d5493dc9b64af3920ffb5e5e3f5973a88fad73314def8c"
+    },
+    {
+      "bytes": 630,
+      "logicalName": "original-main-finding",
+      "sha256": "8770d6df3e9201ab17658e12dca69db8dce632d49341ee27b796ff0185bbc218"
+    },
+    {
+      "bytes": 5084,
+      "logicalName": "original-source-mechanical-proof",
+      "sha256": "07d2236962c590f928f5e9a7edabac2709e6d58995d4110e6c3a5fa3c2074a36"
+    },
+    {
+      "bytes": 331500,
+      "logicalName": "corrected-source-snapshot",
+      "sha256": "7d6ca2d98179a517b850714b55fede7152e4639cf6d562b06cef2296bdb0f12f"
+    },
+    {
+      "bytes": 1086,
+      "logicalName": "fixture-identity-finding",
+      "sha256": "dcbf458f5d4bd8d107c1ae5e2f90e12434970ba83049ff06f329b8b220f15813"
+    },
+    {
+      "bytes": 338322,
+      "logicalName": "final-source-snapshot",
+      "sha256": "a808d1962bf9a52cf501fa536f86881148b9ae5a1749ca2b5abc117f6fa23b04"
+    },
+    {
+      "bytes": 4961,
+      "logicalName": "final-mechanical-proof",
+      "sha256": "925cfe4b4ec387ae1c0b0ce51e18171b7287cbdb1a7ba2da1687519ec58ff548"
+    }
+  ],
+  "reviewScope": [
+    "Frozen source and saved metadata only. Root owns single canonical retention, any controlled-fixture command, capacity/owner admission and any actual operation.",
+    "Read all new helper definitions, the strict transport delta, main admission and focused harness source. Reuse closed original source/reference audits and old control identities without replay.",
+    "Independently compare immutable Git/worktree/manifest bytes, full inverse journals, policy data and private baseline identities. No collector or harness import, no test execution, no HTTP request, no archive body, no live resource/process/job/device query, and no source/root edit."
+  ],
+  "reviewType": "INDEPENDENT_FROZEN_SOURCE_ONLY",
+  "reviewer": "upstream_gate",
+  "reviewerHistory": {
+    "interruptionScope": "Two planned local metadata-reader submissions were interrupted before dispatch by coordination arrivals; no remote result or target action occurred.",
+    "metadataPreparationInterruptions": 2,
+    "observations": "Both blockers are static review findings, not claimed actual collector/control failures. Earlier source commits and the expired-target decision remain immutable.",
+    "originalOperationFailures": 0,
+    "reportWriterStops": [
+      {
+        "classification": "Report writer assumed a list-valued metadata field was a mapping. It stopped before public bundle creation. Corrected by projecting the already frozen named input-binding constants; no source or target operation was repeated.",
+        "originalTargetInvoked": false,
+        "sourceChanged": false
+      }
+    ],
+    "sourceFindings": 2,
+    "sourceFindingsResolvedByDistinctFrozenSuccessors": 2,
+    "targetOrControlReplay": 0
+  },
+  "rootHandoff": "Root retains this safe two-file peer once. No source mutation, duplicate test set, target refresh or execution is authorized by this report.",
+  "schema": 1,
+  "sourceEvolution": [
+    {
+      "commit": "a4d8ccb1e0f45df53387891f5bad1cb79272bc7c",
+      "finding": "Inherited main required the absent redirectPolicy and obsolete REDIRECT_TARGETS, causing a pre-collect schema refusal if executed. It was not executed.",
+      "state": "PRESERVED_SOURCE_REVIEW_BLOCKER"
+    },
+    {
+      "commit": "0824efe03582b5686a2ad4a8f776a6ece9932375",
+      "finding": "Main correctly bound the live policy; the two new main-entry fixture cases substituted OUTPUT while retaining the real plan outputDirectory, so their intended admissions would be masked by the original plan identity guard.",
+      "state": "PRESERVED_COLLECTOR_CORRECTION_WITH_FIXTURE_BLOCKER"
+    },
+    {
+      "commit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
+      "resolution": "Remove only the fixture OUTPUT patch. Collector remains exact0c46cbce; all12 test method bodies remain exact from0824. The mocked collect boundary and absent output-created flag keep main-entry fixtures away from actual output-path operations.",
+      "state": "REVIEWED_FROZEN_SUCCESSOR"
+    }
+  ],
+  "title": "Independent source review: fixed live OpenSSL Location successor"
+}

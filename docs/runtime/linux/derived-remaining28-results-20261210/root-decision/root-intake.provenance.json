@@ -1,0 +1,503 @@
+{
+  "destination": {
+    "bytes": 2841,
+    "path": "root-intake.safe.json",
+    "sha256": "44266ee4ad9771dfe8de47ea5facf16d7ad2693974963118faade1d5a9f868ee"
+  },
+  "directMappingCount": 46,
+  "directMappings": [
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/G0",
+      "source": "original-root-decision",
+      "sourcePointer": "/G0",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/G1",
+      "source": "original-root-decision",
+      "sourcePointer": "/G1",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/G6",
+      "source": "original-root-decision",
+      "sourcePointer": "/G6",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/atUTC",
+      "source": "original-root-decision",
+      "sourcePointer": "/atUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/authority/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 131,
+        "destinationStartByte": 127,
+        "endByteExclusive": 131,
+        "rawToken": "8510",
+        "startByte": 127
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/authority/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/authority/path",
+      "source": "original-root-decision",
+      "sourcePointer": "/authority/path",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/authority/sha256",
+      "source": "original-root-decision",
+      "sourcePointer": "/authority/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/canonicalHeadObserved",
+      "source": "original-root-decision",
+      "sourcePointer": "/canonicalHeadObserved",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/canonicalInputHashBindingsChecked",
+      "numericToken": {
+        "destinationEndByteExclusive": 419,
+        "destinationStartByte": 417,
+        "endByteExclusive": 419,
+        "rawToken": "13",
+        "startByte": 417
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/canonicalInputHashBindingsChecked",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/0/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 473,
+        "destinationStartByte": 469,
+        "endByteExclusive": 532,
+        "rawToken": "4658",
+        "startByte": 528
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/0/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/0/path",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/0/path",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/0/sha256",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/0/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/1/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 636,
+        "destinationStartByte": 631,
+        "endByteExclusive": 695,
+        "rawToken": "35351",
+        "startByte": 690
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/1/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/1/path",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/1/path",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/1/sha256",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/1/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/2/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 796,
+        "destinationStartByte": 791,
+        "endByteExclusive": 855,
+        "rawToken": "14064",
+        "startByte": 850
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/2/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/2/path",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/2/path",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/2/sha256",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/2/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/3/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 964,
+        "destinationStartByte": 961,
+        "endByteExclusive": 1023,
+        "rawToken": "676",
+        "startByte": 1020
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/3/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/3/path",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/3/path",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/copiedOriginalFiles/3/sha256",
+      "source": "original-root-decision",
+      "sourcePointer": "/copiedOriginalFiles/3/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/decision/currentAcceptedCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 1140,
+        "destinationStartByte": 1137,
+        "endByteExclusive": 1199,
+        "rawToken": "238",
+        "startByte": 1196
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/decision/currentAcceptedCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/decision/newCustodyRows",
+      "numericToken": {
+        "destinationEndByteExclusive": 1165,
+        "destinationStartByte": 1164,
+        "endByteExclusive": 1224,
+        "rawToken": "0",
+        "startByte": 1223
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/decision/newCustodyRows",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/decision/productDistributionOrMergeAcceptance",
+      "source": "original-root-decision",
+      "sourcePointer": "/decision/productDistributionOrMergeAcceptance",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/decision/sourceCustodyAccepted",
+      "source": "original-root-decision",
+      "sourcePointer": "/decision/sourceCustodyAccepted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/decision/totalLiteralRows",
+      "numericToken": {
+        "destinationEndByteExclusive": 1281,
+        "destinationStartByte": 1278,
+        "endByteExclusive": 1340,
+        "rawToken": "266",
+        "startByte": 1337
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/decision/totalLiteralRows",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/decision/unresolved",
+      "numericToken": {
+        "destinationEndByteExclusive": 1303,
+        "destinationStartByte": 1301,
+        "endByteExclusive": 1362,
+        "rawToken": "28",
+        "startByte": 1360
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/decision/unresolved",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/decision/workQueueAccepted",
+      "source": "original-root-decision",
+      "sourcePointer": "/decision/workQueueAccepted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/derivationReport/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 1382,
+        "destinationStartByte": 1377,
+        "endByteExclusive": 1441,
+        "rawToken": "14064",
+        "startByte": 1436
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/derivationReport/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/derivationReport/path",
+      "source": "original-root-decision",
+      "sourcePointer": "/derivationReport/path",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/derivationReport/sha256",
+      "source": "original-root-decision",
+      "sourcePointer": "/derivationReport/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/derivedVector/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 1558,
+        "destinationStartByte": 1554,
+        "endByteExclusive": 1617,
+        "rawToken": "4658",
+        "startByte": 1613
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/derivedVector/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/derivedVector/path",
+      "source": "original-root-decision",
+      "sourcePointer": "/derivedVector/path",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/derivedVector/sha256",
+      "source": "original-root-decision",
+      "sourcePointer": "/derivedVector/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/independentRootChecks/0",
+      "source": "original-root-decision",
+      "sourcePointer": "/independentRootChecks/0",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/independentRootChecks/1",
+      "source": "original-root-decision",
+      "sourcePointer": "/independentRootChecks/1",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/independentRootChecks/2",
+      "source": "original-root-decision",
+      "sourcePointer": "/independentRootChecks/2",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/independentRootChecks/3",
+      "source": "original-root-decision",
+      "sourcePointer": "/independentRootChecks/3",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/independentRootChecks/4",
+      "source": "original-root-decision",
+      "sourcePointer": "/independentRootChecks/4",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/reviewBasis",
+      "source": "original-root-decision",
+      "sourcePointer": "/reviewBasis",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/schema",
+      "numericToken": {
+        "destinationEndByteExclusive": 2432,
+        "destinationStartByte": 2431,
+        "endByteExclusive": 2491,
+        "rawToken": "1",
+        "startByte": 2490
+      },
+      "source": "original-root-decision",
+      "sourcePointer": "/schema",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/scopeLimits/0",
+      "source": "original-root-decision",
+      "sourcePointer": "/scopeLimits/0",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/scopeLimits/1",
+      "source": "original-root-decision",
+      "sourcePointer": "/scopeLimits/1",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/scopeLimits/2",
+      "source": "original-root-decision",
+      "sourcePointer": "/scopeLimits/2",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/scopeLimits/3",
+      "source": "original-root-decision",
+      "sourcePointer": "/scopeLimits/3",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "root-intake.safe.json",
+      "destinationPointer": "/state",
+      "source": "original-root-decision",
+      "sourcePointer": "/state",
+      "type": "string"
+    }
+  ],
+  "numericTokenConvention": "UTF8 byte offsets, start inclusive/end exclusive. Every original numeric token remains verbatim; only one nonnumeric field and its whole property line are removed.",
+  "omissions": [
+    {
+      "pointer": "/conversation",
+      "reason": "Operational conversation identifier; this sole field is excluded from the public projection.",
+      "type": "string"
+    }
+  ],
+  "original": {
+    "bytes": 2900,
+    "label": "original-root-decision",
+    "retention": "BYTE_IDENTICAL_PRIVATE",
+    "sha256": "af3e850a0412d64bdfe9d12e7f4caae04dcad8de783b4bc3cdd014232ad67f22"
+  },
+  "originalNumericTokenCount": 13,
+  "privateProof": {
+    "bytes": 1347,
+    "sha256": "ce6a4ad8d41e497c9581b99b3078076c1c12ec270eaa5b88c455aa81b5da6178"
+  },
+  "publicExactNumericTokenCount": 13,
+  "schema": 1,
+  "scope": {
+    "allOtherRawBytesAndTypedValuesUnchanged": true,
+    "canonicalIntake": "ROOT_ONLY_PENDING",
+    "currentCanonicalHeadNotInsertedIntoHistoricalRecord": true,
+    "historicalObservedHeadAndPendingLabelsPreserved": true,
+    "independentPeer": "PENDING_ROOT_ASSIGNMENT",
+    "newCustodyRows": 0,
+    "newRootDecisionOrActualCreated": false,
+    "original2900ByteDecisionUnchanged": true,
+    "rootWorkQueueAcceptancePreserved": true,
+    "sourceCustodyAcceptance": false
+  },
+  "state": "SAFE_PROJECTION_OF_EXACT_ROOT_DECISION_NOT_A_REWRITE"
+}

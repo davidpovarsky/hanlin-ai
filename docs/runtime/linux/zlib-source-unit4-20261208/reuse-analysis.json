@@ -1,0 +1,33 @@
+{
+  "changedTopLevelDefinitionsAST": [
+    "authenticate_references",
+    "collect",
+    "inspect_archive",
+    "main"
+  ],
+  "method": "Read/AST parse only; neither collector is imported or invoked.",
+  "networkRequests": 0,
+  "newCollectorSHA256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5",
+  "newTopLevelDefinitions": [],
+  "originalCollectorSHA256": "6e817f9b30604416f945ec2343fb94cc6a4d883e5054e7ad59b976f7cb7f5815",
+  "proposedArchiveMemberExtraction": 0,
+  "proposedNativeExecutions": 0,
+  "schema": 1,
+  "sourceReferenceCommit": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
+  "testsExecuted": 0,
+  "unchangedTopLevelDefinitionsAST": [
+    "Refusal",
+    "digest_file",
+    "git",
+    "git_blob",
+    "physical_tar_inventory",
+    "read_blob",
+    "require",
+    "safe_link",
+    "safe_name",
+    "sha",
+    "storage_observation",
+    "utc",
+    "write_json"
+  ]
+}

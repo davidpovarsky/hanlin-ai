@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "stage": "RED_CHILD_EXIT_BEFORE_OWNED_SIGNAL",
+  "selected_tests": [
+    "test_vmm.OwnershipControls.test_start_hook_error_survives_child_exit_before_owned_signal"
+  ],
+  "started_at": "2026-12-13T03:59:37.822837+00:00",
+  "finished_at": "2026-12-13T03:59:37.932999+00:00",
+  "elapsed_seconds": 0.11015929200220853,
+  "tests_run": 1,
+  "failures": 1,
+  "errors": 0,
+  "skips": 0,
+  "tests": [
+    {
+      "id": "test_vmm.OwnershipControls.test_start_hook_error_survives_child_exit_before_owned_signal",
+      "status": "FAILED",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/aacc42e7b21c/guy_poc_cleanup_race/source/Scripts/Runtime/linux-poc/test_vmm.py\", line 291, in test_start_hook_error_survives_child_exit_before_owned_signal\n    self.assertEqual(\nAssertionError: Tuples differ: (False, []) != (True, [call(timeout=5)])\n\nFirst differing element 0:\nFalse\nTrue\n\n- (False, [])\n+ (True, [call(timeout=5)]) : A child exit during owned signaling must preserve the start error and still reap that child\n"
+    }
+  ],
+  "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "max_rss_bytes": 23474176,
+  "loaded_source_modules": [
+    {
+      "module": "run_poc",
+      "path": "run_poc.py",
+      "bytes": 25117,
+      "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935"
+    },
+    {
+      "module": "candidate_identity",
+      "path": "candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "module": "rehearsal_driver",
+      "path": "rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "module": "vmm_driver",
+      "path": "vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+    },
+    {
+      "module": "test_vmm",
+      "path": "test_vmm.py",
+      "bytes": 50202,
+      "sha256": "354efa6da336edbd0c3834f6074be4a6f2274bbcd9b77d2b0f6a88a30ad41304"
+    }
+  ],
+  "scope": "mocked Popen/poll/wait/signal endpoints; real isolated receipt writes; control-flow proof only, no actual OS child/engine/guest/network/native execution"
+}

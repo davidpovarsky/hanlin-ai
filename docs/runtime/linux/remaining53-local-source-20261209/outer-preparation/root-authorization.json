@@ -1,0 +1,38 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "authorizedBy": "/root under explicit execution-owner authorization",
+  "authorizedUTC": "2026-12-09T03:51:45.569034+00:00",
+  "automaticRetry": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "eachOriginalOuterSeconds": 600,
+  "freeDiskBytes": 11132981248,
+  "maximumTotalRequests": 53,
+  "noArchiveOrPatchExecution": true,
+  "order": [
+    "ada",
+    "bash",
+    "gcc-01",
+    "gcc-02",
+    "git",
+    "openssl",
+    "zstd"
+  ],
+  "outerManifestSHA256": "cda89ce1ed570ddbbf28bb89ec932f4671bb5c45e41d993aa4746fe0ec6b4ce4",
+  "ownedEnvelopeBytes": 536870912,
+  "publicationBoundary": {
+    "head": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+    "readbackVerified": true,
+    "terminalSHA256": "d54ea8ff96a17bb39a4bbd951a35e70b0db5929a4466e47b45b39797845b6a62"
+  },
+  "rootAloneDispatchesIndividually": true,
+  "rootRequiredFreeBytesIncludingEnvelope": 6979321856,
+  "schema": 1,
+  "sentinelTimeoutSeconds": 660,
+  "signalHandlingUnchanged": true,
+  "sourceCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "sourceReviewSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+  "status": "AUTHORIZED_ONCE_NOT_YET_EXECUTED",
+  "stopAfterFirstNonAcceptingOrUnknown": true
+}

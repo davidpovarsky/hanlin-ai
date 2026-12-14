@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796777680.4678242,
+    "duration_s": 3.1,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T00:54:43.618079+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_d257c5a6411b",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"actions\": [], \"argv\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collect_support.py\", \"--execute-authorized-once\", \"--expected-commit\", \"1b41c57d91f5c14eaff36560eb115fe2b5c9c894\", \"--expected-spec-sha256\", \"668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e\"], \"collector.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"collector.stdout\": {\"bytes\": 1594, \"sha256\": \"16916bf9f839ea09df0849fa1c56728a94ecde5ebfb758b83821f7787d6279a9\"}, \"collectorSHA256\": \"078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0\", \"cwd\": \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81\", \"elapsedSeconds\": 2.9790470840000003, \"environment\": {\"GIT_CONFIG_GLOBAL\": \"/dev/null\", \"GIT_CONFIG_NOSYSTEM\": \"1\", \"GIT_TERMINAL_PROMPT\": \"0\", \"LANG\": \"C\", \"LC_ALL\": \"C\", \"PATH\": \"/usr/bin:/bin:/usr/sbin:/sbin\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONNOUSERSITE\": \"1\", \"TMPDIR\": \"/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81/tmp\"}, \"exitCode\": 0, \"expectedCommit\": \"1b41c57d91f5c14eaff36560eb115fe2b5c9c894\", \"finishedUTC\": \"2026-12-09T00:54:43.608476+00:00\", \"independentSourceReviewSHA256\": \"b78b0180ca31b460d77cb30278de2d9478aeb16a8cc88307591af2c55be38291\", \"killGraceSeconds\": 5, \"outerProcessDeadlineSeconds\": 600, \"ownedLeaderExited\": true, \"pgid\": 96751, \"pid\": 96751, \"retryCount\": 0, \"schema\": 1, \"sourceUnchangedAfter\": true, \"specSHA256\": \"668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e\", \"specUnchangedAfter\": true, \"startedUTC\": \"2026-12-09T00:54:40.629270+00:00\", \"terminationGraceSeconds\": 10, \"unit\": \"ORIGINAL_BZIP2_LOCAL_INPUTS_PROFILE\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-09T00:54:40.515715+00:00",
+    "status": "succeeded",
+    "timeout_s": 640,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

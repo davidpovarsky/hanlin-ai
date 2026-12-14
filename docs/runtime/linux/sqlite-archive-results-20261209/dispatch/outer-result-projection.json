@@ -1,0 +1,42 @@
+{
+  "actions": [],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 5602,
+    "sha256": "479543c7ae88849c49180160b149676f8126c4269bf51aea5c66af3ad18ce26c"
+  },
+  "collectorSHA256": "f8114b7d82e808d926a9daab54b47aedae35127b547fc03e1cc0e5597b69396d",
+  "elapsedSeconds": 1.668271459,
+  "exitCode": 0,
+  "expectedCommit": "5555807e201888e4677ea86c3916ab50dc09f8e3",
+  "finishedUTC": "2026-12-09T07:17:27.705908+00:00",
+  "killGraceSeconds": 5,
+  "originalRecordUnchanged": true,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "planSHA256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a",
+  "planUnchangedAfter": true,
+  "privateFieldsOmitted": [
+    "argv",
+    "cwd",
+    "environment",
+    "pgid",
+    "pid"
+  ],
+  "privateOmittedFieldValuesNotPublished": true,
+  "projectionOf": {
+    "bytes": 1953,
+    "logicalRecord": "dispatch-result.json",
+    "sha256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d"
+  },
+  "retryCount": 0,
+  "rootReviewSHA256": "2d74b9487da31576056da7c28eab644e7c0a41238d593a343452f075f65af966",
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-09T07:17:26.037565+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_SQLITE_ORIGINAL_SOURCE"
+}

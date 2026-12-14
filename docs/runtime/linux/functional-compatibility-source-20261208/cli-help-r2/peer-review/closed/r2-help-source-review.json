@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "reviewedAtUTC": "2026-12-08T18:01:32Z",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS",
+  "scope": "Independent read-only review of the narrow help-semantics correction after the retained first failure. No execution result or dispatch authorization.",
+  "controller": {
+    "commit": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+    "parentClosureCommit": "d4c02253c7c772a7758e419ae07cc0ff92b8831c",
+    "workspace": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "specificationPath": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r2.json",
+    "specificationSHA256": "dfb2793687ada434e7a0e049f76333b3d89ee7b5ecaafce4d91ff210b52c796b",
+    "runID": "compatibility-0804-ff770f81-r2",
+    "sourceBindings": [
+      {
+        "path": "Sources/HanlinLinuxUpstreamPOC/main.swift",
+        "bytes": 79643,
+        "sha256": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "candidate_identity.py",
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "compatibility/catalog.json",
+        "bytes": 46074,
+        "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "compatibility/fixtures.json",
+        "bytes": 3110,
+        "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "compatibility/installed-rootfs.db",
+        "bytes": 15104,
+        "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "compatibility_contract.py",
+        "bytes": 19975,
+        "sha256": "5f012490fcb5b4bfc855516a479acacc69df7a3c67da9f249aa7216b9c9e625a",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "compatibility_driver.py",
+        "bytes": 20248,
+        "sha256": "bd3dbcbdbd2899c9c8762d991c5b19ea68219bc8970a6acb9bea3108ce706cf4",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "pairing_driver.py",
+        "bytes": 30532,
+        "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "rehearsal_driver.py",
+        "bytes": 18624,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "run_poc.py",
+        "bytes": 25105,
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "matchesSpec": true,
+        "matchesGit": true
+      },
+      {
+        "path": "vmm_driver.py",
+        "bytes": 35819,
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "matchesSpec": true,
+        "matchesGit": true
+      }
+    ],
+    "observedGitStatus": "No tracked modifications; only the existing untracked .storage-pin."
+  },
+  "preservedFirstFailure": {
+    "sentinelJobID": "job_77731285f61f",
+    "runID": "compatibility-0804-ff770f81-r1",
+    "outcome": "FAILED_HELP_EXIT_ASSUMPTION",
+    "closureCommit": "d4c02253c7c772a7758e419ae07cc0ff92b8831c",
+    "reviewSHA256": "bca1c56fc7dd630aa0b35ba234704945e0b563062803cd7a2b44bcbeab0d4f1d",
+    "separateInputCloseoutAddendumSHA256": "121596d33c83cc4ee4ac083b3ec52e641b8026b468dbb7f99905601adb232f2e",
+    "note": "R1 raw receipts and result review remain unchanged. Original help returned1; no package or seven-tool compatibility outcome was reached."
+  },
+  "inspectedChange": {
+    "codeFiles": [
+      "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "Scripts/Runtime/linux-poc/test_compatibility.py"
+    ],
+    "exactHelpExceptions": [
+      {
+        "id": "apk-help",
+        "argv": [
+          "/sbin/apk",
+          "--help"
+        ],
+        "expectedExit": 1
+      },
+      {
+        "id": "apk-help-add",
+        "argv": [
+          "/sbin/apk",
+          "add",
+          "--help"
+        ],
+        "expectedExit": 1
+      },
+      {
+        "id": "apk-help-query",
+        "argv": [
+          "/sbin/apk",
+          "query",
+          "--help"
+        ],
+        "expectedExit": 1
+      },
+      {
+        "id": "apk-help-fetch",
+        "argv": [
+          "/sbin/apk",
+          "fetch",
+          "--help"
+        ],
+        "expectedExit": 1
+      },
+      {
+        "id": "apk-help-verify",
+        "argv": [
+          "/sbin/apk",
+          "verify",
+          "--help"
+        ],
+        "expectedExit": 1
+      }
+    ],
+    "otherCommandsExpectedExit": 0,
+    "protections": [
+      "Both Swift execution validation and Python raw-evidence validation bind the nonzero exception to the exact predeclared ID and argv.",
+      "An unknown apk-help prefix or a relabeled help argv is rejected. No general acceptance of exit1 was added.",
+      "Timeouts, signals, mismatched shell and process status remain rejected.",
+      "All help streams require empty stderr and the exact observed version/architecture prefix.",
+      "Top-level help qualifies only command-list usage, expected named commands and the original footer.",
+      "Global flags and simulate must appear in add help with GLOBAL/COMMIT headings; query requires its own QUERY group; fetch and verify require correct named usage and GLOBAL heading.",
+      "Required flags are matched at actual option-line token boundaries, not by substring or unrelated descriptive text.",
+      "No verbosity workaround, signature bypass, package pin substitution or automatic retry was added."
+    ]
+  },
+  "originalHelpSource": {
+    "revision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+    "apkSourceSHA256": "929d3ae791aaf8fa7f3ae0881e307822ca0b38bb08a3debc23038d4d7115e5d9",
+    "renderer": {
+      "path": "src/applet.c",
+      "bytes": 2322,
+      "sha256": "d8509c12a07c2344837539dc5e8a1aeebcf74d7abafa13e75600313910d93011",
+      "facts": [
+        "is_group36-44 selects APK only without an applet; named applet selects own group, GLOBAL and enabled COMMIT/QUERY groups.",
+        "apk_applet_help63-82 selects and writes those groups without reading verbosity."
+      ]
+    },
+    "parser": {
+      "path": "src/genhelp.lua",
+      "bytes": 5497,
+      "sha256": "51b6405b4a84e937a8102306b21bb77b186fb33db72334ac7d4df79252b463bb",
+      "facts": [
+        "SYNOPSIS60-63 supplies Usage prefix.",
+        "OPTIONS93-100 retains option names; parse_default107-142 removes scdoc formatting and preserves group names.",
+        "parse_header145-151 derives named applet identity."
+      ]
+    },
+    "generator": {
+      "path": "src/help/gen_help.lua",
+      "bytes": 4066,
+      "sha256": "a36088ce1f6345a4ec1db0113bc2a5695af74b7d0af29481b8b0019a798b9ee4",
+      "facts": [
+        "render_options35-59 writes Capitalized group options headings and exactly two leading spaces before option names.",
+        "render81-114 emits original Usage and command descriptions; option groups are separate records.",
+        "render_footer64-65 supplies original man footer; no verbosity-dependent generation."
+      ]
+    },
+    "meson": {
+      "path": "src/help/meson.build",
+      "bytes": 357,
+      "sha256": "1339c24117e26406b3fa45b3db7339359e23b24575ac3b4b024f3b7fc2c72dc5",
+      "fact": "Original help target consumes original man_files through the retained generator; fallback is explicitly NO_HELP."
+    },
+    "allFourReferencesMatchRetainedOriginalAPIBodySHA256AndGitBlob": true,
+    "previousVendorPatchBinding": "Installed apk-tools3.0.11-r0 aports2352a603 patch changes only repository cache-name hash and preupgrade token; it does not alter these help semantics.",
+    "originalExitPath": "apk.c145-146 returns-ENOTSUP for help; parse591-592 routes to usage300-305 which returns1. --version216-218 uses-ESHUTDOWN mapped to0 at686.",
+    "executionQualificationLimit": "Named applet help for r2 has not yet executed. The correction is supported by exact original source and the actual r1 top-level help output, not fabricated runtime output."
+  },
+  "unchanged": {
+    "driverSHA256": "bd3dbcbdbd2899c9c8762d991c5b19ea68219bc8970a6acb9bea3108ce706cf4",
+    "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "sharedWatchdogSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "fixtureManifestSHA256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "catalogSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "scope": "Original producer/framework/rootfs inputs, signed-index pins, all11 fixtures, original package query/simulation/fetch/verify/install commands, six stages, budgets, private-environment construction, cancellation/owned cleanup and all prior canonical modes are unchanged by this diff."
+  },
+  "ownerControlEvidence": {
+    "receiptSHA256": "9fd74cb6c58b2a11434e8a579b2d89d9a4a42b6970abfd1e82b30e5b14f14287",
+    "stderrSHA256": "c98a98b8d436717a3561526a77fcfc44361f6e3280006dfff756573655c280f2",
+    "actualStartedAtUTC": "2026-12-08T17:58:08.520074Z",
+    "actualEndedAtUTC": "2026-12-08T17:58:08.685186Z",
+    "directlyAffectedPureControls": 8,
+    "observedReturncode": 0,
+    "reviewerReran": false,
+    "scope": "Three added meaningful tests cover exact help status, relabeling/normal-command rejection, and help groups/diagnostics/token boundaries; other affected source-preservation controls included. This is not a complete rerun or actual package/runtime evidence."
+  },
+  "prerequisitesForNewOperation": [
+    "Root separately authorizes one new attempt; this review itself authorizes none.",
+    "Retain this exact review, use a distinct fresh r2 workspace/run ID and recheck exact frozen source/spec bytes, original closed inputs and current capacity before dispatch.",
+    "Preserve every first failure and all original r1 evidence; no automatic replay or replacement.",
+    "Only actual r2 stage/command/payload/tool evidence may advance the compatibility result."
+  ],
+  "findings": [],
+  "reviewerActions": {
+    "sourceEdits": 0,
+    "tests": 0,
+    "compilerInvocations": 0,
+    "guestInvocations": 0,
+    "packageCommands": 0,
+    "downloads": 0,
+    "networkProbes": 0,
+    "archiveUploads": 0
+  },
+  "acceptance": {
+    "runtimeVerified": false,
+    "compatibilityPassed": false,
+    "product": false,
+    "physicalDevice": false,
+    "security": false,
+    "license": false,
+    "distribution": false
+  }
+}
+

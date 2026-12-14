@@ -1,0 +1,82 @@
+{
+  "acceptedEvidenceFiles": [
+    {
+      "bytes": 10533,
+      "path": "docs/runtime/linux/upstream-activation-offline-readiness-20261210/upstream-activation-and-offline-readiness.json",
+      "sha256": "418bc9c484d6cde12fa9a2db707fb2b363c5604ad29e56ad46f93ffac2dcb23d"
+    },
+    {
+      "bytes": 224,
+      "path": "docs/runtime/linux/upstream-activation-offline-readiness-20261210/manifest.json",
+      "sha256": "dea1cc8448864c727281fad7474a8def3fa99330349702ba26d44cedf5e77296"
+    },
+    {
+      "bytes": 26076,
+      "path": "docs/runtime/linux/remaining26-execution-assessment-20261210/remaining26-assessment.public.json",
+      "sha256": "1ef144c9d3b243b77e7762692e26feff2db724f2445836dc4b4071cf214a8417"
+    },
+    {
+      "bytes": 3347,
+      "path": "docs/runtime/linux/remaining26-execution-assessment-20261210/README.md",
+      "sha256": "8f7f59610545ea48311eb926a2db99ddf7bf5eb64fc8a848745c6382a198396d"
+    },
+    {
+      "bytes": 379,
+      "path": "docs/runtime/linux/remaining26-execution-assessment-20261210/manifest.json",
+      "sha256": "d657c4557d0cdfa8a2231cb6798bec40522d1d2ed48d11cd53d1cd7f68410e24"
+    }
+  ],
+  "canonicalBase": "e51263cc3eb90af57ea0430e8784607f6d223b5a",
+  "currentAcceptedCustody": 240,
+  "kind": "RootAcceptanceOfClosedRemaining26AndUpdaterSourceEvidence",
+  "latestSeparateEvents": {
+    "archiveTransferred": false,
+    "downloadURLIssued": false,
+    "llhttpLocalRoute": "CONDITIONAL_SOURCE_FEASIBILITY_ONLY",
+    "llhttpOneOriginalDownloadLinkAttempt": "PERMISSION_DENIED_CANNOT_STAT_SOURCE_UNIX_PERMISSIONS",
+    "noTargetActual": true,
+    "noTransferWorkaround": true,
+    "simdjson32Actual": "NOT_ADMITTED_AT_SAVED_1035_RESOURCE_OBSERVATION",
+    "simdjson32SourceJoinedAt": "d2b9d1a1c3e9ef476eebedfbad7c98a2c0538a45",
+    "sourceQualificationMustRefreshCanonicalBeforeActual": true
+  },
+  "limits": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "noCompleteEngineBenchmarkOrDeviceAcceptance": true,
+    "noEngineRemovedOrReplaced": true,
+    "noNewRuntimePermissionQueuePackageManagerOrUpdater": true,
+    "noProductChange": true,
+    "noSignedBuildOrTestFlight": true
+  },
+  "newCustodyRows": 0,
+  "preservedAuthoritySHA256": "6b8c8919f9c265b441813037f78fc5b66aabe881a5548271448d3e148ebb1752",
+  "preservedRemainingVectorSHA256": "55cd6232e769c144676f979b787b31cc9d13fae215cf2f68932b9e93a331782f",
+  "remainingAssessment": {
+    "all26IdentityTuplesAndOrderEqualCanonicalVector": true,
+    "laterEventsNotInsertedIntoOriginalProjection": true,
+    "originalPrivateAssessmentBytes": 21104,
+    "originalPrivateAssessmentSHA256": "b9b55dacd343c2dea505d4e9e721bc4a6a36d3f94a6df438af6cf7b6975bb037",
+    "originalSnapshotPreserved": true,
+    "originalSourceAuditNotRepeated": true,
+    "privateOperationalPathsRemoved": true
+  },
+  "schemaVersion": 1,
+  "status": "EVIDENCE_ONLY_NO_NEW_CUSTODY",
+  "totalLiteralRows": 266,
+  "unresolved": 26,
+  "updater": {
+    "automaticHandoffProtectedMergeAndRollbackStillSeparateAcceptance": true,
+    "dedicatedCredentialContract": "Repository Administration:read for exact owned repository/base, via existing HANLIN_UPSTREAM_PROTECTION_READ_TOKEN secret",
+    "freshDefaultMainOrLiveConfigurationNotEstablished": true,
+    "historicalNotConfiguredNotRestatedAsCurrentAbsence": true,
+    "implementationCommit": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+    "newDistinctUnrunOfflineRegression": "NONE_ESTABLISHED_IN_SELECTED_SAVED_EVIDENCE",
+    "original71And93TestPacketsNotAddedTogetherOrRerun": true,
+    "originalSavedConsumerMappingsAlreadyPresent": true,
+    "prior153CandidateChecksNotRerun": true,
+    "savedWorkflowCommit": "64be999747d2c9cf547f97235b06fdbf7316c040",
+    "trustedSourceContract": "Reviewed immutable 40-hex HANLIN_UPSTREAM_TRUSTED_SHA"
+  }
+}

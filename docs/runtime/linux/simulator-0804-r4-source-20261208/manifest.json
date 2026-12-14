@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "bytes": 2461,
+      "path": "README.md",
+      "sha256": "6d24eb8eea68cb8ca63090416e42bfda0313def80d59ab8bc40060e7632999b6"
+    },
+    {
+      "bytes": 4828,
+      "path": "dispatcher-r3-to-r4.diff",
+      "sha256": "159d49c5c2fe78755861e79dc83c7f1e6745fc4b896a086d9b246ff059fd5df2"
+    },
+    {
+      "bytes": 1605,
+      "path": "review-retention.json",
+      "sha256": "b16d404d3efd5cc185d0c27e7911df149193a4a44c1c7e30af1dcd9bf69e665e"
+    },
+    {
+      "bytes": 4100,
+      "path": "source-qualification.json",
+      "sha256": "2301f69139646c50ad1df105a8d2afd2473ea30e20cae9d44f74689cc6f80946"
+    },
+    {
+      "bytes": 2617,
+      "path": "source-review/closed/simulator-0804-r4-source-review-manifest.json",
+      "sha256": "b9c86156253ab0c5fe6a78fa14b4dc309ba24c6add3373a2199f9e6229093509"
+    },
+    {
+      "bytes": 27463,
+      "path": "source-review/closed/simulator-0804-r4-source-review.json",
+      "sha256": "72d5f67d84290939762835f8dfc0c6ed7b58cb4939d2b3350ba36e17721d2991"
+    },
+    {
+      "bytes": 14063,
+      "path": "source-review/simulator-0804-r4-source-observations/close-r4-source-review.py",
+      "sha256": "6c85f5fc835a6623aac603763da914bc2217d93e24d72c02a7df2f4b4687b609"
+    },
+    {
+      "bytes": 2192,
+      "path": "source-review/simulator-0804-r4-source-observations/corrected-supplemental-display-reader-result.json",
+      "sha256": "6edcbbad30cb91b5500b1c14213251fe654049395058a86440c8e43b0665a03e"
+    },
+    {
+      "bytes": 10732,
+      "path": "source-review/simulator-0804-r4-source-observations/derive-r4-source-bindings.py",
+      "sha256": "91096c8104d09544111dc2fcff11df8b375fc6350f7a0f89edbe49ff718efd72"
+    },
+    {
+      "bytes": 8806,
+      "path": "source-review/simulator-0804-r4-source-observations/derived-r4-source-bindings.json",
+      "sha256": "9c89fcfb3f060bde04fd701dace28d490aa4c8b4e0e56aa38a790c0d7f67dcea"
+    },
+    {
+      "bytes": 441,
+      "path": "source-review/simulator-0804-r4-source-observations/derived-reader-result.json",
+      "sha256": "4bc0845cdae182825e1bf5d0f9f8ba5730309e627c70e7163a85eb077d3ae7f7"
+    },
+    {
+      "bytes": 60920,
+      "path": "source-review/simulator-0804-r4-source-observations/frozen-controller-and-unchanged-identities.json",
+      "sha256": "55e7b2ebcfefb95f829c6ca5c3e2712284d1ad87016449d3d041ce442fc1fb3e"
+    },
+    {
+      "bytes": 33423,
+      "path": "source-review/simulator-0804-r4-source-observations/frozen-source-inventory-spec-and-docs.json",
+      "sha256": "802ddac626481da6320f0299674d1c05fabf14f15d34faefcd3bf1d5c72249c1"
+    },
+    {
+      "bytes": 6126,
+      "path": "source-review/simulator-0804-r4-source-observations/full-commit-scope-and-preparation-identity.json",
+      "sha256": "8e40c31e0bf7fdc876dd26097a84435baf2ee3262da05c6eb13c31e3ce6c3604"
+    },
+    {
+      "bytes": 1108,
+      "path": "source-review/simulator-0804-r4-source-observations/supplemental-display-reader-error.json",
+      "sha256": "00c8332dd800f312f495e4c937e3e71b4babf2cdbf1c4dd2679948cd7ab9a395"
+    }
+  ],
+  "schema": 1,
+  "scope": "R4 readiness-only source preparation, static comparisons and exact independent source-review custody; no actual operation"
+}

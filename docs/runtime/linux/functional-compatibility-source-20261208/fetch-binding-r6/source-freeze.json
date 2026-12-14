@@ -1,0 +1,32 @@
+{
+  "affected_control_exit": 0,
+  "affected_control_methods_executed": 11,
+  "based_on_commit": "9851ae7dbce0aedfaafd382e0f1ee26c94fb9004",
+  "full_module_replayed": false,
+  "guest_fixtures_unchanged": true,
+  "metadata_proof_derivation": "derive_fetch_binding.py",
+  "native_package_or_engine_execution": false,
+  "original_producer_or_runtime_modified": false,
+  "proof_fixture_bytes": 28884,
+  "recordedUTC": "2026-12-08T19:42:53.678416+00:00",
+  "root_execution_authorization": false,
+  "schema": 1,
+  "source_files_sha256": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "compatibility/catalog.json": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "compatibility/fetch-name-bindings.json": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+    "compatibility/fixtures.json": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "compatibility/installed-rootfs.db": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "compatibility_contract.py": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9",
+    "compatibility_driver.py": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "spec_sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
+  "status": "SOURCE_ONLY_FROZEN_PENDING_INDEPENDENT_REVIEW",
+  "test_method_count": 44,
+  "test_module_sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+}

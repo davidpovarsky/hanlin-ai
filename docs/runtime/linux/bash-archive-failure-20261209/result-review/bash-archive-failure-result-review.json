@@ -1,0 +1,343 @@
+{
+  "bindings": {
+    "authorizationSHA256": "ca759a637246821335124032ca83bf01446332fd60f371af03228e2886aef9d8",
+    "canonicalMetadataBodiesRehashed": 18,
+    "capturedPlanAndReferencesByteEqualCanonicalMetadata": true,
+    "capturedTextFilesRehashed": 4,
+    "capturedTotalBytes": 22100,
+    "collectorSource": {
+      "bytes": 34653,
+      "executedCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+      "gitBlobID": "118e147eb18ebf5254aaedf67f534fcc8e7b7320",
+      "sha256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e"
+    },
+    "declaredCaptureFiles": 4,
+    "derivedFieldMappings": 1,
+    "derivedMapping": {
+      "method": "The saved later numeric-PID probe has exit 1 with empty stdout and stderr. The derived boolean is limited to that recorded observation.",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/savedLaterNumericPIDAbsent"
+    },
+    "directFieldMappings": 184,
+    "exactOriginalFloatTokens": [
+      {
+        "originalJSONNumber": "0.612791208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.611281958",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/workElapsedSeconds",
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.84550425",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/outer-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.97",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/terminal-projection.json",
+        "publicPointer": "/duration_s",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.612791208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/cleanup-projection.json",
+        "publicPointer": "/collectorSeconds",
+        "sourcePointer": "/collectorSeconds",
+        "sourceRecord": "root-closeout.json"
+      },
+      {
+        "originalJSONNumber": "0.612791208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/collectorDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.84550425",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/outerDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.97",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/terminalDurationSeconds",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      }
+    ],
+    "failedCaptureManifestSHA256": "c468d830c69999805c5daee6f6ace408633c612be12daab2d23e85b38cd9a40d",
+    "immutableGitBindingBreakdown": {
+      "collectorIdentityOnly": 1,
+      "executedSourcePlanReferencesAndCollector": 3,
+      "ledgerAuthorityIdentities": 2,
+      "originalRecipeAndLedgerReferenceIdentitiesOnly": 7,
+      "savedCanonicalMetadata": 18
+    },
+    "immutableGitPathAndBlobBindings": 31,
+    "noBodyOrEmptyBodyIdentityIncluded": true,
+    "outerSourceSHA256": "eb1b8f92d69b526ad7b8bd05b691dceaed375a1c08381eb28a2cdf92cc5dadc9",
+    "plan": {
+      "bytes": 11786,
+      "sha256": "4a925dc6e928015a82cd1c0212aeeec18b180db353552a2cce28d5e9ec5a213f"
+    },
+    "publicCanonicalMetadataReferences": 13,
+    "rawReceiptSHA256": "0634302ef6f21b6a38f3d2e06ae47fd73b9b196581a39e8af2c26fcc48a736d0",
+    "recipeBodiesAndCollectorBodyReopenedForThisPeer": false,
+    "rootCloseoutSHA256": "18df1bb703c5e482c1ff3427b3a2fca89b111ac06cbef8e9c3cdcbe9717c1300",
+    "savedRawTextRecordsRehashed": 11,
+    "sourcePeerSHA256": "a3d67065c4ae713edea6965786d2fec7ff88eddde3fd4d7d2fb5f6fbd0546efd",
+    "stdoutToReceipt": {
+      "allTypedFieldsEqual": true,
+      "identityAttachmentMatchesRawReceipt": true,
+      "soleAdditionalField": "receiptIdentity"
+    },
+    "terminalSHA256": "11917fc1c797227264a852dbb9b6331a1c626ce6eaf3d41e77ecbb1c3187e5ac",
+    "terminalToOuter": {
+      "parsedTypedValuesAndAllNumberTokensEqual": true,
+      "savedDispatch": {
+        "bytes": 1942,
+        "sha256": "54cf1f9d1cc542d96baa6adecc7caafb9ab9542bfb708a94bba3a91d778f53a5"
+      },
+      "serializationBytesEqual": false,
+      "terminalOutput": {
+        "bytes": 1781,
+        "sha256": "f9c12328b6baa1a8e29ae05d895d6d1d88a37f4c1ac130028ac167e5ff147354"
+      }
+    },
+    "totalFieldMappings": 185
+  },
+  "blockingFindings": [],
+  "cleanup": {
+    "acceptedForSerialNextDecision": true,
+    "arbitraryDescendantClearanceClaimed": false,
+    "evidence": "Saved original root closeout and outer record only.",
+    "freshProcessObservation": false,
+    "normalLeaderReaped": true,
+    "operationalCloseoutNotSourceCustodyAcceptance": true,
+    "ownedTemporaryDirectoryRecordedEmpty": true,
+    "savedLaterNumericPIDAbsent": true,
+    "sourceAndPlanRecordedUnchanged": true
+  },
+  "evidence": {
+    "authorPrivateIndexesSnapshot": {
+      "bytes": 17029,
+      "sha256": "10da29340fd52e643697bb6cd1c16de9f9dc9875957522e5fe3dc1a223474eaa"
+    },
+    "authorPrivateManifestIdentity": {
+      "bytes": 4158,
+      "scope": "The manifest index and selected saved observations were verified. Author readers were not rerun.",
+      "sha256": "a48ccab929e3c8ec1e72cbf923fe90338d82ef07bb27682305b0d41786320e68"
+    },
+    "independentBindingsObservation": {
+      "bytes": 70492,
+      "sha256": "8eafcd503cff58e5dde364f5a0bfb5e2296035ca9cfa084f87ddc1b691a6a314"
+    },
+    "retainedAuthorObservationsSnapshot": {
+      "bytes": 248448,
+      "sha256": "88d79d69e5adeeb9cabef3add0337ab9e55113806d46929c33c48fd7055a2fc2"
+    },
+    "reused235AuthoritySnapshot": {
+      "bytes": 157173,
+      "sha256": "bf5641f585c7e01d265743869365dbb3b1042627ec7b5989be6e511cd35007af"
+    },
+    "safeSnapshot": {
+      "bytes": 112463,
+      "sha256": "e000f69bde1fa1105c8e95e9f7a0dd74824b5fd5afdcdf5371fb4f37f7cc17cb"
+    }
+  },
+  "history": {
+    "authorHistoryIdentity": {
+      "bytes": 2420,
+      "sha256": "71f6521475e0ffe202576bdf633060e45d9a2ef4360be0f7c77832c58206b089"
+    },
+    "authorOnlyStopsPreserved": [
+      {
+        "classification": "AUTHOR_DISPLAY_ONLY_SCHEMA_ASSUMPTION",
+        "detail": "Display treated saved safeHeaders list as dictionary; continuation used saved snapshot and original root integer. Headers remain private.",
+        "originalOperationReplayed": false,
+        "stage": "After saving four-text capture snapshot, before public projection or worktree"
+      },
+      {
+        "classification": "PRE_TOOL_SOURCE_COMPOSITION_STOP",
+        "detail": "README backticks ended the raw-string literal; composition was corrected before any remote reader invocation or public writes.",
+        "originalOperationReplayed": false,
+        "stage": "JavaScript parsing before Sentinel invocation"
+      }
+    ],
+    "distinctTaskBoundary": "The reviewer separately authored an unexecuted 16 MiB successor after root authorization. This peer reviews only the old source authored by a different owner and the unchanged first-attempt result; it does not review or accept the successor.",
+    "originalFailureUnchanged": true,
+    "originalPreoperationAuthorizationAndPendingReviewLabelsRemainHistorical": true,
+    "originalSourcePreparationHistoryUnchanged": true,
+    "reviewerOriginalOperationReplayed": false,
+    "reviewerSavedRecordValidationStatus": "PASSED_FIRST_INDEPENDENT_BINDINGS_READER"
+  },
+  "ledger": {
+    "absenceFromHistorical234": "Inherited from the already qualified frozen source-scope baseline; no new full-ledger reconstruction.",
+    "addedIdentities": [],
+    "afterAccepted": 235,
+    "afterUnresolved": 31,
+    "alreadyAcceptedOtherInputsNotRecounted": 12,
+    "authority": {
+      "bytes": 11089,
+      "fields": {
+        "currentAcceptedCustody": 235,
+        "custodyAfter": 235,
+        "custodyBefore": 234,
+        "newDistinctCustodyRows": 1,
+        "unresolved": 31
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "authorityReuse": "The exact saved SQLite authority text was reused from an already closed independent result-peer snapshot; the original accepted-set chain was not reconstructed or rerun.",
+    "baselineAccepted": 235,
+    "baselineUnresolved": 31,
+    "currentRootAcceptanceRecomputed": false,
+    "fullAcceptedSetReconstructed": false,
+    "historical234Authority": {
+      "bytes": 15483,
+      "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "historicalPreSQLite234Preserved": true,
+    "new16MiBSourceDoesNotChangeOriginalResult": true,
+    "newAcceptedRows": 0,
+    "otherProspectiveRowsPromoted": false,
+    "otherRowsEqualFrozenSourceScope": true,
+    "selectedDistinctFromSeparatelyAcceptedSQLiteRow": true,
+    "selectedMappingMatchesFrozenSourceScope": true,
+    "selectedRow": {
+      "declaredSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+      "filename": "bash-5.3-1.tar.gz",
+      "originPackage": "bash"
+    },
+    "sourceTime235Preserved": true,
+    "totalRows": 266
+  },
+  "limits": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "bodyOrArchiveReadHashParse": false,
+    "deviceOrProcessQuery": false,
+    "distributionAllowed": false,
+    "independentSourceOrSecurityClearance": false,
+    "jobQuery": false,
+    "nativeExecution": false,
+    "networkOrRefQuery": false,
+    "originalCollectorOrTransportReplayed": false,
+    "packageInstallation": false,
+    "productAcceptance": false,
+    "rootMutation": false,
+    "rootOwnsCanonicalIntakeAndPublication": true,
+    "sourceAuditReplay": false,
+    "targetImports": false,
+    "tests": false
+  },
+  "observedOutcome": {
+    "archiveParsed": false,
+    "archiveReceived": false,
+    "bodyArtifactCreated": false,
+    "bodyOrArchiveReopenedByReviewer": false,
+    "bodyReadStarted": false,
+    "classification": "ONE_HTTP200_REFUSED_AT_DECLARED_LENGTH_BEFORE_BODY_READ_OR_ARTIFACT",
+    "collectorExitCode": 1,
+    "collectorStatus": "FAILED",
+    "declaredHTTPContentLength": 11355854,
+    "declaredLengthIsNotReceivedBytes": true,
+    "failure": {
+      "message": "HTTP archive length outside cap",
+      "type": "Refusal"
+    },
+    "firstFailurePreserved": true,
+    "headerLengthEvidence": "Exact already-typed integer in the saved original root closeout, bound to the saved receipt. Raw HTTP headers remain private.",
+    "httpStatus": 200,
+    "maximumRequests": 1,
+    "originalCompressedCapBytes": 8388608,
+    "outerExitCode": 1,
+    "receivedArchiveSizeEstablished": false,
+    "recipeArchiveSHA512Verified": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "retainedArchiveBodyBytes": 0,
+    "retries": 0,
+    "separateFuture16MiBSourceIncluded": false,
+    "sourceAndActualAttempt235BaselinePreserved": true,
+    "sourceCustodyQualified": false,
+    "terminalExitCode": 1,
+    "terminalOutputTruncated": false,
+    "zeroLengthBodyIdentityAsserted": false
+  },
+  "privacy": {
+    "noPrivateRawGitAncestor": true,
+    "observedEnvironmentValuesExcluded": true,
+    "observedHeadersRuntimeVersionsAndCapacityExcluded": true,
+    "privateFilesystemPathsExcluded": true,
+    "privateScalarComparison": "Public fields and leaf values were checked against the captured operational records without publishing excluded values.",
+    "processAndJobIdentifiersExcluded": true,
+    "publicEmptyBodyCopy": false,
+    "publicExactArchiveOrNoticeCopies": 0,
+    "rawOperationalRecordsCopied": false,
+    "secretPatternCheckPassed": true,
+    "terminalStreamsMarkersReadersAndRawHeadersPrivate": true
+  },
+  "reviewedResult": {
+    "all14ManifestPayloadsMatch": true,
+    "allPublicWorktreeBytesMatchFrozenGit": true,
+    "authorFreeze": {
+      "bytes": 5394,
+      "sha256": "5eef0feb52e85a9746f802169a05e0bc6c1c00b04be60f2a9893ab14761c9c69"
+    },
+    "changedPathsOnlyExactPrefix": true,
+    "closure": {
+      "bytes": 2564,
+      "sha256": "5618d93592de9fa355e048f34016615a83de8509305c1a2f6eefd8e6c97c0c64"
+    },
+    "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+    "correspondence": {
+      "bytes": 51308,
+      "sha256": "fcf2a019a4d5db76b997aca561535d6aaf1a6f9141f9742d05b42f68e643b962"
+    },
+    "directCanonicalParent": true,
+    "files": 15,
+    "historicalPendingReviewFieldsUnchanged": true,
+    "ledger": {
+      "bytes": 4515,
+      "sha256": "ad376a8eb03ca2081e56c9b62e8b4565ac09f45fdf8b9b9cb5ecd34809bff994"
+    },
+    "manifest": {
+      "bytes": 2549,
+      "sha256": "ad6bece05b9cd1350bbaeaedc44b094ef4744ad13eb5c3e97a3ee9a4a4204464"
+    },
+    "parent": "97179508b6b738192e9e50b841e42739da28cfc1",
+    "prefix": "docs/runtime/linux/bash-archive-failure-20261209",
+    "totalBytes": 92388
+  },
+  "reviewer": "upstream_gate",
+  "schema": 1,
+  "scope": "Independent retained-text result review of the single original Bash archive attempt under its original 8 MiB compressed cap. Source qualification is referenced, not replayed. The separately prepared Bash16 source is not part of this historical result.",
+  "serializationQualification": "The saved terminal output and outer record have equal parsed JSON with exact numeric tokens, including the eight mapped floating-point lexemes. Their serialization bytes differ. This review asserts parsed-record agreement, not identical serialization bytes.",
+  "status": "RETAINED_BASH_FIRST_HEADER_LENGTH_FAILURE_RECORDS_CONSISTENT"
+}

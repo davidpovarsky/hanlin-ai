@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/xcrun",
+    "simctl",
+    "bootstatus",
+    "9796432D-E3C2-4C16-B93F-2924DC8F9C28",
+    "-b"
+  ],
+  "duration_seconds": 22.017631125,
+  "exit": -9,
+  "finished_at": "2026-12-08T23:34:09.009522+00:00",
+  "owned_pid": 42800,
+  "owned_process_group": 42800,
+  "started_at": "2026-12-08T23:33:46.991986+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "50c1f718fd9953874477b7c3713a6258f4428047de8fbefdf203941386b3318e",
+  "timed_out": false,
+  "timeout_seconds": 240
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/commands/build-comparator.py", line 118, in <module>
+    main()
+  File "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/commands/build-comparator.py", line 106, in main
+    run('ish-build', ['/usr/bin/time', '-l', str(PREFIX / 'bin/ninja'), '-C', str(ROOT / 'build'), '-j2', 'ish', 'tools/fakefsify'], timeout=240)
+  File "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/commands/build-comparator.py", line 60, in run
+    raise RuntimeError(name + ' failed with exit ' + str(code))
+RuntimeError: ish-build failed with exit 1

@@ -1,0 +1,60 @@
+{
+  "allFourSerialTransfersPassed": true,
+  "archivePayloadOpenedByThisReader": false,
+  "cloudUploadAttempted": false,
+  "earlyReadDisposition": "One non-elevated metadata read was denied; no source mutation or accepted inventory. Existing original sudo-u-ubuntu route then used, without permission changes.",
+  "nanosecondIdentityPrecision": "Original Python JSON bytes retained; compact identities use decimal strings",
+  "newDistinctReplicaBytes": 2306591021,
+  "newDistinctReplicas": 23,
+  "payloadArchiveBytes": 7190247,
+  "payloadByteCountScope": "Distinct original payload bytes per full replica set, not aggregate physical filesystem use",
+  "previousDistinctReplicaBytes": 2299400774,
+  "previousDistinctReplicas": 19,
+  "schema": 1,
+  "summary": [
+    {
+      "archiveBytes": 2234804,
+      "archiveSHA256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/libidn2-2.3.8-source.tar.gz",
+      "finishedAtUTC": "2026-12-09T00:13:54.783269+00:00",
+      "profile": "libidn2",
+      "receiptSHA256": "be6243de765c755938144ef951e3de1ee5795f83aae47330f477d533018cbd6d",
+      "sourceIdentityUnchanged": true,
+      "sourceInode": "134008720",
+      "sourceMtimeNs": "1796774644946956822"
+    },
+    {
+      "archiveBytes": 316268,
+      "archiveSHA256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/mpdecimal-4.0.1-source.tar.gz",
+      "finishedAtUTC": "2026-12-09T00:15:38.513423+00:00",
+      "profile": "mpdecimal",
+      "receiptSHA256": "df48f2bd24b53a4593b09231e6e88db8511096009bace693083577f7b4383127",
+      "sourceIdentityUnchanged": true,
+      "sourceInode": "134010756",
+      "sourceMtimeNs": "1796774733877833231"
+    },
+    {
+      "archiveBytes": 810029,
+      "archiveSHA256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/bzip2-1.0.8-source.tar.gz",
+      "finishedAtUTC": "2026-12-09T00:17:45.890189+00:00",
+      "profile": "bzip2",
+      "receiptSHA256": "402142748470991bd9bd37ca5962b988dea9e71b643ffbcdedef2cd76d3734cf",
+      "sourceIdentityUnchanged": true,
+      "sourceInode": "134012929",
+      "sourceMtimeNs": "1796774839728028522"
+    },
+    {
+      "archiveBytes": 3829146,
+      "archiveSHA256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/ncurses-6.6-20261114-source.tgz",
+      "finishedAtUTC": "2026-12-09T00:19:22.937547+00:00",
+      "profile": "ncurses",
+      "receiptSHA256": "e70da1ba83db232f5d2cf8979749b536bdfe74eb136a9f6014ce88adfcaa466b",
+      "sourceIdentityUnchanged": true,
+      "sourceInode": "134013568",
+      "sourceMtimeNs": "1796774918034409476"
+    }
+  ]
+}

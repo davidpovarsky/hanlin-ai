@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+  "expectedPath": "main/nodejs/v8-armhf_fixedtag.patch",
+  "expectedRecipeSHA512": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+  "method": "GET",
+  "number": 12,
+  "origin": "nodejs",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:04:18.847276+00:00",
+  "startedMonotonic": 2.21299375,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-armhf_fixedtag.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+}

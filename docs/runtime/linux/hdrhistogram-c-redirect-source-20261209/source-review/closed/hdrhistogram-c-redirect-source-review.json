@@ -1,0 +1,509 @@
+{
+  "archiveAndStorage": {
+    "actualCapacityObserved": false,
+    "actualCompressedExpandedSizesRootMemberCountAndNotices": "UNOBSERVED",
+    "compressedBytes": 8388608,
+    "digestBeforeRenameAndArchiveInspection": true,
+    "expandedBytesIncludingHeadersAndPadding": 67108864,
+    "failedCapAutomaticallyExpanded": false,
+    "httpHeaderBytesPerResponse": 65536,
+    "inventoryBytes": 8388608,
+    "maximumNoticeFiles": 32,
+    "maximumPhysicalAndLogicalMembersEach": 10000,
+    "noMemberExtraction": true,
+    "non200ErrorPrefixBytes": 65536,
+    "noticeAggregateBytes": 4194304,
+    "noticeFileBytes": 262144,
+    "originalInspectorUnchanged": true,
+    "originalOutputOwnershipChecksPreserved": true,
+    "originalRecipeSHA512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8",
+    "ownedLogicalAndAllocatedBytes": 100663296,
+    "plannedAdmissionBytes": 167772160,
+    "plannedFreeMarginBytes": 67108864
+  },
+  "baseline": {
+    "originalCorrectedCollector": {
+      "bytes": 31077,
+      "gitBlobID": "850b9926b78bb9860a6103cc5ac5a919d6dee4d3",
+      "gitCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+      "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/collect_hdrhistogram_c_source.py",
+      "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+    },
+    "originalFailurePreserved": true,
+    "originalPlan": {
+      "bytes": 7528,
+      "gitBlobID": "67e522ddba87f86affbe477ed829007fdc58ef34",
+      "gitCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+      "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/plan.json",
+      "sha256": "e0e2f5d97b2e2fb080f973de7d500033bad6593722d7ae489c3c71c9426c9ceb"
+    },
+    "originalQualification": {
+      "bytes": 6459,
+      "gitBlobID": "40511db75bc015f299d064a4f33c656008452111",
+      "gitCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+      "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/qualification-bindings.json",
+      "sha256": "be3a51ea456796369f1f7f75c594f2e0341cf9be291462b59d739530dbbcc20b"
+    },
+    "originalReferenceBindings": {
+      "bytes": 2722,
+      "gitBlobID": "3c138f9fa97e97a149b275d5403fcb99ed007ca2",
+      "gitCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+      "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/reference-bindings.json",
+      "sha256": "b535e05c26ac385952c0841999ddc56079492cdecff235bf101f9ad30469b41e"
+    },
+    "originalUNIT7": {
+      "bytes": 30028,
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "recipeOrFullLedgerBodiesReopened": false,
+    "sourceQualificationReplayed": false
+  },
+  "blockingFindings": [],
+  "deadlineAndAccounting": {
+    "attemptsBoundedByFixedTwoIterationLoop": true,
+    "checksBeforeAttemptAfterResponseAndAfterEachBodyRead": true,
+    "closeoutReserveSeconds": 30,
+    "deadlineExpression": "min(work deadline, initial transport monotonic time + 120 seconds)",
+    "eachConnectionClosedBeforeNextAttempt": true,
+    "evidenceLimit": "The source retains hop progress and a final receipt within its finite work/closeout bounds. No guarantee is made that cancellation or exhausted deadlines always leave a complete final trace.",
+    "firstNetworkPolicyDeadlineOrChecksumFailureStops": true,
+    "noNew120SecondBudgetOnFollow": true,
+    "originalMainFailureAndCloseoutPreserved": true,
+    "originalOuterSeconds": 600,
+    "perConnectionTimeoutUsesRemainingBudget": true,
+    "proposedSentinelSeconds": 660,
+    "realTimerArmedOnceForSharedTransport": true,
+    "redirectBodyRead": false,
+    "requestCountDoesNotProveServerReceipt": true,
+    "sharedDeadlineComputedOnce": true,
+    "totalSeconds": 600,
+    "workSeconds": 570
+  },
+  "evidence": {
+    "finalMetadataBindings": {
+      "bytes": 7479,
+      "sha256": "ff5f6a5a092ea4e4cb2a4254d2c21c10af1ec192d38bcd7a873170f046e08f24"
+    },
+    "frozenSourceSnapshot": {
+      "bytes": 153955,
+      "sha256": "f256ae6947dfe1690a606363a18ee37866677baede2f9e5d9f4db902b755481e"
+    },
+    "immutableGitMetadataIdentitiesBound": 18,
+    "immutableReferenceBodiesOpenedForComparison": [
+      "original corrected collector",
+      "original plan",
+      "original reference-bindings"
+    ],
+    "independentStaticSourceBindings": {
+      "bytes": 5486,
+      "sha256": "9fbd45beed301d9e44fdc93bf59e4d39a5fd11d699aee2b9f96db09c47d8bffe"
+    },
+    "originalBaselineSnapshot": {
+      "bytes": 43602,
+      "sha256": "47bc104d242a9a07eec4a3df3407c5c08f4299054a4958f087044f365f886941"
+    },
+    "originalRecipeAPIAndLedgerGitIdentitiesVerifiedWithoutReopeningBodies": true
+  },
+  "fixedPolicy": {
+    "allowedNextLocations": [
+      "https://codeload.github.com/HdrHistogram/HdrHistogram_c/tar.gz/0.12.1",
+      "https://codeload.github.com/HdrHistogram/HdrHistogram_c/tar.gz/refs/tags/0.12.1"
+    ],
+    "allowedRedirectStatus": 302,
+    "comparison": "The HTTP parser-returned field value is compared exactly. No additional URL resolution, normalization, case folding, percent decoding, whitespace trimming or raw-wire whitespace preservation is asserted.",
+    "copiedPolicyEqualsSeparatelyRetainedRootPolicy": true,
+    "fullEmbeddedPlanPolicyEqualsRootPolicy": true,
+    "identity": {
+      "bytes": 3549,
+      "gitBlobID": "ac366eeca08b6736de6faa52b8bce708fea7baf1",
+      "sha256": "6fb7746a88cf48ad4af04c3d4488c64d361a97a28607cc74b5f15ab0a872a54f"
+    },
+    "initialURL": "https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+    "interpretation": "The two full URLs are root-chosen same-repository/version candidates. The source follows only a newly observed eligible Location from the unchanged recipe URL. It neither probes nor substitutes a candidate directly.",
+    "manifest": {
+      "bytes": 196,
+      "gitBlobID": "05c86874fd3212b46f87f194d6866adbef70b0cb",
+      "sha256": "54babacdb2c13adcf2233194f86814d0556d0fdbc5236ac209c1718ceca35a5e"
+    },
+    "maximumGETAttempts": 2,
+    "maximumLocationBytes": 8192,
+    "maximumRedirects": 1,
+    "policyStringsArePriorObservedLocations": false,
+    "policyStringsAreProviderGuarantees": false,
+    "sharedTransportSeconds": 120,
+    "validation": [
+      "The first response alone may authorize a follow, and only when status is 302.",
+      "Location header names are counted case-insensitively; exactly one nonempty ASCII value within 8192 bytes is required.",
+      "Full-string dictionary membership fixes both codeload.github.com and one of the two literal paths before another connection is created.",
+      "HTTP, relative URLs, other hosts/repositories/versions, credentials, ports, queries, fragments, whitespace and encoded variants fail exact membership.",
+      "A second 302 fails the redirect budget. Other non-200 statuses retain only the original bounded error prefix and fail without a follow or retry.",
+      "The request counter advances when an attempt begins. A permitted Location whose next attempt never starts remains a decision, not a followed-redirect count."
+    ]
+  },
+  "frozenSource": {
+    "all14ManifestPayloadsMatch": true,
+    "all15FrozenGitAndWorktreeBytesMatch": true,
+    "collector": {
+      "bytes": 38221,
+      "gitBlobID": "d8970b663d758c3f06255ff9781f2b24d0a76e62",
+      "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+    },
+    "commit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+    "files": 15,
+    "fixtureControls": {
+      "bytes": 3194,
+      "gitBlobID": "d6c6c9824896cbdf2d11ee5ffad2f2d3957ca6f6",
+      "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+    },
+    "fullDelta": {
+      "bytes": 17012,
+      "gitBlobID": "315f0ce7f0899ff0bfec121c13900277f124008a",
+      "sha256": "931e40ff801538cefa3d088f53df7fbfa7b69c7d630e4fdea5d9f8ebbfec696c"
+    },
+    "harness": {
+      "bytes": 20537,
+      "gitBlobID": "9ab852cb0c5e4f0b26b396d16335c7014716249e",
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    },
+    "manifest": {
+      "bytes": 2516,
+      "gitBlobID": "3b555e4d8418f1368ef8777cf69abe971e6791bf",
+      "sha256": "68d41d72d1fdfe5900a8e605508f9038965653ccfb4622831677363e7eeee96f"
+    },
+    "onlyNewOwnedPrefixChanged": true,
+    "parent": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+    "plan": {
+      "bytes": 14489,
+      "gitBlobID": "e4b1cd7f2a7428f85315bf5a37a54f42bd19a27d",
+      "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+    },
+    "prefix": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209",
+    "reuseAnalysis": {
+      "bytes": 7388,
+      "gitBlobID": "ae9b2bb356ef0b539bf5442f3e2757deb2583295",
+      "sha256": "b6f007ff038a2ea021aacc09df624125325accdda824a22d50142a41347201dc"
+    },
+    "sourceCleanAtSnapshot": true,
+    "sourceScope": {
+      "bytes": 3108,
+      "gitBlobID": "30d8b112bffe691374bb7213e93ce61fd405fcc9",
+      "sha256": "5606e33d4ad0663b3217e96820bcb2847b143ee4b6e9027188aaf1ac4b5093ed"
+    },
+    "totalBytes": 137883,
+    "transportDelta": {
+      "bytes": 12692,
+      "gitBlobID": "746a46c8984ecdca50fb0c77f7d995bc4f9c032e",
+      "sha256": "29d2bebcc968bb668a529af3e1d431753bdd5cd4bdc991b91b9c5516a32dd71e"
+    }
+  },
+  "harness": {
+    "adjacentCollectorSHA256CheckedBeforeImport": true,
+    "controlledTemporaryDirectorySeparateFromActualAttempts": true,
+    "coverage": [
+      "Direct 200 and each exact allowed first-302 follow.",
+      "Nonexact, missing, duplicate, empty, non-ASCII and oversized Location values.",
+      "Other statuses, a second redirect and a transport exception without retry.",
+      "Shared-budget exhaustion before a follow, during the second response and after a body read.",
+      "Original declared/unknown-length compressed cap, incomplete body and header-size limits.",
+      "Checksum mismatch before rename/inspection and digest-matching wrong-root refusal by the unchanged inspector."
+    ],
+    "dependenciesReplacedByControlledFixtures": [
+      "HTTPSConnection",
+      "TLS context",
+      "monotonic clock",
+      "signal.setitimer",
+      "reference authentication",
+      "disk capacity"
+    ],
+    "expectedSHA512OverriddenOnlyForLocallyGeneratedFixture": true,
+    "explicitFutureFlagRequired": true,
+    "fixtureExecutionAuthorized": false,
+    "fixturePassWouldAddCustody": false,
+    "fixturePassWouldAuthenticateActualArchive": false,
+    "futureFixtureBudgetProposalSeconds": 120,
+    "identity": {
+      "bytes": 20537,
+      "gitBlobID": "9ab852cb0c5e4f0b26b396d16335c7014716249e",
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    },
+    "methodCount": 17,
+    "methods": [
+      "test_original_url_direct_200_keeps_checksum_and_inspector",
+      "test_each_exact_allowed_location_reaches_final_digest_and_inspection",
+      "test_nonexact_locations_are_refused_without_normalization_or_connection",
+      "test_missing_duplicate_empty_and_nonascii_location_fields_fail_closed",
+      "test_location_over_cap_retains_only_bounded_identity",
+      "test_other_statuses_do_not_follow_and_keep_original_error_prefix_bound",
+      "test_second_redirect_is_refused_without_a_third_attempt",
+      "test_transport_exception_is_retained_without_retry",
+      "test_shared_deadline_expiry_before_second_connection_stops",
+      "test_second_response_uses_remaining_budget_not_a_fresh_120_seconds",
+      "test_body_read_crossing_shared_deadline_cannot_accept_even_at_eof",
+      "test_declared_compressed_oversize_is_refused_before_body_read",
+      "test_unknown_length_never_reads_past_original_compressed_cap",
+      "test_incomplete_declared_body_is_not_checksummed_or_inspected",
+      "test_recipe_digest_gate_precedes_rename_and_archive_inspection",
+      "test_digest_matching_fixture_with_wrong_root_is_refused_by_original_inspector",
+      "test_original_header_limit_precedes_location_follow"
+    ],
+    "networkRequests": 0,
+    "notExercised": [
+      "main and Git/clean-HEAD admission",
+      "real recipe/API/reference authentication",
+      "actual recipe checksum against an original archive",
+      "original network or DNS",
+      "outer process controls",
+      "actual output directories or host capacity"
+    ],
+    "realSIGALRMTimingValidated": false,
+    "realTargetCodeIntendedForFutureFixtures": [
+      "collect finite transport",
+      "digest_file and exact digest comparison against fixture digest",
+      "original unchanged archive/notice inspectors",
+      "owned fixture storage checks"
+    ],
+    "socketCreateConnectionTrapPrepared": true,
+    "status": "SOURCE_ONLY_NOT_IMPORTED_OR_EXECUTED",
+    "targetImports": 0,
+    "targetOutputPatchedToOwnedFixtureDirectory": true,
+    "testsRun": 0
+  },
+  "history": {
+    "authorOnlyHistory": [
+      {
+        "classification": "LOCAL_TEMPLATE_PARSE_STOP",
+        "description": "An unescaped Markdown delimiter stopped the local authoring-template parser before any remote write. Corrected source template retained privately; no target action repeated.",
+        "sourceOrRemoteOperationStarted": false
+      }
+    ],
+    "historicalSourceAndPendingLabelsUnchanged": true,
+    "reviewerOnlyStop": {
+      "classification": "REVIEWER_EXPECTED_POLICY_DIGEST_TRANSCRIPTION_STOP",
+      "correction": "One transcribed character in the reader expectation was corrected to the exact digest already supplied by root. The first reader stopped before creating its review output; source and policy were unchanged.",
+      "logicalField": "fixed-redirect-policy.json expected SHA256",
+      "privateHistoryIdentity": {
+        "bytes": 4265,
+        "sha256": "3ca3932fe03bd034f3c024d81097d79f835395a20205a2f55afedfa9c8b0c287"
+      },
+      "rawHistoryPrivate": true,
+      "targetActionOrRequestReplayed": false
+    }
+  },
+  "limits": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualArchiveRequestAuthorized": false,
+    "actualOutputDirectoryCreatedOrProbed": false,
+    "archiveBodyRead": false,
+    "controlledFixtureExecutionAuthorized": false,
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "network": false,
+    "noGeneralURLResolverOrDownloaderAdded": true,
+    "noKeyTrustOrSignatureOperation": true,
+    "noRecipeShellPatchOrSourceExecution": true,
+    "processOrDeviceProbe": false,
+    "productAcceptance": false,
+    "rootMutation": false,
+    "rootOwnsCanonicalIntakeAndAllFutureExecution": true,
+    "securityClearance": false,
+    "sourceMutation": false,
+    "targetImport": false,
+    "tests": false
+  },
+  "privateEvidence": {
+    "atMostTwoHopRecords": true,
+    "futureResultPublication": "Raw Location/header values, receipts/streams, runtime identifiers and outer environment/argv/PID/job records remain private. Future safe publication requires explicit field projections and saved correspondence.",
+    "headerHashIsOfSavedParsedRepresentationNotRawWireBytes": true,
+    "invalidLocationNotInterpolatedIntoRefusal": true,
+    "locationValuePrivateOnly": true,
+    "locationValuesExcludedFromSafeHopSummaries": true,
+    "oversizeLocationRetainsIdentityAndOmissionFlag": true,
+    "privateTraceLogicalName": "http-hop-trace.private.json",
+    "privateTraceUsesOriginalJSONAndStorageHelpers": true,
+    "rawReceiptIsNotAutomaticallyPublic": true,
+    "receiptBindsPrivateTraceIdentity": true,
+    "singleLocationValueRetainedOnlyWithinCap": true
+  },
+  "reuse": {
+    "addedPolicyGlobals": [
+      "MAX_GET_ATTEMPTS",
+      "MAX_REDIRECTS",
+      "LOCATION_CAP",
+      "REDIRECT_TARGETS"
+    ],
+    "allOriginalNumericCapStatementsUnchanged": true,
+    "allOtherOriginalGlobalAssignmentsEqual": true,
+    "changedDefinitions": [
+      "collect",
+      "main"
+    ],
+    "completeUnifiedDeltaReconstructedExactly": true,
+    "fullReverseByteEquality": true,
+    "identityGlobalsChanged": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT"
+    ],
+    "importsByteEqual": true,
+    "literalOnlyChangeClaimed": false,
+    "moduleDescriptionChanged": true,
+    "originalCollectOwnershipPrefixEqualExceptMaximumRequests": true,
+    "originalDefinitionNamesUnchanged": true,
+    "originalDigestRenameArchiveInspectionSuffixByteEqual": true,
+    "originalMainFailureCloseoutTailByteEqual": true,
+    "restoredCollectorSHA256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18",
+    "structuralTransportAndMainDelta": true,
+    "totalUnchangedDefinitions": 15,
+    "unchangedAuthenticator": true,
+    "unchangedDefinitions": [
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 6060,
+        "name": "inspect_archive",
+        "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      },
+      {
+        "ASTEqual": true,
+        "byteEqual": true,
+        "bytes": 8446,
+        "name": "authenticate_references",
+        "sha256": "e11be738f57276801c1a0b3117de11d55509dbc3aae34761683538016736d126"
+      }
+    ],
+    "unchangedHelperAndClassDefinitions": 14
+  },
+  "reviewer": "upstream_gate",
+  "schema": 1,
+  "scope": "Independent static source review of the distinct HDR redirect r2 collector and prepared controlled transport fixture harness. No target import, fixture, test, request, archive read or actual-path observation occurred.",
+  "sourceAndLedger": {
+    "currentAuthority": {
+      "bytes": 11089,
+      "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "firstFailureNewCustodyRows": 0,
+    "fullAcceptedLedgerReconstructed": false,
+    "fullOneRowChecksumUniverseAndRawProjectSourceRootGuardsPreserved": true,
+    "historicalOriginalHDRSourceAccepted": 234,
+    "historicalProjectNameLexicalCoverage": false,
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "BSD-2-Clause",
+        "name": "hdrhistogram-c",
+        "version": "0.12.1-r0"
+      }
+    ],
+    "newCustodyRows": 0,
+    "originalRecipeAuthenticatorByteAndASTUnchanged": true,
+    "priorFirstFailureNotSuperseded": true,
+    "selectedRow": {
+      "filename": "HdrHistogram_c-0.12.1.tar.gz",
+      "origin": "hdrhistogram-c",
+      "sha512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+    },
+    "sevenReferenceBindingsByteUnchanged": true,
+    "sourceTimeAccepted": 235,
+    "sourceTimeUnresolved": 31,
+    "totalRows": 266
+  },
+  "status": "NO_BLOCKING_SOURCE_FINDINGS"
+}

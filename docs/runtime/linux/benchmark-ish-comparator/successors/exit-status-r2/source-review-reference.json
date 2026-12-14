@@ -1,0 +1,45 @@
+{
+  "custodyDelta": 0,
+  "fullHarnessExecution": "UNBOUND_NOT_RUN",
+  "guestExitPropagationFixed": false,
+  "kind": "REFERENCE_TO_RETAINED_INDEPENDENT_SOURCE_REVIEW",
+  "narrowRetainedRowsRegression": {
+    "bothSummariesEqualHistorical771Bytes": true,
+    "correctedParentExit": 1,
+    "newGuestChecks": 0,
+    "originalParentExit": 0,
+    "qualifier": "One actual regression of the finalization tails on the same eight saved rows, seven PASS and one FAIL. The full comparator and guest tests were not run; the original guest exit failure remains.",
+    "result": {
+      "bytes": 4225,
+      "path": "tail-regression-result-review.json",
+      "sha256": "85628207ac8b66713ee85eca1323465aaacc87f36108a564246532a7a8131d0d"
+    },
+    "status": "PASS_RETAINED_ROWS_CLI_TAIL_REGRESSION_ONLY",
+    "successSummaryBranchTested": false
+  },
+  "review": {
+    "bytes": 4526,
+    "decision": "NO_BLOCKING_SOURCE_FINDINGS_FOR_ADDITIVE_ORIGINAL_COMPARATOR_EXIT_STATUS_CORRECTION",
+    "filename": "ish-comparator-exit-status-source-review.json",
+    "locationQualification": "The exact report is retained by the project; this reference does not claim that its full body is already published.",
+    "reportCanonicalPath": null,
+    "reviewer": "upstream_gate",
+    "sha256": "1d4acfc736c963124d7ce2e3abf830a50c9f5283d18da8fc008542236db3a890",
+    "status": "CLOSED_INDEPENDENT_NARROW_SOURCE_REVIEW"
+  },
+  "schema": 1,
+  "subject": {
+    "correctedSource": {
+      "bytes": 8168,
+      "sha256": "6b632b9cb95b3aec5e2344a4c78dca390e1fbf1319589700509df1bd5918a3f9"
+    },
+    "delta": {
+      "bytes": 301,
+      "sha256": "73865a856f4b293b3c92b0d8100d9036f072b42765ea66191672aafdca0ef45a"
+    },
+    "originalSource": {
+      "bytes": 8106,
+      "sha256": "e261ef90485dc8795d580be11d035e37a059431adae6a624daca5e71b69e90b2"
+    }
+  }
+}

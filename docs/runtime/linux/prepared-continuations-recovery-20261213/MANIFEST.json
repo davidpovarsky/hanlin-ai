@@ -1,0 +1,579 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_ENTERED",
+  "created_at": "2026-12-13T06:22:34.075535+00:00",
+  "owner": "Guy / agent-40e5a119ec5745e980476c20a1f24bb0",
+  "conversation_id": "conv-37f1ec2403794b598be924905c5d7982",
+  "sole_later_executor": "Matan / agent-3aae29ac29ab446899788596fb4a0629",
+  "scope": "Existing accepted iSH/Darwin source continuation and exact R5 diagnosis; local immutable archive only",
+  "source_files": [
+    {
+      "path": "avner_reviews/darwin-observer7-bundle-peer-20261213.json",
+      "bytes": 6885,
+      "sha256": "b06c82bd30f39e96f2af0e996f464d7b29dc59755f722c2b7906e6753c29f37e",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "avner_reviews/darwin-supervisor-peer-review-20261213.json",
+      "bytes": 9467,
+      "sha256": "09acbe3a596bfaec3db5dc107d1eb9739c986059879b9bcae0ca2b997009ed6c",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "avner_reviews/ish-native-continuation-peer-review-20261213.json",
+      "bytes": 13273,
+      "sha256": "6136c31b39540e84fe93e752283b12b30adfdcab59fbfe939b54940b8311d385",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "avner_reviews/ish-native-outer-peer-review-20261213.json",
+      "bytes": 12658,
+      "sha256": "907b3c84e8e269871226e89dcee45e63bf088e3a9bb48c50f35d82f57d195cdf",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_darwin_supervisor_fix/ENTRY_INTERFACE.md",
+      "bytes": 6094,
+      "sha256": "3b6bd909b44979880ebeb8385dc9aab8044c5506e0022e2cdfae73ec1fe12f83",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_darwin_supervisor_fix/admission-template-NOT-EXECUTABLE.json",
+      "bytes": 2678,
+      "sha256": "25c74264b114a9f21adea60694ca439c505e98c7d1c4d2cc07f56315dba26a30",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_darwin_supervisor_fix/component-binding.json",
+      "bytes": 2133,
+      "sha256": "b8ccd53f4174e7996ea129f561b62ce3861e7936e6f8edc2e8968ab38f858a17",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_darwin_supervisor_fix/payload.json",
+      "bytes": 221035,
+      "sha256": "453ac20ed2d5da925d4006907a8a76f342ca01d1dce6cb153058fb4770f834e2",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_ish_native_supervisor/ENTRY_INTERFACE.md",
+      "bytes": 7210,
+      "sha256": "ddae77e66b0911e92d73bbe62ea6e40a641190a58905218fd097ee4cf2c55e55",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_ish_native_supervisor/admission-template-NOT-EXECUTABLE.json",
+      "bytes": 1963,
+      "sha256": "ff53afbd2b5a658ab8864a985e0876dd4484311cc3c0af292b00f6d8d296313a",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/native-entry.bound.py",
+      "bytes": 40443,
+      "sha256": "bff7b11b0b9599497f1885e93fb75f6386989beee32da3b9f4abb744a60661d7",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/native-request.json",
+      "bytes": 13818,
+      "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25117,
+      "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48873,
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "bytes": 48846,
+      "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/frozen/source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03",
+      "reason": "native outer original payload dependency"
+    },
+    {
+      "path": "guy_ish_native_supervisor/handoff.json",
+      "bytes": 4996,
+      "sha256": "9b1bfabd6e33c8307962bd642d7cabc88122a9ed91c2956154e226c37f3b46fe",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_ish_native_supervisor/payload.json",
+      "bytes": 266533,
+      "sha256": "2cfc9a91e6cf0c2677556531866ade194b1a8ff197392bcbfc9fb9f5599bad1b",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_ish_native_supervisor/source-manifest.json",
+      "bytes": 6037,
+      "sha256": "8cc7bc5050d58641304348ce8ff6a0577cc07cfafbd4be3a632f47aa4838e589",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_ish_native_supervisor/supervisor.py",
+      "bytes": 49017,
+      "sha256": "c0d26e021b74c7a7be95c76fe76e78cebd6f41551dde64bc92a149e44e9c2686",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-execution-plan.json",
+      "bytes": 1720,
+      "sha256": "104d0c118c30f1edeccbd97266550878a8784f392d062deebdb1def952e641c5",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-observer-controls.py",
+      "bytes": 3818,
+      "sha256": "58056198eba4bb81dc8c0561c45b57ab96d5320f2bfcfd8cad1145acca7331ae",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-source-manifest.json",
+      "bytes": 3794,
+      "sha256": "17d1b74ce6cb771635c08173a4627c3226a0e5e6539a89ab3e0116afd1231be9",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "reason": "Darwin original six-source closure dependency"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "reason": "Darwin original six-source closure dependency"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25117,
+      "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+      "reason": "Darwin original six-source closure dependency"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48873,
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f",
+      "reason": "Darwin original six-source closure dependency"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/test_vmm.py",
+      "bytes": 48846,
+      "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66",
+      "reason": "Darwin original six-source closure dependency"
+    },
+    {
+      "path": "guy_poc_receipt_fix/darwin-source/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03",
+      "reason": "Darwin original six-source closure dependency"
+    },
+    {
+      "path": "guy_r5_readiness/diagnosis.json",
+      "bytes": 7391,
+      "sha256": "ca9c1627ff082a0cfb80b3628929b9dc64edaa442cc1f0c87a6b00539753d2a3",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S10/Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25105,
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S10/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48500,
+      "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S10/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 35819,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/README.md",
+      "bytes": 3821,
+      "sha256": "4f4bb1edaa1f8c4a35881bcf0d3741fb6195b5111c485c78be5318f56b30891b",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/REVIEW-CLOSED.md",
+      "bytes": 911,
+      "sha256": "432436f4b988db9546012920ffa7a3997760e8cce7a6cf92c8794d453bece9ec",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/cleanup.json",
+      "bytes": 2901,
+      "sha256": "79c89762801ce1d19a71d2e6b8550940bccdeb7e4e360a8ff88ce39426077710",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/dispatch-plan.json",
+      "bytes": 14969,
+      "sha256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness-resource-summary.json",
+      "bytes": 918,
+      "sha256": "fc5e804050e50cac30ddb0443dbb1a0edaef4c604a89b29ddad836749f1f88c7",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.json",
+      "bytes": 602,
+      "sha256": "67f2df92ace9843a3a52214f458fff6f0d765cf37aad66003fff9b59e17bf6bb",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.stdout.log",
+      "bytes": 51576,
+      "sha256": "cbc802e1839ee31c1d7ee1b66bb427cb519863bc8ea8ed1107fa3561e0600b3c",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/source-identity.json",
+      "bytes": 1807,
+      "sha256": "8270a998fee1a08a199f47ebfd8e31bc1e972002e82637875a08854d68b1cc69",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/summary.json",
+      "bytes": 12369,
+      "sha256": "f1c7f44dc387f5adb3af8352bfdeb3fea18b9278b5bc3182b6b94f65300785c3",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/manifest.json",
+      "bytes": 17630,
+      "sha256": "58d70b0ac4b7e40cc65e9aa2466a3b6069d2ab520eda203d01a687047d359056",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/outer/sentinel-job.json",
+      "bytes": 4586,
+      "sha256": "c3bc9651616fe8f1aa7e28622796c906ed4580c299a1ee4a3ef3cbe1dad989cc",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/closed/simulator-0804-r5-result-review.json",
+      "bytes": 38145,
+      "sha256": "ef71d63c7b428f53f60f52cc9f0850a14b7296669260f28cbf6442b9cbfac96a",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-owner-saved-assessment-20261209/README.md",
+      "bytes": 1781,
+      "sha256": "04914061335fd015f7f591f347bf20ff24f43fc45b92505b6fad9b8276fa09aa",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/README.md",
+      "bytes": 4494,
+      "sha256": "d802a75cb48d18844fd5e8da1ef6a5de477ccb08047732d15d0719fc40965290",
+      "reason": "R5 existing diagnosis/source-binding dependency; historical observation, not entry authority"
+    },
+    {
+      "path": "guy_r5_readiness/source-binding.json",
+      "bytes": 10711,
+      "sha256": "acb6a9f84b6bb39f888ea800fba12146cea8503702231b59ab92757e1eee37ed",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "matan_darwin_supervisor.py",
+      "bytes": 27242,
+      "sha256": "b90c6e12c50c7b4abbe2f8f1e0fbfa1e16a03a9918002d2af70aaf500702da32",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/binding-review.json",
+      "bytes": 303,
+      "sha256": "e1fe6dd8a2aaafeb55a44ff0c1417ced0ff847f166857bb070dfc00460243bbc",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/ish-cli-exit-status.patch",
+      "bytes": 1998,
+      "sha256": "92b83289d8aa07cf7208e550ef647633a6224bb8a872df27b4f4708fbe4254c0",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/native-entry.bound.py",
+      "bytes": 40443,
+      "sha256": "bff7b11b0b9599497f1885e93fb75f6386989beee32da3b9f4abb744a60661d7",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/native-entry.template.py",
+      "bytes": 14073,
+      "sha256": "14d5a3749ae94f0b17f8988e8d3d84839a1a410b811b3bc6afba60a1acf0cd3e",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/native-manifest.json",
+      "bytes": 1832,
+      "sha256": "15e52f40c52faa8fa64e6f912560ea105fc3fbb59d13395d773ed7d445a0fa46",
+      "reason": "explicit accepted component or peer anchor"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/native-request.json",
+      "bytes": 13818,
+      "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/origin.json",
+      "bytes": 1455,
+      "sha256": "318af180a8cc2ea8abae108a1e46d7573aacf7cd4f520ad1b717d6841758c7a7",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/original-native-inputs.json",
+      "bytes": 16561,
+      "sha256": "511a7cc7cd4c083669ed61e821b786f796aefb283e57e84f422116802e7e4438",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/original-native-inputs.provider.json",
+      "bytes": 32873,
+      "sha256": "818020ac03d090562bb015987be88ed86bf52584cd356bf930ddb1bbf2dc034a",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/original/build-comparator.py",
+      "bytes": 6070,
+      "sha256": "1dcc2cae3ceed9c2a002d4aaa22719a261828cf75d8da8d05b6cde46e0985950",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/original/exit-propagation-isolation.json",
+      "bytes": 3229,
+      "sha256": "fc07028614b27b07a7dff29e0a792923b490dd03f903c1a2ac79e3f2b20d6358",
+      "reason": "Nevo accepted native binder manifest dependency"
+    },
+    {
+      "path": "nevo_ish_cli_exit_fix/native-continuation/original/run-functional-checks-r2.py",
+      "bytes": 8168,
+      "sha256": "6b632b9cb95b3aec5e2344a4c78dca390e1fbf1319589700509df1bd5918a3f9",
+      "reason": "Nevo accepted native binder manifest dependency"
+    }
+  ],
+  "generated_metadata": [
+    {
+      "path": "README.md",
+      "bytes": 5317,
+      "sha256": "002a4621477d0faabccf536c3040c996fe40dd8bf5d2fa1c6583ca57bc7a9fde"
+    },
+    {
+      "path": "publication-map.json",
+      "bytes": 1104,
+      "sha256": "e7132f1deacb53156f5644c8aceaf0aa77faa3a0b8cf30295db55abf80d95bc2"
+    }
+  ],
+  "canonical_payload_bindings": {
+    "native": {
+      "payload_path": "guy_ish_native_supervisor/payload.json",
+      "canonical_sha256": "13727308dd910b237dbdda6749f697804a79521188e870268c71756a9c08fb30",
+      "files": 8
+    },
+    "darwin": {
+      "payload_path": "guy_darwin_supervisor_fix/payload.json",
+      "canonical_sha256": "90924bfe9d9021d723930db8a324ac7a8c31bc29cb8fb2e81d60d440df3bc88e",
+      "files": 9
+    }
+  },
+  "missing_accepted_local_files": [],
+  "excluded_actual_admission_or_composed_files": [
+    {
+      "path": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/outer/root-authorization.json",
+      "sha256_reference_only": "5b2480b3b2bbfd2147d27a4d6d12f69a841ff32845f0472cfce9a92256c35226",
+      "reason": "Expired actual R5 authorization: file body deliberately excluded; identity remains in exact immutable source-binding."
+    },
+    {
+      "path": "darwin-admission-actual-20261213.json",
+      "reason": "Actual admission or composed-execution binding; excluded without reading file body for this archive."
+    },
+    {
+      "path": "matan-darwin-source20-executed.py",
+      "reason": "Actual admission or composed-execution binding; excluded without reading file body for this archive."
+    },
+    {
+      "path": "darwin-source20-bindings.json",
+      "reason": "Actual admission or composed-execution binding; excluded without reading file body for this archive."
+    }
+  ],
+  "unselected_review_history": "Superseded native9b2 and Darwin baseline/patch candidates are not needed to resume the complete approved current components. Their identity references in original manifests remain historical.",
+  "external_native_environment_prerequisites": [
+    {
+      "path": "source/kernel/exit.c",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/kernel/exit.c",
+      "bytes": 32376,
+      "sha256": "a87357de094a48c1fe224636af171323f34dfa9c1e6b839510aa2722f2c1f0af",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "source/main.c",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/main.c",
+      "bytes": 20639,
+      "sha256": "36ab63d2c5df304a5b6844190efae90c0af5513177195f460d21866a7abc1bc9",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/ish",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "bytes": 786816,
+      "sha256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/tools/fakefsify",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify",
+      "bytes": 56696,
+      "sha256": "c3b10bd4e3943d0ab4a2e7f7256e6b74b6792aed5ca6dd07e3361aa54cd22eb9",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/vdso/arm64/libvdso.so.elf",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/vdso/arm64/libvdso.so.elf",
+      "bytes": 3056,
+      "sha256": "d13f98fd1f7c143b6f26c04cd205103b4fe7f4e7356b610c795d04985974613c",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libish.a",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a",
+      "bytes": 598944,
+      "sha256": "9065ae04409532b02eceef63d7ab9dd0c0839844675fde9b2f36489a5d59de07",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libish_emu.a",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish_emu.a",
+      "bytes": 477304,
+      "sha256": "effe4eb5fa9898ed957adb6823e37a69838b66af3562f43b20ddcb47123ee428",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libfakefs.a",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libfakefs.a",
+      "bytes": 23912,
+      "sha256": "13f0ca4666b69e37b0155a937223895e2acc6d05e09879dd3bc232aa4cdfd72c",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/ish.p/main.c.o",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish.p/main.c.o",
+      "bytes": 16056,
+      "sha256": "47fdcb919988b7e5f55bb007b76a802c438b26b45ed496dc1bb45c8fbcd3c3db",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/libish.a.p/kernel_exit.c.o",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a.p/kernel_exit.c.o",
+      "bytes": 12600,
+      "sha256": "6f25e2b4aacf49a8df94a61f128fd7d17a5cef63c151e4c0652c95231f9f63da",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/compile_commands.json",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/compile_commands.json",
+      "bytes": 55946,
+      "sha256": "3d9af42fe76b450f1ddc254dc2f626330414fd25019f92777e661e56bf090e36",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/build.ninja",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/build.ninja",
+      "bytes": 52955,
+      "sha256": "ddf5211eb8721edd4cc33b4a791800398a51ec659d39df27d1e7757e5f3d3917",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/meson-info/intro-buildoptions.json",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-buildoptions.json",
+      "bytes": 17073,
+      "sha256": "a9d0263a1a0745c3be32c7d735bdfa4b468afccb83f309bfb2361a4316073663",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "build/meson-info/intro-compilers.json",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-compilers.json",
+      "bytes": 691,
+      "sha256": "0b26c28b9c71378879188ab3fce9855ca3bbb042f9c36c73dd1fa60389d3c6e2",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "bytes": 4043683,
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "tools/bin/ninja",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/python/ninja-1.11.1.4.data/scripts/ninja",
+      "bytes": 613352,
+      "sha256": "3cb5650ea4621c9420a411ce812c58f39010c119fb25df6f0a168bbffb08be72",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    },
+    {
+      "path": "tools/lib/libarchive.13.dylib",
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libarchive.13.dylib",
+      "bytes": 854608,
+      "sha256": "a6b16f7d0ce223b267fb97f288425dacdd8ef67ee73fd47e3fb55f1e7f424d1e",
+      "scope": "historical Mac baseline prerequisite; original identity retained, actual file not included or remotely probed by archive task"
+    }
+  ],
+  "mainA_context": {
+    "id": "msg-d40f333e9a39468db8ac122cca7a1756",
+    "at": "2026-12-13T06:09:10Z",
+    "root_ack": "msg-ae8bd8628b234abbba860364b7b9cfaa",
+    "state": "NO_ACKNOWLEDGED_COMPATIBLE_GAP; PREPARED_UNENTERED_UNRESERVED",
+    "source": "parent-supplied context only; no future grant"
+  },
+  "local_pack_actions": {
+    "tests": 0,
+    "source_edits": 0,
+    "Mac_or_GCP_actions": 0,
+    "remote_uploads": 0,
+    "runtime_or_CI_dispatches": 0,
+    "payload_regeneration": false,
+    "all_preexisting_dependency_bodies_matched_exactly": true
+  },
+  "acceptance": {
+    "SOURCE": "PREVIOUS_STRUCTURAL_REVIEWS_ONLY",
+    "BUILD": "NOT_RUN",
+    "NATIVE": "NOT_RUN",
+    "PHYSICAL": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "source_custody_or_licensing_clearance": "NOT_GRANTED"
+  }
+}

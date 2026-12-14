@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-08T14:15:44.020022+00:00",
+  "status": "AUTHENTICATED_ORIGINAL_GUEST_SOURCE",
+  "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "source_profile": {
+    "name": "original-0804",
+    "release": "0.2.2026120804",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "binaryTag": "binary.b5c4478e10b3",
+    "publishedArchives": {
+      "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "goVersion": "go1.26.8",
+    "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b"
+  },
+  "source_archive": {
+    "sha256": "a05b8312f4f85d3725dcc82b99a89759ad48b2ae6ba206dc39655c54bfe29258",
+    "sizeBytes": 883677
+  },
+  "source_archive_matches_every_original_tracked_file": true,
+  "helper_sha256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+  "module_retention_status": "COMPLETE",
+  "retained_root_modules": 24,
+  "receipt_fields": [
+    "byteReproducibility",
+    "distributionAllowed",
+    "e2fsprogs",
+    "e2fsprogsNotices",
+    "execution",
+    "goMod",
+    "goSum",
+    "goVersion",
+    "hostedImage",
+    "limitation",
+    "nativeHandoff",
+    "outputs",
+    "physicalDeviceAcceptance",
+    "platform",
+    "producerCommand",
+    "producerOutcome",
+    "productAcceptance",
+    "profileSelection",
+    "rootfsAdmission",
+    "schemaVersion",
+    "sourceArchive",
+    "sourceProfile",
+    "sourceRevision",
+    "stage",
+    "status",
+    "toolchainLimitation",
+    "toolchainReceipt"
+  ],
+  "source_files": [
+    "SwiptermKit-3e36254af48c34214e739f5b5a0c09ae220a49ca.tar.gz",
+    "e2fsprogs-1.47.4.tar.xz",
+    "e2fsprogs-notices",
+    "go-modules",
+    "go-modules-retention.json",
+    "go-modules.json",
+    "notices"
+  ],
+  "native_execution_performed": false,
+  "full_source_rebuild_accepted": false
+}

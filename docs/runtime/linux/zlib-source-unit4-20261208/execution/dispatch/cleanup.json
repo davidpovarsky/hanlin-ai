@@ -1,0 +1,25 @@
+{
+  "observedUTC": "2026-12-08T21:40:09.330904+00:00",
+  "originalLeaderReaped": true,
+  "otherProcessesSignalled": false,
+  "outerTemporaryEntries": [],
+  "ownedLeaderPID": 65298,
+  "ownedPGID": 65298,
+  "pidAbsentAtObservation": true,
+  "readOnlyObservationOnly": true,
+  "schema": 1,
+  "signalsSent": [],
+  "targetedPS": {
+    "argv": [
+      "/bin/ps",
+      "-p",
+      "65298",
+      "-o",
+      "pid=,ppid=,pgid=,lstart="
+    ],
+    "exitCode": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "temporaryNamedTarPaths": []
+}

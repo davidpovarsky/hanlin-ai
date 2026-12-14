@@ -1,0 +1,45 @@
+{
+  "changedFunctions": [
+    "authenticate_api",
+    "request_once"
+  ],
+  "collectorSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+  "newNarrowFunctions": [
+    "immutable_blob",
+    "validate_spec",
+    "run",
+    "main"
+  ],
+  "newUnit2Gates": [
+    "exact30 support-file allowlist",
+    "per-file original recipeSHA512",
+    "aggregate8MiB decoded cap",
+    "no alternate or retry",
+    "explicit570s work+30s closeout"
+  ],
+  "originalCommit": "dfd99be7194045e9860fd141df7d7475a39597da",
+  "originalPath": "docs/runtime/linux/apk-recipe-recovery-20261208/source/collect_recipes.py",
+  "originalSHA256": "e6fe318eed7f86d8aacb52ae70175fa0d2184ccb30b605505e6939d770c04406",
+  "removedUnit1Features": [
+    "alternate404 candidates",
+    "recipe lexical declaration parser",
+    "runtime SBOM origin projection"
+  ],
+  "scope": "AST/source comparison only; no collector import, request, test, source input execution or archive operation",
+  "unchangedFunctionAndClassASTs": {
+    "DeadlineExceeded": true,
+    "EvidenceWriter": true,
+    "NoRedirect": true,
+    "StopOperation": true,
+    "arm": true,
+    "cancellation_signal": true,
+    "deadline_signal": true,
+    "encoded": true,
+    "now": true,
+    "require": true,
+    "save": true,
+    "sha": true,
+    "unique_json": true,
+    "url_for": true
+  }
+}

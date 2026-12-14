@@ -1,0 +1,137 @@
+{
+  "declarations": [
+    {
+      "endLine": 3,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "ada",
+      "name": "pkgname",
+      "rawAssignmentOrFirstLine": "pkgname=ada",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 3
+    },
+    {
+      "endLine": 5,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "4.1.1",
+      "name": "pkgver",
+      "rawAssignmentOrFirstLine": "pkgver=4.1.1",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 5
+    },
+    {
+      "endLine": 6,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "0",
+      "name": "pkgrel",
+      "rawAssignmentOrFirstLine": "pkgrel=0",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 6
+    },
+    {
+      "endLine": 7,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "WHATWG-compliant and fast URL parser written in modern C++",
+      "name": "pkgdesc",
+      "rawAssignmentOrFirstLine": "pkgdesc=\"WHATWG-compliant and fast URL parser written in modern C++\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 7
+    },
+    {
+      "endLine": 8,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "https://ada-url.github.io/ada",
+      "name": "url",
+      "rawAssignmentOrFirstLine": "url=\"https://ada-url.github.io/ada\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 8
+    },
+    {
+      "endLine": 9,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "all",
+      "name": "arch",
+      "rawAssignmentOrFirstLine": "arch=\"all\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 9
+    },
+    {
+      "endLine": 10,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+      "name": "license",
+      "rawAssignmentOrFirstLine": "license=\"( Apache-2.0 OR MIT ) AND CC0-1.0\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 10
+    },
+    {
+      "endLine": 18,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n\tcmake\n\tcxxopts-dev\n\tfmt-dev\n\tgtest-dev\n\tsamurai\n\t",
+      "name": "makedepends",
+      "rawAssignmentOrFirstLine": "makedepends=\"\n\tcmake\n\tcxxopts-dev\n\tfmt-dev\n\tgtest-dev\n\tsamurai\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 12
+    },
+    {
+      "endLine": 22,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n\tsimdjson-dev\n\tsimdjson-static\n\t",
+      "name": "checkdepends",
+      "rawAssignmentOrFirstLine": "checkdepends=\"\n\tsimdjson-dev\n\tsimdjson-static\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 19
+    },
+    {
+      "endLine": 23,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "subpackages",
+      "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-static $pkgname-dev $pkgname-libs\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 23
+    },
+    {
+      "endLine": 26,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "source",
+      "rawAssignmentOrFirstLine": "source=\"https://github.com/ada-url/ada/archive/v$pkgver/ada-$pkgver.tar.gz\n\tuse-any-simdjson-version.patch\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 24
+    },
+    {
+      "endLine": 69,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\na755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538  ada-4.1.1.tar.gz\nfe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0  use-any-simdjson-version.patch\n",
+      "name": "sha512sums",
+      "rawAssignmentOrFirstLine": "sha512sums=\"\na755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538  ada-4.1.1.tar.gz\nfe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0  use-any-simdjson-version.patch\n\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 66
+    }
+  ],
+  "legalOrBuildAcceptance": false,
+  "requestedFieldsWithoutLexicalOccurrence": [
+    "builddir",
+    "depends",
+    "install",
+    "options",
+    "provides",
+    "replaces",
+    "triggers"
+  ],
+  "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+  "shellEvaluated": false,
+  "sourceURLsResolved": false
+}

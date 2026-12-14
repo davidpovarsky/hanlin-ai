@@ -1,0 +1,54 @@
+{
+  "accepted53CanonicalLedgerRows": 53,
+  "accepted53KeysEqualPreviouslyQualified53": true,
+  "acceptedBefore": 201,
+  "archiveFilenameHintsUnchanged": 32,
+  "fullNode17": {
+    "alreadyReferenced": 15,
+    "newTemplate": 1,
+    "remainingArchive": "node-v26.13.1.tar.gz",
+    "remainingArchiveSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+  },
+  "historicalLedgerPendingFieldsNotRewritten": true,
+  "inputIdentities": [
+    {
+      "bytes": 185417,
+      "label": "closed65",
+      "path": "/Users/m1/builds/hanlin-linux-remaining65-source-classification-ff770f81/analysis/hypothetical65-set-and-declarations.json",
+      "sha256": "c59693187f839b03c2e86696d9cee8ca78c5cc75cdf42cc7ea66c6346e9e4424"
+    },
+    {
+      "bytes": 12710,
+      "label": "node17",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81/analysis/one-name-source-map.json",
+      "sha256": "7a60a42fe38259dfce8cbac413e4080683a9f2fa878add4045740392942ddfd1"
+    },
+    {
+      "bytes": 76192,
+      "gitBlob": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+      "gitReference": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3:docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+      "label": "accepted201Ledger",
+      "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+    }
+  ],
+  "newDistinctRows": 1,
+  "newRow": {
+    "bytes": 208,
+    "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+    "filename": "nodejs.pc.in",
+    "gitBlob": "125775525018c58790a35c73739f72270eb5266c",
+    "origin": "nodejs",
+    "sha256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538"
+  },
+  "noArchivePayloadOpened": true,
+  "noCustodyPromotionPerformedByReviewer": true,
+  "originalRows": 266,
+  "priorNode15NotRecountedAsNew": true,
+  "savedPriorAcceptedSet": 148,
+  "schema": 1,
+  "selectedKeyAbsentFromAllPrior201": true,
+  "type": "INDEPENDENT_SAVED_LEDGER_SET_CORRESPONDENCE",
+  "uniqueAfterIfRootAccepts": 202,
+  "unresolvedAfterIfRootAccepts": 64,
+  "unresolvedBefore": 65
+}

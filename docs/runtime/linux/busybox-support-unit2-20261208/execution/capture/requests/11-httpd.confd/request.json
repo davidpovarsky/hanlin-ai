@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+  "expectedPath": "main/busybox/httpd.confd",
+  "expectedRecipeSHA512": "814f7fd5bae85881f28c928c68d508abea863689c12b9a003ccd4b7e9994f0bea7744ae3bf84b5932e6d8bc8e9ad1325a56a484ce80e2ac451faf79a960228e1",
+  "method": "GET",
+  "number": 11,
+  "origin": "busybox",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T21:17:01.959032+00:00",
+  "startedMonotonic": 6.248076791,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fhttpd.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+}

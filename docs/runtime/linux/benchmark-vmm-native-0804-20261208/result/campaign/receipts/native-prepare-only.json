@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/native-prepare-only.time.log",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "prepare",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/inputs/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/templates/native"
+  ],
+  "duration_seconds": 0.6074446659999992,
+  "exit": 0,
+  "finished_at": "2026-12-08T16:51:09.313504+00:00",
+  "owned_pid": 80515,
+  "owned_process_group": 80515,
+  "started_at": "2026-12-08T16:51:08.706078+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b2fe91fd9c2ac859189c106dd2eec0fb3978815c37a2bfd8b0c9547251dc3ffb",
+  "timed_out": false,
+  "timeout_seconds": 45
+}

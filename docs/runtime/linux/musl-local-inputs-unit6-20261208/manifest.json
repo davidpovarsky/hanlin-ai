@@ -1,0 +1,63 @@
+{
+  "collectorImportsOrInvocations": 0,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 30650,
+      "path": "collect_support.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    {
+      "bytes": 8418,
+      "path": "specification.json",
+      "sha256": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+    },
+    {
+      "bytes": 11895,
+      "path": "plan.json",
+      "sha256": "c366fc9b7d72ac88b8a496b6190a13ffed9c9241553066d99e7e36a660ebb3d1"
+    },
+    {
+      "bytes": 2113,
+      "path": "reference-bindings.json",
+      "sha256": "54c25e29df66375287104545827d71b3ed0420755208ac35d9e68bbfa13ae697"
+    },
+    {
+      "bytes": 13499,
+      "path": "collector-delta.patch",
+      "sha256": "43e96191c25e5fdcb69cad7bbfe53690f04136cebb2483564686f21079c1e13f"
+    },
+    {
+      "bytes": 1441,
+      "path": "reuse-analysis.json",
+      "sha256": "9eedf8bd069fed05a3eb3e3c181e1b0fb59e323d8a29a9c7d8be9b5c988a08f6"
+    },
+    {
+      "bytes": 21769,
+      "path": "adapt_unit2.py",
+      "sha256": "ec2442deff43d8a804755b0146af2a8fdcb0102fd98847f0c2586e81eb64462b"
+    },
+    {
+      "bytes": 882,
+      "path": "preparation.json",
+      "sha256": "52adbc927d2f0676d968fe2941b7cc17f9c72d50c678dbebd6a06d077f0aa6f0"
+    },
+    {
+      "bytes": 3098,
+      "path": "README.md",
+      "sha256": "938685928010b2c24bbce2fe9be6e462a3bdb2ec4890f41ed5db81bf67ffa4e0"
+    },
+    {
+      "bytes": 2252,
+      "path": "local-transfer-correction.json",
+      "sha256": "cd916ce5af0268aafe5d9508c177c709a6d0b3cc725638362cf51552e2038bc9"
+    }
+  ],
+  "productAcceptance": false,
+  "requests": 0,
+  "schema": 1,
+  "scope": "Frozen source/specification and preparation evidence; no collection performed.",
+  "sourceBase": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+  "tests": 0,
+  "unit": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+}

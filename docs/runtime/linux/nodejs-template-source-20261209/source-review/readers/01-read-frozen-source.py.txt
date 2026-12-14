@@ -1,0 +1,36 @@
+from pathlib import Path
+import subprocess,json,hashlib,os,ast
+repo=Path("/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81")
+commit="50e3ad1d00186ee1352b26899f11b6e7c7ad2113"
+parent="421f6eea391d462bfc91a185c9be1880bf649412"
+prefix="docs/runtime/linux/nodejs-template-source-20261209"
+out=Path("/Users/m1/builds/hanlin-linux-nodejs-template-source-review-ff770f81")
+if out.exists() or out.is_symlink():raise RuntimeError("review root exists")
+env=dict(os.environ);env["GIT_OPTIONAL_LOCKS"]="0"
+def git(*args):
+ p=subprocess.run(["/usr/bin/git","-C",str(repo),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10,check=True)
+ if p.stderr:raise RuntimeError("unexpected source-git stderr")
+ return p.stdout
+def sha(b):return hashlib.sha256(b).hexdigest()
+assert git("rev-parse","HEAD").decode().strip()==commit
+assert git("rev-parse",commit+"^").decode().strip()==parent
+status=git("status","--porcelain=v1","--untracked-files=all").decode()
+assert status==""
+changed=git("diff-tree","--no-commit-id","--name-only","-r",parent,commit).decode().splitlines()
+assert len(changed)==13 and all(x.startswith(prefix+"/") for x in changed)
+manifest_raw=git("show",commit+":"+prefix+"/manifest.json")
+assert len(manifest_raw)==2195 and sha(manifest_raw)=="9283dd9137dc3f3ffbcaac7a02c321332bf8f679589650e41165dc8dca0b0064"
+manifest=json.loads(manifest_raw)
+out.mkdir(mode=0o700);(out/"observations").mkdir()
+observation={"schema":1,"sourceCommit":commit,"parent":parent,"sourceWorktree":str(repo),"statusPorcelain":status,"changedPaths":changed,"manifestSHA256":sha(manifest_raw),"manifest":manifest}
+read_names=["collector-delta.patch","specification.json","plan.json","README.md","literal-template-binding.json","original-reuse.json","reference-bindings.json","cumulative-row-binding.json"]
+read={}
+for name in read_names:
+ b=git("show",commit+":"+prefix+"/"+name)
+ if len(b)>64*1024:raise RuntimeError("source text cap")
+ b.decode()
+ read[name]={"bytes":len(b),"sha256":sha(b),"text":b.decode()}
+observation["selectedTextBindings"]={n:{k:v for k,v in d.items() if k!="text"} for n,d in read.items()}
+b=(json.dumps(observation,indent=2,sort_keys=True)+"\n").encode()
+(out/"observations/01-frozen-source-intake.json").write_bytes(b)
+print(json.dumps({"reviewRoot":str(out),"observation":{"bytes":len(b),"sha256":sha(b)},"manifest":manifest,"read":read}))

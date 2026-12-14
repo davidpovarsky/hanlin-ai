@@ -1,0 +1,137 @@
+--- original-R1-24d470/dispatch.py
++++ proposed-R2/dispatch.py
+@@ -29,7 +29,7 @@
+ REVISION = "12384d711b95fce50da5ec43acba78e3be45c0b6"
+ UPSTREAM = "https://github.com/swipt-automation/SwiptermKit.git"
+ UPSTREAM_MANIFEST = "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
+-WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81"
++WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2"
+ CHECKS = ["rootfs_hash", "jitless", "rootfs_install", "native_boot", "process_pty_exit", "file_roundtrip",
+           "host_mount_boundary", "cancel_process", "suspend_resume", "shutdown", "simulator_poc"]
+ UUID_RE = re.compile(r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}")
+@@ -113,9 +113,10 @@
+ def validate_source(spec_path, controller, work):
+     require(re.fullmatch(r"[0-9a-f]{40}", controller), "full frozen controller commit required")
+     spec = read_json(spec_path, 128 * 1024)
+-    require(spec.get("schema") == 1 and spec.get("purpose") == "root-owned-original-simulator-0804-dispatch" and
++    require(spec.get("schema") == 2 and spec.get("purpose") == "root-owned-original-simulator-0804-r2-dispatch" and
+             spec.get("workspace") == WORKSPACE and str(work) == WORKSPACE and
+-            spec.get("packageRevision") == REVISION, "explicit frozen source/workspace/pin required")
++            spec.get("packageRevision") == REVISION and spec.get("attempt") == 2,
++            "explicit frozen source/workspace/pin/attempt required")
+     require(spec.get("limits") == {"campaign_seconds": 650, "active_seconds": 600, "cleanup_seconds": 45,
+             "resolver_seconds": 120, "readiness_seconds": 120, "test_seconds": 300,
+             "xctest_seconds": 90, "jobs": 2, "workspace_allocated_bytes": 2 * GiB,
+@@ -126,7 +127,7 @@
+     require(status_lines in ([], ["?? .storage-pin"]),
+             "source is dirty or contains an unexpected untracked module/input")
+     inputs = spec.get("sourceFiles")
+-    require(isinstance(inputs, dict) and len(inputs) == 9 and
++    require(isinstance(inputs, dict) and len(inputs) == 8 and
+             "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py" in inputs,
+             "complete frozen dispatcher/import/fixture source closure required")
+     observed = {}
+@@ -147,6 +148,29 @@
+             base["candidate"]["originalManifestSHA256"] == UPSTREAM_MANIFEST, "original preparation identity changed")
+     require(digest(HERE.parent / "Package.swift") == base["baselinePackageManifestSHA256"] and
+             digest(HERE.parent / "Package.resolved") == base["baselineResolvedSHA256"], "historical0801 manifest/lock changed")
++    # The original preparation and R1 receipts stay historical. Both R2 argv
++    # lists are explicit and bound to the new workspace, never inherited with
++    # stale R1 output paths. No alternate resolver or fallback is selected.
++    resolver = ["/usr/bin/xcrun", "swift", "package", "--package-path", WORKSPACE,
++                "--scratch-path", str(work / "SourcePackages"),
++                "--cache-path", str(work / "PackageCache"),
++                "--config-path", str(work / "PackageConfig"),
++                "--security-path", str(work / "PackageSecurity"),
++                "--manifest-cache", "local", "--skip-update", "--disable-prefetching",
++                "--disable-netrc", "--disable-keychain", "--disable-scm-to-registry-transformation",
++                "--resolver-fingerprint-checking", "strict", "--enable-signature-validation",
++                "--verbose", "-j", "2", "resolve"]
++    test = [value.replace(base["workspace"], WORKSPACE) for value in base["commandsNotExecuted"]["test"]]
++    require(spec.get("commands") == {"resolve": resolver, "test": test}, "exact R2 resolver/test argv differs")
++    require("--disable-sandbox" not in resolver and "/usr/bin/sandbox-exec" not in resolver,
++            "original SwiftPM sandbox must remain enabled without an extra outer profile")
++    network = spec.get("networkScope", {})
++    expected_urls = ["https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/" +
++                     item["name"] + ".xcframework.zip" for item in base["artifacts"]]
++    require(network.get("sourceRepository") == UPSTREAM and network.get("exactCommit") == REVISION and
++            network.get("artifactURLs") == expected_urls and network.get("osEnforcedEndpointAllowlist") is False and
++            network.get("skipUpdateIsOfflineEnforcement") is False,
++            "declared original-resource network scope differs")
+     return spec, base, {"controller_revision": controller,
+                         "observed_head": git_read(REPO, ["rev-parse", "HEAD"], env).decode().strip(),
+                         "full_status_lines": status_lines, "allowed_untracked_ownership_marker": ".storage-pin",
+@@ -167,7 +191,7 @@
+         self.device_observation_at = 0.0
+         self.state = {"schema": 1, "status": "FAILED", "purpose": spec["purpose"], "started_at": started_at,
+                       "source": source_proof, "workspace": str(work), "controller_pid": os.getpid(),
+-                      "package_revision": REVISION, "attempt": 1, "automatic_retry": False,
++                      "package_revision": REVISION, "attempt": 2, "automatic_retry": False,
+                       "physical_device_acceptance": False, "product_acceptance": False,
+                       "G0_accepted": False, "G1_accepted": False, "security_clearance": False,
+                       "distribution_allowed": False, "network_scope": spec["networkScope"]}
+@@ -264,7 +288,7 @@
+ 
+     def verify_fixed_staged(self):
+         # The resolver owns its newly copied writable Git cache/state. The
+-        # consumer, original test, rootfs and profile are fixed workload inputs.
++        # consumer, original test and rootfs are fixed workload inputs.
+         fixed = [item for item in self.input_copies if not within(Path(item["target"]), self.work / "PackageCache") and
+                  not within(Path(item["target"]), self.work / "receipts")]
+         for item in fixed:
+@@ -296,8 +320,6 @@
+         rootfs = self.base["rootfs"]
+         self.copy(Path(rootfs["path"]), self.work / rootfs["futureTargetRelativePath"], rootfs["sha256Inherited"],
+                   rootfs["bytesInherited"], rootfs["bytesInherited"])
+-        self.copy(HERE / "resolver-network-denied.sb", self.work / "resolver-network-denied.sb",
+-                  self.spec["resolverProfileSHA256"], 4096)
+         for artifact in self.base["artifacts"]:
+             url = "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/" + artifact["name"] + ".xcframework.zip"
+             cache_name = re.sub(r"[^A-Za-z0-9]", "_", url)
+@@ -306,6 +328,8 @@
+                       artifact["archiveBytesInherited"], artifact["archiveBytesInherited"])
+         source_repo = Path(self.base["originalDonor"]["cacheRepositoriesPath"]) / "SwiptermKit-6a01125a"
+         require(source_repo.is_dir() and not source_repo.is_symlink(), "original bare cache missing")
++        require(digest(source_repo / "config") == self.spec["donorBareConfigurationSHA256"],
++                "original bare cache configuration differs")
+         require(git_read(source_repo, ["rev-parse", "--is-bare-repository"], self.env).strip() == b"true" and
+                 git_read(source_repo, ["rev-parse", "--verify", REVISION + "^{commit}"], self.env).decode().strip() == REVISION and
+                 hashlib.sha256(git_read(source_repo, ["show", REVISION + ":Package.swift"], self.env)).hexdigest() == UPSTREAM_MANIFEST and
+@@ -547,7 +571,7 @@
+         pressure = self.guard.memory_pressure()
+         require(pressure["free_percent"] >= 40, "measured memory reserve does not fit this operation")
+         self.work.mkdir()
+-        for name in ("receipts", "tmp", "xdg-cache", "xdg-config", "PackageCache", "DerivedData"):
++        for name in ("receipts", "tmp", "xdg-cache", "xdg-config", "PackageCache", "PackageConfig", "PackageSecurity", "DerivedData"):
+             (self.work / name).mkdir()
+         save(self.work / ".storage-pin", {"owner": "/root", "purpose": self.spec["purpose"], "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da"})
+         save(self.work / "receipts/source-identity.json", self.state["source"])
+@@ -566,16 +590,22 @@
+             _, sdk, _ = self.command(["/usr/bin/xcrun", "--sdk", "iphonesimulator", "--show-sdk-version"], "preflight-simulator-sdk", 10)
+             require(sdk.decode().strip() == "27.0", "the frozen fixture expects the installed iOS Simulator27.0 SDK")
+             self.stage()
+-            self.phase = "network-denied-original-resolver"
+-            resolver = self.base["commandsNotExecuted"]["resolve"] + ["-derivedDataPath", str(self.work / "DerivedData")]
+-            sandbox = ["/usr/bin/sandbox-exec", "-D", "DONOR=" + self.base["originalDonor"]["consumerRoot"],
+-                       "-D", "BASELINE=" + self.base["baselineWorkspaceUntouched"], "-f", str(self.work / "resolver-network-denied.sb")]
++            self.phase = "original-swiftpm-resolver-local-manifest-cache"
++            resolver = self.spec["commands"]["resolve"]
+             require(not (self.work / "Package.resolved").exists() and not (self.work / "SourcePackages").exists(), "resolver output was preseeded")
+-            self.state["resolver"] = self.guarded(sandbox + resolver, "original-resolver", 120)
++            require(all(not any((self.work / name).iterdir()) for name in ("PackageConfig", "PackageSecurity")),
++                    "private resolver configuration/security directory was preseeded")
++            save(self.work / "receipts/resolver-policy.json", {
++                "at": utc(), "original_swiftpm_sandbox_disabled": False, "extra_outer_seatbelt_applied": False,
++                "manifest_cache_mode": "local", "package_config_and_security_initially_empty": True,
++                "netrc_enabled": False, "keychain_enabled_for_swiftpm_resolver": False,
++                "package_resolved_preseeded": False, "network_scope": self.spec["networkScope"],
++                "later_xcode_incidental_manifest_diagnostics_claimed_private": False})
++            self.state["resolver"] = self.guarded(resolver, "original-resolver", 120)
+             self.state["consumed_before_test"] = self.consumed("consumed-before-test")
+             self.create_and_boot()
+             self.phase = "single-unchanged-xctest"
+-            test = [value.replace("{OWNED_NEW_UDID}", self.udid) for value in self.base["commandsNotExecuted"]["test"]]
++            test = [value.replace("{OWNED_NEW_UDID}", self.udid) for value in self.spec["commands"]["test"]]
+             self.state["test"] = self.guarded(test, "original-xctest", 300)
+             self.validate_results()
+             self.state["status"] = "EXECUTED_PASS"

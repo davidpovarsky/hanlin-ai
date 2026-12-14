@@ -1,0 +1,534 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "archiveBodyNotReopenedByThisIntake": true,
+  "archiveParses": 0,
+  "collectorOrTestReplays": 0,
+  "currentAcceptedCustody": 234,
+  "custodyAfterThisFailureIntake": 234,
+  "custodyBeforeThisFailureIntake": 234,
+  "desktopCasesUnchanged": 19,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 3114,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "d1af8e75c813d53571ec795ca107760fb038a9b6"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/README.md",
+      "sha256": "b253e20b14942b46686e13935e865dacd23eeda4b8612fdcf28a4527ee1a5b81"
+    },
+    {
+      "bytes": 5613,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "51e1bb891dcc17d2b621f53c0bb3a615982456bb"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/canonical-source-references.json",
+      "sha256": "e1ae42ab345430108bf8291615295b31382b8fbfa16dfbced14d5ecb37561aa1"
+    },
+    {
+      "bytes": 7774,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "2ef5293319c05c57afe7a7e0624b7b43a1631ee1"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/members.jsonl",
+      "sha256": "969705abfbc59d2c89ca51b17330347139d08cd1213f9df5565a0caf793a8bf8"
+    },
+    {
+      "bytes": 9742,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "0b6c2287459632e4aaf63bd7d53eb9ba054b57ea"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0000.txt",
+      "sha256": "7610d223851f421d315df5e77974f1c68a04b97e02060e5bbbcf13d95e3ca257"
+    },
+    {
+      "bytes": 1156,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "581fd12567414521d050a774812a44e27c73487b"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0001.txt",
+      "sha256": "1c66b5311fc6328ab70616d2cf8e20a8e0a787f534831cf8a311b20098b617a5"
+    },
+    {
+      "bytes": 765,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "19129e315fe593965a2fdd50ec0d1253bcbd2ece"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0002.txt",
+      "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    },
+    {
+      "bytes": 748,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "05eeeb88c2ef4cc9bacbcc46d6cfcb6962f8b385"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0003.txt",
+      "sha256": "05dc4d785ac3a488676d3ed10e901b75ad89dafcc63f8e66610fd4a39cc5c7e8"
+    },
+    {
+      "bytes": 1101,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "008728cb51847dcff9c68cf1d9c30d76b9323457"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0004.txt",
+      "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+    },
+    {
+      "bytes": 1102,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "7ddd1e9bdb4507ae6499ae0d872305fd436dc97a"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0005.txt",
+      "sha256": "71368fd0f5b4129191e9afcd1e1ef2dc89a9090d3e4d80bbab92dafd032b3bef"
+    },
+    {
+      "bytes": 1101,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "008728cb51847dcff9c68cf1d9c30d76b9323457"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0006.txt",
+      "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+    },
+    {
+      "bytes": 739,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "19cec97b1846830f5628807533a144313cd67532"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0007.txt",
+      "sha256": "898c2bcff663681498ad1ca8235d45b6e70b10cdf1f869a5b5e69f6e46efedd3"
+    },
+    {
+      "bytes": 1084,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "93546dfb7655bfafd17a87ab7f3391c9e68f4130"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0008.txt",
+      "sha256": "1e76029602ae9b21cc4e612db2496d92febed882ba13ba745f8b3309e85f9d39"
+    },
+    {
+      "bytes": 733,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "8f90f96f4c6c5076027c2a01bd117f42a8d16bb5"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0009.txt",
+      "sha256": "565acf764f4583abe4cf4b02128f01b5d4d1b4c62c253e92df7ed6a8a8ad406b"
+    },
+    {
+      "bytes": 739,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "19cec97b1846830f5628807533a144313cd67532"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0010.txt",
+      "sha256": "898c2bcff663681498ad1ca8235d45b6e70b10cdf1f869a5b5e69f6e46efedd3"
+    },
+    {
+      "bytes": 756,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "20a476254092375ee52bb87e5e36d070074cc5a7"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0011.txt",
+      "sha256": "ec361617c0473d39347b020eaa6dceedaebab43879fa1cd8b8f0f97a8e80a475"
+    },
+    {
+      "bytes": 739,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "19cec97b1846830f5628807533a144313cd67532"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0012.txt",
+      "sha256": "898c2bcff663681498ad1ca8235d45b6e70b10cdf1f869a5b5e69f6e46efedd3"
+    },
+    {
+      "bytes": 739,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "19cec97b1846830f5628807533a144313cd67532"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0013.txt",
+      "sha256": "898c2bcff663681498ad1ca8235d45b6e70b10cdf1f869a5b5e69f6e46efedd3"
+    },
+    {
+      "bytes": 721,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "d24a9fca761c837d4ceebd5060ec8e26129799cb"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0014.txt",
+      "sha256": "802fae69bfe8fcb201f15b6a12505580028158679c3ed3254df5ea8f0912aed4"
+    },
+    {
+      "bytes": 746,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "3609cabca453507dda944f8b738cd9773372e5e1"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0015.txt",
+      "sha256": "8da13c785af46eb3d0bf2ce4c34bdf191b8c57bf43e410e9359d5b5eab5f4b0f"
+    },
+    {
+      "bytes": 719,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "6a1f3708f6d70e651684dff51bd2fee840bb21a4"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0016.txt",
+      "sha256": "65675229fc81818c9490a1942f361f7ef31cd525bef9111e62a6c84e9bd4769d"
+    },
+    {
+      "bytes": 733,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "8f90f96f4c6c5076027c2a01bd117f42a8d16bb5"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0017.txt",
+      "sha256": "565acf764f4583abe4cf4b02128f01b5d4d1b4c62c253e92df7ed6a8a8ad406b"
+    },
+    {
+      "bytes": 798,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "5fc208ff122e08e2ca9777f80b0551617b30ba2a"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0018.txt",
+      "sha256": "27d998b503b18cdb16c49e93da04069a99ba8a1d7e18d67146de8e242f9a6d21"
+    },
+    {
+      "bytes": 1060,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "c21644115c85d05d5ad071e4471d6d81b2fa709d"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0019.txt",
+      "sha256": "d0b7cddf14a2005e05b397a950b9f69e1de412b8c6749e5b5d70610fb119e9ee"
+    },
+    {
+      "bytes": 739,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "19cec97b1846830f5628807533a144313cd67532"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0020.txt",
+      "sha256": "898c2bcff663681498ad1ca8235d45b6e70b10cdf1f869a5b5e69f6e46efedd3"
+    },
+    {
+      "bytes": 11351,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "e9e7c1679a09dfcb0793682d99f5129e206a8abd"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0021.txt",
+      "sha256": "364a130d2ca340bd56eb1e6d045fc6929bb0f9d0aa018f2c1949b29517e1cdd0"
+    },
+    {
+      "bytes": 11351,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "e9e7c1679a09dfcb0793682d99f5129e206a8abd"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0022.txt",
+      "sha256": "364a130d2ca340bd56eb1e6d045fc6929bb0f9d0aa018f2c1949b29517e1cdd0"
+    },
+    {
+      "bytes": 11351,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "e9e7c1679a09dfcb0793682d99f5129e206a8abd"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0023.txt",
+      "sha256": "364a130d2ca340bd56eb1e6d045fc6929bb0f9d0aa018f2c1949b29517e1cdd0"
+    },
+    {
+      "bytes": 11351,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "e9e7c1679a09dfcb0793682d99f5129e206a8abd"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0024.txt",
+      "sha256": "364a130d2ca340bd56eb1e6d045fc6929bb0f9d0aa018f2c1949b29517e1cdd0"
+    },
+    {
+      "bytes": 11351,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "e9e7c1679a09dfcb0793682d99f5129e206a8abd"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0025.txt",
+      "sha256": "364a130d2ca340bd56eb1e6d045fc6929bb0f9d0aa018f2c1949b29517e1cdd0"
+    },
+    {
+      "bytes": 1088,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "420700f5d376596d46e8e2548ce51b1199384d9a"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0026.txt",
+      "sha256": "564bcb001d6e131452a8e9fba0f0ccc59e8b881f84ce3e46e319a5a33e191e10"
+    },
+    {
+      "bytes": 1088,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "420700f5d376596d46e8e2548ce51b1199384d9a"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0027.txt",
+      "sha256": "564bcb001d6e131452a8e9fba0f0ccc59e8b881f84ce3e46e319a5a33e191e10"
+    },
+    {
+      "bytes": 2011,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "9bcfa9d7d8d26ebb256fe6df302bf22c771dc386"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0028.txt",
+      "sha256": "9e0d5c7989f7e9f07d7c4b158aceff270f235eb7464ace41c5e7b200834a43e0"
+    },
+    {
+      "bytes": 752,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "f4be44d881b2d93f8c9be06f52965244bc9b757d"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0029.txt",
+      "sha256": "0cef05dfff8b6aa7f35596984f5709f0d17c2582924a751efa471a76de7cdc11"
+    },
+    {
+      "bytes": 1073,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "ee27ba4b4412b0e4a05af5e3d8a005bc6681fdf3"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0030.txt",
+      "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+    },
+    {
+      "bytes": 739,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "19cec97b1846830f5628807533a144313cd67532"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/notice-text/0031.txt",
+      "sha256": "898c2bcff663681498ad1ca8235d45b6e70b10cdf1f869a5b5e69f6e46efedd3"
+    },
+    {
+      "bytes": 12682,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "b51fed43f7520129eb8c483efb710701012fa239"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/partial-inventory-and-notices.json",
+      "sha256": "0e402470118ee98b96f9a37571f6876c64a14a9f36fa39a8d94857597cd8d6b8"
+    },
+    {
+      "bytes": 2724,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "96fe13f2385d1e0aa46f223b8b14f03306838269"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/capture/receipt-projection.json",
+      "sha256": "c3a8d02599ca2168f4fc3021026316248e359db851b3e055bb1f489a8cec9bce"
+    },
+    {
+      "bytes": 4876,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "cb6ffe02bd5f19719ed623f35aaeadfff694fb38"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/closure.json",
+      "sha256": "bda7b5b29789f5932204aa620b1af75063b087f65735ec01e4060aa7bb74dfb5"
+    },
+    {
+      "bytes": 2202,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "17970c3725e164eb717b75717f7d86f6ac98ac6c"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/dispatch/authorization-projection.json",
+      "sha256": "7063426cac5e3257d58af06fb3005133ee018c9f11453fdd125e875b6d413971"
+    },
+    {
+      "bytes": 1802,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "60381424ceab576f9aa3b26399b7c8cc58a6fbe8"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/dispatch/cleanup-projection.json",
+      "sha256": "6e3cd63a42b48121c970a5834641323dbe3598752e89001d4795181cc15cfbde"
+    },
+    {
+      "bytes": 1303,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "76735eef42444bc61634f9ec56e751060a4925e7"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/dispatch/outer-projection.json",
+      "sha256": "ef34d5fdabd6fc5232098e9b5346bd969c4cc3f42e768672b9529fb42bb4abae"
+    },
+    {
+      "bytes": 622,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "9257c9fb71b5778327a470e3bae518097831788e"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/dispatch/terminal-projection.json",
+      "sha256": "58efca6a5d928d348199fe95276758c825acd6d7ad673a807b77aec7e660d234"
+    },
+    {
+      "bytes": 3117,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "01cf96b2d8741ca986b710983a3735d99c432c18"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/ledger-delta.json",
+      "sha256": "05dee07261f767f6e87af27460e91d4faacdfeb3bb13a77cb0f186ba1be49f24"
+    },
+    {
+      "bytes": 7506,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "d3a9be02b830c4ff71db48e5804a57e7cc777ed7"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/manifest.json",
+      "sha256": "c2dcc3e9e93398bb200631815e5d06e6d1f1f7b6a9312b1a627e94f0a4b5d86f"
+    },
+    {
+      "bytes": 45510,
+      "origin": {
+        "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+        "gitBlobID": "58d7e6c57d1d64a5277e1fccd40f7b8f32f1505e"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/projection-correspondence.json",
+      "sha256": "1de8b93ba470467eb355e5cd3cb07350e10a0a49311fa527af782f17e1b6a18c"
+    },
+    {
+      "bytes": 1595,
+      "origin": {
+        "independentSafeReviewFile": "README.md"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/README.md",
+      "sha256": "e32b345944c23208616913e0e112189ec9f39c055a7e539dba34d6d8d72b72fa"
+    },
+    {
+      "bytes": 34758,
+      "origin": {
+        "independentSafeReviewFile": "field-mapping-checks.json"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/field-mapping-checks.json",
+      "sha256": "700a7b6d59a1759100134d2829413f0bd3cb21cb57b2d65b98bdda56703a1809"
+    },
+    {
+      "bytes": 6326,
+      "origin": {
+        "independentSafeReviewFile": "npm-archive-failure-result-review.json"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/npm-archive-failure-result-review.json",
+      "sha256": "0a528fd6c94de07cc16a90bbe15f745bbcc722188bfd9f46c981ef0d2782d129"
+    },
+    {
+      "bytes": 1074,
+      "origin": {
+        "independentSafeReviewFile": "privacy-boundary.json"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/privacy-boundary.json",
+      "sha256": "4d58341e4d4bb634e93af8b716c04f9d0e6d1602745e40c0e5eb0394d9f44668"
+    },
+    {
+      "bytes": 422,
+      "origin": {
+        "independentSafeReviewFile": "private-evidence-binding.json"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/private-evidence-binding.json",
+      "sha256": "d54b76dd1195e402b313d71d17a712c9971e36ece10c6f393f56d07093408794"
+    },
+    {
+      "bytes": 2027,
+      "origin": {
+        "independentSafeReviewFile": "reader-history.json"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/reader-history.json",
+      "sha256": "67553eaf0ed382b3e721ed5e51007357ccac78d26fd05c450d6900cbd328f06c"
+    },
+    {
+      "bytes": 24172,
+      "origin": {
+        "independentSafeReviewFile": "retained-text-checks.json"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/retained-text-checks.json",
+      "sha256": "f6ec764f5cd0966d29738ba581488da672de4cfff7ef185f0481c3be5fe5511a"
+    },
+    {
+      "bytes": 1915,
+      "origin": {
+        "independentSafeReviewFile": "saved-record-identities.json"
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/saved-record-identities.json",
+      "sha256": "eac204afe674727d9767f39c90ed7b09eee30da1c50f5d962f3322709b6d7a1b"
+    },
+    {
+      "bytes": 1479,
+      "origin": {
+        "independentSafeReviewManifest": true
+      },
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/result-review/manifest.json",
+      "sha256": "837a80745c623acdc46d2f12f737a30efea2711352760cddaf5a515e4046143e"
+    }
+  ],
+  "finalRootLicenseGuardReached": false,
+  "fullAncestorIntake": false,
+  "historicalDispatchCustody": 222,
+  "independentSafeReview": {
+    "bytes": 73768,
+    "disposition": "RETAINED_FIRST_FAILURE_EVIDENCE_CONSISTENT_NO_CUSTODY_ACCEPTANCE",
+    "files": 9,
+    "manifestSHA256": "837a80745c623acdc46d2f12f737a30efea2711352760cddaf5a515e4046143e",
+    "report": "docs/runtime/linux/npm-archive-failure-20261209/result-review/npm-archive-failure-result-review.json",
+    "sha256": "0a528fd6c94de07cc16a90bbe15f745bbcc722188bfd9f46c981ef0d2782d129"
+  },
+  "networkRequests": 0,
+  "newAcceptedRows": 0,
+  "originalLimitsUnchanged": true,
+  "originalOperation": "FAILED_NOTICE_RETENTION_CAP",
+  "parentRootCommit": "3cf7f3abca602a22860b9495a025a95e6217a016",
+  "payloadBytes": 262879,
+  "payloadFiles": 54,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "publishedBoundaryStill": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "receivedBodyIdentityInheritedOnly": {
+    "bytes": 3072353,
+    "sha256": "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+    "sha512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5"
+  },
+  "resultCommit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+  "retainedLogicalRows": 35,
+  "retainedNoticeBytes": 90266,
+  "retainedNoticeFiles": 32,
+  "retainedRootLicenseBytes": 9742,
+  "retainedUTC": "2026-12-09T06:49:59.012350+00:00",
+  "retentionOnly": true,
+  "safeSourceParent": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "schema": 1,
+  "sourceCustodyQualified": false,
+  "sourceOwnerWorktreesModified": false,
+  "sourceResultBytes": 189111,
+  "sourceResultFiles": 45,
+  "status": "ORIGINAL_NPM_FAILURE_RETAINED_ZERO_CUSTODY",
+  "totalRows": 266,
+  "unresolved": 32
+}

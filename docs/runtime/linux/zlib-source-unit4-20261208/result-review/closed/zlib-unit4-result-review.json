@@ -1,0 +1,263 @@
+{
+  "actualRecordedOutcome": {
+    "alternateURLs": 0,
+    "archiveGitRevisionAsserted": false,
+    "archiveIdentity": {
+      "bytes": 1507140,
+      "filename": "zlib-1.4.tar.gz",
+      "privatePath": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/zlib-1.4.tar.gz",
+      "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+      "sha512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859"
+    },
+    "archiveIdentityReviewScope": "Receipt, original recipe SHA512, Content-Length, whole-body identity and private custody declarations agree. Reviewer did not rehash or parse compressed bytes.",
+    "collectorSeconds": 1.610221917,
+    "collectorWindowUTC": [
+      "2026-12-08T21:38:20.397538+00:00",
+      "2026-12-08T21:38:22.007746+00:00"
+    ],
+    "directoryRecords": 39,
+    "dispatcherSeconds": 1.836544541,
+    "exitCode": 0,
+    "extensionHeaders": 0,
+    "firstFailure": null,
+    "firstOutcome": "ORIGINAL_ZLIB_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "gzipIntegrity": "PASS in retained approved-collector receipt; not re-executed",
+    "httpStatus": 200,
+    "jobID": "job_fd22c7643195",
+    "layeredLimitsSeconds": {
+      "collectorCloseoutReserve": 30,
+      "dispatcherWait": 600,
+      "request": 120,
+      "sentinelSupervisor": 640,
+      "work": 570
+    },
+    "links": 0,
+    "logicalMemberRecords": 302,
+    "noticeBytes": 114679,
+    "noticeCandidates": [
+      {
+        "archivePath": "zlib-1.4/LICENSE",
+        "bytes": 1002,
+        "retainedPath": "notice-text/0000.txt",
+        "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+      },
+      {
+        "archivePath": "zlib-1.4/contrib/minizip/LICENSE.Info-Zip",
+        "bytes": 3509,
+        "retainedPath": "notice-text/0001.txt",
+        "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+      },
+      {
+        "archivePath": "zlib-1.4/README",
+        "bytes": 5287,
+        "retainedPath": "notice-text/0002.txt",
+        "sha256": "5ba0fa00469b780503932c2967d34b857a15ba2354f4f86d6c747bc6646acb65"
+      },
+      {
+        "archivePath": "zlib-1.4/zlib.h",
+        "bytes": 104881,
+        "retainedPath": "notice-text/0003.txt",
+        "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801"
+      }
+    ],
+    "noticeInventoryComplete": false,
+    "recordedExpandedBytesIncludingHeadersAndPadding": 3840000,
+    "recordedRegularFileBytes": 3613567,
+    "redirects": 0,
+    "regularFileRecords": 263,
+    "requestCount": 1,
+    "requestWindowUTC": [
+      "2026-12-08T21:38:20.632482+00:00",
+      "2026-12-08T21:38:21.959654+00:00"
+    ],
+    "retries": 0,
+    "sentinelSeconds": 1.95,
+    "sourceAndPlanUnchanged": "Retained dispatcher before/after SHA bindings agree with immutable reviewed identities.",
+    "sourceGitRevision": null,
+    "sourceVersion": "1.4",
+    "timingScope": "Source-custody elapsed observations only; no runtime performance inference.",
+    "url": "https://zlib.net/fossils/zlib-1.4.tar.gz"
+  },
+  "blockingFindings": [],
+  "checks": [
+    {
+      "check": "Root review, consumed plan and exact original recipe binding",
+      "detail": "The captured plan SHA, root source-review SHA, collector SHA and exact reviewed versus executed retention commits agree across plan, start marker, receipt, dispatcher and closure. The seven retained reference identities match the root-reviewed official recipe/API/proposal text blobs. Aports b2950bb0, recipef03e1345, original Git blob0a564069 and official response8128e195 agree. Only the literal pkgver1.4 expansion selects the exact original URL; no source shell or current-source discovery is invoked by this review.",
+      "result": "RECORDS_CONSISTENT"
+    },
+    {
+      "check": "Actual HTTP/archive first-outcome records",
+      "detail": "Exactly one recorded request returned HTTP200 with Content-Length1,507,140 and complete entity body. Actual body SHA256/SHA512 equal the qualified-archive and private-custody declarations, and SHA512 equals the frozen recipe declaration. The plan intentionally had no invented expected archive size or SHA256. No redirect/retry/alternate appears; no source Git/PAX identity or signature verification is asserted.",
+      "result": "RECORDS_CONSISTENT; ARCHIVE_BYTES_NOT_REOPENED"
+    },
+    {
+      "check": "Bounded retained member inventory",
+      "detail": "The60,067-byte JSONL inventory contains302 unique paths under zlib-1.4:263 regular records and39 directories, no links/extensions. Each regular record has a well-formed SHA256 field. Recorded512-byte header/payload alignment is consistent through final padded member end3,832,832, followed by7,168 recorded trailing padding bytes within3,840,000 expanded bytes. This is metadata arithmetic, not independent archive-member hash verification.",
+      "result": "RECORDS_CONSISTENT; ARCHIVE_PARSER_NOT_REPLAYED"
+    },
+    {
+      "check": "Four actual notice/header text candidates",
+      "detail": "Each retained candidate text size/SHA matches its member record, receipt, closure and committed Git blob. Root LICENSE and zlib.h carry original zlib notices; the header explicitly names version1.4. The ancillary Info-ZIP notice is present under contrib/minizip. Presence does not establish linkage into the installed Alpine zlib library or complete notice/corresponding-source obligations.",
+      "result": "TEXT_CUSTODY_AND_MEMBER_RECORDS_MATCH"
+    },
+    {
+      "check": "Actual bounds and one-operation terminal chain",
+      "detail": "Recorded compressed/expanded/inventory/notice/member counts and peak5,550,080 allocated bytes are within frozen caps. The1.327172-second request is within120seconds; collector1.610222seconds is within570seconds work plus30seconds closeout. Dispatcher600seconds and Sentinel640seconds are distinct outer limits. Collector stdout equals the complete receipt plus its exact receiptIdentity attachment. Sentinel output equals dispatcher result; exit0, no timeout/error/truncation/actions, empty stderr. Explicit child environment contains no authentication variables.",
+      "result": "RECORDS_CONSISTENT"
+    },
+    {
+      "check": "Owned-process and temporary-file cleanup",
+      "detail": "Owned PID/PGID65298 was normally reaped. The separate retained targeted ps observation at21:40:09.330904UTC reports it absent with exit1 and empty stdout/stderr. No signals, outer temporary entries or named temporary tar paths remain in that observation. This review made no live process probe and does not claim machine-wide cleanup.",
+      "result": "RECORDS_CONSISTENT"
+    },
+    {
+      "check": "Frozen public text custody",
+      "detail": "All22 UTF8 public payloads were independently read from exact result commit1720a584 and matched size, SHA256 and Git blob ID to the public manifest. Including the manifest,23 files total251,658bytes. The compressed archive is absent from this Git payload. Original source/patch/notice text bytes were preserved; no whitespace normalization.",
+      "result": "ALL22_COMMITTED_TEXT_PAYLOADS_MATCH"
+    },
+    {
+      "check": "Private custody declarations",
+      "detail": "All18 substantive private text entries map to the exact public copies. The remaining private entries are the compressed archive and two ownership markers; their bytes were not reopened by the reviewer. All21 recorded entries sum to1,731,965logical and1,781,760allocated bytes, excluding custody manifest itself. Allocation is owner-retained evidence, not a reviewer remeasurement.",
+      "result": "MATCHED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "check": "Additive source ledger and acceptance scope",
+      "detail": "The ledger adds only this zlib filename/recipeSHA512/actualarchive custody row to the immutable40-origin source snapshot. Its declared arithmetic is76\u219277 rows with referenced custody,190\u2192189 without, and39\u219238 archive filename hints without custody. No source graph is regenerated. Complete source/build/notice, G0, legal, security, product and distribution clearance remain false.",
+      "result": "CONSISTENT; NO_COMPLETENESS_CLEARANCE"
+    }
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "RETAINED_UNIT4_EXECUTION_RECORDS_CONSISTENT",
+  "frozenIdentity": {
+    "closureSHA256": "7e91f634441e182ed1d39ef1bab0d92d010c892d927a7fd8bb119fc4b077da88",
+    "collectorSHA256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5",
+    "consumedPlanSHA256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f",
+    "executedDocsRetentionCommit": "06b49894a03d2e3c9d6c217abd531963bb96a702",
+    "publicResultManifestSHA256": "36864ec65c3c4d7b756b90e1abfd3a8db0aeb3ad3bb4d7a8a68e0ae2884cde16",
+    "resultCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+    "resultPrefix": "docs/runtime/linux/zlib-source-unit4-20261208/execution",
+    "retainedRootSourceReviewSHA256": "8a87f2c3c02c14bd571dd70d3e76988b8a36358d01b811843f87461dc91ffb1d",
+    "reviewedCollectorSourceCommit": "f9ab15731ffd625e7737b189b7d3df91827077f8",
+    "worktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+  },
+  "limitations": [
+    "Archive qualification is inherited from the actual approved collector and consistent retained recipe/HTTP/custody records. This reviewer did not open, hash, decompress or parse the compressed archive. Root owns separate archive transfer/hash custody.",
+    "Regular member hashes are retained metadata; only the four separately retained text candidates and all public evidence Git blobs were independently hashed in this review.",
+    "No new network request, signature validation, whole-index enumeration, tests, package/native/guest/device run, source-shell evaluation or artifact upload occurred.",
+    "No original build reconstruction, source-to-installed-binary equivalence, subpackage applicability, comprehensive notice classification or complete corresponding-source determination is claimed.",
+    "Info-ZIP notice presence is an archive fact, not evidence of shipped linkage or additional distribution approval.",
+    "Root remains sole owner of publication, archive replication and further execution."
+  ],
+  "observations": [
+    {
+      "bytes": 16266,
+      "path": "../zlib-unit4-result-observations/derive-record-bindings-r2.py",
+      "sha256": "7ea5e42cf637c566e2da8583ebfa664abf807d7c8e95d3ce2cfcaf5604c273cd"
+    },
+    {
+      "bytes": 16136,
+      "path": "../zlib-unit4-result-observations/derive-record-bindings.py",
+      "sha256": "20be81fdf5ef67b5d34a4397285a53d145a2d28b08472773f15b3a7a70a7d9e4"
+    },
+    {
+      "bytes": 5318,
+      "path": "../zlib-unit4-result-observations/derived-record-bindings.json",
+      "sha256": "3acb3f8205010a67a66a8ccc990a49447c9910874dc39fc63b3d324fae37cc94"
+    },
+    {
+      "bytes": 424,
+      "path": "../zlib-unit4-result-observations/derived-record-reader-r2-result.json",
+      "sha256": "945a28411f732d7133b1895df3f8e7e319888cafd54051c92fdf2d991b1eb1e1"
+    },
+    {
+      "bytes": 389,
+      "path": "../zlib-unit4-result-observations/derived-record-reader-result.json",
+      "sha256": "b59e28b2ce094bed19bb0e582e6ba48cd2bb663b17aff5e09275f38130e5a670"
+    },
+    {
+      "bytes": 37788,
+      "path": "../zlib-unit4-result-observations/frozen-outcome-and-custody.json",
+      "sha256": "15d35c19bbe8c513d0861d5d8bc78c08841b048c30d74e415b0760732ea88dba"
+    },
+    {
+      "bytes": 64868,
+      "path": "../zlib-unit4-result-observations/frozen-plan-reference-notice-and-terminal-text.json",
+      "sha256": "ab27466bc15a241d54207c10cfce128e6377ffe88e13847db2e90a03f526783a"
+    },
+    {
+      "bytes": 92003,
+      "path": "../zlib-unit4-result-observations/frozen-text-blob-parity-and-member-records.json",
+      "sha256": "f9e90860818d35b4ea5df3b5a1d83096643ef621ec5f8a61e5d314414819116f"
+    },
+    {
+      "bytes": 974,
+      "path": "../zlib-unit4-result-observations/reader-schema-correction.json",
+      "sha256": "b4b6f9145a191dcb8e137254af0d5ca4ab43d60085e3df792e9edd67878306e2"
+    }
+  ],
+  "owner": "/root/mac2_inventory",
+  "retainedRecordIdentities": {
+    "capture/custody-manifest.json": {
+      "bytes": 6955,
+      "sha256": "7a6d7dc61b8534565acc1182c376bfc61f73c0c0ab282692dcd0062bee34e2ea"
+    },
+    "capture/frozen-plan.json": {
+      "bytes": 5737,
+      "sha256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f"
+    },
+    "capture/receipt.json": {
+      "bytes": 5227,
+      "sha256": "b88d04f500571334cdc24aa5e1d86b02685c658cee2aa833de4ec8aaad487396"
+    },
+    "capture/reference-bindings.json": {
+      "bytes": 2736,
+      "sha256": "774c3441a24821621db0e9dacc06e7cc4bf7af4d3e421397f2ee02680a511f69"
+    },
+    "dispatch/cleanup.json": {
+      "bytes": 528,
+      "sha256": "23a049341e72aadb02269cbc6771723a6366b63ee2ddc285b2dccb9a87b6f837"
+    },
+    "dispatch/collector.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dispatch/collector.stdout": {
+      "bytes": 4729,
+      "sha256": "8e231cf4c26bd4dbd3fccb891dbf56ccdbe739074f72421b7febcd0eeaea618b"
+    },
+    "dispatch/dispatch-result.json": {
+      "bytes": 1923,
+      "sha256": "cd036982d74cb077b9a96f80d64711a2ad23879aab5a94f379678f5d0c18461c"
+    },
+    "dispatch/dispatch-start.json": {
+      "bytes": 1441,
+      "sha256": "44b8fa44024d5a9fa84bb6e1a0c24c4dba08abdaf5ebbf5ca777134314244e67"
+    },
+    "dispatch/root-review.json": {
+      "bytes": 4444,
+      "sha256": "8a87f2c3c02c14bd571dd70d3e76988b8a36358d01b811843f87461dc91ffb1d"
+    },
+    "dispatch/sentinel-job.json": {
+      "bytes": 2540,
+      "sha256": "449465525a4a90c194ad36122844e34d85f3ce642d8e38ff208322f07117ca74"
+    },
+    "ledger-delta.json": {
+      "bytes": 1869,
+      "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+    },
+    "manifest.json": {
+      "bytes": 5020,
+      "sha256": "36864ec65c3c4d7b756b90e1abfd3a8db0aeb3ad3bb4d7a8a68e0ae2884cde16"
+    }
+  },
+  "reviewedAtUTC": "2026-12-08T21:45:54.798047+00:00",
+  "reviewer": "/root/quality_upstream",
+  "reviewerSchemaCorrection": {
+    "classification": "Reviewer-only stdout schema assumption; not an actual operation failure.",
+    "detail": "The first local reader expected stdout to equal the receipt without additional fields. Actual stdout contains all identical receipt fields plus receiptIdentity={bytes:5227,sha256:b88d04f5\u2026}. Corrected reader independently checks that exact attachment and all receipt fields. Both reader versions, failure and correction are retained; no original record changed.",
+    "failureReceipt": "../zlib-unit4-result-observations/derived-record-reader-result.json",
+    "firstReader": "../zlib-unit4-result-observations/derive-record-bindings.py"
+  },
+  "schema": 1,
+  "scope": "Independent read-only review of the single original zlib source-custody result and its immutable UTF8 evidence records. The compressed archive was not opened, parsed, expanded or rehashed by this reviewer. No request, collector, test, signature, source-shell, package or native operation was repeated. Root owns independent archive replication and transfer hashing."
+}

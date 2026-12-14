@@ -1,0 +1,11 @@
+{
+  "apkbuild_checksum_matches": true,
+  "apkbuild_commit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+  "normalization": "Decode HTML PRE text, select complete unified diff, omit index abbreviation metadata and mail signature, trim trailing whitespace and final blank lines. Filename headers and every hunk retained.",
+  "normalized_advisory_reference_hunks_sha256": "a40f8dd15ed94b763f57be962e2790daebff3c0f71ea924d5f93a6e825642a34",
+  "normalized_patch_hunks_sha256": "a40f8dd15ed94b763f57be962e2790daebff3c0f71ea924d5f93a6e825642a34",
+  "patch_file": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+  "patch_hunks_equal": true,
+  "patch_sha512": "c06c83698e54a62ba9bc4ecedfaf9a7bf4794d870d2c9d5e649e4b190b69bfc8e25fdb35deb2ecd376d8d74b9e62ec3ee8ea9817d8faaeb93c02b6cb7c9643bf",
+  "scope": "CVE-2026-38754 source backport evidence only. Vendor fixed=false retained. No binary reconstruction, exploit execution, or security exception."
+}

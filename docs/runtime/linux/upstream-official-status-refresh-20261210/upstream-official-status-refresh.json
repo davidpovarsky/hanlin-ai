@@ -1,0 +1,380 @@
+{
+  "SwiptermKit": {
+    "binaryReleaseMetadata": {
+      "APIImmutableFlag": false,
+      "URL": "https://github.com/swipt-automation/SwiptermKit/releases/tag/binary.b5c4478e10b3",
+      "assets": [
+        {
+          "APIReportedDigest": "sha256:696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+          "actualPayloadDownloadedOrHashed": false,
+          "bytes": 24422555,
+          "id": 850511066,
+          "name": "LibSwipterm.xcframework.zip"
+        },
+        {
+          "APIReportedDigest": "sha256:b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+          "actualPayloadDownloadedOrHashed": false,
+          "bytes": 30842714,
+          "id": 850511068,
+          "name": "LibSwiptermKernel.xcframework.zip"
+        }
+      ],
+      "id": 473751631,
+      "packageChecksumsMatchAPIAssetDigests": true,
+      "payloadIntegritySignatureOrNativeCompatibilityValidated": false,
+      "prerelease": true,
+      "publishedAtUTC": "2026-12-08T13:08:36Z",
+      "source": {
+        "returnedDocument": {
+          "bytes": 13678,
+          "sha256": "90658d69d5835c05c79d96eca6365547bb81fbd832030a64d2aa0c8c752a5259"
+        },
+        "role": "kit-releases-page1",
+        "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases?per_page=5&page=1"
+      },
+      "tag": "binary.b5c4478e10b3"
+    },
+    "currentDefaultRef": {
+      "branch": "main",
+      "freshnessScope": "This observation window only.",
+      "matchesLastRootObservationAndConfigPin": true,
+      "sha": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "sourceDeltaFromTrackedCommit": "NONE: exact same immutable commit identity observed.",
+      "sources": [
+        {
+          "returnedDocument": {
+            "bytes": 6784,
+            "sha256": "b46e5ff1f072b122aa3970b320887b5899663571c6700365d9f40196bb25e63d"
+          },
+          "role": "kit-repository",
+          "url": "https://api.github.com/repos/swipt-automation/SwiptermKit"
+        },
+        {
+          "returnedDocument": {
+            "bytes": 354,
+            "sha256": "ba3b0eef89cf922aceed6a62e748dc21a432506dd2c70f2cf81a4b0eb8302fa1"
+          },
+          "role": "kit-main-ref",
+          "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/ref/heads/main"
+        }
+      ],
+      "treeSHA": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f"
+    },
+    "documentedLicense": {
+      "README": {
+        "bytes": 1670,
+        "gitBlobSHA1": "e7f4756cfe0b0b8963166041ba9cc681bcb84ddf",
+        "path": "README.md",
+        "sha256": "a13914aec0076a6016493857a966065503315fba73096e76bbe6ad783debc87b",
+        "url": "https://github.com/swipt-automation/SwiptermKit/blob/3e36254af48c34214e739f5b5a0c09ae220a49ca/README.md"
+      },
+      "classificationIsNotClearance": true,
+      "componentTermsOrDistributionCompatibilityReassessed": false,
+      "delta": "No new tracked-main license change: main is the same commit and the reported release child changes only Package.swift.",
+      "licenseFile": {
+        "bytes": 776,
+        "gitBlobSHA1": "70d7d42cbbb9a81dbac7f08cad670a466fb9f2d7",
+        "path": "LICENSE",
+        "sha256": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb",
+        "url": "https://github.com/swipt-automation/SwiptermKit/blob/3e36254af48c34214e739f5b5a0c09ae220a49ca/LICENSE"
+      },
+      "productionAdapterOrReleaseAdmission": false,
+      "repositoryAPILicenseClassification": {
+        "key": "other",
+        "name": "Other",
+        "node_id": "MDc6TGljZW5zZTA=",
+        "spdx_id": "NOASSERTION",
+        "url": null
+      },
+      "sourceObservation": "Root LICENSE and README state GPL version3 or later, plus an additional condition concerning the application name or implied association."
+    },
+    "exactTagRefs": [
+      {
+        "objectType": "commit",
+        "sha": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+        "source": {
+          "returnedDocument": {
+            "bytes": 384,
+            "sha256": "462d19bfcace7a9e9da8dfd1d52c7f8c28585fdc7170463262baa5d12597cc5b"
+          },
+          "role": "kit-version-tag-ref",
+          "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/ref/tags/0.2.2026120804"
+        },
+        "tag": "0.2.2026120804"
+      },
+      {
+        "objectType": "commit",
+        "sha": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "source": {
+          "returnedDocument": {
+            "bytes": 401,
+            "sha256": "a8c3f15767b1ff2ecde3a360d6c9ba6df38f6bb1d11d37b3570b0f8de275b8b6"
+          },
+          "role": "kit-binary-tag-ref",
+          "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/ref/tags/binary.b5c4478e10b3"
+        },
+        "tag": "binary.b5c4478e10b3"
+      }
+    ],
+    "latestRelease": {
+      "APIImmutableFlag": false,
+      "URL": "https://github.com/swipt-automation/SwiptermKit/releases/tag/0.2.2026120804",
+      "assetsOnVersionRelease": 0,
+      "draft": false,
+      "id": 473751750,
+      "prerelease": false,
+      "publishedAtUTC": "2026-12-08T13:08:39Z",
+      "source": {
+        "returnedDocument": {
+          "bytes": 2052,
+          "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+        },
+        "role": "kit-latest-release",
+        "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/latest"
+      },
+      "tag": "0.2.2026120804"
+    },
+    "releasePackagingSourceRelationship": {
+      "APIReportedChangedFiles": [
+        {
+          "additions": 4,
+          "deletions": 2,
+          "path": "Package.swift"
+        }
+      ],
+      "directParent": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "licenseFileChangeInReportedDelta": false,
+      "meaning": "The version-tag child replaces two local framework paths with binary-release URLs and checksums. The binary tag remains at tracked main. This is a release-packaging child, not an observed advance of main.",
+      "releaseCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "source": {
+        "returnedDocument": {
+          "bytes": 5174,
+          "sha256": "25a83c47820771f0850cd81174ebb6e049c73b93560987309d4de76cb79a2795"
+        },
+        "role": "kit-version-commit",
+        "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/commits/12384d711b95fce50da5ec43acba78e3be45c0b6"
+      }
+    },
+    "signatureMetadata": {
+      "binarySignaturesOrAttestationsVerified": false,
+      "mainCommit": {
+        "GitHubReason": "valid",
+        "GitHubVerified": true,
+        "GitHubVerifiedAt": "2026-12-08T12:56:32Z",
+        "sha": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+      },
+      "observedTagRefsPointDirectlyToCommits": true,
+      "releasePackagingCommit": {
+        "GitHubReason": "unsigned",
+        "GitHubVerified": false,
+        "sha": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+      },
+      "scope": "GitHub commit metadata only; no independent cryptographic verification or transfer to binary assets.",
+      "separateAnnotatedTagSignatureNotObserved": true
+    },
+    "tagHistoryLimit": "No prior exact tag-ref baseline was supplied. This records current named refs, not absence of historic retargets. General tag listing was rejected by the connector; no exhaustive tag inventory is claimed."
+  },
+  "actions": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "GitCLICalls": 0,
+    "alternateAuthenticationAttempts": 0,
+    "canonicalWrites": 0,
+    "consumerInvocations": 0,
+    "credentialReadsOrChanges": 0,
+    "legalGO": false,
+    "newCustodyRows": 0,
+    "officialMetadataAndLicenseSourceReadsOnly": true,
+    "productionAdapterAcceptance": false,
+    "protectedSettingsOrProtectionEndpointReads": 0,
+    "resourceOrProcessProbes": 0,
+    "sourceArchiveOrBinaryAssetDownloads": 0,
+    "testsOrBuilds": 0,
+    "workflowDispatchesOrReruns": 0
+  },
+  "authoringHistory": {
+    "preToolFinalizerConstructionStops": 1,
+    "scope": "JavaScript template delimiter error before tool invocation or finalizer/public writes. Retained privately; source observations unchanged and no request replay."
+  },
+  "kind": "OfficialUpstreamAndExistingUpdaterReadOnlyStatusRefresh",
+  "observationWindowUTC": {
+    "firstRequestUTC": "2026-12-10T09:59:25.301Z",
+    "lastReturnUTC": "2026-12-10T10:02:33.612Z"
+  },
+  "officialRepositoryAuthority": {
+    "config": {
+      "bytes": 1833,
+      "sha256": "4e5115bb40c7580e469f9f6349cc8a16dc3161636549c65f40f704d9967005bb"
+    },
+    "configPath": "Scripts/Runtime/upstream-sources.json",
+    "configTrackedRef": "main",
+    "configTrackedRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "fork": false,
+    "repository": "swipt-automation/SwiptermKit",
+    "repositoryID": 1463558897,
+    "repositoryURL": "https://github.com/swipt-automation/SwiptermKit",
+    "sourceOfURL": "One root-authorized exact canonical config-file read; no repository-name guess or unofficial fork search."
+  },
+  "originalUpdater": {
+    "consumer": {
+      "URL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48460042378",
+      "attempt": 1,
+      "branch": "main",
+      "conclusion": "failure",
+      "currentMetadataMatchesKnownHistoricalFailure": true,
+      "errorLogsOrProtectionEndpointsReread": false,
+      "event": "workflow_dispatch",
+      "headSHA": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+      "historicalRootDisposition": "REJECTED",
+      "historicalRootFailure": "REST protection403 and exact-ref GraphQL protection unavailable; no canonical evidence report or accepted merge proof.",
+      "runID": 48460042378,
+      "source": {
+        "returnedDocument": {
+          "bytes": 13167,
+          "sha256": "b8e6be6a9e5bba0b034fc8546a663c1b6048af5f3f30e3e55dac4e318a0ac8ff"
+        },
+        "role": "consumer-run",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48460042378"
+      },
+      "status": "completed",
+      "updatedAtUTC": "2026-12-10T02:53:28Z"
+    },
+    "existingDedicatedRouteSource": {
+      "commit": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+      "commitURL": "https://github.com/davidpovarsky/hanlin-ai/commit/ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+      "currentCredentialPresencePermissionsTrustedVariableOrDeploymentQueried": false,
+      "currentLiveActivation": "UNOBSERVED_BY_THIS_REFRESH",
+      "historicalActivationState": "NOT_ACTIVATED",
+      "historicalAppliedAt": "2026-11-19T05:38:30.159312+00:00",
+      "historicalAutomaticHandoffState": "NOT_RUN",
+      "historicalDedicatedCredentialState": "NOT_CONFIGURED",
+      "historicalPortableTestClaimsReplayedOrPromoted": false,
+      "historicalRecordPath": "docs/continuation-20261117/acceptance/upstream-protection-and-handoff-20261119/APPLIED.json",
+      "historicalRecordReportedGitBlobSHA1": "a6f49f418c60cd6cffae683642e9d3e9b9b9cc56",
+      "historicalTrustedSourcePrefix": "884c41d0",
+      "parent": "6b5dc2c0f77817206cd756d45a586fe34d14b740",
+      "reconstructedRecord": {
+        "bytes": 3245,
+        "sha256": "1f3e8f4261540554a48fd0bfd87f0c1b876b036ccb65c33c4775fefffdb14de6"
+      },
+      "reconstructedRecordMatchesReportedGitBlob": true,
+      "source": {
+        "returnedDocument": {
+          "bytes": 59754,
+          "sha256": "de11db27389c7d0225cd6886ab2ab4e7f4a29aaa3243af08918d7d7ce43c6b26"
+        },
+        "role": "dedicated-route-commit",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/commits/ab581ece"
+      },
+      "sourceChanges": "Existing original protection-read credential separation and attempt-bound proof delivery; no duplicate updater prepared."
+    },
+    "producer": {
+      "URL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48457914031",
+      "attempt": 1,
+      "branch": "codex/renovate/2f561a5c9c1c/semver-7.x",
+      "conclusion": "success",
+      "currentMetadataMatchesKnownHistoricalOutcome": true,
+      "event": "workflow_dispatch",
+      "headSHA": "c80f620ba8ed28243922728e00acffcdd439cc12",
+      "historicalRootReportedAccounting": {
+        "failed": 0,
+        "passed": 152,
+        "revalidatedHere": false,
+        "skipped": 1,
+        "total": 153
+      },
+      "runID": 48457914031,
+      "source": {
+        "returnedDocument": {
+          "bytes": 13615,
+          "sha256": "002256d6a5b5df1379c79d094de577e3f593f49aa682b35c8687db743865cbd1"
+        },
+        "role": "producer-run",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48457914031"
+      },
+      "status": "completed",
+      "updatedAtUTC": "2026-12-10T02:40:11Z"
+    },
+    "recentRunCoverageLimit": "Both recent-run collection selectors were rejected. The exact existing producer and consumer records were refreshed; absence of other or newer runs is not asserted.",
+    "remainingOwnedDependency": "Root-controlled route deployment/activation and legitimate credential configuration, followed only by separately authorized original acceptance evidence. This refresh authorizes no activation, rerun, merge or product action.",
+    "repository": "davidpovarsky/hanlin-ai",
+    "workflowActiveIsNotDedicatedRouteActivation": true,
+    "workflowMetadata": [
+      {
+        "id": 423297153,
+        "name": "Check RuntimeCore Dependency Updates",
+        "path": ".github/workflows/check-runtime-dependency-updates.yml",
+        "source": {
+          "returnedDocument": {
+            "bytes": 594,
+            "sha256": "2a60d6ff52890650efd5b7b2b90cda5fbf432d7be9883b9331c4e982a7ef8959"
+          },
+          "role": "producer-workflow",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/423297153"
+        },
+        "state": "active"
+      },
+      {
+        "id": 423297155,
+        "name": "Authenticate Hanlin Upstream Candidate",
+        "path": ".github/workflows/upstream-candidate-proof.yml",
+        "source": {
+          "returnedDocument": {
+            "bytes": 582,
+            "sha256": "6ccf044d87ffb8bcd7d6405e6f300cee5b4b32e2f504191f6cf99cfcffae54f5"
+          },
+          "role": "consumer-workflow",
+          "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/423297155"
+        },
+        "state": "active"
+      }
+    ]
+  },
+  "providerRetention": {
+    "canonicalConfigReads": 1,
+    "connectorReadAttempts": 19,
+    "connectorURLRejections": 3,
+    "fullConnectorReturnsRetainedInNormalizedEnvelope": true,
+    "originalJSONNumberSpellingsPreservedInReturnedText": true,
+    "privateIndex": {
+      "bytes": 11703,
+      "sha256": "abd653e9e12781dbb47ecda8e2001a74144a684d9148be9e7979848f48bf9a0f"
+    },
+    "rawHTTPFramingOrHeadersClaimed": false,
+    "rejectedSelectors": [
+      {
+        "URL": "https://api.github.com/repos/swipt-automation/SwiptermKit/tags?per_page=10&page=1",
+        "errorCode": "INVALID_ARGUMENT",
+        "noRepositoryAbsenceInference": true,
+        "role": "kit-tags-page1"
+      },
+      {
+        "URL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/423297153/runs?per_page=5&page=1",
+        "errorCode": "INVALID_ARGUMENT",
+        "noRepositoryAbsenceInference": true,
+        "role": "producer-recent-runs"
+      },
+      {
+        "URL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/423297155/runs?per_page=5&page=1",
+        "errorCode": "INVALID_ARGUMENT",
+        "noRepositoryAbsenceInference": true,
+        "role": "consumer-recent-runs"
+      }
+    ],
+    "returnedDocumentTextPreservedExactly": true,
+    "successfulReturnedDocuments": 16
+  },
+  "rootReportedContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "acceptedCustodyRows": 240,
+    "canonicalPrefix": "4ad3275d",
+    "independentlyQueriedCanonicalOrCustody": false,
+    "remainingRows": 26,
+    "totalLiteralRows": 266
+  },
+  "schemaVersion": 1,
+  "state": "CLOSED_METADATA_REFRESH_NO_GATE_CHANGE"
+}

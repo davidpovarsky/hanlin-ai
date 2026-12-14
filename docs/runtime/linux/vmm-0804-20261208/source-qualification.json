@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "scope": "Source-level predicates and authenticated packaged input, no original loader invocation yet.",
+  "sourceReferences": [
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "README.md",
+      "sha256": "a13914aec0076a6016493857a966065503315fba73096e76bbe6ad783debc87b"
+    },
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "Package.swift",
+      "sha256": "9214cf93b5e9bde0f5892f4b31dee52020ce89af06db87846a824b35751cfcbc"
+    },
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "Sources/SwiptermKit/LinuxRootImage.swift",
+      "sha256": "a3db6abdae0257639276fa3285d830cb64aaa0fd0666423b088161fe6d69bd06"
+    },
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "VMM/host/boot_resolver.c",
+      "sha256": "46513b00df01679a65d064c82b334408b67c745363d79d35d20a3ca6b17ffb54"
+    },
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "VMM/host/decompress.c",
+      "sha256": "9bb8beebc7c7ea91ec7ce10fad36abc1afdfb410d34f1e670955bdfa01dbcacd"
+    },
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "internal/cmd/build_kernel/main.go",
+      "sha256": "9e4d424c01e62f0402d05df61710eabacceac5cc30168f81e437987020b17488"
+    },
+    {
+      "repository": "swipt-automation/Swipterm",
+      "revision": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13",
+      "path": "Swipterm/Provisioning/KernelBootstrap.swift",
+      "sha256": "ef2abc090f0d4fbffe1ed990817b27e3002245fb35006f7b4dae2b58d50fc19d"
+    },
+    {
+      "repository": "swipt-automation/Swipterm",
+      "revision": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13",
+      "path": "Swipterm/Setup/LinuxDistributionCatalog.swift",
+      "sha256": "b66c2c2c80a4571e847aa35198083ccae1956e19eb4143b840dae6a11ded712a"
+    }
+  ],
+  "additionalSourceReferences": [
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "VMM/host/vmm_api.c",
+      "sha256": "fa20a5f1c34cea62384d1523237b8ed891de6f93b50a3ebb839c55515923e271"
+    },
+    {
+      "repository": "swipt-automation/SwiptermKit",
+      "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "path": "VMM/board/machine.c",
+      "sha256": "4a1a45b4e667674a5c2513f7a5910ec6e58fd1edc26d272ce654649a2bd49cca"
+    }
+  ],
+  "originalAppSelection": "KernelBootstrap.swift derives v3.25 from Alpine3.25.0, selects linux-virt from main/aarch64/APKINDEX.tar.gz.",
+  "resolverRequiredModules": [
+    "virtio_mmio",
+    "virtio_blk",
+    "ext4",
+    "vmw_vsock_virtio_transport"
+  ],
+  "defaultNativePocUnchanged": {
+    "Scripts/Runtime/linux-poc/Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c"
+  },
+  "vmmExecution": "NOT_RUN",
+  "licenseAccepted": false,
+  "distributionAllowed": false,
+  "productAcceptance": false
+}

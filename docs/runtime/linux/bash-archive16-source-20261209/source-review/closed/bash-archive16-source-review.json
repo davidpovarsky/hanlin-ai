@@ -1,0 +1,478 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualOperationAuthorizedByThisReview": false,
+  "collector": {
+    "bytes": 34660,
+    "gitBlobID": "e1bfed8ab2bb73b4f7da23de9e566b6d3188f983",
+    "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "path": "docs/runtime/linux/bash-archive16-source-20261209/collect_bash_source.py",
+    "sha256": "7e4248a232cb93360ad6a1d11e7ed43e13acd3826a7dc46b62746b15450be9b9"
+  },
+  "collectorDelta": {
+    "bytes": 1696,
+    "gitBlobID": "e8fb7a8abee19ae096fd04d9739491395fb6a3c5",
+    "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "path": "docs/runtime/linux/bash-archive16-source-20261209/collector-delta.patch",
+    "sha256": "0a2807cd1784396600e320dbaae37e031c1ea1f1abc1c194bce1295c76c6b46d"
+  },
+  "custody": {
+    "acceptedAfterThisSourceReview": 235,
+    "acceptedBefore": 235,
+    "addedRows": 0,
+    "archiveCustodyQualified": false,
+    "historical234AndSQLiteAdditionPreserved": true,
+    "totalRows": 266,
+    "unresolved": 31
+  },
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS",
+  "distributionAllowed": false,
+  "findings": [],
+  "fixedSourceIdentity": {
+    "additionalInstallScriptContentsQualified": false,
+    "aportsRevision": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+    "architecture": "aarch64",
+    "baseArchiveDoesNotProvePatchedInstalledBinaryCorrespondence": true,
+    "baseArchiveVersion": "5.3",
+    "downloadAlias": "bash-5.3-1.tar.gz",
+    "excludedAcceptedRows": {
+      "appendedGNUPatches": 9,
+      "staticLocalInputs": 3
+    },
+    "expectedRoot": "bash-5.3",
+    "installedVersion": "5.3.9-r2",
+    "origin": "bash",
+    "originalSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+    "patchesApplied": false,
+    "recipeSHA256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+    "url": "https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz",
+    "wholeChecksumRows": 13
+  },
+  "implementationVerification": {
+    "authenticationCollectParserChecksumAndNoticeCodeUnchanged": true,
+    "changedNumericConstants": 1,
+    "changedStringConstants": 4,
+    "exactChangedLiterals": [
+      {
+        "field": "REPO",
+        "scope": "New isolated source worktree identity"
+      },
+      {
+        "field": "PREFIX",
+        "scope": "New Bash16 source prefix identity"
+      },
+      {
+        "field": "OUTPUT",
+        "scope": "Distinct r2 output identity; no existence probe"
+      },
+      {
+        "field": "receipt.unit",
+        "from": "UNIT7_BASH_ORIGINAL_SOURCE",
+        "to": "UNIT7_BASH16_ORIGINAL_SOURCE"
+      },
+      {
+        "field": "COMPRESSED_CAP",
+        "fromBytes": 8388608,
+        "fromExpression": "8 * MIB",
+        "toBytes": 16777216,
+        "toExpression": "16 * MIB"
+      }
+    ],
+    "fullASTRestoredAfterExactFiveSubstitutions": true,
+    "fullReverseByteRestorationSHA256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e",
+    "importsByteAndASTEqual": true,
+    "mainDifference": "Only the declared successor unit string.",
+    "originalNoRedirectRetryAlternateBehaviorUnchanged": true,
+    "otherConstantsUnchanged": true,
+    "unchangedDefinitionCount": 16,
+    "unchangedDefinitions": [
+      {
+        "ASTSHA256": "72d6fa1250c2dbaf70503a2f870efa2e2f2e3a6680acf919a31e575ca1bc6f99",
+        "bytes": 35,
+        "name": "Refusal",
+        "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+      },
+      {
+        "ASTSHA256": "2355e57f6af101b6358245646bd933392a7baada60cba18dfe1c909763a17181",
+        "bytes": 86,
+        "name": "require",
+        "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+      },
+      {
+        "ASTSHA256": "96e60e7d63abd59def32dd78e130fbb42bf60a393ad962dc62c0fd6f602deb57",
+        "bytes": 79,
+        "name": "utc",
+        "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+      },
+      {
+        "ASTSHA256": "d551688a492a3e6577edc912ccdd132c850adaeb7dfb5b32afeb9a879aafb16d",
+        "bytes": 59,
+        "name": "sha",
+        "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+      },
+      {
+        "ASTSHA256": "cd55cc21c94ac1688deffdcb0aec0cb258c76ac15639b407449f2af6ddc1dd57",
+        "bytes": 107,
+        "name": "git_blob",
+        "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+      },
+      {
+        "ASTSHA256": "75516c071c290815b157fa98fb3ed9ce8fe164270eb93d97cfb447d526a2f7b2",
+        "bytes": 284,
+        "name": "git",
+        "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+      },
+      {
+        "ASTSHA256": "9106c0116ffd39c81bb0720b9fb8eb6bee9b47933b4a6bf2d9d82029ab3d1976",
+        "bytes": 480,
+        "name": "read_blob",
+        "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+      },
+      {
+        "ASTSHA256": "0dbaa43cd705035a8a9eca38f161731eabca11f2118fbab8c1f3d41dc5dc7986",
+        "bytes": 444,
+        "name": "digest_file",
+        "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+      },
+      {
+        "ASTSHA256": "0ebc7a111be1b2bcc2aa6fc794ecfe342fa58717dc15c007f1ee2047068aba11",
+        "bytes": 306,
+        "name": "write_json",
+        "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+      },
+      {
+        "ASTSHA256": "ea4da4072b6a6cad7450a59facef453eeeb0f2501c8a777d053faf6f6e0f3597",
+        "bytes": 810,
+        "name": "storage_observation",
+        "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+      },
+      {
+        "ASTSHA256": "d03f736f975c99f85e0449c01845dc24832355a50e2d5f41ef59fe724902b940",
+        "bytes": 521,
+        "name": "safe_name",
+        "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+      },
+      {
+        "ASTSHA256": "f5bba78f4eeb23a29e61fd61104da15e5844eeafac57b133fdca5bc984540769",
+        "bytes": 457,
+        "name": "safe_link",
+        "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+      },
+      {
+        "ASTSHA256": "2e6bb3950e113201f237c75b9d8161bef9f7bc8811b160cc080a0e53087a2d77",
+        "bytes": 1719,
+        "name": "physical_tar_inventory",
+        "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+      },
+      {
+        "ASTSHA256": "de1adf363a98de81d06a0fa8084d94ac1bf038b216b686263e8c1d3e0ff547fa",
+        "bytes": 6061,
+        "name": "inspect_archive",
+        "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+      },
+      {
+        "ASTSHA256": "7c6c5061ce2f390741e93a49d1e36ad6c42284a5d582953de842ef4a666a6b1d",
+        "bytes": 12225,
+        "name": "authenticate_references",
+        "sha256": "a0600e3066a4f94a07369d79576e32649b7462f6a41c5e4e357235a05e1ec206"
+      },
+      {
+        "ASTSHA256": "af102506f4b7021062c8d4e720ebc6fdf41cc2f8e3ed5d9f77ce0c08e2d96557",
+        "bytes": 4487,
+        "name": "collect",
+        "sha256": "8bdf0e521b15f088dd3dbfa2c4110dadf11e6d5fff349d79b9a550dc776840bb"
+      }
+    ]
+  },
+  "independence": "Reviewer did not author or modify this successor. The original predecessor is reused under its separate closed independent source review.",
+  "limits": {
+    "allOtherPlanBoundsUnchanged": true,
+    "currentCapacityObserved": false,
+    "mainMaximaBeforeAncillaryBytes": 96468992,
+    "newBounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 16777216,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "onlyChangedPlanBound": {
+      "name": "maximumCompressedBytes",
+      "new": 16777216,
+      "old": 8388608
+    },
+    "original10SecondTERMAnd5SecondKILLOuterBoundsNotExecutedOrReauditedHere": true,
+    "original600SecondOuterAnd660SecondSupervisorStillRequireSeparateBinding": true,
+    "plannedAdmissionBytes": 167772160,
+    "plannedFreeMarginBytes": 67108864,
+    "plannedOwnStorageBytes": 100663296,
+    "storageQualification": "16 MiB compressed +64 MiB expanded +8 MiB inventory +4 MiB notices total92 MiB before ancillary metadata. The unchanged96 MiB logical/allocated gate remains authoritative and may refuse. No fit guarantee or automatic expansion exists."
+  },
+  "metadataVerification": {
+    "all12GitManifestAndWorktreePayloadsMatch": true,
+    "collectorPlanScopeAndReferenceHashesAgree": true,
+    "fixedPlanFieldsEqualToOriginal": [
+      "url",
+      "expectedSHA512",
+      "expectedRootDirectory",
+      "archiveFilename",
+      "originalSourceVersion",
+      "installedPackageVersion",
+      "aportsRevision",
+      "aportsRecipeSHA256",
+      "ledgerReference",
+      "installedPackagesInClosedLedger",
+      "wholeChecksumUniverseCount",
+      "alreadyAcceptedOtherInputsNotRecounted",
+      "fixedLiteralBindings",
+      "fixedRawParameterDeclarations",
+      "rawRecipeSourceDeclaration",
+      "rawAppendedSourceDeclaration",
+      "rawBuilddirDeclaration",
+      "sourceTimeAcceptedRows",
+      "sourceTimeUnresolvedRows",
+      "historicalMapAcceptedRowsBeforeSQLite",
+      "acceptedSQLiteAdditiveAuthority",
+      "additionalInstallScriptDeclarationOutsideChecksumUniverse"
+    ],
+    "fullOriginal13ChecksumRowsUnchanged": true,
+    "manifestPayloadBytes": 94330,
+    "manifestPayloadCount": 11,
+    "manifestSelfIdentityBoundSeparately": true,
+    "newGenericResolverOrRecipeEvaluation": false,
+    "originalSourceAndFailureLeftUnchanged": true,
+    "other12AlreadyAcceptedRowsNotRecounted": true,
+    "predecessorFileReferencesMatchClosedOriginalManifest": true,
+    "rawAssignmentAndLexerCoverageClaimsUnchanged": true,
+    "referenceBindingBytesEqualToOriginal": true,
+    "sourceScopeChangedKeys": [
+      "author",
+      "immediatePredecessorScope",
+      "sourceBaseCommit",
+      "transportQualification",
+      "unit"
+    ]
+  },
+  "originalQualifiedBaseline": {
+    "closedIndependentPeer": {
+      "bytes": 29223,
+      "decisionReused": true,
+      "sha256": "a3d67065c4ae713edea6965786d2fec7ff88eddde3fd4d7d2fb5f6fbd0546efd"
+    },
+    "collector": {
+      "bytes": 34653,
+      "gitBlobID": "118e147eb18ebf5254aaedf67f534fcc8e7b7320",
+      "gitCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+      "path": "docs/runtime/linux/bash-archive-source-20261209/collect_bash_source.py",
+      "sha256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e"
+    },
+    "oldLedgerReconstructed": false,
+    "originalSevenReferencePayloadsReaudited": false,
+    "plan": {
+      "bytes": 11786,
+      "gitBlobID": "6f3307ff0f08b7e70e00b1dfe032c3008008a34a",
+      "gitCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+      "path": "docs/runtime/linux/bash-archive-source-20261209/plan.json",
+      "sha256": "4a925dc6e928015a82cd1c0212aeeec18b180db353552a2cce28d5e9ec5a213f"
+    },
+    "reuseReason": "Exact source restoration, unchanged authenticator/collect and byte-identical reference binding preserve the already reviewed original recipe/API/checksum chain."
+  },
+  "plan": {
+    "bytes": 13362,
+    "gitBlobID": "39738b7ff6259017950c1114dd9fe69c77af3a1f",
+    "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "path": "docs/runtime/linux/bash-archive16-source-20261209/plan.json",
+    "sha256": "62745fc42bf7782e8fc2fd7092db14d3e17ab084f4dea8d6bb51eb88dfb04e2e"
+  },
+  "planDelta": {
+    "bytes": 8641,
+    "gitBlobID": "46947e6c68d3240211c9751d25868271d70893c0",
+    "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "path": "docs/runtime/linux/bash-archive16-source-20261209/plan-delta.patch",
+    "sha256": "dc9c62a29dc5670073c2504f5739619444f4a08b471940f567ea534ce505967a"
+  },
+  "priorFailureRationale": {
+    "attribution": "Original closed root handoff and the frozen prior-failure-scope identity. No original receipt/body/job/request operation was repeated in this review.",
+    "frozenSafeScope": {
+      "bytes": 1252,
+      "gitBlobID": "9aaf215b943a2c52d0df0ad524631cb844b5efa4",
+      "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+      "path": "docs/runtime/linux/bash-archive16-source-20261209/prior-failure-scope.json",
+      "sha256": "c61169606718dd86fd5a2c40ab79fd0d1f2b6465dc7b55f0a1ce15d2a41a7cf9"
+    },
+    "futureResponseSizeOrFormatGuaranteed": false,
+    "headerObservationIsNotMeasuredBodySize": true,
+    "originalCompressedCapBytes": 8388608,
+    "priorAcceptedRowsAdded": 0,
+    "priorBodyReadOrArtifactCreated": false,
+    "priorRecipeArchiveSHA512Accepted": false,
+    "retainedDeclaredContentLengthBytes": 11355854,
+    "sourceCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a"
+  },
+  "productAcceptance": false,
+  "remainingGates": [
+    "Root alone binds and reviews the original outer and exact source/spec/peer identities.",
+    "Any actual operation requires separate fresh resource admission and explicit root authorization.",
+    "A future first failure must be preserved; expanded/member/notice/storage/deadline/integrity refusals cannot silently widen limits or trigger fallback.",
+    "Actual archive body/format/expanded size/root/notices remain unobserved for this r2 source.",
+    "Custody-only source qualification does not establish full corresponding source, notice completeness, licensing/security/product acceptance or source-to-binary correspondence."
+  ],
+  "retainedEvidence": {
+    "privateManifest": {
+      "bytes": 3901,
+      "sha256": "6625d74f3d7285d81641483d6f385a41f62180b23548b8f510f9b8be48b1d23f"
+    },
+    "privatePayloadBytes": 288382,
+    "privatePayloadFiles": 22,
+    "rawReaderOrToolRecordsPublished": false,
+    "sourceSnapshot": {
+      "bytes": 63381,
+      "sha256": "f7da544015b933a581144c445104d9d095fff10d9ee06f407cfab57c34e22af9"
+    },
+    "staticDeltaObservation": {
+      "bytes": 8033,
+      "sha256": "fbf2bd1375f9919e794581771b1a6c5280a4c15dc4d0eacb656c77fceca107ed"
+    }
+  },
+  "reuseAnalysis": {
+    "bytes": 5440,
+    "gitBlobID": "09aa70f3cb08daee5adf3b86016a3ef5d99f4aef",
+    "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "path": "docs/runtime/linux/bash-archive16-source-20261209/reuse-analysis.json",
+    "sha256": "8135114b9b6cc5780534f72cdd89c5fbfcc55cad90c62525035c60e25eb38b83"
+  },
+  "reviewer": "/root/mac2_inventory",
+  "reviewerActions": {
+    "ASTParsingForStaticComparison": true,
+    "archiveOrBodyReads": 0,
+    "canonicalRootEdits": 0,
+    "collectorImportsOrCalls": 0,
+    "jobProcessDeviceCapacityOrActualOutputQueries": 0,
+    "originalReferenceAuthenticationReplays": 0,
+    "requestsIncludingHTTPHEAD": 0,
+    "reviewerReaderFailures": 0,
+    "savedSourceAndMetadataReads": true,
+    "sourceEdits": 0,
+    "sourceRecipeEvaluation": 0,
+    "tests": 0
+  },
+  "rootOwnsSoleRetentionAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "scope": "Independent narrow source review of the exact Bash16 successor only.",
+  "source": {
+    "cleanAtRead": true,
+    "commit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "fileCount": 12,
+    "files": [
+      {
+        "bytes": 2815,
+        "gitBlobID": "b94c03080c44156dc455fc59c27887993f380096",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/README.md",
+        "sha256": "9fca28576cfc6a5a439e953fbe539fbc4e68f5574ac0aadf99b3f4a3781041a6"
+      },
+      {
+        "bytes": 34660,
+        "gitBlobID": "e1bfed8ab2bb73b4f7da23de9e566b6d3188f983",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/collect_bash_source.py",
+        "sha256": "7e4248a232cb93360ad6a1d11e7ed43e13acd3826a7dc46b62746b15450be9b9"
+      },
+      {
+        "bytes": 1696,
+        "gitBlobID": "e8fb7a8abee19ae096fd04d9739491395fb6a3c5",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/collector-delta.patch",
+        "sha256": "0a2807cd1784396600e320dbaae37e031c1ea1f1abc1c194bce1295c76c6b46d"
+      },
+      {
+        "bytes": 1886,
+        "gitBlobID": "b56681c7e6fb81441a2761ce5f21e9ef7372b841",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/manifest.json",
+        "sha256": "510ec455fffd5ef8897b1ce2a15a08129f759c9775bebe2eef1c8e1908f356b8"
+      },
+      {
+        "bytes": 8641,
+        "gitBlobID": "46947e6c68d3240211c9751d25868271d70893c0",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/plan-delta.patch",
+        "sha256": "dc9c62a29dc5670073c2504f5739619444f4a08b471940f567ea534ce505967a"
+      },
+      {
+        "bytes": 13362,
+        "gitBlobID": "39738b7ff6259017950c1114dd9fe69c77af3a1f",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/plan.json",
+        "sha256": "62745fc42bf7782e8fc2fd7092db14d3e17ab084f4dea8d6bb51eb88dfb04e2e"
+      },
+      {
+        "bytes": 807,
+        "gitBlobID": "1975509980332e8dde783c7a7091db60aa0ae7f4",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/preparation.json",
+        "sha256": "f52738c01da372f2a40c1de8fae7b057948434b08473535a2714e09f1e5e4b44"
+      },
+      {
+        "bytes": 1252,
+        "gitBlobID": "9aaf215b943a2c52d0df0ad524631cb844b5efa4",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/prior-failure-scope.json",
+        "sha256": "c61169606718dd86fd5a2c40ab79fd0d1f2b6465dc7b55f0a1ce15d2a41a7cf9"
+      },
+      {
+        "bytes": 2684,
+        "gitBlobID": "bd591e29c509e9da5c2d5ea36f14105cd828b4e8",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/reference-bindings.json",
+        "sha256": "8a5bd07ce190c7d82163e81f20caccb3c28d08cec1ad3f17148f1e651889fa1f"
+      },
+      {
+        "bytes": 5440,
+        "gitBlobID": "09aa70f3cb08daee5adf3b86016a3ef5d99f4aef",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/reuse-analysis.json",
+        "sha256": "8135114b9b6cc5780534f72cdd89c5fbfcc55cad90c62525035c60e25eb38b83"
+      },
+      {
+        "bytes": 19153,
+        "gitBlobID": "ff31cab1822a104b00d2328c34419e703a02cf6e",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/source-scope.json",
+        "sha256": "eb5b37ce81e39483c728720e1a9830f24aeb134901aa66ce3d51ded083ed3570"
+      },
+      {
+        "bytes": 3820,
+        "gitBlobID": "813ff95eebca58a2afb45357ad6e24e5a2be186f",
+        "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+        "path": "docs/runtime/linux/bash-archive16-source-20261209/successor-bindings.json",
+        "sha256": "2c069e35fd46cb7c48871577adf7f63804e2436c525e3b00685bba05536e3f77"
+      }
+    ],
+    "parent": "e3b735c3a7bbd0942ccb5955200fa25cfaf0e03b",
+    "prefix": "docs/runtime/linux/bash-archive16-source-20261209",
+    "totalBytes": 96216
+  },
+  "sourceManifest": {
+    "bytes": 1886,
+    "gitBlobID": "b56681c7e6fb81441a2761ce5f21e9ef7372b841",
+    "gitCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "path": "docs/runtime/linux/bash-archive16-source-20261209/manifest.json",
+    "sha256": "510ec455fffd5ef8897b1ce2a15a08129f759c9775bebe2eef1c8e1908f356b8"
+  },
+  "successorAuthor": "/root/upstream_gate"
+}

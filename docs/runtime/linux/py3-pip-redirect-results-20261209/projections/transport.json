@@ -1,0 +1,42 @@
+{
+  "chunkedTransferObserved": true,
+  "hops": [
+    {
+      "decision": "ALLOW_EXACT_LOCATION_FOR_NEXT_ATTEMPT",
+      "elapsedSeconds": 0.295126166,
+      "finishedUTC": "2026-12-09T11:13:48.556632+00:00",
+      "index": 0,
+      "locationFieldCount": 1,
+      "redirectBodyDisposition": "NOT_READ",
+      "requestStartedUTC": "2026-12-09T11:13:48.261535+00:00",
+      "responseReceived": true,
+      "responseReceivedUTC": "2026-12-09T11:13:48.556075+00:00",
+      "status": 302
+    },
+    {
+      "decision": "FINAL_HTTP200_STREAM",
+      "elapsedSeconds": 0.8950666659999998,
+      "failureType": "Refusal",
+      "finishedUTC": "2026-12-09T11:13:49.451665+00:00",
+      "index": 1,
+      "locationFieldCount": 0,
+      "requestStartedUTC": "2026-12-09T11:13:48.556658+00:00",
+      "responseReceived": true,
+      "responseReceivedUTC": "2026-12-09T11:13:48.880967+00:00",
+      "status": 200
+    }
+  ],
+  "initialRecipeURLUnchanged": true,
+  "locationValuesAreObservedOnlyInThisNewOperation": true,
+  "maximumGETAttempts": 2,
+  "maximumLocationBytes": 8192,
+  "maximumRedirects": 1,
+  "observedLocationEqualsSolePinnedPolicyCandidate": true,
+  "priorLocationValueInferred": false,
+  "privateHopTraceSHA256": "b95272618ae27edac0aeeecb3abd829fa450b65fbd11e328db4bc746689ccdd3",
+  "rawHeadersLocationAndHopTracePublished": false,
+  "redirectsFollowed": 1,
+  "requestCount": 2,
+  "schema": 1,
+  "sharedTransportSeconds": 120
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [PATCH] awk: fix use-after-free in awk_sub()
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:busybox%40busybox.net?Subject=Re:%20Re%3A%20%5BPATCH%5D%20awk%3A%20fix%20use-after-free%20in%20awk_sub%28%29&In-Reply-To=%3C20260616031845.1181463-1-sanghyun.park.cnu%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="092351.html">
+   <LINK REL="Next"  HREF="092353.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[PATCH] awk: fix use-after-free in awk_sub()</H1>
+    <B>Sanghyun Park</B> 
+    <A HREF="mailto:busybox%40busybox.net?Subject=Re:%20Re%3A%20%5BPATCH%5D%20awk%3A%20fix%20use-after-free%20in%20awk_sub%28%29&In-Reply-To=%3C20260616031845.1181463-1-sanghyun.park.cnu%40gmail.com%3E"
+       TITLE="[PATCH] awk: fix use-after-free in awk_sub()">sanghyun.park.cnu at gmail.com
+       </A><BR>
+    <I>Tue Jun 16 03:18:43 UTC 2026</I>
+    <P><UL>
+        <LI>Previous message (by thread): <A HREF="092351.html">[PATCH] awk: fix stack overflow in evaluate()
+</A></li>
+        <LI>Next message (by thread): <A HREF="092353.html">[PATCH] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#92352">[ date ]</a>
+              <a href="thread.html#92352">[ thread ]</a>
+              <a href="subject.html#92352">[ subject ]</a>
+              <a href="author.html#92352">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>awk_sub() receives the replacement text as a pointer into awk variable
+storage. Evaluating the regular expression argument can change that
+storage through as_regex(), leaving the replacement pointer dangling
+before strlen() and the replacement loop use it.
+
+Copy the replacement string before calling as_regex() so substitution
+uses stable storage for the duration of the operation.
+
+Signed-off-by: Sanghyun Park &lt;<A HREF="https://lists.busybox.net/mailman/listinfo/busybox">sanghyun.park.cnu at gmail.com</A>&gt;
+---
+ editors/awk.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/editors/awk.c b/editors/awk.c
+index f15832b..8a51827 100644
+--- a/editors/awk.c
++++ b/editors/awk.c
+@@ -2555,6 +2555,7 @@ static char *awk_printf(node *n, size_t *len)
+ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,int subexp*/)
+ {
+ 	char *resbuf;
++	char *repl_copy;
+ 	const char *sp;
+ 	int match_no, residx, replen, resbufsize;
+ 	int regexec_flags;
+@@ -2572,7 +2573,9 @@ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,in
+ 	resbuf = NULL;
+ 	residx = 0;
+ 	match_no = 0;
++	repl_copy = xstrdup(repl);
+ 	regex = as_regex(rn, &amp;sreg);
++	repl = repl_copy;
+ 	sp = getvar_s(src ? src : intvar[F0]);
+ #if defined(REG_STARTEND)
+ 	src_string = sp;
+@@ -2662,6 +2665,7 @@ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,in
+ 	setvar_p(dest ? dest : intvar[F0], resbuf);
+ 	if (regex == &amp;sreg)
+ 		regfree(regex);
++	free(repl_copy);
+ 	return match_no;
+ }
+ 
+-- 
+2.48.1
+</PRE>
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message (by thread): <A HREF="092351.html">[PATCH] awk: fix stack overflow in evaluate()
+</A></li>
+	<LI>Next message (by thread): <A HREF="092353.html">[PATCH] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#92352">[ date ]</a>
+              <a href="thread.html#92352">[ thread ]</a>
+              <a href="subject.html#92352">[ subject ]</a>
+              <a href="author.html#92352">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.busybox.net/mailman/listinfo/busybox">More information about the busybox
+mailing list</a><br>
+</body></html>

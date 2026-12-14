@@ -1,0 +1,1853 @@
+{
+  "authorDeclarations": [
+    {
+      "authority": "New additive metadata projection schema; not an original numeric fact.",
+      "publicPointer": "/schemaVersion",
+      "value": 1
+    },
+    {
+      "authority": "This payload is a labelled projection, not an original receipt or custody decision.",
+      "publicPointer": "/kind",
+      "value": "SafeSavedMetadataProjectionForOriginalPaxIntake"
+    },
+    {
+      "authority": "This catalogue grants no intake, publication, target operation or acceptance.",
+      "publicPointer": "/status",
+      "value": "FROZEN_PAYLOAD_FOR_ROOT_REVIEW_ONLY"
+    },
+    {
+      "authority": "Author scope declaration.",
+      "publicPointer": "/scope",
+      "value": "Selected factual fields from six exact saved result records, with explicitly attributed facts from closed public peers. Original JSON bytes remain private and unchanged."
+    },
+    {
+      "authority": "The collector flag is retained below under its original technical scope. This catalogue creates no root decision or remaining vector.",
+      "publicPointer": "/interpretation/originalCollectorFlagIsNotRootAcceptance",
+      "value": true
+    },
+    {
+      "authority": "Exact peer copies preserve their original pending, prospective and cutoff labels; newer records remain separate.",
+      "publicPointer": "/interpretation/historicalPeerLabelsUnchanged",
+      "value": true
+    },
+    {
+      "authority": "Only metadata projection and file catalogue are authored; the original native helper is not invoked or replaced.",
+      "publicPointer": "/interpretation/noNewIntakeWriter",
+      "value": true
+    },
+    {
+      "authority": "Projection serialization rule.",
+      "publicPointer": "/interpretation/numericMethod",
+      "value": "Integer JSON spellings are preserved exactly without a floating-point conversion. Three original decimal duration tokens are deliberately exposed as labelled strings. Public provenance identifies every copied field and each such conversion."
+    },
+    {
+      "authority": "This authoring pass reads saved metadata and closed peer text only.",
+      "publicPointer": "/interpretation/authorNewArchiveNoticeInventoryOrPackPayloadReads",
+      "value": false
+    },
+    {
+      "authority": "Scope qualification; no new recipe, legal or archive finding.",
+      "publicPointer": "/savedReferenceAuthentication/qualification",
+      "value": "The installed scanelf identity and declared license expression remain recipe/ledger facts. The saved root annotation remains the explicit filename-derived policy, not an assertion that reference authentication observed archive contents or established legal completeness."
+    },
+    {
+      "authority": "Author operation boundary.",
+      "publicPointer": "/retainedArtifactMetadata/qualification",
+      "value": "These are identities from the exact saved transfer receipt. This projection pass did not reopen, hash or decode the artifact ZIP, source archive, native pack, inventory or notice payload."
+    },
+    {
+      "authority": "This evidence catalogue is not product, native runtime, device, legal or distribution acceptance.",
+      "publicPointer": "/openQualifications/nativeEngineDeviceOrProductQualificationGrantedByThisCatalogue",
+      "value": false
+    },
+    {
+      "authority": "Cross-cohort chronology qualification.",
+      "publicPointer": "/separateConsumer/qualification",
+      "value": "The newer closed applicability review is retained separately. It does not rewrite the producer peer historical UNVERIFIED label, and a successful NOT_APPLICABLE consumer gives no candidate, protection or trusted-pin acceptance."
+    }
+  ],
+  "containerMappings": [
+    {
+      "keys": [
+        "bytes",
+        "sha256",
+        "sha512"
+      ],
+      "publicPointer": "/receivedBodyIdentity",
+      "sourcePointer": "/receivedBodyIdentity",
+      "sourceRole": "receipt",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "compressedBytesRead",
+        "decoderMemoryLimitBytes",
+        "expandedBytes",
+        "format",
+        "integrityCheckID",
+        "integrityCheckName",
+        "integrityCheckSupported",
+        "singleStreamVerified",
+        "stage",
+        "streamEOF",
+        "trailingDataCheckCompleted"
+      ],
+      "publicPointer": "/xzCodec",
+      "sourcePointer": "/xzCodec",
+      "sourceRole": "receipt",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "extensionHeaderCount",
+        "physicalHeaderCountIncludingExtensions"
+      ],
+      "publicPointer": "/inspection/physicalTar",
+      "sourcePointer": "/physicalTar",
+      "sourceRole": "receipt",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "compressedBytes",
+        "expandedBytes",
+        "ownedStorageBytes",
+        "inventoryBytes",
+        "noticeFiles",
+        "perNoticeBytes",
+        "aggregateNoticeBytes"
+      ],
+      "publicPointer": "/inspection/originalCapsFromClosedPeer",
+      "sourcePointer": "/originalInspectionResult/originalCaps",
+      "sourceRole": "actual-peer",
+      "type": "object"
+    },
+    {
+      "length": 1,
+      "publicPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger",
+      "sourceRole": "receipt",
+      "type": "array"
+    },
+    {
+      "keys": [
+        "architecture",
+        "declaredLicenseExpression",
+        "name",
+        "version"
+      ],
+      "publicPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0",
+      "sourceRole": "receipt",
+      "type": "object"
+    },
+    {
+      "length": 0,
+      "publicPointer": "/savedReferenceAuthentication/otherDeclaredInputsNotCollected",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputsNotCollected",
+      "sourceRole": "receipt",
+      "type": "array"
+    },
+    {
+      "length": 0,
+      "publicPointer": "/completion/outer/actions",
+      "sourcePointer": "/actions",
+      "sourceRole": "dispatch",
+      "type": "array"
+    },
+    {
+      "keys": [
+        "bytes",
+        "sha256"
+      ],
+      "publicPointer": "/completion/outer/collector.stderr",
+      "sourcePointer": "/collector.stderr",
+      "sourceRole": "dispatch",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "bytes",
+        "sha256"
+      ],
+      "publicPointer": "/completion/outer/collector.stdout",
+      "sourcePointer": "/collector.stdout",
+      "sourceRole": "dispatch",
+      "type": "object"
+    },
+    {
+      "length": 2,
+      "publicPointer": "/knownScopeClosure/samples",
+      "sourcePointer": "/samples",
+      "sourceRole": "closure",
+      "type": "array"
+    },
+    {
+      "keys": [
+        "group",
+        "leader",
+        "recordedAtUTC"
+      ],
+      "publicPointer": "/knownScopeClosure/samples/0",
+      "sourcePointer": "/samples/0",
+      "sourceRole": "closure",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "state"
+      ],
+      "publicPointer": "/knownScopeClosure/samples/0/group",
+      "sourcePointer": "/samples/0/group",
+      "sourceRole": "closure",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "state"
+      ],
+      "publicPointer": "/knownScopeClosure/samples/0/leader",
+      "sourcePointer": "/samples/0/leader",
+      "sourceRole": "closure",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "group",
+        "leader",
+        "recordedAtUTC"
+      ],
+      "publicPointer": "/knownScopeClosure/samples/1",
+      "sourcePointer": "/samples/1",
+      "sourceRole": "closure",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "state"
+      ],
+      "publicPointer": "/knownScopeClosure/samples/1/group",
+      "sourcePointer": "/samples/1/group",
+      "sourceRole": "closure",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "state"
+      ],
+      "publicPointer": "/knownScopeClosure/samples/1/leader",
+      "sourcePointer": "/samples/1/leader",
+      "sourceRole": "closure",
+      "type": "object"
+    },
+    {
+      "keys": [
+        "bytes",
+        "sha256"
+      ],
+      "publicPointer": "/knownScopeClosure/dispatchResultIdentity",
+      "sourcePointer": "/dispatchResult",
+      "sourceRole": "closure",
+      "type": "object"
+    }
+  ],
+  "kind": "ExactTypedSavedMetadataProjectionCorrespondence",
+  "nativeIntakeHelperExecutedOrReplaced": false,
+  "numericMethod": {
+    "allMappedArtifactNumericTokensJoinExistingIndex": true,
+    "durationConversion": "Exactly three original number tokens are exposed as explicitly labelled strings, without rounding or conversion to floating point.",
+    "existingClosedNumericIndex": {
+      "bytes": 114923,
+      "sha256": "bff6ebb0ab350ce3f0462e8db1813f64d027a711448f03337dd2b659dccad5c8"
+    },
+    "integerConversion": "Only canonical integer tokens whose arbitrary-precision integer spelling equals the original token are serialized as JSON numbers.",
+    "originalNumbersParsedIntoFloatingPoint": false,
+    "transferAndPeerNumbers": "Exact parsed original tokens are checked directly against those retained source bytes; they are not represented as entries in the artifact numeric index."
+  },
+  "originalsReserialized": false,
+  "privacy": {
+    "credentialOrSignedURLValuesPublished": false,
+    "method": "Fixed source-field allowlist; operational paths, process identifiers, command arguments, environment, response headers, retained-file paths and resource observations are omitted from the new outcome.",
+    "officialPublicRecipeAndRepositoryURLsOnly": true,
+    "rawOriginalsAndCompleteFieldCoverageRemainPrivate": true
+  },
+  "projection": {
+    "bytes": 12150,
+    "file": "actual-outcome.public.json",
+    "sha256": "becd9833ea02943b03f32598e29fee6e3037383a83954d84ae033053fe1c9d78"
+  },
+  "projectionIsNotOriginalReceiptOrRootDecision": true,
+  "schemaVersion": 1,
+  "sourceIdentities": [
+    {
+      "bytes": 13960,
+      "role": "actual-peer",
+      "sha256": "3a91b099ef04e73a868e69ccc10cf1f5afbba13ad5f0ef333ca5b2a32af00d26"
+    },
+    {
+      "bytes": 1450,
+      "role": "binding",
+      "sha256": "23bfd4386c99de5430070673176d9da9305987081ebe852387ff2d7633391e2b"
+    },
+    {
+      "bytes": 1172,
+      "role": "closure",
+      "sha256": "048d12e749a599bc2c417111fd5ebc10a63fd1f7803c780a4b888d14b9a0485b"
+    },
+    {
+      "bytes": 6131,
+      "role": "consumer-peer",
+      "sha256": "7acb9bbe2a15cdabea9c8c63b1cc63ae828b5103e691c72aa63ea8e54d55233f"
+    },
+    {
+      "bytes": 1905,
+      "role": "dispatch",
+      "sha256": "93eddc872d34ba4a476784962d00dfb1c80d1d32caeeb381a574b9ee87c44cd6"
+    },
+    {
+      "bytes": 6246,
+      "role": "receipt",
+      "sha256": "3c81c2392908df06b7d06068e2b4b73632a52e3d871d0ccc0c1adbab68e59f00"
+    },
+    {
+      "bytes": 468,
+      "role": "reference-import",
+      "sha256": "6e4190b93405fa388feab8d9be73c84f1c882ddd77167fb47117ef047834f970"
+    },
+    {
+      "bytes": 2390,
+      "role": "transfer",
+      "sha256": "132e04ddfbea70fc8c69bee6adbe5811462e4c22f84bf2db64c987feff04f5e4"
+    }
+  ],
+  "typedFieldMappings": [
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/runID",
+      "sourceKind": "string",
+      "sourcePointer": "/runID",
+      "sourceRole": "binding"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/runAttempt",
+      "sourceKind": "string",
+      "sourcePointer": "/runAttempt",
+      "sourceRole": "binding"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/runtimeSourceCommitS",
+      "sourceKind": "string",
+      "sourcePointer": "/runtimeSourceCommitS",
+      "sourceRole": "binding"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/workflowCommitW",
+      "sourceKind": "string",
+      "sourcePointer": "/workflowCommitW",
+      "sourceRole": "binding"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/operation",
+      "sourceKind": "string",
+      "sourcePointer": "/operation",
+      "sourceRole": "binding"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/recordedAtUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/recordedAtUTC",
+      "sourceRole": "binding"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "423297153",
+      "publicKind": "number",
+      "publicPointer": "/hostedAssociation/workflowIDFromClosedPeer",
+      "sourceKind": "number",
+      "sourcePointer": "/actualAssociation/workflowID",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "149363444196",
+      "publicKind": "number",
+      "publicPointer": "/hostedAssociation/jobIDFromClosedPeer",
+      "sourceKind": "number",
+      "sourcePointer": "/actualAssociation/jobID",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/jobConclusionFromClosedPeer",
+      "sourceKind": "string",
+      "sourcePointer": "/actualAssociation/jobConclusion",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/hostedAssociation/jobMetadataAuthority",
+      "sourceKind": "string",
+      "sourcePointer": "/actualAssociation/providerAttribution",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/collectorResult/status",
+      "sourceKind": "string",
+      "sourcePointer": "/status",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/collectorResult/sourceVersion",
+      "sourceKind": "string",
+      "sourcePointer": "/sourceVersion",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/collectorResult/recipeArchiveSHA512Verified",
+      "sourceKind": "boolean",
+      "sourcePointer": "/recipeArchiveSHA512Verified",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/collectorResult/responseBodyComplete",
+      "sourceKind": "boolean",
+      "sourcePointer": "/responseBodyComplete",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/collectorResult/originalSourceCustodyQualifiedFlag",
+      "sourceKind": "boolean",
+      "sourcePointer": "/sourceCustodyQualified",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/qualifiedArchiveMetadata/filename",
+      "sourceKind": "string",
+      "sourcePointer": "/qualifiedArchive/filename",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "123608",
+      "publicKind": "number",
+      "publicPointer": "/qualifiedArchiveMetadata/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/qualifiedArchive/bytes",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/qualifiedArchiveMetadata/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/qualifiedArchive/sha256",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/qualifiedArchiveMetadata/sha512",
+      "sourceKind": "string",
+      "sourcePointer": "/qualifiedArchive/sha512",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/qualifiedArchiveMetadata/fixedPublicRecipeURL",
+      "sourceKind": "string",
+      "sourcePointer": "/url",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "123608",
+      "publicKind": "number",
+      "publicPointer": "/receivedBodyIdentity/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/receivedBodyIdentity/bytes",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/receivedBodyIdentity/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/receivedBodyIdentity/sha256",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/receivedBodyIdentity/sha512",
+      "sourceKind": "string",
+      "sourcePointer": "/receivedBodyIdentity/sha512",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "1",
+      "publicKind": "number",
+      "publicPointer": "/requestRecord/requestCount",
+      "sourceKind": "number",
+      "sourcePointer": "/requestCount",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/requestRecord/requestCountSemantics",
+      "sourceKind": "string",
+      "sourcePointer": "/requestCountSemantics",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "1",
+      "publicKind": "number",
+      "publicPointer": "/requestRecord/maximumRequests",
+      "sourceKind": "number",
+      "sourcePointer": "/maximumRequests",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/requestRecord/retries",
+      "sourceKind": "number",
+      "sourcePointer": "/retries",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/requestRecord/requestStartedUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/requestStartedUTC",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/requestRecord/requestFinishedUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/requestFinishedUTC",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "200",
+      "publicKind": "number",
+      "publicPointer": "/requestRecord/response/status",
+      "sourceKind": "number",
+      "sourcePointer": "/http/status",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/requestRecord/response/reason",
+      "sourceKind": "string",
+      "sourcePointer": "/http/reason",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/requestRecord/response/redirectsFollowed",
+      "sourceKind": "number",
+      "sourcePointer": "/http/redirectsFollowed",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/requestRecord/response/entityBytesOnlyNotHTTPFraming",
+      "sourceKind": "boolean",
+      "sourcePointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "123608",
+      "publicKind": "number",
+      "publicPointer": "/xzCodec/compressedBytesRead",
+      "sourceKind": "number",
+      "sourcePointer": "/xzCodec/compressedBytesRead",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "67108864",
+      "publicKind": "number",
+      "publicPointer": "/xzCodec/decoderMemoryLimitBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/xzCodec/decoderMemoryLimitBytes",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "768000",
+      "publicKind": "number",
+      "publicPointer": "/xzCodec/expandedBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/xzCodec/expandedBytes",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/xzCodec/format",
+      "sourceKind": "string",
+      "sourcePointer": "/xzCodec/format",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "4",
+      "publicKind": "number",
+      "publicPointer": "/xzCodec/integrityCheckID",
+      "sourceKind": "number",
+      "sourcePointer": "/xzCodec/integrityCheckID",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/xzCodec/integrityCheckName",
+      "sourceKind": "string",
+      "sourcePointer": "/xzCodec/integrityCheckName",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/xzCodec/integrityCheckSupported",
+      "sourceKind": "boolean",
+      "sourcePointer": "/xzCodec/integrityCheckSupported",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/xzCodec/singleStreamVerified",
+      "sourceKind": "boolean",
+      "sourcePointer": "/xzCodec/singleStreamVerified",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/xzCodec/stage",
+      "sourceKind": "string",
+      "sourcePointer": "/xzCodec/stage",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/xzCodec/streamEOF",
+      "sourceKind": "boolean",
+      "sourcePointer": "/xzCodec/streamEOF",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/xzCodec/trailingDataCheckCompleted",
+      "sourceKind": "boolean",
+      "sourcePointer": "/xzCodec/trailingDataCheckCompleted",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/inspection/xzStreamIntegrityAndTerminationChecked",
+      "sourceKind": "boolean",
+      "sourcePointer": "/xzStreamIntegrityAndTerminationChecked",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "768000",
+      "publicKind": "number",
+      "publicPointer": "/inspection/expandedBytesIncludingHeadersAndPadding",
+      "sourceKind": "number",
+      "sourcePointer": "/expandedBytesIncludingHeadersAndPadding",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "81",
+      "publicKind": "number",
+      "publicPointer": "/inspection/physicalTar/extensionHeaderCount",
+      "sourceKind": "number",
+      "sourcePointer": "/physicalTar/extensionHeaderCount",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "162",
+      "publicKind": "number",
+      "publicPointer": "/inspection/physicalTar/physicalHeaderCountIncludingExtensions",
+      "sourceKind": "number",
+      "sourcePointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "81",
+      "publicKind": "number",
+      "publicPointer": "/inspection/logicalMemberCount",
+      "sourceKind": "number",
+      "sourcePointer": "/logicalMemberCount",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "15874",
+      "publicKind": "number",
+      "publicPointer": "/inspection/inventoryBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/inventoryBytes",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/inspection/linksRecordedWithoutFollowing",
+      "sourceKind": "number",
+      "sourcePointer": "/linksRecordedWithoutFollowing",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/inspection/archiveMembersExtracted",
+      "sourceKind": "number",
+      "sourcePointer": "/archiveMembersExtracted",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/inspection/nativeExecutions",
+      "sourceKind": "number",
+      "sourcePointer": "/nativeExecutions",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/inspection/packageInstallations",
+      "sourceKind": "number",
+      "sourcePointer": "/packageInstallations",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/inspection/preexistingMemberComparisons",
+      "sourceKind": "number",
+      "sourcePointer": "/preexistingMemberComparisons",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/inspection/substitutions",
+      "sourceKind": "number",
+      "sourcePointer": "/substitutions",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "71",
+      "publicKind": "number",
+      "publicPointer": "/inspection/regularFileRowsFromClosedPeer",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/regularFilesWithRecordedHashes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "10",
+      "publicKind": "number",
+      "publicPointer": "/inspection/directoryRowsFromClosedPeer",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/directories",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/inspection/closedPeerScope",
+      "sourceKind": "string",
+      "sourcePointer": "/originalInspectionResult/qualification",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "8388608",
+      "publicKind": "number",
+      "publicPointer": "/inspection/originalCapsFromClosedPeer/compressedBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/originalCaps/compressedBytes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "67108864",
+      "publicKind": "number",
+      "publicPointer": "/inspection/originalCapsFromClosedPeer/expandedBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/originalCaps/expandedBytes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "100663296",
+      "publicKind": "number",
+      "publicPointer": "/inspection/originalCapsFromClosedPeer/ownedStorageBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/originalCaps/ownedStorageBytes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "8388608",
+      "publicKind": "number",
+      "publicPointer": "/inspection/originalCapsFromClosedPeer/inventoryBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/originalCaps/inventoryBytes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "32",
+      "publicKind": "number",
+      "publicPointer": "/inspection/originalCapsFromClosedPeer/noticeFiles",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/originalCaps/noticeFiles",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "262144",
+      "publicKind": "number",
+      "publicPointer": "/inspection/originalCapsFromClosedPeer/perNoticeBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/originalCaps/perNoticeBytes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "4194304",
+      "publicKind": "number",
+      "publicPointer": "/inspection/originalCapsFromClosedPeer/aggregateNoticeBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/originalInspectionResult/originalCaps/aggregateNoticeBytes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/aportsRevision",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/aportsRevision",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/exactRecipeSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/exactRecipeSHA256",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/recipeGitBlobID",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/recipeGitBlobID",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/officialRecipeResponseSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "7",
+      "publicKind": "number",
+      "publicPointer": "/savedReferenceAuthentication/referenceDocuments",
+      "sourceKind": "number",
+      "sourcePointer": "/referenceAuthentication/referenceDocuments",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/sourceVersion",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/sourceVersion",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/savedReferenceAuthentication/otherDeclaredInputCount",
+      "sourceKind": "number",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/savedReferenceAuthentication/staticLocalInputCount",
+      "sourceKind": "number",
+      "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/savedReferenceAuthentication/recipeBuilddirDeclared",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/recipeBuilddirDeclared",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "null",
+      "publicPointer": "/savedReferenceAuthentication/fixedBuilddirDeclaration",
+      "sourceKind": "null",
+      "sourcePointer": "/referenceAuthentication/fixedBuilddirDeclaration",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/expectedArchiveRoot",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/expectedArchiveRoot",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedReferenceAuthentication/expectedRootPolicyBasis",
+      "sourceKind": "string",
+      "sourcePointer": "/referenceAuthentication/expectedRootPolicyBasis",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/savedReferenceAuthentication/archiveRootObserved",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/archiveRootObserved",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/savedReferenceAuthentication/shellEvaluated",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/shellEvaluated",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/savedReferenceAuthentication/sourceGitRevisionAsserted",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/savedReferenceAuthentication/vendorPatchesApplied",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/vendorPatchesApplied",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/savedReferenceAuthentication/conditionalRecipeScopeEvaluated",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "1",
+      "publicKind": "number",
+      "publicPointer": "/noticeCandidates/selectedCountFromClosedPeer",
+      "sourceKind": "number",
+      "sourcePointer": "/retainedNotice/selectedCount",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "18011",
+      "publicKind": "number",
+      "publicPointer": "/noticeCandidates/totalBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/noticeBytes",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/noticeCandidates/originalSelectionScope",
+      "sourceKind": "string",
+      "sourcePointer": "/noticeSelectionScope",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/noticeCandidates/strictUTF8ConfirmedByClosedPeer",
+      "sourceKind": "boolean",
+      "sourcePointer": "/retainedNotice/strictUTF8ConfirmedFromRetainedBytes",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/noticeCandidates/selectionQualificationFromClosedPeer",
+      "sourceKind": "string",
+      "sourcePointer": "/retainedNotice/selectionQualification",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/noticeCandidates/files/0/archivePath",
+      "sourceKind": "string",
+      "sourcePointer": "/noticeFiles/0/archivePath",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "18011",
+      "publicKind": "number",
+      "publicPointer": "/noticeCandidates/files/0/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/noticeFiles/0/bytes",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/noticeCandidates/files/0/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/noticeFiles/0/sha256",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/controllerCommit",
+      "sourceKind": "string",
+      "sourcePointer": "/controllerCommit",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/controllerSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/controllerSHA256",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/planSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/planSHA256",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/referencesSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/sourceBindings/referencesSHA256",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/boundOuterSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/sourceBindings/boundOuterSHA256",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/closedHostedSourcePeerSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/sourceBindings/closedHostedSourcePeerSHA256",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/collectorDeltaSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/sourceBindings/collectorDeltaSHA256",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/runtimeSource/sourceUnchangedAfter",
+      "sourceKind": "boolean",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/runtimeSource/planUnchangedAfter",
+      "sourceKind": "boolean",
+      "sourcePointer": "/planUnchangedAfter",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/expectedCommit",
+      "sourceKind": "string",
+      "sourcePointer": "/expectedCommit",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/rootReviewSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/rootReviewSHA256",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/runtimeSource/historicalLabelQualification",
+      "sourceKind": "string",
+      "sourcePointer": "/sourceBindings/historicalPreparationLabelsPreserved",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedNativeReferenceImport/status",
+      "sourceKind": "string",
+      "sourcePointer": "/status",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/savedNativeReferenceImport/exitCode",
+      "sourceKind": "number",
+      "sourcePointer": "/exitCode",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "25",
+      "publicKind": "number",
+      "publicPointer": "/savedNativeReferenceImport/fixedObjects",
+      "sourceKind": "number",
+      "sourcePointer": "/fixedObjects",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "627015",
+      "publicKind": "number",
+      "publicPointer": "/savedNativeReferenceImport/fixedReferenceBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/fixedReferenceBytes",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "7",
+      "publicKind": "number",
+      "publicPointer": "/savedNativeReferenceImport/fixedReferenceDocuments",
+      "sourceKind": "number",
+      "sourcePointer": "/fixedReferenceDocuments",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/savedNativeReferenceImport/fullHistoricalAncestryClaimed",
+      "sourceKind": "boolean",
+      "sourcePointer": "/fullHistoricalAncestryClaimed",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "10",
+      "publicKind": "number",
+      "publicPointer": "/savedNativeReferenceImport/nativeCallTimeoutSeconds",
+      "sourceKind": "number",
+      "sourcePointer": "/nativeCallTimeoutSeconds",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "93543",
+      "publicKind": "number",
+      "publicPointer": "/savedNativeReferenceImport/packBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/packBytes",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedNativeReferenceImport/packSHA256",
+      "sourceKind": "string",
+      "sourcePointer": "/packSHA256",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/savedNativeReferenceImport/retryCount",
+      "sourceKind": "number",
+      "sourcePointer": "/retryCount",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedNativeReferenceImport/recordedAtUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/recordedAtUTC",
+      "sourceRole": "reference-import"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/savedNativeReferenceImport/ancestryAuthority",
+      "sourceKind": "string",
+      "sourcePointer": "/ancestryAuthority",
+      "sourceRole": "binding"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/completion/collectorStartedUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/startedUTC",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/completion/collectorFinishedUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/finishedUTC",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/completion/collectorWorkFinishedUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/workFinishedUTC",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_ORIGINAL_NUMBER_TOKEN_EXPOSED_AS_LABELLED_STRING",
+      "originalNumberToken": "0.3785356879999995",
+      "publicKind": "string",
+      "publicPointer": "/completion/collectorElapsedSecondsOriginalToken",
+      "sourceKind": "number",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_ORIGINAL_NUMBER_TOKEN_EXPOSED_AS_LABELLED_STRING",
+      "originalNumberToken": "0.3782611139999972",
+      "publicKind": "string",
+      "publicPointer": "/completion/collectorWorkElapsedSecondsOriginalToken",
+      "sourceKind": "number",
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_ORIGINAL_NUMBER_TOKEN_EXPOSED_AS_LABELLED_STRING",
+      "originalNumberToken": "0.465382175000002",
+      "publicKind": "string",
+      "publicPointer": "/completion/outerElapsedSecondsOriginalToken",
+      "sourceKind": "number",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/completion/outer/startedUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/startedUTC",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/completion/outer/finishedUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/finishedUTC",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/completion/outer/exitCode",
+      "sourceKind": "number",
+      "sourcePointer": "/exitCode",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/completion/outer/retryCount",
+      "sourceKind": "number",
+      "sourcePointer": "/retryCount",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/completion/outer/ownedLeaderExited",
+      "sourceKind": "boolean",
+      "sourcePointer": "/ownedLeaderExited",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "600",
+      "publicKind": "number",
+      "publicPointer": "/completion/outer/outerProcessDeadlineSeconds",
+      "sourceKind": "number",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "10",
+      "publicKind": "number",
+      "publicPointer": "/completion/outer/terminationGraceSeconds",
+      "sourceKind": "number",
+      "sourcePointer": "/terminationGraceSeconds",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "5",
+      "publicKind": "number",
+      "publicPointer": "/completion/outer/killGraceSeconds",
+      "sourceKind": "number",
+      "sourcePointer": "/killGraceSeconds",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/completion/outer/collector.stderr/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/collector.stderr/bytes",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/completion/outer/collector.stderr/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/collector.stderr/sha256",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "5628",
+      "publicKind": "number",
+      "publicPointer": "/completion/outer/collector.stdout/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/collector.stdout/bytes",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/completion/outer/collector.stdout/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/collector.stdout/sha256",
+      "sourceRole": "dispatch"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/status",
+      "sourceKind": "string",
+      "sourcePointer": "/status",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/knownScopeClosure/externalExitCode",
+      "sourceKind": "number",
+      "sourcePointer": "/externalExitCode",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/knownScopeClosure/knownScopeAbsentTwice",
+      "sourceKind": "boolean",
+      "sourcePointer": "/knownScopeAbsentTwice",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/knownScopeClosure/outerPlanUnchanged",
+      "sourceKind": "boolean",
+      "sourcePointer": "/outerPlanUnchanged",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/knownScopeClosure/outerSourceUnchanged",
+      "sourceKind": "boolean",
+      "sourcePointer": "/outerSourceUnchanged",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/recordedAtUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/recordedAtUTC",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/samples/0/group/state",
+      "sourceKind": "string",
+      "sourcePointer": "/samples/0/group/state",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/samples/0/leader/state",
+      "sourceKind": "string",
+      "sourcePointer": "/samples/0/leader/state",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/samples/0/recordedAtUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/samples/0/recordedAtUTC",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/samples/1/group/state",
+      "sourceKind": "string",
+      "sourcePointer": "/samples/1/group/state",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/samples/1/leader/state",
+      "sourceKind": "string",
+      "sourcePointer": "/samples/1/leader/state",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/samples/1/recordedAtUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/samples/1/recordedAtUTC",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/scope",
+      "sourceKind": "string",
+      "sourcePointer": "/scope",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/limitation",
+      "sourceKind": "string",
+      "sourcePointer": "/limitation",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "0",
+      "publicKind": "number",
+      "publicPointer": "/knownScopeClosure/signalsDeliveredByClosure",
+      "sourceKind": "number",
+      "sourcePointer": "/signalsDeliveredByClosure",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "1905",
+      "publicKind": "number",
+      "publicPointer": "/knownScopeClosure/dispatchResultIdentity/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/dispatchResult/bytes",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/knownScopeClosure/dispatchResultIdentity/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/dispatchResult/sha256",
+      "sourceRole": "closure"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "16433877005",
+      "publicKind": "number",
+      "publicPointer": "/retainedArtifactMetadata/artifactID",
+      "sourceKind": "number",
+      "sourcePointer": "/artifactID",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "35",
+      "publicKind": "number",
+      "publicPointer": "/retainedArtifactMetadata/memberCount",
+      "sourceKind": "number",
+      "sourcePointer": "/memberCount",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "319712",
+      "publicKind": "number",
+      "publicPointer": "/retainedArtifactMetadata/memberBytes",
+      "sourceKind": "number",
+      "sourcePointer": "/memberBytes",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/retainedArtifactMetadata/recordedAtUTC",
+      "sourceKind": "string",
+      "sourcePointer": "/recordedAtUTC",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/retainedArtifactMetadata/collectorReplayed",
+      "sourceKind": "boolean",
+      "sourcePointer": "/collectorReplayed",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/retainedArtifactMetadata/originalSourcePayloadDecoded",
+      "sourceKind": "boolean",
+      "sourcePointer": "/originalSourcePayloadDecoded",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "327446",
+      "publicKind": "number",
+      "publicPointer": "/retainedArtifactMetadata/archive/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/archive/bytes",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_CANONICAL_INTEGER_SPELLING_PRESERVED_WITH_ARBITRARY_PRECISION",
+      "originalNumberToken": "8641",
+      "publicKind": "number",
+      "publicPointer": "/retainedArtifactMetadata/memberManifest/bytes",
+      "sourceKind": "number",
+      "sourcePointer": "/memberManifest/bytes",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/retainedArtifactMetadata/archive/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/archive/sha256",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/retainedArtifactMetadata/memberManifest/sha256",
+      "sourceKind": "string",
+      "sourcePointer": "/memberManifest/sha256",
+      "sourceRole": "transfer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/noticeInventoryComplete",
+      "sourceKind": "boolean",
+      "sourcePointer": "/noticeInventoryComplete",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/signatureVerified",
+      "sourceKind": "boolean",
+      "sourcePointer": "/signatureVerified",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "null",
+      "publicPointer": "/openQualifications/sourceGitRevision",
+      "sourceKind": "null",
+      "sourcePointer": "/sourceGitRevision",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/productAcceptance",
+      "sourceKind": "boolean",
+      "sourcePointer": "/productAcceptance",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/distributionAllowed",
+      "sourceKind": "boolean",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/archiveGitRevisionAsserted",
+      "sourceKind": "boolean",
+      "sourcePointer": "/archiveGitRevisionAsserted",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/buildInputCompletenessEstablished",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/signatureVerificationPerformed",
+      "sourceKind": "boolean",
+      "sourcePointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "sourceRole": "receipt"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/completeCorrespondingSourceEstablished",
+      "sourceKind": "boolean",
+      "sourcePointer": "/custodyAndOpenGates/completeCorrespondingSourceEstablished",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/legalClearance",
+      "sourceKind": "boolean",
+      "sourcePointer": "/custodyAndOpenGates/legalClearance",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/openQualifications/G0",
+      "sourceKind": "string",
+      "sourcePointer": "/custodyAndOpenGates/G0",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/openQualifications/G1",
+      "sourceKind": "string",
+      "sourcePointer": "/custodyAndOpenGates/G1",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/openQualifications/G6",
+      "sourceKind": "string",
+      "sourcePointer": "/custodyAndOpenGates/G6",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/openQualifications/licenseDeclarationOrCandidateTextIsLegalClearance",
+      "sourceKind": "boolean",
+      "sourcePointer": "/retainedNotice/licenseDeclarationOrCandidateTextIsLegalClearance",
+      "sourceRole": "actual-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/separateConsumer/status",
+      "sourceKind": "string",
+      "sourcePointer": "/consumerResult/status",
+      "sourceRole": "consumer-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/separateConsumer/runID",
+      "sourceKind": "string",
+      "sourcePointer": "/consumer/runID",
+      "sourceRole": "consumer-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/separateConsumer/linkedProducerRunID",
+      "sourceKind": "string",
+      "sourcePointer": "/linkedProducer/runID",
+      "sourceRole": "consumer-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "boolean",
+      "publicPointer": "/separateConsumer/applicableCandidateGateAccepted",
+      "sourceKind": "boolean",
+      "sourcePointer": "/actualApplicability/applicableCandidateGateAccepted",
+      "sourceRole": "consumer-peer"
+    },
+    {
+      "conversion": "EXACT_TYPED_VALUE_COPY",
+      "publicKind": "string",
+      "publicPointer": "/separateConsumer/priorAuthorizationBlockers",
+      "sourceKind": "string",
+      "sourcePointer": "/previousAuthorizationBlockers/status",
+      "sourceRole": "consumer-peer"
+    }
+  ]
+}

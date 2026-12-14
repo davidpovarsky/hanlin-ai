@@ -1,0 +1,41 @@
+{
+  "atUTC": "2026-12-08T22:03:15.811441+00:00",
+  "disposition": "Preserve exact immutable source patch and captured output whitespace; each complete payload is bound to frozen source/review hashes",
+  "flaggedImmutablePaths": [
+    "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/original-resolver.stderr.log",
+    "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/original-resolver.stdout.log",
+    "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-swift-version.stderr.log",
+    "docs/runtime/linux/simulator-0804-attempt-r1-20261208/result-review/simulator-0804-r1-result-observations/derive-record-bindings.py",
+    "docs/runtime/linux/simulator-0804-preparation-20261208/xcodebuild-help.stderr"
+  ],
+  "fullFormattingExit": 2,
+  "fullFormattingOutput": "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/original-resolver.stderr.log:4: new blank line at EOF.\ndocs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/original-resolver.stdout.log:19: new blank line at EOF.\ndocs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-swift-version.stderr.log:1: trailing whitespace.\n+swift-driver version: 1.168.6 \ndocs/runtime/linux/simulator-0804-attempt-r1-20261208/result-review/simulator-0804-r1-result-observations/derive-record-bindings.py:205: new blank line at EOF.\ndocs/runtime/linux/simulator-0804-preparation-20261208/xcodebuild-help.stderr:215: new blank line at EOF.\n",
+  "initialStaging": {
+    "cause": "Existing .gitignore line138 *.log excludes newly copied log payloads",
+    "correction": "Force-add only the14 enumerated already reviewed frozen log files; original ignore policy unchanged",
+    "expected": 102,
+    "omittedExactPaths": [
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/original-resolver.stderr.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/original-resolver.stdout.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-load-observation.stderr.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-load-observation.stdout.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-simulator-sdk.stderr.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-simulator-sdk.stdout.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-swap.stderr.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-swap.stdout.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-swift-version.stderr.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-swift-version.stdout.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-vm-stat.stderr.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-vm-stat.stdout.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-xcode-version.stderr.log",
+      "docs/runtime/linux/simulator-0804-attempt-r1-20261208/inner/receipts/preflight-xcode-version.stdout.log"
+    ],
+    "operationReplay": false,
+    "tracked": 88
+  },
+  "originalEvidenceChanged": false,
+  "rootAuthoredFormattingExit": 0,
+  "schema": 1,
+  "scope": "Root mechanical byte-custody and formatting acceptance only",
+  "testsExecuted": 0
+}

@@ -1,0 +1,53 @@
+{
+  "thermal": {
+    "argv": [
+      "/usr/bin/pmset",
+      "-g",
+      "therm"
+    ],
+    "exitCode": 0,
+    "stdout": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+    "stderr": ""
+  },
+  "power": {
+    "argv": [
+      "/usr/bin/pmset",
+      "-g",
+      "batt"
+    ],
+    "exitCode": 0,
+    "stdout": "Now drawing from 'AC Power'\n",
+    "stderr": ""
+  },
+  "powerSettings": {
+    "argv": [
+      "/usr/bin/pmset",
+      "-g",
+      "custom"
+    ],
+    "exitCode": 0,
+    "stdout": "AC Power:\n Sleep On Power Button 1\n autorestartatconnect 0\n lowpowermode         0\n standby              0\n ttyskeepawake        1\n powernap             1\n displaysleep         0\n womp                 1\n networkoversleep     0\n sleep                0\n tcpkeepalive         1\n autorestart          1\n disksleep            0\n",
+    "stderr": ""
+  },
+  "load": {
+    "argv": [
+      "/usr/sbin/sysctl",
+      "-n",
+      "vm.loadavg"
+    ],
+    "exitCode": 0,
+    "stdout": "{ 11.92 14.08 22.09 }\n",
+    "stderr": ""
+  },
+  "concurrentNativeProcesses": {
+    "xcodebuild": 0,
+    "swift-frontend": 0,
+    "clang": 0,
+    "ninja": 0,
+    "make": 0
+  },
+  "processSnapshotExitCode": 0,
+  "recordedAt": "2026-12-08T11:02:25.118744+00:00",
+  "freeDataVolumeBytes": 68611735552,
+  "allocatedBenchmarkBytes": 317362176
+}

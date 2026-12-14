@@ -1,0 +1,27 @@
+{
+  "status": "BUILT",
+  "sourceSHA": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+  "sourceModified": false,
+  "guestArch": "arm64",
+  "engine": "asbestos",
+  "jit": false,
+  "configuration": "release",
+  "priorBuildBlockerResolvedBy": "dependency-path-correction.json",
+  "binaries": [
+    {
+      "path": "build/ish",
+      "bytes": 786816,
+      "sha256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0"
+    },
+    {
+      "path": "build/tools/fakefsify",
+      "bytes": 56696,
+      "sha256": "c3b10bd4e3943d0ab4a2e7f7256e6b74b6792aed5ca6dd07e3361aa54cd22eb9"
+    },
+    {
+      "path": "build/vdso/arm64/libvdso.so.elf",
+      "bytes": 3056,
+      "sha256": "d13f98fd1f7c143b6f26c04cd205103b4fe7f4e7356b610c795d04985974613c"
+    }
+  ]
+}

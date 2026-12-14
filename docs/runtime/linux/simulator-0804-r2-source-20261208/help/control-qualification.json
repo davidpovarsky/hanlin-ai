@@ -1,0 +1,30 @@
+{
+  "all_proposed_controls_found_in_documented_help": [
+    "--package-path",
+    "--scratch-path",
+    "--cache-path",
+    "--config-path",
+    "--security-path",
+    "--manifest-cache",
+    "local: package's build",
+    "none: disabled",
+    "--disable-netrc",
+    "--disable-keychain",
+    "--skip-update",
+    "--disable-prefetching",
+    "--disable-scm-to-registry-transformation",
+    "--resolver-fingerprint-checking",
+    "--enable-signature-validation",
+    "-j, --jobs",
+    "resolve"
+  ],
+  "global_raw_stdout_sha256": "d9d81ead9f6f3e24f54ed4000393a69d75f101199d36d966dc5612f5e0ef3c3e",
+  "manifest_cache_choice": "local, with no automatic none fallback",
+  "native_or_package_result": "NOT_RUN",
+  "network_limit": "skip-update is not offline enforcement; declared exact original source/artifact scope requires separate root execution review",
+  "original_apple_sandbox": "Retain default; the documented disable option is not supplied.",
+  "resolve_help_sha256": "7a9bbfa325eb2c1d91c5a93a38e2ad6d54458995839315a296cbacbb26d19e9b",
+  "schema": 1,
+  "scope": "Source documentation comparison only, no resolver execution.",
+  "signature_limit": "The documented signature switch relates to registry package releases; no XCFramework signature/legal clearance is inferred."
+}

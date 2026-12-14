@@ -1,0 +1,28 @@
+{
+  "contemporaneousRoot": {
+    "accepted": 237,
+    "authority": {
+      "bytes": 10890,
+      "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "unresolved": 29
+  },
+  "explanation": "The later accepted HDR authority remains a separate root reference. It does not change the frozen llhttp source-time 235 scope or authorize dispatch.",
+  "fullAcceptedSetReconstructed": false,
+  "newCustodyFromPreparation": 0,
+  "schema": 1,
+  "sourceCountersRelabeled": false,
+  "sourceTime": {
+    "accepted": 235,
+    "immutablePlan": {
+      "bytes": 13410,
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/plan.json",
+      "sha256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7"
+    },
+    "unresolved": 31
+  },
+  "totalLiteralRows": 266
+}

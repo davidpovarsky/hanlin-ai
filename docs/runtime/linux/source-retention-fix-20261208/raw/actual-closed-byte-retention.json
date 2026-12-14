@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_RETENTION_ONLY_ON_ACTUAL_CLOSED0804_TABLE_BYTES",
+  "startedAt": "2026-12-08T15:07:04.288833+00:00",
+  "completedAt": "2026-12-08T15:07:04.301616+00:00",
+  "futureHelperSHA256": "c29a615b301bf7a0be78ff183f58e936f435664ab3cbc15ab4de56fd5ffba83c",
+  "executedSourceBuildHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+  "originalGeneratedReceipt": {
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/aarchmrs/generated.json",
+    "sizeBytes": 1513,
+    "sha256": "3a0aa36a7be1b0d945de0c55d6b514bdffef5b8c155ad14a4fdc5cdd1e4f9aea"
+  },
+  "originalSourceExecution": {
+    "controllerHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02"
+  },
+  "retentionOutput": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/retention-validation/actual-output",
+  "retained": {
+    "a64_decode.inc": {
+      "path": "source/aarchmrs/generated/a64_decode.inc",
+      "sha256": "6b771cabda9d4f98310c61f145b4bac809ef8dddc44bd6fad36fadf11dff5036",
+      "sizeBytes": 472141
+    },
+    "a64_leaves.inc": {
+      "path": "source/aarchmrs/generated/a64_leaves.inc",
+      "sha256": "346c7c89afcc30eb096219e65757c94a3873d8f4f3be9d5a18f814b4b69c56c2",
+      "sizeBytes": 381658
+    },
+    "a64_passthrough.inc": {
+      "path": "source/aarchmrs/generated/a64_passthrough.inc",
+      "sha256": "57f4f90f2772b57c58d4615a8202e0b71122fe789ab867bd1630414bfb554acf",
+      "sizeBytes": 338037
+    },
+    "a64_passthrough_code.inc": {
+      "path": "source/aarchmrs/generated/a64_passthrough_code.inc",
+      "sha256": "4ccc703cb846b0df1608a522cafffaa41d5497068d88e1b6d7dba72ff07bfe91",
+      "sizeBytes": 1051596
+    },
+    "a64_passthrough_offsets.inc": {
+      "path": "source/aarchmrs/generated/a64_passthrough_offsets.inc",
+      "sha256": "c079e008863d03c661a22aeeb994a9b2ec70fdd9536e94bfd5d1e7101f397949",
+      "sizeBytes": 614560
+    },
+    "a64_sysreg_gen.inc": {
+      "path": "source/aarchmrs/generated/a64_sysreg_gen.inc",
+      "sha256": "2be15addd8a54c7cba3378216dbd2bf3f7abc09e6d4ebe4cf3342363b3c9c47f",
+      "sizeBytes": 12398
+    }
+  },
+  "retainedCount": 6,
+  "retainedBytes": 2870390,
+  "sourceBytesAndRawReceiptUnchanged": true,
+  "producerOrNativeRuntimeExecuted": false,
+  "hostedJobExecuted": false,
+  "distributionAllowed": false,
+  "physicalDeviceAcceptance": false,
+  "productAcceptance": false
+}

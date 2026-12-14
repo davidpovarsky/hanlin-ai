@@ -1,0 +1,210 @@
+{
+  "actualOutcome": {
+    "collectorElapsedOriginalLexeme": "0.512217505951412",
+    "collectorWorkElapsedOriginalLexeme": "0.5116723550017923",
+    "elapsedQualification": "These are distinct original reported tokens; none was recomputed, rounded or substituted for another layer.",
+    "failureMessage": "HTTP status refused without retry: 302",
+    "failureType": "Refusal",
+    "httpStatus": 302,
+    "method": "GET",
+    "methodAttribution": "Root closed-actual handoff",
+    "outerElapsedOriginalLexeme": "0.7181880390271544",
+    "providerDurationOriginalLexeme": "0.9",
+    "providerFinishedUTC": "2026-12-10T03:40:07.931138+00:00",
+    "providerStartedUTC": "2026-12-10T03:40:07.026549+00:00",
+    "redirectsFollowed": 0,
+    "requestAttempts": 1,
+    "retries": 0
+  },
+  "author": "quality_upstream",
+  "authoringHistory": {
+    "captureDisplay": "The initial display was truncated; its stored response supplied the remaining metadata without repeating the original capture.",
+    "resolution": "The narrow metadata expected-type adaptation was applied before embedding history. Original input bytes, mapped field checks, numeric equality and helper definitions remain unchanged.",
+    "stops": [
+      "Expected-type comparison first distinguished authored Python integer constants from the lossless Num wrapper. It stopped before public writes.",
+      "A correction inserted text into an embedded traceback rather than the intended guard, causing Python syntax refusal before script statements. The attempted source and tool response are preserved."
+    ],
+    "targetOperationsRepeated": 0
+  },
+  "closureQualification": {
+    "freshAdmissionRequiredForAnyNewActual": true,
+    "knownScopeSamples": [
+      {
+        "atUTC": "2026-12-10T03:41:18.261416+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      },
+      {
+        "atUTC": "2026-12-10T03:41:19.261596+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      }
+    ],
+    "originalOuterActionsEmpty": true,
+    "originalOuterOwnedLeaderExited": true,
+    "rootRelease": "Root reports the exact original release complete; no independent message or resource query by this author.",
+    "rootSignalsDelivered": 0,
+    "scope": "Only the exact recorded owned leader/group. No host-wide, full-descendant, continuous-absence or exclusive-lease assertion."
+  },
+  "decision": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "archiveInspectionCompleted": false,
+    "legalNoticeCompletenessOrProductAcceptance": false,
+    "newCustodyRows": 0,
+    "originalExitCode": 1,
+    "originalFailurePreserved": true,
+    "originalStatus": "FAILED",
+    "recipeArchiveChecksumValidated": false,
+    "retryOrRedirectPolicyAuthorized": false
+  },
+  "helperReuse": {
+    "exactDefinitions": 13,
+    "fullHistoricalProjectorExecuted": false,
+    "fullOriginalBytes": 24288,
+    "fullOriginalSHA256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d",
+    "onlyPureMetadataHelpersExecuted": true,
+    "pureRegionBytes": 3347,
+    "pureRegionSHA256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1",
+    "targetSourceImportedOrExecuted": false
+  },
+  "independentAcceptanceClaimed": false,
+  "inputIdentities": [
+    {
+      "bytes": 4398,
+      "label": "receipt",
+      "sha256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7"
+    },
+    {
+      "bytes": 1977,
+      "label": "outer",
+      "sha256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf"
+    },
+    {
+      "bytes": 3976,
+      "label": "stdout",
+      "sha256": "05629465f82761af8bfe2051016cd49239b9eccff8c47270f5d31c2a5b5e8ea8"
+    },
+    {
+      "bytes": 0,
+      "label": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2445,
+      "label": "provider",
+      "sha256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d"
+    },
+    {
+      "bytes": 2152,
+      "label": "closeout",
+      "sha256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c"
+    }
+  ],
+  "limitations": {
+    "differentAuthorPeer": "PENDING",
+    "noArchiveBodyReadHashParse": true,
+    "noCustodyCreditFromEvidencePreparation": true,
+    "noGitOrCanonicalWrites": true,
+    "noNetwork": true,
+    "noProcessResourceOrFutureOutputProbes": true,
+    "noTargetImportsTestsAuthentication": true,
+    "rootIntake": "PENDING",
+    "rootSoleActualDispatcher": true,
+    "savedMetadataOnly": true
+  },
+  "locationQualification": {
+    "destination": "UNKNOWN",
+    "fieldCount": "UNKNOWN",
+    "followedLocation": false,
+    "meaning": "Only the omitted-name metadata is retained. Its presence in that list does not prove one header, a particular target or absence of a header.",
+    "newLocationPolicyCreated": false,
+    "newRequest": false,
+    "savedOmissionListNamesLocation": true,
+    "value": "UNKNOWN"
+  },
+  "losslessCorrespondence": {
+    "allOriginalNumericTokensRetainedPrivately": 63,
+    "authoredIntegerConstants": "Only newly authored schema/constants were normalized to their JSON number type for expected-object comparison; mapped original tokens remained exact.",
+    "exactRawBytes": 14948,
+    "exactRawFiles": 6,
+    "numericMethod": "Unchanged original Num/parser/encoder helpers preserve raw token spelling and byte spans; no JavaScript numeric reserialization or floating-point reconstruction.",
+    "providerEmbeddedOuterNumericTokens": 11,
+    "providerOuterRelationship": "Decoded original provider output is an exact typed/numeric match to the saved outer JSON.",
+    "publicOriginalNumericSpanMappings": 27,
+    "receiptStdoutNumericTokenMatches": 19,
+    "receiptStdoutTypedRelationship": "Exact receipt object plus one added receiptIdentity field in stdout.",
+    "typedFieldMappings": 98,
+    "validationProof": {
+      "bytes": 76871,
+      "sha256": "e72931765325b5c9795115007653f9b2105d242eacf49d71f3e932abb240c21c"
+    }
+  },
+  "payloads": {
+    "outcome": {
+      "bytes": 8091,
+      "sha256": "254d8125efe7b469bc33d5f584453057419dd87ac02bdb79b8b66abae8c2ff0c"
+    },
+    "provenance": {
+      "bytes": 65081,
+      "sha256": "19224404e44271b224dadf49a480f7ff96ad27f0ebfcd85e8aa67147fdf81fb3"
+    }
+  },
+  "privacy": {
+    "originalJSONBytesPreserved": true,
+    "originalJSONReserialized": false,
+    "privateOnly": [
+      "Raw operational paths",
+      "Provider, host and job identifiers",
+      "Process identifiers",
+      "argv and environment",
+      "Raw HTTP header values and omitted-name list",
+      "Recipe URL tokens",
+      "Resource/storage numbers and samples",
+      "Provider notification metadata"
+    ],
+    "publicOriginalNumberTokens": "Only explicitly selected safe facts; all other original numeric spans remain in private provenance.",
+    "publicUsesExplicitSafeFieldSelection": true
+  },
+  "recordType": "AUTHOR_SAVED_RESULT_REVIEW_AND_SAFE_PROJECTION",
+  "referenceRecordLimits": {
+    "basis": "Saved original receipt declarations, not a new recipe/body read or legal determination.",
+    "declaredLicenseExpression": "MIT",
+    "expectedArchiveRootIsObservedFact": false,
+    "installedPackageDeclaration": "c-ares 1.34.9-r0, aarch64",
+    "referenceAuthenticationReplayed": false,
+    "signatureOrBuildInputCompletenessEstablished": false,
+    "sourceVersion": "1.34.9"
+  },
+  "resourceQualification": {
+    "freshCapacityClaim": false,
+    "interpretation": "Admission and collector values are time-specific snapshots. Later free-space drift does not establish a continuous quota, sustained fit or current capacity.",
+    "newResourceObservation": false,
+    "quotaClaim": false,
+    "rawValuesRemainPrivate": true
+  },
+  "retainedBodyQualification": {
+    "archiveInspection": "NOT_REACHED, root-attributed and consistent with the original HTTP-status refusal",
+    "archiveRootObserved": false,
+    "expectedRootPolicy": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "identitySource": "Exact retained receipt fields only; no body file was read or hashed.",
+    "notRecipeArchiveEvidence": true,
+    "noticeCompletenessEstablished": false,
+    "recordedEntityBytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+  },
+  "schemaVersion": 1,
+  "scope": "One already closed original C-ares HTTP302 failure. The different Libpsl failure and all subsequent profiles are outside this cohort.",
+  "sourceBinding": {
+    "closedOriginalSourcePeerSHA256": "fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03",
+    "collectorSHA256": "bae06be3ad9d1342bf0f28b0842641f4d21b2f7c41d3242221a1d5b10cb88889",
+    "newSourceAuthenticationPerformed": false,
+    "originalCollectorCommit": "9f7b9dc6d76f7022dc8b4b9c2073b66084aca6c2",
+    "planSHA256": "a448a3d90c2b7793125dd018f17f869b01a32978dc5b4fdd91aeb1f2b60afd3f",
+    "sourceAndPlanUnchangedAccordingToOriginalOuterAndRoot": true
+  },
+  "sourceCommit": null,
+  "status": "AUTHOR_VALIDATED_PENDING_DIFFERENT_AUTHOR_PEER_AND_ROOT_INTAKE"
+}

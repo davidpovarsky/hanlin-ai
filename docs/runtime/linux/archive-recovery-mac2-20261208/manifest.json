@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-08T16:10:07.839737+00:00",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5295,
+      "sha256": "a955ceef69deba06dbd03ed8734f38c8c669cef8002ebc2b06c00b49d526788a"
+    },
+    {
+      "path": "bridge/inspector-transfer-20261208/receipt.json",
+      "bytes": 1209,
+      "sha256": "1f91da706be23abc3e8cc7d480f69519f88867fcf64f90a3b4c4f859da5c5524"
+    },
+    {
+      "path": "bridge/inspector-transfer-20261208/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/inspector-transfer-20261208/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/node0802.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/node0802.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/source0801local.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/source0801local.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/source0804local.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/source0804local.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/sourceReachability0804.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/sourceReachability0804.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/summary.json",
+      "bytes": 8884,
+      "sha256": "872946d7f0c908b9a7d481b5ba987eba248b46b6b5ed2b58b457907f4398f668"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/updateRollback0804.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/remaining-transfer-20261208/updateRollback0804.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/vmm-transfer-20261208/receipt.json",
+      "bytes": 1250,
+      "sha256": "ddf5958b3d84d7af08cd37d27b80e7f7f0d1de7aa53675e62086fb0a84777957"
+    },
+    {
+      "path": "bridge/vmm-transfer-20261208/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "bridge/vmm-transfer-20261208/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controllers/closeout.py",
+      "bytes": 1769,
+      "sha256": "4571dbf434cbbf9c9b68289f2917669aaaf95b04e8d9a6ed2c86113342ec8195"
+    },
+    {
+      "path": "controllers/inspector-transfer.py",
+      "bytes": 2951,
+      "sha256": "c090ef62fa320efbf3fd09ff998c536aec1349c19041aef1e0611cb9a58eca45"
+    },
+    {
+      "path": "controllers/remaining-transfer.py",
+      "bytes": 5395,
+      "sha256": "bb47d032cee19ec52a05484092039ae7126452a7fabd3737dc35f2a1e76fde5f"
+    },
+    {
+      "path": "controllers/vmm-transfer.py",
+      "bytes": 3149,
+      "sha256": "8dcfcb9267ce3d65de4de44f96d7b474ccf1e8c764e7b198a5c58cf5d4bcf44c"
+    },
+    {
+      "path": "diagnostics/approved-ubuntu-host-verification.json",
+      "bytes": 870,
+      "sha256": "01a7a94fd5df0dd2014297405c196542f4a9f1923e14838390153a2e5cd05bff"
+    },
+    {
+      "path": "diagnostics/cross-host-account-scope-failure.json",
+      "bytes": 910,
+      "sha256": "726467c01cadaab92fc27c926165742d85eb45aceb3d549a9a1b4bc432a325e9"
+    },
+    {
+      "path": "diagnostics/initial-service-account-ssh-failure.json",
+      "bytes": 979,
+      "sha256": "bdfcd93a7da4821d900f031c4a7d8cfbc5a6dec37d24afb39a8e6e11644e804d"
+    },
+    {
+      "path": "mac2/executed-restore-probe.py",
+      "bytes": 2703,
+      "sha256": "fcac4bf242a00fc35cd3e2ced97c39a15c3ad0e5c0e56e4511882397c453f5df"
+    },
+    {
+      "path": "mac2/inspector-offload-r1/executed-batch.py",
+      "bytes": 4631,
+      "sha256": "64080ba7dc86f1e420a9976816cb868c7f221c794c73695abd74d91fbe887902"
+    },
+    {
+      "path": "mac2/inspector-offload-r1/inspector0804-put.stderr.txt",
+      "bytes": 526,
+      "sha256": "1694f53a61b81802f487156c83b87df8b183607f3a8ce4adcbdea82c38fcb5cf"
+    },
+    {
+      "path": "mac2/inspector-offload-r1/inspector0804-put.stdout.txt",
+      "bytes": 527,
+      "sha256": "cb2667506b0c08ea30db6fc640f3d3e48a6486a90c1b50d66d5e2a2919362abe"
+    },
+    {
+      "path": "mac2/inspector-offload-r1/inspector0804-restore.stderr.txt",
+      "bytes": 263,
+      "sha256": "cc624e1b9d3c2f396151f01cb3dac6bcc0787052ed49170472d656c4b72a29fb"
+    },
+    {
+      "path": "mac2/inspector-offload-r1/inspector0804-restore.stdout.txt",
+      "bytes": 538,
+      "sha256": "590740ace5e555e90df160edd9f0c920f89a18527a73c97e2523458b83fe917d"
+    },
+    {
+      "path": "mac2/inspector-offload-r1/summary.json",
+      "bytes": 4258,
+      "sha256": "4e2066515239d4513e95483335c1b86937178dc904ee2b83ea9ee150c3b45af2"
+    },
+    {
+      "path": "mac2/receipt.json",
+      "bytes": 1246,
+      "sha256": "8f7a675e8836e9072d3347d576737017432b0477bb963c46d478397dee96aa7b"
+    },
+    {
+      "path": "mac2/recovery-closeout.json",
+      "bytes": 4059,
+      "sha256": "d8f789e72fb29794caf80eb78bb0acc77fe79c231941b4141a65691b49c1148a"
+    },
+    {
+      "path": "mac2/remaining-offload-r1/executed-batch.py",
+      "bytes": 7166,
+      "sha256": "825e17fadff1884363e827993b4075c58b06fcb6b57b9762e05e9ee4c9331001"
+    },
+    {
+      "path": "mac2/remaining-offload-r1/source0804local-put.stderr.txt",
+      "bytes": 2161,
+      "sha256": "1a342015d590aede771f691fc4ae029fd1adb72c3abae7f7e229be79e2d78a28"
+    },
+    {
+      "path": "mac2/remaining-offload-r1/source0804local-put.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "mac2/remaining-offload-r1/summary.json",
+      "bytes": 4010,
+      "sha256": "58b765ef8139e0fbafdd4eff0b80272c41f317d81c48888ceb16b697841f88b5"
+    },
+    {
+      "path": "mac2/stderr.txt",
+      "bytes": 263,
+      "sha256": "c0c7900bd6e58f74f0919c0eab459287668457f485088b746083ce48824ecaa3"
+    },
+    {
+      "path": "mac2/stdout.txt",
+      "bytes": 461,
+      "sha256": "a5532fdfb91c1bfab764140aceb5c24b26bf956ec62ad3a3048507370f440fdf"
+    }
+  ]
+}

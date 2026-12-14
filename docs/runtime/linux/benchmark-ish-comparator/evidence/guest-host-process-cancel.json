@@ -1,0 +1,38 @@
+{
+  "name": "guest-host-process-cancel",
+  "argv": [
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+    "-f",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+    "/bin/sh",
+    "-c",
+    "printf 'HANLIN_CANCEL_READY\\n'; sleep 30; printf 'HANLIN_AFTER_CANCEL\\n'"
+  ],
+  "startedAt": "2026-12-08T10:42:40.678371+00:00",
+  "durationSeconds": 0.1640607919999999,
+  "exitCode": -15,
+  "expectedExitCode": 0,
+  "timedOut": false,
+  "assertions": {
+    "observedGuestReady": true,
+    "processTerminated": true,
+    "noAfterCancelMarker": true,
+    "terminationUnderThreeSeconds": true
+  },
+  "status": "PASS",
+  "stdout": {
+    "path": "evidence/guest-host-process-cancel.stdout.log",
+    "bytes": 20,
+    "sha256": "51bf32a80f99ad5376d2984aba8f31c9570fea18007f8547c0d9612f1a47252d"
+  },
+  "stderr": {
+    "path": "evidence/guest-host-process-cancel.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "normalizedStdoutSHA256": "51bf32a80f99ad5376d2984aba8f31c9570fea18007f8547c0d9612f1a47252d",
+  "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+  "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence",
+  "cancelSeconds": 0.009697791000000011,
+  "cancellationScope": "Host SIGTERM to this isolated CLI process group; no Hanlin broker or physical-device acceptance"
+}

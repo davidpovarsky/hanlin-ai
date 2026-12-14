@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "bytes": 34838,
+      "path": "collect_libunistring_source.py",
+      "sha256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532"
+    },
+    {
+      "bytes": 11516,
+      "path": "plan.json",
+      "sha256": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf"
+    },
+    {
+      "bytes": 2780,
+      "path": "reference-bindings.json",
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    {
+      "bytes": 2023,
+      "path": "fixed-source-policy.json",
+      "sha256": "017f833b689189e01d4ead86b62f393217a8e61072f36f998bf98ac491f2443c"
+    },
+    {
+      "bytes": 853,
+      "path": "xz-codec-policy.json",
+      "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+    },
+    {
+      "bytes": 6783,
+      "path": "root-entry-contract.json",
+      "sha256": "aa32c766c337504329df8184d075668614f1c876e3d2a95382d3e0479b153e94"
+    },
+    {
+      "bytes": 1510,
+      "path": "collector-delta.patch",
+      "sha256": "c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897"
+    },
+    {
+      "bytes": 8648,
+      "path": "hosted-binding-contract.json",
+      "sha256": "f4ff89feac6e24349cf27e0b2cf6d14b3c9e9e5e32c0ed813681811f18cdf075"
+    },
+    {
+      "bytes": 12870,
+      "path": "source-reuse-proof.json",
+      "sha256": "c50f0eeef08b2f1c17b9552267704cc03c42f5a8b910c3892c0001ba561bfb93"
+    },
+    {
+      "bytes": 2072,
+      "path": "README.md",
+      "sha256": "00413e986f5773686cea8bace66776cb02e27aac02c1933ae4bb906b67fd3fd1"
+    }
+  ],
+  "payloadBytes": 83893,
+  "payloadFileCount": 10,
+  "runtimeFiles": [
+    "collect_libunistring_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "schema": 1,
+  "sourceCommit": null,
+  "state": "SOURCE_ONLY_NOT_RUN"
+}

@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "bytes": 30263,
+      "path": "collector.py",
+      "sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79"
+    },
+    {
+      "bytes": 1529,
+      "path": "one-campaign-marker.json",
+      "sha256": "bd994a071992218ca5c52e1e33becc8e5cc8e58f569725c187c37e0f34161886"
+    },
+    {
+      "bytes": 1628,
+      "path": "requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+      "sha256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f"
+    },
+    {
+      "bytes": 564,
+      "path": "requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+      "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a"
+    },
+    {
+      "bytes": 886,
+      "path": "requests/01-dont-check-for-last-version.patch/request.json",
+      "sha256": "1deee43c888dbfa4f6d80ce944216f558ecf2276bb35adc20148cd9f7609073b"
+    },
+    {
+      "bytes": 2153,
+      "path": "requests/01-dont-check-for-last-version.patch/response-receipt.json",
+      "sha256": "1a8e667b98cae99bfc514b6dcf5572e6b8687edf1f07b54bd72c7f5e19bf5df0"
+    },
+    {
+      "bytes": 1233,
+      "path": "requests/01-dont-check-for-last-version.patch/response.body",
+      "sha256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223"
+    },
+    {
+      "bytes": 1513,
+      "path": "requests/02-npmrc/authenticated-source.json",
+      "sha256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c"
+    },
+    {
+      "bytes": 95,
+      "path": "requests/02-npmrc/decoded-source.txt",
+      "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433"
+    },
+    {
+      "bytes": 831,
+      "path": "requests/02-npmrc/request.json",
+      "sha256": "b82ee1c614f8c91e2e5e7637dac08ee1f4646f01a8100f35d72c48cd9f20fca0"
+    },
+    {
+      "bytes": 2060,
+      "path": "requests/02-npmrc/response-receipt.json",
+      "sha256": "14f6c27d65eb247fdba485e8bf7d652091b630f7fac95a8e818ef054faa73d66"
+    },
+    {
+      "bytes": 552,
+      "path": "requests/02-npmrc/response.body",
+      "sha256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8"
+    },
+    {
+      "bytes": 1767,
+      "path": "specification.json",
+      "sha256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+    },
+    {
+      "bytes": 2931,
+      "path": "summary.json",
+      "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

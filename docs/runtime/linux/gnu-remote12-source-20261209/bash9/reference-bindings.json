@@ -1,0 +1,95 @@
+{
+  "qualification": {
+    "historicalAcceptedCustodyAtQualification": 202,
+    "manifestBytes": 1446,
+    "manifestPath": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-qualification-ff770f81/public/manifest.json",
+    "manifestSHA256": "09df1219e51abe8bef48b57201d80684b996bfcc4b6ae63ee47a9c17c83e20e2",
+    "reportBytes": 11165,
+    "reportPath": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-qualification-ff770f81/public/qualification.json",
+    "reportSHA256": "fd47d33851e09d1ad9c40eaa3931d71695b9f7ee1a4b5a7f2ee5a18a43f09aad"
+  },
+  "references": [
+    {
+      "bytes": 4832,
+      "gitBlobID": "c4ddab566d6429d00afa2a10a8c9204e3b8977a4",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 4832,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/APKBUILD",
+      "role": "recipe",
+      "sha256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1"
+    },
+    {
+      "bytes": 6872,
+      "gitBlobID": "ade6c84cc56ce820579731f5cffaad7d157dd5ac",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 6872,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/response.body",
+      "role": "recipeAPI",
+      "sha256": "e58ad2f751c151f7cb3192370c77df9c02660dae2ff7a2421a16cf45580c8524"
+    },
+    {
+      "bytes": 1913,
+      "gitBlobID": "4338196825556f35b0cc6627ba58955af1f0b105",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 1913,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/response-receipt.json",
+      "role": "recipeResponse",
+      "sha256": "6e7171f6fcfad8c8a749d91393cd769446d5cb4598bee3ec02b4fabe8ef5fc66"
+    },
+    {
+      "bytes": 694,
+      "gitBlobID": "2b66c147ef382bbcbc3f9a9cdc5de03a683a5fb8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 694,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/request.json",
+      "role": "recipeRequest",
+      "sha256": "6ce2f8acc405e3093c044056291beb9cba5dad854c98483d04f3fee87307ebcc"
+    },
+    {
+      "bytes": 1332,
+      "gitBlobID": "688835aa74d43360e6de8783c6cd067348111c28",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 1332,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/authenticated-source.json",
+      "role": "recipeAuthentication",
+      "sha256": "f522ad96d2eea990f1fa62a1ee8b7a7ad62aa54e83ed914aa8c810190067c40f"
+    },
+    {
+      "bytes": 9325,
+      "gitBlobID": "4ea0f4107a789ed17568c866e32d85c1ffb0e260",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 9325,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/lexical-declarations.json",
+      "role": "recipeLexical",
+      "sha256": "e927a6e79737536c9adedd866e5a505ad000a6e0170f6a2a117f0d2c97c00508"
+    },
+    {
+      "bytes": 321447,
+      "gitBlobID": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "maximumBytes": 321447,
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "role": "installedSBOM",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    {
+      "bytes": 16546,
+      "gitBlobID": "799f183d30f68d7f28b9b1ad7e0a542efb50f3f5",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 16546,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/ledger-delta.json",
+      "role": "currentLedger",
+      "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+    },
+    {
+      "bytes": 11724,
+      "gitBlobID": "e9f0ed9d9297033de4f0ff526682487da4f76bf3",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 11724,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+      "role": "currentIntake",
+      "sha256": "0836fd661e5831d57036638f114eade6d552a3643c935f1ec220f65a52c6dc5d"
+    }
+  ],
+  "schema": 1
+}

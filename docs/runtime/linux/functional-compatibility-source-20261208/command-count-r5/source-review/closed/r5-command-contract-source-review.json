@@ -1,0 +1,830 @@
+{
+  "acceptance": {
+    "deviceAccepted": false,
+    "distributionAccepted": false,
+    "licensingCleared": false,
+    "ordinaryToolCompatibilityPassed": false,
+    "productIntegrationAccepted": false,
+    "securityCleared": false
+  },
+  "authorizedExecutionByThisReview": false,
+  "budgetsAndCancellation": {
+    "actualNativeInvokeLimitSeconds": 330,
+    "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "limits": {
+      "build_seconds": 180,
+      "maximum_archive_bytes": 104857600,
+      "maximum_installed_bytes": 314572800,
+      "maximum_new_packages": 64,
+      "outer_seconds": 540,
+      "package_seconds": 180,
+      "root_and_boot_seconds": 45,
+      "stream_bytes": 4194304,
+      "tools_seconds": 90
+    },
+    "originalConsumerBuildJobs": 2,
+    "outerMaximumSeconds": 540,
+    "unchangedSemantics": "Original shared guard and callback continue ownership-safe cancellation and bounded cleanup. Stage clocks and native elapsed checks remain; no retry, resume, ignored failure, expanded time budget or pin substitution was added.",
+    "watchdogLimits": {
+      "maximum_owned_allocated_bytes": 1073741824,
+      "maximum_owned_group_rss_bytes": 2147483648,
+      "minimum_host_free_disk_bytes": 6442450944
+    }
+  },
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "dispatchBoundary": {
+    "freshExactHashesAndAbsentOwnedWorkspaceRequiredAtDispatch": true,
+    "noR5ExecutionObservedOrPerformedInThisReview": true,
+    "preflightIsTimeBoundedResourceObservationOnly": true,
+    "rootSeparatelyAuthorizesExecution": true,
+    "sourceReviewClosed": true
+  },
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_EXACT_FROZEN_R5",
+  "exactChange": {
+    "currentTestMethodCount": 37,
+    "exactSingleOccurrenceVerified": true,
+    "innerExactGitDiffSHA256": "4587c2e63988c5c24c6a6ed4011b60f73a0847796fca11425644fb2c7cf1738f",
+    "mainOnlyChange": "plan.commands.count == 16 to plan.commands.count == 17",
+    "newTestMethods": [
+      "FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape"
+    ],
+    "old36TestASTsUnchanged": true,
+    "otherTenConsumedSourceHashesUnchanged": true,
+    "sourceDiffReceipt": {
+      "bytes": 5918,
+      "equalsFrozenGitBlob": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-delta.json",
+      "sha256": "b3bbdb153ae367bde4a57132a49a87a474e587528cb16a5b90566038e144be31"
+    },
+    "specChangeMeaning": "New run ID, hash of the one changed consumed Swift source, explicit fixed-command shape metadata, and prior R4 failure binding. No query, package pin, metadata snapshot, fixture, budget, environment, watchdog, rootfs or original-framework pin change.",
+    "specChangedKeys": [
+      "fixed_command_shape",
+      "prior_attempt",
+      "run_id",
+      "source_files_sha256"
+    ]
+  },
+  "executionStatus": "NOT_RUN_AT_SOURCE_REVIEW",
+  "fixedCommandProtocol": {
+    "allInitialCommandsConsumedExactlyOnceInIntendedOrder": true,
+    "auxiliaryGuestOperations": "The named count excludes internal BusyBox size/cache/payload inspection commands and original SDK filesystem operations.",
+    "dynamicBatches": [
+      {
+        "IDs": [
+          "apk-fetch",
+          "apk-verify",
+          "apk-simulate-local"
+        ],
+        "gate": "fetch"
+      },
+      {
+        "IDs": [
+          "apk-install",
+          "apk-installed"
+        ],
+        "gate": "install"
+      }
+    ],
+    "dynamicIDsInDeclarationAndExecutionOrder": [
+      "apk-fetch",
+      "apk-verify",
+      "apk-simulate-local",
+      "apk-install",
+      "apk-installed"
+    ],
+    "dynamicPolicy": "Only these five IDs are admitted by Swift, none may already exist, argv must start with /sbin/apk, and the Python host independently generates the exact commands after the preceding stage qualifies. The native five-ID allowlist and ordered later calls equal the five frozen Python declarations.",
+    "initialCount": 17,
+    "initialIDsInGeneratedOrder": [
+      "apk-version",
+      "apk-help",
+      "apk-help-add",
+      "apk-help-query",
+      "apk-help-fetch",
+      "apk-help-verify",
+      "apk-update",
+      "apk-installed-before",
+      "apk-query",
+      "apk-simulate",
+      "tool-sh",
+      "tool-git",
+      "tool-bash",
+      "tool-python",
+      "tool-node",
+      "tool-npm",
+      "tool-pip"
+    ],
+    "namedCompatibilityCommandCountOnSuccessfulPath": 22,
+    "remainingPrefetchIDs": [
+      "apk-update",
+      "apk-installed-before",
+      "apk-query",
+      "apk-simulate"
+    ],
+    "sixInitialCLIIDs": [
+      "apk-version",
+      "apk-help",
+      "apk-help-add",
+      "apk-help-query",
+      "apk-help-fetch",
+      "apk-help-verify"
+    ],
+    "successfulPathCountIsSourceExpectationOnly": true,
+    "toolOrder": [
+      "sh",
+      "git",
+      "bash",
+      "python",
+      "node",
+      "npm",
+      "pip"
+    ],
+    "uniqueness": "Exact 17 unique IDs; Swift still rejects a duplicate during dictionary construction. Fixed calls resolve by ID and fail when missing."
+  },
+  "identity": {
+    "controllerRevision": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+    "main": {
+      "bytes": 79714,
+      "sha256": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28",
+      "worktreeMatches": true
+    },
+    "ownedSourceWorktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "parentR4Closure": "5702d174b45de49b289bd950ad1e6d103d1f462e",
+    "sourceInputs": [
+      {
+        "expectedSHA256": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28",
+        "matches": true,
+        "relative": "Sources/HanlinLinuxUpstreamPOC/main.swift",
+        "sha256": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28",
+        "worktreeSHA256": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28"
+      },
+      {
+        "expectedSHA256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "matches": true,
+        "relative": "candidate_identity.py",
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "worktreeSHA256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+      },
+      {
+        "expectedSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+        "matches": true,
+        "relative": "compatibility/catalog.json",
+        "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+        "worktreeSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d"
+      },
+      {
+        "expectedSHA256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+        "matches": true,
+        "relative": "compatibility/fixtures.json",
+        "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+        "worktreeSHA256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+      },
+      {
+        "expectedSHA256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+        "matches": true,
+        "relative": "compatibility/installed-rootfs.db",
+        "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+        "worktreeSHA256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+      },
+      {
+        "expectedSHA256": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+        "matches": true,
+        "relative": "compatibility_contract.py",
+        "sha256": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+        "worktreeSHA256": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e"
+      },
+      {
+        "expectedSHA256": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+        "matches": true,
+        "relative": "compatibility_driver.py",
+        "sha256": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+        "worktreeSHA256": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c"
+      },
+      {
+        "expectedSHA256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+        "matches": true,
+        "relative": "pairing_driver.py",
+        "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+        "worktreeSHA256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54"
+      },
+      {
+        "expectedSHA256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "matches": true,
+        "relative": "rehearsal_driver.py",
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "worktreeSHA256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+      },
+      {
+        "expectedSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "matches": true,
+        "relative": "run_poc.py",
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "worktreeSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+      },
+      {
+        "expectedSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "matches": true,
+        "relative": "vmm_driver.py",
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "worktreeSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+      }
+    ],
+    "specification": {
+      "bytes": 4874,
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r5.json",
+      "sha256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe"
+    },
+    "testSHA256": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e",
+    "trackedSourceStatus": "",
+    "worktreeQualification": "Tracked files unchanged at exact frozen HEAD; the existing untracked ownership marker is outside consumed source and was not modified."
+  },
+  "immutableInputBindings": {
+    "all11FixtureBytesAndFrozenGitBlobsMatch": true,
+    "catalogSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "fixtureManifestSHA256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "fixtureParity": [
+      {
+        "bytes": 304,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 304,
+          "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+        },
+        "matches": true,
+        "relative": "bash.sh",
+        "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+      },
+      {
+        "bytes": 590,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 590,
+          "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+        },
+        "matches": true,
+        "relative": "git.sh",
+        "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+      },
+      {
+        "bytes": 1207,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 1207,
+          "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+        },
+        "matches": true,
+        "relative": "hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+        "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+      },
+      {
+        "bytes": 16,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 16,
+          "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+        },
+        "matches": true,
+        "relative": "hello.txt",
+        "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+      },
+      {
+        "bytes": 818,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 818,
+          "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+        },
+        "matches": true,
+        "relative": "node.js",
+        "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+      },
+      {
+        "bytes": 27,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 27,
+          "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+        },
+        "matches": true,
+        "relative": "npm-package/index.js",
+        "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+      },
+      {
+        "bytes": 175,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 175,
+          "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+        },
+        "matches": true,
+        "relative": "npm-package/package.json",
+        "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+      },
+      {
+        "bytes": 734,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 734,
+          "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+        },
+        "matches": true,
+        "relative": "npm.sh",
+        "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+      },
+      {
+        "bytes": 557,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 557,
+          "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+        },
+        "matches": true,
+        "relative": "pip.sh",
+        "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+      },
+      {
+        "bytes": 649,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 649,
+          "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+        },
+        "matches": true,
+        "relative": "python.py",
+        "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+      },
+      {
+        "bytes": 222,
+        "equalsFrozenGitBlob": true,
+        "expected": {
+          "bytes": 222,
+          "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+        },
+        "matches": true,
+        "relative": "sh.sh",
+        "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+      }
+    ],
+    "independentMetadataReviewSHA256": "2e6b4c2a2bd591d6ad5c793ca91d5080c676e70bdc26739111c64947a4666787",
+    "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "noMetadataAuthenticationRepeatedByReviewer": true,
+    "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "sourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+  },
+  "inheritedNativeGuards": {
+    "commandIdentity": "Bounded ID, nonempty argv≤90, timeout1…90; original shell captures stdout/stderr/exit; timeout, capture failure, unexpected termination or exit rejects without replay.",
+    "duplicateAndDynamicGuard": "Initial duplicate IDs reject; dynamic IDs cannot collide with initial or earlier dynamic entries; host receipt comparisons require exact command/run/environment.",
+    "gateHandshake": "Six single-use ordered requests and admissions bind schema, stage, run ID, phase-spec SHA and exact request SHA; native waits are bounded and admission files must be bounded regular non-symlinks.",
+    "guestIsolationScope": "Fresh owned root, original native backend and JIT disabled; no automatic fallback, package manager replacement, production integration or broad network-confinement claim.",
+    "helpExitException": "Only the five known help IDs with their exact known argv require exit1. Every other command requires exit0. Unknown help-prefixed IDs and altered help argv reject.",
+    "phaseIdentity": "Bounded regular non-symlink phase JSON; owned fresh root/work relationship; exact verified rootfs bytes and hash; fixed 11 fixture hashes; exact APK_CONFIG; fixed tool order and 45/180/90 phase limits.",
+    "sourceIdentity": "Schema1, fixed purpose, exact original0804 producer3e36254 and closed source receipt630e275, bounded run ID remain required."
+  },
+  "manifestParity": [
+    {
+      "bytes": 79714,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "sha256": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28"
+    },
+    {
+      "bytes": 31076,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "Scripts/Runtime/linux-poc/test_compatibility.py",
+      "sha256": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e"
+    },
+    {
+      "bytes": 3540,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/README.md",
+      "sha256": "fbdbb64fb7a8ba06de11612cbb52ac82d9e4cf049041ed84732fbe822d1033ec"
+    },
+    {
+      "bytes": 2378,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.json",
+      "sha256": "0483f6395793b899387334eb8beed90c05e79cbea596ade20f465b4b99ca0d30"
+    },
+    {
+      "bytes": 430,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.stderr",
+      "sha256": "de60ef0fbaaf66ed027fd16c6afa9b5d121f96ae8b81ae744f1e02737e6d0d4c"
+    },
+    {
+      "bytes": 0,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5918,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-delta.json",
+      "sha256": "b3bbdb153ae367bde4a57132a49a87a474e587528cb16a5b90566038e144be31"
+    },
+    {
+      "bytes": 2110,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-freeze.json",
+      "sha256": "4dc192915ff1c8a4b79d927f10837536d33bca16f10a8d68a885a994b127861f"
+    },
+    {
+      "bytes": 1382,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-qualification.json",
+      "sha256": "a346d62708d7e42e1c716c2d83af15703494e3795e510961f4ddc8e8a0779608"
+    },
+    {
+      "bytes": 4874,
+      "matchesFrozenGit": true,
+      "matchesManifest": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r5.json",
+      "sha256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe"
+    }
+  ],
+  "newControlAssessment": {
+    "actualExecutedOwnerControls": 2,
+    "full37ModuleExecutedHere": false,
+    "meaningfulFailureDetected": "The test builds real fixed_commands and compares its ordered unique IDs with the consumed Swift count, actual help/explicit/tool calls, dynamic declarations/allowlist/calls, six gates, fixture count and inherited phase budgets. It checks the cross-language mismatch that caused R4 rather than asserting another standalone hardcoded17.",
+    "negativeFixtures": [
+      "Exact previous stale count16 with real generated17",
+      "Removal of the installed-before Swift call",
+      "Duplicate generated ID at unchanged list length"
+    ],
+    "negativeFixturesActuallyChangeTheReviewedInputs": true,
+    "ownerExecution": {
+      "bytes": 2378,
+      "equalsFrozenGitBlob": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.json",
+      "sha256": "0483f6395793b899387334eb8beed90c05e79cbea596ade20f465b4b99ca0d30",
+      "value": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "unittest",
+          "-v",
+          "test_compatibility.FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape",
+          "test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact"
+        ],
+        "compatibility_module_test_count": 37,
+        "duration_seconds": 0.1785544540034607,
+        "finished_at": "2026-12-08T19:04:58.968433+00:00",
+        "full_module_executed": false,
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+        "returncode": 0,
+        "scope": "Only R5 cross-language protocol shape and prior-mode preservation controls; no consumer compiler, guest, network, package or signature command",
+        "selected_count": 2,
+        "source_after": {
+          "Sources/HanlinLinuxUpstreamPOC/main.swift": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28",
+          "compatibility_contract.py": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+          "compatibility_driver.py": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+          "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+          "test_compatibility.py": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e",
+          "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+        },
+        "source_before": {
+          "Sources/HanlinLinuxUpstreamPOC/main.swift": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28",
+          "compatibility_contract.py": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+          "compatibility_driver.py": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+          "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+          "test_compatibility.py": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e",
+          "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+        },
+        "source_unchanged": true,
+        "started_at": "2026-12-08T19:04:58.808232+00:00",
+        "stderr": {
+          "bytes": 430,
+          "sha256": "de60ef0fbaaf66ed027fd16c6afa9b5d121f96ae8b81ae744f1e02737e6d0d4c"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "ownerStderr": {
+      "bytes": 430,
+      "equalsFrozenGitBlob": true,
+      "relative": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.stderr",
+      "sha256": "de60ef0fbaaf66ed027fd16c6afa9b5d121f96ae8b81ae744f1e02737e6d0d4c",
+      "value": "test_generated_phase_matches_swift_fixed_command_shape (test_compatibility.FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape) ... ok\ntest_shared_guard_and_original_canonical_modes_remain_byte_exact (test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.011s\n\nOK\n"
+    },
+    "reviewerControlRerun": false,
+    "scopeLimit": "This source-oriented regex/AST control is meaningful for the exact current source shape and fails closed on incompatible syntax. It is not a Swift compiler or guest execution and is not proof that every future runtime stage succeeds.",
+    "sourceBeforeAfterEqualAndFrozenHashesMatch": true
+  },
+  "observationArtifacts": [
+    {
+      "bytes": 49379,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/r5-source-read-observations/baseline-contract-read.json",
+      "sha256": "c25f69fd1d11c185f2033dbce2340645ee160a47f575099ce4ffe8d45a44fe8b"
+    },
+    {
+      "bytes": 54546,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/r5-source-read-observations/baseline-full-admission.json",
+      "sha256": "3bace15db29801fb01aa359b925c97fdc4e28a566edbc459c20a88407c96668c"
+    },
+    {
+      "bytes": 10818,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/r5-source-read-observations/final-parity-and-owner-preflight.json",
+      "sha256": "354922cd51ac2d07c5f4e97599547ff31506abb8851c03d0800e7767b2df0993"
+    },
+    {
+      "bytes": 25804,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/r5-source-read-observations/frozen-successor-read.json",
+      "sha256": "da3f1e680c34398960cc5b25c396d2ddfd651dc55e53988dbcb312f305f72cf7"
+    },
+    {
+      "bytes": 25516,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/r5-source-read-observations/owner-controls-and-parity.json",
+      "sha256": "d39acfc5474b32c3c814a89a33946b88bb3a7fe185b8ff12529260611cfe62df"
+    }
+  ],
+  "orderedAdmissionReview": [
+    {
+      "requires": "All six original CLI records with exact exits/argv/environment/streams; original apk bytes; initial DB/world, empty actual APK_CONFIG, repository file and trusted keys.",
+      "stage": "cli"
+    },
+    {
+      "requires": "Original update exit0 and actual cached indexes byte-equal to the unchanged authenticated two-index snapshot. Drift is a failure, not refresh or fallback.",
+      "stage": "indexes"
+    },
+    {
+      "requires": "Original installed-before query exit0 covering the exact initial16 names/status/version; discovery exit0 with only installed-only status omitted; strict original add --simulate exit0; unchanged initial DB/world, exact indexes and empty payload directory. Only then produce explicit fetch/verify/local-simulation commands.",
+      "stage": "fetch"
+    },
+    {
+      "requires": "Original fetch, verify and local simulation all exit0; exact selected package file identities/sizes, original fetch/verify authenticity path retained from prior source review, bounded payload hashes and cache inventory. Only then produce offline install and final installed query commands.",
+      "stage": "install"
+    },
+    {
+      "requires": "Original offline install and final installed query exit0; exact installed set/version/architecture/license/control checksum and nonbroken installed statuses; unchanged index bytes and only authenticated payload cache copies.",
+      "stage": "tools"
+    },
+    {
+      "requires": "All seven fixed tool commands exit0, exact expected result files and unique final output markers; exact final installed DB and cache inventory. Driver requires all six gates plus exact single native completion identity before success.",
+      "stage": "complete"
+    }
+  ],
+  "ownerPreflightReadOnly": {
+    "bytes": 3773,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r5/preflight.json",
+    "sha256": "d3456cacdaa316bbe8156de16a9c0a8fc617863d8702cc946f66383016a36afd",
+    "value": {
+      "capacityRule": "Measured memory/swap/disk envelope; no CPU idle, load or job count gate",
+      "catalogRecords": 56,
+      "commands": {
+        "host-cpu": {
+          "command": [
+            "/usr/sbin/sysctl",
+            "hw.ncpu",
+            "hw.memsize",
+            "vm.loadavg"
+          ],
+          "returncode": 0,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "3f40cc323b5f2a9349ba85e211c79d1742d1a4e1f7e4434a77840761e0aefb6b"
+        },
+        "memory-pressure": {
+          "command": [
+            "/usr/bin/memory_pressure",
+            "-Q"
+          ],
+          "returncode": 0,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+        },
+        "swap-after": {
+          "command": [
+            "/usr/sbin/sysctl",
+            "vm.swapusage"
+          ],
+          "returncode": 0,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+        },
+        "swap-before": {
+          "command": [
+            "/usr/sbin/sysctl",
+            "vm.swapusage"
+          ],
+          "returncode": 0,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+        },
+        "vm-stat": {
+          "command": [
+            "/usr/bin/vm_stat"
+          ],
+          "returncode": 0,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "397f6d1e95ad4cafd3b719fe705699812884506e24ea9428ff32d4f09af8dfad"
+        },
+        "xcode": {
+          "command": [
+            "/usr/bin/xcodebuild",
+            "-version"
+          ],
+          "returncode": 0,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+        }
+      },
+      "consumedSourceCount": 11,
+      "controllerRevision": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+      "fixtureCount": 11,
+      "incrementalOwnedAllocationEstimateBytes": 1073741824,
+      "initialMinimumFreeDiskBytes": 8589934592,
+      "intendedWorkspace": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5",
+      "limits": {
+        "build_seconds": 180,
+        "maximum_archive_bytes": 104857600,
+        "maximum_installed_bytes": 314572800,
+        "maximum_new_packages": 64,
+        "outer_seconds": 540,
+        "package_seconds": 180,
+        "root_and_boot_seconds": 45,
+        "stream_bytes": 4194304,
+        "tools_seconds": 90
+      },
+      "minimumFreeMemoryPercent": 20,
+      "noExecutionAuthorizationInferred": true,
+      "observed": {
+        "capacityDisposition": "GO_RESOURCE_ENVELOPE_ONLY",
+        "endedAtUTC": "2026-12-08T19:08:05.500341+00:00",
+        "freeDiskBytes": 25689231360,
+        "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+        "memoryPressureFreePercent": 68,
+        "metadataProofSHA256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2",
+        "observedOwnedProcesses": [],
+        "originalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+        "specSHA256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe",
+        "startedAtUTC": "2026-12-08T19:08:04.350126+00:00",
+        "swapObservedGrowthBytes": 0,
+        "workspaceAbsent": true
+      },
+      "schema": 1,
+      "scope": "Read-only preflight only; no build/guest/payload/solver/install/tool execution",
+      "sourceWorktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+      "watchdogLimits": {
+        "maximum_owned_allocated_bytes": 1073741824,
+        "maximum_owned_group_rss_bytes": 2147483648,
+        "minimum_host_free_disk_bytes": 6442450944
+      }
+    }
+  },
+  "priorFailureCustody": {
+    "R4OutcomeReviewSHA256": "f36a7c57fef704485f9d15a8f440103f0b99c3af18d0ea53e6cc3b5d2962dcd1",
+    "R4SourceReviewSHA256": "7b9830d857e2cd0eb1cabff1179f48609577434d407ca0491eaea6d7456af965",
+    "R4Summary": {
+      "bytes": 3595,
+      "relative": "docs/runtime/linux/functional-compatibility-run-r4-20261208/attempt-summary.json",
+      "sha256": "1391e8d703724932e5ef819597d96a86c816484138aedde8607fc013d43e31c6",
+      "value": {
+        "allAPKCommands": "NOT_RUN",
+        "automaticPinRefresh": false,
+        "automaticRetries": 0,
+        "binaryBytes": 35461816,
+        "binarySHA256": "63e1017e3dd98205d860e40c44acdff225f2cbe8d96fb037f8114a720ad89e3b",
+        "classification": "The added fixed installed-status command makes17 commands while the unchanged Swift preflight requires16; rejected before root builder and guest boot",
+        "cleanup": {
+          "allObservedOwnedPIDsAbsent": true,
+          "atUTC": "2026-12-08T18:56:16.187296+00:00",
+          "distinctObservedPIDs": 13,
+          "observedIdentityRecords": 58,
+          "receiptSHA256": "9c605bbf7b583e6216c65333fd4879560c77cdbe32bb4454e82b7de7d14a6457",
+          "watchdogThreadClosed": true
+        },
+        "closedAtUTC": "2026-12-08T19:02:48.383530+00:00",
+        "cloudArchiveUpload": "NOT_ATTEMPTED_ROOT_OWNS_ARCHIVE",
+        "consumerBuild": {
+          "exit": 0,
+          "seconds": 22.994100125,
+          "status": "PASS"
+        },
+        "controllerRevision": "055baeaadf88b07f3c7df575d9128b74872630d2",
+        "discoveryQuery": "NOT_RUN",
+        "docsOnlyHeadAtExecution": "017ebed1531f65d01e3cff97c1962665b794ba86",
+        "durationSeconds": 25.139499417000003,
+        "finishedAtUTC": "2026-12-08T18:52:14.385730+00:00",
+        "independentOutcomeReviewSHA256": "f36a7c57fef704485f9d15a8f440103f0b99c3af18d0ea53e6cc3b5d2962dcd1",
+        "installedStatusQuery": "NOT_RUN",
+        "nativeExecutablePreflight": {
+          "exit": 1,
+          "seconds": 0.551860542,
+          "status": "EXECUTED_EXIT1_NOT_ADMITTED",
+          "stdoutBytes": 122,
+          "stdoutSHA256": "f012bbecf17b2c6c9457b52d5d43ed3b0c2acc04b43e2f984585869c182c6676"
+        },
+        "originalInputsSuccessPathAfterReceipt": "ABSENT_BECAUSE_FAILURE_EXITED_EARLY",
+        "originalNativeGuestBoot": "NOT_RUN",
+        "originalProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "originalSourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+        "packageInstallation": "NOT_RUN",
+        "rawAndGateDirectoriesEmpty": true,
+        "resourceObservations": {
+          "build": {
+            "maximum_owned_allocated_bytes": 153399296,
+            "maximum_owned_rss_bytes": 972374016,
+            "memory_pressure_observations": 5,
+            "minimum_free_disk_bytes": 27805904896,
+            "minimum_memory_free_percent": 68,
+            "reason": null,
+            "samples": 21,
+            "samples_without_memory_pressure": 16,
+            "thread_closed": true
+          },
+          "runtime": {
+            "maximum_owned_allocated_bytes": 163274752,
+            "maximum_owned_rss_bytes": 32768,
+            "memory_pressure_observations": 1,
+            "minimum_free_disk_bytes": 27795640320,
+            "minimum_memory_free_percent": 68,
+            "reason": null,
+            "samples": 1,
+            "samples_without_memory_pressure": 0,
+            "thread_closed": true
+          }
+        },
+        "rootfsImport": "NOT_RUN",
+        "runtimeResourceStopReason": null,
+        "schema": 1,
+        "scope": "Private macOS original0804 consumer preflight; no engine or package incompatibility conclusion, product, physical-device or distribution acceptance",
+        "sentinelJob": "job_17784d866bba",
+        "separateReadOnlyAfterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+        "separateReadOnlyAfterFailureReceiptSHA256": "67d865045873c0e501116efb7d48e492b6725f93a98c1237694f59096797c4b0",
+        "sevenToolFixtures": "NOT_RUN",
+        "signedIndexUpdate": "NOT_RUN",
+        "sourceDiagnosisReceiptSHA256": "38a0ed8581bdfa986f8bf90a2e30c0f0642b76f33b4ad7788f7008f087b32740",
+        "specSHA256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea",
+        "startedAtUTC": "2026-12-08T18:51:49.246084+00:00",
+        "status": "FAILED_PREBOOT_FIXED_COMMAND_COUNT",
+        "strictAddSimulation": "NOT_RUN",
+        "thirdPartyAPKPayloadDownload": "NOT_RUN"
+      }
+    },
+    "acknowledgment": "The earlier R4 source review missed the native count invariant. That omission and actual preboot failure remain preserved; R5 addresses it without rewriting historical evidence.",
+    "historicalReviewFiles": [
+      {
+        "bytes": 51346,
+        "relative": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/closed/attempt-r4-result-review.json",
+        "sha256": "f36a7c57fef704485f9d15a8f440103f0b99c3af18d0ea53e6cc3b5d2962dcd1"
+      },
+      {
+        "bytes": 1808,
+        "relative": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/closed/attempt-r4-result-review-manifest.json",
+        "sha256": "6166436235b52b5d16c359cea84df8c11357dead5a78d6dfa627d8a0c6090eab"
+      },
+      {
+        "bytes": 124772,
+        "relative": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/closed-result-binding.json",
+        "sha256": "3c48de6f9e1288b9d128814293557627fbe6b6e0142f67373f8b7f40d86beb3d"
+      },
+      {
+        "bytes": 20611,
+        "relative": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/retained-cleanup-projection.json",
+        "sha256": "b051b201328b1489ed364aaff7eccecbb9b8b5508ca812d28ce35be29bc7cc3a"
+      },
+      {
+        "bytes": 13724,
+        "relative": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/final-frozen-custody.json",
+        "sha256": "da33f5c541e3f431d11beab65b94b451a9163e6622f08a69f2f4daaf1e846131"
+      },
+      {
+        "bytes": 25153,
+        "relative": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/first-result.json",
+        "sha256": "654df89df17f0ddf5c7c3dcee6121bdde8681b210ac3e934308dda09729b3788"
+      }
+    ],
+    "reviewsRemainUnchanged": true
+  },
+  "reviewScope": {
+    "baselineRevision": "055baeaadf88b07f3c7df575d9128b74872630d2",
+    "basisForInheritedRead": "The exact full baseline was retained and read. The new main equals that baseline with exactly one count16→17 substitution; contract and driver bytes are identical. The review therefore covers the inherited complete flow, not only the one-line diff.",
+    "entirePythonContractAndDriverRead": true,
+    "fullInheritedSwiftCompatibilityBodyRead": true,
+    "fullSwiftCommandCaptureAndGateHelpersRead": true,
+    "reviewerChangedOwnerSourceOrEvidence": false,
+    "reviewerDownloadedOrProbedServices": false,
+    "reviewerRanCompilerOrNativeOrGuestOrPackage": false,
+    "reviewerRanSourceModules": false,
+    "reviewerRanTests": false,
+    "reviewerRepeatedSignatureOrMetadataAuthentication": false
+  },
+  "reviewType": "Independent read-only R5 frozen source and full inherited command/gate contract review",
+  "reviewedAtUTC": "2026-12-08T19:10:38.794483+00:00",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1
+}

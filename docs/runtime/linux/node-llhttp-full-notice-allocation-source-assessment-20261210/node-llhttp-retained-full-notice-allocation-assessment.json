@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "recordType": "DERIVED_SOURCE_ONLY_NEW_ALLOCATION_ASSESSMENT",
+  "status": "NO_REDUCTION_SUPPORTED_RETAIN_1856_MIB",
+  "decision": {
+    "retainedProspectiveOwnDiskAllowanceMiB": 1856,
+    "retainedProspectiveOwnDiskAllowanceBytes": 1946157056,
+    "components": {
+      "unchangedOwnedStorageCapMiB": 1792,
+      "unchangedFreeMarginMiB": 64
+    },
+    "reductionRecommended": false,
+    "currentCapacityUsedAsInput": false,
+    "actualAdmissionGranted": false,
+    "rationale": "Zero GET removes a new compressed download, but the unchanged accepting inspector creates a complete anonymous expanded tar and keeps it open during logical inventory and notice retention. Source-capped collector file payloads are narrower than the conservative old envelope; they are not a complete physical-allocation ceiling for the collector plus its outer, logs and filesystem metadata. Retain the original 1,856 MiB policy allowance and all guards."
+  },
+  "evidence": {
+    "rootEntryIndex": {
+      "bytes": 5253,
+      "sha256": "86f6bf9425afec13fffa45d2147a4fd35d573a1203f6446c21a3ca5cd9dde23c"
+    },
+    "originalOuterBindings": {
+      "bytes": 2378,
+      "sha256": "21072e0fb75d45264ccc616bcaa07e001d89ea7631708e2fc7ed483ac311d3c7"
+    },
+    "closedSourcePeer": {
+      "bytes": 35450,
+      "sha256": "7f94f35bdf6c4dafe7c4dfcee1a0e52498afecafa6608373521ad751016a6870",
+      "scope": "Byte identity used to account for the outer's exact review-file copy; no source-peer audit replay."
+    },
+    "profiles": [
+      {
+        "profile": "nodejs",
+        "sourceCommitFromRootBoundOuter": "def5909635b3e8b9811c335bda5f3fb90a48c795",
+        "collector": {
+          "bytes": 56006,
+          "sha256": "363f62e7760537bf7055651f1126fba0e02f954c467f84779166303d1c4d48b0"
+        },
+        "plan": {
+          "bytes": 18699,
+          "sha256": "dbf4edf8a7385414039a2cbd91b491a418f253f1af5dac689434999ab02c3cd3"
+        },
+        "outer": {
+          "bytes": 4645,
+          "sha256": "693e490add2515b51dcc77f1154ca6d957e0f4d3dd7bcac288c8feeb8d65992d"
+        },
+        "sourcePrefix": "docs/runtime/linux/nodejs-retained-full-notice-source-20261210",
+        "maximumNoticeFiles": 250,
+        "maximumNamedCollectorOutputPaths": 256,
+        "maximumMembers": 44616,
+        "closedCensusInventoryBytes": 10150583,
+        "closedPhysicalExpandedBytes": 715325440,
+        "retainedCompressedInputBytes": 128969415,
+        "archiveCopiedIntoNewOutput": false,
+        "deltaCopy": {
+          "bytes": 15180,
+          "sha256": "cb4f0f5c247807636f4270b4f9a7b6e69f4f1bb86ca357189bc0bd49e9b6b905"
+        },
+        "directMainCallsRetainedInspector": true,
+        "directMainCallsNetworkCollector": false
+      },
+      {
+        "profile": "llhttp",
+        "sourceCommitFromRootBoundOuter": "b1e48026a391e17a995c3281b995ad0a43690c9f",
+        "collector": {
+          "bytes": 59484,
+          "sha256": "eef43f51fbf4135bd21664f08b16bea4050e376cb7e6a75754a831875117b9b1"
+        },
+        "plan": {
+          "bytes": 22999,
+          "sha256": "2621eb18d6c14f311ac3f55a16147ff0b621e560c73cca2099e48f64b70157af"
+        },
+        "outer": {
+          "bytes": 4645,
+          "sha256": "9029cc2755fb3f4bff202094ebcb0be8738f3e65a1c39e024147c2173640cd2e"
+        },
+        "sourcePrefix": "docs/runtime/linux/llhttp-retained-full-notice-source-20261210",
+        "maximumNoticeFiles": 255,
+        "maximumNamedCollectorOutputPaths": 261,
+        "maximumMembers": 56947,
+        "closedCensusInventoryBytes": 15443629,
+        "closedPhysicalExpandedBytes": 750735360,
+        "retainedCompressedInputBytes": 141114614,
+        "archiveCopiedIntoNewOutput": false,
+        "deltaCopy": {
+          "bytes": 15065,
+          "sha256": "b6df3af14c9ffb51ba8f233d84605ceeaa6ef196c79865037d99589d86a213ee"
+        },
+        "directMainCallsRetainedInspector": true,
+        "directMainCallsNetworkCollector": false
+      }
+    ]
+  },
+  "reachableCollectorWrites": [
+    {
+      "pathRole": "Anonymous expanded tar",
+      "function": "inspect_archive",
+      "maximumPayloadBytes": 1610612736,
+      "maximumPayloadMiB": 1536,
+      "beforeWriteGuard": true,
+      "lifecycle": "tempfile.TemporaryFile(dir=OUTPUT). Gzip blocks are checked against EXPANDED_CAP before expanded.write; the file remains open through physical and logical parsing and notices, then closes on normal or exception context exit. No member tree is extracted."
+    },
+    {
+      "pathRole": "members.jsonl",
+      "function": "inspect_archive",
+      "maximumPayloadBytes": 33554432,
+      "maximumPayloadMiB": 32,
+      "beforeWriteGuard": true,
+      "lifecycle": "Each serialized row is checked against the aggregate inventory limit before writing."
+    },
+    {
+      "pathRole": "notice-text payloads",
+      "function": "inspect_archive",
+      "maximumPayloadBytes": 4194304,
+      "maximumPayloadMiB": 4,
+      "beforeWriteGuard": true,
+      "perFileMaximumBytes": 262144,
+      "lifecycle": "The original filename selector, count, aggregate bytes and strict UTF-8 checks precede each file write. Current per-profile notice counts remain 250 and 255."
+    },
+    {
+      "pathRole": "retained-inspection-marker.json",
+      "function": "inspect_retained_archive",
+      "maximumPayloadBytes": 8388608,
+      "beforeWriteGuard": true
+    },
+    {
+      "pathRole": "frozen-plan.json",
+      "function": "inspect_retained_archive",
+      "maximumPayloadBytes": 8388608,
+      "beforeWriteGuard": true
+    },
+    {
+      "pathRole": "reference-bindings.json",
+      "function": "inspect_retained_archive",
+      "maximumPayloadBytes": 8388608,
+      "beforeWriteGuard": true
+    },
+    {
+      "pathRole": "receipt.json",
+      "function": "main",
+      "maximumPayloadBytes": 8388608,
+      "beforeWriteGuard": true,
+      "lifecycle": "Written during closeout, after inspect_archive has returned or unwound and the temporary tar has closed. The final storage observation occurs before this receipt write."
+    }
+  ],
+  "readOnlyRetainedInputs": {
+    "newCompressedArchiveCopyBytes": 0,
+    "compressedCapStillPresentMiB": 160,
+    "networkCollectorDefinition": "Retained as historical source, but main calls inspect_retained_archive. Its network/body-write branches are not reached by this fixed entry.",
+    "binders": "The existing retained-input checks read and hash original saved inputs before/after the attempt. They do not copy the archive into the new output. This assessment read source only and performed none of those checks.",
+    "originalInputsAltered": false,
+    "oldMeasurementsLimit": "The saved expanded-byte and inventory counts remain historical exact metadata. They are not substituted for caps: the full inspector can allocate up to its unchanged cap before final equality checks refuse a changed input or result.",
+    "maximumArchiveGETs": 0
+  },
+  "logicalPayloadArithmetic": {
+    "units": "MiB = 1,048,576 bytes",
+    "conservativeAllCollectorFiles": {
+      "expression": "1536 expanded + 32 inventory + 4 notices + (4 * 8 JSON)",
+      "MiB": 1604,
+      "bytes": 1681915904
+    },
+    "tighterSequentialPeak": {
+      "expression": "1536 expanded + 32 inventory + 4 notices + (3 * 8 pre-inspection JSON)",
+      "MiB": 1596,
+      "bytes": 1673527296,
+      "scope": "Collector file payload only, using the original temporary-file/receipt lifecycle; not an allocation or total-operation forecast."
+    },
+    "afterTemporaryClose": {
+      "expression": "32 inventory + 4 notices + (4 * 8 JSON)",
+      "MiB": 68,
+      "bytes": 71303168
+    },
+    "comparisonToInheritedEntry": {
+      "oldConservativeLogicalMiB": 1764,
+      "oldIncludedRetainedCompressedAllowanceMiB": 160,
+      "thatAllowanceIsNotANewCopy": true,
+      "newLogicalConservativeMiB": 1604,
+      "policyReserveReductionAuthorized": false
+    },
+    "excludedFromTheseSums": [
+      "Filesystem allocation rounding, inode/directory/journal metadata and other filesystem overhead",
+      "Bound outer copies, start/result records and raw stdout/stderr",
+      "Any external tool capture or later root closeout metadata"
+    ],
+    "interpretation": "A defensible file-payload calculation does not establish a smaller physical disk reservation."
+  },
+  "outerWriteAccounting": {
+    "sameMechanism": true,
+    "sourceBytesEach": 4645,
+    "exactReviewCopyBytes": 35450,
+    "sourceDeltaCopyBytes": {
+      "nodejs": 15180,
+      "llhttp": 15065
+    },
+    "otherFixedWrites": [
+      "Existing storage pin text",
+      "Exact outer source self-copy",
+      "dispatch-start.json",
+      "dispatch-result.json",
+      "collector.stdout",
+      "collector.stderr"
+    ],
+    "directories": [
+      "outer root",
+      "outer tmp"
+    ],
+    "copiedSourceAndReviewAreSmallButNotZero": true,
+    "rawCapture": "Popen writes child stdout and stderr directly to files. The wrapper has no byte cap on either stream and hashes/reads them only after the child has stopped.",
+    "receiptPrint": "On the ordinary completed path, the collector prints its receipt after adding receiptIdentity. METADATA_CAP constrains the saved receipt serialization before that addition, not an outer-file quota. An all-failure/runtime diagnostic stream bound is not established here.",
+    "metadataSerialization": "The outer start/result records have a fixed intended shape but no explicit serialized-byte guard; this assessment does not invent one.",
+    "temporaryDirectory": "The outer provides its own TMPDIR. The collector's expanded tar explicitly uses OUTPUT instead. No source change redirects or removes either mechanism.",
+    "deadlines": {
+      "collectorWorkSeconds": 570,
+      "collectorTotalSeconds": 600,
+      "outerWaitSeconds": 600,
+      "TERMSeconds": 10,
+      "KILLSeconds": 5,
+      "externalSeconds": 660
+    },
+    "deadlineLimit": "Finite time is not a disk-rate limit or a hard byte quota.",
+    "underCollectorStorageObservation": false
+  },
+  "unchangedStorageControls": {
+    "collectorLogicalAndAllocatedGuardBytes": 1879048192,
+    "allocatedAccounting": "storage_observation totals regular output-file st_size and st_blocks * 512 and includes the open expanded temporary file through fstat. Named directories are admitted by type, not included as directory metadata allocation in that sum.",
+    "observationTiming": "Checks occur during expansion, after the physical pass, at completed logical inspection and during final closeout. They are observations at fixed call sites, not a continuous filesystem quota. Logical write caps remain enforced before their individual writes.",
+    "newOutputCreationPredicateBytes": 1946157056,
+    "sourcePredicate": "free >= STORAGE_CAP + 64 * MiB",
+    "collectorPredicateRemainsEvenIfExternalForecastWereChanged": true,
+    "noGuardChange": true,
+    "filesystemOverheadBoundFromSavedSource": "UNKNOWN",
+    "wholeOuterLogAllocationBoundFromSavedSource": "NOT_PROVEN",
+    "scopeOfRetained1856": "Existing conservative policy allowance and exact collector free-space predicate. This report does not newly prove it is an absolute whole-host or all-stream hard allocation ceiling."
+  },
+  "currentStateAndLimits": {
+    "subjectActualState": "NOT_RUN in the supplied frozen source/outer bindings and root handoff; no actual namespace was inspected.",
+    "sourceCommits": "Bound from root's saved outer sources; no local Git presence, current HEAD or cleanliness query.",
+    "sourceAndPlanBytesUnchanged": true,
+    "originalTemporaryApproachUnchanged": true,
+    "allAuthParserNoticeTimerStorageGuardsUnchanged": true,
+    "newDiskAdmission": false,
+    "sourceCustodyRowsAdded": 0,
+    "nativeProductOrLegalAcceptance": false,
+    "independentDifferentAuthorReviewStillRequiredByRoot": true,
+    "operations": {
+      "Git": 0,
+      "network": 0,
+      "targetImports": 0,
+      "tests": 0,
+      "archiveBodyReads": 0,
+      "archiveHashes": 0,
+      "archiveParses": 0,
+      "resourceObservations": 0,
+      "processObservations": 0,
+      "futurePathProbes": 0,
+      "canonicalWrites": 0
+    },
+    "currentFreeSpaceIgnored": true,
+    "oldFailuresAndCensusesPreserved": true
+  }
+}

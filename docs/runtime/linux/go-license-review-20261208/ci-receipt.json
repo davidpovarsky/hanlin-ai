@@ -1,0 +1,55 @@
+{
+  "byteReproducibility": "NOT_ESTABLISHED",
+  "distributionAllowed": false,
+  "execution": {
+    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48047989349",
+    "GITHUB_SHA": "975b2a4e98998bf819fb153a76273a9212cd1726"
+  },
+  "goMod": {
+    "sha256": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29",
+    "sizeBytes": 1282
+  },
+  "goModuleSourceCount": 24,
+  "goSum": {
+    "sha256": "3670cde086c3f93c00695adb387c1aa407ebc8af94c304193ce120d384621f18",
+    "sizeBytes": 5328
+  },
+  "goVersion": "go1.26.8",
+  "limitation": "Source producer execution only. A hash match is not license, guest, physical-device, or consumer acceptance. Rootfs admission remains NOT_RUN.",
+  "outputs": {
+    "build/LibSwipterm.xcframework.zip": {
+      "sha256": "c678dccfc59e7ea1e0f55088259d3cbc2cca24be28927db73241aecae8192965",
+      "sizeBytes": 24404915
+    },
+    "build/LibSwiptermKernel.xcframework.zip": {
+      "sha256": "5131a953a4afec75a1c08994e2aba3d847238c4cbf9e0ada84c264d53b1d9126",
+      "sizeBytes": 30842746
+    }
+  },
+  "physicalDeviceAcceptance": false,
+  "platform": "macOS-26.7.2-arm64-arm-64bit-Mach-O",
+  "producerCommand": "go run ./internal/cmd/build_libswipterm",
+  "producerOutcome": "success",
+  "productAcceptance": false,
+  "publishedArchiveEquality": {
+    "build/LibSwipterm.xcframework.zip": {
+      "identical": false,
+      "publishedSHA256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a"
+    },
+    "build/LibSwiptermKernel.xcframework.zip": {
+      "identical": false,
+      "publishedSHA256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9"
+    }
+  },
+  "rootfsAdmission": "NOT_RUN",
+  "schemaVersion": 1,
+  "sourceArchive": {
+    "sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c",
+    "sizeBytes": 882737
+  },
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "stage": "native",
+  "status": "BUILT"
+}

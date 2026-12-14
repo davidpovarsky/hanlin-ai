@@ -1,0 +1,18 @@
+{
+  "exactPublicBytes": "Twelve original GNU patch text bodies, including their original published attribution metadata",
+  "keyTrustSignatureArchiveIndexNativeOrTestOperations": 0,
+  "noCredentialsDetectedInExactPublicBodies": true,
+  "noOriginalRuntimeMetadataCopiedIntoPublic": true,
+  "privateOnly": [
+    "Raw HTTP/request headers",
+    "Campaign markers and toolchain/environment details",
+    "Original stdout/stderr/terminal and root authorizations",
+    "Operational argv/environment/PID/PGID/job/host identities",
+    "Root preflight composition failure records and readers",
+    "Private immutable snapshots and projection reader"
+  ],
+  "rawHeaderAndMarkerCopiesPublished": false,
+  "safeProjections": "Only explicitly listed request, response, authentication, summary, outer-result, authorization and saved-closeout fields",
+  "schema": 1,
+  "sourceBodiesParsedAsCodeOrExecuted": false
+}

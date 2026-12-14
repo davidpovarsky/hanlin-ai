@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "startedAtUTC": "2026-12-08T16:40:11.827711+00:00",
+  "owner": "/root",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "objects": [
+    {
+      "name": "sourceReachability0804",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-reachability-0804-20261208T144512Z.zip",
+      "bytes": 15789315,
+      "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31",
+      "subpath": "hanlin-linux/conv-ff770f81/source-reachability0804-20261208T144512Z",
+      "originalSource": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/closed-source-reachability-0804-20261208T144512Z.zip"
+    },
+    {
+      "name": "pairing0804",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/hanlin-linux-pairing-0804-closed-ff770f81-r2.zip",
+      "originalSource": "/Users/m1/builds/hanlin-linux-pairing-0804-closed-ff770f81-r2.zip",
+      "bytes": 18041779,
+      "sha256": "154d0977d39855a8e9a67264a02a7ef24bc07852f71eff0b0f4c0b3f0c486e88",
+      "subpath": "hanlin-linux/conv-ff770f81/pairing0804-32d65fb4"
+    },
+    {
+      "name": "vmm0804",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/vmm-0804-r1-closed.zip",
+      "originalSource": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-0804-r1-closed.zip",
+      "bytes": 112801585,
+      "sha256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337",
+      "subpath": "hanlin-linux/conv-ff770f81/vmm0804-0cfdf2c"
+    },
+    {
+      "name": "updateRollback0804",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-update-rollback-7d3fe2d80.zip",
+      "bytes": 157302379,
+      "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a",
+      "subpath": "hanlin-linux/conv-ff770f81/update-rollback-7d3fe2d80",
+      "originalSource": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/closed-update-rollback-7d3fe2d80.zip"
+    },
+    {
+      "name": "node0802",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-coexistence-dbcf9637d.zip",
+      "bytes": 373965935,
+      "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195",
+      "subpath": "hanlin-linux/conv-ff770f81/coexistence-dbcf9637d",
+      "originalSource": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d.zip"
+    },
+    {
+      "name": "source0804local",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-0804-1b12fd54.zip",
+      "bytes": 551542117,
+      "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869",
+      "subpath": "hanlin-linux/conv-ff770f81/source-native0804-1b12fd54",
+      "originalSource": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closed-source-0804-1b12fd54.zip"
+    },
+    {
+      "name": "source0801local",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-native-ci3-20261208T131525Z.zip",
+      "bytes": 596110475,
+      "sha256": "5625f025bce52aba3d58aaa29d8aab279a3bb22c58b48a4240998876add76d34",
+      "subpath": "hanlin-linux/conv-ff770f81/source-native-ci3-20261208T131525Z",
+      "originalSource": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/closed/closed-source-native-ci3-20261208T131525Z.zip"
+    }
+  ],
+  "remote": "dev_archive_crypt:",
+  "helper": "/Users/m1/.local/bin/archive-object.py",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "policy": "sequential original-helper put and explicit get; stop on first error/403; no source deletion or credential/config changes",
+  "status": "STOPPED_ON_FIRST_ERROR",
+  "operations": [
+    {
+      "name": "sourceReachability0804-put",
+      "command": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "hanlin-linux/conv-ff770f81/source-reachability0804-20261208T144512Z",
+        "--source",
+        "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-reachability-0804-20261208T144512Z.zip"
+      ],
+      "startedAtUTC": "2026-12-08T16:40:11.828774+00:00",
+      "finishedAtUTC": "2026-12-08T16:40:16.669604+00:00",
+      "returncode": 2,
+      "stopReason": "OBSERVED_403_STOP",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "dee516edcf6fcb72261868e9d20a16a76ea078a20aa9ba00af3ac7131e2ab64c"
+    }
+  ],
+  "sourceIdentityVerifiedBeforeRemote": true,
+  "freshReadiness": {
+    "atUTC": "2026-12-08T16:31:42.258395+00:00",
+    "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+    "command": [
+      "python3",
+      "/Users/m1/.local/bin/archive-object.py",
+      "status"
+    ],
+    "returncode": 0,
+    "stdout": "{\"schema\": 1, \"at\": \"2026-12-08T16:31:42.252994+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"READY\", \"remote\": \"dev_archive_crypt:\", \"categories\": [\"IPA/\", \"archives/\", \"backups/\", \"builds/\", \"evidence/\"]}\n",
+    "stderr": "",
+    "uploadPerformed": false
+  },
+  "restoreAllocationBudgetBytes": 1825553585,
+  "sourceBytes": 1825553585,
+  "error": "OBSERVED_403_STOP",
+  "finishedAtUTC": "2026-12-08T16:40:16.670077+00:00",
+  "allSourcesRetained": true
+}

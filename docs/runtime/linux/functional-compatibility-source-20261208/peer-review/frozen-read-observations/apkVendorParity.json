@@ -1,0 +1,21 @@
+{
+  "storeKey": "apkVendorParity",
+  "observation": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e2c9f87ae11440cca7b78b620b0c9a82/script.py"
+    ],
+    "output": "{\n  \"vendorFiles\": [\n    {\n      \"path\": \"apk-tools.APKBUILD\",\n      \"sha256\": \"eff4d1ad46df74b6a87d7c89b597535f01141b41801ebd1487dcfc526b439054\",\n      \"bytes\": 3964,\n      \"gitBlobSHA1\": \"49dd0107064b3a68c01f425a54f304aaec75e172\",\n      \"ref\": \"2352a603e541c6c9f08c6099c8c101178779fb7d\",\n      \"apiContentMatches\": true,\n      \"apiSHA256Matches\": true,\n      \"apiBlobMatches\": true\n    },\n    {\n      \"path\": \"repo-hash-sha1.patch\",\n      \"sha256\": \"0ef3ecc88a5c627ee9486632bbc26e66dd0073e6a9be0c143b25c6e366162df0\",\n      \"bytes\": 1245,\n      \"gitBlobSHA1\": \"33ad944259835f90e0f7dd6b28f78f0f2daa1c89\",\n      \"ref\": \"2352a603e541c6c9f08c6099c8c101178779fb7d\",\n      \"apiContentMatches\": true,\n      \"apiSHA256Matches\": true,\n      \"apiBlobMatches\": true\n    }\n  ],\n  \"declaredPatchSHA512\": \"6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd\",\n  \"actualPatchSHA512\": \"6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd\",\n  \"patchTargets\": [\n    \"src/app_upgrade.c preupgrade-token\",\n    \"src/database.c repository index cache-name hash SHA256 to SHA1\"\n  ],\n  \"simulationOrSolverOrSignatureVerificationPatch\": false,\n  \"nativeExecution\": false\n}",
+    "duration": 0.04,
+    "returncode": 0,
+    "_notice": "You have 21 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  }
+}
+

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "upstream": "OpenMinis/ish-arm64",
+  "upstream_commit": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+  "spdx_repository": "spdx/license-list-data",
+  "spdx_commit": "cc4fe1ac462bd3ad3c81a07234baf7d9541ee871",
+  "files": [
+    {
+      "path": "GPL-2.0.txt",
+      "bytes": 17337,
+      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+      "git_blob": "17cb286430a4d8094e473d06bd7f50f40438ddba",
+      "unchanged_upstream_file": true
+    },
+    {
+      "path": "GPL-3.0.txt",
+      "bytes": 34674,
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "git_blob": "f6cdd22a6c1fbc887e08a215cb4beb3c47048041",
+      "unchanged_upstream_file": true
+    },
+    {
+      "path": "MODIFICATION-NOTICE.md",
+      "bytes": 3020,
+      "sha256": "ad100da6326da9b52adbfc3cbaddeb9423c3ac40e3d6f1f380c211cc58db82f1",
+      "git_blob": "b5be25d76f29cc5755c48118e4ea503d56e6e77a",
+      "unchanged_upstream_file": false
+    },
+    {
+      "path": "UPSTREAM-LICENSE.IOS",
+      "bytes": 782,
+      "sha256": "37708e19d5ea72c1491926ce6d33ae33ab746609b772a4f1b1657a809f835958",
+      "git_blob": "106cfd4667fac19391c49aebd1d4c96e04436d00",
+      "unchanged_upstream_file": true
+    },
+    {
+      "path": "UPSTREAM-LICENSE.md",
+      "bytes": 1731,
+      "sha256": "300e62ce6fafbee38b072ab7daf8d64bd57042d81e09d3b4c58af26bcabddab1",
+      "git_blob": "21ee4d545a192e8400a4baa16301491450bd827d",
+      "unchanged_upstream_file": true
+    }
+  ],
+  "distribution_clearance": false,
+  "gate_G0": "OPEN"
+}

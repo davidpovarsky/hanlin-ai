@@ -1,0 +1,314 @@
+{
+  "bindings": {
+    "authorizationSHA256": "9f4493126907fd51177fd5a776d99ce388b3fc8e318fdaf43a80ec5aa7ae2a3d",
+    "canonicalMetadataBodiesRehashed": 14,
+    "capturedPlanAndReferencesByteEqualCanonicalMetadata": true,
+    "capturedTextFilesRehashed": 4,
+    "capturedTotalBytes": 16076,
+    "collectorBodyOrRecipeBodiesReopened": false,
+    "collectorSource": {
+      "bytes": 31634,
+      "commit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+      "gitBlobID": "0be6b3ab7f7fb08f91037d861eb92aeec717c37c",
+      "sha256": "c87ddf4ecdb3cd50e5654038111c64460def414499f7bc90f5d068cc5eb08967"
+    },
+    "declaredCaptureFiles": 5,
+    "derivedFieldMappings": 1,
+    "derivedMapping": {
+      "method": "Saved probe has exit1 and empty stdout/stderr; the public boolean means only that recorded numeric-PID observation.",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/savedLaterNumericPIDAbsent"
+    },
+    "directFieldMappings": 180,
+    "exactOriginalFloatTokens": [
+      {
+        "originalJSONNumber": "0.524021375",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/workElapsedSeconds",
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.524277208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.889730375",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/outer-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.98",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/terminal-projection.json",
+        "publicPointer": "/duration_s",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.524277208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/cleanup-projection.json",
+        "publicPointer": "/collectorSeconds",
+        "sourcePointer": "/collectorSeconds",
+        "sourceRecord": "root-closeout.json"
+      },
+      {
+        "originalJSONNumber": "0.98",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/terminalDurationSeconds",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.889730375",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/outerDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.524277208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/collectorDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      }
+    ],
+    "failedCaptureManifestSHA256": "e70b91839dcd9dade651c2406e449db63bc9e3d10f605c11d97ebdeb05cad221",
+    "immutableGitBindingBreakdown": {
+      "canonicalMetadata": 14,
+      "collectorIdentityOnly": 1,
+      "originalRecipeAndLedgerReferenceIdentitiesOnly": 7
+    },
+    "immutableGitPathAndBlobBindings": 22,
+    "outerSourceSHA256": "58e6cbe9d6c43fa5d4185cb9609479f0dce8f880d69af2b261f32e2bd1d06684",
+    "plan": {
+      "bytes": 8200,
+      "sha256": "c16b5e4662a6c7ea28e4b882a83e7a41c68df689e66461d53b6ba5659428316f"
+    },
+    "rawReceiptSHA256": "03b9d938b77699868caae8ffe5eefc6e7895dfe78dc1ae2f85c04c09c61cd93a",
+    "rootCloseoutSHA256": "991ba3aea63397cb03cdab9b67416f68ff9e7501e549c9568581fce15468203e",
+    "savedRawTextRecordsRehashed": 11,
+    "sourcePeerSHA256": "4a6a74d34fffdd1485a653f9741349f5b7cf983787a5e11378d8138b171539ad",
+    "stdoutToReceipt": {
+      "allTypedFieldsEqual": true,
+      "identityAttachmentMatchesRawReceipt": true,
+      "soleAdditionalField": "receiptIdentity"
+    },
+    "terminalToOuter": {
+      "parsedTypedValuesAndAllNumberTokensEqual": true,
+      "savedDispatch": {
+        "bytes": 1955,
+        "sha256": "0819e3b5e4ce3673759082a35a58898fe23b5dfbb18ae829b2823b405b202ef2"
+      },
+      "serializationBytesEqual": false,
+      "terminalOutput": {
+        "bytes": 1794,
+        "sha256": "40f27137fabb0499f6c41c07b61cfa0a146a161486edf1ac424937cb1a24fb57"
+      }
+    },
+    "totalFieldMappings": 181,
+    "zeroLengthArtifact": {
+      "archiveAcceptance": false,
+      "hashedOrParsedByReviewer": false,
+      "identityBasis": "Exact retained response metadata and root-verified failed-capture manifest.",
+      "reopened": false
+    }
+  },
+  "blockingFindings": [],
+  "cleanup": {
+    "acceptedForSerialNextDecision": true,
+    "arbitraryDescendantClearanceClaimed": false,
+    "freshProcessObservation": false,
+    "normalLeaderReaped": true,
+    "operationalCloseoutNotSourceCustodyAcceptance": true,
+    "outerCleanupActions": [],
+    "outerOwnedLeaderExited": true,
+    "ownedTemporaryDirectoryRecordedEmpty": true,
+    "savedLaterNumericPIDAbsent": true,
+    "source": "Saved original root closeout and outer record only.",
+    "sourceAndPlanRecordedUnchanged": true
+  },
+  "evidence": {
+    "authorPrivateIndexesSnapshot": {
+      "bytes": 16089,
+      "sha256": "5a382f3339e56113ed418898fdc9e0946bd89ede840572d15ace072ca069b456"
+    },
+    "authorPrivateManifestIdentity": {
+      "bytes": 3563,
+      "scope": "Index identity plus selected saved observations verified; no claim that every author reader file was rerun or re-audited.",
+      "sha256": "dfaed82634f8470bfcf09daef0328a9ddb860e732765277d26afa0e3dcd51fca"
+    },
+    "independentBindingsObservation": {
+      "bytes": 64604,
+      "sha256": "74ab8471ea3a9f151033671a6ee3624874de74bee5ff5cc3834cf72f1eac4548"
+    },
+    "retainedAuthorObservationsSnapshot": {
+      "bytes": 157173,
+      "sha256": "bf5641f585c7e01d265743869365dbb3b1042627ec7b5989be6e511cd35007af"
+    },
+    "safeSnapshot": {
+      "bytes": 108967,
+      "sha256": "52e638f585afa0f669306a27b38bc99c98213e7458e62e5868079a71d2b29717"
+    }
+  },
+  "history": {
+    "authorOnlyStopPreserved": {
+      "classification": "AUTHOR_ONLY_RESIDUAL_CHECK_STOP_BEFORE_RESULT_WRITE",
+      "originalOperationReplayed": false,
+      "privateHistorySHA256": "f574ddacf52060e4d12c911a2cc92bf1a0d225a6c5a05b4353552a354405f79e"
+    },
+    "originalFailureUnchanged": true,
+    "originalPreoperationAuthorizationAndPendingReviewLabelsRemainHistorical": true,
+    "originalSourcePreparationHistoryUnchanged": true,
+    "reviewerOnlyStop": {
+      "classification": "SAVED_TEXT_READER_MISSING_CANONICAL_REFERENCE_NAMESPACE",
+      "correction": "Map the already captured canonical metadata into the same saved-record lookup; no new original record, operation or body read.",
+      "logicalField": "sourceRecord canonical-reference prefix",
+      "privateHistoryIdentity": {
+        "bytes": 535,
+        "sha256": "c7acfc1b9cf363450f26fb0fae37f891fae700193fcf14cc307528c3b0fda33c"
+      },
+      "rawHistoryPrivate": true
+    }
+  },
+  "ledger": {
+    "absenceFromHistorical234": "Inherited from the already qualified frozen source-scope baseline; the full accepted set was not reconstructed by this result peer.",
+    "addedIdentities": [],
+    "afterAccepted": 235,
+    "afterUnresolved": 31,
+    "authority": {
+      "bytes": 11089,
+      "fields": {
+        "currentAcceptedCustody": 235,
+        "custodyAfter": 235,
+        "custodyBefore": 234,
+        "newDistinctCustodyRows": 1,
+        "unresolved": 31
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "baselineAccepted": 235,
+    "baselineUnresolved": 31,
+    "fullAcceptedSetReconstructed": false,
+    "historicalPreSQLite234Preserved": true,
+    "newAcceptedRows": 0,
+    "noOtherDeclaredInputsRecounted": true,
+    "otherProspectiveRowsPromoted": false,
+    "selectedDistinctFromSeparatelyAcceptedSQLiteRow": true,
+    "selectedMappingMatchesFrozenSourceScope": true,
+    "selectedRow": {
+      "declaredSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+      "filename": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+      "originPackage": "llhttp"
+    },
+    "sourceTime235Preserved": true,
+    "totalRows": 266
+  },
+  "limits": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "archiveOrEmptyBodyReadHashParse": false,
+    "deviceOrProcessQuery": false,
+    "distributionAllowed": false,
+    "independentSourceOrSecurityClearance": false,
+    "jobQuery": false,
+    "networkOrRefQuery": false,
+    "originalCollectorOrTransportReplayed": false,
+    "productAcceptance": false,
+    "rootMutation": false,
+    "rootOwnsCanonicalIntakeAndPublication": true,
+    "sourceAuditReplay": false,
+    "targetImports": false,
+    "tests": false
+  },
+  "observedOutcome": {
+    "archiveMembersExtracted": 0,
+    "archiveParsed": false,
+    "archiveReceived": false,
+    "archiveRecipeSHA512Accepted": false,
+    "classification": "ONE_HTTP302_REFUSED_ZERO_BODY_NO_ARCHIVE_ACCEPTANCE",
+    "collectorAndOuterExitCode": 1,
+    "collectorStatus": "FAILED",
+    "firstFailurePreserved": true,
+    "httpStatus": 302,
+    "locationRetainedOrInferred": false,
+    "maximumRequests": 1,
+    "nativeExecutions": 0,
+    "packageInstallations": 0,
+    "redirectsFollowed": 0,
+    "remoteGitCommitVerified": false,
+    "requestCount": 1,
+    "responseBodyBytes": 0,
+    "retries": 0,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "sourceToBinaryCorrespondenceEstablished": false,
+    "terminalExitCode": 1,
+    "terminalOutputTruncated": false
+  },
+  "privacy": {
+    "authorLineage": "The author's original projection-helper lineage is preserved as recorded provenance; this peer does not reexecute authoring or source collectors.",
+    "observedEnvironmentValuesExcluded": true,
+    "observedHeadersRuntimeVersionsAndCapacityExcluded": true,
+    "privateFilesystemPathsExcluded": true,
+    "privateScalarComparison": "Public fields and leaf values were checked against the captured operational records without publishing excluded values.",
+    "processAndJobIdentifiersExcluded": true,
+    "publicEmptyBodyCopy": false,
+    "publicExactArchiveOrNoticeCopies": 0,
+    "rawOperationalRecordsCopied": false,
+    "secretPatternCheckPassed": true,
+    "terminalAndStreamsMarkersReadersAndRawHeadersPrivate": true
+  },
+  "reviewedResult": {
+    "all14ManifestPayloadsMatch": true,
+    "allPublicWorktreeBytesMatchFrozenGit": true,
+    "authorFreeze": {
+      "bytes": 6060,
+      "sha256": "75995db8e721d65822297206a27af5e119b971ccafa71462a43b7bfa632b7831"
+    },
+    "changedPathsOnlyExactPrefix": true,
+    "closure": {
+      "bytes": 2184,
+      "sha256": "113995d7ff419741c26830d377598d6f512294f3db522d69a4d901f59cdc8ffb"
+    },
+    "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+    "correspondence": {
+      "bytes": 49777,
+      "sha256": "eff59c8f89c830daebb3091fac0bc0357bbfdfb59b71d4c97b1eb52d87373ad1"
+    },
+    "directCanonicalParent": true,
+    "files": 15,
+    "historicalPendingReviewFieldsUnchanged": true,
+    "ledger": {
+      "bytes": 4090,
+      "sha256": "8e4e9653b80caced3815ccd17fc4cf28b26ef9d8bec99a3a930b7c0b13175533"
+    },
+    "manifest": {
+      "bytes": 2547,
+      "sha256": "d077a1f3540ae83204693a280f8ce05702b727c75fbb7382ecbb1bd39e39010a"
+    },
+    "parent": "f2c3b5bc0f5b79b9f09422e27225f7f22e1bffe1",
+    "prefix": "docs/runtime/linux/llhttp-archive-failure-20261209",
+    "totalBytes": 88399
+  },
+  "reviewer": "upstream_gate",
+  "schema": 1,
+  "scope": "Independent retained-text result review of the single original llhttp archive failure. Source qualification is referenced, not replayed. No new operational or archive observation.",
+  "serializationQualification": "The saved terminal output and outer record have equal parsed JSON with exact numeric tokens, including all eight mapped floating-point lexemes. Their serialization bytes differ. The historical correspondence boolean is interpreted as parsed-record agreement, not byte-identical serialization.",
+  "status": "RETAINED_LLHTTP_FIRST_FAILURE_RECORDS_CONSISTENT"
+}

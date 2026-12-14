@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/bin/govulncheck",
+    "-mode=binary",
+    "-format=json",
+    "/Users/m1/builds/hanlin-linux-security-0804-ff770f81/HanlinLinuxUpstreamPOC"
+  ],
+  "nice": 10,
+  "startedAtUTC": "2026-12-08T13:54:30.639955+00:00",
+  "finishedAtUTC": "2026-12-08T13:54:31.214870+00:00",
+  "elapsedSeconds": 0.574924833,
+  "exit": 0,
+  "stdoutSHA256": "e6077d1abf4658f7f7bcc21190973c33f8628d1a98526c97873c69e01cde7790",
+  "stdoutBytes": 991163,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

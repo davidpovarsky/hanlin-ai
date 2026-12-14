@@ -1,0 +1,29 @@
+{
+  "automaticRetries": 0,
+  "controller": "/Users/m1/builds/hanlin-linux-source-0804-ff770f81",
+  "controllerRevision": "dec1c6514fee04c6b8d31f7e88c6cb77d23358a0",
+  "conversationId": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "launcherSHA256": "5dbe2abdb58bdf19b53c0657279ca9e580294b71eb7bc7994bada731d5051d79",
+  "nativeVMMBuilds": 0,
+  "originalNativeWorkspace": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81",
+  "originalSourceRepository": "/Users/m1/builds/hanlin-linux-source-0802-preflight-ff770f81/source-0804",
+  "owner": "upstream_gate",
+  "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "resourcePlan": {
+    "admissionFreeDiskBytes": 10737418240,
+    "aggregateOwnedRSSCapBytes": 3221225472,
+    "combinedSourceAndReusedCacheCapBytes": 2147483648,
+    "compilerCountGate": false,
+    "goWorkers": 1,
+    "initialFreeDiskBytes": 14168543232,
+    "liveFreeDiskFloorBytes": 6442450944,
+    "niceLevel": 19,
+    "otherNativeWorkspaceExpectedIncrementBytes": 2400000000,
+    "wholeDeadlineSeconds": 360
+  },
+  "reusedInspectorWorkspace": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2",
+  "scanner": "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/bin/govulncheck",
+  "schema": 1,
+  "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "workspace": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81"
+}

@@ -1,0 +1,11 @@
+--- pending-review/ada-dispatch.template.py
++++ bound-review/ada-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='5773ba9be29a93161c055f54b399319abdff7986'
+ expectedSource='d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063'
+ expectedSpec='84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-ada-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-ada-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

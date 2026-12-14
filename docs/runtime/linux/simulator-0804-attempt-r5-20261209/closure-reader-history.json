@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "beforeHostToolInvocation": true,
+      "cause": "Markdown backticks terminated the enclosing JavaScript template literal.",
+      "error": "SyntaxError: Unexpected identifier 'job_3630c546e687'",
+      "hostWriteOccurred": false,
+      "phase": "functions JavaScript source construction"
+    },
+    {
+      "actualCorrectedBinding": "5b2480b3b2bbfd2147d27a4d6d12f69a841ff32845f0472cfce9a92256c35226",
+      "cause": "R4 filename assumption differed from actual R5 outer/root-authorization.json.",
+      "error": "KeyError: 'outer/authorization.json'",
+      "hostWriteOccurred": false,
+      "hubRequestId": "hreq_00aec9de7a894fba",
+      "phase": "Frozen-text root identity lookup before copying or Git writes"
+    },
+    {
+      "action": "Use actual saved snapshot metadata, retain original R5 filename and reuse completed compact derivation; no actual command or job replay.",
+      "phase": "Correction"
+    }
+  ],
+  "schema": 1,
+  "scope": "Closure authoring only; distinct from actual native operation"
+}

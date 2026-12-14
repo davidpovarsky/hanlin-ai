@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_5c2f306aa7ea",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796779212.1374612,
+    "started_at": "2026-12-09T01:20:12.186529+00:00",
+    "finished_at": "2026-12-09T01:20:13.351460+00:00",
+    "duration_s": 1.16,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 240,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"operation\": \"ORIGINAL_NODE_HOST_FUNCTIONAL_FIXTURE\", \"profile\": {\"stem\": \"g4-node-typescript\", \"file\": \"Tests/typescript-jobs.test.mjs\", \"sha256\": \"a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c\", \"expectedPass\": 2, \"names\": [\"actual project compiler preserves >128 argv values, emits files and reports locked compiler identity\", \"compiler diagnostics are preserved with actual failing exit and no emitted JavaScript\"], \"pattern\": \"^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$\", \"mcpEvidence\": false}, \"startedUTC\": \"2026-12-09T01:20:12.332365+00:00\", \"materializedHostRevision\": \"7b71827eaf285d8550cf5459d013105256fe314c\", \"currentQualifiedHostRevision\": \"d691168fc02e2f658efde5b447ff6c8230d42bc0\", \"hostTree\": \"68c3114d851d281ce67c57e16cb84a2c8d9f69fc\", \"latestSourceReconciliationSHA256\": \"18423edf4f713f1e57703205646542881c0a0cea447f005d052b2704e512620e\", \"sourceManifestSHA256\": \"237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0\", \"actualDesktopNodeVersion\": \"24.22.1\", \"declaredHostNodeVersion\": \"24.5.0\", \"nodeSHA256\": \"6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329\", \"npmInstallOperationSHA256\": \"dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095\", \"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"--test\", \"--test-concurrency=1\", \"--test-reporter=tap\", \"--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs\"], \"timeoutSeconds\": 180, \"callerCancellationDeadlineSeconds\": 200, \"initialFreeDiskBytes\": 13706973184, \"initialMemoryFreePercent\": 72, \"automaticRetry\": false, \"sourceTestsModified\": false, \"newTestHarness\": false, \"embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance\": false, \"performanceComparisonAcceptance\": false, \"status\": \"ORIGINAL_SELECTED_HOST_FIXTURE_PASS\", \"execution\": {\"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"--test\", \"--test-concurrency=1\", \"--test-reporter=tap\", \"--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs\"], \"owned_pid\": 5205, \"owned_process_group\": 5205, \"started_at\": \"2026-12-09T01:20:12.424357+00:00\", \"finished_at\": \"2026-12-09T01:20:13.220722+00:00\", \"duration_seconds\": 0.7963847079999999, \"exit\": 0, \"timed_out\": false, \"timeout_seconds\": 180, \"stdout_sha256\": \"29cb3ff05fa93327078682b7c96cf8fd594f02610503c4f0d2d43c3a43494b4b\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"tapSummary\": {\"tests\": 2, \"suites\": 0, \"pass\": 2, \"fail\": 0, \"cancelled\": 0, \"skipped\": 0, \"todo\": 0}, \"sourceFilesAfterUnchanged\": 162, \"finishedUTC\": \"2026-12-09T01:20:13.344307+00:00\", \"totalSeconds\": 1.015672833, \"g4-node-typescript.json\": {\"bytes\": 996, \"sha256\": \"bcfb83126a684da6f73ee0fa8eb1ba78d3c0c6762f844a2a97e4f8e184dc0666\"}, \"g4-node-typescript-resource-summary.json\": {\"bytes\": 2865, \"sha256\": \"2b7016ef47540c95f361127626a651ad91253d3768f2420161d97c64c9b629e9\"}, \"g4-node-typescript-resources.jsonl\": {\"bytes\": 3027, \"sha256\": \"b7520d6019026210572598c087a029e614718e712e1f5f2ae8f3b7d16c4d83ad\"}, \"g4-node-typescript.stdout.log\": {\"bytes\": 635, \"sha256\": \"29cb3ff05fa93327078682b7c96cf8fd594f02610503c4f0d2d43c3a43494b4b\"}, \"g4-node-typescript.stderr.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}}"
+  }
+}

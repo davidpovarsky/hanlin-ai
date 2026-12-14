@@ -1,0 +1,310 @@
+{
+  "endedAtUTC": "2026-12-08T18:06:12.166875+00:00",
+  "inputs": {
+    "artifacts": {
+      "LibSwipterm": {
+        "archive_path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip",
+        "bytes": 24432993,
+        "consumed_tree": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/Frameworks/LibSwipterm.xcframework",
+        "members": {
+          "Info.plist": {
+            "bytes": 1559,
+            "sha256": "d61c2ed0b8b1570c850f2a5708afbf955f6f416336c26291a0b07e938229dfa7"
+          },
+          "ios-arm64-simulator/LibSwipterm.framework/Headers/LibSwipterm.h": {
+            "bytes": 312,
+            "sha256": "ca81da5ef84f0754ebb7883d38daab7e756adc4597dc4187362d8e6f0045c0f0"
+          },
+          "ios-arm64-simulator/LibSwipterm.framework/Headers/Libswipterm.objc.h": {
+            "bytes": 5461,
+            "sha256": "3aaa5325325bf73bd1a0224070d29033a63393636dd1f75ffe1b36aa1fb5da3e"
+          },
+          "ios-arm64-simulator/LibSwipterm.framework/Headers/Universe.objc.h": {
+            "bytes": 563,
+            "sha256": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b"
+          },
+          "ios-arm64-simulator/LibSwipterm.framework/Headers/ref.h": {
+            "bytes": 1163,
+            "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+          },
+          "ios-arm64-simulator/LibSwipterm.framework/Info.plist": {
+            "bytes": 806,
+            "sha256": "1ef5e88decacc934c07f621981a0a27bf05930f8e518aee231a571cbfb1f5577"
+          },
+          "ios-arm64-simulator/LibSwipterm.framework/LibSwipterm": {
+            "bytes": 18833008,
+            "sha256": "23da89cc869c2409e84dc25483c5694393157608dc906e722f084b9f73f3ed25"
+          },
+          "ios-arm64-simulator/LibSwipterm.framework/Modules/module.modulemap": {
+            "bytes": 152,
+            "sha256": "106bd375f36de09fca561f89a144194d3da5197f40cefa4221a7ae47325e7eb1"
+          },
+          "ios-arm64/LibSwipterm.framework/Headers/LibSwipterm.h": {
+            "bytes": 312,
+            "sha256": "ca81da5ef84f0754ebb7883d38daab7e756adc4597dc4187362d8e6f0045c0f0"
+          },
+          "ios-arm64/LibSwipterm.framework/Headers/Libswipterm.objc.h": {
+            "bytes": 5461,
+            "sha256": "3aaa5325325bf73bd1a0224070d29033a63393636dd1f75ffe1b36aa1fb5da3e"
+          },
+          "ios-arm64/LibSwipterm.framework/Headers/Universe.objc.h": {
+            "bytes": 563,
+            "sha256": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b"
+          },
+          "ios-arm64/LibSwipterm.framework/Headers/ref.h": {
+            "bytes": 1163,
+            "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+          },
+          "ios-arm64/LibSwipterm.framework/Info.plist": {
+            "bytes": 799,
+            "sha256": "c9b4aa237be240ac70aa0d8bbe61ae4c4711d4653de003148ca0395746f9c507"
+          },
+          "ios-arm64/LibSwipterm.framework/LibSwipterm": {
+            "bytes": 18802824,
+            "sha256": "5f96b33d3d2b135aa2c931a3c4c067b42ea93eaaa6e50e72aaf097d387c7d4eb"
+          },
+          "ios-arm64/LibSwipterm.framework/Modules/module.modulemap": {
+            "bytes": 152,
+            "sha256": "106bd375f36de09fca561f89a144194d3da5197f40cefa4221a7ae47325e7eb1"
+          },
+          "macos-arm64/LibSwipterm.framework/Headers": {
+            "bytes": 24,
+            "sha256": "2e7459ad2a0fe8f04a961c353c2c65f76a7081836ad76265c47e0cc08ed0a737"
+          },
+          "macos-arm64/LibSwipterm.framework/LibSwipterm": {
+            "bytes": 28,
+            "sha256": "7b03673e2f65bff32f2d62b8aac56a040889a745414170bdc1c24db39ea87264"
+          },
+          "macos-arm64/LibSwipterm.framework/Modules": {
+            "bytes": 24,
+            "sha256": "5654ed24a88b2873ef353738bc450794670107f7d13295c2e63f6affd4eb2fd8"
+          },
+          "macos-arm64/LibSwipterm.framework/Resources": {
+            "bytes": 26,
+            "sha256": "59991b51b8ee15b59f07ec45942957a4ce90494257766964f5df60b7c7998e42"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/A/Headers/LibSwipterm.h": {
+            "bytes": 312,
+            "sha256": "ca81da5ef84f0754ebb7883d38daab7e756adc4597dc4187362d8e6f0045c0f0"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/A/Headers/Libswipterm.objc.h": {
+            "bytes": 5461,
+            "sha256": "3aaa5325325bf73bd1a0224070d29033a63393636dd1f75ffe1b36aa1fb5da3e"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/A/Headers/Universe.objc.h": {
+            "bytes": 563,
+            "sha256": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/A/Headers/ref.h": {
+            "bytes": 1163,
+            "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm": {
+            "bytes": 18814240,
+            "sha256": "1c0d2f1c96e90e39da22f18368d66c5c943fbfae630476150fc8b38bb5e078e7"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/A/Modules/module.modulemap": {
+            "bytes": 152,
+            "sha256": "106bd375f36de09fca561f89a144194d3da5197f40cefa4221a7ae47325e7eb1"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/A/Resources/Info.plist": {
+            "bytes": 803,
+            "sha256": "8f01eeb8dcf429bbb903fd8f1d74e023128a93a55bd7f4adc86a9fe88edb071d"
+          },
+          "macos-arm64/LibSwipterm.framework/Versions/Current": {
+            "bytes": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+          }
+        },
+        "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757"
+      },
+      "LibSwiptermKernel": {
+        "archive_path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwiptermKernel.xcframework.zip",
+        "bytes": 30842556,
+        "consumed_tree": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source/Frameworks/LibSwiptermKernel.xcframework",
+        "members": {
+          "Info.plist": {
+            "bytes": 1613,
+            "sha256": "ef08eefb97029e1d1bb3dad8658be76d9b818d1abcd9c40d05e8ceeff57cad2d"
+          },
+          "ios-arm64-simulator/LibSwiptermKernel.framework/Headers/LibSwiptermKernel.h": {
+            "bytes": 175,
+            "sha256": "9627b0dc46e93ddc4f7cbef468d6b89475943b0b085b4fbe7050ebdfb4f9d79f"
+          },
+          "ios-arm64-simulator/LibSwiptermKernel.framework/Info.plist": {
+            "bytes": 824,
+            "sha256": "bd6796305428ab46295286bc84e3cc43b0b0d251b0e15a01c2e67b7828c62ee6"
+          },
+          "ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel": {
+            "bytes": 22662408,
+            "sha256": "3bf864b8b6514236f13a754398084db309acfc763533aee8d4be2bc2714203c8"
+          },
+          "ios-arm64-simulator/LibSwiptermKernel.framework/Modules/module.modulemap": {
+            "bytes": 94,
+            "sha256": "bed4ef43144a0a9e2c0c4e7a372dc0fdec85744c809755f1462efbb0415709c0"
+          },
+          "ios-arm64/LibSwiptermKernel.framework/Headers/LibSwiptermKernel.h": {
+            "bytes": 175,
+            "sha256": "9627b0dc46e93ddc4f7cbef468d6b89475943b0b085b4fbe7050ebdfb4f9d79f"
+          },
+          "ios-arm64/LibSwiptermKernel.framework/Info.plist": {
+            "bytes": 817,
+            "sha256": "f5ff53abae37def610736b8b377ec626feb38a54663b5858cd9f8f4fb32eedfe"
+          },
+          "ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel": {
+            "bytes": 22662192,
+            "sha256": "b450335431f5199bf418ee221dd15adbf1454263337116a44148afad0902f583"
+          },
+          "ios-arm64/LibSwiptermKernel.framework/Modules/module.modulemap": {
+            "bytes": 94,
+            "sha256": "bed4ef43144a0a9e2c0c4e7a372dc0fdec85744c809755f1462efbb0415709c0"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Headers": {
+            "bytes": 24,
+            "sha256": "2e7459ad2a0fe8f04a961c353c2c65f76a7081836ad76265c47e0cc08ed0a737"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel": {
+            "bytes": 34,
+            "sha256": "0647237e6cf5605d04a03d72c33674ca7c627bf128036938e12ab97bb4d7be3a"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Modules": {
+            "bytes": 24,
+            "sha256": "5654ed24a88b2873ef353738bc450794670107f7d13295c2e63f6affd4eb2fd8"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Resources": {
+            "bytes": 26,
+            "sha256": "59991b51b8ee15b59f07ec45942957a4ce90494257766964f5df60b7c7998e42"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Versions/A/Headers/LibSwiptermKernel.h": {
+            "bytes": 175,
+            "sha256": "9627b0dc46e93ddc4f7cbef468d6b89475943b0b085b4fbe7050ebdfb4f9d79f"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel": {
+            "bytes": 22662152,
+            "sha256": "90f4d0e1144a9b5c0d202ebf0ea643626ce9ca94ae9d0422b76b218094c92d41"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Versions/A/Modules/module.modulemap": {
+            "bytes": 94,
+            "sha256": "bed4ef43144a0a9e2c0c4e7a372dc0fdec85744c809755f1462efbb0415709c0"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Versions/A/Resources/Info.plist": {
+            "bytes": 821,
+            "sha256": "7035a7b432466db2b8628d799f49306a5ce33aa25c2526ea49b9498492cd7f2a"
+          },
+          "macos-arm64/LibSwiptermKernel.framework/Versions/Current": {
+            "bytes": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+          }
+        },
+        "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b"
+      }
+    },
+    "consumer_manifest_sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6",
+    "network_downloads": 0,
+    "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "source_files": {
+      "Sources/SwiptermKernel/LinuxNativeKernel.swift": {
+        "bytes": 154,
+        "sha256": "f585e355bc54f3cd4be7dcdad4bc5693677bfe453f2b2d681f1c8c7086679ea6"
+      },
+      "Sources/SwiptermKit/HTTPClient.swift": {
+        "bytes": 4158,
+        "sha256": "b5e353341a0111fa107fe95c761159a7a617ad338e7c12dfc4e66c608f5a5ed3"
+      },
+      "Sources/SwiptermKit/HostCommand.swift": {
+        "bytes": 3221,
+        "sha256": "0fcf59fb253570bd774223d80c85d1887169df56166bcdb6e409d26273ae7e9d"
+      },
+      "Sources/SwiptermKit/LinuxArchiveReader.swift": {
+        "bytes": 3059,
+        "sha256": "3b96459a7369408de15a81e2e0f4ecc964d192bd7039dced312d95fc441ef0d7"
+      },
+      "Sources/SwiptermKit/LinuxCharacterDevice.swift": {
+        "bytes": 720,
+        "sha256": "2d706bc78a34fd77bf77fee3809ab0304a21bf1cb5a7a10eb2d80220af5c44f5"
+      },
+      "Sources/SwiptermKit/LinuxClipboard.swift": {
+        "bytes": 357,
+        "sha256": "3c93b56ea3f04ec0b47d9d7bdf7f4db54d3c7940b516689e00f2ed1163fbdfc2"
+      },
+      "Sources/SwiptermKit/LinuxDisk.swift": {
+        "bytes": 2068,
+        "sha256": "d5ddcba694d724542f8a17a8db3ad62b91075b84ab308bf1a6ec0322c8667eab"
+      },
+      "Sources/SwiptermKit/LinuxError.swift": {
+        "bytes": 2573,
+        "sha256": "6239f352f63579fcd32c2e50c7b620b0f8692adfb9d23107d36fd1943ff34d97"
+      },
+      "Sources/SwiptermKit/LinuxFileSystem.swift": {
+        "bytes": 2422,
+        "sha256": "9b95e0bbad5b03a8297b1d9d0f3f54e8b1d18ac1d025ec1d7d3d8541cbfdbffd"
+      },
+      "Sources/SwiptermKit/LinuxNativeKernel.swift": {
+        "bytes": 199,
+        "sha256": "53b577755f6d6f6778c0ede52707dddc0605eb50a6cd1c9c5e822b02b0e8e288"
+      },
+      "Sources/SwiptermKit/LinuxNetwork.swift": {
+        "bytes": 3530,
+        "sha256": "600ebba1fa8c2539be20ec75375c8ea90ef6dc0b6f05aa1428c6b91b410678be"
+      },
+      "Sources/SwiptermKit/LinuxPipe.swift": {
+        "bytes": 4948,
+        "sha256": "491a21e5bc86559a0a6734120ded7ac57eb53dc27caccdc116f694dc433403d2"
+      },
+      "Sources/SwiptermKit/LinuxProcess.swift": {
+        "bytes": 8908,
+        "sha256": "2fafa4c725ab9f764ce4100502744d16f157adc7ba55e9ef9b858ffb54c58b53"
+      },
+      "Sources/SwiptermKit/LinuxRootImage.swift": {
+        "bytes": 12977,
+        "sha256": "a3db6abdae0257639276fa3285d830cb64aaa0fd0666423b088161fe6d69bd06"
+      },
+      "Sources/SwiptermKit/LinuxRuntime.swift": {
+        "bytes": 17194,
+        "sha256": "0cc73da6149c3f11e9d88dce36da46cc0f7b73830a4d0f83f0c5570625b60616"
+      },
+      "Sources/SwiptermKit/LinuxSignal.swift": {
+        "bytes": 229,
+        "sha256": "726066a6f9954b4431a1cdd0839631fbf8b7e412538a7af278399b5bde9a983d"
+      },
+      "Sources/SwiptermKit/LinuxTerminal.swift": {
+        "bytes": 3962,
+        "sha256": "ca8679bc9b4f06c23f358231fd2ff1e606b8897cf56f9bc3a0323274d894700f"
+      },
+      "Sources/SwiptermKit/OCIImageArchive.swift": {
+        "bytes": 7034,
+        "sha256": "825a8835e6baca8e42659e58b4587262e80b443923385eee6f9615da0cd789e0"
+      },
+      "Sources/SwiptermKit/OCIRegistry.swift": {
+        "bytes": 18326,
+        "sha256": "15e756c4699ffd1b86d0abd92451916575f6f667fdd8d8860f5ab85053d7c049"
+      },
+      "Sources/SwiptermKit/RuntimeCallbacks.swift": {
+        "bytes": 7129,
+        "sha256": "8328027028cb8c2b158e47b09d7262ea496ed96ff2bb0e2aefb6a1efa392fd81"
+      },
+      "Sources/SwiptermKit/RuntimeReadiness.swift": {
+        "bytes": 893,
+        "sha256": "57c5dd9ebd8af5f931b7c76abf15db612877d7a522400fe9880ad3fba0e2514a"
+      },
+      "Sources/SwiptermKit/Support.swift": {
+        "bytes": 2999,
+        "sha256": "2299cc82b26549190c24979f4f8047e2bc0f72ceea559ce5894234f21dcdef32"
+      },
+      "VMM/include/CSwiptermKit/CSwiptermKit.c": {
+        "bytes": 22,
+        "sha256": "28dd085f5805ab3efa7f06182084a71d915a7887327fcad4e7100f414a1faddc"
+      },
+      "VMM/include/CSwiptermKit/swipterm.h": {
+        "bytes": 10033,
+        "sha256": "24e6ed4aabdea14de41a9ed570c226478729698098a163766765fd33e1a090d0"
+      }
+    },
+    "source_package_sha256": "9214cf93b5e9bde0f5892f4b31dee52020ce89af06db87846a824b35751cfcbc",
+    "source_receipt_sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+  },
+  "kind": "separate read-only post-failure original-input verification, not historical success-path inputs-after",
+  "runtimeExecuted": false,
+  "startedAtUTC": "2026-12-08T18:06:11.786373+00:00"
+}

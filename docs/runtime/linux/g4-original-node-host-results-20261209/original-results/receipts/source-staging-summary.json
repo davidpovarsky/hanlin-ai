@@ -1,0 +1,55 @@
+{
+  "G4AcceptanceEstablished": false,
+  "createdTopLevelDirectories": [
+    "Host",
+    "original-poc",
+    "receipts",
+    "tmp",
+    "home",
+    "npm-cache"
+  ],
+  "durationSeconds": 1.765967625,
+  "emptyScratchDirectories": [
+    "tmp",
+    "home",
+    "npm-cache"
+  ],
+  "finishedUTC": "2026-12-09T00:54:18.234322+00:00",
+  "guardInvocation": false,
+  "helperBytes": 90911,
+  "helperFiles": 4,
+  "helperImports": {
+    "bytes": 11988,
+    "path": "receipts/helper-import-dependencies.json",
+    "sha256": "c2dcc63afe7c5647d1213bc326e15b5b4278e779fefcbbc3e46e07f5b670479c"
+  },
+  "hostBytes": 1142947,
+  "hostFiles": 158,
+  "installedHostDependencies": false,
+  "liveProcessOrDeviceOperation": false,
+  "networkOrArchiveOperation": false,
+  "nodeOrNpmInvocation": false,
+  "packageMetadata": {
+    "bytes": 1586,
+    "path": "receipts/package-source-observation.json",
+    "sha256": "8b167c73baae09f6cef30c893c31d09502ac63cb529e9f6a82cb306c68fd57b3"
+  },
+  "plan": {
+    "bytes": 43267,
+    "path": "receipts/source-staging-plan.json",
+    "sha256": "b33a39d6b6eef5dcddefa6031047823495bd6126036829b395904e2ed9cfe05c"
+  },
+  "pythonHelperImport": false,
+  "rootOwnsLaterSerialGuardedOperation": true,
+  "schema": 1,
+  "sourceManifest": {
+    "bytes": 71780,
+    "path": "receipts/source-manifest.json",
+    "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+  },
+  "sourceOwnersMutated": false,
+  "startedUTC": "2026-12-09T00:54:16.468378+00:00",
+  "status": "SOURCE_STAGING_COMPLETE_EXECUTION_NOT_RUN",
+  "testOrNativeInvocation": false,
+  "workspace": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1"
+}

@@ -1,0 +1,111 @@
+{
+  "absoluteDeltaOperand": {
+    "filesystemProbeUsed": false,
+    "fixedAbsoluteSourcePath": true,
+    "purePathSelectionChecked": true,
+    "sameOriginalPathExpression": true
+  },
+  "changedStringSites": 13,
+  "changes": [
+    {
+      "newUTF8Bytes": 53,
+      "newValueSHA256": "fd0963777aa1ffc4afd6bb84848c082e648524b8f0048fb382afaf68eeb559d1",
+      "oldUTF8Bytes": 50,
+      "oldValueSHA256": "6e587bf76cb746856e382c503dfbcc88fb3cb2245ca96e28b7d8fecd9fd5e520",
+      "role": "source_worktree",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 64,
+      "newValueSHA256": "fa30b43b7f5c9d507422cf8b54d9700ba8621ebb81f9ebbfc5a20cd182b1f9af",
+      "oldUTF8Bytes": 76,
+      "oldValueSHA256": "a3f2a9762e11dd452f1f351f70545c3e165dfff32de853155f710666c016e9b4",
+      "role": "collector_relative_path",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 40,
+      "newValueSHA256": "5486e4a0350c4a679901dfad4c9562dfd104dbf6bedd59f1fb4fe7b14281b88d",
+      "oldUTF8Bytes": 40,
+      "oldValueSHA256": "ef0611efb01c557791c30d2686212afeb034797407be7a2be46f02c671425ffe",
+      "role": "expected_source_head",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 64,
+      "newValueSHA256": "b4cc6bccdc67779c1419fdd87aa31687cbbfe04563b8261b192b361d75ed1ff0",
+      "oldUTF8Bytes": 64,
+      "oldValueSHA256": "8006de19d7c6acfa59d20025e114afca1e7128578469b224a7af7ffd3a34cf32",
+      "role": "expected_collector_sha256",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 64,
+      "newValueSHA256": "9eead8a420c635626b9c55e04ad5484d103809ac85f04016327f69a92c7d1080",
+      "oldUTF8Bytes": 64,
+      "oldValueSHA256": "ebc8dbd49527bea66425afb3c249e06e7c5588beb22aad6b800e3b1434ae5022",
+      "role": "expected_plan_sha256",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 59,
+      "newValueSHA256": "1e0b89fc1c5469e18cefc6f073003eae9d6afd1ad9e0ee08b3e1fb6c10a004ba",
+      "oldUTF8Bytes": 57,
+      "oldValueSHA256": "b5a54b52fe9f6c8deff5062a8e6a28e205c22ba88c23bea3c769c39395543097",
+      "role": "owned_output_identity",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 58,
+      "newValueSHA256": "9881895f33cf595a45ea4ce08e340607bc2c7ed39c2790b9f3512fe7d7f57075",
+      "oldUTF8Bytes": 62,
+      "oldValueSHA256": "d56febb3686c3d347db7df32c9927e27dd1225224f53ee498c2adb6b0db0132f",
+      "role": "owned_outer_identity",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 92,
+      "newValueSHA256": "777bd9508fcc366f8c5b5242bb1d94e6a76aadfb647f2a6cbfd56b98d8c2d984",
+      "oldUTF8Bytes": 84,
+      "oldValueSHA256": "d0c097640732ce42cebe2c4336a9f9e1eabf13c15d2c27b2c39a49e3b8fbcbf2",
+      "role": "closed_profile_peer_path",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 118,
+      "newValueSHA256": "2b91a38d91a8b2e664159d6f156a4179675a7309a0b1626721b4932bb10562aa",
+      "oldUTF8Bytes": 18,
+      "oldValueSHA256": "b30d2d9bbd7d76d94d2cefe711c92f0b27b71a70ac039e3039c2b921fcdf760e",
+      "role": "absolute_frozen_collector_delta_operand",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 64,
+      "newValueSHA256": "243961596c9723e1f50d3d62b486e0e0cb7780c6a3116953d1b45c782c6982ba",
+      "oldUTF8Bytes": 64,
+      "oldValueSHA256": "95dfdc4e2c1c583086f19a2f8a59362485e6221bcde2de6909ac4e4da226653e",
+      "role": "closed_profile_peer_sha256",
+      "sites": 2
+    },
+    {
+      "newUTF8Bytes": 64,
+      "newValueSHA256": "8c3e46a289929890742e7ae881cc8e8b34d263f14b5ee8c9326abe2b091a0ccb",
+      "oldUTF8Bytes": 64,
+      "oldValueSHA256": "7fabb1a89d5f202559001966df24b4389ebd9e346efb0a10c7e8d33be6cbf505",
+      "role": "expected_collector_delta_sha256",
+      "sites": 1
+    },
+    {
+      "newUTF8Bytes": 41,
+      "newValueSHA256": "cc61ebec27389a13d23c3fd50fd3f98cf6735119341c736d2d18a8ca049e8392",
+      "oldUTF8Bytes": 30,
+      "oldValueSHA256": "d4815da99c3367010bc8a6cdf117cf0330d18f8a99aba1602283ab0529a5863e",
+      "role": "correct_profile_unit",
+      "sites": 1
+    }
+  ],
+  "fullRawJournalPrivate": true,
+  "literalClasses": 12,
+  "rawEnvironmentOrArgumentValuesPublished": false,
+  "schema": 1
+}

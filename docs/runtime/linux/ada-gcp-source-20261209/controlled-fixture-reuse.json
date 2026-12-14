@@ -1,0 +1,55 @@
+{
+  "AdaAuthenticatorCoveredByPreviousFixtures": false,
+  "AdaURLRootBodyNoticesChecksumOrCustodyEstablished": false,
+  "actualOuterSignalPlatformAcceptanceTransferred": false,
+  "currentCollectByteIdenticalToReviewedStrictBaseline": false,
+  "currentCollectTransportAndControlASTUnchanged": true,
+  "currentCollectWholeBytesEqualAfterSuccessStatusInverse": true,
+  "currentOriginal14HelpersByteIdentical": true,
+  "independentSourceReviewRequiredForAdaDeclarationRootAndRedirectBindings": true,
+  "inheritedOriginalStatement": {
+    "alreadyExecutedOriginalHDRMethods": 17,
+    "independentResultPeer": {
+      "bytes": 11529,
+      "gitBlobID": "2053dd849c8cc3471d6034699129415166cd0cc2",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-controls-20261209/result-review/closed/hdrhistogram-c-redirect-controls-result-review.json",
+      "sha256": "2dde0703a131602777692e9110bc9cbbf89d07acb3cf4d8b8b39a80115e51dcb"
+    },
+    "metadata": {
+      "bytes": 3194,
+      "gitBlobID": "d6c6c9824896cbdf2d11ee5ffad2f2d3957ca6f6",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/fixture-controls.json",
+      "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+    },
+    "newPipMethodsAuthored": 0,
+    "newPipMethodsExecuted": 0,
+    "originalFixtureReplay": false,
+    "pipActualURLRedirectArchiveChecksumOrCustodyEstablished": false,
+    "pipAuthenticatorReusedFromClosedPipAudit": true,
+    "realSIGALRMOrOriginalOuterAcceptanceTransferred": false,
+    "resultClosure": {
+      "bytes": 5360,
+      "gitBlobID": "7910f7bb1f7172cf96e201093686a9df403cc884",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-controls-20261209/closure.json",
+      "sha256": "41473279deeb0bcb84ee6f77d91d4268ae4519630f148579572932c69f2bf6ec"
+    },
+    "schema": 1,
+    "scope": "Reuse closed HDR controlled-fixture evidence for byte-identical transport/control only; no new pip fixture suite.",
+    "separateSourceReviewRequiredForPolicyAndBindings": true,
+    "sourceCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd"
+  },
+  "newAdaMethodsAuthored": 0,
+  "newAdaMethodsExecuted": 0,
+  "originalFixtureReplay": false,
+  "schema": 1,
+  "scope": "Reuse existing strict transport/inspection controls only where the exact current bytes are unchanged.",
+  "successReceiptIdentitySpecialization": {
+    "coveredByOldFixturesAsAdaIdentity": false,
+    "from": "ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "newExecutionRequiredByThisSourceChange": false,
+    "to": "ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  }
+}

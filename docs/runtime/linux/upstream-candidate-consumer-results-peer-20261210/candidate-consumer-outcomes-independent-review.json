@@ -1,0 +1,358 @@
+{
+  "acceptance": {
+    "canonicalIntakePerformed": false,
+    "decision": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+    "newCustodyRows": 0,
+    "rootOwnsIntakeAndAnyNextActual": true,
+    "scope": "The exact frozen safe projection and saved-record correspondence only.",
+    "sourceCorrectionRequested": false
+  },
+  "authorHistory": {
+    "historicalPendingLabelsNotRewritten": true,
+    "preFreezeProjectionCorrection": {
+      "changedFieldNameCount": 1,
+      "changedPublicValueCount": 0,
+      "exactFinalValue": false,
+      "finalDestinationPointer": "/candidate/rootRetentionReplayedReader",
+      "finding": "The final label accurately expresses the original false value. Exact single-key replacement restores the frozen outcome from the old draft; only the matching pointer and destination offsets change in provenance.",
+      "numericDestinationSpansUpdated": 36,
+      "oldDraftPreserved": true,
+      "originalEvidenceBytesChanged": false,
+      "sourcePointer": "/readerReplayedHere"
+    },
+    "savedReaderStopCount": 1,
+    "savedReaderStopScope": "A manifest basename assumption stopped before evidence copying; the exact original stop remains private."
+  },
+  "blockingFindings": [],
+  "independentVerification": {
+    "allDeclaredPublicPrivatePayloadHashesAndTotalsAgree": true,
+    "allDirectTypesAndValuesAgree": true,
+    "allExactTextHashesLengthsOccurrencesAndEmbeddedJSONValuesAgree": true,
+    "allNumericRawTokensAndSourceDestinationByteSpansAgree": true,
+    "derivedValues": 1,
+    "directTypedMappings": 147,
+    "entireOriginalNumericCatalogueMatchesIndependentTraversal": true,
+    "evidenceBodiesReserialized": false,
+    "method": "Read only exact frozen text/JSON copies. An independent JSON grammar walk retained numeric lexemes and UTF8 byte positions, rejected duplicate keys, and cross-checked parsed values with the standard JSON decoder. No target projector or finalizer was imported or executed.",
+    "originalNumericCatalogueEntries": 205,
+    "originalRawNumbersPassedThroughJavaScript": false,
+    "privateProof": {
+      "bytes": 87319,
+      "sha256": "6b22439bfd86fb95151f60894fb43ed12c41a78c41863da2ac7cf33df295acf3"
+    },
+    "projectedOriginalNumericTokenSpans": 36,
+    "remainingPublicAnnotationLeavesRead": 25,
+    "rootManifestPayloadJoins": 13,
+    "selectedTextAndEmbeddedValueExtractions": 10
+  },
+  "kind": "DifferentAuthorIndependentSavedDataPeer",
+  "limits": [
+    "This peer validates saved evidence and safe projection consistency, not the original test implementation or a fresh CI run.",
+    "The candidate PASS, automatic parent NOT_APPLICABLE and manual consumer REJECTED remain distinct outcomes.",
+    "No proof ZIP, Host archive, repository source, credential value or later diagnosis was fetched or reopened.",
+    "Root retains sole canonical intake and subsequent operational authority."
+  ],
+  "privacyAndScope": {
+    "GitNetworkOrFreshAPIQueries": 0,
+    "archiveBodiesAccessed": 0,
+    "canonicalMutations": 0,
+    "connectorLogsQualification": "Exact UTF8 encodings of connector-decoded strings; no raw HTTP serialization claim.",
+    "currentConsumerAvailabilityOrFreshnessInferred": false,
+    "legalProductDistributionMergeOrCustodyAcceptanceAdded": false,
+    "publicOriginalFieldAllowlistAndSafeAnnotationsChecked": true,
+    "publicURLCredentialAndPrivatePathMarkerChecksPass": true,
+    "rawJSONAndNumericCataloguePrivate": true,
+    "rawLogsAPIResponsesOperationalPathsEnvironmentDetailsArgvPIDsAndFullDiagnosticRemainPrivate": true,
+    "resourceProcessOrFutureOutputProbes": 0,
+    "targetImportsValidatorsTestsExecuted": 0,
+    "threePublicFilesReadInFull": true
+  },
+  "projectionHelperSource": {
+    "finalizer": {
+      "bytes": 62615,
+      "sha256": "3b997e0ead1baea492723b0a93fbc8534650604f029f0f537503845485e9f11a"
+    },
+    "projector": {
+      "bytes": 27339,
+      "sha256": "6a2fb4bfc72f9002a3eca67816e3fdf73f60b90d565877111801a1664ea4e34d"
+    },
+    "review": "Exact helper bodies were read as inert source. The finalizer's single field-name correction and numeric destination-span updates were independently reproduced against the preserved drafts without executing that finalizer.",
+    "sharedPureDefinitions": [
+      {
+        "bytes": 56,
+        "identical": true,
+        "name": "Number",
+        "sha256": "23f8c39fa9f1f0863eb0b005df91f6cc571863c70357f2ad4c22a66d6a4d367b"
+      },
+      {
+        "bytes": 106,
+        "identical": true,
+        "name": "pairs",
+        "sha256": "c503db5356c7f731a8f180d4192e2e7f386764b05cb3fca820d3747abc9398b6"
+      },
+      {
+        "bytes": 172,
+        "identical": true,
+        "name": "parse",
+        "sha256": "818caf73e29a8351557a7432e572d6189e9c0f32c7c73097472104fd0ced5508"
+      },
+      {
+        "bytes": 288,
+        "identical": true,
+        "name": "kind",
+        "sha256": "2594eefd12431a1e295657cd3de0d6c181e6c58ae9dcd28eabdc4131af15c6ae"
+      },
+      {
+        "bytes": 276,
+        "identical": true,
+        "name": "equal",
+        "sha256": "768471fed2f09437d8edee2af31e31de971efc100604071c7cca3f56ceea487e"
+      },
+      {
+        "bytes": 199,
+        "identical": true,
+        "name": "pointer",
+        "sha256": "1f032b2ed456f0b73361f122280f2518404cb4c0ee1eb4316ecc0bac9845ab6f"
+      },
+      {
+        "bytes": 55,
+        "identical": true,
+        "name": "esc",
+        "sha256": "d5ba4569b82ea7247ca692c995f0b86fc776a0c5fcb44c79e68063f975635625"
+      },
+      {
+        "bytes": 261,
+        "identical": true,
+        "name": "numeric_leaves",
+        "sha256": "2f0307e6b96ca8e9113d697d276ddb3ff84bc1b43d3927b84e5ac7dd369bd5c4"
+      },
+      {
+        "bytes": 383,
+        "identical": true,
+        "name": "raw_spans",
+        "sha256": "7576eee1a663c2744ddb7949ecde1fd339b5fc59c42f7566712b4d04f07ae18c"
+      },
+      {
+        "bytes": 233,
+        "identical": true,
+        "name": "span_map",
+        "sha256": "ef3f2b88ee96d202f57e00680e3543e2005a24fb570dd7f0bd08526332cfd25d"
+      },
+      {
+        "bytes": 280,
+        "identical": true,
+        "name": "subset",
+        "sha256": "1bec88864633285dd1f093ffa79c10038f9232430355a361c11516b0bb7ec4d0"
+      }
+    ]
+  },
+  "reviewedCohort": {
+    "authorFreeze": {
+      "bytes": 1716,
+      "sha256": "8b9c732a91432ec7494b16698136be648e1d449f7e559fc8906cd73cdb92e3d5"
+    },
+    "authorPrivateManifest": {
+      "bytes": 5775,
+      "sha256": "b4b882a48b7d16c5fba62cc41bfac1976c0e296f54bbb57655d064e4e17313f7"
+    },
+    "authorPrivatePayloadBytes": 601932,
+    "authorPrivatePayloadCount": 31,
+    "exactSourceManifest": {
+      "bytes": 5417,
+      "sha256": "637b0c5c9dc043aa2f8c24ad4ae5c1a4facb7ee4629ea0f82337d8c63fa0657a"
+    },
+    "originalSelectedInputBytes": 380850,
+    "originalSelectedInputs": 16,
+    "peerCapturedBytes": 680734,
+    "peerCapturedFiles": 36,
+    "publicBytes": 71311,
+    "publicFileCount": 3,
+    "publicFiles": [
+      {
+        "bytes": 9747,
+        "path": "public/outcome.json",
+        "sha256": "207d04d8de3fc42f038be52a08c44a66d647ecf1a8fa51c8a0e03bc67e456fc0"
+      },
+      {
+        "bytes": 61088,
+        "path": "public/provenance.json",
+        "sha256": "040435d20721b2d1a961905a26d7b2dcecad1f53a6a1ed9e998ab7f5fe7c6db9"
+      },
+      {
+        "bytes": 476,
+        "path": "public/manifest.json",
+        "sha256": "daa508b750fab4c1b7f8443fc15ef0edda8ee0014a32461521a0e4b14639f1d8"
+      }
+    ],
+    "sourceCommit": null
+  },
+  "reviewerHistory": {
+    "authorInputsOrPublicFilesChanged": false,
+    "displayOnlyTruncationRecoveredFromStoredResponse": true,
+    "metadataValidationStops": 0,
+    "originalCaptureOrOperationRepeatedForDisplay": false
+  },
+  "savedInputIdentities": [
+    {
+      "bytes": 3139,
+      "kind": "Exact root saved candidate readback manifest",
+      "label": "candidate-manifest",
+      "sha256": "d1d339e00823a85a206504cba7fd4d88bd6af08462cb04b17176ebd11c921b17"
+    },
+    {
+      "bytes": 2093,
+      "kind": "Exact root saved manual consumer retention manifest",
+      "label": "manual-manifest",
+      "sha256": "a415ebc726a00e62cc1e2752e9e69451d0c6cba70d8aa14d0a710f23a6de4908"
+    },
+    {
+      "bytes": 27916,
+      "kind": "Exact retained local original-reader record bytes",
+      "label": "candidate-proof-reader-stdout",
+      "sha256": "f60d249570b5ab11c4580c86434b1ef18a1416a1ebac20feadb6768d7760f9d2"
+    },
+    {
+      "bytes": 0,
+      "kind": "Exact retained local original-reader record bytes",
+      "label": "candidate-reader-stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 616,
+      "kind": "Exact retained local original-reader record bytes",
+      "label": "candidate-reader-result",
+      "sha256": "c41fdbe13efb6cda51e5adb9206288cff7225fe7a7060b27567a352c48374d5e"
+    },
+    {
+      "bytes": 206980,
+      "kind": "Exact UTF8 encoding of connector decoded log string; not claimed raw HTTP encoding",
+      "label": "candidate-job-decoded-log",
+      "sha256": "b41bfa895ffccd5be3eaeeaf12a86ba88ce7fc292acd930edef199be1d7fce77"
+    },
+    {
+      "bytes": 22324,
+      "kind": "Exact UTF8 encoding of connector decoded log string; not claimed raw HTTP encoding",
+      "label": "parent-consumer-decoded-log",
+      "sha256": "3839b16157e4769d4c6194f84295f50ed7b1e342da3deb10869915b8f485e67b"
+    },
+    {
+      "bytes": 1502,
+      "kind": "Raw GitHub API stdout",
+      "label": "candidate-artifacts-api",
+      "sha256": "e6bb8a0a203b9ce8d8b438ab76764ce98f414c2220f69a8356c613f0d9367ad4"
+    },
+    {
+      "bytes": 13615,
+      "kind": "Raw GitHub API stdout",
+      "label": "candidate-run-api",
+      "sha256": "002256d6a5b5df1379c79d094de577e3f593f49aa682b35c8687db743865cbd1"
+    },
+    {
+      "bytes": 13162,
+      "kind": "Raw GitHub API stdout",
+      "label": "parent-consumer-run-api",
+      "sha256": "7e2033997c82e6e1d59be8df9ace9597b14f2d70063ff74986f549fa1437d2de"
+    },
+    {
+      "bytes": 680,
+      "kind": "Exact saved artifact member bytes, without original operation replay",
+      "label": "manual-checker-diagnostic",
+      "sha256": "2cb1536ab2175be99c569aaef0e1d92315e59afa22fbd3ad11ad49e0a598ccc0"
+    },
+    {
+      "bytes": 2883,
+      "kind": "Exact saved artifact member bytes, without original operation replay",
+      "label": "manual-consumer-receipt",
+      "sha256": "a4131a148864cdac4d2c9d9f96f298f85472e5f3606f172e3aaf5e8ac7d960c3"
+    },
+    {
+      "bytes": 15161,
+      "kind": "Exact saved artifact member bytes, without original operation replay",
+      "label": "manual-producer-run-record",
+      "sha256": "5154972181337603f5ed7f921e92792988f9ff77180e5fd156d68bef56fc0b7f"
+    },
+    {
+      "bytes": 36774,
+      "kind": "Exact saved artifact member bytes, without original operation replay",
+      "label": "manual-check-inventory",
+      "sha256": "af89c032d14a42e9e12bfe00eecb5d17a3367c5871b8aa2120df626b65cefe12"
+    },
+    {
+      "bytes": 22381,
+      "kind": "Exact connector returned decoded UTF8 string, not raw HTTP bytes",
+      "label": "manual-consumer-decoded-log",
+      "sha256": "5156de26756bf11a48e4138c3ddb7bbbd01c0d8889b8361458668edf679089de"
+    },
+    {
+      "bytes": 11624,
+      "kind": "Exact root saved original consumer readback",
+      "label": "manual-root-readback",
+      "sha256": "0bcbccc28228b280944a1e91dcba67ee35416402e73ea0c9f7ba59d192717452"
+    }
+  ],
+  "savedOutcomeFindings": {
+    "automaticParentConsumer": {
+      "disposition": "NOT_APPLICABLE",
+      "evaluatedProducerRun": "48457894416",
+      "event": "workflow_run",
+      "head": null,
+      "mergePerformed": false,
+      "pullRequest": null,
+      "qualification": "This is the recorded automatic evaluation of the parent producer run, distinct from the child candidate run. Its success is not trusted-consumer acceptance of the child candidate.",
+      "runConclusion": "success",
+      "runID": "48457942036"
+    },
+    "candidate": {
+      "artifactDigestQualification": "The reader and saved API metadata agree with the already recorded archive identity. No ZIP body was accessed by this reviewer.",
+      "attempt": "1",
+      "base": "d6e2e3f062633fe7a55c0f44b922c5b3321aaf4a",
+      "credentialFreeHostTests": "NOT_RUN",
+      "credentialQualification": "The origin caller capture records repository credentials present; a later caller capture records them absent. Neither establishes equality with the Host child environment or a credential-free execution of the original tests.",
+      "directHostStage": {
+        "additionalTestsCount": 0,
+        "completeSavedReuseLogBytes": 89,
+        "lineDifference": "Only the terminal LF is excluded from the displayed line; the complete saved log remains private.",
+        "projectedLineBytes": 88,
+        "status": "REUSED_VERIFIED_PASS",
+        "testsExecutedHere": false
+      },
+      "durationMillisecondsLexeme": "72387.439375",
+      "durationQualification": "Exact original duration_ms log token; no converted seconds value or rounded duration was introduced.",
+      "head": "c80f620ba8ed28243922728e00acffcdd439cc12",
+      "hostLogDigestMatchesReceipt": true,
+      "nativeOriginQualification": "The stage label identifies recorded Host execution provenance; it does not establish a new native binary build, iOS UI or device result.",
+      "originAndReuseShareExactRecordedRunAndAttempt": true,
+      "originCountsLexemes": {
+        "fail": "0",
+        "pass": "152",
+        "skipped": "1",
+        "tests": "153"
+      },
+      "producerReceiptSchemaLexeme": "2",
+      "proofReaderScope": "The saved original bounded proof-member reader and its outputs are matched. This peer did not reopen the proof artifact or rerun the reader.",
+      "readerElapsedSecondsLexeme": "0.03195104200131027",
+      "readerExecutedOnceClaim": "Attributed to the exact saved root manifest, with matching output identities; no fresh execution or process observation.",
+      "runID": "48457914031",
+      "runReadbackConclusion": "success",
+      "status": "EXECUTED_PASS"
+    },
+    "manualConsumer": {
+      "diagnostic": "The saved checker produced no report with exit 1. The receipt and retained diagnostic agree on REST protection HTTP403 and Resource not accessible by integration.",
+      "evaluatedProducerRun": "48457914031",
+      "event": "workflow_dispatch",
+      "matchingProducerCheckFoundInSavedInventory": true,
+      "mergePerformed": false,
+      "producerAttempt": "1",
+      "proofCheckAction": "Recorded create then complete with failure for the same check identity.",
+      "proofVerified": false,
+      "qualification": "The record supports a protection-read failure and the rejection. It does not independently identify a missing secret, token scope, entitlement cause or a remedy. Any later source diagnosis is outside this historical cohort.",
+      "recordedProducerLineage": "VERIFIED_GITHUB_RUN_ATTEMPT_LINEAGE",
+      "runConclusion": "failure",
+      "runID": "48460042378",
+      "sourceCredentialOrEntitlementCause": "UNRESOLVED_BY_THIS_SAVED_COHORT",
+      "status": "REJECTED"
+    }
+  },
+  "schemaVersion": 1,
+  "state": "CLOSED_NO_BLOCKING_FINDINGS"
+}

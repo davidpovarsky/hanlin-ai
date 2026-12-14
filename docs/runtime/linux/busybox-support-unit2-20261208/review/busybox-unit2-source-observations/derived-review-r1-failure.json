@@ -1,0 +1,15 @@
+{
+  "actualToolChunk": "4d4867",
+  "classification": "REVIEWER_ASSUMED_EQUAL_PATCH_CONTEXT_WIDTH",
+  "collectorOrNetworkOrRuntimeExecuted": false,
+  "combinedOutput": "Traceback (most recent call last):\n  File \"<stdin>\", line 18, in <module>\nAssertionError\n",
+  "executionTimestampNotCaptured": true,
+  "exitCode": 1,
+  "failedAssertion": "assert retained_owner_raw_patch == independent_git_diff",
+  "independentGitDiffSHA256": "9371e434ba9cd805b829ede21c64c411011c48fbd80516d2cf55f31dd58b6341",
+  "observedDifference": "Owner raw patch has one context line; independent git diff has default three. Same blob IDs and added/removed source lines. Neither raw patch was normalized or changed.",
+  "operation": "Independent local retained-text source-review derivation; no collector or tests",
+  "recordedAtUTC": "2026-12-08T21:13:20.764591+00:00",
+  "retainedOwnerPatchSHA256": "e4e8859e5417716c4f81d7f35c5437fd36dc755667699ffaf4c375208d2b0372",
+  "schema": 1
+}

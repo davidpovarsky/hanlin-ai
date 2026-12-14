@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_compatibility.EvidenceAdmissionTests.test_qualified_help_and_original_version",
+    "test_compatibility.EvidenceAdmissionTests.test_exact_known_help_requires_one_and_rejects_other_statuses",
+    "test_compatibility.EvidenceAdmissionTests.test_help_exit_exception_rejects_relabelled_argv_and_unknown_id",
+    "test_compatibility.EvidenceAdmissionTests.test_help_groups_diagnostics_and_option_token_boundaries_are_qualified",
+    "test_compatibility.EvidenceAdmissionTests.test_unsupported_original_cli_fails_before_payload",
+    "test_compatibility.EvidenceAdmissionTests.test_nonzero_timeout_signal_and_nan_duration_cannot_pass",
+    "test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact",
+    "test_pairing.SpecificationTests.test_canonical_workload_bytes_remain_exact"
+  ],
+  "endedAtUTC": "2026-12-08T17:58:08.685186+00:00",
+  "returncode": 0,
+  "scope": "only eight directly affected pure help-status/scope and prior-source preservation controls; no native/runtime/packages/network",
+  "sourceSHA256": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+    "compatibility_contract.py": "5f012490fcb5b4bfc855516a479acacc69df7a3c67da9f249aa7216b9c9e625a",
+    "compatibility_driver.py": "bd3dbcbdbd2899c9c8762d991c5b19ea68219bc8970a6acb9bea3108ce706cf4",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "test_compatibility.py": "45aca79dc60de0b8b4cb878162c76cbe02192a753924b314da81c1ac0db04aac",
+    "test_pairing.py": "82e0b57c18a562cb52029a22c83b18b47ca8e4a98c94c61453d11afce9063db2",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "startedAtUTC": "2026-12-08T17:58:08.520074+00:00",
+  "stderrSHA256": "c98a98b8d436717a3561526a77fcfc44361f6e3280006dfff756573655c280f2",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

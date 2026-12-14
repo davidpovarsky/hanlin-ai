@@ -1,0 +1,659 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualCollection": "NOT_RUN_BY_REVIEWER",
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceCustodyAdded": 0,
+    "sourceReviewOnly": true
+  },
+  "actions": {
+    "archiveBodiesRead": 0,
+    "archiveHashes": 0,
+    "archiveParses": 0,
+    "capacityOrActualOutputProbes": 0,
+    "custodyRowsAccepted": 0,
+    "deviceOrProcessQueries": 0,
+    "frozenSourceAndSavedRecordsOnly": true,
+    "nativeOrBuildExecutions": 0,
+    "recipeEvaluation": 0,
+    "requestsIncludingHEAD": 0,
+    "rootOrOwnerSourceWrites": 0,
+    "signatureOrKeyOperations": 0,
+    "targetFunctionCalls": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "blockingFindings": [],
+  "bounds": {
+    "actualFreeSpaceObservedByReviewer": false,
+    "additionalFreeMarginBytes": 67108864,
+    "collector": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "concreteOuterReviewedHere": false,
+    "ownedStorageBytes": 100663296,
+    "proposedKillGraceSeconds": 5,
+    "proposedOuterWaitSeconds": 600,
+    "proposedSentinelSeconds": 660,
+    "proposedTerminationGraceSeconds": 10,
+    "sizesAreCapsNotMeasurements": true,
+    "totalFutureFreeEnvelopeBytes": 167772160
+  },
+  "closedAtUTC": "2026-12-09T07:52:04.835313+00:00",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "fixedScope": {
+    "actualRootObserved": false,
+    "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "auxiliaryABI": {
+      "evaluated": false,
+      "lexerCapturedNameCount": 0,
+      "notUsedAsInstalledIdentityProof": true,
+      "rawDeclaration": "_abiver=${pkgver%.*.*}"
+    },
+    "expectedRoot": "openssl-3.5.10",
+    "fixedLocalInputExcluded": {
+      "alreadyAcceptedInClosed234Set": true,
+      "identity": [
+        "openssl",
+        "auxv.patch",
+        "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62"
+      ],
+      "retrievedOrAppliedOrRecountedByThisProfile": false
+    },
+    "fixedURL": {
+      "fixedURL": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+      "rawToken": "https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz",
+      "shellEvaluated": false,
+      "substitutionOccurrences": 2
+    },
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libcrypto3",
+        "version": "3.5.10-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libssl3",
+        "version": "3.5.10-r0"
+      }
+    ],
+    "rawBuilddir": "builddir=\"$srcdir/openssl-$pkgver\"",
+    "rawURLKind": "Original named GitHub release asset; retained recipe content qualifies the fixed URL, not remote availability or a source Git revision.",
+    "remoteImmutableCommitVerified": false,
+    "selectedRow": {
+      "declaredSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+      "filename": "openssl-3.5.10.tar.gz",
+      "originPackage": "openssl"
+    },
+    "sourceVersion": "3.5.10",
+    "wholeInitialSourceDeclaration": "source=\"https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz\n\tauxv.patch\n\t\"",
+    "wholeLiteralChecksumUniverse": [
+      {
+        "declaredSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+        "filename": "openssl-3.5.10.tar.gz"
+      },
+      {
+        "declaredSHA512": "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62",
+        "filename": "auxv.patch"
+      }
+    ]
+  },
+  "futureAdmission": {
+    "actualPathsNotProbed": true,
+    "freshInputAndResourceAdmissionRequired": true,
+    "noAutomaticRetryOrFallback": true,
+    "reviewIsNotExecutionAuthorization": true,
+    "rootOwnsOriginalOuterBindingAndAcceptance": true,
+    "rootOwnsSeparateExecutionAuthorization": true
+  },
+  "independentObservationIdentities": [
+    {
+      "bytes": 92583,
+      "path": "00-frozen-source-snapshot.json",
+      "sha256": "f16756ede6fb502d14cd0deaa5b7ee988db214083334eca0668b45ed2e93b7b5"
+    },
+    {
+      "bytes": 780470,
+      "path": "01-original-reference-snapshot.json",
+      "sha256": "6378f0d0a0d7cc7c3fa53f12f68b74b7a89a8845313bd144f9fc66cfdb832f7a"
+    },
+    {
+      "bytes": 6065,
+      "path": "02-static-original-reuse.json",
+      "sha256": "c81ebbb9faee68a7f6f158364a5a663f9f9c1027b82226571435725592346232"
+    },
+    {
+      "bytes": 5618,
+      "path": "03-fixed-reference-bindings.json",
+      "sha256": "826214caf62d6921cf6cf75dd20e7cdf96f8a5992b4b8cb78e138085273888d2"
+    },
+    {
+      "bytes": 1166,
+      "path": "04-final-static-scope.json",
+      "sha256": "626c243284e1259d02b9c30acd4901c6eb1e3d77b07cc4850083935c36fa4604"
+    }
+  ],
+  "originalLineage": {
+    "authenticationDelta": {
+      "bytes": 8262,
+      "matchesIndependentInertTemplateDiffIgnoringHeaderLabels": true,
+      "sha256": "f7399de7283825a48abc777d99dd90e6b2576b2bf79d1d1fe348fd32921cc6a2"
+    },
+    "baseline": {
+      "bytes": 30028,
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "changedGlobalIdentityNames": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512"
+    ],
+    "collectAndMainNonStringASTIdentical": true,
+    "collectStringChanges": [
+      {
+        "after": "ORIGINAL_OPENSSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+        "before": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+      },
+      {
+        "after": "github.com",
+        "before": "ftp.gnu.org"
+      }
+    ],
+    "fullDelta": {
+      "bytes": 13783,
+      "matchesIndependentUnifiedDiffIgnoringHeaderLabels": true,
+      "sha256": "747fac63d037bdadacbe363b22051a57155a931e86e06872dbcc112292630ca7"
+    },
+    "importsByteAndASTUnchanged": true,
+    "inertAuthenticationTemplate": {
+      "bytes": 42312,
+      "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+      "literalBytes": 7034,
+      "literalSHA256": "a815cfa7400ac51f09e1f8d2386582399309f62371ca6b67e44e4d059892dd75",
+      "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/prepare_profiles.py",
+      "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+    },
+    "mainStringChanges": [
+      {
+        "after": "UNIT7_OPENSSL_ORIGINAL_SOURCE",
+        "before": "UNIT7_READLINE_ORIGINAL_SOURCE"
+      },
+      {
+        "after": "collect_openssl_source.py",
+        "before": "collect_readline_source.py"
+      },
+      {
+        "after": "collect_openssl_source.py",
+        "before": "collect_readline_source.py"
+      }
+    ],
+    "newDownloaderParserSchedulerExecutor": false,
+    "numericLimitsUnchanged": true,
+    "unchangedConstantNames": [
+      "REFERENCE",
+      "LEDGER_REFERENCE",
+      "LEDGER_PATH",
+      "MIB",
+      "COMPRESSED_CAP",
+      "EXPANDED_CAP",
+      "STORAGE_CAP",
+      "METADATA_CAP",
+      "NOTICE_CAP",
+      "NOTICE_FILE_CAP",
+      "MAX_MEMBERS",
+      "MAX_NOTICE_FILES",
+      "TOTAL_SECONDS",
+      "WORK_SECONDS",
+      "REQUEST_SECONDS",
+      "SAFE_HEADERS"
+    ],
+    "unchangedDefinitionCount": 14,
+    "unchangedDefinitions": [
+      {
+        "bytes": 35,
+        "name": "Refusal",
+        "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+      },
+      {
+        "bytes": 86,
+        "name": "require",
+        "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+      },
+      {
+        "bytes": 79,
+        "name": "utc",
+        "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+      },
+      {
+        "bytes": 59,
+        "name": "sha",
+        "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+      },
+      {
+        "bytes": 107,
+        "name": "git_blob",
+        "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+      },
+      {
+        "bytes": 284,
+        "name": "git",
+        "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+      },
+      {
+        "bytes": 480,
+        "name": "read_blob",
+        "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+      },
+      {
+        "bytes": 444,
+        "name": "digest_file",
+        "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+      },
+      {
+        "bytes": 306,
+        "name": "write_json",
+        "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+      },
+      {
+        "bytes": 810,
+        "name": "storage_observation",
+        "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+      },
+      {
+        "bytes": 521,
+        "name": "safe_name",
+        "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+      },
+      {
+        "bytes": 457,
+        "name": "safe_link",
+        "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+      },
+      {
+        "bytes": 1719,
+        "name": "physical_tar_inventory",
+        "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+      },
+      {
+        "bytes": 6061,
+        "name": "inspect_archive",
+        "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+      }
+    ],
+    "unchangedExceptionClass": "Refusal",
+    "unchangedHelperFunctionCount": 13,
+    "wholeCollectorReverseReplacementRecoversOriginalByteForByte": true
+  },
+  "privateReviewManifest": {
+    "bytes": 2450,
+    "publicCopyAllowed": false,
+    "sha256": "25bd20f750a97727f50bc048eebf9aca04c1105ac1dafaa480286cd3b981944e"
+  },
+  "referenceDocuments": [
+    {
+      "bytes": 30028,
+      "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    {
+      "bytes": 42312,
+      "gitBlobID": "8b91e1a1076657955877960318582fadff4e6aac",
+      "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+      "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/prepare_profiles.py",
+      "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+    },
+    {
+      "bytes": 7746,
+      "gitBlobID": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/APKBUILD",
+      "sha256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c"
+    },
+    {
+      "bytes": 10759,
+      "gitBlobID": "3fe6023d0a2484b9594c88bcc560b453556943a8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response.body",
+      "sha256": "000cdc3e4ab886c41b9fa3fe1b8d90a7122c345dc0735c3dad9743c8a3f59869"
+    },
+    {
+      "bytes": 1924,
+      "gitBlobID": "35cb3cc8a5197c93e4744f3f59e8a051d245107e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response-receipt.json",
+      "sha256": "de79d28b464bffa743335f733285a337cb667953f0850fe800813701fdb1bce0"
+    },
+    {
+      "bytes": 705,
+      "gitBlobID": "41a4876a34c12619dd2b7a772f4fe5a944a1a5cf",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/request.json",
+      "sha256": "032743b729a3a207d901d438243c8496bc8884aee22acdb3c952a8f41e9abc81"
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "b9d785790e129d4690e10dd41c06318273f37b51",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/authenticated-source.json",
+      "sha256": "7d2d850a8628488521253673ffebd7347e878c93f8ae3a01c45ea75165345c14"
+    },
+    {
+      "bytes": 6657,
+      "gitBlobID": "7216ee17e6885474155b18535d4520c60ddbf72c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/lexical-declarations.json",
+      "sha256": "9ec93ba7d125bb2d9f31da267451bcc219a9079022e81994b4544f98e67b12ac"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 15483,
+      "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    }
+  ],
+  "reviewFindings": [
+    {
+      "evidence": [
+        "00-frozen-source-snapshot.json",
+        "04-final-static-scope.json"
+      ],
+      "finding": "The eleven frozen files match their Git blobs and source manifest. The commit changes exactly this prefix and directly parents the specified safe base.",
+      "id": "SOURCE_GIT_MANIFEST_PARITY"
+    },
+    {
+      "evidence": [
+        "02-static-original-reuse.json"
+      ],
+      "finding": "Fourteen definitions, including thirteen helpers and Refusal, remain byte and AST equal. Imports, parser, notice handling and numeric caps are unchanged. Only the declared globals, authentication specialization and five collect/main string occurrences differ; reversing those exact regions recovers the original collector bytes.",
+      "id": "ORIGINAL_UNIT7_REUSE"
+    },
+    {
+      "evidence": [
+        "01-original-reference-snapshot.json",
+        "03-fixed-reference-bindings.json"
+      ],
+      "finding": "All seven referenced recipe/API/ledger Git objects are size, SHA-256 and Git-blob bound. The saved API body decodes to the exact recipe and matches its original ref, path, size and content identities. Existing response, request, authentication and original OpenSSL ledger records agree. No new HTTP or signature operation was performed.",
+      "id": "EXACT_RETAINED_RECIPE_CHAIN"
+    },
+    {
+      "evidence": [
+        "03-fixed-reference-bindings.json"
+      ],
+      "finding": "The whole initial source block and sole literal pkgver=3.5.10 are exact. The original URL contains exactly two pkgver tokens, both specialized to that fixed value. The source retains the exact raw builddir and requires the expected openssl-3.5.10 root. No shell or general recipe evaluator is introduced.",
+      "id": "FIXED_VERSION_AND_ROOT"
+    },
+    {
+      "evidence": [
+        "03-fixed-reference-bindings.json"
+      ],
+      "finding": "libcrypto3 and libssl3 are bound directly to the original installed ledger as aarch64 3.5.10-r0 with the verbatim Apache-2.0 declaration. The recipe contains the auxiliary ABI expression but the retained lexer has no _abiver declaration entry. The collector correctly neither requires that lexer entry nor evaluates the expression.",
+      "id": "DIRECT_INSTALLED_IDENTITIES"
+    },
+    {
+      "evidence": [
+        "03-fixed-reference-bindings.json"
+      ],
+      "finding": "The archive and auxv.patch form the complete two-row checksum universe. The selected archive SHA-512 agrees across source, plan, recipe and original ledger. The already accepted local patch is excluded from retrieval, application and recounting.",
+      "id": "WHOLE_TWO_ROW_CHECKSUM_SCOPE"
+    },
+    {
+      "evidence": [
+        "01-original-reference-snapshot.json",
+        "03-fixed-reference-bindings.json"
+      ],
+      "finding": "The already closed 234-identity observation was used only for the two exact OpenSSL tuples: auxv.patch is accepted and the archive remains in the32 unresolved identities. The canonical root receipt binds234/266. No older GNU review, custody chain or full set reconstruction was repeated.",
+      "id": "SAVED234_MEMBERSHIP_ONLY"
+    },
+    {
+      "evidence": [
+        "collect:393-463",
+        "main:466-538",
+        "02-static-original-reuse.json"
+      ],
+      "finding": "The fixed host/request path uses the original HTTPS connection and default TLS context. One request is permitted, no redirects/retries/alternates are followed, and the first non-200 is refused with a bounded retained prefix. The original request wall timer and overall work/closeout timers remain; slow response reads do not create a new retry or unbounded request policy.",
+      "id": "FINITE_ORIGINAL_TRANSPORT"
+    },
+    {
+      "evidence": [
+        "inspect_archive:188-279",
+        "collect:454-463",
+        "02-static-original-reuse.json"
+      ],
+      "finding": "Recipe SHA-512 verification precedes gzip/tar inspection. The unchanged parser enforces original byte/header/member/path/link and notice bounds; it writes no extracted member tree and applies no patches. Selected notice candidates are not complete notices or legal clearance. No npm-specific root LICENSE guard is inherited.",
+      "id": "ORIGINAL_ARCHIVE_AND_NOTICE_BOUNDARY"
+    },
+    {
+      "evidence": [
+        "collect:393-463",
+        "main:466-538"
+      ],
+      "finding": "The one-run output check, request marker, received-body retention, failure status, bounded closeout and no-retry behavior are inherited. Failure evidence may be partial if the original outer deadline ends closeout; the source does not convert such an interrupted attempt into success.",
+      "id": "FAILURE_AND_PARTIAL_EVIDENCE"
+    }
+  ],
+  "reviewer": "/root/upstream_gate",
+  "reviewerHistory": [
+    {
+      "classification": "REVIEWER_SOURCE_SEGMENT_TERMINAL_NEWLINE_ASSUMPTION",
+      "correction": "The saved corrected reader includes that original terminal LF; all fourteen byte/AST comparisons and complete reverse proof then match.",
+      "effect": "A reviewer-only comparison stopped before producing its static observation because AST source segments omit the terminal LF used by the author's exact definition identities.",
+      "originalOperationRepeated": false,
+      "privateRecord": {
+        "bytes": 2149,
+        "path": "02-reader-stop.json",
+        "sha256": "90dd57554f5f65b500f0d35aec7ae55eb88c2fe20349e73ce5f4659a293ad87a"
+      },
+      "sourceChanged": false
+    },
+    {
+      "classification": "REVIEWER_DOCUMENTATION_TEMPLATE_PARSE_STOP_BEFORE_REMOTE_CALL",
+      "correction": "The reader represents the same inert token by two string pieces. No source, recipe or original operation was executed.",
+      "effect": "An authoring template parsed the inert recipe dollar-brace token as JavaScript interpolation before a remote reader was invoked.",
+      "originalOperationRepeated": false,
+      "privateRecord": {
+        "bytes": 525,
+        "path": "03-reader-authoring-stop.json",
+        "sha256": "02a5ad94f6fb8b03b09114208dec5aab2ddeb11533f19dc46ba57c42b2373447"
+      },
+      "sourceChanged": false
+    }
+  ],
+  "schema": 1,
+  "scope": "Independent frozen OpenSSL source-only review. This receipt is not an actual-operation authorization or execution result.",
+  "source": {
+    "changedPathsOnlyWithinPrefix": true,
+    "collector": {
+      "bytes": 30967,
+      "gitBlobID": "8cc6ebfa616157312ba6d79e5331de76f5aad2e0",
+      "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+    },
+    "commit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+    "directParent": "4b5614b3d3a7015f2fbc387bcc2dd26220d3af72",
+    "files": [
+      {
+        "bytes": 3111,
+        "gitBlobID": "718903133e23f62eaf33feca9f1fafbbc890e555",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/README.md",
+        "sha256": "f6093355548336b5245b95cbbfe0996dca329733f1266cfbffbfa8d3383089c2"
+      },
+      {
+        "bytes": 8262,
+        "gitBlobID": "d4cafbf09f98485f0d8f10793ea4c64393703b68",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/authentication-template-delta.patch",
+        "sha256": "f7399de7283825a48abc777d99dd90e6b2576b2bf79d1d1fe348fd32921cc6a2"
+      },
+      {
+        "bytes": 30967,
+        "gitBlobID": "8cc6ebfa616157312ba6d79e5331de76f5aad2e0",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/collect_openssl_source.py",
+        "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+      },
+      {
+        "bytes": 13783,
+        "gitBlobID": "8e7ec0fd80373fcca514629a38322f68494395d0",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/collector-delta.patch",
+        "sha256": "747fac63d037bdadacbe363b22051a57155a931e86e06872dbcc112292630ca7"
+      },
+      {
+        "bytes": 1807,
+        "gitBlobID": "c21a06ae0b92345ee86d9be0b1236b09cbf4b189",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/manifest.json",
+        "sha256": "cd41165893e4db756641596779c5e6ca8a82c46b5040c55cb5bfec26a751fad5"
+      },
+      {
+        "bytes": 7566,
+        "gitBlobID": "98fc99b77ee5830f7429bb3717c2d9ee5fdb232c",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/plan.json",
+        "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+      },
+      {
+        "bytes": 896,
+        "gitBlobID": "9ed4c826456ca2b8d0d0a1043fd90b6805ce9926",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/preparation.json",
+        "sha256": "2b2452ae52e8d8b2506df4c2e2a5a30d13a60adf91e556d91e3c076423b81c39"
+      },
+      {
+        "bytes": 6952,
+        "gitBlobID": "b0e5a1af35ba44750640bc66826702a446e33fca",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/qualification-bindings.json",
+        "sha256": "8f335c5f3df69fd67f685c9ae1c72b7d7a763494212e371cf1d3fdbb8fdbd64d"
+      },
+      {
+        "bytes": 2706,
+        "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/reference-bindings.json",
+        "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+      },
+      {
+        "bytes": 4686,
+        "gitBlobID": "3aea444c31e9ce8030f2facead895ad7fcbaf109",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/reuse-analysis.json",
+        "sha256": "5b33b17df6451d02cc40a405e24000ec8128e2fc35984c6ebc856e79b6ef10df"
+      },
+      {
+        "bytes": 4761,
+        "gitBlobID": "d6d93dd5d78fc42f812aa1ba6e0a188fee61377d",
+        "mode": "100644",
+        "path": "docs/runtime/linux/openssl-archive-source-20261209/source-scope.json",
+        "sha256": "e605fe5a7d0de4918464e426549b839c0df4725fb911cf54f3528c9d36b1f3fc"
+      }
+    ],
+    "filesIncludingManifest": 11,
+    "manifest": {
+      "bytes": 1807,
+      "gitBlobID": "c21a06ae0b92345ee86d9be0b1236b09cbf4b189",
+      "sha256": "cd41165893e4db756641596779c5e6ca8a82c46b5040c55cb5bfec26a751fad5"
+    },
+    "plan": {
+      "bytes": 7566,
+      "gitBlobID": "98fc99b77ee5830f7429bb3717c2d9ee5fdb232c",
+      "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+    },
+    "prefix": "docs/runtime/linux/openssl-archive-source-20261209",
+    "totalBytes": 85497,
+    "worktreeCleanAtSavedObservation": true
+  },
+  "sourceTimeCheckpoint": {
+    "SQLiteProspectiveRowPromoted": false,
+    "accepted": 234,
+    "canonicalRootAuthority": {
+      "bytes": 15483,
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "countsAreHistoricalSourceContextNotFreshGlobalState": true,
+    "newCustodyRows": 0,
+    "savedTwoKeyMembership": {
+      "acceptedSetCount": 234,
+      "archive": {
+        "identity": [
+          "openssl",
+          "openssl-3.5.10.tar.gz",
+          "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd"
+        ],
+        "inAccepted234": false,
+        "inRemaining32": true
+      },
+      "ledgerChainReconstructed": false,
+      "localPatch": {
+        "identity": [
+          "openssl",
+          "auxv.patch",
+          "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62"
+        ],
+        "inAccepted234": true,
+        "inRemaining32": false
+      },
+      "savedObservationIdentity": {
+        "bytes": 654854,
+        "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+      },
+      "unresolvedSetCount": 32
+    },
+    "total": 266,
+    "unresolved": 32
+  },
+  "unobservedAndOpen": [
+    "HTTP status, redirect behavior and release-asset availability have not been observed by this review. A redirect remains a terminal refusal under the unchanged policy.",
+    "Compressed/expanded body sizes, format, actual root, archive members and notice candidates remain unobserved and may exceed original caps.",
+    "A named release URL and recipe checksum do not establish a remote source Git revision or a signature.",
+    "Covering the two declared checksum rows would not by itself establish all recipe install, build, toolchain or corresponding-source obligations.",
+    "The declared Apache-2.0 expression is preserved without legal or distribution clearance."
+  ]
+}

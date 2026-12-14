@@ -1,0 +1,125 @@
+{
+  "currentSourceTimeAcceptedRows": 237,
+  "currentSourceTimeUnresolvedRows": 29,
+  "existingFirstFailuresOrSourceRecordsSuperseded": false,
+  "newCustodyRows": 0,
+  "newSimdjsonFirstActualOperationPerformed": false,
+  "originalLedgerSimdjsonCustodyLabelsRemainHistorical": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "filename": "simdjson-5.2.0.tar.gz"
+    }
+  ],
+  "originalSimdjsonFixed32RowUnchanged": {
+    "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+    "URLFinalPathName": "simdjson-5.2.0.tar.gz",
+    "actualContentFormat": "UNOBSERVED",
+    "aportsRevision": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+    "blockers": [
+      "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+      "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+      "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+      "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+      "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW",
+      "NO_EXPLICIT_TOP_LEVEL_ROOT_CANDIDATE_QUALIFIED_FROM_RETAINED_BUILDDIR"
+    ],
+    "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+    "collection": "NOT_RUN",
+    "contentsAndNotices": "UNOBSERVED",
+    "custodyAdded": 0,
+    "declaredSHA512": "975242f1c84484f7e1c00622ce5a917319d6fd0a021c1acb064ddde9b583d1c559b4f30cc3ce4dc91acf20d38bf224ac14f9f7b82db69c324a5948c5dde5c3a6",
+    "exactRawTokenOccurrences": [
+      {
+        "line": 15,
+        "literalComment": false,
+        "raw": "source=\"https://github.com/simdjson/simdjson/archive/v$pkgver/simdjson-$pkgver.tar.gz\""
+      }
+    ],
+    "expectedCompressedBytes": null,
+    "expectedExpandedBytes": null,
+    "expectedSHA256": null,
+    "explicitDownloadAlias": null,
+    "filename": "simdjson-5.2.0.tar.gz",
+    "filenameFormatHint": "gzip_tar_filename_hint",
+    "fixedLiteralBindings": [
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 4,
+            "raw": "pkgver=5.2.0"
+          }
+        ],
+        "fixedValue": "5.2.0",
+        "name": "pkgver",
+        "shellEvaluated": false
+      }
+    ],
+    "fixedURL": "https://github.com/simdjson/simdjson/archive/v5.2.0/simdjson-5.2.0.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0 OR MIT",
+        "name": "simdjson",
+        "version": "5.2.0-r0"
+      }
+    ],
+    "origin": "simdjson",
+    "originalBuildDirectoryDeclarations": [],
+    "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": true,
+    "originalRecipe": {
+      "bytes": 1460,
+      "gitBlob": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/APKBUILD",
+      "sha256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4"
+    },
+    "originalRecipeAuthentication": {
+      "bytes": 1340,
+      "gitBlob": "bec1ecce6d293ba03953d6acf0f4962500496203",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/authenticated-source.json",
+      "sha256": "ddac358f2ec8169423777bb3ffba1804636f53ea884b5e7dc80a481264cac76f"
+    },
+    "originalTransportPolicy": {
+      "HTTPS": true,
+      "alternateURLs": 0,
+      "firstNon200Stops": true,
+      "maximumRequests": 1,
+      "redirects": 0,
+      "retries": 0
+    },
+    "rawSourceToken": "https://github.com/simdjson/simdjson/archive/v$pkgver/simdjson-$pkgver.tar.gz",
+    "redirectBehavior": "UNOBSERVED",
+    "remoteImmutableCommitVerified": false,
+    "remoteReferenceKind": "NAMED_TAG_ARCHIVE_URL_NOT_REMOTE_VERIFIED",
+    "rowKey": {
+      "declaredSHA512": "975242f1c84484f7e1c00622ce5a917319d6fd0a021c1acb064ddde9b583d1c559b4f30cc3ce4dc91acf20d38bf224ac14f9f7b82db69c324a5948c5dde5c3a6",
+      "filename": "simdjson-5.2.0.tar.gz",
+      "originPackage": "simdjson"
+    },
+    "sourceCorrespondence": "UNOBSERVED",
+    "specialFixedMappingExplanation": null,
+    "topLevelRootCandidate": null,
+    "unselectedChecksumRows": [],
+    "wholeChecksumUniverseIdentity": {
+      "count": 1,
+      "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "recipeSHA256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4"
+    },
+    "wholeInitialSourceDeclarations": [
+      {
+        "endLine": 15,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "source",
+        "rawAssignmentOrFirstLine": "source=\"https://github.com/simdjson/simdjson/archive/v$pkgver/simdjson-$pkgver.tar.gz\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 15
+      }
+    ]
+  },
+  "originalStrictPipPlanRetainedUnchangedInSeparateFile": true,
+  "originalStrictPipSourceTimeAcceptedRows": 235,
+  "schema": 1
+}

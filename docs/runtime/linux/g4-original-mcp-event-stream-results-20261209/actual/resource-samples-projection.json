@@ -1,0 +1,42 @@
+{
+  "kind": "EXPLICIT_PUBLIC_PROJECTION_NOT_ORIGINAL_RAW_BYTES",
+  "projection": {
+    "coverage": "Both samples contain only the test-runner leader. Neither of the two fixture Host children appears in the samples; known_descendants is empty. Fixture TAP exit diagnostics supply their scoped closure observations. No process-tree-wide clearance or memory peak is inferred.",
+    "samples": [
+      {
+        "at": "2026-12-09T03:13:46.472082+00:00",
+        "free_disk_bytes": 12919189504,
+        "group_rss_bytes": 32768,
+        "memory_pressure": {
+          "exit": 0,
+          "free_percent": 71
+        },
+        "observedProcessCount": 1,
+        "observedProcessRoles": [
+          "test-runner leader"
+        ],
+        "owned_allocated_bytes": 28672,
+        "raw_log_bytes": 0
+      },
+      {
+        "at": "2026-12-09T03:13:47.571522+00:00",
+        "free_disk_bytes": 12919357440,
+        "group_rss_bytes": 0,
+        "memory_pressure": null,
+        "observedProcessCount": 1,
+        "observedProcessRoles": [
+          "test-runner leader"
+        ],
+        "owned_allocated_bytes": 36864,
+        "raw_log_bytes": 957
+      }
+    ]
+  },
+  "rawSource": {
+    "bytes": 1530,
+    "originalPath": "/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1/receipts/g4-node-mcp-event-stream-lifetime-resources.jsonl",
+    "privateSnapshotPath": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/private/snapshot/receipts/g4-node-mcp-event-stream-lifetime-resources.jsonl",
+    "sha256": "544d05756d8f5e3cb27c9a98da09e6e5800ad258aad6520bf5b259433b2e0490"
+  },
+  "schema": 1
+}

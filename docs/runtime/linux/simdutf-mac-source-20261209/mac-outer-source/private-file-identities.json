@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "bytes": 739,
+      "role": "bounded-invocation.json",
+      "sha256": "4274d6c064aebc8b19c7684fec5507f8ae5846f9f2a507c3c48fc8b558315fac"
+    },
+    {
+      "bytes": 4071,
+      "role": "dispatch-delta.patch",
+      "sha256": "2fb84cf7078b23125f99824a9b0020dbc280306c7a351856a72d1bbc4f3e616c"
+    },
+    {
+      "bytes": 4503,
+      "role": "dispatch.py",
+      "sha256": "c1d35523bb58a8f3f1841d17a057c5d1750b92bf859551ae306ae3cf52124f1a"
+    },
+    {
+      "bytes": 2354,
+      "role": "full-inverse-and-control-proof.json",
+      "sha256": "197b7759f3f40a4b65db206d0a5b3b68996e7e1ef2e1f937ff5483508d008e12"
+    },
+    {
+      "bytes": 13850,
+      "role": "input-bindings.json",
+      "sha256": "f3f6ff69177e5e8fc0ccdbd92c41873f63e6d27a8076a645f6a4ccef35f68a4d"
+    },
+    {
+      "bytes": 16135,
+      "role": "literal-substitution-journal.json",
+      "sha256": "a8412fdc707c9ae31d6da1614f79a32fe5834fff69ce3cbb939d8a9cd3bd1bcc"
+    },
+    {
+      "bytes": 9137,
+      "role": "plan.original.json",
+      "sha256": "4f7f3523b65e846f7060f0683f364fd3a2e2cd684381313a9ad19328a849b785"
+    },
+    {
+      "bytes": 3961,
+      "role": "unit7-delta.patch",
+      "sha256": "b569bd5a5522bf0e3858b20eb38e550845cd32f86406135b44721e6717b5aec7"
+    }
+  ],
+  "privateOnlyPayloadsNotPublished": true,
+  "rawOuterSourceDeltasLiteralPathsAndInvocationRemainPrivate": true,
+  "schema": 1
+}

@@ -1,0 +1,508 @@
+{
+  "authenticatorReview": {
+    "acceptedPriorLocalRowsRecounted": 0,
+    "brotliZstdTwoCaseProposalDoesNotCoverLibpsl": true,
+    "calledOrImported": false,
+    "checksReviewed": [
+      "Exactly seven fixed document paths and exact original24aa recipe/API or4dbc ledger revisions; original1MiB size, SHA256 and Git-blob checks remain unchanged.",
+      "One libpsl origin at the pinned aports revision; exactly one installed libpsl0.21.5-r3/aarch64 package identity.",
+      "API ref/commit/path/base64 encoding and decoded bytes, content SHA256/blob/size; completed original200 response and original request/authentication receipt identities.",
+      "Recipe identity and full lexical-declaration equality against the original ledger.",
+      "Exactly one literal pkgname=libpsl, pkgver=0.21.5 and pkgrel=3, with no builddir declaration.",
+      "The complete sole original release-asset source declaration and exactly two fixed pkgver substitutions; no shell or generic source evaluation.",
+      "The entire one-row SHA512 universe agrees with original declared and recorded rows and the fixed archive name/checksum.",
+      "The fixed filename-derived root is an explicitly unobserved policy hypothesis; no recipe-builddir or actual-root assertion is introduced."
+    ],
+    "classification": "EXPLICIT_STRUCTURAL_SPECIALIZATION_REVIEWED_AS_SOURCE",
+    "installedPackage": {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "libpsl",
+      "version": "0.21.5-r3"
+    },
+    "ledgerAuthorityReusedFromClosedFrozenBinding": true,
+    "ledgerFullBodyReRead": false,
+    "otherRecipeInputs": 0,
+    "positiveAuthenticationStatus": "NOT_RUN",
+    "previousFourPositiveControlsDoNotCoverLibpsl": true,
+    "requiredDocumentSet": [
+      {
+        "bytes": 1146,
+        "gitBlobID": "6102c2ba86d7ed7182873631307be5f8501f90ae",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/APKBUILD",
+        "sha256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad"
+      },
+      {
+        "bytes": 1958,
+        "gitBlobID": "79b8c84454c06a3e0d1d73b3ebe0dd4e4040481c",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/response.body",
+        "sha256": "149eac6e99ec55562996d7a70cbae618e854c367fea8c7d1e11ed8112732b2c0"
+      },
+      {
+        "bytes": 1919,
+        "gitBlobID": "4323e3672fce0a170889330579c7f85101e055a1",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/response-receipt.json",
+        "sha256": "d3f34903bdd4b29444fe1e40907fe63d620cd324c7393b8a2ecf5e2149610d35"
+      },
+      {
+        "bytes": 701,
+        "gitBlobID": "c4739819f5746963d6a9c1740f81fe0055c5242d",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/request.json",
+        "sha256": "1d998b08491104459624f173e3b977a7d22936d14dfbd7a47b36134693affda2"
+      },
+      {
+        "bytes": 1336,
+        "gitBlobID": "14f1850179b62794cf9d0a5fc33d2f81cbd31db4",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/authenticated-source.json",
+        "sha256": "5ccaf21b62b4014c11582181d49f0d45faf51e3f5f2c13c6bb4b29212901d096"
+      },
+      {
+        "bytes": 4978,
+        "gitBlobID": "86e76e1dc9648e8cd94e966d6e9f6866e1a94975",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/lexical-declarations.json",
+        "sha256": "cf15c67d2eef8798d5d50a35c32b2f221fc62e6f36c288ba48082b7a51dfd0b7"
+      },
+      {
+        "bytes": 613061,
+        "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+        "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+        "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+      }
+    ],
+    "savedSixRecipeAPIBodiesIndependentlyBoundAndCompared": true,
+    "selectedRow": {
+      "declaredSHA512": "c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5",
+      "filename": "libpsl-0.21.5.tar.gz",
+      "originPackage": "libpsl"
+    },
+    "wholeChecksumUniverseRows": 1
+  },
+  "author": "/root/mac2_inventory",
+  "blockingFindings": [],
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "fullSourceInverse": {
+    "allNumericCapAssignmentsByteEqual": [
+      "MIB",
+      "COMPRESSED_CAP",
+      "EXPANDED_CAP",
+      "STORAGE_CAP",
+      "METADATA_CAP",
+      "NOTICE_CAP",
+      "NOTICE_FILE_CAP",
+      "MAX_MEMBERS",
+      "MAX_NOTICE_FILES",
+      "TOTAL_SECONDS",
+      "WORK_SECONDS",
+      "REQUEST_SECONDS"
+    ],
+    "authorHelperIdentityRowsAlsoMatch": true,
+    "changedIdentityGlobals": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512"
+    ],
+    "collectAndMainNonStringASTEqual": true,
+    "collectImmediateChange": [
+      {
+        "new": "ORIGINAL_LIBPSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+        "old": "ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+        "ordinal": 0
+      }
+    ],
+    "collectOriginalUNIT7Changes": [
+      {
+        "new": "ORIGINAL_LIBPSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+        "old": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+        "ordinal": 0
+      },
+      {
+        "new": "github.com",
+        "old": "ftp.gnu.org",
+        "ordinal": 8
+      }
+    ],
+    "construction": "Independent top-level AST source segments and fixed string comparisons, without importing or executing any collector. The private proof retains every exact old/new segment; both full modules reconstruct byte-for-byte.",
+    "entireAuthenticatorLiteralOnly": false,
+    "exactRegeneratedDeltas": {
+      "collector-delta.patch": {
+        "exactRegeneratedPatch": true,
+        "identity": {
+          "bytes": 13712,
+          "gitBlobID": "00c82276462a14841200979892ed3e831e22f53f",
+          "sha256": "29011e86663cf23022828902a684163083ef3fd22014bdaed33dbc72dff52455"
+        }
+      },
+      "template-delta.patch": {
+        "exactRegeneratedPatch": true,
+        "identity": {
+          "bytes": 12090,
+          "gitBlobID": "f003b0f2f240e9d61f711faa51b19e843031090c",
+          "sha256": "f257652a8277594d6b8125503c5628f44ea929ef6df17b835b3060081825814a"
+        }
+      }
+    },
+    "helperHashSerialization": "The author includes one terminal LF in each helper slice; the independent AST-segment proof omits it. Both encodings were checked against the same exact source. This is a representation difference, not a source mismatch.",
+    "immediateChangedSegments": [
+      {
+        "kind": "Assign",
+        "name": "REPO"
+      },
+      {
+        "kind": "Assign",
+        "name": "PREFIX"
+      },
+      {
+        "kind": "Assign",
+        "name": "OUTPUT"
+      },
+      {
+        "kind": "Assign",
+        "name": "REF_PREFIX"
+      },
+      {
+        "kind": "Assign",
+        "name": "URL"
+      },
+      {
+        "kind": "Assign",
+        "name": "HTTP_PATH"
+      },
+      {
+        "kind": "Assign",
+        "name": "ARCHIVE_NAME"
+      },
+      {
+        "kind": "Assign",
+        "name": "ROOT_NAME"
+      },
+      {
+        "kind": "Assign",
+        "name": "ORIGINAL_VERSION"
+      },
+      {
+        "kind": "Assign",
+        "name": "APORTS_REVISION"
+      },
+      {
+        "kind": "Assign",
+        "name": "EXPECTED_SHA512"
+      },
+      {
+        "kind": "FunctionDef",
+        "name": "authenticate_references"
+      },
+      {
+        "kind": "FunctionDef",
+        "name": "collect"
+      },
+      {
+        "kind": "FunctionDef",
+        "name": "main"
+      }
+    ],
+    "immediateTemplate": {
+      "bytes": 31077,
+      "gitBlobID": "850b9926b78bb9860a6103cc5ac5a919d6dee4d3",
+      "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+    },
+    "importsASTEqual": true,
+    "independentlyReconstructedHDRBytesExact": true,
+    "independentlyReconstructedUNIT7BytesExact": true,
+    "mainThreeStringChanges": [
+      {
+        "new": "UNIT7_LIBPSL_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
+        "old": "UNIT7_HDRHISTOGRAM_C_ORIGINAL_SOURCE",
+        "ordinal": 24
+      },
+      {
+        "new": "collect_libpsl_source.py",
+        "old": "collect_hdrhistogram_c_source.py",
+        "ordinal": 31
+      },
+      {
+        "new": "collect_libpsl_source.py",
+        "old": "collect_hdrhistogram_c_source.py",
+        "ordinal": 60
+      }
+    ],
+    "originalUNIT7": {
+      "bytes": 30028,
+      "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "originalUNIT7ChangedSegments": [
+      {
+        "kind": "Assign",
+        "name": "REPO"
+      },
+      {
+        "kind": "Assign",
+        "name": "PREFIX"
+      },
+      {
+        "kind": "Assign",
+        "name": "OUTPUT"
+      },
+      {
+        "kind": "Assign",
+        "name": "REF_PREFIX"
+      },
+      {
+        "kind": "Assign",
+        "name": "URL"
+      },
+      {
+        "kind": "Assign",
+        "name": "HTTP_PATH"
+      },
+      {
+        "kind": "Assign",
+        "name": "ARCHIVE_NAME"
+      },
+      {
+        "kind": "Assign",
+        "name": "ROOT_NAME"
+      },
+      {
+        "kind": "Assign",
+        "name": "ORIGINAL_VERSION"
+      },
+      {
+        "kind": "Assign",
+        "name": "APORTS_REVISION"
+      },
+      {
+        "kind": "Assign",
+        "name": "EXPECTED_SHA512"
+      },
+      {
+        "kind": "FunctionDef",
+        "name": "authenticate_references"
+      },
+      {
+        "kind": "FunctionDef",
+        "name": "collect"
+      },
+      {
+        "kind": "FunctionDef",
+        "name": "main"
+      }
+    ],
+    "unchangedDefinitions": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive"
+    ],
+    "unchangedHelperOrClassCount": 14
+  },
+  "immutableBindingChecks": {
+    "all12DiskBytesEqualExactGitBlobsAndBothManifestMaps": true,
+    "ancestorSafetyScope": "The direct parent is the root-supplied canonical16739 identity. The reviewer qualified the exact child/path delta; no duplicate full ancestor audit or root mutation was performed.",
+    "commitChangesOnlyDeclared12Paths": true,
+    "directParentExact": true,
+    "noCanonicalIntakeOrPrivateAncestorImportByReviewer": true,
+    "sourceVersionOrWorktreeMutatedByReviewer": false
+  },
+  "mainAndPlanBinding": {
+    "expectedURLChecksumOutputAndBindingsDigestExact": true,
+    "fixedSourcePolicyFile": "Descriptive source evidence, not an additional runtime-read input. The exact compiled globals and authenticator enforce the fixed URL/root behavior.",
+    "futureOutputAndOuterPathsProbed": false,
+    "originalExpectedCommitCleanHEADAndCommittedByteChecksPreserved": true,
+    "outerPreparationOrExecutionReviewedHere": false,
+    "requiredNextOwner": "Root separately decides any positive controls, original outer binding, fresh admission and one actual operation.",
+    "runtimePlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "successStatus": "ORIGINAL_LIBPSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "threeCommittedInputs": [
+      "collect_libpsl_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ],
+    "unit": "UNIT7_LIBPSL_ORIGINAL_RELEASE_ARCHIVE_MAC_R1"
+  },
+  "originalMapProvenance": {
+    "authorPrivateHistory": "The original author snapshot had a generic path-field collision between its private saved-map locator and the real Git path. Its history is preserved. Frozen source metadata distinguishes the real commit:path, blob identity and saved locator; no runtime source binding changed.",
+    "identity": {
+      "bytes": 201015,
+      "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+      "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    "mapBodyReread": false,
+    "objectTypeProof": "Actual pinned parent is a commit; commit:path resolves to the named201015-byte blob. be03532e is a blob ID, never treated as a commit.",
+    "originalActualAndCollectionFieldsRemainUnobserved": true,
+    "originalBuildDirectoryDeclarations": [],
+    "originalTopLevelRootCandidate": null,
+    "selectedRowReusedFromExactAuthorSavedSnapshot": true
+  },
+  "privateEvidenceIdentities": {
+    "authorOriginalReferenceSnapshot": {
+      "bytes": 30607,
+      "sha256": "5c9bce410ed102bb01935939e5e1bafb79acb0ca2119d5cf1a7de8d7d092a451"
+    },
+    "authorSelectedAndBaselineSnapshot": {
+      "bytes": 127011,
+      "sha256": "759f6f31362cbb26b310afe6b59e9508f3a0b25be3380cbc2d2ea7cdb05f0d88"
+    },
+    "independentStaticProof": {
+      "bytes": 88105,
+      "sha256": "7a8bd6db265d59ad293616c2f8aadb29b9574fa774c7946eda04fbe6270fdc46"
+    },
+    "originalFrozenSourceSnapshot": {
+      "bytes": 227747,
+      "sha256": "85d1e5e1e8e2821d4e151a75a8d8434e67012ba8935a88995c9aa6f4a8c4d5fe"
+    },
+    "readerHistory": {
+      "bytes": 514,
+      "sha256": "e86c15b06a0deb290b2e4227a63164e597c277dcbe0cf1fb0f753c828c23baf0"
+    }
+  },
+  "publicPrivacyBoundary": "Only source identities, static findings and safe scope metadata are published. Raw source/reference snapshots, reader programs, operational command records and full inverse segments remain private.",
+  "reviewedSource": {
+    "bytes": 87056,
+    "collector": {
+      "bytes": 30884,
+      "diskGitFreezeEqual": true,
+      "gitBlobID": "d12038fe633b008a9338f36f1866743e4ec43bdd",
+      "path": "collect_libpsl_source.py",
+      "sha256": "ad2b56857beb26dc9fe35f0531c021874e18ddcd790d90a1b4b9dd64d4286146"
+    },
+    "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+    "directParent": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "files": 12,
+    "manifest": {
+      "bytes": 2569,
+      "diskGitFreezeEqual": true,
+      "gitBlobID": "2390609cf26d29265947e74a791b4bf08dda8a30",
+      "path": "manifest.json",
+      "sha256": "da967ffcc3792e234281e87bc7205480942a80decf479e3af06f71c1b6e6723a"
+    },
+    "plan": {
+      "bytes": 7481,
+      "diskGitFreezeEqual": true,
+      "gitBlobID": "f3e1933f72b10be1411b12877e575f5f8710044d",
+      "path": "plan.json",
+      "sha256": "e183adf4a6603de77a40fb0915277af47653d96d89eb260fe36fa63ffad3e101"
+    },
+    "prefix": "docs/runtime/linux/libpsl-mac-source-20261209",
+    "worktree": "/Users/m1/builds/hanlin-linux-libpsl-mac-source-ff770f81"
+  },
+  "reviewer": "/root/upstream_gate",
+  "reviewerHistory": [
+    {
+      "classification": "PROVIDER_OUTPUT_TRUNCATION_AFTER_SUCCESSFUL_SAVED_SOURCE_CAPTURE",
+      "effect": "The first full metadata display exceeded the provider response budget and the local JSON display parser rejected its truncated string. The immutable complete saved snapshot parsed correctly; bounded projections were read from that saved snapshot. No original source capture, authenticator or target operation was repeated."
+    }
+  ],
+  "schema": 1,
+  "scope": "INDEPENDENT_SOURCE_REVIEW_ONLY_NO_EXECUTION_APPROVAL",
+  "scopeAndAccounting": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "archiveBodiesReadHashedOrParsed": 0,
+    "authenticatorCalls": 0,
+    "authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "canonicalMutations": 0,
+    "currentFullAcceptedSetReconstructedByReviewer": false,
+    "distributionAllowed": false,
+    "networkRequests": 0,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "resourceProcessDeviceOrFutureOutputProbes": 0,
+    "reviewIsNotFreshCapacityOrExecutionAuthorization": true,
+    "rightsOrNoticeCompletenessClearance": false,
+    "signatureVerification": false,
+    "sourceTimeAcceptedRows": 237,
+    "sourceTimeTotalRows": 266,
+    "sourceTimeUnresolvedRows": 29,
+    "sourceToInstalledBinaryProof": false,
+    "sourceWorktreeMutations": 0,
+    "targetImports": 0,
+    "testsExecuted": 0
+  },
+  "sourceChangesRequested": false,
+  "sourceFreeze": {
+    "bytes": 8095,
+    "path": "/Users/m1/builds/hanlin-linux-libpsl-mac-source-preparation-ff770f81/private/06-source-freeze.json",
+    "sha256": "7936bceb315bc17347123eccc506c264d918e2a20d5bb9aaee1c2a8f8f383633"
+  },
+  "transportAndArchiveBoundary": {
+    "URLTemplate": "https://github.com/rockdaboot/libpsl/releases/download/$pkgver/libpsl-$pkgver.tar.gz",
+    "archiveBodyChecksumInspectionAndNoticeOutcome": "NOT_RUN",
+    "capsAreNotObservedSizesOrFitClaims": true,
+    "codeloadSubstitution": false,
+    "expectedRoot": "libpsl-0.21.5",
+    "expectedRootBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "firstNon200Including302": "Original first-failure refusal; a bounded error prefix may be retained by the unchanged original transport.",
+    "kind": "NAMED_RELEASE_ASSET_NOT_REMOTE_VERIFIED",
+    "limits": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "maximumGETAttempts": 1,
+    "newNoticeSelectionException": false,
+    "newTransportOrParser": false,
+    "originalNoticeCandidatePredicateAndRequireNoticesUnchanged": true,
+    "originalParserPathLinkPAXGzipInventoryMemberAndNoticeGuardsUnchanged": true,
+    "originalURL": "https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz",
+    "ownedStoragePlusFreeMarginBytes": 167772160,
+    "redirects": 0,
+    "responseStatusSizeFormatAndRedirectLocation": "UNOBSERVED_FOR_THIS_PROFILE",
+    "retries": 0,
+    "rootMismatchBehavior": "Original strict inspector refuses; no auto-learning, widening, alternative artifact or retry."
+  }
+}

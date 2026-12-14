@@ -1,0 +1,422 @@
+{
+  "base": "7faee0aa2602e6c4d00bfa0b3475799abd24bafe",
+  "codeFreezeCommit": "181dd383930693f38ac7d0f995324f30c1f72f63",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "files": [
+    {
+      "bytes": 9318,
+      "path": "README.md",
+      "sha256": "1a258f6e7b8943bf506bd608b984bce908b923928024e1794438b01cb8d97f3e"
+    },
+    {
+      "bytes": 7812,
+      "path": "apk-simulation-source-oracle.json",
+      "sha256": "2684e04ed4799e5d011eb15d218fae4cc2469752f91a656a4d5c6fcd3143c7de"
+    },
+    {
+      "bytes": 23913,
+      "path": "cli-references/LICENSE.api.json",
+      "sha256": "39a6c2fb569ffc9f13a086ab259f4012dca93b684d33bedd596f08ff1d578aca"
+    },
+    {
+      "bytes": 1924,
+      "path": "cli-references/apk-tools-aports-reference.json",
+      "sha256": "5bf07dfe73a8cc177f68e90567d85a1d76241b249c16dfdbf0c49d978ffddd70"
+    },
+    {
+      "bytes": 2095,
+      "path": "cli-references/apk-tools-vendor-patch-receipt.json",
+      "sha256": "2d0641ca782660faf61afc84d8d0ffb8da05b099d94b91527b5cee7845e3cea6"
+    },
+    {
+      "bytes": 3964,
+      "path": "cli-references/apk-tools.APKBUILD",
+      "sha256": "eff4d1ad46df74b6a87d7c89b597535f01141b41801ebd1487dcfc526b439054"
+    },
+    {
+      "bytes": 5721,
+      "path": "cli-references/apk-tools.APKBUILD.api.json",
+      "sha256": "b2f13abc6d1e13f14baa529a1455b030abb5f90ce7bb0e95e22f5166aa910230"
+    },
+    {
+      "bytes": 4032,
+      "path": "cli-references/doc__apk-add.8.scd.api.json",
+      "sha256": "81b46dd3cbe7c24beef66745d979c15419ce35360a8f1b508895132641d7d5a3"
+    },
+    {
+      "bytes": 2332,
+      "path": "cli-references/doc__apk-fetch.8.scd.api.json",
+      "sha256": "54cd234038ef4720ccf0e97277ede1fb1cd8a2c9346cc23d38292db8186b1069"
+    },
+    {
+      "bytes": 6192,
+      "path": "cli-references/doc__apk-query.8.scd.api.json",
+      "sha256": "2266bdd26dd36b89a572e55b2f4d736d86d2a3715a57fea0712b23dd6503e4ca"
+    },
+    {
+      "bytes": 5818,
+      "path": "cli-references/doc__apk-repositories.5.scd.api.json",
+      "sha256": "b37986d5b27b81abbf28a822248e20d27143189ddba8c768d95033931a66b499"
+    },
+    {
+      "bytes": 1177,
+      "path": "cli-references/doc__apk-verify.8.scd.api.json",
+      "sha256": "9749224a959e0fa2407fd18645712eaf0fce0a6dba1fa66b6c4a26c9da14b5c5"
+    },
+    {
+      "bytes": 24417,
+      "path": "cli-references/doc__apk.8.scd.api.json",
+      "sha256": "a8e49a537c50fc893e2f4eed58cc9e2877e0086ca5319d521439e54e27f84409"
+    },
+    {
+      "bytes": 5863,
+      "path": "cli-references/file-receipts.json",
+      "sha256": "3f9aaba92c52b41d6ba1e74639ea7bce06536a0e27302093fe84fe7123b72068"
+    },
+    {
+      "bytes": 3996,
+      "path": "cli-references/identity-extraction-reference-receipts.json",
+      "sha256": "40da40ae589335862ea7111ca7522a1598f4e7b5f17063e62788fc57754de0d8"
+    },
+    {
+      "bytes": 201,
+      "path": "cli-references/initial-license-reference-404.json",
+      "sha256": "6b15561ac830934f123369fc14e934d3c673ff808752901be7c9d299b13120f1"
+    },
+    {
+      "bytes": 1856,
+      "path": "cli-references/license-reference-receipt.json",
+      "sha256": "4f437c56bd710ae63ec8cb99894f38fc5f141c6f35f68caf21553583e4b75c49"
+    },
+    {
+      "bytes": 17622,
+      "path": "cli-references/original/LICENSE",
+      "sha256": "b3c87315aae4c9f276c37168f2655dd8bd990544d7a0bbfb929664155c7ab257"
+    },
+    {
+      "bytes": 2699,
+      "path": "cli-references/original/doc/apk-add.8.scd",
+      "sha256": "d55e223dca4b2bd5b5b3b067e50d3380a6713788e109cfc24ade845b22c336de"
+    },
+    {
+      "bytes": 1421,
+      "path": "cli-references/original/doc/apk-fetch.8.scd",
+      "sha256": "489623e5cbd35e8e9561ce1987ec5094297ceacb9d2ec8b9225b3e77650a790c"
+    },
+    {
+      "bytes": 4315,
+      "path": "cli-references/original/doc/apk-query.8.scd",
+      "sha256": "add71c84998d9610b1931fa1f15ad6c40f6c0cbe374eeb7b5ff70ae96d3ea40a"
+    },
+    {
+      "bytes": 4026,
+      "path": "cli-references/original/doc/apk-repositories.5.scd",
+      "sha256": "ecd00e63949227c94d81c39b77af3462e05bf14d5a7c0a7a034394c435b4b90f"
+    },
+    {
+      "bytes": 555,
+      "path": "cli-references/original/doc/apk-verify.8.scd",
+      "sha256": "e3e725717b86fd7971d02488b4e8b5dd3ae8d1957b866239af25a322f2199717"
+    },
+    {
+      "bytes": 17992,
+      "path": "cli-references/original/doc/apk.8.scd",
+      "sha256": "7133bd01121dd11131b299966191162a51aa84dc035687d64d3ab39d9d35f659"
+    },
+    {
+      "bytes": 20699,
+      "path": "cli-references/original/src/apk.c",
+      "sha256": "929d3ae791aaf8fa7f3ae0881e307822ca0b38bb08a3debc23038d4d7115e5d9"
+    },
+    {
+      "bytes": 11026,
+      "path": "cli-references/original/src/apk_database.h",
+      "sha256": "c3c62362e1629e4672d44529315cc90356c84184ebddbb01f550907ee076d94e"
+    },
+    {
+      "bytes": 2401,
+      "path": "cli-references/original/src/apk_extract.h",
+      "sha256": "2c1a940dfc5333e46f3b77601076b72c6d28fa876705b8e96d943f29ad9fa242"
+    },
+    {
+      "bytes": 5607,
+      "path": "cli-references/original/src/app_add.c",
+      "sha256": "86783ad74977093c756311251296e456e0755625d9bb90cc11a974b081fd7509"
+    },
+    {
+      "bytes": 9162,
+      "path": "cli-references/original/src/app_fetch.c",
+      "sha256": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1"
+    },
+    {
+      "bytes": 581,
+      "path": "cli-references/original/src/app_query.c",
+      "sha256": "06113d15a8613c82b3b46ed76ee01eea7ed3d0365db2b1d3c6c61130155a4df6"
+    },
+    {
+      "bytes": 28573,
+      "path": "cli-references/original/src/commit.c",
+      "sha256": "d1ffe78256e6d9b061be8cecee94f3076b665b1de830fbc3156107a8405edd24"
+    },
+    {
+      "bytes": 5460,
+      "path": "cli-references/original/src/context.c",
+      "sha256": "c1f1ab151ac57d6ea91b4720f9164ea3596f0e239cc8fd79747d842ebb477978"
+    },
+    {
+      "bytes": 106559,
+      "path": "cli-references/original/src/database.c",
+      "sha256": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4"
+    },
+    {
+      "bytes": 11980,
+      "path": "cli-references/original/src/extract_v2.c",
+      "sha256": "52e2bf1306cf45d55632742f5a6da96e8d2ede47cb92bee50aecb54df5625e90"
+    },
+    {
+      "bytes": 5367,
+      "path": "cli-references/original/src/io_url_libfetch.c",
+      "sha256": "10c9186a10a3810eb89e71f65782161ed420fd399ed614a27a48cffab27b2a11"
+    },
+    {
+      "bytes": 32874,
+      "path": "cli-references/original/src/package.c",
+      "sha256": "5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228"
+    },
+    {
+      "bytes": 32079,
+      "path": "cli-references/original/src/query.c",
+      "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    },
+    {
+      "bytes": 39037,
+      "path": "cli-references/original/src/solver.c",
+      "sha256": "cd58953bb4ee16394c3ff42a98a6148a8ea79a955807fe38d92698b2394053b9"
+    },
+    {
+      "bytes": 1907,
+      "path": "cli-references/query-fetch-file-receipts.json",
+      "sha256": "7bbf675b8cfd6b7bffd1590c55cac870d92978f51ef9e2b5b10fdff630dcc59b"
+    },
+    {
+      "bytes": 1245,
+      "path": "cli-references/repo-hash-sha1.patch",
+      "sha256": "0ef3ecc88a5c627ee9486632bbc26e66dd0073e6a9be0c143b25c6e366162df0"
+    },
+    {
+      "bytes": 2117,
+      "path": "cli-references/repo-hash-sha1.patch.api.json",
+      "sha256": "771d5aaf0030a4a0d5a931bacd3c9e6eeb717704929171098f1ed96b5ccfe88b"
+    },
+    {
+      "bytes": 2701,
+      "path": "cli-references/root-tree.api.json",
+      "sha256": "4725e47b9403c9a1402a458c8b4b896730360eb6932d58fa61a2c97fe95913a5"
+    },
+    {
+      "bytes": 3968,
+      "path": "cli-references/simulation-reference-receipts.json",
+      "sha256": "5b4bf859560fd024ede501990948ad6f0faa73eee040d6c7ccb3ff21e198633b"
+    },
+    {
+      "bytes": 7936,
+      "path": "cli-references/solver-reference-receipts.json",
+      "sha256": "f62e12445d69e26f411b122d828f18ffef2ab00fc5205933121b6c77223b5585"
+    },
+    {
+      "bytes": 12525,
+      "path": "cli-references/src-tree.api.json",
+      "sha256": "6990c985a9cd6986df98a817e9d62a3b73905dbc6f8cb531efb5bafbbbd368af"
+    },
+    {
+      "bytes": 28017,
+      "path": "cli-references/src__apk.c.api.json",
+      "sha256": "1e7080c1a03b6e05e68f03c24482207ca2a5d7542a6da25146e992aac0aefc21"
+    },
+    {
+      "bytes": 15139,
+      "path": "cli-references/src__apk_database.h.api.json",
+      "sha256": "486790fa7691d216412c9af7735eaf980eb143f0d4c8d3c2806095e781d5e119"
+    },
+    {
+      "bytes": 3636,
+      "path": "cli-references/src__apk_extract.h.api.json",
+      "sha256": "1ab89e0e8232656f363851260464dd58b2538ddf00ec69bbc0c6065e80ff83ac"
+    },
+    {
+      "bytes": 7900,
+      "path": "cli-references/src__app_add.c.api.json",
+      "sha256": "a40fe58ddd40276f2483d7cb6e386e520661caa9ca27146c3bcdde63b92bd175"
+    },
+    {
+      "bytes": 12644,
+      "path": "cli-references/src__app_fetch.c.api.json",
+      "sha256": "b214c61e385bf949917b219c63247839c7be46a2ab37a7fcc2bf889a53878e20"
+    },
+    {
+      "bytes": 1203,
+      "path": "cli-references/src__app_query.c.api.json",
+      "sha256": "219b428f516d616068973aa7316bc567ecc5a3a00bc429d8ded05685311b0b88"
+    },
+    {
+      "bytes": 38523,
+      "path": "cli-references/src__commit.c.api.json",
+      "sha256": "283e07bffe2cf8d9998b57e425261b731347ffe2a12879caa5481020fc757391"
+    },
+    {
+      "bytes": 7704,
+      "path": "cli-references/src__context.c.api.json",
+      "sha256": "6c4033df983ecbd2351a8ccb0a8d07f18d3a534f8bd491a11f60a44f578a2717"
+    },
+    {
+      "bytes": 142508,
+      "path": "cli-references/src__database.c.api.json",
+      "sha256": "15719f02c8ef73240c633390d099a14cd8a98c2bfcd946f4817448ce092010c1"
+    },
+    {
+      "bytes": 16407,
+      "path": "cli-references/src__extract_v2.c.api.json",
+      "sha256": "707d704b8f815f4bb42feab3263951e98e19665518c42511607a99c939151458"
+    },
+    {
+      "bytes": 7596,
+      "path": "cli-references/src__io_url_libfetch.c.api.json",
+      "sha256": "8e55fcbf177b693bc0bcdc2928a493d8218300f037bffb77a0e5699e429dec32"
+    },
+    {
+      "bytes": 44257,
+      "path": "cli-references/src__package.c.api.json",
+      "sha256": "79776e2d5a80e41fc384d797a7439c43d68540f30308d49650af46f553a70707"
+    },
+    {
+      "bytes": 43193,
+      "path": "cli-references/src__query.c.api.json",
+      "sha256": "6468a67536b063c049738640338f5cf09ce987d6453b3497c53c8f6b7c04a590"
+    },
+    {
+      "bytes": 52475,
+      "path": "cli-references/src__solver.c.api.json",
+      "sha256": "134f9e1bd6f41b33b4a6e7f0a623a185dd60fa25bfd55cbb42c1489c5b41589f"
+    },
+    {
+      "bytes": 3276,
+      "path": "cli-references/tag-receipt.json",
+      "sha256": "b10b6d45aee5c318b11aa52eea810f52f07adad1e4d9b6e4e90ae5f26a4df5fd"
+    },
+    {
+      "bytes": 1727,
+      "path": "cli-references/tag.body",
+      "sha256": "b766afee3d411df83b8b79df5e7aae9422323bddd0dbb7bd027f11f29b73186a"
+    },
+    {
+      "bytes": 2276,
+      "path": "compatibility-spec.json",
+      "sha256": "0431e8ef9db0f83b86f6180f27f52eb1444b7810f7b910d195d0d85edbc64921"
+    },
+    {
+      "bytes": 1781,
+      "path": "launch-preflight-r1.json",
+      "sha256": "367185d0aa983777b0343b3ce0cc5523893d0bce77b9694234d8b2c75025c30e"
+    },
+    {
+      "bytes": 987,
+      "path": "metadata-qualification-final.json",
+      "sha256": "37a0980ad9c2fa8e9726a17450861659ff753c198fca3b3e58b98a6701dd4c8f"
+    },
+    {
+      "bytes": 1859,
+      "path": "metadata-qualification-r1.json",
+      "sha256": "3d9f1c89f0fa43f5c44de682246df2a4827da463806112ae307c976093ef6359"
+    },
+    {
+      "bytes": 1886,
+      "path": "metadata-qualification-r2.json",
+      "sha256": "0a1f8d280f24f7084efa5d03ff2ce2b75c62a8299cef9c1992d720f7d221a9a6"
+    },
+    {
+      "bytes": 862,
+      "path": "metadata-qualification-r3.json",
+      "sha256": "f536750d801cdea282c3e65ba841cf1b9c491eac254a11a8e964453c9305dd26"
+    },
+    {
+      "bytes": 1989,
+      "path": "peer-review/closed/frozen-review-manifest.json",
+      "sha256": "17490b7dc4129554373f4b5167ea75b25d16566664d02cb81c2564be1ad62442"
+    },
+    {
+      "bytes": 17398,
+      "path": "peer-review/closed/frozen-source-review.json",
+      "sha256": "c5ca8221f202339432db97d606542b548b3eb8f18f1a6fa8e8e116ae9511af3c"
+    },
+    {
+      "bytes": 2084,
+      "path": "peer-review/frozen-read-observations/apkVendorParity.json",
+      "sha256": "2600963a27f2d1ed3995dea5d71b70a495abba4b1a8cce882244092dd2f6b260"
+    },
+    {
+      "bytes": 28716,
+      "path": "peer-review/frozen-read-observations/compatFinalEvidence1.json",
+      "sha256": "f5e29b61ab812977dced794e6f5b0702143cdd5e75c3e99476703db829ecf736"
+    },
+    {
+      "bytes": 15123,
+      "path": "peer-review/frozen-read-observations/compatFinalReadGuard.json",
+      "sha256": "6f9886f9a432ae0c426b35a9575f2020e15b16af1218476fbd67cc92c2414385"
+    },
+    {
+      "bytes": 33192,
+      "path": "peer-review/frozen-read-observations/compatFixtureIdentityRead.json",
+      "sha256": "a1c902575cf2703ae000dc919c4e67ebe7f8e5e4f8cf63d6df994a327f0fe8e4"
+    },
+    {
+      "bytes": 16574,
+      "path": "peer-review/frozen-read-observations/compatFrozenBindings.json",
+      "sha256": "12350c60969b02e1f157f9abc35ac72bbe61ebb383cdd70d9e052b36ebcd68ae"
+    },
+    {
+      "bytes": 11576,
+      "path": "peer-review/frozen-read-observations/compatIdentityReferenceRead.json",
+      "sha256": "a8248e3a974d6643d580838096f10d6d782e9ba971c9368636b0ecabbbe6ae2b"
+    },
+    {
+      "bytes": 18795,
+      "path": "peer-review/frozen-read-observations/compatQueryFetchRead.json",
+      "sha256": "ab61ea49e6157e6ef2c115ec89cfe5909be146bfbb3fa5edffa18fd9b52a444e"
+    },
+    {
+      "bytes": 3829,
+      "path": "peer-review/frozen-read-observations/compatQueryWorldClosure.json",
+      "sha256": "4ee5570f32225bc0190003981ec7c3a707a4a110d014808e28abff460f81505a"
+    },
+    {
+      "bytes": 26421,
+      "path": "peer-review/frozen-read-observations/compatSwiftPreFreeze.json",
+      "sha256": "0ba4edbc04a3e59019b94b175706db38d61ddc133209ce4f9a8d3632f89d867d"
+    },
+    {
+      "bytes": 1308,
+      "path": "pure-controls.json",
+      "sha256": "26f4fccd34a265cd27fa258aeb0c4daa81d9e06cc0c9b2b44183d28b63459097"
+    },
+    {
+      "bytes": 5342,
+      "path": "pure-controls.stderr",
+      "sha256": "57f0b257a7115558ff5f7b926a1f63c06a3becbe425d3a89a163cb32e78d17b5"
+    },
+    {
+      "bytes": 0,
+      "path": "pure-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 591,
+      "path": "whitespace-disposition.json",
+      "sha256": "4eed5a1a118402af3d121f2091d188ab00bbd0ef6bc316cd638df4eef8c39f31"
+    }
+  ],
+  "owner": "upstream_gate",
+  "schema": 1,
+  "scope": "source-only ordinary package/tool fixture; no native execution or package download",
+  "supplementUTC": "2026-12-08T17:46:02.244398+00:00",
+  "timeUTC": "2026-12-08T17:38:14.761828+00:00"
+}

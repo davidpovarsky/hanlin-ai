@@ -1,0 +1,90 @@
+{
+  "acceptedRowsAdded": 0,
+  "boundOuter": {
+    "bytes": 4606,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "203e8ecde3827f63cad83ec3a136d837440e0278bd54fae2c0fde453cce2c0ba"
+  },
+  "currentRootCustodyRecomputedOrRelabeled": false,
+  "currentRootSuppliedAcceptedRows": 237,
+  "currentRootSuppliedUnresolvedRows": 29,
+  "executionStatus": "NOT_RUN",
+  "historicalSourceAcceptedRows": 234,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 19518,
+    "disposition": "SOURCE_ONLY_NO_BLOCKING_FINDING_PENDING_ROOT_CONTROLLED_COVERAGE_AND_DISPATCH_DECISION",
+    "logicalName": "openssl-location-retention-source-review.json",
+    "manifest": {
+      "bytes": 339,
+      "sha256": "07b4825d09921048e4f361a9e6a5e7365311de48e200b514d237ef7fac3c816e"
+    },
+    "sha256": "ad7468f103a2466f294a08200090ad3254dfa6ccc16ca84ab7672fc7f7d4d2e0"
+  },
+  "locationRetentionScope": {
+    "newControlsExecuted": 0,
+    "newControlsListed": 8,
+    "originalAuxvPatchNotRecounted": true,
+    "rawLocationValuesPrivateOnly": true,
+    "rawValueByteLimit": 8192,
+    "redirectsFollowed": 0,
+    "rootMustRecordControlledOutcomeBeforeActualAuthorization": true,
+    "singleOriginalRequest": true
+  },
+  "originalControlsPreserved": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared fresh output/outer paths are held in private bindings. They were not probed or created. The source delta uses one absolute fixed operand in the original Path join expression.",
+  "preparedAtUTC": "2026-12-09T11:57:22.921777+00:00",
+  "rootOwnsFutureAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+  "sourceCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+  "sourceReferences": {
+    "collect_openssl_source.py": {
+      "bytes": 33152,
+      "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+      "logicalPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+      "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+    },
+    "collector-delta.patch": {
+      "bytes": 4450,
+      "gitBlobID": "35f55c01594e258163a3013635f3e5efd886bdc2",
+      "logicalPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collector-delta.patch",
+      "sha256": "b277057c10fe3ef85802838a7f9eb92668d3d17e1edd343e5a8251045ec04fbd"
+    },
+    "manifest.json": {
+      "bytes": 1959,
+      "gitBlobID": "4b015bd3bdaf68ecc874e299d776951ef479af81",
+      "logicalPath": "docs/runtime/linux/openssl-location-retention-source-20261209/manifest.json",
+      "sha256": "ab03399ab826afe28feda919e383d76589f7ff0b30df668f6606fcdbee512e3d"
+    },
+    "plan.json": {
+      "bytes": 11947,
+      "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+      "logicalPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
+      "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+    }
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureRootAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "maximumOwnedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE"
+}

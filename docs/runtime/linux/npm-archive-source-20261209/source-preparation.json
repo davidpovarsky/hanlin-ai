@@ -1,0 +1,30 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "author": "/root",
+  "authoringHistory": {
+    "actualOutputOrCapacityProbes": 0,
+    "collectorImportsOrExecutions": 0,
+    "descriptions": [
+      "The first authoring command required an entirely empty root status and stopped on the preexisting storage ownership marker; the original root-intake exact-marker exception was reused without modifying that marker.",
+      "The new --no-checkout worktree had an empty index; preparation stopped before writing source files, then initialized only its owned index using read-tree -mu HEAD and the existing sparse pattern."
+    ],
+    "privateHistoryRetained": true,
+    "sourceOnlyStops": 2,
+    "sourcePreparationResultsPreserved": true
+  },
+  "baseRoot": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "custodyAdded": 0,
+  "distributionAllowed": false,
+  "executionMode": "MAIN_SESSION",
+  "networkRequests": 0,
+  "outputOrCapacityProbes": 0,
+  "preparedUTC": "2026-12-09T05:49:33.694244+00:00",
+  "productAcceptance": false,
+  "publicScope": "docs/runtime/linux/npm-archive-source-20261209",
+  "schema": 1,
+  "state": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "targetImports": 0,
+  "testsExecuted": 0
+}

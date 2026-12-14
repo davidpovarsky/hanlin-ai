@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+    "--",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.010259457999999944,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.813804+00:00",
+  "startedUTC": "2026-12-09T01:42:17.803562+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/executed-typescript-fixture-old-tree.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 124,
+    "path": "commands/executed-typescript-fixture-old-tree.stdout",
+    "sha256": "a1a31a2ad9cd776aca3e3f418062b70d30a962cf86f0f3fec634654661ee50a9"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

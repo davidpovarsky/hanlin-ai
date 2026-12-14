@@ -1,0 +1,47 @@
+{
+  "actualCollectionExecuted": false,
+  "collector": {
+    "bytes": 46452,
+    "relativePath": "docs/runtime/linux/ada-retained-notice-source-20261209/collect_ada_source.py",
+    "sha256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25"
+  },
+  "collectorDelta": {
+    "bytes": 13503,
+    "relativePath": "docs/runtime/linux/ada-retained-notice-source-20261209/collector-delta.patch",
+    "sha256": "e6f37b3f31d32e50475c9709f6fc975a313fa81feddfd4c0ab8dcb77a00e3a5c"
+  },
+  "independentProfilePeer": {
+    "copiedIntoSafeBundle": false,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "manifestBytes": 293,
+    "manifestSHA256": "0b0b9a817ad0ab6a4d4af14069a6c0d969812ef285fae2f47c9dce206e421905",
+    "reportBytes": 13495,
+    "reportSHA256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2",
+    "sourceCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6"
+  },
+  "originalProfileHistoryPreserved": true,
+  "plan": {
+    "bytes": 14156,
+    "relativePath": "docs/runtime/linux/ada-retained-notice-source-20261209/plan.json",
+    "sha256": "85e550835a53ff2d9f348a570602a64290f553e506cbf3a1a997dd971aad21e5"
+  },
+  "retainedLocalInspection": {
+    "maximumNewGETAttempts": 0,
+    "positiveControlOrInitialOperationPassClaimed": false,
+    "priorAdaCustodyAdded": 0,
+    "priorAdaOperationRemainsFailed": true,
+    "state": "NOT_RUN"
+  },
+  "reviewedRetainedNoticeGuardBoundByExactCollectorIdentity": true,
+  "schema": 1,
+  "sourceCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+  "sourceFrozenStatePreserved": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_PEER_AND_ROOT_LOCAL_INSPECTION_ADMISSION",
+  "sourceManifest": {
+    "bytes": 4434,
+    "sha256": "6a2f3709a58c178f312dfca050ac84ee042d0a43749336edec986b122a70dfce"
+  },
+  "sourceParent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+  "sourcePrefix": "docs/runtime/linux/ada-retained-notice-source-20261209",
+  "sourceReferenceAuthenticationRepeated": false,
+  "sourceWorktreeMutated": false
+}

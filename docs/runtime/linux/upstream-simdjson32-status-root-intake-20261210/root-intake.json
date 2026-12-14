@@ -1,0 +1,116 @@
+{
+  "acceptedEvidenceFiles": [
+    {
+      "bytes": 15877,
+      "path": "docs/runtime/linux/upstream-official-status-refresh-20261210/upstream-official-status-refresh.json",
+      "sha256": "dd16489eb1c71e12eb2f16f282c34ceafb2aa816633b8999b50030f2ae0e0f59"
+    },
+    {
+      "bytes": 3610,
+      "path": "docs/runtime/linux/upstream-official-status-refresh-20261210/README.md",
+      "sha256": "26393ec7a71de07fcc1f44e92413ab1e36f939518d116bca98ee7e0d4f17b8bc"
+    },
+    {
+      "bytes": 359,
+      "path": "docs/runtime/linux/upstream-official-status-refresh-20261210/manifest.json",
+      "sha256": "7040cd3ea2d037c003afdf0062c363ef2786164c9c7291a983594babc2c40a2f"
+    },
+    {
+      "bytes": 4610,
+      "path": "docs/runtime/linux/simdjson32-nonadmission-saved-peer-20261210/simdjson32-nonadmission-saved-review.json",
+      "sha256": "31ab4606ec0a8775269b9d9bb107d5f22c65de945349f52c8d2d4819c088f0bc"
+    },
+    {
+      "bytes": 196,
+      "path": "docs/runtime/linux/simdjson32-nonadmission-saved-peer-20261210/manifest.json",
+      "sha256": "850b44988f3e4b4c1f05d89e976f028f6331cb73b32e9908ba3e542e81c70e71"
+    },
+    {
+      "bytes": 5306,
+      "path": "docs/runtime/linux/simdjson32-current-original-outer-source-peer-20261210/simdjson32-current-original-outer-source-review.json",
+      "sha256": "5575e7eb2affde9eac3d6132619a4984701212b04ed7756a8953c342d45db2fb"
+    },
+    {
+      "bytes": 229,
+      "path": "docs/runtime/linux/simdjson32-current-original-outer-source-peer-20261210/manifest.json",
+      "sha256": "3bbdc9f89b62c2634746da50a8e8c9ac106cc31a77025077994514f82e26e853"
+    }
+  ],
+  "canonicalBase": "53440f4292df057408a29022798ebc4f933bdcee",
+  "currentAcceptedCustody": 240,
+  "kind": "RootAcceptanceOfClosedSourceStatusEvidence",
+  "limits": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "noEngineRemovedOrReplaced": true,
+    "noNewRuntimePermissionQueueOrPackageManager": true,
+    "noProductChange": true,
+    "noSignedBuildOrTestFlight": true,
+    "noSourceCustodyOrLicensePromotion": true,
+    "noWholeProductBenchmarkOrFunctionalIntegrationClaim": true
+  },
+  "newCustodyRows": 0,
+  "nonAdmission": {
+    "includesFullOriginalOSReserve": true,
+    "independentPeer": "CLOSED_NO_BLOCKING_FINDINGS",
+    "knownSubsetRequiredRAMBytes": 7918845952,
+    "minimumSavedAvailableRAMBytes": 6858014720,
+    "noFutureAdmission": true,
+    "noOwnerForecastLoweredOrReleased": true,
+    "notAnExhaustiveCurrentLedger": true,
+    "rootCoordinatorAndUnjoinedAdditionalForecastsExcludedFromNegativeLowerBound": true,
+    "savedObservationUTC": [
+      "2026-12-10T10:35:09.692984+00:00",
+      "2026-12-10T10:35:10.694653+00:00"
+    ],
+    "shortfallBytes": 1060831232,
+    "status": "NOT_ADMITTED_AT_SAVED_OBSERVATIONS"
+  },
+  "officialUpstream": {
+    "binaryPayloadsDownloaded": false,
+    "distributionLicenseApproved": false,
+    "existingUpdaterActivation": "HISTORICAL_NOT_ACTIVATED_CURRENT_CREDENTIAL_STATE_UNOBSERVED",
+    "existingUpdaterRegressionResultsNotRerun": true,
+    "independentBinarySignaturesVerified": false,
+    "observedMain": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "packagingCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "refreshOnly": true,
+    "repository": "swipt-automation/SwiptermKit",
+    "version": "0.2.2026120804"
+  },
+  "preservedAuthority": {
+    "bytes": 11660,
+    "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/root-intake.json",
+    "sha256": "6b8c8919f9c265b441813037f78fc5b66aabe881a5548271448d3e148ebb1752"
+  },
+  "preservedRemainingVector": {
+    "bytes": 4877,
+    "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/remaining26-identities.json",
+    "sha256": "55cd6232e769c144676f979b787b31cc9d13fae215cf2f68932b9e93a331782f"
+  },
+  "schemaVersion": 1,
+  "sourceStatus": {
+    "actualExecuted": false,
+    "allFrozenSourceBodiesPreserved": true,
+    "bytes": 91743,
+    "collectorSHA256": "8ce313fc696fa7a382dad7ce2c4368fd26b6a96af571bf7a9e43994387f05321",
+    "currentOuterSHA256": "be90bc6d93d665a336575f0a1061acbfc31f821001dd99aa99f2b0c9b12a3217",
+    "earlier8MiBFailurePreserved": true,
+    "files": 14,
+    "independentSourcePeer": "CLOSED_NO_BLOCKING_SOURCE_FINDINGS",
+    "joinedCommit": "d2b9d1a1c3e9ef476eebedfbad7c98a2c0538a45",
+    "originalSourceBranchPreserved": true,
+    "outerChangedLiteral": "expectedHead",
+    "outerChangedSites": 1,
+    "parents": [
+      "975338f629abc432ee8f0e1677c0e9d7f881e4c4",
+      "53440f4292df057408a29022798ebc4f933bdcee"
+    ],
+    "planSHA256": "d2824594a70e09f04e76c27da3db35d1a96792b5bb5ffbb1dd17342bf151bff3",
+    "sourceCommitPublicationClaim": false
+  },
+  "status": "EVIDENCE_ONLY_NO_NEW_CUSTODY",
+  "totalLiteralRows": 266,
+  "unresolved": 26
+}

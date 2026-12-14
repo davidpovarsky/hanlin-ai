@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "scope": "Attributed source-only four-profile review plus original retained observations/readers; excludes this manifest",
+  "files": [
+    {
+      "path": "four-gzip-profile-source-review.json",
+      "bytes": 20034,
+      "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+    },
+    {
+      "path": "../four-gzip-source-observations/bzip2-recovered-source-and-plan.json",
+      "bytes": 42236,
+      "sha256": "368a9cc128b0de7ef9f8f63aa5043e77ff0cbcdc50e186ab68b09f8c2ea0d0cc"
+    },
+    {
+      "path": "../four-gzip-source-observations/derived-complete-profiles.json",
+      "bytes": 170708,
+      "sha256": "5a03865165d17503b0acad31958d71d5375c2bed99014930dcbeabc452008835"
+    },
+    {
+      "path": "../four-gzip-source-observations/derived-review-bindings.json",
+      "bytes": 10150,
+      "sha256": "ba88986e4105205c2ba795a74ea2bbd3f33295f5e3589f03c92929ba5fc49fd9"
+    },
+    {
+      "path": "../four-gzip-source-observations/exact-retained-reference-bindings.json",
+      "bytes": 66385,
+      "sha256": "eda5845c6be65b018bf899f8e179e1fb62ac7a7ee5e76c4efec530196d5abb74"
+    },
+    {
+      "path": "../four-gzip-source-observations/frozen-inventory-and-batch-plan.json",
+      "bytes": 41937,
+      "sha256": "87e86edbab02a8785f30c4f3611ec6ea5798d3eac708ae88cb7fe1aded784aa3"
+    },
+    {
+      "path": "../four-gzip-source-observations/frozen-source-reuse-and-plans.json",
+      "bytes": 128193,
+      "sha256": "e366806086128aaff237e336aa55b67ddae5ab90a932fac6bec3a31956830703"
+    },
+    {
+      "path": "../four-gzip-source-observations/partial-transport-recovery.json",
+      "bytes": 126751,
+      "sha256": "dc06f6affe8a4265c71ef20cf7f9a9539e9c10eb4e8ec525324198948a595386"
+    },
+    {
+      "path": "../four-gzip-source-observations/review-derivation.py",
+      "bytes": 9301,
+      "sha256": "387b9e4c5d9e01d0b898d996ea1267165137dbcc11e638e81faa15e83b64374a"
+    },
+    {
+      "path": "../four-gzip-source-observations/review-reader-disposition.json",
+      "bytes": 1667,
+      "sha256": "bfc661fd8ff7c484a55a76cb356cc1ad695cd8719cf0f65cd50d3e46fd21feb2"
+    }
+  ],
+  "fileCount": 10,
+  "totalBytes": 617362
+}

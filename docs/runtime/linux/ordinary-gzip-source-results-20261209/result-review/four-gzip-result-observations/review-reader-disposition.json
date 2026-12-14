@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "scope": "Local retained-record review-reader correction only; no change to actual results",
+  "initialReader": "derive-four-result-bindings.py",
+  "initialResult": "KeyError:path while treating all73 private-custody retainedTextFiles entries as public-path copies. No derived success file was written by that failed invocation.",
+  "correction": "The actual closed schema contains69 public text payloads plus4 intentional references to the one canonical source-review report. A distinct r2 reader verifies all69 against committed payload hashes and all4 against the exact20,034B/11e674c3 canonical reference; nothing is silently skipped.",
+  "correctedReader": "derive-four-result-bindings-r2.py",
+  "correctedResult": "PASS on saved immutable records only. Original reader and failure output remain unchanged.",
+  "requestsOrCollectorsRepeated": 0,
+  "rawArchiveAccess": 0,
+  "sourceCodeOrNativeExecution": 0
+}

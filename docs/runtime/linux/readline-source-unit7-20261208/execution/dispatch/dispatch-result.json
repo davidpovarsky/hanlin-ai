@@ -1,0 +1,54 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "579a452ef1b8d75661f8226527f3373d410ff212",
+    "--expected-plan-sha256",
+    "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+  ],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 5992,
+    "sha256": "d21f4b041aec5159a7e7ed6bf4a2ae2b1ded02ef1de50620cc1ad837d9eba0b6"
+  },
+  "collectorSHA256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "elapsedSeconds": 1.8836528339999998,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/tmp"
+  },
+  "exitCode": 0,
+  "expectedCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+  "finishedUTC": "2026-12-08T23:26:08.831662+00:00",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "pgid": 35094,
+  "pid": 35094,
+  "planSHA256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+  "planUnchangedAfter": true,
+  "retryCount": 0,
+  "rootReviewSHA256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-08T23:26:06.947849+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_READLINE_ORIGINAL_SOURCE"
+}

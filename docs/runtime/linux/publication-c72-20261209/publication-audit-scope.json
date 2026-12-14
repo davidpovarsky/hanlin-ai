@@ -1,0 +1,82 @@
+{
+  "allProductFlagsRemainFalse": true,
+  "auditedPublicationIncrement": {
+    "bytes": 1672912,
+    "deletedPaths": 0,
+    "documentationOnly": true,
+    "textFiles": 237,
+    "utf8AndNULFree": true
+  },
+  "capturedOwnerRevisions": {
+    "capturedUTC": "2026-12-09T05:30:18.153748+00:00",
+    "historicalExpectedRefsRetained": true,
+    "newLiveOwnerQueryByAcceptedAudit": false,
+    "observedRefs": {
+      "refs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+      "refs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+      "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3": "41f0a8c45c9256f29550197670ad12e991b9827d"
+    }
+  },
+  "closedSourceReconciliation": {
+    "historicalLabelsPreserved": true,
+    "incrementalOwnerPaths": 205,
+    "manifest": {
+      "bytes": 19192,
+      "logicalName": "reconciliation/manifest",
+      "sha256": "c1303cf130855a6f18e10cba8aadcb694edefbf79a8e07c2a1743ff451188fbf"
+    },
+    "newObservedRevision": "41f0a8c45c9256f29550197670ad12e991b9827d",
+    "noRuntimeAcceptanceTransfer": true,
+    "oldAndNewHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "oldQualifiedRevision": "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+    "report": {
+      "bytes": 33150,
+      "logicalName": "reconciliation/report",
+      "sha256": "23edcee45d378388d8f5122c4d8a15150a0ff588b050ba3de22237a42f864b8a"
+    },
+    "selectedSourcesEqual": 6,
+    "sourceQualificationOnly": true,
+    "status": "SOURCE_RECONCILIATION_CLOSED",
+    "testsExecuted": 0
+  },
+  "comparisonInterpretation": "Exact saved path-set/source equality only; no whole-repository equivalence or additional runtime/CI acceptance.",
+  "head": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "historicalCIReuse": {
+    "attempt": 1,
+    "newCICoverageClaimed": false,
+    "runID": 48150539677,
+    "unchangedConsumedFiles": 39,
+    "wholeRuntimeTreeEqualityClaimed": false
+  },
+  "inventoryScope": {
+    "explicitAdditionalInputsUnchanged": 5,
+    "originalExclusionsPreserved": true,
+    "originalR4SelectorCorrectionPreserved": true,
+    "pathsAndBlobsUnchanged": 1935,
+    "sourceHead": "82b485c3a96feb708811d2b9c670e8979455ff87"
+  },
+  "limits": [
+    "Original audit and reconciliation were not rerun.",
+    "Historical CI covers the same 39 explicitly consumed files, not the entire Runtime tree.",
+    "All product, distribution, physical-device and automatic-routing acceptance remains false."
+  ],
+  "monitorPayloadSHA256Unchanged": true,
+  "ownedPathComparison": {
+    "allOwnedPaths": 8868,
+    "miniAppsCurrent": "41f0a8c45c9256f29550197670ad12e991b9827d",
+    "miniAppsOriginalBase": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "otherOwnerChangesIntegrated": false,
+    "otherOwnerPaths": 794,
+    "overlapWithAllOwned": [],
+    "overlapWithPublication": [],
+    "publicationPaths": 237
+  },
+  "previousPublishedHead": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+  "protectedProductScopesEqualApp160": 5,
+  "savedAudit": {
+    "bytes": 145202,
+    "logicalName": "audit",
+    "sha256": "5c2c5c332110addd719cfd4eb7a389025310621f285e7f941cb7cb33975d3eb2"
+  },
+  "schema": 1
+}

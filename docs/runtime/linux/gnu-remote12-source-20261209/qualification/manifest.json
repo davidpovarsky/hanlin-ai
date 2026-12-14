@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "bytes": 1835,
+      "gitBlobID": "bf562b454890f72534ad1d55eb15389bceaa01da",
+      "path": "README.md",
+      "sha256": "00bcb28806a2e3de5c16ffb91ea4d1dbfa1206fbaedcac29e8f6b04bc0105eb2"
+    },
+    {
+      "bytes": 7946,
+      "gitBlobID": "1b146b989e351e11c994ad637e489eea6bf0e969",
+      "path": "canonical-references.json",
+      "sha256": "c5333f0384ff1e7f5d389adca1dee15a98a54277c65dc1c86fe3419c677dcfcf"
+    },
+    {
+      "bytes": 15234,
+      "gitBlobID": "fd0589bb52fcac34fef0d38ff5c650ca974bf0a2",
+      "path": "fixed-patch-map.json",
+      "sha256": "41b3c05c159d2fee91f54643cf50319ec4bbf927960af2d5137e084fdb9af192"
+    },
+    {
+      "bytes": 11165,
+      "gitBlobID": "39471b0fbaaae377ab7c8de137f19cb45ec9c15a",
+      "path": "qualification.json",
+      "sha256": "fd47d33851e09d1ad9c40eaa3931d71695b9f7ee1a4b5a7f2ee5a18a43f09aad"
+    },
+    {
+      "bytes": 20568,
+      "gitBlobID": "b843cb259b627c97177268051eddc0f564e39fee",
+      "path": "recipe-bindings.json",
+      "sha256": "8a0986b0dce02c29059cbcf484cb05789a2a741840e1416dc08c200e60b39ba3"
+    },
+    {
+      "bytes": 7854,
+      "gitBlobID": "d06f4c1ca5ef94dbdfe8d2a207cd5a7f8d86879f",
+      "path": "transport-reuse.json",
+      "sha256": "0b71ef951ea7eaedd3479849320ab01e4144194330c03d1f1522a2ba005663ad"
+    }
+  ],
+  "payloadBytes": 64602,
+  "payloadFiles": 6,
+  "schema": 1,
+  "scope": "Safe source-only qualification; excludes itself"
+}

@@ -1,0 +1,32 @@
+test_changed_raw_output_prevents_retirement (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_duplicate_identity_rejected (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_exact_balanced_35_pairs (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_failed_root_is_retained (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_missing_invocation_cannot_be_replaced_or_ignored (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_only_successful_owned_root_is_retired (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_symlink_cannot_redirect_retirement (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_template_storage_rejects_symlink (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_wrong_inode_or_owner_preserves_root (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_wrong_pair_order_or_phase_rejected (test_vmm_benchmark.CampaignAndCustodyControls) ... ok
+test_actual_0804_receipts_keep_all_three_old_source_labels_visible (test_vmm_benchmark.IdentityControls) ... ok
+test_changed_producer_or_asset_rejected (test_vmm_benchmark.IdentityControls) ... ok
+test_false_consumed_identity_rejected (test_vmm_benchmark.IdentityControls) ... ok
+test_modified_source_rejected (test_vmm_benchmark.IdentityControls) ... ok
+test_old_receipt_cannot_bind_new_package (test_vmm_benchmark.IdentityControls) ... ok
+test_resolved_old_package_rejected (test_vmm_benchmark.IdentityControls) ... ok
+test_wrong_actual_binary_rejected (test_vmm_benchmark.IdentityControls) ... ok
+test_changed_external_binding_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+test_duplicate_json_status_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+test_incomplete_output_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+test_missing_negative_boolean_or_nonfinite_phase_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+test_native_raw_historical_label_is_preserved (test_vmm_benchmark.ReceiptControls) ... ok
+test_nonzero_or_boolean_exit_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+test_silently_rewritten_native_label_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+test_vmm_original_route_and_configuration (test_vmm_benchmark.ReceiptControls) ... ok
+test_vmm_wrong_kernel_pairing_or_confinement_claim_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+test_wrong_workload_or_rootfs_rejected (test_vmm_benchmark.ReceiptControls) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.040s
+
+OK

@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "state": "CLOSED",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_NGHTTP2_ORIGINAL_LOCATION_DIAGNOSTIC_COMPOSITION",
+  "scope": "Different-author inert source and saved-metadata review of the new primary-header diagnostic composition. This review grants no publication, admission, HTTP operation, redirect follow or custody acceptance.",
+  "subject": {
+    "authorFreeze": {
+      "bytes": 6702,
+      "sha256": "53d1523f543aa20f6abd93a7381ee824296d75adeb684be3a7d135e35c231901"
+    },
+    "authorManifest": {
+      "bytes": 14152,
+      "sha256": "54a551c4c27536b57a034e1046931f3b607cf31e9b513ba7f4b8fe9ab3d21d30",
+      "payloadFiles": 73,
+      "payloadBytes": 525613
+    },
+    "collector": {
+      "bytes": 37856,
+      "sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f"
+    },
+    "plan": {
+      "bytes": 18427,
+      "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013"
+    },
+    "entry": {
+      "bytes": 8115,
+      "sha256": "a191fa10b22d6db4df8fa1b4e6e6f534edc5a0bcb6e78649d775f6e3d2cd70c5"
+    },
+    "diagnosticPolicy": {
+      "bytes": 1989,
+      "sha256": "89fe13f8d43f128fa4f9d4507eddbc764c71a657bceedd2d48a4bf4f07652673"
+    },
+    "references": {
+      "bytes": 2848,
+      "sha256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94"
+    },
+    "collectorDelta": {
+      "bytes": 5864,
+      "sha256": "a68459851ba188f24ebaa2d38b4776ebcd8c78b63e8dd53cee50b91abccc97e7"
+    },
+    "candidateFiles": 12,
+    "candidateBytes": 101645
+  },
+  "sourceLineage": {
+    "closedNghttp2HostedCollector": {
+      "bytes": 34875,
+      "sha256": "4c07e0ecb67ab3aaa083cf6e44e8ea28f494bec2eb3868289b96c0164524ca5c"
+    },
+    "closedNghttp2HostedSourcePeer": {
+      "bytes": 15842,
+      "sha256": "e8df6c1f26068770758f9da7f8b64c97f7737070e6a17ef4aa38a0a4b09065de"
+    },
+    "recoveredCAresDiagnosticCollector": {
+      "bytes": 33877,
+      "sha256": "8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e"
+    },
+    "rootSelectedComposition": "Four fixed identity/docstring changes plus the original diagnostic cap, Location capture, nonaccepting early return and main guard. The complete nghttp2 collector is retained.",
+    "actualCAresDiagnosticPeerBody": "UNAVAILABLE_IN_RECOVERED_SIX_FILE_VECTOR",
+    "peerQualification": "The recovered C-ares reuse proof and older Libpsl review identities are historical attribution. This review independently compares the captured source blocks and does not assert that the unavailable C-ares peer body was read."
+  },
+  "independentChecks": {
+    "completeForwardInverse": {
+      "transformationSteps": 8,
+      "exactOriginalAndCandidateBytes": true,
+      "intermediateIdentitiesAndOccurrenceCounts": true,
+      "exactUnifiedDiff": true
+    },
+    "donorBlocks": {
+      "location": {
+        "bytes": 2118,
+        "sha256": "79a1c24a1c109da0239fa4a483d6fb080423360fe602bfde04a6378184312a15",
+        "exactDonorSubstring": true
+      },
+      "cap": {
+        "bytes": 24,
+        "sha256": "72c3995e923e145aa161fae48b6725129099c41579de7b2b32d89888b2f0458d",
+        "exactDonorSubstring": true
+      },
+      "originalEarlyReturn": {
+        "bytes": 596,
+        "sha256": "559a52ac67d0e0bc16f16a19978676c67b256673ac44fff959301d4810fadc09"
+      },
+      "nghttp2EarlyReturn": {
+        "bytes": 597,
+        "sha256": "2f9d307529f177e91d6262f39c86c5e4bc30a90094984e0f3c1c994645136c90",
+        "change": "Only package label"
+      },
+      "mainGuard": {
+        "bytes": 200,
+        "sha256": "d7e27f38cf2f5ffc50a5a460efa22786e1830ab11fd4d7100dd66311dca59724",
+        "exactDonorSubstring": true
+      }
+    },
+    "unchangedSource": {
+      "definitions": 16,
+      "imports": 18,
+      "originalNumericTokenSpellings": 140,
+      "onlyChangedDefinitions": [
+        "collect",
+        "main"
+      ],
+      "fullAuthenticatorByteExact": true,
+      "originalTwoPkgverCardinalityAndEmptyContinuationGuardPreserved": true,
+      "completeXZAndTarDefinitionsByteExact": true,
+      "originalArchiveBodyTailByteExact": true,
+      "collectFinallyAndMainFailureFinallyBodiesByteExact": true,
+      "allOriginalAssignmentsExceptTwoDesignatedPathsExact": true,
+      "numericMethod": "Exact original token sequence after removing only the four copied diagnostic spans; the full eight-step inverse independently reproduces all original source bytes."
+    },
+    "metadata": {
+      "planSerializedForwardInverseOperations": 41,
+      "entrySerializedForwardInverseOperations": 29,
+      "diagnosticPolicySerializedForwardInverseOperations": 1,
+      "allSerializedForwardInverseBytesExact": true,
+      "preFreezeWordingRecordsPreservedAndInverted": 8,
+      "referenceBindingsAndXZPolicyByteExact": true,
+      "inheritedArchivePolicyByteExact": true,
+      "candidateManifestAndTwelveFilePublicationVectorExact": true,
+      "pureByteGitBlobIdentitiesVerified": true,
+      "runtimePlanKeys": [
+        "expectedSHA512",
+        "maximumLocationValueBytes",
+        "outputDirectory",
+        "primaryLocationDiagnosticOnly",
+        "referenceBindingsSHA256",
+        "url",
+        "xzCodecPolicy"
+      ],
+      "committedRuntimeFiles": 3,
+      "referenceDocuments": 7,
+      "referenceDeclaredBytes": 627256,
+      "originalReferenceReadProtocolPreserved": true,
+      "originalChildEnvironmentKeys": 9,
+      "environmentChange": "Only the designated diagnostic temporary-directory binding",
+      "fixedEntrySourcePlanAndPathJoinsExact": true
+    }
+  },
+  "behavioralReview": {
+    "maximumPrimaryGETAttempts": 1,
+    "redirects": 0,
+    "retries": 0,
+    "alternateURLs": 0,
+    "originalPrimaryURLAndHostAndRequestHeadersUnchanged": true,
+    "originalHeaderReturnedStringAccountingLimit": 65536,
+    "headerAccountingQualification": "This is the original sum of returned header-name and value string lengths plus separators. It is not a new raw-wire byte cap.",
+    "maximumRetainedSingleLocationUTF8Bytes": 8192,
+    "locationValueSemantics": "UTF-8 encoding of each unchanged HTTPResponse.getheaders value; no claim of raw HTTP wire-byte retention.",
+    "outcomes": [
+      {
+        "condition": "No Location field",
+        "result": "NO_LOCATION_FIELD",
+        "completeValueRetained": false
+      },
+      {
+        "condition": "Exactly one field with UTF-8 length from0 through8192",
+        "result": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+        "completeValueRetained": true
+      },
+      {
+        "condition": "Exactly one field longer than8192 UTF-8 bytes",
+        "result": "SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED",
+        "completeValueRetained": false
+      },
+      {
+        "condition": "Multiple fields",
+        "result": "MULTIPLE_LOCATION_FIELDS_VALUES_NOT_RETAINED",
+        "completeValueRetained": false
+      }
+    ],
+    "privacy": "A complete value is written only to the original private evidence record. Receipt/stdout carry status, count, outcome and byte/hash identity. Location is not added to the safe-header allowlist.",
+    "noDestinationParsingNormalizationSelectionOrContact": true,
+    "originalContentLengthMultiplicityAndIntegerParsingBeforeReturn": true,
+    "completionQualification": "Completion requires admitted headers, successful private capture, the unchanged Content-Length field parsing and normal deadline/closeout completion. Any header, capture, timeout or closeout error remains FAILED even when a private trace already exists.",
+    "responseStatusQualification": "A completed diagnostic may describe HTTP200, HTTP302 or another status. No status, empty value, retained Location or zero exit grants archive acceptance or a valid follow destination.",
+    "bodyReadAndArchiveBranch": "The direct return precedes every application-body read/open, body digest, rename and archive inspection. The original HTTP200-only archive branch remains byte-exact and unreachable through this diagnostic.",
+    "mainGuardQualification": "The standard-library lzma import and original XZ policy guard remain prerequisites. The XZ policy guard executes in main before the added diagnostic guard and collect; codec/tar processing is unreachable after the diagnostic return.",
+    "sourceCustodyQualified": false,
+    "archiveCollectionAttempted": false
+  },
+  "bounds": {
+    "originalCompressedCapBytes": 8388608,
+    "originalExpandedCapBytes": 67108864,
+    "originalInventoryCapBytes": 8388608,
+    "originalNoticeCapBytes": 4194304,
+    "originalOwnedStorageBytes": 100663296,
+    "originalFreeMarginBytes": 67108864,
+    "originalTotalOwnedAndMarginForecastBytes": 167772160,
+    "originalRAMForecastBytes": 1073741824,
+    "hardQuotaClaim": false,
+    "requestSeconds": 120,
+    "workSeconds": 570,
+    "closeoutReserveSeconds": 30,
+    "originalOuterWaitSeconds": 600,
+    "originalTERMSeconds": 10,
+    "originalKILLSeconds": 5,
+    "prospectiveExternalSeconds": 660,
+    "qualification": "Original caps and deadlines are retained. Body/archive caps are dormant on the header-only path. Forecasts do not establish current resources, admission or hard enforcement."
+  },
+  "evidenceAndHistory": {
+    "exactCapturedFilesIncludingAuthorManifestAndFreeze": 75,
+    "exactCapturedBytes": 546467,
+    "originalSourceMetadataSnapshots": 19,
+    "originalSourceMetadataBytes": 179357,
+    "rawInputBytesAndNumericSpellingsPreserved": true,
+    "runtimeReferenceBodiesReopened": false,
+    "earlierNghttp2HTTP302Failure": "Preserved as the prior terminal nonaccepting operation. No failed actual, Location or inaccessible receipt was re-read or reconstructed for this peer.",
+    "originalDonorRecovery": "Captured metadata retains the initial ordinary-read internal error and separately authorized identical ordinary-read recovery. This peer made no host or API request.",
+    "deniedDispatchReceipt": "Untouched. No alternate read, permission change or reconstruction.",
+    "preFreezeEntryClarification": "The first eight metadata records remain exact. The final entry clarifies that the XZ policy guard executes before collect; collector and plan bytes were unchanged by that wording correction.",
+    "authorSubmissionHistory": "The submission parse stop before writes and display-only truncation remain retained author history.",
+    "reviewerHistory": "One metadata-display command assumed a list where an indexed record used a dictionary and stopped with KeyError0. The retained schema corrected that display only. No source finding or target execution resulted. Complete cached reader output resolved display truncation.",
+    "originalAuthorityLabels": "Inherited240/266/26,241/266/25, prior source-parent and GCP/archive policy annotations remain historical. The separate242/266/24 diagnostic context is root-supplied and adds0."
+  },
+  "readiness": {
+    "sourceCommit": null,
+    "sourceBaseCommit": null,
+    "outer": "NOT_AUTHORED",
+    "workflow": "NOT_AUTHORED",
+    "actual": "NOT_RUN",
+    "admission": false,
+    "sourcePeerOnly": true,
+    "pendingRootOwnedWork": [
+      "Publish the exact diagnostic source using a freshly qualified genuine parent.",
+      "Bind and independently review the original UNIT7 outer and existing hosted workflow with fixed diagnostic source, plan and peer identities.",
+      "Bind the correct existing genuine nghttp2 reference transport and preserve the original authentication checks.",
+      "Obtain fresh hosted readiness and resource admission, then make any separately selected bounded diagnostic invocation and retain private output."
+    ]
+  },
+  "operations": {
+    "targetImports": 0,
+    "targetCompilation": 0,
+    "tests": 0,
+    "authenticator": 0,
+    "codec": 0,
+    "nativeGit": 0,
+    "HTTP": 0,
+    "hostOrAPI": 0,
+    "archiveOrPackOpen": 0,
+    "permissionWorkarounds": 0,
+    "sourceMutations": 0,
+    "publication": 0,
+    "actualDispatch": 0
+  },
+  "rootContext": {
+    "accepted": 242,
+    "total": 266,
+    "unresolved": 24,
+    "custodyDelta": 0,
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "authority": "Root retains sole acceptance, publication, admission and actual authority."
+  },
+  "authorCorrectionRequested": false
+}
+

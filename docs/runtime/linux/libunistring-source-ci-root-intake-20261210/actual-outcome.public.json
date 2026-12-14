@@ -1,0 +1,294 @@
+{
+  "collectorResult": {
+    "originalSourceCustodyQualifiedFlag": true,
+    "recipeArchiveSHA512Verified": true,
+    "responseBodyComplete": true,
+    "sourceVersion": "1.4.2",
+    "status": "ORIGINAL_LIBUNISTRING_SOURCE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  },
+  "completion": {
+    "collectorElapsedSecondsOriginalToken": "1.0373166130000016",
+    "collectorFinishedUTC": "2026-12-10T21:42:35.360659+00:00",
+    "collectorStartedUTC": "2026-12-10T21:42:34.323354+00:00",
+    "collectorWorkElapsedSecondsOriginalToken": "1.037055954000003",
+    "collectorWorkFinishedUTC": "2026-12-10T21:42:35.360388+00:00",
+    "outer": {
+      "actions": [],
+      "collector.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collector.stdout": {
+        "bytes": 5937,
+        "sha256": "f87b00d5bd10e9531d0fa02a2718665156dc5d5ea32f28d05a642b0e72896172"
+      },
+      "exitCode": 0,
+      "finishedUTC": "2026-12-10T21:42:35.399011+00:00",
+      "killGraceSeconds": 5,
+      "outerProcessDeadlineSeconds": 600,
+      "ownedLeaderExited": true,
+      "retryCount": 0,
+      "startedUTC": "2026-12-10T21:42:34.277800+00:00",
+      "terminationGraceSeconds": 10
+    },
+    "outerElapsedSecondsOriginalToken": "1.121208769999999"
+  },
+  "hostedAssociation": {
+    "jobIDFromClosedPeer": 149537998514,
+    "metadataAuthority": "Exact original binding-stage and the closed saved-result peer, without another Actions query.",
+    "operation": "linux-source-archive",
+    "producerConclusionFromClosedPeer": "success",
+    "recordedAtUTC": "2026-12-10T21:42:32.973034+00:00",
+    "runAttempt": "1",
+    "runID": "48654356761",
+    "runtimeSourceCommitS": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+    "workflowCommitW": "5bd42a8d6e10c648c8b9af9f8ed194cbc684c7f0",
+    "workflowIDFromClosedPeer": 423297153
+  },
+  "inspection": {
+    "archiveMembersExtracted": 0,
+    "closedPeerScope": "Length arithmetic over saved metadata only; the reviewer did not read the tar remainder or rewalk the archive.",
+    "directoryRowsFromClosedPeer": 40,
+    "expandedBytesIncludingHeadersAndPadding": 37324800,
+    "inventoryBytes": 543261,
+    "linksRecordedWithoutFollowing": 0,
+    "logicalMemberCount": 2396,
+    "nativeExecutions": 0,
+    "originalCapsFromClosedPeer": {
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytes": 67108864,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "originalDiskForecastBytes": 167772160,
+      "originalRAMForecastBytes": 1073741824
+    },
+    "packageInstallations": 0,
+    "physicalTar": {
+      "extensionHeaderCount": 0,
+      "physicalHeaderCountIncludingExtensions": 2396
+    },
+    "preexistingMemberComparisons": 0,
+    "regularFileRowsFromClosedPeer": 2356,
+    "substitutions": 0,
+    "xzStreamIntegrityAndTerminationChecked": true
+  },
+  "interpretation": {
+    "authorNewArchiveNoticeInventoryOrPackPayloadReads": false,
+    "historicalPeerLabelsUnchanged": true,
+    "noNewIntakeWriter": true,
+    "numericMethod": "Integer JSON spellings are preserved exactly without a floating-point conversion. Three original decimal duration tokens are exposed as labelled strings. The six raw producer JSON records join the original ordered Libunistring catalogue through a separately documented finite data-shape bridge.",
+    "originalCollectorFlagIsNotRootAcceptance": true
+  },
+  "kind": "SafeSavedMetadataProjectionForOriginalLibunistringIntake",
+  "knownScopeClosure": {
+    "dispatchResultIdentity": {
+      "bytes": 1917,
+      "sha256": "95624abfb145be1304e506479a84cfa232e472fe3b6993fbb59549496a4247e5"
+    },
+    "externalExitCode": 0,
+    "knownScopeAbsentTwice": true,
+    "limitation": "No full-descendant or continuous-absence claim; GNU timeout does not prove detached descendants absent",
+    "outerPlanUnchanged": true,
+    "outerSourceUnchanged": true,
+    "recordedAtUTC": "2026-12-10T21:42:36.429166+00:00",
+    "samples": [
+      {
+        "group": {
+          "state": "ABSENT"
+        },
+        "leader": {
+          "state": "ABSENT"
+        },
+        "recordedAtUTC": "2026-12-10T21:42:35.428966+00:00"
+      },
+      {
+        "group": {
+          "state": "ABSENT"
+        },
+        "leader": {
+          "state": "ABSENT"
+        },
+        "recordedAtUTC": "2026-12-10T21:42:36.429090+00:00"
+      }
+    ],
+    "scope": "Two snapshots of only the saved direct leader and equal process group",
+    "signalsDeliveredByClosure": 0,
+    "status": "PASS"
+  },
+  "noticeCandidates": {
+    "files": [
+      {
+        "archivePath": "libunistring-1.4.2/COPYING.LIB",
+        "bytes": 7639,
+        "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+      },
+      {
+        "archivePath": "libunistring-1.4.2/README",
+        "bytes": 2979,
+        "sha256": "10fd3440be369dfd4cff4ebc3da4e45c87014091a57cc279ab3ed9fbfe5fac6f"
+      },
+      {
+        "archivePath": "libunistring-1.4.2/COPYING",
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      }
+    ],
+    "originalSelectionScope": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance",
+    "selectedCountFromClosedPeer": 3,
+    "selectionQualificationFromClosedPeer": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README",
+    "strictUTF8ConfirmedByClosedPeer": true,
+    "totalBytes": 45767
+  },
+  "openQualifications": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "archiveGitRevisionAsserted": false,
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSourceEstablished": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "licenseDeclarationOrCandidateTextIsLegalClearance": false,
+    "nativeEngineDeviceOrProductQualificationGrantedByThisCatalogue": false,
+    "noticeInventoryComplete": false,
+    "productAcceptance": false,
+    "signatureVerificationPerformed": false,
+    "signatureVerified": false,
+    "sourceGitRevision": null
+  },
+  "qualifiedArchiveMetadata": {
+    "bytes": 2786084,
+    "filename": "libunistring-1.4.2.tar.xz",
+    "fixedPublicRecipeURL": "https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.xz",
+    "sha256": "5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c",
+    "sha512": "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f"
+  },
+  "receivedBodyIdentity": {
+    "bytes": 2786084,
+    "sha256": "5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c",
+    "sha512": "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f"
+  },
+  "requestRecord": {
+    "maximumRequests": 1,
+    "requestCount": 1,
+    "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+    "requestFinishedUTC": "2026-12-10T21:42:35.074228+00:00",
+    "requestStartedUTC": "2026-12-10T21:42:34.379851+00:00",
+    "response": {
+      "entityBytesOnlyNotHTTPFraming": true,
+      "reason": "OK",
+      "redirectsFollowed": 0,
+      "status": 200
+    },
+    "retries": 0
+  },
+  "retainedArtifactMetadata": {
+    "archive": {
+      "bytes": 3560359,
+      "sha256": "7e41c46878fed8617b6c3e736dc4637e4b18560b040e64a974aef32f89676271"
+    },
+    "artifactIDFromClosedPeer": 16459930374,
+    "chunkBytesMaximum": 32768,
+    "closedPeerQualification": {
+      "lost2143ProviderResponsesReconstructed": false,
+      "possibleEarlierReadonlyPart40Through43Outcome": "UNKNOWN; original qualification preserved",
+      "providerMetadataIsFreshRecoveryAfterCacheLoss": true,
+      "rootNewEvidenceCopyHelperInvocationsRecorded": 1,
+      "rootNewHelperOuterZIPOpensRecorded": 1,
+      "totalHistoricalReaderInvocations": "NOT_ESTABLISHED_BY_THIS_HELPER"
+    },
+    "helperLineage": "EXPLICITLY_NEW_ROOT_EVIDENCE_COPY_HELPER_NOT_RECOVERED_ORIGINAL",
+    "inputFilesUnchangedBeforeAfter": true,
+    "lastChunkBytes": 21415,
+    "memberBytes": 3551937,
+    "memberCount": 37,
+    "qualification": "Identities come from the exact saved NEW root evidence-copy receipt and closed result peer. This projection does not reopen, hash or decode the artifact ZIP, source archive, native pack, inventory or notice payload. Retained 109 chunks do not establish the total historical read invocation count.",
+    "recordedOriginalOuterZIPOpens": 1,
+    "retainedChunkCount": 109,
+    "sourceStatConsistencyAllRetainedOutputs": true,
+    "totalReaderInvocations": "NOT_ESTABLISHED_BY_THIS_HELPER"
+  },
+  "runtimeSource": {
+    "boundOuterSHA256": "7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e",
+    "closedHostedSourcePeerSHA256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37",
+    "collectorDeltaSHA256": "c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897",
+    "controllerCommit": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+    "controllerSHA256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532",
+    "expectedCommit": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+    "historicalLabelsPreservedFromClosedPeer": true,
+    "planSHA256": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf",
+    "planUnchangedAfter": true,
+    "referencesSHA256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07",
+    "rootReviewSHA256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37",
+    "sourceUnchangedAfter": true
+  },
+  "savedNativeReferenceImport": {
+    "ancestryAuthority": "Root reviewed S/W publication receipts; hosted full ancestry is not claimed",
+    "exitCode": 0,
+    "fixedObjects": 25,
+    "fixedReferenceBytes": 625161,
+    "fixedReferenceDocuments": 7,
+    "fullHistoricalAncestryClaimed": false,
+    "nativeCallTimeoutSeconds": 10,
+    "packBytes": 92692,
+    "packSHA256": "4ef98f6a61bc1949f126c77fa792344928d395aa865f7e8864fe2629d4cc4a9a",
+    "recordedAtUTC": "2026-12-10T21:42:34.183823+00:00",
+    "retryCount": 0,
+    "status": "PASS"
+  },
+  "savedReferenceAuthentication": {
+    "aportsRevision": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+    "archiveRootObserved": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa",
+    "expectedArchiveRoot": "libunistring-1.4.2",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "name": "libunistring",
+        "version": "1.4.2-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "d3c9feb45c69a322c5067959726768a98ef153b3168ea7114b63454fbd8e13aa",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "qualification": "The installed libunistring identity and its fixed recipe origin remain explicitly bound. License-expression text is a saved declaration. The preinspection root annotation remains the fixed filename-derived policy, while the saved original inspector success is a separate observation; no legal completeness is inferred.",
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "007ad0c05a8c9c7f118f7d4b0dd3797adc5ab452",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "1.4.2",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "schemaVersion": 1,
+  "scope": "Selected factual fields from six exact saved producer result records, with explicitly attributed facts from closed public peers. Original JSON bytes remain private and unchanged.",
+  "separateConsumer": {
+    "applicableCandidateAcceptance": false,
+    "otherPackageResultInherited": false,
+    "priorProtection403Cleared": false,
+    "status": "UNKNOWN_NOT_REVIEWED"
+  },
+  "status": "FROZEN_PAYLOAD_FOR_ROOT_REVIEW_ONLY",
+  "xzCodec": {
+    "compressedBytesRead": 2786084,
+    "decoderMemoryLimitBytes": 67108864,
+    "expandedBytes": 37324800,
+    "format": "FORMAT_XZ",
+    "integrityCheckID": 4,
+    "integrityCheckName": "CRC64",
+    "integrityCheckSupported": true,
+    "singleStreamVerified": true,
+    "stage": "COMPLETE",
+    "streamEOF": true,
+    "trailingDataCheckCompleted": true
+  }
+}

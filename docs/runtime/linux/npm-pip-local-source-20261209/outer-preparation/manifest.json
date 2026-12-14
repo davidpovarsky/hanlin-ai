@@ -1,0 +1,58 @@
+{
+  "expectedCleanSourceCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+  "files": [
+    {
+      "bytes": 2114,
+      "path": "README.md",
+      "sha256": "46d496e6f26d6bfacc9740b55025a05d1f1826f49b19d3ef41937525f4da0e72"
+    },
+    {
+      "bytes": 3999,
+      "path": "npm-dispatch-delta.patch",
+      "sha256": "8170d2c0ab8008315c1284dbe89a45901b22f8a10e017b1a717ef1b7f4c2398f"
+    },
+    {
+      "bytes": 4160,
+      "path": "npm-dispatch.py",
+      "sha256": "b77c68a97b044bbe6ff7d47b088ac553b7b3197aa03fa68ff083451e391f1f5a"
+    },
+    {
+      "bytes": 4294,
+      "path": "npm-identity-proof.json",
+      "sha256": "1fbcdf378f608fde8068c34ff6484a88adc83fccb2870d37c0b58310c9d7fd12"
+    },
+    {
+      "bytes": 4117,
+      "path": "original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 4282,
+      "path": "preparation.json",
+      "sha256": "1b2fa9de0b47a2e8e3e80b8116af43d67e1a324cdabed925bf1a19baabf4f2f3"
+    },
+    {
+      "bytes": 12510,
+      "path": "prepare_outers.py",
+      "sha256": "9986fa7635dde06571910854b13b24987ff197b21901a3955571a01a57299451"
+    },
+    {
+      "bytes": 4023,
+      "path": "py3-pip-dispatch-delta.patch",
+      "sha256": "ba66d8ce04c89a65585347e1eacdb8212c323c6f3c0db7aea010fbbb227d47e6"
+    },
+    {
+      "bytes": 4180,
+      "path": "py3-pip-dispatch.py",
+      "sha256": "f16d215816cc36a2c467249d5e7a3319c83a0242642698d3c83b097ed14fabfa"
+    },
+    {
+      "bytes": 4338,
+      "path": "py3-pip-identity-proof.json",
+      "sha256": "c9eaba8fe04b31edc0824d1e5f14d8100a516f0b4a11ad55242925fe827392ef"
+    }
+  ],
+  "purpose": "Two prepared exact original outers, identity-only changes, actual NOT_RUN",
+  "reviewFileIsAnExternalRootPrerequisite": "/Users/m1/builds/hanlin-linux-npm-pip-local-source-review-ff770f81/closed/npm-pip-local-source-review.json",
+  "schema": 1
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests.test_oversized_manifest_is_rejected_before_read",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests.test_oversized_raw_artifact_is_rejected_before_read",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests.test_declared_size_must_match_stat_before_hashing",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests.test_oversized_receipt_is_rejected",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests.test_oversized_jsonl_record_is_rejected",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests.test_malformed_and_unknown_comparisons_raise_evidence_error",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests.test_duplicate_comparison_ids_raise_evidence_error"
+  ],
+  "exitCode": 1,
+  "atUTC": "2026-12-08T10:34:40.815514+00:00",
+  "testsRequested": 7,
+  "sourceSHA256": "5a8db834cca96898fc8985fdd64a528b31b44c8523d472b2e0e98286d95c111e",
+  "testsSHA256": "342961e1e8b3543cd6908c16a3d3b8da1a5bc0f0116127abc193c956d07ef721"
+}

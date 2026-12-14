@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-14T17:59:57.230130+00:00",
+  "record": {
+    "schema": 1,
+    "status": "TECHNICAL_PREPARATION_ONLY_NOT_AN_ADMISSION",
+    "created_at": "2026-12-14T17:59:57.229232+00:00",
+    "host_id": "host_a7a5c99a2800101b",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "uid": 501,
+    "upload_path": "/Users/m1/builds/hanlin-matan-v5-ish-upload-4b467304",
+    "owner_agent": "agent-b6562cca10d2470c9eb0cdc5f7869345",
+    "conversation_id": "conv-4b467304f2a443edb800c531ec62f34a",
+    "run_id": "chat-057b600ca1704d278b116df1055b4796",
+    "prepared_by_agent": "agent-085fc530b6e644f683eb74cd72ee417b",
+    "prepared_by_run": "chat-6811b48b16eb4a8382efd33a66dd133a",
+    "purpose": "Exclusive external iSH control artifact directory for a later separately admitted original operation. No operation is granted or executed.",
+    "created_exclusively": true,
+    "expected_future_composed_file": "/Users/m1/builds/hanlin-matan-v5-ish-upload-4b467304/composed.NOT_ADMITTED.py"
+  },
+  "ownership_file_sha256": "1d74e23db79c6493ad0c469feff42b521b9e1a8999239993352e40cc61599837",
+  "upload_path": "/Users/m1/builds/hanlin-matan-v5-ish-upload-4b467304",
+  "resolved_path": "/Users/m1/builds/hanlin-matan-v5-ish-upload-4b467304",
+  "directory_uid": 501,
+  "directory_mode": "0o700",
+  "directory_is_symlink": false,
+  "directory_allocated_bytes": 0,
+  "files": [
+    {
+      "name": "ownership.json",
+      "uid": 501,
+      "mode": "0o600",
+      "regular": true,
+      "bytes": 911,
+      "allocated_bytes": 4096,
+      "sha256": "1d74e23db79c6493ad0c469feff42b521b9e1a8999239993352e40cc61599837"
+    }
+  ],
+  "total_allocated_bytes": 4096,
+  "unaccounted_external_paths": [],
+  "composed_file_exists": false,
+  "control_and_native_roots_absent": true,
+  "operation_executed": false
+}

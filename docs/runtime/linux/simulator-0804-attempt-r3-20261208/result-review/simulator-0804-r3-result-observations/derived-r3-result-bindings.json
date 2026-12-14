@@ -1,0 +1,130 @@
+{
+  "XCTest": "NOT_RUN",
+  "actualRecordedSimulatorSlices": [
+    {
+      "bytes": 18825496,
+      "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+      "sha256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33",
+      "target": "LibSwipterm"
+    },
+    {
+      "bytes": 22662576,
+      "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "sha256": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037",
+      "target": "LibSwiptermKernel"
+    }
+  ],
+  "allSelectedAndManifestTextIdentitiesMatch": true,
+  "atUTC": "2026-12-08T23:22:31.927008+00:00",
+  "binaryHashesReexecutedByReviewer": false,
+  "controllerExit": 1,
+  "controllerSeconds": 130.594563958,
+  "copiedDirectories": 9,
+  "copiedRegularFileBytes": 2935335,
+  "copiedRegularFiles": 22,
+  "currentSimulatorAccepted": false,
+  "deviceStateSequence": [
+    "ABSENT_IN_PRECREATE_LIST",
+    "Shutdown",
+    "Booted",
+    "Shutdown"
+  ],
+  "executionHead": "aee75dca479b48f1f740c422e7271c1ea529002a",
+  "finalOwnedDeviceAllocatedBytes": 474611712,
+  "generatedLock": {
+    "bytes": 371,
+    "path": "inner/Package.resolved",
+    "sha256": "d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de"
+  },
+  "generatedStateOriginalPinAndArtifactDeclarationsMatch": true,
+  "generatedWorkspaceState": {
+    "bytes": 2198,
+    "path": "inner/SourcePackages/workspace-state.json",
+    "sha256": "7cef8c28a03f751e24bb13b54de1a4a6d681986e3e925b4208275753db01ca3b"
+  },
+  "hostWideCleanupClaim": false,
+  "jobID": "job_6e32b232e219",
+  "manifestPayloads": 102,
+  "manifestSHA256": "311704dbabb0ae6f574e59bd2824e8c7311d7241432e598d5ebf69f701d01c70",
+  "maxSampledOwnedDeviceAllocatedBytes": 477257728,
+  "notificationInternalErrorSeparate": true,
+  "originalInputsEqualBeforeAfterFailure": 30,
+  "originalSelectedTextBytes": 900849,
+  "originalSelectedTextFiles": 93,
+  "otherDevicesTargeted": false,
+  "outcomeSHA256": "ea257ed33edb667b184919607cdceee1a4947c27d3c3a80f1ae099e4a1cc27a0",
+  "outerControllerReaped": true,
+  "outerSeconds": 130.784546041,
+  "ownedDevice": {
+    "name": "HanlinLinuxPOC-0804-ff770f81-3fedf22c4ff2",
+    "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "udid": "0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD"
+  },
+  "ownedDeviceResourceSamples": 19,
+  "ownerSnapshotAndResourceReaderErrorsPreserved": true,
+  "productOrSecurityOrLicenseOrPhysicalOrDistributionAcceptance": false,
+  "readinessExit": -9,
+  "readinessLimitSeconds": 120,
+  "readinessSeconds": 120.120582875,
+  "readinessStatusIsObservationNotCause": true,
+  "readinessTimedOut": true,
+  "recordedRemainingMatchingIdentities": 0,
+  "resolverExit": 0,
+  "resolverSeconds": 3.543483583,
+  "resourceObservations": {
+    "original-resolver": {
+      "guard_reason": null,
+      "guard_thread_closed": true,
+      "max_observed_memory_free_percent": 63,
+      "max_sampled_owned_group_rss_bytes": 29523968,
+      "max_sampled_owned_workspace_allocated_bytes": 126316544,
+      "memory_observation_count": 1,
+      "min_observed_memory_free_percent": 63,
+      "min_sampled_host_free_disk_bytes": 32310272000,
+      "samples": 3
+    },
+    "simulator-readiness": {
+      "guard_reason": null,
+      "guard_thread_closed": true,
+      "max_observed_memory_free_percent": 62,
+      "max_sampled_owned_group_rss_bytes": 17186816,
+      "max_sampled_owned_workspace_allocated_bytes": 196009984,
+      "memory_observation_count": 20,
+      "min_observed_memory_free_percent": 59,
+      "min_sampled_host_free_disk_bytes": 31690231808,
+      "samples": 87
+    }
+  },
+  "resultCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+  "retainedBytes": 985497,
+  "retainedFiles": 103,
+  "reviewerOperations": {
+    "archive": 0,
+    "binaryHash": 0,
+    "jobQuery": 0,
+    "liveGit": 0,
+    "liveSimulator": 0,
+    "native": 0,
+    "processProbe": 0,
+    "request": 0,
+    "sourceImport": 0,
+    "test": 0
+  },
+  "rootCauseEstablished": false,
+  "runtimeCheckRows": "NOT_RUN",
+  "sampledOwnedPIDStartIdentities": 5,
+  "savedSnapshotTransportFiles": 95,
+  "schema": 1,
+  "scope": "Saved text and sampled-record projections only; original commands and private payloads untouched.",
+  "sourceController": "ea6c895fca54ada0509859e9acfc695f1d0dde79",
+  "sourceReviewSHA256": "416f1be42b50d79c169b9be7a83ff598f4d84e19508a06cdf3e67c0643d0db28",
+  "sourceSHA256": "7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128",
+  "specSHA256": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7",
+  "status": "FROZEN_R3_FIRST_READINESS_FAILURE_RECORD_BINDINGS_CONSISTENT",
+  "successPathAfterAbsent": true,
+  "testTargetBuild": "NOT_RUN",
+  "threeOriginalGitChecksExitZeroBeforeResolver": true,
+  "wrapperExit": 0,
+  "wrapperSeconds": 130.9
+}

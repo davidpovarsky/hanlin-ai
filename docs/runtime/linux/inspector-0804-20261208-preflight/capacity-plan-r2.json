@@ -1,0 +1,38 @@
+{
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "otherWorkloads": "Lorvex processes remain untouched; compiler count and CPU utilization are observations, not admission gates.",
+  "owner": "upstream_gate",
+  "previousSamples": [
+    {
+      "freeDiskBytes": 15885238272,
+      "memoryFreePercent": 67,
+      "observedAt": "2026-12-08T14:26:26.536052+00:00",
+      "swapUsedMiB": 1128.62
+    },
+    {
+      "freeDiskBytes": 15885152256,
+      "memoryFreePercent": 67,
+      "observedAt": "2026-12-08T14:27:04.202814+00:00",
+      "swapUsedMiB": 1128.62
+    }
+  ],
+  "priorRefusal": {
+    "inspectorCompiles": 0,
+    "inspectorTestExecutions": 0,
+    "job": "job_643caf875ba0",
+    "reason": "Outer launcher applied an overly strict any-competing-compiler gate; superseded by measured capacity under the current build-runner-router policy."
+  },
+  "recordedAt": "2026-12-08T14:28:22.842114+00:00",
+  "resourcePlan": {
+    "concurrentOtherGrowthAllowanceBytes": 1073741824,
+    "estimatedNewWorkspaceUpperBytes": 1610612736,
+    "goParallelism": 1,
+    "minimumFreeDiskDuringCommandBytes": 12884901888,
+    "niceLevel": 19,
+    "ownedRSSCapBytes": 2147483648,
+    "reason": "Two observations 38 seconds apart showed 67 percent free memory and unchanged swap. Current free disk exceeds the 12 GiB command floor plus the 1.5 GiB owned workspace cap and 1 GiB concurrent-growth allowance. Low priority and one compiler worker bound interference; resource watchdog aborts only owned processes.",
+    "testDeadlineSeconds": 20,
+    "wholeDeadlineSeconds": 240
+  },
+  "schema": 1
+}

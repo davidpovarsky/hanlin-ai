@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+  "expectedPath": "main/alpine-baselayout/blacklist.conf",
+  "expectedRecipeSHA512": "b5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3",
+  "method": "GET",
+  "number": 6,
+  "origin": "alpine-baselayout",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:02:00.164254+00:00",
+  "startedMonotonic": 2.501042041,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fblacklist.conf?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+}

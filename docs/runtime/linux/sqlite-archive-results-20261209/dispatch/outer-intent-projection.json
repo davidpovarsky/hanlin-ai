@@ -1,0 +1,21 @@
+{
+  "actions": [],
+  "collectorSHA256": "f8114b7d82e808d926a9daab54b47aedae35127b547fc03e1cc0e5597b69396d",
+  "expectedCommit": "5555807e201888e4677ea86c3916ab50dc09f8e3",
+  "killGraceSeconds": 5,
+  "originalRecordUnchanged": true,
+  "outerProcessDeadlineSeconds": 600,
+  "planSHA256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a",
+  "projectionOf": {
+    "bytes": 1473,
+    "logicalRecord": "dispatch-start.json",
+    "sha256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2"
+  },
+  "recordRole": "Original pre-spawn intent, preserved separately from the completed result.",
+  "retryCount": 0,
+  "rootReviewSHA256": "2d74b9487da31576056da7c28eab644e7c0a41238d593a343452f075f65af966",
+  "schema": 1,
+  "startedUTC": "2026-12-09T07:17:26.037565+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_SQLITE_ORIGINAL_SOURCE"
+}

@@ -1,0 +1,27 @@
+{
+  "allStringNormalizedASTEqual": true,
+  "argvSourceSHA256": "f261ad404e6c789151a08ba9a2df9e75e7650b1c62674721372ce4afd5966fb0",
+  "baselineChain": [
+    {
+      "label": "UNIT6",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "label": "Node1",
+      "sha256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe"
+    },
+    {
+      "label": "KEY18",
+      "sha256": "c3af8730f85103d9ccba49c2d010a53e113805567a0ae4ae5c701b469f337ac6"
+    }
+  ],
+  "eachTemplateReversiblyRecoversExactKEY18Source": true,
+  "environmentAndArgvSourceIdentical": true,
+  "environmentSourceSHA256": "c4d2d237f9bcce3eae1e6aabc14d55ca7e5574afacf2ef9abd416b15d269c219",
+  "identitySubstitutionsPerTemplate": 11,
+  "importsIdentical": true,
+  "literalNumericAndControlBehaviorChanges": 0,
+  "normalizedASTSHA256": "b027d3f17b3bba7c7cfe41c8f6011ffbf80284abd78ca69bdec286857824479e",
+  "schema": 1,
+  "scope": "Static source text/AST comparison only; no wrapper or collector execution"
+}

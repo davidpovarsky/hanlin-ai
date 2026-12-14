@@ -1,0 +1,23 @@
+{
+  "architecture": "arm64",
+  "free_bytes_before": 50717323264,
+  "observed_at": "2026-12-08T12:33:42.616452+00:00",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "swift": {
+    "command": [
+      "xcrun",
+      "swift",
+      "--version"
+    ],
+    "stderr": "swift-driver version: 1.168.6 ",
+    "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n"
+  },
+  "xcode": {
+    "command": [
+      "xcodebuild",
+      "-version"
+    ],
+    "stderr": "",
+    "stdout": "Xcode 27.0\nBuild version 27A266a\n"
+  }
+}

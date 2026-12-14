@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796755908.3444488,
+    "duration_s": 26,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-08T18:52:14.393771+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_17784d866bba",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"startedAtUTC\": \"2026-12-08T18:51:49.246084+00:00\", \"endedAtUTC\": \"2026-12-08T18:52:14.385730+00:00\", \"seconds\": 25.139499417000003, \"returncode\": 1, \"supervisorTimeout\": false, \"controllerRevision\": \"055baeaadf88b07f3c7df575d9128b74872630d2\", \"automaticRetries\": 0, \"stdoutSHA256\": \"2b8048d74e13bae5f77eb148957a9a58401cb0bb48e0ce3f666438f9c6ef9f01\", \"stderrSHA256\": \"39fa57a05c95e2eff0f4fd13faed04ec62c105a0a6ff0572d1a4e7373f3abcec\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "warning",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T18:51:48.391621+00:00",
+    "status": "failed",
+    "timeout_s": 600,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

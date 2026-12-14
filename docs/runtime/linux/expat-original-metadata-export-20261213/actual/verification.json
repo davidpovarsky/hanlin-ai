@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "verifiedAtUTC": "2026-12-13T05:38:43.153018+00:00",
+  "state": "ORIGINAL_EXPAT_FINITE_METADATA_EXPORT_AND_EXACT_TRANSFER_VERIFIED",
+  "verifierScope": "Saved receipts, source byte comparison and opaque pack identity only; no Git process, import, collector, archive decoder, tests or network executed by this verifier.",
+  "runtimeSourceCommit": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "qualifierRecordedAtUTC": "2026-12-13T05:36:07.057135+00:00",
+  "exporterRecordedAtUTC": "2026-12-13T05:36:30.682961+00:00",
+  "qualifierManagedSeconds": 0.12,
+  "exporterManagedSeconds": 0.36,
+  "qualifierCalls": 9,
+  "exporterCalls": 51,
+  "allRecordedReturncodesZeroAndStderrEmpty": true,
+  "objectCount": 25,
+  "objectPayloadBytes": 654297,
+  "fixedReferenceCount": 7,
+  "fixedReferenceBytes": 629198,
+  "knownClosureObjectsMatched": 24,
+  "newlyObservedPackageLeafTree": {
+    "bytes": 272,
+    "oid": "196e12a1dc8dc4d6bc465373a7aa6955d804da98",
+    "sha256": "96a83f17c8e1cc1c3902e8401f85eb271a778168f982caf78c47340a7ce142e5",
+    "type": "tree"
+  },
+  "originalExporterAndRequestsByteExact": true,
+  "selectedEnvironmentFieldCount": 10,
+  "pack": {
+    "path": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/expat-source-objects.pack",
+    "bytes": 93687,
+    "sha256": "79e6811d3f887bea4355dd8b3a8a11314afa603f320d5cd8d728bc40bbcb045a",
+    "gitBlobID": "bc2e50c0c76a2b21ca6a18381f4b5769f04ec535"
+  },
+  "packVersion": 2,
+  "packTrailerSHA1": "02e43c01dcbff626116a20fef17a8a187db1e193",
+  "record": {
+    "path": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/source-transport.original.json",
+    "bytes": 18527,
+    "sha256": "07b6a43724dc0c71baff083cf06008b7c60f28ba39b11be131a9e18a5bcece1a",
+    "gitBlobID": "75d904cdf625e2bffec663ca83353d033fced11b"
+  },
+  "qualification": {
+    "path": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/qualification.original.json",
+    "bytes": 3740,
+    "sha256": "dd838623f3cc0906e9b948844f0e2e3dada50b174fccc8fe710d62222cb910ad",
+    "gitBlobID": "f2eeb833daa121f3ece20433e8a715f42a282468"
+  },
+  "exporterSelfCopy": {
+    "path": "/workspace/scratch/aacc42e7b21c/nevo_expat_recovery/actual/export-fixed-git-objects.py",
+    "bytes": 5423,
+    "sha256": "04ab77ddbb50279f38dba57ff708940d0788a9332f5e78e1be0dc010a43e5c6e",
+    "gitBlobID": "60708c5b3019f3c2390b5c9f3f691b4aab0be7a2"
+  },
+  "preflight": {
+    "atUTC": "2026-12-13T05:36:23.165334+00:00",
+    "readerPID": 486422,
+    "MemAvailableBytes": 13734010880,
+    "diskAvailableBytes": 42531110912,
+    "memoryPSI": "some avg10=0.00 avg60=0.00 avg300=0.01 total=131735562\nfull avg10=0.00 avg60=0.00 avg300=0.01 total=121942144\n",
+    "exportOutputAbsent": true,
+    "qualification": {
+      "path": "/mnt/development/projects/hanlin-linux-evidence-ff770f81/expat-genuine-reference-export-entry-qualification-20261210-r1/qualification.original.json",
+      "bytes": 3740,
+      "sha256": "dd838623f3cc0906e9b948844f0e2e3dada50b174fccc8fe710d62222cb910ad"
+    },
+    "processQueryReturncode": 0,
+    "processQueryStderr": "",
+    "sameScopeProcesses": [],
+    "readOnly": true,
+    "exporterSubmitted": false
+  },
+  "custody": {
+    "accepted": 243,
+    "total": 266,
+    "new": 0,
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN"
+  },
+  "acceptance": {
+    "SOURCE": "EXACT_ORIGINAL_TRANSPORT_VERIFIED",
+    "BUILD": "NOT_RUN",
+    "NATIVE_METADATA_EXPORT": "PASS_SCOPED_TO_ORIGINAL_QUALIFIER_AND_EXPORTER",
+    "NATIVE_PRODUCT": "NOT_RUN",
+    "PHYSICAL": "INDEPENDENT_PAIRED_PID_PGID_ABSENCE_NOT_ESTABLISHED_BY_ORIGINAL_ROUTE",
+    "TestFlight": "NOT_RUN"
+  },
+  "hostedArchive": "NOT_ENTERED; root holds further Expat binding because its strict GitHub release route is the same route class that returned PCRE2 HTTP302. No redirect or other policy change authorized."
+}

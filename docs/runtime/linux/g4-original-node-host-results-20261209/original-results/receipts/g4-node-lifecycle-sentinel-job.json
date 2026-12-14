@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_6063e702db23",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796778800.340835,
+    "started_at": "2026-12-09T01:13:20.385233+00:00",
+    "finished_at": "2026-12-09T01:13:22.400803+00:00",
+    "duration_s": 2.02,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 240,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"operation\": \"ORIGINAL_NODE_HOST_FUNCTIONAL_FIXTURE\", \"profile\": {\"stem\": \"g4-node-lifecycle\", \"file\": \"Tests/execution-jobs.test.mjs\", \"sha256\": \"6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa\", \"expectedPass\": 3, \"names\": [\"actual Worker interruption retains its cause and full output through reopen\", \"explicit timeout retains partial output and is distinct from user cancellation\", \"explicit cancellation terminates the actual worker and retains partial output\"], \"pattern\": \"^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$\", \"mcpEvidence\": false}, \"startedUTC\": \"2026-12-09T01:13:20.535445+00:00\", \"materializedHostRevision\": \"7b71827eaf285d8550cf5459d013105256fe314c\", \"currentQualifiedHostRevision\": \"d691168fc02e2f658efde5b447ff6c8230d42bc0\", \"hostTree\": \"68c3114d851d281ce67c57e16cb84a2c8d9f69fc\", \"latestSourceReconciliationSHA256\": \"18423edf4f713f1e57703205646542881c0a0cea447f005d052b2704e512620e\", \"sourceManifestSHA256\": \"237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0\", \"actualDesktopNodeVersion\": \"24.22.1\", \"declaredHostNodeVersion\": \"24.5.0\", \"nodeSHA256\": \"6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329\", \"npmInstallOperationSHA256\": \"dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095\", \"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"--test\", \"--test-concurrency=1\", \"--test-reporter=tap\", \"--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs\"], \"timeoutSeconds\": 180, \"callerCancellationDeadlineSeconds\": 200, \"initialFreeDiskBytes\": 15513939968, \"initialMemoryFreePercent\": 72, \"automaticRetry\": false, \"sourceTestsModified\": false, \"newTestHarness\": false, \"embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance\": false, \"performanceComparisonAcceptance\": false, \"status\": \"ORIGINAL_SELECTED_HOST_FIXTURE_PASS\", \"execution\": {\"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"--test\", \"--test-concurrency=1\", \"--test-reporter=tap\", \"--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs\"], \"owned_pid\": 2736, \"owned_process_group\": 2736, \"started_at\": \"2026-12-09T01:13:20.618719+00:00\", \"finished_at\": \"2026-12-09T01:13:22.284565+00:00\", \"duration_seconds\": 1.6658708340000001, \"exit\": 0, \"timed_out\": false, \"timeout_seconds\": 180, \"stdout_sha256\": \"530b58f2ca8bc751ebac4898791bea2ddcc4db1504e67a50ffaf940da75ad058\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"tapSummary\": {\"tests\": 3, \"suites\": 0, \"pass\": 3, \"fail\": 0, \"cancelled\": 0, \"skipped\": 0, \"todo\": 0}, \"sourceFilesAfterUnchanged\": 162, \"finishedUTC\": \"2026-12-09T01:13:22.394949+00:00\", \"totalSeconds\": 1.862951208, \"g4-node-lifecycle.json\": {\"bytes\": 1041, \"sha256\": \"54f1f680d7ba679d7915715536d42fb86d09a4d15f7dd872dd6917c44879148f\"}, \"g4-node-lifecycle-resource-summary.json\": {\"bytes\": 2954, \"sha256\": \"1fa757ab03a52d12fc11dc5b785dc682f554f0bfb019ed24d17b4e1894983173\"}, \"g4-node-lifecycle-resources.jsonl\": {\"bytes\": 5546, \"sha256\": \"8021a4089232d28bf6a8fd6357dda458586a88315842b4da4ab51d29a1102e01\"}, \"g4-node-lifecycle.stdout.log\": {\"bytes\": 794, \"sha256\": \"530b58f2ca8bc751ebac4898791bea2ddcc4db1504e67a50ffaf940da75ad058\"}, \"g4-node-lifecycle.stderr.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}}"
+  }
+}

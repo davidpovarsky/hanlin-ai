@@ -1,0 +1,36 @@
+{
+  "disposition": "NARROW_SOURCE_CORRECTIONS_REQUESTED_BEFORE_EXECUTION",
+  "findings": [
+    {
+      "detail": "Tracked-only Git status excludes untracked Python files while the controller later adds the POC directory to import search. Owner independently identified the same gap. Reject other untracked files while explicitly allowing only the known ownership marker before shared-module import.",
+      "id": "untracked-import-scope",
+      "ownerOriginatedAlso": true,
+      "source": "validate_source / run import"
+    },
+    {
+      "detail": "Signal handler records cancellation without raising. A signal during final hashing or cleanup can be recorded only in self.cancel while state remains EXECUTED_PASS. Add retained final cancellation classification without interrupting owned cleanup.",
+      "id": "late-cancellation-outcome",
+      "source": "run lines545-547,568-569,579-587"
+    },
+    {
+      "detail": "Separate 2GiB owned Simulator allocation is sampled only during guarded children. Cleanup verifies Shutdown but does not retain or enforce a final allocation observation. Add a bounded exact-owned-device allocation read after shutdown and fail closed on unavailable/over-limit.",
+      "id": "final-owned-device-storage",
+      "source": "cancellation lines231-240 / cleanup487-525 / final582-586"
+    }
+  ],
+  "frozenCommit": "fbde45f6db15addb78d632673b3b04b85fe364d8",
+  "otherReviewedInvariants": [
+    "Complete frozen controller and unchanged shared guard69c32/launcher aa218/import source reviewed.",
+    "Original historical xcresult/attachment formats and original11row output/exit/platform expectations match the proposed current oracle; historical evidence is not current0804 acceptance.",
+    "Private source/artifact cache staging, fresh resolver lock/state and actual simulator-slice hash checks are explicit; donor checkout/state/lock are not reused.",
+    "Resolver profile applies deny network* only to sandboxed process/descendants and forbids donor/baseline writes; pre-existing XPC services and later test network scope are explicitly not claimed.",
+    "One fresh unique device and one original unchanged test only; cache/sandbox/setup failure has no alternate resolver/unsandboxed fallback.",
+    "Existing owned PID/start-time guard and bounded shutdown-only cleanup preserve other devices; resource estimates/active650campaign limits remain source-only until actual execution."
+  ],
+  "reviewedAtUTC": "2026-12-08T21:34:39.995971+00:00",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scope": "Source-only independent read; no imported dispatcher/helper, behavioural control, resolver, compiler, Simulator, signature or network operation.",
+  "sourceSHA256": "eb18785d0e5646032329ec795a4534390b2822edc04497ff1651cc469df71187",
+  "specificationSHA256": "55f76395746c7f5ba4b45a7b48b5f8be6e0efa164263de72c8ed9bf16857c8c5"
+}

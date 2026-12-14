@@ -1,0 +1,347 @@
+{
+  "acceptanceBoundary": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "actualCustodyDelta": 0,
+    "actualIntake": "NOT_RUN",
+    "currentAcceptedCustody": 241,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "productAcceptance": false,
+    "remaining": 25,
+    "rootCustodyAcceptanceByReviewer": false,
+    "rootOwnsAcceptancePublicationAndAdmission": true,
+    "sourceCorrectionRequired": false,
+    "totalLiteralRows": 266
+  },
+  "authorityAndSingleRowBinding": {
+    "accepted": 241,
+    "authority": {
+      "bytes": 11291,
+      "canonicalPath": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/root-intake.json",
+      "sha256": "0bc91427bae0f35695de3b3515e1005caca6286c289777ab305fdb6ff7641c69"
+    },
+    "exactOtherTupleOrderPreserved": true,
+    "newDecisionWritten": false,
+    "newRemainingVectorFileWritten": false,
+    "prospectiveCountsOnlyIfSeparatelyAccepted": {
+      "accepted": 242,
+      "delta": 1,
+      "remaining": 24,
+      "total": 266
+    },
+    "prospectiveRemainingIdentity": {
+      "bytes": 4503,
+      "sha256": "edf7c9db8e11c23950a59ca0b466f0111c245b9614bdbe8c58518f7bea622e3b"
+    },
+    "prospectiveRemovalInMemoryOnly": true,
+    "remaining": 25,
+    "remainingVector": {
+      "bytes": 4685,
+      "canonicalPath": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/remaining25-identities.json",
+      "sha256": "bc04a1ca3277a27118f1bdc1fa11bca83db221b92c0d33e5af425cff233937b1"
+    },
+    "targetIdentity": [
+      "curl",
+      "curl-8.23.0.tar.xz",
+      "69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840"
+    ],
+    "targetOccurrences": 1,
+    "total": 266,
+    "uniqueTuples": 25,
+    "zeroBasedTargetIndex": 3
+  },
+  "blockingFindings": [],
+  "entryComparison": {
+    "candidateReadsDecisionBaseCommit": true,
+    "changedTopLevelFields": 22,
+    "finalBaseCommit": null,
+    "fixedW2OrS3InCandidate": false,
+    "nativeHelperStatus": "NOT_RUN",
+    "originalArgumentContract": "Exactly one root-authored JSON text argument; no argument or decision was supplied.",
+    "originalEntryAndOriginalPendingHistoryPreserved": true,
+    "originalNativeGuardsObjectUnchanged": true,
+    "parentMode": "LATE_BOUND_ROOT_DATA",
+    "rootDecision": null,
+    "rootPayloadCatalogue": null,
+    "rootReportedS3": "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109",
+    "rootReportedS3Qualification": "Conversation-attributed context only. This reviewer did not inspect a live ref or establish the current authority or ancestry at that parent.",
+    "serializedForwardAndInverseExact": true,
+    "sourceCommit": null,
+    "unchangedTopLevelFields": 21
+  },
+  "evidence": {
+    "authorFreeze": {
+      "bytes": 3580,
+      "sha256": "6db74d60d73846fde9350a2fc5f38750ad97d796a51e9171c71d2f7cf734ac50"
+    },
+    "authorManifest": {
+      "bytes": 8858,
+      "sha256": "eee9419f835452186ecfe43175cad2ac7969d9dbf136259e39f6e67095836313"
+    },
+    "candidateCurlHelper": {
+      "bytes": 5879,
+      "sha256": "efc46b92eb84991bc565c6b27db98d678f8e462797798427a02c036fa5383268"
+    },
+    "candidateEntry": {
+      "bytes": 7664,
+      "sha256": "46454516e86375d4a8ad53137478fa1553cabb569fe10c03dc8f11da8c17914d"
+    },
+    "completeSourceDelta": {
+      "bytes": 6489,
+      "sha256": "1f75375b4f6ec2d86f42db1404d8cb7c9d1afc9ee647a2c8700226cced40f40c"
+    },
+    "entryJournal": {
+      "bytes": 12347,
+      "sha256": "11aa79157df10beda6d7be2042f4ed58a5a557e58edfc780ecf236134e67c0ff"
+    },
+    "existingAPIIntakeRouteAssessment": {
+      "bytes": 9004,
+      "sha256": "6fc3e159d1763739f823d9a75b2c84b6ce904d37f90886bce44b92bd4738be1b"
+    },
+    "existingAPIOriginalSourceCrosswalk": {
+      "bytes": 7923,
+      "sha256": "fdb24c7db500f475f3e080799d36848c324ce79641186d7503a51d6f9db774bb"
+    },
+    "historicalPaxPreparedPublication": {
+      "bytes": 9412,
+      "sha256": "8154510ea41c7c746aa73b0c561b5be8b5764557425ffdf50ad0b02d1bad868d"
+    },
+    "independentProof": {
+      "bytes": 25529,
+      "sha256": "2f0adb122881595e9d5e40da38a5ccbb8312a4426fe615126250cdb921313021"
+    },
+    "originalAPIPublicationContract": {
+      "bytes": 3498,
+      "sha256": "89004f4ee52074d2c02894e43a8b95c90e9894e9c8b86183a60714ba56fd8763"
+    },
+    "originalPaxEntry": {
+      "bytes": 5354,
+      "sha256": "dd83bc7eaf40c54697ed0ccf9b278da42b0c9d8c98f4539ba4fb4d81ab0d92f0"
+    },
+    "originalPaxHelper": {
+      "bytes": 5914,
+      "sha256": "4528aa58c670b78b2d3c3edc361b6cf91833afc7c4c34bb7ff1cf0967a19b4e3"
+    },
+    "originalPaxSourcePeer": {
+      "bytes": 13481,
+      "sha256": "ed884e047648217d03d689cb65e6530da23a35b01ffc4197007ce12926686801"
+    },
+    "publicationBinding": {
+      "bytes": 5035,
+      "sha256": "ef08fa7ed444b003c84f53f5f281ebd98531fbabb61fab97d16ea96b6ac4b66b"
+    },
+    "sourceJournal": {
+      "bytes": 7118,
+      "sha256": "ccc2f15879f1bbe0c74738a6c1e776564947e7b7405b46069c3e74857784cbd7"
+    }
+  },
+  "kind": "IndependentOriginalCurlCurrentIntakeSourceReview",
+  "originalLimits": {
+    "currentNativeWorktreeState": "UNKNOWN",
+    "nativeHeadCaretChecksFirstParentOnly": true,
+    "nativeHeadCaretIsNotCompleteParentArrayProof": true,
+    "noFreshPermissionCapacityOrAncestryClaim": true,
+    "originalStartupBeforeProtectedTryPreserved": true,
+    "privacyRegexIsNotComprehensive": true,
+    "rootDecisionAndDestinationSafetyRemainRootResponsibility": true,
+    "separateAPIContractRequiresExactlyOneFullParent": true,
+    "sequentialExclusiveWritesHaveNoRollback": true,
+    "timeoutIsPerNativeCallNotWholeOperation": true
+  },
+  "preservation": {
+    "allOriginalBytesAndNumericSpellingsPreserved": true,
+    "authorHistoricalPendingAndCountLabelsUnchanged": true,
+    "authorManifestPayloadBytes": 310420,
+    "authorManifestPayloads": 48,
+    "authorMetadataStopsRetained": 4,
+    "displayQualification": "Display limits affected redundant inspection output. Exact captured source and metadata files, rather than truncated displays, remain the comparison authority.",
+    "exactCapturedAuthorBytes": 322858,
+    "exactCapturedAuthorFiles": 50,
+    "exactOriginalSavedInputBytes": 118722,
+    "exactOriginalSavedInputs": 19,
+    "originalsReserialized": false,
+    "reviewerComparedOnlySavedSourceAndMetadata": true,
+    "reviewerMetadataStops": 1,
+    "reviewerStop": "A metadata comparator initially counted the qualified subprocess.run spelling as a plain run occurrence. The saved correction excludes the preceding dot and confirms 14 plain call sites plus one definition. Author source and target behavior were unchanged."
+  },
+  "publicationBoundary": {
+    "allFutureGatesStillRequired": true,
+    "baseCommit": null,
+    "baseTree": null,
+    "expectedBaseLeaseRequired": true,
+    "expectedMain": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "forbiddenAncestors": [
+      "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+      "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0"
+    ],
+    "forceFalseRequired": true,
+    "freshRootGates": [
+      {
+        "name": "fresh-current-authority",
+        "requirement": "Read the final ref, tree and main; verify the exact saved Pax241 authority and remaining25 bodies and schema at that parent."
+      },
+      {
+        "name": "exact-one-row-decision",
+        "requirement": "Separately accept only the Curl tuple, and supply honest root decision fields and an exact safe payload catalogue."
+      },
+      {
+        "name": "ordered-vector",
+        "requirement": "Use the unchanged equality filter and serializer, removing only that tuple and preserving every other value and position."
+      },
+      {
+        "name": "forbidden-ancestry",
+        "requirement": "Establish both original forbidden commits are absent from the final selected parent using complete evidence or a complete verified parent-chain join."
+      },
+      {
+        "name": "payload-privacy-and-destinations",
+        "requirement": "Fully review public payload bytes and safe repository-relative destinations; satisfy the original limited privacy predicate."
+      },
+      {
+        "name": "exclusive-additions",
+        "requirement": "Prove every destination absent before tree creation, then require exact ADD-only paths and regular modes."
+      },
+      {
+        "name": "original-diff-check",
+        "requirement": "Satisfy the original diff-check through the existing reviewed validation route on these exact additions."
+      },
+      {
+        "name": "ordinary-parent-and-lease",
+        "requirement": "Use the final base as the sole full parent array, an exact expected-base lease and force:false; preserve failure or unknown outcomes without blind retry."
+      },
+      {
+        "name": "complete-readback",
+        "requirement": "Verify every complete committed body, byte length, SHA256, Git blob, mode, path set, sole parent, direct ref and PR state."
+      },
+      {
+        "name": "separate-native-route",
+        "requirement": "Do not label API publication as native helper execution, worktree synchronization, native cleanliness or resource admission."
+      }
+    ],
+    "futureCanonicalDestinations": [
+      "docs/runtime/linux/curl-source-ci-root-intake-20261210/root-intake.json",
+      "docs/runtime/linux/curl-source-ci-root-intake-20261210/remaining24-identities.json"
+    ],
+    "kind": "DATA_ONLY_BINDING_OF_EXISTING_SEPARATELY_REVIEWED_PUBLICATION_CAPABILITIES",
+    "nativeRouteInvoked": false,
+    "ordinarySoleParentArrayRequired": true,
+    "publisherCodeCreated": false,
+    "publisherInvoked": false,
+    "rootSelectedExistingOperations": [
+      "create_tree",
+      "create_commit",
+      "update_ref"
+    ]
+  },
+  "reviewer": "quality_upstream",
+  "savedActualEvidenceJoin": {
+    "actualReplayed": false,
+    "archiveOrNoticePayloadReadByThisReview": false,
+    "attempt": 1,
+    "closedSavedResultPeer": {
+      "bytes": 18154,
+      "sha256": "523e42c164ed4b3a8db64101adaca05b7a19a41bfefb206174828adf947056e1"
+    },
+    "distributionAllowed": false,
+    "filenameAndRecipeSHA512MatchTheUniqueTuple": true,
+    "legalClearance": false,
+    "noticeInventoryComplete": false,
+    "originalCollectorReceipt": {
+      "bytes": 6577,
+      "sha256": "c3490a7cdfe12385c524283a970fa39ee0d06dd7d8757aa721c2fc2c1124f510"
+    },
+    "productAcceptance": false,
+    "qualification": "This review reuses the closed saved-result finding and checks the saved receipt identity and exact tuple correspondence. It does not repeat the actual audit or turn the collector qualification into a root acceptance.",
+    "receiptIdentityMatchesClosedPeer": true,
+    "recordedCollectorSourceCustodyQualified": true,
+    "recordedRecipeArchiveSHA512Verified": true,
+    "run": 48629167242,
+    "runtimeS2": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "signatureVerified": false,
+    "workflowW2": "6d565c172a8e395eb7da1ec0220b1d5aac96240a"
+  },
+  "schema": 1,
+  "scope": "Independent source-text and saved-metadata review of the frozen successor to the original Pax intake helper. No helper, publisher, native Git, test, host, archive or actual intake was executed.",
+  "sourceAuthor": "mac2_inventory",
+  "sourceComparison": {
+    "allOtherNumericSpellingsExact": true,
+    "bindingScope": [
+      "Owned evidence namespace",
+      "Exact Pax241 authority and original schema checks",
+      "Exact remaining25 vector",
+      "Unique Curl tuple at index 3",
+      "Conditional remaining24 length",
+      "New vector destination",
+      "Ordered-removal description",
+      "New decision destination",
+      "Original native commit-message literal"
+    ],
+    "changedNumericTokens": 10,
+    "completeUnifiedDeltaMatches": true,
+    "everyIntermediateIdentityMatches": true,
+    "exactBindingClasses": 9,
+    "exactTextSites": 9,
+    "helperFraming": "Exact inert AST source span plus one terminal LF.",
+    "helpersByteExact": [
+      {
+        "bytes": 222,
+        "name": "save",
+        "sha256": "49ef3167c3e84bac6af82b43a24e46baf4cfbdbc6d01dd66a400d149d0184bdf"
+      },
+      {
+        "bytes": 277,
+        "name": "run",
+        "sha256": "de7fca1259593864cf74c9078fdd384a2ab3804cf945f02be587069d99be3330"
+      },
+      {
+        "bytes": 108,
+        "name": "clean",
+        "sha256": "12c2d08aadecbcbff163b3a8b380ca2096293f1518952db582ac63c05f104f8a"
+      }
+    ],
+    "lexicalPlainRunOccurrencesIncludingDefinition": 15,
+    "nativeTimeoutSecondsPerCall": 40,
+    "noAutomaticRetryOrCleanupAdded": true,
+    "noPushAdded": true,
+    "numericChangeScope": "Authority byte length and counts, vector byte length and counts, target index and conditional remaining count only.",
+    "numericTokens": 21,
+    "onlyNativeCallTextChange": "The existing commit message names Curl instead of Pax-utils. No command was executed.",
+    "originalFailureRetentionUnchanged": true,
+    "originalFixedWorktreeLiteralUnchanged": true,
+    "originalImportStatementExact": true,
+    "plainNativeCallSites": 14,
+    "standardLibraryImportNames": 8,
+    "subprocessCallSites": 1,
+    "unchangedControlSpans": [
+      {
+        "bytes": 770,
+        "name": "canonical-remote-main-ancestry",
+        "sha256": "3aff070a319c9898bf4ec2a91c1080770707ed8c33dee7551f3377feb8724063"
+      },
+      {
+        "bytes": 378,
+        "name": "payload-privacy",
+        "sha256": "f3e33211a964ec9a5ec91bcde4228da37345dfcd73eef4127f0a0274fdc24d84"
+      },
+      {
+        "bytes": 555,
+        "name": "exclusive-stage-base",
+        "sha256": "b1b29817b9b0ef901be6b798e7d1564965f3e78b57516c13baeb8a40aabc4d17"
+      },
+      {
+        "bytes": 317,
+        "name": "commit-parent-readback-clean",
+        "sha256": "a5b345dc4397e0de265716435e19dcab412817f4dff4ae1b5b07758215b0ade2"
+      },
+      {
+        "bytes": 166,
+        "name": "failure-finally",
+        "sha256": "d068f5990539eb8c80dc3b7840558f52daa3b50326e52c4f8b038309cf2b928a"
+      }
+    ],
+    "wholeForwardAndInverseExact": true
+  },
+  "sourceCorrectionsRequested": false,
+  "state": "CLOSED_NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_CURL_CURRENT_INTAKE_BINDING"
+}

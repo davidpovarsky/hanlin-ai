@@ -1,0 +1,46 @@
+{
+  "actualCollectionExecuted": false,
+  "closedFourReferenceControlPeer": {
+    "bytes": 5727,
+    "repeated": false,
+    "sha256": "d350d4b938146e8b736ff0ee4124ba78d4464627bd24465491d27e4b852e46d6",
+    "wholeCollectorAcceptance": false
+  },
+  "collector": {
+    "bytes": 38043,
+    "relativePath": "docs/runtime/linux/simdutf-mac-source-20261209/collect_simdutf_source.py",
+    "sha256": "a3ef23b9ef27c1f5f755277bbfdca02af3cdfb2d3b21d852ae475fac58de2641"
+  },
+  "collectorDelta": {
+    "bytes": 1474,
+    "relativePath": "docs/runtime/linux/simdutf-mac-source-20261209/collector-delta.patch",
+    "sha256": "8dbe90e7fb91780812c6102551ce16c03a3903fc3aaa9cd1faec65f046b7aadc"
+  },
+  "independentProfilePeer": {
+    "copiedIntoSafeBundle": false,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "manifestBytes": 201,
+    "manifestSHA256": "4a1bc60208103dac8aa48db3c63950a278457c294cb50e6ae83dad06ccf161f3",
+    "reportBytes": 30404,
+    "reportSHA256": "1683566c46f92f8d0585d784318ee0d0c91aaa1181f6d53f1d84067fb610233e",
+    "sourceCommit": "6e9e04665104b0b871019c0e39e15dbd60d81143"
+  },
+  "inheritedSimdutfXZErrataPreserved": true,
+  "noticeGuardsPreservedByExactCollectorIdentity": true,
+  "plan": {
+    "bytes": 9137,
+    "relativePath": "docs/runtime/linux/simdutf-mac-source-20261209/plan.json",
+    "sha256": "4f7f3523b65e846f7060f0683f364fd3a2e2cd684381313a9ad19328a849b785"
+  },
+  "schema": 1,
+  "sourceCommit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+  "sourceFrozenStatePreserved": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+  "sourceManifest": {
+    "bytes": 3320,
+    "sha256": "0d3da9bf20e3fbdf7b608cf59807d6dc2c71b105a6327a7ff631fe8bb1fcb043"
+  },
+  "sourceParent": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+  "sourcePrefix": "docs/runtime/linux/simdutf-mac-source-20261209",
+  "sourceReferenceAuthenticationRepeated": false,
+  "sourceWorktreeMutated": false
+}

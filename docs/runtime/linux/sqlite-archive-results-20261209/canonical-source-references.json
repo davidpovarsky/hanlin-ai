@@ -1,0 +1,144 @@
+{
+  "archiveBodyReadByResultAuthor": false,
+  "canonicalRootCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+  "capturedCanonicalEquivalences": [
+    {
+      "bytes": 8430,
+      "canonicalPath": "docs/runtime/linux/sqlite-archive-source-20261209/plan.json",
+      "capture": "frozen-plan.json",
+      "sha256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a"
+    },
+    {
+      "bytes": 2690,
+      "canonicalPath": "docs/runtime/linux/sqlite-archive-source-20261209/reference-bindings.json",
+      "capture": "reference-bindings.json",
+      "sha256": "de9edb6e2f8545c29ae61180759192a465766c2d727b491017970a3646bf33d6"
+    }
+  ],
+  "executedSourceCommit": "5555807e201888e4677ea86c3916ab50dc09f8e3",
+  "originalRecipeAndLedgerReferences": [
+    {
+      "bytes": 2972,
+      "gitBlobID": "8e8d31c21bb22078a3cce37830d948e212cde0dd",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/APKBUILD",
+      "sha256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd"
+    },
+    {
+      "bytes": 4394,
+      "gitBlobID": "f9494c7b51e10d10f54cb29a6e12332e6d378b2e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/response.body",
+      "sha256": "4d18c763fd2b65a7a499cdfa820164682950ec595f4ea45f557345b6b5b62bec"
+    },
+    {
+      "bytes": 1920,
+      "gitBlobID": "a4e2818a74848d79913b79c7585f6716ea0451ee",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/response-receipt.json",
+      "sha256": "91c26f22f9ba41891fc85d6f7479f7411e34d51cec9b288c6aa36d94210fd2f8"
+    },
+    {
+      "bytes": 702,
+      "gitBlobID": "1bc740c8d22d3ae15897486fb4c9ed3b4efd716d",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/request.json",
+      "sha256": "6cbf76b1387ee18a5e9bd581d77e0b4cdf97c5c706282307149a5a81f3e4386e"
+    },
+    {
+      "bytes": 1336,
+      "gitBlobID": "6712b1a4da24028874d67f121a5691038a643975",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/authenticated-source.json",
+      "sha256": "9e13158615d28125fd80fc5ea6f1b3823a85d89d09da6118fbe7b48230ef66cf"
+    },
+    {
+      "bytes": 6173,
+      "gitBlobID": "c58f43cb224354f40cb5a9ad438e06a67bf7f98f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/lexical-declarations.json",
+      "sha256": "d285d699763e3fc3db2f4eafe512ca14b60ebc7ee654db32f700552e5fafbffc"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "recordBindings": [
+    {
+      "bytes": 18239,
+      "gitBlobID": "542e607984339e330d2ccaf84631fd374fa88bd1",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/ledger-delta.json",
+      "sha256": "28fedb266a6dbcb97131d86695f2699cf50b9b54a67ed25d415b07a2b3b8e3f8"
+    },
+    {
+      "bytes": 15483,
+      "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    {
+      "bytes": 3464,
+      "gitBlobID": "467dae73b228053f962347bede4065a6ba7deab9",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/bound-outer-preparation/outer-preparation.json",
+      "sha256": "ea65e4b6507c86fdba117c2727c970ab720e3a39f67b53f71722b6bf5c9eecb2"
+    },
+    {
+      "bytes": 31756,
+      "gitBlobID": "b84e1508c16a3b5a0d868f190959d4ca396f6bbd",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/collect_sqlite_source.py",
+      "sha256": "f8114b7d82e808d926a9daab54b47aedae35127b547fc03e1cc0e5597b69396d"
+    },
+    {
+      "bytes": 1796,
+      "gitBlobID": "c82e7e21b355a0a114ff1e43c52f129a38d38d65",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/manifest.json",
+      "sha256": "3999650e12b554722f62ec8c1db144f454387886a95c217808f3bd4ea2349cce"
+    },
+    {
+      "bytes": 8430,
+      "gitBlobID": "fdc140456fe8be217f7868d6c784298ad782c799",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/plan.json",
+      "sha256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a"
+    },
+    {
+      "bytes": 2690,
+      "gitBlobID": "8902ecfe02230d8931408f8ab52f8f034e5b7729",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/reference-bindings.json",
+      "sha256": "de9edb6e2f8545c29ae61180759192a465766c2d727b491017970a3646bf33d6"
+    },
+    {
+      "bytes": 8381,
+      "gitBlobID": "093be8526477c40028cb2355c809b760d17ac2ec",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/root-intake.json",
+      "sha256": "8e7a3a74e7774d669b239e6e5331ffe4e5df8ce8a2a344c71387aba71e40b11b"
+    },
+    {
+      "bytes": 18081,
+      "gitBlobID": "eb0d779383d6a178803ac817d7774ee184c89369",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/source-review/closed/sqlite-archive-source-review.json",
+      "sha256": "2d74b9487da31576056da7c28eab644e7c0a41238d593a343452f075f65af966"
+    },
+    {
+      "bytes": 4577,
+      "gitBlobID": "fbd66144573df72aec05928b82e55f5d47c4d967",
+      "gitCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+      "path": "docs/runtime/linux/sqlite-archive-source-20261209/source-scope.json",
+      "sha256": "14f357d9dbba873c48c58144e3030502fd92d8317d40b7d3384799e0a1636d10"
+    }
+  ],
+  "referencesInheritedWithoutRepeatingSourceAudit": true,
+  "schema": 1
+}

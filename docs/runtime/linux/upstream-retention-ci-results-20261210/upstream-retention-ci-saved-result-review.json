@@ -1,0 +1,291 @@
+{
+  "actionBoundary": {
+    "Git": 0,
+    "archivePayloadReadsHashesParses": 0,
+    "canonicalMutation": 0,
+    "network": 0,
+    "resourceOrProcessProbes": 0,
+    "targetImports": 0,
+    "targetTests": 0
+  },
+  "artifactObservation": {
+    "currentAvailabilityProbed": false,
+    "items": [
+      {
+        "createdAt": "2026-12-10T02:07:19Z",
+        "expiredAtObservation": false,
+        "expiresAt": "2026-12-24T02:07:16Z",
+        "id": "16357976853",
+        "name": "hanlin-runtime-bundle-2ac91db28c0bee53ae53afae8e30a934e7a23d5c706cc321f7c91cbc68523194",
+        "reportedDigest": "sha256:4726438a9dcc523244b5fd2180532ca11446ce5d97347780027c89c8a3d2f90a",
+        "sizeInBytesToken": "86265663"
+      },
+      {
+        "createdAt": "2026-12-10T02:06:25Z",
+        "expiredAtObservation": false,
+        "expiresAt": "2026-12-24T02:06:24Z",
+        "id": "16357943252",
+        "name": "ci-validation-plan",
+        "reportedDigest": "sha256:509fd77274b4c7e8c805c9b0ed07138c8ac4e4e35c786333762644385c6bd5e7",
+        "sizeInBytesToken": "2543"
+      }
+    ],
+    "payloadDownloadedOrOpenedByThisPreparation": false,
+    "payloadHashOrArchiveInspectionPerformedByThisPreparation": false,
+    "qualification": "Names, identifiers, sizes, digests and times are exact service-reported metadata. The full raw artifact response is retained privately. Neither a reported digest nor the hash-looking name independently establishes the artifact contents.",
+    "rawAPIAndDownloadEndpointsPublished": false,
+    "recordedTotal": 2,
+    "rootPayloadNotDownloadedBasis": "Explicit root task attribution, preserved separately from the actual API records.",
+    "sameRunAndHeadAsSuccessfulCI": true
+  },
+  "authoringHistory": {
+    "authorMetadataStops": 1,
+    "correction": "The exact unchanged projector was invoked with its retained source path bound as __file__. All already-saved inputs were reused; no original operation or capture was repeated.",
+    "failedSourceAndTracePreservedPrivately": true,
+    "firstStop": "The metadata projector reached its helper-source comparison, but __file__ still referred to the transient author wrapper. The AST lookup lacked H and stopped before public or projection-proof writes.",
+    "missingLogLocatorResolution": "Root supplied the two exact saved stream paths and clarified that no normalized summary existed. No scan, live log query or retry was performed.",
+    "originalResultCaptureCount": 1,
+    "targetOrGuardOrCIReplay": false
+  },
+  "checks": {
+    "allEightSavedRecordIdentitiesVerified": true,
+    "allJobsOnSameHeadRunAndAttempt": true,
+    "allSelectedReadbackFieldsEqualCorrespondingRawAPIFields": true,
+    "artifactDigestAndSizeAreReportedMetadataOnly": true,
+    "correctedGuardSourceAndBodyIdentityBound": true,
+    "logDisplayRefusalPreservedSeparatelyFromCISuccess": true,
+    "noLogReturnCodeOrHTTPStatusInferred": true,
+    "numericTokensPreservedWithoutFloatOrJSReserialization": true,
+    "oneRootDispatchNoRetryAndOneRecordedRunAttempt": true,
+    "publicPrivacyBoundaryChecked": true,
+    "rawRunAndRawJobsMatchRootReadbackIdentities": true,
+    "readbackComparisonIsTypedSubsetNotCompleteRawObjectEquality": true,
+    "sameHeadAcrossDispatchGuardsRunJobsAndArtifacts": true,
+    "sameWorkflowAndRunIdentifiersAgree": true,
+    "tenCorrectedGuardCasesPassedWithExpectedExitTokens": true,
+    "thirteenOriginalProjectionDefinitionsUnchanged": true,
+    "threeSucceededAndTwentyNineSkippedNoOtherConclusions": true,
+    "twoArtifactsBoundToSameRunAndHead": true
+  },
+  "correctedSelectorGuard": {
+    "allActualAndExpectedExitTokensEqual": true,
+    "callerSHA256": "fde88a06cf15f24018e6f47984565f71d73f6992cd723273ece6a5adaa0792d1",
+    "exactElapsedToken": "0.035575625",
+    "executedRealUnmodifiedGuardBodyRecorded": true,
+    "expectedAcceptanceCases": 1,
+    "expectedRefusalCases": 9,
+    "guardProgramBytes": 1686,
+    "guardProgramSHA256": "92955032ea398645f3e5af6e111d47d98bf7c2d84677a7775b1d95604aab91f6",
+    "guardResultNotCIOrArchiveProof": true,
+    "originalYAMLIndentRemovalOnlyRecorded": true,
+    "passedCases": 10,
+    "qualification": "This is the already-closed corrected selector guard result. It is separate from the historical nine-case guard evidence and from the remote CI. Expected negative exits are passing refusal cases.",
+    "recordedCases": 10,
+    "recordedStatus": "PASS",
+    "replayedByThisPreparation": false,
+    "sourceCommit": "6f73c1948878dd6de95112147235c8ad52f99737",
+    "sourceUnchangedAfterRecorded": true,
+    "unchangedStagerSyntaxNotRerun": true
+  },
+  "correspondence": {
+    "allPrivateOriginalNumericTokens": 283,
+    "derivedValueScope": "Derived job/case counts and log text byte lengths are documented separately; they are not described as original JSON token observations.",
+    "directTypedMappings": 360,
+    "explicitJobAndGuardCountDerivations": 7,
+    "explicitTextByteLengthDerivations": 2,
+    "numericHandling": "Original JSON numbers are parsed as raw Num tokens and emitted verbatim. Source and destination UTF8 byte spans are recorded for every mapped numeric token and checked against the corresponding original byte slices.",
+    "originalGuardElapsedLexeme": "0.035575625",
+    "outcome": {
+      "bytes": 20627,
+      "path": "outcome.json",
+      "sha256": "36ac2916e92738f10389dbcb64c9846dc0d0381bcae1691a10b63ec8f7befc81"
+    },
+    "privateOriginalNumericCatalogue": {
+      "bytes": 72967,
+      "sha256": "43653e3385ce1b31647d4f92fc0c7d457bf75812293aa9d28a1c39db7a624c44"
+    },
+    "privateProjectionProof": {
+      "bytes": 35433,
+      "path": "private/03-projection-validation.private.json",
+      "sha256": "01e4ec614be0248912bbab2035851d0acded6a2d9a8cf6f12b7a55dfc68e380a"
+    },
+    "provenance": {
+      "bytes": 117020,
+      "path": "provenance.json",
+      "sha256": "6b2bd92beb090e92a3f2459b0b74c5f9f09ea2986b8278249e77adfb064fc28f"
+    },
+    "publicMappedOriginalNumericTokens": 103,
+    "readbackComparison": "Every field in the root readback run and job summaries agrees with the corresponding raw API record using typed subset comparison. This does not claim the narrowed summaries contain every raw API field."
+  },
+  "disposition": "NO_BLOCKING_SAVED_RECORD_OR_PROJECTION_INCONSISTENCY",
+  "failedLogObservation": {
+    "CIConclusionUnaffected": true,
+    "HTTPStatusNotInferred": true,
+    "exactRefusalMessageMatchedPrivately": true,
+    "logContentsNotEstablished": true,
+    "newLogRequestOrRetryPerformed": false,
+    "normalizedSummaryAvailable": false,
+    "normalizedSummaryBasis": "Root reported that the reader stopped at the return-code assertion before saving a summary. No directory or absence probe was performed.",
+    "returnCodeNotInRetainedRecordSet": true,
+    "state": "CLI_DISPLAY_REFUSED_TERMINAL_ESCAPE_SEQUENCES",
+    "stderr": {
+      "bytes": 99,
+      "sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "zeroStdoutIsNotEmptyCILogProof": true
+  },
+  "findings": [],
+  "observedCIOutcome": {
+    "allJobsSameRunHeadAndAttempt": true,
+    "completeObservedJobVector": "All 32 returned jobs are mapped in outcome.json with exact saved names, identities, states and timestamps. API total_count and returned-array length agree.",
+    "dispatchReceiptMeaning": "The original dispatch receipt remains DISPATCH_ACCEPTED_RUN_PENDING_READBACK. Its accepted request is separate from the later completed run/jobs evidence.",
+    "otherConclusions": 0,
+    "recordedRunAttempt": 1,
+    "rootDispatchInvocations": 1,
+    "rootDispatchRetries": 0,
+    "skippedJobs": 29,
+    "skippedQualification": "The 29 skipped jobs include native, Simulator, compilation, validation and publication paths. Their names are not evidence those activities ran or passed.",
+    "succeededJobs": 3,
+    "successfulJobs": [
+      {
+        "id": "148836335403",
+        "name": "Plan affected validation and tests"
+      },
+      {
+        "id": "148836488489",
+        "name": "Run split RuntimeCore bundle pipeline / Plan immutable runtime bundle"
+      },
+      {
+        "id": "148836609812",
+        "name": "Run split RuntimeCore bundle pipeline / Retain verified locked RuntimeCore release"
+      }
+    ],
+    "timestampQualification": "Timestamps are preserved as observed. No synthetic job duration or reordered timeline is reconstructed.",
+    "titleQualification": "The workflow title includes unsigned IPA, but the evidence does not claim an IPA build; that job is recorded skipped.",
+    "totalJobs": 32
+  },
+  "originalSafeProjectionMethod": {
+    "helperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "lineageSource": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "qualification": "The exact original metadata-only parser, equality and token-preserving serialization helpers are reused. CI-specific input joins, safe field selections and count derivations are explicit new data authoring; no target collector, updater or runner is created.",
+    "unchangedOriginalDefinitions": 13
+  },
+  "originalSavedRecords": [
+    {
+      "bytes": 20347,
+      "kind": "original saved JSON text",
+      "label": "readback",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "a86f481df046574ccc2767b4c97cf96d5ac57e378aece31b5ca37d39f21bb101"
+    },
+    {
+      "bytes": 1577,
+      "kind": "original saved JSON text",
+      "label": "artifacts",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "1b12f472939642c70783b9dc14c1c0a36c7d4ba8da485e34c49c09ac59a350f4"
+    },
+    {
+      "bytes": 5380,
+      "kind": "original saved JSON text",
+      "label": "guards",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "a078cccd0e35327acd5325e0824bd33a0286b093cb2999145dfcea128b76790c"
+    },
+    {
+      "bytes": 639,
+      "kind": "original saved JSON text",
+      "label": "dispatch",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "b46a3546281bf15fa08f3c6ee220b1cdd665ddab512fad4399cb0278411ae3e6"
+    },
+    {
+      "bytes": 14996,
+      "kind": "original saved JSON text",
+      "label": "run",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "da13bb764b26d76b4bb902188e7d39925a37ed3e734f5c92a1d3aed85a2346f8"
+    },
+    {
+      "bytes": 36199,
+      "kind": "original saved JSON text",
+      "label": "jobs",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "5dde5079b39da4a92522d9212db913b1ca97f9ae425756a032581e43fcb4f7a4"
+    },
+    {
+      "bytes": 0,
+      "kind": "original saved log-display text stream",
+      "label": "log-stdout",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 99,
+      "kind": "original saved log-display text stream",
+      "label": "log-stderr",
+      "retention": "EXACT_BYTES_PRIVATE",
+      "sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467"
+    }
+  ],
+  "publicPrivacyBoundary": {
+    "artifactPayloadPresent": false,
+    "excluded": [
+      "Raw API bodies",
+      "Actor and private user identity fields",
+      "Runner labels, names and runtime allocation fields",
+      "Raw commands and environment",
+      "Raw logs",
+      "Raw API/download endpoints",
+      "Private execution paths"
+    ],
+    "included": "Selected public CI run/job/artifact fields, guard outcomes, exact numeric spellings, source identities and explicit scope qualifications.",
+    "originalsRemainByteIdenticalPrivate": true,
+    "privateMarkersCheckedAbsentFromPublicProjection": true
+  },
+  "recordTotals": {
+    "JSONDocuments": 6,
+    "bytes": 79237,
+    "exactPrivateCopies": true,
+    "files": 8,
+    "fullRawAPIBodiesRemainPrivate": true,
+    "logTextStreams": 2,
+    "originalRawJSONReserialized": false
+  },
+  "remainingScope": {
+    "artifactContentsIndependentlyAccepted": false,
+    "basis": "Explicit root task scope, not inferred from missing job names.",
+    "deviceOrSimulatorPassClaimed": false,
+    "legalOrDistributionAcceptanceGranted": false,
+    "nativeBenchmarkOrFullNativeValidationPassClaimed": false,
+    "newSourceCustodyCredit": 0,
+    "original153CandidateConsumer": "NOT_RUN",
+    "original153CandidateProducer": "NOT_RUN",
+    "rootOwnsRemainingStagesAndCanonicalIntake": true
+  },
+  "reviewRole": "Authorship and validation of a safe projection from exact already-saved root CI records. This author report is not a different-author independent peer or a new CI execution.",
+  "schema": "upstreamRetentionCISafeEvidenceReviewV1",
+  "state": "CLOSED_SAVED_CI_RESULT_AND_SAFE_PROJECTION_PENDING_ROOT_INTAKE",
+  "subject": {
+    "candidatePublicBody": "outcome.json",
+    "cohortSourceCommit": null,
+    "head": "6f73c1948878dd6de95112147235c8ad52f99737",
+    "runAttemptToken": "1",
+    "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48453771163",
+    "savedConclusion": "success",
+    "savedStatus": "completed",
+    "workflowID": "310046367",
+    "workflowPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "workflowRunID": "48453771163"
+  }
+}

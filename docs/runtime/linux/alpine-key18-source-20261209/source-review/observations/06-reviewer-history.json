@@ -1,0 +1,72 @@
+{
+  "collectorOrValidatorImportedOrCalled": false,
+  "finalStaticReuseAndMapping": "PASS",
+  "items": [
+    {
+      "correction": "Display the saved checkpoint with an explicit set representation; no reference reread.",
+      "failure": "Set value is not JSON serializable",
+      "phase": "Reference display serialization",
+      "savedBeforeFailure": "Exact reference checkpoint and observation02"
+    },
+    {
+      "correction": "Use an explicit dollar character plus literal brace text; split source analysis into bounded readers.",
+      "failure": "JavaScript template interpolation parse error",
+      "phase": "Review reader construction before tool dispatch",
+      "savedBeforeFailure": "No tool dispatch occurred"
+    },
+    {
+      "correction": "Normalize only the sequence container for the reader comparison; retain original source types and bytes.",
+      "failure": "List compared to tuple",
+      "phase": "Fixed-table metadata comparison",
+      "savedBeforeFailure": "No new mapping observation"
+    },
+    {
+      "correction": "Require precisely frozenset(one literal tuple) in the source AST and inspect that tuple without importing or calling the collector.",
+      "failure": "ALLOWED_FILES is a fixed frozenset call, not an ast.literal_eval scalar",
+      "phase": "Allowlist metadata representation",
+      "savedBeforeFailure": "No new mapping observation"
+    },
+    {
+      "correction": "Bind the already closed Node1 review's original148 input set and the same exact canonical53 ledger, excluding the new Node row.",
+      "failure": "custodiedRowsBefore is an integer count, not a row array",
+      "phase": "Prior-count metadata representation",
+      "savedBeforeFailure": "No new mapping observation"
+    }
+  ],
+  "keyBodyReads": 0,
+  "networkRequests": 0,
+  "newProcessOrCapacityProbes": 0,
+  "rawToolRecordsAreStructuredResponseSerializationsNotTransportBytes": true,
+  "retainedPrivateFailures": [
+    {
+      "bytes": 1788,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/private/reader-failures/01-key18ReadReferencesRaw.json",
+      "sha256": "e98c09249597019609657f1e32d987f8c02c682a2e776f127fe22cb17b833277"
+    },
+    {
+      "bytes": 598,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/private/reader-failures/02-key18FixedMappingRaw.json",
+      "sha256": "e3e25cf49c5de76f456b858aa3ddb1fe4fc427a32f2d5d126671288263f945b3"
+    },
+    {
+      "bytes": 636,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/private/reader-failures/03-key18FixedMappingCorrectedRaw.json",
+      "sha256": "a83cc835baac7de53114ae888cec96543778ece8d0dcfd4f434f643023228fb1"
+    },
+    {
+      "bytes": 659,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/private/reader-failures/04-key18FixedMappingFinalRaw.json",
+      "sha256": "b973318c999277873f8bf1e890229f86c560084a01d75d55df233a161c91589d"
+    },
+    {
+      "bytes": 441,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/private/reader-failures/05-pre-dispatch-template-parse.json",
+      "sha256": "888bdd1d9e68b7c5a7f9a5166e84e83d991d2a19496b8725ac7d27cac4edfc15"
+    }
+  ],
+  "reviewerFailures": 5,
+  "schema": 1,
+  "sourceOrActualInputsModified": false,
+  "tests": 0,
+  "type": "REVIEWER_ONLY_STATIC_READER_HISTORY"
+}

@@ -1,0 +1,785 @@
+{
+  "originalLedger": {
+    "counts": {
+      "exactRetainedRecipeOriginsNow": 40,
+      "exactRetainedRecipeOriginsPreviously": 2,
+      "filenameHints": {
+        "archive_filename_hint": 41,
+        "other_support_filename_hint": 89,
+        "patch_filename_hint": 136
+      },
+      "installedPackages": 56,
+      "literalChecksumRows": 266,
+      "literalChecksumRowsWithReferencedCustody": 76,
+      "literalChecksumRowsWithoutReferencedCustody": 190,
+      "originCommitGroups": 40,
+      "originsWithChecksumSyntaxUnresolved": 0
+    },
+    "firstGroupKeys": [
+      "aportsCommitDeclared",
+      "buildToolchainAndTransitiveSources",
+      "checksumSyntaxUnresolved",
+      "completeCorrespondingSource",
+      "completeLicenseNoticeInventory",
+      "computedOrIncompleteFields",
+      "controlFlowLexicalHintsNotEvaluated",
+      "exactRecipe",
+      "fieldsWithoutColumnZeroLexicalOccurrence",
+      "historicalRecipeEvidenceWasAbsent",
+      "lexicalEvidence",
+      "limits",
+      "literalChecksumRows",
+      "originPackage",
+      "packages",
+      "rawRecipeDeclarations",
+      "recipeAuthenticationEvidence",
+      "repeatedLexicalFields"
+    ],
+    "matchingGroups": [
+      {
+        "aportsCommitDeclared": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "buildToolchainAndTransitiveSources": "NOT_ESTABLISHED",
+        "checksumSyntaxUnresolved": [],
+        "completeCorrespondingSource": "NOT_ESTABLISHED",
+        "completeLicenseNoticeInventory": "NOT_ESTABLISHED",
+        "computedOrIncompleteFields": [
+          "builddir",
+          "source",
+          "subpackages"
+        ],
+        "controlFlowLexicalHintsNotEvaluated": [
+          {
+            "line": 61,
+            "raw": "\tfor f in man5/folders.5 man5/install.5 man7/*.7; do"
+          }
+        ],
+        "exactRecipe": {
+          "bytes": 2979,
+          "gitBlob": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/APKBUILD",
+          "sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8"
+        },
+        "fieldsWithoutColumnZeroLexicalOccurrence": [
+          "checkdepends",
+          "install",
+          "makedepends",
+          "options",
+          "provides",
+          "triggers"
+        ],
+        "historicalRecipeEvidenceWasAbsent": true,
+        "lexicalEvidence": {
+          "bytes": 6768,
+          "gitBlob": "798b03b3b1d30c8dc3e1d2a97c48398693fc934f",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/lexical-declarations.json",
+          "sha256": "5aafa78487b25f2fda4b635babb48c7523e084cc293132fe6c01d4344d98bea2"
+        },
+        "limits": [
+          "Checksum rows and filename hints are declarations, not a selected or complete build-input graph.",
+          "Raw build/dependency/license assignments remain authoritative; shell scope and branches were not evaluated.",
+          "Inherited custody receipts are not a new archive, patch, signature, payload or license audit."
+        ],
+        "literalChecksumRows": [
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 107,
+            "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+            "filename": "npm-12.2.3.tgz",
+            "filenameHintOnly": "archive_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 107,
+            "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+            "filename": "dont-check-for-last-version.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 107,
+            "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+            "filename": "npmrc",
+            "filenameHintOnly": "other_support_filename_hint"
+          }
+        ],
+        "originPackage": "npm",
+        "packages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "Artistic-2.0",
+            "name": "npm",
+            "version": "12.2.3-r0"
+          }
+        ],
+        "rawRecipeDeclarations": [
+          {
+            "endLine": 3,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "npm",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=npm",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 3
+          },
+          {
+            "endLine": 4,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "12.2.3",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=12.2.3",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 4
+          },
+          {
+            "endLine": 5,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "0",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=0",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 5
+          },
+          {
+            "endLine": 6,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "The package manager for JavaScript",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"The package manager for JavaScript\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 6
+          },
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://www.npmjs.com/",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://www.npmjs.com/\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 8,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "noarch",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"noarch\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 8
+          },
+          {
+            "endLine": 9,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "Artistic-2.0",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"Artistic-2.0\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 9
+          },
+          {
+            "endLine": 10,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "nodejs",
+            "name": "depends",
+            "rawAssignmentOrFirstLine": "depends=\"nodejs\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 10
+          },
+          {
+            "endLine": 11,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "nodejs-doc",
+            "name": "replaces",
+            "rawAssignmentOrFirstLine": "replaces=\"nodejs-doc\"  # for backward compatibility",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 11
+          },
+          {
+            "endLine": 12,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-doc $pkgname-bash-completion\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 12
+          },
+          {
+            "endLine": 16,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz\n\tdont-check-for-last-version.patch\n\tnpmrc\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 17,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir/package\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 17
+          },
+          {
+            "endLine": 111,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\na2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5  npm-12.2.3.tgz\nb5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3  dont-check-for-last-version.patch\ne92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4  npmrc\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\na2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5  npm-12.2.3.tgz\nb5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3  dont-check-for-last-version.patch\ne92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4  npmrc\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 107
+          }
+        ],
+        "recipeAuthenticationEvidence": {
+          "bytes": 1340,
+          "gitBlob": "81c88d10b62d1cc79bc64405567fb3366e261986",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/authenticated-source.json",
+          "sha256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9"
+        },
+        "repeatedLexicalFields": []
+      },
+      {
+        "aportsCommitDeclared": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "buildToolchainAndTransitiveSources": "NOT_ESTABLISHED",
+        "checksumSyntaxUnresolved": [],
+        "completeCorrespondingSource": "NOT_ESTABLISHED",
+        "completeLicenseNoticeInventory": "NOT_ESTABLISHED",
+        "computedOrIncompleteFields": [
+          "builddir",
+          "provides",
+          "source",
+          "subpackages"
+        ],
+        "controlFlowLexicalHintsNotEvaluated": [],
+        "exactRecipe": {
+          "bytes": 3697,
+          "gitBlob": "613537515239e15dcebcee5236c864f4b19da1f8",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+          "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+        },
+        "fieldsWithoutColumnZeroLexicalOccurrence": [
+          "install",
+          "options",
+          "triggers"
+        ],
+        "historicalRecipeEvidenceWasAbsent": true,
+        "lexicalEvidence": {
+          "bytes": 8152,
+          "gitBlob": "a4f689e345c03faf925258eec7e5d360d199cf7a",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/lexical-declarations.json",
+          "sha256": "4797bd3679c65ff62b626c03e02069cb5f43901557b7796fcbe995c73aa451d5"
+        },
+        "limits": [
+          "Checksum rows and filename hints are declarations, not a selected or complete build-input graph.",
+          "Raw build/dependency/license assignments remain authoritative; shell scope and branches were not evaluated.",
+          "Inherited custody receipts are not a new archive, patch, signature, payload or license audit."
+        ],
+        "literalChecksumRows": [
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 107,
+            "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+            "filename": "pip-26.2.1.tar.gz",
+            "filenameHintOnly": "archive_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 107,
+            "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+            "filename": "certifi-cacert-2026.10.23.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          }
+        ],
+        "originPackage": "py3-pip",
+        "packages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "py3-pip",
+            "version": "26.2.1-r1"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "py3-pip-pyc",
+            "version": "26.2.1-r1"
+          }
+        ],
+        "rawRecipeDeclarations": [
+          {
+            "endLine": 3,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "py3-pip",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=py3-pip",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 3
+          },
+          {
+            "endLine": 4,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "26.2.1",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=26.2.1",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 4
+          },
+          {
+            "endLine": 5,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "1",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=1",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 5
+          },
+          {
+            "endLine": 6,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "Tool for installing and managing Python packages",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"Tool for installing and managing Python packages\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 6
+          },
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://pip.pypa.io",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://pip.pypa.io\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 8,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "noarch",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"noarch\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 8
+          },
+          {
+            "endLine": 9,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "MIT",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"MIT\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 9
+          },
+          {
+            "endLine": 12,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n\tpython3\n\t",
+            "name": "depends",
+            "rawAssignmentOrFirstLine": "depends=\"\n\tpython3\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 10
+          },
+          {
+            "endLine": 18,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n\tpy3-flit-core\n\tpy3-gpep517\n\tpy3-sphinx\n\tpy3-wheel\n\t",
+            "name": "makedepends",
+            "rawAssignmentOrFirstLine": "makedepends=\"\n\tpy3-flit-core\n\tpy3-gpep517\n\tpy3-sphinx\n\tpy3-wheel\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 28,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n\tpy3-cryptography\n\tpy3-freezegun\n\tpy3-pytest\n\tpy3-scripttest\n\tpy3-tomli-w\n\tpy3-virtualenv\n\tpy3-werkzeug\n\tgit\n\t",
+            "name": "checkdepends",
+            "rawAssignmentOrFirstLine": "checkdepends=\"\n\tpy3-cryptography\n\tpy3-freezegun\n\tpy3-pytest\n\tpy3-scripttest\n\tpy3-tomli-w\n\tpy3-virtualenv\n\tpy3-werkzeug\n\tgit\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 19
+          },
+          {
+            "endLine": 34,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-doc\n\t$pkgname-pyc\n\t$pkgname-zsh-completion\n\t$pkgname-bash-completion\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 29
+          },
+          {
+            "endLine": 37,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 35
+          },
+          {
+            "endLine": 38,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir/pip-$pkgver\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 38
+          },
+          {
+            "endLine": 40,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "provides",
+            "rawAssignmentOrFirstLine": "provides=\"py-pip=$pkgver-r$pkgrel\" # Backwards compatibility",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 40
+          },
+          {
+            "endLine": 41,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "py-pip",
+            "name": "replaces",
+            "rawAssignmentOrFirstLine": "replaces=\"py-pip\" # Backwards compatibility",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 41
+          },
+          {
+            "endLine": 110,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0  pip-26.2.1.tar.gz\n4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4  certifi-cacert-2026.10.23.patch\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\n03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0  pip-26.2.1.tar.gz\n4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4  certifi-cacert-2026.10.23.patch\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 107
+          }
+        ],
+        "recipeAuthenticationEvidence": {
+          "bytes": 1338,
+          "gitBlob": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+          "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+        },
+        "repeatedLexicalFields": []
+      }
+    ]
+  },
+  "request": {
+    "npm": {
+      "apiWithoutContent": {
+        "blob_id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "content_sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "dont-check-for-last-version.patch",
+        "file_path": "community/npm/dont-check-for-last-version.patch",
+        "last_commit_id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+        "ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "size": 564
+      },
+      "authenticated-source.json": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "computedGitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "content_sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "decodedBytes": 564,
+        "decodedSHA256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "decodedSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "dont-check-for-last-version.patch",
+        "file_path": "community/npm/dont-check-for-last-version.patch",
+        "last_commit_id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+          "x-gitlab-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-content-sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "dont-check-for-last-version.patch",
+          "x-gitlab-file-path": "community/npm/dont-check-for-last-version.patch",
+          "x-gitlab-last-commit-id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+          "x-gitlab-ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-size": "564"
+        },
+        "originalRecipeSHA512Verified": true,
+        "ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "size": 564
+      },
+      "request.json": {
+        "authorizationOrCookiesSent": false,
+        "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "expectedPath": "community/npm/dont-check-for-last-version.patch",
+        "expectedRecipeSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "method": "GET",
+        "number": 1,
+        "origin": "npm",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T02:08:00.385222+00:00",
+        "startedMonotonic": 0.31662325,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+      },
+      "response-receipt.json": {
+        "aggregateResponseBytesAfter": 1233,
+        "aggregateResponseBytesBefore": 0,
+        "decodedSourceBytes": 564,
+        "decodedSourceSHA256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "decodedSourceSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "durationSeconds": 0.6262123749999999,
+        "error": null,
+        "finishedAtUTC": "2026-12-09T02:08:01.011435+00:00",
+        "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "httpStatus": 200,
+        "responseBodyBytes": 1233,
+        "responseBodyComplete": true,
+        "responseBodyPath": "response.body",
+        "responseBodySHA256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223",
+        "responseBytesObserved": 1233,
+        "responseURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "safeHeaders": {
+          "cache-control": "max-age=0, private, must-revalidate",
+          "content-length": "1233",
+          "content-type": "application/json",
+          "date": "Wed, 09 Dec 2026 02:08:01 GMT",
+          "etag": "W/\"c1471b049a5f4ff166b58f571e528c8c\"",
+          "ratelimit-limit": "40",
+          "ratelimit-name": "throttle_unauthenticated_api",
+          "ratelimit-observed": "1",
+          "ratelimit-remaining": "2399",
+          "ratelimit-reset": "1796785200",
+          "x-gitlab-blob-id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+          "x-gitlab-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-content-sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-execute-filemode": "false",
+          "x-gitlab-file-name": "dont-check-for-last-version.patch",
+          "x-gitlab-file-path": "community/npm/dont-check-for-last-version.patch",
+          "x-gitlab-last-commit-id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+          "x-gitlab-ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-size": "564",
+          "x-request-id": "01M9C8XGDQSMHRK02KSXS22QP6"
+        },
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+      }
+    },
+    "py3-pip": {
+      "apiWithoutContent": {
+        "blob_id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "content_sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "certifi-cacert-2026.10.23.patch",
+        "file_path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+        "last_commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "size": 14603
+      },
+      "authenticated-source.json": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "computedGitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "content_sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "decodedBytes": 14603,
+        "decodedSHA256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "decodedSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "certifi-cacert-2026.10.23.patch",
+        "file_path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+        "last_commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+          "x-gitlab-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-content-sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "certifi-cacert-2026.10.23.patch",
+          "x-gitlab-file-path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+          "x-gitlab-last-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-size": "14603"
+        },
+        "originalRecipeSHA512Verified": true,
+        "ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "size": 14603
+      },
+      "request.json": {
+        "authorizationOrCookiesSent": false,
+        "expectedAportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "expectedPath": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+        "expectedRecipeSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "method": "GET",
+        "number": 1,
+        "origin": "py3-pip",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T02:08:38.596690+00:00",
+        "startedMonotonic": 0.281005541,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+      },
+      "response-receipt.json": {
+        "aggregateResponseBytesAfter": 19950,
+        "aggregateResponseBytesBefore": 0,
+        "decodedSourceBytes": 14603,
+        "decodedSourceSHA256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "decodedSourceSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "durationSeconds": 0.15492174999999997,
+        "error": null,
+        "finishedAtUTC": "2026-12-09T02:08:38.751608+00:00",
+        "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "httpStatus": 200,
+        "responseBodyBytes": 19950,
+        "responseBodyComplete": true,
+        "responseBodyPath": "response.body",
+        "responseBodySHA256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3",
+        "responseBytesObserved": 19950,
+        "responseURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "safeHeaders": {
+          "cache-control": "max-age=0, private, must-revalidate",
+          "content-length": "19950",
+          "content-type": "application/json",
+          "date": "Wed, 09 Dec 2026 02:08:38 GMT",
+          "etag": "W/\"dc6decb088fa78c0f0aaf6c6a383d185\"",
+          "ratelimit-limit": "40",
+          "ratelimit-name": "throttle_unauthenticated_api",
+          "ratelimit-observed": "3",
+          "ratelimit-remaining": "2397",
+          "ratelimit-reset": "1796785200",
+          "x-gitlab-blob-id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+          "x-gitlab-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-content-sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-execute-filemode": "false",
+          "x-gitlab-file-name": "certifi-cacert-2026.10.23.patch",
+          "x-gitlab-file-path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+          "x-gitlab-last-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-size": "14603",
+          "x-request-id": "01M9C8YNQXQP5VJDFE9E3J22VN"
+        },
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+      }
+    }
+  },
+  "sourceReviewDisposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_NPM_PIP_LOCAL_INPUT_PROFILES",
+  "specifications": {
+    "npm": {
+      "collector_sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+          "filename": "dont-check-for-last-version.patch",
+          "path": "community/npm/dont-check-for-last-version.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+          "filename": "npmrc",
+          "path": "community/npm/npmrc",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+        }
+      ],
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 2,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "output_root": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1",
+      "purpose": "exact-npm-local-input-custody-profile",
+      "schema": 1
+    },
+    "py3-pip": {
+      "collector_sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+          "filename": "certifi-cacert-2026.10.23.patch",
+          "path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+        }
+      ],
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 1,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "output_root": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1",
+      "purpose": "exact-py3-pip-local-input-custody-profile",
+      "schema": 1
+    }
+  }
+}

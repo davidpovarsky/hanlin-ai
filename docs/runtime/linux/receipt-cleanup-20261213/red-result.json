@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "stage": "RED_BEFORE_FIX",
+  "selected_tests": [
+    "test_vmm.OwnershipControls.test_failed_running_receipt_kills_only_actual_launched_group",
+    "test_vmm.OwnershipControls.test_failed_soak_start_receipt_reaps_only_actual_launched_group"
+  ],
+  "started_at": "2026-12-13T03:43:58.811775+00:00",
+  "finished_at": "2026-12-13T03:43:59.117026+00:00",
+  "elapsed_seconds": 0.3052125239992165,
+  "tests_run": 2,
+  "failures": 2,
+  "errors": 0,
+  "skips": 0,
+  "tests": [
+    {
+      "id": "test_vmm.OwnershipControls.test_failed_running_receipt_kills_only_actual_launched_group",
+      "status": "FAILED",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-matan-shared-cancellation-37f1ec24/candidate/Scripts/Runtime/linux-poc/test_vmm.py\", line 225, in test_failed_running_receipt_kills_only_actual_launched_group\n    killed.assert_called_once_with(child.pid, signal.SIGKILL)\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 955, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'killpg' to be called once. Called 0 times.\n"
+    },
+    {
+      "id": "test_vmm.OwnershipControls.test_failed_soak_start_receipt_reaps_only_actual_launched_group",
+      "status": "FAILED",
+      "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-matan-shared-cancellation-37f1ec24/candidate/Scripts/Runtime/linux-poc/test_vmm.py\", line 262, in test_failed_soak_start_receipt_reaps_only_actual_launched_group\n    killed.assert_called_once_with(child.pid, signal.SIGTERM)\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 955, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'killpg' to be called once. Called 0 times.\n"
+    }
+  ],
+  "interpreter": "/usr/bin/python3",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+  "max_rss_bytes": 30318592,
+  "loaded_source_modules": [
+    {
+      "module": "run_poc",
+      "path": "run_poc.py",
+      "bytes": 25105,
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    {
+      "module": "candidate_identity",
+      "path": "candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "module": "rehearsal_driver",
+      "path": "rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "module": "vmm_driver",
+      "path": "vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+    },
+    {
+      "module": "test_vmm",
+      "path": "test_vmm.py",
+      "bytes": 48846,
+      "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66"
+    }
+  ],
+  "scope": "mocked Popen/poll/wait/signal endpoints; real isolated receipt writes; control-flow proof only, no actual OS child/engine/guest/network/native execution"
+}

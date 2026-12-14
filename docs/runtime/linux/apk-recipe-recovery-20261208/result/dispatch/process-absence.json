@@ -1,0 +1,18 @@
+{
+  "collectorChildren": "NONE_BY_FROZEN_SOURCE; HTTP only, no subprocess call",
+  "command": [
+    "/bin/ps",
+    "-p",
+    "31104",
+    "-o",
+    "pid=,lstart=,command="
+  ],
+  "noProcessTerminationPerformed": true,
+  "observedAtUTC": "2026-12-08T20:56:05.691419+00:00",
+  "ownedPID": 31104,
+  "ownedPIDAbsent": true,
+  "returncode": 1,
+  "schema": 1,
+  "stderr": "",
+  "stdout": ""
+}

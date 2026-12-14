@@ -1,0 +1,619 @@
+{
+  "backport_evidence": {
+    "apkbuild_checksum_matches": true,
+    "apkbuild_commit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "normalization": "Decode HTML PRE text, select complete unified diff, omit index abbreviation metadata and mail signature, trim trailing whitespace and final blank lines. Filename headers and every hunk retained.",
+    "normalized_advisory_reference_hunks_sha256": "a40f8dd15ed94b763f57be962e2790daebff3c0f71ea924d5f93a6e825642a34",
+    "normalized_patch_hunks_sha256": "a40f8dd15ed94b763f57be962e2790daebff3c0f71ea924d5f93a6e825642a34",
+    "patch_file": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+    "patch_hunks_equal": true,
+    "patch_sha512": "c06c83698e54a62ba9bc4ecedfaf9a7bf4794d870d2c9d5e649e4b190b69bfc8e25fdb35deb2ecd376d8d74b9e62ec3ee8ea9817d8faaeb93c02b6cb7c9643bf",
+    "scope": "CVE-2026-38754 source backport evidence only. Vendor fixed=false retained. No binary reconstruction, exploit execution, or security exception."
+  },
+  "binary_package_count": 16,
+  "community_secdb_records": 521,
+  "community_tracker": {
+    "caveat": "The failed GET receipt retains a nonspecific AssertionError; the later HEAD independently confirms the response size exceeds the bound. No community potential-vulnerability assessment is claimed.",
+    "head_reported_content_length": 32506020,
+    "receipt": "http/tracker-community-head.receipt.json",
+    "retention_bound_bytes": 2097152,
+    "status": "UNAVAILABLE_BOUNDED_BODY_FETCH"
+  },
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distribution_accepted": false,
+  "exact_pinned_version_tracker_record_count": 3,
+  "guest_or_native_execution": false,
+  "limits": [
+    "Secdb records fixes and not-affected exceptions, not a complete list of currently vulnerable packages.",
+    "No vendor secdb entry exists for 5 of the 10 source origins; absence is recorded, not accepted as clean.",
+    "Main tracker exact-version records are potential vulnerabilities and may require backport or false-positive disposition.",
+    "Tracker CVSS score 0 with a missing vector is treated as unknown, not a zero-risk finding.",
+    "Older fix-version ordering was not evaluated; exact version equalities are reported only.",
+    "No exploit, binary package rebuild, image update, package installation, or runtime test was performed.",
+    "Kernel, producer/toolchain, Apple sandbox, app runtime authorization, and physical-device behavior are outside this vendor rootfs coverage assessment."
+  ],
+  "main_secdb_records": 304,
+  "network_query_to_osv": false,
+  "release_support": {
+    "branch": "v3.25",
+    "community_caveat": "Community support normally lasts until the next stable release; the main EOL date is not a blanket community support promise.",
+    "listed_end_of_main_support": "2028-11-01",
+    "released": "2026-12-03"
+  },
+  "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "sbom_sha256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b",
+  "scope": "Exact retained Alpine 3.25.0 aarch64 minirootfs SBOM; public vendor data snapshot, not runtime or distribution approval",
+  "security_accepted": false,
+  "source_origin_count": 10,
+  "source_origins": [
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "9ab452d70bdd82da9bb573e02c95d5ef0ba45892"
+      ],
+      "binary_packages": [
+        "alpine-release"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "3.25.0-r0"
+      ],
+      "origin": "alpine-base",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+      ],
+      "binary_packages": [
+        "alpine-baselayout",
+        "alpine-baselayout-data"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "3.8.0-r0"
+      ],
+      "origin": "alpine-baselayout",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+      ],
+      "binary_packages": [
+        "alpine-keys"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "2.6-r0"
+      ],
+      "origin": "alpine-keys",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "2352a603e541c6c9f08c6099c8c101178779fb7d"
+      ],
+      "binary_packages": [
+        "apk-tools",
+        "libapk"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "3.0.11-r0"
+      ],
+      "origin": "apk-tools",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "exact_installed_version_fix_entries": {},
+          "fix_version_entries": 2,
+          "historical_version_comparison": "NOT_PERFORMED_NO_APK_EXECUTION_OR_GENERAL_VERSION_COMPARATOR",
+          "record_present": true,
+          "unique_advisory_ids": [
+            "CVE-2021-30139",
+            "CVE-2021-36159"
+          ],
+          "unique_cve_count": 2,
+          "zero_version_ids": [],
+          "zero_version_interpretation": "VENDOR_NOT_AFFECTED_CONVENTION_FOR_ONLY_THE_LISTED_IDS"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "670c4c332e98ff2e88db95867c088c82161d1cf5"
+      ],
+      "binary_packages": [
+        "busybox",
+        "busybox-binsh",
+        "ssl_client"
+      ],
+      "exact_pinned_version_tracker_records": [
+        {
+          "description": "A use-after-free in the awk_sub() function (editors/awk.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AWK script.",
+          "disposition": "VENDOR_POTENTIAL_VULNERABILITY_REQUIRES_DISPOSITION",
+          "exact_package_states": [
+            {
+              "@context": "https://security.alpinelinux.org/static/context.jsonld",
+              "fixed": false,
+              "id": "https://security.alpinelinux.org/vuln/CVE-2026-38753#state/708209",
+              "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+              "repo": "3.25-main",
+              "type": "VulnerabilityState",
+              "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38753"
+            }
+          ],
+          "exploit_verification": "NOT_PERFORMED",
+          "id": "CVE-2026-38753",
+          "severity_interpretation": "UNKNOWN_WHEN_VECTOR_ABSENT",
+          "url": "https://security.alpinelinux.org/vuln/CVE-2026-38753",
+          "vendor_cvss3": {
+            "score": 0.0,
+            "vector": null
+          }
+        },
+        {
+          "description": "A heap overflow in the ifsbreakup() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "disposition": "VENDOR_RECORD_WITH_SOURCE_BACKPORT_EVIDENCE_REQUIRES_DISPOSITION",
+          "exact_package_states": [
+            {
+              "@context": "https://security.alpinelinux.org/static/context.jsonld",
+              "fixed": false,
+              "id": "https://security.alpinelinux.org/vuln/CVE-2026-38754#state/708210",
+              "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+              "repo": "3.25-main",
+              "type": "VulnerabilityState",
+              "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38754"
+            }
+          ],
+          "exploit_verification": "NOT_PERFORMED",
+          "id": "CVE-2026-38754",
+          "severity_interpretation": "UNKNOWN_WHEN_VECTOR_ABSENT",
+          "url": "https://security.alpinelinux.org/vuln/CVE-2026-38754",
+          "vendor_cvss3": {
+            "score": 0.0,
+            "vector": null
+          }
+        },
+        {
+          "description": "A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.",
+          "disposition": "VENDOR_POTENTIAL_VULNERABILITY_REQUIRES_DISPOSITION",
+          "exact_package_states": [
+            {
+              "@context": "https://security.alpinelinux.org/static/context.jsonld",
+              "fixed": false,
+              "id": "https://security.alpinelinux.org/vuln/CVE-2026-38755#state/708211",
+              "packageVersion": "https://security.alpinelinux.org/srcpkg/busybox/1.38.0-r9",
+              "repo": "3.25-main",
+              "type": "VulnerabilityState",
+              "vuln": "https://security.alpinelinux.org/vuln/CVE-2026-38755"
+            }
+          ],
+          "exploit_verification": "NOT_PERFORMED",
+          "id": "CVE-2026-38755",
+          "severity_interpretation": "UNKNOWN_WHEN_VECTOR_ABSENT",
+          "url": "https://security.alpinelinux.org/vuln/CVE-2026-38755",
+          "vendor_cvss3": {
+            "score": 0.0,
+            "vector": null
+          }
+        }
+      ],
+      "installed_versions": [
+        "1.38.0-r9"
+      ],
+      "origin": "busybox",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "exact_installed_version_fix_entries": {
+            "1.38.0-r9": [
+              "CVE-2026-140044"
+            ]
+          },
+          "fix_version_entries": 16,
+          "historical_version_comparison": "NOT_PERFORMED_NO_APK_EXECUTION_OR_GENERAL_VERSION_COMPARATOR",
+          "record_present": true,
+          "unique_advisory_ids": [
+            "ALPINE-13661",
+            "CVE-2017-15873",
+            "CVE-2017-15874",
+            "CVE-2017-16544",
+            "CVE-2018-1000500",
+            "CVE-2018-20679",
+            "CVE-2019-5747",
+            "CVE-2021-28831",
+            "CVE-2021-42373",
+            "CVE-2021-42374",
+            "CVE-2021-42375",
+            "CVE-2021-42376",
+            "CVE-2021-42377",
+            "CVE-2021-42378",
+            "CVE-2021-42379",
+            "CVE-2021-42380",
+            "CVE-2021-42381",
+            "CVE-2021-42382",
+            "CVE-2021-42383",
+            "CVE-2021-42384",
+            "CVE-2021-42385",
+            "CVE-2021-42386",
+            "CVE-2022-28391",
+            "CVE-2022-30065",
+            "CVE-2022-48174",
+            "CVE-2023-42363",
+            "CVE-2023-42364",
+            "CVE-2023-42365",
+            "CVE-2023-42366",
+            "CVE-2024-58251",
+            "CVE-2025-46394",
+            "CVE-2026-140044"
+          ],
+          "unique_cve_count": 31,
+          "zero_version_ids": [
+            "CVE-2021-42373",
+            "CVE-2021-42376",
+            "CVE-2021-42377"
+          ],
+          "zero_version_interpretation": "VENDOR_NOT_AFFECTED_CONVENTION_FOR_ONLY_THE_LISTED_IDS"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "1c5642bff0a86736a8ae3a78f13977867add64ff"
+      ],
+      "binary_packages": [
+        "ca-certificates-bundle"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "20261020-r0"
+      ],
+      "origin": "ca-certificates",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      ],
+      "binary_packages": [
+        "musl",
+        "musl-utils"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "1.2.6-r7"
+      ],
+      "origin": "musl",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "exact_installed_version_fix_entries": {},
+          "fix_version_entries": 7,
+          "historical_version_comparison": "NOT_PERFORMED_NO_APK_EXECUTION_OR_GENERAL_VERSION_COMPARATOR",
+          "record_present": true,
+          "unique_advisory_ids": [
+            "CVE-2016-8859",
+            "CVE-2019-14697",
+            "CVE-2020-28928",
+            "CVE-2025-26519",
+            "CVE-2026-107891",
+            "CVE-2026-40200",
+            "CVE-2026-6042"
+          ],
+          "unique_cve_count": 7,
+          "zero_version_ids": [],
+          "zero_version_interpretation": "VENDOR_NOT_AFFECTED_CONVENTION_FOR_ONLY_THE_LISTED_IDS"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "50ad5d792191f346db948d0ca6614c561e3d3b4b"
+      ],
+      "binary_packages": [
+        "libcrypto3",
+        "libssl3"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "3.5.10-r0"
+      ],
+      "origin": "openssl",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "exact_installed_version_fix_entries": {
+            "3.5.10-r0": [
+              "CVE-2026-84785",
+              "CVE-2026-84786",
+              "CVE-2026-107494",
+              "CVE-2026-120666",
+              "CVE-2026-121482"
+            ]
+          },
+          "fix_version_entries": 47,
+          "historical_version_comparison": "NOT_PERFORMED_NO_APK_EXECUTION_OR_GENERAL_VERSION_COMPARATOR",
+          "record_present": true,
+          "unique_advisory_ids": [
+            "CVE-2018-0734",
+            "CVE-2018-0735",
+            "CVE-2019-1543",
+            "CVE-2019-1547",
+            "CVE-2019-1549",
+            "CVE-2019-1551",
+            "CVE-2019-1563",
+            "CVE-2020-1967",
+            "CVE-2020-1971",
+            "CVE-2021-23839",
+            "CVE-2021-23840",
+            "CVE-2021-23841",
+            "CVE-2021-3449",
+            "CVE-2021-3450",
+            "CVE-2021-3711",
+            "CVE-2021-3712",
+            "CVE-2021-4044",
+            "CVE-2022-0778",
+            "CVE-2022-1292",
+            "CVE-2022-1343",
+            "CVE-2022-1434",
+            "CVE-2022-1473",
+            "CVE-2022-2068",
+            "CVE-2022-2097",
+            "CVE-2022-2274",
+            "CVE-2022-3358",
+            "CVE-2022-3602",
+            "CVE-2022-3786",
+            "CVE-2022-3996",
+            "CVE-2022-4203",
+            "CVE-2022-4304",
+            "CVE-2022-4450",
+            "CVE-2023-0215",
+            "CVE-2023-0216",
+            "CVE-2023-0217",
+            "CVE-2023-0286",
+            "CVE-2023-0401",
+            "CVE-2023-0464",
+            "CVE-2023-0465",
+            "CVE-2023-0466",
+            "CVE-2023-1255",
+            "CVE-2023-2650",
+            "CVE-2023-2975",
+            "CVE-2023-3446",
+            "CVE-2023-3817",
+            "CVE-2023-4807",
+            "CVE-2023-5363",
+            "CVE-2023-5678",
+            "CVE-2023-6129",
+            "CVE-2023-6237",
+            "CVE-2024-0727",
+            "CVE-2024-12797",
+            "CVE-2024-13176",
+            "CVE-2024-2511",
+            "CVE-2024-4603",
+            "CVE-2024-4741",
+            "CVE-2024-5535",
+            "CVE-2024-6119",
+            "CVE-2024-9143",
+            "CVE-2025-11187",
+            "CVE-2025-15467",
+            "CVE-2025-15468",
+            "CVE-2025-15469",
+            "CVE-2025-4575",
+            "CVE-2025-66199",
+            "CVE-2025-68160",
+            "CVE-2025-69418",
+            "CVE-2025-69419",
+            "CVE-2025-69420",
+            "CVE-2025-69421",
+            "CVE-2025-9230",
+            "CVE-2025-9231",
+            "CVE-2025-9232",
+            "CVE-2026-107493",
+            "CVE-2026-107494",
+            "CVE-2026-107496",
+            "CVE-2026-120666",
+            "CVE-2026-121482",
+            "CVE-2026-124709",
+            "CVE-2026-14456",
+            "CVE-2026-14457",
+            "CVE-2026-18798",
+            "CVE-2026-22795",
+            "CVE-2026-22796",
+            "CVE-2026-2673",
+            "CVE-2026-28387",
+            "CVE-2026-28388",
+            "CVE-2026-28389",
+            "CVE-2026-28390",
+            "CVE-2026-31789",
+            "CVE-2026-31790",
+            "CVE-2026-34180",
+            "CVE-2026-34181",
+            "CVE-2026-34182",
+            "CVE-2026-34183",
+            "CVE-2026-42764",
+            "CVE-2026-42766",
+            "CVE-2026-42767",
+            "CVE-2026-42768",
+            "CVE-2026-42769",
+            "CVE-2026-42770",
+            "CVE-2026-45445",
+            "CVE-2026-45446",
+            "CVE-2026-45447",
+            "CVE-2026-54874",
+            "CVE-2026-63072",
+            "CVE-2026-63073",
+            "CVE-2026-63074",
+            "CVE-2026-63075",
+            "CVE-2026-63076",
+            "CVE-2026-7383",
+            "CVE-2026-75803",
+            "CVE-2026-84785",
+            "CVE-2026-84786",
+            "CVE-2026-88822",
+            "CVE-2026-88823",
+            "CVE-2026-9076",
+            "CVE-2026-95691",
+            "CVE-2026-95692"
+          ],
+          "unique_cve_count": 119,
+          "zero_version_ids": [
+            "CVE-2022-1292",
+            "CVE-2022-2068",
+            "CVE-2022-2274",
+            "CVE-2023-0466",
+            "CVE-2023-4807"
+          ],
+          "zero_version_interpretation": "VENDOR_NOT_AFFECTED_CONVENTION_FOR_ONLY_THE_LISTED_IDS"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "b52be3442ea62ff9338745ccac4792fd4c57ab46"
+      ],
+      "binary_packages": [
+        "scanelf"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "1.3.11-r0"
+      ],
+      "origin": "pax-utils",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        }
+      },
+      "security_accepted": false
+    },
+    {
+      "absence_interpretation": "No entry in a fixed-vulnerability feed or potential-vulnerability collection does not establish absence of vulnerabilities.",
+      "aports_commits": [
+        "b2950bb0ed4be3c96c018350a4d1848316bf211c"
+      ],
+      "binary_packages": [
+        "zlib"
+      ],
+      "exact_pinned_version_tracker_records": [],
+      "installed_versions": [
+        "1.4-r0"
+      ],
+      "origin": "zlib",
+      "secdb": {
+        "community": {
+          "record_present": false,
+          "status": "NO_RECORD_NOT_A_CLEAN_RESULT"
+        },
+        "main": {
+          "exact_installed_version_fix_entries": {
+            "1.4-r0": [
+              "CVE-2026-4738"
+            ]
+          },
+          "fix_version_entries": 6,
+          "historical_version_comparison": "NOT_PERFORMED_NO_APK_EXECUTION_OR_GENERAL_VERSION_COMPARATOR",
+          "record_present": true,
+          "unique_advisory_ids": [
+            "CVE-2018-25032",
+            "CVE-2022-37434",
+            "CVE-2023-45853",
+            "CVE-2023-6992",
+            "CVE-2026-22184",
+            "CVE-2026-27171",
+            "CVE-2026-4738",
+            "CVE-2026-85091"
+          ],
+          "unique_cve_count": 8,
+          "zero_version_ids": [
+            "CVE-2023-45853",
+            "CVE-2023-6992",
+            "CVE-2026-22184"
+          ],
+          "zero_version_interpretation": "VENDOR_NOT_AFFECTED_CONVENTION_FOR_ONLY_THE_LISTED_IDS"
+        }
+      },
+      "security_accepted": false
+    }
+  ],
+  "status": "VENDOR_BRANCH_DATA_PRESENT_WITH_UNRESOLVED_BUSYBOX_DISPOSITIONS",
+  "target_origins_with_community_secdb_records": 0,
+  "target_origins_with_main_secdb_records": 5,
+  "upstream_packaging": {
+    "CONFIG_ASH": "y",
+    "CONFIG_AWK": "y",
+    "binary_feature_reconstruction": "NOT_PERFORMED",
+    "commit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "version": "1.38.0-r9"
+  }
+}

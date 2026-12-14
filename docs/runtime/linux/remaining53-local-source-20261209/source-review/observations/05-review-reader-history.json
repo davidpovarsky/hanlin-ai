@@ -1,0 +1,245 @@
+{
+  "displayHelperObservation": {
+    "classification": "LOCAL_DISPLAY_HELPER_ERROR_ONLY",
+    "correction": "Used character counts for tool-store inspection; exact UTF-8 byte counts are computed by the host closure reader.",
+    "error": "ReferenceError: TextEncoder is not defined",
+    "hostCallMade": false,
+    "sourceOrCollectorAction": false
+  },
+  "largeDisplayTruncations": "Some optional tool displays were truncated after their full structured results had been saved in the session store. The authoritative complete source map/parity/reference observations are retained on the host; no source or collector was replayed to recreate those displays.",
+  "ownerAuthoringHistory": {
+    "files": [
+      {
+        "bytes": 486,
+        "name": "generator-correction.json",
+        "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/history/generator-correction.json",
+        "sha256": "bbd90761a9557d381bccbb6b8f2d3629873eb2bae3451c3d0ba06ed0418f5938"
+      },
+      {
+        "bytes": 1014,
+        "name": "generator-correction.patch",
+        "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/history/generator-correction.patch",
+        "sha256": "364e839854169968e8caadc32c66cdd45d13e4c7930a288550ad8d779e324b06"
+      },
+      {
+        "bytes": 427,
+        "name": "generator-r1-result.json",
+        "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/history/generator-r1-result.json",
+        "sha256": "9c4fe684d0210425e74747fb2d1c69f424dcca86c4480f530dd689a8290b7534"
+      },
+      {
+        "bytes": 363,
+        "name": "generator-r1-tool-result.json",
+        "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/history/generator-r1-tool-result.json",
+        "sha256": "06b28a00d25389e60120f97845fc0cfba6be026da223aa6d157775d0fb7acd7e"
+      },
+      {
+        "bytes": 26668,
+        "name": "generator-r1.py",
+        "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/history/generator-r1.py",
+        "sha256": "31a6c5d2cba162b7e1d14325d257f78aabf74b3ccaa3500e8dc4a6731f08f03d"
+      },
+      {
+        "bytes": 26668,
+        "name": "generator-r2.py",
+        "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/history/generator-r2.py",
+        "sha256": "c8d150bcd58b96870a01ee42f35a601cb205846a770e1f7bcbaf64b0b66c5503"
+      }
+    ],
+    "priorAuthoringHistoryRemainsSeparate": true,
+    "privateHistoryPayloadsRecopied": false,
+    "schema": 1,
+    "scope": "Current local source-generator parse failure/correction only; no collector or operation replay."
+  },
+  "ownerFreezeFormatting": {
+    "action": "Preserve raw unified-diff context; apply formatting check to the other54 authored source/metadata files",
+    "authoredFileCheckExit": 0,
+    "authoredFileCount": 54,
+    "classification": "SOURCE_FREEZE_FORMATTING_CHECK_ONLY",
+    "findings": [
+      {
+        "line": 12,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 173,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 174,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 12,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 175,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 176,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 12,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 207,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 208,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 12,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 192,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 193,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 12,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 174,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 175,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 12,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 173,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 174,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 12,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 173,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collector-delta.patch",
+        "rawText": " "
+      },
+      {
+        "line": 174,
+        "meaning": "Original unified-diff blank context marker, preserved byte-for-byte",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collector-delta.patch",
+        "rawText": " "
+      }
+    ],
+    "initialOutcome": "Stopped before commit; staged payloads unchanged",
+    "initialRawStdout": {
+      "bytes": 2297,
+      "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/freeze-diff-check.stdout",
+      "sha256": "2cc8b38c2416ad37f1cbfaa944532f1b5ae7a0ae1ccea34db3e05bd22c1622c7"
+    },
+    "newCollectorExecution": false,
+    "rawDeltaFilesChanged": false,
+    "schema": 1,
+    "testsExecuted": 0
+  },
+  "readerAttempts": [
+    {
+      "attempt": 1,
+      "cause": "Reviewer compared the cumulative overall accounting projection with the actual result per-origin accounting object. The actual 31 rows were already equal.",
+      "collectorInvoked": false,
+      "correction": "Retain the distinct schemas; bind the exact accepted actual rows and independently reconstruct overall accounting from the existing nine-delta chain.",
+      "rawResult": "04-static-bindings-attempt-r1-result.json",
+      "result": "STOPPED_BEFORE_NEW_BINDING_OBSERVATION_WRITE",
+      "source": "../readers/04-static-bindings-attempt-r1.py",
+      "sourceChanged": false
+    },
+    {
+      "attempt": 2,
+      "cause": "Reviewer assumed every source-scope document projects exactPkgnameDeclarations; it is deliberately null outside GCC.",
+      "collectorInvoked": false,
+      "correction": "Require the explicit complete pair for GCC, retain null outside GCC, and check each other origin through its exact literal identity loop and immutable lexical record.",
+      "rawResult": "04-static-bindings-attempt-r2-result.json",
+      "result": "STOPPED_BEFORE_NEW_BINDING_OBSERVATION_WRITE",
+      "source": "../readers/04-static-bindings-attempt-r2.py",
+      "sourceChanged": false
+    },
+    {
+      "attempt": 3,
+      "collectorInvoked": false,
+      "rawResult": {
+        "cleanup": true,
+        "command": [
+          "python3",
+          "-c",
+          "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+          "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_bead72518a484a908e85b1801ca185d9/script.py"
+        ],
+        "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+        "duration": 0.24,
+        "interpreter": "python3",
+        "ok": true,
+        "output": "{\"GCCDisjoint\": true, \"GCCUnion\": 45, \"allStaticBindingsConsistent\": true, \"globalExclusions\": 15, \"newActualRows\": 0, \"observation\": {\"bytes\": 87123, \"path\": \"/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/04-static-scope-and-cumulative-bindings.json\", \"sha256\": \"f0967ecf893a6fa15694cfb4d7dd9eb563404ca10d17922ce977707e336951a7\"}, \"priorCoverage\": {\"chain\": 9, \"referenced\": 148, \"unresolved\": 118}, \"profiles\": [{\"allChecksumCount\": 2, \"count\": 1, \"fullInitialLocalCount\": 1, \"installedVersion\": \"4.1.1-r0\", \"origin\": \"ada\", \"sourceSHA256\": \"d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063\", \"specificationSHA256\": \"84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd\"}, {\"allChecksumCount\": 13, \"count\": 3, \"fullInitialLocalCount\": 3, \"installedVersion\": \"5.3.9-r2\", \"origin\": \"bash\", \"sourceSHA256\": \"f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062\", \"specificationSHA256\": \"7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a\"}, {\"allChecksumCount\": 46, \"count\": 30, \"fullInitialLocalCount\": 45, \"installedVersion\": \"15.2.0-r9\", \"origin\": \"gcc\", \"sourceSHA256\": \"8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688\", \"specificationSHA256\": \"481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b\"}, {\"allChecksumCount\": 46, \"count\": 15, \"fullInitialLocalCount\": 45, \"installedVersion\": \"15.2.0-r9\", \"origin\": \"gcc\", \"sourceSHA256\": \"3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd\", \"specificationSHA256\": \"ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2\"}, {\"allChecksumCount\": 3, \"count\": 2, \"fullInitialLocalCount\": 2, \"installedVersion\": \"2.56.1-r0\", \"origin\": \"git\", \"sourceSHA256\": \"d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32\", \"specificationSHA256\": \"0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093\"}, {\"allChecksumCount\": 2, \"count\": 1, \"fullInitialLocalCount\": 1, \"installedVersion\": \"3.5.10-r0\", \"origin\": \"openssl\", \"sourceSHA256\": \"6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688\", \"specificationSHA256\": \"cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e\"}, {\"allChecksumCount\": 2, \"count\": 1, \"fullInitialLocalCount\": 1, \"installedVersion\": \"1.6.0-r1\", \"origin\": \"zstd\", \"sourceSHA256\": \"cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a\", \"specificationSHA256\": \"67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389\"}], \"selected\": 53}",
+        "returncode": 0,
+        "sudo": false
+      },
+      "result": "ALL_STATIC_BINDINGS_CONSISTENT",
+      "source": "../readers/04-static-bindings-closed.py",
+      "sourceChanged": false
+    }
+  ],
+  "schema": 1,
+  "scope": "All failures here are review/authoring record processing. No collector, network request, test, archive or runtime outcome is attributed to them."
+}

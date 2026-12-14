@@ -1,0 +1,286 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 2507,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "27d64c43d32dd68d790791ca88adc5aebb230bc8"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/README.md",
+      "sha256": "d5431fe54c09867d400264158fbf52a1d6af5f4e93b418ac173e6c4a55411e7b"
+    },
+    {
+      "bytes": 5990,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "b3250039f3ce697a8533847e2566056fa15e045f"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/authenticator-delta.patch",
+      "sha256": "969e7f9c581fdc9eddc78dfc94a8a0ff40e8c45737c83af0864a535a02483b69"
+    },
+    {
+      "bytes": 30872,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "65e7fb0fa396cc8ac0e2d5a18090a5dcbbdc2a11"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/collect_c_ares_source.py",
+      "sha256": "31ba566a0a8ce8aecf7aaa7f5a83178c22731f9a2accfdeb2164a2455bb0525c"
+    },
+    {
+      "bytes": 13615,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "bb5c75fc4e84927a6378a4c861843aef381fbcf8"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/collector-delta.patch",
+      "sha256": "f722ee9265c9d969939e7790d431850e655f0757c518a9c1fc86062ce47081cb"
+    },
+    {
+      "bytes": 1260,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "7fe6a566a69ab133a90f0e9a2594b33d47026a2d"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/fixed-source-policy.json",
+      "sha256": "7428857266bc30bec8f412cbb8fa8145fe05009b2c233f8f43e4bcac3cffc0d6"
+    },
+    {
+      "bytes": 1974,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "8beaf11d521a17f4c341d8c8791cb8fdc623eaa9"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/historical-metadata.json",
+      "sha256": "6abde459f9af9ef93436cd724c11bf47f35de84301f2bb75203ffbd80a2ac4a7"
+    },
+    {
+      "bytes": 3014,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "fb5d7a2297efb0267927b7e4f17d52346c496c3e"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/manifest.json",
+      "sha256": "b7fd42dd1e044cc31449c77c7fa29083b75af92157910944b8cc753252aff059"
+    },
+    {
+      "bytes": 7669,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "bb68e1e6b738817be4632b0ae9050abc04d5415f"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/plan.json",
+      "sha256": "b6c36a31adb5194c847268a0559f26c7148dac78509d84ca276654acaed6c56a"
+    },
+    {
+      "bytes": 2990,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "629719ce3850eb4195bc5a0d743f50a6d9ee5f17"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/qualification.json",
+      "sha256": "e23669c37eb3c888a324cd6c838b1ccc1021fd75c2f8f6306c1a72685fba6bcc"
+    },
+    {
+      "bytes": 2692,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "b48117319582ecfbc21f957b697b7457f16903ba"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/reference-bindings.json",
+      "sha256": "fabc4c0c2585e20ff13dab6d6f40928e1842b4bef69ffef891d4cefc28164706"
+    },
+    {
+      "bytes": 3372,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "8212950c552be89dbedfff83ffbc9ee20745bee1"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/source-bindings.json",
+      "sha256": "64c6559c77a2df5a59e074c9f048a1d6c20d838a5fe7a790184e65ca7aa5f778"
+    },
+    {
+      "bytes": 5308,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "62789e8e4f2c80a925255c50c5a2d6b2b0d37dcd"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/source-reuse-analysis.json",
+      "sha256": "87c4b8021e032d5cb197941744100716e755bf163bc086e874cf297a9defc7da"
+    },
+    {
+      "bytes": 3473,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "c8b50eb03664ab815e8293886ea478692ebb0883"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/source-scope.json",
+      "sha256": "f873db59475952a358e25ecf0e3ada80cfdbb9ad43b82990a26038172d5c15e5"
+    },
+    {
+      "bytes": 9692,
+      "origin": {
+        "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+        "gitBlobID": "1c940443ddce738e457a5262e00af3c964674062"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/template-delta.patch",
+      "sha256": "b4442d40ee79340dda040c22983d33e8e9f7ea87f9d289ea9a5120b3bda64c43"
+    },
+    {
+      "bytes": 23202,
+      "origin": {
+        "safeIndependentResultReview": "c-ares-mac-source-review.json"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/independent-review/c-ares-mac-source-review.json",
+      "sha256": "4b6958f6771226c5a1b5ed4dfd77a13325b3105db22d3edc82b76a192f676d43"
+    },
+    {
+      "bytes": 301,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/independent-review/manifest.json",
+      "sha256": "dcfead323f1cce56f8f6479a20bcfb64f482de883834b88ddec175fe03b44bfb"
+    },
+    {
+      "bytes": 1459,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/execution-boundaries.json",
+      "sha256": "bcb9662032894144c3b35fb6325c93b04839202ad8158cc56324a6f2a50439b0"
+    },
+    {
+      "bytes": 1730,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/literal-change-summary.json",
+      "sha256": "19f0e59b04dbeac959236e8e41e0a80adc8bf3fac4240c8be3fdf0ff7bcf881c"
+    },
+    {
+      "bytes": 1192,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/manifest.json",
+      "sha256": "b2348c66e3ee29612050134ce781c3259f0444441e354197179f69a33b423991"
+    },
+    {
+      "bytes": 3108,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/original-reuse.json",
+      "sha256": "426eb127a0b9f339d3699fc63857d5399e89a6d7227121d4b3b3e6d4627f8a3a"
+    },
+    {
+      "bytes": 1194,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/preparation.json",
+      "sha256": "005955efb891e2eb354c1e088927f9d1eee7b744ec1e3aacbd055fe94ac6980d"
+    },
+    {
+      "bytes": 705,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/privacy-boundary.json",
+      "sha256": "b5da1cafb31ff7c3db21b3a9b2e01c0bb1798fc78108afe812af25b174bbffd0"
+    },
+    {
+      "bytes": 1820,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/README.md",
+      "sha256": "cb28453143c4ca8065673e7acafc7479f8b7bd868879d6801a35541696329ab6"
+    },
+    {
+      "bytes": 2000,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-source/source-bindings.json",
+      "sha256": "0fcccfd07bc67cd81876717baac8b94e24b4f4b194197f329b3272c0777fa92d"
+    },
+    {
+      "bytes": 8938,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-independent-review/c-ares-mac-outer-source-review.json",
+      "sha256": "97e5e6322d8f982df2150d5da778376b408d6c5bf25cfb3ed54cd9dba2da6500"
+    },
+    {
+      "bytes": 288,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/c-ares-mac-source-20261209/mac-outer-independent-review/manifest.json",
+      "sha256": "c8676fcac3eb4aa8d82dd964e6e4cc1dac15c1f346fe0df6b5f77a9811562d05"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "4b6958f6771226c5a1b5ed4dfd77a13325b3105db22d3edc82b76a192f676d43",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "bf7f960ed1e072368e0cd45cfdce859debb48498",
+  "payloadBytes": 140365,
+  "payloadFiles": 26,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T18:47:52.548798+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualResourceAdmissionGranted": false,
+    "actualStatus": "NOT_RUN",
+    "archiveRootBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "newCustodyRows": 0,
+    "originalBuilddirDeclarations": [],
+    "originalProcessSuffixBytes": 1530,
+    "originalProcessSuffixSHA256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba",
+    "originalQualifiedMapRootCandidate": null,
+    "originalSingleGET200Only": true,
+    "outerChangedStringSites": 13,
+    "outerLiteralClasses": 12,
+    "outerPeerSHA256": "97e5e6322d8f982df2150d5da778376b408d6c5bf25cfb3ed54cd9dba2da6500",
+    "outerSourceSHA256": "618c579152269ed44d15afa99d679c869092a141bacbe764b3dcf6bab8253702",
+    "outerUnchangedNonStringConstants": 24,
+    "positiveMacReferenceAuthentication": "NOT_RUN_FOR_THIS_PROFILE",
+    "redirects": 0,
+    "retries": 0,
+    "rootArchiveFloorGiB": 18,
+    "rootSemanticReviewClosed": true,
+    "scope": "Source and safe closed source/outer reviews only",
+    "sourceAuthenticatorSpecializationExplicit": true,
+    "sourceCommit": "38af208b585dfd306df0d37a58057eb094eab176",
+    "sourcePeerSHA256": "4b6958f6771226c5a1b5ed4dfd77a13325b3105db22d3edc82b76a192f676d43",
+    "unchangedHelperOrClassDefinitions": 14,
+    "wholeChecksumUniverseRows": 1
+  },
+  "schema": 1,
+  "sourceCommit": "38af208b585dfd306df0d37a58057eb094eab176",
+  "sourceDirectParent": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+  "sourceFiles": 14,
+  "status": "ROOT_RETAINED_C_ARES_MAC_SOURCE_AND_CLOSED_OUTER_REVIEWS_ACTUAL_NOT_RUN",
+  "unresolved": 29
+}

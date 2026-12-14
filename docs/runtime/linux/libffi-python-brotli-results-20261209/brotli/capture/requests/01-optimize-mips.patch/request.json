@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+  "expectedPath": "main/brotli/optimize-mips.patch",
+  "expectedRecipeSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+  "method": "GET",
+  "number": 1,
+  "origin": "brotli",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T01:39:35.039120+00:00",
+  "startedMonotonic": 0.282162833,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbrotli%2Foptimize-mips.patch?ref=e3aa9d35acbcb4c1f595629ed44299f586ccca59"
+}

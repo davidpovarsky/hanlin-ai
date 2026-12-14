@@ -1,0 +1,146 @@
+{
+  "declarations": [
+    {
+      "endLine": 4,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "openssl",
+      "name": "pkgname",
+      "rawAssignmentOrFirstLine": "pkgname=openssl",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 4
+    },
+    {
+      "endLine": 5,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "3.5.10",
+      "name": "pkgver",
+      "rawAssignmentOrFirstLine": "pkgver=3.5.10",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 5
+    },
+    {
+      "endLine": 7,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "0",
+      "name": "pkgrel",
+      "rawAssignmentOrFirstLine": "pkgrel=0",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 7
+    },
+    {
+      "endLine": 8,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "Toolkit for Transport Layer Security (TLS)",
+      "name": "pkgdesc",
+      "rawAssignmentOrFirstLine": "pkgdesc=\"Toolkit for Transport Layer Security (TLS)\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 8
+    },
+    {
+      "endLine": 9,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "https://www.openssl.org/",
+      "name": "url",
+      "rawAssignmentOrFirstLine": "url=\"https://www.openssl.org/\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 9
+    },
+    {
+      "endLine": 10,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "all",
+      "name": "arch",
+      "rawAssignmentOrFirstLine": "arch=\"all\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 10
+    },
+    {
+      "endLine": 11,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "Apache-2.0",
+      "name": "license",
+      "rawAssignmentOrFirstLine": "license=\"Apache-2.0\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 11
+    },
+    {
+      "endLine": 15,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "makedepends",
+      "rawAssignmentOrFirstLine": "makedepends=\"$makedepends_host $makedepends_build\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 15
+    },
+    {
+      "endLine": 16,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "install",
+      "rawAssignmentOrFirstLine": "install=\"$pkgname-fips.post-install\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 16
+    },
+    {
+      "endLine": 26,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "subpackages",
+      "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-dbg\n\t$pkgname-libs-static\n\t$pkgname-dev\n\t$pkgname-doc\n\t$pkgname-misc::noarch\n\t$pkgname-fips\n\tlibcrypto$_abiver:_libcrypto\n\tlibssl$_abiver:_libssl\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 17
+    },
+    {
+      "endLine": 29,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "source",
+      "rawAssignmentOrFirstLine": "source=\"https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz\n\tauxv.patch\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 27
+    },
+    {
+      "endLine": 30,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "builddir",
+      "rawAssignmentOrFirstLine": "builddir=\"$srcdir/openssl-$pkgver\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 30
+    },
+    {
+      "endLine": 331,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd  openssl-3.5.10.tar.gz\nb2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62  auxv.patch\n",
+      "name": "sha512sums",
+      "rawAssignmentOrFirstLine": "sha512sums=\"\n49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd  openssl-3.5.10.tar.gz\nb2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62  auxv.patch\n\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 328
+    }
+  ],
+  "legalOrBuildAcceptance": false,
+  "requestedFieldsWithoutLexicalOccurrence": [
+    "checkdepends",
+    "depends",
+    "options",
+    "provides",
+    "replaces",
+    "triggers"
+  ],
+  "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+  "shellEvaluated": false,
+  "sourceURLsResolved": false
+}

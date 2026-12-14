@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/bzip2-1.0.8-source.tar.gz",
+  "destinationAfter": {
+    "bytes": 810029,
+    "inode": 42732209,
+    "mtime_ns": 1796775462664790977,
+    "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+  },
+  "destinationPreflight": {
+    "freeBefore": 23883354112,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/bzip2-1.0.8-source.tar.gz"
+  },
+  "expected": {
+    "bytes": 810029,
+    "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+  },
+  "finishedAtUTC": "2026-12-09T00:17:45.890189+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1/bzip2-1.0.8.tar.gz",
+  "sourceAfter": {
+    "bytes": 810029,
+    "inode": 134012929,
+    "mtime_ns": 1796774839728028522,
+    "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+  },
+  "sourceBefore": {
+    "bytes": 810029,
+    "inode": 134012929,
+    "mtime_ns": 1796774839728028522,
+    "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+  },
+  "startedAtUTC": "2026-12-09T00:17:35.096509+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3339374
+}

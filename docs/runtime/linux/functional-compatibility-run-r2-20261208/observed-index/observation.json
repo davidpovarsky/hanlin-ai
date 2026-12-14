@@ -1,0 +1,72 @@
+{
+  "addedIdentities": [
+    [
+      "firecracker",
+      "1.18.0-r1"
+    ],
+    [
+      "firecracker-doc",
+      "1.18.0-r1"
+    ],
+    [
+      "firecracker-rebase-snap",
+      "1.18.0-r1"
+    ],
+    [
+      "firecracker-seccompiler",
+      "1.18.0-r1"
+    ]
+  ],
+  "atUTC": "2026-12-08T18:07:04.961999+00:00",
+  "changedSameIdentities": [],
+  "description": "v3.25.0-89-gb6d503e8da2",
+  "keyName": "alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+  "keySHA256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+  "newRecords": 22402,
+  "oldDescription": "v3.25.0-88-g3368a7e24fb",
+  "oldRecords": 22402,
+  "originalSignatureVerify": {
+    "argv": [
+      "/usr/bin/openssl",
+      "dgst",
+      "-sha1",
+      "-verify",
+      "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "-signature",
+      "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/index.signature",
+      "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/index.signed.gz"
+    ],
+    "exit": 0,
+    "stdout": "Verified OK\n"
+  },
+  "promotionAllowed": false,
+  "removedIdentities": [
+    [
+      "firecracker",
+      "1.18.0-r0"
+    ],
+    [
+      "firecracker-doc",
+      "1.18.0-r0"
+    ],
+    [
+      "firecracker-rebase-snap",
+      "1.18.0-r0"
+    ],
+    [
+      "firecracker-seccompiler",
+      "1.18.0-r0"
+    ]
+  ],
+  "schema": 1,
+  "scope": "already captured r2 community index; no new HTTP/download/runtime/package install or source pin change",
+  "selectedCatalogDifferences": [],
+  "selectedCommunityCatalogCount": 1,
+  "signatureAlgorithm": "original RSA-PKCS1-v1_5/SHA1",
+  "signatureSHA256": "86496bf6dd5167ade298f1aa35c8b118ed84149ee9c7dd77b63cc186c3454ebb",
+  "signedMemberSHA256": "11b3fa8ba071424736849fea1d942b3d9151ee33f498e0ff7815a029f8d5d27f",
+  "sourceBytes": 2498430,
+  "sourcePath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/cache-update-0.bin",
+  "sourceSHA256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5",
+  "status": "AUTHENTICATED_READ_ONLY_OBSERVED_METADATA"
+}

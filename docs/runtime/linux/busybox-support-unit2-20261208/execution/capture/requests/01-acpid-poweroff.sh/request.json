@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+  "expectedPath": "main/busybox/acpid-poweroff.sh",
+  "expectedRecipeSHA512": "95187d7f4f91a1be353d9c5922238da6ff1f688a1a7366678c10163c683ba7fd82b3fecc71e86e04197aa322322e0152a3cf86b4ceca19dd04e9a9c763fede2f",
+  "method": "GET",
+  "number": 1,
+  "origin": "busybox",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T21:16:56.825766+00:00",
+  "startedMonotonic": 1.114808625,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Facpid-poweroff.sh?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+}

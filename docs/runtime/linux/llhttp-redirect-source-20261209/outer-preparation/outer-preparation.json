@@ -1,0 +1,58 @@
+{
+  "KILLGraceSeconds": 5,
+  "TERMGraceSeconds": 10,
+  "actualDestinationProbes": 0,
+  "actualDirectoriesCreated": false,
+  "actualOperationAuthorized": false,
+  "author": "quality_upstream",
+  "boundOuter": {
+    "bytes": 4517,
+    "privateRole": "dispatch.py",
+    "sha256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf"
+  },
+  "closedSourceReview": {
+    "bytes": 23591,
+    "logicalName": "llhttp-redirect-source-review.json",
+    "sha256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d"
+  },
+  "collector": {
+    "bytes": 38663,
+    "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collect_llhttp_source.py",
+    "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+  },
+  "collectorDelta": {
+    "bytes": 16812,
+    "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collector-delta.patch",
+    "sha256": "42f1688db2c25605d3896cec7f3a6896a66d52be3d2c4663aed4a4c46f0108fa"
+  },
+  "independentCollectorSourceReviewIsNotOuterOrExecutionApproval": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitBlobID": "e1f4d1958c521695ed086d661b03daf5361779f4",
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "outerWaitSeconds": 600,
+  "plan": {
+    "bytes": 13410,
+    "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "path": "docs/runtime/linux/llhttp-redirect-source-20261209/plan.json",
+    "sha256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7"
+  },
+  "preparedUTC": "2026-12-09T11:01:28.110056+00:00",
+  "priorSourceAndResultHistoryPreserved": true,
+  "privateOwnedSourceOutputOuterAndReviewLocationsBound": true,
+  "requiredRootSentinelTimeoutSeconds": 660,
+  "retryCount": 0,
+  "reviewAndSourceDeltaReferencedWithoutDuplicateBundle": true,
+  "rootHeldHeadAttributed": "400810b1f21e6021be2df85722b42e242cfc5237",
+  "rootSoleActualDispatcher": true,
+  "schema": 1,
+  "sourceAndPlanOutputPathBindingsAgree": true,
+  "sourceCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+  "sourcePrefix": "docs/runtime/linux/llhttp-redirect-source-20261209",
+  "status": "BOUND_SOURCE_ONLY_PENDING_ROOT_OUTER_REVIEW_AND_ACTUAL_AUTHORIZATION"
+}

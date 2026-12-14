@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.Runtime.Tests.test_runtime_benchmark_evidence"
+  ],
+  "exitCode": 0,
+  "atUTC": "2026-12-08T10:35:13.273974+00:00",
+  "uniqueTestCount": 27,
+  "reason": "Independent review found unbounded reads and malformed comparisons. Full intake suite rerun because bounded reader affects every evidence path. Analyzer and original collector suites not redundantly rerun.",
+  "sourceSHA256": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51",
+  "testsSHA256": "342961e1e8b3543cd6908c16a3d3b8da1a5bc0f0116127abc193c956d07ef721"
+}

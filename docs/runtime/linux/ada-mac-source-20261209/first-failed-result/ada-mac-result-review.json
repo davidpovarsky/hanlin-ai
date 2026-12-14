@@ -1,0 +1,169 @@
+{
+  "actualOperationFailure": {
+    "custodyAdded": 0,
+    "message": "no original notice/header candidates found in qualified release archive",
+    "newRetryOrCorrectionAuthorized": false,
+    "sourceCustodyQualified": false,
+    "status": "FAILED",
+    "type": "Refusal"
+  },
+  "blockingRecordInconsistencies": [],
+  "closedUTC": "2026-12-09T17:36:13.788052+00:00",
+  "decision": "The saved original Ada result, captured streams, private hop evidence, authorization and physical closure are internally consistent. The first operation failed the original notice-candidate gate after a complete recipe-SHA512-qualified archive response and original gzip/tar checks. This review preserves that failure and adds zero source-custody rows.",
+  "disposition": "SAVED_RESULT_CONSISTENT_WITH_FAILED_ORIGINAL_NOTICE_GATE",
+  "gates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedAfterThisOperation": 237,
+    "acceptedBefore": 237,
+    "custodyAdded": 0,
+    "sourceCustodyQualified": false,
+    "totalRows": 266,
+    "unresolvedAfterThisOperation": 29,
+    "unresolvedBefore": 29
+  },
+  "kind": "INDEPENDENT_RETAINED_ADA_FIRST_MAC_RESULT_REVIEW",
+  "retainedPrivateEvidence": {
+    "closedTextSnapshot": {
+      "bytes": 40225,
+      "sha256": "da371be4968c4b824f4736ff43a99c1bc77e3529a8256660d088ba3303d6c9aa"
+    },
+    "independentValidation": {
+      "bytes": 3190,
+      "sha256": "6350c57abab287c4559bc66dd253b833751758ac58319342c34ed03d9a42f9fb"
+    },
+    "originalArchiveIdentityRecomputedByReviewer": false,
+    "readerHistory": "Initial read source is retained later with explicit attribution; no read or target operation was replayed. No reviewer validation failure occurred."
+  },
+  "retainedResultFindings": [
+    {
+      "finding": "Ten exact saved text records are bound by byte count and SHA256. The original outer binds the exact stdout and empty stderr; stdout equals the parsed saved receipt apart from the added correct receipt identity. The receipt, outer, frozen plan, marker and authorization agree on the source/plan identities. The actual closed source and outer peer digests match the authorization.",
+      "topic": "Attribution and custody"
+    },
+    {
+      "finding": "The saved private trace and receipt agree on two GET attempts, statuses 302 then 200, one exact allowed Location follow and zero retries. The first private Location is the sole fixed candidate in the frozen plan; its recorded byte count/hash and second request URL hash agree. No original URL or Location value was re-requested, and no raw URL/header/query value is published.",
+      "topic": "Transport"
+    },
+    {
+      "finding": "The receipt records a complete 624,569-byte archive response, SHA256 ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c, whose SHA512 matches the pinned plan. This is inherited original-operation evidence only. The reviewer did not open, hash, stat, decompress or parse the archive.",
+      "topic": "Archive identity"
+    },
+    {
+      "finding": "The original receipt records gzip CRC/length qualification, 3,379,200 expanded bytes including headers and padding, 245 physical tar headers including one extension, and zero extracted members. It then records the exact notice-candidate refusal. These original inspection claims were not independently reproduced.",
+      "topic": "Original inspection and failure"
+    },
+    {
+      "finding": "The failure describes the unchanged original collector selection rule. It does not establish that the archive has no license or notice text, completeness of an installed notice inventory, legal clearance or source-to-binary equivalence. Root's later notice-selection diagnosis and any successor are distinct from this first-result review.",
+      "topic": "Notice scope"
+    },
+    {
+      "finding": "The original outer records natural exit 1 with its owned leader exited, no timeout field, no signal actions, no retry, and unchanged source/plan hashes. Original elapsed lexeme 1.29484325 is retained exactly.",
+      "topic": "Outer completion"
+    },
+    {
+      "finding": "Two saved observations at 2026-12-09T17:27:56.605905+00:00 and 2026-12-09T17:27:57.756181+00:00 each record absence of exactly the original owned leader and group. Their private identities match the outer record and both times follow its completion. Zero closure signals and no arbitrary-descendant or whole-host clearance claim are preserved. No process probe was repeated.",
+      "topic": "Physical closure"
+    },
+    {
+      "finding": "The authorization and frozen plan bind prior accepted 237 of 266 rows with 29 unresolved. sourceCustodyQualified remains false, so this operation and review add zero rows. The already accepted local Ada support patch is not recounted.",
+      "topic": "Accounting"
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "safeProjection": {
+    "exactOriginalNumericTokenMappings": 11,
+    "explicitDerivedMappings": 10,
+    "numberSerialization": "Each selected numeric value is emitted using the exact token from an original private JSON record. All 11 receipt/stdout/trace/outer token spans are independently checked against original UTF-8 byte offsets and token hashes.",
+    "originalFloatLexemes": {
+      "collectorElapsed": "0.9437165000000001",
+      "collectorWorkElapsed": "0.9434832500000001",
+      "firstHopElapsed": "0.40367699999999995",
+      "outerElapsed": "1.29484325",
+      "secondHopElapsed": "0.315606458"
+    },
+    "outcomeFile": "outcome.json",
+    "outcomeIdentity": {
+      "bytes": 37558,
+      "sha256": "e5ef0ed59a6ac504fe5648fcee762db4e7905cdb9a2a65e024d558d102c99277"
+    },
+    "privateFieldsExcluded": [
+      "raw Location and request URLs",
+      "raw HTTP headers and query strings",
+      "environment and argv",
+      "PID and PGID values",
+      "provider and commitment identifiers",
+      "private archive path",
+      "raw marker",
+      "inventory-reader strings",
+      "raw original streams and complete operational records"
+    ],
+    "rawPrivateCaptureCopiesPublished": 0,
+    "typedFieldMappings": 126,
+    "typedMappingValidation": "Every projected direct scalar has the same JSON type and value as its named original source pointer; derived values have explicit input pointers and reasoning.",
+    "uniqueProjectedFloatFields": 5
+  },
+  "schema": 1,
+  "scopeAndLimits": {
+    "archiveBodyOrMemberInventoryOpenedHashedStattedOrParsed": false,
+    "canonicalRootMutated": false,
+    "cryptographicSignatureOrPAXRevisionAuthenticationClaim": false,
+    "distributionAllowed": false,
+    "laterOwnerReleaseIndependentlyVerified": false,
+    "newCollectorOrTargetImported": false,
+    "newResourceOrProcessProbe": false,
+    "newSuccessorOrFixtureReviewIncluded": false,
+    "originalFourReferenceControlsRepeated": false,
+    "originalPhysicalAbsenceScope": "Only the two saved owned leader/group observations; no host-wide or arbitrary-descendant clearance.",
+    "originalSourceOrReferenceAuthenticationRepeated": false,
+    "productAcceptance": false,
+    "providerJobQuery": false,
+    "requestsOrRetries": 0,
+    "resourceAdmissionRenewedOrIndependentlyReobserved": false,
+    "rootOwnsCanonicalIntakeAndAnyFutureWork": true,
+    "savedRecordsOnly": true,
+    "sourceAndHistoricalLabelsModified": false,
+    "sourceGitQueries": 0,
+    "testsExecuted": 0
+  },
+  "subject": {
+    "closedOuterSourcePeer": {
+      "bytes": 11416,
+      "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+    },
+    "closedProfileSourcePeer": {
+      "bytes": 20327,
+      "sha256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c"
+    },
+    "collector": {
+      "bytes": 38224,
+      "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+    },
+    "frozenPlan": {
+      "bytes": 10078,
+      "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+    },
+    "originalAuthorization": {
+      "bytes": 2451,
+      "sha256": "b7fec04dc71dd770923f254044fa860f0045ab1c422a7a4a06da6796d1166956"
+    },
+    "originalOuterResult": {
+      "bytes": 1939,
+      "sha256": "3a911a3861441abad7ab3930f16931202fce78a22165beeedfbede9f0b83894a"
+    },
+    "originalPhysicalClosure": {
+      "bytes": 790,
+      "sha256": "dd9ec3a9bc7de03aca15f8326f437f605d73695aa83351a25f9ff9bc81c3f218"
+    },
+    "originalReceipt": {
+      "bytes": 7562,
+      "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7"
+    },
+    "outerSource": {
+      "bytes": 4463,
+      "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+    },
+    "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+    "sourcePrefix": "docs/runtime/linux/ada-mac-source-20261209"
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newCustodyAcceptedByReviewer": false,
+    "productAcceptance": false,
+    "runtimeAcceptance": false,
+    "securityClearance": false
+  },
+  "actions": {
+    "archiveBodyHashes": 0,
+    "archiveBodyReads": 0,
+    "archiveReparses": 0,
+    "collectorOrSourceReplays": 0,
+    "jobQueries": 0,
+    "processOrDeviceProbes": 0,
+    "requests": 0,
+    "rootOrOwnerMutations": 0,
+    "tests": 0
+  },
+  "additiveLedger": {
+    "accepted235Authority": {
+      "bytes": 11089,
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "additionalInstallScriptContentsQualified": false,
+    "alreadyAcceptedBashRowsExcludedFromRecount": 12,
+    "authorAcceptedRowsAdded": 0,
+    "collectedBaseSourceVersion": "5.3",
+    "completeCorrespondingSource": false,
+    "conditionalAcceptedAfterSeparateRootIntake": 236,
+    "conditionalUnresolvedAfterSeparateRootIntake": 30,
+    "fullHistoricalLedgerReconstructionOrNewDigestPerformed": false,
+    "installedVersion": "5.3.9-r2",
+    "newDistinctRow": [
+      "bash",
+      "bash-5.3-1.tar.gz",
+      "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+    ],
+    "patchedInstalledBuildCorrespondenceEstablished": false,
+    "proof": "Reuse the exact closed source-scope and source-peer absence proof against 234, then bind the separately accepted single SQLite identity and current 235 authority. The selected Bash tuple differs from that SQLite tuple.",
+    "recordedAcceptedBefore": 235,
+    "recordedUnresolvedBefore": 31,
+    "reviewerAcceptedRowsAdded": 0,
+    "rootAcceptance": "PENDING_SEPARATE_ROOT_DECISION",
+    "totalLiteralRows": 266,
+    "wholeBashChecksumUniverse": 13
+  },
+  "authorHistory": "The author's pre-execution reader syntax stop and correction remain in the frozen private evidence; they are not original collector failures.",
+  "boundsAsRecorded": {
+    "automaticExpansion": false,
+    "closeoutReserveSeconds": 30,
+    "compressedBytes": 16777216,
+    "expandedBytes": 67108864,
+    "firstFailurePreserved": true,
+    "killGraceSeconds": 5,
+    "outerSeconds": 600,
+    "ownedStorageBytes": 100663296,
+    "prior8MiBFailureCloseoutSHA256": "18df1bb703c5e482c1ff3427b3a2fca89b111ac06cbef8e9c3cdcbe9717c1300",
+    "requestSeconds": 120,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10,
+    "workSeconds": 570
+  },
+  "captureCustody": {
+    "archiveExcludedFromPublicBundle": true,
+    "capturedPlanAndReferenceBindingsReplacedByExactCanonicalReferences": 2,
+    "exactCopies": [
+      {
+        "bytes": 326401,
+        "publicPath": "capture/members.jsonl",
+        "sha256": "029a67ae60b8f00f81377bdd6336ff05dda29cd397b24e95354a33f7153b6383"
+      },
+      {
+        "bytes": 4848,
+        "publicPath": "capture/notice-text/0000.txt",
+        "sha256": "0dda3f5817ac4d88c4cc17ecbe42f05223db368fb353d88e01fcb7259a50fe07"
+      },
+      {
+        "bytes": 35147,
+        "publicPath": "capture/notice-text/0001.txt",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "bytes": 35147,
+        "publicPath": "capture/notice-text/0002.txt",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "bytes": 35281,
+        "publicPath": "capture/notice-text/0003.txt",
+        "sha256": "5908bd3b6f430bffa4f8a20290eebdd933b62e2213908b83da1230355f3e9c1a"
+      },
+      {
+        "bytes": 367,
+        "publicPath": "capture/notice-text/0004.txt",
+        "sha256": "e649815d1b6becdc545dda87c91f1b65497ddf6461240b904b2d8511a63476fb"
+      }
+    ],
+    "exactPublicTextCopies": 6,
+    "exactPublicTextCopyBytes": 437191,
+    "inheritedArchiveEntries": 1,
+    "oneRequestMarkerAndRawReceiptRemainPrivate": true,
+    "originalOutputBytes": 11819260,
+    "originalOutputEntries": 11,
+    "savedTextBytesChecked": 463406,
+    "savedTextEntriesChecked": 10
+  },
+  "cleanup": {
+    "arbitraryDescendantClearanceClaimed": false,
+    "limitation": "These are the bounded observations in the saved original closeout; they do not establish arbitrary descendant or machine-wide process clearance.",
+    "newProcessProbePerformed": false,
+    "normalLeaderReapRecorded": true,
+    "oneLaterSavedNumericPIDAbsenceObservation": true,
+    "outerRecordedSignalActionsEmpty": true,
+    "ownedTmpRecordedEmpty": true
+  },
+  "closedUTC": "2026-12-09T10:34:32.832459+00:00",
+  "correspondence": {
+    "allSourceAndTargetTypesValuesAndMappingDigestsMatch": true,
+    "derivedSafeMappings": 2,
+    "directTypedScalarMappings": 257,
+    "distinctOriginalNumericTokens": [
+      "2.524183041",
+      "2.5243816249999997",
+      "2.738469958",
+      "2.81"
+    ],
+    "duplicateTargetMappingAbsent": true,
+    "mappingKinds": {
+      "boolean": 61,
+      "integer": 67,
+      "null": 3,
+      "original_numeric_lexeme": 9,
+      "string": 117
+    },
+    "originalNumericLexemeMappings": 9,
+    "rawPrivateSerializationAndValuesNotPublished": true,
+    "stdoutAgreement": "Collector stdout contains all 53 final receipt fields unchanged, plus a receiptIdentity object that exactly binds the final receipt bytes and SHA256.",
+    "terminalAgreement": "The retained terminal output parses to the outer result with matching typed values and exact floating-point tokens; identical serialization bytes are not claimed."
+  },
+  "disposition": "RETAINED_BASH16_SUCCESS_EVIDENCE_CONSISTENT_NO_BLOCKING_FINDINGS",
+  "inventoryAndNotices": {
+    "allNoticeLengthsAndSHA256MatchInventoryReceiptAndPublicCopies": true,
+    "logicalRows": 1603,
+    "memberFieldWhitelistVerified": true,
+    "memberPathsUnique": true,
+    "memberTypeCounts": {
+      "0": 1569,
+      "5": 34
+    },
+    "noticeBytes": 110790,
+    "noticeCompletenessEstablished": false,
+    "noticeFiles": 5,
+    "noticePaths": [
+      "bash-5.3/README",
+      "bash-5.3/COPYING",
+      "bash-5.3/lib/readline/COPYING",
+      "bash-5.3/examples/shellmath/LICENSE",
+      "bash-5.3/tests/COPYRIGHT"
+    ],
+    "source": "Saved JSONL member inventory and saved notice texts only; no archive reparse."
+  },
+  "originalOutcome": {
+    "expandedBytesAsRecorded": 37934080,
+    "extensionHeadersAsRecorded": 0,
+    "gzipCRCAndLengthVerifiedByOriginalCollector": true,
+    "httpStatus": 200,
+    "identityBasis": "Closed original receipt, capture manifest and root closeout; the reviewer did not read, hash or parse the archive.",
+    "linksAsRecorded": 0,
+    "noticeInventoryComplete": false,
+    "originalNumberTokens": {
+      "collectorElapsedSeconds": "2.5243816249999997",
+      "collectorWorkElapsedSeconds": "2.524183041",
+      "outerElapsedSeconds": "2.738469958",
+      "terminalDurationSeconds": "2.81"
+    },
+    "outerExitCode": 0,
+    "physicalHeaderCountAsRecorded": 1603,
+    "receivedArchiveIdentity": {
+      "bytes": 11355854,
+      "sha256": "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba",
+      "sha512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+    },
+    "recipeSHA512VerifiedByOriginalCollector": true,
+    "redirects": 0,
+    "remoteImmutableSourceCommitEstablished": false,
+    "requests": 1,
+    "responseBodyCompleteAsRecorded": true,
+    "retries": 0,
+    "signatureVerified": false,
+    "status": "ORIGINAL_BASH_BASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "terminalExitCode": 0,
+    "terminalOutputTruncated": false,
+    "terminalStatus": "succeeded"
+  },
+  "privacy": {
+    "actualEnvironmentValuesOmittedFromSafeReviewHistory": true,
+    "exactNoticeAttributionPreserved": true,
+    "privateAbsoluteRuntimePathsAbsentFromPublicBundle": true,
+    "publicArchiveBodyAbsent": true,
+    "publicMetadataOperationalFieldChecksPassed": true,
+    "rawRuntimeHeadersVersionsEnvironmentArgumentsProcessAndJobValuesRemainPrivate": true,
+    "runtimeIDsAbsentFromPublicBundle": true
+  },
+  "privateIndependentManifest": {
+    "bytes": 3107,
+    "sha256": "2df46bafe597d558e18f4374ac3ee9d2d318976890ae340d0b01303a6600a2b8"
+  },
+  "privateIndependentObservations": [
+    {
+      "bytes": 23757,
+      "path": "00c-manifest-layout-recovery.json",
+      "sha256": "8c2b43418e64e5c26c8a78502a66ac4cb7eb5d2ff4e85a0c6442d8fec2b09178"
+    },
+    {
+      "bytes": 2437696,
+      "path": "01-frozen-text-and-git-snapshot.json",
+      "sha256": "9db28ef9853bfedea79cb893292900186c4f214da2939c8167473cf13f56846d"
+    },
+    {
+      "bytes": 49216,
+      "path": "02-projection-and-record-structure.json",
+      "sha256": "24b73d2e8e00af0f8c49aaf6690a8f9efdef1e364366170236c05cf32ab3f3d8"
+    },
+    {
+      "bytes": 19256,
+      "path": "03-saved-custody-and-encoding-bindings.json",
+      "sha256": "19b56ea7f82f2261005a06d4b023681f2553c3e5ab77123a6ddcade9228a8aa3"
+    },
+    {
+      "bytes": 259,
+      "path": "04-independent-validation-failure.json",
+      "sha256": "62f750b42bbec233ae551e8bf068fff5609c2919b39921af495973d77080cde1"
+    },
+    {
+      "bytes": 4471,
+      "path": "05-stdout-final-receipt-difference.json",
+      "sha256": "1d44163dceff12d7b6433d7a3c5548487c05262e45ca1b9ba78cf4e5b6336bf6"
+    },
+    {
+      "bytes": 97222,
+      "path": "06-independent-validation.json",
+      "sha256": "4792382b0a7afdeab9b59d1cb0f1c6a3796ffd4d3a51e10fb940852721681a1d"
+    }
+  ],
+  "resultFreeze": {
+    "all20GitAndManifestAndWorktreeIdentitiesMatch": true,
+    "bytes": 606405,
+    "closure": {
+      "bytes": 3703,
+      "sha256": "c746b0b682b2a93e97dc4c02f35bf9b951dadfbf2fb67733e1d9854f6cdd1eb4"
+    },
+    "commit": "6e1429243daa9445412dc822bde4395921e1cac3",
+    "correspondence": {
+      "bytes": 119572,
+      "sha256": "910e4a42cbaa8a71636a17d382565a71197fb32c6aee7dd6d344af8f4ee902b7"
+    },
+    "directParent": "92485b640febebe27817afc65f80af9f311cddae",
+    "files": 20,
+    "frozenPendingFieldsUnmodified": true,
+    "ledger": {
+      "bytes": 7201,
+      "sha256": "8a77439cac0856f00c3491793d6ee0fa8c3fb3137d27418d5644c7dec16472f3"
+    },
+    "manifest": {
+      "bytes": 3452,
+      "sha256": "bb1346c574847fd142cf895d298674315d5fdafe2412eed7e44ccc25c1b6a44c"
+    },
+    "onlyAddedPathsUnderExactPrefix": true,
+    "prefix": "docs/runtime/linux/bash-archive16-results-20261209",
+    "private48054AncestorAbsent": true
+  },
+  "reviewer": "/root/upstream_gate",
+  "reviewerHistory": [
+    {
+      "classification": "SAVED_FILENAME_ASSUMPTION",
+      "disposition": "Preserved private reader stop before its first snapshot. Exact frozen manifest paths then identified projection-correspondence.json; no original operation or archive read occurred."
+    },
+    {
+      "classification": "STDOUT_RECEIPT_SHAPE_ASSUMPTION",
+      "differenceObservationSHA256": "1d44163dceff12d7b6433d7a3c5548487c05262e45ca1b9ba78cf4e5b6336bf6",
+      "disposition": "Preserved private reader stop after the field/copy checks. Saved-record inspection established that stdout contains the unchanged receipt plus its matching receiptIdentity. The corrected check preserves this distinction."
+    }
+  ],
+  "savedOriginalRecordBindings": {
+    "authorization": {
+      "bytes": 2639,
+      "sha256": "7000c4556af0e9134a7d76fcec28cba961ea599433ec6f2ba0806705a08a07dc"
+    },
+    "captureManifest": {
+      "bytes": 2360,
+      "sha256": "db7eb69e416df5da044df989894fcf0bbf551662b6d1fded089acbe354ed25bd"
+    },
+    "outerIntent": {
+      "bytes": 1472,
+      "sha256": "8e6fe2ebda01f0f2f57153917cd31d2db55638e4a7d3cbf0b283abaf6f8edc11"
+    },
+    "outerResult": {
+      "bytes": 1954,
+      "sha256": "ff4d3954512add35ee3fd0d966ca089050488e6b524f4fdd75e212e7a4f844fd"
+    },
+    "privateAuthorCustody": {
+      "bytes": 8086,
+      "sha256": "b1dc6bc48988b0ed7446995473e20681d27b680b4632507b9c0611f07016f54d"
+    },
+    "privateAuthorManifest": {
+      "bytes": 10056,
+      "sha256": "4f54a06da4db294248afead815a106cf793ce6da906dc6155db685c0bc93bb38"
+    },
+    "privateSavedTextBytesBound": 1635763,
+    "privateSavedTextFilesBound": 57,
+    "receipt": {
+      "bytes": 9967,
+      "sha256": "65ea082821889ebc8d96b88ecacf1a16fc29af7d03d035f2133273f8d84c9462"
+    },
+    "rootCloseout": {
+      "bytes": 2266,
+      "sha256": "a891d65b147971953e23e19080d68c6221ada24b3b74be5da94adce6f92df61c"
+    },
+    "terminal": {
+      "bytes": 2424,
+      "sha256": "07b33fe242fc375c098c5b3cfa13eb78eeab319da1337aa7184c4a760c279b64"
+    }
+  },
+  "schema": 1,
+  "scope": "Independent review of the immutable result authored by /root/mac2_inventory, using its frozen Git texts and closed private saved records. This is not a source audit, collector replay, archive inspection or execution authorization.",
+  "sourceBinding": {
+    "canonicalMetadataReferencesMatchedToGit": 10,
+    "canonicalSourceIntakeSHA256": "8dc275b539d9cd9d8514fc36d7a184e86305ad96a6c60488a9a8a1f347b18336",
+    "closedSourcePeerSHA256": "f78751bed765bb5aff3907f653c2d0c7c9c7a688c649d4eb142eae8c49a5aab0",
+    "collectorSHA256": "7e4248a232cb93360ad6a1d11e7ed43e13acd3826a7dc46b62746b15450be9b9",
+    "executedCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+    "originalRecipeAndLedgerSourceReviewReperformed": false,
+    "originalSourceAuditReperformed": false,
+    "outerSHA256": "eb094cb5cd93d68c69f21744d18d42144a3b752ed9d8962124bb25e8d0a45732",
+    "planSHA256": "62745fc42bf7782e8fc2fd7092db14d3e17ab084f4dea8d6bb51eb88dfb04e2e",
+    "recordedSourceAndPlanUnchanged": true
+  },
+  "title": "Independent retained-result review of the distinct Bash16 original archive operation"
+}

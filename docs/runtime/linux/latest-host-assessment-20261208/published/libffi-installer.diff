@@ -1,0 +1,77 @@
+diff --git a/Scripts/SDK/native_artifacts.py b/Scripts/SDK/native_artifacts.py
+index 26888b108..d81e2d35c 100755
+--- a/Scripts/SDK/native_artifacts.py
++++ b/Scripts/SDK/native_artifacts.py
+@@ -720,6 +720,61 @@ def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None
+             "nodeHostSourceValidated": node, "selectedRecords": [item["target"] for item in records]}
+ 
+ 
++def verify_pristine_tracked_libffi(root: Path, staged: Path, revision: str) -> None:
++    """Permit completion of the original tracked headers, without adopting other files."""
++    name = TARGETS["Libffi"]
++    destination = root / name
++    for ancestor in (destination, *destination.parents):
++        if ancestor == root:
++            break
++        if ancestor.is_symlink():
++            raise ValueError("Tracked Libffi contains a symlink: " + str(ancestor))
++    _, originals = pinned_files(root, (name,), revision)
++    tree = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z", revision, "--", name])
++    modes = {}
++    for entry in tree.split(b"\0"):
++        if not entry:
++            continue
++        metadata, path = entry.split(b"\t", 1)
++        mode, kind, _ = metadata.split()
++        if kind != b"blob" or mode not in (b"100644", b"100755"):
++            raise ValueError("Tracked Libffi is not a regular Git file")
++        modes[path.decode("utf-8")] = 0o755 if mode == b"100755" else 0o644
++    if not originals or set(originals) != set(modes):
++        raise ValueError("Tracked Libffi source inventory is missing or changed")
++    directories = {destination}
++    for path in originals:
++        parent = (root / path).parent
++        while parent != destination:
++            directories.add(parent)
++            parent = parent.parent
++    files_seen, directories_seen = set(), set()
++    for path in (destination, *destination.rglob("*")):
++        current = path.lstat()
++        replacement = staged / path.relative_to(destination)
++        if stat.S_ISDIR(current.st_mode):
++            if path not in directories:
++                raise ValueError("Untracked directory in Libffi: " + str(path))
++            directories_seen.add(path)
++            prepared = replacement.lstat()
++            if (not stat.S_ISDIR(prepared.st_mode)
++                    or stat.S_IMODE(prepared.st_mode) != stat.S_IMODE(current.st_mode)):
++                raise ValueError("Published Libffi changes an existing directory mode")
++        elif stat.S_ISREG(current.st_mode):
++            key = str(path.relative_to(root))
++            if key not in originals or stat.S_IMODE(current.st_mode) != modes[key]:
++                raise ValueError("Untracked or modified file mode in Libffi: " + key)
++            files_seen.add(key)
++            prepared = replacement.lstat()
++            if (not stat.S_ISREG(prepared.st_mode) or stat.S_IMODE(prepared.st_mode) != modes[key]
++                    or path.read_bytes() != originals[key] or replacement.read_bytes() != originals[key]):
++                raise ValueError("Published Libffi changes tracked source bytes or mode: " + key)
++        else:
++            raise ValueError("Tracked Libffi contains a non-regular entry: " + str(path))
++    if files_seen != set(originals) or directories_seen != directories:
++        raise ValueError("Tracked Libffi source inventory is incomplete")
++
++
+ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, support: bool) -> None:
+     if catalog["state"] != "published":
+         raise ValueError("Only a published, readback-verified catalog can be installed")
+@@ -772,6 +827,10 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
+                         _, originals = pinned_files(root, tuple(sorted(PREPARED_WIDGET_FILES)), revision)
+                         if actual != {path: hashlib.sha256(data).hexdigest() for path, data in originals.items()}:
+                             raise ValueError("Refusing to replace modified tracked Widget resources")
++                    elif item["target"] == "Libffi" and item["kind"] == "xcframework" and name == TARGETS["Libffi"]:
++                        # Clean Git includes Libffi headers/Info.plist but not its
++                        # binaries. The verified archive must preserve that exact tree.
++                        verify_pristine_tracked_libffi(root, temp / item["root"], revision)
+                     else:
+                         raise ValueError(f"Refusing to replace unmanaged prepared input: {destination}")
+                 source = temp / item["root"]

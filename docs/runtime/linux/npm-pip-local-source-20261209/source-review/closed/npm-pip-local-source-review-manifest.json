@@ -1,0 +1,149 @@
+{
+  "actualExecutionAcceptance": false,
+  "fileCount": 28,
+  "files": [
+    {
+      "bytes": 186713,
+      "path": "../observations/00-frozen-source-intake.json",
+      "sha256": "92c310ca8342c8d47f721eafe0a9a532193d2ad51cd73fc41253979e8f172f81"
+    },
+    {
+      "bytes": 35947,
+      "path": "../observations/01-source-functions.json",
+      "sha256": "af7890ca8a51fadfa0c330cd24239c1abe0eb2016abe182e7497f9b265d74622"
+    },
+    {
+      "bytes": 33001,
+      "path": "../observations/02-original-reference-bindings.json",
+      "sha256": "0c8976a2ff945fdfb681227750bc24ef014d3d4cfb8d9817e95076314bd023d8"
+    },
+    {
+      "bytes": 104640,
+      "path": "../observations/03-source-and-full-ledger-audit.json",
+      "sha256": "a3272141027300788047f5e5fdb5607e4ca628edc01fd0e493ad99d231664f1c"
+    },
+    {
+      "bytes": 6269,
+      "path": "../observations/04-final-literal-source-read.json",
+      "sha256": "008b3d6f3da11f7756b75aade1a077ebfc477d54db30acf75a064006643ad2ca"
+    },
+    {
+      "bytes": 2591,
+      "path": "../readers/00-frozen-source-intake.py",
+      "sha256": "2d292381468bba954adce23e3cbb27c0e40e07eb3d008356d8acee0c8f6b6ac5"
+    },
+    {
+      "bytes": 3517,
+      "path": "../readers/02-original-reference-bindings.py",
+      "sha256": "47e5c22be3ae1f000da09bf5cc29389ccdd19580b390dc6e039579d64c0921b9"
+    },
+    {
+      "bytes": 15859,
+      "path": "../readers/03-source-and-full-ledger-audit.py",
+      "sha256": "c3e2145259ad5a650461f18febf20b2a4afbe396b8b447ad070b62b41acb0ae4"
+    },
+    {
+      "bytes": 10560,
+      "path": "../readers/05-close-review.py",
+      "sha256": "da9743815afe688cc68d30b70f7f73d7596bdbff35d3c47272385304870d9f4b"
+    },
+    {
+      "bytes": 30650,
+      "path": "../references/00-collect_support.py.txt",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    {
+      "bytes": 4117,
+      "path": "../references/01-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 613061,
+      "path": "../references/02-source-coverage.json.txt",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 2979,
+      "path": "../references/03-APKBUILD.txt",
+      "sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8"
+    },
+    {
+      "bytes": 6768,
+      "path": "../references/04-lexical-declarations.json.txt",
+      "sha256": "5aafa78487b25f2fda4b635babb48c7523e084cc293132fe6c01d4344d98bea2"
+    },
+    {
+      "bytes": 1340,
+      "path": "../references/05-authenticated-source.json.txt",
+      "sha256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9"
+    },
+    {
+      "bytes": 703,
+      "path": "../references/06-request.json.txt",
+      "sha256": "d01dcf07d4d62b55dfb9f1d64f5641ed156232f797611d75686603e610e0f698"
+    },
+    {
+      "bytes": 3697,
+      "path": "../references/07-APKBUILD.txt",
+      "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+    },
+    {
+      "bytes": 8152,
+      "path": "../references/08-lexical-declarations.json.txt",
+      "sha256": "4797bd3679c65ff62b626c03e02069cb5f43901557b7796fcbe995c73aa451d5"
+    },
+    {
+      "bytes": 1338,
+      "path": "../references/09-authenticated-source.json.txt",
+      "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+    },
+    {
+      "bytes": 704,
+      "path": "../references/10-request.json.txt",
+      "sha256": "1015feead81e64eea3eabe043153dcf7d1730f16ecd8d80951a0ed22c4643271"
+    },
+    {
+      "bytes": 13194,
+      "path": "../references/11-ledger-delta.json.txt",
+      "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+    },
+    {
+      "bytes": 13378,
+      "path": "../references/12-ledger-delta.json.txt",
+      "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+    },
+    {
+      "bytes": 8991,
+      "path": "../references/13-ledger-delta.json.txt",
+      "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+    },
+    {
+      "bytes": 3598,
+      "path": "../references/14-ledger-delta.json.txt",
+      "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+    },
+    {
+      "bytes": 9468,
+      "path": "../references/15-ledger-delta.json.txt",
+      "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+    },
+    {
+      "bytes": 5331,
+      "path": "../references/16-ledger-delta.json.txt",
+      "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+    },
+    {
+      "bytes": 1869,
+      "path": "../references/17-ledger-delta.json.txt",
+      "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+    },
+    {
+      "bytes": 17015,
+      "path": "npm-pip-local-source-review.json",
+      "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+    }
+  ],
+  "schema": 1,
+  "scope": "Single independent frozen source review; all files are retained text, no original collector/runtime/request executed",
+  "totalBytes": 1145450
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+    "--prefix",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+    "--cache",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+    "--userconfig=/dev/null",
+    "--globalconfig=/dev/null",
+    "ci",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "--fetch-retries=0",
+    "--fetch-timeout=20000",
+    "--maxsockets=2"
+  ],
+  "owned_pid": 99987,
+  "owned_process_group": 99987,
+  "started_at": "2026-12-09T01:03:42.036132+00:00",
+  "timeout_seconds": 180
+}

@@ -1,0 +1,374 @@
+{
+  "allEightEqualBetweenMaintainedRefs": true,
+  "appleIncrementalPaths": [],
+  "distributionAllowed": false,
+  "knownFourNodeHostPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs"
+  ],
+  "knownNodeHostObjectsApp160": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "presentAfter": false
+    },
+    {
+      "bytes": 95725,
+      "gitBlobID": "b8af681ad5253d56022ca3c36464ee0db8aafe4e",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "presentAfter": true,
+      "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+      "presentAfter": false
+    },
+    {
+      "bytes": 20272,
+      "gitBlobID": "013343eb0322380b2b18e8079510c3f7a327f87d",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+      "presentAfter": true,
+      "sha256": "714dd6ebc8ab0d42a37e250345067d16a6b2ce8b47e3333283edda02f09f9e00"
+    }
+  ],
+  "knownNodeHostObjectsBefore": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "3f0df731c8f03fc382dca778bd948f851cb4bc52",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs": "162c65946158f602d6319a1b76aa2c4246fde609"
+  },
+  "knownNodeHostObjectsNow": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "3f0df731c8f03fc382dca778bd948f851cb4bc52",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs": "162c65946158f602d6319a1b76aa2c4246fde609"
+  },
+  "liveRootAtAnalysis": "e45a85847f8648fe17aaee104a78262b8da9230c",
+  "maintainedHeads": {
+    "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "miniapps": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+  },
+  "maintainedOriginalEightContracts": {
+    "app160": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    },
+    "apple_leaf": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    },
+    "miniapps": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    },
+    "reviewed_integration": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    }
+  },
+  "miniAppsIncremental": {
+    "exactOverlapWithAllOwnedChanges": [],
+    "paths": [
+      "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "Evidence/ExpoActionCancellation-20261208/ARCH-01-HANDOFF.md",
+      "Evidence/ExpoActionCancellation-20261208/ASSEMBLY/STAGED-WHITESPACE-ALL01.json",
+      "Evidence/ExpoActionCancellation-20261208/FULL.patch",
+      "Evidence/ExpoActionCancellation-20261208/MANIFEST.json",
+      "Evidence/ExpoActionCancellation-20261208/OWNERSHIP.json",
+      "Evidence/ExpoActionCancellation-20261208/PUBLICATION-CUSTODY.json",
+      "Evidence/ExpoActionCancellation-20261208/SCOPE.json",
+      "Evidence/ExpoActionCancellation-20261208/SOURCE-ASSEMBLY-FAILURE01.json",
+      "Evidence/ExpoActionCancellation-20261208/SOURCE-CHECKS.json",
+      "Evidence/ExpoActionCancellation-20261208/SWIFT-TEST-SCOPE-CORRECTION.json",
+      "Evidence/ExpoActionCancellation-20261208/SWIFT-TEST-SCOPE-CORRECTION.patch",
+      "Evidence/ExpoActionCancellation-20261208/baseline01/RESULT.json",
+      "Evidence/ExpoActionCancellation-20261208/baseline01/miniapp-actions-original.ts",
+      "Evidence/ExpoActionCancellation-20261208/baseline01/miniapp-actions.test.mjs",
+      "Evidence/ExpoActionCancellation-20261208/baseline01/stderr.log",
+      "Evidence/ExpoActionCancellation-20261208/baseline01/stdout.log",
+      "Evidence/ExpoActionCancellation-20261208/focused01/RESULT.json",
+      "Evidence/ExpoActionCancellation-20261208/focused01/stderr.log",
+      "Evidence/ExpoActionCancellation-20261208/focused01/stdout.log",
+      "Evidence/ExpoActionCancellation-20261208/original/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "Evidence/ExpoActionCancellation-20261208/original/docs/miniapps/entrypoints-and-system-surfaces.md",
+      "Evidence/ExpoActionCancellation-20261208/peer/correction04/REVIEW.json",
+      "Evidence/ExpoActionCancellation-20261208/peer/docs03/REVIEW.json",
+      "Evidence/ExpoActionCancellation-20261208/peer/operational01/REVIEW.json",
+      "Evidence/ExpoActionCancellation-20261208/source/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "Evidence/ExpoActionCancellation-20261208/source/docs/miniapps/entrypoints-and-system-surfaces.md",
+      "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "Scripts/CI/Tests/test_affected_validation.py",
+      "Scripts/CI/affected-validation-map.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/CONTENTS.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/MAP-DELTA.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/MERGE-MATERIALIZATION-DIAGNOSTIC.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/MERGE-REVIEW.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/README.md",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit01/RESULT.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit01/generate.stderr",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit01/generate.stdout",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/RESULT.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/authority-check.stderr",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/authority-check.stdout",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/authority-generate.stderr",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/authority-generate.stdout",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/reachability-check.stderr",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/reachability-check.stdout",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/reachability-generate.stderr",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/audit02/reachability-generate.stdout",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact01/MAP-ADMISSION.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact01/RESULT.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact01/stderr.log",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact01/stdout.log",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact02/PLAN.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact02/RESULT.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact02/stderr.log",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/impact02/stdout.log",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/routing-fix01/RESULT.json",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/routing-fix01/baseline.stderr",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/routing-fix01/baseline.stdout",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/routing-fix01/focused.stderr",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/routing-fix01/focused.stdout",
+      "docs/miniapp-sdk/evidence/expo-cancellation-integration-20261208/routing-peer/REVIEW.json",
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md",
+      "docs/miniapp-sdk/source-inventory.json",
+      "docs/miniapps/entrypoints-and-system-surfaces.md"
+    ],
+    "sourceBindings": [
+      {
+        "bytes": 23115,
+        "gitBlobID": "6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08",
+        "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+        "presentAfter": true,
+        "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
+      },
+      {
+        "bytes": 4452,
+        "gitBlobID": "ec2af30b4410ee73fe1aae93dd2a4fa71e0054eb",
+        "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+        "presentAfter": true,
+        "sha256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f"
+      },
+      {
+        "bytes": 11073,
+        "gitBlobID": "c18cbea11cf0c1213252dfe0c6810e85d3ca1db1",
+        "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "presentAfter": true,
+        "sha256": "863439582e4ff1a1f5c046a611d737524edf0d6f3ea0410a631fa59bfe71426c"
+      },
+      {
+        "bytes": 8678,
+        "gitBlobID": "e3276433a393bc3844c5446d7f351bb40a7f771e",
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+        "presentAfter": true,
+        "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6"
+      },
+      {
+        "bytes": 17011,
+        "gitBlobID": "3e14c3beb7e1e46aeabb4145f8a0285e6ba16824",
+        "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+        "presentAfter": true,
+        "sha256": "ea8299c85cd6226a0fc135801b306ef778db0b0a86f7b9882fed52154976cfc0"
+      },
+      {
+        "bytes": 98158,
+        "gitBlobID": "effdcf3518e9284e9600db1d5ed1c08ff7fcb09f",
+        "path": "Scripts/CI/Tests/test_affected_validation.py",
+        "presentAfter": true,
+        "sha256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d"
+      },
+      {
+        "bytes": 149614,
+        "gitBlobID": "4654ec870944d8462e872bfceef19c2ea6690766",
+        "path": "Scripts/CI/affected-validation-map.json",
+        "presentAfter": true,
+        "sha256": "9b4515bbd1056c187e4d3be7a6365834d2d7d11752ec71c6b7e5086b930ec36d"
+      }
+    ],
+    "sourcePaths": [
+      "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "Scripts/CI/Tests/test_affected_validation.py",
+      "Scripts/CI/affected-validation-map.json"
+    ]
+  },
+  "nodeHostTreeBefore": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+  },
+  "nodeHostTreeNow": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+  },
+  "observedUTC": "2026-12-08T23:51:48.507571+00:00",
+  "originalUpdaterWorkflowObjects": {
+    "maintained": {
+      "app160": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      },
+      "apple_leaf": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      },
+      "miniapps": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      },
+      "reviewed_integration": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      }
+    },
+    "root": {
+      ".github/workflows/check-runtime-dependency-updates.yml": "ae68606b9f7de2172281195c5a9da0ed3f386f53"
+    }
+  },
+  "otherOwnerWorkIntegrated": false,
+  "ownedIncremental": {
+    "allOwnedPathCount": 6469,
+    "pathCount": 481,
+    "sourceBindings": [
+      {
+        "bytes": 2085,
+        "gitBlobID": "791a6fe7e3f519a3a7945b4c8cfe4c8139c8835b",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R4.md",
+        "presentAfter": true,
+        "sha256": "88452c82bcba325e16c50bf252940f267f9d8223ef93e319b7a944dab9afd294"
+      },
+      {
+        "bytes": 13116,
+        "gitBlobID": "e6e8825ee5a247752dd97c114830809ec4bbbab4",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r4.json",
+        "presentAfter": true,
+        "sha256": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9"
+      },
+      {
+        "bytes": 48084,
+        "gitBlobID": "1c97d9960f2cbcb5c6d22c5606aa8f8941abafbb",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+        "presentAfter": true,
+        "sha256": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8"
+      }
+    ],
+    "sourcePaths": [
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R4.md",
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r4.json",
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py"
+    ]
+  },
+  "physicalDeviceAcceptance": false,
+  "previousMaintainedHeads": {
+    "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "miniapps": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+    "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+  },
+  "previousRoot": "161a15ff1a0c79f20b92ad1ae14003efaea0f5a7",
+  "protectedProductObjects": {
+    "allEqual": true,
+    "base": {
+      "AI_HLY.xcodeproj": "f96b299189b1214f2ad2bd23eec5af1d31e7b24c",
+      "AI_HLY/Downstream/HostServices/Runtime": "f117cba626cd0770a9480bb7822a7487ed829ef0",
+      "AI_HLY/Downstream/RuntimeCore": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "Package.swift": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    },
+    "root": {
+      "AI_HLY.xcodeproj": "f96b299189b1214f2ad2bd23eec5af1d31e7b24c",
+      "AI_HLY/Downstream/HostServices/Runtime": "f117cba626cd0770a9480bb7822a7487ed829ef0",
+      "AI_HLY/Downstream/RuntimeCore": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "Package.swift": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    }
+  },
+  "releaseOwner": {
+    "exactOverlapWithAllOwnedChanges": [],
+    "head": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+    "incrementalPaths": [],
+    "previouslyReviewedPaths": [
+      "AI_HLY.xcodeproj/project.pbxproj",
+      "AI_HLY/Downstream/Agents/HanlinAgentCreationReviewProjection.swift",
+      "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift",
+      "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinSidebarReveal.swift",
+      "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift",
+      "AI_HLY/ListView.swift",
+      "AI_HLY/Views/Components/ListViewComponents.swift",
+      "AI_HLYTests/HanlinAgentCreationSummaryPrivacyTests.swift",
+      "AI_HLYTests/HanlinRichMediaImageLeaseTests.swift",
+      "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests.swift",
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleResourceAccess.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCompactProviderErrorTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinGeminiCompletionBoundaryTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinGeminiStreamErrorTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinOpenAIStreamErrorTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceDataSnapshotFailureTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceSnapshotCopyFailureTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceSnapshotLifetimeTests.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityCore/Diagnostics/AgentDiagnosticsRedactor.swift",
+      "Packages/HanlinPresentationSDK/Tests/HanlinAgentActivityCoreTests/AgentDiagnosticsEscapedCredentialTests.swift",
+      "Packages/HanlinSkillFormat/Sources/HanlinSkillFormat/SkillDocumentEditing.swift",
+      "Packages/HanlinSkillFormat/Tests/HanlinSkillFormatTests/SkillUnicodeBodyBoundaryEditingTests.swift"
+    ]
+  },
+  "rootHead": "7af662dcaf9eda324141db783be57fc29fee8f90",
+  "rootHeadMovedOrCheckedOut": false,
+  "rootIntentionallyChangedToolingContracts": [
+    "Scripts/CI/Tests/test_analyze_performance_results.py",
+    "Scripts/CI/analyze_performance_results.py",
+    "Scripts/Runtime"
+  ],
+  "rootMergeBaseWithApp160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "rootOriginalContractObjects": {
+    "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+    "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+    "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+    "Scripts/CI/Tests/test_analyze_performance_results.py": "fe6d44befbe12a7a7c34e2b49705b5d47cd3a8bd",
+    "Scripts/CI/analyze_performance_results.py": "db705ac2d5ae82edc26010b6bb95e8b62690f54f",
+    "Scripts/Runtime": "e7011802c29d2d4864db3f94639438f664f0cf4a"
+  },
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "sixPriorMetadataGETsRepeated": false,
+  "wholeHostEquivalenceClaimed": false
+}

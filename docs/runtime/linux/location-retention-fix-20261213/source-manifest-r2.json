@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "base_commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+  "source_only": true,
+  "original_files_unchanged": true,
+  "archive_requests": 0,
+  "tests_executed_by_preparation": 0,
+  "changed_files": [
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "family": "zstd",
+      "baseline": {
+        "bytes": 38557,
+        "sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152"
+      },
+      "candidate": {
+        "bytes": 38566,
+        "sha256": "6137ad6c99aefc8058fb5f9eb8ac7a1249126998b94136f8a6d545603600505a"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+      "family": "zstd",
+      "baseline": {
+        "bytes": 9085,
+        "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf"
+      },
+      "candidate": {
+        "bytes": 9085,
+        "sha256": "1f3b31d31605894b25d27702cf8454af40a7a596e8cb280b465140defd5c1bdc"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+      "family": "zstd",
+      "baseline": {
+        "bytes": 38541,
+        "sha256": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db"
+      },
+      "candidate": {
+        "bytes": 38550,
+        "sha256": "70e1abe6b4c41ab245405c73c224b64110a9b728edbfc6d5a2275612e04d891b"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/plan.json",
+      "family": "zstd",
+      "baseline": {
+        "bytes": 10086,
+        "sha256": "87e60dc2e69d8f9093b618ad82e1f1878e460da06ad1f601db83da92591ab4d1"
+      },
+      "candidate": {
+        "bytes": 10086,
+        "sha256": "59b55ebcab012faf0737bcaf76a495413a1ecfed2ac0e35e818c1ae7de6b9aee"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "family": "xz",
+      "baseline": {
+        "bytes": 38004,
+        "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+      },
+      "candidate": {
+        "bytes": 38013,
+        "sha256": "f06930f595e529f35f0978f62f76bb701cff9c490f6ead127530344dcd996647"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "family": "xz",
+      "baseline": {
+        "bytes": 8088,
+        "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+      },
+      "candidate": {
+        "bytes": 8088,
+        "sha256": "85dd27fe0d9801a9886c56e5f87204f79f9024902d6ae9325b0564ee41ab1428"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "family": "xz",
+      "baseline": {
+        "bytes": 37988,
+        "sha256": "956a230e5059f81e5b7cdb46f706bb0bfd5e64071610907292607f9d1a179c5d"
+      },
+      "candidate": {
+        "bytes": 37997,
+        "sha256": "5ff53b67db3c40a09f7b69966e954b3a28541f3c256a68604040036f0aff2d25"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+      "family": "xz",
+      "baseline": {
+        "bytes": 9138,
+        "sha256": "f674e2fc210d920c19414ccc3a41e1fce9ab27a955a0f960acec8714c309b54b"
+      },
+      "candidate": {
+        "bytes": 9138,
+        "sha256": "a919fd7a7c2f36dbee19607205ea528f3ef2e36ab3a883beec4c47faad8f173a"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+      "family": "nghttp2",
+      "baseline": {
+        "bytes": 37856,
+        "sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f"
+      },
+      "candidate": {
+        "bytes": 37806,
+        "sha256": "b56d878efc321a63e5a71670451c37186a28084072bf21530447d577cf72fd73"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/diagnostic-policy.json",
+      "family": "nghttp2",
+      "baseline": {
+        "bytes": 1989,
+        "sha256": "89fe13f8d43f128fa4f9d4507eddbc764c71a657bceedd2d48a4bf4f07652673"
+      },
+      "candidate": {
+        "bytes": 1998,
+        "sha256": "bab49fa27e627d6b11d48b4d553352be0801b0b5c7b7124ee8475a4c3cf218db"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/plan.json",
+      "family": "nghttp2",
+      "baseline": {
+        "bytes": 18427,
+        "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013"
+      },
+      "candidate": {
+        "bytes": 18436,
+        "sha256": "638a4ae96fedc3552dc99a431bfab9d50da886f7ac966ce03a0e76bf4826a93e"
+      }
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/README.md",
+      "family": "nghttp2",
+      "baseline": {
+        "bytes": 3313,
+        "sha256": "253b32c327e1a6ecb25f5187308203a232edae5fc487efe5cc7d84c044c279a2"
+      },
+      "candidate": {
+        "bytes": 4112,
+        "sha256": "07010ffd5965eeb632912180bc2edf1fea305f18cb5998bab454d0e1e92d1dbb"
+      }
+    }
+  ],
+  "minimal_inverse_proof": [
+    {
+      "family": "zstd",
+      "host": "gcp",
+      "whole_source_inverse_reconstructs_original": true,
+      "only_plan_field_changed": "collectorSHA256",
+      "all_HTTP_redirect_checksum_archive_storage_time_gates_unchanged": true
+    },
+    {
+      "family": "zstd",
+      "host": "mac",
+      "whole_source_inverse_reconstructs_original": true,
+      "only_plan_field_changed": "collectorSHA256",
+      "all_HTTP_redirect_checksum_archive_storage_time_gates_unchanged": true
+    },
+    {
+      "family": "xz",
+      "host": "gcp",
+      "whole_source_inverse_reconstructs_original": true,
+      "only_plan_field_changed": "collectorSHA256",
+      "all_HTTP_redirect_checksum_archive_storage_time_gates_unchanged": true
+    },
+    {
+      "family": "xz",
+      "host": "mac",
+      "whole_source_inverse_reconstructs_original": true,
+      "only_plan_field_changed": "collectorSHA256",
+      "all_HTTP_redirect_checksum_archive_storage_time_gates_unchanged": true
+    },
+    {
+      "family": "nghttp2",
+      "whole_source_inverse_reconstructs_original": true,
+      "plan_changes": [
+        "collectorSHA256",
+        "diagnosticPolicySHA256",
+        "diagnosticPolicy.outcomes[1].completeValueRetained",
+        "diagnosticPolicy.outcomes[1].outcome"
+      ],
+      "historical_donor_identities_preserved": true,
+      "all_HTTP_header_count_length_no_body_no_follow_time_gates_unchanged": true
+    }
+  ],
+  "unaffected_nghttp2_archive_collector_changed": false,
+  "workflow_changed": false,
+  "Brotli_changed": false,
+  "fresh_runtime_pins_and_outer_binding_required_before_any_future_entry": true,
+  "candidate_root": "publication-candidate",
+  "executed_candidate_root": "candidate",
+  "executed_source_manifest_sha256": "cc1996d841ba27854e2cc0f81464bd1cd2b22c48d01dc305c5c7099bb43fb554",
+  "successor_scope": "Only two diagnostic README prose qualifiers after independent review; code, plans, policy, tested inputs and raw RED/GREEN evidence remain exact.",
+  "additional_tests_executed": 0
+}

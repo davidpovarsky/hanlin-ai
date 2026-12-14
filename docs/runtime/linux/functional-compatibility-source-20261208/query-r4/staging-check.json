@@ -1,0 +1,14 @@
+{
+  "all": {
+    "returncode": 2,
+    "stderr": "",
+    "stdout": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch:88: trailing whitespace.\n+ \ndocs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch:89: trailing whitespace.\n+ \ndocs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch:100: trailing whitespace.\n+ \ndocs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch:106: trailing whitespace.\n+ \ndocs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch:107: trailing whitespace.\n+ \ndocs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch:129: trailing whitespace.\n+ \n"
+  },
+  "consumed_code": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "head": "d31e01d2de4a00959de576f8524ec8dec35e8632",
+  "interpretation": "Full staged diff whitespace warnings are exclusively literal blank context lines in the preserved raw patch. Consumed source diff check passes. Raw patch bytes are retained unchanged."
+}

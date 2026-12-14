@@ -1,0 +1,232 @@
+{
+  "CIAndReuse": {
+    "ExpoFixtureIsOneOf39": false,
+    "HostReuse": "The already-saved reconciliation reports unchanged whole Host tree 68c3114d851d281ce67c57e16cb84a2c8d9f69fc between Mini41f0 and MiniB4f8. This review does not rerun Host tests or extend their historical execution scope.",
+    "attempt": 1,
+    "changedPublicationPathsIntersectConsumedInputs": [],
+    "consumedInputCount": 39,
+    "existing39InputGuardsOrIdentitiesChanged": false,
+    "historicalCIReceipt": {
+      "bytes": 10245,
+      "commit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "gitBlobID": "14c4ef9c9d5c9cd57f5bcf1d8d307da8bcbcef7b",
+      "logicalPath": "docs/runtime/linux/r5-cohort-publication-20261209/ci183-scoped-reuse.json",
+      "sha256": "a22418248ec34aeda99d9a3c915193191f80b11742fa7c8f46ca6ac528de1ebe"
+    },
+    "historicalPureControls": 183,
+    "historicalRun": 48150539677,
+    "interpretation": "The documentation-only increment does not touch any of the 39 explicitly consumed inputs. The existing historical 183-control result is not evidence for the Expo workflow or either Expo fixture version, and no audit or test was rerun.",
+    "inventoryExecutionOrFullSelectedInputAuditRepeated": false,
+    "inventorySelector": {
+      "bytes": 26691,
+      "commit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "gitBlobID": "b8a3cb43fa75ffdc2c90ecb411a137cdeb4ff466",
+      "importedOrExecuted": false,
+      "logicalPath": "docs/runtime/linux/r5-cohort-original-inventory-20261209/verify_final_inventory.py",
+      "modified": false,
+      "sha256": "fb32400fa871acaf1f1615ff754d10e890d20998b1edad953a1557676c676b5c"
+    },
+    "sharedWorkflowIsOneOf39": false,
+    "workflowReuseInvalidation": "The Mini build workflow no longer equals its earlier frozen workflow blob. Full workflow equality and new Expo CI coverage cannot be inherited from the prior six-source comparison or the historical 183 controls."
+  },
+  "activities": {
+    "candidateWorkflowFileWritten": false,
+    "fetches": 0,
+    "gitMergeOrPatchApplications": 0,
+    "immutableGitSourceReads": true,
+    "inMemoryInsertionAnalysis": true,
+    "jobProcessDeviceOrCapacityQueries": 0,
+    "newRemoteRefQueries": 0,
+    "publicationActions": 0,
+    "publicationAuditReruns": 0,
+    "rootOrOwnerSourceEdits": 0,
+    "savedReconciliationRead": true,
+    "testsOrNativeOperations": 0
+  },
+  "additiveIntegrationOption": {
+    "addedBytes": 655,
+    "addedLines": 14,
+    "allExistingRootWorkflowContentPreserved": true,
+    "allOtherFilesUnchangedByThisOption": true,
+    "change": "Add exactly the two Mini insertion groups to root77a without replacing or deleting any root text.",
+    "complementaryRootPatch": {
+      "bytes": 1100,
+      "path": "complementary-root-performance.patch",
+      "sha256": "225035287120b7d61648d97993d00fb123bd2171225b4f1d0950e4d21e696395"
+    },
+    "completeMiniExpoCoverageEstablished": false,
+    "dependencyQualificationRequiredForAnyBroaderIntegration": true,
+    "inMemoryCandidate": {
+      "bytes": 229003,
+      "notWrittenAsWorkflow": true,
+      "sha256": "8f76a6b8b6f0174e40da4468688035c9c4cbb1bcf8679338d9e90bf8f1da19d3"
+    },
+    "proposedPrivatePatch": {
+      "bytes": 1202,
+      "path": "proposed-additive-workflow.patch",
+      "sha256": "e1d029e7aaab0e3daf480d47944cbe471951935e60c18ec2d823f8eb9c89dad9"
+    },
+    "removedLines": 0,
+    "rootAndMiniInsertionsIndependentlyReconstructTheirFrozenSources": true,
+    "status": "TEXTUALLY_COMPATIBLE_ONLY_NOT_APPLIED_OR_APPROVED"
+  },
+  "disposition": "HISTORICAL_SHARED_WORKFLOW_CONFIRMED_NEW_DOCUMENTATION_INCREMENT_DISJOINT_ROOT_DECISION_REQUIRED",
+  "fixtureFinding": {
+    "Mini41f0SameAsMiniB4f8": true,
+    "appendedTestNames": [
+      "external operation audit follows the actual generation-bound load callback",
+      "unused generation validation cannot qualify an unconnected external callback"
+    ],
+    "difference": "The newer Mini fixture appends two tests, 52 lines / 3,298 bytes, to the root/App-base fixture.",
+    "historical": {
+      "app_base": {
+        "commit": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+        "gitBlobID": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+        "mode": "100644",
+        "present": true,
+        "type": "blob"
+      },
+      "mini_baseline": {
+        "commit": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "gitBlobID": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+        "mode": "100644",
+        "present": true,
+        "type": "blob"
+      }
+    },
+    "identities": {
+      "mini_current": {
+        "bytes": 14180,
+        "commit": "b4f82c2e981882056aa0c1df8a41323673d33480",
+        "gitBlobID": "28680823578dfe2119a280edc836953e72457240",
+        "mode": "100644",
+        "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+        "present": true,
+        "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4"
+      },
+      "mini_previous": {
+        "bytes": 14180,
+        "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+        "gitBlobID": "28680823578dfe2119a280edc836953e72457240",
+        "mode": "100644",
+        "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+        "present": true,
+        "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4"
+      },
+      "root": {
+        "bytes": 10882,
+        "commit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "gitBlobID": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+        "mode": "100644",
+        "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+        "present": true,
+        "sha256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550"
+      }
+    },
+    "importedAuditHelper": "Scripts/Audit/miniapp-expo-operations.mjs",
+    "importsUnchangedInObservedFixtureDelta": true,
+    "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+    "rootSameAsAppBaseAndMini7b": true,
+    "testExecutionOrSuccessInferred": false,
+    "transitiveHelperAndSwiftInputParityNotQualifiedByThisReview": true,
+    "workflowOnlyOptionInvokesRootFixtureNotNewerMiniFixture": true
+  },
+  "fullPROverlap": {
+    "MiniCumulativeChangedPaths": 840,
+    "MiniLatestIncrementChangedPaths": 46,
+    "cumulativeIntersection": [
+      ".github/workflows/build-ios26-unsigned-ipa.yml"
+    ],
+    "latestIncrementIntersection": [
+      ".github/workflows/build-ios26-unsigned-ipa.yml"
+    ],
+    "literalFullPRZeroOverlapConditionStillFalse": true,
+    "remaining45LatestIncrementPathsDoNotOverlapOwnedPaths": true,
+    "rootChangedPathsAgainstAppBase": 9182
+  },
+  "limitations": [
+    "The analysis is fixed to root77a and the recorded immutable Mini refs; later source or publication heads need their own exact binding.",
+    "No current remote branch state, CI result, runtime result or whole-repository integration acceptance is inferred.",
+    "The additive workflow patch is source evidence only. Root fixture coverage differs from newer Mini coverage, and transitive source compatibility remains unqualified.",
+    "The original full-PR zero-overlap check remains nonpassing for the shared workflow. The disjoint increment is a distinct fact, not an automatic override."
+  ],
+  "mainFinding": "Exactly one historical/full-PR shared path exists: the build-ios26 workflow. The 316-file c72fa-to-77a publication increment is confined to docs/runtime/linux and has zero overlap with both compared Mini path sets.",
+  "newPublicationIncrement": {
+    "ExpoFixtureChanged": false,
+    "MiniCumulativeIntersection": [],
+    "MiniLatestIncrementIntersection": [],
+    "allUnder": "docs/runtime/linux/",
+    "changedPathCount": 316,
+    "from": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "pathList": "publication-increment-paths.json",
+    "to": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "workflowChanged": false
+  },
+  "publicationAuthorized": false,
+  "publicationOnlyOption": {
+    "currentGuardAutomaticallyCleared": false,
+    "evidence": "c72fa and77a contain exactly the same workflow blob and bytes, including all three existing root performance arguments; all316 new paths are documentation under docs/runtime/linux.",
+    "fullPRSharedPathStillRecorded": true,
+    "noPartialMiniCodeImportNeededForThisOption": true,
+    "option": "Leave the existing published workflow and root Expo fixture untouched; consider only the disjoint documentation increment.",
+    "rootDecisionRequired": "Root must explicitly decide and record whether a separately qualified documentation-publication scope is permissible. This report neither changes nor bypasses the original full-PR zero-overlap assertion. A future owner integration must still address the shared workflow and the newer fixture/dependency scope."
+  },
+  "publishedWorkflowEquality": {
+    "bytes": 228348,
+    "exactBytesEqual": true,
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "publishedGitBlobID": "463109a7396b84f36791dce89353aa554be50268",
+    "rootGitBlobID": "463109a7396b84f36791dce89353aa554be50268",
+    "sha256": "69e786587a3564b75fa199c749fc068455b2910a2febb6922c79917fe26f960f",
+    "threeRootPerformanceArgumentsAlreadyPresentInPublishedReference": true
+  },
+  "readerHistory": {
+    "correctedAggregateCapBytes": 1310720,
+    "correctedBoundBasedOnExactGitSizeMetadata": true,
+    "correctedPerBlobCapBytes": 262144,
+    "fiveWorkflowBlobsTotalBytes": 1141339,
+    "initial128KiBWorkflowReadLimitRefusedLargerBlob": true,
+    "sourceOrPublicationGuardChanged": false
+  },
+  "reviewedAtUTC": "2026-12-09T07:22:43.626138+00:00",
+  "reviewer": "upstream_gate",
+  "schema": "hanlin.frozen-publication-overlap-source-review.v1",
+  "sourceScope": {
+    "MiniBaseline": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "MiniCurrent": "b4f82c2e981882056aa0c1df8a41323673d33480",
+    "MiniPrevious": "41f0a8c45c9256f29550197670ad12e991b9827d",
+    "appBase": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "frozenRoot": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "laterRootHeadsAssessed": false,
+    "publishedReference": "c72fa741fe2cc56d751c397896116cc0a60536b1"
+  },
+  "workflowHunks": {
+    "MiniAdditions": {
+      "beforeOriginalLines": [
+        804,
+        812
+      ],
+      "bytes": 655,
+      "lines": 14,
+      "purpose": "Conditionally set up Node 24.5.0, invoke the existing Expo operation audit fixture and retain its log artifact."
+    },
+    "fullMiniWorkflowReplacementWouldRemoveThreeRootArguments": true,
+    "rootAdditions": {
+      "alreadyInPublishedC72fa": true,
+      "beforeOriginalLines": [
+        3274,
+        3282
+      ],
+      "bytes": 264,
+      "lines": 3,
+      "purpose": "Preserve the explicit unselected-performance reason, simulator platform and build configuration arguments."
+    },
+    "sharedBaseGitBlob": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+    "sharedBaseRefs": [
+      "App160 b597",
+      "Mini7b",
+      "Mini41f0"
+    ],
+    "sourceInsertionRangesDisjoint": true
+  }
+}

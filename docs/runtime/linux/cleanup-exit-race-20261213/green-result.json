@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "stage": "GREEN_CHILD_EXIT_BEFORE_OWNED_SIGNAL",
+  "selected_tests": [
+    "test_vmm.OwnershipControls.test_start_hook_error_survives_child_exit_before_owned_signal",
+    "test_vmm.OwnershipControls.test_failed_start_hook_kills_only_actual_launched_group",
+    "test_vmm.OwnershipControls.test_failed_running_receipt_kills_only_actual_launched_group"
+  ],
+  "started_at": "2026-12-13T04:00:32.102239+00:00",
+  "finished_at": "2026-12-13T04:00:32.200255+00:00",
+  "elapsed_seconds": 0.09801406000042334,
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "tests": [
+    {
+      "id": "test_vmm.OwnershipControls.test_start_hook_error_survives_child_exit_before_owned_signal",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "id": "test_vmm.OwnershipControls.test_failed_start_hook_kills_only_actual_launched_group",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "id": "test_vmm.OwnershipControls.test_failed_running_receipt_kills_only_actual_launched_group",
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "max_rss_bytes": 23588864,
+  "loaded_source_modules": [
+    {
+      "module": "run_poc",
+      "path": "run_poc.py",
+      "bytes": 25210,
+      "sha256": "7d53d7231a8ef3f4d12aecf0a9a72b2d7447d52ff533cfe48378ca11e733ef3e"
+    },
+    {
+      "module": "candidate_identity",
+      "path": "candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "module": "rehearsal_driver",
+      "path": "rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "module": "vmm_driver",
+      "path": "vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+    },
+    {
+      "module": "test_vmm",
+      "path": "test_vmm.py",
+      "bytes": 50202,
+      "sha256": "354efa6da336edbd0c3834f6074be4a6f2274bbcd9b77d2b0f6a88a30ad41304"
+    }
+  ],
+  "scope": "mocked Popen/poll/wait/signal endpoints; real isolated receipt writes; control-flow proof only, no actual OS child/engine/guest/network/native execution"
+}

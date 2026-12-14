@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_BINARY_SCAN_COMPLETED_FINDINGS_PRESENT",
+  "candidateRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "binary": {
+    "sizeBytes": 35142200,
+    "sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b"
+  },
+  "scanner": {
+    "sizeBytes": 15205426,
+    "sha256": "b121fa7427827d022ae17df1968891a3afb165096fab99992c979ecea2a5cc15"
+  },
+  "scannerVersion": "v1.10.0",
+  "scannerRebuilt": false,
+  "pocExecutedByThisScan": false,
+  "configuration": [
+    {
+      "protocol_version": "v1.0.0",
+      "scanner_name": "govulncheck",
+      "scanner_version": "v1.10.0",
+      "db": "https://vuln.go.dev",
+      "db_last_modified": "2026-12-04T21:12:45Z",
+      "scan_level": "symbol",
+      "scan_mode": "binary"
+    }
+  ],
+  "findingMessages": 841,
+  "uniqueIDs": 16,
+  "strongestEvidence": {
+    "functionSymbol": [
+      "GO-2026-6603",
+      "GO-2026-6605",
+      "GO-2026-6607",
+      "GO-2026-6608",
+      "GO-2026-6610",
+      "GO-2026-6611",
+      "GO-2026-6612",
+      "GO-2026-6613",
+      "GO-2026-6617",
+      "GO-2026-6809",
+      "GO-2026-6859"
+    ],
+    "package": [
+      "GO-2026-6609"
+    ],
+    "moduleVersion": [
+      "GO-2026-6599",
+      "GO-2026-6600",
+      "GO-2026-6860",
+      "GO-2026-6866"
+    ]
+  },
+  "sourceCallReachabilityEstablished": false,
+  "securityAcceptance": false,
+  "distributionAllowed": false,
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/toolchain/go/bin/go",
+        "version",
+        "-m",
+        "/Users/m1/builds/hanlin-linux-security-0804-ff770f81/HanlinLinuxUpstreamPOC"
+      ],
+      "nice": 10,
+      "startedAtUTC": "2026-12-08T13:54:30.572927+00:00",
+      "finishedAtUTC": "2026-12-08T13:54:30.639590+00:00",
+      "elapsedSeconds": 0.06641875,
+      "exit": 0,
+      "stdoutSHA256": "30b233f394156d5ce4a240b19b8175aea88d1165c33d53df966ae03ba719d7a4",
+      "stdoutBytes": 1129,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/bin/govulncheck",
+        "-mode=binary",
+        "-format=json",
+        "/Users/m1/builds/hanlin-linux-security-0804-ff770f81/HanlinLinuxUpstreamPOC"
+      ],
+      "nice": 10,
+      "startedAtUTC": "2026-12-08T13:54:30.639955+00:00",
+      "finishedAtUTC": "2026-12-08T13:54:31.214870+00:00",
+      "elapsedSeconds": 0.574924833,
+      "exit": 0,
+      "stdoutSHA256": "e6077d1abf4658f7f7bcc21190973c33f8628d1a98526c97873c69e01cde7790",
+      "stdoutBytes": 991163,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "rawOutputSHA256": "e6077d1abf4658f7f7bcc21190973c33f8628d1a98526c97873c69e01cde7790",
+  "previousTransportSyntaxFailureBeforeAnyExecution": true
+}

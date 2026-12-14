@@ -1,0 +1,109 @@
+--- a/4c1f/plan.json
++++ b/gcp-path/plan.json
+@@ -115,23 +115,22 @@
+     "totalRows": 266,
+     "unresolvedRows": 29
+   },
+-  "collectorSHA256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
++  "collectorSHA256": "2eac6cebf176f66ed44ce4dba7dc0c2dee4cb472c1bc1b24245b6ba7f75e663a",
+   "completeCorrespondingSource": false,
+   "controlledCases": {
+-    "actualTargetOrNetworkUsed": false,
+-    "collectorSHA256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
+-    "harness": "test_openssl_live_location.py",
+-    "harnessSHA256": "b3981e509aed9b10209ff63cf81538ac4b5db69ed3dcb0f3efa075008747cd40",
+-    "limitations": [
+-      "Original recipe authenticator mocked in collect cases",
+-      "Synthetic archiveSHA512 is substituted as fixture binding only",
+-      "No real network/signature/server-clock/source-to-binary/product acceptance",
+-      "Main entry uses exact frozen byte copies with controlled Git/collect/signal/umask; real outer/process/resource behavior is not verified"
+-    ],
+-    "mainFixtureOutputIdentity": "Real frozen plan/output identity is preserved; collect is mocked and no output-created flag is set, so original main performs no actual destination operation.",
+     "methods": 12,
+-    "scope": "Synthetic private records/clocks, original collect with fake HTTPS, immediate private writes, structural query/token/time rejection, original direct200/two-hop fixture archive path and cleanup. Two added methods exercise original main using the real frozen plan/policy and controlled Git/collect/signal boundaries, accepting the real schema and refusing hash, embedded-policy and code-constant mismatches before collect.",
+-    "status": "NOT_RUN"
++    "newHarnessCopied": false,
++    "newTestsExecuted": 0,
++    "originalCollectorSHA256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
++    "originalHarness": {
++      "bytes": 38998,
++      "sha256": "b3981e509aed9b10209ff63cf81538ac4b5db69ed3dcb0f3efa075008747cd40"
++    },
++    "originalHistoricalStage": "NOT_RUN",
++    "originalSourceCommit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
++    "provenanceFile": "control-provenance.json",
++    "rootActualResultNotQueriedOrInferred": true,
++    "status": "ORIGINAL_CONTROL_PROVENANCE_ONLY"
+   },
+   "currentAuthority": {
+     "bytes": 10890,
+@@ -167,7 +166,21 @@
+   "failureDisposition": "Any invalid Location/time/identity, second redirect, write failure, cancellation, deadline or original body/archive refusal fails closed and retains bounded evidence. No automatic retry or policy relaxation.",
+   "fixedVersionSubstitutionOccurrences": 2,
+   "formatAndSizeQualification": "64/512/768MiB are explicit finite ceilings, not observed body/expanded fit. Original32notice/256KiB-file/4MiB-notice/10,000header-member limits may refuse an actual archive.",
+-  "futureDispatch": "Root alone reads source/peer, runs new controls once if authorized, binds original outer, performs fresh ownership/capacity admission and separately authorizes at most2GETs. No execution authority is granted here.",
++  "futureDispatch": "Root-only: review this fixed path specialization, preserve original control evidence separately, transfer exact private baseline records and complete original Git objects, bind an original outer, perform fresh GCP ownership/capacity/input admission and explicitly authorize any operation. No execution grant here.",
++  "gcpPathSpecialization": {
++    "GCPProbes": 0,
++    "actualAuthority": false,
++    "collectorLogicChange": "Fixed storage path selection only, with exact map key-set guard. No parser, transport, authentication, time-window, cap or archive logic change.",
++    "historicalPlanBytes": 27359,
++    "historicalPlanFile": "historical-live-plan.json",
++    "historicalPlanSHA256": "2bd8ea4b69783ae59d00bcf11ccac80835810ba8d578b27ddd359a3610f84b38",
++    "localReadMapFile": "local-read-path-bindings.json",
++    "originalCollectorSHA256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
++    "originalHistoricalIdentityTablePreserved": true,
++    "originalSourceCommit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
++    "privateBaselineTransferredHere": false,
++    "rootScopeFile": "root-source-scope.json"
++  },
+   "globallyUnresolvedLocalInputsForThisOrigin": 0,
+   "historicalOriginalFailure": {
+     "LocationValueRetained": false,
+@@ -493,13 +506,13 @@
+   "originalSourceGitRevision": null,
+   "originalSourceVersion": "3.5.10",
+   "outerDirectoryPresenceAtPreparation": "NOT_PROBED",
+-  "outputDirectory": "/Users/m1/builds/hanlin-linux-openssl-live-location-ff770f81-r1",
++  "outputDirectory": "/mnt/development/projects/hanlin-linux-openssl-live-location-ff770f81-gcp-r1",
+   "outputDirectoryPresenceAtPreparation": "NOT_PROBED",
+   "owner": "/root/quality_upstream",
+   "packageInstallations": 0,
+   "preSecondGETTimeRecheckScope": "Placement is source-reviewed; existing delayed-write fixture exercises shared-deadline refusal before qualification, not a separate proof of that final placement.",
+   "productAcceptance": false,
+-  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-openssl-live-location-dispatch-ff770f81",
++  "proposedOuterDirectory": "/mnt/development/projects/hanlin-linux-openssl-live-location-dispatch-ff770f81-gcp-r1",
+   "rawArchivePublishedToGit": false,
+   "rawBuilddirDeclaration": "builddir=\"$srcdir/openssl-$pkgver\"",
+   "rawRecipeSourceDeclaration": "source=\"https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz\n\tauxv.patch\n\t\"",
+@@ -507,13 +520,14 @@
+   "referenceBindingsSHA256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614",
+   "remainingRecipeInputsMeaning": "Outside this single-archive profile only; auxv.patch is already accepted globally.",
+   "remainingRecipeInputsNotCollected": 1,
++  "repositoryDirectory": "/mnt/development/projects/hanlin-linux-openssl-live-gcp-path-source-ff770f81",
+   "resourceAdmission": "Root future admission only:768MiB owned plus original64MiB additional free margin; separate current other-owner/OS reserves.",
+   "rootOwnsArchivalAndPublication": true,
+   "schema": 1,
+   "scopeLimitation": "One future originalURL operation, original200 or exactly one qualifying302 followed once. No generic redirect resolver, alternate host/path, dynamic fallback, retries or budget reset.",
+   "securityClearance": false,
+   "signatureVerifications": 0,
+-  "sourceBaseCommit": "6932b89c7b65b3f2767a36b9bbf3ab538d83cf87",
++  "sourceBaseCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+   "sourceCodeExecuted": false,
+   "sourceCorrection": {
+     "attemptCounterScope": "requestCount and redirectsFollowed are attempt-entry counters and can advance before the immediately pre-second-GET time check. They do not assert server receipt.",
+@@ -568,12 +582,12 @@
+   "sourceTimeFieldsMeaning": "Original source234 and historical firstfailure235 remain unchanged; separate root-supplied preparation checkpoint237/29, zero newrows.",
+   "sourceTimeTotalRows": 266,
+   "sourceTimeUnresolvedRows": 32,
+-  "state": "FROZEN_SOURCE_AND_NEW_CONTROLS_PENDING_REVIEW_NOT_RUN",
++  "state": "FROZEN_GCP_PATH_SOURCE_PENDING_ROOT_REVIEW_NOT_RUN",
+   "staticLocalRecipeInputsNotCollected": 1,
+   "storageDesign": "64MiB compressed +512MiB expanded anonymous tar +8MiB inventory +4MiB notice ceilings total588MiB, leaving180MiB inside768MiB for bounded metadata and allocation overhead. Up to2small private Location records plus original hop trace remain bounded by8192-byte values and8MiB write_json cap. No fit measurement.",
+   "targetImports": 0,
+   "testsExecuted": 0,
+-  "unit": "UNIT7_OPENSSL_LIVE_LOCATION_SOURCE",
++  "unit": "UNIT7_OPENSSL_LIVE_LOCATION_GCP_PATH_SOURCE",
+   "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+   "vendorPatchesApplied": false
+ }

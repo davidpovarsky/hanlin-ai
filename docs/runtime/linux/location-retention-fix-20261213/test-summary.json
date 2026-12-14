@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "actual local synthetic source controls only",
+  "runtime_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "methods_each_phase": 9,
+  "scenarios_each_phase": 32,
+  "red_expected_privacy_failures": 5,
+  "green_failures_errors_skips": 0,
+  "four_guard_methods_passed_both_phases": true,
+  "all_32_paired_request_response_refusal_close_timer_observations_equal": true,
+  "collect_and_original_JSON_writer_invoked": true,
+  "main_authenticator_real_HTTP_codec_archive_inspector_invoked": false,
+  "real_socket_or_process_attempts": 0,
+  "Mac_profile_names_identify_source_variants_not_actual_Mac_execution": true,
+  "peer_sha256": "79e4fe99877eedcb94c61230cc33d29365d621e11df4831b19a79c3c5998fad6",
+  "stages": {
+    "red": {
+      "result": {
+        "path": "evidence/red/result.json",
+        "sha256": "e1a6cfd3892ec3dec5899d075835f835f064cee2645c7bbb3df73084a6fc79e3",
+        "bytes": 101880
+      },
+      "execution_sha256": "306c603a8adb90bf080dbc14404a0f7578e155f7748a21f97526918e5894e344",
+      "entry_sha256": "195e04f4750bce4eaf906ab0c80f38f16cbe659f730ec9578a6e1284437b0b40",
+      "stdout_sha256": "e5ccfefd57ddb956029464e0b0cf1f9f82758d4277c41fcf957316c89d8d60df",
+      "stderr_sha256": "869ae11caa040c6c3cd54372d0dace981952341c22fff4f81d7cc82165886df6",
+      "actual_start": "2026-12-13T05:59:07.220518+00:00",
+      "actual_end": "2026-12-13T05:59:07.715575+00:00",
+      "methods": 9,
+      "scenarios": 32,
+      "failures": 5,
+      "errors": 0,
+      "skips": 0,
+      "actual_child_returncode": 1,
+      "child_reaped": true,
+      "signals": [],
+      "elapsed_after_closure_seconds": 0.49507001600431977,
+      "conservative_parent_child_RSS_peak_bytes": 85196800,
+      "owned_combined_bytes": 4009984,
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "source_inputs_unchanged": true
+    },
+    "green": {
+      "result": {
+        "path": "evidence/green/result.json",
+        "sha256": "874cb650bd37d0a44eae86407af4df6d6b05c73beae91228ab21cb8f3be08a92",
+        "bytes": 102009
+      },
+      "execution_sha256": "2468d1593540503d5d773ee7b5c8e6c37bb37badf7927c96780f84998d933852",
+      "entry_sha256": "5b81061fc453d48f48e7e6a71416b8fe7c6f1c1efea37503690d66146c012d6f",
+      "stdout_sha256": "e311e7be48c72880d178d41a32617a35ef507596a782c30daeb19eb315f60207",
+      "stderr_sha256": "b7dc63c0ef7e35aad04234afad00509604ac5c1d3984194b9b96c9acb2461573",
+      "actual_start": "2026-12-13T05:59:14.841034+00:00",
+      "actual_end": "2026-12-13T05:59:15.345327+00:00",
+      "methods": 9,
+      "scenarios": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "actual_child_returncode": 0,
+      "child_reaped": true,
+      "signals": [],
+      "elapsed_after_closure_seconds": 0.5043067539954791,
+      "conservative_parent_child_RSS_peak_bytes": 85196800,
+      "owned_combined_bytes": 6414336,
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "source_inputs_unchanged": true
+    }
+  }
+}

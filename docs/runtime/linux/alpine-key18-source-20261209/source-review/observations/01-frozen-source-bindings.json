@@ -1,0 +1,149 @@
+{
+  "authorFreeze": {
+    "bytes": 5577,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-author-preparation-ff770f81/corrected-source-freeze.json",
+    "sha256": "dc2589c4bd6c0629c444df792bf7984b562bd03ad388bf5d24f91845afa07b84"
+  },
+  "checkpoint": {
+    "bytes": 200128,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/private/frozen-source-checkpoint.json",
+    "sha256": "a9f7b0e3bb36977d904ba7225e5284b69a8d486d964340626b1ecaa9f711534e"
+  },
+  "fileCount": 16,
+  "files": [
+    {
+      "bytes": 2192,
+      "gitBlobID": "b9412ad1110cda3ee2b928c4fe44bc111720609d",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/README.md",
+      "mode": "100644",
+      "path": "README.md",
+      "sha256": "915642eaa52ad17031ab0c761471fdb30776581c56db6083b67e0378fdaf4605"
+    },
+    {
+      "bytes": 1220,
+      "gitBlobID": "2fe5e34497139516142d533f500f7dcf83f7d9bf",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/analysis/escape-correction.json",
+      "mode": "100644",
+      "path": "analysis/escape-correction.json",
+      "sha256": "e75f1b7567900dd4e75157cf58b583adb7644fe4989f4b0723b5fbbd4eeb2a7d"
+    },
+    {
+      "bytes": 24566,
+      "gitBlobID": "212d0515da5c3fb0ff81ffd25fc31ea7ed6f7e39",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/analysis/prepare-source.py.txt",
+      "mode": "100644",
+      "path": "analysis/prepare-source.py.txt",
+      "sha256": "8fe260438331875ba5eb5ff29c706b364f1237afb5a7c0c35d795788a7c513f5"
+    },
+    {
+      "bytes": 41247,
+      "gitBlobID": "0b7b0af038569a6f353940cf08708851d2ec4aef",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/collect_support.py",
+      "mode": "100644",
+      "path": "collect_support.py",
+      "sha256": "9b2ed70d10eca8797efad14130d59b965a4bbdbe84049ae3136b7e9177b14bc4"
+    },
+    {
+      "bytes": 22961,
+      "gitBlobID": "a617311bc08b1a6cec41ebc80c8c75dde192e1a2",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/collector-delta.patch",
+      "mode": "100644",
+      "path": "collector-delta.patch",
+      "sha256": "80b0716045606a4c6032bacabaf13b359a6aa271f76b7b6b1cdcf2456a2ff5d3"
+    },
+    {
+      "bytes": 7605,
+      "gitBlobID": "224c2f130b96ccc7f9ad23ab9d91c33a4ffb4b22",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/cumulative-row-binding.json",
+      "mode": "100644",
+      "path": "cumulative-row-binding.json",
+      "sha256": "e5de50997ebb9b68ec8eac76e3558a8dd746a3d4b69a84d2aa934e9a8944bf06"
+    },
+    {
+      "bytes": 2521,
+      "gitBlobID": "dca9de752b4ba4381a7af1ca8f61443fc7b92a31",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/manifest.json",
+      "mode": "100644",
+      "path": "manifest.json",
+      "sha256": "4fc4200316ea3983a32e9068d78e6743ac7a4cb0723a6c029ffd1214415533ee"
+    },
+    {
+      "bytes": 17149,
+      "gitBlobID": "3235ca809d099f5627f19009382880a2ef8cadaf",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/plan.json",
+      "mode": "100644",
+      "path": "plan.json",
+      "sha256": "b50dfbbbe39e018b41683bc2959297530b956a973ca06a212d69a95612456d57"
+    },
+    {
+      "bytes": 1027,
+      "gitBlobID": "f372f58d413458a10066fb97785537f8da5a4532",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/preparation.json",
+      "mode": "100644",
+      "path": "preparation.json",
+      "sha256": "e3c7a213615049e3b27a34390268e6e781c4dae661c894a752412fd7f5853c2a"
+    },
+    {
+      "bytes": 4466,
+      "gitBlobID": "d5d15c40ed768d657654a52d06bb98c63a00fef2",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/reference-bindings.json",
+      "mode": "100644",
+      "path": "reference-bindings.json",
+      "sha256": "0edbf93e7d79c15658140a8bfa53fe3a97f4483d37faf60b9259fa5b6a339a98"
+    },
+    {
+      "bytes": 5684,
+      "gitBlobID": "9d1efbd1d7d0577934f11bdc22a15fbfda793de5",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/reuse-analysis.json",
+      "mode": "100644",
+      "path": "reuse-analysis.json",
+      "sha256": "bc616077db3ceee8ff1ff39c315ff7058e008cc666ea16fb13a9b127a06afca4"
+    },
+    {
+      "bytes": 700,
+      "gitBlobID": "b6d446e7dfb0847d6187e8146d00c8ac401cc523",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/source-correction.patch",
+      "mode": "100644",
+      "path": "source-correction.patch",
+      "sha256": "603047f7beb5aeb6ffcdb199fcae6ae1aaa4d994ac3eab5b3d6d4e2ad13f7f50"
+    },
+    {
+      "bytes": 18344,
+      "gitBlobID": "d64bf58925c3165b3075084bfd1420d3ffb4122e",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/source-scope.json",
+      "mode": "100644",
+      "path": "source-scope.json",
+      "sha256": "62082b63c7ef1e4aadf919118cbdee10edf3b3f620b9763401aff9f84ebf6253"
+    },
+    {
+      "bytes": 16457,
+      "gitBlobID": "4db7c35525dfd52309c09844e0235607c9233273",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/specification.json",
+      "mode": "100644",
+      "path": "specification.json",
+      "sha256": "cc221cd6610e0b657ca07b5ed92fcf58f8e1bf63c08b92ef8d2278a298e0b091"
+    },
+    {
+      "bytes": 9134,
+      "gitBlobID": "7240e9ee2df0f4743a1fb07c15797b458c767636",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/validator-after.py.txt",
+      "mode": "100644",
+      "path": "validator-after.py.txt",
+      "sha256": "acccb0ea691bd9e80522aedafb327941e189c537778ac227492c2b8d2b370253"
+    },
+    {
+      "bytes": 6591,
+      "gitBlobID": "fcaf695e4292ed2abfb849149e58eeb79317b17a",
+      "gitPath": "docs/runtime/linux/alpine-key18-source-20261209/validator-before.py.txt",
+      "mode": "100644",
+      "path": "validator-before.py.txt",
+      "sha256": "a2bff09438f51d5b616a92f849d047104174616ad97f347084db63de0e92a5d6"
+    }
+  ],
+  "parent": "e17519e5073894b6d458f167cd6456a39cbc0e2d",
+  "prefix": "docs/runtime/linux/alpine-key18-source-20261209",
+  "schema": 1,
+  "sourceCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+  "totalBytes": 181864,
+  "trackedAndUntrackedStatusClean": true
+}

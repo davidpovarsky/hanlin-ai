@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED_DOWNLOADED",
+  "runID": 48047989349,
+  "artifactID": 16164075534,
+  "sha256": "ce9bc18fc5852e47cec9f27e4414274ce1f5d19f6f44dbd7dd85b8dfc2a537cc",
+  "bytes": 72733491,
+  "nativePath": "/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48047989349/native",
+  "sourceBuildStatus": "BUILT",
+  "functionalStatus": "PASS",
+  "moduleArchives": 24,
+  "publishedArchiveEquality": {
+    "build/LibSwipterm.xcframework.zip": {
+      "identical": false,
+      "publishedSHA256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a"
+    },
+    "build/LibSwiptermKernel.xcframework.zip": {
+      "identical": false,
+      "publishedSHA256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9"
+    }
+  },
+  "functionalRows": 12,
+  "completedAtUTC": "2026-12-08T11:43:33.470722+00:00"
+}

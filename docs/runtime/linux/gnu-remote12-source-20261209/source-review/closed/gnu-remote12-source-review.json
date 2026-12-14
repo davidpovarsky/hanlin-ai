@@ -1,0 +1,161 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceToBinaryCorrespondence": false
+  },
+  "blockingFindings": [],
+  "closedAtUTC": "2026-12-09T05:58:44.262618+00:00",
+  "closedFindings": [
+    {
+      "actualCollectorFailureObserved": false,
+      "actualPinnedType": "object",
+      "correction": "A fixed HISTORICAL_LEDGER_SCOPE binds schema/type, the entire source-time baseline and accounting object, pending historical root-acceptance field, row count and false acceptance flags; exact JSON values/types match the pinned record.",
+      "current204Proof": "The separate exact current-intake 202-to-204 predicates and reference identities are unchanged.",
+      "foundIndependentlyBy": [
+        "/root",
+        "/root/upstream_gate"
+      ],
+      "id": "GNU12-SOURCE-001",
+      "oldFailureRecordPreserved": true,
+      "originalEffect": "Both profiles would stop before output creation or network.",
+      "originalPredicate": "ledger['literalChecksumRowAccountingOnly'] is True",
+      "predecessorCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+      "resolutionCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1"
+    }
+  ],
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_CORRECTED_AAFB_SOURCE",
+  "frozenSourceFiles": 26,
+  "frozenSourceTotalBytes": 362126,
+  "nonblockingEvidenceLimitations": [
+    {
+      "basis": "Complete actual functions were read directly, and the authoritative complete UNIT6 deltas are independently exact.",
+      "detail": "The descriptive extracted Netbase snippet diff omits a trailing LF on its old last line, joining one removed and one added line. It is not treated as a directly applicable patch.",
+      "id": "GNU12-EVIDENCE-001",
+      "paths": [
+        "bash9/raw-transport-delta.patch",
+        "readline3/raw-transport-delta.patch"
+      ],
+      "sourceExecutionImpact": "None; the .patch text is not consumed by the collector. Original artifact is preserved."
+    }
+  ],
+  "operations": {
+    "archiveReads": 0,
+    "binaryRehashes": 0,
+    "capacityOrProcessOrDeviceProbes": 0,
+    "collectorImports": 0,
+    "collectorInvocations": 0,
+    "dryRuns": 0,
+    "keyOperations": 0,
+    "outputPathProbes": 0,
+    "packageOperations": 0,
+    "requests": 0,
+    "tests": 0
+  },
+  "privateCustodyManifest": {
+    "bytes": 3474,
+    "sha256": "bc6fc356f24d1bbb9a7a845ce6694214dcaa07665727705f34d3146e65e8229b"
+  },
+  "profiles": [
+    {
+      "actualRequestOrExecution": false,
+      "allPriorSpecFieldsExceptCollectorDigestUnchanged": true,
+      "collector": {
+        "bytes": 46798,
+        "path": "bash9/collect_raw_text.py",
+        "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+      },
+      "completeUNIT6DeltaExact": true,
+      "exactHistoricalScopeAndJSONTypesMatchPinnedLedger": true,
+      "fixedRequests": 9,
+      "narrowCorrectionPatchExact": true,
+      "onlyNewConstantAndGuardBlock": true,
+      "profile": "bash9",
+      "remaining17DefinitionsByteASTUnchanged": true,
+      "removingExactCorrectionRecoversOriginalSource": true,
+      "sourceAndSpecScopeMatch": true,
+      "specification": {
+        "bytes": 16072,
+        "path": "bash9/specification.json",
+        "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+      },
+      "transportRunAndCurrent204IntakePredicatesUnchanged": true
+    },
+    {
+      "actualRequestOrExecution": false,
+      "allPriorSpecFieldsExceptCollectorDigestUnchanged": true,
+      "collector": {
+        "bytes": 43462,
+        "path": "readline3/collect_raw_text.py",
+        "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
+      },
+      "completeUNIT6DeltaExact": true,
+      "exactHistoricalScopeAndJSONTypesMatchPinnedLedger": true,
+      "fixedRequests": 3,
+      "narrowCorrectionPatchExact": true,
+      "onlyNewConstantAndGuardBlock": true,
+      "profile": "readline3",
+      "remaining17DefinitionsByteASTUnchanged": true,
+      "removingExactCorrectionRecoversOriginalSource": true,
+      "sourceAndSpecScopeMatch": true,
+      "specification": {
+        "bytes": 12230,
+        "path": "readline3/specification.json",
+        "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+      },
+      "transportRunAndCurrent204IntakePredicatesUnchanged": true
+    }
+  ],
+  "requiredSeparateRootDecision": {
+    "actualOperationStatus": "NOT_RUN_BY_REVIEWER",
+    "authorizationGranted": false,
+    "futureBinding": "Use exact corrected source/spec and this review digest; do not bind pending d01 outer templates or relabel historical approval.",
+    "rootOwnsDispatchCapacityIntakeAndPublication": true,
+    "runtimeOutcomeUnproved": true
+  },
+  "reviewedPurpose": "Exact 9 Bash and 3 Readline already-qualified GNU source-text declarations under fixed original collector budgets. This is no behavior/security reproducer operation.",
+  "reviewer": "/root/upstream_gate",
+  "reviewerHistory": {
+    "collectorBehaviorOrTestsUsedForReview": false,
+    "safeObservation": "../observations/04-reviewer-history.json",
+    "sixMetadataOrSnippetReaderIssuesPreserved": true,
+    "sourceSchemaBlockerRecordedSeparately": true
+  },
+  "schema": 1,
+  "scopeAndIdentityFindings": [
+    "All26 frozen source files/25 manifest payloads match exact Git blobs, sizes and SHA256 values.",
+    "The original d01 full-source review plus narrow successor comparison covers the operative validator, transport, authentication, campaign and CLI.",
+    "Thirteen original UNIT6 definitions are byte and AST equal. The original run is exactly recoverable via the18 recorded transformations. In the successor, all17 definitions outside validate_spec remain byte/AST equal to d01.",
+    "Both complete collector-delta files are exact against original UNIT6; the two narrow correction patches exactly match d01-to-successor code.",
+    "The two profiles share function implementations and imports; only their fixed declarations, identities and expected counts differ.",
+    "Fixed9/3 ordered URL/alias/checksum records equal the already-qualified map; full13/6 ordered checksum universes, initial source declarations, version lines and append loops are bound without evaluating them.",
+    "Readline .patch remains a local alias suffix; the actual requested GNU basenames have no .patch suffix.",
+    "Exact installed Bash5.3.9-r2 and Readline8.3.3-r1 source identities and inherited whole-APK/control identities remain distinct; no binary was reread.",
+    "Historical qualification202, source-time204, older predecessor201/PENDING and any later root acceptance remain distinct. This review adds no custody rows."
+  ],
+  "sourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+  "sourceManifest": {
+    "bytes": 5827,
+    "sha256": "bc2c6b175e3cf6f6eb0a2988cc43c3ad45792c70835b3f6757fe3c648f80130d"
+  },
+  "sourceOnly": true,
+  "sourceParent": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+  "sourcePrefix": "docs/runtime/linux/gnu-remote12-source-20261209",
+  "transportAndFailureReview": {
+    "closure": "Inherited signal/exception handling, request and campaign finally blocks, exact summary/manifest hashing. Incomplete evidence under hard deadline or IO failure must remain terminal.",
+    "count": "Original ceiling14 unchanged; exact completion requires9 or3, and first failure halts the loop with unstarted aliases recorded.",
+    "headers": "Parsed aggregate/header-value/retained-header caps; duplicate relevant headers, unsupported encoding, ambiguous Content-Length/Transfer-Encoding reject.",
+    "notClaimed": "No wire-byte cap, peak host RSS, actual successful request, GNU Git commit identity, arbitrary process clearance or source-to-binary equivalence.",
+    "partials": "Returned partial entity bytes are charged to the same aggregate and retained, including IncompleteRead.partial. A non200 response retains at most64KiB prefix and stops.",
+    "route": "One direct HTTPSConnection to fixed ftp.gnu.org per listed input, verified default TLS, no proxy use, credentials, redirect following, retry, alternative URL or dynamically evaluated recipe path.",
+    "space": "1MiB per raw success body;8MiB aggregate returned entity bytes;64MiB owned writer with2MiB final reserve;128MiB preflight free-space minimum. These are source bounds, not live capacity observations.",
+    "time": "20s request timer/monotonic checks for network/body/authentication;570s campaign work, remaining600s cleanup, and separately planned600s outer/660s Sentinel.",
+    "timeQualification": "Request cleanup can use remaining campaign time;20s is not a guarantee including response/connection closure. Closeout failures remain failures, never acceptance.",
+    "validation": "HTTP200 and completed raw entity; recipe SHA512 precedes strict UTF8/noNUL. Exact byte file then renamed to fixed alias, with no normalization or archive parsing."
+  }
+}

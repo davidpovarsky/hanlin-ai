@@ -1,0 +1,345 @@
+{
+  "acceptance": {
+    "G0LegalApproval": false,
+    "G1SecurityClearance": false,
+    "G6": false,
+    "SwiftBroker": false,
+    "SwiptermProductIntegration": false,
+    "bothAppsEndToEnd": false,
+    "distributionAllowed": false,
+    "embeddedNodeMobile": false,
+    "entireG4Complete": false,
+    "performanceRouting": false,
+    "physicalDevice": false,
+    "product": false,
+    "selectedOriginalDesktopHostFunctionalTests": true
+  },
+  "actionsNotPerformed": [
+    "Original helper import",
+    "Node or npm invocation",
+    "Test replay",
+    "Live job/notification query",
+    "Live process/device/cache scan",
+    "HTTP/API/fetch",
+    "Signature verification",
+    "Archive read",
+    "Binary rehash",
+    "Source/runtime mutation",
+    "Publication or external transfer"
+  ],
+  "actualOperations": [
+    {
+      "commandExit": 1,
+      "commandSeconds": 0.24680058299999996,
+      "commandTimeoutSeconds": 180,
+      "jobID": "job_21279ff82794",
+      "observerThreadClosed": true,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 2306048,
+        "maximumObservedSampledGroupRSSBytes": 0,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 15878144000,
+        "minimumObservedHostMemoryFreePercent": 69
+      },
+      "resourceReason": null,
+      "resourceRows": 1,
+      "sourceFilesAfterUnchanged": null,
+      "status": "ORIGINAL_NPM_LOCKED_STAGING_FAILED",
+      "stderrSHA256": "250e369d730a46c4d41df37449a5c58c169b4b1d2ab546951a8bed0285805a95",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stem": "g4-npm-install",
+      "supervisorTimeoutSeconds": 240,
+      "tap": null,
+      "testNames": null,
+      "timedOut": false
+    },
+    {
+      "commandExit": 0,
+      "commandSeconds": 1.999255959,
+      "commandTimeoutSeconds": 180,
+      "jobID": "job_ab1879339f37",
+      "observerThreadClosed": true,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 76550144,
+        "maximumObservedSampledGroupRSSBytes": 220184576,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 15509524480,
+        "minimumObservedHostMemoryFreePercent": 71
+      },
+      "resourceReason": null,
+      "resourceRows": 2,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_NPM_LOCKED_STAGING_PASS",
+      "stderrSHA256": "6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e",
+      "stdoutSHA256": "cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248",
+      "stem": "g4-npm-install-r2",
+      "supervisorTimeoutSeconds": 240,
+      "tap": null,
+      "testNames": null,
+      "timedOut": false
+    },
+    {
+      "commandExit": 0,
+      "commandSeconds": 1.6658708340000001,
+      "commandTimeoutSeconds": 180,
+      "jobID": "job_6063e702db23",
+      "observerThreadClosed": true,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 82284544,
+        "maximumObservedSampledGroupRSSBytes": 128696320,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 15513882624,
+        "minimumObservedHostMemoryFreePercent": 72
+      },
+      "resourceReason": null,
+      "resourceRows": 2,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "530b58f2ca8bc751ebac4898791bea2ddcc4db1504e67a50ffaf940da75ad058",
+      "stem": "g4-node-lifecycle",
+      "supervisorTimeoutSeconds": 240,
+      "tap": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 3,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 3,
+        "todo": 0
+      },
+      "testNames": [
+        "actual Worker interruption retains its cause and full output through reopen",
+        "explicit timeout retains partial output and is distinct from user cancellation",
+        "explicit cancellation terminates the actual worker and retains partial output"
+      ],
+      "timedOut": false
+    },
+    {
+      "commandExit": 0,
+      "commandSeconds": 1.2069068330000001,
+      "commandTimeoutSeconds": 180,
+      "jobID": "job_e9696a653f4d",
+      "observerThreadClosed": true,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 82354176,
+        "maximumObservedSampledGroupRSSBytes": 197459968,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 13941399552,
+        "minimumObservedHostMemoryFreePercent": 72
+      },
+      "resourceReason": null,
+      "resourceRows": 1,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "c574804c340bb5a989137ad3203179f57148e8f18e0b58fff1ebc3fdd682a3a4",
+      "stem": "g4-node-mcp-ordering",
+      "supervisorTimeoutSeconds": 240,
+      "tap": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 5,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 5,
+        "todo": 0
+      },
+      "testNames": [
+        "a real Host POST header alone does not order an unentered stdin job before a later cancellation",
+        "joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation",
+        "joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation",
+        "false original cancellation ACK is resolved by the exact already-completed terminal journal",
+        "an unknown status and failed original cancellation persistence do not create a usable terminal receipt"
+      ],
+      "timedOut": false
+    },
+    {
+      "commandExit": 0,
+      "commandSeconds": 0.7963847079999999,
+      "commandTimeoutSeconds": 180,
+      "jobID": "job_5c2f306aa7ea",
+      "observerThreadClosed": true,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 82690048,
+        "maximumObservedSampledGroupRSSBytes": 161136640,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 13701173248,
+        "minimumObservedHostMemoryFreePercent": 72
+      },
+      "resourceReason": null,
+      "resourceRows": 1,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "29cb3ff05fa93327078682b7c96cf8fd594f02610503c4f0d2d43c3a43494b4b",
+      "stem": "g4-node-typescript",
+      "supervisorTimeoutSeconds": 240,
+      "tap": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 2,
+        "todo": 0
+      },
+      "testNames": [
+        "actual project compiler preserves >128 argv values, emits files and reports locked compiler identity",
+        "compiler diagnostics are preserved with actual failing exit and no emitted JavaScript"
+      ],
+      "timedOut": false
+    }
+  ],
+  "blockingFindings": [],
+  "closedUTC": "2026-12-09T01:38:29.936413+00:00",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "RETAINED_G4_DESKTOP_HOST_EXECUTION_EVIDENCE_CONSISTENT_WITH_SCOPED_PASS",
+  "functionalEvidence": {
+    "cancelled": 0,
+    "fail": 0,
+    "mcp": {
+      "cases": 5,
+      "cleanup": "All five saved ownership receipts record original fixture child SIGTERM exit, empty cleanupErrors, original Nodev24.22.1, and successful exact server stop. This is retained fixture evidence, not a new live host-wide process clearance.",
+      "evidence": "The review independently hashes 90 original hook text files and reads their exact HTTP/IPC/frames/job/ownership records without copying authorization material. Their safe semantic projection is retained in observation09.",
+      "falseAckTerminal": "A false cancellation ACK is reconciled through exact completed terminal status, execution ID, finite completion time and result identity; the next call is preserved.",
+      "headerIsNotSubmission": "Queued POST header alone demonstrably does not order entry into the held stdin operation: the fixture records cancellation notification before the affected tools/call. A passing counterexample test is not a claim that header-only ordering is safe.",
+      "joinedCancel": "Positive exact-operation cancel ACK is followed by a nonterminal status with result absent; later exact job terminal and journal are cancelled with wasCancelled=true, no affected tools/call frame, one cancellation notification, and unaffected sibling/next calls.",
+      "joinedInterrupt": "Positive exact-operation interrupt ACK is followed by a nonterminal status with result absent; later terminal and journal are interrupted, preserve the exact reason and wasCancelled=true, omit the affected tools/call, and preserve sibling/next calls.",
+      "missingAndFailedAck": "The original fixture observes missing status404 then failed cancellation400 and a memory-only failure record with result absent, neverStarted=false; its preexisting witness remains exact and the unaffected call completes."
+    },
+    "pass": 10,
+    "skipped": 0,
+    "todo": 0,
+    "totalSelectedOriginalTests": 10,
+    "typescript": {
+      "cases": 2,
+      "evidence": "Exact original selected source plus actual TAP and guarded invocation. The passing test sends 140 repeated argv elements, checks the original compiler reports 6.0.3 and an integrity identifier, and checks emitted dist/source.js. The failing-source test expects the compiler's actual exit 1, diagnostic2322 and no JavaScript; that expected compiler failure is a passing test, distinct from the overall Node test command exit0.",
+      "temporaryCompilerArtifactsIndependentlyRetained": false,
+      "unselectedTestsClaimed": false
+    },
+    "workerLifecycle": {
+      "assertions": [
+        "Actual Worker interruption preserves the reason and partial/full captured output through reopening the original job store; the test checks output-file bytes/hash and duplicate-ID rejection.",
+        "Explicit timeout preserves partial output, reports didTimeOut=true and wasCancelled=false.",
+        "Explicit user cancellation terminates the original Worker, preserves partial output, reports wasCancelled=true and didTimeOut=false."
+      ],
+      "cases": 3,
+      "evidence": "Exact original selected source plus actual successful TAP and guarded invocation records. Original fixtures delete their own temporary roots; independent retained Worker journal/output-file replay is not claimed."
+    }
+  },
+  "inputs": {
+    "closure": {
+      "bytes": 10412,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public/closure.json",
+      "sha256": "56f4bc155dcecc739e100913724810a6006526baf1ead39be4e380639610cf72"
+    },
+    "latestSourceReconciliationSHA256": "18423edf4f713f1e57703205646542881c0a0cea447f005d052b2704e512620e",
+    "originalSourceQualificationSHA256": "f97a3c09ff3b1a3f0a20f51dc00bb343327b2913fa4e27aec262648ebfdd2447",
+    "privateCustody": {
+      "additionalPrivateResourceBytes": 6612,
+      "additionalPrivateResourceFiles": 2,
+      "all119PublicCopyPairsMatchManifest": true,
+      "bytes": 80681,
+      "entries": 213,
+      "excludedRawGitBinaryRecords": 2,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/private-custody.json",
+      "privateMcpHookBytes": 147954,
+      "privateMcpHookFiles": 90,
+      "privatelyRehashedTextBytes": 154566,
+      "privatelyRehashedTextCount": 92,
+      "publicCopyMetadataPairs": 119,
+      "rawPrivateTextCopiedToReviewBundle": false,
+      "sha256": "030ab3888c06acb0c933b897ab60e8d65094ca5e862e0b28c989afdd9914921f"
+    },
+    "publicManifest": {
+      "allPayloadsIndependentlyRehashed": true,
+      "bytes": 22609,
+      "filesIncludingManifest": 124,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public/manifest.json",
+      "payloadBytes": 991319,
+      "payloadCount": 123,
+      "sha256": "b084893a0ea760dad51635a93e23aed16d58ea8a2b01d145e0b7bc19d39d5570",
+      "unlistedFiles": 0
+    },
+    "publicRoot": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public",
+    "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+  },
+  "mechanicalBinding": {
+    "intentOperationCommandAndEnvironment": "All five saved intent fields except evolving status match their final operation. Exact argv agrees across intent/operation/invocation/running records.",
+    "mcpSpecificIdentities": "The affected operation/request IDs, HTTP ACK/status sequence, original nested observed frames, final job journals and retained witness agree with the selected original assertions.",
+    "noMaterialMismatch": true,
+    "resourceMetrics": "Sample counts, file hashes, recorded process identity and all closure aggregate resource values are rederived from the saved samples, counting only actual periodic memory-pressure values.",
+    "streams": "Every retained stdout/stderr hash equals its raw invocation and operation reference.",
+    "terminalIdentity": "All five saved Sentinel job IDs/status/exit/timeout and nontruncated outputs match the completed operation records.",
+    "terminalPrintProjection": "The original driver intentionally omits environment from printed JSON; npm also omits actualDesktopNode. The decoded printed projection equals the corresponding complete saved operation for every command. The first npm output additionally retains its exact RuntimeError traceback."
+  },
+  "networkAndCredentialScope": [
+    "The selected Worker/TypeScript source requires no external network after staging; original MCP tests use owned loopback fixtures. No OS egress-denial claim.",
+    "The retained original invocation environment is explicit and credential-minimized. Original Host overrides selected home/cache/npm variables inside its own fixture process; this is preserved behavior.",
+    "Dependency staging was a separate original npm operation with fixed lock, disabled scripts and explicit fresh private cache/config controls.",
+    "Private raw MCP HTTP/IPC/journal and process-command text remains private. This peer includes only hashes and allowlisted semantic fields, no bearer token or raw private command copy."
+  ],
+  "npmFirstOutcome": {
+    "automaticRetry": false,
+    "classification": "NPM_CONFIGURATION_FAILURE_BEFORE_LOCKED_INSTALL",
+    "correctedAttempt": 2,
+    "correctedInstall": "Original npm ci exited 0 and installed 166 locked package rows. Scripts/audit/fund were disabled and fetch retries were zero.",
+    "correctedOperation": "An explicit separate second attempt used two different owned zero-byte configuration files with the same original package lock and no source modification.",
+    "firstFailureOverwritten": false,
+    "nodeDeviationWarningPreserved": true,
+    "retainedFailure": "The first original npm command exited 1 before configuration finished: the same /dev/null file was selected for both user and global configuration. Its exact stderr and wrapper traceback remain retained.",
+    "testsDuringNpmStaging": 0
+  },
+  "originalClosureUnmodified": {
+    "historicalStatusPreserved": "TEN_ORIGINAL_DESKTOP_HOST_TESTS_PASS_PENDING_INDEPENDENT_RESULT_REVIEW",
+    "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public/closure.json",
+    "sha256": "56f4bc155dcecc739e100913724810a6006526baf1ead39be4e380639610cf72"
+  },
+  "resourceAndCleanupLimits": [
+    "One or two resource rows per operation, with exactly one actual memory-pressure observation per operation; omitted periodic fields are not zero or failed observations.",
+    "Sampled RSS maxima and allocated bytes are observations, not measured peaks, attributable product storage or performance benchmarks. The fast initial npm failure's sampled RSS0 does not establish zero process memory.",
+    "The original guard reported no reason and closed its observer thread for every operation. Command exit and recorded fixture cleanup do not independently prove arbitrary descendant or host-wide absence.",
+    "No live process/device scan, CPU utilization, energy, thermal, percentile benchmark or physical-device measurement was performed by this reviewer.",
+    "The original guard's filesystem accounting/thread join is not represented as a proven hard16-second bound."
+  ],
+  "reviewer": "/root/upstream_gate",
+  "reviewerHistory": {
+    "allSuchFailuresAreReviewerOrRetentionOnly": true,
+    "displayTruncation": "One model-facing projection display was truncated. The complete successfully saved response/observation was recovered in bounded slices without repeating private/runtime reads.",
+    "originalOperationsReplayed": 0,
+    "reviewerCompilationFailure": "Reader06 had a bracket SyntaxError before executing any new audit reads; exact source/error are preserved.",
+    "reviewerPreliminaryFlags": "Reader09's five exact full-operation versus printed-JSON comparisons were false under an overly broad projection expectation. Additive reader11 binds the original intentional omitted-field source and first-failure traceback; original observation09 remains unchanged.",
+    "reviewerSchemaFailure": "Reader07 assumed a top-level terminal id; actual saved format is {ok,job}. The read failure is preserved, with source-backed correction and no job query.",
+    "rootRetentionReaderFailure": "Root's original retention reader KeyError for periodically absent memory_pressure is retained at public analysis/first-reader-failure.json; no runtime replay occurred. This review independently recomputed using present numeric observations."
+  },
+  "schema": 1,
+  "scope": "Independent review of already-frozen text records and exact custody-listed private MCP text. The reviewer did not repeat the original Node/npm/test/runtime operations, job notifications, process/device probes, API requests, signatures or archives.",
+  "sourceAndRuntime": {
+    "exactEntireHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "hostFiles": 158,
+    "installedLockComparison": "All 166 full installed package-row objects are exactly equal to the original lock's package objects after excluding its root row. No missing/extra package name or row-field difference.",
+    "installedLockRows": 166,
+    "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+    "latestQualifiedRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+    "materializedHostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "nodeActual": "24.22.1",
+    "nodeBinaryRehashedByReviewer": false,
+    "nodeDeclaredByHost": "24.5.0",
+    "nodeRecordedSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+    "nodeTypeDeclarations": "24.5.2",
+    "nodeVersionDeviation": true,
+    "npmActual": "11.19.1",
+    "originalGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "originalHelperFiles": 4,
+    "originalLauncherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "originalPackageLockSHA256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+    "registryPayloadAuditClaim": false,
+    "reuseQualification": "The saved exact-ref reconciliation establishes identical complete Host trees, package/lock and selected tests, so the original staged tree is byte-reusable at d691 without restaging. This review made no new ref query/fetch.",
+    "selectedSourceProof": "All 18 source-qualification rows match the staged manifest. Five retained package/lock/test texts independently match original Git blob IDs as well as SHA-256/bytes.",
+    "sourceFiles": 162,
+    "sourceProof": "Each successful operation's original driver records a fresh before/after 162-file hash/size comparison to the closed materialization manifest; the review binds those immutable operation records and the unchanged invocation code. It does not perform a new live-workspace hash scan.",
+    "sourceQualificationTiming": "Eight source-qualification text records were retained later from existing original observations. Their report explicitly records later retention and absence of independently captured original observation timestamps. This peer does not backdate them.",
+    "typeScript": "6.0.3"
+  }
+}

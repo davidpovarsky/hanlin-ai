@@ -1,0 +1,22 @@
+--- reviewed-hdr/main
++++ pip-redirect/main
+@@ -7,7 +7,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_HDRHISTOGRAM_C_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -28,8 +28,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_hdrhistogram_c_source.py', 'unexpected controller path')
+-        for name in ('collect_hdrhistogram_c_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_py3_pip_source.py', 'unexpected controller path')
++        for name in ('collect_py3_pip_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)

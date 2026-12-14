@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796778220.2511961,
+    "duration_s": 2.09,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-09T01:03:42.386170+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_21279ff82794",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"operation\": \"ORIGINAL_NPM_LOCKED_DEPENDENCY_STAGING\", \"startedUTC\": \"2026-12-09T01:03:41.918881+00:00\", \"hostRevision\": \"7b71827eaf285d8550cf5459d013105256fe314c\", \"hostTree\": \"68c3114d851d281ce67c57e16cb84a2c8d9f69fc\", \"sourceManifestSHA256\": \"237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0\", \"sourceFilesBefore\": 162, \"declaredHostNodeVersion\": \"24.5.0\", \"nodeSHA256\": \"6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329\", \"npmVersion\": \"11.19.1\", \"npmPackageSHA256\": \"f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6\", \"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js\", \"--prefix\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host\", \"--cache\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache\", \"--userconfig=/dev/null\", \"--globalconfig=/dev/null\", \"ci\", \"--ignore-scripts\", \"--no-audit\", \"--no-fund\", \"--fetch-retries=0\", \"--fetch-timeout=20000\", \"--maxsockets=2\"], \"initialFreeDiskBytes\": 15878463488, \"initialMemoryFreePercent\": 69, \"originalGuardSHA256\": \"69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4\", \"originalLauncherSHA256\": \"aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578\", \"commandTimeoutSeconds\": 180, \"callerCancellationDeadlineSeconds\": 200, \"retryCount\": 0, \"dependencyInstallScriptsAllowed\": false, \"testsExecuted\": 0, \"embeddedOrProductOrDistributionAcceptance\": false, \"status\": \"ORIGINAL_NPM_LOCKED_STAGING_FAILED\", \"errorType\": \"RuntimeError\", \"error\": \"g4-npm-install failed: exit=1, timed_out=False; see /Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts\", \"finishedUTC\": \"2026-12-09T01:03:42.379638+00:00\", \"totalSeconds\": 1.965292, \"g4-npm-install.json\": {\"bytes\": 1132, \"sha256\": \"53f8c8b9a3bb0f8e3398225e2583a4ecc0cabb4b8f548cda691f497de5d87804\"}, \"g4-npm-install-resource-summary.json\": {\"bytes\": 775, \"sha256\": \"75a58b0300892a1c3c495f6b1c222b2c2ccbf30a5dca931044ba2a72d814742b\"}, \"g4-npm-install-resources.jsonl\": {\"bytes\": 985, \"sha256\": \"3392e63793467ce0d8663cfad75ef8d48a31d7a02b1827f4ca4b67feb3625aea\"}, \"g4-npm-install.stdout.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"g4-npm-install.stderr.log\": {\"bytes\": 117, \"sha256\": \"250e369d730a46c4d41df37449a5c58c169b4b1d2ab546951a8bed0285805a95\"}}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_c26a5b768c0d4acfbcb4f1fec110c13f/script.py\", line 50, in <module>\n    record['execution']=vmm_driver.guarded_invoke(command,work,env,180,stem,cancellation_requested=pending)\n  File \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc/vmm_driver.py\", line 376, in guarded_invoke\n    result = poc.invoke(command, work, env, timeout, stem,\n  File \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc/run_poc.py\", line 80, in invoke\n    raise RuntimeError(\"{} failed: exit={}, timed_out={}; see {}\".format(stem, process.returncode, timed_out, receipts))\nRuntimeError: g4-npm-install failed: exit=1, timed_out=False; see /Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts",
+    "output_truncated": false,
+    "read": true,
+    "severity": "warning",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-09T01:03:40.295380+00:00",
+    "status": "failed",
+    "timeout_s": 240,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

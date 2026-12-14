@@ -1,0 +1,117 @@
+{
+  "actualDesktopNodeVersion": "24.22.1",
+  "automaticRetry": false,
+  "callerCancellationDeadlineSeconds": 200,
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+  ],
+  "currentQualifiedHostRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "declaredHostNodeVersion": "24.5.0",
+  "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance": false,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "C",
+    "NPM_CONFIG_CACHE": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+    "NPM_CONFIG_GLOBALCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+    "NPM_CONFIG_USERCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+    "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+  },
+  "execution": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+    ],
+    "duration_seconds": 1.6658708340000001,
+    "exit": 0,
+    "finished_at": "2026-12-09T01:13:22.284565+00:00",
+    "owned_pid": 2736,
+    "owned_process_group": 2736,
+    "started_at": "2026-12-09T01:13:20.618719+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "530b58f2ca8bc751ebac4898791bea2ddcc4db1504e67a50ffaf940da75ad058",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "finishedUTC": "2026-12-09T01:13:22.394949+00:00",
+  "g4-node-lifecycle-resource-summary.json": {
+    "bytes": 2954,
+    "sha256": "1fa757ab03a52d12fc11dc5b785dc682f554f0bfb019ed24d17b4e1894983173"
+  },
+  "g4-node-lifecycle-resources.jsonl": {
+    "bytes": 5546,
+    "sha256": "8021a4089232d28bf6a8fd6357dda458586a88315842b4da4ab51d29a1102e01"
+  },
+  "g4-node-lifecycle.json": {
+    "bytes": 1041,
+    "sha256": "54f1f680d7ba679d7915715536d42fb86d09a4d15f7dd872dd6917c44879148f"
+  },
+  "g4-node-lifecycle.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "g4-node-lifecycle.stdout.log": {
+    "bytes": 794,
+    "sha256": "530b58f2ca8bc751ebac4898791bea2ddcc4db1504e67a50ffaf940da75ad058"
+  },
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "initialFreeDiskBytes": 15513939968,
+  "initialMemoryFreePercent": 72,
+  "latestSourceReconciliationSHA256": "18423edf4f713f1e57703205646542881c0a0cea447f005d052b2704e512620e",
+  "materializedHostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "newTestHarness": false,
+  "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+  "npmInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+  "operation": "ORIGINAL_NODE_HOST_FUNCTIONAL_FIXTURE",
+  "performanceComparisonAcceptance": false,
+  "profile": {
+    "expectedPass": 3,
+    "file": "Tests/execution-jobs.test.mjs",
+    "mcpEvidence": false,
+    "names": [
+      "actual Worker interruption retains its cause and full output through reopen",
+      "explicit timeout retains partial output and is distinct from user cancellation",
+      "explicit cancellation terminates the actual worker and retains partial output"
+    ],
+    "pattern": "^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+    "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+    "stem": "g4-node-lifecycle"
+  },
+  "schema": 1,
+  "sourceFilesAfterUnchanged": 162,
+  "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+  "sourceTestsModified": false,
+  "startedUTC": "2026-12-09T01:13:20.535445+00:00",
+  "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+  "tapSummary": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 3,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 3,
+    "todo": 0
+  },
+  "timeoutSeconds": 180,
+  "totalSeconds": 1.862951208
+}

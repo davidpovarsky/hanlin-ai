@@ -1,0 +1,29 @@
+{
+  "actualOperationFailures": 0,
+  "automaticActualRetries": 0,
+  "entries": [
+    {
+      "effect": "No collector, original record, or review result was changed.",
+      "observation": "A JavaScript quoting syntax mistake occurred before the prepared reader reached the host.",
+      "stage": "Source preparation"
+    },
+    {
+      "collectorOrNetworkReplayed": false,
+      "correction": "Only the reviewer manifest-path variable was renamed; all binding predicates were preserved. The corrected retained-text reader completed 53 rows.",
+      "correctionReceiptSHA256": "a1be4519e333d60fc08db4852c1f80b81e3c96c049c6cef75d2e999217fbbd7c",
+      "observation": "An inherited manifest-path local shadowed the original-origin local. The reader stopped on its first request-origin comparison before writing its binding observation.",
+      "stage": "First retained-record reader"
+    },
+    {
+      "correction": "The saved parsed response was examined in bounded subsets; the original read was not repeated.",
+      "observation": "A display exceeded the response budget after the observation and tool response were saved.",
+      "stage": "Projection schema display"
+    }
+  ],
+  "historicalSourceAndPriorReaderFailuresPreservedNotReattributed": true,
+  "ownerActualRetainedRecordReaderFailure": false,
+  "rawReaderSourcesAndToolResultsKeptPrivate": true,
+  "schema": 1,
+  "scope": "Review-authoring and display history only; none is an original collection failure. Original evidence remains immutable.",
+  "serializedToolResultsAreNotTransportByteClaims": true
+}

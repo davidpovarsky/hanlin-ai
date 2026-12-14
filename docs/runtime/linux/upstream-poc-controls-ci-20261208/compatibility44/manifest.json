@@ -1,0 +1,64 @@
+{
+  "actualExecutedReceiptMethods": 3,
+  "baseCommit": "155cb5ba3d3fcde0f6ad255520f0b6dce8f1719e",
+  "compatibilityCommit": "a57e71263429906c7dd95b1124313a82b0833cab",
+  "files": [
+    {
+      "bytes": 3455,
+      "gitBlobID": "5a10a1dfa3f81a0f97e97b3efc380adc4518cd87",
+      "path": "README.md",
+      "sha256": "04faa6da37994f0c9ee6423400e4e18445c155763a0d7887f022b7152a24f894"
+    },
+    {
+      "bytes": 3599,
+      "gitBlobID": "65d770cd7de3fc799266c440aaf9e1da6a825e1c",
+      "path": "controls.json",
+      "sha256": "c6aede9f83b18c13b8b4a6847e2c16edfb02de21f1c2b21b37b3b4a776b8f84c"
+    },
+    {
+      "bytes": 407,
+      "gitBlobID": "04c876e66c5195aa96f24eb0033c0e898fec8ff5",
+      "path": "controls.stderr",
+      "sha256": "6cd65969cbaf2258e891dbab74c20a0e3ed4e7bb27539f6015810ecf2de0e136"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5601,
+      "gitBlobID": "7bff40840ddcd9d0463aa52af6620e9e50c0385f",
+      "path": "delta.patch",
+      "sha256": "fffec7be795f96fe1fa67ba014808e943ce0be6a01baebe599bb0c633286c7c1"
+    },
+    {
+      "bytes": 1242,
+      "gitBlobID": "44607c679cd8a855d666f145705cd40e2f041f0a",
+      "path": "format-observation.json",
+      "sha256": "32b9c8abe78956837666605e28219c11512a6000e726b6b462c50ec76205586e"
+    },
+    {
+      "bytes": 23097,
+      "gitBlobID": "e63b86b60233b46f5db9c468893fd4fde3791efd",
+      "path": "source-binding.json",
+      "sha256": "34e6ad8bc76d282d087ab3c4bba919e43ac553e3b2be6e2fdaa7c7d421f48f45"
+    },
+    {
+      "bytes": 12516,
+      "gitBlobID": "6bf074ecfb479509685acbbb0a70fbdefaf12ec7",
+      "path": "validate_and_run_once.py",
+      "sha256": "15a673328e2a1ff17c81bfbb3767311eae6910d5b14c8230dbee60e537264cfc"
+    }
+  ],
+  "requiredInputCount": 39,
+  "schemaVersion": 1,
+  "scope": "One minimal original-workflow successor and three affected receipt controls; no hosted/native/full-suite execution",
+  "sourceSHA256": {
+    ".github/workflows/check-runtime-dependency-updates.yml": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py": "2b424e5fd697726ec346cdd30269653f13e4babdfcb1472ee2cb1fc39f6e39c7"
+  },
+  "suiteCount": 4,
+  "totalMinimum": 183
+}

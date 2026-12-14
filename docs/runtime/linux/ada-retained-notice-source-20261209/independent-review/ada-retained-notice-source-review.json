@@ -1,0 +1,303 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualExecutionAuthorized": false,
+    "archiveCustodyAdded": 0,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "productAcceptance": false,
+    "resourceAdmission": false,
+    "signatureVerified": false,
+    "sourceOnly": true
+  },
+  "baseline": {
+    "collector": {
+      "bytes": 38224,
+      "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+    },
+    "originalMacSourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+    "outerMechanismPeer": {
+      "bytes": 11416,
+      "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+    },
+    "plan": {
+      "bytes": 10078,
+      "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+    },
+    "priorFailedResultPeer": {
+      "bytes": 8760,
+      "sha256": "3c6576b3ab3cc93827a3505d3add59147a4dc9eea963d3443f8bae15e9a2c2eb"
+    },
+    "reuseScope": "The closed original source, reference controls, transport and parser reviews are reused by exact identity. They do not constitute executed coverage for the new retained-input mode.",
+    "sourcePeer": {
+      "bytes": 20327,
+      "sha256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c"
+    }
+  },
+  "conclusion": "NO_BLOCKING_SOURCE_FINDINGS",
+  "entryAndNetwork": {
+    "allCurrentPlanRuntimeReadKeysQualified": true,
+    "callsToNetworkCollectInModule": 0,
+    "currentPlanCollectorAndReferenceHashesMatch": true,
+    "currentPlanPolicyMatchesEmbeddedLiteral": true,
+    "explanation": "The network collect definition is byte-identical but has no call site in the successor. Main calls collect_retained; its original reference authentication and file-identity checks precede creation of the new output. Original recipe URL and network-policy metadata are historical provenance, not a requested URL or an alternate route.",
+    "inspectorCallSitesInLocalMode": 1,
+    "mainCallsToCollectRetained": 1,
+    "originalHEADCleanCommittedSourcePlanReferenceChecksPreserved": true,
+    "originalNetworkPolicyStillMatchesAsHistoricalBinding": true,
+    "reachableDefinitionNames": [
+      "Refusal",
+      "authenticate_references",
+      "bind_retained_input",
+      "collect_retained",
+      "digest_file",
+      "git",
+      "git_blob",
+      "inspect_archive",
+      "main",
+      "physical_tar_inventory",
+      "read_blob",
+      "require",
+      "safe_link",
+      "safe_name",
+      "sha",
+      "storage_observation",
+      "utc",
+      "write_json"
+    ],
+    "receiptMaximumNewGETAttempts": 0,
+    "receiptMaximumNewRedirects": 0,
+    "receiptRetries": 0,
+    "retainedInputBindingCallSites": 2
+  },
+  "evidenceHistory": {
+    "authorMetadataCompletion": "The saved pre-freeze metadata completion record is retained; it does not represent a collector attempt or archive operation.",
+    "historicalNOT_RUNAndPendingLabelsNotRewritten": true,
+    "newModeExecution": "NOT_RUN",
+    "originalMacAndGCPPlansPreserved": true,
+    "originalStrictNetworkPolicyPreserved": true,
+    "priorAttemptRemainsFailed": true,
+    "reviewerDisplayHistory": "One large source-reader display was truncated after the saved snapshot and cached parsed output were available. The review continued from those saved values; no source capture or original operation was repeated.",
+    "sourceTimeCustody": {
+      "accepted": 237,
+      "added": 0,
+      "total": 266,
+      "unresolved": 29
+    },
+    "testsAuthored": 0,
+    "testsExecuted": 0
+  },
+  "findings": [],
+  "lifecycle": {
+    "boundedTimingLimit": "The source retains the original signal/deadline mechanism. It does not make a new hard real-time guarantee for kernel file I/O or closeout.",
+    "byteCaps": {
+      "compressed": 8388608,
+      "expanded": 67108864,
+      "individualNotice": 262144,
+      "inventory": 8388608,
+      "maximumLogicalMembers": 10000,
+      "maximumNotices": 32,
+      "maximumPhysicalHeaders": 10000,
+      "minimumFreeMargin": 67108864,
+      "owned": 100663296,
+      "totalNotices": 4194304
+    },
+    "localChecksBeforeSuccess": "The future inspector must return the exact ordered two-notice identities, meet its deadline checks and pass a second full retained-input binding. Main then performs the unchanged final work-deadline check. Acceptance still depends on successful final exit and retained result review, not a partial receipt field.",
+    "original30SecondCloseoutReservePreserved": true,
+    "original600SecondCollectorTotalPreserved": true,
+    "originalFailureAndFinallySuffixByteExact": true,
+    "originalFreshOwnedOutputAndStorageAdmissionPrefixPreserved": true,
+    "originalSignalSetupAnd570SecondWorkIntervalPreserved": true,
+    "processOuterScope": "The closed original UNIT7 outer mechanism remains reusable provenance. A new exact source/plan/review binding and root authorization are separate. This peer does not create or verify a future outer or grant external 660-second invocation."
+  },
+  "method": {
+    "archiveBodyReadHashedOrParsed": false,
+    "exactChangedPrefixOnly": true,
+    "frozenGitFilesAndWorktreeBytesCompared": 20,
+    "headAndDirectParentMatched": true,
+    "liveRequestOrProbePerformed": false,
+    "manifestAllEntriesMatched": true,
+    "originalReferenceAuthenticationRepeated": false,
+    "sourceASTParsedAsText": true,
+    "storedTextOnlyForSubsequentDerivations": true,
+    "targetModuleCompiledOrExecuted": false,
+    "targetModuleImported": false,
+    "trackedAndUntrackedStatusCleanAtRead": true
+  },
+  "noticeQualification": {
+    "additionalPaths": [
+      "ada-4.1.1/LICENSE-APACHE",
+      "ada-4.1.1/LICENSE-MIT"
+    ],
+    "expectedNoticeTotalBytes": 12413,
+    "expectedSelectedNotices": [
+      {
+        "archivePath": "ada-4.1.1/LICENSE-APACHE",
+        "bytes": 11342,
+        "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f"
+      },
+      {
+        "archivePath": "ada-4.1.1/LICENSE-MIT",
+        "bytes": 1071,
+        "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160"
+      }
+    ],
+    "futureInspectionResultNotPredicted": true,
+    "genericHyphenSuffixMatchingAdded": false,
+    "inspectorInverseExcludesAllOtherChanges": true,
+    "legalClearance": false,
+    "noticeInventoryComplete": false,
+    "oldGenericPredicateAndNonemptyGatePreserved": true,
+    "originalGzipTarPaxMemberPathLinkSparseInventoryNoticeStorageGuardsPreserved": true,
+    "predicateAddsOnlyExactCaseSensitiveRootPaths": true,
+    "returnedNoticeListMustEqualExactOrderedIdentities": true,
+    "selectedIdentitySource": {
+      "bytes": 48969,
+      "rows": 244,
+      "sha256": "e8e3883fec0ea57d8782043669a0a285d375f1314b89c0e05ef297b5b514d1f1"
+    },
+    "sourceToBinaryProof": false
+  },
+  "remainingPrerequisites": [
+    "Root independently reads this source and peer, prepares an exact original outer binding, and separately admits current owners/resources and fixed-input ownership.",
+    "Any controlled cases or actual retained-archive inspection require separate root authorization. No such operation was performed by this review.",
+    "A later successful result must pass independent retained-result review and root acceptance before custody changes. The old failed result and all historical labels remain unchanged."
+  ],
+  "retainedInputQualification": {
+    "archiveIdentity": {
+      "bytes": 624569,
+      "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+      "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+    },
+    "archiveIdentityEvidence": "Exact original failed receipt and saved metadata only. The reviewer did not read, hash or parse the archive body.",
+    "exactPriorControllerPlanUnitFailureAndArchiveFieldsMatched": true,
+    "originalFailureAndReceiptPreserved": true,
+    "ownershipLimitation": "Before/after metadata and digest agreement is sampled file-state evidence. It is not an exclusive lease or proof against arbitrary intermediate concurrent modification. Root must retain ownership of the fixed input throughout any separately admitted inspection.",
+    "priorReceipt": {
+      "bytes": 7562,
+      "failureMessage": "no original notice/header candidates found in qualified release archive",
+      "failureType": "Refusal",
+      "recordedGETAttempts": 2,
+      "recordedRecipeSHA512Verified": true,
+      "recordedSourceCustodyQualified": false,
+      "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7",
+      "status": "FAILED"
+    },
+    "proposedRuntimeChecks": [
+      "Fixed receipt parent identity, regular-file mode and expected size before reading; exact receipt byte count/SHA256 and selected historical fields after reading.",
+      "Fixed archive parent identity, regular-file mode, expected size and unchanged compressed ceiling; whole-file SHA256/SHA512 and equality to the original recipe digest and original failed receipt.",
+      "Device/inode/mode/size/mtime/ctime comparisons around each read; both input bindings compared again after the original inspector returns.",
+      "Only read operations on the two old input files. No rename, deletion, write or archive copy. The new owned output path is distinct from and outside the original input directory."
+    ]
+  },
+  "review": "Independent source-only review of the fixed Ada retained-archive notice inspection",
+  "reviewerEvidence": {
+    "independentObservation": {
+      "bytes": 7588,
+      "sha256": "275cf10f9b834c9e2251c36b759c25cbbc8104979317df38823108ea5a44c3f8"
+    },
+    "privateSourceReadersRetained": true,
+    "publicRawOperationalPayloadsCopied": 0,
+    "snapshot": {
+      "bytes": 328518,
+      "sha256": "b920492cdca086ee7b3aa9de63f7808348a7d75e0c37dc6bfd231f0efd8607e6"
+    }
+  },
+  "schema": 1,
+  "source": {
+    "authorFreeze": {
+      "bytes": 8596,
+      "sha256": "b6b413e55f0fcc81745c1a968bd4def16a3b8ab68174b8b65ffd2b7a7c761051"
+    },
+    "bytes": 157194,
+    "collector": {
+      "bytes": 46452,
+      "gitBlobID": "b462be86448984032a2f18a54874ca767bfdeee7",
+      "sha256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25"
+    },
+    "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+    "directParent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+    "files": 20,
+    "fullDelta": {
+      "bytes": 13503,
+      "gitBlobID": "d4db85c15bcba1434007fb4ce23ebf962cce9090",
+      "sha256": "e6f37b3f31d32e50475c9709f6fc975a313fa81feddfd4c0ab8dcb77a00e3a5c"
+    },
+    "inspectorDelta": {
+      "bytes": 1754,
+      "gitBlobID": "51278e1ad288706d455d24980c9e352da52030fd",
+      "sha256": "76843d56bf2eb0db9aee1821f507833dcdef09b8927edbfed692090fbd25d0a9"
+    },
+    "localPolicy": {
+      "bytes": 1702,
+      "gitBlobID": "a9a3f87278143dee7e02c62aa23646397b12ffa8",
+      "sha256": "bd9b3f15490067be89bd720d65ab1fe768de41a6351ab55930f06a43469dabbe"
+    },
+    "mainDelta": {
+      "bytes": 2662,
+      "gitBlobID": "c67361c9d9489eeffcda55a87d80cd0137659323",
+      "sha256": "181a210400544cae5b8175aa6a96280d94316a4117bb37830703366925ddf724"
+    },
+    "manifest": {
+      "bytes": 4434,
+      "gitBlobID": "b9c0ebd036b31aaff7e3c676a8e0c9f4b7539d55",
+      "sha256": "6a2f3709a58c178f312dfca050ac84ee042d0a43749336edec986b122a70dfce"
+    },
+    "plan": {
+      "bytes": 14156,
+      "gitBlobID": "249359c6820ebc923617aabe1ff940057b650a61",
+      "sha256": "85e550835a53ff2d9f348a570602a64290f553e506cbf3a1a997dd971aad21e5"
+    },
+    "prefix": "docs/runtime/linux/ada-retained-notice-source-20261209"
+  },
+  "sourceChangeQualification": {
+    "changedOriginalDefinitions": [
+      "inspect_archive",
+      "main"
+    ],
+    "constantsAndLimits": "All original existing assignments except REPO, PREFIX and OUTPUT are unchanged, including recipe/source/root identities, 8/64/96 MiB ceilings, notice/member/inventory limits and 570/30/600 timing. The new literal policy does not broaden those limits.",
+    "explicitTransformationCount": 12,
+    "fullForwardAndReverseBytesMatch": true,
+    "fullUnifiedDeltaRecomputedAndExact": true,
+    "importsByteExact": true,
+    "newDefinitions": [
+      "bind_retained_input",
+      "collect_retained"
+    ],
+    "reverseIdentity": {
+      "bytes": 38224,
+      "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+    },
+    "transformClasses": [
+      "Three repository, prefix and new output path literals; one new receipt-unit literal.",
+      "One fixed retained-input policy literal containing exact original receipt/archive identities and two exact notice identities.",
+      "Two inspector substitutions: exact root-path additions and truthful notice-selection scope text.",
+      "Two new local-mode functions.",
+      "Two new zero-request receipt semantics substitutions.",
+      "Exact embedded local-policy equality guard in main.",
+      "One main call redirected from the preserved network collector to the local collector."
+    ],
+    "unchangedOriginalDefinitionCount": 15,
+    "unchangedOriginalDefinitions": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "authenticate_references",
+      "collect"
+    ],
+    "wholeSourceASTParityClaimed": false
+  },
+  "state": "CLOSED_SOURCE_REVIEW_ONLY"
+}

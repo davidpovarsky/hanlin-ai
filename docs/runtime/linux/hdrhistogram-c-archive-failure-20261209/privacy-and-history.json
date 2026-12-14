@@ -1,0 +1,56 @@
+{
+  "originalProjectionLineage": {
+    "byteIdenticalProjectionHelpers": [
+      {
+        "bytes": 93,
+        "name": "encoded",
+        "sha256": "5203cb69e1a21d0c430c6d283099e58f6b238c1e74db85e5c3e4a1eebd916aa1"
+      },
+      {
+        "bytes": 91,
+        "name": "identity",
+        "sha256": "3c7b64f3f717ec32e035dbdd57dc6d1c1be01fb705325560ea4c352a05b15126"
+      },
+      {
+        "bytes": 60,
+        "name": "source_identity",
+        "sha256": "834508d85afc4afcdbf76f1c459a8e371599d5ab44abade451452148b2d9b840"
+      },
+      {
+        "bytes": 43,
+        "name": "addj",
+        "sha256": "6052db83e4e67b2948e5972da417cb0f2c97a2bbf0416672063d364c88a206ce"
+      },
+      {
+        "bytes": 438,
+        "name": "project",
+        "sha256": "feb22a7c5a126fa9551b1631ccae4ee685c86dd3c5c494128d78ac180b013a2a"
+      }
+    ],
+    "patternSHA256": "a24bbc7adc8833f981a12cb7471287c3b3388e5112fec8ef6329f1b0f003f54f"
+  },
+  "originalRecordsChanged": false,
+  "privacyBoundary": "Raw headers, runtime/capacity values, argv/environment/process/job/host identifiers, markers, streams, terminal records and authoring readers remain private.",
+  "privateRawGitAncestorCreated": false,
+  "publicExactArchiveOrNoticeBodies": 0,
+  "publicZeroBodyArtifact": false,
+  "redirectDestination": "Location value was not retained and was not requested, discovered or inferred.",
+  "resultAuthoringStops": [],
+  "rootOwnsSoleCanonicalIntake": true,
+  "schema": 1,
+  "sourcePreparationHistory": {
+    "authoringStopsAndCorrectionPreserved": true,
+    "canonicalRecord": {
+      "bytes": 1863,
+      "gitBlobID": "15260f905f7eb1789ad35e203ced0b1ac1c60852",
+      "gitCommit": "fd4725024b40007198201c657fb03d537f8fec17",
+      "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/preparation.json",
+      "sha256": "08c1c998d0af146fcf43c94409667e5a8cbbfdb474b4ac451138ec91c4107880"
+    },
+    "correctedFreeze": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+    "historicalInitialFreeze": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+    "initialFreezeUnexecuted": true,
+    "resolvedSourceFinding": "HDR-SOURCE-001: historical lexer omitted _projname; the corrected source relies on the exact raw assignment while preserving all other bindings.",
+    "sourceReviewRepeated": false
+  }
+}

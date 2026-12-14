@@ -1,0 +1,276 @@
+{
+  "acceptanceBoundary": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "acceptedSetReconstructionPerformed": false,
+    "distributionAllowed": false,
+    "newCustodyRowsLexeme": "0",
+    "noticeCompletenessEstablished": false,
+    "productAcceptance": false,
+    "rootSoleIntakeAdmissionAndActualAuthority": true,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false
+  },
+  "bodyAndReferenceQualification": {
+    "archiveInspection": "NOT_REACHED according to the root-attributed closed status failure; no new execution was used to establish it.",
+    "archiveRootObserved": false,
+    "declarationLimit": "The MIT value and recipe identities are exact saved receipt declarations, not legal clearance, notice completeness, a new recipe authentication or source-custody acceptance.",
+    "declaredLicenseExpression": "MIT",
+    "emptyEntityDoesNotSupplyAnArchiveRoot": true,
+    "expectedRoot": "c-ares-1.34.9",
+    "expectedRootBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "identitySource": "Only the saved receipt fields; this reviewer did not open or hash a body file.",
+    "recipeArchiveChecksumValidated": false,
+    "recipeBuilddirDeclared": false,
+    "retainedEntityBytesLexeme": "0",
+    "retainedEntityIsRecipeArchiveEvidence": false,
+    "retainedEntitySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "retainedEntitySHA512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+  },
+  "closureQualification": {
+    "continuousOrHostWideAbsenceClaim": false,
+    "exclusiveLeaseClaim": false,
+    "knownOwnedScopeOnly": true,
+    "knownScopeSamples": [
+      {
+        "atUTC": "2026-12-10T03:41:18.261416+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      },
+      {
+        "atUTC": "2026-12-10T03:41:19.261596+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      }
+    ],
+    "newActualRequiresFreshRootAdmission": true,
+    "outerActions": [],
+    "outerOwnedLeaderExitedAsRecorded": true,
+    "rootReleaseCompletion": "Root-attributed in the saved scope metadata; no independent release-message or resource observation was made.",
+    "rootSignalsDeliveredLexeme": "0",
+    "unknownDescendantAbsenceClaim": false
+  },
+  "conclusion": "The frozen safe cohort preserves the original failed HTTP302 result, exact typed values and number spellings, unknown Location fields, empty retained-entity qualification, private resource limitation and zero-custody boundary. No blocking saved-data finding remains.",
+  "disposition": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+  "historyAndCorrections": {
+    "allReviewerSourcesAndStopsRetainedPrivately": true,
+    "authorHistory": "The author retained two metadata-only stops and a display truncation recovery. Their final frozen cohort and historical pending labels remain intact.",
+    "authorSourceOrCohortCorrectionRequested": false,
+    "originalFailureAndSourcesUnchanged": true,
+    "originalTargetOrOperationReplayed": false,
+    "reviewerCorrections": [
+      "Recognized that the two empty-array mappings omit scalar span fields while retaining exact typed equality.",
+      "Corrected the reviewer history writer to pass saved bytes rather than a Path to its own identity helper.",
+      "Read the saved safeHeaders structure as its original list of pairs rather than a dictionary.",
+      "Bound the complete root-attribution UNKNOWN string including its explanatory suffix."
+    ],
+    "reviewerMetadataStops": 4
+  },
+  "independentMethod": {
+    "basis": "The peer reuses its own independent byte-oriented JSON decoder from the preceding closed census data peer, with explicit byte spans added for all value kinds. It does not execute or import the author projector or target source.",
+    "detailedPrivateProof": {
+      "bytes": 61807,
+      "sha256": "d42f40097879c2849a67bcbc75b66aa880370697e2cb5847a42619321ff810e7"
+    },
+    "numericEquality": "Every original number remains an ASCII lexeme until comparison. All 27 projected numeric tokens match source and destination byte spans exactly; all 63 original numeric tokens are independently enumerated.",
+    "serialization": "No original JSON is reserialized and no original numeric token is passed through JavaScript or reconstructed through binary floating-point.",
+    "typedEquality": "Every mapped value must retain its JSON type. The two empty-array mappings are compared as empty arrays; the other 96 mappings have exact independently resolved source and public spans."
+  },
+  "inputCustody": {
+    "archiveInventoryNoticeOrRecipeBodiesRead": false,
+    "inputs": [
+      {
+        "bytes": 4398,
+        "label": "receipt",
+        "sha256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7"
+      },
+      {
+        "bytes": 1977,
+        "label": "outer",
+        "sha256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf"
+      },
+      {
+        "bytes": 3976,
+        "label": "stdout",
+        "sha256": "05629465f82761af8bfe2051016cd49239b9eccff8c47270f5d31c2a5b5e8ea8"
+      },
+      {
+        "bytes": 0,
+        "label": "stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 2445,
+        "label": "provider",
+        "sha256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d"
+      },
+      {
+        "bytes": 2152,
+        "label": "closeout",
+        "sha256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c"
+      }
+    ],
+    "originalRuntimeLocationsReopened": false,
+    "originalSavedBytes": 14948,
+    "originalSavedFileCount": 6,
+    "rawOriginalSerializationPreserved": true,
+    "readBoundary": "The peer read only the author-frozen raw copies, safe files and metadata. The exact original receipt, outer, stdout, empty stderr, provider and closeout identities are verified from those saved bytes.",
+    "sourceOrReferenceAuthenticationRepeated": false
+  },
+  "kind": "IndependentDifferentAuthorCAresFailed302SavedDataReview",
+  "locationQualification": {
+    "destination": "UNKNOWN",
+    "destinationParsedNormalizedInferredOrFollowed": false,
+    "fieldCount": "UNKNOWN",
+    "meaning": "An omitted-name marker does not establish presence of exactly one Location field, its value, its target or absence of such a field.",
+    "newFollowPolicyOrRetryAuthorized": false,
+    "safeHeaderNameListContainsNoLocationValue": true,
+    "savedOmittedNameMetadataIncludesLocation": true,
+    "separateLibpslHistoryUnchanged": true,
+    "value": "UNKNOWN"
+  },
+  "mechanicalFindings": {
+    "allCheckedOriginalIdentitiesTypesSpansAndValuesAgree": true,
+    "crossRecordLinks": "All five root-closeout file identities match the corresponding originals. Outer stdout/stderr identities, controller commit/hash, plan hash, provider job correspondence, failure exits and unchanged-source fields agree.",
+    "directTypedMappings": 98,
+    "emptyArrayTypedMappings": 2,
+    "originalNumericTokenCounts": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 19,
+      "stdout": 20
+    },
+    "originalNumericTokens": 63,
+    "providerEmbeddedOuter": {
+      "decodedTextIdentity": {
+        "bytes": 1816,
+        "sha256": "012fa516d4a1a9b18d06a8e44863982f549c329927588d56894b04c79c897533"
+      },
+      "exactNumericTokenPairs": 11,
+      "method": "Decode only the original provider JSON string, preserve the decoded bytes separately and compare its typed object and numeric tokens with the independently saved outer.",
+      "wholeTypedObjectMatchesSavedOuter": true
+    },
+    "publicNumericByteSpanMappings": 27,
+    "receiptStdoutRelationship": "The stdout object equals the complete receipt plus its two-leaf receiptIdentity object. Both receiptIdentity fields match the exact saved receipt byte count and hash. Raw stdout and receipt serializations are kept distinct.",
+    "receiptStdoutSharedLeaves": 94,
+    "receiptStdoutSharedNumericTokens": 19,
+    "scalarSourceAndPublicSpans": 96,
+    "typeCounts": {
+      "boolean": 26,
+      "empty-array": 2,
+      "null": 2,
+      "number": 27,
+      "string": 41
+    }
+  },
+  "originalOutcome": {
+    "durationInterpretation": "The provider, outer, collector and collector-work tokens describe different recorded layers. They are preserved individually and are not recalculated or treated as benchmarks.",
+    "failureMessage": "HTTP status refused without retry: 302",
+    "failureType": "Refusal",
+    "httpStatusLexeme": "302",
+    "maximumRequestsLexeme": "1",
+    "method": "GET",
+    "methodAttribution": "Root original closed-actual handoff retained by the author; no new request",
+    "originalElapsedNumericLexemes": {
+      "collectorElapsedOriginalLexeme": "0.512217505951412",
+      "collectorWorkElapsedOriginalLexeme": "0.5116723550017923",
+      "outerElapsedOriginalLexeme": "0.7181880390271544",
+      "providerDurationOriginalLexeme": "0.9"
+    },
+    "outerExitCodeLexeme": "1",
+    "providerDeadlineSecondsLexeme": "660",
+    "providerExitCodeLexeme": "1",
+    "providerOutputTruncated": false,
+    "providerStatus": "failed",
+    "redirectsFollowedLexeme": "0",
+    "requestCountLexeme": "1",
+    "responseReason": "Found",
+    "retryCountLexeme": "0",
+    "sourceAndPlanUnchangedAsRecorded": true,
+    "sourceBinding": {
+      "closedOriginalSourcePeerSHA256": "fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03",
+      "controllerCommit": "9f7b9dc6d76f7022dc8b4b9c2073b66084aca6c2",
+      "controllerSHA256": "bae06be3ad9d1342bf0f28b0842641f4d21b2f7c41d3242221a1d5b10cb88889",
+      "planSHA256": "a448a3d90c2b7793125dd018f17f869b01a32978dc5b4fdd91aeb1f2b60afd3f",
+      "sourceVersion": "1.34.9",
+      "unit": "UNIT7_C_ARES_ORIGINAL_RELEASE_ARCHIVE_GCP_R1"
+    },
+    "status": "FAILED"
+  },
+  "privacyFindings": {
+    "argvEnvironmentHeaderValuesAndRecipeURLPrivate": true,
+    "checkScope": "The exact public files pass field-key, path/URL, saved private-string and private numeric-token exclusions. Public spans identify only intentionally selected safe fields.",
+    "passed": true,
+    "publicProjectionUsesExplicitSafeSelection": true,
+    "rawOperationalPathsProviderHostJobProcessIdentifiersPrivate": true,
+    "rawOriginalsAndFullNumericCataloguePrivate": true,
+    "rawResourceStorageAndProviderNotificationMetadataPrivate": true,
+    "signedDestinationOrHeaderValuesPublished": false
+  },
+  "privateResourceQualification": {
+    "continuousQuotaEstablished": false,
+    "currentCapacityOrSustainedFitEstablished": false,
+    "finding": "The root-attributed admission snapshot met its held forecast; the later recorded collector snapshot was below that forecast. The private proof retains the exact tokens and arithmetic.",
+    "newResourceObservationPerformed": false,
+    "observedDriftRetainedPrivately": true,
+    "rawResourceValuesPublished": false,
+    "sourceSeparation": "The original collector free-space token is saved in the receipt. Paired admission and held-forecast tokens are separately attributed to the root task handoff, not to a newly read admission record."
+  },
+  "reviewActions": {
+    "GitNetworkProcessResourceDeviceOrFutureOutputProbes": 0,
+    "archiveBodyInventoryNoticeReadsHashesParses": 0,
+    "authorProjectorsImportedOrExecuted": false,
+    "canonicalOrAuthorCohortMutations": 0,
+    "originalOperationsReplayed": false,
+    "savedSourceAndDataOnly": true,
+    "targetImportsAuthenticatorsValidatorsTests": 0
+  },
+  "reviewRole": "Different author from the frozen safe projection; independent saved-byte parsing and semantic qualification.",
+  "reviewTarget": {
+    "allFrozenFileIdentitiesVerified": true,
+    "authorPendingLabelsRemainUnchanged": true,
+    "authorValidation": {
+      "bytes": 76871,
+      "sha256": "e72931765325b5c9795115007653f9b2105d242eacf49d71f3e932abb240c21c"
+    },
+    "freeze": {
+      "bytes": 1862,
+      "sha256": "c804501313cb8c92c97920b870fc7c754172141cff713df583e4ff48f75c75c6"
+    },
+    "privateManifest": {
+      "bytes": 3574,
+      "sha256": "068d46615886073b27a8c2bd2b25901e0719c9a0963d18f5bf7ee64102c99b7f"
+    },
+    "publicBytes": 82950,
+    "publicFileCount": 4,
+    "publicFiles": [
+      {
+        "bytes": 8091,
+        "path": "outcome.json",
+        "sha256": "254d8125efe7b469bc33d5f584453057419dd87ac02bdb79b8b66abae8c2ff0c"
+      },
+      {
+        "bytes": 65081,
+        "path": "provenance.json",
+        "sha256": "19224404e44271b224dadf49a480f7ff96ad27f0ebfcd85e8aa67147fdf81fb3"
+      },
+      {
+        "bytes": 9203,
+        "path": "saved-result-author-review.json",
+        "sha256": "7937cd4495e531d1fc18eb3ca816642fc04cacdfc33fd4b8188282515a717888"
+      },
+      {
+        "bytes": 575,
+        "path": "manifest.json",
+        "sha256": "f97a4c6e1ce90a82fcd9f2dc180c269737c05e8b1c54dd7c2c42d221e4820531"
+      }
+    ],
+    "sourceCommitForThisPeer": null
+  },
+  "schemaVersion": 1,
+  "scope": "One immutable original C-ares GCP HTTP302 failure and its four-file safe projection. This review grants no retry, redirect, source-policy change, execution or custody acceptance.",
+  "state": "CLOSED_SAVED_DATA_PEER"
+}

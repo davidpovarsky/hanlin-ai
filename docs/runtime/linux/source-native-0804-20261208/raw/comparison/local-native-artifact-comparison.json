@@ -1,0 +1,2587 @@
+{
+  "completedAt": "2026-12-08T14:52:17.705013+00:00",
+  "status": "LIMITED",
+  "scope": "Exact original0804 published ZIPs versus this local continuation only. Frozen original ar/Mach-O section and relocation parser reused; NON_MACHO members compared only as payload bytes. No whole-binary equivalence, causal attribution, runtime rerun, security or distribution acceptance.",
+  "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "localRunID": "hanlin-local-0804-ff770f81-20261208-02",
+  "originRunID": 48077466209,
+  "originAttempt": 1,
+  "inputs": {
+    "helper": {
+      "sizeBytes": 4086,
+      "sha256": "658e4d43fc5a61caef9fa9f627bf96f647f458fd30e3f06ff3aa1ef2295fb79f"
+    },
+    "sourceReceipt": {
+      "sizeBytes": 14088,
+      "sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09"
+    },
+    "specification": {
+      "sizeBytes": 1983,
+      "sha256": "91c0a90dc8030ab9ba722b7bd6311a6218d7d01e1c306d3c635a28860c2cc343"
+    },
+    "archives": [
+      {
+        "kind": "local",
+        "library": "LibSwipterm",
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip",
+        "sizeBytes": 24432993,
+        "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757"
+      },
+      {
+        "kind": "published0804",
+        "library": "LibSwipterm",
+        "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+        "sizeBytes": 24422555,
+        "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8"
+      },
+      {
+        "kind": "local",
+        "library": "LibSwiptermKernel",
+        "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwiptermKernel.xcframework.zip",
+        "sizeBytes": 30842556,
+        "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b"
+      },
+      {
+        "kind": "published0804",
+        "library": "LibSwiptermKernel",
+        "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip",
+        "sizeBytes": 30842714,
+        "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+      }
+    ]
+  },
+  "zipComparisons": [
+    {
+      "library": "LibSwipterm",
+      "wholeZIPIdentical": false,
+      "localMemberCount": 27,
+      "publishedMemberCount": 27,
+      "commonMemberCount": 27,
+      "onlyLocal": [],
+      "onlyPublished": [],
+      "identicalPayloadMembers": 23,
+      "differentPayloadMembers": [
+        "LibSwipterm.xcframework/Info.plist",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm"
+      ],
+      "differentMetadataMembers": [
+        "LibSwipterm.xcframework/Info.plist",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/Headers/LibSwipterm.h",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/Headers/Libswipterm.objc.h",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/Headers/Universe.objc.h",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/Headers/ref.h",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/Info.plist",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+        "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/Modules/module.modulemap",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/Headers/LibSwipterm.h",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/Headers/Libswipterm.objc.h",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/Headers/Universe.objc.h",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/Headers/ref.h",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/Info.plist",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm",
+        "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/Modules/module.modulemap",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Headers",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/LibSwipterm",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Modules",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Resources",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/Headers/LibSwipterm.h",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/Headers/Libswipterm.objc.h",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/Headers/Universe.objc.h",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/Headers/ref.h",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/Modules/module.modulemap",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/Resources/Info.plist",
+        "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/Current"
+      ],
+      "crcVerifiedToEOF": true
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "wholeZIPIdentical": false,
+      "localMemberCount": 18,
+      "publishedMemberCount": 18,
+      "commonMemberCount": 18,
+      "onlyLocal": [],
+      "onlyPublished": [],
+      "identicalPayloadMembers": 14,
+      "differentPayloadMembers": [
+        "LibSwiptermKernel.xcframework/Info.plist",
+        "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel"
+      ],
+      "differentMetadataMembers": [
+        "LibSwiptermKernel.xcframework/Info.plist",
+        "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/Headers/LibSwiptermKernel.h",
+        "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/Info.plist",
+        "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/Modules/module.modulemap",
+        "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/Headers/LibSwiptermKernel.h",
+        "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/Info.plist",
+        "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/Modules/module.modulemap",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Headers",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Modules",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Resources",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/Headers/LibSwiptermKernel.h",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/Modules/module.modulemap",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/Resources/Info.plist",
+        "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/Current"
+      ],
+      "crcVerifiedToEOF": true
+    }
+  ],
+  "summary": [
+    {
+      "baseline": "published0804",
+      "library": "LibSwipterm",
+      "platform": "macos-arm64",
+      "status": "PARSER_OR_LAYOUT_LIMITATION",
+      "error": "ValueError: Mach-O section count/name/order differs at member 000005.o",
+      "membersCompared": 7,
+      "wholeARIdentical": false,
+      "payloadIdenticalMembers": 0,
+      "nonMachOPayloadDifferences": [
+        "__.SYMDEF"
+      ],
+      "nonDWARFSectionDifferences": [
+        {
+          "member": "000000.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000000.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000001.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000001.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000002.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000002.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000003.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000003.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000004.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000004.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        }
+      ],
+      "relocationDifferences": [],
+      "differentSectionCounts": [
+        {
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "count": 5
+        },
+        {
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwipterm",
+      "platform": "ios-arm64",
+      "status": "PARSER_OR_LAYOUT_LIMITATION",
+      "error": "ValueError: Mach-O section count/name/order differs at member 000005.o",
+      "membersCompared": 7,
+      "wholeARIdentical": false,
+      "payloadIdenticalMembers": 0,
+      "nonMachOPayloadDifferences": [
+        "__.SYMDEF"
+      ],
+      "nonDWARFSectionDifferences": [
+        {
+          "member": "000000.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000000.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000001.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000001.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000002.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000002.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000003.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000003.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000004.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000004.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        }
+      ],
+      "relocationDifferences": [],
+      "differentSectionCounts": [
+        {
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "count": 5
+        },
+        {
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwipterm",
+      "platform": "ios-arm64-simulator",
+      "status": "PARSER_OR_LAYOUT_LIMITATION",
+      "error": "ValueError: Mach-O section count/name/order differs at member 000005.o",
+      "membersCompared": 7,
+      "wholeARIdentical": false,
+      "payloadIdenticalMembers": 0,
+      "nonMachOPayloadDifferences": [
+        "__.SYMDEF"
+      ],
+      "nonDWARFSectionDifferences": [
+        {
+          "member": "000000.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000000.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000001.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000001.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000002.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000002.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000003.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000003.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000004.o",
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        },
+        {
+          "member": "000004.o",
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": false
+        }
+      ],
+      "relocationDifferences": [],
+      "differentSectionCounts": [
+        {
+          "segment": "__LLVM",
+          "section": "__bitcode",
+          "count": 5
+        },
+        {
+          "segment": "__LLVM",
+          "section": "__cmdline",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwiptermKernel",
+      "platform": "macos-arm64",
+      "status": "COMPARED",
+      "error": null,
+      "membersCompared": 6,
+      "wholeARIdentical": false,
+      "payloadIdenticalMembers": 1,
+      "nonMachOPayloadDifferences": [
+        "__.SYMDEF SORTED"
+      ],
+      "nonDWARFSectionDifferences": [
+        {
+          "member": "runtime.c.o",
+          "segment": "__TEXT",
+          "section": "__text",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": true
+        },
+        {
+          "member": "runtime.c.o",
+          "segment": "__LD",
+          "section": "__compact_unwind",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        }
+      ],
+      "relocationDifferences": [
+        {
+          "member": "runtime.c.o",
+          "segment": "__TEXT",
+          "section": "__text"
+        },
+        {
+          "member": "runtime.c.o",
+          "segment": "__DWARF",
+          "section": "__debug_line"
+        },
+        {
+          "member": "image.c.o",
+          "segment": "__DWARF",
+          "section": "__debug_line"
+        },
+        {
+          "member": "stack.S.o",
+          "segment": "__DWARF",
+          "section": "__debug_info"
+        }
+      ],
+      "differentSectionCounts": [
+        {
+          "segment": "__TEXT",
+          "section": "__text",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_loc",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_info",
+          "count": 3
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_ranges",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_str",
+          "count": 2
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__apple_names",
+          "count": 2
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__apple_types",
+          "count": 2
+        },
+        {
+          "segment": "__LD",
+          "section": "__compact_unwind",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_line",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwiptermKernel",
+      "platform": "ios-arm64",
+      "status": "COMPARED",
+      "error": null,
+      "membersCompared": 6,
+      "wholeARIdentical": false,
+      "payloadIdenticalMembers": 1,
+      "nonMachOPayloadDifferences": [
+        "__.SYMDEF SORTED"
+      ],
+      "nonDWARFSectionDifferences": [
+        {
+          "member": "runtime.c.o",
+          "segment": "__TEXT",
+          "section": "__text",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": true
+        },
+        {
+          "member": "runtime.c.o",
+          "segment": "__LD",
+          "section": "__compact_unwind",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        }
+      ],
+      "relocationDifferences": [
+        {
+          "member": "runtime.c.o",
+          "segment": "__TEXT",
+          "section": "__text"
+        },
+        {
+          "member": "runtime.c.o",
+          "segment": "__DWARF",
+          "section": "__debug_line"
+        },
+        {
+          "member": "image.c.o",
+          "segment": "__DWARF",
+          "section": "__debug_line"
+        },
+        {
+          "member": "stack.S.o",
+          "segment": "__DWARF",
+          "section": "__debug_info"
+        }
+      ],
+      "differentSectionCounts": [
+        {
+          "segment": "__TEXT",
+          "section": "__text",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_loc",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_info",
+          "count": 3
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_ranges",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_str",
+          "count": 2
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__apple_names",
+          "count": 2
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__apple_types",
+          "count": 2
+        },
+        {
+          "segment": "__LD",
+          "section": "__compact_unwind",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_line",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwiptermKernel",
+      "platform": "ios-arm64-simulator",
+      "status": "COMPARED",
+      "error": null,
+      "membersCompared": 6,
+      "wholeARIdentical": false,
+      "payloadIdenticalMembers": 1,
+      "nonMachOPayloadDifferences": [
+        "__.SYMDEF SORTED"
+      ],
+      "nonDWARFSectionDifferences": [
+        {
+          "member": "runtime.c.o",
+          "segment": "__TEXT",
+          "section": "__text",
+          "payloadChanged": true,
+          "sizeChanged": true,
+          "relocationsChanged": true
+        },
+        {
+          "member": "runtime.c.o",
+          "segment": "__LD",
+          "section": "__compact_unwind",
+          "payloadChanged": true,
+          "sizeChanged": false,
+          "relocationsChanged": false
+        }
+      ],
+      "relocationDifferences": [
+        {
+          "member": "runtime.c.o",
+          "segment": "__TEXT",
+          "section": "__text"
+        },
+        {
+          "member": "runtime.c.o",
+          "segment": "__DWARF",
+          "section": "__debug_line"
+        },
+        {
+          "member": "image.c.o",
+          "segment": "__DWARF",
+          "section": "__debug_line"
+        },
+        {
+          "member": "stack.S.o",
+          "segment": "__DWARF",
+          "section": "__debug_info"
+        }
+      ],
+      "differentSectionCounts": [
+        {
+          "segment": "__TEXT",
+          "section": "__text",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_loc",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_info",
+          "count": 3
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_ranges",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_str",
+          "count": 2
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__apple_names",
+          "count": 2
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__apple_types",
+          "count": 2
+        },
+        {
+          "segment": "__LD",
+          "section": "__compact_unwind",
+          "count": 1
+        },
+        {
+          "segment": "__DWARF",
+          "section": "__debug_line",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "baseline": "published0804",
+      "library": "LibSwipterm",
+      "platform": "macos-arm64",
+      "baselineARSHA256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+      "localARSHA256": "1c0d2f1c96e90e39da22f18368d66c5c943fbfae630476150fc8b38bb5e078e7",
+      "wholeARIdentical": false,
+      "status": "PARSER_OR_LAYOUT_LIMITATION",
+      "members": [
+        {
+          "index": 0,
+          "name": "__.SYMDEF",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "76db4b8da707592942233ea89da5794174ea4be42eb6b06cebab5765769741ab",
+          "localPayloadSHA256": "6f79fc526df84abb14e9980a11b00a79014744ed5193d0a66c261065d942a2f9",
+          "kind": "NON_MACHO"
+        },
+        {
+          "index": 1,
+          "name": "go.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "243e5c717d90d913931917b309b748dac90f8d4997a1deefd2695f24eccd8a95",
+          "localPayloadSHA256": "0182bf9e07324811d73e1fbe6d4ef10409bdc1631baaf5c2d6e9c38774280292",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        },
+        {
+          "index": 2,
+          "name": "000000.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "ba619f8e333552eaa5f71dd9b53c3763fee79de56a879222fc95bbd8c9262c63",
+          "localPayloadSHA256": "07a1485af66c692ffd40b54bf140b993839da8b0682266b9ddf3361dd9fd4b4c",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 42304,
+                "sha256": "9e4c7f3b46490c2399d777fdd82c35a7253181206c12d6c397f6fc8e5693d11d",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 42304,
+                "sha256": "6fec0f66f731a56ff0cf15aad86733eded5d281b1c4fe16b44aec108d794aecd",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 386,
+                "sha256": "5b0668490d601ded4330debb254c95a1f730e5c3659e31ddbe1506ab0fc4ebcb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 518,
+                "sha256": "e4351ff0e0c488fb810ef0bf2731fa0d27786aa9c0cc3645e43fa7f800d0b902",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "000001.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "60fefc227fb8f7f3733f47058a12682db0c175816f8004c6daee2ed30b5cee7a",
+          "localPayloadSHA256": "f92fca4e9ebfa688e5ad7e6db2e39ade33af51411720a6dd4bc8a058ce524840",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4544,
+                "sha256": "806caf54fef77bc7b27a9c2d481f101f46851698ed99c6aa5037fdd52e31cc3d",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4544,
+                "sha256": "ad37768878b7f44dcde1c24eae45d8c7b8f7ffb860d2c02ab913a6e9b5388368",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 386,
+                "sha256": "5b0668490d601ded4330debb254c95a1f730e5c3659e31ddbe1506ab0fc4ebcb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 518,
+                "sha256": "e4351ff0e0c488fb810ef0bf2731fa0d27786aa9c0cc3645e43fa7f800d0b902",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "000002.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "0a518ff86a6ca6f37b6c37311eb80ea0edb2fb7c1bdb30ec9b748cbfbbf46163",
+          "localPayloadSHA256": "d851f960b5297c4b64843edc2dc18ecef61ca2e2a2fed5b4c39daf004402d342",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4336,
+                "sha256": "cff3cc6ca7bbe7c85ffb5383a689054189edcbe5f5d97f416832a7c6d385a7b4",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4320,
+                "sha256": "cc1e1a935df34e1ba23cfe38193e6569650df48c1ce7d5c16d83257276aa3488",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 386,
+                "sha256": "5b0668490d601ded4330debb254c95a1f730e5c3659e31ddbe1506ab0fc4ebcb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 518,
+                "sha256": "e4351ff0e0c488fb810ef0bf2731fa0d27786aa9c0cc3645e43fa7f800d0b902",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "000003.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "c71937ca94ac500eec4b9f987a62ad5a6a98e93a34233fccdabf7a565ac934e8",
+          "localPayloadSHA256": "f5f900ca9d79cb0607aeef8101a784da8f22efcf45b9c70236a91ae3d6283062",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4176,
+                "sha256": "4680958c27f6c0d2783286d961d309d8ce32cf8210062dffeb3155d077db0ab4",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4176,
+                "sha256": "5dce3bcdc4eaa6d35a0be9273c8e7133a55b610f53cb000b4f1f36e5fa428f5c",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 386,
+                "sha256": "5b0668490d601ded4330debb254c95a1f730e5c3659e31ddbe1506ab0fc4ebcb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 518,
+                "sha256": "e4351ff0e0c488fb810ef0bf2731fa0d27786aa9c0cc3645e43fa7f800d0b902",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "000004.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "c2fa6fa86c3e4b0502f30d30c780fce1354cace3fa3f1d5a5f5b579baf260470",
+          "localPayloadSHA256": "61abf622008a710e28c6a2c8faaae166ebb51712508be354ae33003b2c20d497",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3888,
+                "sha256": "cd40a3d618c7d497cda93c79225806654b9edc13d7779139a63745626e751c85",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3888,
+                "sha256": "59516b8f9feb4693716ac8cf6fbc07ccb8d02009a93978b05a456b3a59a377fb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 386,
+                "sha256": "5b0668490d601ded4330debb254c95a1f730e5c3659e31ddbe1506ab0fc4ebcb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 518,
+                "sha256": "e4351ff0e0c488fb810ef0bf2731fa0d27786aa9c0cc3645e43fa7f800d0b902",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        }
+      ],
+      "error": "ValueError: Mach-O section count/name/order differs at member 000005.o"
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwipterm",
+      "platform": "ios-arm64",
+      "baselineARSHA256": "70e96034cec4d0914027237e381281c01c27139d37a2684d0506d43619576157",
+      "localARSHA256": "5f96b33d3d2b135aa2c931a3c4c067b42ea93eaaa6e50e72aaf097d387c7d4eb",
+      "wholeARIdentical": false,
+      "status": "PARSER_OR_LAYOUT_LIMITATION",
+      "members": [
+        {
+          "index": 0,
+          "name": "__.SYMDEF",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "a34ce5bad022a244f1a1e1b13d6d74512be6f81c1d958f309d18e6da21a31078",
+          "localPayloadSHA256": "2a14c59e37bfa88946d727d641d56176ce1813fd7d3fc643f09d1f245e350b6f",
+          "kind": "NON_MACHO"
+        },
+        {
+          "index": 1,
+          "name": "go.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "34261273ce4986104d75f112bf8b1413bc1e379c3fe8e7484d6394a2432fed01",
+          "localPayloadSHA256": "475ae800c277fd8c8daee5492d6489907453030edf43e02c02c0ad3077b899ee",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        },
+        {
+          "index": 2,
+          "name": "000000.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "01dd6e91271856bc5e9d0ecce94c5e3bae92167170ce87f6d96e12714a2afc8e",
+          "localPayloadSHA256": "3e3e0f4c63b51e410e1a04446df91909664248aac5b381f4884c065e723f3e15",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 41248,
+                "sha256": "a14cdebcb14f2da2090537ddbd81eaf6d3e25c77259214de92f075f4e162d922",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 41232,
+                "sha256": "af69e2e82ba665b7ebb299b60badea29079e88202dc59748127d8d7576002035",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 383,
+                "sha256": "6a3bbc60a941b4ac6a32864bb0a0c3708bc39740e6112052301b813793c3af28",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 519,
+                "sha256": "bd8fbf2d27544a31dc0d1d925afb8ef60c61d3191a3bffbdf9e3ab8c17fb27df",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "000001.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "65bcfc5c91d0010c87115d8684814ff5fa28412d7c46e97f28eb889a2d50ad1d",
+          "localPayloadSHA256": "8d5543450a1dafe1294f3f87dcb8615538155b347a57b93c5fcfe312c01e4327",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3808,
+                "sha256": "e74a7419ed3ebab21210f41890ed22ae2784399482a6a258f439c103471707f1",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3808,
+                "sha256": "48b42ee5cbc0057ee67f74ce7d83392393ece28a6c0f988d524bd31c7c0b21b2",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 383,
+                "sha256": "6a3bbc60a941b4ac6a32864bb0a0c3708bc39740e6112052301b813793c3af28",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 519,
+                "sha256": "bd8fbf2d27544a31dc0d1d925afb8ef60c61d3191a3bffbdf9e3ab8c17fb27df",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "000002.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "4ab3e94d0402dbe2d0d298a7f8e71752897fa784d1881a5d5eed2bf125e92ad2",
+          "localPayloadSHA256": "f748ae9d700eb44e0249b3cff394702c5e38e09d4dd307f00394499abf5755f0",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3584,
+                "sha256": "e471d243ad13193a53c1c6d1413d0783385022145b6e75b361b491a5240b4609",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3584,
+                "sha256": "f364c6bf38ceab3abb2ae0264680a0d620dae90e5868f20d078383bcac6d6d0b",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 383,
+                "sha256": "6a3bbc60a941b4ac6a32864bb0a0c3708bc39740e6112052301b813793c3af28",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 519,
+                "sha256": "bd8fbf2d27544a31dc0d1d925afb8ef60c61d3191a3bffbdf9e3ab8c17fb27df",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "000003.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "e901d45521cc1ada27a1fa11efc584481c1531b51979b2e6ca56d47118bfe87a",
+          "localPayloadSHA256": "72c025d80fc9116474d8b5944458c44b988679df23946b798e308e6e13c63215",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3440,
+                "sha256": "a09fe23ad92b679de90de94200fae06e0439c31d0bbd39afd92b54685f21dec5",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3440,
+                "sha256": "c7c5f3dbe1d2d82b025c88a6939bfccf8b45e2d1c180bc7a0fd3c8e89219c92a",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 383,
+                "sha256": "6a3bbc60a941b4ac6a32864bb0a0c3708bc39740e6112052301b813793c3af28",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 519,
+                "sha256": "bd8fbf2d27544a31dc0d1d925afb8ef60c61d3191a3bffbdf9e3ab8c17fb27df",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "000004.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "766163342d9cb96589a7cbb7d2248896573988379c9be70b52de37fb50d020e3",
+          "localPayloadSHA256": "b156d19fe81a078269247366b218e53292b46c9f267f0d21addba4c0d0343476",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3152,
+                "sha256": "d72b1b1ed0fc9a01e7765ce914d01577a25c02ec7034cb53ad71cd26a12d2fbe",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3136,
+                "sha256": "7184311ee88fca11ad0354e51cc359116cb3093b6ca8343f4ac302d882241349",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 383,
+                "sha256": "6a3bbc60a941b4ac6a32864bb0a0c3708bc39740e6112052301b813793c3af28",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 519,
+                "sha256": "bd8fbf2d27544a31dc0d1d925afb8ef60c61d3191a3bffbdf9e3ab8c17fb27df",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        }
+      ],
+      "error": "ValueError: Mach-O section count/name/order differs at member 000005.o"
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwipterm",
+      "platform": "ios-arm64-simulator",
+      "baselineARSHA256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33",
+      "localARSHA256": "23da89cc869c2409e84dc25483c5694393157608dc906e722f084b9f73f3ed25",
+      "wholeARIdentical": false,
+      "status": "PARSER_OR_LAYOUT_LIMITATION",
+      "members": [
+        {
+          "index": 0,
+          "name": "__.SYMDEF",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "df3d6c3720e429034b3cfefd39c980026f74209061682c9ba83a9052abb6edb1",
+          "localPayloadSHA256": "ef17eab1c4ef6c988879c74a1c8fca21140ff8da00fa869a4dc2e19367392c17",
+          "kind": "NON_MACHO"
+        },
+        {
+          "index": 1,
+          "name": "go.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "d09cba7cbd76ff1ba3a6aec31867e7eaee807a6f3009a60b5e1cb198ed4fcdeb",
+          "localPayloadSHA256": "ea677d71643245cefaf11016a0551745ae1c3d867382e4314cd4eed0adfbcfa5",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        },
+        {
+          "index": 2,
+          "name": "000000.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "356628488a48407c252adc6610bf0100f3ff45cbd976291282e946f8bf5e42cf",
+          "localPayloadSHA256": "b67039f2c17581ae8447ed3f8099d03dff0d794936050212c8320f407c5d75ad",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 42160,
+                "sha256": "223287a00c53c10fbdb64df9879ab2aff3d9c1f9e21188064db8c106678022a1",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 42160,
+                "sha256": "1d78857e703121c6bca14d7691d91a261b650bfe48050044929e46839f1134ba",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 393,
+                "sha256": "860317241f6f6471027436d0f4a65608e32b6384dd82830e858358e4fc81cf75",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 543,
+                "sha256": "4a886437977cd6e98491803943d4a22ebf5cb14fbec4656f751a8f8a5fa19c25",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "000001.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "35cd12010b72d98928e95d84181de04a655917baec13cb5e5c27beaf337483c9",
+          "localPayloadSHA256": "bfc86600c34fccd3e2e1f134b20e8eb196bfc5405ccc65dbca4f31626809d675",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4464,
+                "sha256": "41bac9e9b8840eb7adbad3ecc1c46eac4beffd2de7a5ceadd85daf7af823ab8a",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4448,
+                "sha256": "18b5e5de77d5286be8ba4562984a86b5874a7797da3d7abf0f8cad334179974d",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 393,
+                "sha256": "860317241f6f6471027436d0f4a65608e32b6384dd82830e858358e4fc81cf75",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 543,
+                "sha256": "4a886437977cd6e98491803943d4a22ebf5cb14fbec4656f751a8f8a5fa19c25",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "000002.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "e15982cedf36d9f814c409d3f8587ada412ff3da5dcefce6224549bedc660ea8",
+          "localPayloadSHA256": "6009a0e57e85a36bc621122c8ee6edc3d50044c228f205db3c1a7df198a1e63c",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4240,
+                "sha256": "d4dbabd8fcf1ae714915c20f1845698d7276ad1472933c103c0e748cb76072db",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4224,
+                "sha256": "d351515010ef000bb226e4cf403b049b32d0b6d9db36a6ef2380f0726ea9e81c",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 393,
+                "sha256": "860317241f6f6471027436d0f4a65608e32b6384dd82830e858358e4fc81cf75",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 543,
+                "sha256": "4a886437977cd6e98491803943d4a22ebf5cb14fbec4656f751a8f8a5fa19c25",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "000003.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "50b6ab7b92d4e709703b7e884adf19adc1a73d45f78223400a28a1cd2a04f008",
+          "localPayloadSHA256": "4e4d9fb09e5b96a27704a10284236e7c0df03b03afd28a1ae1558f131b8281e7",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4096,
+                "sha256": "af5943d3a543563aca64d2feabd1f9d98f913bd33e214780964a4198729e4a18",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 4080,
+                "sha256": "ecb1f4bd62e1e4abf0d6e803d53189e6f84b6ec766c285750b74cd4f874db46d",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 393,
+                "sha256": "860317241f6f6471027436d0f4a65608e32b6384dd82830e858358e4fc81cf75",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 543,
+                "sha256": "4a886437977cd6e98491803943d4a22ebf5cb14fbec4656f751a8f8a5fa19c25",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "name": "000004.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "0ea8d8e20c32b37fd53adbd907dbb61353fd665943c50fd3e6c3c620ad44e68f",
+          "localPayloadSHA256": "980becc3396041d74912c49a23ce59cfe2e3a3bd4dd4c181abb6bf86afcd4d06",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3792,
+                "sha256": "7854db4ddd7558a875ac0b18f2cc8bcd32293233f60c9761153b2c6ea05d8335",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__bitcode",
+                "size": 3792,
+                "sha256": "c1339aade46962ba980f77b8de8fbb2684faef84c329696481e4b3418bf713dd",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 393,
+                "sha256": "860317241f6f6471027436d0f4a65608e32b6384dd82830e858358e4fc81cf75",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__LLVM",
+                "section": "__cmdline",
+                "size": 543,
+                "sha256": "4a886437977cd6e98491803943d4a22ebf5cb14fbec4656f751a8f8a5fa19c25",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            }
+          ]
+        }
+      ],
+      "error": "ValueError: Mach-O section count/name/order differs at member 000005.o"
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwiptermKernel",
+      "platform": "macos-arm64",
+      "baselineARSHA256": "6ec3818bddc8e692ba7e4264375b3eea301c3fcabbe9cec1173f8538bd142eb1",
+      "localARSHA256": "90f4d0e1144a9b5c0d202ebf0ea643626ce9ca94ae9d0422b76b218094c92d41",
+      "wholeARIdentical": false,
+      "status": "COMPARED",
+      "members": [
+        {
+          "index": 0,
+          "name": "__.SYMDEF SORTED",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "5ca746aa7cd91324bd8be102931edd12e2c7ad3141cb3bd946d663c47f466ca0",
+          "localPayloadSHA256": "282fa1fc979068be2ea101e2e578fb89ac57a4172c294d3bbdc3f20783172c4a",
+          "kind": "NON_MACHO"
+        },
+        {
+          "index": 1,
+          "name": "vmlinux.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "53626095432e36879eca6dcc1bcdf0990ee89735a62f8ac95721b3001ede0b42",
+          "localPayloadSHA256": "9e22b3645a48133cc9eb3525208672ff079abf4ed3ed7ff1a33c40cb01dad37f",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        },
+        {
+          "index": 2,
+          "name": "runtime.c.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "ed686adb0cfd53aad240d342f81f9747283e33695bd611fc868b02242783ba1d",
+          "localPayloadSHA256": "6720146f8c245bf6857fed5777a6196854825275c20b91f63c56aba19f65dc89",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__TEXT",
+                "section": "__text",
+                "size": 4916,
+                "sha256": "8d9ea71014daf60e20268d17f721a2679a2311d6ee5284ae7b7cb7c9dee7faea",
+                "relocationsSHA256": "825136ad4fe118950a6309d02ff15e7679a8ea3598c4c1db858becc583c2b125",
+                "relocationCount": 235
+              },
+              "local": {
+                "segment": "__TEXT",
+                "section": "__text",
+                "size": 4872,
+                "sha256": "137073edb47a5bbf29a7c2bf1f6d9883cb40a4afa9aba068f28b32a52d50da98",
+                "relocationsSHA256": "4b2ec2d3f71fb4146c513c9ad956cf8c47f073603cb9d9175d6c5ae2c2f365a4",
+                "relocationCount": 230
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_loc",
+                "size": 5265,
+                "sha256": "6e0a34ed74903d59860ef10da954e4fac548c371e054a7d267ccbc57b13b9508",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_loc",
+                "size": 5227,
+                "sha256": "453036b005a485f8481b76320d0d5843392a57948c84c0f243c7dcd31b2aa7c4",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 11639,
+                "sha256": "0684ada6ff0b831a44043bd85c4fe116b1fb3e86b9111b1d72bcb317e66604c0",
+                "relocationsSHA256": "091f214a93057821e3f2d0a492ff856c29ba12f49a0ed61ce765cbb4b5b7e775",
+                "relocationCount": 184
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 11639,
+                "sha256": "515aa4b2c82dcb6de401c26f0e0257eea1e46c3a6929589ab67099bf5a844ddb",
+                "relocationsSHA256": "091f214a93057821e3f2d0a492ff856c29ba12f49a0ed61ce765cbb4b5b7e775",
+                "relocationCount": 184
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_ranges",
+                "size": 240,
+                "sha256": "d953f467d80fb096e1839b387eb5216d5446e074f46ca331f1a19ac3920b2f28",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_ranges",
+                "size": 240,
+                "sha256": "dfa47100719582e4d00043921956473b172e556ea09685c7bba9a1133cba9a0a",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 5786,
+                "sha256": "69e5988bca4c298746d245f31687fe8c387750e39553a84bc44f8aa2e6d6abc5",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 5804,
+                "sha256": "ace2d9f10135b74e81ae19fcdd6b0782723fafd4f1a537214505e32ac5021403",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 1456,
+                "sha256": "f2741fe53d78118ec781f70376a167d77b9e1e189709f682952da9550f2d7462",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 1456,
+                "sha256": "fac0b8592eea9ad58665ba95fb9c54abe2f2df3b8e026300c1b439ede6572756",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 3214,
+                "sha256": "db3316024dac719626e385da6c4163e8487940de97879823b3e7d7ff9dfecdee",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 3214,
+                "sha256": "b3aaa0f45183a02ac1b8416724888f7863ae74fd8c97bfb6b302754982ee95c6",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LD",
+                "section": "__compact_unwind",
+                "size": 1152,
+                "sha256": "ab8924837ee63c132cb3df93c2b49c680cfb0089dae87047017483aaa22afbf5",
+                "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+                "relocationCount": 36
+              },
+              "local": {
+                "segment": "__LD",
+                "section": "__compact_unwind",
+                "size": 1152,
+                "sha256": "71152f815cbf8f10c0587d8fb3610e091b544b75e19dfbadafdbf7c0182e499f",
+                "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+                "relocationCount": 36
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 4855,
+                "sha256": "9bed6dd6d86c82bdb1d9aa8f726975ed95ff761e4f6af0c0737b4f1dc2122f60",
+                "relocationsSHA256": "93ea39d122d3288f8161c16189fe04bde0e1a25f90111c86e80c3cdd5a859019",
+                "relocationCount": 1
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 4782,
+                "sha256": "01306bd9fb4badd13e3adf057601cecbcd6d4e4d3eb1dff486d37a541da747b4",
+                "relocationsSHA256": "0680c2c3ab906b459964c2a80decda992dece70171b06f0d3f8409f79acd3af3",
+                "relocationCount": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "image.c.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "db0915ca981c1e846d6b3d991040964872be8315a627a7e5b0bee0ae89778783",
+          "localPayloadSHA256": "6caa698cc58a2f663264bb8b2e303fe4c42251e972db72acd3715063aaa7e9b1",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 183,
+                "sha256": "012be2a69b372b8dbfb8e76c45e94df19691c040cce9e5c8dba3c0d446238209",
+                "relocationsSHA256": "0fc02da5b4f4b061b308a41061da3a3fd4047afb406b0afb0834bd55688a8f50",
+                "relocationCount": 4
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 183,
+                "sha256": "8897910936717906332d529757db73cf200a983b5ff1661fb040fa9555fb053c",
+                "relocationsSHA256": "0fc02da5b4f4b061b308a41061da3a3fd4047afb406b0afb0834bd55688a8f50",
+                "relocationCount": 4
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 311,
+                "sha256": "911e9762eed9a64aa937f7539d2db1747359114d7d56695c152f2571d27ace14",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 329,
+                "sha256": "71869592f727a268ee12250614cd1652b718611b261c972f3ffab30c09cad719",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 88,
+                "sha256": "409dd0060e19762a87e8f974329214a3dee758849674da9815e6009151c62d30",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 88,
+                "sha256": "a2a215facc0bde347ff34c55617cd80ab575bd88cc616743d243a6869eec5e4e",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 133,
+                "sha256": "5e4e236384330cdba378a28c3c3fc5cccaa2b09a0ebc8d06aa55f9bdd29c581f",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 133,
+                "sha256": "5a727a3ec1d9ce1cd7c1189f5f26ef0c8755185467c1b4cf6f805765b25de1f9",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 399,
+                "sha256": "a719ec36c7ba9afcc131655bab28d2fcdc3c475d51a01c047a6d9f382029421e",
+                "relocationsSHA256": "807d1cd779811c53670d21d6451d5d282118ecaefc1adf6cdac6614e74754b47",
+                "relocationCount": 1
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 389,
+                "sha256": "ca1d1dea82936acffa712735e4a67ba4988857b2f41f658b48100180df619785",
+                "relocationsSHA256": "fdc5640046d5d1a02cc229f5f2c712f5860dbf65459cc48ea7370cfa9e17d15b",
+                "relocationCount": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "stack.S.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "a900d1be6ba458fa127afd27fe9ecbc355509b32859246d1bdc0bd5745d75637",
+          "localPayloadSHA256": "6a721d3227211d73be8375edeb91fb6339080d9fff326e8a4d27749bf0a4db6b",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 1606,
+                "sha256": "f5501d290dc022614d3893f0e398776f3fcc5dfbab4587635d5d76f15cfdbc95",
+                "relocationsSHA256": "56a23b79c3dae740a05c5d5e333b39553b53800e27c1b4f56c112f9e56037ff6",
+                "relocationCount": 39
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 1629,
+                "sha256": "bb01b32bb3ad09fe45756cae767f4f62441d6ce40a843a390175e1abe21ab480",
+                "relocationsSHA256": "8ca33338a746026a8d84dd297a1d85b6f6346f285065ad53f2ab0b0dc92ae63b",
+                "relocationCount": 39
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "modules.S.o",
+          "payloadIdentical": true,
+          "baselinePayloadSHA256": "5af75a0029be47f2657e09161cf60d805ba9cb12c4decd4197e57bfe04ace140",
+          "localPayloadSHA256": "5af75a0029be47f2657e09161cf60d805ba9cb12c4decd4197e57bfe04ace140",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        }
+      ]
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwiptermKernel",
+      "platform": "ios-arm64",
+      "baselineARSHA256": "86ed30cddc26cf1b4d6413e5f85380bcb02d9d2d7e25db12bb5da25996e11a54",
+      "localARSHA256": "b450335431f5199bf418ee221dd15adbf1454263337116a44148afad0902f583",
+      "wholeARIdentical": false,
+      "status": "COMPARED",
+      "members": [
+        {
+          "index": 0,
+          "name": "__.SYMDEF SORTED",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "00853cc171fa7fb0398c6b1aabe1da52d8ceacf6e2a1e9bebda6bce5f914afb0",
+          "localPayloadSHA256": "e05622a196458efeb03a1955297a2cea2f1ea1a93711d6c5f29a24b4d56e7985",
+          "kind": "NON_MACHO"
+        },
+        {
+          "index": 1,
+          "name": "vmlinux.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "9a9c927333796fdf9f7eb919b9624a5a32964af4725670bb79d4e8cb79017bd9",
+          "localPayloadSHA256": "ba2c4233e9e11d71ce37d71602cf21cdec114968055e55d332db5dba18a694f4",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        },
+        {
+          "index": 2,
+          "name": "runtime.c.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "56c472807da3281c44dba58bdc033a63f7d8ec63495f8f3de5c864e2dd02bbbe",
+          "localPayloadSHA256": "aa748fc02a088b8b0b87142359cb8f23eda43c24016ee68e195721b854860dc0",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__TEXT",
+                "section": "__text",
+                "size": 5060,
+                "sha256": "5dd3fe6406b7a2d043687af910890f52d018620e5735f0ef324f1d80864fff13",
+                "relocationsSHA256": "508475d026b06dd40132388b98eb6ab9d3a13ab712c6d935ea4242c2165d5c42",
+                "relocationCount": 235
+              },
+              "local": {
+                "segment": "__TEXT",
+                "section": "__text",
+                "size": 5016,
+                "sha256": "848e0da00fe56d9cc1ca1d3e2335611af57d8b5f92a9f07f2d881112df23dfe3",
+                "relocationsSHA256": "f43d9fb1190ab649b5c264af48c74ba4eb42aa6757a7b6360dfdee0bfe0776a3",
+                "relocationCount": 230
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_loc",
+                "size": 5176,
+                "sha256": "69e282389c33ca5ef3ca61897cb48b8764f890c1a9a71e37e9b8ca13f17ba53e",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_loc",
+                "size": 5138,
+                "sha256": "abeb4eff56e86ad548df6b8ceb283dffab7bd1f915f31cd90500cee17f36c00b",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 11629,
+                "sha256": "191f96bdf8d966554c709532964f42f5d94d77a2c7b2cc7185a91a13a6410393",
+                "relocationsSHA256": "504e8562b30ff2c021f5f6be325b52b97df8cf794a6e51a61dd8a3e2ca48c498",
+                "relocationCount": 185
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 11629,
+                "sha256": "4ab9d4a514b6ad56a66ca2bae7fce851427f9bae888624f712a1a449eba23839",
+                "relocationsSHA256": "504e8562b30ff2c021f5f6be325b52b97df8cf794a6e51a61dd8a3e2ca48c498",
+                "relocationCount": 185
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_ranges",
+                "size": 192,
+                "sha256": "378919d60362dc2c896ba848e596603d7bc0343d3fa08b3427df057e2e1b1a02",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_ranges",
+                "size": 192,
+                "sha256": "1f5a9286ea297cf844fa138f4c959c02ea0f0e9340a910eeacf539e6333a10a4",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 5792,
+                "sha256": "8151ec43fcedc2e2cc4af61f55fd7b81506281640b2e0dcfc4593b21e0204024",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 5810,
+                "sha256": "a01b467bbc1be27372802b6f6a747ca7f1ea1f977ad0d190f585b0c852555648",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 1456,
+                "sha256": "1f9c7ebfc32c2e774cd7189aa6b72f7e89d3eb1becefa57ddf0f1a70d3fe57e2",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 1456,
+                "sha256": "e8a59d92f7d8c3a6177612fb2ce8d64f4d9818b57a1e1daa3724b2e5782888ea",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 3214,
+                "sha256": "afed50e884ba3d864ca5eca21e7cf522e507f7584a2fdb68b9491b62f7fb2608",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 3214,
+                "sha256": "d0c9dd3105d89756d3ed974b670574a8f2d1348356b4a1eed044aaea676b4c3d",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LD",
+                "section": "__compact_unwind",
+                "size": 1152,
+                "sha256": "118819fe0c86261f2a5e0e33b30496e60d85da5f9f72534da270c6c87246f6da",
+                "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+                "relocationCount": 36
+              },
+              "local": {
+                "segment": "__LD",
+                "section": "__compact_unwind",
+                "size": 1152,
+                "sha256": "18cfaeb6a3b0336e418329a6cd95625577b8e08ef910433d0427b261a08cf8f7",
+                "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+                "relocationCount": 36
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 4857,
+                "sha256": "74e04f5c838781b7bbb2571bd0f59f620166c34154d38c602e9f921dfef219ed",
+                "relocationsSHA256": "b5f10981f90e4f0d86ef4986290dd1026bd893a0909480cd06081c1c8b70de35",
+                "relocationCount": 1
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 4784,
+                "sha256": "1866cc65856ee5c6de29a91118507a2ca033aea6f591cf3305e5dd265e86c60a",
+                "relocationsSHA256": "d071e9c1591a3e83025bc6e3b502837328754db405998bb4ebdca3199332ea46",
+                "relocationCount": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "image.c.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "a8e5d208b342e48e1f87a6a18c0ba4f781baccfd65086c114df1c5c988f7c888",
+          "localPayloadSHA256": "3077bbbf1defcac9476b0ac871304c76950139b8a18a29d2b6045e1b83282f5b",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 183,
+                "sha256": "125d8d3a54cf1edeaef25f5d69d202893485282b64aa24b08cfccdc1ae31fc13",
+                "relocationsSHA256": "0fc02da5b4f4b061b308a41061da3a3fd4047afb406b0afb0834bd55688a8f50",
+                "relocationCount": 4
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 183,
+                "sha256": "2747444016285913b423a022385dac43166f279cf224870161b12c516bd88aa4",
+                "relocationsSHA256": "0fc02da5b4f4b061b308a41061da3a3fd4047afb406b0afb0834bd55688a8f50",
+                "relocationCount": 4
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 317,
+                "sha256": "295231707508c416d8e9f238e6a1a8ca7b60d418f965991db4df43d6f6efa913",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 335,
+                "sha256": "c33701411c7c105d5494350a50478c9bce7678b5fc0a558d6234468376fd2229",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 88,
+                "sha256": "a51cdc8577f768a9fa15bb6faac96057157a0fc320c99ce86d4919f0e70b8fb1",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 88,
+                "sha256": "86bc40237378a93fd1cf119d65772eb4650e464cf8244f7119b4d6bee0766987",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 133,
+                "sha256": "f26372b70e397c61a64ae8be75a8e8bc7a4678ca3d9297ba8c6c611e153b1613",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 133,
+                "sha256": "e9cb667bee367abcafabf1aaa0691f175b6fdaf60865ca658fa5e18f763b4ce5",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 403,
+                "sha256": "1462917f936d1718aeb313beb7c9c51d5063306be55828aa7b5e91a4c40f2880",
+                "relocationsSHA256": "0cb79ccf3f00ee0af823a8f7238bee368b179312dbdddae34b8fd777678060ad",
+                "relocationCount": 1
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 393,
+                "sha256": "f7b7ece48fe1485033f702ba914c198b823294918b5ccd13aa74fc2152f3cb36",
+                "relocationsSHA256": "cbc51f21311594309a8881c079861789e575c071c113c7736859983a8862d248",
+                "relocationCount": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "stack.S.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "d0ee2302d7bdd67e8420ab601aa1e98e65dd8c4518efdec7fe60664d8e7eca6c",
+          "localPayloadSHA256": "1458cecd0a3ad087b252f371707aaaa59b7105cc96721a5542c51d1b6df99e44",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 1606,
+                "sha256": "f5501d290dc022614d3893f0e398776f3fcc5dfbab4587635d5d76f15cfdbc95",
+                "relocationsSHA256": "56a23b79c3dae740a05c5d5e333b39553b53800e27c1b4f56c112f9e56037ff6",
+                "relocationCount": 39
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 1629,
+                "sha256": "bb01b32bb3ad09fe45756cae767f4f62441d6ce40a843a390175e1abe21ab480",
+                "relocationsSHA256": "8ca33338a746026a8d84dd297a1d85b6f6346f285065ad53f2ab0b0dc92ae63b",
+                "relocationCount": 39
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "modules.S.o",
+          "payloadIdentical": true,
+          "baselinePayloadSHA256": "fc57e6461e04f7e60d59be2df059c166a28b055bc0b27b9b68b68741f01df13d",
+          "localPayloadSHA256": "fc57e6461e04f7e60d59be2df059c166a28b055bc0b27b9b68b68741f01df13d",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        }
+      ]
+    },
+    {
+      "baseline": "published0804",
+      "library": "LibSwiptermKernel",
+      "platform": "ios-arm64-simulator",
+      "baselineARSHA256": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037",
+      "localARSHA256": "3bf864b8b6514236f13a754398084db309acfc763533aee8d4be2bc2714203c8",
+      "wholeARIdentical": false,
+      "status": "COMPARED",
+      "members": [
+        {
+          "index": 0,
+          "name": "__.SYMDEF SORTED",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "0ed23d44342c1b73e295075b99201f314ed13e19fe32bb8c3b768276554abac1",
+          "localPayloadSHA256": "5e3c58d04d57ff53cfce126f65e3e391d8190c595f61dd1627c0a02371231d7d",
+          "kind": "NON_MACHO"
+        },
+        {
+          "index": 1,
+          "name": "vmlinux.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "f5f697dc97212a0e84a11192abfeb0a92ea133e367738fd5bc4fb06e4588f9a2",
+          "localPayloadSHA256": "6b564d8d335246f0307c24ecc321777a891a597a6c3864f5294e11dfe3f6116a",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        },
+        {
+          "index": 2,
+          "name": "runtime.c.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "a3cf1ddd6ff6161845377c5c859a542b83a2b1062bf5ac5ec4fb4bb6bfbcd3e6",
+          "localPayloadSHA256": "d9a0961755aafe64694e31ee1f8b735879bdd0e1e52a2f6ef701259b8b99feae",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__TEXT",
+                "section": "__text",
+                "size": 4916,
+                "sha256": "8d9ea71014daf60e20268d17f721a2679a2311d6ee5284ae7b7cb7c9dee7faea",
+                "relocationsSHA256": "825136ad4fe118950a6309d02ff15e7679a8ea3598c4c1db858becc583c2b125",
+                "relocationCount": 235
+              },
+              "local": {
+                "segment": "__TEXT",
+                "section": "__text",
+                "size": 4872,
+                "sha256": "137073edb47a5bbf29a7c2bf1f6d9883cb40a4afa9aba068f28b32a52d50da98",
+                "relocationsSHA256": "4b2ec2d3f71fb4146c513c9ad956cf8c47f073603cb9d9175d6c5ae2c2f365a4",
+                "relocationCount": 230
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_loc",
+                "size": 5265,
+                "sha256": "6e0a34ed74903d59860ef10da954e4fac548c371e054a7d267ccbc57b13b9508",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_loc",
+                "size": 5227,
+                "sha256": "453036b005a485f8481b76320d0d5843392a57948c84c0f243c7dcd31b2aa7c4",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 11639,
+                "sha256": "3c1560aa9bbed06eed390e5d2431b67b36902d97c2e19bcc87d15ecb8c9d17fa",
+                "relocationsSHA256": "091f214a93057821e3f2d0a492ff856c29ba12f49a0ed61ce765cbb4b5b7e775",
+                "relocationCount": 184
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 11639,
+                "sha256": "a02c21ed249e04256413f05cb42c453fb352a300a4af544dfe5f4c876581f751",
+                "relocationsSHA256": "091f214a93057821e3f2d0a492ff856c29ba12f49a0ed61ce765cbb4b5b7e775",
+                "relocationCount": 184
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_ranges",
+                "size": 240,
+                "sha256": "d953f467d80fb096e1839b387eb5216d5446e074f46ca331f1a19ac3920b2f28",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_ranges",
+                "size": 240,
+                "sha256": "dfa47100719582e4d00043921956473b172e556ea09685c7bba9a1133cba9a0a",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 5813,
+                "sha256": "fc038f37993dda68f4002cdab99dfff6fb0ac67887f2bab4f469a9ba9ae6ad6d",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 5831,
+                "sha256": "aead60db9377c393ef68e66d03425b03601b17fa7d9237e6a7e38f05f0a72ceb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 1456,
+                "sha256": "889536b3604655e9411d34456d26865275a4d77fdc9cee0b309d3d9f9109f8d6",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 1456,
+                "sha256": "8cff0a8a65a8294091617c174c1cf38f84bbf2af03dfd7d74c8f10806671fd11",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 3214,
+                "sha256": "0e4e904ebeff508c546148ddbfdff17fbb77eb15aceb2cd69ad021022cefa775",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 3214,
+                "sha256": "782d5a9606fcefdbfc8a19367bb39cfce2661079ab362654444f66d583d6aebf",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__LD",
+                "section": "__compact_unwind",
+                "size": 1152,
+                "sha256": "ab8924837ee63c132cb3df93c2b49c680cfb0089dae87047017483aaa22afbf5",
+                "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+                "relocationCount": 36
+              },
+              "local": {
+                "segment": "__LD",
+                "section": "__compact_unwind",
+                "size": 1152,
+                "sha256": "71152f815cbf8f10c0587d8fb3610e091b544b75e19dfbadafdbf7c0182e499f",
+                "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+                "relocationCount": 36
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 5035,
+                "sha256": "05d3699db16d39c6e84d730bf49d907aa7bb479085997341589e07aab1cf121f",
+                "relocationsSHA256": "ce78c3778dcd910f7aaf6df2e32dfea977b4dee1035cb55586edaf3687927654",
+                "relocationCount": 1
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 4962,
+                "sha256": "e207c15a4adabdb1c6417a31f73d4dada45fea32aba417fa962496c147d5dfb8",
+                "relocationsSHA256": "437dc88791a5cd5e7a23297807d65e41a9e050da6cff7d6f5cf5c4f2d3aa4efc",
+                "relocationCount": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "name": "image.c.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "b473aa72bd2abad1d0368a28957e45b3e654afa962efd48e2c5ff5de3811f852",
+          "localPayloadSHA256": "a752e630673210e9890e9d1aa56541e3865672c475b09c2dfa7f84e2b4c0e4cd",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 183,
+                "sha256": "cf62f3b5316ae00555f57f4253bb264ea3959e44277b8ddbc2f6cdd34cdfeef8",
+                "relocationsSHA256": "0fc02da5b4f4b061b308a41061da3a3fd4047afb406b0afb0834bd55688a8f50",
+                "relocationCount": 4
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 183,
+                "sha256": "876b20e9a725a53cfeb1aa5cdbcd32824de8e9384e76019c284d0791516231d7",
+                "relocationsSHA256": "0fc02da5b4f4b061b308a41061da3a3fd4047afb406b0afb0834bd55688a8f50",
+                "relocationCount": 4
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 338,
+                "sha256": "5bf3eed7ff39a926a9f0be6c06cd7ab39b3e4d297424143a5b7a83b6d59802cd",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_str",
+                "size": 356,
+                "sha256": "61c2f418717d60d5bc08e18f8c4904220617fc8472acafe3d8c407f649f73fb5",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 88,
+                "sha256": "b8417f41f9c5ade8b82b73b1c56514e0fe7dee9bf83c38e1d994d283d949bf4e",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_names",
+                "size": 88,
+                "sha256": "3093236bfca1d6038e4d9bda40846657d49793820a8eaa79acbefdb64a12f3bb",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 133,
+                "sha256": "03c0d169a27aa11ea94600daedf676f25b4f642ad36fbe7d0350247a3edaa37b",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__apple_types",
+                "size": 133,
+                "sha256": "5c96d7e09b9a414902b0ca812a4b9070a8a97a7413ce830b7b8414a542e03f06",
+                "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "relocationCount": 0
+              }
+            },
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 417,
+                "sha256": "8fb55b5c8d466cd68994f63f37f80cb1ec4e8c786ef8770425108b09f76504d9",
+                "relocationsSHA256": "91d8a4f052ce51475f825388f12654bc7b91118a2001e8828cbb5c45281d01bb",
+                "relocationCount": 1
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_line",
+                "size": 407,
+                "sha256": "598dae45b8d0bd56e661186112a148669945374ba4f6e046bcf3fb142da4a957",
+                "relocationsSHA256": "3861255aba57f02a65b581978cb6455ccf9a54bf00b42e1ed15f676ece8d8773",
+                "relocationCount": 1
+              }
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "name": "stack.S.o",
+          "payloadIdentical": false,
+          "baselinePayloadSHA256": "afe24aaa52a89c5bdbeecbe27abeeab4162155a82b4b2033f53986f3ae2c8a8d",
+          "localPayloadSHA256": "7d21a7dcf24ad90394fa4d62b6e274abea9041793bb33c1d9a19ca938bf07fa2",
+          "kind": "MACHO64",
+          "sectionsIdentical": false,
+          "differentSections": [
+            {
+              "baseline": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 1606,
+                "sha256": "f5501d290dc022614d3893f0e398776f3fcc5dfbab4587635d5d76f15cfdbc95",
+                "relocationsSHA256": "56a23b79c3dae740a05c5d5e333b39553b53800e27c1b4f56c112f9e56037ff6",
+                "relocationCount": 39
+              },
+              "local": {
+                "segment": "__DWARF",
+                "section": "__debug_info",
+                "size": 1629,
+                "sha256": "bb01b32bb3ad09fe45756cae767f4f62441d6ce40a843a390175e1abe21ab480",
+                "relocationsSHA256": "8ca33338a746026a8d84dd297a1d85b6f6346f285065ad53f2ab0b0dc92ae63b",
+                "relocationCount": 39
+              }
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "name": "modules.S.o",
+          "payloadIdentical": true,
+          "baselinePayloadSHA256": "3503479614b3e32062a0e4e2039d3109759ee695f56102d596462c4295a3ca73",
+          "localPayloadSHA256": "3503479614b3e32062a0e4e2039d3109759ee695f56102d596462c4295a3ca73",
+          "kind": "MACHO64",
+          "sectionsIdentical": true,
+          "differentSections": []
+        }
+      ]
+    }
+  ]
+}

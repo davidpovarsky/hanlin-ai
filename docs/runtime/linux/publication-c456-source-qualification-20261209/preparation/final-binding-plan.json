@@ -1,0 +1,80 @@
+{
+  "independentSourceReview": "PENDING",
+  "publication": false,
+  "publisherTemplate": {
+    "bytes": 3191,
+    "sha256": "aa8e035c4df75304a07d3699ce35f1a901957715a4496e94c8896caea2af6f1d"
+  },
+  "qualificationInputsFixed": {
+    "reportManifestSHA256": "eb41c2402fb6073e8cbd4996ab9ba996774e5860e00b74a44701b7e2e02ae406",
+    "reportSHA256": "692d577ab561347729a5d2b4d71d2b82ac5afba987b4fb34b3a1d49245263181",
+    "rootSourceOnlyDecision": {
+      "bytes": 1996,
+      "sha256": "cb76c1790fc5c91000ce17f3be68542928a9ca66aa4fc5ec602bdf829ea66e62"
+    }
+  },
+  "rootMustBindAfterSuccessfulAudit": [
+    "__ROOT_BIND_AUDIT_SHA256_AFTER_AUDIT__",
+    "__ROOT_BIND_BODY_SHA256_AFTER_AUDIT__"
+  ],
+  "rootMustBindBeforeAudit": [
+    {
+      "meaning": "Exact frozen final root Git commit; never mutable HEAD supplied as a substitute.",
+      "token": "__ROOT_BIND_CANDIDATE_HEAD__"
+    },
+    {
+      "meaning": "Must be exactly /Users/m1/builds/hanlin-linux-concurrent-owner-publication-preparation-ff770f81-r3. The new runtime pre-write guard enforces this.",
+      "token": "__ROOT_BIND_R3_PREPARATION_BASE__"
+    },
+    {
+      "meaning": "Exact final docs/runtime/linux increment count from the previously published c72 head.",
+      "token": "__ROOT_BIND_DOCUMENTATION_PATH_COUNT__"
+    },
+    {
+      "meaning": "SHA256 of the exact final body text.",
+      "token": "__ROOT_BIND_BODY_SHA256__"
+    },
+    {
+      "meaning": "Exact final canonical docs/runtime/linux custody receipt path.",
+      "token": "__ROOT_BIND_CUSTODY_AUTHORITY_PATH__"
+    },
+    {
+      "meaning": "Exact final canonical custody receipt SHA256.",
+      "token": "__ROOT_BIND_CUSTODY_AUTHORITY_SHA256__"
+    },
+    {
+      "meaning": "Exact accepted count from that receipt.",
+      "token": "__ROOT_BIND_CUSTODY_ACCEPTED__"
+    },
+    {
+      "meaning": "Exact unresolved count from that receipt; accepted plus unresolved remains 266.",
+      "token": "__ROOT_BIND_CUSTODY_UNRESOLVED__"
+    }
+  ],
+  "runtimeDirectoryProbedOrCreated": false,
+  "schema": 1,
+  "sourceDispositionRequirements": {
+    "finalAuditSHA256MustBeRecomputedAfterBinding": true,
+    "noSourceFilenameArguments": true,
+    "order": [
+      "exact final body text",
+      "exact final audit source text",
+      "exact final reuse-disposition text"
+    ],
+    "requiredContentArguments": 3,
+    "rootMustSupplyExactReviewedDispositionSerialization": true
+  },
+  "sourceExecution": false,
+  "sourceTemplate": {
+    "bytes": 32606,
+    "sha256": "49f6391b74a10e4c23a4d91110400f6c2405cc253e5f9e0582a04430d17d8af0"
+  },
+  "sourceTimeScope": {
+    "historicalCustodyAccepted": 235,
+    "historicalCustodyUnresolved": 31,
+    "originalAuditCandidate": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+    "originalAuditCount": 607,
+    "theseValuesAreNotFinalBindings": true
+  },
+  "status": "UNBOUND_SOURCE_VARIANT_NOT_AUTHORIZATION"
+}

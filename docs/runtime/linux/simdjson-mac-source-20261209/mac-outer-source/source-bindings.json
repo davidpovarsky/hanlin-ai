@@ -1,0 +1,46 @@
+{
+  "actualCollectionExecuted": false,
+  "closedFourReferenceControlPeer": {
+    "bytes": 5727,
+    "repeated": false,
+    "sha256": "d350d4b938146e8b736ff0ee4124ba78d4464627bd24465491d27e4b852e46d6",
+    "wholeCollectorAcceptance": false
+  },
+  "collector": {
+    "bytes": 38069,
+    "relativePath": "docs/runtime/linux/simdjson-mac-source-20261209/collect_simdjson_source.py",
+    "sha256": "c4ca7db9a489afae5077aa6454a36d3b03212e9713971d0ec150d2d397103b3c"
+  },
+  "collectorDelta": {
+    "bytes": 1487,
+    "relativePath": "docs/runtime/linux/simdjson-mac-source-20261209/collector-delta.patch",
+    "sha256": "ebf98d38b7a4e72f2a29391260bc7441efee5bf49db74852d54e722816816d6f"
+  },
+  "independentProfilePeer": {
+    "copiedIntoSafeBundle": false,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "manifestBytes": 202,
+    "manifestSHA256": "3b4a2ef651ae8a6d2ed251e98cb9e00bc0f08f33f196a6d196dcca349efd4586",
+    "reportBytes": 26114,
+    "reportSHA256": "7bc9b4bca4c814dc6923f78ee9e0dc47dcdcc8d8b87c6a6038701196b2a0a6db",
+    "sourceCommit": "76767faf7af824d3608bcf6cc14ac9d150fc0bd9"
+  },
+  "inheritedSimdutfXZErrataPreserved": true,
+  "noticeGuardsPreservedByExactCollectorIdentity": true,
+  "plan": {
+    "bytes": 9159,
+    "relativePath": "docs/runtime/linux/simdjson-mac-source-20261209/plan.json",
+    "sha256": "6b6847622ac7ca54577caa9dcaeafa0e9ad5885f55414256dc1b5fc40bf1c717"
+  },
+  "schema": 1,
+  "sourceCommit": "76767faf7af824d3608bcf6cc14ac9d150fc0bd9",
+  "sourceFrozenStatePreserved": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+  "sourceManifest": {
+    "bytes": 3320,
+    "sha256": "657f0a17226415f67eda663c63d86b4839744fccdd9a6dedf986a3ace40010e7"
+  },
+  "sourceParent": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+  "sourcePrefix": "docs/runtime/linux/simdjson-mac-source-20261209",
+  "sourceReferenceAuthenticationRepeated": false,
+  "sourceWorktreeMutated": false
+}

@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/ncurses-6.6-20261114-source.tgz",
+  "destinationAfter": {
+    "bytes": 3829146,
+    "inode": 42732319,
+    "mtime_ns": 1796775559668058093,
+    "sha256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0"
+  },
+  "destinationPreflight": {
+    "freeBefore": 23879880704,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/ncurses-6.6-20261114-source.tgz"
+  },
+  "expected": {
+    "bytes": 3829146,
+    "sha256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0"
+  },
+  "finishedAtUTC": "2026-12-09T00:19:22.937547+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1/ncurses-6.6-20261114.tgz",
+  "sourceAfter": {
+    "bytes": 3829146,
+    "inode": 134013568,
+    "mtime_ns": 1796774918034409476,
+    "sha256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0"
+  },
+  "sourceBefore": {
+    "bytes": 3829146,
+    "inode": 134013568,
+    "mtime_ns": 1796774918034409476,
+    "sha256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0"
+  },
+  "startedAtUTC": "2026-12-09T00:19:11.872638+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3340528
+}

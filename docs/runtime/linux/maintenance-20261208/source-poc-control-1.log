@@ -1,0 +1,20 @@
+test_ambiguous_run_is_not_accepted (__main__.DispatcherTests) ... ok
+test_api_failure_does_not_claim_a_successful_dispatch (__main__.DispatcherTests) ... ok
+test_candidate_operations_dispatch_validated_pr_head (__main__.DispatcherTests) ... ok
+test_candidate_requires_numeric_pr (__main__.DispatcherTests) ... ok
+test_closed_wrong_base_and_fork_candidates_cannot_dispatch (__main__.DispatcherTests) ... ok
+test_invalid_repository_base_or_origin_refuses_before_api (__main__.DispatcherTests) ... ok
+test_missing_correlated_run_has_bounded_observation (__main__.DispatcherTests) ... ok
+test_moved_branch_rejected_with_actual_head_receipt (__main__.DispatcherTests) ... ok
+test_non_candidate_operations_preserve_base_and_input_receipt (__main__.DispatcherTests) ... ok
+test_non_candidate_rejects_unexpected_pr (__main__.DispatcherTests) ... ok
+test_unreviewed_workflow_refuses_before_dispatch (__main__.DispatcherTests) ... ok
+test_branch_operations_select_exactly_one_original_producer (__main__.RoutingTests) ... ok
+test_branch_schedule_retains_original_upstream_path (__main__.RoutingTests) ... ok
+test_main_manual_operations_run_only_dispatch (__main__.RoutingTests) ... ok
+test_main_schedule_runs_only_dispatch (__main__.RoutingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.057s
+
+OK

@@ -1,0 +1,114 @@
+{
+  "allRaw": [
+    {
+      "bytes": 0,
+      "path": "hardware.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36,
+      "path": "hardware.stdout",
+      "sha256": "383b4760df6e18f59de559f86adfb83243b7d86268ace6242ce6f80f85f8c68d"
+    },
+    {
+      "bytes": 0,
+      "path": "host-load-observation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "path": "host-load-observation.stdout",
+      "sha256": "ff7086938a7790ef2f9e5655e5a0a825aff38158793bd8ec0c26ac26c3629cd2"
+    },
+    {
+      "bytes": 0,
+      "path": "memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "path": "memory-pressure.stdout",
+      "sha256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    {
+      "bytes": 561,
+      "path": "metadata-proof.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 13884,
+      "path": "original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 0,
+      "path": "process-table.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 151600,
+      "path": "process-table.stdout",
+      "sha256": "d52723d834c827044674e3ebc58575f83c70c5b2f9ee232594681c21c202baaa"
+    },
+    {
+      "bytes": 0,
+      "path": "swap-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "path": "swap-after.stdout",
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    {
+      "bytes": 0,
+      "path": "swap-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "path": "swap-before.stdout",
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    {
+      "bytes": 0,
+      "path": "vm-stat.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1247,
+      "path": "vm-stat.stdout",
+      "sha256": "0c60c9c43e9052da0c1266bed40daca9278eb92cf6286dc94fa45a31ae6513cf"
+    }
+  ],
+  "campaignSeconds": 540,
+  "capacityDisposition": "GO_RESOURCE_ENVELOPE_ONLY",
+  "catalogRecordCount": 56,
+  "controllerRevision": "038f28a63079389f24a5dd3be88e75bd04020863",
+  "dispatchAuthorization": "PENDING_ROOT",
+  "endedAtUTC": "2026-12-08T18:23:01.484324+00:00",
+  "fixtureFileCount": 11,
+  "freeDiskBytes": 30872911872,
+  "inputClosureFileCount": 23,
+  "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+  "kind": "r3 read-only launch preflight; no new native/compiler/package execution",
+  "memoryPressureFreePercent": 68,
+  "metadataProofSHA256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2",
+  "observedOwnedProcesses": [],
+  "originalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "resourceMethod": "actual memory/disk envelope; no idle/job-count gate",
+  "schema": 1,
+  "sourceFileCount": 11,
+  "specSHA256": "8f30f00d2da6d83d6295d803eac4b2b515d42fc648b1f66fb6ee6a5a5724bb8d",
+  "startedAtUTC": "2026-12-08T18:23:00.706167+00:00",
+  "swapObservedGrowthBytes": 0.0,
+  "swapUsedAfterBytes": 1175055237.12,
+  "swapUsedBeforeBytes": 1175055237.12,
+  "targetWorkspace": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3",
+  "watchdogLimits": {
+    "maximum_owned_allocated_bytes": 1073741824,
+    "maximum_owned_group_rss_bytes": 2147483648,
+    "minimum_host_free_disk_bytes": 6442450944
+  },
+  "workspaceAbsent": true
+}

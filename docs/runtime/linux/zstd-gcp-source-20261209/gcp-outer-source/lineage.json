@@ -1,0 +1,64 @@
+{
+  "ancestralUNIT7Outer": {
+    "bytes": 4355,
+    "gitBlobID": "e1f4d1958c521695ed086d661b03daf5361779f4",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "closedAdaOuterPattern": {
+    "bytes": 4474,
+    "gitBlobID": "35feaa56ff6e048e0f2f21f674c974572b2b16ad",
+    "sha256": "96ef4eaa2c987f04b66acf103960fd421c55081d0115eef0c772b45ad23578cf"
+  },
+  "fixedEightTipTransferChanged": false,
+  "historicalPendingStatePreserved": true,
+  "mechanismPeer": {
+    "bytes": 25948,
+    "manifestSHA256": "df2ff1f653bd9ceee01dfecd9f6837c820f3cb31aa3ce844248d587b4da8675b",
+    "reportFilename": "four-new-gcp-outers-source-review.json",
+    "reusedByReferenceOnly": true,
+    "scope": "Historical independent review of Ada/simdjson/simdutf/XZ outer mechanism. It does not review or approve this new profile or outer.",
+    "sha256": "fca442ede44912019440b39ea9f5565398ac7ca0a757bd5dfaf962568382278b"
+  },
+  "newClosedStructuralPeer": {
+    "bytes": 16550,
+    "copiedHere": false,
+    "manifestSHA256": "e488ca58f623d89a6d779183147a9a27d4274c769d83c2ad9fb49f46e9de268f",
+    "scope": "Independent structural review of exact preserved pending outers. This new successor still needs the assigned final two-site binding review.",
+    "sha256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+  },
+  "newProfilePeer": {
+    "bytes": 26952,
+    "copiedHere": false,
+    "filename": "zstd-gcp-source-review.json",
+    "futureGCPTargetUnchangedAndNotStaged": true,
+    "manifestSHA256": "d770e669ce6970e44b3c98125823b85bbac9e485e387d03e895a236392b516d8",
+    "reviewIsSourceOnlyNotExecutionAuthorization": true,
+    "sha256": "33ed4f7ae5e9fe9806a7bd46f0432b6167f35ad7c4835d46d5adaa0d3d3e40c4",
+    "state": "CLOSED_INDEPENDENT_SOURCE_PEER"
+  },
+  "newRunnerOrResourceGateIntroduced": false,
+  "originalGCPOuter": {
+    "bytes": 4535,
+    "gitBlobID": "3630453eca98b98df6d24f83de9fba0f9662c3c3",
+    "sha256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2"
+  },
+  "pendingPredecessor": {
+    "dispatch": {
+      "bytes": 4474,
+      "gitBlobID": "75a5bb27f943f1a817d0a996366ece8a4bab37a6",
+      "sha256": "80e87d604b35df715b486a8ac9767b221a6b80f9bf4ce3971ca14d0e722197d7"
+    },
+    "freeze": {
+      "bytes": 7298,
+      "gitBlobID": "5e426112bb539cac520d10ba040eb89705658752",
+      "sha256": "61ce7390009380197d831a862f4358fdf96cd854a9de4d09d5ec4770f751dc1d"
+    },
+    "publicManifest": {
+      "bytes": 1584,
+      "gitBlobID": "b079a9b59a237bd843c7bc6f7f6bee45366a7ba7",
+      "sha256": "b5f2f300de9e702616fc24f20bb99858197ac175932294d4d215d7216ddd3186"
+    }
+  },
+  "profile": "zstd",
+  "schema": 1
+}

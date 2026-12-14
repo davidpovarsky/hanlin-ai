@@ -1,0 +1,92 @@
+{
+  "acceptedRowsAdded": 0,
+  "boundOuter": {
+    "bytes": 4578,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "591a6eba86dfafd9958216db1797ed74e9c5bc74ba5a9ebf13a591b8edab7b17"
+  },
+  "currentRootCustodyRecomputedOrRelabeled": false,
+  "executionStatus": "NOT_RUN",
+  "hdrhistogramBoundary": {
+    "allSourceAndNoticeObligationsEstablished": false,
+    "expectedArchiveRootObserved": false,
+    "fixedProjectAndVersionTokensOnly": true,
+    "otherRecipeInputs": 0,
+    "wholeChecksumRows": 1
+  },
+  "historicalSourceAcceptedRows": 234,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 21826,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "logicalName": "hdrhistogram-c-archive-source-review.json",
+    "manifest": {
+      "bytes": 410,
+      "sha256": "8e15e05374140bdf4179f7059024ed2e7fcc12e0d37452d827dee76ae4c5c23e"
+    },
+    "sha256": "4432773fca3b05dfdd83743ae043d1fd58802b68d5beb4b021d1d6dbf58528e2"
+  },
+  "originalControlsPreserved": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared fresh output/outer paths are held in private bindings. They were not probed or created. The source delta uses one absolute fixed operand in the original Path join expression.",
+  "preparedAtUTC": "2026-12-09T07:28:17.973012+00:00",
+  "rootOwnsFutureAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+  "sourceCommit": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+  "sourceHistory": {
+    "correctedFreeze": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+    "finding": "HDR-SOURCE-001",
+    "firstUnexecutedFreeze": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+    "historicalLexerOmissionExplicit": true,
+    "originalPendingPreparationPreserved": true
+  },
+  "sourceReferences": {
+    "collect_hdrhistogram_c_source.py": {
+      "bytes": 31077,
+      "gitBlobID": "850b9926b78bb9860a6103cc5ac5a919d6dee4d3",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/collect_hdrhistogram_c_source.py",
+      "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+    },
+    "collector-delta.patch": {
+      "bytes": 13844,
+      "gitBlobID": "27ad077f98203605492867241ed3cd2910b1bca1",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/collector-delta.patch",
+      "sha256": "c9b7e07ef3ec4eaa4e9c4113c982671d042b236fbda86f083955c1ed1f3536b7"
+    },
+    "manifest.json": {
+      "bytes": 1803,
+      "gitBlobID": "f1368a1cb941036b8ad56e367c0a82f6ff2893ec",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/manifest.json",
+      "sha256": "43fe1f93ad7a8e4700142b523ab4312542008a5b51a122f55162266fdb04c55e"
+    },
+    "plan.json": {
+      "bytes": 7528,
+      "gitBlobID": "67e522ddba87f86affbe477ed829007fdc58ef34",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/plan.json",
+      "sha256": "e0e2f5d97b2e2fb080f973de7d500033bad6593722d7ae489c3c71c9426c9ceb"
+    }
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureRootAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "maximumOwnedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_HDRHISTOGRAM_C_ORIGINAL_SOURCE"
+}

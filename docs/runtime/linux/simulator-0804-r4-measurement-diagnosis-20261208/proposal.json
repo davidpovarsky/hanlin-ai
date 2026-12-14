@@ -1,0 +1,28 @@
+{
+  "new_dependencies_or_inventory_manifests": false,
+  "observer_join_limit": "Nominal ps3+memory5+device5 subprocess allowances total13seconds, but filesystem walk/process scheduling/output overhead is not proven bounded by the remaining3seconds. No guaranteed16-second observer completion is claimed; the existing thread-closed/cleanup gates remain mandatory and fail closed.",
+  "owner_decision": "Root must separately approve/review any concrete source successor and fresh resource/identity guard. Actual R5 cannot start before root completes the R4 cohort publication.",
+  "proposed_delta": [
+    "Change only runtime owned-device du maximum from3 to5seconds; keep the original du invocation and exact owned path.",
+    "Immediately before the probe compute remaining active time; if nonpositive return campaign_deadline, otherwise pass min(5,remaining) as its timeout.",
+    "After a successful measurement is parsed, recorded and checked against the unchanged2GiB device cap, recheck signal/deadline immediately before returning.",
+    "Retain existing fail-closed behavior for timeout, nonzero exit, malformed output, over-cap result or cancellation; add no retry, fallback, cached-size substitution, manager or monitoring thread.",
+    "Bind a fresh R5 schema/attempt/workspace/specification; preserve all R1-R4 records and devices."
+  ],
+  "purpose": "Small finite allowance for the same original owned-device measurement after actual3-second measurement failure.",
+  "remaining_budget": "The probe must be capped by remaining600-second active time; total campaign/cleanup and first-failure terminal behavior remain. No source change may suppress an unavailable measurement or permit a PASS without closed observer evidence.",
+  "runtime_source_mutated_by_this_document": false,
+  "schema": 1,
+  "status": "SOURCE_PROPOSAL_NOT_APPLIED_AT_THIS_FREEZE; NO_R5_EXECUTION",
+  "tradeoff": "At most2 more configured seconds may be spent inside that one measurement, delaying the next watchdog iteration.5seconds is a finite proposed allowance, not proof the probe or cold boot will finish.",
+  "unchanged": [
+    "Shared guard source and16-second join",
+    "Process telemetry3s and existing consecutive-error rule",
+    "Memory telemetry5s",
+    "Final shutdown measurement3s",
+    "Device and workspace2GiB caps, RSS4GiB and host reserve6GiB",
+    "Readiness240, resolver120, test300, XCTest90, jobs2, active600, campaign650 and cleanup45",
+    "Original sandbox, current package/artifacts/rootfs, test fixture, resolver and owned cleanup",
+    "Five-second schedule after a successful device observation; no second probe per interval"
+  ]
+}

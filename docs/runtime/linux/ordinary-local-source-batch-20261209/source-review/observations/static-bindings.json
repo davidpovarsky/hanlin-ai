@@ -1,0 +1,1715 @@
+{
+  "checks": [
+    {
+      "check": "frozen_source_revision",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "frozen_source_prefix",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:README.md",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:README.md",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:batch-plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:batch-plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:bzip2/collect_support.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:bzip2/collect_support.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:bzip2/collector-delta.patch",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:bzip2/collector-delta.patch",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:bzip2/plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:bzip2/plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:bzip2/reference-bindings.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:bzip2/reference-bindings.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:bzip2/reuse-analysis.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:bzip2/reuse-analysis.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:bzip2/source-scope.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:bzip2/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:bzip2/specification.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:bzip2/specification.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:manifest.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:manifest.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:ncurses/collect_support.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:ncurses/collect_support.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:ncurses/collector-delta.patch",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:ncurses/collector-delta.patch",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:ncurses/plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:ncurses/plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:ncurses/reference-bindings.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:ncurses/reference-bindings.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:ncurses/reuse-analysis.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:ncurses/reuse-analysis.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:ncurses/source-scope.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:ncurses/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:ncurses/specification.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:ncurses/specification.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:original-unit6-outer.py.txt",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:original-unit6-outer.py.txt",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:outer-preparation.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:outer-preparation.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:preparation.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:preparation.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:prepare_profiles.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:prepare_profiles.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:readline/collect_support.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:readline/collect_support.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:readline/collector-delta.patch",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:readline/collector-delta.patch",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:readline/plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:readline/plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:readline/reference-bindings.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:readline/reference-bindings.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:readline/reuse-analysis.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:readline/reuse-analysis.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:readline/source-scope.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:readline/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_blob:readline/specification.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_materialized:readline/specification.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "source_counts",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/APKBUILD",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/lexical-declarations.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/authenticated-source.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/request.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/ordinary-gzip-source-results-20261209/bzip2/capture/receipt.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/APKBUILD",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/lexical-declarations.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/authenticated-source.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/request.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/ordinary-gzip-source-results-20261209/ncurses/capture/receipt.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/lexical-declarations.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/authenticated-source.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/request.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/readline-source-unit7-20261208/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/readline-source-unit7-20261208/execution/capture/receipt.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_blob:docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "reference_counts",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_hash",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_exact_paths",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:README.md",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:batch-plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:bzip2/collect_support.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:bzip2/collector-delta.patch",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:bzip2/plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:bzip2/reference-bindings.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:bzip2/reuse-analysis.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:bzip2/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:bzip2/specification.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:ncurses/collect_support.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:ncurses/collector-delta.patch",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:ncurses/plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:ncurses/reference-bindings.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:ncurses/reuse-analysis.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:ncurses/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:ncurses/specification.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:original-unit6-outer.py.txt",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:outer-preparation.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:preparation.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:prepare_profiles.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:readline/collect_support.py",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:readline/collector-delta.patch",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:readline/plan.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:readline/reference-bindings.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:readline/reuse-analysis.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:readline/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "manifest_payload:readline/specification.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "batch_plan_hash",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "original_collector_identity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "original_outer_exact_bytes",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "outer_is_preparation_only",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:exact_definition_set",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:18_helper_byte_and_ast_parity",
+      "detail": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "passed": true
+    },
+    {
+      "check": "bzip2:only_validate_and_run_changed",
+      "detail": [
+        "validate_spec",
+        "run"
+      ],
+      "passed": true
+    },
+    {
+      "check": "bzip2:run_string_only_ast_change",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:imports_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:top_level_node_shape",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:entrypoint_ast_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:declared_reuse_matches",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/APKBUILD",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/lexical-declarations.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/authenticated-source.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/request.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:reference_pointer:docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:reference_pointer:docs/runtime/linux/ordinary-gzip-source-results-20261209/bzip2/capture/receipt.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:recipe_api_binding",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:recipe_literal:pkgname",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:recipe_literal:pkgver",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:recipe_literal:pkgrel",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:one_initial_source_and_checksum_declaration",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:source_raw_exact",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:exact_initial_names",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:checksum_raw_exact",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:checksum_raw_lexical_parity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:entire_spec_input_list",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:exact_limits",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:source_spec_plan_pins",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:appended_patches_excluded",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:new_outer_slot_not_old_approval",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "bzip2:batch_profile_binding",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:exact_definition_set",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:18_helper_byte_and_ast_parity",
+      "detail": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "passed": true
+    },
+    {
+      "check": "ncurses:only_validate_and_run_changed",
+      "detail": [
+        "validate_spec",
+        "run"
+      ],
+      "passed": true
+    },
+    {
+      "check": "ncurses:run_string_only_ast_change",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:imports_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:top_level_node_shape",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:entrypoint_ast_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:declared_reuse_matches",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/APKBUILD",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/lexical-declarations.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/authenticated-source.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/request.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:reference_pointer:docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:reference_pointer:docs/runtime/linux/ordinary-gzip-source-results-20261209/ncurses/capture/receipt.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:recipe_api_binding",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:recipe_literal:pkgname",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:recipe_literal:pkgver",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:recipe_literal:pkgrel",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:one_initial_source_and_checksum_declaration",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:source_raw_exact",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:exact_initial_names",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:checksum_raw_exact",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:checksum_raw_lexical_parity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:entire_spec_input_list",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:exact_limits",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:source_spec_plan_pins",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:appended_patches_excluded",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:new_outer_slot_not_old_approval",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "ncurses:batch_profile_binding",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:exact_definition_set",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:18_helper_byte_and_ast_parity",
+      "detail": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "passed": true
+    },
+    {
+      "check": "readline:only_validate_and_run_changed",
+      "detail": [
+        "validate_spec",
+        "run"
+      ],
+      "passed": true
+    },
+    {
+      "check": "readline:run_string_only_ast_change",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:imports_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:top_level_node_shape",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:entrypoint_ast_unchanged",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:declared_reuse_matches",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/lexical-declarations.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/authenticated-source.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:reference_pointer:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/request.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:reference_pointer:docs/runtime/linux/readline-source-unit7-20261208/source-scope.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:reference_pointer:docs/runtime/linux/readline-source-unit7-20261208/execution/capture/receipt.json",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:recipe_api_binding",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:recipe_literal:pkgname",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:recipe_literal:pkgver",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:recipe_literal:pkgrel",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:one_initial_source_and_checksum_declaration",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:source_raw_exact",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:exact_initial_names",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:checksum_raw_exact",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:checksum_raw_lexical_parity",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:entire_spec_input_list",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:exact_limits",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:source_spec_plan_pins",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:appended_patches_excluded",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:excluded_checksums_preserved",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:new_outer_slot_not_old_approval",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "readline:batch_profile_binding",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "nine_slots_no_coverage_increment",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "serial_root_gate",
+      "detail": null,
+      "passed": true
+    },
+    {
+      "check": "no_acceptance_promotion",
+      "detail": null,
+      "passed": true
+    }
+  ],
+  "createdUTC": "2026-12-09T00:44:35.570164+00:00",
+  "failedChecks": [
+    {
+      "check": "source_blob:README.md",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:batch-plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:bzip2/collect_support.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:bzip2/collector-delta.patch",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:bzip2/plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:bzip2/reference-bindings.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:bzip2/reuse-analysis.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:bzip2/source-scope.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:bzip2/specification.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:manifest.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:ncurses/collect_support.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:ncurses/collector-delta.patch",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:ncurses/plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:ncurses/reference-bindings.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:ncurses/reuse-analysis.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:ncurses/source-scope.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:ncurses/specification.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:original-unit6-outer.py.txt",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:outer-preparation.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:preparation.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:prepare_profiles.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:readline/collect_support.py",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:readline/collector-delta.patch",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:readline/plan.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:readline/reference-bindings.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:readline/reuse-analysis.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:readline/source-scope.json",
+      "detail": null,
+      "passed": false
+    },
+    {
+      "check": "source_blob:readline/specification.json",
+      "detail": null,
+      "passed": false
+    }
+  ],
+  "kind": "STATIC_TEXT_AND_AST_BINDING_ONLY",
+  "profiles": [
+    {
+      "assignmentChanges": [
+        {
+          "after": "ALLOWED_FILES = frozenset((\n    'bzip2-1.0.4-makefile-CFLAGS.patch',\n    'bzip2-1.0.4-man-links.patch',\n    'bzip2-1.0.2-progress.patch',\n    'bzip2-1.0.3-no-test.patch',\n    'saneso.patch',\n    'bzip2.pc.in',\n))",
+          "before": "ALLOWED_FILES = frozenset((\n    'handle-aux-at_base.patch',\n    '0001-add-stub-for-pthread_mutexattr_setprioceiling.patch',\n    '0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch',\n    'fix-loongarch64-zero-len-extcontext.patch',\n    'CVE-2026-6042.patch',\n    'CVE-2026-40200.patch',\n    'fstatat-null.patch',\n    'adjust-paths.patch',\n    'CVE-2026-107891.patch',\n    'ldconfig',\n    '__stack_chk_fail_local.c',\n    'getconf.c',\n    'getent.c',\n    'iconv.c',\n))",
+          "name": "ALLOWED_FILES"
+        },
+        {
+          "after": "APORTS_COMMIT = '33283848034c9885d984c8e8697c645c57324938'",
+          "before": "APORTS_COMMIT = '68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac'",
+          "name": "APORTS_COMMIT"
+        },
+        {
+          "after": "AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/authenticated-source.json'",
+          "before": "AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/authenticated-source.json'",
+          "name": "AUTHENTICATION_PATH"
+        },
+        {
+          "after": "AUTHENTICATION_SHA = '93ea8ca22b6cc4d0b4ea448b79fbfc07876855341ed8d39d00fe9fceac94f764'",
+          "before": "AUTHENTICATION_SHA = 'fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a'",
+          "name": "AUTHENTICATION_SHA"
+        },
+        {
+          "after": "LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/lexical-declarations.json'",
+          "before": "LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/lexical-declarations.json'",
+          "name": "LEXICAL_PATH"
+        },
+        {
+          "after": "LEXICAL_SHA = 'b21bfa864f9bbeea505bc2ee437a48ba5f04abdeb820131e14277a4c2b6fccb8'",
+          "before": "LEXICAL_SHA = 'd75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298'",
+          "name": "LEXICAL_SHA"
+        },
+        {
+          "after": "MAX_REQUESTS = 6",
+          "before": "MAX_REQUESTS = 14",
+          "name": "MAX_REQUESTS"
+        },
+        {
+          "after": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1')",
+          "before": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')",
+          "name": "OUTPUT"
+        },
+        {
+          "after": "PREFIX = 'docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2'",
+          "before": "PREFIX = 'docs/runtime/linux/musl-local-inputs-unit6-20261208'",
+          "name": "PREFIX"
+        },
+        {
+          "after": "RECIPE_BLOB = '6e5ba04a7413a8b300d0c40d3528496181c219b6'",
+          "before": "RECIPE_BLOB = '797dcb613e7adfcb0536edf7c5f84585f8bf0d81'",
+          "name": "RECIPE_BLOB"
+        },
+        {
+          "after": "RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/APKBUILD'",
+          "before": "RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD'",
+          "name": "RECIPE_PATH"
+        },
+        {
+          "after": "RECIPE_SHA = '7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2'",
+          "before": "RECIPE_SHA = '51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06'",
+          "name": "RECIPE_SHA"
+        }
+      ],
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "collectorSHA256": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+          "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+          "path": "main/bzip2/bzip2-1.0.4-makefile-CFLAGS.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.4-makefile-CFLAGS.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+          "filename": "bzip2-1.0.4-man-links.patch",
+          "path": "main/bzip2/bzip2-1.0.4-man-links.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.4-man-links.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+          "filename": "bzip2-1.0.2-progress.patch",
+          "path": "main/bzip2/bzip2-1.0.2-progress.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.2-progress.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+          "filename": "bzip2-1.0.3-no-test.patch",
+          "path": "main/bzip2/bzip2-1.0.3-no-test.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.3-no-test.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+          "filename": "saneso.patch",
+          "path": "main/bzip2/saneso.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fsaneso.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+          "filename": "bzip2.pc.in",
+          "path": "main/bzip2/bzip2.pc.in",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2.pc.in?ref=33283848034c9885d984c8e8697c645c57324938"
+        }
+      ],
+      "maximumRequests": 6,
+      "originalAportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "outerIdentitySlot": {
+        "expectedHead": null,
+        "expectedReview": null,
+        "expectedSource": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+        "expectedSpec": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e",
+        "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+        "oldReviewMustNotBeRelabeled": true,
+        "originalControlASTMustRemainUnchanged": true,
+        "outerRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81",
+        "outputRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1",
+        "profile": "bzip2",
+        "reviewPath": null,
+        "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collect_support.py",
+        "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/specification.json"
+      },
+      "planSHA256": "c6e7aa293e12104cf00f22a8c243cc5b837d8d3723ceac40f0ec0aeea51bed3c",
+      "profile": "bzip2",
+      "recipe": {
+        "bytes": 2540,
+        "gitBlobID": "6e5ba04a7413a8b300d0c40d3528496181c219b6",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/APKBUILD",
+        "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2"
+      },
+      "runLineRange": [
+        396,
+        490
+      ],
+      "specificationSHA256": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e",
+      "unchangedDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validationLineRange": [
+        144,
+        227
+      ]
+    },
+    {
+      "assignmentChanges": [
+        {
+          "after": "ALLOWED_FILES = frozenset((\n    'cleanup-pkgconfig-ldflags.patch',\n))",
+          "before": "ALLOWED_FILES = frozenset((\n    'handle-aux-at_base.patch',\n    '0001-add-stub-for-pthread_mutexattr_setprioceiling.patch',\n    '0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch',\n    'fix-loongarch64-zero-len-extcontext.patch',\n    'CVE-2026-6042.patch',\n    'CVE-2026-40200.patch',\n    'fstatat-null.patch',\n    'adjust-paths.patch',\n    'CVE-2026-107891.patch',\n    'ldconfig',\n    '__stack_chk_fail_local.c',\n    'getconf.c',\n    'getent.c',\n    'iconv.c',\n))",
+          "name": "ALLOWED_FILES"
+        },
+        {
+          "after": "APORTS_COMMIT = 'ab3642382454a22a21319ef99ee271d18233b069'",
+          "before": "APORTS_COMMIT = '68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac'",
+          "name": "APORTS_COMMIT"
+        },
+        {
+          "after": "AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/authenticated-source.json'",
+          "before": "AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/authenticated-source.json'",
+          "name": "AUTHENTICATION_PATH"
+        },
+        {
+          "after": "AUTHENTICATION_SHA = '6ca15bef59659b2dfa168e06358b9b4d809189bfdb75052fecff9afcf47da4e1'",
+          "before": "AUTHENTICATION_SHA = 'fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a'",
+          "name": "AUTHENTICATION_SHA"
+        },
+        {
+          "after": "LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/lexical-declarations.json'",
+          "before": "LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/lexical-declarations.json'",
+          "name": "LEXICAL_PATH"
+        },
+        {
+          "after": "LEXICAL_SHA = 'ff4c29b732e52b37cd49af5eab1f005c9665990471ae2fc72abaedd1d6981f30'",
+          "before": "LEXICAL_SHA = 'd75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298'",
+          "name": "LEXICAL_SHA"
+        },
+        {
+          "after": "MAX_REQUESTS = 1",
+          "before": "MAX_REQUESTS = 14",
+          "name": "MAX_REQUESTS"
+        },
+        {
+          "after": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-ncurses-local-inputs-ff770f81-r1')",
+          "before": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')",
+          "name": "OUTPUT"
+        },
+        {
+          "after": "PREFIX = 'docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses'",
+          "before": "PREFIX = 'docs/runtime/linux/musl-local-inputs-unit6-20261208'",
+          "name": "PREFIX"
+        },
+        {
+          "after": "RECIPE_BLOB = '22040a534041560838810d4cc04f37d09e280666'",
+          "before": "RECIPE_BLOB = '797dcb613e7adfcb0536edf7c5f84585f8bf0d81'",
+          "name": "RECIPE_BLOB"
+        },
+        {
+          "after": "RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/APKBUILD'",
+          "before": "RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD'",
+          "name": "RECIPE_PATH"
+        },
+        {
+          "after": "RECIPE_SHA = 'e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022'",
+          "before": "RECIPE_SHA = '51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06'",
+          "name": "RECIPE_SHA"
+        }
+      ],
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "collectorSHA256": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95",
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+          "filename": "cleanup-pkgconfig-ldflags.patch",
+          "path": "main/ncurses/cleanup-pkgconfig-ldflags.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fncurses%2Fcleanup-pkgconfig-ldflags.patch?ref=ab3642382454a22a21319ef99ee271d18233b069"
+        }
+      ],
+      "maximumRequests": 1,
+      "originalAportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "outerIdentitySlot": {
+        "expectedHead": null,
+        "expectedReview": null,
+        "expectedSource": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95",
+        "expectedSpec": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964",
+        "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+        "oldReviewMustNotBeRelabeled": true,
+        "originalControlASTMustRemainUnchanged": true,
+        "outerRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-dispatch-ff770f81",
+        "outputRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-ff770f81-r1",
+        "profile": "ncurses",
+        "reviewPath": null,
+        "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/collect_support.py",
+        "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/specification.json"
+      },
+      "planSHA256": "c81f8a6c1e40140f41be3a81f6b50e62a044d9b091efd31ef832fd6c1620c1e2",
+      "profile": "ncurses",
+      "recipe": {
+        "bytes": 4624,
+        "gitBlobID": "22040a534041560838810d4cc04f37d09e280666",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/APKBUILD",
+        "sha256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022"
+      },
+      "runLineRange": [
+        391,
+        485
+      ],
+      "specificationSHA256": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964",
+      "unchangedDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validationLineRange": [
+        139,
+        222
+      ]
+    },
+    {
+      "assignmentChanges": [
+        {
+          "after": "ALLOWED_FILES = frozenset((\n    'fix-ncurses-underlinking.patch',\n    'inputrc',\n))",
+          "before": "ALLOWED_FILES = frozenset((\n    'handle-aux-at_base.patch',\n    '0001-add-stub-for-pthread_mutexattr_setprioceiling.patch',\n    '0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch',\n    'fix-loongarch64-zero-len-extcontext.patch',\n    'CVE-2026-6042.patch',\n    'CVE-2026-40200.patch',\n    'fstatat-null.patch',\n    'adjust-paths.patch',\n    'CVE-2026-107891.patch',\n    'ldconfig',\n    '__stack_chk_fail_local.c',\n    'getconf.c',\n    'getent.c',\n    'iconv.c',\n))",
+          "name": "ALLOWED_FILES"
+        },
+        {
+          "after": "APORTS_COMMIT = 'a854c03acdac188901fb012f7acbee70a36e8041'",
+          "before": "APORTS_COMMIT = '68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac'",
+          "name": "APORTS_COMMIT"
+        },
+        {
+          "after": "AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/authenticated-source.json'",
+          "before": "AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/authenticated-source.json'",
+          "name": "AUTHENTICATION_PATH"
+        },
+        {
+          "after": "AUTHENTICATION_SHA = '8df6f150be82e3bb577cee7150403e71a53239f22bebfc80bfaf68af4968d2cc'",
+          "before": "AUTHENTICATION_SHA = 'fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a'",
+          "name": "AUTHENTICATION_SHA"
+        },
+        {
+          "after": "LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/lexical-declarations.json'",
+          "before": "LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/lexical-declarations.json'",
+          "name": "LEXICAL_PATH"
+        },
+        {
+          "after": "LEXICAL_SHA = 'cfd0bee9047697e392204607316484cbd226db627d60dcfd7401a895b4a85f90'",
+          "before": "LEXICAL_SHA = 'd75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298'",
+          "name": "LEXICAL_SHA"
+        },
+        {
+          "after": "MAX_REQUESTS = 2",
+          "before": "MAX_REQUESTS = 14",
+          "name": "MAX_REQUESTS"
+        },
+        {
+          "after": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-readline-local-inputs-ff770f81-r1')",
+          "before": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')",
+          "name": "OUTPUT"
+        },
+        {
+          "after": "PREFIX = 'docs/runtime/linux/ordinary-local-source-batch-20261209/readline'",
+          "before": "PREFIX = 'docs/runtime/linux/musl-local-inputs-unit6-20261208'",
+          "name": "PREFIX"
+        },
+        {
+          "after": "RECIPE_BLOB = '4e3e8299678264484b5650e7fd2fc18d0f83e2de'",
+          "before": "RECIPE_BLOB = '797dcb613e7adfcb0536edf7c5f84585f8bf0d81'",
+          "name": "RECIPE_BLOB"
+        },
+        {
+          "after": "RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD'",
+          "before": "RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD'",
+          "name": "RECIPE_PATH"
+        },
+        {
+          "after": "RECIPE_SHA = 'd6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9'",
+          "before": "RECIPE_SHA = '51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06'",
+          "name": "RECIPE_SHA"
+        }
+      ],
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "collectorSHA256": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875",
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+          "filename": "fix-ncurses-underlinking.patch",
+          "path": "main/readline/fix-ncurses-underlinking.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Freadline%2Ffix-ncurses-underlinking.patch?ref=a854c03acdac188901fb012f7acbee70a36e8041"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+          "filename": "inputrc",
+          "path": "main/readline/inputrc",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Freadline%2Finputrc?ref=a854c03acdac188901fb012f7acbee70a36e8041"
+        }
+      ],
+      "maximumRequests": 2,
+      "originalAportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "outerIdentitySlot": {
+        "expectedHead": null,
+        "expectedReview": null,
+        "expectedSource": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875",
+        "expectedSpec": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939",
+        "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+        "oldReviewMustNotBeRelabeled": true,
+        "originalControlASTMustRemainUnchanged": true,
+        "outerRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-dispatch-ff770f81",
+        "outputRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-ff770f81-r1",
+        "profile": "readline",
+        "reviewPath": null,
+        "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/collect_support.py",
+        "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/specification.json"
+      },
+      "planSHA256": "e9fae44a1223f703f72b498448d455ec52044366ec913c78e8ecaa1490be3668",
+      "profile": "readline",
+      "recipe": {
+        "bytes": 2415,
+        "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+        "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9"
+      },
+      "runLineRange": [
+        392,
+        486
+      ],
+      "specificationSHA256": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939",
+      "unchangedDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validationLineRange": [
+        140,
+        223
+      ]
+    }
+  ],
+  "referenceSnapshotSHA256": "4068700d0ef2f468a5b8a65b93f4d1cc81e17eefa559c0ae69633391e0f9e709",
+  "reviewedRevision": "1b41c57d91f5c14eaff36560eb115fe2b5c9c894",
+  "schema": 1,
+  "scope": {
+    "archivePayloadReads": 0,
+    "collectorExecutions": 0,
+    "collectorImports": 0,
+    "nativeOperations": 0,
+    "networkRequests": 0,
+    "sourceMutation": false,
+    "tests": 0
+  },
+  "sourcePrefix": "docs/runtime/linux/ordinary-local-source-batch-20261209/",
+  "sourceSnapshotSHA256": "8a5ff0353cd47dd7e2aa7abe6a439bd6f92bba28594009cf43966f87b5171e6a",
+  "status": "STATIC_BINDING_REQUIRES_REVIEW"
+}

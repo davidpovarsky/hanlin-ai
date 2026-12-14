@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "chunkID": "45407d",
+      "command": "python3 -m unittest discover -s Scripts/Runtime/Tests -p 'test_swipterm_local_continuation.py' -v",
+      "exitCode": 0,
+      "reportedDurationSeconds": 0.173,
+      "status": "EXECUTED_PASS",
+      "tests": 25,
+      "tool": "exec_command",
+      "workingDirectory": "/workspace/scratch/0eb5500e7ead/upstream-native-continuation"
+    },
+    {
+      "chunkID": "149ed2",
+      "command": "python3 -m unittest test_linux_source_poc.InputEvidenceTests -v",
+      "exitCode": 0,
+      "reportedDurationSeconds": 0.037,
+      "status": "EXECUTED_PASS",
+      "tests": 16,
+      "tool": "exec_command",
+      "workingDirectory": "/workspace/scratch/0eb5500e7ead/upstream-native-continuation/Scripts/Runtime/Tests"
+    }
+  ],
+  "priorValidation": "43 pre-change source controls and10 source smoke controls also executed successfully; the affected staging controls were re-executed after the authenticated-copy correction. Initial21 local controls also ran on Mac1 under ffd421, retained separately.",
+  "scope": "Captured summaries of executed development-tool checks; not a second execution or native acceptance substitute",
+  "sourceControllerCommit": "3bea92bb8144bb08c603c5c5d6186ec94e2b2cc9",
+  "sourceHelperSHA256": "3d579fd6f0d1b08356af45d8ee81871509504eb1e8c58c538e2efa291a71a879"
+}

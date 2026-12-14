@@ -1,0 +1,27 @@
+{
+  "qualification": "PROPOSED_NORMALIZED_REQUEST_NOT_SUBMITTED",
+  "request": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba",
+    "sudo": true,
+    "interpreter": "python3",
+    "filename": "expat-finite-r1-store-env-qualification.py",
+    "timeout": 100,
+    "env": {
+      "GIT_ALLOW_PROTOCOL": "",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_NO_REPLACE_OBJECTS": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "content": "import pathlib,os,stat,json,hashlib,subprocess,datetime,sys\nx=json.loads(sys.argv[1]);base=pathlib.Path(x['evidence']);assert not base.exists();base.mkdir()\nrecord={'schema':1,'scope':'FINITE_EXPAT_R1_ORIGINAL_STORE_ENVIRONMENT_AND_OUTPUT_QUALIFICATION','recordedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exporterSubmitted':False,'calls':[]}\nexitcode=0\ntry:\n expected=x['environment'];observed={k:os.environ.get(k) for k in expected};record['effectiveSelectedEnvironment']=observed\n record['expectedSelectedEnvironment']=expected\n extra=sorted(k for k in os.environ if k.startswith('GIT_') and k not in expected);record['unexpectedGitEnvironmentKeys']=extra\n assert observed==expected and not extra,'effective original offline environment mismatch'\n repo=pathlib.Path('/mnt/development/projects/hanlin-linux-source-authority-ff770f81.git')\n out=pathlib.Path('/mnt/development/projects/hanlin-linux-expat-ci-git-source-ff770f81-r1')\n s=repo.lstat();assert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode)\n assert str(repo.resolve(strict=True))==str(repo)\n record['sourceStore']={'path':str(repo),'dev':str(s.st_dev),'ino':str(s.st_ino),'mode':str(s.st_mode)}\n record['exclusiveOutputAbsent']=not os.path.lexists(out);assert record['exclusiveOutputAbsent']\n for rel in ('objects','config'):\n  p=repo/rel;t=p.lstat();assert not stat.S_ISLNK(t.st_mode)\n  assert stat.S_ISDIR(t.st_mode) if rel=='objects' else stat.S_ISREG(t.st_mode)\n record['alternateFilesAbsent']={}\n for rel in ('objects/info/alternates','objects/info/http-alternates','info/grafts'):\n  absent=not os.path.lexists(repo/rel);record['alternateFilesAbsent'][rel]=absent;assert absent,'unexpected original store alternate/graft configuration'\n def git(args,cap=16384):\n  p=subprocess.run(['/usr/bin/git','--git-dir='+str(repo),*args],capture_output=True,timeout=10)\n  record['calls'].append({'argv':args,'returncode':p.returncode,'stdout':p.stdout.decode('utf-8'),'stderr':p.stderr.decode('utf-8'),'stdoutBytes':len(p.stdout),'stderrBytes':len(p.stderr)})\n  assert p.returncode==0 and not p.stderr and len(p.stdout)<=cap\n  return p.stdout\n keys=git(['config','--local','--no-includes','--name-only','--list']).decode().splitlines()\n record['localConfigKeys']=keys\n allowed={'core.repositoryformatversion','core.filemode','core.bare','remote.origin.url','remote.origin.fetch'}\n unexpected=sorted(set(k.lower() for k in keys)-allowed);record['unexpectedLocalConfigKeys']=unexpected;assert not unexpected,'unexpected local Git config key'\n record['isBareRepository']=git(['rev-parse','--is-bare-repository']).decode().strip();assert record['isBareRepository']=='true'\n record['objectFormat']=git(['rev-parse','--show-object-format']).decode().strip();assert record['objectFormat']=='sha1'\n for oid,kind,size in [('24aa7058009ff57c1d0363cb8846a91b1dff87ae','commit','294'),('4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5','commit','294'),('965e7628836e00c6701be858451e58509774c03d','blob','613061')]:\n  assert git(['cat-file','-t',oid],64).decode().strip()==kind\n  assert git(['cat-file','-s',oid],64).decode().strip()==size\n record['state']='QUALIFIED_FOR_ROOT_SELECTED_FINITE_ENTRY_ONLY'\nexcept BaseException as e:\n record['state']='STOP_QUALIFICATION_EXPORTER_NOT_SUBMITTED';record['exceptionType']=type(e).__name__;record['exception']=str(e);exitcode=1\nrecord['completedAtUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat()\nraw=(json.dumps(record,indent=2,sort_keys=True)+'\\n').encode();p=base/'qualification.original.json'\nwith p.open('xb') as f:f.write(raw)\nprint(json.dumps({'identity':{'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()},'data':record}))\nsys.exit(exitcode)\n",
+    "args": [
+      "{\"evidence\":\"/mnt/development/projects/hanlin-linux-evidence-ff770f81/expat-genuine-reference-export-entry-qualification-20261210-r1\",\"environment\":{\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_NO_LAZY_FETCH\":\"1\",\"GIT_NO_REPLACE_OBJECTS\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin:/usr/sbin:/sbin\"}}"
+    ]
+  }
+}

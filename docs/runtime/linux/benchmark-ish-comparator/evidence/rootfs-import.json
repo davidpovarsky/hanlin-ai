@@ -1,0 +1,31 @@
+{
+  "name": "rootfs-import",
+  "argv": [
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0"
+  ],
+  "startedAt": "2026-12-08T10:42:39.081788+00:00",
+  "durationSeconds": 0.53396275,
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "timedOut": false,
+  "assertions": {
+    "exitCode": true,
+    "completedBeforeTimeout": true
+  },
+  "status": "PASS",
+  "stdout": {
+    "path": "evidence/rootfs-import.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "evidence/rootfs-import.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "normalizedStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+  "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+}

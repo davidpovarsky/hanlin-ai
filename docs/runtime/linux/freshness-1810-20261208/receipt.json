@@ -1,0 +1,50 @@
+{
+  "atUTC": "2026-12-08T18:09:31.525022+00:00",
+  "observations": [
+    {
+      "name": "kit-latest",
+      "path": "repos/swipt-automation/SwiptermKit/releases/latest",
+      "exit": 0,
+      "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a",
+      "bytes": 2052,
+      "selected": {
+        "tag_name": "0.2.2026120804",
+        "published_at": "2026-12-08T13:08:39Z",
+        "updated_at": "2026-12-08T13:08:39Z",
+        "immutable": false,
+        "draft": false
+      }
+    },
+    {
+      "name": "native-latest",
+      "path": "repos/swipt-automation/Swipterm/releases/latest",
+      "exit": 0,
+      "sha256": "ae2847ded8f77e476a2aa64fb359a2b1be7b3586c1147f9c770146253d20e329",
+      "bytes": 16996,
+      "selected": {
+        "tag_name": "v0.1.1",
+        "published_at": "2026-12-04T06:38:56Z",
+        "updated_at": "2026-12-04T06:38:56Z",
+        "immutable": false,
+        "draft": false
+      }
+    },
+    {
+      "name": "pr48",
+      "path": "repos/davidpovarsky/hanlin-ai/pulls/48",
+      "exit": 0,
+      "sha256": "4196345485fdaf6a404e66a6c73281416a168179683c285bd30cd96f512c48b8",
+      "bytes": 23342,
+      "selected": {
+        "updated_at": "2026-12-08T17:14:06Z",
+        "state": "open",
+        "draft": true,
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "head": "acf2bfb8577b0da4037b71f0abfa55d11babd58d",
+        "base": "b597867b63772a6bf8e691348466bafaf7fbe5b6"
+      }
+    }
+  ],
+  "scope": "Read-only official latest and own draft metadata; not an upstream source change, acceptance or CI execution"
+}

@@ -1,0 +1,64 @@
+{
+  "ancestralUNIT7Outer": {
+    "bytes": 4355,
+    "gitBlobID": "e1f4d1958c521695ed086d661b03daf5361779f4",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "closedAdaOuterPattern": {
+    "bytes": 4474,
+    "gitBlobID": "35feaa56ff6e048e0f2f21f674c974572b2b16ad",
+    "sha256": "96ef4eaa2c987f04b66acf103960fd421c55081d0115eef0c772b45ad23578cf"
+  },
+  "fixedEightTipTransferChanged": false,
+  "historicalPendingStatePreserved": true,
+  "mechanismPeer": {
+    "bytes": 25948,
+    "manifestSHA256": "df2ff1f653bd9ceee01dfecd9f6837c820f3cb31aa3ce844248d587b4da8675b",
+    "reportFilename": "four-new-gcp-outers-source-review.json",
+    "reusedByReferenceOnly": true,
+    "scope": "Historical independent review of Ada/simdjson/simdutf/XZ outer mechanism. It does not review or approve this new profile or outer.",
+    "sha256": "fca442ede44912019440b39ea9f5565398ac7ca0a757bd5dfaf962568382278b"
+  },
+  "newClosedStructuralPeer": {
+    "bytes": 16550,
+    "copiedHere": false,
+    "manifestSHA256": "e488ca58f623d89a6d779183147a9a27d4274c769d83c2ad9fb49f46e9de268f",
+    "scope": "Independent structural review of exact preserved pending outers. This new successor still needs the assigned final two-site binding review.",
+    "sha256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+  },
+  "newProfilePeer": {
+    "bytes": 27450,
+    "copiedHere": false,
+    "filename": "brotli-gcp-source-review.json",
+    "futureGCPTargetUnchangedAndNotStaged": true,
+    "manifestSHA256": "7d29190f48679af2da6c4d346dbf10df4469e87c3173e65166e638a76bd85b2a",
+    "reviewIsSourceOnlyNotExecutionAuthorization": true,
+    "sha256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8",
+    "state": "CLOSED_INDEPENDENT_SOURCE_PEER"
+  },
+  "newRunnerOrResourceGateIntroduced": false,
+  "originalGCPOuter": {
+    "bytes": 4535,
+    "gitBlobID": "3630453eca98b98df6d24f83de9fba0f9662c3c3",
+    "sha256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2"
+  },
+  "pendingPredecessor": {
+    "dispatch": {
+      "bytes": 4494,
+      "gitBlobID": "bf5a967a5d1fd02ed6466ba71f0fc9f86893e449",
+      "sha256": "853f11b27d7cb34f1dbfc4adb1cdbe3c03e20dfd4df829241f039e07335bd19c"
+    },
+    "freeze": {
+      "bytes": 7306,
+      "gitBlobID": "5bbebc6aa782e50104a71c2b616cbe76d544ad1f",
+      "sha256": "d6db985987a962c2574da6cf40277d9b2748641911aa90d5133f521c70365cd9"
+    },
+    "publicManifest": {
+      "bytes": 1584,
+      "gitBlobID": "4b248f08e30dd3561bdb88ae2e0fb8b7b1f571ef",
+      "sha256": "64d1cc13ae9433e42e45356ce05227b2a5db37ba33cfa562463613b23643e5ff"
+    }
+  },
+  "profile": "brotli",
+  "schema": 1
+}

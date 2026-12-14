@@ -1,0 +1,73 @@
+{
+  "expectedCleanSourceCommit": "1b41c57d91f5c14eaff36560eb115fe2b5c9c894",
+  "files": [
+    {
+      "bytes": 1368,
+      "path": "README.md",
+      "sha256": "05b59b9fb362c31db705ab98e41985abcf3cf463302738f3e4d22b07ac3729a3"
+    },
+    {
+      "bytes": 4019,
+      "path": "bzip2-dispatch-delta.patch",
+      "sha256": "9e3760c93c5c4214b5181ad47b5bb9490ff58ca0642bfafe9cb0073ed2137788"
+    },
+    {
+      "bytes": 4178,
+      "path": "bzip2-dispatch.py",
+      "sha256": "d4e2dce481a7d4aa8e98f9e401e2d56b13d32a4ca9188d3434b6d87a3bace46d"
+    },
+    {
+      "bytes": 3934,
+      "path": "bzip2-identity-proof.json",
+      "sha256": "08cb275fbd3f83e2b6eb0ca890f2a5da32e15da4aaec37d7f9285f5069e7190e"
+    },
+    {
+      "bytes": 4031,
+      "path": "ncurses-dispatch-delta.patch",
+      "sha256": "cfdc246844d71fa9bebd0ae344b1105afb736e491cfff813d2c5442d50faac51"
+    },
+    {
+      "bytes": 4188,
+      "path": "ncurses-dispatch.py",
+      "sha256": "7e63ab1955cd9cb98295e5075af2d81d504ceb4733fb9971fd53bb64c547acc6"
+    },
+    {
+      "bytes": 3954,
+      "path": "ncurses-identity-proof.json",
+      "sha256": "70c13f2979a0e42b4806f19e1f1dc15329732c5a6fde2df346082f88787d9771"
+    },
+    {
+      "bytes": 4117,
+      "path": "original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 4219,
+      "path": "preparation.json",
+      "sha256": "536efb93e897fca65d94e445a49b1ae56cae969cdaffd1a1f5e3f6a923b0c36a"
+    },
+    {
+      "bytes": 10503,
+      "path": "prepare_outers.py",
+      "sha256": "d6c7c328ecefee5ba962511b250d1822b447d50a3c7be934605f970a4c13b8ec"
+    },
+    {
+      "bytes": 4037,
+      "path": "readline-dispatch-delta.patch",
+      "sha256": "69d648be94d9b1fd4f0456531f880f304347fe7aad94a7a84d034ad47ced7b68"
+    },
+    {
+      "bytes": 4193,
+      "path": "readline-dispatch.py",
+      "sha256": "a7a50ce4f4ba7be596fa2dd45205993141c5e6694f6d0340cd6b76718843f76e"
+    },
+    {
+      "bytes": 3964,
+      "path": "readline-identity-proof.json",
+      "sha256": "d7c2528ad6192f6c9009f0ece3df5343056545c24fa3e97904a564d9140a705f"
+    }
+  ],
+  "purpose": "Three prepared exact original outers, identity-only changes, actual NOT_RUN",
+  "reviewFileIsAnExternalRootPrerequisite": "/Users/m1/builds/hanlin-linux-nine-local-source-review-ff770f81/closed/nine-local-inputs-source-review.json",
+  "schema": 1
+}

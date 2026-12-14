@@ -1,0 +1,1070 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "archivePayloadRead": false,
+  "collectorExecuted": false,
+  "collectorImported": false,
+  "distributionAllowed": false,
+  "excludedArchives": [
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "35e863cb05ee0a36ac8ecaea1754be7931ed41da3b43f1b65e36abc0581de3cd4b0a020b78d20283502acd6d34385584f8bb5d15d94422c2bab444982b957af6",
+      "filename": "libffi-3.8.2.tar.gz",
+      "originalSourceFirstLine": "source=\"https://github.com/libffi/libffi/releases/download/v$pkgver/libffi-$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "730ea64f7e8815a5e1a4280b1205d77719875de630e6807b3140987b44e7b91215918cf75ed77250cf6feb5de98ff4175555cbba96eaf32564d2f421e723994a",
+      "filename": "Python-3.14.10.tar.xz",
+      "originalSourceFirstLine": "source=\"https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+      "filename": "brotli-1.2.1.tar.gz",
+      "originalSourceFirstLine": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    }
+  ],
+  "executionPrerequisites": [
+    "Concrete unchanged original outer identity maps bound to this review digest.",
+    "Root-only authorization and fresh capacity check before each serial operation.",
+    "Controller source remains frozen/clean; stop at first nonaccepting or unknown result."
+  ],
+  "hypotheticalCustodyAfterAllEight": 114,
+  "limitsPerProfile": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "manualReview": "All three validate_spec bodies and fixed specs were read by root. Only literal package/ref/path/count/label substitutions occur; original fixed-host API authentication, bounds, redirects/proxy exclusions, finalization and one-shot control remain intact. The run body exactly equals the original with the three recorded-label replacements. No recipe shell/source or patch behavior is evaluated.",
+  "originalController": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "originalLedgerRows": 266,
+  "prefix": "docs/runtime/linux/libffi-python-brotli-source-20261209",
+  "preparationNewCustody": 0,
+  "priorCustody": 106,
+  "priorCustodyChainCounts": [
+    76,
+    77,
+    78,
+    92,
+    93,
+    97,
+    106
+  ],
+  "productionIntegration": false,
+  "profiles": [
+    {
+      "aportsRevision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "changedGlobals": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorSHA256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04",
+      "importsUnchanged": true,
+      "inputs": [
+        {
+          "filename": "fix-tests-fortify.patch",
+          "notInPrior106": true,
+          "origin": "libffi",
+          "originalMissing": true,
+          "sha512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2Ffix-tests-fortify.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+        },
+        {
+          "filename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+          "notInPrior106": true,
+          "origin": "libffi",
+          "originalMissing": true,
+          "sha512": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2FLoongArch-align-the-by-value-aggregate-arguments-wit.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+        },
+        {
+          "filename": "test-cls-struct-overaligned.patch",
+          "notInPrior106": true,
+          "origin": "libffi",
+          "originalMissing": true,
+          "sha512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2Ftest-cls-struct-overaligned.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+        }
+      ],
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 3,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "outerRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-ff770f81-r1",
+      "profile": "libffi",
+      "retainedRecipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "runEqualsOriginalWithThreeExplicitLabelReplacements": true,
+      "specificationSHA256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f",
+      "unchangedOriginalDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validateSpecLiteralChangesOnly": [
+        {
+          "after": "exact-libffi-local-input-custody-profile",
+          "before": "exact-musl-local-input-custody-unit6",
+          "path": "node.body[9].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "main/libffi/APKBUILD",
+          "before": "main/musl/APKBUILD",
+          "path": "node.body[15].value.args[0].values[1].comparators[0].value"
+        },
+        {
+          "after": "libffi",
+          "before": "musl",
+          "path": "node.body[17].iter.elts[0].elts[1].value"
+        },
+        {
+          "after": "3.8.2",
+          "before": "1.2.6",
+          "path": "node.body[17].iter.elts[1].elts[1].value"
+        },
+        {
+          "after": "1",
+          "before": "7",
+          "path": "node.body[17].iter.elts[2].elts[1].value"
+        },
+        {
+          "after": "source=\"https://github.com/libffi/libffi/releases/download/v$pkgver/libffi-$pkgver.tar.gz",
+          "before": "source=\"https://musl.libc.org/releases/musl-$pkgver.tar.gz",
+          "path": "node.body[23].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "Exact 3 declared initial local names; no source URL or shell evaluation",
+          "before": "Exact14 declared local names; no source URL or shell evaluation",
+          "path": "node.body[25].value.args[1].value"
+        },
+        {
+          "after": 4,
+          "before": 15,
+          "path": "node.body[29].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "libffi-3.8.2.tar.gz",
+          "before": "musl-1.2.6.tar.gz",
+          "path": "node.body[29].value.args[0].values[1].comparators[0].right.elts[0].value"
+        },
+        {
+          "after": "Exact original 4 checksum rows; archive excluded",
+          "before": "Exact original15 checksum rows; archive is excluded from this unit",
+          "path": "node.body[29].value.args[1].value"
+        },
+        {
+          "after": "main/libffi/",
+          "before": "main/musl/",
+          "path": "node.body[32].value.elt.values[1].left.value"
+        },
+        {
+          "after": "main/libffi/",
+          "before": "main/musl/",
+          "path": "node.body[32].value.elt.values[2].args[0].left.value"
+        },
+        {
+          "after": "Exact frozen 3-input scope, recipe order and original SHA512",
+          "before": "Exact frozen14-input scope, recipe order and original SHA512",
+          "path": "node.body[33].value.args[1].value"
+        },
+        {
+          "after": "main/libffi/",
+          "before": "main/musl/",
+          "path": "node.body[35].body[3].value.args[0].values[0].comparators[0].left.value"
+        },
+        {
+          "after": 3,
+          "before": 14,
+          "path": "node.body[37].value.values[0].value"
+        }
+      ]
+    },
+    {
+      "aportsRevision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "changedGlobals": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorSHA256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311",
+      "importsUnchanged": true,
+      "inputs": [
+        {
+          "filename": "idle.desktop",
+          "notInPrior106": true,
+          "origin": "python3",
+          "originalMissing": true,
+          "sha512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fidle.desktop?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+        },
+        {
+          "filename": "externally-managed",
+          "notInPrior106": true,
+          "origin": "python3",
+          "originalMissing": true,
+          "sha512": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fexternally-managed?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+        },
+        {
+          "filename": "musl-find_library.patch",
+          "notInPrior106": true,
+          "origin": "python3",
+          "originalMissing": true,
+          "sha512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fmusl-find_library.patch?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+        }
+      ],
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 3,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "outerRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-ff770f81-r1",
+      "profile": "python3",
+      "retainedRecipeSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "runEqualsOriginalWithThreeExplicitLabelReplacements": true,
+      "specificationSHA256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba",
+      "unchangedOriginalDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validateSpecLiteralChangesOnly": [
+        {
+          "after": "exact-python3-local-input-custody-profile",
+          "before": "exact-musl-local-input-custody-unit6",
+          "path": "node.body[9].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "main/python3/APKBUILD",
+          "before": "main/musl/APKBUILD",
+          "path": "node.body[15].value.args[0].values[1].comparators[0].value"
+        },
+        {
+          "after": "python3",
+          "before": "musl",
+          "path": "node.body[17].iter.elts[0].elts[1].value"
+        },
+        {
+          "after": "3.14.10",
+          "before": "1.2.6",
+          "path": "node.body[17].iter.elts[1].elts[1].value"
+        },
+        {
+          "after": "1",
+          "before": "7",
+          "path": "node.body[17].iter.elts[2].elts[1].value"
+        },
+        {
+          "after": "source=\"https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz",
+          "before": "source=\"https://musl.libc.org/releases/musl-$pkgver.tar.gz",
+          "path": "node.body[23].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "Exact 3 declared initial local names; no source URL or shell evaluation",
+          "before": "Exact14 declared local names; no source URL or shell evaluation",
+          "path": "node.body[25].value.args[1].value"
+        },
+        {
+          "after": 4,
+          "before": 15,
+          "path": "node.body[29].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "Python-3.14.10.tar.xz",
+          "before": "musl-1.2.6.tar.gz",
+          "path": "node.body[29].value.args[0].values[1].comparators[0].right.elts[0].value"
+        },
+        {
+          "after": "Exact original 4 checksum rows; archive excluded",
+          "before": "Exact original15 checksum rows; archive is excluded from this unit",
+          "path": "node.body[29].value.args[1].value"
+        },
+        {
+          "after": "main/python3/",
+          "before": "main/musl/",
+          "path": "node.body[32].value.elt.values[1].left.value"
+        },
+        {
+          "after": "main/python3/",
+          "before": "main/musl/",
+          "path": "node.body[32].value.elt.values[2].args[0].left.value"
+        },
+        {
+          "after": "Exact frozen 3-input scope, recipe order and original SHA512",
+          "before": "Exact frozen14-input scope, recipe order and original SHA512",
+          "path": "node.body[33].value.args[1].value"
+        },
+        {
+          "after": "main/python3/",
+          "before": "main/musl/",
+          "path": "node.body[35].body[3].value.args[0].values[0].comparators[0].left.value"
+        },
+        {
+          "after": 3,
+          "before": 14,
+          "path": "node.body[37].value.values[0].value"
+        }
+      ]
+    },
+    {
+      "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "changedGlobals": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorSHA256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5",
+      "importsUnchanged": true,
+      "inputs": [
+        {
+          "filename": "optimize-mips.patch",
+          "notInPrior106": true,
+          "origin": "brotli",
+          "originalMissing": true,
+          "sha512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbrotli%2Foptimize-mips.patch?ref=e3aa9d35acbcb4c1f595629ed44299f586ccca59"
+        },
+        {
+          "filename": "fix-lp64.patch",
+          "notInPrior106": true,
+          "origin": "brotli",
+          "originalMissing": true,
+          "sha512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbrotli%2Ffix-lp64.patch?ref=e3aa9d35acbcb4c1f595629ed44299f586ccca59"
+        }
+      ],
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 2,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "outerRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-ff770f81-r1",
+      "profile": "brotli",
+      "retainedRecipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+      "runEqualsOriginalWithThreeExplicitLabelReplacements": true,
+      "specificationSHA256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97",
+      "unchangedOriginalDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validateSpecLiteralChangesOnly": [
+        {
+          "after": "exact-brotli-local-input-custody-profile",
+          "before": "exact-musl-local-input-custody-unit6",
+          "path": "node.body[9].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "main/brotli/APKBUILD",
+          "before": "main/musl/APKBUILD",
+          "path": "node.body[15].value.args[0].values[1].comparators[0].value"
+        },
+        {
+          "after": "brotli",
+          "before": "musl",
+          "path": "node.body[17].iter.elts[0].elts[1].value"
+        },
+        {
+          "after": "1.2.1",
+          "before": "1.2.6",
+          "path": "node.body[17].iter.elts[1].elts[1].value"
+        },
+        {
+          "after": "0",
+          "before": "7",
+          "path": "node.body[17].iter.elts[2].elts[1].value"
+        },
+        {
+          "after": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz",
+          "before": "source=\"https://musl.libc.org/releases/musl-$pkgver.tar.gz",
+          "path": "node.body[23].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "Exact 2 declared initial local names; no source URL or shell evaluation",
+          "before": "Exact14 declared local names; no source URL or shell evaluation",
+          "path": "node.body[25].value.args[1].value"
+        },
+        {
+          "after": 3,
+          "before": 15,
+          "path": "node.body[29].value.args[0].values[0].comparators[0].value"
+        },
+        {
+          "after": "brotli-1.2.1.tar.gz",
+          "before": "musl-1.2.6.tar.gz",
+          "path": "node.body[29].value.args[0].values[1].comparators[0].right.elts[0].value"
+        },
+        {
+          "after": "Exact original 3 checksum rows; archive excluded",
+          "before": "Exact original15 checksum rows; archive is excluded from this unit",
+          "path": "node.body[29].value.args[1].value"
+        },
+        {
+          "after": "main/brotli/",
+          "before": "main/musl/",
+          "path": "node.body[32].value.elt.values[1].left.value"
+        },
+        {
+          "after": "main/brotli/",
+          "before": "main/musl/",
+          "path": "node.body[32].value.elt.values[2].args[0].left.value"
+        },
+        {
+          "after": "Exact frozen 2-input scope, recipe order and original SHA512",
+          "before": "Exact frozen14-input scope, recipe order and original SHA512",
+          "path": "node.body[33].value.args[1].value"
+        },
+        {
+          "after": "main/brotli/",
+          "before": "main/musl/",
+          "path": "node.body[35].body[3].value.args[0].values[0].comparators[0].left.value"
+        },
+        {
+          "after": 2,
+          "before": 14,
+          "path": "node.body[37].value.values[0].value"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "bytes": 6521,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/batch-plan.json",
+      "sha256": "6333a58e17bfd39939f5d5b8fb39ab9cb5b66d0bc1c825c11621b53e177bd9fd"
+    },
+    {
+      "bytes": 4744,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/manifest.json",
+      "sha256": "e2997f4f743fa216faf2a67087c699e730a99a59bb235e24085a2ccece987d9c"
+    },
+    {
+      "bytes": 15436,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/cumulative-custody-binding.json",
+      "sha256": "1949d355374c629cb73a164599e5a245a591cba19eb1df8b3dc98958e6fe7406"
+    },
+    {
+      "bytes": 30650,
+      "commit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    {
+      "bytes": 613061,
+      "commit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 13378,
+      "commit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+      "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+      "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+    },
+    {
+      "bytes": 8991,
+      "commit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+      "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+      "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+    },
+    {
+      "bytes": 3598,
+      "commit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+      "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+    },
+    {
+      "bytes": 9468,
+      "commit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+      "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+    },
+    {
+      "bytes": 5331,
+      "commit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+      "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+      "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+    },
+    {
+      "bytes": 1869,
+      "commit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+      "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+      "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+    },
+    {
+      "bytes": 30395,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collect_support.py",
+      "sha256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04"
+    },
+    {
+      "bytes": 2478,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/specification.json",
+      "sha256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "bytes": 1501,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/16-libffi-main/APKBUILD",
+      "sha256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f"
+    },
+    {
+      "bytes": 6564,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/16-libffi-main/lexical-declarations.json",
+      "sha256": "26e6f9f0fcc24889a02ec2e67ce814fbc1420184c5ddb478640c788af0285bd6"
+    },
+    {
+      "bytes": 1336,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/16-libffi-main/authenticated-source.json",
+      "sha256": "6ba0732a98517826117f4b9876e1e8b45ec6c4dd1317b1084832609c0789dc64"
+    },
+    {
+      "bytes": 30333,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collect_support.py",
+      "sha256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311"
+    },
+    {
+      "bytes": 2303,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/specification.json",
+      "sha256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    },
+    {
+      "bytes": 8689,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/31-python3-main/APKBUILD",
+      "sha256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297"
+    },
+    {
+      "bytes": 8576,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/31-python3-main/lexical-declarations.json",
+      "sha256": "b2d64047163ab525de842f20d06195cc315e8b9cb0f11796823f72ca80677b23"
+    },
+    {
+      "bytes": 1338,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/31-python3-main/authenticated-source.json",
+      "sha256": "bad33ca8d41b8fe6874b40770daaa5454f82753774939f8733f46bb429677b82"
+    },
+    {
+      "bytes": 30316,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py",
+      "sha256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5"
+    },
+    {
+      "bytes": 1750,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/specification.json",
+      "sha256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    },
+    {
+      "bytes": 2460,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/06-brotli-main/APKBUILD",
+      "sha256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29"
+    },
+    {
+      "bytes": 5612,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/06-brotli-main/lexical-declarations.json",
+      "sha256": "2ab58e3064997ae29735e16065242394218076d3cf70bc81acaaa689a277ab92"
+    },
+    {
+      "bytes": 1336,
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/06-brotli-main/authenticated-source.json",
+      "sha256": "312950231e3a64e9b2fc4578641868d68d1aa22293597795a4e1c4dce4c7218e"
+    },
+    {
+      "bytes": 3388,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/README.md",
+      "sha256": "f5ac233a77ab0af7f6729ac5ff3e69e9ff0c118de90f09307aed47c3165ae7c8"
+    },
+    {
+      "bytes": 6521,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/batch-plan.json",
+      "sha256": "6333a58e17bfd39939f5d5b8fb39ab9cb5b66d0bc1c825c11621b53e177bd9fd"
+    },
+    {
+      "bytes": 30316,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py",
+      "sha256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5"
+    },
+    {
+      "bytes": 11205,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collector-delta.patch",
+      "sha256": "e5baa5265025d656efad191ee1bfb92102699102aabff68c3cc7a0d11ff4fded"
+    },
+    {
+      "bytes": 5080,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/plan.json",
+      "sha256": "23c473be693afbebdfa3afe7b2d6728ed5f6f26d601e70054993ae6a8fc9cfa0"
+    },
+    {
+      "bytes": 2212,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/reference-bindings.json",
+      "sha256": "a6d4746bb400f2c630e1bb25b9c4a7922eb874eaf9503897fe3e8e6ce4fe7f44"
+    },
+    {
+      "bytes": 1238,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/reuse-analysis.json",
+      "sha256": "ebe2d550cae887fa7b29ad0ec1b9f98d704754a9c11fd319eb846daef9a258df"
+    },
+    {
+      "bytes": 4282,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/source-scope.json",
+      "sha256": "81a03c54bd55b3e9b187b9e440cdb7d41fd66d95ab3f72c63e42475307fa9acd"
+    },
+    {
+      "bytes": 1750,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/specification.json",
+      "sha256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    },
+    {
+      "bytes": 15436,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/cumulative-custody-binding.json",
+      "sha256": "1949d355374c629cb73a164599e5a245a591cba19eb1df8b3dc98958e6fe7406"
+    },
+    {
+      "bytes": 4854,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/formatting-observation.json",
+      "sha256": "a6f6dede5b4ee2ba4b98b0f07b1a220815f51d5b8063b8821623cf09c4dd8197"
+    },
+    {
+      "bytes": 30395,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collect_support.py",
+      "sha256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04"
+    },
+    {
+      "bytes": 11285,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collector-delta.patch",
+      "sha256": "f0fdd29cd0efec31d176490a0aae9522ceca67c131124242dfbd19764feddcbf"
+    },
+    {
+      "bytes": 5808,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/plan.json",
+      "sha256": "da01e2735ecad6d6a9d45df875d5a141bbf57b0af8235ffb703a64f570944825"
+    },
+    {
+      "bytes": 2212,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/reference-bindings.json",
+      "sha256": "a97b87c22af4fa5c03c78c9855625eec2fd8ce14dad95d1c160d3041fc215d39"
+    },
+    {
+      "bytes": 1238,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/reuse-analysis.json",
+      "sha256": "c676e341668b6244fae78dc90d692cad32aec18892009dfeff6277f2c0d44dcb"
+    },
+    {
+      "bytes": 5104,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/source-scope.json",
+      "sha256": "ee2c030d97acd26cd7e58271b5a47ce716ee754de832be48b8ea6e0b0d842250"
+    },
+    {
+      "bytes": 2478,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/specification.json",
+      "sha256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "bytes": 4744,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/manifest.json",
+      "sha256": "e2997f4f743fa216faf2a67087c699e730a99a59bb235e24085a2ccece987d9c"
+    },
+    {
+      "bytes": 3367,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation.json",
+      "sha256": "cb112e777a0c5b9ef79fe8ad5c8336f2f8fd430d75d26cb3bafd7919e2624b9c"
+    },
+    {
+      "bytes": 2660,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/preparation.json",
+      "sha256": "eb0c31947fff35ee2ae38a147b832d978c539d9f6720aa45bf2821eeacbab929"
+    },
+    {
+      "bytes": 31845,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/prepare_profiles.py",
+      "sha256": "cdf7cea3228d163db4bb73aa693ab420eb7ff6a419e1db6e92df227333d75e36"
+    },
+    {
+      "bytes": 30333,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collect_support.py",
+      "sha256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311"
+    },
+    {
+      "bytes": 11224,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collector-delta.patch",
+      "sha256": "857ce7fc7b88a938f980f55aebf6ac44abc45e5442555a111fd4c0e3d80a0072"
+    },
+    {
+      "bytes": 5634,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/plan.json",
+      "sha256": "7b8bd13b1c8c0a2529957198a29c221569815d0f05b374b223fc189064e33f89"
+    },
+    {
+      "bytes": 2216,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/reference-bindings.json",
+      "sha256": "c2a7f7163ae06277c28a9dfa642f098cff1c2088d4741fc39a901f6c7046e7f8"
+    },
+    {
+      "bytes": 1238,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/reuse-analysis.json",
+      "sha256": "32dda6672fd9c4b25017cac08166e40579c52dcf1b5fcebf84e6adf559fb45a5"
+    },
+    {
+      "bytes": 5452,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/source-scope.json",
+      "sha256": "45b7eecf288047e17d981f67379e7feaadb17257a6bbf1b04fe9d427346b0ead"
+    },
+    {
+      "bytes": 2303,
+      "commit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/specification.json",
+      "sha256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    }
+  ],
+  "requests": 0,
+  "reviewedUTC": "2026-12-09T01:32:45.301148+00:00",
+  "reviewer": "/root",
+  "schema": 1,
+  "securityReproducer": false,
+  "selectedDistinctPreviouslyUnresolvedRows": 8,
+  "serialEnvelopeBytes": 268435456,
+  "sourceCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "sourceFiles": [
+    {
+      "bytes": 3388,
+      "gitBlob": "5228c26a2eb1134d4fe4d078fe67fbeaffea0c0d",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/README.md",
+      "sha256": "f5ac233a77ab0af7f6729ac5ff3e69e9ff0c118de90f09307aed47c3165ae7c8"
+    },
+    {
+      "bytes": 6521,
+      "gitBlob": "29677c9a11a7437cf9904d23a31b79d785e9906d",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/batch-plan.json",
+      "sha256": "6333a58e17bfd39939f5d5b8fb39ab9cb5b66d0bc1c825c11621b53e177bd9fd"
+    },
+    {
+      "bytes": 30316,
+      "gitBlob": "d05a2261d655d1f7bf0aee3cfbdb9a24523b368f",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py",
+      "sha256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5"
+    },
+    {
+      "bytes": 11205,
+      "gitBlob": "8f5a21886851303a2f57cd86170761b2371494a3",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collector-delta.patch",
+      "sha256": "e5baa5265025d656efad191ee1bfb92102699102aabff68c3cc7a0d11ff4fded"
+    },
+    {
+      "bytes": 5080,
+      "gitBlob": "284e57aadb8f5c02425df48939939dcf39502546",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/plan.json",
+      "sha256": "23c473be693afbebdfa3afe7b2d6728ed5f6f26d601e70054993ae6a8fc9cfa0"
+    },
+    {
+      "bytes": 2212,
+      "gitBlob": "fed7434ee9e27330e77f56b421989612feca28b7",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/reference-bindings.json",
+      "sha256": "a6d4746bb400f2c630e1bb25b9c4a7922eb874eaf9503897fe3e8e6ce4fe7f44"
+    },
+    {
+      "bytes": 1238,
+      "gitBlob": "99b976fe93b2302f9b3804e98a574637e4f7b703",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/reuse-analysis.json",
+      "sha256": "ebe2d550cae887fa7b29ad0ec1b9f98d704754a9c11fd319eb846daef9a258df"
+    },
+    {
+      "bytes": 4282,
+      "gitBlob": "a2830af1480febe62faaf43d7f40185417310615",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/source-scope.json",
+      "sha256": "81a03c54bd55b3e9b187b9e440cdb7d41fd66d95ab3f72c63e42475307fa9acd"
+    },
+    {
+      "bytes": 1750,
+      "gitBlob": "57f24994ae0f9bd801b230e47e67993df97bbec5",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/specification.json",
+      "sha256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    },
+    {
+      "bytes": 15436,
+      "gitBlob": "a8f77bc7837736c92d1524b793c406e00f435533",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/cumulative-custody-binding.json",
+      "sha256": "1949d355374c629cb73a164599e5a245a591cba19eb1df8b3dc98958e6fe7406"
+    },
+    {
+      "bytes": 4854,
+      "gitBlob": "94d7d3d06bb01ce788355aa98a33b0a7e48e97b6",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/formatting-observation.json",
+      "sha256": "a6f6dede5b4ee2ba4b98b0f07b1a220815f51d5b8063b8821623cf09c4dd8197"
+    },
+    {
+      "bytes": 30395,
+      "gitBlob": "114215582e67ecf60927e32f618f8d60ed84ff60",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collect_support.py",
+      "sha256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04"
+    },
+    {
+      "bytes": 11285,
+      "gitBlob": "f9036aafadfe9acef7de4ec74decf6836abf3e7e",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collector-delta.patch",
+      "sha256": "f0fdd29cd0efec31d176490a0aae9522ceca67c131124242dfbd19764feddcbf"
+    },
+    {
+      "bytes": 5808,
+      "gitBlob": "395d5c88d1d9e7f9c7f5987682aa45b9d8b68471",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/plan.json",
+      "sha256": "da01e2735ecad6d6a9d45df875d5a141bbf57b0af8235ffb703a64f570944825"
+    },
+    {
+      "bytes": 2212,
+      "gitBlob": "4b150eef6d4b0af89f3f6e91d1fce46a2f21b427",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/reference-bindings.json",
+      "sha256": "a97b87c22af4fa5c03c78c9855625eec2fd8ce14dad95d1c160d3041fc215d39"
+    },
+    {
+      "bytes": 1238,
+      "gitBlob": "b06bb03773101ff92a08f5e889372e6efd3a1fc9",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/reuse-analysis.json",
+      "sha256": "c676e341668b6244fae78dc90d692cad32aec18892009dfeff6277f2c0d44dcb"
+    },
+    {
+      "bytes": 5104,
+      "gitBlob": "bdc52a65f0523951aec68e0345eca7158185fe95",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/source-scope.json",
+      "sha256": "ee2c030d97acd26cd7e58271b5a47ce716ee754de832be48b8ea6e0b0d842250"
+    },
+    {
+      "bytes": 2478,
+      "gitBlob": "a505f85d69cfc4b3ad9a5609c1bc3270168d8153",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/specification.json",
+      "sha256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "bytes": 4744,
+      "gitBlob": "54a349cf58ac789b2ef7e5c3416a48b7bfdbd002",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/manifest.json",
+      "sha256": "e2997f4f743fa216faf2a67087c699e730a99a59bb235e24085a2ccece987d9c"
+    },
+    {
+      "bytes": 3367,
+      "gitBlob": "63300ba7378733f5b8c6d73346c6ac6cd95ea1bb",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation.json",
+      "sha256": "cb112e777a0c5b9ef79fe8ad5c8336f2f8fd430d75d26cb3bafd7919e2624b9c"
+    },
+    {
+      "bytes": 2660,
+      "gitBlob": "329b3ccd02cd181f2f7e00211a271643bd14e1fc",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/preparation.json",
+      "sha256": "eb0c31947fff35ee2ae38a147b832d978c539d9f6720aa45bf2821eeacbab929"
+    },
+    {
+      "bytes": 31845,
+      "gitBlob": "2692ce235ce9baa9a11967250673a4a720510c30",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/prepare_profiles.py",
+      "sha256": "cdf7cea3228d163db4bb73aa693ab420eb7ff6a419e1db6e92df227333d75e36"
+    },
+    {
+      "bytes": 30333,
+      "gitBlob": "71274743167f8c9e7234a356f0831bc373f3a67e",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collect_support.py",
+      "sha256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311"
+    },
+    {
+      "bytes": 11224,
+      "gitBlob": "9c9601af12ed74d09dfc446a9e002e250a43df25",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collector-delta.patch",
+      "sha256": "857ce7fc7b88a938f980f55aebf6ac44abc45e5442555a111fd4c0e3d80a0072"
+    },
+    {
+      "bytes": 5634,
+      "gitBlob": "eab86272af431b27737bd8f0032d9fa4cbb2a594",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/plan.json",
+      "sha256": "7b8bd13b1c8c0a2529957198a29c221569815d0f05b374b223fc189064e33f89"
+    },
+    {
+      "bytes": 2216,
+      "gitBlob": "0e7d96ac90045399dbbe42b74ca7b1d2e17b36a1",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/reference-bindings.json",
+      "sha256": "c2a7f7163ae06277c28a9dfa642f098cff1c2088d4741fc39a901f6c7046e7f8"
+    },
+    {
+      "bytes": 1238,
+      "gitBlob": "6ebcec9fb68410e87ec8aab47852cab0b69eca9c",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/reuse-analysis.json",
+      "sha256": "32dda6672fd9c4b25017cac08166e40579c52dcf1b5fcebf84e6adf559fb45a5"
+    },
+    {
+      "bytes": 5452,
+      "gitBlob": "284e963ac2dff727b46905f25568a838c55a3a1b",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/source-scope.json",
+      "sha256": "45b7eecf288047e17d981f67379e7feaadb17257a6bbf1b04fe9d427346b0ead"
+    },
+    {
+      "bytes": 2303,
+      "gitBlob": "87a3dff417b0fa01dce0e2eee50ebe6c1ea523a8",
+      "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/specification.json",
+      "sha256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    }
+  ],
+  "sourceManifestSHA256": "e2997f4f743fa216faf2a67087c699e730a99a59bb235e24085a2ccece987d9c",
+  "status": "SOURCE_QUALIFIED_EIGHT_FIXED_LOCAL_INPUTS_PENDING_CONCRETE_OUTER_AND_ROOT_DISPATCH",
+  "tests": 0
+}

@@ -1,0 +1,9 @@
+# R5 publication source and coordination checkpoint
+
+A single original ref query at 00:33:10 UTC on 9 December found the maintained MiniApps, Apple leaf and reviewed release refs unchanged since the R4 checkpoint. All eight maintained contract objects agree; five protected root product scopes remain identical to App160. There is no exact overlap with other-owner reviewed paths. The root increment includes three explicitly owned candidate-0804 dispatcher files, so no whole-runtime-tree or documentation-only equivalence is claimed. No fetch or source execution was needed.
+
+The stable App160 comparison reuses the older 23:42 metadata without repeating its six requests. The separately retained [00:19 official metadata](../current-candidate-gates-r5-20261209/README.md) remains the most recent upstream capture.
+
+One original Heartbeat snapshot and one inbox list were captured at 00:33 UTC. Full raw records remain private. The initial canonical-project-only selector missed this conversation's latest report under a UUID-named project alias. Offline inclusion of the already-observed alias IDs and agent/run deduplication corrected that observation: one fresh Linux reporter and three MiniApps reporters; no release reporter within the 600-second rule does not establish stopped work. Both derived versions and the correction are retained. Subsequently only this run's reporting route was corrected to canonical project name Hanlin AI; configuration and other-owner records were untouched.
+
+Three relevant new inbox entries attribute SDK Hebrew PR3, Share source integration and a two-file MiniApp broker audit-privacy change to their existing owners. No message was acknowledged, claimed, sent or cleared. No native run, test, device, archive, credential, merge or release action occurred in this checkpoint.

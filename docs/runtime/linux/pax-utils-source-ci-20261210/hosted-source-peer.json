@@ -1,0 +1,253 @@
+{
+  "author": "quality_upstream",
+  "blockingFindings": [],
+  "collectorFindings": {
+    "allNumericSpellingsExact": true,
+    "authenticationGitReadCodecPhysicalAndLogicalArchiveInspectionTransportAndNoticeBodiesByteExact": true,
+    "changedRoles": [
+      "repository",
+      "source prefix",
+      "output directory",
+      "unit label"
+    ],
+    "codecASTSpan": {
+      "boundary": "ast.get_source_segment, excludes terminal LF; not equated to newline-inclusive historical spans.",
+      "bytes": 3207,
+      "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+    },
+    "exactTextChanges": 4,
+    "fullDeltaRegenerated": true,
+    "fullForwardAndInverse": true,
+    "imports": 18,
+    "nonStringConstants": 236,
+    "normalizedASTExact": true,
+    "numericTokenSpellings": 140,
+    "onlyChangedDefinition": "main, unit string only",
+    "referenceAndFixedSourceAndCodecPolicyBytesUnchanged": true,
+    "unchangedDefinitions": 17
+  },
+  "dataAndEntryFindings": {
+    "changedEntryMetadataKeys": 23,
+    "changedPlanMetadataKeys": 20,
+    "environmentKeys": 9,
+    "exactReferenceProtocol": {
+      "commits": [
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+      ],
+      "documents": 7,
+      "nativeGitReads": 14,
+      "perReadTimeoutSeconds": 10,
+      "syntheticReferenceReplacementAllowed": false
+    },
+    "exactThreeCommittedRuntimeInputsRequired": true,
+    "historicalFixedPolicyGCPAnnotationExplicitlyQualified": true,
+    "onlyChangedEnvironmentValue": "TMPDIR",
+    "onlyChangedRuntimeKey": "outputDirectory",
+    "parentIsNotRuntimeCommit": true,
+    "runtimeKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url",
+      "xzCodecPolicy"
+    ],
+    "selectedParentContext": "d63d74715790e3521036fee14ecbfa066659cddf",
+    "separateExpectedCommitAndPlanOptions": true,
+    "sourceAndBaseCommitRemainNull": true,
+    "twoFullSerializedDataInverses": true
+  },
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_HOSTED_PROFILE_AND_OUTER_TEMPLATE",
+  "differentAuthor": true,
+  "historicalAndCurrentAccounting": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "historicalDonorAccepted": 239,
+    "historicalDonorUnresolved": 27,
+    "historyNotRewritten": true,
+    "newCustodyRows": 0,
+    "rootSuppliedCurrentAccepted": 240,
+    "rootSuppliedCurrentTotal": 266,
+    "rootSuppliedCurrentUnresolved": 26
+  },
+  "independentProof": {
+    "bytes": 21338,
+    "sha256": "32e00559c0dfece59f0812cf477f087d59c5fc4c1c2619d468d30718bf4a7b41"
+  },
+  "lineage": {
+    "closedOriginalOuterLineagePeer": {
+      "bytes": 6530,
+      "sha256": "e29c2e76fd999c2b23d3898ab74895da4e07957f9b53db18b68df4faac79ab9a"
+    },
+    "closedPaxGCPSourcePeer": {
+      "bytes": 31866,
+      "sha256": "b425a0504bbc29a77f215751defd3ad42de133215207d5d578fa7889b80cd0e7"
+    },
+    "gcpCollector": {
+      "bytes": 34906,
+      "sha256": "35a59ed7c379820ff422bce00a5b73cc6be35fa99301d4305b8417b7737d5656"
+    },
+    "historicalLocalXZControlPeer": {
+      "bytes": 25977,
+      "scope": "Historical LOCAL interpreter qualification only; no hosted qualification inferred.",
+      "sha256": "9960f5c70ec7ecf481688093a861fe57b69bbc8f5cb1bc10f132ee2f52d21216"
+    },
+    "originalUNIT7Outer": {
+      "bytes": 4579,
+      "sha256": "7aab12007b68f44d81fc84b0533183bfe2439f889d5a325af2ebf75e36f83e45"
+    }
+  },
+  "metadataStops": 1,
+  "operations": {
+    "GitCalls": 0,
+    "authenticatorCalls": 0,
+    "bytecodeCompilations": 0,
+    "canonicalWrites": 0,
+    "codecCalls": 0,
+    "controlOrTestRuns": 0,
+    "futureRuntimePathProbes": 0,
+    "networkCalls": 0,
+    "onlyOwnMetadataOutputsWritten": true,
+    "resourceOrProcessProbes": 0,
+    "sourceEdits": 0,
+    "targetImports": 0,
+    "workflowRuns": 0
+  },
+  "outerFindings": {
+    "external660Qualification": "The source template does not enforce the external660 boundary; root and the workflow must provide the selected finite boundary and physical closure.",
+    "fullForwardAndInverse": true,
+    "killGraceSeconds": 5,
+    "lifecycleSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "nonStringConstants": 24,
+    "normalizedASTExact": true,
+    "numericTokenSpellings": 15,
+    "originalArgvAndEnvironmentAssignmentsByteExact": true,
+    "originalHEADCleanBodyHashAbsentOutputAndExitAssertionsUnchanged": true,
+    "originalSelfCopyAndAbsoluteDeltaJoinSyntaxUnchanged": true,
+    "physicalClosureQualification": "The original supervisor observes direct leader exit. It does not establish complete descendant absence.",
+    "rawStdoutAndStderrRetained": true,
+    "retryCount": 0,
+    "sourcePlanHashesBeforeAfter": true,
+    "startNewSession": true,
+    "termGraceSeconds": 10,
+    "textSites": 13,
+    "valueClasses": 12,
+    "waitSeconds": 600
+  },
+  "pendingFinalBinding": {
+    "commitPlaceholderSites": 1,
+    "noHeadDerivedOrParentSubstitute": true,
+    "nonCircularSequence": "Commit runtime S; bind reviewed original outer and record source/peer identities in W; stage fixed external binding files from W before checking out S; import genuine reference objects; run original expected-HEAD and clean-worktree checks.",
+    "onlyTwoLaterLiteralClasses": "Genuine runtime commit S and exact closed hosted peer SHA256. A focused final binding review remains required.",
+    "peerDigestPlaceholderSites": 2,
+    "placeholderChecksFailBeforeOutputCreation": true,
+    "runtimeCommitS": null,
+    "templateIsNotExecutionAuthority": true,
+    "workflowCommitW": null,
+    "workflowReviewOutsideThisPeer": true
+  },
+  "preservation": {
+    "allAuthorFilesUnchangedAtClose": true,
+    "allHistoricalPendingLabelsRemainUnchanged": true,
+    "newLocalGitTransportSmokeIsSeparateEvidence": "The separately authorized transport smoke is not incorporated as hosted runtime acceptance or as a rewrite of this earlier author freeze.",
+    "operationalPathsArgvEnvironmentAndJournalsRemainPrivate": true,
+    "priorSourceAndControlsNotReplayed": true
+  },
+  "readinessRemaining": [
+    "Root must stage a genuine immutable runtime source commit, bind the exact closed hosted peer and obtain the focused final outer-binding review.",
+    "The separate workflow must bind W and S, exact pack identity, fixed external paths, credential handling, finite external supervision and final owned-group closure.",
+    "Hosted interpreter/codec capability, repository object presence, endpoint behavior and resource admission are not established by this source peer.",
+    "No archive root, size, notices, custody or distribution acceptance follows from source comparison."
+  ],
+  "requestedCorrections": [],
+  "reviewer": "mac2_inventory",
+  "reviewerHistory": "One metadata-only AST visitor construction TypeError was preserved and corrected using the same saved inputs; no author source correction or target operation.",
+  "rootOwnsSoleRetentionStageBindingAdmissionAndActual": true,
+  "routeAndRootPolicy": {
+    "HTTPSRequestsMaximum": 1,
+    "alternateURLs": 0,
+    "archiveRoot": "pax-utils-1.3.11",
+    "archiveRootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "declarationIsLegalClearance": false,
+    "declaredLicense": "GPL-2.0-only",
+    "installedPackage": "scanelf",
+    "recipeOrigin": "pax-utils",
+    "redirects": 0,
+    "requiredHTTPStatus": 200,
+    "retries": 0,
+    "rootOrBuilddirObserved": false,
+    "route": "Explicit initial hosted Linux source profile, not an executed retry or runtime fallback."
+  },
+  "schemaVersion": 1,
+  "scope": "The four hosted collector literals, plan/entry metadata, and original UNIT7 outer template were independently compared with their exact closed baselines. The original GCP collector and codec reviews were reused without replay.",
+  "state": "CLOSED_SOURCE_ONLY_PEER",
+  "subject": {
+    "authorFreeze": {
+      "bytes": 4608,
+      "sha256": "1a0c07236941aa1e15c83946488908f9468d889be0837d44122801820b2533e0"
+    },
+    "bindingContract": {
+      "bytes": 5957,
+      "sha256": "c8a20e82b1add623f9fc38c653dfb09d86a2c5e49f2c16cdb3f2c600f2395cdb"
+    },
+    "collector": {
+      "bytes": 34881,
+      "sha256": "cdb3eb7f48b46403bc77ed32e717b1b122e8ee8a222465b7f89500c8f92086d4"
+    },
+    "collectorDelta": {
+      "bytes": 1446,
+      "sha256": "5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d"
+    },
+    "entry": {
+      "bytes": 5463,
+      "sha256": "3ad6d0a8f31fbf96fcfb5daa82247abdbbb86278bf1603fb4dc428b7b7c37172"
+    },
+    "outerDelta": {
+      "bytes": 4089,
+      "sha256": "21bfe6d3ab0be9f638ab1098dd59c2455763fdfc31c3e989982c2973b39c86b5"
+    },
+    "outerPlan": {
+      "bytes": 2949,
+      "sha256": "c52c9cf0837695bccf5d635f8365d7cf1a1a690f3bc2fadb08e24e6754dc4d9b"
+    },
+    "outerTemplate": {
+      "bytes": 4359,
+      "sha256": "30c90235e7356b3e7a354e262d64697047d9282de7d29b3f4fa6d6f621933ff8"
+    },
+    "plan": {
+      "bytes": 10833,
+      "sha256": "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6"
+    },
+    "referenceBindings": {
+      "bytes": 2759,
+      "sha256": "4c958878b68bcee9db5e489e4fb29a2506b914924fffb0f7f98c472af2f3f52c"
+    }
+  },
+  "title": "Independent source review of initial hosted Pax-utils profile and original UNIT7 outer template",
+  "unchangedLimits": {
+    "RAMForecastBytes": 1073741824,
+    "XZDecoderMemoryLimitBytes": 67108864,
+    "closeoutReserveSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "externalSeconds": 660,
+    "forecastIsQuotaOrAdmission": false,
+    "inventoryBytes": 8388608,
+    "killSeconds": 5,
+    "marginDiskBytes": 67108864,
+    "noticeBytesPerFile": 262144,
+    "noticeBytesTotal": 4194304,
+    "noticeFiles": 32,
+    "outerWaitSeconds": 600,
+    "ownDiskAndMarginBytes": 167772160,
+    "ownedDiskBytes": 100663296,
+    "physicalHeadersAndLogicalMembersEach": 10000,
+    "requestSeconds": 120,
+    "termSeconds": 10,
+    "workSeconds": 570
+  }
+}

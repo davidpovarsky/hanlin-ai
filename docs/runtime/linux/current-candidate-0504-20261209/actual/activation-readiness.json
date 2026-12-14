@@ -1,0 +1,19 @@
+{
+  "credentialMutation": false,
+  "observedAtUTC": "2026-12-09T05:04:42.543176+00:00",
+  "protectionReadTokenPresent": false,
+  "rawNamesBytes": 444,
+  "rawNamesRemainPrivate": true,
+  "rawNamesSHA256": "54367940662f51c9416a29e7e38b9be452efb345e230dfb1cbc21076c443b890",
+  "renovateTokenPresent": false,
+  "reportedTotal": 14,
+  "repositorySecretNamesReturned": 14,
+  "request": {
+    "endpoint": "repos/davidpovarsky/hanlin-ai/actions/secrets?per_page=100",
+    "exit": 0,
+    "selection": "total_count and secret names only",
+    "startedUTC": "2026-12-09T05:04:42.169415+00:00"
+  },
+  "scope": "Repository secret-name inventory only; no organization/environment/effective-job inference",
+  "secretValuesRead": false
+}

@@ -1,0 +1,153 @@
+{
+  "acceptance": {
+    "G0": false,
+    "G1": false,
+    "broker": false,
+    "declaredNode2450": false,
+    "distribution": false,
+    "embeddedOrMobile": false,
+    "fullG4": false,
+    "performanceComparison": false,
+    "physicalDevice": false,
+    "product": false,
+    "twoOriginalDesktopCasesConsistent": true
+  },
+  "actualOutcome": "Both original selected WorkspaceIO tests passed once. Exact TAP names, plan, counts and saved controller/operation/terminal records agree.",
+  "blockingFindings": [],
+  "callerSeconds": 0.504211541,
+  "canonicalAccounting": {
+    "acceptedCountAtReviewStart": 17,
+    "conditionalCountAfterRootAcceptance": 19,
+    "fullG4Acceptance": false,
+    "newPassingOriginalCases": 2,
+    "rootIntakeRequired": true
+  },
+  "companionFiles": [
+    "test-results.json",
+    "input-provenance.json",
+    "sampled-resource-scope.json",
+    "private-record-bindings.json",
+    "reviewer-history.json"
+  ],
+  "disposition": "RETAINED_WORKSPACE_IO_TWO_PASSES_CONSISTENT",
+  "evidence": {
+    "controller": {
+      "bytes": 770,
+      "path": "g4-node-workspace-io.json",
+      "sha256": "7564d11aec850e570419d41b25de38df5724334edfab41d5026526e10747695b"
+    },
+    "operation": {
+      "bytes": 5899,
+      "path": "g4-node-workspace-io-operation.json",
+      "sha256": "9b505580490591c27231809af193254c04df745b586eeecf159f13baf7583659"
+    },
+    "resourceSamples": {
+      "bytes": 2601,
+      "path": "g4-node-workspace-io-resources.jsonl",
+      "sha256": "57092b28eeeb10df4f272bdfaf103ff7dce04f37e1166ba3cbd22b162ed09fa0"
+    },
+    "resourceSummary": {
+      "bytes": 2443,
+      "path": "g4-node-workspace-io-resource-summary.json",
+      "sha256": "8fdaf4cf34e622256cf46a64e3b4e166e46ebf5abf7e7d4efaab856b0ff59c05"
+    },
+    "rootAuthorizationSHA256": "7d3c46b322cdbce2312ffc3ba279ad8d884f85f0d4ae41f3bc45884be73589f6",
+    "supervisorTerminal": {
+      "bytes": 5349,
+      "path": "sentinel-job.json",
+      "sha256": "8b1a3273e6ba8bb9cc8432b2775717da31106979beac78d2a0aa7019e9701cd6"
+    },
+    "tapStdout": {
+      "bytes": 562,
+      "path": "g4-node-workspace-io.stdout.log",
+      "sha256": "4300bb2fefc47c12e3cbe292e9f623c6603acc3a3bb42e8d2cdece86223b69bd"
+    }
+  },
+  "inputBinding": {
+    "installedDependencyLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+    "installedDependencyRows": 166,
+    "invocationSHA256": "45f04d599bc7897e608d241c6b050364dc71ded3c588012db5286373bedfb875",
+    "originalHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "postSourceAndLockChecksPrecedeSuccess": true,
+    "profileSHA256": "3f90eb2cafdf07b919b7f65d52aa0c39ca324bb203c04b4b0ab09449afd806f4",
+    "sourceFilesAfterUnchanged": 162,
+    "sourceQualificationSHA256": "b35d47dc7b8f1120eda095d175152faa713cdca32420bd314af439db37a553a3"
+  },
+  "intentHandling": {
+    "finalStatusSuppliedBySeparateOperation": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+    "originalSnapshot": {
+      "bytes": 4060,
+      "path": "g4-node-workspace-io-intent.json",
+      "sha256": "ede13b4ee8fc691d8e352044cf14aec037a49ce2888ee3876b8156845623f391"
+    },
+    "originalStatus": "STARTED",
+    "runningSnapshotAlsoPreserved": true,
+    "snapshotUnchanged": true
+  },
+  "operationWindowUTC": {
+    "finished": "2026-12-09T04:35:20.314642+00:00",
+    "started": "2026-12-09T04:35:19.813544+00:00"
+  },
+  "originalCommandSeconds": 0.325766333,
+  "originalFixtureExecutionsRepeatedByReviewer": 0,
+  "originalRawRecordsModified": false,
+  "rawPrivatePayloadsIncluded": false,
+  "resourceInterpretation": {
+    "guardReason": null,
+    "memoryFreePercent": 73,
+    "observerThreadClosed": true,
+    "peakOrCompleteDescendantCoverage": false,
+    "postRunProcessAbsenceProbedByReviewer": false,
+    "sampledAggregateRSSBytes": 111476736,
+    "sampledKnownDirectChild": 1,
+    "sampledLeader": 1,
+    "sampledOwnedAllocationBytes": 36864,
+    "samples": 1
+  },
+  "reviewClosedUTC": "2026-12-09T04:45:13.942671+00:00",
+  "reviewMethod": [
+    "One private snapshot binds all 12 original receipts and the root authorization to supplied hashes.",
+    "Exact TAP result names, plan, summary and stdout/stderr digests were reconciled with saved controller and final operation.",
+    "Saved source/profile/authorization/reconciliation references were compared without rerunning the fixture source audit or toolchain.",
+    "Known-ancestry sample identities were reconciled privately; only aggregate counts and resource values appear here.",
+    "Original intent and running snapshots retain their historical meaning.",
+    "Two reviewer-only schema/TAP interpretation errors were preserved and narrowly corrected; no actual fixture was replayed."
+  ],
+  "reviewer": "/root/quality_upstream",
+  "rootOwnsCanonicalIntake": true,
+  "schema": 1,
+  "scopeLimits": [
+    "This observation uses authenticated desktop Node 24.22.1; it does not establish declared Node 24.5.0 behavior.",
+    "The two original cases cover their reported execution-workspace filesystem behavior. They do not establish full Host/SDK coverage, mobile or embedded runtime behavior, broker behavior, or product acceptance.",
+    "The single resource sample supplies a bounded observation and does not establish peak usage or complete descendant coverage.",
+    "No physical-device matrix row, performance comparison, distribution, G0 or G1 acceptance is granted.",
+    "The reviewer performed saved-record comparisons only, with no test, install, process, device, job, network or cleanup operation."
+  ],
+  "sourceFreshness": {
+    "entireHostTreeEqual": true,
+    "invocationSourceTimeRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+    "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "reconciliationIsSourceIdentityOnly": true,
+    "rootReconciliationSHA256": "6478d661dcddf365ee77c1c62029d62c9545fed3623180fce68438655037cec0",
+    "separateRootQualifiedRevision": "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+    "sourceTimeFieldsPreserved": true
+  },
+  "terminalInterpretation": "The saved successful supervisor output exactly matches the final operation with environment omitted. Its remaining command/process fields stay private.",
+  "testSummary": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 2,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 2,
+    "todo": 0
+  },
+  "type": "INDEPENDENT_RETAINED_WORKSPACE_IO_RESULT_REVIEW",
+  "versionScope": {
+    "actualDesktopNode": "24.22.1",
+    "declaredHostNode": "24.5.0",
+    "exactDeclaredVersionAcceptance": false,
+    "explicitAlternateDesktopVersionObservation": true,
+    "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329"
+  }
+}

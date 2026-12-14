@@ -1,0 +1,21 @@
+{
+  "name": "ish-source-clean",
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source",
+    "status",
+    "--porcelain"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:42:25.870704+00:00",
+  "durationSeconds": 0.3587847499999999,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "ish-source-clean.stdout.log",
+  "stderr": "ish-source-clean.stderr.log",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0
+}

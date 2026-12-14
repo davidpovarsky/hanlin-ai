@@ -1,0 +1,133 @@
+{
+  "actions": {
+    "archiveReads": 0,
+    "capacityOrProcessProbes": 0,
+    "collectorExecutions": 0,
+    "collectorImports": 0,
+    "networkRequests": 0,
+    "newCustodyRows": 0,
+    "runtimeOrBuildOrTests": 0,
+    "sourceOrPatchEvaluation": 0
+  },
+  "actualDispatchAuthorization": "NOT_PROVIDED",
+  "actualOutputOrOuterCreatedOrProbed": false,
+  "closedQualificationManifest": {
+    "bytes": 2645,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81/manifest.json",
+    "sha256": "81897fe6cd63f3d664e319c2a68b7eabbc7620af65787f0a189f4fb2bf1a207b"
+  },
+  "closedRecipeQualification": {
+    "bytes": 10601,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81/qualification.json",
+    "sha256": "d69a47744782da7e1db86c4e64a9469998541e6bd14bb0a91b9f77e9e1ac3c0b"
+  },
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "fixedOrder": [
+    "nodejs.pc.in"
+  ],
+  "gates": {
+    "G0Approved": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "productAcceptance": false,
+    "securityClearance": false
+  },
+  "independentCollectorSourceReview": "PENDING",
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+      "filename": "nodejs.pc.in",
+      "path": "main/nodejs/nodejs.pc.in",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fnodejs.pc.in?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    }
+  ],
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 1,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "literalTemplateBinding": {
+    "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+    "expectedSHA512FromExactRecipe": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+    "filename": "nodejs.pc.in",
+    "genericExpansion": false,
+    "literalPackageAssignment": "pkgname=nodejs",
+    "path": "main/nodejs/nodejs.pc.in",
+    "rawSourceToken": "$pkgname.pc.in",
+    "rawTokenLine": "\t$pkgname.pc.in",
+    "recipeEvaluation": false
+  },
+  "maximumRequests": 1,
+  "origin": "nodejs",
+  "originalNode15Collector": {
+    "bytes": 32010,
+    "gitBlobID": "b0668608d06b884641705c991166e14afab9bba0",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+    "sha256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496"
+  },
+  "originalOuter": {
+    "bytes": 4117,
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "outerSeconds": 600,
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "preparedHere": false,
+    "preserveOriginalTerminationAndEnvironment": true,
+    "proposedSentinelSeconds": 660,
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "originalUnit6Collector": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "outerRoot": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1",
+  "owner": "/root/mac2_inventory",
+  "prefix": "docs/runtime/linux/nodejs-template-source-20261209",
+  "profile": "nodejs-template",
+  "proposedEnvelope": {
+    "additionalPreparationMarginBytes": 67108864,
+    "isCurrentCapacityObservation": false,
+    "ownedBytes": 67108864,
+    "rootCapacityAndReservationDecisionStillRequired": true,
+    "totalProposedBytes": 134217728
+  },
+  "purpose": "one-original-nodejs-template-source-custody-preparation",
+  "rootOwns": [
+    "independent-review intake",
+    "final original-outer binding",
+    "fresh resource authorization",
+    "one actual dispatch",
+    "terminal retrieval",
+    "publication and archival custody"
+  ],
+  "schema": 1,
+  "source": {
+    "bytes": 33498,
+    "path": "collect_support.py",
+    "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+  },
+  "sourceBase": "421f6eea391d462bfc91a185c9be1880bf649412",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81",
+  "specification": {
+    "bytes": 1753,
+    "path": "specification.json",
+    "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+  },
+  "status": "SOURCE_PREPARED_ACTUAL_NOT_RUN"
+}

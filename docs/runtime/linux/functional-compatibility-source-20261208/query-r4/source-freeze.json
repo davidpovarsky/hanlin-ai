@@ -1,0 +1,59 @@
+{
+  "changed_consumed_source": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": {
+      "after": "2c5c50ca46d15149f966e265e24ee77bb7836afe671fa8ddbd58a3c63b1166fc",
+      "before": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859"
+    },
+    "compatibility_contract.py": {
+      "after": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+      "before": "aa073652b139f07cb70d0d4c1e051f004e99f0e9237459af1e1629b9db4ca8b5"
+    },
+    "compatibility_driver.py": {
+      "after": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+      "before": "adececa7c4d390075f1b997d5bdf944ba2483866a5975e91fbeeeeaaf638eb26"
+    }
+  },
+  "fixture_paths_unchanged": [
+    "compatibility/author_fixtures.py",
+    "compatibility/catalog.json",
+    "compatibility/fixtures/bash.sh",
+    "compatibility/fixtures/git.sh",
+    "compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+    "compatibility/fixtures/hello.txt",
+    "compatibility/fixtures/node.js",
+    "compatibility/fixtures/npm-package/index.js",
+    "compatibility/fixtures/npm-package/package.json",
+    "compatibility/fixtures/npm.sh",
+    "compatibility/fixtures/pip.sh",
+    "compatibility/fixtures/python.py",
+    "compatibility/fixtures/sh.sh",
+    "compatibility/fixtures.json",
+    "compatibility/installed-rootfs.db"
+  ],
+  "focused_controls_receipt_sha256": "b35c6ba7668880d598f6d72d8c0df359c2dc330b16b9a7a9066e03adf29a7ff8",
+  "no_runtime_build_download_install_executed": true,
+  "original_source_binding_sha256": "9d2c9880ae4c9380f1303ff37b93a48a37b658ab06caf322dd799994612889b5",
+  "parent_commit": "d31e01d2de4a00959de576f8524ec8dec35e8632",
+  "schema": 1,
+  "spec_path": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r4.json",
+  "spec_sha256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea",
+  "status": "SOURCE_FROZEN_EXECUTION_NOT_RUN",
+  "test_file": {
+    "after": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a",
+    "before": "45aca79dc60de0b8b4cb878162c76cbe02192a753924b314da81c1ac0db04aac",
+    "current_count": 36,
+    "new_count": 2,
+    "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "previous_count": 34
+  },
+  "unchanged_consumed_source": {
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "compatibility/catalog.json": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "compatibility/fixtures.json": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "compatibility/installed-rootfs.db": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  }
+}

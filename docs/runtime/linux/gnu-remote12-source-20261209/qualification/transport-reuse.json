@@ -1,0 +1,191 @@
+{
+  "collectorImportedOrInvoked": false,
+  "collectorWritten": false,
+  "futureAcceptanceRequirements": [
+    "Exact new controller/spec and recipe/map input review before operation",
+    "Fresh owned output/one-shot marker and finite transport/campaign/storage guards",
+    "Retain first failure and unstarted names; no automatic retry",
+    "Payload custody only after actual complete bytes and exact declared SHA512; URL is not a GNU Git identity",
+    "Keep raw header/outer records private; publish only allowed source bytes and whitelisted projections"
+  ],
+  "gnuUnit7Reuse": {
+    "appropriate": [
+      "Direct HTTPS on exact ftp.gnu.org with default TLS validation",
+      "Finite header/content-length/stream/deadline checks",
+      "No redirects/retries/alternative URL",
+      "Exact recipe SHA512 comparison"
+    ],
+    "cannotReuseUnchanged": [
+      "Archive-specific tail calls inspect_archive",
+      "Archive8MiB/64MiB and120s request allowances are not raw-patch admissions"
+    ],
+    "patchEndpointLiveness": "NOT_OBSERVED"
+  },
+  "netbaseRawReuse": {
+    "actualFutureSizeEncoding": "NOT_OBSERVED",
+    "appropriate": [
+      "Bounded1MiB raw stream and20s request deadline",
+      "Exact recipe SHA512, followed by strict UTF8/no-NUL",
+      "Original bytes retained without normalization, archive parsing or source execution",
+      "Exclusive one-shot output"
+    ],
+    "requiredDelta": [
+      "Fixed GNU host/path/alias and per-file checksum references",
+      "Authenticate full declarations/append loops/checksum sets and all twelve literal pairs",
+      "Per-file raw operation must use one campaign writer/deadline; do not loop calls to the original single-root collect function"
+    ]
+  },
+  "noNewParallelControllerOrPackageEngine": true,
+  "originalSourcesUnchanged": true,
+  "originalUNIT6Limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 14,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "originalUNIT6Specification": {
+    "bytes": 8418,
+    "gitBlobID": "93f78b51e812db4e26cd8e82299004733eab30e3",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/specification.json",
+    "sha256": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+  },
+  "proposedRawProfileLimitsOnly": {
+    "aggregateRawPayloadBytes": 8388608,
+    "campaignSeconds": 600,
+    "closeoutReserveSeconds": 30,
+    "errorPrefixBytes": 65536,
+    "fallbacks": 0,
+    "headerBytes": 65536,
+    "liveCapacityQualified": false,
+    "minimumFreeBytesSourceReference": 134217728,
+    "ownedEvidenceBytes": 67108864,
+    "parallelRequests": 0,
+    "perBodyBytes": 1048576,
+    "perRequestSeconds": 20,
+    "redirects": 0,
+    "retries": 0,
+    "workSeconds": 570
+  },
+  "schema": 1,
+  "status": "SOURCE_REUSE_FEASIBLE_REQUIRES_EXPLICIT_REVIEWED_RAW_ADAPTER",
+  "tooling": [
+    {
+      "readOnlyASTParse": true,
+      "reviewedFunctionIdentities": [
+        {
+          "astSHA256": "d6f2813f2c006e026e1488b3fd13fbe0284bc7c3d36345e1a092ce3160318214",
+          "name": "collect",
+          "sourceSHA256": "a839db6cefc5c74eb45589017a8009684b4d62e3ec6a2fdbfa4f6d80610468cb"
+        },
+        {
+          "astSHA256": "cd35566d88c4638008a2f008c3f57eb0fae8b1ad375baf8a9c40e6ffa8dd85b2",
+          "name": "main",
+          "sourceSHA256": "bb4ef2acf703a0d28dcadf0e2d30bbe20a1904f2bc4732737ee29942de62163f"
+        }
+      ],
+      "source": {
+        "bytes": 30028,
+        "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+        "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+        "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+        "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+      },
+      "sourceImportedOrInvoked": false
+    },
+    {
+      "readOnlyASTParse": true,
+      "reviewedFunctionIdentities": [
+        {
+          "astSHA256": "90083aa4ba32324c6e44e868d6e642f82abb0836eec0c5863681cbb616e4c824",
+          "name": "collect",
+          "sourceSHA256": "d4897b3ed2aed6290697a02149c22889df8a11587276496e7dfd7e17a1bf8f76"
+        },
+        {
+          "astSHA256": "84295cf3c890011ef1348e7dcb991ab63f6b5866dc794624b1a4ac5ec5f7b141",
+          "name": "main",
+          "sourceSHA256": "0b36a2bff1c9ee3eb0f00edc93123ec12bf2b644f3911d10ead64f9ffaab82e1"
+        }
+      ],
+      "source": {
+        "bytes": 23804,
+        "gitBlobID": "ffd16f6bf4c704d01849950a44fc276f79fbe5c5",
+        "gitCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collect_raw_text.py",
+        "sha256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f"
+      },
+      "sourceImportedOrInvoked": false
+    },
+    {
+      "readOnlyASTParse": true,
+      "reviewedFunctionIdentities": [
+        {
+          "astSHA256": "46fc9a7c76aa04daebbf8c46c97ad656334476ea01ac7a8e3c0b7411d0cf7304",
+          "name": "EvidenceWriter",
+          "sourceSHA256": "0f3e1fea5c88e231b87c7af98d8e7f4cb8c80cab07cdf92b96cf54589bca945c"
+        },
+        {
+          "astSHA256": "25399af02e012e7549a1325e251410e4b8a6271368f85d5b87d9299d03a6290a",
+          "name": "deadline_signal",
+          "sourceSHA256": "11fe634ddbd2625e4f99a453212d259afdde253aaa5fc0bb004083e2b959877b"
+        },
+        {
+          "astSHA256": "2bd9984fb9481d249f1e004f77dba1a4e151d874ec5f3913d43b2ee73d03ca90",
+          "name": "cancellation_signal",
+          "sourceSHA256": "1aa4b1e2d24b6b6ff87dd231d6ded3d1426b72549fb224c21515eef52fc0634d"
+        },
+        {
+          "astSHA256": "c4bb03ef2292816499bef998af8a3e385c001c05ddd9550f7f9ee593b38d5f8c",
+          "name": "arm",
+          "sourceSHA256": "d5ee2c5af88ca3ae2fe0183e23535374f9d519112c54e0fa2281c19c1c181446"
+        },
+        {
+          "astSHA256": "223f443cda88cb8dfeb1fe88351bf3f6b1a147c8196f20c6bc71eaf671ef2f20",
+          "name": "request_once",
+          "sourceSHA256": "bcd5eb55a4434a6688cc23a8c38007aa5537945545eda6492dd26c864e46ea93"
+        },
+        {
+          "astSHA256": "a90f0622b8e748196606ce8d9203e06396f8f89e92b12f42d926d52de6d2c96c",
+          "name": "run",
+          "sourceSHA256": "964add8296f36fffaca147cd0e11bfb03a677975066b4de2a60e371eb68091cf"
+        }
+      ],
+      "source": {
+        "bytes": 30650,
+        "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+        "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+        "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+        "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+      },
+      "sourceImportedOrInvoked": false
+    }
+  ],
+  "unit6SequentialReuse": {
+    "appropriate": [
+      "Fixed sequential order and count accounting",
+      "570s work plus30s closeout within600s",
+      "20s request bounded by remaining deadline",
+      "SIGALRM/cancellation and partial first-failure receipts",
+      "Exclusive evidence writes/aggregate charging/bounded manifest"
+    ],
+    "limitsRaised": false,
+    "proposedCounts": [
+      9,
+      3
+    ],
+    "requiredDelta": [
+      "Replace GitLab JSON/base64/API path/ref/blob authentication for raw bodies; do not claim it is unchanged",
+      "Use only prequalified literal GNU paths and recipe SHA512",
+      "Preserve partial/error custody and strict non200/redirect/timeout/hash/size stops",
+      "Two fixed profiles9+3; no generalized recipe/loop evaluator"
+    ],
+    "retainedMaximumRequests": 14
+  }
+}

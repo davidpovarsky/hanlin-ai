@@ -1,0 +1,70 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "atUTC": "2026-12-10T01:35:06.448846+00:00",
+  "authority": {
+    "bytes": 8510,
+    "path": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+    "sha256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e"
+  },
+  "canonicalHeadObserved": "83d60a59e859e9cf61c9ccf7482815f19d69758b",
+  "canonicalInputHashBindingsChecked": 13,
+  "copiedOriginalFiles": [
+    {
+      "bytes": 4658,
+      "path": "remaining28-identities.json",
+      "sha256": "0772341c6302f0ee094110c9a8f8c6a3ee1ba8b515b1883233d05f82965f57c7"
+    },
+    {
+      "bytes": 35351,
+      "path": "remaining28-row-map.json",
+      "sha256": "386c229a2d74bf0bb80683c04cd69fecddec8b03be8756f9440016b00c909fc2"
+    },
+    {
+      "bytes": 14064,
+      "path": "remaining28-derivation-report.json",
+      "sha256": "67160d75551c9884c1523acc7a108e999fc785b471a07d4d765ae9aeb8a43b0a"
+    },
+    {
+      "bytes": 676,
+      "path": "manifest.json",
+      "sha256": "e8b70435d93415a11c40300d16cfb95419874787377a67f15a79060be12de3ed"
+    }
+  ],
+  "decision": {
+    "currentAcceptedCustody": 238,
+    "newCustodyRows": 0,
+    "productDistributionOrMergeAcceptance": false,
+    "sourceCustodyAccepted": false,
+    "totalLiteralRows": 266,
+    "unresolved": 28,
+    "workQueueAccepted": true
+  },
+  "derivationReport": {
+    "bytes": 14064,
+    "path": "remaining28-derivation-report.json",
+    "sha256": "67160d75551c9884c1523acc7a108e999fc785b471a07d4d765ae9aeb8a43b0a"
+  },
+  "derivedVector": {
+    "bytes": 4658,
+    "path": "remaining28-identities.json",
+    "sha256": "0772341c6302f0ee094110c9a8f8c6a3ee1ba8b515b1883233d05f82965f57c7"
+  },
+  "independentRootChecks": [
+    "All13 exact existing canonical input byte hashes match the frozen derivation.",
+    "All32 fixed identities are unique; four exact previously accepted triples are unique.",
+    "Subtracting only those four produces exactly the28 unique sorted identities; union restores32.",
+    "Current Ada authority is unchanged238/266/28.",
+    "Author originals and their PENDING labels copied byte-identically; this separate root decision does not relabel historical artifacts."
+  ],
+  "reviewBasis": "Root full-read source report and exact vector; reviewed the hash-linked GNU12 disjointness and four already accepted root-intake chain. No accepted238-set reconstruction or original266-ledger body read.",
+  "schema": 1,
+  "scopeLimits": [
+    "Unresolved does not mean never attempted or that retained bytes do not exist.",
+    "Filename extensions remain hints, not newly qualified archive formats.",
+    "Prepared profiles require their own source/outer/resource admission.",
+    "No target execution, network, archive parsing, cleanup or gate acceptance."
+  ],
+  "state": "ROOT_ACCEPTED_DERIVED_WORK_QUEUE_NO_NEW_CUSTODY"
+}

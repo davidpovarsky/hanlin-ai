@@ -1,0 +1,151 @@
+{
+  "current222": {
+    "acceptedAtUTC": "2026-12-09T05:56:16.902164+00:00",
+    "acceptedRows": 222,
+    "newArchiveCustodyRows": 0,
+    "publishedCheckpointNotInferredFromRootIntake": true,
+    "rootAcceptedIntake": {
+      "bytes": 49097,
+      "gitBlobID": "06a4af623da2eea132c9e596e8268c4fcd00322c",
+      "gitCommit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+      "path": "docs/runtime/linux/alpine-key18-results-20261209/root-intake.json",
+      "sha256": "d9eb9dc3bb62c3cd965a8af1b3d84b0f22b44d480abc60f94cca6e3d1e573f4f"
+    },
+    "rootIndependentKeyPeerSHA256": "dae3bac7d3c6e12c99a738054f0d8cc98c93d2d05dabf7eb7df887bc06a628e0",
+    "unresolvedRows": 44
+  },
+  "historical202": {
+    "content": {
+      "acceptedCheckpoint": {
+        "acceptedRows": 202,
+        "authority": "Root acceptance handoff and exact retained Node root-intake/ledger plus accepted201 identities.",
+        "commit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+        "unresolvedRows": 64
+      },
+      "historicalClassificationPreserved": true,
+      "historicalClassificationStatus": "SAVED_TEXT_HYPOTHETICAL_CLASSIFICATION_COMPLETE_NOT_CUSTODY_ACCEPTANCE",
+      "newCustodyRows": 0,
+      "originalArchiveFilenameHints": 41,
+      "priorArchiveBodiesOpened": 0,
+      "priorCaptureOrFailureModified": false,
+      "priorReferencedArchiveRows": [
+        {
+          "declaredSHA512": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b",
+          "filename": "apk-tools-v3.0.11.tar.gz",
+          "origin": "apk-tools"
+        },
+        {
+          "declaredSHA512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+          "filename": "busybox-1.38.0.tar.bz2",
+          "origin": "busybox"
+        },
+        {
+          "declaredSHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+          "filename": "bzip2-1.0.8.tar.gz",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+          "filename": "libidn2-2.3.8.tar.gz",
+          "origin": "libidn2"
+        },
+        {
+          "declaredSHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+          "filename": "mpdecimal-4.0.1.tar.gz",
+          "origin": "mpdecimal"
+        },
+        {
+          "declaredSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+          "filename": "musl-1.2.6.tar.gz",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+          "filename": "ncurses-6.6-20261114.tgz",
+          "origin": "ncurses"
+        },
+        {
+          "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+          "filename": "readline-8.3.tar.gz",
+          "origin": "readline"
+        },
+        {
+          "declaredSHA512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859",
+          "filename": "zlib-1.4.tar.gz",
+          "origin": "zlib"
+        }
+      ],
+      "priorReferencedArchiveRowsCount": 9,
+      "saved148And53SetsMatchedCurrentAccepted201Ledger": true,
+      "schema": 1,
+      "selected32DisjointFromAccepted202": true,
+      "separatePendingAtTaskAssignment": {
+        "GNUAppendedRemote12OwnedByOtherAgent": true,
+        "key18ActualCustodyNotAssumed": true,
+        "key18SourceReviewClosed": true,
+        "netbaseRootIntakeNotAssumed": true,
+        "netbaseSafePeerClosed": true,
+        "netbaseSourceHistoryBaseline": 201
+      },
+      "sourceArchivesNotEquatedToArchivedEvidenceObjectCount": true
+    },
+    "sourceIdentity": {
+      "bytes": 3232,
+      "sha256": "7582571d48d46b74235a05e45fa01e0680b6d9b7b5d2bba3ac93d375c5c559c2"
+    }
+  },
+  "historical204": {
+    "content": {
+      "authority": "Root explicit Netbase acceptance handoff; exact saved intake and unchanged independently reviewed two-row ledger bound below. No prior peer or operation repeated.",
+      "historical202AssignmentCheckpointPreserved": true,
+      "key18ActualClosedButResultNotYetAcceptedAtThisCheckpoint": true,
+      "newArchiveCustody": 0,
+      "potential222NotPromoted": true,
+      "references": [
+        {
+          "bytes": 11724,
+          "gitBlobID": "e9f0ed9d9297033de4f0ff526682487da4f76bf3",
+          "gitCommit": "d5e462b6270624fa45eb3962137817e54c9cd76d",
+          "path": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+          "sha256": "0836fd661e5831d57036638f114eade6d552a3643c935f1ec220f65a52c6dc5d"
+        },
+        {
+          "bytes": 16546,
+          "gitBlobID": "799f183d30f68d7f28b9b1ad7e0a542efb50f3f5",
+          "gitCommit": "d5e462b6270624fa45eb3962137817e54c9cd76d",
+          "path": "docs/runtime/linux/netbase-raw-text-results-20261209/ledger-delta.json",
+          "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+        }
+      ],
+      "rootAcceptedRows": 204,
+      "rootCommit": "d5e462b6270624fa45eb3962137817e54c9cd76d",
+      "rootUnresolvedRows": 62,
+      "schema": 1,
+      "twoAddedNetbaseRowsDisjointFromSelected32": true
+    },
+    "sourceIdentity": {
+      "bytes": 1372,
+      "sha256": "c390dea478b78f856027d00773cd5264e98aea266d382ff0ebbee7f9ea0d5820"
+    }
+  },
+  "historicalScope": "These are exact source-time claims. Their pending labels are preserved and superseded only by the separate current checkpoint.",
+  "originalQualification": {
+    "closedAtUTC": "2026-12-09T05:35:16.939909+00:00",
+    "disposition": "FIXED_32_ARCHIVE_DECLARATION_METADATA_QUALIFIED_PAYLOADS_UNOBSERVED",
+    "identity": {
+      "bytes": 7358,
+      "sha256": "2b2cfc1338bb48d1d2ee8d714cfa366ab8504b84f17d00b90246b321fe179c1b"
+    },
+    "sourceTimeAcceptedCheckpoint": {
+      "acceptedRows": 204,
+      "authority": "Later root Netbase acceptance and exact saved Git references;202 assignment checkpoint remains preserved separately.",
+      "newArchiveCustodyRows": 0,
+      "pendingKey18ActualResultNotPromoted": true,
+      "potential222NotAsserted": true,
+      "rootCommit": "d5e462b6270624fa45eb3962137817e54c9cd76d",
+      "unresolvedRows": 62
+    }
+  },
+  "originalQualificationOrAcceptedLedgersModified": false,
+  "schema": 1
+}

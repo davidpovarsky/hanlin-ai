@@ -1,0 +1,91 @@
+{
+  "bindings": [
+    {
+      "afterSHA256": "f2967e5b98943fa6d89b21fee3b873295b42ad31ec8776b74b6a24643843e32a",
+      "beforeSHA256": "0cc14ef01a2e33bb8344c072b8cc502df8015cd2b6a6873cc667c4af77f27af1",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "owned source repository"
+    },
+    {
+      "afterSHA256": "978ca1fe041688fba4004d496352564a2070103f9e9348a56e6ebeabf6cdc1d0",
+      "beforeSHA256": "fbba3d4f2076eacaacc184425116317eec8f5d44bbff7c0fe2847573b28eab13",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "fixed collector relative path"
+    },
+    {
+      "afterSHA256": "bef517439b89af0209649a6e940564d1fddbe607f74509e837a4673342f7751d",
+      "beforeSHA256": "40318bc2230b76252bd08975c0544acd8eb2ecf231c2b1bc7cf5f98af2092be8",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "frozen source HEAD"
+    },
+    {
+      "afterSHA256": "feb473c5a41425a20abe14553ada428b1a6750f1240aa19fbc452fdae7c4cdde",
+      "beforeSHA256": "c7509c2752a8dddeb3d8a39bb4f4d422aef45de4484fb014d2812f62a296bb95",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "collector SHA256"
+    },
+    {
+      "afterSHA256": "5c8d27e576329f08d9c98aabc7e33a6d4819788b15823873428eecef27e8e66b",
+      "beforeSHA256": "365d8d7051f0a4e9f138802414c2b779d7976209362d9d4568eeed4d294a316d",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "plan SHA256"
+    },
+    {
+      "afterSHA256": "dceff9c4179cf106f3353d0eb0b60d8c1a4aa1764f6eb9e792fd7acef352cc62",
+      "beforeSHA256": "dfb3945a52853118c4c0b3b5fd0a77458a506c3c35c843ae85bcfb7160c2927c",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "distinct Node collector output"
+    },
+    {
+      "afterSHA256": "87ba3d3f290bca6c6a3a5a8012aef932de379d4f50fdabefa88aacdc272f7e57",
+      "beforeSHA256": "98ee12f32931be96e31f9dcea381428ae704cd570b4b613349cbd27b094a59e9",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "distinct Node outer directory"
+    },
+    {
+      "afterSHA256": "89c0debf1310948e67e3c913bead55a186ae25361927a72f1096bd329adff43d",
+      "beforeSHA256": "56b1c77298a8df0171269171c34ce4c98c23658a0c89b56f3a35093ba495f478",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "closed independent source review"
+    },
+    {
+      "afterSHA256": "a82689833753f699ba8cf8b50ac720b1f48acbe6455f5aa1ea96481522f11ba1",
+      "beforeSHA256": "290970d8697e452e14fc0a0a59c18a91a38b009427c9dc9ef7fd5a74329540f8",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "absolute frozen source delta operand"
+    },
+    {
+      "afterSHA256": "1ef9be948ec79d52e898973a0b50dcfbbbf7bc74c622301c5e6043058fdaeed7",
+      "beforeSHA256": "2d8789a50f16796c2c30e622110b621163ab74bef84f9d229328c7d97158bbe4",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 2,
+      "purpose": "closed independent review SHA256"
+    },
+    {
+      "afterSHA256": "b1a3d9d577d40f7871599374dd6878abbf91bdfa3598b62090d63f11a6d7ce03",
+      "beforeSHA256": "271b154aac6ad9cac38937dfa5e3be38507d128b5f712b03884afd7f85dfba81",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "frozen collector delta SHA256"
+    },
+    {
+      "afterSHA256": "cdc65443a021572ae7a9f6d41fc49cb0548a1b2a3ee08b10f83af3a9b0f28b2a",
+      "beforeSHA256": "b0203e6ecff52b4ab5fe4a9cd9b83fa323caaf890bab41b2592867400dda0e12",
+      "fullValuesRetainedPrivately": true,
+      "literalSites": 1,
+      "purpose": "profile unit"
+    }
+  ],
+  "fixedBindings": 12,
+  "literalSites": 13,
+  "schema": 1
+}

@@ -1,0 +1,290 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualExecuted": false,
+  "actualExecutionAuthorizedByThisIntake": false,
+  "additionalFreeBytesMargin": 67108864,
+  "boundOriginalOuterSHA256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf",
+  "byteIdenticalHDRTransportSHA256": "2284ddbd6c484cae23f585b883eb6b1e97ea52c2ad0a1111efa3f0604835fbe7",
+  "closed234AbsenceAndSQLiteDistinctnessReusedFromSourceAndPeer": true,
+  "closedHDRControlledMethodsReused": 17,
+  "collectorSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+  "compressedBytesCap": 8388608,
+  "controlledMethodsReplayed": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchanged": true,
+  "expandedBytesCap": 67108864,
+  "files": [
+    {
+      "bytes": 4350,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "094e473484ebd0a5112e66326d863a90826687ec"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/README.md",
+      "sha256": "6dee71b6a9bccc04473005d6c3ebaa8968ffaae5299d689cbeb35e0d88878dc6"
+    },
+    {
+      "bytes": 38663,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "d17bc134708d0852a930617e3120491958fb0d1a"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collect_llhttp_source.py",
+      "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+    },
+    {
+      "bytes": 16812,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "415d3839722fefbcc8b0a1e48d0fbbbafecc87a5"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collector-delta.patch",
+      "sha256": "42f1688db2c25605d3896cec7f3a6896a66d52be3d2c4663aed4a4c46f0108fa"
+    },
+    {
+      "bytes": 3555,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "0af0f53cc2aedbeaef1d8952ff4fde39ce8c5be9"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/fixture-reuse.json",
+      "sha256": "93c164458add2f34b8065da32fa5f1bf5c32f0da0a155c8b501887a695355c66"
+    },
+    {
+      "bytes": 6226,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/inherited-source-scope.json",
+      "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+    },
+    {
+      "bytes": 5422,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "a746be08576781b1a0e0a634373dcc115fb4d857"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/lineage.json",
+      "sha256": "8bc13739321ec068cc667de92a50fe12ad1cc26871dd103d43e4eb67396c1e2d"
+    },
+    {
+      "bytes": 2234,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "73623a820be4beee8ce60b914fe63abca61723cb"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/manifest.json",
+      "sha256": "66d8b5e8060b2a2c6f18a5a3d1dc1edb45def448896246f7b0d72d70878c54f9"
+    },
+    {
+      "bytes": 750,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "22360f59f3f8087b6356d7cb45e8a2a8b04d9ab2"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/no-run-qualification.json",
+      "sha256": "c57478189c4476b0c074adb184bdb6a589fbbef1188758bf210e725bb299ce39"
+    },
+    {
+      "bytes": 13410,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "a86e916b8b4ef89d9386f682b8a6912d3bb5111d"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/plan.json",
+      "sha256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7"
+    },
+    {
+      "bytes": 900,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "55f52673239c9ec9d779af749458a4adbb27e3e5"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/preparation.json",
+      "sha256": "c246e7a97b734419857cc3c66379376cf60ee702a46a6d035712981ede96f8ca"
+    },
+    {
+      "bytes": 2698,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "9949eac34f8207d039f6c2fa604349e52a6b7b33"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/reference-bindings.json",
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+    },
+    {
+      "bytes": 8571,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "541b4c037d1737944a5a00a2dd5f85a0a427ce62"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/reuse-analysis.json",
+      "sha256": "b672984ba87618511da7e7d6e61f1fb2505b7be8191b5c4d3a642202ee2a9b1b"
+    },
+    {
+      "bytes": 3642,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/root-policy/llhttp-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    },
+    {
+      "bytes": 4228,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "450cb19517b060efb7840728d52bbf034c758395"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/source-scope.json",
+      "sha256": "d5b7d70d6f7e4602152d75ffbc6b6d3c7d7cb0c4f7c05b19daff8440db83307a"
+    },
+    {
+      "bytes": 1860,
+      "origin": {
+        "commit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+        "gitBlobID": "e72572fea8a5c5b574c9c531dd81dc314bda5c1f"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/transport-delta.patch",
+      "sha256": "832dfe81fe82ae1ecab95112f34d4c716e9a0abda9634e2382efdc607d340515"
+    },
+    {
+      "bytes": 23591,
+      "origin": {
+        "safeIndependentSourceReview": "llhttp-redirect-source-review.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/source-review/closed/llhttp-redirect-source-review.json",
+      "sha256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d"
+    },
+    {
+      "bytes": 303,
+      "origin": {
+        "safeIndependentSourceReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/source-review/closed/manifest.json",
+      "sha256": "db8f4d51361fd8fac5c14b9af7aeb35b9eb7fe70e8ff1c906491a9c10c77bd15"
+    },
+    {
+      "bytes": 1775,
+      "origin": {
+        "safeOriginalOuterBinding": "README.md"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/README.md",
+      "sha256": "cbfa2b6103daf8ecc6c1b05512ca4a8ea251ad90d1a3252c5abf6d91a9ce84db"
+    },
+    {
+      "bytes": 1029,
+      "origin": {
+        "safeOriginalOuterBinding": "current-custody-reference.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/current-custody-reference.json",
+      "sha256": "d88686afc8618a62000d6cf1fe977bb6df1c51b96ff0ff1b4214588a7a8eb2ad"
+    },
+    {
+      "bytes": 3736,
+      "origin": {
+        "safeOriginalOuterBinding": "literal-bindings.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/literal-bindings.json",
+      "sha256": "0efc09878fc1d0fffc5f525f7a6bf8ae9cace0b46f7e5283b9c17dfdbe4ec542"
+    },
+    {
+      "bytes": 1229,
+      "origin": {
+        "safeOriginalOuterBinding": "manifest.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/manifest.json",
+      "sha256": "331c40ae6d54f24ffe4a00bec8e8122427b560ab6b66765dc94d9d8b7f1c58f7"
+    },
+    {
+      "bytes": 733,
+      "origin": {
+        "safeOriginalOuterBinding": "no-run-qualification.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/no-run-qualification.json",
+      "sha256": "6c3de795248113ab3cea66075c3ff38581f52c24395e76e5ccd3276a04f15d52"
+    },
+    {
+      "bytes": 2472,
+      "origin": {
+        "safeOriginalOuterBinding": "outer-preparation.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/outer-preparation.json",
+      "sha256": "25a2169ea0b3a173090f21f88e50a53560449bb6c12459fb439058e9749a696b"
+    },
+    {
+      "bytes": 1016,
+      "origin": {
+        "safeOriginalOuterBinding": "private-source-identities.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/private-source-identities.json",
+      "sha256": "71fa3aa0264161024b55a14417a9cefed687f9edd131c7151b0dbea36af0f2f6"
+    },
+    {
+      "bytes": 5182,
+      "origin": {
+        "safeOriginalOuterBinding": "reuse-proof.json"
+      },
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/outer-preparation/reuse-proof.json",
+      "sha256": "3aef02427d569fc636bfd0b64131e97244a7599424e9eaff5816f3b7d0c0ca31"
+    }
+  ],
+  "fixedRedirectPolicySHA256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2",
+  "followCandidateIsNotObservedLocation": true,
+  "full237IdentityDigestRecomputed": false,
+  "fullAncestorIntake": false,
+  "historicalSource235AndOriginalAttempt235Preserved": true,
+  "initialOriginal302FailurePreserved": true,
+  "maximumFollows": 1,
+  "maximumGETs": 2,
+  "newCustodyRows": 0,
+  "newTestsOrNetworkRequests": 0,
+  "nonStringOuterASTEnvironmentArgvAndCleanupPreserved": true,
+  "originalHelpersAndAuthenticatorAndFullCollectorDeltaReusedByIndependentInverse": true,
+  "originalOuterFixedBindings": 12,
+  "originalOuterInverseSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+  "originalOuterStringSites": 13,
+  "ownedBytesCap": 100663296,
+  "parentRootCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+  "payloadBytes": 154387,
+  "payloadFiles": 25,
+  "planSHA256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7",
+  "private48054And67937AncestorsAbsent": true,
+  "privateOperationalSourcesAndRecordsExcluded": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T11:22:16.324169+00:00",
+  "retries": 0,
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootIntakePreparationHistory": {
+    "collectorSourceOrOriginalOperationChangedOrRepeated": false,
+    "firstAttemptStoppedBeforeWrites": true,
+    "firstSourceSHA256": "13b208bddc2fe6d51935c67778d633b2d991f1ba8bee777cd68bf83737686ae2",
+    "firstStopSHA256": "9cd6ce28d42811661d6af59c4a1b822ba9a8faab80fdb8c9b7d777fea9588cda",
+    "reason": "Root profile-label specialization also changed subprocess.PIPE. The ancestry guard stopped before writes; only the erroneous attribute is restored to the original PIPE."
+  },
+  "rootReadNewGlobalsCollectMainPlanScopePolicySourcePeerRegionalDeltasAndOuter": true,
+  "safeOuterBindingFiles": 8,
+  "safeSourcePeerFiles": 2,
+  "schema": 1,
+  "selectedDistinctFromSeparatelyAcceptedBashAndHDR": true,
+  "selectedIdentity": [
+    "llhttp",
+    "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172"
+  ],
+  "sharedRequestDeadlineSeconds": 120,
+  "sourceCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+  "sourceDirectParent": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+  "sourceFiles": 15,
+  "sourcePeerSHA256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d",
+  "status": "LLHTTP_STRICT_REDIRECT_SOURCE_AND_ORIGINAL_OUTER_REVIEW_RETAINED_ACTUAL_PENDING",
+  "unresolved": 29
+}

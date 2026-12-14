@@ -1,0 +1,38 @@
+--- original-main
++++ fixed-retained-input-main
+@@ -7,15 +7,17 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_MAC_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+                'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,
+                'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,
+-               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++               'url': URL, 'maximumRequests': 0, 'maximumRedirects': 0,
++               'operationMode': RETAINED_LOCAL_INSPECTION['mode'],
++               'urlRole': 'ORIGINAL_RECIPE_PROVENANCE_NO_NEW_REQUEST',
+                'redirectsFollowed': 0, 'retries': 0, 'substitutions': 0,
+-               'requestCountSemantics': 'At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives'}
++               'requestCountSemantics': 'Zero new GET attempts, redirects and retries. One local inspection of the fixed retained original archive after receipt and whole-file identity verification.'}
+     def interrupted(signum, frame):
+         raise Refusal('bounded deadline or cancellation signal: ' + str(signum))
+     signal.signal(signal.SIGALRM, interrupted)
+@@ -49,11 +51,13 @@
+                 and plan['redirectPolicy']['sharedTransportSeconds'] == REQUEST_SECONDS
+                 and plan['redirectPolicy']['allowedNextLocations'] == list(REDIRECT_TARGETS),
+                 'fixed redirect plan mismatch')
++        require(plan['retainedLocalInspection'] == RETAINED_LOCAL_INSPECTION,
++                'fixed retained-input mode policy mismatch')
+         receipt['controllerSHA256'] = sha(script.read_bytes())
+         receipt['planSHA256'] = sha(plan_bytes)
+         receipt['pythonVersion'] = sys.version
+         receipt['opensslVersion'] = ssl.OPENSSL_VERSION
+-        collect(plan, bindings, receipt, deadline)
++        collect_retained(plan, bindings, receipt, deadline)
+         require(time.monotonic() <= deadline, 'campaign deadline exceeded')
+         ok = True
+     except BaseException as exc:

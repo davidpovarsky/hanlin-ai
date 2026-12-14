@@ -1,0 +1,23 @@
+{
+  "phase": "concurrency_only",
+  "started_at": "2026-12-08T10:29:09.532540+00:00",
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/receipts/runtime-time.log",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/guest-root",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/host-fixture",
+    "concurrency_only"
+  ],
+  "exit": 0,
+  "timed_out": false,
+  "duration_seconds": 0.8427492499999998,
+  "free_after": 8428552192,
+  "binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+  "stdout": "{\"at\":\"2026-12-08T10:29:09Z\",\"check\":\"jitless\",\"enabled\":false,\"prepared\":false,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:29:09Z\",\"check\":\"rootfs\",\"seconds\":0.00082783399999999995,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:29:10Z\",\"check\":\"native_boot\",\"device_kind\":\"macOS_host_not_iOS\",\"kernel_mode\":\"native\",\"seconds\":0.21206229200000001,\"status\":\"passed\"}\n{\"all_ready_before_release\":true,\"at\":\"2026-12-08T10:29:10Z\",\"check\":\"concurrent_process_barrier\",\"count\":8,\"output\":[\"CONCURRENT_0_OK\\r\\n\",\"CONCURRENT_1_OK\\r\\n\",\"CONCURRENT_2_OK\\r\\n\",\"CONCURRENT_3_OK\\r\\n\",\"CONCURRENT_4_OK\\r\\n\",\"CONCURRENT_5_OK\\r\\n\",\"CONCURRENT_6_OK\\r\\n\",\"CONCURRENT_7_OK\\r\\n\"],\"scope\":\"one_native_runtime_eight_guest_processes\",\"seconds\":0.172808042,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:29:10Z\",\"check\":\"shutdown\",\"seconds\":0.017455666000000002,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:29:10Z\",\"check\":\"poc\",\"g0\":\"blocked_external_license_model\",\"g1\":\"incomplete_physical_device_and_rebuild\",\"not_claimed\":[\"Hanlin integration\",\"iOS device acceptance\",\"source rebuild reproducibility\",\"performance comparison\",\"separate stdout stderr\",\"outbound network policy\"],\"status\":\"passed\"}\n",
+  "stderr": "",
+  "time": "        0.83 real         0.09 user         0.05 sys\n           186564608  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               11278  page reclaims\n                 475  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                 162  messages sent\n                 165  messages received\n                  40  signals received\n                 141  voluntary context switches\n                1643  involuntary context switches\n           795484960  instructions retired\n           449989477  cycles elapsed\n           158663736  peak memory footprint\n"
+}

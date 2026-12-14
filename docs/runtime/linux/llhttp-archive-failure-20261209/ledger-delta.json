@@ -1,0 +1,97 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedRowsAdded": 0,
+  "addedIdentities": [],
+  "afterAccepted": 235,
+  "afterUnresolved": 31,
+  "alreadyAcceptedLocalInputsNotRecounted": [],
+  "archiveChecksumAcceptance": false,
+  "beforeAccepted": 235,
+  "beforeUnresolved": 31,
+  "currentAcceptedBaselineAuthority": {
+    "acceptedCount": 235,
+    "acceptedSQLiteAddition": [
+      "sqlite",
+      "sqlite-autoconf-3540100.tar.gz",
+      "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+    ],
+    "canonicalReference": {
+      "bytes": 11089,
+      "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "f2c3b5bc0f5b79b9f09422e27225f7f22e1bffe1",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "newDistinctSQLiteRows": 1,
+    "priorCount": 234,
+    "status": "ORIGINAL_SQLITE_SINGLE_ARCHIVE_CUSTODY_ACCEPTED_AFTER_INDEPENDENT_RESULT_REVIEW"
+  },
+  "distributionAllowed": false,
+  "fullAcceptedSetReconstructed": false,
+  "historical234LabelsPreserved": true,
+  "otherPendingRowsPromoted": false,
+  "productAcceptance": false,
+  "schema": 1,
+  "selectedLLHTTPRowDistinctFromAcceptedSQLiteAddition": true,
+  "selectedUnresolvedArchive": {
+    "declaredSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+    "filename": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "originPackage": "llhttp"
+  },
+  "sourceBaselineReferences": {
+    "accepted": 235,
+    "acceptedSQLiteAdditiveAuthority": {
+      "ledger-delta.json": {
+        "bytes": 4404,
+        "gitBlobID": "d4213563d321cee2bba346ff9a3b17dd730bca22",
+        "gitCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+        "path": "docs/runtime/linux/sqlite-archive-results-20261209/ledger-delta.json",
+        "sha256": "83b989ba3a6feeed8c9e9ed57dcfa51b57836dc92cdbf89b4931c69502602dae"
+      },
+      "root-intake.json": {
+        "bytes": 11089,
+        "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+        "gitCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+        "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+        "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+      },
+      "root-manifest.json": {
+        "bytes": 7695,
+        "gitBlobID": "53bd3c7a6d12d63ea9af28bf08d5041636f4cdc4",
+        "gitCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+        "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-manifest.json",
+        "sha256": "231a30ade3452e37bc9ba2b73fe7f8997bbc3be0c915f16198399668c691da41"
+      }
+    },
+    "acceptedSQLiteAdditiveIdentity": [
+      "sqlite",
+      "sqlite-autoconf-3540100.tar.gz",
+      "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+    ],
+    "alreadyClosedIndependent234SetObservation": {
+      "bytes": 654854,
+      "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+    },
+    "full235IdentitySetOrDigestRecomputed": false,
+    "historical234Intake": {
+      "bytes": 15483,
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "historicalAcceptedBeforeSQLite": 234,
+    "newCustodyRows": 0,
+    "originalMapAndHistorical234LabelsUnmodified": true,
+    "selectedAbsentFromClosed234": true,
+    "selectedDistinctFromAcceptedSQLiteAddition": true,
+    "selectedStillUnresolvedInCurrent31": true,
+    "sourceCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+    "total": 266,
+    "unresolved": 31
+  },
+  "sourceTime235Preserved": true,
+  "status": "FAILED_FIRST_ATTEMPT_ZERO_CUSTODY_DELTA",
+  "totalRows": 266
+}

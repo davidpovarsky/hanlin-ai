@@ -1,0 +1,122 @@
+{
+  "blockingFindings": [],
+  "checks": [
+    {
+      "area": "Exact ordinary support scope",
+      "result": "The 30 fixed inputs equal proposal unit2. Every filename and SHA512 matches the previously reviewed BusyBox missing-input evidence, and the hardcoded allowlist is exactly that set. Only main/busybox/<listed filename> at the one official fixed ref is allowed. No archive, patch, advisory or reproducer is included."
+    },
+    {
+      "area": "Frozen code and recipe binding",
+      "result": "Actual source/spec equal their 0c3a Git blobs; all eight manifest hash/size entries match. Dispatch requires exact supplied HEAD, clean worktree, source/spec parity and external spec SHA. Read-only Git commands load the fixed fe523 proposal and recipe with size/SHA256 checks; the recipe Git blob and each exact filename/SHA512 declaration must also match. No recipe evaluation occurs."
+    },
+    {
+      "area": "API plus original recipe checks",
+      "result": "Fourteen UNIT1 helper/class ASTs are unchanged. Strict API file/path/ref/commit, integer size, base64, content SHA256, Git blob and present identity headers are verified. Duplicate JSON keys/nonfinite values and ambiguous captured headers reject. Final decoded bytes must also match original recipe SHA512. Executable-mode metadata is recorded only; source bytes are inert decoded-source.txt."
+    },
+    {
+      "area": "Corrected admission before decoding",
+      "result": "Owner identified the predecessor aggregate-decoded check occurring after decode and corrected it before execution. Final code rejects declared size above the remaining decoded budget, verifies exact encoded length/padding against declared size, then decodes strictly and checks actual bytes/hashes. The later aggregate assertion remains. Only authenticate_api and its request call changed AST; 18 other definitions, all inputs and all limits are unchanged."
+    },
+    {
+      "area": "One campaign and first failure",
+      "result": "Every response must be HTTP 200; 404 also stops, with no alternate or retry. Redirects/proxies are disabled and no credential/cookie handler is introduced. Status, transport, identity, byte or deadline failures stop the ordered loop, preserving partial raw bytes, safe headers and first error; remaining files are explicit. Exact fresh output and exclusive writes prevent replay/overwrite."
+    },
+    {
+      "area": "Bounded time, data and subprocess scope",
+      "result": "The 570-second work SIGALRM starts before source validation. Each request is limited to 20 seconds; closeout is armed only through the 600-second total deadline, requiring a 600-second outer supervisor. Limits: 2 MiB raw/file, 16 MiB raw total, 1 MiB decoded/file, 8 MiB decoded total admitted before decode, 64 MiB owned logical storage with 2 MiB closure reserve, and measured 128 MiB initial free-space floor. Git metadata subprocesses are read-only, individually capped at 10 seconds. No fetched-source process is launched."
+    },
+    {
+      "area": "Truthful source status and scope limits",
+      "result": "Original preparation/formatting receipts retain predecessor hashes; a separate correction receipt binds final hashes. The raw patch remains unchanged with one context line; independently obtained default-context diff has the same added/removed source lines and two changed definitions. No operation has executed. Corresponding source, subpackage applicability, build/toolchain/notice closure and legal/G0/security/product/distribution gates remain open."
+    }
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS_FOR_ONE_BOUNDED_UNIT2_SUPPORT_CUSTODY_OPERATION",
+  "executionConditions": [
+    "Root must separately authorize one operation and retain these exact review bytes before dispatch.",
+    "Use the approved code/spec and explicit final clean HEAD containing those bytes, a fresh exact output and the required 600-second outer bound.",
+    "A docs-only retention successor must be explicitly bound with unchanged consumed code/spec; do not silently substitute a branch.",
+    "Preserve the first actual outcome without retry or alternate source."
+  ],
+  "frozenIdentity": {
+    "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "collectorBytes": 27626,
+    "collectorPath": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py",
+    "collectorSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+    "commit": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+    "originalRecipeGitBlob": "3f293eaee4a0dd8af2c30242f17fd08c6985d2a1",
+    "originalRecipeSHA256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff",
+    "originalUnit1CollectorSHA256": "e6fe318eed7f86d8aacb52ae70175fa0d2184ccb30b605505e6939d770c04406",
+    "originalUnit1Commit": "dfd99be7194045e9860fd141df7d7475a39597da",
+    "ownedOutputRoot": "/Users/m1/builds/hanlin-linux-busybox-support-ff770f81-r1",
+    "previousCommit": "c9b8ea0d81e8e3dfc0d8669610229e47ad84a4c6",
+    "proposalCommit": "fe523a7b137c0f84faa3c6e42e0fc3b23a4220a4",
+    "proposalSHA256": "0e472eac23bc5784bab858ad645a8a2e23b1b28f18b1d57747ccf3cad14d9abb",
+    "rawCorrectionPatchSHA256": "e4e8859e5417716c4f81d7f35c5437fd36dc755667699ffaf4c375208d2b0372",
+    "sourceManifestSHA256": "b6b7ff3f574b7066034d59642ad8a1c46748c37007feb3b104aa1bb12cf81ad4",
+    "specificationBytes": 16363,
+    "specificationPath": "docs/runtime/linux/busybox-support-unit2-20261208/specification.json",
+    "specificationSHA256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee",
+    "worktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+  },
+  "observations": [
+    {
+      "bytes": 34573,
+      "path": "busybox-unit2-source-observations/frozen-c9b8-code.json",
+      "sha256": "5ec426dddb4f76931daa35689a4014ffad2e8dae4e18b06fb759409575082ee8"
+    },
+    {
+      "bytes": 22485,
+      "path": "busybox-unit2-source-observations/frozen-c9b8-spec.json",
+      "sha256": "6cc4ad6c4e5500fbe5a0cac226e8ab145f91379ed2db76e089cf137455282b47"
+    },
+    {
+      "bytes": 59533,
+      "path": "busybox-unit2-source-observations/frozen-0c3a-successor.json",
+      "sha256": "a7391e1762dd4173156e00867eeaa4b8e561eea5ced5c145dbc01b07811d8d41"
+    },
+    {
+      "bytes": 9468,
+      "path": "busybox-unit2-source-observations/frozen-successor-metadata-and-parity.json",
+      "sha256": "885bfbec03953b4c43b51c23c91ea93267ccf3123fc7d204bd57207e9130196e"
+    },
+    {
+      "bytes": 964,
+      "path": "busybox-unit2-source-observations/derived-review-r1-failure.json",
+      "sha256": "f92f98596fc78af85a4ce3b1c9834f3c457f2ff4ec167e8de10f8395577fa032"
+    },
+    {
+      "bytes": 10633,
+      "path": "busybox-unit2-source-observations/derived-scope-and-reuse-bindings.json",
+      "sha256": "6c9403b6bbffbf6f2788b5c80ab99ae4f5c0ca7dd3a28f1df8ea836c82341ca2"
+    }
+  ],
+  "observedPreparationState": {
+    "actualSourceAndSpecParity": true,
+    "collectorImportedOrExecuted": false,
+    "head": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+    "ownedOutputAbsent": true,
+    "priorBinaryOrArchiveHashesRepeated": false,
+    "requestsExecuted": 0,
+    "signatureFullIndexOrNativeOperations": 0,
+    "testsExecuted": 0,
+    "worktreeClean": true
+  },
+  "owner": "/root/mac2_inventory",
+  "reviewedAtUTC": "2026-12-08T21:14:07.472161+00:00",
+  "reviewer": "/root/quality_upstream",
+  "reviewerReadFailure": {
+    "artifact": "busybox-unit2-source-observations/derived-review-r1-failure.json",
+    "classification": "Reviewer incorrectly required equal patch context width. Failure retained; corrected text-only comparison confirms identical added/removed lines and independent exact AST parity. Neither raw patch or source was changed.",
+    "sourceOrOperationFailure": false
+  },
+  "schema": "hanlin.independent-source-review/1",
+  "scope": "Independent read-only frozen code/spec review. No collector, network, tests, fetched source evaluation, archive, signature, full-index or native operation.",
+  "scopeLimits": [
+    "Source review does not establish a later retrieval outcome.",
+    "No source signature was reverified; exact recipe checksum provenance is inherited and bound.",
+    "Captured HTTP entity bodies/selected headers are not wire/TLS frames.",
+    "Historical preparation hashes are intentionally preserved; the final correction identifies current bytes.",
+    "The stopped vulnerability-reproduction lane and independent UNIT3 archive remain excluded."
+  ]
+}

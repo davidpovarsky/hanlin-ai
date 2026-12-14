@@ -1,0 +1,665 @@
+{
+  "actual_absences": [
+    {
+      "path": "inner/receipts/consumed-after-test.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/fixed-staged-after.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/inputs-after.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/original-xctest.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/original-xctest.stdout.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/original-xctest.stderr.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/xcresult-summary.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/xcresult-summary.stdout.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/xcresult-summary.stderr.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/xcresult-attachments.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/xcresult-attachments.stdout.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/xcresult-attachments.stderr.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-signature-display.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-signature-display.stdout.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-signature-display.stderr.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-signature-verify.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-signature-verify.stdout.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-signature-verify.stderr.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-platform.json",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-platform.stdout.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    },
+    {
+      "path": "inner/receipts/test-platform.stderr.log",
+      "status": "ABSENT_AT_POST_TERMINAL_TEXT_RETENTION"
+    }
+  ],
+  "finished_at": "2026-12-08T23:11:17.412094+00:00",
+  "job_id_supplied_by_root": "job_6e32b232e219",
+  "private_text_closure": "/Users/m1/builds/hanlin-linux-sim-0804-r3-text-closure-ff770f81",
+  "result_acceptance": "NOT_INFERRED_FROM_RETENTION",
+  "root_supplied_terminal_hashes": {
+    "inner/receipts/summary.json": "6af3cf7078c0fa395c590ef5e91f8c7fb7deaaa67d12a2916697d9271db760b6",
+    "outer/notification-check-error.json": "5d0a05c63b6316e19eb2c8b9f6d1375f200e2030f201791a21dc67b22eb4f2cd",
+    "outer/sentinel-job.json": "95bd64658a7c9952a41f733fd7004b064cb5d0c8002110ae62a9d2a982e54c3d"
+  },
+  "schema": 1,
+  "scope": "Single post-terminal read/copy of selected existing text and generated dependency manifests only. No live process/device/cache probe, job retrieval, command replay, binary rehash, cleanup, archive or replica operation. Source workspaces unchanged.",
+  "selected_bytes": 900849,
+  "selected_file_count": 93,
+  "selected_files": [
+    {
+      "bytes": 371,
+      "path": "inner/Package.resolved",
+      "sha256": "d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/Package.resolved"
+    },
+    {
+      "bytes": 736,
+      "path": "inner/Package.swift",
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/Package.swift"
+    },
+    {
+      "bytes": 2198,
+      "path": "inner/SourcePackages/workspace-state.json",
+      "sha256": "7cef8c28a03f751e24bb13b54de1a4a6d681986e3e925b4208275753db01ca3b",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages/workspace-state.json"
+    },
+    {
+      "bytes": 8721,
+      "path": "inner/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift"
+    },
+    {
+      "bytes": 101,
+      "path": "inner/Tests/SwiptermSimulatorTests/Resources/README.md",
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/Tests/SwiptermSimulatorTests/Resources/README.md"
+    },
+    {
+      "bytes": 450,
+      "path": "inner/receipts/cleanup-owned-device-after.json",
+      "sha256": "81081f5402976a579a56274dae8df4a94be328780f78baf18882aff747284530",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-after.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/cleanup-owned-device-after.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-after.stderr.log"
+    },
+    {
+      "bytes": 125735,
+      "path": "inner/receipts/cleanup-owned-device-after.stdout.log",
+      "sha256": "f2ca45e26aadf25c94e805180a0b03d0d2fd3e763a62b2c6c9b22bafb6bfb838",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-after.stdout.log"
+    },
+    {
+      "bytes": 450,
+      "path": "inner/receipts/cleanup-owned-device-before.json",
+      "sha256": "75aaf85838ecad458d60c203ab78c1c7ccec6984389f58e08abbb7b5aa486bc4",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-before.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/cleanup-owned-device-before.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-before.stderr.log"
+    },
+    {
+      "bytes": 125733,
+      "path": "inner/receipts/cleanup-owned-device-before.stdout.log",
+      "sha256": "6f93f5c804251dc9908a93822889ccbbd9a70dd3c9432745956ddebdbbd474e2",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-before.stdout.log"
+    },
+    {
+      "bytes": 487,
+      "path": "inner/receipts/cleanup-owned-device-shutdown.json",
+      "sha256": "4cd234f21ee6e20dc3f5e92b8114f9054a531c7014edcb6b44de412180685a65",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-shutdown.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/cleanup-owned-device-shutdown.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-shutdown.stderr.log"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/cleanup-owned-device-shutdown.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-shutdown.stdout.log"
+    },
+    {
+      "bytes": 516,
+      "path": "inner/receipts/cleanup-owned-device-storage.json",
+      "sha256": "597c880db22a65b8f1430973de14eb9c76940f2eb3bf3cf75e9b8f27c27d00c6",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-storage.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/cleanup-owned-device-storage.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-storage.stderr.log"
+    },
+    {
+      "bytes": 94,
+      "path": "inner/receipts/cleanup-owned-device-storage.stdout.log",
+      "sha256": "809efd1c7735cc911d5c48b43ac6c9032a60f002f4495cfc0a54fd84cbbeb1af",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup-owned-device-storage.stdout.log"
+    },
+    {
+      "bytes": 2443,
+      "path": "inner/receipts/cleanup.json",
+      "sha256": "3b7c52d31d673a356b8441c6443bf7c074da9122af3b4231a48fc80c166db5e5",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/cleanup.json"
+    },
+    {
+      "bytes": 2044,
+      "path": "inner/receipts/consumed-before-test.json",
+      "sha256": "0cc654ef37d242fea7a2e76d86d4e5975fbb2c50105d50bf93d90de87afb24b9",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/consumed-before-test.json"
+    },
+    {
+      "bytes": 460,
+      "path": "inner/receipts/copied-cache-admission.json",
+      "sha256": "2ebf9aa8c0f2f883cb04ddff747871243130bd20fc4d80e35f793a464ea980c3",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-admission.json"
+    },
+    {
+      "bytes": 572,
+      "path": "inner/receipts/copied-cache-bare.json",
+      "sha256": "cf706248272142499443ee1f0f1014f3d21782d0e9fde564a30ba92470c53f31",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-bare.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/copied-cache-bare.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-bare.stderr.log"
+    },
+    {
+      "bytes": 5,
+      "path": "inner/receipts/copied-cache-bare.stdout.log",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-bare.stdout.log"
+    },
+    {
+      "bytes": 617,
+      "path": "inner/receipts/copied-cache-commit.json",
+      "sha256": "e5346791b2382d79170e0defa78bfcd7f77c56732f78ce900dc8aa1e70a183b8",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-commit.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/copied-cache-commit.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-commit.stderr.log"
+    },
+    {
+      "bytes": 41,
+      "path": "inner/receipts/copied-cache-commit.stdout.log",
+      "sha256": "43cb019b70258cfb00a9c376f85d09e33b69c206c830ef657636f2d8119faf1c",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-commit.stdout.log"
+    },
+    {
+      "bytes": 790,
+      "path": "inner/receipts/copied-cache-layout.json",
+      "sha256": "baa05c353118c50bc26768224028be998521e5b86efdf1f11bd714c7176d00fb",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-layout.json"
+    },
+    {
+      "bytes": 601,
+      "path": "inner/receipts/copied-cache-manifest.json",
+      "sha256": "50962d78ae3abf8b370556d870f67442538bd18a282b3c57c3c2721957962815",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-manifest.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/copied-cache-manifest.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-manifest.stderr.log"
+    },
+    {
+      "bytes": 1478,
+      "path": "inner/receipts/copied-cache-manifest.stdout.log",
+      "sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/copied-cache-manifest.stdout.log"
+    },
+    {
+      "bytes": 11805,
+      "path": "inner/receipts/dispatch-plan.json",
+      "sha256": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/dispatch-plan.json"
+    },
+    {
+      "bytes": 10603,
+      "path": "inner/receipts/inherited-candidate-consumed-identity.json",
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/inherited-candidate-consumed-identity.json"
+    },
+    {
+      "bytes": 6944,
+      "path": "inner/receipts/inherited-closed-assets.json",
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/inherited-closed-assets.json"
+    },
+    {
+      "bytes": 15789,
+      "path": "inner/receipts/inputs-after-failure.json",
+      "sha256": "b893f11e87489d00fb3768485a8d4e994045088b28c735b2c4a451fef90a5c36",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/inputs-after-failure.json"
+    },
+    {
+      "bytes": 15789,
+      "path": "inner/receipts/inputs-before.json",
+      "sha256": "f21d34f669e8519d2980367fdfed69d9ad07661445b2449f243334a79510e032",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/inputs-before.json"
+    },
+    {
+      "bytes": 642,
+      "path": "inner/receipts/minimal-environment.json",
+      "sha256": "42b220fee7b750caa4fc21e34f267e425a3350b5e2053aef1ebffaabd4701177",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/minimal-environment.json"
+    },
+    {
+      "bytes": 2316,
+      "path": "inner/receipts/original-resolver-resource-summary.json",
+      "sha256": "4b35dc37d73b4c4fa879a442841baac8fa9c8223fcf2c5826328d7ed48dc0fcb",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/original-resolver-resource-summary.json"
+    },
+    {
+      "bytes": 4403,
+      "path": "inner/receipts/original-resolver-resources.jsonl",
+      "sha256": "78b9b12b95a996a47545c499467c51dc0941c0eaa53c4be16aadc2a76e49f2c4",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/original-resolver-resources.jsonl"
+    },
+    {
+      "bytes": 1026,
+      "path": "inner/receipts/original-resolver-running.json",
+      "sha256": "57422a35fee99db4fca90a2a5b7dab77f14c8ae659bb24024b0f03787c042c44",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/original-resolver-running.json"
+    },
+    {
+      "bytes": 1323,
+      "path": "inner/receipts/original-resolver.json",
+      "sha256": "8101be24c3c14a4744da9f18f48c62b615b09a54dcc9c554e6bfc6c7387ba57c",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/original-resolver.json"
+    },
+    {
+      "bytes": 12303,
+      "path": "inner/receipts/original-resolver.stderr.log",
+      "sha256": "b5c4e406cbb33ee955c4cfd464d071dd832546f6f81d5042c71c7e812efba726",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/original-resolver.stderr.log"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/original-resolver.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/original-resolver.stdout.log"
+    },
+    {
+      "bytes": 1334,
+      "path": "inner/receipts/owned-device-intent.json",
+      "sha256": "c3da5c9a250357a2b49fda61d8690adc9fffa0a6a61fc8624149bb6d8c358766",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/owned-device-intent.json"
+    },
+    {
+      "bytes": 2298,
+      "path": "inner/receipts/owned-device-resources.jsonl",
+      "sha256": "7dbc8ab0300548d28b9504a082a75198ca77d6690434f02c48b401c44f0ff48f",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/owned-device-resources.jsonl"
+    },
+    {
+      "bytes": 268,
+      "path": "inner/receipts/owned-device.json",
+      "sha256": "f21ef3cd0ed9c1e986e3101486e0b49038ffa03bb1a7dac4fcd8a500df1461da",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/owned-device.json"
+    },
+    {
+      "bytes": 416,
+      "path": "inner/receipts/preflight-load-observation.json",
+      "sha256": "8f194e066e8e45d09825c8b73f69f8f3528d4267f6afd67191c457637dc55cd6",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-load-observation.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/preflight-load-observation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-load-observation.stderr.log"
+    },
+    {
+      "bytes": 64,
+      "path": "inner/receipts/preflight-load-observation.stdout.log",
+      "sha256": "6dddfbb3de4458e31aa890fdc38602311d7b6c733e3dc7a401214a801f1fb7b5",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-load-observation.stdout.log"
+    },
+    {
+      "bytes": 684,
+      "path": "inner/receipts/preflight-memory.json",
+      "sha256": "ce243231a4f6f1821012264fc9fdddc7eee2b0b60b4934ada283e389a990a06f",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-memory.json"
+    },
+    {
+      "bytes": 476,
+      "path": "inner/receipts/preflight-simulator-sdk.json",
+      "sha256": "18c971533fd692ce41dba13cde76e55182c2bf674b5ffe33a808828897ec2630",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-simulator-sdk.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/preflight-simulator-sdk.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-simulator-sdk.stderr.log"
+    },
+    {
+      "bytes": 5,
+      "path": "inner/receipts/preflight-simulator-sdk.stdout.log",
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-simulator-sdk.stdout.log"
+    },
+    {
+      "bytes": 437,
+      "path": "inner/receipts/preflight-swap.json",
+      "sha256": "f03cc2f8526eeb2676b111248549c69c9a177782ffc1d119cb6a0c88156907e3",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-swap.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/preflight-swap.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-swap.stderr.log"
+    },
+    {
+      "bytes": 77,
+      "path": "inner/receipts/preflight-swap.stdout.log",
+      "sha256": "127408bcbf75756f7180d59dc3d4748b44ee34347593904aa974e93030e52e0f",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-swap.stdout.log"
+    },
+    {
+      "bytes": 436,
+      "path": "inner/receipts/preflight-swift-version.json",
+      "sha256": "767ba6f4e4b1573bbd2fe004ea6e43ab41dd18eec98bcd240abd4e1224cb801c",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-swift-version.json"
+    },
+    {
+      "bytes": 30,
+      "path": "inner/receipts/preflight-swift-version.stderr.log",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-swift-version.stderr.log"
+    },
+    {
+      "bytes": 98,
+      "path": "inner/receipts/preflight-swift-version.stdout.log",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-swift-version.stdout.log"
+    },
+    {
+      "bytes": 417,
+      "path": "inner/receipts/preflight-vm-stat.json",
+      "sha256": "0e911b80dca402c7376af613742db8e3b09c451eac9578ab1f8343d25552f872",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-vm-stat.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/preflight-vm-stat.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-vm-stat.stderr.log"
+    },
+    {
+      "bytes": 1247,
+      "path": "inner/receipts/preflight-vm-stat.stdout.log",
+      "sha256": "f981fb71e3077646bbed1a83917fbc1a4be9a2cf8ca1c9d6d8abf0145562754c",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-vm-stat.stdout.log"
+    },
+    {
+      "bytes": 427,
+      "path": "inner/receipts/preflight-xcode-version.json",
+      "sha256": "ddb1468e581763e84a2b265af9696351d05451021a76ccd0a19cd14ea7052330",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-xcode-version.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/preflight-xcode-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-xcode-version.stderr.log"
+    },
+    {
+      "bytes": 33,
+      "path": "inner/receipts/preflight-xcode-version.stdout.log",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/preflight-xcode-version.stdout.log"
+    },
+    {
+      "bytes": 3024,
+      "path": "inner/receipts/resolver-policy.json",
+      "sha256": "615f4972d79dea7b50ad78bbd4a10d4e4b33735625871fb7c86c07bfdf8576e4",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/resolver-policy.json"
+    },
+    {
+      "bytes": 450,
+      "path": "inner/receipts/simulator-availability.json",
+      "sha256": "3cf90a19ec2173bf1cbf04a60c2ce8d69b3cbc27989c4696d04f9b0d96cdd3fb",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-availability.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/simulator-availability.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-availability.stderr.log"
+    },
+    {
+      "bytes": 125114,
+      "path": "inner/receipts/simulator-availability.stdout.log",
+      "sha256": "fce5db5b0723b04eda2a21347d95408e9da2099421d94ffa07bd110e80b1bd21",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-availability.stdout.log"
+    },
+    {
+      "bytes": 596,
+      "path": "inner/receipts/simulator-create.json",
+      "sha256": "0d763c1ffa2ce586dcda42be427b80536bf4adb0553cac2e4d738c6a1be6df00",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-create.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/simulator-create.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-create.stderr.log"
+    },
+    {
+      "bytes": 37,
+      "path": "inner/receipts/simulator-create.stdout.log",
+      "sha256": "d3000d8be38586674543c06756bc47ae72b33059e9c775de3a5a5359b88e749a",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-create.stdout.log"
+    },
+    {
+      "bytes": 450,
+      "path": "inner/receipts/simulator-created-identity.json",
+      "sha256": "9177b40e11df4402257ba94c74069f0ffe94f8942bc44a4a69b1471f9c64c0af",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-created-identity.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/simulator-created-identity.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-created-identity.stderr.log"
+    },
+    {
+      "bytes": 125655,
+      "path": "inner/receipts/simulator-created-identity.stdout.log",
+      "sha256": "47cb0f2caa976cccff9a5a49be6655f632fe0352ac4c948b8d84962429390916",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-created-identity.stdout.log"
+    },
+    {
+      "bytes": 917,
+      "path": "inner/receipts/simulator-readiness-resource-summary.json",
+      "sha256": "69dfeb0ac5fa47c279082334e7244e3c204be14999474ffee8e666d72f345d6c",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-readiness-resource-summary.json"
+    },
+    {
+      "bytes": 52932,
+      "path": "inner/receipts/simulator-readiness-resources.jsonl",
+      "sha256": "08da2c84a7b2886e21e846a2421a7e49ee0ec21c68155f5d411217694e85ae78",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-readiness-resources.jsonl"
+    },
+    {
+      "bytes": 303,
+      "path": "inner/receipts/simulator-readiness-running.json",
+      "sha256": "e72bb3519db35e4ff2a4667f1e916891873be81f59532b221887688c98e9d02f",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-readiness-running.json"
+    },
+    {
+      "bytes": 602,
+      "path": "inner/receipts/simulator-readiness.json",
+      "sha256": "dbdb5a9afc50607fdb4f6a0b346229048a35a67e4ebacebe54b447148c6341af",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-readiness.json"
+    },
+    {
+      "bytes": 0,
+      "path": "inner/receipts/simulator-readiness.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-readiness.stderr.log"
+    },
+    {
+      "bytes": 26170,
+      "path": "inner/receipts/simulator-readiness.stdout.log",
+      "sha256": "9e9e44ceca8309fbbbc39e95360028436d665aae6169b2582650d766d1482cd3",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/simulator-readiness.stdout.log"
+    },
+    {
+      "bytes": 1807,
+      "path": "inner/receipts/source-identity.json",
+      "sha256": "3c9ba048720dd77f150cb1275a19610d6412cc9172bc654c8546104013a6a71f",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/source-identity.json"
+    },
+    {
+      "bytes": 11895,
+      "path": "inner/receipts/summary.json",
+      "sha256": "6af3cf7078c0fa395c590ef5e91f8c7fb7deaaa67d12a2916697d9271db760b6",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts/summary.json"
+    },
+    {
+      "bytes": 4401,
+      "path": "outer/approved-outer.py",
+      "sha256": "47d4ea6bed530d90694dd825b7b38432914d1ce78a915a56f953c51d324da649",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/approved-outer.py"
+    },
+    {
+      "bytes": 914,
+      "path": "outer/authorization.json",
+      "sha256": "59f432797a080dc937f7a904bd03ae493b10b325ae6dfdcb3fce1d4f67627522",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/authorization.json"
+    },
+    {
+      "bytes": 0,
+      "path": "outer/controller.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/controller.stderr"
+    },
+    {
+      "bytes": 167,
+      "path": "outer/controller.stdout",
+      "sha256": "f0a5d17cf42bd638c4ab4b635ec05e1bc7e26a60df45b4c76db19602975ab45d",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/controller.stdout"
+    },
+    {
+      "bytes": 4035,
+      "path": "outer/dispatch-result.json",
+      "sha256": "42101ea285797a83b43c65bc5c2369dd8a5dba16ecdf94727f144bbfcf74545a",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/dispatch-result.json"
+    },
+    {
+      "bytes": 1497,
+      "path": "outer/dispatch-start.json",
+      "sha256": "025b76c2bca6ecf0de88489d7e1cabeb2825dd19781ef2375c3d9de87a63b3ff",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/dispatch-start.json"
+    },
+    {
+      "bytes": 29396,
+      "path": "outer/independent-source-review.json",
+      "sha256": "416f1be42b50d79c169b9be7a83ff598f4d84e19508a06cdf3e67c0643d0db28",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/independent-source-review.json"
+    },
+    {
+      "bytes": 399,
+      "path": "outer/notification-check-error.json",
+      "sha256": "5d0a05c63b6316e19eb2c8b9f6d1375f200e2030f201791a21dc67b22eb4f2cd",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/notification-check-error.json"
+    },
+    {
+      "bytes": 4401,
+      "path": "outer/outer-dispatch.py",
+      "sha256": "47d4ea6bed530d90694dd825b7b38432914d1ce78a915a56f953c51d324da649",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/outer-dispatch.py"
+    },
+    {
+      "bytes": 135048,
+      "path": "outer/preflight.json",
+      "sha256": "efefb9d276cab89b81e48f31dbba2b45823d7413e21df88512d7abac10fefdb7",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/preflight.json"
+    },
+    {
+      "bytes": 4306,
+      "path": "outer/sentinel-job.json",
+      "sha256": "95bd64658a7c9952a41f733fd7004b064cb5d0c8002110ae62a9d2a982e54c3d",
+      "source_path": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3/sentinel-job.json"
+    }
+  ],
+  "source_checklist_sha256": "6a717ba22cfe0e2752ad32e71dfe71b7451384ea07ce4db73bd4137bff67632c",
+  "source_inner": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3",
+  "source_outer": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r3",
+  "started_at": "2026-12-08T23:11:17.386336+00:00"
+}

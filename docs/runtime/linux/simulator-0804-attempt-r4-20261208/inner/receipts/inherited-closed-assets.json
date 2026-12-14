@@ -1,0 +1,173 @@
+{
+  "assets": [
+    {
+      "actual": {
+        "bytes": 24422555,
+        "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8"
+      },
+      "archive_path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+      "asset_api_url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/assets/850511066",
+      "asset_id": 850511066,
+      "bytes": 24422555,
+      "crc_verified": true,
+      "created_at": "2026-12-08T13:08:33Z",
+      "download_receipt": "raw/LibSwipterm.xcframework.zip.transport.json",
+      "download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+      "executed": false,
+      "extracted": false,
+      "member_count": 43,
+      "member_inventory": {
+        "bytes": 17185,
+        "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/inventory/LibSwipterm.xcframework.zip.members.json",
+        "sha256": "4570ab2c68eac53e57c2ca0a5ce9202e9b32ab3179e997d20afbd381f4051360"
+      },
+      "name": "LibSwipterm.xcframework.zip",
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "uncompressed_bytes": 56460359,
+      "updated_at": "2026-12-08T13:08:35Z"
+    },
+    {
+      "actual": {
+        "bytes": 30842714,
+        "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+      },
+      "archive_path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip",
+      "asset_api_url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/assets/850511068",
+      "asset_id": 850511068,
+      "bytes": 30842714,
+      "crc_verified": true,
+      "created_at": "2026-12-08T13:08:33Z",
+      "download_receipt": "raw/LibSwiptermKernel.xcframework.zip.transport.json",
+      "download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip",
+      "executed": false,
+      "extracted": false,
+      "member_count": 34,
+      "member_inventory": {
+        "bytes": 13990,
+        "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/inventory/LibSwiptermKernel.xcframework.zip.members.json",
+        "sha256": "ea79e978a66599df6467cb61267d63c1379ade69a544a7dc1f23e696892b67d1"
+      },
+      "name": "LibSwiptermKernel.xcframework.zip",
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "uncompressed_bytes": 67992239,
+      "updated_at": "2026-12-08T13:08:35Z"
+    }
+  ],
+  "auditor": {
+    "bytes": 6116,
+    "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/authenticate_assets.py",
+    "sha256": "6f8a8703220f0abb5af1e4ed4c4cc471309a761e954a30b761cdd3455f9b04bb"
+  },
+  "binary_tag": "binary.b5c4478e10b3",
+  "completed_at": "2026-12-08T13:45:55.191279+00:00",
+  "distribution_allowed": false,
+  "download_count": 2,
+  "elapsed_seconds": 1.499192208,
+  "guest_executions": 0,
+  "legal_clearance": false,
+  "native_builds": 0,
+  "package_commit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "package_manifest_sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+  "package_release": "0.2.2026120804",
+  "physical_device_acceptance": false,
+  "post_download_api_identity_unchanged": true,
+  "producer_commit": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "product_acceptance": false,
+  "published_at": "2026-12-08T13:08:36Z",
+  "raw_receipts": [
+    {
+      "bytes": 6581,
+      "path": "raw/LibSwipterm.xcframework.zip.headers.txt",
+      "sha256": "dbace956be58c12ed77aefb86f0318947e3158b99d74e86acfc8c0f069c00486"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/LibSwipterm.xcframework.zip.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 22,
+      "path": "raw/LibSwipterm.xcframework.zip.stdout.txt",
+      "sha256": "19d24de25ced17c831b5d8b95fcc807aaa5c590bde2ae78d3ff62acd577ceb87"
+    },
+    {
+      "bytes": 1006,
+      "path": "raw/LibSwipterm.xcframework.zip.transport.json",
+      "sha256": "efefd5e59844a39d5234d52cc458f6becc673c23e4fdb3b37e505e498647c013"
+    },
+    {
+      "bytes": 6601,
+      "path": "raw/LibSwiptermKernel.xcframework.zip.headers.txt",
+      "sha256": "fcb4992fbaba81049fb8617e22a2717a3189afec94a8536d193dcc9d2db72866"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/LibSwiptermKernel.xcframework.zip.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 22,
+      "path": "raw/LibSwiptermKernel.xcframework.zip.stdout.txt",
+      "sha256": "ed6811b4f490bcf0afa8d0d029d8964eaabee87fc427070c481adbf1cb599488"
+    },
+    {
+      "bytes": 1024,
+      "path": "raw/LibSwiptermKernel.xcframework.zip.transport.json",
+      "sha256": "cec992fa11d274af0357c65b6bdc68a54fbc8d96f877d6136106da8cd487b696"
+    },
+    {
+      "bytes": 1478,
+      "path": "raw/Package.swift",
+      "sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
+    },
+    {
+      "bytes": 3084,
+      "path": "raw/package-package-api.json",
+      "sha256": "877290db63b9add5213116c30887cbf911fa1be8c2ed00058e6fa42391e9fc60"
+    },
+    {
+      "bytes": 384,
+      "path": "raw/package-ref.json",
+      "sha256": "462d19bfcace7a9e9da8dfd1d52c7f8c28585fdc7170463262baa5d12597cc5b"
+    },
+    {
+      "bytes": 340,
+      "path": "raw/release-after-transport.json",
+      "sha256": "584513a452f1ee573226695ea8acc83a50f5380d990bd330021908c4cb81ff6a"
+    },
+    {
+      "bytes": 5462,
+      "path": "raw/release-after.json",
+      "sha256": "4a117534029558dea3308ee6db66c40342d85a080a371223a5e5e823a0584daf"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/release-after.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 355,
+      "path": "raw/release-before-transport.json",
+      "sha256": "011163b2abf9b1f9c715fbb312fcb839c6a8c7640dc0542e41e93555b010d38d"
+    },
+    {
+      "bytes": 5462,
+      "path": "raw/release-before.json",
+      "sha256": "4a117534029558dea3308ee6db66c40342d85a080a371223a5e5e823a0584daf"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/release-before.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "release_api_digest": {
+    "bytes": 5462,
+    "sha256": "4a117534029558dea3308ee6db66c40342d85a080a371223a5e5e823a0584daf"
+  },
+  "release_api_url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/473751631",
+  "release_id": 473751631,
+  "schema_version": 1,
+  "scope": "Published upstream byte identity and bounded ZIP CRC/member inventory only; no code signing, source-build, runtime, product, device or legal acceptance.",
+  "state": "AUTHENTICATED_BYTES_AND_BOUNDED_CRC_INVENTORY_PASS"
+}

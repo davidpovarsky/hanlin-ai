@@ -1,0 +1,26 @@
+{
+  "actualVersion": "go version go1.26.8 darwin/arm64",
+  "archiveSHA256": "a012b25b571bd0138a03dcd25375ceba866fe5ca822f426d2c66a4de56fd3f4b",
+  "tools": {
+    "go/bin/go": {
+      "bytes": 14516816,
+      "sha256": "2ebc27dd4e38e9b86a9f41df0307785f4f7e2997e4be761a7b4af04b41a0de57"
+    },
+    "go/pkg/tool/darwin_arm64/asm": {
+      "bytes": 4919904,
+      "sha256": "d9a49598f845e30cce806a9a58075f95488edf3a4d4513906920a1bf702ed9a1"
+    },
+    "go/pkg/tool/darwin_arm64/cgo": {
+      "bytes": 4251072,
+      "sha256": "cd472ee5d49f8fe1142946f05719ba1efdb97899bd0d16a24f37efd3d1a2b9f0"
+    },
+    "go/pkg/tool/darwin_arm64/compile": {
+      "bytes": 24625360,
+      "sha256": "3013d3cbd249ede5612a4591a1d82ffab791249aeff55d80b43a56df90a40bf8"
+    },
+    "go/pkg/tool/darwin_arm64/link": {
+      "bytes": 6335152,
+      "sha256": "deb7bc21e9eb8343fa2ab50d518be2561d6b5a14d3425c4412ec6a03fd555df5"
+    }
+  }
+}

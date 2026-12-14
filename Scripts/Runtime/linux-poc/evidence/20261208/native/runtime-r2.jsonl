@@ -1,0 +1,8 @@
+{"at":"2026-12-08T10:22:03Z","check":"jitless","enabled":false,"prepared":false,"status":"passed"}
+{"at":"2026-12-08T10:22:03Z","check":"rootfs","seconds":0.00049641599999999996,"status":"passed"}
+{"at":"2026-12-08T10:22:04Z","check":"native_boot","device_kind":"macOS_host_not_iOS","kernel_mode":"native","seconds":0.19403162500000001,"status":"passed"}
+{"at":"2026-12-08T10:22:05Z","check":"guest_loopback","host_forwarding_enabled":false,"output":"httpd: applet not found\r\nwget: can't connect to remote host (127.0.0.1): Connection refused\r\n","status":"failed","termination":"exited(1)"}
+{"at":"2026-12-08T10:22:05Z","check":"cancel_process","mechanism":"upstream_process_signal_not_task_cancel","seconds":0.001739916,"status":"passed","termination":"signaled(SwiptermKit.LinuxSignal(rawValue: 9))"}
+{"at":"2026-12-08T10:22:05Z","check":"suspend_resume","seconds":0.17517350000000001,"status":"passed"}
+{"at":"2026-12-08T10:22:05Z","check":"shutdown","seconds":0.020577749999999999,"status":"passed"}
+{"at":"2026-12-08T10:22:05Z","check":"poc","error":"failed(\"guest loopback failed; independent lifecycle checks executed\")","status":"failed"}

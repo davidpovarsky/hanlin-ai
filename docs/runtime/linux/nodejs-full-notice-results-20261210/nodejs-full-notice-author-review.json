@@ -1,0 +1,150 @@
+{
+  "actions": {
+    "GitNetworkLiveProcessResourceQueries": 0,
+    "archiveInventoryNoticePayloadReadsOrHashes": 0,
+    "canonicalOrOriginalMutations": 0,
+    "targetImportsTestsValidatorsAuthenticators": 0
+  },
+  "collectorSHA256": "363f62e7760537bf7055651f1126fba0e02f954c467f84779166303d1c4d48b0",
+  "findings": [],
+  "historyAndAuthority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "custodyContext": "Root-supplied only",
+    "denominator": 266,
+    "historicalFrozenSourcesUnchanged": true,
+    "newCustodyRows": 0,
+    "originalFailuresPreserved": true,
+    "qualifiedRows": 238,
+    "remainingRows": 28,
+    "rootOwnsFutureActualAdmissionAndCanonicalIntake": true
+  },
+  "limitations": [
+    "The author does not perform the later different-author data peer.",
+    "Source-custody predicate success in the collector is a candidate, not root ledger acceptance.",
+    "The original filename selector does not establish a complete notice inventory or legal clearance.",
+    "No signature, archive Git revision, complete build inputs, native execution, product or distribution acceptance is inferred.",
+    "Recorded output-storage counters and single-run times are not a hard quota, continuous resource guarantee or benchmark."
+  ],
+  "metadataDerivations": 3,
+  "numericLexemesPreserved": true,
+  "numericTokenMappings": 309,
+  "originalElapsedNumericLexemes": {
+    "outerElapsed": "16.528684222023003",
+    "providerCreatedAt": "1796877641.9917004",
+    "providerDuration": "16.66",
+    "receiptElapsed": "16.378920583054423",
+    "receiptWorkElapsed": "16.376406121999025"
+  },
+  "originalMechanismReuse": {
+    "byteExactRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "oldProjectorTopLevelReplayed": false,
+    "pureDefinitions": 13
+  },
+  "originalRecordBytes": 137672,
+  "originalResult": "ORIGINAL_NODEJS_RETAINED_FULL_NOTICE250_INSPECTION_VERIFIED_PENDING_ROOT_CUSTODY",
+  "originalSixRecords": [
+    {
+      "bytes": 2482,
+      "id": "provider",
+      "serializationRole": "Exact original saved bytes; retained privately without normalization",
+      "sha256": "5284d62994036c960d7028f021e20517990c450f0c675eb93a300de4404ef0b3"
+    },
+    {
+      "bytes": 2202,
+      "id": "closeout",
+      "serializationRole": "Exact original saved bytes; retained privately without normalization",
+      "sha256": "819cc5d67bb3a4f69c3ae62386d0bbc3437ea4ac83ee6c09ac88a94b63681dcd"
+    },
+    {
+      "bytes": 2011,
+      "id": "outer",
+      "serializationRole": "Exact original saved bytes; retained privately without normalization",
+      "sha256": "05b6243d879703725783c45a3210b1003e4725514e98e18bc7f215502bafb886"
+    },
+    {
+      "bytes": 60740,
+      "id": "stdout",
+      "serializationRole": "Exact original saved bytes; retained privately without normalization",
+      "sha256": "3df26b1d5825e1df7dd63753c3f0abdf0ef8b7b264c6dab4500d55bc8b524462"
+    },
+    {
+      "bytes": 0,
+      "id": "stderr",
+      "serializationRole": "Exact original saved bytes; retained privately without normalization",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 70237,
+      "id": "receipt",
+      "serializationRole": "Exact original saved bytes; retained privately without normalization",
+      "sha256": "a5b933e29bebf11106af39b084cfb1a832b2a559a0aacfd5c791b9f503c1374a"
+    }
+  ],
+  "originalsByteIdenticalAndUnmodified": true,
+  "planSHA256": "dbf4edf8a7385414039a2cbd91b491a418f253f1af5dac689434999ab02c3cd3",
+  "privacy": "Raw original serialization, nested provider JSON string, absolute paths, URLs, argv/environment, host/process/job/release identifiers and host free-space remain private. Safe relative member metadata and recorded owned-output storage counters are retained with their limited scope.",
+  "privateSourceInputMapIdentity": {
+    "bytes": 2547,
+    "sha256": "ca40ad84d5ea6ef688fe1aef81857523bf430a34f915c8660bcf58e72af38d8f"
+  },
+  "privateValidationIdentity": {
+    "bytes": 820147,
+    "sha256": "1e4373fc2049f52c26439c6a2cbabd6bff06a55ad4739dfac32a3da43ffed3fe"
+  },
+  "providerOutput": {
+    "allTypedValuesAndScalarNumberSpellingsMatchOriginalOuter": true,
+    "decodedIdentity": {
+      "bytes": 1850,
+      "sha256": "d9a0c89c899c2378e1ca827218f231b1ef9db5a33aa06fab787ac133ed43a17c"
+    },
+    "originalStringSerializationPreservedPrivately": true
+  },
+  "readback": {
+    "allFiveRootFileBindingsAgree": true,
+    "beforeAfterRecordedInputObjectsEqual": true,
+    "globalProcessAbsenceClaim": false,
+    "normalOwnedLeaderExitRecorded": true,
+    "originalFailedAndDiagnosticInputIdentityChainPreserved": true,
+    "signalsDeliveredByRoot": 0,
+    "sourcePlanUnchangedRecorded": true,
+    "twoKnownLeaderAndGroupAbsenceSamplesRecorded": true
+  },
+  "receiptStdoutSharedNumericTokens": 293,
+  "receiptStdoutSharedScalarTokens": 1147,
+  "resultSummary": {
+    "GETs": 0,
+    "buildInputCompletenessEstablished": false,
+    "completeFullLocalInspection": true,
+    "custodyCandidatePendingIndependentReviewAndRoot": true,
+    "extensionHeaders": 1916,
+    "extractedMembers": 0,
+    "inventoryBytes": 10150583,
+    "legalOrDistributionOrProductAcceptance": false,
+    "logicalInventoryComplete": true,
+    "logicalMembers": 42700,
+    "noticeInventoryComplete": false,
+    "noticeRetentionCompleteWithinOriginalSelection": true,
+    "physicalHeadersIncludingExtensions": 44616,
+    "providerAndOuterExitCode": 0,
+    "redirectsFollowed": 0,
+    "retainedSelectedNotices": 250,
+    "retries": 0,
+    "rootCustodyAcceptance": false,
+    "scope": "All 250 originally selected notice metadata rows are retained in the safe outcome after omission of private retained-file paths. No payload or logical inventory was opened, parsed or hashed here.",
+    "selectedNoticeBytes": 853708,
+    "signatureVerified": false,
+    "sourceCustodyQualified": true,
+    "sourceGitRevisionAsserted": false
+  },
+  "role": "Author readback and provenance qualification only; not an independent peer or root custody acceptance.",
+  "schemaVersion": 1,
+  "sourceCommit": "def5909635b3e8b9811c335bda5f3fb90a48c795",
+  "state": "CLOSED_AUTHOR_SAFE_PROJECTION_PENDING_DIFFERENT_AUTHOR_PEER",
+  "statusOfDifferentAuthorPeer": "PENDING",
+  "typedMappings": 945
+}

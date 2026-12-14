@@ -1,0 +1,76 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "archiveInspectionStarted": false,
+  "bodyFileCreated": false,
+  "cleanupScope": "Original normal leader exit, one later saved numeric-PID absence and zero root signals only; no arbitrary descendant clearance.",
+  "collectorSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+  "completeArchiveHashAccepted": false,
+  "completeCorrespondingSource": false,
+  "custody": {
+    "after": 237,
+    "before": 237,
+    "newDistinctRows": 0,
+    "total": 266,
+    "unresolved": 29
+  },
+  "declaredArchiveBytes": 141114614,
+  "declaredLengthIsNotReceivedBodyIdentity": true,
+  "derivedFieldMappings": 4,
+  "distributionAllowed": false,
+  "exactFollows": 1,
+  "exactPublicRawCopies": 0,
+  "failure": {
+    "message": "HTTP archive length outside cap",
+    "type": "Refusal"
+  },
+  "historical235SourceAndFirst235FailurePreserved": true,
+  "httpStatuses": [
+    302,
+    200
+  ],
+  "independentResultReview": "PENDING",
+  "legalClearance": false,
+  "membersOrNoticesProduced": false,
+  "noAutomaticExpansionRetryOrSubtreeSubstitution": true,
+  "originalCaptureBytes": 81585,
+  "originalCaptureFiles": 16,
+  "originalExitCode": 1,
+  "originalNumericTokenMappings": 6,
+  "originalTerminalIdentity": {
+    "bytes": 2448,
+    "sha256": "db2cff39d4f66c544af3238c1cfe710a79057234d8075e40c6ba5a1b5a11de66"
+  },
+  "outerSHA256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf",
+  "planSHA256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7",
+  "privateRawAncestorCommitted": false,
+  "productAcceptance": false,
+  "receiptIdentity": {
+    "bytes": 6464,
+    "sha256": "699f8f42e77f0ad679352b4568c6b3af6068ae59db53cbb3084ccba118c7b5d1"
+  },
+  "recipeSHA512ArchiveQualified": false,
+  "requestCount": 2,
+  "responseBodyBytesRead": 0,
+  "resultBaseCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+  "retries": 0,
+  "rootCaptureIdentity": {
+    "bytes": 3072,
+    "sha256": "520b9f05d0b86760b6cee763a00fe02dd7652f1555f354f83ccd312c5534552a"
+  },
+  "rootCloseoutIdentity": {
+    "bytes": 3260,
+    "sha256": "40742808fdea06b94aaa488327d904492cd55c470fc406f21ba346b9aa565963"
+  },
+  "rootIntake": "PENDING",
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+  "sourceIntakeSHA256": "50fa6c5335362fd3089bbcac107d3248ec5414a0ca699269a0fbdd5f771a0385",
+  "sourceReviewSHA256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d",
+  "sourceToInstalledBuildCorrespondence": false,
+  "status": "ORIGINAL_LLHTTP_STRICT_REDIRECT_DECLARED_SIZE_FAILURE_SAFELY_RETAINED_PENDING_INDEPENDENT_REVIEW",
+  "typedFieldMappings": 225,
+  "unchangedCompressedBytesCap": 8388608
+}

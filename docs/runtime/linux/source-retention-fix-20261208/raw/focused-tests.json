@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_linux_source_poc.GeneratedTableRetentionTests",
+    "test_linux_source_poc.AarchmrsInputTests.test_all_actual_tables_and_unchanged_inputs_are_required",
+    "test_linux_source_poc.AarchmrsInputTests.test_input_sources_survive_missing_generated_tables_without_fake_pass",
+    "test_linux_source_poc.AarchmrsInputTests.test_copy_mutation_preserves_partial_receipt_without_recorded_success"
+  ],
+  "startedAt": "2026-12-08T15:07:07.672627+00:00",
+  "finishedAt": "2026-12-08T15:07:07.951626+00:00",
+  "exitCode": 0,
+  "futureHelperSHA256": "c29a615b301bf7a0be78ff183f58e936f435664ab3cbc15ab4de56fd5ffba83c",
+  "testSourceSHA256": "e1d147bc85a6d8c6a919a9f939c7c399fd129a62794cbbacc275f6563a96d03c",
+  "scope": "Only generated-table retention controls and three directly affected AARCHMRS receipt cases; no producer or native runtime",
+  "fullSuiteRun": false
+}

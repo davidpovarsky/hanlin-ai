@@ -1,0 +1,49 @@
+{
+  "catalogRecordCount": 56,
+  "changedCodeFiles": [
+    "compatibility_contract.py",
+    "compatibility_driver.py"
+  ],
+  "endedAtUTC": "2026-12-08T18:21:17.199086+00:00",
+  "fixtureCount": 11,
+  "guestRuns": 0,
+  "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+  "inputFileCount": 23,
+  "installations": 0,
+  "metadata": {
+    "index_archives": {
+      "community": {
+        "bytes": 2498430,
+        "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+      },
+      "main": {
+        "bytes": 539859,
+        "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+      }
+    },
+    "initial_database_sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "input_closure_sha256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "original_apk_solver_executed": false,
+    "package_payloads_downloaded": false
+  },
+  "nativeBuilds": 0,
+  "newTestSuiteRuns": 0,
+  "payloadDownloads": 0,
+  "schema": 1,
+  "sourceFiles": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "compatibility/catalog.json": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "compatibility/fixtures.json": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "compatibility/installed-rootfs.db": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "compatibility_contract.py": "aa073652b139f07cb70d0d4c1e051f004e99f0e9237459af1e1629b9db4ca8b5",
+    "compatibility_driver.py": "adececa7c4d390075f1b997d5bdf944ba2483866a5975e91fbeeeeaaf638eb26",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "specSHA256": "8f30f00d2da6d83d6295d803eac4b2b515d42fc648b1f66fb6ee6a5a5724bb8d",
+  "startedAtUTC": "2026-12-08T18:21:16.881753+00:00",
+  "status": "SOURCE_AND_CLOSED_METADATA_QUALIFICATION_PASS"
+}

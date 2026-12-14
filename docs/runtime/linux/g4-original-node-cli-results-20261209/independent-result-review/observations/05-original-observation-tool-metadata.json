@@ -1,0 +1,50 @@
+{
+  "calls": [
+    {
+      "cleanup": true,
+      "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+      "duration": 0.08,
+      "interpreter": "python3",
+      "ok": true,
+      "originalOutputLength": 5741,
+      "outputContent": "Already retained in the paired observation; no repeated tool call.",
+      "returncode": 0,
+      "storeKey": "g4CliActualInventory"
+    },
+    {
+      "cleanup": true,
+      "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+      "duration": 0.13,
+      "interpreter": "python3",
+      "ok": true,
+      "originalOutputLength": 31512,
+      "outputContent": "Already retained in the paired observation; no repeated tool call.",
+      "returncode": 0,
+      "storeKey": "g4CliActualRecords"
+    },
+    {
+      "cleanup": true,
+      "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+      "duration": 0.09,
+      "interpreter": "python3",
+      "ok": true,
+      "originalOutputLength": 31608,
+      "outputContent": "Already retained in the paired observation; no repeated tool call.",
+      "returncode": 0,
+      "storeKey": "g4CliActualBindings"
+    },
+    {
+      "cleanup": true,
+      "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+      "duration": 0.09,
+      "interpreter": "python3",
+      "ok": true,
+      "originalOutputLength": 3073,
+      "outputContent": "Already retained in the paired observation; no repeated tool call.",
+      "returncode": 0,
+      "storeKey": "g4CliActualReconcile"
+    }
+  ],
+  "schema": 1,
+  "scope": "Original four retained-text observation tool calls only; metadata saved later without replay."
+}

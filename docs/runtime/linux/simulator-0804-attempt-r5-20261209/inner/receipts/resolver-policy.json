@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-09T00:11:03.987425+00:00",
+  "extra_outer_seatbelt_applied": false,
+  "keychain_enabled_for_swiftpm_resolver": false,
+  "later_xcode_incidental_manifest_diagnostics_claimed_private": false,
+  "manifest_cache_mode": "local",
+  "netrc_enabled": false,
+  "network_scope": {
+    "artifactSHA256": {
+      "LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "artifactURLs": [
+      "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+      "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+    ],
+    "credentialControls": "Minimal child environment excludes inherited token/proxy/signing variables; original HOME is preserved. Git global/system configuration is disabled for children without writing global configuration. Original bare config is hash bound. SwiftPM --disable-netrc and --disable-keychain apply to this resolver; no new credential is provided.",
+    "exactCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "extraOuterSeatbeltApplied": false,
+    "failurePolicy": "First failure in source, staging, resolver, generated lock/state, device, test, custody or cleanup is terminal. No switch to manifest-cache none, no --disable-sandbox, fallback, repin, automatic retry or second resolver invocation.",
+    "laterXcodeScope": "Existing test argv disables automatic package resolution and skips updates after exact generated lock/state and Simulator slices pass. Later Xcode incidental diagnostics and system-service behavior are not claimed to be fully private or network confined.",
+    "originalSwiftPMManifestSandboxDisabled": false,
+    "osEnforcedEndpointAllowlist": false,
+    "privateCacheReuse": "Copy the exact authenticated artifact ZIPs and bounded original bare repository, then let the original resolver manage its new private state. Cache hits are not presumed before execution.",
+    "redirectScope": "Only provider redirects necessary for those original declared resources; no new repository, registry substitution, mirror, proxy, credentials or alternative download route is supplied.",
+    "skipUpdateIsOfflineEnforcement": false,
+    "sourceRepository": "https://github.com/swipt-automation/SwiptermKit.git",
+    "status": "SOURCE_PREPARED_FOR_SEPARATE_ROOT_DISPATCH_DECISION",
+    "transportEvidenceLimit": "The dispatcher supplies only the pinned original manifest, repository and two binary declarations. It does not intercept HTTP or enforce a network endpoint firewall, and does not claim all original-tool transport internals are single-attempt. One resolver invocation is permitted; no harness retry or fallback."
+  },
+  "original_swiftpm_sandbox_disabled": false,
+  "package_config_and_security_initially_empty": true,
+  "package_resolved_preseeded": false
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+  "expectedPath": "main/icu/fix-32-bit-test.patch",
+  "expectedRecipeSHA512": "c01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216",
+  "method": "GET",
+  "number": 4,
+  "origin": "icu",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:03:30.667644+00:00",
+  "startedMonotonic": 1.293880416,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Ffix-32-bit-test.patch?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+}

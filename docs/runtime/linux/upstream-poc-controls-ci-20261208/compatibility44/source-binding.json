@@ -1,0 +1,570 @@
+{
+  "changedDispatcherTestMethods": [
+    "ControlJobTests.test_exact_read_only_job_captures_source_run_and_raw_suite_evidence",
+    "ControlJobTests.test_missing_required_control_is_a_recorded_failure_without_execution",
+    "ControlJobTests.test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted"
+  ],
+  "ciBase": "155cb5ba3d3fcde0f6ad255520f0b6dce8f1719e",
+  "compatibilityCommit": "a57e71263429906c7dd95b1124313a82b0833cab",
+  "compatibilityDirectoryAddedPaths": [
+    "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json"
+  ],
+  "compatibilityDirectoryRemovedPaths": [],
+  "compatibilityParent": "9851ae7dbce0aedfaafd382e0f1ee26c94fb9004",
+  "dispatcherTestMethodCount": 24,
+  "hostedCIExecuted": false,
+  "integratedRootReference": "8e10fc2e827a83d96d2db5a89dcf4af6495c183d",
+  "newMetadataFixture": {
+    "bytes": 28884,
+    "gitBlobID": "eed40c5c2b085b8f4de70d676a5adde16be4bef5",
+    "path": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+    "sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6"
+  },
+  "otherWorkflowBytesUnchanged": true,
+  "ownerInputsDifferingFromIntegratedRootReference": [
+    {
+      "integratedReferenceExists": true,
+      "integratedReferenceSHA256": "ac920c8a8b0031912f47840f25ab5308b431201946e56dfbfc884f9777345e0e",
+      "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+      "selectedSourceSHA256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+    },
+    {
+      "integratedReferenceExists": true,
+      "integratedReferenceSHA256": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+      "path": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "selectedSourceSHA256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9"
+    },
+    {
+      "integratedReferenceExists": true,
+      "integratedReferenceSHA256": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+      "path": "Scripts/Runtime/linux-poc/compatibility_driver.py",
+      "selectedSourceSHA256": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2"
+    },
+    {
+      "integratedReferenceExists": false,
+      "integratedReferenceSHA256": null,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+      "selectedSourceSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6"
+    },
+    {
+      "integratedReferenceExists": true,
+      "integratedReferenceSHA256": "3cf0b0c89675faec05884015243c841a07107e1b42bdcce2bea9f1f5b33afe28",
+      "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "selectedSourceSHA256": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0"
+    }
+  ],
+  "ownerModuleExecuted": false,
+  "referenceCompatibilityCommit": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+  "requiredInputCount": 39,
+  "requiredInputs": [
+    ".github/workflows/check-runtime-dependency-updates.yml",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+    "Scripts/Runtime/compare_framework_artifact_sections.py",
+    "Scripts/Runtime/linux-poc/test_vmm.py",
+    "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+    "Scripts/Runtime/linux-poc/test_pairing.py",
+    "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "Scripts/Runtime/linux-poc/compatibility_contract.py",
+    "Scripts/Runtime/linux-poc/compatibility_driver.py",
+    "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+    "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+    "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+    "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+    "Scripts/Runtime/linux-poc/vmm_driver.py",
+    "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+    "Scripts/Runtime/linux-poc/pairing_driver.py",
+    "Scripts/Runtime/linux-poc/run_poc.py",
+    "Scripts/Runtime/linux-poc/candidate_identity.py",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+    "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+    "Scripts/Runtime/runtime_benchmark_evidence.py",
+    "Scripts/CI/analyze_performance_results.py"
+  ],
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "scope": "Static immutable Git/source/AST binding; no owner module imported or executed",
+  "separatelyIntegratedComparatorPaths": [
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+    "Scripts/Runtime/compare_framework_artifact_sections.py"
+  ],
+  "sourceBindings": [
+    {
+      "bytes": 53797,
+      "gitBlobID": "ae68606b9f7de2172281195c5a9da0ed3f386f53",
+      "origin": {
+        "baseCommit": "155cb5ba3d3fcde0f6ad255520f0b6dce8f1719e",
+        "kind": "owned-ci-successor-working-bytes"
+      },
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b"
+    },
+    {
+      "bytes": 23276,
+      "gitBlobID": "30445a66ea302d52fe68c6ae37a0345bfa475e74",
+      "origin": {
+        "baseCommit": "155cb5ba3d3fcde0f6ad255520f0b6dce8f1719e",
+        "kind": "owned-ci-successor-working-bytes"
+      },
+      "path": "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+      "sha256": "2b424e5fd697726ec346cdd30269653f13e4babdfcb1472ee2cb1fc39f6e39c7"
+    },
+    {
+      "bytes": 18544,
+      "gitBlobID": "1cf112fc0db718417f13cf2d2e2c4a297eba3b9e",
+      "origin": {
+        "commit": "8e10fc2e827a83d96d2db5a89dcf4af6495c183d",
+        "kind": "immutable-integrated-root-source"
+      },
+      "path": "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+      "sha256": "305195d3d8b5fa081da143f2b1275588555af9ff9f7594d6b838ce87046f5924"
+    },
+    {
+      "bytes": 20779,
+      "gitBlobID": "3e7771414bcd36351278dbe42ffe1dd72cbd0522",
+      "origin": {
+        "commit": "8e10fc2e827a83d96d2db5a89dcf4af6495c183d",
+        "kind": "immutable-integrated-root-source"
+      },
+      "path": "Scripts/Runtime/compare_framework_artifact_sections.py",
+      "sha256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5"
+    },
+    {
+      "bytes": 16428,
+      "gitBlobID": "28cbbe1e116ddbee478c2db84e63338f8b3771a2",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+      "sha256": "dacd1c0ca0e5767279d7604758219801f3284a66f9655f28e52d85dd4bb56cac"
+    },
+    {
+      "bytes": 18319,
+      "gitBlobID": "a3df53753d56cc40f483f5c101f047c0671f07af",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+      "sha256": "b01cb73dde9f26f2914d8de92abe77d65a026cf9c7be80252a236814a33e7606"
+    },
+    {
+      "bytes": 14271,
+      "gitBlobID": "48fa4045dc348f57879ccaeb6dcfec92c580f44c",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/test_pairing.py",
+      "sha256": "82e0b57c18a562cb52029a22c83b18b47ca8e4a98c94c61453d11afce9063db2"
+    },
+    {
+      "bytes": 40352,
+      "gitBlobID": "ae9fabee125f6dde905f86ff4a7efec6d394b700",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+      "sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+    },
+    {
+      "bytes": 27399,
+      "gitBlobID": "cc40c41e08a7498e789c91f870825fd9e6e90272",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "sha256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9"
+    },
+    {
+      "bytes": 22550,
+      "gitBlobID": "f43056bcd44332ecadba0895f166cfdb39654253",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility_driver.py",
+      "sha256": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2"
+    },
+    {
+      "bytes": 46074,
+      "gitBlobID": "fcb1f8d14db1de02c56b5ad57311989f2eb436df",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d"
+    },
+    {
+      "bytes": 28884,
+      "gitBlobID": "eed40c5c2b085b8f4de70d676a5adde16be4bef5",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+      "sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6"
+    },
+    {
+      "bytes": 3110,
+      "gitBlobID": "0e03ced91701d10d485c47b252819b995d57a64a",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+    },
+    {
+      "bytes": 15104,
+      "gitBlobID": "843130d3093ab6044beeb9c1329c6234d48f25d5",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 3873,
+      "gitBlobID": "12d31fe1bf3b530005ae4a3a00163c0262d86ac6",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+      "sha256": "ab8d5c96d12fb27597f4265a0e8e8e7320e53dad24e4c254115ace5d6c55f793"
+    },
+    {
+      "bytes": 304,
+      "gitBlobID": "15b33e2032e1cc09f623692f2342601c6ceb3bf4",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+      "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+    },
+    {
+      "bytes": 590,
+      "gitBlobID": "3cd3c26c31a4cca950999c77690dd096071bf52f",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+      "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+    },
+    {
+      "bytes": 1207,
+      "gitBlobID": "216827121eb028409d4e937f7b89c1a35d9415de",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+      "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+    },
+    {
+      "bytes": 16,
+      "gitBlobID": "16af8896e28a895988ce042eb441f2179b39a646",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+    },
+    {
+      "bytes": 818,
+      "gitBlobID": "b84008d18134c3c3dcfd96531fca4280604f55f5",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+      "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+    },
+    {
+      "bytes": 27,
+      "gitBlobID": "d81d353e3fb8cb0738b05bc0a9d05b8368934f5d",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+    },
+    {
+      "bytes": 175,
+      "gitBlobID": "d566652250cf2f7f1cc7426e79768eab46122698",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+    },
+    {
+      "bytes": 734,
+      "gitBlobID": "b2cc7c18706d9a54429ec45501ecada4474ed2be",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+      "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+    },
+    {
+      "bytes": 557,
+      "gitBlobID": "01a295879395466f1d22c9972d8b7fe8974e276c",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+      "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+    },
+    {
+      "bytes": 649,
+      "gitBlobID": "f8bd67db1211aa72856eee3e96b9a47a4b52cdac",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+      "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+    },
+    {
+      "bytes": 222,
+      "gitBlobID": "fcfa7804bfb70711df7d9498477e898c5cf97d15",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+      "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+    },
+    {
+      "bytes": 35819,
+      "gitBlobID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    },
+    {
+      "bytes": 43613,
+      "gitBlobID": "7081db55fc26213ffcec6e65a01874f75d1e251e",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+      "sha256": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb"
+    },
+    {
+      "bytes": 30532,
+      "gitBlobID": "194a35bb87cdf38d40a0a118e9ac8fe075fff805",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/pairing_driver.py",
+      "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54"
+    },
+    {
+      "bytes": 25105,
+      "gitBlobID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    {
+      "bytes": 11363,
+      "gitBlobID": "9370601ea228d348f9747b0885f2dacf42c81753",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "bytes": 18624,
+      "gitBlobID": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "bytes": 80140,
+      "gitBlobID": "d2a734b0b6a62a7dc1d1404b81fe425ea19c19e1",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "sha256": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0"
+    },
+    {
+      "bytes": 43368,
+      "gitBlobID": "56a8bf2e92268626406746c10ee4fa42ace50e8e",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+      "sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c"
+    },
+    {
+      "bytes": 10603,
+      "gitBlobID": "358902b9c17bb00974c35dd659f52d49c9dfac53",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2"
+    },
+    {
+      "bytes": 1342,
+      "gitBlobID": "a612f3d93d2565a336bfb32638c2130ad3b1ff02",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+      "sha256": "c12b9974f6ab706321b3c56d3888067dfb9f84664643f9cbe2870d8d697a19c6"
+    },
+    {
+      "bytes": 371,
+      "gitBlobID": "39c67faf35b21759b48806b58620e93ddc45439c",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+      "sha256": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b"
+    },
+    {
+      "bytes": 22691,
+      "gitBlobID": "9f8bfb01ae7cf99720478b1a1479326ebba22324",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/Runtime/runtime_benchmark_evidence.py",
+      "sha256": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51"
+    },
+    {
+      "bytes": 19952,
+      "gitBlobID": "db705ac2d5ae82edc26010b6bb95e8b62690f54f",
+      "origin": {
+        "commit": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "kind": "immutable-owner-git-source"
+      },
+      "path": "Scripts/CI/analyze_performance_results.py",
+      "sha256": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91"
+    }
+  ],
+  "suiteCommandsUnchanged": true,
+  "suites": [
+    {
+      "argv": [
+        "sys.executable",
+        "Scripts/Runtime/Tests/test_updater_dispatcher.py"
+      ],
+      "cwd": ".",
+      "id": "dispatcher",
+      "minimumTests": 24
+    },
+    {
+      "argv": [
+        "sys.executable",
+        "-m",
+        "unittest",
+        "-v",
+        "test_vmm",
+        "test_vmm_benchmark",
+        "test_pairing"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "id": "poc",
+      "minimumTests": 91
+    },
+    {
+      "argv": [
+        "sys.executable",
+        "Scripts/Runtime/Tests/test_framework_artifact_sections.py"
+      ],
+      "cwd": ".",
+      "id": "framework-identity",
+      "minimumTests": 24
+    },
+    {
+      "argv": [
+        "sys.executable",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "id": "compatibility",
+      "minimumTests": 44
+    }
+  ],
+  "testSource": {
+    "bytes": 40352,
+    "changedExistingMethodASTs": [
+      "EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request"
+    ],
+    "gitBlobID": "ae9fabee125f6dde905f86ff4a7efec6d394b700",
+    "newTestMethods": [
+      "EvidenceAdmissionTests.test_fetch_configuration_captures_precede_existing_gate",
+      "EvidenceAdmissionTests.test_fetch_identity_proof_is_required_and_byte_bound",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_ambiguous_or_incomplete_names",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_unqualified_alias_or_source",
+      "EvidenceAdmissionTests.test_fetch_identity_rejects_wrong_candidate_fields",
+      "EvidenceAdmissionTests.test_fetch_rebinds_complete_index_and_authentication_bytes",
+      "EvidenceAdmissionTests.test_fetch_requires_fresh_repository_and_config_captures"
+    ],
+    "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599",
+    "testMethodCount": 44,
+    "unchangedExistingMethodASTCount": 36
+  },
+  "totalMinimum": 183,
+  "unchangedGuestFixtureFileCount": 11,
+  "unchangedOtherDispatcherMethodASTCount": 21,
+  "workflowDeltaExactlyOneRequiredPathAndOneMinimumInteger": true
+}

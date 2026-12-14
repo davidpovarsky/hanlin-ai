@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-08T14:48:02.464186+00:00",
+  "status": "FINAL_PRE_DISPATCH_HASH_AND_CAPACITY_PASS",
+  "hashes": {
+    "execute-local-0804-r2.py": "a1a1a333de21a364484119f20635a4053b3a28b32e6536b35d700e31725e64c5",
+    "local-spec-r2.json": "91c0a90dc8030ab9ba722b7bd6311a6218d7d01e1c306d3c635a28860c2cc343",
+    "capacity-plan-r2.json": "cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d",
+    "evidence/native-r2/local-origin/authentication.json": "50275bd816f1846b8ac6ee2db7be7315c4728464b95ce21f0a974475d671bc0c",
+    "source/Scripts/Runtime/swipterm-source-poc.py": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc"
+  },
+  "freeDiskBytes": 14153019392,
+  "ownAllocatedBytes": 356524032,
+  "physicalMemoryBytes": 17179869184,
+  "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 67182 \nPages purgeable: 726 \nPages purged: 179679969 \n\nSwap I/O:\nSwapins: 42406915 \nSwapouts: 51074441 \n\nPage Q counts:\nPages active: 269814 \nPages inactive: 356076 \nPages speculative: 1574 \nPages throttled: 0 \nPages wired down: 181453 \n\nCompressor Stats:\nPages used by compressor: 138949 \nPages decompressed: 2880913678 \nPages compressed: 4200544557 \n\nFile I/O:\nPageins: 2663366314 \nPageouts: 10854124 \n\nSystem-wide memory free percentage: 68%\n",
+  "swapUsage": "vm.swapusage: total = 2048.00M  used = 1128.62M  free = 919.38M  (encrypted)\n",
+  "review": "mac2_inventory NO_BLOCKING_FINDINGS, delivered to root before final authorization",
+  "authorization": "root final explicit one local0804 original producer and rebuilt canonical consumer; no retries",
+  "knownConcurrentWork": "upstream_gate source-mode govulncheck private cache, nice19/oneCPU, bounded3GiB RSS/2GiB disk",
+  "nativeExecutionStarted": false,
+  "producerSourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+}

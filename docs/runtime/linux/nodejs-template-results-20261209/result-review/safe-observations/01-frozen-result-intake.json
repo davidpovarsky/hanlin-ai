@@ -1,0 +1,131 @@
+{
+  "manifest": {
+    "distributionAllowed": false,
+    "exactPublicCopyCount": 7,
+    "fileCount": 17,
+    "files": [
+      {
+        "bytes": 2595,
+        "path": "README.md",
+        "sha256": "dfc54e95757070d194b1a7d34e5e38c45f1055c5fe992bbaa8709884fde8f082"
+      },
+      {
+        "bytes": 3941,
+        "path": "analysis/excluded-private-records.json",
+        "sha256": "95c4c9f981b82dc5f65cbe2d17969dab63a6e309b7ca0d64bcdae3e7ace61f72"
+      },
+      {
+        "bytes": 1593,
+        "path": "analysis/history-projection.json",
+        "sha256": "0d1d3c70a2118ba0994e6d7bfb94617b2e7448c5ce55e84cb12477ecdd804a01"
+      },
+      {
+        "bytes": 3290,
+        "path": "analysis/public-projection-bindings.json",
+        "sha256": "ae6ebb4be3a578533040f353214b40cc0e1a393f856672c122bf261da8499b08"
+      },
+      {
+        "bytes": 1745,
+        "path": "analysis/retention-method.json",
+        "sha256": "ad0321230461d21a3d2f6b592392916e7d215b432d81ea396fa9b329567cb68d"
+      },
+      {
+        "bytes": 8224,
+        "path": "canonical-input-references.json",
+        "sha256": "ba374c0b061a2171be58973dd417db3228fa3ae60b7f522ffa45c772c62f460b"
+      },
+      {
+        "bytes": 1657,
+        "path": "capture/manifest.json",
+        "sha256": "25cd582a5e1fa550adb89f806eb1fd77059cd0f7313e95477c42e47296dad48e"
+      },
+      {
+        "bytes": 1540,
+        "path": "capture/requests/01-nodejs.pc.in/authenticated-source.json",
+        "sha256": "90dcceb298143c9592803fe40cf7f7a3d64c3435f74a87b1da8a8be11afe6074"
+      },
+      {
+        "bytes": 208,
+        "path": "capture/requests/01-nodejs.pc.in/decoded-source.txt",
+        "sha256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538"
+      },
+      {
+        "bytes": 844,
+        "path": "capture/requests/01-nodejs.pc.in/request.json",
+        "sha256": "ddb68f866856ac3ebcd1973c5aee6f62ccaeb2c1032af1fcade0364546d3d028"
+      },
+      {
+        "bytes": 2076,
+        "path": "capture/requests/01-nodejs.pc.in/response-receipt.json",
+        "sha256": "b4a5a58e6c278f59275e04febfedd96f9b98d0ee23a2874c9c52759ed8965d4e"
+      },
+      {
+        "bytes": 717,
+        "path": "capture/requests/01-nodejs.pc.in/response.body",
+        "sha256": "a1240c2a2d4a8ff5e3cec9f015da60d36d2387ac41a4a44595b24560be40bdce"
+      },
+      {
+        "bytes": 1953,
+        "path": "capture/summary.json",
+        "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+      },
+      {
+        "bytes": 5080,
+        "path": "closure.json",
+        "sha256": "cfc64f356fb1a0a2afb5d087a9e7058b7f53daf839a13eb73ebca7180174d9ff"
+      },
+      {
+        "bytes": 2407,
+        "path": "copy-map.json",
+        "sha256": "43a5a85729c76fe58560f849fa9644e58f094e786b71a7c4cc8d83374fea1df9"
+      },
+      {
+        "bytes": 6097,
+        "path": "ledger-delta.json",
+        "sha256": "ca3ca21ed71f9b0bfba9dbe60e093c7938533a9c1243c74968d95b97805f209e"
+      },
+      {
+        "bytes": 5737,
+        "path": "outer-projection.json",
+        "sha256": "4ff674d004133ad49dbecb591da538986f30e963665d57cfac9dafa70db00e55"
+      }
+    ],
+    "newPrivateRawGitCommitCreated": false,
+    "privateMarkerCount": 1,
+    "privateOld48054Ancestor": false,
+    "privateOuterRawFiles": 6,
+    "productAcceptance": false,
+    "schema": 1,
+    "scope": "Every safe public text except this manifest; source/API bytes are exact. Observed outer, marker and reader remain private.",
+    "totalBytes": 49704
+  },
+  "manifestSHA256": "6f6bc45762231b0a05dd7aecca6539f8f4dc01d6efd38fd5094d23f4fc203f5c",
+  "parent": "05196b9e80ab58835b1232cb5db2c62870404142",
+  "paths": [
+    "docs/runtime/linux/nodejs-template-results-20261209/README.md",
+    "docs/runtime/linux/nodejs-template-results-20261209/analysis/excluded-private-records.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/analysis/history-projection.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/analysis/public-projection-bindings.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/analysis/retention-method.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/canonical-input-references.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/capture/manifest.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/authenticated-source.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/decoded-source.txt",
+    "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/request.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/response-receipt.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/response.body",
+    "docs/runtime/linux/nodejs-template-results-20261209/capture/summary.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/closure.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/copy-map.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/ledger-delta.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/manifest.json",
+    "docs/runtime/linux/nodejs-template-results-20261209/outer-projection.json"
+  ],
+  "prefix": "docs/runtime/linux/nodejs-template-results-20261209",
+  "privateFreezeIdentity": {
+    "bytes": 6938,
+    "sha256": "45e0d3c25ef916550a35f244d35c70e98f3812e78eb060062cd71e687afa281e"
+  },
+  "resultCommit": "97bd3c7a9e233c0073e2068cf8eb306232b823ad",
+  "schema": 1
+}

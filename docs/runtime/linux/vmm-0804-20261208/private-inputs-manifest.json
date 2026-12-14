@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "scope": "These exact authenticated binaries remain private; no full APK/framework/index payload is in this Git commit.",
+  "files": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signed.gz",
+      "sizeBytes": 539110,
+      "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/linux-virt-7.3.8-r0.headers",
+      "sizeBytes": 649,
+      "sha256": "c20542afe2b51cf87c3d9152302b77c085b7a9c8b702c0473755a8305062d1a8",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/APKINDEX.tar.gz",
+      "sizeBytes": 539859,
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/linux-virt-7.3.8-r0.apk",
+      "sizeBytes": 43258262,
+      "sha256": "367cb89d78bd84e7ac79775344236c7e4721378e799aff425f1b79bb5cb48bad",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/APKINDEX.tar.headers",
+      "sizeBytes": 644,
+      "sha256": "acfefdd59392bde23372dda841f1a46dd877d58cdc76f0b3fd321f8c3d06ba22",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signature",
+      "sizeBytes": 512,
+      "sha256": "3495620cba240c07ec93e405e70181f0cf7e8aac34418352c72b4b0526029a10",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+      "sizeBytes": 451,
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "sizeBytes": 800,
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/qualification/package.signature",
+      "sizeBytes": 512,
+      "sha256": "295f38b9370534220fac3ef9535bb174bf53a2a48084f7c3565d3de95dc04631",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/qualification/package.control.gz",
+      "sizeBytes": 495,
+      "sha256": "39a35d7d643cd0dba9ab42ad512bebef726cede15d23555b1782ed9abece44cb",
+      "gitRetained": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+      "sizeBytes": 24422555,
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "gitRetained": false,
+      "sharedClosedInput": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip",
+      "sizeBytes": 30842714,
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "gitRetained": false,
+      "sharedClosedInput": true
+    }
+  ]
+}

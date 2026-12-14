@@ -1,0 +1,8 @@
+{
+  "cause": "Private pkgconf prefix treated as system include/library directories and filtered",
+  "environment": {
+    "PKG_CONFIG_ALLOW_SYSTEM_CFLAGS": "1",
+    "PKG_CONFIG_ALLOW_SYSTEM_LIBS": "1"
+  },
+  "engineSourceChanges": false
+}

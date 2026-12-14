@@ -1,0 +1,127 @@
+{
+  "archiveBodyRequests": 0,
+  "assets": [
+    {
+      "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+      "digest": "sha256:696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "id": 850511066,
+      "name": "LibSwipterm.xcframework.zip",
+      "size": 24422555
+    },
+    {
+      "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip",
+      "digest": "sha256:b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "id": 850511068,
+      "name": "LibSwiptermKernel.xcframework.zip",
+      "size": 30842714
+    }
+  ],
+  "atUTC": "2026-12-08T23:42:19.821027+00:00",
+  "baseObject": {
+    "sha": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "type": "commit",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/b597867b63772a6bf8e691348466bafaf7fbe5b6"
+  },
+  "binaryRelease": {
+    "id": 473751631,
+    "published_at": "2026-12-08T13:08:36Z",
+    "tag_name": "binary.b5c4478e10b3"
+  },
+  "candidateTagObject": {
+    "sha": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "type": "commit",
+    "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/commits/12384d711b95fce50da5ec43acba78e3be45c0b6"
+  },
+  "kitMainObject": {
+    "sha": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "type": "commit",
+    "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/commits/3e36254af48c34214e739f5b5a0c09ae220a49ca"
+  },
+  "latestRelease": {
+    "id": 473751750,
+    "published_at": "2026-12-08T13:08:39Z",
+    "tag_name": "0.2.2026120804",
+    "target_commitish": "main"
+  },
+  "metadataRequests": 6,
+  "ownPR": {
+    "base": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "baseRef": "codex/hanlin-app160-original-host-20261208",
+    "bodySHA256": "c4c18b061a000fe9af04195c2ffa6bf98779c2a28e12eb1010991f056942cbdd",
+    "draft": true,
+    "head": "202fb176545125edf45f8ff2a39b67f21ebcef9f",
+    "headRef": "hanlin/linux-admission-20261208-ff770f81",
+    "number": 48,
+    "state": "open"
+  },
+  "records": [
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/releases/latest",
+      "exit": 0,
+      "finishedUTC": "2026-12-08T23:42:17.602228+00:00",
+      "name": "kit-latest",
+      "startedUTC": "2026-12-08T23:42:17.143592+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 2052,
+      "stdoutSHA256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/git/ref/tags/0.2.2026120804",
+      "exit": 0,
+      "finishedUTC": "2026-12-08T23:42:18.012884+00:00",
+      "name": "kit-0804-tag",
+      "startedUTC": "2026-12-08T23:42:17.603439+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 384,
+      "stdoutSHA256": "462d19bfcace7a9e9da8dfd1d52c7f8c28585fdc7170463262baa5d12597cc5b"
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/git/ref/heads/main",
+      "exit": 0,
+      "finishedUTC": "2026-12-08T23:42:18.421079+00:00",
+      "name": "kit-main",
+      "startedUTC": "2026-12-08T23:42:18.014130+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 354,
+      "stdoutSHA256": "ba3b0eef89cf922aceed6a62e748dc21a432506dd2c70f2cf81a4b0eb8302fa1"
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/releases/tags/binary.b5c4478e10b3",
+      "exit": 0,
+      "finishedUTC": "2026-12-08T23:42:18.855417+00:00",
+      "name": "kit-binary",
+      "startedUTC": "2026-12-08T23:42:18.422014+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 5464,
+      "stdoutSHA256": "e7367c7e95b5e7d9dc1b2bef59742314b8e573e44a26672f74582943dbed60d1"
+    },
+    {
+      "endpoint": "repos/davidpovarsky/hanlin-ai/pulls/48",
+      "exit": 0,
+      "finishedUTC": "2026-12-08T23:42:19.385436+00:00",
+      "name": "own-pr48",
+      "startedUTC": "2026-12-08T23:42:18.856673+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 26429,
+      "stdoutSHA256": "67c3ec1f4bdbee15962bf905cf77c9513e6e747b71d89d661398d65862dfd9e6"
+    },
+    {
+      "endpoint": "repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/hanlin-app160-original-host-20261208",
+      "exit": 0,
+      "finishedUTC": "2026-12-08T23:42:19.819571+00:00",
+      "name": "app160-base",
+      "startedUTC": "2026-12-08T23:42:19.386545+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 473,
+      "stdoutSHA256": "0f13f034f2c005cf24530e78dadfd861c9d7405b71a15615112fc980d88d146a"
+    }
+  ],
+  "schema": 1,
+  "sourceOrReleaseMutation": false
+}

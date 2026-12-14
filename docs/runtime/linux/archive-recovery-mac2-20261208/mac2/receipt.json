@@ -1,0 +1,27 @@
+{
+  "status": "KNOWN_ENCRYPTED_OBJECT_RESTORED_AND_HASH_VERIFIED",
+  "scope": "One known existing encrypted object restore to verify Mac2 access and same object; no new upload or credentials/config change",
+  "startedAtUTC": "2026-12-08T15:28:42.594548+00:00",
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/soak-20261208T122024Z/closed-native-soak-20261208T122024Z.zip",
+    "--sha256",
+    "95518aa4481180814d64e0f87229d3c887212509b965e3e49558f32f2e57c844",
+    "--dest",
+    "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/restored-known-soak.zip"
+  ],
+  "freeBeforeBytes": 27265449984,
+  "expectedBytes": 22096998,
+  "expectedSHA256": "95518aa4481180814d64e0f87229d3c887212509b965e3e49558f32f2e57c844",
+  "returncode": 0,
+  "stopReason": null,
+  "finishedAtUTC": "2026-12-08T15:28:48.400832+00:00",
+  "stdoutSHA256": "a5532fdfb91c1bfab764140aceb5c24b26bf956ec62ad3a3048507370f440fdf",
+  "stderrSHA256": "c0c7900bd6e58f74f0919c0eab459287668457f485088b746083ce48824ecaa3",
+  "actualBytes": 22096998,
+  "actualSHA256": "95518aa4481180814d64e0f87229d3c887212509b965e3e49558f32f2e57c844",
+  "freeAfterBytes": 27237908480
+}

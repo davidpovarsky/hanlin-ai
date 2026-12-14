@@ -1,0 +1,184 @@
+--- a/docs/runtime/linux/ada-mac-source-20261209/collect_ada_source.py
++++ b/docs/runtime/linux/ada-retained-notice-source-20261209/collect_ada_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-ada-mac-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/ada-mac-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-ada-retained-notice-source-ff770f81')
++PREFIX = 'docs/runtime/linux/ada-retained-notice-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-ada-retained-notice-execution-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/'
+@@ -59,6 +59,9 @@
+                          'last-modified', 'cache-control', 'retry-after',
+                          'ratelimit-limit', 'ratelimit-remaining',
+                          'ratelimit-reset', 'ratelimit-observed', 'x-request-id'])
++
++
++RETAINED_LOCAL_INSPECTION = {'mode': 'SINGLE_FIXED_RETAINED_ARCHIVE_LOCAL_NOTICE_INSPECTION', 'priorReceipt': {'path': '/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1/receipt.json', 'bytes': 7562, 'sha256': '434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7', 'controllerCommit': '1f30468252461d3b233dd2ecc66a44902c63eeb1', 'controllerSHA256': '9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc', 'planSHA256': '9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8', 'unit': 'UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1'}, 'priorFailure': {'type': 'Refusal', 'message': 'no original notice/header candidates found in qualified release archive'}, 'archive': {'path': '/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1/ada-4.1.1.tar.gz', 'filename': 'ada-4.1.1.tar.gz', 'bytes': 624569, 'sha256': 'ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c', 'sha512': 'a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538'}, 'fixedRootNotices': [{'archivePath': 'ada-4.1.1/LICENSE-APACHE', 'bytes': 11342, 'sha256': '508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f'}, {'archivePath': 'ada-4.1.1/LICENSE-MIT', 'bytes': 1071, 'sha256': 'af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160'}], 'maximumNewGETAttempts': 0, 'maximumNewRedirects': 0, 'maximumRetries': 0, 'readOnlyOriginalInput': True, 'copyOrRenameOriginalArchive': False, 'originalFailureRemainsUnmodified': True, 'legalClearance': False}
+ 
+ 
+ class Refusal(Exception):
+@@ -234,7 +237,8 @@
+                         basename = PurePosixPath(name).name.upper()
+                         is_notice = (any(basename == p or basename.startswith(p + '.')
+                                          for p in ('LICENSE', 'COPYING', 'NOTICE', 'COPYRIGHT'))
+-                                     or name == ROOT_NAME + '/README')
++                                     or name == ROOT_NAME + '/README'
++                                     or name in ('ada-4.1.1/LICENSE-APACHE', 'ada-4.1.1/LICENSE-MIT'))
+                         require(not is_notice or member.size <= NOTICE_FILE_CAP, 'notice per-file cap exceeded')
+                         notice = bytearray() if is_notice else None
+                         with tar.extractfile(member) as payload:
+@@ -281,7 +285,7 @@
+         require(notices, 'no original notice/header candidates found in qualified release archive')
+         receipt.update({'logicalMemberCount': logical_count, 'preexistingMemberComparisons': 0,
+                         'noticeInventoryComplete': False,
+-                        'noticeSelectionScope': 'LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance',
++                        'noticeSelectionScope': 'Original LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README plus exactly ada-4.1.1/LICENSE-APACHE and ada-4.1.1/LICENSE-MIT; candidate text, not legal clearance',
+                         'linksRecordedWithoutFollowing': len(links), 'noticeFiles': notices,
+                         'noticeBytes': notice_total, 'inventoryBytes': inventory_bytes,
+                         'peakStageStorageObservation': storage_observation(expanded)})
+@@ -569,6 +573,103 @@
+     receipt['status'] = 'ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
++def bind_retained_input():
++    """Verify only the two fixed, read-only original files; never request a URL."""
++    def stable_fields(value):
++        return {'device': value.st_dev, 'inode': value.st_ino, 'mode': value.st_mode,
++                'bytes': value.st_size, 'mtimeNS': value.st_mtime_ns, 'ctimeNS': value.st_ctime_ns}
++
++    prior_policy = RETAINED_LOCAL_INSPECTION['priorReceipt']
++    prior_path = Path(prior_policy['path'])
++    require(prior_path.parent.resolve() == prior_path.parent, 'retained receipt parent is a symlink')
++    prior_before = prior_path.lstat()
++    require(stat.S_ISREG(prior_before.st_mode) and prior_before.st_size == prior_policy['bytes'],
++            'retained receipt must be the exact fixed regular file')
++    with prior_path.open('rb') as stream:
++        prior_bytes = stream.read(prior_policy['bytes'] + 1)
++    prior_after = prior_path.lstat()
++    require(stable_fields(prior_before) == stable_fields(prior_after),
++            'retained receipt metadata changed while reading')
++    require(len(prior_bytes) == prior_policy['bytes'] and sha(prior_bytes) == prior_policy['sha256'],
++            'retained receipt exact identity mismatch')
++    prior = json.loads(prior_bytes)
++    require(prior['controllerCommit'] == prior_policy['controllerCommit']
++            and prior['controllerSHA256'] == prior_policy['controllerSHA256']
++            and prior['planSHA256'] == prior_policy['planSHA256']
++            and prior['unit'] == prior_policy['unit']
++            and prior['status'] == 'FAILED'
++            and prior['failure'] == RETAINED_LOCAL_INSPECTION['priorFailure']
++            and prior['requestCount'] == 2
++            and prior['recipeArchiveSHA512Verified'] is True
++            and prior['sourceCustodyQualified'] is False,
++            'retained original failure and verification chain mismatch')
++
++    archive_policy = RETAINED_LOCAL_INSPECTION['archive']
++    archive = Path(archive_policy['path'])
++    require(archive.parent.resolve() == archive.parent, 'retained archive parent is a symlink')
++    archive_before = archive.lstat()
++    require(stat.S_ISREG(archive_before.st_mode)
++            and archive_before.st_size == archive_policy['bytes']
++            and archive_before.st_size <= COMPRESSED_CAP,
++            'retained archive must be the exact fixed regular file within the original cap')
++    identity = digest_file(archive)
++    archive_after = archive.lstat()
++    require(stable_fields(archive_before) == stable_fields(archive_after),
++            'retained archive metadata changed while reading')
++    expected_identity = {key: archive_policy[key] for key in ('bytes', 'sha256', 'sha512')}
++    require(identity == expected_identity and identity['sha512'] == EXPECTED_SHA512,
++            'retained archive whole-file identities or original recipe SHA512 mismatch')
++    require(prior['receivedBodyIdentity'] == identity
++            and prior['qualifiedArchive'] == dict(identity, filename=ARCHIVE_NAME, privatePath=str(archive)),
++            'retained archive does not match the original failed receipt')
++    return {'priorReceiptIdentity': {'bytes': len(prior_bytes), 'sha256': sha(prior_bytes)},
++            'priorReceiptFileObservation': stable_fields(prior_after),
++            'archiveIdentity': identity,
++            'archiveFileObservation': stable_fields(archive_after)}
++
++
++def collect_retained(plan, bindings, receipt, deadline):
++    """Inspect the one fixed original archive locally; the network collector is not called."""
++    receipt['referenceAuthentication'] = authenticate_references(bindings)
++    binding_before = bind_retained_input()
++    require(time.monotonic() <= deadline, 'campaign deadline exceeded before local inspection')
++    require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'one-run output path already exists')
++    require(OUTPUT.parent.resolve() == OUTPUT.parent, 'owned output parent is a symlink')
++    free = os.statvfs(OUTPUT.parent).f_bavail * os.statvfs(OUTPUT.parent).f_frsize
++    require(free >= STORAGE_CAP + 64 * MIB, 'insufficient space for own fixed envelope and64MiB margin')
++    OUTPUT.mkdir(mode=0o700)
++    receipt['outputCreatedByThisInvocation'] = True
++    write_json(OUTPUT / 'one-local-inspection-marker.json',
++               {'startedUTC': receipt['startedUTC'], 'operationMode': RETAINED_LOCAL_INSPECTION['mode'],
++                'maximumRequests': 0, 'controllerCommit': receipt['controllerCommit'],
++                'priorReceiptIdentity': binding_before['priorReceiptIdentity']})
++    write_json(OUTPUT / 'frozen-plan.json', plan)
++    write_json(OUTPUT / 'reference-bindings.json', bindings)
++    receipt['freeDiskBytesBefore'] = free
++    archive = Path(RETAINED_LOCAL_INSPECTION['archive']['path'])
++    receipt['retainedInputBefore'] = binding_before
++    receipt['priorAttemptStatusPreserved'] = 'FAILED'
++    receipt['originalArchiveStorageDisposition'] = 'READ_ONLY_ORIGINAL_FILE_NOT_COPIED_OR_RENAMED'
++    receipt['networkCollectorInvoked'] = False
++    receipt['qualifiedArchive'] = dict(binding_before['archiveIdentity'],
++                                       filename=ARCHIVE_NAME, privatePath=str(archive))
++    receipt['recipeArchiveSHA512Verified'] = True
++    inspect_archive(archive, receipt)
++    selected = [{key: row[key] for key in ('archivePath', 'bytes', 'sha256')}
++                for row in receipt['noticeFiles']]
++    require(selected == RETAINED_LOCAL_INSPECTION['fixedRootNotices'],
++            'fixed root notice identities or order mismatch')
++    require(time.monotonic() <= deadline, 'campaign deadline exceeded after local inspection')
++    binding_after = bind_retained_input()
++    require(binding_after == binding_before, 'retained original input identities changed during inspection')
++    receipt['retainedInputAfter'] = binding_after
++    receipt['retainedInputBeforeAfterIdentitiesEqual'] = True
++    require(receipt['requestCount'] == 0 and receipt['redirectsFollowed'] == 0
++            and receipt['retries'] == 0, 'local inspection must have zero requests, follows and retries')
++    receipt['sourceCustodyQualified'] = True
++    receipt['status'] = 'ORIGINAL_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_VERIFIED'
++
++
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--execute-authorized-once', action='store_true', required=True)
+@@ -578,15 +679,17 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_MAC_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+                'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,
+                'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,
+-               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++               'url': URL, 'maximumRequests': 0, 'maximumRedirects': 0,
++               'operationMode': RETAINED_LOCAL_INSPECTION['mode'],
++               'urlRole': 'ORIGINAL_RECIPE_PROVENANCE_NO_NEW_REQUEST',
+                'redirectsFollowed': 0, 'retries': 0, 'substitutions': 0,
+-               'requestCountSemantics': 'At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives'}
++               'requestCountSemantics': 'Zero new GET attempts, redirects and retries. One local inspection of the fixed retained original archive after receipt and whole-file identity verification.'}
+     def interrupted(signum, frame):
+         raise Refusal('bounded deadline or cancellation signal: ' + str(signum))
+     signal.signal(signal.SIGALRM, interrupted)
+@@ -620,11 +723,13 @@
+                 and plan['redirectPolicy']['sharedTransportSeconds'] == REQUEST_SECONDS
+                 and plan['redirectPolicy']['allowedNextLocations'] == list(REDIRECT_TARGETS),
+                 'fixed redirect plan mismatch')
++        require(plan['retainedLocalInspection'] == RETAINED_LOCAL_INSPECTION,
++                'fixed retained-input mode policy mismatch')
+         receipt['controllerSHA256'] = sha(script.read_bytes())
+         receipt['planSHA256'] = sha(plan_bytes)
+         receipt['pythonVersion'] = sys.version
+         receipt['opensslVersion'] = ssl.OPENSSL_VERSION
+-        collect(plan, bindings, receipt, deadline)
++        collect_retained(plan, bindings, receipt, deadline)
+         require(time.monotonic() <= deadline, 'campaign deadline exceeded')
+         ok = True
+     except BaseException as exc:

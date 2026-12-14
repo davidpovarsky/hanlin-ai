@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "bytes": 41740,
+      "path": "collect_ca_certificates_source.py",
+      "sha256": "a75ad4bcf1362b5dee0b067639a92698a5e79bbb5ef46840ec32ddb4000afdea"
+    },
+    {
+      "bytes": 20077,
+      "path": "plan.json",
+      "sha256": "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053"
+    },
+    {
+      "bytes": 2789,
+      "path": "reference-bindings.json",
+      "sha256": "acab042b678230f769dcc7867d72d608368f9451898d71fd9709e87ce0364b91"
+    },
+    {
+      "bytes": 5206,
+      "path": "source-policy.json",
+      "sha256": "54f5b457902a575e259b3414fa7ae5c56052670b31cba0f0855e1b595d5bc001"
+    },
+    {
+      "bytes": 2442,
+      "path": "bzip2-codec-policy.json",
+      "sha256": "592a9b31bcaacb43b31f05182cd16e54e1c5a5567e74395435e68401f760643b"
+    },
+    {
+      "bytes": 10355,
+      "path": "root-entry-contract.json",
+      "sha256": "b659a75049ba87cfca80c0e46faa579015ce36d198ed5748a9b8a1961737d98f"
+    },
+    {
+      "bytes": 1515,
+      "path": "collector-delta.patch",
+      "sha256": "2e24f56de553db26b440eb4faf37824b23a438953c494b970189851128071d4c"
+    },
+    {
+      "bytes": 11390,
+      "path": "hosted-binding-contract.json",
+      "sha256": "998cd9e2a83d37f5dec6cdf7ee199763197ad731dbe54ee38da4cf8c0ffc8c6c"
+    },
+    {
+      "bytes": 14370,
+      "path": "source-reuse-proof.json",
+      "sha256": "7c00bd27381d4cfca7da987c6806ab016594f1eaccafd1072841d3bd6992a261"
+    },
+    {
+      "bytes": 2722,
+      "path": "README.md",
+      "sha256": "c4d38fb73ec39ab24bf6b7ee208e10120d50c3327f449a6e4cdb468b585e3f05"
+    }
+  ],
+  "payloadBytes": 112606,
+  "payloadFileCount": 10,
+  "runtimeFiles": [
+    "collect_ca_certificates_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "schema": 1,
+  "sourceCommit": null,
+  "state": "SOURCE_ONLY_NOT_RUN"
+}

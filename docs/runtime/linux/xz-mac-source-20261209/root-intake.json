@@ -1,0 +1,294 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 2049,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "79dd7d68e2b287b4853cd483f87925db13870b12"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/README.md",
+      "sha256": "dd26057e9551554deacec594e4adf8dffeafc56034392175987a78709b8839d1"
+    },
+    {
+      "bytes": 37988,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "13203c27b18c0280b7c0f7e26549b82bae9dcb2c"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "sha256": "956a230e5059f81e5b7cdb46f706bb0bfd5e64071610907292607f9d1a179c5d"
+    },
+    {
+      "bytes": 1409,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "edc81debd4b15d67ee4e105a6619ac85e43b06a2"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collector-delta.patch",
+      "sha256": "33cb746ed05465d83f7c714ade1a13b0b02f8bbca6e9d18e676831c06b161820"
+    },
+    {
+      "bytes": 2530,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "530d43984384fbf0eb1823012895e1bba39e5c4c"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/fixed-source-policy.json",
+      "sha256": "ac9399310c5f0c55f567cd1a4209096bdf08d496647eac6fcef3569ed0ef88ba"
+    },
+    {
+      "bytes": 8088,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "19fa05cbb15fe96969338b6561e7dce245007af6"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/historical-gcp-plan.json",
+      "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+    },
+    {
+      "bytes": 5266,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "3f4f34151afaf0001ed35b1e3cd50a95ddbde035"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/historical-metadata.json",
+      "sha256": "8a801ed8b115579409fe360e45a0d6f9db45e50a4e1d0a90d7ae1c9084bb8009"
+    },
+    {
+      "bytes": 10522,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "06d00640801e27d442fab3bc68f66e57a103476e"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/inherited-nonruntime-errata.json",
+      "sha256": "102991afcd37de48770c460eb6eea60859506f1f25b75b0bfb3274e060b48841"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 3310,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "8fe7262a173c778d6f271f8ce73981f67c94ea49"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/manifest.json",
+      "sha256": "9f94410bc16ad077e01149ee2d811ece8698b348f8756bb287f5a3afce93d4d6"
+    },
+    {
+      "bytes": 5686,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "fb093d74ea4e7b015c1c9ebcd9c59769554ffb77"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/plan-delta.patch",
+      "sha256": "906708e1e498f0945ae2e2fe8567850b1eaa572f337c76e3c729bb07fc9d8d3f"
+    },
+    {
+      "bytes": 9138,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "3ea41395d620bb42a31122c2bcd867174be64414"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+      "sha256": "f674e2fc210d920c19414ccc3a41e1fce9ab27a955a0f960acec8714c309b54b"
+    },
+    {
+      "bytes": 2690,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "bf6362300f85a20eda2519814944dfa35e22779f"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/reference-bindings.json",
+      "sha256": "ad674bfd2710152629e4c0ff99deeeff9247002ede1799b7ead29cba9a847a61"
+    },
+    {
+      "bytes": 4821,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "f6dedeafafddf73bd8e263d4a623b4a0e61c728c"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/source-bindings.json",
+      "sha256": "8831cc4ea5283c215bdb2b38003c123346287fe4868cbac98302814ebb917144"
+    },
+    {
+      "bytes": 12559,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "c338ad3df518e52944accbefd77269052aba126f"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/source-reuse-analysis.json",
+      "sha256": "34b75c2da174251d3cadd2b8ff3c2402c10a538a28acec11e08269b5e6131ccf"
+    },
+    {
+      "bytes": 2612,
+      "origin": {
+        "commit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+        "gitBlobID": "1db2a519c99e6c4b18364abf693f8eaf573c6f30"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/source-scope.json",
+      "sha256": "29d3bad146f131bbbd20d99f7925083f44833c7974aae47d070a462f93bac452"
+    },
+    {
+      "bytes": 30214,
+      "origin": {
+        "safeIndependentResultReview": "xz-mac-source-review.json"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/independent-review/xz-mac-source-review.json",
+      "sha256": "14dc3b84215c7412f32b4e0f4685be2c390e682024811eae180f2a4d23568daf"
+    },
+    {
+      "bytes": 196,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/independent-review/manifest.json",
+      "sha256": "6ec642e1f7c781682c3b3a11ed0557a2e1b1e3dfacd79f8ba3f374d5c0584842"
+    },
+    {
+      "bytes": 1685,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/README.md",
+      "sha256": "d7d944f7770684bf46270ea0ac56dce07e7a8fb1835b0b363266d9ff50c26954"
+    },
+    {
+      "bytes": 2204,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/execution-boundary.json",
+      "sha256": "d9904f2ea2e6afd7c2ad29f5392fe914c9795f88227363fb6a3cbf91bbac440a"
+    },
+    {
+      "bytes": 4520,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/literal-change-summary.json",
+      "sha256": "08a09e501bb1abd0f68c97e2c56ef2490c955219490916fb14a96b18cb5e3e85"
+    },
+    {
+      "bytes": 1215,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/manifest.json",
+      "sha256": "3ca748d1333e12f8aed20fcfd493cc2acf7d258dd12adcec0cb63ef2634c3c53"
+    },
+    {
+      "bytes": 1050,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/preparation.json",
+      "sha256": "0bffa4da748ccbc8d78a6663cfa5b4d510dc7e145087abc2ce30c38afc192da5"
+    },
+    {
+      "bytes": 1405,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/private-file-identities.json",
+      "sha256": "f9dd25d5c2b9b1ecd5cb7b8d934a1c6e85ccc8abe12f9dce1662b1a663820063"
+    },
+    {
+      "bytes": 2354,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/reuse-proof.json",
+      "sha256": "c7f9ca64edcb84b2e267f4057cb6ca7da2b5db2819042ac6715fd37b7fbfd60e"
+    },
+    {
+      "bytes": 1901,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-source/source-bindings.json",
+      "sha256": "aad7586bb5b0fedb186aa2f7b5fb0c6266c6528900330353d39d69783ddd6615"
+    },
+    {
+      "bytes": 10111,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-independent-review/xz-mac-outer-source-review.json",
+      "sha256": "1cbf2fbd0ce6a7b0a197434a36fd1fc1c9f3c373aab935ce609422150b45cb57"
+    },
+    {
+      "bytes": 286,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/xz-mac-source-20261209/mac-outer-independent-review/manifest.json",
+      "sha256": "f2c78c60d42c559930cd44c2f97ef02158ecbe77fb1f3c3572dc5b17f6557158"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "14dc3b84215c7412f32b4e0f4685be2c390e682024811eae180f2a4d23568daf",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "3cff05e229b36727a43ea20498ded30dc4ec223f",
+  "payloadBytes": 181235,
+  "payloadFiles": 27,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T18:30:57.513471+00:00",
+  "reviewFindings": [
+    {
+      "classification": "PRESERVED_NONRUNTIME_ATTRIBUTION",
+      "count": 8,
+      "finding": "Eight inherited descriptive keys retain the original Simdjson naming. Closed independent source review qualifies their xz attribution; no runtime selector or original record is rewritten."
+    }
+  ],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualResourceAdmissionGranted": false,
+    "actualStatus": "NOT_RUN",
+    "newCustodyRows": 0,
+    "originalProcessSuffixBytes": 1530,
+    "originalProcessSuffixSHA256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba",
+    "outerChangedStringSites": 13,
+    "outerLiteralClasses": 12,
+    "outerPeerSHA256": "1cbf2fbd0ce6a7b0a197434a36fd1fc1c9f3c373aab935ce609422150b45cb57",
+    "outerSourceSHA256": "8504c1f8e6c91c126f8218a7d0a97300f85890f9f947126e11d33f823ec3fd88",
+    "outerUnchangedNonStringConstants": 24,
+    "positiveMacReferenceAuthentication": "Prior original four-profile reference result reused only; no new host-collector execution acceptance",
+    "rootArchiveFloorGiB": 18,
+    "scope": "Source and safe closed source/outer reviews only",
+    "sourceCommit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+    "sourceOnlyFourLiteralHostBinding": true,
+    "sourcePeerSHA256": "14dc3b84215c7412f32b4e0f4685be2c390e682024811eae180f2a4d23568daf",
+    "sourceTimeInheritedNonruntimeErrata": 8,
+    "unchangedHelperDefinitions": 16
+  },
+  "schema": 1,
+  "sourceCommit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+  "sourceDirectParent": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+  "sourceFiles": 15,
+  "status": "ROOT_RETAINED_XZ_MAC_SOURCE_AND_CLOSED_OUTER_REVIEWS_ACTUAL_NOT_RUN",
+  "unresolved": 29
+}

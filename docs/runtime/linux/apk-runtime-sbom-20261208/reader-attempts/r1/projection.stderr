@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py", line 571, in <module>
+    main()
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py", line 537, in main
+    result, input_rows = project(repository)
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py", line 253, in project
+    coverage = source_coverage(inputs)
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py", line 143, in source_coverage
+    require(len(matches) <= 1, 'ambiguous ordinary recipe input manifest entry')
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81/projection.py", line 47, in require
+    raise ValueError(text)
+ValueError: ambiguous ordinary recipe input manifest entry

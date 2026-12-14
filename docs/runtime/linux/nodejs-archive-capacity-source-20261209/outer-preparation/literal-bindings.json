@@ -1,0 +1,91 @@
+{
+  "bindings": [
+    {
+      "afterSHA256": "ec8dd99be8f69fc12f19570176f93481ad64d32aec294c6f3ac13b218b9e1a8b",
+      "beforeSHA256": "f2967e5b98943fa6d89b21fee3b873295b42ad31ec8776b74b6a24643843e32a",
+      "exactValuesPrivate": true,
+      "purpose": "owned source repository",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "ff016ed334972ab4add9ede866b1e00303989139e733284002970fcc6dbf7d6d",
+      "beforeSHA256": "978ca1fe041688fba4004d496352564a2070103f9e9348a56e6ebeabf6cdc1d0",
+      "exactValuesPrivate": true,
+      "purpose": "fixed collector relative path",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "d897d94504e1c3cff8929db60d59209d4a8d247445b05a7132b17aefd0677f71",
+      "beforeSHA256": "bef517439b89af0209649a6e940564d1fddbe607f74509e837a4673342f7751d",
+      "exactValuesPrivate": true,
+      "purpose": "frozen source commit",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "377e0917ce7db40170f8b54954e49793599e870000bae3e2a450a1ccc46e78f9",
+      "beforeSHA256": "feb473c5a41425a20abe14553ada428b1a6750f1240aa19fbc452fdae7c4cdde",
+      "exactValuesPrivate": true,
+      "purpose": "collector SHA256",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "cc094812729ce45fa254d3b461daa099d34c3551c74385734d27ccfabffd5bac",
+      "beforeSHA256": "5c8d27e576329f08d9c98aabc7e33a6d4819788b15823873428eecef27e8e66b",
+      "exactValuesPrivate": true,
+      "purpose": "plan SHA256",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "2ac2a89c04719711677e6d34b238edd7ff8001e00969d522d70f404dba242dc0",
+      "beforeSHA256": "dceff9c4179cf106f3353d0eb0b60d8c1a4aa1764f6eb9e792fd7acef352cc62",
+      "exactValuesPrivate": true,
+      "purpose": "distinct collector output",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "97c9309c07c027a925cb49306964622831e353728063fd64a588331cc270636d",
+      "beforeSHA256": "87ba3d3f290bca6c6a3a5a8012aef932de379d4f50fdabefa88aacdc272f7e57",
+      "exactValuesPrivate": true,
+      "purpose": "distinct outer directory",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "ac055def1f679829daa9655ed7214be6d1ba086b99b4580f59f5c70d14b0a353",
+      "beforeSHA256": "89c0debf1310948e67e3c913bead55a186ae25361927a72f1096bd329adff43d",
+      "exactValuesPrivate": true,
+      "purpose": "closed independent source review path",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "7f36be7a7163d30baeced4eec23db07ef3b9eb04762d31c8ef4431cdb259c9ed",
+      "beforeSHA256": "a82689833753f699ba8cf8b50ac720b1f48acbe6455f5aa1ea96481522f11ba1",
+      "exactValuesPrivate": true,
+      "purpose": "absolute frozen source delta operand",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "71bc5a1e0666aa49d9a44a819b5ede1551c2f6eed8eb488e7e34c2a0519c3bf0",
+      "beforeSHA256": "1ef9be948ec79d52e898973a0b50dcfbbbf7bc74c622301c5e6043058fdaeed7",
+      "exactValuesPrivate": true,
+      "purpose": "closed independent source review SHA256",
+      "sites": 2
+    },
+    {
+      "afterSHA256": "61e1c8ece63a5f76a58ad7e137d0dccce0fd16f97d79ec97bb4eb9dd3a048177",
+      "beforeSHA256": "b1a3d9d577d40f7871599374dd6878abbf91bdfa3598b62090d63f11a6d7ce03",
+      "exactValuesPrivate": true,
+      "purpose": "frozen collector delta SHA256",
+      "sites": 1
+    },
+    {
+      "afterSHA256": "e2f5085f3068fb2bd41edaed69f872dddbe281db76397a5eae377da3c69f7add",
+      "beforeSHA256": "cdc65443a021572ae7a9f6d41fc49cb0548a1b2a3ee08b10f83af3a9b0f28b2a",
+      "exactValuesPrivate": true,
+      "purpose": "profile unit",
+      "sites": 1
+    }
+  ],
+  "fixedIdentityBindings": 12,
+  "literalSites": 13,
+  "schema": 1
+}

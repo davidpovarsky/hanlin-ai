@@ -1,0 +1,124 @@
+{
+  "coverage": [
+    "Pathwise st_blocks accounting with hard-link entries, sparse file, symlink exclusions, disappearing-file seam and genuine empty-directory zero.",
+    "Real missing Unicode root produces UNAVAILABLE, not zero; traversal PermissionError is an explicitly controlled seam.",
+    "Real owned synthetic children exercise invalid bool accounting and nonzero COMPLETE exit; lock BUSY and pre-cancellation spawn no child.",
+    "Real owned sleeping children exercise timeout and Event cancellation; raw observation plus an owned-PID waitpid ChildProcessError check qualifies reaping, not global PID/group absence.",
+    "Nonterminal status and sticky unresolved reap use fully mocked PID/wait/kill/clock; no real synthetic-PID signal is possible.",
+    "Exact whitelisted VMM and dispatcher finally/post-tail AST excludes preflight, main, build and guest execution. It verifies prior-error retention, null unavailable measurements, VMM return1, post-observation timing and summary output; dispatcher signal restoration is mocked and also checked when saving fails."
+  ],
+  "decision": "Source-ready for root review and its separately admitted single finite local functional invocation; no actual test result is claimed.",
+  "executionPrerequisites": [
+    "Root stages exactly the six bound source files using the original test loader.",
+    "Root supplies the finite external invocation and local admission, selects only the seven new methods, and retains its streams/outcomes plus the class observation list."
+  ],
+  "findings": {
+    "blockingFindings": [],
+    "deltaReproductionExact": true,
+    "exactPureInsertions": 2,
+    "fullOriginalInverseExact": true,
+    "manifestPayloadBytes": 149529,
+    "manifestPayloadsVerified": 8,
+    "newMethods": 7,
+    "originalMethodsAndClassSourceUnchanged": 40,
+    "plannedRealLocalWorkers": 7
+  },
+  "guardSourcePeer": {
+    "reportBytes": 5972,
+    "reportSHA256": "08060f23af31bc414f81c51a8427b2858a1e54855f26a2fcfaa36a969a36795c",
+    "reviewer": "/root/quality_upstream"
+  },
+  "limits": [
+    "No Mac/APFS calibration or native/Simulator/engine/product acceptance.",
+    "No universal OS termination or16-second whole-controller bound is established.",
+    "Original forty cases and completed campaigns are not selected.",
+    "A real unresolved observer remains sticky and blocks later methods; only the fully mocked unresolved case temporarily patches that state."
+  ],
+  "observations": {
+    "attribute": "test_vmm.AllocationObservationControls.observations",
+    "historicalGuestOrCleanupAcceptance": false,
+    "source": "Deep-copied actual/measured values and separately labelled mocked/seam values; no prospective PASS is written."
+  },
+  "requiredSourceVector": [
+    {
+      "bytes": 44713,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-test-source-preparation-ff770f81-r1/candidate/Scripts/Runtime/linux-poc/test_vmm.py",
+      "repositoryPath": "Scripts/Runtime/linux-poc/test_vmm.py",
+      "sha256": "490d8676a0a7d9ac38b32d027c74a6ca90514f3beb24b309f396757271a2bcda"
+    },
+    {
+      "bytes": 48665,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-poc-bounded-allocation-observer-source-preparation-ff770f81-r2/candidate/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "repositoryPath": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+    },
+    {
+      "bytes": 48873,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-poc-bounded-allocation-observer-source-preparation-ff770f81-r2/candidate/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "repositoryPath": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f"
+    },
+    {
+      "bytes": 11363,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-source-ff770f81-r1/original/candidate_identity.py",
+      "repositoryPath": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "bytes": 18624,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-source-ff770f81-r1/original/rehearsal_driver.py",
+      "repositoryPath": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "bytes": 25105,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-source-ff770f81-r1/original/run_poc.py",
+      "repositoryPath": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    }
+  ],
+  "reviewActivity": {
+    "ASTCompilationOrExecution": 0,
+    "authorFilesChanged": false,
+    "candidateOrControllerImports": 0,
+    "newPackageCreated": false,
+    "staticSourceReadHashDiffASTOnly": true,
+    "targetNativeHostAPICalls": 0,
+    "testOrWorkerInvocations": 0
+  },
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "Independent review of Mac-authored additions to the original test_vmm.py; not a repeat approval of reviewer-authored guard code.",
+  "selector": "test_vmm.AllocationObservationControls",
+  "sourceBytes": 197343,
+  "sourceFileCount": 6,
+  "status": "CLOSED_SOURCE_REVIEW_NO_BLOCKING_FINDINGS",
+  "subject": {
+    "candidate": {
+      "bytes": 44713,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-test-source-preparation-ff770f81-r1/candidate/Scripts/Runtime/linux-poc/test_vmm.py",
+      "sha256": "490d8676a0a7d9ac38b32d027c74a6ca90514f3beb24b309f396757271a2bcda"
+    },
+    "delta": {
+      "bytes": 29136,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-test-source-preparation-ff770f81-r1/test_vmm.patch",
+      "sha256": "7d0aa91cf2d5932f285057b92d5e85139062fd5ae517e00ee108a8853c542a57"
+    },
+    "entry": {
+      "bytes": 8283,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-test-source-preparation-ff770f81-r1/entry.json",
+      "sha256": "5829d4e512a3a0679981cb2a43f92ef50a64f4c30bbab41ea26e091d777a3f94"
+    },
+    "freeze": {
+      "bytes": 1210,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-test-source-preparation-ff770f81-r1/freeze.json",
+      "sha256": "6d446dec2b4fe9cc26d62e585bb6f24378aa44bee9b9fb8917c5a64ea7c2c596"
+    },
+    "manifest": {
+      "bytes": 1378,
+      "path": "/workspace/scratch/0eb5500e7ead/hanlin-simulator-observer-functional-test-source-preparation-ff770f81-r1/manifest.json",
+      "sha256": "32cc10329c35e6512b453f3aa27e24b90efccdea02ddda54e5aab808fbfcd4c2"
+    }
+  },
+  "testAuthor": "/root/mac2_inventory"
+}

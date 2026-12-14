@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,hashlib
+base=Path("/Users/m1/builds/hanlin-linux-netbase-source-qualification-ff770f81")
+refs=[
+ ("qualification.json",6160,"b13a184d813fce181d51f9fcb2376c0780db3d4b12485b9b6a0c9d21cbf1d0b7"),
+ ("manifest.json",3893,"6cb162a30d8179f35925ed97d596aa863f982dcdcb7a42e126d7696a444f60e2"),
+ ("analysis/fixed-alias-map.json",7668,"094bf0ccd1eb609254b2869e5eed3267f7e001993ebb8c3b3c541661d4b9e290"),
+ ("analysis/transport-suitability.json",5001,"837a4a0ba137025f880c8c79e819030a4bab545ba7067d1c0ebb3dd1bb0b85b4")
+]
+records=[];objects={}
+for rel,size,want in refs:
+ p=base/rel;assert p.is_file() and not p.is_symlink()
+ b=p.read_bytes();assert len(b)==size and hashlib.sha256(b).hexdigest()==want
+ objects[rel]=json.loads(b);records.append({"path":str(p),"bytes":len(b),"sha256":want})
+out=Path("/Users/m1/builds/hanlin-linux-netbase-raw-source-review-ff770f81/observations/03-qualification-references.json")
+record={"schema":1,"scope":"Existing qualification text only; no requests or original collector invocation","references":records,"qualification":objects["qualification.json"],"transportSuitability":objects["analysis/transport-suitability.json"],"mapTopKeys":list(objects["analysis/fixed-alias-map.json"])}
+b=(json.dumps(record,indent=2,sort_keys=True)+"\n").encode()
+with out.open("xb") as f:f.write(b)
+print(json.dumps({"observation":{"path":str(out),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()},"qualification":objects["qualification.json"],"transport":objects["analysis/transport-suitability.json"]}))

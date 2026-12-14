@@ -1,0 +1,145 @@
+{
+  "actualValidationReplayed": false,
+  "archiveIdentityFromClosedEvidence": {
+    "bytes": 9301563,
+    "filename": "pip-26.2.1.tar.gz",
+    "identityNotRehashedByThisProposal": true,
+    "sha256": "65cac79de403d368cc8333f3d9981f293248dc336662338749693ff99659d5e3",
+    "sha512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+  },
+  "archiveInventoryNoticeOrPrivatePayloadReads": 0,
+  "canonicalWrites": 0,
+  "closedEvidenceBasis": {
+    "completedCensusPeer": {
+      "bytes": 16496,
+      "sha256": "6a01dbc0418885acdcadd98b627f67ae8ba5f5620a1897366d73772a3f9f648e"
+    },
+    "completedCensusReceipt": {
+      "bytes": 17373,
+      "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+    },
+    "fieldAndCustodyAssessment": {
+      "bytes": 11135,
+      "sha256": "3083a8b3ccbda696163c420ece575bcc2dcd0689542604876e8033bb034c9881"
+    },
+    "localFixedMetadataDifferentAuthorPeer": {
+      "bytes": 18656,
+      "sha256": "2bc36b4dce3cb7647cf08814c5e8ebb03a6b78ab6b6853ff6d10ccdecc6d116e"
+    },
+    "localFixedMetadataReceipt": {
+      "bytes": 23010,
+      "sha256": "156788b59093f50558d86a63d14fc260f100170b5f6edae49520f21bb70edb8e"
+    },
+    "originalFailedAcquisitionReceipt": {
+      "bytes": 7335,
+      "sha256": "e76c9eb2bbe91b09180d5a40bf51917b16f2e2dce020585e9b21d934b484170e"
+    },
+    "scope": "Whole recipe-checksummed archive observation plus completed bounded census and exact supplements for its two opaque wheel-name test fixtures. Saved evidence is reused by identity; no operation or payload validation is repeated."
+  },
+  "currentAuthority": {
+    "accepted": 239,
+    "bytes": 13058,
+    "existingNodeAdditionPreserved": true,
+    "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/root-intake.json",
+    "remaining": 27,
+    "sha256": "a8f973a50821971f4d550bf054ae1442c0dd9eab62adfd31ffddc9434441b70e",
+    "total": 266
+  },
+  "currentRemainingVector": {
+    "bytes": 5061,
+    "candidateOccurrences": 1,
+    "candidateZeroBasedIndex": 20,
+    "length": 27,
+    "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/remaining27-identities.json",
+    "sha256": "38cfdff9ee6b39047310456b61403b1f47739a11c35197bc6eed3ed76adb4050",
+    "uniqueTuples": 27
+  },
+  "explicitRootDecisionNeeded": {
+    "composedInspectionEquivalence": "Pip evidence is a preserved failed acquisition plus successful nonaccepting census and fixed ZIP/METADATA supplements. It is not a single accepting collector receipt. Root must expressly decide whether this composition satisfies the existing limited archive-row custody scope.",
+    "noNewUniversalAcceptanceRule": true,
+    "recommendedScopeIfRootAccepts": "Exactly the original py3-pip/pip-26.2.1.tar.gz/SHA512 tuple, once, as limited source custody. Do not accept the whole package input set or infer licensing, source-to-build, runtime, product or distribution approval.",
+    "rootDecisionNotMadeByThisProposal": true
+  },
+  "historyMustRemainUnchanged": {
+    "bothLaterEmptyMemberNoNoticeFailuresPreserved": true,
+    "diagnosticFalseFlagsMustNotBeRelabelled": true,
+    "localActualHost": "Isolated local Linux; historical GCP_R1 source/path/unit labels do not change the observed host.",
+    "noticeInventoryComplete": false,
+    "originalAcquisitionStatus": "FAILED",
+    "originalNonacceptingCensusAndFixedMetadataSourceCustodyQualified": false,
+    "originalUTF8FailurePreserved": true,
+    "twoMetadataTexts": "Saved fixture fields are potential licensing metadata, not license grants for Pip or its vendors."
+  },
+  "kind": "PipSingleArchiveRootDecisionProposal",
+  "limitations": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "buildInputCompletenessAccepted": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "productAcceptance": false,
+    "runtimeAcceptance": false,
+    "securityClearance": false,
+    "signatureVerified": false,
+    "sourceToInstalledBuildCorrespondence": false
+  },
+  "newCustodyRows": 0,
+  "originalMechanism": {
+    "actualFreshnessAndCleanAncestryRemoteByteReadbackGuardsUnchanged": true,
+    "candidateWriter": {
+      "bytes": 5915,
+      "sha256": "520528c32c761ca1aeb3a749d721cc2f90b89a464719d966fac751af83d5e919"
+    },
+    "entryContract": {
+      "bytes": 4269,
+      "sha256": "3163b9d52e37ff1b15925b73d46269fb1e1d7b52f11897b4f3334308465a15a4"
+    },
+    "noWriterRunOrRemaining26FileCreated": true,
+    "originalWriter": {
+      "bytes": 5969,
+      "sha256": "6179fdd66463303c1e92c349c7577fe1e92a4f67fd33a4189b470328adecc604"
+    },
+    "rootProvides": "Fresh actual baseCommit, actual decision fields and exact reviewed safe payload catalogue as one JSON text argument. No invocation data was fabricated here."
+  },
+  "originalRecipeBinding": {
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "architecture": "aarch64",
+    "installedPackageNames": [
+      "py3-pip",
+      "py3-pip-pyc"
+    ],
+    "installedPackageVersion": "26.2.1-r1",
+    "origin": "py3-pip",
+    "recipeGitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+    "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "referenceBodiesNotRereadHere": true
+  },
+  "proposedAcceptedIdentity": [
+    "py3-pip",
+    "pip-26.2.1.tar.gz",
+    "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+  ],
+  "prospectiveOnlyIfRootApproves": {
+    "acceptedAfter": 240,
+    "additiveRows": 1,
+    "certifiPatchExcluded": [
+      {
+        "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "filename": "certifi-cacert-2026.10.23.patch"
+      }
+    ],
+    "noRowsPerFixtureTextOrInstalledPackage": true,
+    "preserveAcceptedNode": true,
+    "preserveExistingAccepted239": true,
+    "projectionOperation": "The reviewed original writer removes only the unique exact tuple at index20 from the bound ordered remaining27 vector. All other26 tuples retain their order. It writes a new remaining26 identity and a separate root decision; it does not reconstruct the accepted set.",
+    "remainingAfter": 26,
+    "totalUnchanged": 266
+  },
+  "purpose": "A concise data-only basis for the root decision input to the reviewed original intake writer. This is not an acceptance receipt, actual invocation input, executable writer or ledger update.",
+  "rootAcceptanceGranted": false,
+  "schemaVersion": 1,
+  "sourceOrArtifactCommit": null,
+  "state": "PROPOSAL_ONLY_ROOT_ACCEPTANCE_NOT_GRANTED"
+}

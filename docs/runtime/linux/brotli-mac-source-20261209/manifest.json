@@ -1,0 +1,87 @@
+{
+  "baselineCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+  "files": [
+    {
+      "bytes": 1884,
+      "gitBlobID": "5dc1419c90b3ba80ee070f340f385ae541630a3b",
+      "path": "README.md",
+      "sha256": "ef71912fc73f8d17f9ca10a62c9cd120fbdba9aa3ac99e7f98ce40a6101dabc0"
+    },
+    {
+      "bytes": 38769,
+      "gitBlobID": "7d13c71e5b519c7bcd0b1ac0e4d87f92d0f43837",
+      "path": "collect_brotli_source.py",
+      "sha256": "5d20d1d2f7229115451d991815bcc0017a692c0654315978ea695b97564f029b"
+    },
+    {
+      "bytes": 1461,
+      "gitBlobID": "58c6a8b1f7580527af24256c4be0d06867b384b5",
+      "path": "collector-delta.patch",
+      "sha256": "d924f7c8364a558eceb437e718af3272cc35e0b994190de1e38675b25ae1795f"
+    },
+    {
+      "bytes": 2723,
+      "gitBlobID": "d868080e354a464fc46ed24f608adc4b7b739115",
+      "path": "fixed-source-policy.json",
+      "sha256": "e47d267868218f8b6bc903acf3a8ce5fb56573b6311a8c5c6ae80c0f7832202c"
+    },
+    {
+      "bytes": 9332,
+      "gitBlobID": "c6f3be6f75024eb2840b3620b4e176b8fa1fef8d",
+      "path": "historical-gcp-plan.json",
+      "sha256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356"
+    },
+    {
+      "bytes": 6108,
+      "gitBlobID": "87e752ab444832c6601b26fcfb7410be0714cb07",
+      "path": "historical-metadata.json",
+      "sha256": "4627bb2f3f3a42194d5dd6fc9017f3445ef8d16e23818b9d7a08f6abb81292d6"
+    },
+    {
+      "bytes": 15426,
+      "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+      "path": "inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 6027,
+      "gitBlobID": "1a36816855e6b92c81d6d542e0c9c3d2d3220cf4",
+      "path": "plan-delta.patch",
+      "sha256": "d5b817f5229a63ae51c8805e40d2e15ffb018cf4ccd927be8946364ba1b94e94"
+    },
+    {
+      "bytes": 10333,
+      "gitBlobID": "33f9bd14606d0ccf8e6a9f3953960afaa0099b70",
+      "path": "plan.json",
+      "sha256": "f89e9a0af51f28ae1344d66513df03fe65cc85d286ee9c37b7c2f31d4d0ad971"
+    },
+    {
+      "bytes": 2717,
+      "gitBlobID": "7889f42169ada717a91b3da8da87921755fddda5",
+      "path": "reference-bindings.json",
+      "sha256": "1f32b826256edeafd7cf2947d72d5cec888b75f324193a0b067d3d053e74668a"
+    },
+    {
+      "bytes": 4103,
+      "gitBlobID": "3a277d2c9f91e523a434b5de13a0645049db6d27",
+      "path": "source-bindings.json",
+      "sha256": "9add3c937a3c9ea6e7e7b300605b660578d2df5591652cc9b1d3c839ba762f53"
+    },
+    {
+      "bytes": 12691,
+      "gitBlobID": "dc4089bdbcaeee321458e007251a38d0213bbd04",
+      "path": "source-reuse-analysis.json",
+      "sha256": "d32d7811717ef69434d203e3f00a7d72478aa0dd1393e9361f16bd1b3967a491"
+    },
+    {
+      "bytes": 2723,
+      "gitBlobID": "a499cd0f4e2834b32beb8239db4c5fe27596c0f5",
+      "path": "source-scope.json",
+      "sha256": "dc00cb3065aaff3ad8822fbbd32406318dce3fe6bd1f9a21bd9c32865608832d"
+    }
+  ],
+  "schema": 1,
+  "scope": "BROTLI_MAC_FOUR_LITERAL_SOURCE_BINDING_ONLY",
+  "selfExcluded": true,
+  "sourceBaseCommit": "e9b97420db1a6a073ab0ad654fc8a5635f86251e"
+}

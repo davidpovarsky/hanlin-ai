@@ -1,0 +1,299 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedAdditiveIdentities": [],
+  "actualAttemptCustody": 235,
+  "archiveBodyReadsHashesOrParsesDuringIntake": 0,
+  "currentAcceptedCustody": 235,
+  "currentAuthoritySHA256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+  "currentOutcome": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedRowsAdded": 0,
+    "actualAttemptAcceptedCustody": 235,
+    "archiveParsed": false,
+    "archiveReceived": false,
+    "currentAcceptedCustody": 235,
+    "distributionAllowed": false,
+    "exactFloatTokenMappings": 8,
+    "historicalFailureAndPendingLabelsPreserved": true,
+    "historicalSourceAcceptedCustody": 235,
+    "httpStatus": 302,
+    "independentResultReviewManifestSHA256": "f05a68b31829f0eb74358df59300cd71eb715163cd4d5eb2468eaa929dc58a57",
+    "independentResultReviewSHA256": "5900239a3b17cdeb94b8e63118391d15c624707f80f0a23c04c6440507bd5e9d",
+    "noOtherDeclaredInputsRecounted": true,
+    "observedAtUTC": "2026-12-09T09:14:33.065365+00:00",
+    "originalDurationTokens": [
+      {
+        "originalJSONNumber": "0.524021375",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/workElapsedSeconds",
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.524277208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.889730375",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/outer-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.98",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/terminal-projection.json",
+        "publicPointer": "/duration_s",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.524277208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/cleanup-projection.json",
+        "publicPointer": "/collectorSeconds",
+        "sourcePointer": "/collectorSeconds",
+        "sourceRecord": "root-closeout.json"
+      },
+      {
+        "originalJSONNumber": "0.98",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/terminalDurationSeconds",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.889730375",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/outerDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.524277208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/collectorDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      }
+    ],
+    "originalOperationReplayed": false,
+    "productAcceptance": false,
+    "recipeArchiveSHA512Verified": false,
+    "redirectDestinationRetainedOrInferred": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "responseBodyBytes": 0,
+    "resultCommit": "30fb1430762e21301787e6b2ea57af087235ab78",
+    "retries": 0,
+    "rootIntake": "docs/runtime/linux/llhttp-archive-failure-20261209/root-intake.json",
+    "safeFieldMappings": 181,
+    "sourceCustodyQualified": false,
+    "status": "FIRST_HTTP302_FAILURE_RETAINED",
+    "totalLiteralRows": 266,
+    "unresolved": 31
+  },
+  "custodyAfter": 235,
+  "custodyBefore": 235,
+  "distributionAllowed": false,
+  "exactFloatTokenMappings": 8,
+  "failedArchiveRemainsUnresolved": true,
+  "files": [
+    {
+      "bytes": 2655,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "c016020567716296c39bb0bba5eb2f0e33a10ec7"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/README.md",
+      "sha256": "ea23c5482a3aec23a12bbd942765c8a7dfee10b5b4b7ecda717f5cad00d1a54e"
+    },
+    {
+      "bytes": 8418,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "b096580d74c0120e89af63e538c1a9dc61bd01e5"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/canonical-source-references.json",
+      "sha256": "20e751685d98404b767a179e3729c9131ba9bd3b90b746b63323c001c935c964"
+    },
+    {
+      "bytes": 1783,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "2a3a46b9c5fbc9002a1a4773a2b48bc08620be67"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/capture/capture-manifest-projection.json",
+      "sha256": "de26a797fbf0c9174095623fc50596bbd85b4d77463808878a834ec9c069d8c7"
+    },
+    {
+      "bytes": 624,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "e9593d3e10fde3a962bf874473a7841fef3779fb"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/capture/http-failure-projection.json",
+      "sha256": "e04e54cb8644216d602787282413eb414b1fd29ee0810162d31e0ebb0fdeab1d"
+    },
+    {
+      "bytes": 3840,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "f9e6a6c5549e31f80f638b2d6c261ee60ba01f2a"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/capture/receipt-projection.json",
+      "sha256": "2a3ad5a7818c6fcf4ce30e17f621e4827ada7f5545b56acad2c8f75e77f21fc2"
+    },
+    {
+      "bytes": 2184,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "a4264cee57207985e0ddc869385c39775fec47bc"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/closure.json",
+      "sha256": "113995d7ff419741c26830d377598d6f512294f3db522d69a4d901f59cdc8ffb"
+    },
+    {
+      "bytes": 2288,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "a45a2654e4f91c4b86b1a8625694fd09c52c6496"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/dispatch/authorization-projection.json",
+      "sha256": "b4802db73cdcb373826b75dfcf81d231125a57722ea4c86d0190ed6208915d47"
+    },
+    {
+      "bytes": 1999,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "b0427fed7f28500c728e9f03d4f564c546143981"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/dispatch/cleanup-projection.json",
+      "sha256": "55fa5db12411c460e8ea4138f2ffc3788137b1a57d45c1f8a78cfb6130dbaed1"
+    },
+    {
+      "bytes": 1362,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "7912d56392d6f15e0d434249c6d9c9a5b4df015c"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/dispatch/outer-projection.json",
+      "sha256": "a75286d5d7f55eca69f43357271700652bd8436ec36bf41256517e0fb4aecd00"
+    },
+    {
+      "bytes": 501,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "5c3a845234d442b6f520a4c63bc47eb6a3af05b0"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/dispatch/terminal-projection.json",
+      "sha256": "155b856534808d7ccf38bb919ce5551446289e1dd57b9c4763718c93ae071946"
+    },
+    {
+      "bytes": 4090,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "a0d2fb1c5cb4b2a3b8c068a72a5e63882c0162e7"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/ledger-delta.json",
+      "sha256": "8e4e9653b80caced3815ccd17fc4cf28b26ef9d8bec99a3a930b7c0b13175533"
+    },
+    {
+      "bytes": 2547,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "b13e5b04dcf6926313af541fd8f3a3d414e6ddc5"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/manifest.json",
+      "sha256": "d077a1f3540ae83204693a280f8ce05702b727c75fbb7382ecbb1bd39e39010a"
+    },
+    {
+      "bytes": 2723,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "f681b5ae8f87d351d90ef33b450fc976cf0a0ad7"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/privacy-and-history.json",
+      "sha256": "c437ac37ab9f7d507f3f5eba6b94381550816bb4181bbe95e089d5b1c6487d3c"
+    },
+    {
+      "bytes": 3608,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "e88fcbcb1ce2e866bd16a0cd5a701c1da2290c8c"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/private-record-identities.json",
+      "sha256": "a559c07653ac93e6d33eb4ef25cd2dce12cc45b40f703be8c34cc0eca12bf3af"
+    },
+    {
+      "bytes": 49777,
+      "origin": {
+        "commit": "30fb1430762e21301787e6b2ea57af087235ab78",
+        "gitBlobID": "a14587b2851bf835d6453fd4830696a95823ea36"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/projection-correspondence.json",
+      "sha256": "eff59c8f89c830daebb3091fac0bc0357bbfdfb59b71d4c97b1eb52d87373ad1"
+    },
+    {
+      "bytes": 12753,
+      "origin": {
+        "independentSafePeer": "llhttp-archive-failure-result-review.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/result-review/llhttp-archive-failure-result-review.json",
+      "sha256": "5900239a3b17cdeb94b8e63118391d15c624707f80f0a23c04c6440507bd5e9d"
+    },
+    {
+      "bytes": 317,
+      "origin": {
+        "independentSafePeer": "manifest.json"
+      },
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/result-review/manifest.json",
+      "sha256": "f05a68b31829f0eb74358df59300cd71eb715163cd4d5eb2468eaa929dc58a57"
+    }
+  ],
+  "fullAncestorIntake": false,
+  "historicalSourceCustody": 235,
+  "independentPeerFiles": 2,
+  "independentResultPeerManifestSHA256": "f05a68b31829f0eb74358df59300cd71eb715163cd4d5eb2468eaa929dc58a57",
+  "independentResultPeerSHA256": "5900239a3b17cdeb94b8e63118391d15c624707f80f0a23c04c6440507bd5e9d",
+  "legalClearance": false,
+  "newDistinctCustodyRows": 0,
+  "newRequestsOrCollectorRuns": 0,
+  "noOtherDeclaredInputsRecounted": true,
+  "parentRootCommit": "97179508b6b738192e9e50b841e42739da28cfc1",
+  "payloadBytes": 101469,
+  "payloadFiles": 17,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "rawOperationalPrivateDataExcluded": true,
+  "rawResponseBodyNotReopenedOrPublished": true,
+  "resultManifestSHA256": "d077a1f3540ae83204693a280f8ce05702b727c75fbb7382ecbb1bd39e39010a",
+  "resultMappingCount": 181,
+  "retainedUTC": "2026-12-09T09:14:33.065365+00:00",
+  "safeResultCommit": "30fb1430762e21301787e6b2ea57af087235ab78",
+  "safeResultFiles": 15,
+  "safeResultParent": "f2c3b5bc0f5b79b9f09422e27225f7f22e1bffe1",
+  "schema": 1,
+  "securityClearance": false,
+  "sourceOwnerWorktreeModified": false,
+  "sourceResultClosureSHA256": "113995d7ff419741c26830d377598d6f512294f3db522d69a4d901f59cdc8ffb",
+  "sourceResultLedgerSHA256": "8e4e9653b80caced3815ccd17fc4cf28b26ef9d8bec99a3a930b7c0b13175533",
+  "sourceTime235Historical234AndPendingLabelsPreserved": true,
+  "status": "ORIGINAL_LLHTTP_FIRST_HTTP302_FAILURE_RETAINED_AFTER_INDEPENDENT_REVIEW_NO_NEW_CUSTODY",
+  "totalOriginalLiteralRows": 266,
+  "unresolved": 31
+}

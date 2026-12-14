@@ -1,0 +1,81 @@
+{
+  "events": [
+    {
+      "classification": "STOPPED_AT_OWNER_REFERENCE_EQUALITY_ASSERTION_BEFORE_PUBLICATION",
+      "durationSeconds": 1.7,
+      "event": "Initial freshness audit",
+      "exitCode": 1,
+      "finishedUTC": "2026-12-09T03:29:32.718804+00:00",
+      "jobID": "job_4556f7ac9c9c",
+      "newTestExecutionEstablished": false,
+      "retainedTerminal": {
+        "bytes": 745,
+        "rawContentIncluded": false,
+        "record": "first-audit-job",
+        "sha256": "c825d0ddf1c8bf91732316e8d19dcd0b6f7bb9277583dda7395c4c1d14775ddb"
+      },
+      "startedUTC": "2026-12-09T03:29:31.023190+00:00",
+      "status": "failed"
+    },
+    {
+      "classification": "SOURCE_TREE_AND_SIX_SELECTED_INPUTS_QUALIFIED_WITHOUT_TEST_REPLAY",
+      "durationSeconds": 1.16,
+      "event": "Separate owner source reconciliation",
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T03:32:19.789954+00:00",
+      "jobID": "job_24fb8e8f4a03",
+      "newTestExecutionEstablished": false,
+      "retainedTerminal": {
+        "bytes": 16459,
+        "rawContentIncluded": false,
+        "record": "reconciliation-job",
+        "sha256": "c36a4dcdf3e5cb0d1e300db33c27b10db677804c3837012a3c90c04a6f8b8946"
+      },
+      "startedUTC": "2026-12-09T03:32:18.632332+00:00",
+      "status": "succeeded"
+    },
+    {
+      "classification": "AUDIT_PASSED_WITH_PUBLISHED_FALSE_RETAINED_UNCHANGED",
+      "durationSeconds": 2.14,
+      "event": "Separate accepted publication audit",
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T03:35:22.979457+00:00",
+      "jobID": "job_1f845cbd57e1",
+      "newTestExecutionEstablished": false,
+      "retainedTerminal": {
+        "bytes": 44782,
+        "rawContentIncluded": false,
+        "record": "accepted-audit-job",
+        "sha256": "4d3f635758c66040a0b3a9ba70bb224ed87402ed2b4c5215940e3a8402d4f790"
+      },
+      "startedUTC": "2026-12-09T03:35:20.844228+00:00",
+      "status": "succeeded"
+    },
+    {
+      "classification": "NORMAL_FAST_FORWARD_AND_DRAFT_PR_BODY_READBACK_VERIFIED",
+      "durationSeconds": 6.42,
+      "event": "Single actual publication",
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T03:36:10.777701+00:00",
+      "jobID": "job_e6fc8627fd72",
+      "newTestExecutionEstablished": false,
+      "retainedTerminal": {
+        "bytes": 1043,
+        "rawContentIncluded": false,
+        "record": "publication-job",
+        "sha256": "6a24b9b673dbab47235bcc211f047204e7285f2ed33f739e718ed4e8068843e8"
+      },
+      "startedUTC": "2026-12-09T03:36:04.359774+00:00",
+      "status": "succeeded"
+    }
+  ],
+  "firstFailure": {
+    "exceptionTracePathsOmitted": true,
+    "failureExpression": "assert {row[1]:row[0] for row in ownerRows}==ownerExpected",
+    "laterOperationsAreDistinct": true,
+    "preservedAsFailed": true
+  },
+  "noHistoricalRecordRewritten": true,
+  "schema": 1,
+  "scope": "Chronology projected only from the four already retained terminals. No job/ref/API query was made by this closure."
+}

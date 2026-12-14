@@ -1,0 +1,697 @@
+{
+  "actualExecution": {
+    "actualArgv": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+      "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "--execute-authorized-once",
+      "--expected-commit",
+      "579a452ef1b8d75661f8226527f3373d410ff212",
+      "--expected-plan-sha256",
+      "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+    ],
+    "actualRecordedEnvironment": {
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONNOUSERSITE": "1",
+      "TMPDIR": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81/tmp"
+    },
+    "collector": {
+      "finishedUTC": "2026-12-08T23:26:08.711585+00:00",
+      "seconds": 1.560167208,
+      "startedUTC": "2026-12-08T23:26:07.151430+00:00",
+      "status": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 5992,
+        "sha256": "d21f4b041aec5159a7e7ed6bf4a2ae2b1ded02ef1de50620cc1ad837d9eba0b6"
+      },
+      "workSeconds": 1.559955625
+    },
+    "dispatcher": {
+      "actions": [],
+      "exitCode": 0,
+      "finishedUTC": "2026-12-08T23:26:08.831662+00:00",
+      "ownedLeaderExited": true,
+      "record": {
+        "bytes": 1946,
+        "path": "dispatch/dispatch-result.json",
+        "sha256": "d251cbc927aaeaf5a08f81d62e0954ad6d1e45c57aebd1825afab25175897468"
+      },
+      "retryCount": 0,
+      "seconds": 1.8836528339999998,
+      "startedUTC": "2026-12-08T23:26:06.947849+00:00"
+    },
+    "jobID": "job_67ef132f6b60",
+    "parsedTerminalOutputEqualsActualDispatchResult": true,
+    "request": {
+      "HTTPStatus": 200,
+      "alternateURLs": 0,
+      "completeEntityBodyRecorded": true,
+      "count": 1,
+      "elapsedSecondsFromSavedWallTimes": 1.275385,
+      "entityBytesNotHTTPFraming": true,
+      "finishedUTC": "2026-12-08T23:26:08.665679+00:00",
+      "redirects": 0,
+      "retries": 0,
+      "safeHeaders": [
+        [
+          "Date",
+          "Tue, 08 Dec 2026 23:26:07 GMT"
+        ],
+        [
+          "Last-Modified",
+          "Thu, 03 Jul 2025 20:00:14 GMT"
+        ],
+        [
+          "ETag",
+          "\"342dfa-6390bd36c46c0\""
+        ],
+        [
+          "Content-Length",
+          "3419642"
+        ],
+        [
+          "Content-Type",
+          "application/x-gzip"
+        ]
+      ],
+      "startedUTC": "2026-12-08T23:26:07.390294+00:00",
+      "url": "https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz"
+    },
+    "resultMeaning": "One originally authorized source-custody request completed successfully. No package build, source execution, original runtime, Simulator or security behavior was executed by this unit.",
+    "rootAuthorizedAtUTC": "2026-12-08T23:25:47.732125+00:00",
+    "sentinel": {
+      "exitCode": 0,
+      "finishedUTC": "2026-12-08T23:26:08.835905+00:00",
+      "outputTruncated": false,
+      "seconds": 2.05,
+      "startedUTC": "2026-12-08T23:26:06.781520+00:00",
+      "status": "succeeded",
+      "terminalRecord": {
+        "bytes": 2562,
+        "path": "dispatch/sentinel-job.json",
+        "sha256": "7ea6955e0b5a0d5beba401207c9fdfc0f18f4a43bb0595702f366238e84bd221"
+      },
+      "timeoutSeconds": 640
+    },
+    "stdoutReceiptAndIdentityAttachment": {
+      "parsedReceiptEqualsExactRetainedReceiptAfterRemovingOnlyReceiptIdentity": true,
+      "receiptIdentity": {
+        "bytes": 6714,
+        "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+      },
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 5992,
+      "stdoutSHA256": "d21f4b041aec5159a7e7ed6bf4a2ae2b1ded02ef1de50620cc1ad837d9eba0b6"
+    }
+  },
+  "additiveLedger": {
+    "appendLoopEvaluated": false,
+    "archiveReceiptBinding": {
+      "bytes": 6714,
+      "path": "capture/receipt.json",
+      "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+    },
+    "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+    "filename": "readline-8.3.tar.gz",
+    "literalChecksumRowAccounting": {
+      "archiveFilenameHintsWithoutCustodyAfter": 36,
+      "archiveFilenameHintsWithoutCustodyBefore": 37,
+      "originalFrozenWithReferencedCustody": 76,
+      "total": 266,
+      "withReferencedCustodyAfter": 93,
+      "withReferencedCustodyBefore": 92,
+      "withoutReferencedCustodyAfter": 173,
+      "withoutReferencedCustodyBefore": 174
+    },
+    "newDistinctRows": 1,
+    "originalSourceLedger": {
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    "precedingDeltaHashAndCountsMatchSavedAcceptedUNIT6Review": true,
+    "precedingUNIT6AcceptedReview": {
+      "bytes": 33280,
+      "path": "musl-unit6-result-review.json",
+      "reusedWithoutCollectorOrSourceReplay": true,
+      "sha256": "4be2cfa82863ad22c0ad39274c153a9d7785dc46a25eb2822fe701ecf14689dd"
+    },
+    "precedingUNIT6Delta": {
+      "bytes": 9468,
+      "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+      "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+    },
+    "priorSnapshotModified": false,
+    "qualification": "One archive custody reference advances the literal checksum ledger from 92 to 93 of 266; 173 rows remain without referenced custody, including five readline declarations. The original 76-row snapshot is unchanged. Conditional inputs, build recipes/toolchains, complete notices and corresponding-source obligations remain separate.",
+    "record": {
+      "bytes": 3598,
+      "matchesFrozenGitBlob": true,
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+      "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+    },
+    "remainingAppendedUpstreamPatchDeclarations": 3,
+    "remainingReadlineDeclaredInputs": [
+      {
+        "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+        "filename": "fix-ncurses-underlinking.patch"
+      },
+      {
+        "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+        "filename": "inputrc"
+      },
+      {
+        "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+        "filename": "readline83-001.patch"
+      },
+      {
+        "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+        "filename": "readline83-002.patch"
+      },
+      {
+        "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+        "filename": "readline83-003.patch"
+      }
+    ],
+    "remainingStaticLocalInputs": 2,
+    "sourceDeclarationsReparsed": false
+  },
+  "archiveAndRecipeBinding": {
+    "archiveGlobalPAXCommentObserved": null,
+    "checksumRelation": "Executed receipt records that the complete entity SHA512 equals the exact retained Alpine recipe declaration. Its SHA256 is the actual downloaded-byte identity. Root source review already authenticated the recipe/API/ref/Git-blob bindings; this review compares those recorded identities without new metadata or archive reads.",
+    "claimLimit": "Recipe-checksum custody is distinct from an upstream signature, complete installed-source reconstruction, or source-to-binary equivalence.",
+    "installedPackage": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-3.0-or-later",
+        "name": "readline",
+        "version": "8.3.3-r1"
+      }
+    ],
+    "installedVersion": "8.3.3-r1",
+    "literalVersionExpansion": {
+      "derivedMyver": "8.3",
+      "originalAssignment": "_myver=${pkgver%.*}",
+      "pkgver": "8.3.3",
+      "resultURL": "https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz",
+      "shellEvaluated": false
+    },
+    "qualifiedOriginalArchive": {
+      "bytes": 3419642,
+      "filename": "readline-8.3.tar.gz",
+      "privatePath": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz",
+      "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+      "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+    },
+    "receivedEntityIdentity": {
+      "bytes": 3419642,
+      "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+      "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+    },
+    "recipe": {
+      "aportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+      "officialResponseSHA256": "6c871902c64d0c74f896481e9c5dffd629216f17391904a59f8a9a916bc9584b",
+      "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "referenceBindingRecord": {
+        "bytes": 2787,
+        "path": "capture/reference-bindings.json",
+        "sha256": "417f1655808dd8b516ac1d903e7f3f05fb07e7ab48f402eb01134647cbf64bb8"
+      },
+      "sevenReferencesEqualRootSourceReviewRecords": true
+    },
+    "reviewerArchiveReadHashOrParse": false,
+    "signatureVerified": false,
+    "sourceArchiveVersion": "8.3",
+    "sourceGitRevision": null,
+    "sourceGitRevisionAsserted": false
+  },
+  "blockingFindings": [],
+  "boundsAndResources": {
+    "collectorFinalStorage": {
+      "allocatedBytes": 3518464,
+      "logicalBytes": 3508309
+    },
+    "collectorPeakStageStorage": {
+      "allocatedBytes": 11829248,
+      "logicalBytes": 11816533
+    },
+    "custodyLogicalAndAllocatedBytes": {
+      "allocatedBytes": 3616768,
+      "excludesManifest": true,
+      "logicalBytes": 3574012
+    },
+    "hostFreeBytesAtCollectorStart": 25169920000,
+    "hostFreeBytesAtRootPreflight": 22716895232,
+    "measurementQualification": "The elapsed values describe source custody. Stage storage and separate free-space snapshots are not continuous host memory/energy telemetry or runtime-performance measurements; no cause for free-space changes is inferred.",
+    "observedWithinCaps": {
+      "compressedBytes": {
+        "cap": 8388608,
+        "observed": 3419642
+      },
+      "expandedBytesIncludingHeadersAndPadding": {
+        "cap": 67108864,
+        "observed": 8308224
+      },
+      "inventoryBytes": {
+        "cap": 8388608,
+        "observed": 34601
+      },
+      "logicalMembers": {
+        "cap": 10000,
+        "observed": 173
+      },
+      "noticeBytes": {
+        "cap": 4194304,
+        "observed": 43293
+      },
+      "noticeFiles": {
+        "cap": 32,
+        "observed": 2
+      },
+      "peakOwnedAllocatedBytes": {
+        "cap": 100663296,
+        "observed": 11829248
+      },
+      "physicalHeaders": {
+        "cap": 10000,
+        "observed": 173
+      }
+    },
+    "originalReviewedCaps": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "timeBoundsSatisfiedInRecordedOutcome": true
+  },
+  "cleanup": {
+    "cleanupRecord": {
+      "bytes": 305,
+      "path": "dispatch/cleanup-observation.json",
+      "sha256": "1b6307c02bf5f03327b42d43e473a8a98143809bbb97a071af926b8d9d840c99"
+    },
+    "normallyReapedOwnedLeader": 35094,
+    "recordedPGID": 35094,
+    "reviewerProcessQueries": 0,
+    "savedLaterTargetedObservation": {
+      "capturedUTC": "2026-12-08T23:27:36.037492+00:00",
+      "pid": 35094,
+      "psExit": 1,
+      "psOutput": "",
+      "psStderr": "",
+      "scope": "One saved post-terminal owned leader observation only; normal reap is original outer evidence. No all-host process claim.",
+      "signalsByObserver": 0,
+      "tmpEntries": []
+    },
+    "scope": "Original normal reap plus one already saved later observation of the owned PID. No host-wide process absence, historical start-time proof, or new cleanup action is claimed.",
+    "signalsSent": 0,
+    "temporaryDirectoryEmptyRecorded": true
+  },
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "custodyAndMapping": {
+    "all21CopiedTextEvidenceRowsMatchPublicManifest": true,
+    "allFiveRootReviewReferenceHashesMatchRetainedPublicCopies": true,
+    "archiveReplicaStatus": "Root owns any separate transfer and destination-hash evidence; this review does not assert a replica from the result records alone.",
+    "archiveUnchangedDuringOriginalCustodyReadRecorded": true,
+    "private": {
+      "allocatedBytes": 3616768,
+      "archiveOriginalCustodyStat": {
+        "bytes": 3419642,
+        "inode": 133523438,
+        "mtimeNanoseconds": 1796772368665581887
+      },
+      "filesExcludingManifest": 20,
+      "logicalBytes": 3574012,
+      "privateCustodyReadOrTransferRepeatedByReviewer": false,
+      "privateOnlyClassification": [
+        "one original archive",
+        "two owned storage markers"
+      ],
+      "privateOnlyCount": 3,
+      "publicMappedTextCount": 17,
+      "publicMappings": [
+        {
+          "bytes": 7776,
+          "privatePath": "capture/frozen-plan.json",
+          "publicPath": "capture/frozen-plan.json",
+          "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+        },
+        {
+          "bytes": 34601,
+          "privatePath": "capture/members.jsonl",
+          "publicPath": "capture/members.jsonl",
+          "sha256": "bd7378fdcbb83b6eec6035a3ebd2ae9f8613254930ca1088c085bea79cd6c296"
+        },
+        {
+          "bytes": 35147,
+          "privatePath": "capture/notice-text/0000.txt",
+          "publicPath": "capture/notice-text/0000.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "bytes": 8146,
+          "privatePath": "capture/notice-text/0001.txt",
+          "publicPath": "capture/notice-text/0001.txt",
+          "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+        },
+        {
+          "bytes": 210,
+          "privatePath": "capture/one-request-marker.json",
+          "publicPath": "capture/one-request-marker.json",
+          "sha256": "c762cd3849f2a3eac6501bf775fdb762a7a9b16b9288f4a1af258dc2f96ab56b"
+        },
+        {
+          "bytes": 6714,
+          "privatePath": "capture/receipt.json",
+          "publicPath": "capture/receipt.json",
+          "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+        },
+        {
+          "bytes": 2787,
+          "privatePath": "capture/reference-bindings.json",
+          "publicPath": "capture/reference-bindings.json",
+          "sha256": "417f1655808dd8b516ac1d903e7f3f05fb07e7ab48f402eb01134647cbf64bb8"
+        },
+        {
+          "bytes": 305,
+          "privatePath": "dispatch/cleanup-observation.json",
+          "publicPath": "dispatch/cleanup-observation.json",
+          "sha256": "1b6307c02bf5f03327b42d43e473a8a98143809bbb97a071af926b8d9d840c99"
+        },
+        {
+          "bytes": 22100,
+          "privatePath": "dispatch/closeout-reader.py",
+          "publicPath": "dispatch/closeout-reader.py",
+          "sha256": "779082305fa3d3588533f8dfae7fdd482ad33fc5317a68dcd0f1ceea0e48927a"
+        },
+        {
+          "bytes": 0,
+          "privatePath": "dispatch/collector.stderr",
+          "publicPath": "dispatch/collector.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 5992,
+          "privatePath": "dispatch/collector.stdout",
+          "publicPath": "dispatch/collector.stdout",
+          "sha256": "d21f4b041aec5159a7e7ed6bf4a2ae2b1ded02ef1de50620cc1ad837d9eba0b6"
+        },
+        {
+          "bytes": 1946,
+          "privatePath": "dispatch/dispatch-result.json",
+          "publicPath": "dispatch/dispatch-result.json",
+          "sha256": "d251cbc927aaeaf5a08f81d62e0954ad6d1e45c57aebd1825afab25175897468"
+        },
+        {
+          "bytes": 1457,
+          "privatePath": "dispatch/dispatch-start.json",
+          "publicPath": "dispatch/dispatch-start.json",
+          "sha256": "29e9882f5568702ecdf1c44a047a9b601484130ac7aee75ce42c9ef5ea85dd2a"
+        },
+        {
+          "bytes": 4355,
+          "privatePath": "dispatch/dispatch.py",
+          "publicPath": "dispatch/dispatch.py",
+          "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+        },
+        {
+          "bytes": 8257,
+          "privatePath": "dispatch/root-review.json",
+          "publicPath": "root-review/source-review.json",
+          "sha256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        },
+        {
+          "bytes": 2562,
+          "privatePath": "dispatch/sentinel-job.json",
+          "publicPath": "dispatch/sentinel-job.json",
+          "sha256": "7ea6955e0b5a0d5beba401207c9fdfc0f18f4a43bb0595702f366238e84bd221"
+        },
+        {
+          "bytes": 11835,
+          "privatePath": "dispatch/source-delta.patch",
+          "publicPath": "root-review/source-delta.patch",
+          "sha256": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+        }
+      ],
+      "rootReviewReferences": 5
+    },
+    "privateCustodyArchiveMethod": "One whole-file SHA256 custody read; no gzip/tar parsing or SHA512 replay.",
+    "privateCustodyRecord": {
+      "bytes": 8458,
+      "path": "capture/custody-manifest.json",
+      "sha256": "fe08b593af69834bad3df24d26cd05e4fcb216ef5bb2897eae539e60c90a0b47"
+    },
+    "privateHashClaimsAreInherited": "Private archive SHA/stat checks are attributed to the saved owner custody receipt. Only public retained text and frozen Git-blob parity were checked anew here.",
+    "privateReadOnlyStatus": "Owner closure states the private roots were closed read-only and pinned. This reviewer did not probe live permissions.",
+    "public": {
+      "allBlobsAndManifestMatches": true,
+      "containsCompressedArchive": false,
+      "payloadBytes": 195983,
+      "payloadFiles": 24,
+      "totalBytesIncludingManifest": 200134,
+      "totalFilesIncludingManifest": 25
+    },
+    "rootReviewDirectoryMutatedRecorded": false
+  },
+  "disposition": "RETAINED_UNIT7_SINGLE_REQUEST_SOURCE_CUSTODY_RESULT_CONSISTENT; COMPLETENESS_AND_ALL_PRODUCT_LEGAL_SECURITY_GATES_REMAIN_OPEN",
+  "frozenIdentity": {
+    "all25WorkingTextFilesMatchFrozenGitBlobs": true,
+    "approvedAndActualOuterHaveSameSHA256": true,
+    "closure": {
+      "bytes": 9897,
+      "matchesFrozenGitBlob": true,
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/closure.json",
+      "sha256": "c397a7272667bc6a2671c58e5da6c795a5ce9a312e8bcc4a44361b14104be8d4"
+    },
+    "collectorSHA256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+    "frozenTextBytes": 200134,
+    "frozenTextFiles": 25,
+    "ledgerDelta": {
+      "bytes": 3598,
+      "matchesFrozenGitBlob": true,
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+      "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+    },
+    "manifest": {
+      "bytes": 4151,
+      "matchesFrozenGitBlob": true,
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/manifest.json",
+      "sha256": "3fa8b1dea9807a4748a475c548d5b46b16f89e41bad16a45d9c6260a618d31dd"
+    },
+    "manifestPayloadBytes": 195983,
+    "manifestPayloads": 24,
+    "observationTimesUTC": [
+      "2026-12-08T23:32:45.808717+00:00",
+      "2026-12-08T23:33:29.274773+00:00",
+      "2026-12-08T23:34:09.040318+00:00"
+    ],
+    "originalDispatchRoot": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81",
+    "originalInputRoot": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+    "outerSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "planSHA256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+    "prefix": "docs/runtime/linux/readline-source-unit7-20261208/execution",
+    "receipt": {
+      "bytes": 6714,
+      "matchesFrozenGitBlob": true,
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/capture/receipt.json",
+      "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+    },
+    "recordedSourceAndPlanUnchangedAfter": true,
+    "resultCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+    "reviewedAndExecutedControllerCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "worktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+  },
+  "gatesAndLimits": {
+    "G0Approved": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "fullBuildInputCoverage": false,
+    "legalClearance": false,
+    "noticeCompleteness": false,
+    "ordinarySourceCustodyRecorded": true,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceBinaryEquivalence": false,
+    "sourcePatchesApplied": false,
+    "sourceShellEvaluated": false,
+    "vulnerabilityOrSecurityBehaviorExecuted": false
+  },
+  "owner": "/root/mac2_inventory",
+  "recordedInventoryAndNotices": {
+    "allNoticeTextHashesMatchTheirSavedMemberAndReceiptRecords": true,
+    "duplicateSavedPaths": 0,
+    "expandedBytesIncludingHeadersAndPadding": 8308224,
+    "extensionHeaders": 0,
+    "gzipCRCAndLengthCheckedByOriginalCollector": true,
+    "links": 0,
+    "memberInventoryRecord": {
+      "bytes": 34601,
+      "path": "capture/members.jsonl",
+      "sha256": "bd7378fdcbb83b6eec6035a3ebd2ae9f8613254930ca1088c085bea79cd6c296"
+    },
+    "membersExtracted": 0,
+    "notASecondArchiveParse": "Member counts and notice matches were checked against saved JSONL/text records only. No compressed source bytes were reopened.",
+    "noticeCandidates": [
+      {
+        "matchingSavedMemberRecords": [
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "offset": 936960,
+            "path": "readline-8.3/COPYING",
+            "payloadOffset": 937472,
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+            "type": "0"
+          }
+        ],
+        "receipt": {
+          "archivePath": "readline-8.3/COPYING",
+          "bytes": 35147,
+          "retainedPath": "notice-text/0000.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        "retainedText": {
+          "bytes": 35147,
+          "path": "capture/notice-text/0000.txt",
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        "textPrefix": "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>\n Everyone is per"
+      },
+      {
+        "matchingSavedMemberRecords": [
+          {
+            "bytes": 8146,
+            "mode": 420,
+            "offset": 1132544,
+            "path": "readline-8.3/README",
+            "payloadOffset": 1133056,
+            "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c",
+            "type": "0"
+          }
+        ],
+        "receipt": {
+          "archivePath": "readline-8.3/README",
+          "bytes": 8146,
+          "retainedPath": "notice-text/0001.txt",
+          "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+        },
+        "retainedText": {
+          "bytes": 8146,
+          "path": "capture/notice-text/0001.txt",
+          "sha256": "c66390595e51c1ab99aeac37ee9cd5f7cd652e1ee5da86dea7682f769205e57c"
+        },
+        "textPrefix": "Introduction\n============\n\nThis is the Gnu Readline library, version 8.3.\n\nThe Readline library provides a set of functions for use by applications\nthat allow users to edit command"
+      }
+    ],
+    "noticeCount": 2,
+    "noticeInterpretation": "COPYING and root README are retained notice candidates. Their presence is not legal clearance or proof of complete per-file notices.",
+    "noticeInventoryComplete": false,
+    "noticeTotalBytes": 43293,
+    "physicalHeaders": 173,
+    "recordTypes": {
+      "directories": 8,
+      "regularFiles": 165
+    },
+    "retainedJSONLRecords": 173
+  },
+  "reviewActivity": {
+    "derivationExitCode": 0,
+    "mechanicalBindingReceipt": {
+      "bytes": 10807,
+      "path": "../readline-unit7-result-observations/derived-unit7-result-bindings.json",
+      "sha256": "a757421e5dfb4834265e5eeb9f96659daa71683d4fb0b7916c983f0ad31fe969"
+    },
+    "observationFiles": [
+      {
+        "bytes": 35708,
+        "path": "../readline-unit7-result-observations/frozen-primary-records.json",
+        "sha256": "3cbab91486ee342ea5f234bfdf0b06ed5d7d0b24b78ad959a2aad51deadcbae3"
+      },
+      {
+        "bytes": 43056,
+        "path": "../readline-unit7-result-observations/frozen-dispatch-attribution-and-manifest-parity.json",
+        "sha256": "6c50db31dfc6cac61e5ae6f2a198f68a224f87d871068616ce3cbed73454c823"
+      },
+      {
+        "bytes": 15837,
+        "path": "../readline-unit7-result-observations/frozen-custody-member-and-notice-records.json",
+        "sha256": "c0645e84736b1c260c012bb1814ff03c0a46791103a123034c066d2fd4b41e62"
+      }
+    ],
+    "operations": {
+      "archiveReadOrHash": 0,
+      "collectorImportOrExecution": 0,
+      "gzipTarParse": 0,
+      "jobQuery": 0,
+      "native": 0,
+      "processProbe": 0,
+      "request": 0,
+      "signature": 0,
+      "sourceStaticReanalysis": 0,
+      "test": 0
+    },
+    "optionalDisplayFieldQualification": {
+      "field": "savedDeclaredSizeTotal",
+      "reason": "The optional display aggregation used absent size instead of actual bytes. It is not a payload-size or expanded-size measurement and is excluded. The authoritative expansion value is the unchanged executed receipt; no archive or member parser is replayed.",
+      "returned": 0
+    },
+    "priorRootSourceReaderHistory": "The already retained root review contains its own pre-source-review reading/transport corrections. They remain attributed to root and are not collector failures or repeated by this reviewer.",
+    "retention": "Root retains this peer bundle once with the original relative observation layout. No owner closure or historical preparation field is rewritten."
+  },
+  "reviewClosedAtUTC": "2026-12-08T23:37:08.151493+00:00",
+  "reviewer": "/root/quality_upstream",
+  "rootOwnsPeerRetentionArchiveReplicationAndPublication": true,
+  "schema": 1,
+  "scope": {
+    "actualActivity": "Three bounded observations of frozen Git/text records, followed by local saved-record consistency comparisons. No live operation or original archive was reopened.",
+    "assigned": "Review only frozen UNIT7 actual retained result after the independent root source review; verify attribution, custody, recorded bounds, cleanup and additive coverage.",
+    "attribution": "An attributed peer review of retained evidence, not a cryptographic signature or a second verification of the compressed archive.",
+    "notRepeated": [
+      "Root source review or AST derivation",
+      "Collector import or execution",
+      "HTTP request or source discovery",
+      "Whole archive read/hash or gzip/tar parsing",
+      "Signatures, tests or package/native operation",
+      "Process or job query",
+      "Archive replication"
+    ],
+    "sourceReviewReused": {
+      "bytes": 8257,
+      "path": "root-review/source-review.json",
+      "reviewer": "/root",
+      "sha256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+    },
+    "sourceReviewStatusIsHistorical": "The root source review and original frozen plan correctly retain their pre-execution NOT_RUN state; later receipts establish this one actual custody result without rewriting preparation."
+  },
+  "type": "Independent retained-record actual-result review",
+  "unit": "UNIT7_READLINE_ORIGINAL_SOURCE"
+}

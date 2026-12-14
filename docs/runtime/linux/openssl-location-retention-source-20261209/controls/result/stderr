@@ -1,0 +1,13 @@
+test_absent_location_keeps_zero_count_and_original_status_refusal (__main__.LocationRetentionControls) ... ok
+test_duplicate_equal_and_different_fields_keep_ordered_identities_only (__main__.LocationRetentionControls) ... ok
+test_original_302_prefix_and_200_body_guards_remain_in_force (__main__.LocationRetentionControls) ... ok
+test_original_header_cap_refuses_before_location_trace (__main__.LocationRetentionControls) ... ok
+test_single_empty_and_nonempty_values_are_retained_privately (__main__.LocationRetentionControls) ... ok
+test_unicode_and_json_escapes_preserve_the_returned_string (__main__.LocationRetentionControls) ... ok
+test_utf8_8192_boundary_is_inclusive_and_8193_is_not_truncated (__main__.LocationRetentionControls) ... ok
+test_write_failure_and_cancellation_propagate_without_receipt_identity (__main__.LocationRetentionControls) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.050s
+
+OK

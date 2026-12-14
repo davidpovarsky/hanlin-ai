@@ -1,0 +1,78 @@
+{
+  "createdAtUTC": "2026-12-09T02:23:06.455483+00:00",
+  "files": [
+    {
+      "bytes": 25526,
+      "path": "npm-pip-local-result-review.json",
+      "sha256": "39b1624bf65e302fc42c3b044f1dc91f26e41cc639905c418e61d3eae8cef431"
+    },
+    {
+      "bytes": 31679,
+      "path": "../observations/01-frozen-result-overview.json",
+      "sha256": "7c6c2ddd9e4b2b4df8cd26a33a00b4a7d0d4cd77e57a020359924f4c3f7eaf6d"
+    },
+    {
+      "bytes": 144230,
+      "path": "../observations/02-frozen-payload-record-map.json",
+      "sha256": "ba02efce00433b05c0ae079723ed1e71eab77069839ba497608f941fec3cbbd4"
+    },
+    {
+      "bytes": 761938,
+      "path": "../observations/03-canonical-and-ledger-reference-records.json",
+      "sha256": "7511d1c4dff13e87e8c5342b405c2fae91570aecfb9199d2a5e0a44b361db588"
+    },
+    {
+      "bytes": 40110,
+      "path": "../observations/04-record-schema-and-exact-row-observation.json",
+      "sha256": "e04642e0b23fb6c91ceb533f2b0163a6f300329ed7c25988ed09bf243a8e6f68"
+    },
+    {
+      "bytes": 12596,
+      "path": "../observations/05-independent-result-reconciliation.json",
+      "sha256": "21f956339680ad0f6b56926379c430e604d47697914b7d561aa63c9cf4110d04"
+    },
+    {
+      "bytes": 5033,
+      "path": "../observations/06-original-reader-execution-metadata.json",
+      "sha256": "cd07116b509075bec1badd1810e474b63d033d7700d10080651dc422670373ab"
+    },
+    {
+      "bytes": 2019,
+      "path": "../readers/01-frozen-result-overview.py",
+      "sha256": "5d0829a6b8eb817b39adb088c2a9bbb41df51181a7d9931b9c7435879195b2c4"
+    },
+    {
+      "bytes": 3725,
+      "path": "../readers/02-frozen-payload-record-map.py",
+      "sha256": "ddc182077a0562e341279d0f27ad1340367f3fd456c09d865614abf2e56ebef9"
+    },
+    {
+      "bytes": 3157,
+      "path": "../readers/03-canonical-and-ledger-reference-records.py",
+      "sha256": "810fcee331bae12353e5a842bc7944b68c8565283f198cb57e2ea9835682dcfe"
+    },
+    {
+      "bytes": 1674,
+      "path": "../readers/04-record-schema-and-exact-row-observation.py",
+      "sha256": "3793982a501d9447af140ea73886531ec6253d3ee7565ce9a148fb1c63f0b648"
+    },
+    {
+      "bytes": 297,
+      "path": "../readers/04b-marker-schema-display.py",
+      "sha256": "e1b0e09661c0e997bfb96fe9f559d9a0ad85b587b9c9423e76b7ed1949c1eadd"
+    },
+    {
+      "bytes": 20992,
+      "path": "../readers/05-independent-result-reconciliation.py",
+      "sha256": "753014dc770d1c1c1a618032b34bae6216d901b0f005fd7d2a3b148996b4ca78"
+    }
+  ],
+  "kind": "Attributed independent npm/pip retained-result review bundle",
+  "payloadBytes": 1052976,
+  "payloadFileCount": 13,
+  "report": "npm-pip-local-result-review.json",
+  "reportSHA256": "39b1624bf65e302fc42c3b044f1dc91f26e41cc639905c418e61d3eae8cef431",
+  "root": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81",
+  "schema": 1,
+  "scope": "Report and saved observations/readers only. Source-owner result and canonical source/peer/outer records remain unchanged; no collector or live operation repeated."
+}

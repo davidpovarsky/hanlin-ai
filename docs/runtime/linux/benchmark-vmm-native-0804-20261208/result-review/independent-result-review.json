@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "reviewedAtUTC": "2026-12-08 17:19:35 UTC",
+  "disposition": "RETAINED_EXECUTION_EVIDENCE_CONSISTENT",
+  "sourceCommitExecuted": "17ada23a476757a50d21fab56912ec35a18dd911",
+  "resultCommitReviewed": "91da43a7ac8438f88c198f14894408927bfede5c",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-benchmark-0804-source-ff770f81",
+  "campaignWorkspace": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81",
+  "scope": "Independent read-only consistency review of the single retained published0804 native/VMM host campaign; not a rerun, acceptance promotion or cryptographic signature.",
+  "execution": {
+    "created_at": 1796748648.2433562,
+    "duration_s": 139.17,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T16:53:08.854770+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_81c4639dbc87",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T16:50:49.684440+00:00",
+    "status": "succeeded",
+    "timeout_s": 960,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "immutableEvidence": {
+    "manifest": {
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/result-manifest.json",
+      "sha256": "53857d50f837aaed265b7bfac45a58f83a669395dee37719384a6c450a33405f",
+      "payloadCount": 806,
+      "payloadBytes": 6496015,
+      "allActualGitBlobsMatch": true,
+      "allWorkingTreeFileHashesMatch": true
+    },
+    "resultMarkdownSHA256": "4b723c9beeaac6e78811f74b77a83f8408b2452d44a31fc93f5f5c62d3530dc9",
+    "summarySHA256": "d63104abb76b059592f42932668240229c74ae38296287ac5fd2b6fc4c9df294",
+    "intakeSHA256": "4993d56bb8c9b86a0ebbce21102f8ff753f313f4243a04254a2778d1ce78e882",
+    "offlineCloseoutSHA256": "862d5edb871339f207e14dcf1a840eeb547dbcb3c319022d751e7d34ed0efb87",
+    "livePreflightSHA256": "541ce0ff3766b8e0ed98fef7dea7305e31280887ae8082c1219e4c4cc21c5be0",
+    "priorIndependentSourceReviewSHA256": "7ed3ffbd349e29d23672fdfc0583fef2febd7bcaa3b0cb0cfeb968233d7bc115",
+    "nativeRawSamplesSHA256": "98d928987846bf7b0b3b263b247264d06001a555ceabc95bc1699e18fc510743",
+    "vmmRawSamplesSHA256": "4dd3aa014dfb0de9d4caea78cc577dce66fc18aea974406d45020cf36fef47b2"
+  },
+  "independentObservations": {
+    "sourceAndManifest": {
+      "head": "91da43a7ac8438f88c198f14894408927bfede5c",
+      "worktreeStatus": "",
+      "fileCount": 806,
+      "totalBytes": 6496015,
+      "gitBlobAndManifestMismatches": []
+    },
+    "all14ControllerDependenciesMatchExecutedGitBlobs": true,
+    "actualRetainedBinaryBytesIndependentlyRehashed": {
+      "native": {
+        "bytes": 35142200,
+        "path": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+        "sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b"
+      },
+      "vmm": {
+        "bytes": 13930288,
+        "path": "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC",
+        "sha256": "ab8dcdef8ebbf70271b9da80bccc90b757aa690532f7aa0ee3d4587bedda7d53"
+      }
+    },
+    "nativeSourceBinding": {
+      "terminal": {
+        "job": {
+          "created_at": 1796748648.2433562,
+          "duration_s": 139.17,
+          "error": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-08T16:53:08.854770+00:00",
+          "host": "host_4b47bdb65d00e49d",
+          "id": "job_81c4639dbc87",
+          "notified": {
+            "resend": null,
+            "telegram": null
+          },
+          "notify_spec": {},
+          "output_truncated": false,
+          "read": true,
+          "severity": "info",
+          "source": "exec@host_4b47bdb65d00e49d",
+          "started_at": "2026-12-08T16:50:49.684440+00:00",
+          "status": "succeeded",
+          "timeout_s": 960,
+          "tool": "exec",
+          "type": "job_result"
+        },
+        "ok": true
+      },
+      "nativeSourceSHA256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+      "literalCount": 3,
+      "nativePackageSHA256": "795a6e57886b36efb8aa522d646560c03ed67657cbcf488d96dddc9b55e425c0",
+      "nativeResolvedSHA256": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b",
+      "nativeSpecSHA256": "c12b9974f6ab706321b3c56d3888067dfb9f84664643f9cbe2870d8d697a19c6",
+      "vmmLibPayload": {
+        "bytes": 18807192,
+        "sha256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe"
+      },
+      "nativeLibPayload": {
+        "bytes": 18807192,
+        "sha256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe"
+      },
+      "sourceReviewSHA256": "7ed3ffbd349e29d23672fdfc0583fef2febd7bcaa3b0cb0cfeb968233d7bc115"
+    },
+    "sharedCorePayload": {
+      "bytes": 18807192,
+      "sha256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+      "bothConsumedReceiptsAgree": true
+    },
+    "rawSuccess": {
+      "invocations": 70,
+      "warmupsPerRoute": 5,
+      "timedPerRoute": 30,
+      "exactIDsUnique": true,
+      "globalSequenceExactly0Through69": true,
+      "alternatingPairOrder": true,
+      "eachRouteFirstIn15TimedPairs": true,
+      "allJSONLSamplesMatchRetainedSampleJSON": true,
+      "all70StdoutParsedObjectsMatchOriginalReceipts": true,
+      "allRawOutputBase64AndSHA256Match": true,
+      "normalizedExpectedOutput": "HANLIN_SHARED_SHELL_SUM=50005000\n",
+      "normalization": "CRLF to LF only",
+      "originalGuestExitCode": 0,
+      "originalHostExitCode": 0,
+      "allOriginalStatusPassed": true,
+      "allJITEnabledFalse": true,
+      "allJITPreparedFalse": true,
+      "allInvocationTimeoutsAtMost45Seconds": true,
+      "noRecordedTimeoutOrExecutionParseError": true,
+      "invocationArgumentsAndStartTimesBound": true,
+      "externalLifetimeMatchesOriginalLauncherDuration": true,
+      "allRecordedMeasuredWindowsNonoverlapping": true,
+      "campaignSeconds": 118.25612470899999,
+      "campaignDeadlineSeconds": 600,
+      "noRecordedDeadlineOrSIGTERMRequest": true,
+      "cpuAndPeakRSSAndFootprintVerifiedFromAll70OriginalTimeLogs": true,
+      "storageMatchesRetainedPostInvocationAllocatedBlockRecords": true,
+      "all352ReferencedRawReceiptHashesAndLengthsMatch": true
+    },
+    "rootsAndCleanup": {
+      "uniqueClonePaths": 70,
+      "cloneDeviceInodeMatchesRetirement": 70,
+      "cloneAndRetirementOutsideTimedRegion": true,
+      "inheritedPrebootSnapshot": false,
+      "successfulRootsRetired": 70,
+      "ownershipID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "liveWatchdogSummaries": 71,
+      "allRecordedThreadsClosed": true,
+      "allResourceReasonsNull": true,
+      "resourceSamples": 118,
+      "memoryPressureObservations": 73,
+      "memoryPressureSamplingScope": "Original guard records memory-pressure telemetry initially and at five-second intervals; the other45 resource rows do not claim a memory observation.",
+      "uniquePIDStartIdentities": 153,
+      "watchdogIdentityUnionMatchesOwnerCloseoutExactly": true,
+      "closeoutRemainingExactOwnedIdentities": [],
+      "closeoutRemainingActiveRoots": [],
+      "absenceScope": "Historical owner closeout observation at17:05:19UTC, bound to exact recorded PID/start identities. This reviewer did not perform a new live process scan or signal any process.",
+      "sparseTemplateContentHashes": "NOT_COMPUTED; no stronger image-byte claim"
+    },
+    "resources": {
+      "maxObservedAllocatedBytes": 960880640,
+      "maxObservedGroupRSSBytes": 882458624,
+      "minimumObservedFreeDiskBytes": 65025974272,
+      "minimumObservedMemoryFreePercent": 66
+    },
+    "environment": {
+      "rawConditionSnapshots": 35,
+      "allACPower": true,
+      "lowPowerModeFalse": true,
+      "thermalTelemetry": "UNAVAILABLE in raw pmset output",
+      "compilerNameSnapshots": "No listed compiler observed in35 retained snapshots; this is not proof of an otherwise idle host.",
+      "energy": "UNAVAILABLE"
+    },
+    "intake": {
+      "originalRunner": "Scripts/Runtime/run_runtime_tooling_acceptance.py --benchmark-evidence",
+      "originalRecordedExit": 0,
+      "originalRecordedSeconds": 0.12087491700000896,
+      "status": "MEASUREMENTS_COMPLETE",
+      "rows": 2,
+      "rowStatus": "MEASURED",
+      "warmupCountPerRoute": 5,
+      "timedCountPerRoute": 30,
+      "failureCountPerRoute": 0,
+      "formalComparisons": [],
+      "eligibleToChangeRouting": false,
+      "physicalAcceptance": "NOT_ESTABLISHED_BY_INTAKE",
+      "summaryAndIntakeWallStatisticsAgree": true,
+      "rawTimedMedianMinMaxIndependentlyChecked": true
+    },
+    "nativeHistoricalLabels": {
+      "rawLiteral": "3ddefa0506f162e45c7191497f959726c9530334",
+      "actualPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "actualProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "actualRelease": "0.2.2026120804",
+      "rawLabelsRewritten": false,
+      "sourceLiteralOccurrences": 3,
+      "nativeBindingSHA256": "e3e5127d824ead7f1ce48c7e014ee3868376f97259f6d9fe1cd60598dd917e88",
+      "consumedReceiptSHA256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+      "bindingScope": "Hash-bound external original package/resolved/spec/consumed/binary identity; the raw historical metadata literal is preserved."
+    },
+    "vmmLinkEvidence": {
+      "binarySHA256": "ab8dcdef8ebbf70271b9da80bccc90b757aa690532f7aa0ee3d4587bedda7d53",
+      "linkMapSHA256": "0ae800dcc32f82ef7e9061812e6d67b7f5bc1ddb994eb6e0feb18ea48b01d32f",
+      "symbolsReceiptSHA256": "428414de9fc2fe593f9c4d71c7ebaca781eed91eb20979090ec0a0c90a3663d9",
+      "librariesReceiptSHA256": "143c980815ea2e672f9d8586fa763fd984bcb82eb73eb60c2ce82d88f4825442",
+      "originalToolsExit0": true,
+      "coreFrameworkObjectPresent": true,
+      "separateLibSwiptermKernelAndSwiptermKernelObjectsAbsent": true,
+      "nativeKernelAccessorAbsent": true,
+      "scope": "This executable's retained link/symbol records only; common native-support code may remain. No licensing conclusion."
+    }
+  },
+  "materialLimitations": [
+    "This is one arithmetic workload on one macOS host with warm host caches, Release consumers and different original kernel stacks: native6.12.120-swipterm versus VMM7.3.8-0-virt.",
+    "The review verifies retained data consistency and source/binary identity; it does not rerun engines, timing, the collector, original security controls or cleanup.",
+    "The results do not isolate intrinsic mechanism cost, establish a broad performance ranking, or authorize automatic routing.",
+    "Maximum RSS is the original time-l process maximum. Aggregate watchdog RSS is sampled. Root allocated blocks include APFS shared extents and VMM snapshot state; they are not exclusive disk consumption.",
+    "Both benchmark routes use blocksDevicePairing=false and only disable the controlled fixture port. This does not establish network confinement or pairing security.",
+    "Energy, physical-device/product/UI, install, cancellation and network performance remain unavailable or unexercised.",
+    "Private ZIP closure is recorded by the owner. This review did not repackage, upload, restore or perform another complete ZIP audit."
+  ],
+  "reviewQueryCorrections": [
+    "An initial read-only scratch query indexed rawSamples as a list; the retained schema uses a reference object. The corrected query read the actual object.",
+    "A second read-only query initially expected memory_pressure on every resource row; source and raw evidence show the original five-second sampling policy,73observations among118rows.",
+    "The first aggregate query used argv[8] for the root, which is actually the benchmark mode token. A separate narrow read-only check used the argument following that token and verified all70clone/device/inode/retirement bindings with zero mismatches.",
+    "These were reviewer-query corrections, not changes to production data, no engine or collector retries, and no raw receipt normalization."
+  ],
+  "actionableFindings": [],
+  "newEngineExecution": false,
+  "newBuild": false,
+  "newTests": false,
+  "newCollectorRun": false,
+  "newNetworkRequest": false,
+  "newArchiveOperation": false,
+  "productAcceptance": false,
+  "physicalDeviceAcceptance": false,
+  "securityAccepted": false,
+  "licenseAccepted": false,
+  "distributionAllowed": false,
+  "eligibleToChangeRouting": false
+}
+

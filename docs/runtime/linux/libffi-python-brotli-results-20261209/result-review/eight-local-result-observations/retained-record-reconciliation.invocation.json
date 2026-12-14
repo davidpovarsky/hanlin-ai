@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "cleanup": true,
+  "command": [
+    "python3",
+    "-c",
+    "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_402566f07e264e6992a14206cbdd18e1/script.py"
+  ],
+  "duration": 1.04,
+  "returncode": 0
+}

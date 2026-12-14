@@ -1,0 +1,24 @@
+{
+  "name": "ish-reconfigure-local-dependency-paths",
+  "argv": [
+    "/usr/bin/python3",
+    "-m",
+    "mesonbuild.mesonmain",
+    "setup",
+    "--clearcache",
+    "--reconfigure",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:42:12.830048+00:00",
+  "durationSeconds": 10.019702958,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "ish-reconfigure-local-dependency-paths.stdout.log",
+  "stderr": "ish-reconfigure-local-dependency-paths.stderr.log",
+  "stdoutSHA256": "239590be689903984cb761c0b633b647b60203c8d229cc8bcb3d5ae4ddaf10c4",
+  "stdoutBytes": 1508,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0
+}

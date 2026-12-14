@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sourceCount": 5,
+  "monitors": [
+    {
+      "repository": "https://github.com/swipt-automation/SwiptermKit",
+      "sourceRevision": "fa890771f27f9d64760afdaa8b8926522be621ea",
+      "release": {
+        "tag": "0.2.2026120801",
+        "revision": "3ddefa0506f162e45c7191497f959726c9530334",
+        "binaryTag": "binary.2efe5362f42b",
+        "binaryTagRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+        "immutable": false
+      },
+      "metadataStatus": "MONITOR_ONLY",
+      "productDependency": false,
+      "distributionAllowed": false,
+      "automaticPromotion": false,
+      "nativeAcceptanceVerified": false,
+      "reportedGates": {
+        "license": {
+          "status": "BLOCKED",
+          "reason": "No compatible distribution model or alternate grant established; kernel/wrapper linking and trademark conditions require review"
+        },
+        "sourceToBinary": {
+          "status": "NOT_RUN",
+          "reason": "Published binary digests are separate from reproducing source/toolchain/dependency correspondence"
+        },
+        "nativePOC": {
+          "status": "NOT_RUN",
+          "reason": "Original upstream native POC results are owned by HANLIN-LINUX-01 and must be supplied with their immutable evidence"
+        },
+        "guestBoundaries": {
+          "status": "NOT_RUN",
+          "reason": "Guest filesystem, network and lifecycle boundaries not accepted"
+        },
+        "physicalDevice": {
+          "status": "NOT_RUN",
+          "reason": "Signed physical-device comparison and both consumer acceptance not supplied"
+        },
+        "updateRollback": {
+          "status": "NOT_RUN",
+          "reason": "A source-metadata rollback fixture is not native binary/guest-data update and rollback acceptance"
+        }
+      },
+      "limitation": "Structural provenance metadata only; source-to-binary, license and physical evidence require independent acceptance.",
+      "manifestPath": "Scripts/Runtime/UpstreamCandidates/swiptermkit.json",
+      "manifestSHA256": "7b65c0a5fbc6970f201825828a9581d581fc984e37e0beb429d7c7e9dd1681db"
+    }
+  ]
+}

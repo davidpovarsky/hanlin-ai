@@ -1,0 +1,64 @@
+{
+  "actualOutputPathsProbedOrCreated": false,
+  "allFourPriorFailedAuditsPreserved": true,
+  "commands": {
+    "fetchTimeoutSeconds": 120,
+    "freshOwnerRefCaptures": 1,
+    "maxConditionalExactFetches": 1,
+    "maxSourceCommands": 13,
+    "otherSourceCommandTimeoutSeconds": 15,
+    "retainedOutputLimitSemantics": "Original helper checks output size after communicate and saving, not a live streaming hard cap.",
+    "sourceComparisonWindowSeconds": 240,
+    "timeoutDrainSeconds": 5
+  },
+  "criticalInventoryCIMonitorProductSegmentByteEqual": true,
+  "currentSixSelectedWorkflowEqualityNotClaimed": true,
+  "declaredReplacementClasses": 16,
+  "exactReverseToOriginalAudit": true,
+  "historicalDecisionAndPeerScopeUnchanged": true,
+  "networkOrProcessProbes": false,
+  "newAudit": {
+    "bytes": 26205,
+    "sha256": "3ef9b3c612be92d9e648a48a49a6405685a0afdd3a7b170440f19575a63780e7"
+  },
+  "newCurrentScope": "Captured Mini commit must descend from qualified1f05; entire Host equal; cumulative7b and since1f05 exact diffs; zero new docs overlap in both and only historical shared workflow against fullPR.",
+  "noPublicationOrRuntimeAcceptance": true,
+  "originalAudit": {
+    "bytes": 15802,
+    "sha256": "5e6aaefd1458df8eae029594fe22a4689b861651f409606880ed56a8fc8eca98"
+  },
+  "originalAuditHelpersByteEqual": [
+    "git",
+    "sha"
+  ],
+  "originalReconcilerSHA256": "9a93aefae47f185b7d5908a2a3e892e3fd6aab4d7e5dfc761ac15927ab05855a",
+  "publisher": {
+    "bytes": 3237,
+    "sha256": "f5eef3031787d1e26a4d036a894b67c16ac293bbe3934bd074f4265f2083e9e4"
+  },
+  "publisherExactReverseTwoFixedIdentities": true,
+  "publisherNonStringASTEqual": true,
+  "schema": 1,
+  "sixHelperDefinitionsByteAndASTEqual": [
+    "now",
+    "digest",
+    "save",
+    "jsave",
+    "re_hex",
+    "command"
+  ],
+  "sourceOnly": true,
+  "targetImportedOrExecuted": false,
+  "unboundSlots": [
+    "__ROOT_BIND_AUDIT_SHA256_AFTER_AUDIT__",
+    "__ROOT_BIND_BODY_SHA256_AFTER_AUDIT__",
+    "__ROOT_BIND_CANDIDATE_HEAD__",
+    "__ROOT_BIND_CUSTODY_ACCEPTED__",
+    "__ROOT_BIND_CUSTODY_AUTHORITY_PATH__",
+    "__ROOT_BIND_CUSTODY_AUTHORITY_SHA256__",
+    "__ROOT_BIND_CUSTODY_UNRESOLVED__",
+    "__ROOT_BIND_DOCUMENTATION_PATH_COUNT__",
+    "__ROOT_BIND_PROPOSED_BODY_SHA256__"
+  ],
+  "wholeNewAuditASTEqualityClaimed": false
+}

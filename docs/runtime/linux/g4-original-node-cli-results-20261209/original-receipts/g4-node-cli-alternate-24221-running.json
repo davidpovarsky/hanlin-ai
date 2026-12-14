@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "--test-name-pattern=^(actual CLI Worker resolves extensionless scripts and directory mains using Node resolution|actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout|CLI cancellation stops the actual main and retains partial output; launch environment is frozen)$",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/cli-entry-resolution.test.mjs",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+  ],
+  "owned_pid": 21875,
+  "owned_process_group": 21875,
+  "started_at": "2026-12-09T02:02:21.621362+00:00",
+  "timeout_seconds": 180
+}

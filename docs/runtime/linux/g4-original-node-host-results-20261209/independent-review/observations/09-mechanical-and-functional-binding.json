@@ -1,0 +1,1456 @@
+{
+  "checks": [
+    {
+      "check": "g4-npm-install:intent fields retained except evolving status",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:exact argv across intent/operation/invocation/running",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:invocation/running ownership and start",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:raw stream hashes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:command/exit/duration match closure",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:saved terminal identity/status/exit",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:operation and terminal closed references",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-npm-install:resource sample hash and count",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:resource reason and observer closure",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:maximumObservedOwnedWorkspaceAllocatedBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:maximumObservedSampledGroupRSSBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:minimumObservedHostFreeDiskBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:memoryPressureSamples",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:minimumObservedHostMemoryFreePercent",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:finite nonnegative resource values",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:recorded resource owner is invocation PID",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:intent fields retained except evolving status",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:exact argv across intent/operation/invocation/running",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:invocation/running ownership and start",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:raw stream hashes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:command/exit/duration match closure",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:saved terminal identity/status/exit",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:operation and terminal closed references",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-npm-install-r2:operation execution equals raw invocation",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:resource sample hash and count",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:resource reason and observer closure",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:maximumObservedOwnedWorkspaceAllocatedBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:maximumObservedSampledGroupRSSBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:minimumObservedHostFreeDiskBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:memoryPressureSamples",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:minimumObservedHostMemoryFreePercent",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:finite nonnegative resource values",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:recorded resource owner is invocation PID",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:intent fields retained except evolving status",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:exact argv across intent/operation/invocation/running",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:invocation/running ownership and start",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:raw stream hashes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:command/exit/duration match closure",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:saved terminal identity/status/exit",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:operation and terminal closed references",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-node-lifecycle:operation execution equals raw invocation",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:resource sample hash and count",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:resource reason and observer closure",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:maximumObservedOwnedWorkspaceAllocatedBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:maximumObservedSampledGroupRSSBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:minimumObservedHostFreeDiskBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:memoryPressureSamples",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:minimumObservedHostMemoryFreePercent",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:finite nonnegative resource values",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:recorded resource owner is invocation PID",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:unique TAP counts and zero non-pass outcomes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:exact TAP test names",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:unchanged current source and same original install",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:no promotion/source mutation/retry",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:intent fields retained except evolving status",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:exact argv across intent/operation/invocation/running",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:invocation/running ownership and start",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:raw stream hashes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:command/exit/duration match closure",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:saved terminal identity/status/exit",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:operation and terminal closed references",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-node-mcp-ordering:operation execution equals raw invocation",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:resource sample hash and count",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:resource reason and observer closure",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:maximumObservedOwnedWorkspaceAllocatedBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:maximumObservedSampledGroupRSSBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:minimumObservedHostFreeDiskBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:memoryPressureSamples",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:minimumObservedHostMemoryFreePercent",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:finite nonnegative resource values",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:recorded resource owner is invocation PID",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:unique TAP counts and zero non-pass outcomes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:exact TAP test names",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:unchanged current source and same original install",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:no promotion/source mutation/retry",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:intent fields retained except evolving status",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:exact argv across intent/operation/invocation/running",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:invocation/running ownership and start",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:raw stream hashes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:command/exit/duration match closure",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:saved terminal identity/status/exit",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:operation and terminal closed references",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-node-typescript:operation execution equals raw invocation",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:resource sample hash and count",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:resource reason and observer closure",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:maximumObservedOwnedWorkspaceAllocatedBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:maximumObservedSampledGroupRSSBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:minimumObservedHostFreeDiskBytes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:memoryPressureSamples",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:minimumObservedHostMemoryFreePercent",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:finite nonnegative resource values",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:recorded resource owner is invocation PID",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:unique TAP counts and zero non-pass outcomes",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:exact TAP test names",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:unchanged current source and same original install",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:no promotion/source mutation/retry",
+      "passed": true
+    },
+    {
+      "check": "custody referenced public copies match manifest metadata",
+      "passed": true
+    },
+    {
+      "check": "selected source package.json",
+      "passed": true
+    },
+    {
+      "check": "selected source package-lock.json",
+      "passed": true
+    },
+    {
+      "check": "selected source Tests/execution-jobs.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "selected source Tests/mcp-cancellation-ordering.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "selected source Tests/typescript-jobs.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "header-is-not-submission:original fixture cleanup retained",
+      "passed": true
+    },
+    {
+      "check": "header-is-not-submission:actual server start and stop",
+      "passed": true
+    },
+    {
+      "check": "header-is-not-submission:one original cancellation notification",
+      "passed": true
+    },
+    {
+      "check": "header-is-not-submission:queued header followed by observed cancel then tools call",
+      "passed": true
+    },
+    {
+      "check": "header-is-not-submission:exact original operation terminal completed",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:original fixture cleanup retained",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:actual server start and stop",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:one exact positive operation action",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:positive ACK then nonterminal exact operation",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:cancelled/interrupted terminal identity",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:no original tools frame and exactly one cancellation frame",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:sibling and next frames preserved",
+      "passed": true
+    },
+    {
+      "check": "joined-cancel:original journal matches exact terminal fields",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:original fixture cleanup retained",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:actual server start and stop",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:one exact positive operation action",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:positive ACK then nonterminal exact operation",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:cancelled/interrupted terminal identity",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:reason preserved",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:no original tools frame and exactly one cancellation frame",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:sibling and next frames preserved",
+      "passed": true
+    },
+    {
+      "check": "joined-interrupt:original journal matches exact terminal fields",
+      "passed": true
+    },
+    {
+      "check": "false-ack-terminal:original fixture cleanup retained",
+      "passed": true
+    },
+    {
+      "check": "false-ack-terminal:actual server start and stop",
+      "passed": true
+    },
+    {
+      "check": "false-ack-terminal:one false ACK",
+      "passed": true
+    },
+    {
+      "check": "false-ack-terminal:false ACK followed by completed exact terminal",
+      "passed": true
+    },
+    {
+      "check": "false-ack-terminal:next job frame preserved",
+      "passed": true
+    },
+    {
+      "check": "missing-and-failed-ack:original fixture cleanup retained",
+      "passed": true
+    },
+    {
+      "check": "missing-and-failed-ack:actual server start and stop",
+      "passed": true
+    },
+    {
+      "check": "missing-and-failed-ack:one failed ACK",
+      "passed": true
+    },
+    {
+      "check": "missing-and-failed-ack:missing then original memory-only failure",
+      "passed": true
+    },
+    {
+      "check": "missing-and-failed-ack:exact retained witness remains",
+      "passed": true
+    }
+  ],
+  "failedChecks": [
+    {
+      "check": "g4-npm-install:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-npm-install-r2:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-node-lifecycle:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-node-mcp-ordering:terminal output equals saved operation",
+      "passed": false
+    },
+    {
+      "check": "g4-node-typescript:terminal output equals saved operation",
+      "passed": false
+    }
+  ],
+  "finishedUTC": "2026-12-09T01:35:38.509645+00:00",
+  "mcp": {
+    "false-ack-terminal": {
+      "action": {
+        "cancelled": false,
+        "hasResult": false
+      },
+      "ipcTypes": [
+        "host-ready",
+        "terminal-published",
+        "terminal-published",
+        "terminal-published",
+        "restored"
+      ],
+      "observedFrames": [
+        {
+          "id": "d698016d-607a-478f-ba0d-d8a34e5f4bae",
+          "method": "initialize",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "cd04e855-3ec1-428b-95aa-c5661e2fa576",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        },
+        {
+          "id": "next-4e980f7c-97ac-46fa-8061-187475567743",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        }
+      ],
+      "operationID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrors": [],
+        "generation": 1,
+        "jobIDs": [
+          "41e71975-e57e-49ad-9b40-4b084f27553e",
+          "923e8816-baf9-4f67-80ce-7477d4a35b20",
+          "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01"
+        ],
+        "node": "v24.22.1",
+        "serverID": "3dad5477-6100-49ca-9cd6-84085fcea627"
+      },
+      "statusAfterAck": {
+        "cancellationRequested": false,
+        "completedAt": 1796779145649,
+        "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+        "hasResult": true,
+        "result": {
+          "didTimeOut": false,
+          "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+          "exitCode": 0,
+          "wasCancelled": false
+        },
+        "state": "completed"
+      },
+      "submittedFrames": [
+        {
+          "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+          "frame": {
+            "id": "d698016d-607a-478f-ba0d-d8a34e5f4bae",
+            "method": "initialize",
+            "requestId": null,
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 1
+        },
+        {
+          "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+          "frame": {
+            "id": "cd04e855-3ec1-428b-95aa-c5661e2fa576",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 3
+        },
+        {
+          "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+          "frame": {
+            "id": "next-4e980f7c-97ac-46fa-8061-187475567743",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 7
+        }
+      ]
+    },
+    "header-is-not-submission": {
+      "affectedRequestID": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+      "ipcTypes": [
+        "host-ready",
+        "terminal-published",
+        "armed",
+        "held-before-stdin",
+        "terminal-published",
+        "terminal-published",
+        "restored"
+      ],
+      "observedFrames": [
+        {
+          "id": "72afe852-f3e0-44c4-84d0-9e1b287c4448",
+          "method": "initialize",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/cancelled",
+          "requestId": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+          "tool": null
+        },
+        {
+          "id": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        }
+      ],
+      "operationID": "6393d2d0-6863-4049-a09e-f997067e9029",
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrors": [],
+        "generation": 1,
+        "jobIDs": [
+          "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+          "6393d2d0-6863-4049-a09e-f997067e9029",
+          "8fa7ce11-5837-4638-a025-ca71f09092b8"
+        ],
+        "node": "v24.22.1",
+        "serverID": "7469ca18-139e-41c9-abba-95b118e81932"
+      },
+      "relevantObservedFrames": [
+        {
+          "id": null,
+          "method": "notifications/cancelled",
+          "requestId": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+          "tool": null
+        },
+        {
+          "id": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        }
+      ],
+      "submittedFrames": [
+        {
+          "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+          "frame": {
+            "id": "72afe852-f3e0-44c4-84d0-9e1b287c4448",
+            "method": "initialize",
+            "requestId": null,
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 1
+        },
+        {
+          "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+          "frame": {
+            "id": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 3
+        },
+        {
+          "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+          "frame": {
+            "id": null,
+            "method": "notifications/cancelled",
+            "requestId": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 4
+        }
+      ],
+      "terminal": {
+        "cancellationRequested": false,
+        "completedAt": 1796779145087,
+        "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+        "hasResult": true,
+        "result": {
+          "didTimeOut": false,
+          "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+          "exitCode": 0,
+          "wasCancelled": false
+        },
+        "state": "completed"
+      }
+    },
+    "joined-cancel": {
+      "action": {
+        "cancelled": true,
+        "hasResult": false
+      },
+      "affectedRequestID": "0b515534-1bbf-477a-a520-7030697e853f",
+      "ipcTypes": [
+        "host-ready",
+        "terminal-published",
+        "armed",
+        "held-before-stdin",
+        "terminal-published",
+        "terminal-published",
+        "terminal-published",
+        "terminal-published",
+        "restored"
+      ],
+      "journalState": "cancelled",
+      "observedFrames": [
+        {
+          "id": "f3f8ceb3-13f7-4f0e-bdc8-566121f3df4f",
+          "method": "initialize",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/cancelled",
+          "requestId": "0b515534-1bbf-477a-a520-7030697e853f",
+          "tool": null
+        },
+        {
+          "id": "sibling-3f2c5ad3-19a2-4b23-b832-7e7d52de5496",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        },
+        {
+          "id": "next-b80715c7-5481-4855-ae6c-c6a4c696671d",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        }
+      ],
+      "operationID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrors": [],
+        "generation": 1,
+        "jobIDs": [
+          "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+          "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+          "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+          "893f4453-9ae8-4934-bb53-226cb044b2cd",
+          "3b812393-dae9-4382-9510-793f88be49df"
+        ],
+        "node": "v24.22.1",
+        "serverID": "214b58ba-8ab9-4dd3-b26b-85e128b7b724"
+      },
+      "statusAfterAck": {
+        "cancellationRequested": true,
+        "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+        "hasResult": false,
+        "state": "queued"
+      },
+      "submittedFrames": [
+        {
+          "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+          "frame": {
+            "id": "f3f8ceb3-13f7-4f0e-bdc8-566121f3df4f",
+            "method": "initialize",
+            "requestId": null,
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 1
+        },
+        {
+          "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+          "frame": {
+            "id": "0b515534-1bbf-477a-a520-7030697e853f",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 3
+        },
+        {
+          "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+          "frame": {
+            "id": null,
+            "method": "notifications/cancelled",
+            "requestId": "0b515534-1bbf-477a-a520-7030697e853f",
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 6
+        },
+        {
+          "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+          "frame": {
+            "id": "sibling-3f2c5ad3-19a2-4b23-b832-7e7d52de5496",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 8
+        },
+        {
+          "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+          "frame": {
+            "id": "next-b80715c7-5481-4855-ae6c-c6a4c696671d",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 11
+        }
+      ],
+      "terminal": {
+        "cancellationRequested": true,
+        "completedAt": 1796779145274,
+        "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+        "hasResult": true,
+        "result": {
+          "didTimeOut": false,
+          "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+          "exitCode": 1,
+          "wasCancelled": true
+        },
+        "state": "cancelled"
+      }
+    },
+    "joined-interrupt": {
+      "action": {
+        "hasResult": false,
+        "interruptionRequested": true
+      },
+      "affectedRequestID": "44b0480c-a3a7-4f67-a994-8a2469510da3",
+      "ipcTypes": [
+        "host-ready",
+        "terminal-published",
+        "armed",
+        "held-before-stdin",
+        "terminal-published",
+        "terminal-published",
+        "terminal-published",
+        "terminal-published",
+        "restored"
+      ],
+      "journalState": "interrupted",
+      "observedFrames": [
+        {
+          "id": "dd3b83de-992e-4f19-83bb-da35194c5470",
+          "method": "initialize",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/cancelled",
+          "requestId": "44b0480c-a3a7-4f67-a994-8a2469510da3",
+          "tool": null
+        },
+        {
+          "id": "sibling-725e3e84-15f4-4ca9-8413-51c26a87f44b",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        },
+        {
+          "id": "next-12ecbc37-6d99-483e-a6b8-24469f769664",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        }
+      ],
+      "operationID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrors": [],
+        "generation": 1,
+        "jobIDs": [
+          "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+          "001efea7-e313-4f50-87cf-a0639b5c03ae",
+          "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+          "0bd63283-943f-4a80-80e2-0211ca00b16b",
+          "de56addc-8649-4f2c-b7df-de48464c3a21"
+        ],
+        "node": "v24.22.1",
+        "serverID": "5df49aba-0f70-4d6d-9171-c5726f5bc1e3"
+      },
+      "statusAfterAck": {
+        "cancellationRequested": true,
+        "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+        "hasResult": false,
+        "interruptionReason": "Original operation owner interrupted",
+        "state": "queued"
+      },
+      "submittedFrames": [
+        {
+          "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+          "frame": {
+            "id": "dd3b83de-992e-4f19-83bb-da35194c5470",
+            "method": "initialize",
+            "requestId": null,
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 1
+        },
+        {
+          "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+          "frame": {
+            "id": "44b0480c-a3a7-4f67-a994-8a2469510da3",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 3
+        },
+        {
+          "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+          "frame": {
+            "id": null,
+            "method": "notifications/cancelled",
+            "requestId": "44b0480c-a3a7-4f67-a994-8a2469510da3",
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 6
+        },
+        {
+          "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+          "frame": {
+            "id": "sibling-725e3e84-15f4-4ca9-8413-51c26a87f44b",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 8
+        },
+        {
+          "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+          "frame": {
+            "id": "next-12ecbc37-6d99-483e-a6b8-24469f769664",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 11
+        }
+      ],
+      "terminal": {
+        "cancellationRequested": true,
+        "completedAt": 1796779145467,
+        "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+        "hasResult": true,
+        "interruptionReason": "Original operation owner interrupted",
+        "result": {
+          "didTimeOut": false,
+          "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+          "exitCode": 1,
+          "wasCancelled": true
+        },
+        "state": "interrupted"
+      }
+    },
+    "missing-and-failed-ack": {
+      "failedAckStatus": 400,
+      "initialStatus": 404,
+      "ipcTypes": [
+        "host-ready",
+        "terminal-published",
+        "terminal-published",
+        "restored"
+      ],
+      "observedFrames": [
+        {
+          "id": "fd2ccbcc-ffd5-4666-a1f4-96e5eac25fb9",
+          "method": "initialize",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "unaffected-6c5bcb1f-ff8e-431b-b411-08184ad6f695",
+          "method": "tools/call",
+          "requestId": null,
+          "tool": "fixture_echo"
+        }
+      ],
+      "operationID": "d7eb1cbb-595e-4e06-b223-94618f000a80",
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrors": [],
+        "generation": 1,
+        "jobIDs": [
+          "b717ef96-aee8-4860-9386-36566bd6f20a",
+          "528a05a2-81fa-4d26-b12f-b064633475fa"
+        ],
+        "node": "v24.22.1",
+        "serverID": "1f33174d-8295-4dd1-900b-2bbebaae5234"
+      },
+      "statusAfterAck": {
+        "cancellationRequested": true,
+        "executionID": "d7eb1cbb-595e-4e06-b223-94618f000a80",
+        "hasResult": false,
+        "memoryOnlyFailure": true,
+        "neverStarted": false,
+        "state": "interrupted"
+      },
+      "submittedFrames": [
+        {
+          "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+          "frame": {
+            "id": "fd2ccbcc-ffd5-4666-a1f4-96e5eac25fb9",
+            "method": "initialize",
+            "requestId": null,
+            "tool": null
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 1
+        },
+        {
+          "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+          "frame": {
+            "id": "unaffected-6c5bcb1f-ff8e-431b-b411-08184ad6f695",
+            "method": "tools/call",
+            "requestId": null,
+            "tool": "fixture_echo"
+          },
+          "header": {
+            "cancellationRequested": false,
+            "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+            "hasResult": false,
+            "state": "queued"
+          },
+          "httpIndex": 6
+        }
+      ]
+    }
+  },
+  "operations": [
+    {
+      "exit": 1,
+      "jobID": "job_21279ff82794",
+      "ownedPID": 99987,
+      "rawStderrSHA256": "250e369d730a46c4d41df37449a5c58c169b4b1d2ab546951a8bed0285805a95",
+      "rawStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "recordedDescendantCount": 0,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 2306048,
+        "maximumObservedSampledGroupRSSBytes": 0,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 15878144000,
+        "minimumObservedHostMemoryFreePercent": 69
+      },
+      "resourceOwner": {
+        "pgid": 99987,
+        "pid": 99987,
+        "ppid": 99942,
+        "started": "Wed Dec 9 02:03:42 2026"
+      },
+      "resourceRows": 1,
+      "seconds": 0.24680058299999996,
+      "sourceFilesAfterUnchanged": null,
+      "status": "ORIGINAL_NPM_LOCKED_STAGING_FAILED",
+      "stem": "g4-npm-install",
+      "terminalOutputEqualsOperation": false,
+      "terminalOutputJSONType": "NoneType"
+    },
+    {
+      "exit": 0,
+      "jobID": "job_ab1879339f37",
+      "ownedPID": 1732,
+      "rawStderrSHA256": "6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e",
+      "rawStdoutSHA256": "cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248",
+      "recordedDescendantCount": 0,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 76550144,
+        "maximumObservedSampledGroupRSSBytes": 220184576,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 15509524480,
+        "minimumObservedHostMemoryFreePercent": 71
+      },
+      "resourceOwner": {
+        "pgid": 1732,
+        "pid": 1732,
+        "ppid": 1705,
+        "started": "Wed Dec 9 02:07:37 2026"
+      },
+      "resourceRows": 2,
+      "seconds": 1.999255959,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_NPM_LOCKED_STAGING_PASS",
+      "stem": "g4-npm-install-r2",
+      "terminalOutputEqualsOperation": false,
+      "terminalOutputJSONType": "dict"
+    },
+    {
+      "exit": 0,
+      "jobID": "job_6063e702db23",
+      "ownedPID": 2736,
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rawStdoutSHA256": "530b58f2ca8bc751ebac4898791bea2ddcc4db1504e67a50ffaf940da75ad058",
+      "recordedDescendantCount": 1,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 82284544,
+        "maximumObservedSampledGroupRSSBytes": 128696320,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 15513882624,
+        "minimumObservedHostMemoryFreePercent": 72
+      },
+      "resourceOwner": {
+        "pgid": 2736,
+        "pid": 2736,
+        "ppid": 2734,
+        "started": "Wed Dec 9 02:13:20 2026"
+      },
+      "resourceRows": 2,
+      "seconds": 1.6658708340000001,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stem": "g4-node-lifecycle",
+      "tap": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 3,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 3,
+        "todo": 0
+      },
+      "terminalOutputEqualsOperation": false,
+      "terminalOutputJSONType": "dict",
+      "testNames": [
+        "actual Worker interruption retains its cause and full output through reopen",
+        "explicit timeout retains partial output and is distinct from user cancellation",
+        "explicit cancellation terminates the actual worker and retains partial output"
+      ]
+    },
+    {
+      "exit": 0,
+      "jobID": "job_e9696a653f4d",
+      "ownedPID": 5019,
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rawStdoutSHA256": "c574804c340bb5a989137ad3203179f57148e8f18e0b58fff1ebc3fdd682a3a4",
+      "recordedDescendantCount": 2,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 82354176,
+        "maximumObservedSampledGroupRSSBytes": 197459968,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 13941399552,
+        "minimumObservedHostMemoryFreePercent": 72
+      },
+      "resourceOwner": {
+        "pgid": 5019,
+        "pid": 5019,
+        "ppid": 5017,
+        "started": "Wed Dec 9 02:19:04 2026"
+      },
+      "resourceRows": 1,
+      "seconds": 1.2069068330000001,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stem": "g4-node-mcp-ordering",
+      "tap": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 5,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 5,
+        "todo": 0
+      },
+      "terminalOutputEqualsOperation": false,
+      "terminalOutputJSONType": "dict",
+      "testNames": [
+        "a real Host POST header alone does not order an unentered stdin job before a later cancellation",
+        "joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation",
+        "joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation",
+        "false original cancellation ACK is resolved by the exact already-completed terminal journal",
+        "an unknown status and failed original cancellation persistence do not create a usable terminal receipt"
+      ]
+    },
+    {
+      "exit": 0,
+      "jobID": "job_5c2f306aa7ea",
+      "ownedPID": 5205,
+      "rawStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rawStdoutSHA256": "29cb3ff05fa93327078682b7c96cf8fd594f02610503c4f0d2d43c3a43494b4b",
+      "recordedDescendantCount": 1,
+      "resourceMetrics": {
+        "maximumObservedOwnedWorkspaceAllocatedBytes": 82690048,
+        "maximumObservedSampledGroupRSSBytes": 161136640,
+        "memoryPressureSamples": 1,
+        "minimumObservedHostFreeDiskBytes": 13701173248,
+        "minimumObservedHostMemoryFreePercent": 72
+      },
+      "resourceOwner": {
+        "pgid": 5205,
+        "pid": 5205,
+        "ppid": 5203,
+        "started": "Wed Dec 9 02:20:12 2026"
+      },
+      "resourceRows": 1,
+      "seconds": 0.7963847079999999,
+      "sourceFilesAfterUnchanged": 162,
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stem": "g4-node-typescript",
+      "tap": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 2,
+        "todo": 0
+      },
+      "terminalOutputEqualsOperation": false,
+      "terminalOutputJSONType": "dict",
+      "testNames": [
+        "actual project compiler preserves >128 argv values, emits files and reports locked compiler identity",
+        "compiler diagnostics are preserved with actual failing exit and no emitted JavaScript"
+      ]
+    }
+  ],
+  "publicCustodyPairs": {
+    "count": 119,
+    "mismatches": []
+  },
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "Retained text consistency only. No original source import, runtime, signature, native, network, job, process or device replay.",
+  "sourceManifestShape": {
+    "keys": [
+      "computedHostTree",
+      "directoryTopologyDerivedFromExactGitTree",
+      "fileCount",
+      "files",
+      "gitModeCounts",
+      "helperRevision",
+      "hostPrefix",
+      "hostRevision",
+      "hostTree",
+      "noGitCheckoutOrFetch",
+      "schema",
+      "sourceCommitObjects",
+      "status",
+      "symlinks",
+      "totalSourceBytes"
+    ],
+    "rowCount": 162,
+    "rowKeys": [
+      "bytes",
+      "gitID",
+      "gitMode",
+      "sha256",
+      "sourcePath",
+      "sourceRevision",
+      "stagedPath"
+    ]
+  },
+  "startedUTC": "2026-12-09T01:35:38.490866+00:00",
+  "status": "REVIEW_FINDINGS_REQUIRE_DISPOSITION"
+}

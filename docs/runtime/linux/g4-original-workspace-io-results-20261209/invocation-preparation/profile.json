@@ -1,0 +1,28 @@
+{
+  "currentQualifiedHostRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "declaredNode2450Acceptance": false,
+  "expectedPass": 2,
+  "files": [
+    {
+      "path": "Tests/workspace-io.test.mjs",
+      "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+    }
+  ],
+  "fixtureQualifiedSnapshot": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "latestSourceReconciliationSHA256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0",
+  "mcpEvidence": false,
+  "names": [
+    "named fs and fs/promises imports use the execution workspace",
+    "relative copy and rename destinations plus native realpath stay in the execution workspace"
+  ],
+  "newWorkerHelperOrRunner": false,
+  "originalWorkerThreadFixture": true,
+  "pattern": null,
+  "sourceReviewBytes": 13058,
+  "sourceReviewKind": "RETAINED_SOURCE_QUALIFICATION_NOT_EXECUTION_AUTHORIZATION",
+  "sourceReviewPath": "/Users/m1/builds/hanlin-linux-g4-workspace-io-source-review-ff770f81/closed/qualification.json",
+  "sourceReviewSHA256": "b35d47dc7b8f1120eda095d175152faa713cdca32420bd314af439db37a553a3",
+  "stem": "g4-node-workspace-io",
+  "topLevelTestCount": 2
+}

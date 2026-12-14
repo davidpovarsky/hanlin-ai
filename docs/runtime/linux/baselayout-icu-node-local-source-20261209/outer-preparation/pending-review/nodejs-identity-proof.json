@@ -1,0 +1,74 @@
+{
+  "actualDirectoriesCreatedOrInspected": false,
+  "allNonStringLiteralsUnchanged": true,
+  "baselineSHA256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+  "capacityObserved": false,
+  "changedStringLiteralCount": 10,
+  "changedStringLiterals": [
+    {
+      "after": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "line": 6
+    },
+    {
+      "after": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+      "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+      "line": 7
+    },
+    {
+      "after": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7",
+      "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6",
+      "line": 8
+    },
+    {
+      "after": "PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256",
+      "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e",
+      "line": 9
+    },
+    {
+      "after": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+      "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "line": 3
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/baselayout-icu-node-source-review.json",
+      "before": "source-review/closed/musl-unit6-source-review.json",
+      "line": 5
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1",
+      "line": 10
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81",
+      "line": 11
+    },
+    {
+      "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original nodejs local-input source custody; root owns archival\n",
+      "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n",
+      "line": 21
+    },
+    {
+      "after": "ORIGINAL_NODEJS_LOCAL_INPUTS_PROFILE",
+      "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS",
+      "line": 27
+    }
+  ],
+  "collectorOrOuterExecuted": false,
+  "controlASTUnchangedAfterStringNormalization": true,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1",
+  "planSHA256": "5dc8fe69d6aa94cffd9a684733f24847ba3073b85d116c5bb4d42807cc9a2f61",
+  "profile": "nodejs",
+  "reviewBytes": null,
+  "reviewFileReadOrCopied": false,
+  "reviewPath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/baselayout-icu-node-source-review.json",
+  "reviewSHA256": null,
+  "schema": 1,
+  "sourceCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "sourceSHA256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+  "specSHA256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7",
+  "status": "SOURCE_PREPARED_NEW_REVIEW_HASH_UNBOUND"
+}

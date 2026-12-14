@@ -1,0 +1,85 @@
+{
+  "authorMetadataStops": 0,
+  "authorityContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied only",
+    "denominator": 266,
+    "newRows": 0,
+    "qualifiedRows": 238,
+    "remainingRows": 28
+  },
+  "correspondence": {
+    "booleanHeaderClassifications": 2,
+    "nestedEnvelopeNumbersChecked": 11,
+    "numericMappings": 49,
+    "originalNativeNumericTokens": 87,
+    "providerOuterNumericTokens": 11,
+    "providerOuterScalarTokens": 43,
+    "publicOutcomeNumericTokens": 54,
+    "receiptStdoutNumericTokens": 31,
+    "receiptStdoutScalarTokens": 126,
+    "rootFileBindings": 5,
+    "typedMappings": 152
+  },
+  "findings": [
+    "Original provider and outer record exit 1; the receipt is FAILED with the exact compressed-cap Refusal.",
+    "Two recorded GET attempts reached the exact allowed 302 follow and final HTTP 200. No retry occurred.",
+    "The saved safe-header list records chunked transfer coding and no retained Content-Length field. Raw header pairs and the private hop trace remain omitted and unopened.",
+    "The retained 8,388,608-byte response prefix and its two digests are partial-body metadata only. The computed prefix SHA512 is not a successful full recipe checksum comparison.",
+    "The root closed-operation handoff places full recipe SHA512 comparison, gzip CRC/length and archive inspection after the unreached complete-body gate.",
+    "Source/plan identities, six saved original byte identities, receipt/stdout and nested provider-output tokens, and all five root execution-file bindings agree.",
+    "Two original known-leader/group absence observations and zero root signals remain qualified to their exact saved scope."
+  ],
+  "history": "Original failure, retained partial response and frozen source remain unchanged. This author did not replay any actual or read any body/archive/hop-trace payload.",
+  "inputs": {
+    "originalBytes": 19035,
+    "originalCount": 6,
+    "originalsByteIdentical": true,
+    "originalsReserialized": false,
+    "payloadsRead": false
+  },
+  "limits": {
+    "archiveRootObserved": false,
+    "automaticCapChangeRetryOrFallback": false,
+    "differentAuthorPeerComplete": false,
+    "legalNativeProductDistributionAcceptance": false,
+    "newActual": false,
+    "noticeCompleteness": false,
+    "partialBodyIsQualifiedArchive": false,
+    "rootIntakeComplete": false,
+    "sourceCustodyAdded": 0
+  },
+  "outcome": {
+    "bytes": 11347,
+    "file": "outcome.json",
+    "sha256": "6f3776e0ca3ca0630c02ba8c9e31e8dc949bde83e688c7c5b12f6bff6c65d2b1"
+  },
+  "privateSourceInputMapIdentity": {
+    "bytes": 3191,
+    "sha256": "abdc1df5be1fef34351477f505025d11fb56b9e85a62ae115591b0e31a49179a"
+  },
+  "privateValidationIdentity": {
+    "bytes": 124425,
+    "sha256": "d1f38377e73483c31153f431c41074a26681b1287e9d0cca5566907cbf23f50d"
+  },
+  "provenance": {
+    "bytes": 53118,
+    "file": "provenance.json",
+    "sha256": "66c859057227725dfa1df906837e4d0a0d296f5b4c21fa4b604548744c24975e"
+  },
+  "recordType": "AUTHORING_REVIEW_NOT_DIFFERENT_AUTHOR_PEER",
+  "recordedElapsedNumericLexemes": {
+    "hop0Elapsed": "0.28548044490162283",
+    "hop1Elapsed": "1.2320970869623125",
+    "outerElapsed": "2.0235703620128334",
+    "providerCreatedAt": "1796879063.5585756",
+    "providerDuration": "2.18",
+    "receiptElapsed": "1.743629866046831",
+    "receiptWorkElapsed": "1.6977781330933794"
+  },
+  "schemaVersion": 1,
+  "status": "FROZEN_SAFE_AUTHOR_COHORT_PENDING_DIFFERENT_AUTHOR_PEER_AND_ROOT_INTAKE",
+  "subject": "Closed original simdjson release-archive compressed-cap failure"
+}

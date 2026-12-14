@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: original registry exposes one monitor and never claims native/distribution acceptance
+ok 1 - original registry exposes one monitor and never claims native/distribution acceptance
+  ---
+  duration_ms: 5.376541
+  type: 'test'
+  ...
+# Subtest: original four non-native source records retain their existing metadata
+ok 2 - original four non-native source records retain their existing metadata
+  ---
+  duration_ms: 6.224583
+  type: 'test'
+  ...
+# Subtest: monitor rejects product dependency
+ok 3 - monitor rejects product dependency
+  ---
+  duration_ms: 0.301541
+  type: 'test'
+  ...
+# Subtest: monitor rejects automatic promotion
+ok 4 - monitor rejects automatic promotion
+  ---
+  duration_ms: 0.065583
+  type: 'test'
+  ...
+# Subtest: monitor rejects OTA engine updates
+ok 5 - monitor rejects OTA engine updates
+  ---
+  duration_ms: 0.059292
+  type: 'test'
+  ...
+# Subtest: monitor rejects accepted mode
+ok 6 - monitor rejects accepted mode
+  ---
+  duration_ms: 0.115542
+  type: 'test'
+  ...
+# Subtest: monitor rejects drifted source
+ok 7 - monitor rejects drifted source
+  ---
+  duration_ms: 0.052708
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbound release
+ok 8 - monitor rejects unbound release
+  ---
+  duration_ms: 0.236583
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbound binary release
+ok 9 - monitor rejects unbound binary release
+  ---
+  duration_ms: 0.254
+  type: 'test'
+  ...
+# Subtest: monitor rejects foreign binary repository
+ok 10 - monitor rejects foreign binary repository
+  ---
+  duration_ms: 0.229917
+  type: 'test'
+  ...
+# Subtest: monitor rejects wrong binary tag
+ok 11 - monitor rejects wrong binary tag
+  ---
+  duration_ms: 0.110916
+  type: 'test'
+  ...
+# Subtest: monitor rejects missing kernel
+ok 12 - monitor rejects missing kernel
+  ---
+  duration_ms: 0.067292
+  type: 'test'
+  ...
+# Subtest: monitor rejects duplicate component
+ok 13 - monitor rejects duplicate component
+  ---
+  duration_ms: 0.057166
+  type: 'test'
+  ...
+# Subtest: monitor rejects missing archive digest
+ok 14 - monitor rejects missing archive digest
+  ---
+  duration_ms: 0.045667
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbounded archive size
+ok 15 - monitor rejects unbounded archive size
+  ---
+  duration_ms: 0.048292
+  type: 'test'
+  ...
+# Subtest: monitor rejects credential-bearing URL
+ok 16 - monitor rejects credential-bearing URL
+  ---
+  duration_ms: 0.048291
+  type: 'test'
+  ...
+# Subtest: monitor rejects unknown artifact host
+ok 17 - monitor rejects unknown artifact host
+  ---
+  duration_ms: 0.044875
+  type: 'test'
+  ...
+# Subtest: monitor rejects fabricated rootfs pin
+ok 18 - monitor rejects fabricated rootfs pin
+  ---
+  duration_ms: 0.2125
+  type: 'test'
+  ...
+# Subtest: monitor rejects unknown gate
+ok 19 - monitor rejects unknown gate
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: monitor rejects unbacked device pass
+ok 20 - monitor rejects unbacked device pass
+  ---
+  duration_ms: 0.096083
+  type: 'test'
+  ...
+# Subtest: even reported pass observations cannot promote monitor metadata
+ok 21 - even reported pass observations cannot promote monitor metadata
+  ---
+  duration_ms: 0.081625
+  type: 'test'
+  ...
+# Subtest: unsafe candidate paths fail before reading outside the repository
+ok 22 - unsafe candidate paths fail before reading outside the repository
+  ---
+  duration_ms: 12.875292
+  type: 'test'
+  ...
+# Subtest: candidate symlink and symlinked parent cannot escape source ownership
+ok 23 - candidate symlink and symlinked parent cannot escape source ownership
+  ---
+  duration_ms: 7.280709
+  type: 'test'
+  ...
+# Subtest: oversized metadata is rejected before parsing
+ok 24 - oversized metadata is rejected before parsing
+  ---
+  duration_ms: 3.770667
+  type: 'test'
+  ...
+# Subtest: duplicate tracked upstream identities are rejected
+ok 25 - duplicate tracked upstream identities are rejected
+  ---
+  duration_ms: 5.01275
+  type: 'test'
+  ...
+# Subtest: the original bot rejects broken monitor metadata before credentials or updater execution
+ok 26 - the original bot rejects broken monitor metadata before credentials or updater execution
+  ---
+  duration_ms: 73.124625
+  type: 'test'
+  ...
+# Subtest: existing merge policy still refuses a monitor/native candidate despite passing Host evidence
+ok 27 - existing merge policy still refuses a monitor/native candidate despite passing Host evidence
+  ---
+  duration_ms: 0.395917
+  type: 'test'
+  ...
+# Subtest: a real isolated metadata update fails on drift then rolls back exact original bytes
+ok 28 - a real isolated metadata update fails on drift then rolls back exact original bytes
+  ---
+  duration_ms: 86.255667
+  type: 'test'
+  ...
+# Subtest: historical 0801 native observation is bound to its exact R5 release without promoting acceptance
+ok 29 - historical 0801 native observation is bound to its exact R5 release without promoting acceptance
+  ---
+  duration_ms: 4.720625
+  type: 'test'
+  ...
+# Subtest: 0802 cannot inherit hash-valid 0801 R5 evidence as EXECUTED_PASS
+ok 30 - 0802 cannot inherit hash-valid 0801 R5 evidence as EXECUTED_PASS
+  ---
+  duration_ms: 3.559875
+  type: 'test'
+  ...
+# Subtest: 0802 cannot inherit hash-valid 0801 R5 evidence as REUSED_VERIFIED_PASS
+ok 31 - 0802 cannot inherit hash-valid 0801 R5 evidence as REUSED_VERIFIED_PASS
+  ---
+  duration_ms: 3.337792
+  type: 'test'
+  ...
+# Subtest: reused native observation requires the same explicit release identity and never grants acceptance
+ok 32 - reused native observation requires the same explicit release identity and never grants acceptance
+  ---
+  duration_ms: 3.090291
+  type: 'test'
+  ...
+# Subtest: an opaque reused observation is refused without a supported release-bound receipt schema
+ok 33 - an opaque reused observation is refused without a supported release-bound receipt schema
+  ---
+  duration_ms: 3.27225
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects unknown receipt schema
+ok 34 - hash-valid native evidence rejects unknown receipt schema
+  ---
+  duration_ms: 3.798375
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects failed receipt status
+ok 35 - hash-valid native evidence rejects failed receipt status
+  ---
+  duration_ms: 3.946875
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects unexecuted receipt status
+ok 36 - hash-valid native evidence rejects unexecuted receipt status
+  ---
+  duration_ms: 3.623875
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects noncanonical native result
+ok 37 - hash-valid native evidence rejects noncanonical native result
+  ---
+  duration_ms: 4.135292
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects truthy native result
+ok 38 - hash-valid native evidence rejects truthy native result
+  ---
+  duration_ms: 3.788625
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects missing canonical result
+ok 39 - hash-valid native evidence rejects missing canonical result
+  ---
+  duration_ms: 3.88825
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects missing release identity
+ok 40 - hash-valid native evidence rejects missing release identity
+  ---
+  duration_ms: 3.506541
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence rejects monitor head used as release identity
+ok 41 - hash-valid native evidence rejects monitor head used as release identity
+  ---
+  duration_ms: 4.174625
+  type: 'test'
+  ...
+# Subtest: hash-valid native evidence must parse as a canonical JSON receipt
+ok 42 - hash-valid native evidence must parse as a canonical JSON receipt
+  ---
+  duration_ms: 3.359084
+  type: 'test'
+  ...
+# Subtest: a latest candidate with NOT_RUN gates loads without borrowing the historical receipt
+ok 43 - a latest candidate with NOT_RUN gates loads without borrowing the historical receipt
+  ---
+  duration_ms: 1.950333
+  type: 'test'
+  ...
+# Subtest: reported pass cannot reference a missing retained receipt
+ok 44 - reported pass cannot reference a missing retained receipt
+  ---
+  duration_ms: 3.331083
+  type: 'test'
+  ...
+# Subtest: reported pass rejects changed receipt bytes
+ok 45 - reported pass rejects changed receipt bytes
+  ---
+  duration_ms: 3.303666
+  type: 'test'
+  ...
+# Subtest: reported pass rejects symlink evidence
+ok 46 - reported pass rejects symlink evidence
+  ---
+  duration_ms: 6.562083
+  type: 'test'
+  ...
+# Subtest: reported pass rejects traversal evidence paths
+ok 47 - reported pass rejects traversal evidence paths
+  ---
+  duration_ms: 1.847292
+  type: 'test'
+  ...
+# Subtest: reported pass rejects oversized evidence before hashing
+ok 48 - reported pass rejects oversized evidence before hashing
+  ---
+  duration_ms: 4.822917
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 361.647709

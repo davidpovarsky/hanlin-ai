@@ -1,0 +1,28 @@
+{
+  "contemporaneousRoot": {
+    "accepted": 237,
+    "authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "2db52f5ff6862d42e8d82089abd14b350e44bf13",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "unresolved": 29
+  },
+  "explanation": "The newer accepted HDR authority is a separate root reference. It does not alter the reviewed pip source-time scope or authorize this dispatcher.",
+  "newCustodyFromPreparation": 0,
+  "schema": 1,
+  "sourceCountersRelabeled": false,
+  "sourceTime": {
+    "accepted": 235,
+    "immutablePlan": {
+      "bytes": 15426,
+      "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+      "gitCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    "unresolved": 31
+  }
+}

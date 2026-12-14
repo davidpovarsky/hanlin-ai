@@ -1,0 +1,50 @@
+{
+  "baseCommit": "3249fce8570743688401efe39b93789e90bd996c",
+  "dispatcherTestSHA256": "187ee77addf0e3815c2eacb861f364c007b494e1c79d62e045bc13e9ebfb274b",
+  "distributionAllowed": false,
+  "originalDispatcherPythonUnchanged": true,
+  "originalSourceDefaultUnchanged": true,
+  "originalTestASTsUnchanged": {
+    "DispatcherTests.test_ambiguous_run_is_not_accepted": true,
+    "DispatcherTests.test_api_failure_does_not_claim_a_successful_dispatch": true,
+    "DispatcherTests.test_candidate_operations_dispatch_validated_pr_head": true,
+    "DispatcherTests.test_candidate_requires_numeric_pr": true,
+    "DispatcherTests.test_closed_wrong_base_and_fork_candidates_cannot_dispatch": true,
+    "DispatcherTests.test_invalid_repository_base_or_origin_refuses_before_api": true,
+    "DispatcherTests.test_missing_correlated_run_has_bounded_observation": true,
+    "DispatcherTests.test_moved_branch_rejected_with_actual_head_receipt": true,
+    "DispatcherTests.test_non_candidate_operations_preserve_base_and_input_receipt": true,
+    "DispatcherTests.test_non_candidate_rejects_unexpected_pr": true,
+    "DispatcherTests.test_unreviewed_workflow_refuses_before_dispatch": true,
+    "RoutingTests.test_branch_operations_select_exactly_one_original_producer": true,
+    "RoutingTests.test_branch_schedule_retains_original_upstream_path": true,
+    "RoutingTests.test_main_manual_operations_run_only_dispatch": true,
+    "RoutingTests.test_main_schedule_runs_only_dispatch": true
+  },
+  "originalTestCount": 15,
+  "originalWorkflowSHA256": "d322b5afb666fff54364639411f3965e49247d209f5eff5786c737ae921b5c9b",
+  "physicalDeviceAcceptance": false,
+  "protectedJobBodiesUnchanged": {
+    "linux-source-native": false,
+    "swiftpm": true,
+    "update-and-verify": true
+  },
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "scope": "Read-only source comparison, not execution of child suites or hosted CI",
+  "sourceProducerCalls": [
+    "python3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage \"$SOURCE_STAGE\" --source swipterm-source --output \"evidence/$SOURCE_STAGE\" --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\"",
+    "python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage \"$SOURCE_STAGE\" --source swipterm-source --output \"evidence/$SOURCE_STAGE\" --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\" 2>&1 | tee \"evidence/$SOURCE_STAGE/preflight.log\"",
+    "python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage \"$SOURCE_STAGE\" --source swipterm-source --output \"evidence/$SOURCE_STAGE\" --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\" 2>&1 | tee \"evidence/$SOURCE_STAGE/module-retention.log\"",
+    "python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage \"$SOURCE_STAGE\" --source swipterm-source --output \"evidence/$SOURCE_STAGE\" --outcome \"$PRODUCER_OUTCOME\" --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\"",
+    "python3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage \"$SOURCE_STAGE\" --source swipterm-source --output \"evidence/$SOURCE_STAGE\" --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\"",
+    "python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage native --source swipterm-source --output evidence/native --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\" 2>&1 | tee evidence/native/preflight.log",
+    "run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py verify-inputs --stage native --source swipterm-source --incoming incoming --output evidence/native --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\"",
+    "python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage native --source swipterm-source --output evidence/native --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\" 2>&1 | tee evidence/native/module-retention.log",
+    "run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage native --source swipterm-source --output evidence/native --outcome \"$PRODUCER_OUTCOME\" --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\"",
+    "run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py smoke --stage native --source swipterm-source --output evidence/native --workspace \"$RUNNER_TEMP/swipterm-source-functional\" --profile \"$SWIPTERM_SOURCE_PROFILE\" --native-executor \"$SWIPTERM_NATIVE_EXECUTOR\""
+  ],
+  "sourceProducerCallsUnchanged": true,
+  "status": "FAILED",
+  "workflowSHA256": "9f8162803f338ff1b50cad5a23c82d73b05b7e05b761f7148e4194191a08057c"
+}

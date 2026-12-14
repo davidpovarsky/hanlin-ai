@@ -1,0 +1,248 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualAuthorized": false,
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "rootSoleCanonicalRetentionAndDispatcher": true,
+    "sourceCustodyAdded": 0,
+    "sourceOnly": true
+  },
+  "actions": {
+    "archiveReadsHashesOrParses": 0,
+    "authenticatorCalls": 0,
+    "futurePathProbes": 0,
+    "processResourceDeviceRefQueries": 0,
+    "requests": 0,
+    "sourceOrCanonicalMutations": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "author": "/root/upstream_gate",
+  "closedUTC": "2026-12-09T18:30:29.396301+00:00",
+  "collectorAndAdmissionBoundary": {
+    "archiveBytesSizeFitContentsNoticesOrRootObserved": false,
+    "capacityObservedOrGrantedHere": false,
+    "collectorBodyOrAuthenticatorReaudited": false,
+    "floorImplementedByOriginalOuter": false,
+    "freshOwnerAndResourceAdmissionRequired": true,
+    "originalOneGETNoFollowNoRetryScopeReusedFromClosedPlan": true,
+    "positiveOriginalReferenceAuthentication": "NOT_RUN",
+    "rootArchiveFreeSpaceFloorBytes": 19327352832,
+    "unmodifiedOriginalNoticeGateMustStillPassInAnyFutureOperation": true
+  },
+  "conclusion": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [],
+  "history": {
+    "actualCollectorState": "NOT_RUN",
+    "currentCanonicalTupleNotRefreshed": true,
+    "existingAdaFailedOutcomeIsNotLibpslAcceptance": true,
+    "newCustodyRows": 0,
+    "sourceAndAuthorPendingLabelsPreserved": true,
+    "sourceTimeAcceptedRows": 237,
+    "sourceTimeUnresolvedRows": 29,
+    "totalRows": 266
+  },
+  "independentChecks": {
+    "absoluteDeltaOperandPurePathEquivalence": true,
+    "actualClosedProfilePeerHasNoBlockingFindingsAndRequestsNoCorrection": true,
+    "all24NonStringConstantsEqualAcrossAllThree": true,
+    "allEightSafeAuthorFilesVerified": true,
+    "allOtherSourceBytesRestored": true,
+    "argvExpressionByteEqual": true,
+    "bothUnifiedDiffsIndependentlyRegenerated": true,
+    "changedStringSites": 13,
+    "closedProfilePeerManifestBindsExactReport": true,
+    "completeStringNeutralASTEqualAcrossAllThree": true,
+    "environmentExpressionByteEqual": true,
+    "fullInverseComposedToUNIT7Exact": true,
+    "fullInverseToAdaExact": true,
+    "importsByteEqual": true,
+    "literalClasses": 12,
+    "noHelperFunctionIntroduced": true,
+    "originalCommittedHeadCleanSourceAndBeforeAfterDigestGuardsUnchanged": true,
+    "pNoneInitializationUnchanged": true,
+    "processSuffix": {
+      "byteEqualAcrossAllThree": true,
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "repeatedPeerDigestSites": 2,
+    "sourceCommitCollectorPlanDeltaAndClosedPeerBindingsConsistent": true,
+    "sourcePlanOutputRepositoryUnitAndPrefixCorrespondence": true
+  },
+  "lifecycle": {
+    "KILLGraceSeconds": 5,
+    "TERMGraceSeconds": 10,
+    "childWaitSeconds": 600,
+    "externalBoundImplementedByWrapper": false,
+    "externalBoundOwnedByRoot": true,
+    "externalSentinelSeconds": 660,
+    "minimalEnvironmentExpressionPreserved": true,
+    "originalMacInterpreterPreserved": true,
+    "originalNicePriority": 19,
+    "processClosureLimit": "The original wrapper records its owned leader exit and timeout cleanup only. It does not establish arbitrary descendant or hostwide clearance; any actual closeout remains root-owned.",
+    "retryCount": 0,
+    "singleOwnedProcessGroupChild": true,
+    "timeoutScope": "Original Popen wait and TERM/KILL grace values are unchanged. Source review establishes no measured runtime duration or guaranteed total completion time."
+  },
+  "literalBindingClasses": [
+    {
+      "field": "source_worktree",
+      "sites": 1
+    },
+    {
+      "field": "collector_relative_path",
+      "sites": 1
+    },
+    {
+      "field": "expected_source_head",
+      "sites": 1
+    },
+    {
+      "field": "expected_collector_sha256",
+      "sites": 1
+    },
+    {
+      "field": "expected_plan_sha256",
+      "sites": 1
+    },
+    {
+      "field": "owned_output_identity",
+      "sites": 1
+    },
+    {
+      "field": "owned_outer_identity",
+      "sites": 1
+    },
+    {
+      "field": "closed_profile_peer_path",
+      "sites": 1
+    },
+    {
+      "field": "absolute_frozen_collector_delta_operand",
+      "sites": 1
+    },
+    {
+      "field": "closed_profile_peer_sha256",
+      "sites": 2
+    },
+    {
+      "field": "expected_collector_delta_sha256",
+      "sites": 1
+    },
+    {
+      "field": "correct_profile_unit",
+      "sites": 1
+    }
+  ],
+  "privacy": {
+    "noObservedEnvironmentArgvPIDProviderOrHTTPValuesPublishedInThisPeer": true,
+    "publicAuthorMetadataHasStaticLocalLocatorsButNoObservedRuntimePayloads": true,
+    "rawDispatcherAndLiteralValuesAndDeltasRemainPrivate": true
+  },
+  "profile": "libpsl",
+  "remainingPrerequisites": [
+    "Root reads and retains the exact source and outer peers and safe preparation.",
+    "Root independently binds current ownership, resources and the preserved archive admission floor.",
+    "Only root may authorize a future original operation and external bound; any actual result requires its own saved-record review."
+  ],
+  "reusedMechanism": {
+    "closedAdaOuterPeer": {
+      "bytes": 11416,
+      "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+    },
+    "immediateAdaOuter": {
+      "bytes": 4463,
+      "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+    },
+    "newRunnerOrAdmissionMechanism": false,
+    "originalProfileSourceReviewReplayed": false,
+    "originalUNIT7Outer": {
+      "bytes": 4355,
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    "previousActualAcceptanceTransferred": false
+  },
+  "review": "INDEPENDENT_ORIGINAL_MAC_OUTER_SOURCE_REVIEW",
+  "reviewer": "/root/quality_upstream",
+  "reviewerEvidence": {
+    "frozenSnapshot": {
+      "bytes": 127660,
+      "sha256": "15ee872a8c612909e0f481489bed16bdad8b36134c544bcf84645ee3dbb7f3b5"
+    },
+    "independentObservation": {
+      "bytes": 5087,
+      "sha256": "c272a8f04bfbf14745934adc516f48c81558d5a2ce7d6db72e7e6a120f17f365"
+    },
+    "readerOrProofFailures": 0
+  },
+  "schema": 1,
+  "sourcePeerScope": {
+    "blockingFindings": [],
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "interpretation": "The exact closed Libpsl profile review is used only for its frozen source/plan/delta/manifest identities and source qualification. Its authenticator and source body are not re-audited or executed here.",
+    "schema": 1,
+    "sourceBytes": 87056,
+    "sourceChangesRequested": false,
+    "sourceFiles": 12
+  },
+  "state": "CLOSED_SOURCE_ONLY_PEER",
+  "subject": {
+    "authorFreeze": {
+      "bytes": 3259,
+      "sha256": "3cbb3fceafb3841ff811afe5b03ec221add73b363c72cabe9c2d1671c44877dd"
+    },
+    "authorPublicBytes": 13208,
+    "authorPublicFiles": 8,
+    "authorPublicManifest": {
+      "bytes": 1192,
+      "sha256": "aa467bb1e6435f2d60efa8257bbd7355af13f5db68094ca97eae085ece5d295e"
+    },
+    "closedSourcePeer": {
+      "bytes": 19456,
+      "sha256": "c17831e61da27ca7be3ba476ce34c0b28a6aa3ca140d9f81dfde008f7cd8c7f8"
+    },
+    "closedSourcePeerManifest": {
+      "bytes": 295,
+      "sha256": "505d628a76fa71a0f5164d7baac65260dc26d2e9f36a4b711a370e9548087d28"
+    },
+    "collector": {
+      "bytes": 30884,
+      "sha256": "ad2b56857beb26dc9fe35f0531c021874e18ddcd790d90a1b4b9dd64d4286146"
+    },
+    "collectorDelta": {
+      "bytes": 13712,
+      "sha256": "29011e86663cf23022828902a684163083ef3fd22014bdaed33dbc72dff52455"
+    },
+    "dispatcher": {
+      "bytes": 4493,
+      "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+    },
+    "plan": {
+      "bytes": 7481,
+      "sha256": "e183adf4a6603de77a40fb0915277af47653d96d89eb260fe36fa63ffad3e101"
+    },
+    "privateBindingJournal": {
+      "bytes": 9700,
+      "sha256": "a8c70a6ce8b6f8c0f8b2b3db9a0b8333297a08f8959dfb05deed90536104e160"
+    },
+    "privateDeltaToAda": {
+      "bytes": 4050,
+      "sha256": "0527b8fa6695e63f0ff4bf83e98d19d1feb4b88e3bd2155a28053eb5161a15ff"
+    },
+    "privateDeltaToUNIT7": {
+      "bytes": 3946,
+      "sha256": "699972fe43e11ded4c7735c88efe3fb4a6bcc9619b5ffa92059ee65be9d8f17b"
+    },
+    "sourceCommit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+    "sourceManifest": {
+      "bytes": 2569,
+      "sha256": "da967ffcc3792e234281e87bc7205480942a80decf479e3af06f71c1b6e6723a"
+    },
+    "sourceParent": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "sourcePrefix": "docs/runtime/linux/libpsl-mac-source-20261209"
+  }
+}

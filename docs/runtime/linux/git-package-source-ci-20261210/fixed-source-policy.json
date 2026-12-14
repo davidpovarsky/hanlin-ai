@@ -1,0 +1,85 @@
+{
+  "actualAuthorized": false,
+  "allOriginalArchiveStorageNoticeAndDeadlineCapsUnchanged": true,
+  "alternateURLs": [],
+  "archiveName": "git-2.56.1.tar.xz",
+  "archiveRootObserved": false,
+  "completeOriginalChecksumTable": {
+    "git-2.56.1.tar.xz": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+    "git-daemon.confd": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+    "git-daemon.initd": "89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a"
+  },
+  "completeOriginalSourceStatement": "source=\"https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz\n\tgit-daemon.initd\n\tgit-daemon.confd\n\t\"",
+  "compressionPolicy": "One finite standard-library FORMAT_XZ stream with64MiB decoder memory limit, then the unchanged original tar inspector.",
+  "expectedRoot": "git-2.56.1",
+  "fixedHTTPHost": "www.kernel.org",
+  "fixedHTTPPath": "/pub/software/scm/git/git-2.56.1.tar.xz",
+  "fixedPkgverSubstitutionCount": 1,
+  "fixedSourceURLTemplate": "https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz",
+  "genericResolverOrShellEvaluationAllowed": false,
+  "liveHTTPResponse": "UNOBSERVED; unchanged single request must return200 or fail without following/retrying.",
+  "maximumRequests": 1,
+  "newCustodyRows": 0,
+  "originalBuilddirDeclarations": [],
+  "originalInspectorMustVerifyEveryAdmittedMemberRoot": true,
+  "policyIsObservedOrTrustedArchiveContent": false,
+  "policyIsRecipeBuilddir": false,
+  "profile": "git-package",
+  "redirects": 0,
+  "requiredHTTPStatus": 200,
+  "requiredInstalledPackageIdentities": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "git",
+      "version": "2.56.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "git-init-template",
+      "version": "2.56.1-r0"
+    }
+  ],
+  "requiredStaticLocalTokens": [
+    "git-daemon.initd",
+    "git-daemon.confd"
+  ],
+  "retries": 0,
+  "rootPolicy": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+  "rootPolicyAuthority": "Explicit root-selected filename-derived fail-closed policy for the initial GCP Git-package profile; contents remain unobserved.",
+  "schema": 1,
+  "sourceAndChecksumTablesCompleteEqualityRequired": true,
+  "supportFileDisposition": "Not collected or accepted BY THIS OPERATION. Existing historical custody is neither overwritten nor globally declared missing.",
+  "supportFilesPriorCustody": "NOT_REASSESSED",
+  "url": "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz",
+  "version": "2.56.1",
+  "xzCodecPolicy": {
+    "allowedIntegrityChecks": [
+      "CRC32",
+      "CRC64",
+      "SHA256"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "anyTrailingBytesAllowed": false,
+    "checkNoneAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "concatenatedStreamsAllowed": false,
+    "decoder": "lzma.LZMADecompressor",
+    "decoderMemoryLimitBytes": 67108864,
+    "decoderMemoryLimitIsProcessRSSQuota": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "FORMAT_XZ",
+    "inputChunkBytes": 65536,
+    "integrityCheckMustBeSupportedByRuntime": true,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOutputChunkBytes": 65536,
+    "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+    "rawXZHeaderParser": false,
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unknownOrUnsupportedChecksAllowed": false
+  }
+}

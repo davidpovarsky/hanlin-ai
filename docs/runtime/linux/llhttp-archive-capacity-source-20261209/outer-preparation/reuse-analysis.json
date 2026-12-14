@@ -1,0 +1,47 @@
+{
+  "ASTSyntaxOnly": true,
+  "bindingRoles": [
+    "source worktree",
+    "collector source path",
+    "source commit",
+    "collector digest",
+    "plan digest",
+    "new output path",
+    "new outer path",
+    "closed source peer path",
+    "source delta path",
+    "closed peer digest",
+    "source delta digest",
+    "unit label"
+  ],
+  "completeProcessCleanupSuffixByteEqual": true,
+  "everyNumericAndControlASTNodeUnchanged": true,
+  "fixedBindingClasses": 12,
+  "importsEnvironmentArgvLinesByteEqual": true,
+  "literalSites": 13,
+  "noNewRunnerOrRuntimeControl": true,
+  "privateBindingValuesPublished": false,
+  "reverseToOriginalLLHTTP": {
+    "allNonStringASTEqual": true,
+    "bindingClasses": 12,
+    "fullByteInverse": true,
+    "literalSites": 13,
+    "originalBytes": 4517,
+    "originalSHA256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf",
+    "restoredBytes": 4517,
+    "restoredSHA256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf"
+  },
+  "reverseToOriginalUNIT7": {
+    "allNonStringASTEqual": true,
+    "bindingClasses": 12,
+    "fullByteInverse": true,
+    "literalSites": 13,
+    "originalBytes": 4355,
+    "originalSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "restoredBytes": 4355,
+    "restoredSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "schema": 1,
+  "sourceOnly": true,
+  "testsExecuted": 0
+}

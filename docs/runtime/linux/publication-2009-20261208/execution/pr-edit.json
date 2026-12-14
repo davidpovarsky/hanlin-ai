@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "pr",
+    "edit",
+    "48",
+    "--repo",
+    "davidpovarsky/hanlin-ai",
+    "--body-file",
+    "/Users/m1/builds/hanlin-linux-publication-ff770f81-next/pr-body-r6.md"
+  ],
+  "startedAtUTC": "2026-12-08T20:07:47.982553+00:00",
+  "finishedAtUTC": "2026-12-08T20:07:49.614998+00:00",
+  "exit": 0,
+  "stdoutSHA256": "0c988ec9283177cfab956dba3b86dae61ddb5c03a76d8edba548959dfffd5a58",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

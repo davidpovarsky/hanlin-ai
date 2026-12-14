@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "evidence/hanlin-linux/conv-ff770f81/source-run-48045992874/closed-source-run-48045992874.zip",
+    "--sha256",
+    "33793739f6a63400aa15a75f4a266077a981189fa20c7f76d45044a5bb83d366",
+    "--dest",
+    "/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48045992874/restored-closed-source-run-48045992874.zip"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-08T11:34:47.594295+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/source-run-48045992874/closed-source-run-48045992874.zip\", \"destination\": \"/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48045992874/restored-closed-source-run-48045992874.zip\", \"bytes\": 289721566, \"sha256\": \"33793739f6a63400aa15a75f4a266077a981189fa20c7f76d45044a5bb83d366\"}\n",
+  "stderr": "2026/12/08 12:34:07 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+}

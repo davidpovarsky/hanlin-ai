@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pairing"
+  ],
+  "durationSeconds": 0.15464354799769353,
+  "finishedAt": "2026-12-08T15:58:31.121553+00:00",
+  "returncode": 0,
+  "scope": "pure pairing fixture receipt and ownership controls only; no sockets, native compiler or guest execution",
+  "sourceFiles": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+    "test_pairing.py": "e87eae4fc21528dddeb07bb91a90840d1ba235f8fca3712d0ed7bab1398c4bd7",
+    "vmm_driver.py": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+  },
+  "startedAt": "2026-12-08T15:58:30.966915+00:00",
+  "stderrSHA256": "ee9f61df8ba2c2234406028186488b442e807ffa8473c0ebd39c2aaf4f1c929e",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

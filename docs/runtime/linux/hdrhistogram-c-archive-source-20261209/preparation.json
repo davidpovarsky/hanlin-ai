@@ -1,0 +1,38 @@
+{
+  "actualOutputOrCapacityProbes": 0,
+  "archiveBodyReads": 0,
+  "author": "/root/mac2_inventory",
+  "authoringStops": [
+    {
+      "bytes": 628,
+      "classification": "PRIVATE_STATIC_READER_DEFINITION_NAME_ASSUMPTION",
+      "disposition": "The metadata reader first requested a nonexistent authentication definition; corrected to the exact saved definition name. Original failure and readers remain private. No target import, request, test or collector replay.",
+      "sha256": "ca7e0d8dca83638c9e6ef9113fac5884350e42986d86025050530e044c4abb2e"
+    }
+  ],
+  "baseCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+  "indexPlan": "Only exact lowercase docs paths will be staged by explicit Git blob identities; no global Git setting change.",
+  "newCustodyRows": 0,
+  "newSparseWorktreeInitializedWithReadTree": true,
+  "ownedPrefix": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209",
+  "priorFailedAuthoringNotReplayed": "Original template literal identity, read_blob expected-key contract and zero local-input count are explicitly bound. Prior SQLite/pip histories remain in their unchanged original prefixes.",
+  "requestsIncludingHTTPHEAD": 0,
+  "rootAndOtherWorktreesUnchanged": true,
+  "schema": 1,
+  "sourceOnly": true,
+  "sourceReviewCorrection": {
+    "blockedSourceCommit": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+    "collectorRequests": 0,
+    "disposition": "The retained historical lexer omits _projname. The successor requires its sole exact raw assignment from the same authenticated recipe and leaves historical records unchanged.",
+    "finding": "HDR-SOURCE-001",
+    "findingObservation": {
+      "bytes": 2631,
+      "sha256": "cad4e50674930d11f7ee842e4f614e775197499dff011d9072b0f24368fb6e95"
+    },
+    "originalSourceExecuted": false,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "targetImports": 0,
+  "tests": 0
+}

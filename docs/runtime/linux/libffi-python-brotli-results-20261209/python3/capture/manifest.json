@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "bytes": 30333,
+      "path": "collector.py",
+      "sha256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311"
+    },
+    {
+      "bytes": 1533,
+      "path": "one-campaign-marker.json",
+      "sha256": "4e05114f8c91a94bce6e4634ae6f3419e17de6cdd4919c92de174a944ac53fe3"
+    },
+    {
+      "bytes": 1542,
+      "path": "requests/01-idle.desktop/authenticated-source.json",
+      "sha256": "45419d1f5c790feff556f5ca9d296259d29a014037928a19f3c7fb80dd5f0224"
+    },
+    {
+      "bytes": 348,
+      "path": "requests/01-idle.desktop/decoded-source.txt",
+      "sha256": "3954890455adcba7f0183136e33b9064a34d4af2e2f5d8e00b925cd2aa76f78d"
+    },
+    {
+      "bytes": 847,
+      "path": "requests/01-idle.desktop/request.json",
+      "sha256": "4095e447e1e8516ea408e3a0e2f1a51669b287852584334134d6db7b4eff9563"
+    },
+    {
+      "bytes": 2078,
+      "path": "requests/01-idle.desktop/response-receipt.json",
+      "sha256": "02e7d1e185b2be1706596495465341bf6ee7e8ec83adb3b9fe593e1cb8cfe0a0"
+    },
+    {
+      "bytes": 902,
+      "path": "requests/01-idle.desktop/response.body",
+      "sha256": "3d5cf1aede27148b70ee8379757ce2f3c34fa43f2ea26c91998b9ce12390c3c9"
+    },
+    {
+      "bytes": 1566,
+      "path": "requests/02-externally-managed/authenticated-source.json",
+      "sha256": "898cdb9c2a75113470d8a536628bdac21edb3f46ac001e3e488d09bf875110ef"
+    },
+    {
+      "bytes": 647,
+      "path": "requests/02-externally-managed/decoded-source.txt",
+      "sha256": "b7dfbb20d125c63c9ddfe7e1e3ce3d340eac751af599fcfaee4693c89ec15c55"
+    },
+    {
+      "bytes": 859,
+      "path": "requests/02-externally-managed/request.json",
+      "sha256": "41be53b1ae90230781fb815570b53fd39598abe0392bc0940d8848eb2a29c1a4"
+    },
+    {
+      "bytes": 2110,
+      "path": "requests/02-externally-managed/response-receipt.json",
+      "sha256": "a78edf8abdf0e79640e7660ca33a09f9dbef75344ec93f8d032bfbd5ac47ff7c"
+    },
+    {
+      "bytes": 1314,
+      "path": "requests/02-externally-managed/response.body",
+      "sha256": "0bb36bac4483436e6ab7a95967f12c117f04ff4a89c7928f9771f396c1508313"
+    },
+    {
+      "bytes": 1589,
+      "path": "requests/03-musl-find_library.patch/authenticated-source.json",
+      "sha256": "e4e8e577c039bc1ad7e655db98b6730cbb2606cc95d863e8aa939ab2c817d58d"
+    },
+    {
+      "bytes": 1817,
+      "path": "requests/03-musl-find_library.patch/decoded-source.txt",
+      "sha256": "83fd071bc556d4e88373a35fde74cb9c464ee4b8e95e5583b55f2e36d4f33cf2"
+    },
+    {
+      "bytes": 865,
+      "path": "requests/03-musl-find_library.patch/request.json",
+      "sha256": "8e75ede063961629f939c3199b2b7c940a78f273f300735436191d74697ab8c2"
+    },
+    {
+      "bytes": 2120,
+      "path": "requests/03-musl-find_library.patch/response-receipt.json",
+      "sha256": "b9217c53990763faa0ece73c94a38ccd37e3b50f9c168e6f435fb556b4ea6436"
+    },
+    {
+      "bytes": 2885,
+      "path": "requests/03-musl-find_library.patch/response.body",
+      "sha256": "5259ca9ee4da7ad3fae3749908737ffd450e92b1f3255b5c4d746c91e543e954"
+    },
+    {
+      "bytes": 2303,
+      "path": "specification.json",
+      "sha256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    },
+    {
+      "bytes": 3888,
+      "path": "summary.json",
+      "sha256": "d431a06d7e5c49fe1a516c3541d8a57d741c7feb1d5fd1749b741c820a85051a"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

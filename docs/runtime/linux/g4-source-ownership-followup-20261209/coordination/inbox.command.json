@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "list",
+    "--agent",
+    "/root",
+    "--conversation",
+    "conv-ff770f81be75451e8b0afb40f1d7e7da",
+    "--limit",
+    "50"
+  ],
+  "cliSHA256": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416ca1ef6adc4a16",
+  "exitCode": 0,
+  "failure": null,
+  "finishedUTC": "2026-12-09T01:39:46.063529+00:00",
+  "scope": "Read-only list; no send, acknowledgement, claim or clear.",
+  "startedUTC": "2026-12-09T01:39:45.969513+00:00",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 68504,
+    "sha256": "9abc13bd20d81a1a79631176c83438b1fee58f6fd33717719c84e538a4b5a984"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "acceptedRowsAdded": 0,
+  "bashBoundary": {
+    "additionalInstallScriptsOutsideChecksumUniverseQualified": false,
+    "allSourceAndNoticeObligationsEstablished": false,
+    "appendedPatchRowsExcluded": 9,
+    "baseArchiveVersion": "5.3",
+    "expectedArchiveRootObserved": false,
+    "fixedRawParameterAndWholeAppendDeclarationsOnly": true,
+    "installedVersion": "5.3.9-r2",
+    "otherChecksumRowsAlreadyAccepted": 12,
+    "selectedBaseArchiveRows": 1,
+    "shellOrAppendLoopEvaluated": false,
+    "staticLocalRowsExcluded": 3,
+    "wholeChecksumRows": 13
+  },
+  "boundOuter": {
+    "bytes": 4478,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "eb1b8f92d69b526ad7b8bd05b691dceaed375a1c08381eb28a2cdf92cc5dadc9"
+  },
+  "currentRootCustodyRecomputedOrRelabeled": false,
+  "executionStatus": "NOT_RUN",
+  "historicalMapAcceptedRowsBeforeSQLite": 234,
+  "historicalSourceAcceptedRows": 235,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 29223,
+    "decisionPointer": "/decision",
+    "disposition": "ORIGINAL_BASH_ARCHIVE_SOURCE_QUALIFIED_NO_BLOCKING_FINDINGS",
+    "logicalName": "bash-archive-source-review.json",
+    "manifest": {
+      "bytes": 342,
+      "sha256": "eb70e89dd82b7942455565e7aa50a73a159c22a40875934fc445f56b03535216"
+    },
+    "sha256": "a3d67065c4ae713edea6965786d2fec7ff88eddde3fd4d7d2fb5f6fbd0546efd",
+    "sourceCommitPointer": "/source/commit"
+  },
+  "originalControlsPreserved": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared fresh output/outer paths are held in private bindings. They were not probed or created. The source delta uses one absolute fixed operand in the original Path join expression.",
+  "preparedAtUTC": "2026-12-09T09:03:43.407060+00:00",
+  "rootOwnsFutureAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+  "sourceCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+  "sourceHistory": {
+    "historical234AndAcceptedSQLite235AuthorityRetainedByReference": true,
+    "originalFrozenSource": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+    "originalOperationReplayed": false,
+    "otherProfilesFirstOutcomesRemainSeparate": true,
+    "sourceQualificationOnly": true
+  },
+  "sourceReferences": {
+    "collect_bash_source.py": {
+      "bytes": 34653,
+      "gitBlobID": "118e147eb18ebf5254aaedf67f534fcc8e7b7320",
+      "logicalPath": "docs/runtime/linux/bash-archive-source-20261209/collect_bash_source.py",
+      "sha256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e"
+    },
+    "collector-delta.patch": {
+      "bytes": 16831,
+      "gitBlobID": "e3cbcce9b60eac61feea876cf01d044950716059",
+      "logicalPath": "docs/runtime/linux/bash-archive-source-20261209/collector-delta.patch",
+      "sha256": "d8a86a28c7eaba626875f660dea23124ac626d4ac29fd569502a14e10e1107e7"
+    },
+    "manifest.json": {
+      "bytes": 1806,
+      "gitBlobID": "d2eba7a64f58f2a824440e7063c8b6b2def42fdc",
+      "logicalPath": "docs/runtime/linux/bash-archive-source-20261209/manifest.json",
+      "sha256": "157221eacc84615e467e6103ce94ad5aa12ff0629be38a9501ba3aa6d2fdc258"
+    },
+    "plan.json": {
+      "bytes": 11786,
+      "gitBlobID": "6f3307ff0f08b7e70e00b1dfe032c3008008a34a",
+      "logicalPath": "docs/runtime/linux/bash-archive-source-20261209/plan.json",
+      "sha256": "4a925dc6e928015a82cd1c0212aeeec18b180db353552a2cce28d5e9ec5a213f"
+    }
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureRootAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "maximumOwnedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_BASH_ORIGINAL_SOURCE"
+}

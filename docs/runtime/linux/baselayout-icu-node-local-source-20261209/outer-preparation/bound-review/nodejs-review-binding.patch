@@ -1,0 +1,11 @@
+--- pending-review/nodejs-dispatch.template.py
++++ bound-review/nodejs-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6'
+ expectedSource='bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496'
+ expectedSpec='5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

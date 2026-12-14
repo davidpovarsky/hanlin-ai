@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "run_poc.py",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81",
+    "--pairing-spec",
+    "/workspace/scratch/0eb5500e7ead/pairing-integration/evidence-preparation/pairing-spec.json",
+    "--dry-run"
+  ],
+  "returncode": 0,
+  "scope": "dry-run only; no engine, sockets, native compilation or workspace creation",
+  "stdoutSHA256": "e0b6746eaf2a68bf5a0dba8a1c43bebb1687a6bec3169cdd1ed245fba511109e",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

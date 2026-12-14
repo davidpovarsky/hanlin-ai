@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-12-13 04:11:05 UTC",
+  "reviewer": {
+    "name": "אבנר",
+    "agent_id": "agent-35b497261945413ab48233150a1388a6",
+    "run_id": "chat-9e0ef1a2eade496a9e39858c987c8811",
+    "conversation_id": "conv-37f1ec2403794b598be924905c5d7982"
+  },
+  "author": "גיא",
+  "publication_owner": "מתן",
+  "decision": "SOURCE_CLEAR",
+  "blocking_findings": [],
+  "scope": "Independent exact-source and saved-evidence review; no reviewer execution or edits to author source.",
+  "published_ancestor": "d17de02eb04eca31a0170629ddc1d964f1317d31",
+  "baseline": {
+    "run_poc_sha256": "7d53d7231a8ef3f4d12aecf0a9a72b2d7447d52ff533cfe48378ca11e733ef3e",
+    "test_vmm_sha256": "354efa6da336edbd0c3834f6074be4a6f2274bbcd9b77d2b0f6a88a30ad41304",
+    "qualification": "Independently reviewed predecessor exact bytes; root controls its publication reference."
+  },
+  "files": [
+    {
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 25304,
+      "sha256": "559b0dc80fdd2c03744e9c04d5f0f469039a512e5a1fdaff1a0e55534fc108b7",
+      "git_blob": "aff8fbc6c13245f6daa88408eda3e23e08e97b01"
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+      "bytes": 53076,
+      "sha256": "a0aa6bfff8764581b0d55ad8213d9af0fb50198a28771b8823cb5a07b6df694c",
+      "git_blob": "7a3a14fd3b22c53143d85e1e00b8aed0faecd039"
+    }
+  ],
+  "patch_sha256": "d74b68d9dd88391c1cd692a7fc9be6ef4e7019ba5b63803f3fe276c058bb268a",
+  "handoff_manifest_sha256": "aca27eb791c11b2bc312a482a37864b298ba8497b11ab9e25396e771078a0594",
+  "independent_identity": {
+    "files_rehashed": 27,
+    "mismatches": 0,
+    "actual_diff_equals_saved_patch": true
+  },
+  "production_change": [
+    "Only the existing TimeoutExpired cleanup catches ProcessLookupError from the exact owned process-group signal and continues its original wait(timeout=5).",
+    "Final invoke success now requires no observed timeout as well as a zero exit code; the original final receipt is written before RuntimeError on a deadline failure."
+  ],
+  "preserved": [
+    "Exact owned PID/group, SIGKILL and wait bounds",
+    "Original receipt fields and failure evidence",
+    "Existing non-timeout error cleanup",
+    "On-time zero-exit success",
+    "invoke_soak and all other production definitions",
+    "Original resource/deadline values and product gates"
+  ],
+  "regression": {
+    "selected_method": "test_vmm.OwnershipControls.test_expired_deadline_rejects_zero_exit_and_reaps_on_signal_race",
+    "methods": 1,
+    "scenarios": 3,
+    "scenario_meanings": [
+      "On-time zero exit must return success with one original wait and no signal",
+      "Expired deadline followed by zero exit must retain timed_out:true, wait5 and reject success",
+      "Expired deadline with ProcessLookupError must still wait5, save the timed_out receipt and reject success"
+    ]
+  },
+  "red": {
+    "result_sha256": "f7dbf49b92d0527e5cb6091fd68995f159b079ec25a304b22aad1808c9371ed4",
+    "execution_sha256": "89b50de32c82db37f1ab551b096af73c12d2d4f3188d8962d36b1402c4a53cce",
+    "manifest_sha256": "952648fd48ecd1333f5eaf7c636eb5aa2e8ceca4117f2d19fc38b1f9f0e48c28",
+    "tests_run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skips": 0,
+    "observed": "On-time case matched. Expired/zero-exit case incorrectly returned success. Missing-group timeout case propagated ProcessLookupError and lacked wait5 and final receipt."
+  },
+  "green": {
+    "result_sha256": "78bd2ac929c2544e184da6465920de0883d52fa20146ffbfd347a5fbc8fbbdfb",
+    "execution_sha256": "d6733fbd0f896b32e318044a3079d0066ca75654d29a5eaec69209034ee6cd6b",
+    "manifest_sha256": "9c68cee0d0eb095f21bf4583fd3fb4d0614e3bd6c74b345b4f679ce8e59483d6",
+    "tests_run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "all_three_scenarios_match": true,
+    "supervisor_returncode": 0,
+    "supervisor_child_reaped": true,
+    "elapsed_seconds": 0.21437162299844204,
+    "maximum_child_rss_bytes": 23621632
+  },
+  "runner_sha256": "3891a745a9284080419d788ca4329fa3be9797f4517c5ee6bf170fe517bef7e8",
+  "supervisor_sha256": "67a82761ec1fe687ac885e91b69e4ddccbe8f49ca8ba4a77f1724b85fd8ec04a",
+  "evidence_review": "Source manifests, entry bindings, execution records, original red traceback and green result joined by hashes. Runner/supervisor match the already-reviewed existing source harness exactly.",
+  "qualification": [
+    "Mocked fixture Popen/wait/signal endpoints; real isolated receipts and a real bounded test-runner process.",
+    "No proof of actual race scheduling, descendant completeness or reused-PID handling.",
+    "Other signal/wait errors retain prior behavior.",
+    "No unaffected hook/soak/observer/SharedCancellation/actualOS2 replay.",
+    "Darwin original7 frozen d17 bundle unchanged; no Apple result claimed."
+  ],
+  "tests_executed_by_reviewer": 0,
+  "native_product_pass": false,
+  "physical_pass": false,
+  "testflight_pass": false,
+  "project_done": false
+}

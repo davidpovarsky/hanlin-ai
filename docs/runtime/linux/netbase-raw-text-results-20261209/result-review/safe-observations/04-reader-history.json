@@ -1,0 +1,30 @@
+{
+  "actualCollectionRepeated": false,
+  "authorReaderHistoryRetained": {
+    "exactOriginLookupCorrection": true,
+    "localFinalizerParserCorrection": true,
+    "remoteOperationReplayed": false
+  },
+  "finalRemainingVerification": {
+    "bytes": 31672,
+    "scope": "Final pending checks plus exact retained prior-checkpoint bindings; completed Git bindings were reused instead of rerun.",
+    "sha256": "e7f0711e6146495636b0923cd7c732315783ac14b034da2016d986d425f51d3a",
+    "status": "PASS"
+  },
+  "rawReaderFilesPublic": false,
+  "reviewerCorrections": [
+    {
+      "actualResultDiscrepancy": false,
+      "correction": "Original one-request-marker.startedUTC is receipt.startedUTC. Its later requestStartedUTC is separately recorded. Exact original source and both saved records confirm the distinction.",
+      "failedObservationSHA256": "411ba446fc6605957dac627e7802ba0f2a0a7ce790243a6ceed5bacad5d52632",
+      "failureClassification": "REVIEWER_ONLY_TIMESTAMP_FIELD_ASSUMPTION"
+    },
+    {
+      "actualResultDiscrepancy": false,
+      "correction": "The prior twelve public rows explicitly project twelve fields. The original rows additionally contain previousCustody and summary. Every projected field/value matches; no original record was rewritten.",
+      "failedObservationSHA256": "f8594ad9083b48c20ce15cd0ba1d5624a22f8a226f678b3b72fbffe616c51e5b",
+      "failureClassification": "REVIEWER_ONLY_PRIOR_ROW_PROJECTION_ASSUMPTION"
+    }
+  ],
+  "schema": 1
+}

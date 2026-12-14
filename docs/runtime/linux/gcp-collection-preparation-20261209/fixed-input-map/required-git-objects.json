@@ -1,0 +1,619 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "GCPControllerOutputOrOuterProbed": false,
+  "automaticMissingObjectFetchGranted": false,
+  "bundleBytes": null,
+  "byteMeaning": "Logical blob payload bytes, counted once for each distinct commit:path. All40 also have distinct blob IDs. These are not pack, complete repository, transfer, working-copy allocation or fresh resource-admission measurements.",
+  "closureWalkReplayed": false,
+  "commitOrTreeSizesRewalked": false,
+  "completeNormalGitTransferRemainsRootOwned": true,
+  "completeReachableClosure": false,
+  "counts": {
+    "allFrozenControllerSourcePlanReferencePolicyFiles": 15,
+    "allFrozenControllerSourcePlanReferencePolicyLogicalBytes": 256158,
+    "allMappedLogicalBlobBytes": 983538,
+    "allMappedUniqueBlobIDs": 40,
+    "allMappedUniqueCommitPaths": 40,
+    "authenticatedAuthorityFiles": 25,
+    "authenticatedAuthorityLogicalBytes": 727380,
+    "authorityRecipeFiles": 24,
+    "authorityRecipeLogicalBytes": 114319,
+    "controllerRuntimeFiles": 13,
+    "controllerRuntimeLogicalBytes": 248963,
+    "runtimeRequiredLogicalBlobBytes": 976343,
+    "runtimeRequiredUniqueCommitPaths": 38,
+    "sharedLedgerFiles": 1,
+    "sharedLedgerLogicalBytes": 613061,
+    "supportingPolicyFiles": 2,
+    "supportingPolicyLogicalBytes": 7195
+  },
+  "distributionAllowed": false,
+  "fileOnlyAuthoritySubstitutionAllowed": false,
+  "futureGitStoreQueriedOrValidated": false,
+  "historicalMap": {
+    "bytes": 34390,
+    "path": "gcp-original-source-mirror-proposal-20261209/public/required-git-objects.json",
+    "requiredBlobs": 28,
+    "sha256": "e81b95d0923690d522d63795cbbfb987542bb6814b24e7625fa7262c936f1c30",
+    "unchanged": true
+  },
+  "intendedUse": "Fixed expected commit:path/blobID/bytes/SHA256 metadata for a later root-owned local post-transfer completeness check. All40 may be checked;38 are read directly by original main/authentication. Two additional fixed-policy source files preserve supporting provenance.",
+  "networkFetchPackOrArchiveOperationExecuted": false,
+  "newCustodyRows": 0,
+  "packBytes": null,
+  "privateOpenSSLBoundary": {
+    "copiedInThisTask": false,
+    "futureRootPrivateTransferAndOriginalValidationRequired": true,
+    "includedInGitMap": false,
+    "parentDeclaredTotalBytes": 12610,
+    "readInThisTask": false,
+    "separateRecords": 4
+  },
+  "productAcceptance": false,
+  "referenceIdentityProvenance": "The19 prior authority identities are reused exactly from the closed map. The6 new OpenSSL identities are taken from the frozen reference-bindings and locally resolved by Git object/type/size metadata only. No authority body was reread or rehashed in this extension.",
+  "requiredBlobs": [
+    {
+      "bytes": 35306,
+      "gitBlobID": "c5c6b01b3e3cbb421f9b8649b79c9fa862fc9b8c",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "path": "docs/runtime/linux/nodejs-gcp-path-source-20261209/collect_nodejs_source.py",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "e2f44b761fde004ed3d95884d13f166620982b97ed6926cf90eee3cb3628a64a",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 9027,
+      "gitBlobID": "e9d43d1d4b8843f40163e3c558530b97c24b31ed",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "path": "docs/runtime/linux/nodejs-gcp-path-source-20261209/plan.json",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "3b46041bb677871fd7ce12123c118e799ff91e92f3054f3b0e6461d45c230aa6",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 2567,
+      "gitBlobID": "25ab5575d88ce046a75944c93bc6eae8fcb7107a",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "path": "docs/runtime/linux/nodejs-gcp-path-source-20261209/reference-bindings.json",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "a7060bf9f117401840bc802796de41368cd9ff79226fbae1343ad18c45931b00",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 38688,
+      "gitBlobID": "94c03af3c0b8508ba1b94309471b72f734b1d711",
+      "gitCommit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/collect_llhttp_source.py",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "ace4515f3f5e3f661ba934ea90420883bf9548f317861a2adf4f0c7f5b614c43",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 10870,
+      "gitBlobID": "cd542c27cb935cc070b3b8481fe28f914d12b9ff",
+      "gitCommit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/plan.json",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "677270905b401ecdd9a8a4d83b55d4a2edbf2049844429d002f14f129bd6a206",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 2698,
+      "gitBlobID": "9949eac34f8207d039f6c2fa604349e52a6b7b33",
+      "gitCommit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/reference-bindings.json",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 3642,
+      "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10",
+      "gitCommit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/root-fixed-redirect-policy.json",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "supporting-fixed-policy",
+      "runtimeRequired": false,
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 1054,
+      "gitBlobID": "5df9e330bba972df04e666da4ee70ffb870dc7b6",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/APKBUILD",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "759783a4fd17c5af180221f7a47a755cb7e68a1a1f879befeab7ea6e2b3c238c",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 1336,
+      "gitBlobID": "987576c036403875b2d7c2cf03fb96225a79598c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/authenticated-source.json",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "36af87217170fb272eff37c822b129532225063ab5488cdb1fc2a01db9954c95",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 6205,
+      "gitBlobID": "13bdb62830510abb54a7516991f7f1f8cae7bc9f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/lexical-declarations.json",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "90995d023c3d5ce91d14075945d041ede1aed61bb0379b76f3926d62fd7e4f82",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 702,
+      "gitBlobID": "1da0d1a61261c0bed76abaa70c3566ef2b04c05b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/request.json",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "80b29486182c48b0d2274bc4081f6b2deba462e8219df9e03cf7d62a9679b610",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 1920,
+      "gitBlobID": "dfdb19b1945db7372f86ff615391622b9a865ee9",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/response-receipt.json",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "2444f79df02bb40869cf714fef5ee59530945956a3ce78b84881f35eee0401ea",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 1838,
+      "gitBlobID": "f8e6963f4680c84c279069fdb1f599f57a8c9a55",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/response.body",
+      "requiredByProfiles": [
+        "llhttp"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "2813b48932527c551fcc0b951c03fdbbe936ff5b1365c12f70f23f4d30b08049",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 14119,
+      "gitBlobID": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 1339,
+      "gitBlobID": "db95f59eae3d23dbba93f227008c539c97003477",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "9ad7daabac9bc26facca1a3ad2a5f60f66f68057c438240bafcf3877be2d98d6",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 13618,
+      "gitBlobID": "e93fd1faa393ee7d9130cd99c2e06b7117a52987",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "5efb982d32b461df1cfaa6ac371cd50099ceed829a2707f653ddba27cc00b460",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 700,
+      "gitBlobID": "c87018e2622a3ffe6bb6e6ba5027284d7332c571",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/request.json",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "306fb2211e84e5bdd5ed10070c8703a292fabc30fec3ef304de3973cd5b20cdb",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 1925,
+      "gitBlobID": "52fe4479a4b1e99a485e55dbfa586de814ea14e8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/response-receipt.json",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "c4d8dd82eeb0a5d0fb010b1d5d97cf08da96ba7647117968c1bbafbc4ff69382",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 19259,
+      "gitBlobID": "d377f6ccc195f7f1957399adbbdb0de6250825e4",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/response.body",
+      "requiredByProfiles": [
+        "nodejs"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "ac0c52f32fd4ae12de876cb7198deb241f0dd9912cbd3a49ee7e0f16c9af93a2",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 7746,
+      "gitBlobID": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/APKBUILD",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+      "verificationBasis": "Frozen OpenSSL reference binding plus six-object local commit:path/type/size resolution; original SHA256 reused, payload not reread."
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "b9d785790e129d4690e10dd41c06318273f37b51",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/authenticated-source.json",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "7d2d850a8628488521253673ffebd7347e878c93f8ae3a01c45ea75165345c14",
+      "verificationBasis": "Frozen OpenSSL reference binding plus six-object local commit:path/type/size resolution; original SHA256 reused, payload not reread."
+    },
+    {
+      "bytes": 6657,
+      "gitBlobID": "7216ee17e6885474155b18535d4520c60ddbf72c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/lexical-declarations.json",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "9ec93ba7d125bb2d9f31da267451bcc219a9079022e81994b4544f98e67b12ac",
+      "verificationBasis": "Frozen OpenSSL reference binding plus six-object local commit:path/type/size resolution; original SHA256 reused, payload not reread."
+    },
+    {
+      "bytes": 705,
+      "gitBlobID": "41a4876a34c12619dd2b7a772f4fe5a944a1a5cf",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/request.json",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "032743b729a3a207d901d438243c8496bc8884aee22acdb3c952a8f41e9abc81",
+      "verificationBasis": "Frozen OpenSSL reference binding plus six-object local commit:path/type/size resolution; original SHA256 reused, payload not reread."
+    },
+    {
+      "bytes": 1924,
+      "gitBlobID": "35cb3cc8a5197c93e4744f3f59e8a051d245107e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response-receipt.json",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "de79d28b464bffa743335f733285a337cb667953f0850fe800813701fdb1bce0",
+      "verificationBasis": "Frozen OpenSSL reference binding plus six-object local commit:path/type/size resolution; original SHA256 reused, payload not reread."
+    },
+    {
+      "bytes": 10759,
+      "gitBlobID": "3fe6023d0a2484b9594c88bcc560b453556943a8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response.body",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "000cdc3e4ab886c41b9fa3fe1b8d90a7122c345dc0735c3dad9743c8a3f59869",
+      "verificationBasis": "Frozen OpenSSL reference binding plus six-object local commit:path/type/size resolution; original SHA256 reused, payload not reread."
+    },
+    {
+      "bytes": 3697,
+      "gitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 8152,
+      "gitBlobID": "a4f689e345c03faf925258eec7e5d360d199cf7a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/lexical-declarations.json",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "4797bd3679c65ff62b626c03e02069cb5f43901557b7796fcbe995c73aa451d5",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 704,
+      "gitBlobID": "7d3e1216b12c730968b91613df249c074609affa",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/request.json",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "1015feead81e64eea3eabe043153dcf7d1730f16ecd8d80951a0ed22c4643271",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 1921,
+      "gitBlobID": "71e136c122aec71daf6746d20f3ce3d047b3a918",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response-receipt.json",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "804da465e2269576111f0ab7e97d78dc935cacd91778f01066bf46225144e3d2",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 5363,
+      "gitBlobID": "a6e70c55718cc6bcfdd71153b0b115122ace3507",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response.body",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "3a971fb946fdf4034071e78bf3d0d6ce83a40c22bda29f15d8200ed911b23aab",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 37786,
+      "gitBlobID": "2f7617eafacd4af227c98378b664d4197ce27411",
+      "gitCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/collect_py3_pip_source.py",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "bdd951dc901afc667206d69491b1b5ce484c698171f03105a89c6573c37e8412",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 7811,
+      "gitBlobID": "c3d64cb633ca52bec8d08b9a9fbb8249ff6dc1d7",
+      "gitCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/plan.json",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "c9cd556962fe471449dc11f6a6b9e64c17aada67e810d75076e0693488edadcd",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 2725,
+      "gitBlobID": "d6a5537daa583a1999afd09beb48e127faa5d884",
+      "gitCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/reference-bindings.json",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 3553,
+      "gitBlobID": "078c248cd94db28e5e5798fc1b589b4ea28e7142",
+      "gitCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/root-fixed-redirect-policy.json",
+      "requiredByProfiles": [
+        "py3-pip"
+      ],
+      "role": "supporting-fixed-policy",
+      "runtimeRequired": false,
+      "sha256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "requiredByProfiles": [
+        "llhttp",
+        "nodejs",
+        "openssl",
+        "py3-pip"
+      ],
+      "role": "authenticated-reference",
+      "runtimeRequired": true,
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+      "verificationBasis": "Closed original28 map exact identity reused; no authority payload reread."
+    },
+    {
+      "bytes": 62081,
+      "gitBlobID": "86d85c2eff3715e4b73cc0fa21cafade473d2c3c",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/collect_openssl_source.py",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "2eac6cebf176f66ed44ce4dba7dc0c2dee4cb472c1bc1b24245b6ba7f75e663a",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 9040,
+      "gitBlobID": "d801680d17a26a173e78b8d8e9a9fca4fd08e405",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/live-location-policy.json",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "34593779f258453108466395464239de43c1cca96371df03ee3e608169153c9a",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 27658,
+      "gitBlobID": "4f98cf2f50f4fb627ffe9588776c3aab57d761d6",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/plan.json",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "8dd53705d0714fb3e136a06c99ab790a48cd0ecd28ad58e2bbabb06a6d622be3",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    },
+    {
+      "bytes": 2706,
+      "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/reference-bindings.json",
+      "requiredByProfiles": [
+        "openssl"
+      ],
+      "role": "controller-runtime-input",
+      "runtimeRequired": true,
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614",
+      "verificationBasis": "Exact frozen source Git blob read and SHA256; role enumerated from main AST."
+    }
+  ],
+  "requiredCommitCount": 6,
+  "requiredCommits": [
+    {
+      "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "profile": "py3-pip",
+      "role": "final frozen GCP controller"
+    },
+    {
+      "commit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "profile": "nodejs",
+      "role": "final frozen GCP controller"
+    },
+    {
+      "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "profile": "llhttp",
+      "role": "final frozen GCP controller"
+    },
+    {
+      "commit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "profile": "openssl",
+      "role": "final frozen GCP controller"
+    },
+    {
+      "commit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "role": "original authenticated recipe/API evidence"
+    },
+    {
+      "commit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "role": "original installed source ledger"
+    }
+  ],
+  "runtimeMetadataScope": "Original main consumes3+3+3+4 fixed source files. All four authenticate six distinct recipe/API records plus the same original ledger. Only the declared OpenSSL live policy is an extra direct main input.",
+  "schema": "EXACT_FOUR_FINAL_GCP_COLLECTOR_GIT_REQUIREMENTS_V2",
+  "sourceCommitPathMapDoesNotReplaceGitAuthority": true,
+  "sourceMetadataBaseCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+  "status": "FROZEN_EXPECTED_METADATA_ONLY_NO_TARGET_VALIDATION",
+  "supportingPolicyScope": "Pip and LLHTTP retain separate root-fixed policy files; their main gates consume the embedded policy within plan.json. These two support files are explicitly included without labeling them additional runtime reads.",
+  "testsOrTargetImports": 0
+}

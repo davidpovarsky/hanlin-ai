@@ -1,0 +1,302 @@
+{
+  "custody": {
+    "acceptedCustody": 238,
+    "newCustodyRowsAcceptedByRoot": 0,
+    "remainingCustody": 28,
+    "sourceCustodyQualified": false,
+    "totalCustody": 266
+  },
+  "failureDiagnosis": {
+    "attribution": "Reuse of the exact closed saved-data diagnosis. Raw signed fields were not reopened or decoded for this projection. Saved timestamp arithmetic is not an executed live-clock pass, and no new maximum or request is authorized.",
+    "clock": {
+      "arithmeticScope": "The displayed headroom is subtraction using the recorded response timestamp, not a replay, cryptographic claim or actual time.time()/monotonic window pass.",
+      "headroomAfterConservativeFull120SecondsDecimal": "1679.002022",
+      "liveWindowGuardExecutedForThisLocation": false,
+      "secondsAfterNbfDecimal": "0.997978",
+      "secondsUntilEarliestDeclaredExpiryDecimal": "1799.002022",
+      "sourceLiveClockPredicate": "0 < remaining <= 120; skt <= nbf <= now; now + remaining < exp <= se <= ske",
+      "sourceOrdering": "qualify_new_release_location calls release_time_claims before creating the qualified record and calling require_live_location_window. This refusal prevents that call.",
+      "sourceOriginalSharedTransportSeconds": 120
+    },
+    "cryptographicallyAuthenticatedByThisReview": false,
+    "historicalBoundSequence": {
+      "allPriorFailedReceiptsSourcesPoliciesAndReviewLabelsUnmodified": true,
+      "currentExplicitlySelectedLiveLimitSeconds": 3612,
+      "currentObservedNewLocationIntervalSeconds": 3621,
+      "historicalBaselineIntervalSeconds": 3604,
+      "interpretation": "The saved observations demonstrate varying declared SAS key-window lengths. Their maximum is not a provider contract or a justified universal upper bound.",
+      "priorLiveLimitSeconds": 3604,
+      "priorObservedNewLocationIntervalSeconds": 3612,
+      "priorSavedDiagnosis": {
+        "bytes": 9423,
+        "sha256": "51656bc437a544b67adba48bab4d55e1ae5d7d7abd230a61eedbfe4913197b4d"
+      }
+    },
+    "interval": {
+      "JWTConjunctTrue": true,
+      "JWTIntervalSeconds": 1800,
+      "JWTMaximumSeconds": 1800,
+      "SASConjunctTrue": false,
+      "SASExcessSeconds": 9,
+      "SASKeyIntervalSeconds": 3621,
+      "firstOrderingPredicate": "0 < skt <= nbf < exp <= se <= ske",
+      "historicalSavedSASIntervalSeconds": 3604,
+      "historicalValueAndLiveMaximumRemainSeparate": true,
+      "intervalPredicate": "0 < exp - nbf <= MAX_JWT_INTERVAL_SECONDS and 0 < ske - skt <= MAX_SAS_INTERVAL_SECONDS",
+      "liveSASMaximumSeconds": 3612,
+      "orderingPassesFromSavedClaims": true,
+      "shortCircuitMeaning": "The JWT conjunct is true, so the SAS conjunct is reached and false. The error identifies this duration ceiling, not an expired live clock or a second-hop response.",
+      "sourceFunction": "release_time_claims"
+    },
+    "policyDisposition": {
+      "automaticCapExpansion": false,
+      "conclusion": "This saved failure is fully explained by3621>3612. The evidence does not establish a replacement upper bound; there is no basis here for another observed-maximum retune. Any separately selected future policy must be evaluated independently while preserving the original fresh-Location, time-ordering and remaining-budget checks.",
+      "existing3612RefusalPreserved": true,
+      "newMaximumProposed": null,
+      "newRequestAuthorized": false,
+      "newRunnableSourceAuthored": false
+    },
+    "recordedLocation": {
+      "completeLocationValueIdentity": {
+        "bytes": 922,
+        "sha256": "12b6826059fabe762e87852485eba50285c8521a58b06bbc640bf288dad562ee"
+      },
+      "completeValueRetained": true,
+      "exactLocationTextEqualBetweenHopAndLocationRecord": true,
+      "hopTrace": {
+        "bytes": 2447,
+        "sha256": "b4435f20162fbae7f927221c5f15d5e28a937ceb1e1afc81f68c321213948762"
+      },
+      "locationFields": 1,
+      "locationRecord": {
+        "bytes": 1254,
+        "sha256": "2bcb94ad3850d06780f09e87b221bbdb6d787155ba239a33e9bb706c3eef4794"
+      },
+      "orderedQueryFieldCount": 17,
+      "rawURLQueryJWTSignaturesHeadersAndOperationalRecordsStayPrivate": true,
+      "receiptHopSummaryHashAndPrivateRecordIdentityMatch": true
+    }
+  },
+  "gates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false
+  },
+  "outer": {
+    "actions": [],
+    "collector.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collector.stdout": {
+      "bytes": 6145,
+      "sha256": "3f21d9cb30987681ae831e8a53be69c3dded4fdb5ba7687e710e9c32ce0e73d2"
+    },
+    "collectorSHA256": "555c1c0e7828ef2bb64a008597e3f606d6e06310cde9042dca4528be169fa755",
+    "elapsedSeconds": 0.6235191479790956,
+    "exitCode": 1,
+    "expectedCommit": "95546899297d149b0b6f82dd5aac3c01fec8888d",
+    "finishedUTC": "2026-12-10T01:51:22.059528+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planSHA256": "c8cfbb1c40815ad1983a25ad83758e028f33cd14dc6a6062b02db40f4bbed581",
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "rootReviewSHA256": "8f8824c738bda8165f18cd33d65919f17b5c25e59046bb031893a9b2545d60f1",
+    "schema": 1,
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T01:51:21.436017+00:00",
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_OPENSSL_LIVE_LOCATION_SAS3612_GCP_R3"
+  },
+  "provider": {
+    "duration_s": 0.81,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-10T01:51:22.080490+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-10T01:51:21.266121+00:00",
+    "status": "failed",
+    "timeout_s": 660
+  },
+  "receipt": {
+    "archiveGitRevisionAsserted": false,
+    "archiveMembersExtracted": 0,
+    "controllerCommit": "95546899297d149b0b6f82dd5aac3c01fec8888d",
+    "controllerSHA256": "555c1c0e7828ef2bb64a008597e3f606d6e06310cde9042dca4528be169fa755",
+    "distributionAllowed": false,
+    "elapsedSeconds": 0.41687669698148966,
+    "failure": {
+      "message": "declared time interval bounds refused",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-10T01:51:22.001631+00:00",
+    "maximumRedirects": 1,
+    "maximumRequests": 2,
+    "nativeExecutions": 0,
+    "outputCreatedByThisInvocation": true,
+    "packageInstallations": 0,
+    "planSHA256": "c8cfbb1c40815ad1983a25ad83758e028f33cd14dc6a6062b02db40f4bbed581",
+    "productAcceptance": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "requestCountSemantics": "At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives",
+    "retries": 0,
+    "schema": 1,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "sourceGitRevision": null,
+    "sourceVersion": "3.5.10",
+    "startedUTC": "2026-12-10T01:51:21.584788+00:00",
+    "status": "FAILED",
+    "unit": "UNIT7_OPENSSL_LIVE_LOCATION_SAS3612_GCP_R3",
+    "workElapsedSeconds": 0.415836316999048,
+    "workFinishedUTC": "2026-12-10T01:51:22.000592+00:00"
+  },
+  "recordedBaselineQualification": {
+    "basis": "CLOSED_SAVED_CHAIN_FOR_NEW_LOCATION_FIXED_IDENTITIES_ONLY",
+    "expiredSavedTargetWillNotBeRequested": true,
+    "oldProposalIsNotNewAuthorization": true,
+    "privateRecordIdentities": {
+      "closeout": {
+        "bytes": 2754,
+        "sha256": "371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0"
+      },
+      "proposal": {
+        "bytes": 2787,
+        "sha256": "dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188"
+      },
+      "receipt": {
+        "bytes": 5526,
+        "sha256": "9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52"
+      },
+      "trace": {
+        "bytes": 1543,
+        "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
+      }
+    },
+    "savedAssetPathBytes": 77,
+    "savedAssetPathSHA256": "4d4ae4e328baad35aadf241699963f2a6d526d2c27016420e2e8d33d4c254158",
+    "savedCompleteLocationSHA256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab",
+    "signatureVerified": false
+  },
+  "recordedClosureCount": 2,
+  "recordedClosureObservations": [
+    {
+      "atUTC": "2026-12-10T01:52:04.819446+00:00",
+      "recordedRows": []
+    },
+    {
+      "atUTC": "2026-12-10T01:52:05.835162+00:00",
+      "recordedRows": []
+    }
+  ],
+  "recordedReferenceAuthentication": {
+    "alreadyAcceptedLocalInputRecounted": false,
+    "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "archiveRootObserved": false,
+    "auxiliaryABIVariableEvaluated": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+    "expectedArchiveRoot": "openssl-3.5.10",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libcrypto3",
+        "version": "3.5.10-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libssl3",
+        "version": "3.5.10-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "000cdc3e4ab886c41b9fa3fe1b8d90a7122c345dc0735c3dad9743c8a3f59869",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62",
+        "filename": "auxv.patch"
+      }
+    ],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "3.5.10",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "rootCloseout": {
+    "exitCode": 1,
+    "operationReceiptStatus": "FAILED",
+    "planUnchangedAfter": true,
+    "providerDurationSeconds": 0.81,
+    "providerTerminalSHA256": "9025307d1f08bbab9a8692ac459cdb16c0165d27efa1190cbeeaeb1c5b69d587",
+    "schema": 1,
+    "scope": "Only known leader/group closure; no host-wide or unknown descendant claim. Original failures and retained evidence preserved; no cleanup or reclaimed bytes. Source custody needs separate root acceptance.",
+    "signalsDelivered": 0,
+    "sourceCustodyQualified": false,
+    "sourceUnchangedAfter": true,
+    "status": "OPENSSL_SAS3612_ORIGINAL_OPERATION_FAILED_CLOSED"
+  },
+  "schema": 1,
+  "scope": {
+    "SAS3612ActualIsThisCohort": true,
+    "archiveLimit": "No archive acquisition, checksum, inspection or source-custody success is established here. Zero-byte stderr is a text-stream fact and is not a body or archive identity.",
+    "archiveOpenedHashedParsedOrTested": false,
+    "canonicalMutationPerformed": false,
+    "closedFailureMeaning": "One original GET received302 and retained its complete Location privately. Declared SAS interval3621 exceeded the then-active3612 ceiling by9; no follow or retry occurred. The later live-clock predicate was not reached.",
+    "closureLimit": "Only the originally recorded owned leader/group was observed absent twice. No new observation, host-wide closure, unknown-descendant, exclusive-lease or intermediate-write claim is made.",
+    "earlier3604ActualRetainedSeparately": true,
+    "failedSignedValueIsNotNewRequestInput": true,
+    "gateLimit": "No legal, distribution, product, native, merge or new custody acceptance follows from this failed result.",
+    "newActualDispatched": false,
+    "newSourcePolicyOrMaximumAuthored": false,
+    "originalFailedResultPreserved": true,
+    "projectionOnly": true,
+    "providerDurationMeaning": "The exact original provider and root-closeout token0.81 describes provider duration. It is distinct from outer, collector and individual-hop elapsed times.",
+    "referenceLimit": "Reference-authentication fields are saved results of the original operation. No recipe/reference body was reread and no authenticator was called.",
+    "sourceStageLabelsPreserved": true,
+    "targetOrOriginalOperationReplayed": false
+  },
+  "state": "CLOSED_FAILED_ACTUAL_SAFE_PROJECTION_PENDING_ROOT_INTAKE",
+  "transport": {
+    "hops": [
+      {
+        "decision": "REFUSE_LOCATION_VALUE",
+        "elapsedSeconds": 0.23901751905214041,
+        "failureType": "Refusal",
+        "finishedUTC": "2026-12-10T01:51:21.999193+00:00",
+        "headersSHA256": "7d2484424b649e99dc81c62e1527a38c1dd23e15810d4366c51837650410503e",
+        "index": 0,
+        "locationBytes": 922,
+        "locationEvidenceIdentity": {
+          "bytes": 1254,
+          "logicalName": "location-hop-0.private.json",
+          "privateOnly": true,
+          "sha256": "2bcb94ad3850d06780f09e87b221bbdb6d787155ba239a33e9bb706c3eef4794"
+        },
+        "locationFieldCount": 1,
+        "locationSHA256": "12b6826059fabe762e87852485eba50285c8521a58b06bbc640bf288dad562ee",
+        "requestStartedUTC": "2026-12-10T01:51:21.760193+00:00",
+        "requestURLSHA256": "a7311c3d50d7313a5647f2887706db89a4a456d60928de8a2730d93a291d476a",
+        "responseReceived": true,
+        "responseReceivedUTC": "2026-12-10T01:51:21.997978+00:00",
+        "status": 302
+      }
+    ],
+    "http": {
+      "entityBytesOnlyNotHTTPFraming": true,
+      "redirectsFollowed": 0,
+      "status": 302
+    },
+    "recordedHopCount": 1
+  }
+}

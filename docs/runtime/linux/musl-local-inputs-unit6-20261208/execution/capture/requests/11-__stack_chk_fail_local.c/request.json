@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "expectedPath": "main/musl/__stack_chk_fail_local.c",
+  "expectedRecipeSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+  "method": "GET",
+  "number": 11,
+  "origin": "musl",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T22:56:04.851586+00:00",
+  "startedMonotonic": 2.475136583,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F__stack_chk_fail_local.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+}

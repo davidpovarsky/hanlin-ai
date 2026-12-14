@@ -1,0 +1,28 @@
+{
+  "known_descendants": {},
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl bootstatus EC4E0E5C-D3A0-4ADF-8352-0F12C49F38BD -b",
+    "pgid": 62571,
+    "pid": 62571,
+    "ppid": 62453,
+    "rss_bytes": 17137664,
+    "started": "Wed Dec 9 01:11:08 2026"
+  },
+  "reason": null,
+  "samples": 185,
+  "samples_sha256": "e9bd1158e06d706f20b7869574943b1efd97eb29722d34b3d3d78a8baa8eca8f",
+  "thread_closed": true
+}

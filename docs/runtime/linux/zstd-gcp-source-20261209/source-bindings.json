@@ -1,0 +1,120 @@
+{
+  "canonicalRootMutation": false,
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "descriptiveKeysUseCurrentProfile": true,
+  "fixedEightTipTransferChanged": false,
+  "futureProfileTransferIsDistinct": true,
+  "mapBlobIsNotCommit": true,
+  "newPrivateResultAncestorsImported": false,
+  "newRecipeReferenceSourceCaptureIdentity": {
+    "bytes": 717287,
+    "gitBlobID": "e523fc187685504520650e2de84ce2b6cf699f9a",
+    "sha256": "2b2bbbc015ceed5baa7167f28299ea0069a66e58952dba90ae8494768cb6ee83"
+  },
+  "noOriginalReferenceModified": true,
+  "onlyRootProvidedCanonicalParent": true,
+  "originalFixed32Map": {
+    "bodyFromAlreadyFrozenSavedMap": true,
+    "bytes": 201015,
+    "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "gitObjectType": "blob",
+    "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+    "runtimeGitDependency": false,
+    "selectedJSONPath": [
+      "rows",
+      31
+    ],
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+    "sourceBaseCommitPathQualifiedAgainstSavedBytes": true
+  },
+  "originalReferences": [
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 2820,
+      "gitBlobID": "cb44eab538e38ea1c42a46b0487c6dab7dce930d",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/APKBUILD",
+      "sha256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4"
+    },
+    {
+      "bytes": 4188,
+      "gitBlobID": "df0b027aa2796af25b67c6f87f8190892dd742f7",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/response.body",
+      "sha256": "7483bfc668a31031f7c1c1bb48532175273002ade3aadb8d42799757f3e35eee"
+    },
+    {
+      "bytes": 1916,
+      "gitBlobID": "c7712da24e665c6a92276f4150b1e09e7ae01d6b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/response-receipt.json",
+      "sha256": "d5b878c6d160ab188c25007005729d250a51b22da5f0acee9493a63870356465"
+    },
+    {
+      "bytes": 696,
+      "gitBlobID": "1f495ce5550a95dfc637fd6acc52d32f253e5168",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/request.json",
+      "sha256": "c63120e91d76f7edf7b8acf46c714915b75c01eccc45e821835d2c8eccb13224"
+    },
+    {
+      "bytes": 1332,
+      "gitBlobID": "5d6aabc05832f1b947c06a7e8676dace6c4f416b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/authenticated-source.json",
+      "sha256": "c5be06578bbfe8b01ee1e7fd8b123fc851112e76570a831b067329b770e319fc"
+    },
+    {
+      "bytes": 6648,
+      "gitBlobID": "487d502423bd1be13976ef6f6d49c4a318f258db",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/lexical-declarations.json",
+      "sha256": "6a45faf5059474212403713821fc858a6763c3cd64dc1b95be46c79938d88575"
+    }
+  ],
+  "originalStrictCollector": {
+    "bytes": 37764,
+    "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+  },
+  "originalStrictPlan": {
+    "bytes": 15426,
+    "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/plan.json",
+    "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+  },
+  "originalStrictSourceCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+  "originalStrictSourcePeer": {
+    "bytes": 14496,
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/source-review/closed/py3-pip-redirect-source-review.json",
+    "sha256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db"
+  },
+  "profile": "zstd",
+  "reviewedLineageReceiptStatusSpecializedFromOutset": true,
+  "rootSourcePolicyDecisionIdentity": {
+    "bytes": 595,
+    "gitBlobID": "53c352e25c7c4bb4ae78fa4eb10aa2eed947364c",
+    "sha256": "b6b424d1d73a96fff998329464996fe7dbac8a18eff0f22e76d939624f697691"
+  },
+  "runtimeReferenceDocumentCount": 7,
+  "schema": 1,
+  "sourceBaseCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+  "sourceBaseCommitPathQualifiedAgainstSavedMapBlobAndSize": true
+}

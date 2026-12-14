@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-01-vmm.time.log",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/vmm-consumer/build/out/Products/Release/HanlinLinuxVMMPOC",
+    "benchmark",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-01-vmm",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt"
+  ],
+  "owned_pid": 80554,
+  "owned_process_group": 80554,
+  "started_at": "2026-12-08T16:51:13.883299+00:00",
+  "timeout_seconds": 45
+}

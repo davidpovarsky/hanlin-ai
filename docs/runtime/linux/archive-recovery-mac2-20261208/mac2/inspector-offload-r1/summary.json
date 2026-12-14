@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "startedAtUTC": "2026-12-08T15:34:43.403244+00:00",
+  "owner": "/root",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "objects": [
+    {
+      "name": "inspector0804",
+      "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/closed-original0804-inspector-20261208T142925Z.zip",
+      "bytes": 15243289,
+      "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526",
+      "subpath": "hanlin-linux/conv-ff770f81/inspector0804-20261208T142925Z",
+      "remoteOffloadVerified": true,
+      "explicitRestoreVerified": true,
+      "restoredPath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/inspector-offload-r1/restored/closed-original0804-inspector-20261208T142925Z.zip"
+    }
+  ],
+  "remote": "dev_archive_crypt:",
+  "helper": "/Users/m1/.local/bin/archive-object.py",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "policy": "sequential original-helper put and explicit get; stop on first error/403; no source deletion or credential/config changes",
+  "status": "ONE_OFFLOAD_AND_EXPLICIT_RESTORE_VERIFIED",
+  "operations": [
+    {
+      "name": "inspector0804-put",
+      "command": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "hanlin-linux/conv-ff770f81/inspector0804-20261208T142925Z",
+        "--source",
+        "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/closed-original0804-inspector-20261208T142925Z.zip"
+      ],
+      "startedAtUTC": "2026-12-08T15:34:43.404250+00:00",
+      "finishedAtUTC": "2026-12-08T15:34:54.245233+00:00",
+      "returncode": 0,
+      "stopReason": null,
+      "stdoutSHA256": "cb2667506b0c08ea30db6fc640f3d3e48a6486a90c1b50d66d5e2a2919362abe",
+      "stderrSHA256": "1694f53a61b81802f487156c83b87df8b183607f3a8ce4adcbdea82c38fcb5cf",
+      "receipt": {
+        "schema": 1,
+        "at": "2026-12-08T15:34:54.182868+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/closed-original0804-inspector-20261208T142925Z.zip",
+        "remote": "dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/inspector0804-20261208T142925Z/closed-original0804-inspector-20261208T142925Z.zip",
+        "bytes": 15243289,
+        "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526",
+        "local_deleted": false
+      }
+    },
+    {
+      "name": "inspector0804-restore",
+      "command": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/inspector0804-20261208T142925Z/closed-original0804-inspector-20261208T142925Z.zip",
+        "--sha256",
+        "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526",
+        "--dest",
+        "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/inspector-offload-r1/restored/closed-original0804-inspector-20261208T142925Z.zip"
+      ],
+      "startedAtUTC": "2026-12-08T15:34:54.245939+00:00",
+      "finishedAtUTC": "2026-12-08T15:34:59.109192+00:00",
+      "returncode": 0,
+      "stopReason": null,
+      "stdoutSHA256": "590740ace5e555e90df160edd9f0c920f89a18527a73c97e2523458b83fe917d",
+      "stderrSHA256": "cc624e1b9d3c2f396151f01cb3dac6bcc0787052ed49170472d656c4b72a29fb",
+      "receipt": {
+        "schema": 1,
+        "at": "2026-12-08T15:34:59.073622+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/inspector0804-20261208T142925Z/closed-original0804-inspector-20261208T142925Z.zip",
+        "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/inspector-offload-r1/restored/closed-original0804-inspector-20261208T142925Z.zip",
+        "bytes": 15243289,
+        "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526"
+      }
+    }
+  ],
+  "sourceIdentityVerifiedBeforeRemote": true,
+  "finishedAtUTC": "2026-12-08T15:34:59.110047+00:00",
+  "allSourcesRetained": true
+}

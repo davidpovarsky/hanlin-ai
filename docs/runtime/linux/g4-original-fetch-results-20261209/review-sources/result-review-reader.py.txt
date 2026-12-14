@@ -1,0 +1,191 @@
+from pathlib import Path
+import json,hashlib,re,datetime,traceback,ast
+base=Path("/Users/m1/builds/hanlin-linux-g4-fetch-result-review-ff770f81")
+private=base/"private";snap=private/"snapshot";rec=snap/"receipts";stem="g4-node-fetch-compatibility"
+reader=private/"result-review-reader.py"
+assert not reader.exists()
+reader.write_bytes(Path(__file__).read_bytes())
+def sha(b):return hashlib.sha256(b).hexdigest()
+def load(name,root=rec):return json.loads((root/name).read_bytes())
+def hid(p):
+ b=p.read_bytes();return {"bytes":len(b),"sha256":sha(b)}
+def same_identity(a,b):return all(a[k]==b[k] for k in ("pid","ppid","pgid","started"))
+try:
+ snapshot=load("snapshot-manifest.json",private)
+ assert hid(private/"snapshot-manifest.json")=={"bytes":15823,"sha256":"c65fbe8cc3c064cf400f747b450630947d534b0fe16d0fea39136c0f9a2e50f1"}
+ counts={group:len(rows) for group,rows in snapshot["files"].items()}
+ assert counts=={"receipts":12,"root-authorization":5,"source-qualification":9,"invocation-preparation":8}
+ for group,rows in snapshot["files"].items():
+  actual=sorted(str(p.relative_to(snap/group)) for p in (snap/group).rglob("*") if p.is_file())
+  assert actual==sorted(row["path"] for row in rows),"snapshot file set"
+  for row in rows:
+   rel=Path(row["path"]);assert not rel.is_absolute() and ".." not in rel.parts
+   p=snap/group/rel;assert p.is_file() and not p.is_symlink()
+   assert hid(p)=={k:row[k] for k in ("bytes","sha256")},row["path"]
+   p.read_bytes().decode("utf-8")
+ expected={
+  stem+"-operation.json":(6738,"f0da0029651d0c3f014ff77e9747f66f9daa091e378ade2e670fa741cf33f2db"),
+  "sentinel-job.json":(6053,"8272f5627aaad02e7bcf4c965c5b73c4d693ff38804be6832e7af556a20643d4"),
+  stem+"-resource-summary.json":(2855,"798d2147dd90a32738e304526ef993dc2b6cb238d27137af7435a87870ef86ee"),
+  stem+"-resources.jsonl":(2958,"a062c80b1f2a4a06f4bdc021ec28cdd20058a40213fa432091959aff5620feae"),
+  stem+".stdout.log":(561,"1b1d6a0ca328abb8da99fe8f87339c4f7e9149513c02cac191df511f400f7d04"),
+  stem+"-invocation.py":(7033,"bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f")
+ }
+ for name,(n,h) in expected.items():assert hid(rec/name)=={"bytes":n,"sha256":h},name
+ for group,mhash in [("source-qualification","63d911d954a5f72f1470292cb0db58755bf1499417f16f3f44cfd1e95720a68b"),("invocation-preparation","841e39f435f5822500a2a3c4a26a05c86680bee848c141d200f972c18d79a966")]:
+  root=snap/group;assert sha((root/"manifest.json").read_bytes())==mhash
+  manifest=load("manifest.json",root)
+  for row in manifest["files"]:
+   assert hid(root/row["path"])=={k:row[k] for k in ("bytes","sha256")}
+ op=load(stem+"-operation.json");intent=load(stem+"-intent.json");command=load(stem+".json");running=load(stem+"-running.json")
+ guard=load(stem+"-resource-summary.json");samples=[json.loads(x) for x in (rec/(stem+"-resources.jsonl")).read_text().splitlines()]
+ terminal=load("sentinel-job.json");job=terminal["job"]
+ profile=load("profile.json",snap/"invocation-preparation");qual=load("qualification.json",snap/"source-qualification")
+ auth=load("authorization.json",snap/"root-authorization");authHistory=load("read-history.json",snap/"root-authorization")
+ assert sha((snap/"root-authorization/authorization.json").read_bytes())=="3f947e9966b2c683e9aa8789bb59addd106f90acf7f4ff72b01b77aae1460f78"
+ assert op["profile"]==intent["profile"]==profile==auth["profile"]
+ assert op["command"]==intent["command"]==command["command"]==running["command"]==qual["selectedGroup"]["command"]
+ assert op["execution"]==command
+ assert (rec/(stem+"-invocation.py")).read_bytes()==(snap/"invocation-preparation/invocation.py").read_bytes()
+ for key,value in intent.items():
+  if key!="status":assert op[key]==value,key
+ assert intent["status"]=="STARTED" and op["status"]=="ORIGINAL_SELECTED_HOST_FIXTURE_PASS"
+ assert command["exit"]==0 and command["timed_out"] is False and command["timeout_seconds"]==180
+ assert command["owned_pid"]==command["owned_process_group"]==running["owned_pid"]==running["owned_process_group"]
+ assert command["started_at"]==running["started_at"] and running["timeout_seconds"]==180
+ assert 0<command["duration_seconds"]<180 and op["timeoutSeconds"]==180 and op["callerCancellationDeadlineSeconds"]==200
+ assert terminal["ok"] is True and job["id"]=="job_9566d17de646" and job["status"]=="succeeded" and job["exit_code"]==0 and job["error"] is None
+ assert job["timeout_s"]==240 and job["output_truncated"] is False
+ assert job["notify_spec"]=={} and all(v is None for v in job["notified"].values())
+ echoed=json.loads(job["output"])
+ assert echoed=={k:v for k,v in op.items() if k!="environment"},"terminal output projection"
+ utc=lambda s:datetime.datetime.fromisoformat(s.replace("Z","+00:00"))
+ assert utc(auth["atUTC"])<=utc(job["started_at"])<=utc(op["startedUTC"])<=utc(command["started_at"])<utc(command["finished_at"])<=utc(op["finishedUTC"])<=utc(job["finished_at"])
+ for filename in (stem+".json",stem+"-resource-summary.json",stem+"-resources.jsonl",stem+".stdout.log",stem+".stderr.log"):
+  assert hid(rec/filename)==op[filename],filename
+ stdout=(rec/(stem+".stdout.log")).read_bytes();stderr=(rec/(stem+".stderr.log")).read_bytes()
+ assert sha(stdout)==command["stdout_sha256"] and sha(stderr)==command["stderr_sha256"] and stderr==b""
+ text=stdout.decode()
+ cases=re.findall(r"^ok (\d+) - (.+)$",text,re.M)
+ assert cases==[(str(i+1),name) for i,name in enumerate(profile["names"])]
+ assert profile["names"]==qual["selectedGroup"]["names"] and len(cases)==2
+ tap={}
+ for field in ("tests","suites","pass","fail","cancelled","skipped","todo"):
+  found=re.findall(r"^# "+field+r" (\d+)\s*$",text,re.M);assert len(found)==1,field;tap[field]=int(found[0])
+ assert tap=={"tests":2,"suites":0,"pass":2,"fail":0,"cancelled":0,"skipped":0,"todo":0}==op["tapSummary"]
+ assert re.findall(r"^1\.\.(\d+)$",text,re.M)==["2"]
+ assert not re.search(r"^not ok|^# Owned Host fixture closure:|\"passed\"\s*:",text,re.M)
+ assert profile["childContracts"]==qual["namedProbeContracts"]==["GET","Request POST Unicode","redirect","HTTP error","ReadableStream","clone","gzip","multipart File","abort","HEAD","204"]
+ assert profile["probeContractCount"]==11 and profile["topLevelTestCount"]==2 and profile["probeCountIsNotAdditionalTopLevelTests"] is True
+ for row in qual["sourceFiles"]:
+  source=snap/"source-qualification/sources"/(Path(row["hostRelativePath"]).name+".txt")
+  raw=source.read_bytes();assert hid(source)=={k:row[k] for k in ("bytes","sha256")}
+  assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==row["gitBlobID"]
+ testSource=(snap/"source-qualification/sources/fetch-compatibility.test.mjs.txt").read_text()
+ probeSource=(snap/"source-qualification/sources/fetch-compatibility-probe.mjs.txt").read_text()
+ for exact in ("{ timeout: 20000 }","promisify(execFile)(process.execPath, ['--jitless'","{ timeout: 15000 }","assert.equal(result.passed, true)","assert.equal(result.webAssemblyAvailable, false)","assert.equal(result.contracts.length, 11)"):
+  assert exact in testSource,"original test assertion"
+ for exact in ("server.listen(0, '127.0.0.1'","console.log(JSON.stringify({passed:true","} finally {","server.closeAllConnections(); await new Promise(resolve => server.close(resolve));"):
+  assert exact in probeSource,"original probe behavior"
+ assert guard["samples"]==len(samples)==1 and guard["thread_closed"] is True and guard["reason"] is None
+ assert guard["samples_sha256"]==sha((rec/(stem+"-resources.jsonl")).read_bytes())
+ limits={"maximum_owned_allocated_bytes":2147483648,"maximum_owned_group_rss_bytes":4294967296,"minimum_host_free_disk_bytes":6442450944,"minimum_memory_pressure_free_percent":20,"maximum_raw_log_bytes":33554432,"sample_seconds":1,"build_deadline_seconds":180,"runtime_deadline_seconds":180,"build_jobs":2,"nice":19,"root_archive_reservation_bytes":0}
+ assert guard["limits"]==limits
+ leader=guard["owned_identity"];known=list(guard["known_descendants"].values())
+ assert leader["pid"]==leader["pgid"]==command["owned_pid"] and len(known)==2
+ assert len({p["pid"] for p in [leader]+known})==3
+ probe=[p for p in known if "--jitless" in p["command"] and "fetch-compatibility-probe.mjs" in p["command"]]
+ worker=[p for p in known if "fetch-compatibility.test.mjs" in p["command"] and "--jitless" not in p["command"]]
+ assert len(probe)==len(worker)==1;probe=probe[0];worker=worker[0]
+ assert worker["ppid"]==leader["pid"] and probe["ppid"]==worker["pid"]
+ assert all(p["pgid"]==leader["pgid"] and "node-v24.22.1-darwin-arm64/bin/node" in p["command"] for p in [leader,worker,probe])
+ roles={leader["pid"]:"original test-runner leader",worker["pid"]:"original Fetch test worker",probe["pid"]:"original JITless Fetch probe child"}
+ reference={p["pid"]:p for p in [leader,worker,probe]}
+ safeSamples=[]
+ for row in samples:
+  assert utc(command["started_at"])<=utc(row["at"])<=utc(command["finished_at"])
+  assert not any(k in row for k in ("telemetry_error","caller_cancellation_request","caller_cancellation_callback_error"))
+  assert {p["pid"] for p in row["owned_processes"]}==set(reference)
+  assert len(row["owned_processes"])==3
+  for p in row["owned_processes"]:
+   assert same_identity(p,reference[p["pid"]]) and p["command"]==reference[p["pid"]]["command"]
+  assert row["group_rss_bytes"]==sum(p["rss_bytes"] for p in row["owned_processes"])
+  assert row["group_rss_bytes"]<=limits["maximum_owned_group_rss_bytes"]
+  assert row["owned_allocated_bytes"]<=limits["maximum_owned_allocated_bytes"]
+  assert row["free_disk_bytes"]>=limits["minimum_host_free_disk_bytes"]
+  assert row["raw_log_bytes"]<=limits["maximum_raw_log_bytes"]
+  mp=row["memory_pressure"];assert mp["exit"]==0 and mp["free_percent"]>=20
+  safeSamples.append({"at":row["at"],"observedProcessCount":3,"roles":[{"role":roles[p["pid"]],"rssBytes":p["rss_bytes"],"sameOwnedGroup":True,"identityMatchedRetainedGuard":True} for p in row["owned_processes"]],"groupRSSBytes":row["group_rss_bytes"],"ownedAllocatedBytes":row["owned_allocated_bytes"],"hostFreeDiskBytes":row["free_disk_bytes"],"rawLogBytes":row["raw_log_bytes"],"memoryPressureFreePercent":mp["free_percent"]})
+ assert op["sourceFilesAfterUnchanged"]==162==auth["sourceInputCountVerified"]
+ assert auth["guardSeconds"]==180 and auth["callerSeconds"]==200 and auth["sentinelSeconds"]==240
+ assert auth["freeDiskBytes"]>=auth["minimumFreeDiskBytes"]==8589934592 and auth["memoryFreePercent"]>=auth["minimumMemoryFreePercent"]==40
+ assert op["initialFreeDiskBytes"]>=8589934592 and op["initialMemoryFreePercent"]>=40
+ authsha={Path(x["path"]).name:x["sha256"] for x in auth["inputBindings"]};assert len(auth["inputBindings"])==12
+ bindings=load("input-bindings.json",snap/"invocation-preparation")
+ expectedHashes={
+  "source-manifest.json":bindings["sourceManifestSHA256"],
+  ".package-lock.json":bindings["installedLockSHA256"],
+  "node":bindings["nodeSHA256"],
+  "g4-npm-install-r2-operation.json":bindings["lockedInstallOperationSHA256"],
+  "vmm_driver.py":bindings["guardSHA256"],
+  "run_poc.py":bindings["launcherSHA256"],
+ }
+ for name,h in expectedHashes.items():assert authsha[name]==h,name
+ assert op["sourceManifestSHA256"]==expectedHashes["source-manifest.json"]
+ assert op["nodeSHA256"]==expectedHashes["node"] and op["npmInstallOperationSHA256"]==expectedHashes["g4-npm-install-r2-operation.json"]
+ assert authsha["invocation.py"]==hid(snap/"invocation-preparation/invocation.py")["sha256"]
+ assert authsha["profile.json"]==hid(snap/"invocation-preparation/profile.json")["sha256"]
+ assert authsha["qualification.json"]==hid(snap/"source-qualification/qualification.json")["sha256"]==op["sourceReviewSHA256"]
+ assert authsha["reconciliation.json"]==op["latestSourceReconciliationSHA256"]
+ for item in (op,intent):
+  assert item["actualDesktopNodeVersion"]=="24.22.1" and item["declaredHostNodeVersion"]=="24.5.0"
+  assert item["explicitAlternateDesktopVersionScope"] is True and item["declared2450Acceptance"] is False
+  assert item["sourceTestsModified"] is False and item["newTestHarness"] is False and item["automaticRetry"] is False
+  assert item["embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance"] is False and item["performanceComparisonAcceptance"] is False
+ assert op["hostTree"]==profile["hostTree"]=="68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+ assert op["currentQualifiedHostRevision"]==profile["currentQualifiedHostRevision"]=="3717cb0f5717e52983e36635a51e740339785aa1"
+ assert op["latestSourceReconciliationSHA256"]==profile["latestSourceReconciliationSHA256"]=="1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+ assert auth["physicalMatrixRowsExecuted"] is False and auth["productAcceptance"] is False and auth["exactDeclaredVersionAcceptance"] is False
+ assert auth["rootCommit"]=="8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb"
+ assert authHistory["readErrors"]==[] and authHistory["previousOperationsReplayed"] is False
+ env=op["environment"]
+ assert sorted(env)==["GIT_CONFIG_GLOBAL","GIT_CONFIG_NOSYSTEM","GIT_TERMINAL_PROMPT","HOME","LANG","LC_ALL","NPM_CONFIG_CACHE","NPM_CONFIG_GLOBALCONFIG","NPM_CONFIG_USERCONFIG","PATH","PYTHONDONTWRITEBYTECODE","PYTHONNOUSERSITE","TMPDIR"]
+ own=op["freshOwnedWorkDirectory"]
+ for key,suffix in (("HOME","/home"),("TMPDIR","/tmp"),("NPM_CONFIG_CACHE","/npm-cache"),("NPM_CONFIG_GLOBALCONFIG","/home/npm-global.config"),("NPM_CONFIG_USERCONFIG","/home/npm-user.config")):assert env[key]==own+suffix,key
+ assert not any(re.search(r"(?i)(token|secret|password|credential|api.key)",k) for k in env)
+ copied=(snap/"invocation-preparation/invocation.py").read_text()
+ assert "assert bind_source()==162" in copied
+ assert "record['sourceFilesAfterUnchanged']=bind_source();assert record['sourceFilesAfterUnchanged']==162" in copied
+ lockLine="assert sha(staging/'Host/node_modules/.package-lock.json')=='b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2'"
+ assert copied.count(lockLine)==2 and copied.rfind(lockLine)<copied.index("record['status']='ORIGINAL_SELECTED_HOST_FIXTURE_PASS'")
+ authSource=(snap/"root-authorization/authorization-source.py").read_text()
+ assert sha(authSource.encode())=="736eb0d24c6f1da770120e00718eddc5f7044008a889332fdd8f88e58c1f9ca8"
+ publicationCheck="assert sha(pub)=='d54ea8ff96a17bb39a4bbd951a35e70b0db5929a4466e47b45b39797845b6a62'"
+ assert publicationCheck in authSource and "assert json.loads(pub.read_text())['status']=='PUBLISHED_AND_READBACK_VERIFIED'" in authSource
+ assert authSource.index(publicationCheck)<authSource.index("authroot.mkdir()")
+ safeCommand={k:command[k] for k in ("exit","timed_out","duration_seconds","started_at","finished_at","timeout_seconds","stdout_sha256","stderr_sha256")}
+ summary={
+  "schema":1,"disposition":"RETAINED_ORIGINAL_FETCH_TWO_CASE_EXECUTION_EVIDENCE_CONSISTENT",
+  "reviewerNoExecution":True,"all34SnapshotTextIdentitiesMatch":True,"all12RawReceiptIdentitiesMatch":True,"sourceQualificationNineFilesMatch":True,"invocationPreparationEightFilesMatch":True,"rootAuthorizationFiveFilesMatch":True,
+  "job":{k:job[k] for k in ("id","status","started_at","finished_at","exit_code","duration_s","timeout_s","output_truncated")},
+  "operation":{k:op[k] for k in ("status","startedUTC","finishedUTC","totalSeconds")},"command":safeCommand,"tapSummary":tap,"caseNames":profile["names"],
+  "childContracts":profile["childContracts"],"topLevelTests":2,"childContractCount":11,"successfulProbeJSONSeparatelyRetained":False,
+  "assertionEvidence":"The exact original test awaits execFile of its --jitless probe and asserts parsed passed=true, webAssemblyAvailable=false and eleven contracts. Its TAP pass supports those bound assertions. The parent does not emit the successful child JSON or HTTP transcript.",
+  "guard":{"limits":limits,"reason":None,"samples":1,"threadClosed":True,"knownDescendantCount":2,"samplesSHA256":guard["samples_sha256"],"retainedIdentityAndAncestryBindingPassed":True,"observedChain":["original test-runner leader","original Fetch test worker","original JITless Fetch probe child"]},
+  "safeSamples":safeSamples,
+  "sampleCoverage":"One recorded sample observes the leader, test worker and JITless probe in the same owned group. The sample is not a peak measurement or a full process-lifetime census. Exact PID/start/command records remain private.",
+  "cleanupConclusion":"The command exited zero without timeout and the original guard returned with no reason and a closed observer. The exact original test awaits the child; the probe's finally closes its owned server. There is no separate successful child-JSON/server-closure transcript or independently saved final process-absence table. No host-wide clearance is inferred.",
+  "sourceAndLockCustody":{"sourceManifestSHA256":op["sourceManifestSHA256"],"sourceCountBeforeVerifiedByOriginalCodeAndRootAuthorization":162,"sourceCountAfterRecorded":162,"installedLockSHA256":expectedHashes[".package-lock.json"],"lockAfterEvidence":"The exact executed controller asserts the same lock SHA after bind_source and before PASS. There is no separately emitted after-lock hash receipt.","nodeBinarySHA256":op["nodeSHA256"],"guardSHA256":expectedHashes["vmm_driver.py"],"launcherSHA256":expectedHashes["run_poc.py"],"liveBinaryOrStagingRehashByReviewer":False},
+  "publicationPrerequisite":{"sourceBoundExpectedTerminalSHA256":"d54ea8ff96a17bb39a4bbd951a35e70b0db5929a4466e47b45b39797845b6a62","sourceBoundExpectedStatus":"PUBLISHED_AND_READBACK_VERIFIED","originalAuthorizationChecksBeforeWritingReceipt":True,"publicationTerminalRereadByReviewer":False,"basis":"Exact retained authorization source and emitted authorization; not a new publication observation."},
+  "declaredNodeVersion":"24.5.0","actualDesktopNodeVersion":"24.22.1","exactVersionAcceptance":False,"physicalMatrixRowsAccepted":False,
+  "environmentVariableNames":sorted(env),"allActualPidArgvEnvironmentValuesRemainPrivate":True,"originalStatusStartPreserved":intent["status"],"authorizationReadErrors":authHistory["readErrors"],"reviewReaderErrors":[]
+ }
+ raw=(json.dumps(summary,sort_keys=True,indent=2)+"\n").encode()
+ with (private/"validated-result-observation.json").open("xb") as f:f.write(raw)
+ print(json.dumps({"disposition":summary["disposition"],"observation":{"bytes":len(raw),"sha256":sha(raw)},"job":summary["job"],"command":safeCommand,"tapSummary":tap,"guard":summary["guard"],"rawFilesValidated":12,"allSnapshotTextsValidated":34,"privateOnlyIdentityRecords":True}))
+except BaseException as error:
+ failure={"stage":"retained-record validation","errorType":type(error).__name__,"error":str(error),"traceback":traceback.format_exc(),"runtimeOrNetworkReplayed":False}
+ raw=(json.dumps(failure,sort_keys=True,indent=2)+"\n").encode()
+ with (private/"review-reader-failure.json").open("xb") as f:f.write(raw)
+ print(json.dumps({"status":"REVIEW_READER_ERROR","errorType":type(error).__name__,"privateFailureBytes":len(raw),"privateFailureSHA256":sha(raw),"runtimeOrNetworkReplayed":False}))
+ raise SystemExit(1)

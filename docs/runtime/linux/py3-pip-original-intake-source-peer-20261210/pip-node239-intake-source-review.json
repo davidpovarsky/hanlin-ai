@@ -1,0 +1,246 @@
+{
+  "accounting": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "currentAccepted": 239,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "remaining": 27,
+    "rootAcceptanceGranted": false,
+    "total": 266
+  },
+  "author": "/root/mac2_inventory",
+  "closedReasoningReused": {
+    "actualPeerDecision": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+    "actualResultPeer": {
+      "bytes": 18656,
+      "sha256": "2bc36b4dce3cb7647cf08814c5e8ebb03a6b78ab6b6853ff6d10ccdecc6d116e"
+    },
+    "actualResultValidationReplayed": false,
+    "fieldAndCustodyAssessment": {
+      "bytes": 11135,
+      "sha256": "3083a8b3ccbda696163c420ece575bcc2dcd0689542604876e8033bb034c9881"
+    },
+    "rootDecisionProposalSeparateFromThisSourcePeer": true
+  },
+  "conclusion": "The successor preserves the original intake mechanism while binding the exact current authority and one remaining Pip archive tuple. No source correction is needed. Root alone decides the composed-evidence acceptance, provides the actual safe JSON input and performs any intake or publication.",
+  "correctionRequested": false,
+  "currentAuthorityBinding": {
+    "NodeAcceptancePreserved": true,
+    "NodeAuthority": {
+      "bytes": 13058,
+      "sha256": "a8f973a50821971f4d550bf054ae1442c0dd9eab62adfd31ffddc9434441b70e"
+    },
+    "NodeAuthorityPath": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/root-intake.json",
+    "accepted": 239,
+    "oldAdaAndDerived28HistoryNotRewritten": true,
+    "originalNodeDelta": 1,
+    "remaining": 27,
+    "remainingVector": {
+      "bytes": 5061,
+      "derivation": "Remove exactly the accepted Node tuple from the unchanged root-accepted remaining28 vector; preserve all other ordered tuples.",
+      "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/remaining27-identities.json",
+      "sha256": "38cfdff9ee6b39047310456b61403b1f47739a11c35197bc6eed3ed76adb4050"
+    },
+    "state": "ORIGINAL_NODEJS_RETAINED_ARCHIVE_SINGLE_ADDITIVE_CUSTODY_ACCEPTED",
+    "total": 266,
+    "wholeFileIdentitiesCheckedBeforeSchema": true
+  },
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS",
+  "differentAuthor": true,
+  "entryState": {
+    "actual": "NOT_RUN",
+    "futureOutputRootMustBeAbsentAtActual": true,
+    "futureOutputRootProbedByReviewer": false,
+    "newDecisionPath": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/root-intake.json",
+    "newVectorPath": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/remaining26-identities.json",
+    "payloadCatalogueSuppliedByAuthor": false,
+    "remaining26OutputSuppliedByAuthor": false,
+    "rootDecision": null,
+    "sourceCommit": null
+  },
+  "exactRowProjection": {
+    "allOtherOrderedTuplesPreserved": true,
+    "alreadyAcceptedNodeNotInRemainingVector": true,
+    "candidateIdentity": [
+      "py3-pip",
+      "pip-26.2.1.tar.gz",
+      "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+    ],
+    "certifiPatchAddedOrRecounted": false,
+    "currentVector": {
+      "bytes": 5061,
+      "sha256": "38cfdff9ee6b39047310456b61403b1f47739a11c35197bc6eed3ed76adb4050"
+    },
+    "currentVectorLength": 27,
+    "exactOccurrences": 1,
+    "fullAccepted239SetReconstructed": false,
+    "newCustodyRows": 0,
+    "prospectiveResultCount": 26,
+    "remaining26FileCreatedByReviewer": false,
+    "uniqueTuples": 27,
+    "zeroBasedIndex": 20
+  },
+  "existingContractLimits": [
+    "This is the existing trusted root-data writer. Root must author and review the safe payload catalogue, acceptance scope, counts and evidence decision; the writer does not award custody independently.",
+    "The original privacy expression applies to copied payload bytes. Its scope is unchanged; no new general privacy classifier or untrusted-input validation claim is made.",
+    "Writes are sequential with exclusive creation and failure retention. The helper does not provide a rollback transaction or cleanup after a partial failure.",
+    "The original40-second timeout applies per Git call. There is no new internal overall deadline, quota or outer; root retains actual supervision and admission.",
+    "The inherited environment and original native Git/remote calls remain. No Git, remote freshness, current canonical presence or source execution was verified by this reviewer."
+  ],
+  "findings": [],
+  "frozenSources": {
+    "authorFreeze": {
+      "bytes": 2562,
+      "sha256": "c05c30248b9182ccc46805055053d0a3f55cbdec1a4bae770dbdd4f1ef72da12"
+    },
+    "authorManifest": {
+      "bytes": 2190,
+      "sha256": "48748a69051bb6a4900665ca6f676dbbcdf47483a04cf458e6cf68ebdd24a3b3"
+    },
+    "authorProof": {
+      "bytes": 5236,
+      "sha256": "64b1333c4d0ea8d9aa1bf7c8b9e18e54710c4c34feb83502214f0b63bb93db54"
+    },
+    "candidateWriter": {
+      "bytes": 5915,
+      "sha256": "520528c32c761ca1aeb3a749d721cc2f90b89a464719d966fac751af83d5e919"
+    },
+    "delta": {
+      "bytes": 6581,
+      "sha256": "0eec2bd7003d9d6bb296bf6a9e1d4f855a6f7a0318ebd2a60acccb64b2755011"
+    },
+    "entry": {
+      "bytes": 4269,
+      "sha256": "3163b9d52e37ff1b15925b73d46269fb1e1d7b52f11897b4f3334308465a15a4"
+    },
+    "journal": {
+      "bytes": 6524,
+      "sha256": "6a1003c363d02fdd762565ccf0775d9f99b191af5c75bf9073bd584dc1f34a64"
+    },
+    "originalWriter": {
+      "bytes": 5969,
+      "sha256": "6179fdd66463303c1e92c349c7577fe1e92a4f67fd33a4189b470328adecc604"
+    },
+    "preparationContextBase": "a549bb3d5eac2e019c4c81d94255e8d7799e5c9f",
+    "sourceCommit": null
+  },
+  "historyAndPrivacy": {
+    "authorFilesChanged": false,
+    "originalFailuresPreserved": true,
+    "originalNumericLexemesAndFalseFlagsPreserved": true,
+    "originalSourceAuthorityVectorBytesCopiedWithoutReserialization": true,
+    "privatePathsInvocationAndSavedSourceBodiesRemainPrivate": true,
+    "reviewerMetadataStops": 0
+  },
+  "independentSourceProof": {
+    "GitCallSitesAreNotAnActualCommandCount": true,
+    "allIntermediateJournalHashesMatched": true,
+    "allTwelveManifestPayloadIdentitiesMatched": true,
+    "changes": [
+      "Owned evidence-output namespace",
+      "Direct exact Node239 authority/schema in place of obsolete Ada238 plus derived28 queue reads",
+      "Exact current remaining27 vector path/bytes/hash",
+      "Unique Pip tuple at zero-based index20",
+      "Prospective remaining count26",
+      "New remaining-vector namespace",
+      "Derivation description",
+      "New decision namespace",
+      "Commit-message literal"
+    ],
+    "completeDeltaRegenerated": true,
+    "fullForwardAndByteInverseToOriginal": true,
+    "identity": {
+      "bytes": 7138,
+      "sha256": "7740db8a00dd2a979e01e7864db041e8d05448321a82f8dbbeb23cf714341a2b"
+    },
+    "manifestPayloadBytes": 62698,
+    "onlyChangedGitCallAST": "Commit-message literal",
+    "originalFunctions": [
+      {
+        "bytes": 221,
+        "name": "save",
+        "sha256": "79e912db1885a2eeef585ef825aa49c5e42c4c4d5d9570139d35cb3a015e30ff"
+      },
+      {
+        "bytes": 276,
+        "name": "run",
+        "sha256": "c0c63d3d628734cbe29aedd3ef316f138c0d6dacc2e46404e649fcff894850e2"
+      },
+      {
+        "bytes": 107,
+        "name": "clean",
+        "sha256": "3626130ce92cc70ca1f35f87bbce6954eb28dafc52ae7ee1d7258c2d782c09cb"
+      }
+    ],
+    "originalGitRunCallSites": 14,
+    "originalImportsUnchanged": true,
+    "preservedControlSpans": [
+      {
+        "bytes": 765,
+        "name": "canonical-and-remote-guards",
+        "sha256": "a7751326f0833478244a0068c5f68cbc8d4ef9720a8531f83627b13aec39e3db"
+      },
+      {
+        "bytes": 378,
+        "name": "payload-read-hash-privacy-absence",
+        "sha256": "f3e33211a964ec9a5ec91bcde4228da37345dfcd73eef4127f0a0274fdc24d84"
+      },
+      {
+        "bytes": 555,
+        "name": "exclusive-write-stage-base",
+        "sha256": "b1b29817b9b0ef901be6b798e7d1564965f3e78b57516c13baeb8a40aabc4d17"
+      },
+      {
+        "bytes": 317,
+        "name": "commit-parent-readback-clean",
+        "sha256": "a5b345dc4397e0de265716435e19dcab412817f4dff4ae1b5b07758215b0ade2"
+      },
+      {
+        "bytes": 381,
+        "name": "failure-finally-terminal",
+        "sha256": "cc6c26516003ffce9cbce1a2539ca14a6943c7af6e9ad568afbc9c14c7ec965e"
+      }
+    ],
+    "singleSubprocessASTUnchanged": true,
+    "textSites": 9,
+    "transformClasses": 9
+  },
+  "kind": "IndependentOriginalPipIntakeSourcePeer",
+  "preservedOriginalMechanism": {
+    "GitResultSavedBeforeReturnCodeAssertion": true,
+    "actualBaseCommit": "Required root-supplied decision field, checked against canonical HEAD and its remote branch. Preparation context is not substituted for a fresh actual base.",
+    "argument": "One root-authored JSON TEXT argument to the original Python script; a pathname is not the argument contract.",
+    "canonicalBranchAndMainGuards": "Original admission branch and exact main1900 guard retained.",
+    "cleanState": "Original tracked/index clean check, allowing only the existing storage-pin exception.",
+    "destinationAbsenceAndExclusiveCreation": true,
+    "everyCommittedPayloadReadBackByBytesAndHash": true,
+    "exactStagedPathSetAndDiffCheck": true,
+    "forbiddenAncestorGuardsRetained": true,
+    "normalCommitParentEquality": true,
+    "originalFailureAndFinallyRecords": true,
+    "originalPayloadPrivacyRegexUnchanged": true,
+    "payloadBytesSHA256BeforeCopy": true,
+    "payloadRegularFileAndNonSymlinkChecks": true,
+    "perGitCallTimeoutSeconds": 40,
+    "preCommitBaseEquality": true,
+    "pushOrPublicationPerformedByWriter": false
+  },
+  "reviewer": "/root/upstream_gate",
+  "reviewerActions": {
+    "GitCalls": 0,
+    "archiveInventoryNoticeOrPrivatePayloadReads": 0,
+    "canonicalWrites": 0,
+    "futureTargetPathProbes": 0,
+    "networkCalls": 0,
+    "processOrResourceProbes": 0,
+    "targetImportsOrExecutions": 0,
+    "tests": 0
+  },
+  "schemaVersion": 1,
+  "scope": "Only the frozen original Node-writer successor, its exact current Node239 authority/vector and root input/entry contract. Existing Pip receipt validation and licensing-field assessment were not replayed.",
+  "state": "CLOSED_SOURCE_ONLY_PEER"
+}

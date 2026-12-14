@@ -1,0 +1,1936 @@
+{
+  "archiveIdentityInheritedWithoutRead": 1,
+  "captureRowsAccounted": 8,
+  "derivedSafeMappings": [
+    {
+      "operation": "Exact saved exit==1 and stdout==stderr==empty; publish those predicates only. Numeric PID remains private.",
+      "sourceJSONPointer": "/laterNumericPIDProbe",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/laterSavedNumericPIDObservation",
+      "targetPath": "dispatch/root-closeout-projection.json"
+    }
+  ],
+  "directScalarMappingCount": 209,
+  "directScalarMappings": [
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/archiveGitRevisionAsserted",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/archiveGitRevisionAsserted",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "null",
+      "sourceJSONPointer": "/archiveGlobalPAXCommentObserved",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/archiveGlobalPAXCommentObserved",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/archiveMembersExtracted",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/archiveMembersExtracted",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/controllerCommit",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/controllerCommit",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "0a57aea5c50f1076e1e06767e5275365875308fcb4b86bac833bea5b403f8b15"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/controllerSHA256",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/controllerSHA256",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "50d13e13313e227d9042b4811ec85060bde1857cad8c36a16da9e834ec39f887"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/distributionAllowed",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/distributionAllowed",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "original_numeric_lexeme",
+      "originalNumericLexeme": "1.386222125",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/elapsedSeconds",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "73c2224be744abc4744db183828408ca8c59d227c0b94169c59833a9e9db3cb5"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/expandedBytesIncludingHeadersAndPadding",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/expandedBytesIncludingHeadersAndPadding",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "594e640eb7edc2d7949f09d6fc43315e598ad35ecd84e13727117462c81675e2"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/finishedUTC",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/finishedUTC",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "3afe2bf1291fcda75a377f71f701990db84b40bab266a95239ae87f476588e74"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/gzipStreamCRCAndLengthChecked",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/gzipStreamCRCAndLengthChecked",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/inventoryBytes",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/inventoryBytes",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "cae7795b13b5ed3ba20dd5e06b9d161a891a8db61888243f47465e523690868e"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/linksRecordedWithoutFollowing",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/linksRecordedWithoutFollowing",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/logicalMemberCount",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/logicalMemberCount",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "64459cd36006fa4bb2f5314f2a1ad69c8cbbb95f319c5459b32a9cdc870b54aa"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/maximumRequests",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/maximumRequests",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/nativeExecutions",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/nativeExecutions",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/noticeBytes",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeBytes",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "e68e0f2b9ff394c3467348513510ff866434f5270cef3b2e6502ef2c0a187a4b"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/noticeFiles/0/archivePath",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/0/archivePath",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "0af832c3079af62fe9b59efd5413993b8cfd80d6e88e8656efa1993b13c4ed19"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/noticeFiles/0/bytes",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/0/bytes",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "b80b56085287206d9e50b38891cea9943d6ef81b31af0f2cc547602ef6a7bfc0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/noticeFiles/0/retainedPath",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/0/retainedPath",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9b9c2b72edab05798d3ff3b8f4320f2e0963b4ab605ac832770b4d4c0670e89e"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/noticeFiles/0/sha256",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/0/sha256",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "4ec2946e0a36e0ffd67d552d680b954467166cec544c2215140ac157d6e7fbdf"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/noticeFiles/1/archivePath",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/1/archivePath",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "756dc1d51566f0511e7cf3dd466f9d48e9d02df335a73e7f31459b2108603050"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/noticeFiles/1/bytes",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/1/bytes",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "0ef4e1a6f9e2e77d081c8943f03b3df5fc6339e2690024c928a14f3e04ea7954"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/noticeFiles/1/retainedPath",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/1/retainedPath",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "f454f43facda828de5d0181cf250dd2c3bfc0120968710e9bea6ab3d6f48bb3f"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/noticeFiles/1/sha256",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeFiles/1/sha256",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "d4aeee10c9c5b891589c7c10092286029badcc1d31229d400c608ee7a3dba325"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/noticeInventoryComplete",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeInventoryComplete",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/noticeSelectionScope",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/noticeSelectionScope",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "3ce557893e401690ac54258e99d634f8e3e8ee25bd88e48d8f0a590edaa610d7"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/packageInstallations",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/packageInstallations",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/physicalTar/extensionHeaderCount",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/physicalTar/extensionHeaderCount",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "64459cd36006fa4bb2f5314f2a1ad69c8cbbb95f319c5459b32a9cdc870b54aa"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/planSHA256",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/planSHA256",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "c707a25020f3a2d69f93e7c99f6dcb677f441a9104c96a43dc1fedbe027d13dd"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/preexistingMemberComparisons",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/preexistingMemberComparisons",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/productAcceptance",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/productAcceptance",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/receivedBodyIdentity/bytes",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/receivedBodyIdentity/bytes",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "451cea4701e69345014172d771e2009e14b7e534b38d94ed702dd2dcfd0187a2"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/receivedBodyIdentity/sha256",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/receivedBodyIdentity/sha256",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "77a61ee926ed5ad922618dbdfac83261e66c2ef99586a119ccbada0ff17ca24b"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/receivedBodyIdentity/sha512",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/receivedBodyIdentity/sha512",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "54ed2216f33cd90c336677ee4969c2054d4d4295da73cb49c0225006eeaad8ec"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/recipeArchiveSHA512Verified",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/recipeArchiveSHA512Verified",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/aportsRevision",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/aportsRevision",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "f97934e45ac2afccea493c51d50e95d5287fc4b26fc88ed11ab9f8aadfb08d7c"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/archiveRootObserved",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/archiveRootObserved",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/exactRecipeSHA256",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/exactRecipeSHA256",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "146d26f2bc61e64b6b2803515980872b91789f738f4e1302fbb4a98a867c200f"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/referenceAuthentication/excludedSecondaryArchiveCount",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/excludedSecondaryArchiveCount",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/excludedZipURL",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/excludedZipURL",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "02eb9964f88823298c4829cfcbb28864d7b75d834f63f9103bce60e450b27160"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/expectedArchiveRoot",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/expectedArchiveRoot",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "876ef13e27cde4cd339ff1293579fc615f4f42ce1cecb7288fb07e384bff452e"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/fixedBuilddirDeclaration",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/fixedBuilddirDeclaration",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "968e56613150294557e8570e04a24796dfa6aed4cecbe4e6aa7096e987471303"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/installedNoticeSourceIsExcludedZip",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/installedNoticeSourceIsExcludedZip",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "f83d27460d6dcc1136368a918a30a01c48eeb4546e2e9851085c955f41327fac"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "b3dbb6370ff5643a196f6d2766dcf6c108b7e4b8725d2407ba35a9e15aac028c"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "bf872c47fa541353165b33e873e4718b311f749e55dc950ca23e06fc70ac8c47"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "40a97208d8a54dd86ce23801057a400f4bf7cd31c47803f9d54c977ba3a25edb"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/literalSubstitution/archiveVersion",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/literalSubstitution/archiveVersion",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "55206c79334e11a5f4d0e6e7fb8151c540a387e33f5d1aecac10317842c58dc4"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/literalSubstitution/operation",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/literalSubstitution/operation",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "574229588a13b9c482474c6179aef3a333fc38e3a0e9e755db91a44a8cf214d6"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/literalSubstitution/pkgver",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/literalSubstitution/pkgver",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "193f72c229b0793a6b664eeea52f56bdb19d2194d6ea4a0f10bc1f15caf66d65"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/literalSubstitution/resultURL",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/literalSubstitution/resultURL",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "bd1fa14bc62e117a022f31cc966df1c7f5df30279b0e99934af8fa09357235f7"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/literalSubstitution/shellEvaluated",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/literalSubstitution/shellEvaluated",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/literalSubstitution/sourceURLTemplate",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/literalSubstitution/sourceURLTemplate",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "487d7fde3bb6995e82e03ac1728a60f9c704a987bf0fc8fc4da0965ae4510dcd"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/numericRecipeStatementsEvaluated",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/numericRecipeStatementsEvaluated",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "e1b4ccdd23301ff066d6e589a841cd7e3a4cccc18ad0ca3e639cbdc9d422571b"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/declaredSHA512",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/declaredSHA512",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "10c1cba943853f35bdaebd8bca1edfecab8399cf7ba6c5e36901db4c03595d94"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/filename",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/filename",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "113ebf73c576fca976dbb392a5d7f0b052c110b96c6f76d8036ba7a51923614c"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/recipeGitBlobID",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/recipeGitBlobID",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "8fc5d76200ea9449d7da936ff03a30cd5e77f0029c3df410f8c88e737d82c3c4"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/referenceAuthentication/referenceDocuments",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/referenceDocuments",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/shellEvaluated",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/shellEvaluated",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/referenceAuthentication/sourceVersion",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/sourceVersion",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "193f72c229b0793a6b664eeea52f56bdb19d2194d6ea4a0f10bc1f15caf66d65"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/referenceAuthentication/staticLocalInputCount",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/staticLocalInputCount",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/referenceAuthentication/vendorPatchesApplied",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/referenceAuthentication/vendorPatchesApplied",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/requestCount",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/requestCount",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/requestCountSemantics",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/requestCountSemantics",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "70929b5f14e5d645ffe6c93cfc6c1ddcdd258dde72d6f76fac195424ae4b9395"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/requestFinishedUTC",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/requestFinishedUTC",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ab7eb6b2090cc3f3c0b0a7d766c87e95c19cfdb484bd1a8e8256d65b6c1feaf"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/requestStartedUTC",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/requestStartedUTC",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "ea253015c3c98763935c1c6420282cd2d1f80c0d4a0eac7ca7f19104cf5dc948"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/responseBodyComplete",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/responseBodyComplete",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/retries",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/retries",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/signatureVerified",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/signatureVerified",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/sourceCustodyQualified",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/sourceCustodyQualified",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "null",
+      "sourceJSONPointer": "/sourceGitRevision",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/sourceGitRevision",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/sourceVersion",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/sourceVersion",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "193f72c229b0793a6b664eeea52f56bdb19d2194d6ea4a0f10bc1f15caf66d65"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/startedUTC",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/startedUTC",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "c6e55c1f92eb0d3f2cf60c800c4e62f42491004f1798e0be2fd52268cbf41c2d"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/status",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/status",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "cbee808a064e37d5827d18a51cab0f14b9962cd92699d1eee31bd54109b76a2a"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/substitutions",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/substitutions",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/unit",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/unit",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "56aa6e058fe36080a4bf8bca5d5de8bbc95a0d6db9c67e0b047c64407486afeb"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/url",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/url",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "bd1fa14bc62e117a022f31cc966df1c7f5df30279b0e99934af8fa09357235f7"
+    },
+    {
+      "comparison": "original_numeric_lexeme",
+      "originalNumericLexeme": "1.386071292",
+      "sourceJSONPointer": "/workElapsedSeconds",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/workElapsedSeconds",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "2db97993f7cb591f4e0edfd87f3d0dac13752d1043c74d6daa3eec744da98e3f"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/workFinishedUTC",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/workFinishedUTC",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "5b7f2262e8c07f305bbe15c9569e6ba4b6a69caa50f7a54192c1d86694a3f374"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/http/status",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/http/status",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/http/redirectsFollowed",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/http/redirectsFollowed",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourceLogicalRecord": "receipt.json",
+      "sourceSHA256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b",
+      "targetJSONPointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "targetPath": "capture/receipt-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/G0Approved",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/G0Approved",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/G1Approved",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/G1Approved",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/additionalMarginBytes",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/additionalMarginBytes",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "dbf49ee47089a80aa52cdee996311cf2aa9e70c5725925da0f83a35d14e2efb1"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/alternateRequests",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/alternateRequests",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/automaticRetry",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/automaticRetry",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/canonicalSourceIntakeSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/canonicalSourceIntakeSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "0f8aaed843940f127752154edc10b7074cbc1a3a3a0f90c0b5fc579adadd87c9"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/closureReserveSeconds",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/closureReserveSeconds",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "f4ccd05b3271c386ee55d9876c7450012a3b361e5065c09dc22075e38b3cc35c"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/collectorDeltaSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/collectorDeltaSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "0a38f501fe59648e2ae274f23924cd5bfe119980fcb4103f12aab7b41c51455c"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/collectorSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/collectorSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "50d13e13313e227d9042b4811ec85060bde1857cad8c36a16da9e834ec39f887"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/distributionAllowed",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/distributionAllowed",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/firstFailureStops",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/firstFailureStops",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/fixedRequests",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/fixedRequests",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/historicalSourceTime222LabelsPreserved",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/historicalSourceTime222LabelsPreserved",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/killGraceSeconds",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/killGraceSeconds",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/maximumOwnedBytes",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/maximumOwnedBytes",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "68b6c3880e086cba2627776e36fd93239921fd9aacc9926f56f8a7d3ace5bb64"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/noticeOrCorrespondingSourceCompletenessAccepted",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/noticeOrCorrespondingSourceCompletenessAccepted",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/observedUTC",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/observedUTC",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "bcdad3ea2e7a7c8842585f195f15a178ffe0cfa8e1c18c2088d8a54cc1441006"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/originalNoticeAndArchiveCapsUnchanged",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/originalNoticeAndArchiveCapsUnchanged",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/originalOuterPlanSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/originalOuterPlanSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "e0f37a4c4e5a372c31a3bf11b086f42d51a6081fd0ba9c43fc393fbb87978dce"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/outerSourceSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/outerSourceSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "08eb3b15177bf051c3bc4271d9612f0b8155750df694b57d21dc9b3a8dbc4d74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/outerWaitSeconds",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/outerWaitSeconds",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "ab8e9a58c47abe1aeff8ae620a0ed614ee77d507ef52799d4c103d69ff35d85c"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/planSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/planSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "c707a25020f3a2d69f93e7c99f6dcb677f441a9104c96a43dc1fedbe027d13dd"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/priorGNU12ActualCustodyAcceptedSeparately",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/priorGNU12ActualCustodyAcceptedSeparately",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/priorNPMFailureRootCloseoutSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/priorNPMFailureRootCloseoutSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "3d504128c6f71393fede9158c7e83f61ac187583cb0795d0222f72235fc21c6b"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/priorOriginalOperationClosed",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/priorOriginalOperationClosed",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/productAcceptance",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/productAcceptance",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/redirects",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/redirects",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/referencedCustodyBefore",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/referencedCustodyBefore",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "fc68f3b1c9b809ce39d3142d79d18a22df73914008f0378eb23a487f12c895de"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/requestSeconds",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/requestSeconds",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "97b912eb4a61df5f806ca6239dde3e1a4f51ad20aced1642cbb83dc510a5fa6b"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/rootCommit",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/rootCommit",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "5d4e19673c64dec74f0a2d31e18b2147144a6207601b27b3a34318529eb015a4"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/rootRequiredFreeBytesIncludingEnvelope",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/rootRequiredFreeBytesIncludingEnvelope",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "75e96aeb7ace79b506b5055eff4aeb08266f9a18ae21c4c752c4c6743c5ef23f"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/rootSoleDispatcher",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/rootSoleDispatcher",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/sentinelSeconds",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/sentinelSeconds",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "db5f40cb5e445af120b9d28e30293297b50f2adce5ab64796692cf80faf19dc4"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/separateZIPAndInstalledLicenseMDExcluded",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/separateZIPAndInstalledLicenseMDExcluded",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/sourceCommit",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/sourceCommit",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "0a57aea5c50f1076e1e06767e5275365875308fcb4b86bac833bea5b403f8b15"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/sourceCustodyOnly",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/sourceCustodyOnly",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/sourceExecutionOrPackageInstallationAuthorized",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/sourceExecutionOrPackageInstallationAuthorized",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/sourceFilesRevalidated",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/sourceFilesRevalidated",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "25d4f2a86deb5e2574bb3210b67bb24fcc4afb19f93a7b65a057daa874a9d18e"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/sourcePeerSHA256",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/sourcePeerSHA256",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "f1b478d17693d2db1b97668e7ba4555b9bde29b8cff4af1e85bee91498362ea6"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/status",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/status",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "1486a362c46910404f3b183d2caa3ef9e990135e556135abb8fdc351f216c84a"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/terminationGraceSeconds",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/terminationGraceSeconds",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/totalLiteralRows",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/totalLiteralRows",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "6c284b869e1e68a49e89036fb53c90f6669e21791f3d0a864989de7f9a5097e7"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/unresolvedBefore",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/unresolvedBefore",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "2115cdb6bfcfb008eb2bab2bb79347cb064a48e4e7c4115ccbe4469c787bb6c4"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/workSeconds",
+      "sourceLogicalRecord": "authorization.json",
+      "sourceSHA256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea",
+      "targetJSONPointer": "/workSeconds",
+      "targetPath": "dispatch/authorization-projection.json",
+      "valueSHA256": "4fb12c534a9b274ff67e758738696bcfde34f208e6ab2b81317d489eb02638fc"
+    },
+    {
+      "comparison": "empty_container",
+      "sourceJSONPointer": "/actions",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/actions",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/collector.stderr/bytes",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/collector.stderr/bytes",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/collector.stderr/sha256",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/collector.stderr/sha256",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "e21987ec9ba6c3bb4a72ffa16b6c09f18e9d26119730cc6a29dece0e7238a9c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/collector.stdout/bytes",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/collector.stdout/bytes",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "dd76ba760fc2388408df0378fbf2fe733ea1b7c78bcc2ed753c0794b7a877b99"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/collector.stdout/sha256",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/collector.stdout/sha256",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "44bb4184ea418e94e225be6f44bcf4c071aa5bfe0164b74813b0ee0b303fd333"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/collectorSHA256",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/collectorSHA256",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "50d13e13313e227d9042b4811ec85060bde1857cad8c36a16da9e834ec39f887"
+    },
+    {
+      "comparison": "original_numeric_lexeme",
+      "originalNumericLexeme": "1.668271459",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/elapsedSeconds",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "2087ce3a80944ac1cf7f4b86dbb2a37b2a12b7a48b52cacd924cba651c0fc436"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/exitCode",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/exitCode",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/expectedCommit",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/expectedCommit",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "0a57aea5c50f1076e1e06767e5275365875308fcb4b86bac833bea5b403f8b15"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/finishedUTC",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/finishedUTC",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "98e3ea6699e3789f6a7c64af36ff60f7fd022424d68f3597dbc9f7dede35b813"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/killGraceSeconds",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/killGraceSeconds",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/outerProcessDeadlineSeconds",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/outerProcessDeadlineSeconds",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "ab8e9a58c47abe1aeff8ae620a0ed614ee77d507ef52799d4c103d69ff35d85c"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/ownedLeaderExited",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/ownedLeaderExited",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/planSHA256",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/planSHA256",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "c707a25020f3a2d69f93e7c99f6dcb677f441a9104c96a43dc1fedbe027d13dd"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/planUnchangedAfter",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/planUnchangedAfter",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/retryCount",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/retryCount",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/rootReviewSHA256",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/rootReviewSHA256",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "f1b478d17693d2db1b97668e7ba4555b9bde29b8cff4af1e85bee91498362ea6"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/sourceUnchangedAfter",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/sourceUnchangedAfter",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/startedUTC",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/startedUTC",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "4ee4335847b0f439447ec3f67a3a192fed25eb73bb8f6568580509ef5e0035a7"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/terminationGraceSeconds",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/terminationGraceSeconds",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/unit",
+      "sourceLogicalRecord": "dispatch-result.json",
+      "sourceSHA256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d",
+      "targetJSONPointer": "/unit",
+      "targetPath": "dispatch/outer-result-projection.json",
+      "valueSHA256": "56aa6e058fe36080a4bf8bca5d5de8bbc95a0d6db9c67e0b047c64407486afeb"
+    },
+    {
+      "comparison": "empty_container",
+      "sourceJSONPointer": "/actions",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/actions",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/collectorSHA256",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/collectorSHA256",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "50d13e13313e227d9042b4811ec85060bde1857cad8c36a16da9e834ec39f887"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/expectedCommit",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/expectedCommit",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "0a57aea5c50f1076e1e06767e5275365875308fcb4b86bac833bea5b403f8b15"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/killGraceSeconds",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/killGraceSeconds",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/outerProcessDeadlineSeconds",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/outerProcessDeadlineSeconds",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "ab8e9a58c47abe1aeff8ae620a0ed614ee77d507ef52799d4c103d69ff35d85c"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/planSHA256",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/planSHA256",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "c707a25020f3a2d69f93e7c99f6dcb677f441a9104c96a43dc1fedbe027d13dd"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/retryCount",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/retryCount",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/rootReviewSHA256",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/rootReviewSHA256",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "f1b478d17693d2db1b97668e7ba4555b9bde29b8cff4af1e85bee91498362ea6"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/startedUTC",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/startedUTC",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "4ee4335847b0f439447ec3f67a3a192fed25eb73bb8f6568580509ef5e0035a7"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/terminationGraceSeconds",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/terminationGraceSeconds",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/unit",
+      "sourceLogicalRecord": "dispatch-start.json",
+      "sourceSHA256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2",
+      "targetJSONPointer": "/unit",
+      "targetPath": "dispatch/outer-intent-projection.json",
+      "valueSHA256": "56aa6e058fe36080a4bf8bca5d5de8bbc95a0d6db9c67e0b047c64407486afeb"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/job/status",
+      "sourceLogicalRecord": "sentinel-job.json",
+      "sourceSHA256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4",
+      "targetJSONPointer": "/job/status",
+      "targetPath": "dispatch/terminal-projection.json",
+      "valueSHA256": "62b8bf8af3f068dd17fd0c0371a041860b8fa2f9586e7b848fe5705926cc2301"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/job/exit_code",
+      "sourceLogicalRecord": "sentinel-job.json",
+      "sourceSHA256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4",
+      "targetJSONPointer": "/job/exit_code",
+      "targetPath": "dispatch/terminal-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "original_numeric_lexeme",
+      "originalNumericLexeme": "1.79",
+      "sourceJSONPointer": "/job/duration_s",
+      "sourceLogicalRecord": "sentinel-job.json",
+      "sourceSHA256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4",
+      "targetJSONPointer": "/job/duration_s",
+      "targetPath": "dispatch/terminal-projection.json",
+      "valueSHA256": "78f8f46ac908aab7e16f8bb05fd4f519e6aa65df10bd2095de84853b5b7c7755"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/job/started_at",
+      "sourceLogicalRecord": "sentinel-job.json",
+      "sourceSHA256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4",
+      "targetJSONPointer": "/job/started_at",
+      "targetPath": "dispatch/terminal-projection.json",
+      "valueSHA256": "73f4d7300958619034a7321e116ca01d8290e0ef8fe41899b5a1cf865a49ff30"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/job/finished_at",
+      "sourceLogicalRecord": "sentinel-job.json",
+      "sourceSHA256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4",
+      "targetJSONPointer": "/job/finished_at",
+      "targetPath": "dispatch/terminal-projection.json",
+      "valueSHA256": "a6706036e9b0321f017792d141974495fb5dddab6ec223a294acee35fafc71b9"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/job/output_truncated",
+      "sourceLogicalRecord": "sentinel-job.json",
+      "sourceSHA256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4",
+      "targetJSONPointer": "/job/output_truncated",
+      "targetPath": "dispatch/terminal-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/job/timeout_s",
+      "sourceLogicalRecord": "sentinel-job.json",
+      "sourceSHA256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4",
+      "targetJSONPointer": "/job/timeout_s",
+      "targetPath": "dispatch/terminal-projection.json",
+      "valueSHA256": "db5f40cb5e445af120b9d28e30293297b50f2adce5ab64796692cf80faf19dc4"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/G0Approved",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/G0Approved",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/G1Approved",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/G1Approved",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/G6Approved",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/G6Approved",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/acceptedCustodyRowsAdded",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/acceptedCustodyRowsAdded",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/acceptedForSerialNextDecision",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/acceptedForSerialNextDecision",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/actualRequestCount",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/actualRequestCount",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/arbitraryDescendantClearanceClaimed",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/arbitraryDescendantClearanceClaimed",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/archiveReparseOrNetworkRetryPerformed",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/archiveReparseOrNetworkRetryPerformed",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/authorizationSHA256",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/authorizationSHA256",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "e5ab676dd448d867cbf6adffedc63924dc0e7b7f91293ba2f690f1483eedff04"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/captureFilesVerified",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/captureFilesVerified",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/captureManifestSHA256",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/captureManifestSHA256",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "fa79e468287a29234d2b827179b2171e4c76a9bd3283bb0b92c634e7e24ae61d"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/closedUTC",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/closedUTC",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "71ff721061ee6eecddb83dbdb8fca3ce686394d303595e8e61242712e2f39898"
+    },
+    {
+      "comparison": "original_numeric_lexeme",
+      "originalNumericLexeme": "1.386222125",
+      "sourceJSONPointer": "/collectorSeconds",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/collectorSeconds",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "73c2224be744abc4744db183828408ca8c59d227c0b94169c59833a9e9db3cb5"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/controllerReportedExpandedBytes",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/controllerReportedExpandedBytes",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "594e640eb7edc2d7949f09d6fc43315e598ad35ecd84e13727117462c81675e2"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/controllerReportedPhysicalHeaders",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/controllerReportedPhysicalHeaders",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "64459cd36006fa4bb2f5314f2a1ad69c8cbbb95f319c5459b32a9cdc870b54aa"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/currentAcceptedCustodyUnchanged",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/currentAcceptedCustodyUnchanged",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "fc68f3b1c9b809ce39d3142d79d18a22df73914008f0378eb23a487f12c895de"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/dispatchSHA256",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/dispatchSHA256",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "e1d0c0a384ead08586550a49145aded99257600fc4a629e943a46098b2bfca14"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/distributionAllowed",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/distributionAllowed",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/httpStatus",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/httpStatus",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "c11e3f4837efde2441e23a7b9da02131f53bf59fddeb7147c4ab81afe400460f"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/newRowPendingResultReviewAndIntake",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/newRowPendingResultReviewAndIntake",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/normalLeaderReaped",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/normalLeaderReaped",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/noticeInventoryComplete",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/noticeInventoryComplete",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/operationStatus",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/operationStatus",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "cbee808a064e37d5827d18a51cab0f14b9962cd92699d1eee31bd54109b76a2a"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/productAcceptance",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/productAcceptance",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/profile",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/profile",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "83ea2871051347f988a71d3b0f4d467c7d0b161268e8ca6dae6a3743549cefd8"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/receiptSHA256",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/receiptSHA256",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "c5b4f1c724c2dad4b0e42a3593dc4facc008d1d5f6ab03e88a1cb726b7fff59b"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/receivedArchiveBytes",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/receivedArchiveBytes",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "451cea4701e69345014172d771e2009e14b7e534b38d94ed702dd2dcfd0187a2"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/receivedArchiveSHA256",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/receivedArchiveSHA256",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "77a61ee926ed5ad922618dbdfac83261e66c2ef99586a119ccbada0ff17ca24b"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/recipeSHA512Matched",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/recipeSHA512Matched",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/retainedLogicalInventoryRows",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/retainedLogicalInventoryRows",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "64459cd36006fa4bb2f5314f2a1ad69c8cbbb95f319c5459b32a9cdc870b54aa"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/retainedNoticeBytes",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/retainedNoticeBytes",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "e68e0f2b9ff394c3467348513510ff866434f5270cef3b2e6502ef2c0a187a4b"
+    },
+    {
+      "comparison": "integer",
+      "sourceJSONPointer": "/retainedNoticeFiles",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/retainedNoticeFiles",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/separateZIPAndInstalledLicenseMDExcluded",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/separateZIPAndInstalledLicenseMDExcluded",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/sourceAndPlanUnchanged",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/sourceAndPlanUnchanged",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/sourceCustodyQualifiedByCollector",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/sourceCustodyQualifiedByCollector",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "comparison": "string",
+      "sourceJSONPointer": "/terminalSHA256",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/terminalSHA256",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "0a43c85243adba006c2e60fc2ea6186536d6c0d426d7c736a8ef6a95eac3c7da"
+    },
+    {
+      "comparison": "boolean",
+      "sourceJSONPointer": "/tmpEmpty",
+      "sourceLogicalRecord": "root-closeout.json",
+      "sourceSHA256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0",
+      "targetJSONPointer": "/tmpEmpty",
+      "targetPath": "dispatch/root-closeout-projection.json",
+      "valueSHA256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    }
+  ],
+  "exactCopies": [
+    {
+      "bytes": 11432,
+      "publicPath": "capture/members.jsonl",
+      "sha256": "dbd536b791820c9004194b1ef652022ddc48a9c26ff23f3db767eaa255de67ef",
+      "sourceLogicalRecord": "capture/members.jsonl",
+      "transformation": "none; exact UTF-8 bytes including original line endings"
+    },
+    {
+      "bytes": 1737,
+      "publicPath": "capture/notice-text/0000.txt",
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18",
+      "sourceLogicalRecord": "capture/notice-text/0000.txt",
+      "transformation": "none; exact UTF-8 bytes including original line endings"
+    },
+    {
+      "bytes": 257,
+      "publicPath": "capture/notice-text/0001.txt",
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9",
+      "sourceLogicalRecord": "capture/notice-text/0001.txt",
+      "transformation": "none; exact UTF-8 bytes including original line endings"
+    }
+  ],
+  "exactCopyBytes": 13426,
+  "exactCopyCount": 3,
+  "numericEncoding": "Public JSON retains the original numeric tokens for every directly projected floating-point value.",
+  "observedPrivateEnvironmentValuesPublished": false,
+  "originalNumericLexemeMappingCount": 5,
+  "savedTextCapturesRebound": 7,
+  "schema": 1,
+  "scope": "Saved-text result projections only; no source audit, request, archive parse or runtime replay.",
+  "sourceBodiesOrArchiveReparsed": false,
+  "sourcePlanReferenceBindingCopiesReplacedByExactCanonicalReferences": 2
+}

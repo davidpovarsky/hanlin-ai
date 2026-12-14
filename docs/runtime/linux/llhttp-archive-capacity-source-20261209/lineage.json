@@ -1,0 +1,93 @@
+{
+  "actualOperationAuthorized": false,
+  "candidateRowsAdded": 0,
+  "closedOriginalStrictRedirectPeerSHA256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d",
+  "closedR2IndependentPeerSHA256": "d1a832b4b9ceb1908a7d393c65a768e1af3941b045d44dcbde2dbd87fbcc4a28",
+  "closedR2Intake": {
+    "bytes": 9167,
+    "gitBlobID": "5f63141279b904a9445c450413ae902429d5588e",
+    "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+    "path": "docs/runtime/linux/llhttp-redirect-results-20261209/root-intake.json",
+    "sha256": "78b65f419182c208271d530ed28f8b3f24980861bfe4a675c495c73c78221cfc"
+  },
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "currentAccepted": 237,
+  "historicalSourceAccepted": 235,
+  "originalSourceAuthOrResultAuditReplayed": false,
+  "preparationHistory": {
+    "descriptions": [
+      "Canonical repository did not contain the separate original source ancestor object.",
+      "First correction selected a diagnostic string rather than the actual source lookup line.",
+      "An optional correspondence filename was assumed at the result root.",
+      "A second optional correspondence name selector had no match."
+    ],
+    "exactPrivateDiagnosticsAndLoggingCorrectionPreserved": true,
+    "metadataReaderStops": 4,
+    "resolution": "Use the original source worktree, reuse its saved source checkpoint, and bind only the exact accepted root-intake/closure/ledger records required for this proposal.",
+    "sourceBodyReadsReplayed": false,
+    "targetOperationsOrNetworkReplayed": false,
+    "threeSafeMetadataRecordsRereadSolelyForRetentionAfterStop": true
+  },
+  "schema": 1,
+  "sourceBaseCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+  "sourceInputs": [
+    {
+      "bytes": 38663,
+      "gitBlobID": "d17bc134708d0852a930617e3120491958fb0d1a",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collect_llhttp_source.py",
+      "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+    },
+    {
+      "bytes": 13410,
+      "gitBlobID": "a86e916b8b4ef89d9386f682b8a6912d3bb5111d",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/plan.json",
+      "sha256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7"
+    },
+    {
+      "bytes": 4228,
+      "gitBlobID": "450cb19517b060efb7840728d52bbf034c758395",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/source-scope.json",
+      "sha256": "d5b7d70d6f7e4602152d75ffbc6b6d3c7d7cb0c4f7c05b19daff8440db83307a"
+    },
+    {
+      "bytes": 2698,
+      "gitBlobID": "9949eac34f8207d039f6c2fa604349e52a6b7b33",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/reference-bindings.json",
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+    },
+    {
+      "bytes": 3642,
+      "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/root-policy/llhttp-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    },
+    {
+      "bytes": 6226,
+      "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/inherited-source-scope.json",
+      "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+    },
+    {
+      "bytes": 3555,
+      "gitBlobID": "0af0f53cc2aedbeaef1d8952ff4fde39ce8c5be9",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/fixture-reuse.json",
+      "sha256": "93c164458add2f34b8065da32fa5f1bf5c32f0da0a155c8b501887a695355c66"
+    }
+  ],
+  "sourceTimeLabelsAndOriginalFailuresUnchanged": true,
+  "total": 266,
+  "unresolved": 29
+}

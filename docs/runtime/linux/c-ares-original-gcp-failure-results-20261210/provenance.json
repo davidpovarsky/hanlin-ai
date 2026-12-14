@@ -1,0 +1,1981 @@
+{
+  "constantAndInterpretiveFields": [
+    {
+      "basis": "Root closed-actual handoff",
+      "destinationPointer": "/transport/method",
+      "inference": "One GET; no new request"
+    },
+    {
+      "basis": "Exact omitted-name field mapping only",
+      "destinationPointer": "/transport/locationObservation",
+      "inference": "Value, field count and destination remain UNKNOWN; no redirect policy created"
+    },
+    {
+      "basis": "Exact receipt status302, bytes0, empty-entity digests plus root handoff",
+      "destinationPointer": "/retainedBodyQualification",
+      "inference": "Not a recipe archive/checksum or completed archive inspection"
+    },
+    {
+      "basis": "Root release797b handoff retained privately",
+      "destinationPointer": "/rootRelease",
+      "inference": "Root-attributed release completion; no independent new observation"
+    },
+    {
+      "basis": "Resource values deliberately excluded; root snapshot qualification",
+      "destinationPointer": "/resourceLimits",
+      "inference": "No continuous quota, sustained fit or current admission claim"
+    },
+    {
+      "basis": "Exact false acceptance fields and root newCustodyRows0",
+      "destinationPointer": "/custodyAndExecutionLimits",
+      "inference": "No new accepted row, legal/product/notice-completeness claim or retry authorization"
+    }
+  ],
+  "differentAuthorPeer": "PENDING",
+  "originalNumericCatalogue": {
+    "bytes": 16382,
+    "count": 63,
+    "privacy": "All original numeric lexemes including operational/resource numbers remain private; only explicitly selected safe facts are projected.",
+    "sha256": "3e44600ff50bb6e2599e333e3250310ed377bcb212b89326851a27cccedf89e2"
+  },
+  "originalsReserialized": false,
+  "originalsRetainedByteIdentical": true,
+  "outcome": {
+    "bytes": 8091,
+    "sha256": "254d8125efe7b469bc33d5f584453057419dd87ac02bdb79b8b66abae8c2ff0c"
+  },
+  "privateOmissions": [
+    "Original operational paths and provider/host/job identifiers",
+    "argv and environment",
+    "Known process identifiers",
+    "Raw HTTP headers and omitted-header list apart from the literal name Location",
+    "Recipe URL tokens",
+    "Resource and storage snapshot values",
+    "Provider created_at and notification metadata"
+  ],
+  "projectedNumericSpanCount": 27,
+  "providerEmbeddedOuter": {
+    "decodedTextIdentity": {
+      "bytes": 1816,
+      "sha256": "012fa516d4a1a9b18d06a8e44863982f549c329927588d56894b04c79c897533"
+    },
+    "exactTypedAndNumericMatch": true,
+    "method": "JSON string decoded locally from exact saved provider record; no new outer run or rewritten original",
+    "numericTokenCount": 11
+  },
+  "pureHelperReuse": {
+    "exactDefinitions": [
+      "H",
+      "ident",
+      "save_exact",
+      "json_bytes",
+      "save_json",
+      "Num",
+      "escape",
+      "pointer",
+      "parse",
+      "exact_equal",
+      "semantic_equal",
+      "encoded",
+      "at"
+    ],
+    "fullOriginal": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "region": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "targetSourceImported": false
+  },
+  "qualificationProof": {
+    "bytes": 12064,
+    "sha256": "3f7488a17ae52f94cf19db979ad6764b2c915f009e3c666cfb51229426026df5"
+  },
+  "receiptStdoutRelationship": {
+    "exactExceptAddedReceiptIdentity": true,
+    "originalNumericMatches": 19
+  },
+  "recordType": "EXACT_SAVED_JSON_TYPED_AND_NUMERIC_PROVENANCE",
+  "rootIntake": "PENDING",
+  "schemaVersion": 1,
+  "sourceInputs": [
+    {
+      "bytes": 4398,
+      "label": "receipt",
+      "sha256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7"
+    },
+    {
+      "bytes": 1977,
+      "label": "outer",
+      "sha256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf"
+    },
+    {
+      "bytes": 3976,
+      "label": "stdout",
+      "sha256": "05629465f82761af8bfe2051016cd49239b9eccff8c47270f5d31c2a5b5e8ea8"
+    },
+    {
+      "bytes": 0,
+      "label": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2445,
+      "label": "provider",
+      "sha256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d"
+    },
+    {
+      "bytes": 2152,
+      "label": "closeout",
+      "sha256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c"
+    }
+  ],
+  "spanConvention": "UTF8 bytes, zero-based inclusive start/exclusive end",
+  "typedMappingCount": 98,
+  "typedMappings": [
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/status",
+      "publicSpan": {
+        "endByteExclusive": 2149,
+        "rawToken": "\"FAILED\"",
+        "startByte": 2141
+      },
+      "source": "receipt",
+      "sourcePointer": "/status",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4122,
+        "rawToken": "\"FAILED\"",
+        "startByte": 4114
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/failure/message",
+      "publicSpan": {
+        "endByteExclusive": 1924,
+        "rawToken": "\"HTTP status refused without retry: 302\"",
+        "startByte": 1884
+      },
+      "source": "receipt",
+      "sourcePointer": "/failure/message",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 407,
+        "rawToken": "\"HTTP status refused without retry: 302\"",
+        "startByte": 367
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/failure/type",
+      "publicSpan": {
+        "endByteExclusive": 1949,
+        "rawToken": "\"Refusal\"",
+        "startByte": 1940
+      },
+      "source": "receipt",
+      "sourcePointer": "/failure/type",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 430,
+        "rawToken": "\"Refusal\"",
+        "startByte": 421
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/startedUTC",
+      "publicSpan": {
+        "endByteExclusive": 2125,
+        "rawToken": "\"2026-12-10T03:40:07.349884+00:00\"",
+        "startByte": 2091
+      },
+      "source": "receipt",
+      "sourcePointer": "/startedUTC",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4100,
+        "rawToken": "\"2026-12-10T03:40:07.349884+00:00\"",
+        "startByte": 4066
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/finishedUTC",
+      "publicSpan": {
+        "endByteExclusive": 2010,
+        "rawToken": "\"2026-12-10T03:40:07.862041+00:00\"",
+        "startByte": 1976
+      },
+      "source": "receipt",
+      "sourcePointer": "/finishedUTC",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 578,
+        "rawToken": "\"2026-12-10T03:40:07.862041+00:00\"",
+        "startByte": 544
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/requestStartedUTC",
+      "publicSpan": {
+        "endByteExclusive": 2071,
+        "rawToken": "\"2026-12-10T03:40:07.603496+00:00\"",
+        "startByte": 2037
+      },
+      "source": "receipt",
+      "sourcePointer": "/requestStartedUTC",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3618,
+        "rawToken": "\"2026-12-10T03:40:07.603496+00:00\"",
+        "startByte": 3584
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/workFinishedUTC",
+      "publicSpan": {
+        "endByteExclusive": 2254,
+        "rawToken": "\"2026-12-10T03:40:07.861505+00:00\"",
+        "startByte": 2220
+      },
+      "source": "receipt",
+      "sourcePointer": "/workFinishedUTC",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4395,
+        "rawToken": "\"2026-12-10T03:40:07.861505+00:00\"",
+        "startByte": 4361
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/elapsedSeconds",
+      "publicSpan": {
+        "endByteExclusive": 1848,
+        "rawToken": "0.512217505951412",
+        "startByte": 1831
+      },
+      "source": "receipt",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 298,
+        "rawToken": "0.512217505951412",
+        "startByte": 281
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/originalResult/workElapsedSeconds",
+      "publicSpan": {
+        "endByteExclusive": 2195,
+        "rawToken": "0.5116723550017923",
+        "startByte": 2177
+      },
+      "source": "receipt",
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4338,
+        "rawToken": "0.5116723550017923",
+        "startByte": 4320
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/source/controllerCommit",
+      "publicSpan": {
+        "endByteExclusive": 6884,
+        "rawToken": "\"9f7b9dc6d76f7022dc8b4b9c2073b66084aca6c2\"",
+        "startByte": 6842
+      },
+      "source": "receipt",
+      "sourcePointer": "/controllerCommit",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 137,
+        "rawToken": "\"9f7b9dc6d76f7022dc8b4b9c2073b66084aca6c2\"",
+        "startByte": 95
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/source/controllerSHA256",
+      "publicSpan": {
+        "endByteExclusive": 6976,
+        "rawToken": "\"bae06be3ad9d1342bf0f28b0842641f4d21b2f7c41d3242221a1d5b10cb88889\"",
+        "startByte": 6910
+      },
+      "source": "receipt",
+      "sourcePointer": "/controllerSHA256",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 227,
+        "rawToken": "\"bae06be3ad9d1342bf0f28b0842641f4d21b2f7c41d3242221a1d5b10cb88889\"",
+        "startByte": 161
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/source/planSHA256",
+      "publicSpan": {
+        "endByteExclusive": 7062,
+        "rawToken": "\"a448a3d90c2b7793125dd018f17f869b01a32978dc5b4fdd91aeb1f2b60afd3f\"",
+        "startByte": 6996
+      },
+      "source": "receipt",
+      "sourcePointer": "/planSHA256",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1626,
+        "rawToken": "\"a448a3d90c2b7793125dd018f17f869b01a32978dc5b4fdd91aeb1f2b60afd3f\"",
+        "startByte": 1560
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/source/unit",
+      "publicSpan": {
+        "endByteExclusive": 7153,
+        "rawToken": "\"UNIT7_C_ARES_ORIGINAL_RELEASE_ARCHIVE_GCP_R1\"",
+        "startByte": 7107
+      },
+      "source": "receipt",
+      "sourcePointer": "/unit",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4202,
+        "rawToken": "\"UNIT7_C_ARES_ORIGINAL_RELEASE_ARCHIVE_GCP_R1\"",
+        "startByte": 4156
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/source/sourceVersion",
+      "publicSpan": {
+        "endByteExclusive": 7093,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 7085
+      },
+      "source": "receipt",
+      "sourcePointer": "/sourceVersion",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4048,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 4040
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/requestCount",
+      "publicSpan": {
+        "endByteExclusive": 7920,
+        "rawToken": "1",
+        "startByte": 7919
+      },
+      "source": "receipt",
+      "sourcePointer": "/requestCount",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3446,
+        "rawToken": "1",
+        "startByte": 3445
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/requestCountSemantics",
+      "publicSpan": {
+        "endByteExclusive": 8035,
+        "rawToken": "\"One connection/request attempt; server receipt is known only if a response arrives\"",
+        "startByte": 7951
+      },
+      "source": "receipt",
+      "sourcePointer": "/requestCountSemantics",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3559,
+        "rawToken": "\"One connection/request attempt; server receipt is known only if a response arrives\"",
+        "startByte": 3475
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/maximumRequests",
+      "publicSpan": {
+        "endByteExclusive": 7756,
+        "rawToken": "1",
+        "startByte": 7755
+      },
+      "source": "receipt",
+      "sourcePointer": "/maximumRequests",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1397,
+        "rawToken": "1",
+        "startByte": 1396
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/retries",
+      "publicSpan": {
+        "endByteExclusive": 8084,
+        "rawToken": "0",
+        "startByte": 8083
+      },
+      "source": "receipt",
+      "sourcePointer": "/retries",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3910,
+        "rawToken": "0",
+        "startByte": 3909
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/errorBodyIsBoundedPrefix",
+      "publicSpan": {
+        "endByteExclusive": 7393,
+        "rawToken": "false",
+        "startByte": 7388
+      },
+      "source": "receipt",
+      "sourcePointer": "/errorBodyIsBoundedPrefix",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 335,
+        "rawToken": "false",
+        "startByte": 330
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/retainedResponseBody/bytes",
+      "publicSpan": {
+        "endByteExclusive": 5443,
+        "rawToken": "0",
+        "startByte": 5442
+      },
+      "source": "receipt",
+      "sourcePointer": "/retainedResponseBody/bytes",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3662,
+        "rawToken": "0",
+        "startByte": 3661
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/retainedResponseBody/sha256",
+      "publicSpan": {
+        "endByteExclusive": 5525,
+        "rawToken": "\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"",
+        "startByte": 5459
+      },
+      "source": "receipt",
+      "sourcePointer": "/retainedResponseBody/sha256",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3744,
+        "rawToken": "\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"",
+        "startByte": 3678
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/retainedResponseBody/sha512",
+      "publicSpan": {
+        "endByteExclusive": 5671,
+        "rawToken": "\"cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e\"",
+        "startByte": 5541
+      },
+      "source": "receipt",
+      "sourcePointer": "/retainedResponseBody/sha512",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3890,
+        "rawToken": "\"cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e\"",
+        "startByte": 3760
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/aportsRevision",
+      "publicSpan": {
+        "endByteExclusive": 3268,
+        "rawToken": "\"863067b6a03960f8a8c52f4b8f668f71601ea706\"",
+        "startByte": 3226
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/aportsRevision",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1825,
+        "rawToken": "\"863067b6a03960f8a8c52f4b8f668f71601ea706\"",
+        "startByte": 1783
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/archiveRootObserved",
+      "publicSpan": {
+        "endByteExclusive": 3302,
+        "rawToken": "false",
+        "startByte": 3297
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/archiveRootObserved",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1859,
+        "rawToken": "false",
+        "startByte": 1854
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/buildInputCompletenessEstablished",
+      "publicSpan": {
+        "endByteExclusive": 3350,
+        "rawToken": "false",
+        "startByte": 3345
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1907,
+        "rawToken": "false",
+        "startByte": 1902
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/conditionalRecipeScopeEvaluated",
+      "publicSpan": {
+        "endByteExclusive": 3396,
+        "rawToken": "false",
+        "startByte": 3391
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1953,
+        "rawToken": "false",
+        "startByte": 1948
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/exactRecipeSHA256",
+      "publicSpan": {
+        "endByteExclusive": 3489,
+        "rawToken": "\"c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40\"",
+        "startByte": 3423
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/exactRecipeSHA256",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2046,
+        "rawToken": "\"c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40\"",
+        "startByte": 1980
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/expectedArchiveRoot",
+      "publicSpan": {
+        "endByteExclusive": 3533,
+        "rawToken": "\"c-ares-1.34.9\"",
+        "startByte": 3518
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/expectedArchiveRoot",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2090,
+        "rawToken": "\"c-ares-1.34.9\"",
+        "startByte": 2075
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/expectedRootPolicyBasis",
+      "publicSpan": {
+        "endByteExclusive": 3608,
+        "rawToken": "\"UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY\"",
+        "startByte": 3566
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/expectedRootPolicyBasis",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2165,
+        "rawToken": "\"UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY\"",
+        "startByte": 2123
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/fixedBuilddirDeclaration",
+      "publicSpan": {
+        "endByteExclusive": 3646,
+        "rawToken": "null",
+        "startByte": 3642
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/fixedBuilddirDeclaration",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2203,
+        "rawToken": "null",
+        "startByte": 2199
+      },
+      "type": "null"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/installedPackagesInClosedLedger/0/architecture",
+      "publicSpan": {
+        "endByteExclusive": 3730,
+        "rawToken": "\"aarch64\"",
+        "startByte": 3721
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2287,
+        "rawToken": "\"aarch64\"",
+        "startByte": 2278
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "publicSpan": {
+        "endByteExclusive": 3774,
+        "rawToken": "\"MIT\"",
+        "startByte": 3769
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2331,
+        "rawToken": "\"MIT\"",
+        "startByte": 2326
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/installedPackagesInClosedLedger/0/name",
+      "publicSpan": {
+        "endByteExclusive": 3800,
+        "rawToken": "\"c-ares\"",
+        "startByte": 3792
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2357,
+        "rawToken": "\"c-ares\"",
+        "startByte": 2349
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/installedPackagesInClosedLedger/0/version",
+      "publicSpan": {
+        "endByteExclusive": 3832,
+        "rawToken": "\"1.34.9-r0\"",
+        "startByte": 3821
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2389,
+        "rawToken": "\"1.34.9-r0\"",
+        "startByte": 2378
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/officialRecipeResponseSHA256",
+      "publicSpan": {
+        "endByteExclusive": 3950,
+        "rawToken": "\"02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050\"",
+        "startByte": 3884
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 2999,
+        "rawToken": "\"02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050\"",
+        "startByte": 2933
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/otherDeclaredInputCount",
+      "publicSpan": {
+        "endByteExclusive": 3984,
+        "rawToken": "0",
+        "startByte": 3983
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3033,
+        "rawToken": "0",
+        "startByte": 3032
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/otherDeclaredInputsNotCollected",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputsNotCollected",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "type": "empty-array"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/recipeBuilddirDeclared",
+      "publicSpan": {
+        "endByteExclusive": 4064,
+        "rawToken": "false",
+        "startByte": 4059
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/recipeBuilddirDeclared",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3113,
+        "rawToken": "false",
+        "startByte": 3108
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/recipeGitBlobID",
+      "publicSpan": {
+        "endByteExclusive": 4131,
+        "rawToken": "\"f3effc25ea65407d517e69bcf6fd835722691425\"",
+        "startByte": 4089
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/recipeGitBlobID",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3180,
+        "rawToken": "\"f3effc25ea65407d517e69bcf6fd835722691425\"",
+        "startByte": 3138
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/referenceDocuments",
+      "publicSpan": {
+        "endByteExclusive": 4160,
+        "rawToken": "7",
+        "startByte": 4159
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/referenceDocuments",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3209,
+        "rawToken": "7",
+        "startByte": 3208
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/shellEvaluated",
+      "publicSpan": {
+        "endByteExclusive": 4189,
+        "rawToken": "false",
+        "startByte": 4184
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/shellEvaluated",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3238,
+        "rawToken": "false",
+        "startByte": 3233
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/signatureVerificationPerformed",
+      "publicSpan": {
+        "endByteExclusive": 4234,
+        "rawToken": "false",
+        "startByte": 4229
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3283,
+        "rawToken": "false",
+        "startByte": 3278
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/sourceGitRevisionAsserted",
+      "publicSpan": {
+        "endByteExclusive": 4274,
+        "rawToken": "false",
+        "startByte": 4269
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3323,
+        "rawToken": "false",
+        "startByte": 3318
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/sourceVersion",
+      "publicSpan": {
+        "endByteExclusive": 4305,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 4297
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/sourceVersion",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3354,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 3346
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/staticLocalInputCount",
+      "publicSpan": {
+        "endByteExclusive": 4337,
+        "rawToken": "0",
+        "startByte": 4336
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3386,
+        "rawToken": "0",
+        "startByte": 3385
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/referenceRecord/vendorPatchesApplied",
+      "publicSpan": {
+        "endByteExclusive": 4372,
+        "rawToken": "false",
+        "startByte": 4367
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/vendorPatchesApplied",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3421,
+        "rawToken": "false",
+        "startByte": 3416
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/exitCode",
+      "publicSpan": {
+        "endByteExclusive": 2351,
+        "rawToken": "1",
+        "startByte": 2350
+      },
+      "source": "outer",
+      "sourcePointer": "/exitCode",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1315,
+        "rawToken": "1",
+        "startByte": 1314
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/startedUTC",
+      "publicSpan": {
+        "endByteExclusive": 2645,
+        "rawToken": "\"2026-12-10T03:40:07.195445+00:00\"",
+        "startByte": 2611
+      },
+      "source": "outer",
+      "sourcePointer": "/startedUTC",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1883,
+        "rawToken": "\"2026-12-10T03:40:07.195445+00:00\"",
+        "startByte": 1849
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/finishedUTC",
+      "publicSpan": {
+        "endByteExclusive": 2406,
+        "rawToken": "\"2026-12-10T03:40:07.913632+00:00\"",
+        "startByte": 2372
+      },
+      "source": "outer",
+      "sourcePointer": "/finishedUTC",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1432,
+        "rawToken": "\"2026-12-10T03:40:07.913632+00:00\"",
+        "startByte": 1398
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/elapsedSeconds",
+      "publicSpan": {
+        "endByteExclusive": 2332,
+        "rawToken": "0.7181880390271544",
+        "startByte": 2314
+      },
+      "source": "outer",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 927,
+        "rawToken": "0.7181880390271544",
+        "startByte": 909
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/ownedLeaderExited",
+      "publicSpan": {
+        "endByteExclusive": 2504,
+        "rawToken": "true",
+        "startByte": 2500
+      },
+      "source": "outer",
+      "sourcePointer": "/ownedLeaderExited",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1524,
+        "rawToken": "true",
+        "startByte": 1520
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/sourceUnchangedAfter",
+      "publicSpan": {
+        "endByteExclusive": 2591,
+        "rawToken": "true",
+        "startByte": 2587
+      },
+      "source": "outer",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1831,
+        "rawToken": "true",
+        "startByte": 1827
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/planUnchangedAfter",
+      "publicSpan": {
+        "endByteExclusive": 2536,
+        "rawToken": "true",
+        "startByte": 2532
+      },
+      "source": "outer",
+      "sourcePointer": "/planUnchangedAfter",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1675,
+        "rawToken": "true",
+        "startByte": 1671
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/retryCount",
+      "publicSpan": {
+        "endByteExclusive": 2557,
+        "rawToken": "0",
+        "startByte": 2556
+      },
+      "source": "outer",
+      "sourcePointer": "/retryCount",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1694,
+        "rawToken": "0",
+        "startByte": 1693
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/outerProcessDeadlineSeconds",
+      "publicSpan": {
+        "endByteExclusive": 2473,
+        "rawToken": "600",
+        "startByte": 2470
+      },
+      "source": "outer",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1495,
+        "rawToken": "600",
+        "startByte": 1492
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/terminationGraceSeconds",
+      "publicSpan": {
+        "endByteExclusive": 2680,
+        "rawToken": "10",
+        "startByte": 2678
+      },
+      "source": "outer",
+      "sourcePointer": "/terminationGraceSeconds",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1916,
+        "rawToken": "10",
+        "startByte": 1914
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/killGraceSeconds",
+      "publicSpan": {
+        "endByteExclusive": 2433,
+        "rawToken": "5",
+        "startByte": 2432
+      },
+      "source": "outer",
+      "sourcePointer": "/killGraceSeconds",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1457,
+        "rawToken": "5",
+        "startByte": 1456
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/actions",
+      "source": "outer",
+      "sourcePointer": "/actions",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "type": "empty-array"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/provider/status",
+      "publicSpan": {
+        "endByteExclusive": 2930,
+        "rawToken": "\"failed\"",
+        "startByte": 2922
+      },
+      "source": "provider",
+      "sourcePointer": "/job/status",
+      "sourceSHA256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d",
+      "sourceSpan": {
+        "endByteExclusive": 195,
+        "rawToken": "\"failed\"",
+        "startByte": 187
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/provider/exit_code",
+      "publicSpan": {
+        "endByteExclusive": 2766,
+        "rawToken": "1",
+        "startByte": 2765
+      },
+      "source": "provider",
+      "sourcePointer": "/job/exit_code",
+      "sourceSHA256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d",
+      "sourceSpan": {
+        "endByteExclusive": 209,
+        "rawToken": "1",
+        "startByte": 208
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/provider/started_at",
+      "publicSpan": {
+        "endByteExclusive": 2906,
+        "rawToken": "\"2026-12-10T03:40:07.026549+00:00\"",
+        "startByte": 2872
+      },
+      "source": "provider",
+      "sourcePointer": "/job/started_at",
+      "sourceSHA256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d",
+      "sourceSpan": {
+        "endByteExclusive": 288,
+        "rawToken": "\"2026-12-10T03:40:07.026549+00:00\"",
+        "startByte": 254
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/provider/finished_at",
+      "publicSpan": {
+        "endByteExclusive": 2821,
+        "rawToken": "\"2026-12-10T03:40:07.931138+00:00\"",
+        "startByte": 2787
+      },
+      "source": "provider",
+      "sourcePointer": "/job/finished_at",
+      "sourceSHA256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d",
+      "sourceSpan": {
+        "endByteExclusive": 337,
+        "rawToken": "\"2026-12-10T03:40:07.931138+00:00\"",
+        "startByte": 303
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/provider/duration_s",
+      "publicSpan": {
+        "endByteExclusive": 2746,
+        "rawToken": "0.9",
+        "startByte": 2743
+      },
+      "source": "provider",
+      "sourcePointer": "/job/duration_s",
+      "sourceSHA256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d",
+      "sourceSpan": {
+        "endByteExclusive": 354,
+        "rawToken": "0.9",
+        "startByte": 351
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/provider/output_truncated",
+      "publicSpan": {
+        "endByteExclusive": 2852,
+        "rawToken": "false",
+        "startByte": 2847
+      },
+      "source": "provider",
+      "sourcePointer": "/job/output_truncated",
+      "sourceSHA256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d",
+      "sourceSpan": {
+        "endByteExclusive": 392,
+        "rawToken": "false",
+        "startByte": 387
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/provider/timeout_s",
+      "publicSpan": {
+        "endByteExclusive": 2952,
+        "rawToken": "660",
+        "startByte": 2949
+      },
+      "source": "provider",
+      "sourcePointer": "/job/timeout_s",
+      "sourceSHA256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d",
+      "sourceSpan": {
+        "endByteExclusive": 408,
+        "rawToken": "660",
+        "startByte": 405
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/status",
+      "publicSpan": {
+        "endByteExclusive": 6428,
+        "rawToken": "\"CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT\"",
+        "startByte": 6380
+      },
+      "source": "closeout",
+      "sourcePointer": "/status",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 2149,
+        "rawToken": "\"CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT\"",
+        "startByte": 2101
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/knownProcessScopeSamples/0/atUTC",
+      "publicSpan": {
+        "endByteExclusive": 5844,
+        "rawToken": "\"2026-12-10T03:41:18.261416+00:00\"",
+        "startByte": 5810
+      },
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/0/atUTC",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 166,
+        "rawToken": "\"2026-12-10T03:41:18.261416+00:00\"",
+        "startByte": 132
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/knownProcessScopeSamples/0/knownLeaderPresent",
+      "publicSpan": {
+        "endByteExclusive": 5881,
+        "rawToken": "false",
+        "startByte": 5876
+      },
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/0/knownLeaderPresent",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 201,
+        "rawToken": "false",
+        "startByte": 196
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/knownProcessScopeSamples/0/knownProcessGroupPresent",
+      "publicSpan": {
+        "endByteExclusive": 5924,
+        "rawToken": "false",
+        "startByte": 5919
+      },
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/0/knownProcessGroupPresent",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 242,
+        "rawToken": "false",
+        "startByte": 237
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/knownProcessScopeSamples/1/atUTC",
+      "publicSpan": {
+        "endByteExclusive": 5993,
+        "rawToken": "\"2026-12-10T03:41:19.261596+00:00\"",
+        "startByte": 5959
+      },
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/1/atUTC",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 305,
+        "rawToken": "\"2026-12-10T03:41:19.261596+00:00\"",
+        "startByte": 271
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/knownProcessScopeSamples/1/knownLeaderPresent",
+      "publicSpan": {
+        "endByteExclusive": 6030,
+        "rawToken": "false",
+        "startByte": 6025
+      },
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/1/knownLeaderPresent",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 340,
+        "rawToken": "false",
+        "startByte": 335
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/knownProcessScopeSamples/1/knownProcessGroupPresent",
+      "publicSpan": {
+        "endByteExclusive": 6073,
+        "rawToken": "false",
+        "startByte": 6068
+      },
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/1/knownProcessGroupPresent",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 381,
+        "rawToken": "false",
+        "startByte": 376
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/livenessProbe",
+      "publicSpan": {
+        "endByteExclusive": 6186,
+        "rawToken": "\"Signal0 existence checks only; no signal delivered, no foreign scope claim\"",
+        "startByte": 6110
+      },
+      "source": "closeout",
+      "sourcePointer": "/livenessProbe",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 488,
+        "rawToken": "\"Signal0 existence checks only; no signal delivered, no foreign scope claim\"",
+        "startByte": 412
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/signalsDeliveredByRoot",
+      "publicSpan": {
+        "endByteExclusive": 6328,
+        "rawToken": "0",
+        "startByte": 6327
+      },
+      "source": "closeout",
+      "sourcePointer": "/signalsDeliveredByRoot",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 1991,
+        "rawToken": "0",
+        "startByte": 1990
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/originalFailurePreserved",
+      "publicSpan": {
+        "endByteExclusive": 6295,
+        "rawToken": "true",
+        "startByte": 6291
+      },
+      "source": "closeout",
+      "sourcePointer": "/originalFailurePreserved",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 591,
+        "rawToken": "true",
+        "startByte": 587
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/sourceAndPlanUnchanged",
+      "publicSpan": {
+        "endByteExclusive": 6364,
+        "rawToken": "true",
+        "startByte": 6360
+      },
+      "source": "closeout",
+      "sourcePointer": "/sourceAndPlanUnchanged",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 2025,
+        "rawToken": "true",
+        "startByte": 2021
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/nextActualRequiresFreshAdmission",
+      "publicSpan": {
+        "endByteExclusive": 6257,
+        "rawToken": "true",
+        "startByte": 6253
+      },
+      "source": "closeout",
+      "sourcePointer": "/nextActualRequiresFreshAdmission",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 555,
+        "rawToken": "true",
+        "startByte": 551
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/newCustodyRows",
+      "publicSpan": {
+        "endByteExclusive": 6211,
+        "rawToken": "0",
+        "startByte": 6210
+      },
+      "source": "closeout",
+      "sourcePointer": "/newCustodyRows",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 511,
+        "rawToken": "0",
+        "startByte": 510
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/G0",
+      "publicSpan": {
+        "endByteExclusive": 5713,
+        "rawToken": "\"OPEN\"",
+        "startByte": 5707
+      },
+      "source": "closeout",
+      "sourcePointer": "/G0",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 16,
+        "rawToken": "\"OPEN\"",
+        "startByte": 10
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/G1",
+      "publicSpan": {
+        "endByteExclusive": 5731,
+        "rawToken": "\"OPEN\"",
+        "startByte": 5725
+      },
+      "source": "closeout",
+      "sourcePointer": "/G1",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 32,
+        "rawToken": "\"OPEN\"",
+        "startByte": 26
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/G6",
+      "publicSpan": {
+        "endByteExclusive": 5749,
+        "rawToken": "\"OPEN\"",
+        "startByte": 5743
+      },
+      "source": "closeout",
+      "sourcePointer": "/G6",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 48,
+        "rawToken": "\"OPEN\"",
+        "startByte": 42
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedZeroOperations/archiveMembersExtracted",
+      "publicSpan": {
+        "endByteExclusive": 3093,
+        "rawToken": "0",
+        "startByte": 3092
+      },
+      "source": "receipt",
+      "sourcePointer": "/archiveMembersExtracted",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 71,
+        "rawToken": "0",
+        "startByte": 70
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedZeroOperations/nativeExecutions",
+      "publicSpan": {
+        "endByteExclusive": 3120,
+        "rawToken": "0",
+        "startByte": 3119
+      },
+      "source": "receipt",
+      "sourcePointer": "/nativeExecutions",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1422,
+        "rawToken": "0",
+        "startByte": 1421
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedZeroOperations/packageInstallations",
+      "publicSpan": {
+        "endByteExclusive": 3151,
+        "rawToken": "0",
+        "startByte": 3150
+      },
+      "source": "receipt",
+      "sourcePointer": "/packageInstallations",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1542,
+        "rawToken": "0",
+        "startByte": 1541
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedZeroOperations/substitutions",
+      "publicSpan": {
+        "endByteExclusive": 3175,
+        "rawToken": "0",
+        "startByte": 3174
+      },
+      "source": "receipt",
+      "sourcePointer": "/substitutions",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4144,
+        "rawToken": "0",
+        "startByte": 4143
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/acceptance/sourceCustodyQualified",
+      "publicSpan": {
+        "endByteExclusive": 194,
+        "rawToken": "false",
+        "startByte": 189
+      },
+      "source": "receipt",
+      "sourcePointer": "/sourceCustodyQualified",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3990,
+        "rawToken": "false",
+        "startByte": 3985
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/acceptance/signatureVerified",
+      "publicSpan": {
+        "endByteExclusive": 157,
+        "rawToken": "false",
+        "startByte": 152
+      },
+      "source": "receipt",
+      "sourcePointer": "/signatureVerified",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 3955,
+        "rawToken": "false",
+        "startByte": 3950
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/acceptance/productAcceptance",
+      "publicSpan": {
+        "endByteExclusive": 125,
+        "rawToken": "false",
+        "startByte": 120
+      },
+      "source": "receipt",
+      "sourcePointer": "/productAcceptance",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1656,
+        "rawToken": "false",
+        "startByte": 1651
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/acceptance/distributionAllowed",
+      "publicSpan": {
+        "endByteExclusive": 93,
+        "rawToken": "false",
+        "startByte": 88
+      },
+      "source": "receipt",
+      "sourcePointer": "/distributionAllowed",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 259,
+        "rawToken": "false",
+        "startByte": 254
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/acceptance/archiveGitRevisionAsserted",
+      "publicSpan": {
+        "endByteExclusive": 59,
+        "rawToken": "false",
+        "startByte": 54
+      },
+      "source": "receipt",
+      "sourcePointer": "/archiveGitRevisionAsserted",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 39,
+        "rawToken": "false",
+        "startByte": 34
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/acceptance/sourceGitRevision",
+      "publicSpan": {
+        "endByteExclusive": 225,
+        "rawToken": "null",
+        "startByte": 221
+      },
+      "source": "receipt",
+      "sourcePointer": "/sourceGitRevision",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 4019,
+        "rawToken": "null",
+        "startByte": 4015
+      },
+      "type": "null"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/source/closedOriginalSourcePeerSHA256",
+      "publicSpan": {
+        "endByteExclusive": 6816,
+        "rawToken": "\"fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03\"",
+        "startByte": 6750
+      },
+      "source": "outer",
+      "sourcePointer": "/rootReviewSHA256",
+      "sourceSHA256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf",
+      "sourceSpan": {
+        "endByteExclusive": 1784,
+        "rawToken": "\"fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03\"",
+        "startByte": 1718
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/httpStatus",
+      "publicSpan": {
+        "endByteExclusive": 7416,
+        "rawToken": "302",
+        "startByte": 7413
+      },
+      "source": "receipt",
+      "sourcePointer": "/http/status",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1369,
+        "rawToken": "302",
+        "startByte": 1366
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/responseReason",
+      "publicSpan": {
+        "endByteExclusive": 8066,
+        "rawToken": "\"Found\"",
+        "startByte": 8059
+      },
+      "source": "receipt",
+      "sourcePointer": "/http/reason",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1030,
+        "rawToken": "\"Found\"",
+        "startByte": 1023
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/redirectsFollowed",
+      "publicSpan": {
+        "endByteExclusive": 7897,
+        "rawToken": "0",
+        "startByte": 7896
+      },
+      "source": "receipt",
+      "sourcePointer": "/http/redirectsFollowed",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 1058,
+        "rawToken": "0",
+        "startByte": 1057
+      },
+      "type": "number"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/entityBytesOnlyNotHTTPFraming",
+      "publicSpan": {
+        "endByteExclusive": 7354,
+        "rawToken": "true",
+        "startByte": 7350
+      },
+      "source": "receipt",
+      "sourcePointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 670,
+        "rawToken": "true",
+        "startByte": 666
+      },
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/locationObservation/omittedHeaderName",
+      "publicSpan": {
+        "endByteExclusive": 7698,
+        "rawToken": "\"Location\"",
+        "startByte": 7688
+      },
+      "source": "receipt",
+      "sourcePointer": "/http/omittedHeaderNames/1",
+      "sourceSHA256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7",
+      "sourceSpan": {
+        "endByteExclusive": 749,
+        "rawToken": "\"Location\"",
+        "startByte": 739
+      },
+      "type": "string"
+    },
+    {
+      "comparison": "exact type and value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/custodyAndExecutionLimits/newCustodyRows",
+      "publicSpan": {
+        "endByteExclusive": 739,
+        "rawToken": "0",
+        "startByte": 738
+      },
+      "source": "closeout",
+      "sourcePointer": "/newCustodyRows",
+      "sourceSHA256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c",
+      "sourceSpan": {
+        "endByteExclusive": 511,
+        "rawToken": "0",
+        "startByte": 510
+      },
+      "type": "number"
+    }
+  ]
+}

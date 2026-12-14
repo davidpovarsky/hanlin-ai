@@ -1,0 +1,1601 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "boundOuterFiles": 33,
+  "currentReferencedCustody": 148,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 3683,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "de147839603602dc060cc6e7e0a5cd119fdbd0c4"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/README.md",
+      "sha256": "50bc91ec3b41edd41567e2eb7abbb429183ffadb1dd346b4f37e36d9897b0a3f"
+    },
+    {
+      "bytes": 30559,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "424e832dc02576c58e81dc5a07f32c2f3e6a17a4"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/collect_support.py",
+      "sha256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063"
+    },
+    {
+      "bytes": 11740,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "003da286160a48dad6848eb1cc8c404c7999fd63"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/collector-delta.patch",
+      "sha256": "d7da9669715b2a9539212fd65cc8a6101439996e5f99c605c5a8f406babd99af"
+    },
+    {
+      "bytes": 5953,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "6dfe91d64d760b2749cea3a6e7e5b912c2060323"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/plan.json",
+      "sha256": "13dab9e7e50fede734b95c0881ab4c6c686d65a935be101b3fc7062a3dd5be79"
+    },
+    {
+      "bytes": 2226,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "109b982e84c8b895ae06860c8b13d70609283e8c"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/reference-bindings.json",
+      "sha256": "a257fcc4e80613ddd8b44ad4606a7958aa5467a3822735aeba3719179e2b1a1d"
+    },
+    {
+      "bytes": 2360,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "655bbb87a0aba54e1bab963550a4b3003f526c48"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/reuse-analysis.json",
+      "sha256": "26fcc5a9cb40872d78aec11e564c4c866da4837bec1557e887400c46b63f23d5"
+    },
+    {
+      "bytes": 4048,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "dc946c0ed261601c1b678cc503561c7ba3591a6b"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/source-scope.json",
+      "sha256": "ab6f6478dc9aed1e5ef8f169dc2e50e9e6bf21d0e77d41f8a057f71cb31a90e7"
+    },
+    {
+      "bytes": 1244,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "d248c3122c263adb618af1ff3e42614947b144c3"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/specification.json",
+      "sha256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+    },
+    {
+      "bytes": 1889,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "08306d82371abf0a9d467500cfe1918fba71fbb3"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/authoring-history-reference.json",
+      "sha256": "fd9c2c4c5867295b53aab4b9a7b3b1cce66e12f49a547472f14d82378837e3b4"
+    },
+    {
+      "bytes": 30908,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "774a86bba11e75254e400f3166ee28e66c26e4d6"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/collect_support.py",
+      "sha256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062"
+    },
+    {
+      "bytes": 12092,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "4e995c92cc597484563aa05c6d13f1fa44baa252"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/collector-delta.patch",
+      "sha256": "889f8c3f5c220fd340f75e3b10f98744dae3a10c0bc77cdfc43d618705dbd745"
+    },
+    {
+      "bytes": 10651,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "ab74ee02de9f0dcfb61a21fc654eaf4629ba86de"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/plan.json",
+      "sha256": "d54e9d24a65aa4702402f4444fcf78ca9e3010319e8a9068a040a02f78e30f9c"
+    },
+    {
+      "bytes": 2230,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "0ffcb01bb78eda71ba0bdf8860629687d0d65d10"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/reference-bindings.json",
+      "sha256": "59a5872609cd0cdde542dce7c5edecf85dc340355189d359e4055afd359556bb"
+    },
+    {
+      "bytes": 2581,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "bd9b8621ba1d540e430de04347ca6e9ba885cad0"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/reuse-analysis.json",
+      "sha256": "274c0f53af943d527ff5dd4d00820cb47643bd1fb1308d002e42d05f017cb270"
+    },
+    {
+      "bytes": 13369,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "5f642f15ad98624b1dd63c61bf0c634453dfc5d3"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/source-scope.json",
+      "sha256": "c04e3211a7be3f68a9c3c80cb2ad59795c2386a61e2aec94b1b2c1a91296c444"
+    },
+    {
+      "bytes": 2240,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "7cd2aeb625f1423db8e4377e7ca9cef1c45f0787"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/specification.json",
+      "sha256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a"
+    },
+    {
+      "bytes": 16623,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "26fcad56d7cfe68520e1c1205e7e1a9d408f1a6d"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/batch-plan.json",
+      "sha256": "9223ff51fbf60bd3121f24fb5a420ef708413e19da4d678d746f6e8b8f3e6553"
+    },
+    {
+      "bytes": 632,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "2c5069fc4bbd7492c6123f1f163d4c7b8ba2c080"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/classification-reference.json",
+      "sha256": "782cba84cad8a1d35cdf4415eb6364e7292d26214639a00fa470528a6f3ef97b"
+    },
+    {
+      "bytes": 44265,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "2d05b0108aa3edeae34cfec45078906cbb79f8a6"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/cumulative-custody-binding.json",
+      "sha256": "de263138a61f3d704d4cbf2d810936a3967ca3b97121a3c3e3298b4b6508024a"
+    },
+    {
+      "bytes": 39140,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "74e2eda7015becd336ee267f32301a78bfcf9f3d"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collect_support.py",
+      "sha256": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688"
+    },
+    {
+      "bytes": 20358,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "86688792cbd2b39adbee51ff99183ad9a9567cc0"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collector-delta.patch",
+      "sha256": "8d7344079e97214614ab78935742641d27163cde881fc6e28642974579a4b557"
+    },
+    {
+      "bytes": 29761,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "b2019837d5aef0b59f92d5f82a396510de3ac09e"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/plan.json",
+      "sha256": "1c52b9b9b2e1036f73735f626240f94ce3f4ae782ae25c99377bc88b2dac9b9d"
+    },
+    {
+      "bytes": 2228,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "300a772e335f0b97b9e25fc8eb462779308f8f03"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/reference-bindings.json",
+      "sha256": "98de30f8f2cf66e2316f85e44d26a7c257346440931110902f50231ffe48531d"
+    },
+    {
+      "bytes": 6913,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "132d13ae39ac0365b22432f581201e692cc2e067"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/reuse-analysis.json",
+      "sha256": "52e7511fb921f1ada5d19419c526a30162a8c6ce371202ed28c533ebee6c2e79"
+    },
+    {
+      "bytes": 50688,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "343626cfef725cd0073f346d2ef02c9e08323547"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/source-scope.json",
+      "sha256": "bc775967dcccaa0e68791ae97f8ef928384f50390686f1472f36f9a219de2bf5"
+    },
+    {
+      "bytes": 19438,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "ed952beb3eff061382935de2fd9fc52f1fa95231"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/specification.json",
+      "sha256": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b"
+    },
+    {
+      "bytes": 39080,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "077682a0885747cda248ac945cf8ca0270394272"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py",
+      "sha256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd"
+    },
+    {
+      "bytes": 20283,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "78ae39fb81a13fd333f84b30d33947c909a9b726"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collector-delta.patch",
+      "sha256": "2e19052cdff4d5ade69d721bc855c056047d33e18b4a381e04147f8605c96d3b"
+    },
+    {
+      "bytes": 26096,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "bb7242e3742385c45b572b4abfa7d216b0c4d4eb"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/plan.json",
+      "sha256": "e9643ab5846e753d2b77f7cc127f9200b5150bac67c622673fe5b18240dc2445"
+    },
+    {
+      "bytes": 2228,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "300a772e335f0b97b9e25fc8eb462779308f8f03"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/reference-bindings.json",
+      "sha256": "98de30f8f2cf66e2316f85e44d26a7c257346440931110902f50231ffe48531d"
+    },
+    {
+      "bytes": 7688,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "48abe607249df24205822f854eb39c4a4fe4c984"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/reuse-analysis.json",
+      "sha256": "79786ef7a631deee61e7ef1cfbebc35e29a5afde5d5274ad5e5b9179642c4dd4"
+    },
+    {
+      "bytes": 47023,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "ccd194ef79d9e1e60ab22e8c9d3c4d22358b7930"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/source-scope.json",
+      "sha256": "a76039a612b4846fa0b61367211a3bd96d8fbc774d0f50ed84a2898cd029c853"
+    },
+    {
+      "bytes": 10378,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "e532a7ee6cfab09b5b9f413acc74f9ee2ac293d9"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/specification.json",
+      "sha256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+    },
+    {
+      "bytes": 30576,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "922eb2bb323f35e5763606804b4b3e1e8d4fc9e4"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/git/collect_support.py",
+      "sha256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32"
+    },
+    {
+      "bytes": 11758,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "eaef73d8e3178b1ec9434cc23106c49afcc208c2"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/git/collector-delta.patch",
+      "sha256": "3e905f6220440af39a45308369e45eb8d968b2f895988e107bf7d6701f2d1241"
+    },
+    {
+      "bytes": 6439,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "570e2e7407b9f937d480e87c686620a031502919"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/git/plan.json",
+      "sha256": "f0f83cbc447637938be1fd247861e6828cf015c010f1e1bc69641b92967f607e"
+    },
+    {
+      "bytes": 2226,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "3d903b5dbcd8c9a91d5b616204105a29bca56f96"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/git/reference-bindings.json",
+      "sha256": "7771f9ba7781bbab6dff54585ce8e057965f105ac9bf803be51dc404c971b44d"
+    },
+    {
+      "bytes": 2369,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "de96ae35febd8b14cf0903c9d1658ffe0dd52123"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/git/reuse-analysis.json",
+      "sha256": "ab3825a4b088c141114eb0d47448e44fda270bc5142bc3261a210a5c930ab90b"
+    },
+    {
+      "bytes": 5446,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "8c7a02bbc1ffa94d0b6bb5d8fdb00dca03c67cb5"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/git/source-scope.json",
+      "sha256": "572fcc4111778f06570611f6d39b8f6f1e64297933782d139bd264744871616e"
+    },
+    {
+      "bytes": 1729,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "dc1898436d3539c34827733dcb0ed4819d982df8"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/git/specification.json",
+      "sha256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093"
+    },
+    {
+      "bytes": 9861,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "9fa97fe45147713030dfe2f85a3d0ba9d73ff8e2"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/manifest.json",
+      "sha256": "31549db321b763bb7438ca85ba5f7d150fb0592a5ddd9ea9e8b65e040d3aee9c"
+    },
+    {
+      "bytes": 30612,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "2078aa349f9312c2bc83a2ceb0335b8eda614cfe"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collect_support.py",
+      "sha256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688"
+    },
+    {
+      "bytes": 11797,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "e30f2e737e2b21ccb8ba96cb3d4ad1df30b9b0ec"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collector-delta.patch",
+      "sha256": "b259b5f10cc6d2af2705e8ed7a4a50f78259d102484cbb18daec0ea64d698b56"
+    },
+    {
+      "bytes": 5922,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "0c1680410f11f178086f3171d1372954f02bb001"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/plan.json",
+      "sha256": "5c690b778d5af355a39eeb7e6cb2d4e119a2ba1b4bcca8dd56620745252d9ea7"
+    },
+    {
+      "bytes": 2242,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "e25f6e482a47029dcda02c3a098b85784f2647a7"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/reference-bindings.json",
+      "sha256": "5048fb78a2c6a464ab134d6cff1ceb2d4ea5fa769fff61ac1f30b3f6c9d727ec"
+    },
+    {
+      "bytes": 2374,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "7aed18ca7c3041c8e355d37987157cf2fae50149"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/reuse-analysis.json",
+      "sha256": "3a1150e39f375759e35bfa61441e59a2b512bbda5375c330873e93b30e3872c9"
+    },
+    {
+      "bytes": 4300,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "783fa5e5791ed8cc56ed8947ed78881aa74234ea"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/source-scope.json",
+      "sha256": "9540191f0f04c0eb4fb6ed56d0ce1de265b57336bbc4100d94dbbff10f427f21"
+    },
+    {
+      "bytes": 1200,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "bb850c9d9b6aac4525ff9776ea2115fec7275cf2"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/specification.json",
+      "sha256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+    },
+    {
+      "bytes": 813,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "e8cfd3f1f4358f3c45f099cc03073789ab29755f"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/original-request-ceiling-reference.json",
+      "sha256": "6533ba1fdc4d32f4307b46e12bddd0126294e75b302d874a36e5bbd8351304a6"
+    },
+    {
+      "bytes": 6952,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "732de85a6c313202805950caa17c6e7adf6c4911"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation.json",
+      "sha256": "ff7c579d41429c98edf649002ac1c792b6cc991e37a6d8db63a6396d538d76ed"
+    },
+    {
+      "bytes": 9366,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "19cb9ed9e12f74f2319c12ff388bf0724ec5551b"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/preparation.json",
+      "sha256": "2affbcb9d85fde4e7ecb8ba3e65cf470778534d818af47f2c03ad1e2554cd826"
+    },
+    {
+      "bytes": 75904,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "b9199beae916c7199eab863f47d7a7f48daf150a"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/prepare_profiles.py",
+      "sha256": "167f925968d3a2fdd91c987a133b1b7c10d187ad258abcf0be8b2e46a9a2c057"
+    },
+    {
+      "bytes": 729,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "f3db7b078d0ef1ca1077aefe3bdd0fc5e98cf966"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/previous-result-peer-reference.json",
+      "sha256": "efceb57efaadcf2f549b2c74369d4ef9e584ddf268a749f916954d526f4a412b"
+    },
+    {
+      "bytes": 1772,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "72bcbb47f9dd5488ee16220bba2d8b906748fa2c"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/prior-authoring-history-reference.json",
+      "sha256": "6d26f8ca1b177039ecc83679b80aeb5ed0860dfbd6a1acf7371a8f9ca3200574"
+    },
+    {
+      "bytes": 30605,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "1dfaa35651fc6f8d4d8a5547a445c01f4a61c53e"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collect_support.py",
+      "sha256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a"
+    },
+    {
+      "bytes": 11787,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "1ef30483deb84b10b5118e9e0f07eefa517a339b"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collector-delta.patch",
+      "sha256": "6fa8ad0330ef469b8a0ddffeeb9883e2bcf2a724d52a5c830ba840c1c3b0ce2a"
+    },
+    {
+      "bytes": 5969,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "3aee04aa3d73d1e48d4415ffc2646b30a1d551d2"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/plan.json",
+      "sha256": "4275d5b1af4a412a74c32edb949bf92003aaef1b02a8cc5a1751669f360b69cd"
+    },
+    {
+      "bytes": 2230,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "a7ab154097cbd046e734ec2d41da24d115adf95e"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/reference-bindings.json",
+      "sha256": "0f62e99d94cea118773a65ad267b2d7cd5fd99ff29a64dc68226bda398afcc8c"
+    },
+    {
+      "bytes": 2376,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "a6df3d7eaca1e2288df449274760317da6a76266"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/reuse-analysis.json",
+      "sha256": "171924d760e0d1df4a1ad2ede0836a8c82c4a7ecaae464d848fd9216109f9379"
+    },
+    {
+      "bytes": 4319,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "94acad3b5c36dac609c6662f7493e96136322e4c"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/source-scope.json",
+      "sha256": "2698026933fb636ca2eafaebed5b78d88235977b471f19205aa8bed40ce7148c"
+    },
+    {
+      "bytes": 1257,
+      "origin": {
+        "commit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "gitBlob": "fd50ba1228e43e7b33e367a1528d970ef4769086"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/specification.json",
+      "sha256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+    },
+    {
+      "bytes": 36702,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+      "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+    },
+    {
+      "bytes": 853510,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/01-frozen-source-map.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/01-frozen-source-map.json",
+      "sha256": "c0b880835860a9b9fda877bcddc4c4344bb7ce86dd3a94c904ff8f9846d25e4e"
+    },
+    {
+      "bytes": 552596,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/02-source-parity-and-deltas.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/02-source-parity-and-deltas.json",
+      "sha256": "97483893d377b2cf9dced9fc15798d4d36cf332c561be64e17b97517ae2f2141"
+    },
+    {
+      "bytes": 215204,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/03-original-reference-bindings.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/03-original-reference-bindings.json",
+      "sha256": "3b6e17c185efde564a6a82209cae0a44ea795a79a6ba1b572f7b2927b0a574f1"
+    },
+    {
+      "bytes": 5030,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/04-declaration-projection-schema.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/04-declaration-projection-schema.json",
+      "sha256": "c1130b51671d4a9130a21e5d0ce99e1275aec101b8a7be630422f8d893b03dc5"
+    },
+    {
+      "bytes": 840,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/04-ledger-projection-schema.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/04-ledger-projection-schema.json",
+      "sha256": "97885fc9ac75ba4437c476873c5110fd72f2051652a51ccb8d49245954c3e9b2"
+    },
+    {
+      "bytes": 1650,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/04-static-bindings-attempt-r1-result.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/04-static-bindings-attempt-r1-result.json",
+      "sha256": "6e6b6b5633c487c75098ac43fc6fc8ed5a51590875e3614c39570900b19a8f3d"
+    },
+    {
+      "bytes": 1604,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/04-static-bindings-attempt-r2-result.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/04-static-bindings-attempt-r2-result.json",
+      "sha256": "b1920e21b13bf2f03cbe28269dad22d2f4d555380629351370d19f80b1b45b7f"
+    },
+    {
+      "bytes": 87123,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/04-static-scope-and-cumulative-bindings.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/04-static-scope-and-cumulative-bindings.json",
+      "sha256": "f0967ecf893a6fa15694cfb4d7dd9eb563404ca10d17922ce977707e336951a7"
+    },
+    {
+      "bytes": 13555,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/05-review-reader-history.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/05-review-reader-history.json",
+      "sha256": "3e00389974d8f42e7d5742b6934e46729363adc2740b9cc8bab273b8fefbfc4c"
+    },
+    {
+      "bytes": 14888,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/observations/06-source-scope-and-freeze-disposition.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/observations/06-source-scope-and-freeze-disposition.json",
+      "sha256": "912484ffc4b3957668c524de942fa3b8bc1dd42db4708b64059038b56bb30779"
+    },
+    {
+      "bytes": 2125,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/01-frozen-source-map.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/01-frozen-source-map.py",
+      "sha256": "02250bc47885f1a4872592c10988f0c4b4c5ad905dc3c460280e9920cefb52eb"
+    },
+    {
+      "bytes": 3199,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/02-source-parity-and-deltas.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/02-source-parity-and-deltas.py",
+      "sha256": "e90e84c252afae981bbcfa80c339eb538b2d3f2d38977ebf895b98c4a5a72892"
+    },
+    {
+      "bytes": 3444,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/03-original-reference-bindings.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/03-original-reference-bindings.py",
+      "sha256": "91ab21190f2b4e8a222db570e0ca2b9873023aa391af6fda574ee226f51cf3c1"
+    },
+    {
+      "bytes": 18698,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/04-static-bindings-attempt-r1.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/04-static-bindings-attempt-r1.py",
+      "sha256": "c9ab9ea6bf0f0aab86c8f94f983f17e7ad29df1a762056e7fb0d3d3f8dd6a86f"
+    },
+    {
+      "bytes": 18919,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/04-static-bindings-attempt-r2.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/04-static-bindings-attempt-r2.py",
+      "sha256": "8953218aab976d88d015fe0053bad74e6ddd163955e28fd546431664a7569198"
+    },
+    {
+      "bytes": 18992,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/04-static-bindings-closed.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/04-static-bindings-closed.py",
+      "sha256": "a693c627234f3b696e63ed44f69beaca955c8a4e031e9273704a2fa766687833"
+    },
+    {
+      "bytes": 528,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/bash-delta-display.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/bash-delta-display.py",
+      "sha256": "510f31cfd1e52005e49a8a1d975c166d57dbf6a69780e2a86954ae2c9a26696e"
+    },
+    {
+      "bytes": 1557,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/binding-schema-display.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/binding-schema-display.py",
+      "sha256": "456970ed5ec391984c1c7752a0738bd9fdd2eac40a831e31b48a1ec0af113dc2"
+    },
+    {
+      "bytes": 1410,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/ledger-shape-display.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/ledger-shape-display.py",
+      "sha256": "d329f088787a1208691e22b018a733bbf284aab89637e8dea14f207f466de3ba"
+    },
+    {
+      "bytes": 1126,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/schema-reading.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/schema-reading.py",
+      "sha256": "375f42b7fbb4c138116182bea05f64e4e124fa0670ffb67b8baa1cb5e21a9fe1"
+    },
+    {
+      "bytes": 1092,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/readers/scope-and-history-display.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/readers/scope-and-history-display.py",
+      "sha256": "98130389b7790d0d63eeabc1c411a1c0a50c20cf7012b60df33b6355b3d6c0bc"
+    },
+    {
+      "bytes": 5892,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/manifest.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/manifest.json",
+      "sha256": "4d83d753592ea91ca418f008c646fa8864ab6b46fd4818e5cd4731de33ec03f1"
+    },
+    {
+      "bytes": 2835,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/README.md"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/README.md",
+      "sha256": "c6c04a120a2004050a8eb313216e4ce3c5f421312bfa345c9d78d6d769b53583"
+    },
+    {
+      "bytes": 4139,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/ada-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/ada-dispatch.template.py",
+      "sha256": "6f2410b82991642d3c9b51300197cf9678d8216b0047ec2fdfde958229f83efa"
+    },
+    {
+      "bytes": 3391,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/ada-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/ada-identity-proof.json",
+      "sha256": "268960893e61947bc6638e8c481fb60ed0b1ae4cc0954a56bf2a6b48ef5f93a0"
+    },
+    {
+      "bytes": 3894,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/ada-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/ada-literal-delta.patch",
+      "sha256": "d7cc254f6371a64cf23f3dcf6a9c3ae29c33000234df2275fd0105bb57a2280a"
+    },
+    {
+      "bytes": 4144,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/bash-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/bash-dispatch.template.py",
+      "sha256": "949a71969514740007b018c75f774809ca5227d5efd5e455aac278ec7b0f63f8"
+    },
+    {
+      "bytes": 3399,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/bash-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/bash-identity-proof.json",
+      "sha256": "21cd80c3fb80c4ba33e9af9972c0b398f77dfce026ec9f743ed32c6c92ba5528"
+    },
+    {
+      "bytes": 3900,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/bash-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/bash-literal-delta.patch",
+      "sha256": "6aa2568a4735add58e20677e9a09f310f926727d9904c82ef2448057bc30923d"
+    },
+    {
+      "bytes": 4154,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/gcc-01-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/gcc-01-dispatch.template.py",
+      "sha256": "41a3a8a7bbb32ca527b90f01cf319393321f0fa68053b3431ce853029a939ec7"
+    },
+    {
+      "bytes": 3415,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/gcc-01-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/gcc-01-identity-proof.json",
+      "sha256": "5cb41f4e5e213b2c82561a8f42b8a0f567feea1c068fda6752fb4e42a318e0ba"
+    },
+    {
+      "bytes": 3912,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/gcc-01-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/gcc-01-literal-delta.patch",
+      "sha256": "0abf02fd5a6ba09bc27653415abbbceb437a3dad12a26f3a6abc331ba1fefea6"
+    },
+    {
+      "bytes": 4154,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/gcc-02-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/gcc-02-dispatch.template.py",
+      "sha256": "2a12d272019182d04ac89f6672e0bd4bb3dcc12b454777cfef1d97d26c96b121"
+    },
+    {
+      "bytes": 3415,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/gcc-02-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/gcc-02-identity-proof.json",
+      "sha256": "005736c959b4dc44ef288d97ab4c1cc4b04a3165ad5cbaf19f35f749885d60c3"
+    },
+    {
+      "bytes": 3912,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/gcc-02-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/gcc-02-literal-delta.patch",
+      "sha256": "a3c3888348b907a2f82fc51dd658a574f8da87829bdcf8aa2afcc6a9142eb05f"
+    },
+    {
+      "bytes": 4139,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/git-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/git-dispatch.template.py",
+      "sha256": "cda6e8db130bff919a21b4f9589c9b5a79c09b1c9a5d1b609036b99f12826e30"
+    },
+    {
+      "bytes": 3391,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/git-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/git-identity-proof.json",
+      "sha256": "8986055cad89e21c1be2e9ca95b2b51e775a24a92f19cd956012084280109c22"
+    },
+    {
+      "bytes": 3894,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/git-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/git-literal-delta.patch",
+      "sha256": "8043a342fea643a019f57f6a196f58d36d7798c8fc7628e5e6b6cfb61f07fed1"
+    },
+    {
+      "bytes": 4159,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/openssl-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/openssl-dispatch.template.py",
+      "sha256": "a32d5426dccb66ef88c1e1870956e5cedb1ff323081f03e71570ba454a3a95f3"
+    },
+    {
+      "bytes": 3423,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/openssl-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/openssl-identity-proof.json",
+      "sha256": "3d01d51bbab7bd5a1a3a6707ddc4f53739e318bd8225330385ce93a971acf67a"
+    },
+    {
+      "bytes": 3918,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/openssl-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/openssl-literal-delta.patch",
+      "sha256": "64ef467806d59c710549ab1b406ccf2c73ceb0502ee151f8ab6f8935e41d8f62"
+    },
+    {
+      "bytes": 4117,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/original-unit6-dispatch.py.txt"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 6771,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/preparation.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/preparation.json",
+      "sha256": "4bb4b0238c732cb7ca3d58c79ea76372ebffadfbd53ff60241abb2a3e4ccba5d"
+    },
+    {
+      "bytes": 13160,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/prepare-pending-source.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/prepare-pending-source.py",
+      "sha256": "bf4d2997b218f0b652a1bdb0636371922b8d83b0a1017ec4402531c66ead78c3"
+    },
+    {
+      "bytes": 10509,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/prior-prepare-outers.py.txt"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/prior-prepare-outers.py.txt",
+      "sha256": "6df7e7905d33aca747b7f030e6163337ebede9095601d17650e7b9e14d9451e0"
+    },
+    {
+      "bytes": 4144,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/zstd-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/zstd-dispatch.template.py",
+      "sha256": "58425233b72e727f8306974c941a269613753a3552b1ee7b541da4a9be844ac7"
+    },
+    {
+      "bytes": 3399,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/zstd-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/zstd-identity-proof.json",
+      "sha256": "5e851dd27fd6d07c1aa7e7f1b588c001e6563cf743c0de1df281adb49f0d98a6"
+    },
+    {
+      "bytes": 3900,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/zstd-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/zstd-literal-delta.patch",
+      "sha256": "5a3891102f19f0aea47c2a63cc2023581469b3837e2fc13c3667e69c201c27fe"
+    },
+    {
+      "bytes": 4276,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/pending-review/manifest.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/pending-review/manifest.json",
+      "sha256": "4cc503684cc849779773ca76f8f859ebce0e40df09916fb1ed2d24c89e546322"
+    },
+    {
+      "bytes": 2236,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/README.md"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/README.md",
+      "sha256": "7ef48647a6c11d3ac5a4fc8f1b03f2ae4975079e71e6469e6578cd6ccce23dcf"
+    },
+    {
+      "bytes": 4160,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/ada-dispatch.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/ada-dispatch.py",
+      "sha256": "185e824b356126b6470a9bd4f9a62824d88611a31361a3e5e35157734bd16402"
+    },
+    {
+      "bytes": 3854,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/ada-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/ada-identity-proof.json",
+      "sha256": "e28d55b03707e615b2fd5056b98c5d5a9640c232b9fc59d64d3ea86af950b396"
+    },
+    {
+      "bytes": 3906,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/ada-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/ada-literal-delta.patch",
+      "sha256": "5da6d084d46a99c0e4c28eb51e8be10a17076a6412b36e304c2523685f6c693c"
+    },
+    {
+      "bytes": 699,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/ada-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/ada-review-binding.patch",
+      "sha256": "c26fa5b478253d3d838a6b8e8a62cc7f80ea50cca66862517e994f9771fb9ad8"
+    },
+    {
+      "bytes": 4165,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/bash-dispatch.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/bash-dispatch.py",
+      "sha256": "45487d6f74c122c4c9eaae5537ef2889e540ee243cd7957942da13ce94bb5c35"
+    },
+    {
+      "bytes": 3862,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/bash-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/bash-identity-proof.json",
+      "sha256": "efd7bd57b7e314c036dfc367df709c48ca95f6597bbc7700a914eb9b948b4f81"
+    },
+    {
+      "bytes": 3912,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/bash-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/bash-literal-delta.patch",
+      "sha256": "02e047b349482c4006a1af1994ef1251819c8590bd464d6f93fa7ba0822f789b"
+    },
+    {
+      "bytes": 703,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/bash-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/bash-review-binding.patch",
+      "sha256": "2987d8e5a5ab88a60f7fe917cd6d03d860ab622074eb02df850f4641072f59d7"
+    },
+    {
+      "bytes": 7820,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/bind-review-source.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/bind-review-source.py",
+      "sha256": "240788c9a03d45e158ef685120723199cdabacd4347b0f845ccd867514c8b144"
+    },
+    {
+      "bytes": 4175,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-01-dispatch.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-01-dispatch.py",
+      "sha256": "e68723101333dc6459b8ba46e475a7745902b10b2e7ff168dae251ee7bb7de81"
+    },
+    {
+      "bytes": 3878,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-01-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-01-identity-proof.json",
+      "sha256": "2a6c2f9eb8819cfc9026a48065ce825047292c88de79b0ea3e7628bc7267d0b2"
+    },
+    {
+      "bytes": 3924,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-01-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-01-literal-delta.patch",
+      "sha256": "e929c72e8ffab941f1e5cca594ab719b2628934f05e086c49a26b70f5eb3681b"
+    },
+    {
+      "bytes": 711,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-01-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-01-review-binding.patch",
+      "sha256": "4770d0e8e6a9862247bef30f025dc4d71f5b06c78358e75595552e518eca6319"
+    },
+    {
+      "bytes": 4175,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-02-dispatch.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-02-dispatch.py",
+      "sha256": "5aa1059fee7897d53de702f5a0aad079d820a10738777ab7e372912430090b84"
+    },
+    {
+      "bytes": 3878,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-02-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-02-identity-proof.json",
+      "sha256": "3454a902e27f355abfc996919b94e8156c111d4094404c181e568e10236ac6c3"
+    },
+    {
+      "bytes": 3924,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-02-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-02-literal-delta.patch",
+      "sha256": "cc670e775a96721564d03cb614068e3388901a9f8fbca8947d29772aa69a32bf"
+    },
+    {
+      "bytes": 711,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/gcc-02-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-02-review-binding.patch",
+      "sha256": "cefebac680640ae9fa98d862493c93f5233140a4e5326c4ebf7ece6e08bb5a30"
+    },
+    {
+      "bytes": 4160,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/git-dispatch.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/git-dispatch.py",
+      "sha256": "f08c0005ac20ae66f726b35118cafc8c6e24d66fb9559dd4b057b3a331df4fdf"
+    },
+    {
+      "bytes": 3854,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/git-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/git-identity-proof.json",
+      "sha256": "6adeccfcc1f56decb9812a07a8be65b8d26a55bfa231aa48c5e38a02bbd41aeb"
+    },
+    {
+      "bytes": 3906,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/git-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/git-literal-delta.patch",
+      "sha256": "2a6564e01da22953408319fc3493acff1c3a9307fa00cc944328db8b2cb10c10"
+    },
+    {
+      "bytes": 699,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/git-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/git-review-binding.patch",
+      "sha256": "ca8c30ae11e0f42f576d1c725b900dc7ed2977dfb07515b396931ca04f0380f2"
+    },
+    {
+      "bytes": 4180,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/openssl-dispatch.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/openssl-dispatch.py",
+      "sha256": "72dba772d3e0d7c737465fcd71d91464a37018db80902f237db0a06a728164d3"
+    },
+    {
+      "bytes": 3886,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/openssl-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/openssl-identity-proof.json",
+      "sha256": "dd383df2b74d7b88a62b48510762cac9153de5e310fd2e18d250ec52dea0e97c"
+    },
+    {
+      "bytes": 3930,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/openssl-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/openssl-literal-delta.patch",
+      "sha256": "447a548ff216302ba04fa5a0ae246ae993a76c6ee0ceef463881a4787532267b"
+    },
+    {
+      "bytes": 715,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/openssl-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/openssl-review-binding.patch",
+      "sha256": "39881b661f8f2cb86fcc5949f732ff2a4d1e670417005d9ae5047003c342f888"
+    },
+    {
+      "bytes": 4117,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/original-unit6-dispatch.py.txt"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 8438,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/preparation.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/preparation.json",
+      "sha256": "663b97ab15e45f5b58cae9824a7105352081ad3cc9212b9a0e2f4fda36b69571"
+    },
+    {
+      "bytes": 4165,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/zstd-dispatch.py"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/zstd-dispatch.py",
+      "sha256": "1372677559479aaaa4c9cb17f8bdf951614b5e4a082f0a3f667c83a64b8a4095"
+    },
+    {
+      "bytes": 3862,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/zstd-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/zstd-identity-proof.json",
+      "sha256": "d459a1509a5a40a704fadc70fcd90d1a3a38fe5993ae77a45a0d3a97704c4d61"
+    },
+    {
+      "bytes": 3912,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/zstd-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/zstd-literal-delta.patch",
+      "sha256": "b8086f1e3359ec302361ab2dc0b309b1fdd966ff2afcfeec633f8b7c41423fdf"
+    },
+    {
+      "bytes": 703,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/zstd-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/zstd-review-binding.patch",
+      "sha256": "b78c933aa1a7f108f10227af00223316397c4db7b5314dd05175202855556242"
+    },
+    {
+      "bytes": 5337,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-outer-preparation-ff770f81/bound-review/manifest.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/manifest.json",
+      "sha256": "cda89ce1ed570ddbbf28bb89ec932f4671bb5c45e41d993aa4746fe0ec6b4ce4"
+    },
+    {
+      "bytes": 1302,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-remaining53-root-authorization-ff770f81.json"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/root-authorization.json",
+      "sha256": "fd7261c93380f4af083c59404d49066f1f94e9de2a5285423b41989f7e2aece0"
+    },
+    {
+      "bytes": 534,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-custody148-publication-preparation-ff770f81-3717/execution/terminal.json",
+        "scope": "Completed prior publication only"
+      },
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/root-publication-prerequisite.json",
+      "sha256": "d54ea8ff96a17bb39a4bbd951a35e70b0db5929a4466e47b45b39797845b6a62"
+    }
+  ],
+  "newCustodyClaimed": 0,
+  "outerIndependentIdentityChecks": [
+    {
+      "literalSubstitutions": [
+        {
+          "after": "5773ba9be29a93161c055f54b399319abdff7986",
+          "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+        },
+        {
+          "after": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063",
+          "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+        },
+        {
+          "after": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd",
+          "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+        },
+        {
+          "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+          "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+        },
+        {
+          "after": "docs/runtime/linux/remaining53-local-source-20261209/ada/collect_support.py",
+          "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+          "before": "source-review/closed/musl-unit6-source-review.json"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-ada-local-inputs-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-ada-local-inputs-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+        },
+        {
+          "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original ada local-input source custody; root owns archival\n",
+          "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+        },
+        {
+          "after": "ORIGINAL_ADA_LOCAL_INPUTS_PROFILE",
+          "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+        }
+      ],
+      "normalizedASTIdenticalToOriginal": true,
+      "outerSHA256": "185e824b356126b6470a9bd4f9a62824d88611a31361a3e5e35157734bd16402",
+      "profile": "ada",
+      "sourceSHA256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063",
+      "specSHA256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+    },
+    {
+      "literalSubstitutions": [
+        {
+          "after": "5773ba9be29a93161c055f54b399319abdff7986",
+          "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+        },
+        {
+          "after": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062",
+          "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+        },
+        {
+          "after": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a",
+          "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+        },
+        {
+          "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+          "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+        },
+        {
+          "after": "docs/runtime/linux/remaining53-local-source-20261209/bash/collect_support.py",
+          "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+          "before": "source-review/closed/musl-unit6-source-review.json"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-bash-local-inputs-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-bash-local-inputs-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+        },
+        {
+          "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original bash local-input source custody; root owns archival\n",
+          "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+        },
+        {
+          "after": "ORIGINAL_BASH_LOCAL_INPUTS_PROFILE",
+          "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+        }
+      ],
+      "normalizedASTIdenticalToOriginal": true,
+      "outerSHA256": "45487d6f74c122c4c9eaae5537ef2889e540ee243cd7957942da13ce94bb5c35",
+      "profile": "bash",
+      "sourceSHA256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062",
+      "specSHA256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a"
+    },
+    {
+      "literalSubstitutions": [
+        {
+          "after": "5773ba9be29a93161c055f54b399319abdff7986",
+          "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+        },
+        {
+          "after": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688",
+          "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+        },
+        {
+          "after": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b",
+          "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+        },
+        {
+          "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+          "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+        },
+        {
+          "after": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collect_support.py",
+          "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+          "before": "source-review/closed/musl-unit6-source-review.json"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+        },
+        {
+          "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original gcc-01 local-input source custody; root owns archival\n",
+          "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+        },
+        {
+          "after": "ORIGINAL_GCC-01_LOCAL_INPUTS_PROFILE",
+          "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+        }
+      ],
+      "normalizedASTIdenticalToOriginal": true,
+      "outerSHA256": "e68723101333dc6459b8ba46e475a7745902b10b2e7ff168dae251ee7bb7de81",
+      "profile": "gcc-01",
+      "sourceSHA256": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688",
+      "specSHA256": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b"
+    },
+    {
+      "literalSubstitutions": [
+        {
+          "after": "5773ba9be29a93161c055f54b399319abdff7986",
+          "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+        },
+        {
+          "after": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+          "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+        },
+        {
+          "after": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2",
+          "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+        },
+        {
+          "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+          "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+        },
+        {
+          "after": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py",
+          "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+          "before": "source-review/closed/musl-unit6-source-review.json"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+        },
+        {
+          "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original gcc-02 local-input source custody; root owns archival\n",
+          "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+        },
+        {
+          "after": "ORIGINAL_GCC-02_LOCAL_INPUTS_PROFILE",
+          "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+        }
+      ],
+      "normalizedASTIdenticalToOriginal": true,
+      "outerSHA256": "5aa1059fee7897d53de702f5a0aad079d820a10738777ab7e372912430090b84",
+      "profile": "gcc-02",
+      "sourceSHA256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+      "specSHA256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+    },
+    {
+      "literalSubstitutions": [
+        {
+          "after": "5773ba9be29a93161c055f54b399319abdff7986",
+          "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+        },
+        {
+          "after": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32",
+          "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+        },
+        {
+          "after": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093",
+          "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+        },
+        {
+          "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+          "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+        },
+        {
+          "after": "docs/runtime/linux/remaining53-local-source-20261209/git/collect_support.py",
+          "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+          "before": "source-review/closed/musl-unit6-source-review.json"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-git-local-inputs-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-git-local-inputs-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+        },
+        {
+          "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original git local-input source custody; root owns archival\n",
+          "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+        },
+        {
+          "after": "ORIGINAL_GIT_LOCAL_INPUTS_PROFILE",
+          "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+        }
+      ],
+      "normalizedASTIdenticalToOriginal": true,
+      "outerSHA256": "f08c0005ac20ae66f726b35118cafc8c6e24d66fb9559dd4b057b3a331df4fdf",
+      "profile": "git",
+      "sourceSHA256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32",
+      "specSHA256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093"
+    },
+    {
+      "literalSubstitutions": [
+        {
+          "after": "5773ba9be29a93161c055f54b399319abdff7986",
+          "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+        },
+        {
+          "after": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688",
+          "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+        },
+        {
+          "after": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e",
+          "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+        },
+        {
+          "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+          "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+        },
+        {
+          "after": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collect_support.py",
+          "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+          "before": "source-review/closed/musl-unit6-source-review.json"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+        },
+        {
+          "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original openssl local-input source custody; root owns archival\n",
+          "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+        },
+        {
+          "after": "ORIGINAL_OPENSSL_LOCAL_INPUTS_PROFILE",
+          "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+        }
+      ],
+      "normalizedASTIdenticalToOriginal": true,
+      "outerSHA256": "72dba772d3e0d7c737465fcd71d91464a37018db80902f237db0a06a728164d3",
+      "profile": "openssl",
+      "sourceSHA256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688",
+      "specSHA256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+    },
+    {
+      "literalSubstitutions": [
+        {
+          "after": "5773ba9be29a93161c055f54b399319abdff7986",
+          "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+        },
+        {
+          "after": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a",
+          "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+        },
+        {
+          "after": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389",
+          "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+        },
+        {
+          "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+          "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+        },
+        {
+          "after": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collect_support.py",
+          "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+          "before": "source-review/closed/musl-unit6-source-review.json"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+        },
+        {
+          "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original zstd local-input source custody; root owns archival\n",
+          "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+        },
+        {
+          "after": "ORIGINAL_ZSTD_LOCAL_INPUTS_PROFILE",
+          "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+        }
+      ],
+      "normalizedASTIdenticalToOriginal": true,
+      "outerSHA256": "1372677559479aaaa4c9cb17f8bdf951614b5e4a082f0a3f667c83a64b8a4095",
+      "profile": "zstd",
+      "sourceSHA256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a",
+      "specSHA256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+    }
+  ],
+  "outerManifestSHA256": "cda89ce1ed570ddbbf28bb89ec932f4671bb5c45e41d993aa4746fe0ec6b4ce4",
+  "parentRootCommit": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "payloadBytes": 2903466,
+  "payloadFiles": 146,
+  "pendingOuterFiles": 27,
+  "productAcceptance": false,
+  "publicationPrerequisiteFiles": 1,
+  "retainedUTC": "2026-12-09T03:51:45.583349+00:00",
+  "rootAuthorizationFiles": 1,
+  "rootAuthorizationSHA256": "fd7261c93380f4af083c59404d49066f1f94e9de2a5285423b41989f7e2aece0",
+  "schema": 1,
+  "sourceCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "sourceFiles": 61,
+  "sourceOnlyStatus": "SOURCE_REVIEWED_AND_ROOT_AUTHORIZED_ACTUAL_NOT_RUN",
+  "sourceReviewFiles": 23,
+  "sourceReviewSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+}

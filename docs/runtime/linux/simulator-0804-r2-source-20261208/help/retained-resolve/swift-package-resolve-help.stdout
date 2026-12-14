@@ -1,0 +1,14 @@
+OVERVIEW: Resolve package dependencies.
+
+USAGE: swift package resolve --version <version> [--branch <branch>] [--revision <revision>] [<package-name>]
+
+ARGUMENTS:
+  <package-name>          The name of the package to resolve.
+
+OPTIONS:
+  --version <version>     The version to resolve at.
+  --branch <branch>       The branch to resolve at.
+  --revision <revision>   The revision to resolve at.
+  --version               Show the version.
+  -h, -help, --help       Show help information.
+

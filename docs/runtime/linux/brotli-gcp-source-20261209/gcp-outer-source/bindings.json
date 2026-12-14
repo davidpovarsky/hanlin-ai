@@ -1,0 +1,96 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualDestinationsProbedOrCreated": false,
+  "assignedFinalLiteralReview": "PENDING",
+  "otherDeclaredInputsExcluded": 2,
+  "outerGitChecksCount": 2,
+  "outerReadFileInputsCount": 4,
+  "outerReadInputsMeaning": "Four files: collector, plan, source review and source delta. Two Git checks: exact HEAD and clean status. These are source requirements, not observations of GCP staging.",
+  "pendingPredecessorOuter": {
+    "bytes": 4494,
+    "gitBlobID": "bf5a967a5d1fd02ed6466ba71f0fc9f86893e449",
+    "sha256": "853f11b27d7cb34f1dbfc4adb1cdbe3c03e20dfd4df829241f039e07335bd19c"
+  },
+  "privateLiteralDelta": {
+    "bytes": 2256,
+    "gitBlobID": "5c365cb29597e26e5a1f8582654198220b4824ca",
+    "sha256": "61943311ba88e5b880b85cc44705e1bf5f69442dc15d519b52b33bf3fafc3355"
+  },
+  "privateOuter": {
+    "bytes": 4504,
+    "gitBlobID": "56322a57db888c346cae1f1b96976b68e385b9b8",
+    "sha256": "0a79bdb2d04838165be15c35c9ffd857a73853202bce050fffd94669d52a9d01"
+  },
+  "profile": "brotli",
+  "profileSourceReview": {
+    "bytes": 27450,
+    "copiedHere": false,
+    "filename": "brotli-gcp-source-review.json",
+    "futureGCPTargetUnchangedAndNotStaged": true,
+    "manifestSHA256": "7d29190f48679af2da6c4d346dbf10df4469e87c3173e65166e638a76bd85b2a",
+    "reviewIsSourceOnlyNotExecutionAuthorization": true,
+    "sha256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8",
+    "state": "CLOSED_INDEPENDENT_SOURCE_PEER"
+  },
+  "profileWholeChecksumUniverseRows": 3,
+  "runtimeEntryInputCount": 3,
+  "runtimeEntryInputNames": [
+    "collect_brotli_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "schema": 1,
+  "selectedArchiveRows": 1,
+  "sourceCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+  "sourceFiles": {
+    "collect_brotli_source.py": {
+      "bytes": 38785,
+      "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+      "gitBlobID": "0ec57a7b9c122152fad3418175d5065a3660095a",
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/collect_brotli_source.py",
+      "sha256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007"
+    },
+    "collector-delta.patch": {
+      "bytes": 14944,
+      "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+      "gitBlobID": "f62064fca2024f50c78b13ef90fbf52ee32a1339",
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/collector-delta.patch",
+      "sha256": "3e38fad4bd2926102c83eec67e92548fdb65713f48d59e5dbdb5f6af6446c104"
+    },
+    "plan.json": {
+      "bytes": 9332,
+      "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+      "gitBlobID": "c6f3be6f75024eb2840b3620b4e176b8fa1fef8d",
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/plan.json",
+      "sha256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356"
+    },
+    "reference-bindings.json": {
+      "bytes": 2717,
+      "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+      "gitBlobID": "7889f42169ada717a91b3da8da87921755fddda5",
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/reference-bindings.json",
+      "sha256": "1f32b826256edeafd7cf2947d72d5cec888b75f324193a0b067d3d053e74668a"
+    }
+  },
+  "sourceFreeze": {
+    "bytes": 5760,
+    "gitBlobID": "239925d6907b80a241f5d83de046af1a185725a7",
+    "sha256": "daaffabc9d66a637b33b03cb68b1bdb8f460fc370ceb885b764fca7192f0fd18"
+  },
+  "sourceManifest": {
+    "bytes": 2936,
+    "gitBlobID": "ee9c789b6636b90a6d9b9143fc2cf85023dcf355",
+    "sha256": "018963373c8e47a478c5a6f93987ffe31de09fc3c93b2c86f35ca83ffeaf0057"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/brotli-gcp-source-20261209",
+  "sourceReviewTargetSameLiteralAsPending": true,
+  "sourceWorktreeChanged": false,
+  "structuralSourceReview": {
+    "bytes": 16550,
+    "copiedHere": false,
+    "manifestSHA256": "e488ca58f623d89a6d779183147a9a27d4274c769d83c2ad9fb49f46e9de268f",
+    "scope": "Independent structural review of exact preserved pending outers. This new successor still needs the assigned final two-site binding review.",
+    "sha256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+  }
+}

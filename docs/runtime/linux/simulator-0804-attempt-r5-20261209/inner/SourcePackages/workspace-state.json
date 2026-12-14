@@ -1,0 +1,68 @@
+{
+  "object" : {
+    "artifacts" : [
+      {
+        "kind" : {
+          "xcframework" : {
+
+          }
+        },
+        "packageRef" : {
+          "identity" : "swiptermkit",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swipt-automation/SwiptermKit.git",
+          "name" : "SwiptermKit"
+        },
+        "path" : "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework",
+        "source" : {
+          "checksum" : "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+          "type" : "remote",
+          "url" : "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip"
+        },
+        "targetName" : "LibSwipterm"
+      },
+      {
+        "kind" : {
+          "xcframework" : {
+
+          }
+        },
+        "packageRef" : {
+          "identity" : "swiptermkit",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swipt-automation/SwiptermKit.git",
+          "name" : "SwiptermKit"
+        },
+        "path" : "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework",
+        "source" : {
+          "checksum" : "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+          "type" : "remote",
+          "url" : "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+        },
+        "targetName" : "LibSwiptermKernel"
+      }
+    ],
+    "dependencies" : [
+      {
+        "basedOn" : null,
+        "packageRef" : {
+          "identity" : "swiptermkit",
+          "kind" : "remoteSourceControl",
+          "location" : "https://github.com/swipt-automation/SwiptermKit.git",
+          "name" : "SwiptermKit"
+        },
+        "state" : {
+          "checkoutState" : {
+            "revision" : "12384d711b95fce50da5ec43acba78e3be45c0b6"
+          },
+          "name" : "sourceControlCheckout"
+        },
+        "subpath" : "SwiptermKit"
+      }
+    ],
+    "prebuilts" : [
+
+    ]
+  },
+  "version" : 7
+}

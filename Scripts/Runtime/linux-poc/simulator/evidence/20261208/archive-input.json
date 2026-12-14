@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-08T11:25:56.048392+00:00",
+  "source": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/archive/closed-simulator-poc-20261208T112119Z-v2.zip",
+  "bytes": 24987693,
+  "sha256": "fe193fc8d10be415e2e991992bcd26e201cedcce9a13f9ca29071dd168ea1b79",
+  "zip_integrity": "passed",
+  "test_binary_sha256_verified_inside_archive": "eca4ee2ae245dbdc4ec993f297d29f4b2d585769c80fdff04d3e1912e36eba0e",
+  "category": "evidence",
+  "subpath": "hanlin-linux/conv-ff770f81/simulator-20261208T112119Z",
+  "scope": "closed exact sources, all raw attempt receipts, failed/passing xcresults, signed test products; no caches or live simulator data",
+  "metadata_revision_note": "Precisely distinguish initial unretained package-query tool output from retained native-build/init raw receipts; source/product/xcresult unchanged.",
+  "subpath_note": "Existing helper treats subpath as a directory and appends the immutable source filename. Initial quota failure created no remote artifact."
+}

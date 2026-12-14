@@ -1,0 +1,113 @@
+{
+  "checkpoint": {
+    "bytes": 973651,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/private/reference-checkpoint.json",
+    "sha256": "0abf82c4afa53df40cd5ab9d8615f2b6bed67c603f98054a6acefdd0bee28c84"
+  },
+  "collectorImportsOrExecution": 0,
+  "references": [
+    {
+      "bytes": 5259,
+      "gitBlobID": "ce73c58e12d1687ca50e27c962c159aaf99e6180",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/04-alpine-keys-main/APKBUILD",
+      "sha256": "cb352e13b9e481b424763bd36d3afdb81ac308e508abed15eb7175530050bd3f"
+    },
+    {
+      "bytes": 11551,
+      "gitBlobID": "502c67248795f75fcc6493d2b49ac7405e84da9b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/04-alpine-keys-main/lexical-declarations.json",
+      "sha256": "7fd1e74696437ce8d677b214e9b1d8666df488eb34b539f08b1ba2993600147a"
+    },
+    {
+      "bytes": 1346,
+      "gitBlobID": "82c864fc4a933f63577cebff22ba7c64953fd893",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/04-alpine-keys-main/authenticated-source.json",
+      "sha256": "60488abe7f2b8684f5fb1f4dd4989ac5753f44a271ecff14737efc185480af60"
+    },
+    {
+      "bytes": 716,
+      "gitBlobID": "b8972134f387a8adad1c6e7d0c7265bc6f3450e5",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/04-alpine-keys-main/request.json",
+      "sha256": "84f770cf37d5ad58a0960c73e4a11c1e8e70fe21a115a7be484b86a643577ccc"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 44265,
+      "gitBlobID": "2d05b0108aa3edeae34cfec45078906cbb79f8a6",
+      "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/cumulative-custody-binding.json",
+      "sha256": "de263138a61f3d704d4cbf2d810936a3967ca3b97121a3c3e3298b4b6508024a"
+    },
+    {
+      "bytes": 76192,
+      "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+      "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+      "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+    },
+    {
+      "bytes": 30650,
+      "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+      "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    {
+      "bytes": 27626,
+      "gitBlobID": "3066b01e423bd9a589ef5e109d3f23ff5f62b731",
+      "gitCommit": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py",
+      "sha256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4"
+    },
+    {
+      "bytes": 4953,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-qualification-ff770f81/qualification.json",
+      "sha256": "db8973f13d47823b7311358fb442ef597684241f207e222828a071628d18975e"
+    },
+    {
+      "bytes": 2819,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-qualification-ff770f81/manifest.json",
+      "sha256": "a3b7e03ae6fbdf9a357791258d5adaffa033c17d4e21126cf00e3cb41801808c"
+    },
+    {
+      "bytes": 24649,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-qualification-ff770f81/analysis/fixed-table-and-row-map.json",
+      "sha256": "40b303b8215ae83e97fc19d0a812ee7feac58de1893c9cfd4e74598f18dec190"
+    },
+    {
+      "bytes": 2099,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-qualification-ff770f81/analysis/transport-suitability.json",
+      "sha256": "67a38e5589165e4e0c64ec1f27fbbf948939b543eaf18ba3cf3fea31a99eece1"
+    },
+    {
+      "bytes": 890,
+      "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-qualification-ff770f81/read-history.json",
+      "sha256": "f697be371705f056d0fe085733ce988826b733d34d91e4bf2febab3712f05b7a"
+    },
+    {
+      "bytes": 41248,
+      "gitCommit": "e17519e5073894b6d458f167cd6456a39cbc0e2d",
+      "path": "docs/runtime/linux/alpine-key18-source-20261209/collect_support.py",
+      "sha256": "24e25139bcf5cd08c0f02101780eb6f4f4468ed09b20b336dda794dcd4c60aa5"
+    },
+    {
+      "bytes": 24568,
+      "gitCommit": "e17519e5073894b6d458f167cd6456a39cbc0e2d",
+      "path": "docs/runtime/linux/alpine-key18-source-20261209/analysis/prepare-source.py.txt",
+      "sha256": "fec3fce616f8ee65142aaea11c47bddee65adbbb4dd9308cf47419f53e6da2c3"
+    }
+  ],
+  "requestsOrKeyBodyReads": 0,
+  "schema": 1,
+  "type": "EXACT_SAVED_REFERENCE_BINDINGS"
+}

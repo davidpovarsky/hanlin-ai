@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+  "expectedPath": "community/npm/npmrc",
+  "expectedRecipeSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+  "method": "GET",
+  "number": 2,
+  "origin": "npm",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T02:08:01.011704+00:00",
+  "startedMonotonic": 0.943098875,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+}

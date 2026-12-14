@@ -1,0 +1,229 @@
+{
+  "blockingFindings": [],
+  "boundedPlan": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "checks": [
+    {
+      "finding": "The10 frozen text files match their Git blob identities. The source manifest binds the other9 payloads exactly. The collector is the exact SHA-bound successor of reviewed UNIT4. Thirteen function/class ASTs are unchanged, exactly authenticate_references/collect/inspect_archive/main differ, and no definitions are added or removed.",
+      "id": "fixed-source-and-baseline",
+      "result": "CONSISTENT"
+    },
+    {
+      "finding": "All seven retained reference text blobs match declared commit/path/size/SHA256/Git-blob identities. The official GitLab response base64 decodes to the exact7092-byte original APKBUILD, matching ref/commit/path/size/content hash and blob. Request, response, authenticated-source and lexical records agree. The selected musl ledger origin binds the same recipe and actual musl+musl-utils1.2.6-r7/aarch64 identities. No new GitLab or full-index request was made.",
+      "id": "retained-official-recipe-and-ledger",
+      "result": "CONSISTENT"
+    },
+    {
+      "finding": "The fixed recipe has one literal pkgver1.2.6 and the original musl.libc.org source expression. Its explicit builddir agrees with rootmusl-1.2.6. The complete15-row checksum table equals both retained lexical and ledger rows; the original archive SHA512 matches the hardcoded URL/archive constants and plan. Fourteen distinct local inputs match the remaining table exactly and are recorded as unresolved, with no fetch/apply/evaluate route.",
+      "id": "one-literal-original-archive",
+      "result": "CONSISTENT"
+    },
+    {
+      "finding": "The new authentication branch selects exactly one musl origin, pins its aports revision and two installed package identities, and requires original API and ledger recipe parity. It rejects incomplete/ambiguous declaration tables, duplicate filenames, malformed SHA512 rows, missing original archive identity or mismatched local-name boundaries before the HTTP request. It does not execute APKBUILD or recreate dependency resolution.",
+      "id": "authenticate-references-delta",
+      "result": "NO_BLOCKING_FINDING"
+    },
+    {
+      "finding": "The host/path changes are the one exact original musl URL. There is one direct TLS-verified HTTPSConnection and one GET, no redirect-following/retry/proxy/credential path. All non200 responses stop after a bounded error prefix. The original once-only marker, absent owned output, symlink-parent check, clean exact HEAD, committed collector/plan/reference byte equality, explicit expected-plan SHA, own storage admission and bounded SIGALRM/SIGTERM behavior remain. Only unit/identity labels and source paths change in main.",
+      "id": "collect-and-main-delta",
+      "result": "NO_BLOCKING_FINDING"
+    },
+    {
+      "finding": "The exact recipe SHA512 must match before gzip/tar inspection. The13 inherited helpers retain physical-header/expanded-size/member/path/link/digest/storage behavior. inspect_archive changes its owned temporary prefix and removes zlib.h from the special notice selection; original UTF8 LICENSE/COPYING/NOTICE/COPYRIGHT basename candidates and the rootREADME remain, with at least one required. Safe link records are not followed and no archive member is extracted. Any PAX comment remains raw metadata, not a Git revision assertion.",
+      "id": "archive-and-notice-delta",
+      "result": "NO_BLOCKING_FINDING"
+    },
+    {
+      "finding": "The inherited limits remain one request,120s HTTP,570s work plus30s closeout within600s,8MiB compressed,64MiB expanded including all headers/padding,96MiB own storage and10000 physical/logical entries. Inventory/notice limits and minimum own-envelope+64MiB space admission remain. The first response/failure bytes and receipt are retained; no alternate original source, retry or resumed campaign is implemented.",
+      "id": "finite-budgets-and-first-failure",
+      "result": "NO_BLOCKING_FINDING"
+    },
+    {
+      "finding": "The proposed operation acquires only the upstream base archive. Fourteen Alpine r7 patch/support rows, conditional/bootstrap/subpackage behavior, complete notice coverage, generated inputs, toolchain/build/transitive source closure and installed binary reproduction remain open. The raw MIT and combined musl-utils license expressions are not normalized into legal clearance. Size/SHA256/Git revision/signature/source completeness/security/product/distribution outcomes are not invented.",
+      "id": "honest-acceptance-and-unresolved-vendor-inputs",
+      "result": "CONSISTENT"
+    }
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS_FOR_EXACT_FROZEN_SOURCE; ACTUAL_SOURCE_CUSTODY_NOT_RUN",
+  "frozenIdentity": {
+    "all10FrozenGitBlobIdentitiesMatched": true,
+    "baseline": {
+      "bytes": 26902,
+      "gitBlobID": "7e6dfd3e665165c289a8e1597105da0b39656fc7",
+      "sha256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5"
+    },
+    "baselineCommit": "f9ab15731ffd625e7737b189b7d3df91827077f8",
+    "baselinePath": "docs/runtime/linux/zlib-source-unit4-20261208/collect_zlib_source.py",
+    "collector": {
+      "bytes": 28883,
+      "path": "collect_musl_source.py",
+      "sha256": "9a35af65914d8663180d0d4169cb678ad69914d4831cb068ec37be35cd0ab7aa"
+    },
+    "manifest9PayloadBindingsMatched": true,
+    "plan": {
+      "bytes": 7208,
+      "path": "plan.json",
+      "sha256": "195571473feb68b7c1eecb5526c88ff4f6f268c1390e1f1329ac3747a33169c7"
+    },
+    "prefix": "docs/runtime/linux/musl-source-unit5-20261208",
+    "referenceBindingsSHA256": "c0666f8d20f65e4f1a191e442c74048b8771f9e5fa1ed5e790a788f647eebb5c",
+    "sourceCommit": "a6f89e41e6eeb4f6cd836cc732110ef781977773",
+    "sourceManifestSHA256": "71413889a369060b48d0a7031d4c61d972534dd106ea9c78914b74eb4ece042c",
+    "sourceScopeSHA256": "c483e9e7c3482c09a0d0dbb59b8681e2bb130b49ead13e2ceff697a107d2fc16",
+    "sourceTextBytes": 81293,
+    "sourceTextFiles": 10,
+    "worktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+  },
+  "futureDispatchConditions": [
+    "Root remains the sole execution authorizer. This source review does not execute or authorize an additional request by itself.",
+    "The root-approved dispatcher must supply the exact expected clean retained HEAD and plan SHA, preserve the frozen collector bytes, and use the absent owned output directory /Users/m1/builds/hanlin-linux-musl-source-ff770f81-r1.",
+    "Use the already reviewed original outer orchestration with identity/path changes only, an allowlisted credential-free environment, nice19 and bounded600s child/closeout handling; no automatic retry.",
+    "Fresh host shared-capacity checks and any separate Sentinel closeout margin belong to root's actual dispatch, not a claimed result of this source review."
+  ],
+  "limitations": [
+    "No actual musl archive request, size/hash measurement, gzip/tar inspection or notice discovery has occurred in this review.",
+    "The seven source-reference identities are verified from retained Git text. No signature, original API request or full metadata/index scan is repeated.",
+    "Whole retained ledger text identity was checked, but only its musl origin group is projected into this review; no new package solver or source-obligation graph is inferred.",
+    "The14 local recipe inputs are outside this unit. Their filename/checksum presence is metadata only, not patch behavior, security analysis, reproduction or acquisition.",
+    "Unchanged baseline helper behavior is accepted by exact AST comparison; it was not re-tested or re-executed.",
+    "No legal, security, complete corresponding-source, product, physical-device, Simulator or distribution acceptance is granted.",
+    "The concrete future root dispatcher and its live environment/capacity are outside this source-only receipt; original first-failure records must be retained if the one later operation fails."
+  ],
+  "observations": [
+    {
+      "bytes": 8958,
+      "path": "../musl-unit5-source-observations/derive-source-reference-bindings.py",
+      "sha256": "64fc412b36c81c1f572715d49a7a8940d2a06218562d08c2ccde1b78d0c80140"
+    },
+    {
+      "bytes": 439,
+      "path": "../musl-unit5-source-observations/derived-reader-result.json",
+      "sha256": "c46550ea066d8b620ed916b293d4d6ee9b544352b6334b1ec289dce67073211d"
+    },
+    {
+      "bytes": 7267,
+      "path": "../musl-unit5-source-observations/derived-source-reference-bindings.json",
+      "sha256": "ed15e6513d8c9926bcb147618c65f0e78b9782552db1b0f80281d9ba0ae03186"
+    },
+    {
+      "bytes": 79060,
+      "path": "../musl-unit5-source-observations/frozen-baseline-and-original-references.json",
+      "sha256": "e80cd1118e07661397dc7a7fe34073ed782793af34a46fc8682c3accc8bbcdf5"
+    },
+    {
+      "bytes": 93965,
+      "path": "../musl-unit5-source-observations/frozen-source-plan-and-references.json",
+      "sha256": "d1cf76e3858dc0a8d55daf77b3fad1d2a5193b325a00fcb7d6cb42c9a35d3b7b"
+    }
+  ],
+  "originalIdentity": {
+    "actualRetainedAPIBase64MatchesOriginalRecipe": true,
+    "aportsRevision": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+    "archiveFilename": "musl-1.2.6.tar.gz",
+    "exactRefCommitPathSizeSHA256AndGitBlobBindingsMatch": true,
+    "expectedArchiveSHA256": null,
+    "expectedArchiveSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+    "expectedArchiveSize": null,
+    "expectedExpandedSize": null,
+    "expectedRootDirectory": "musl-1.2.6",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "musl",
+        "version": "1.2.6-r7"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+        "name": "musl-utils",
+        "version": "1.2.6-r7"
+      }
+    ],
+    "ledgerEvidenceCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "ledgerSHA256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+    "literalPkgver": "1.2.6",
+    "officialRecipePath": "main/musl/APKBUILD",
+    "onlyArchiveRowAdmitted": 1,
+    "originalChecksumRows": 15,
+    "originalURL": "https://musl.libc.org/releases/musl-1.2.6.tar.gz",
+    "otherSupportFilenameHintsNotFetched": 5,
+    "patchFilenameHintsNotFetched": 9,
+    "recipe": {
+      "bytes": 7092,
+      "gitBlobID": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+      "sha256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06"
+    },
+    "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "referenceBytesRead": 644483,
+    "referenceDocumentCount": 7,
+    "remainingLocalRowsNotAdmitted": 14,
+    "shellOrConditionalRecipeEvaluation": false,
+    "upstreamSourceGitRevisionAsserted": false
+  },
+  "owner": "/root/mac2_inventory",
+  "reviewedAtUTC": "2026-12-08T22:05:29.824270+00:00",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scope": "Focused independent source-only review of the frozen UNIT5 musl original-source collector. Exact UNIT4 baseline and13 unchanged helper ASTs, four changed definitions, identity constants, complete plan/reference bindings and original15 recipe checksum rows were inspected. No collector/adaptation-script import or execution, HTTP request, test, source shell evaluation, archive download/parsing, signature, build or runtime action.",
+  "sourceReuse": {
+    "modifiedDefinitions": [
+      "authenticate_references",
+      "collect",
+      "inspect_archive",
+      "main"
+    ],
+    "newOrRemovedDefinitions": [],
+    "recordedPatchMatchesIndependentlyRecomputedDiff": true,
+    "scope": "The13 unchanged definitions inherit the exact previously reviewed UNIT4 behavior; no duplicate behavioral tests or broader parser reimplementation was performed.",
+    "unchangedASTSHA256": {
+      "Refusal": "72d6fa1250c2dbaf70503a2f870efa2e2f2e3a6680acf919a31e575ca1bc6f99",
+      "digest_file": "0dbaa43cd705035a8a9eca38f161731eabca11f2118fbab8c1f3d41dc5dc7986",
+      "git": "75516c071c290815b157fa98fb3ed9ce8fe164270eb93d97cfb447d526a2f7b2",
+      "git_blob": "cd55cc21c94ac1688deffdcb0aec0cb258c76ac15639b407449f2af6ddc1dd57",
+      "physical_tar_inventory": "2e6bb3950e113201f237c75b9d8161bef9f7bc8811b160cc080a0e53087a2d77",
+      "read_blob": "9106c0116ffd39c81bb0720b9fb8eb6bee9b47933b4a6bf2d9d82029ab3d1976",
+      "require": "2355e57f6af101b6358245646bd933392a7baada60cba18dfe1c909763a17181",
+      "safe_link": "f5bba78f4eeb23a29e61fd61104da15e5844eeafac57b133fdca5bc984540769",
+      "safe_name": "d03f736f975c99f85e0449c01845dc24832355a50e2d5f41ef59fe724902b940",
+      "sha": "d551688a492a3e6577edc912ccdd132c850adaeb7dfb5b32afeb9a879aafb16d",
+      "storage_observation": "ea4da4072b6a6cad7450a59facef453eeeb0f2501c8a777d053faf6f6e0f3597",
+      "utc": "96e60e7d63abd59def32dd78e130fbb42bf60a393ad962dc62c0fd6f602deb57",
+      "write_json": "0ebc7a111be1b2bcc2aa6fc794ecfe342fa58717dc15c007f1ee2047068aba11"
+    },
+    "unchangedHelperDefinitions": [
+      "Refusal",
+      "digest_file",
+      "git",
+      "git_blob",
+      "physical_tar_inventory",
+      "read_blob",
+      "require",
+      "safe_link",
+      "safe_name",
+      "sha",
+      "storage_observation",
+      "utc",
+      "write_json"
+    ]
+  }
+}

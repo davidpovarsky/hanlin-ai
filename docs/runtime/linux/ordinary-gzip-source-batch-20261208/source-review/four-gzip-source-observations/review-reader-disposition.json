@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "scope": "Review-reader custody only; no change to reviewed source or its proposed execution",
+  "observations": [
+    {
+      "kind": "local display truncation",
+      "detail": "An earlier local display of already saved top-level metadata exceeded model output context. The saved original observation remained intact; subsequent bounded saved-file reads supplied the complete README and batch plan."
+    },
+    {
+      "kind": "remote static-read transport truncation",
+      "path": "frozen-source-reuse-and-plans.json",
+      "detail": "The read-only source AST/text inspection completed with returncode0, but Sentinel marked response_truncated:true, original_bytes146085/delivered_bytes124596. JSON parsing failed on the incomplete delivered output; original output and metadata remain unchanged."
+    },
+    {
+      "kind": "bounded recovery",
+      "detail": "Complete individual JSON profile objects for libidn2, mpdecimal and ncurses were recovered from intact segments using JSONDecoder.raw_decode; the malformed bzip2 object was rejected and its exact frozen metadata alone reread in a bounded response. No source import, collector, request, archive or test execution occurred."
+    },
+    {
+      "kind": "derived diff display",
+      "detail": "Function snippets omit a terminal newline, so their generated human-display diffs join final deleted/added lines. These are static display artifacts, not modifications to frozen original collector-delta.patch bytes, which remain bound by the source manifests."
+    }
+  ],
+  "missingBytesInvented": false,
+  "failedReadersCountedAsEvidence": false,
+  "originalFailureBytesPreserved": true
+}

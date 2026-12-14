@@ -1,0 +1,363 @@
+{
+  "accountingAndUnchangedLimits": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "archiveGitRevisionAsserted": false,
+    "authorityContext": "Root-supplied current custody context, not a freshly rebuilt ledger.",
+    "distributionAllowed": false,
+    "newCustodyRows": 0,
+    "noAcceptanceImpliedBySuccessfulDiagnostic": true,
+    "noticeInventoryComplete": false,
+    "originalDenominator": 266,
+    "productAcceptance": false,
+    "qualifiedRows": 238,
+    "remainingRows": 28,
+    "scope": "This completed metadata review does not grant archive custody, legal completeness, distribution or product acceptance. The source and original strict UTF-8 failure remain historical; root decides any subsequent bounded work.",
+    "signatureVerified": false,
+    "sourceCustodyQualified": false
+  },
+  "closureAndTime": {
+    "bothSavedAbsenceObservationsRecordFalseForPresence": true,
+    "closureScope": "Two saved observations concern the known original leader and its owned process group. They do not assert global process absence or a fresh live observation by this reviewer.",
+    "futureActualRequiresFreshRootAdmission": true,
+    "knownLeaderAndOwnedGroupAbsenceObservations": 2,
+    "originalElapsedNumericLexemes": {
+      "outerElapsed": "0.8188011390157044",
+      "providerCreated": "1796875975.4513052",
+      "providerDuration": "0.95",
+      "receiptElapsed": "0.6587854051031172",
+      "receiptWorkElapsed": "0.6583280740305781"
+    },
+    "outerActions": [],
+    "outerOwnedLeaderExitedRecorded": true,
+    "sameEmptyActionVectorRecordedByRoot": true,
+    "signalsDeliveredByRootLexeme": "0",
+    "sourceAndPlanUnchangedRecordedByOuterAndRoot": true,
+    "timingScope": "Original elapsed spellings are preserved as strings here for review; they remain exact numeric tokens in the original and typed safe projection. They are single-run metadata, not benchmarks."
+  },
+  "conclusion": "ORIGINAL_PIP_NOTICE_CENSUS_SAFE_PROJECTION_CONSISTENT",
+  "crossRecordCorrespondence": {
+    "outerStreams": {
+      "stderrIdentityMatchesExactOriginalEmptyStderr": true,
+      "stdoutIdentityMatchesExactOriginalStdout": true
+    },
+    "providerAndOuter": {
+      "allScalarTokenSpellingsEqual": true,
+      "decodedOutputEqualsSavedExtractionBytes": true,
+      "decodedProviderOutputIdentity": {
+        "bytes": 1844,
+        "sha256": "7ba8229f3f571401dcc1081b80b75364d88f67caeebf8a660114abd5c97902cb"
+      },
+      "numericTokenPairs": 11,
+      "originalProviderAndOuterBytesRemainDistinct": true,
+      "scope": "Decoding the provider JSON output string exposes the original saved outer object; it does not replace the independently retained outer serialization.",
+      "typedObjectEqualsOriginalOuterResult": true
+    },
+    "receiptAndStdout": {
+      "additionalIdentityMatchesExactOriginalReceiptBytes": true,
+      "serializationsAreDistinctAndBothPreserved": true,
+      "sharedNumericTokens": 88,
+      "sharedScalarTokens": 338,
+      "stdoutAdditionalLeaves": [
+        "/receiptIdentity/bytes",
+        "/receiptIdentity/sha256"
+      ],
+      "typedValuesAndAllScalarTokenSpellingsEqual": true
+    },
+    "rootCloseout": {
+      "fiveExecutionRecordByteIdentitiesMatch": true,
+      "providerOutcomeAndSourceBindingsAgree": true
+    }
+  },
+  "disposition": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+  "finalDisposition": "Closed with no blocking inconsistency or requested author correction; root alone retains the peer and decides canonical intake.",
+  "findings": [],
+  "frozenAuthorCohort": {
+    "authorPayloadsRead": "Frozen JSON, plain metadata and inert projection-source records only; no archive, logical-inventory, notice or opaque candidate payload was opened.",
+    "freezeIdentity": {
+      "bytes": 2274,
+      "sha256": "4ddd03789b36d7d8e97b60b90a5c9e783b562a2a0b28e10de0aaa661dd286341"
+    },
+    "originalInputIndexIdentity": {
+      "bytes": 2638,
+      "sha256": "41cc2b861d0bd2ba4ed15d9dc319b408161229e29eb052344bf11960f4326f96"
+    },
+    "originalPathsAndOperationalValues": "Retained only in private exact-byte copies and private correspondence.",
+    "privateManifestIdentity": {
+      "bytes": 3105,
+      "sha256": "8dfe508b98628c4588df280052387a06a488340320cb8a3f1322706c7bfcdc09"
+    },
+    "privateManifestPayloadBytes": 171591,
+    "privateManifestPayloadCount": 17,
+    "publicBytes": 119704,
+    "publicFileCount": 4,
+    "publicFiles": [
+      {
+        "bytes": 20129,
+        "path": "outcome.json",
+        "sha256": "41436234c76869bb7bddbcab29e74a3ed62fe35922ceea0ec10b66d9304246b2"
+      },
+      {
+        "bytes": 95446,
+        "path": "provenance.json",
+        "sha256": "dfb6d0e0f2d548103b20d71b9c66112187309ada43c91ba54a56d74deb82c701"
+      },
+      {
+        "bytes": 3480,
+        "path": "pip-notice-census-author-review.json",
+        "sha256": "0fd799bc2e069e362dbb59815cc71c145be931e63e287136d290cb3156ddf231"
+      },
+      {
+        "bytes": 649,
+        "path": "manifest.json",
+        "sha256": "2171ecc5b5b66d23d1515201139bc7af859eb43dc2f2fee3063ad02fdc8a9302"
+      }
+    ],
+    "sourceInputMapIdentity": {
+      "bytes": 3895,
+      "sha256": "9c950897348dfb791b3704aa5d49e2c4370fa68f7a4c79d2a7d7f5b2c6f43992"
+    }
+  },
+  "independentReviewProvenance": {
+    "GitNetworkProcessResourceQueries": 0,
+    "archiveInventoryNoticeOpaquePayloadReadsHashesParses": 0,
+    "authorProjectorReplayed": false,
+    "canonicalAuthorOrOriginalFileMutations": 0,
+    "newRuntimeOrAcceptanceMechanismCreated": false,
+    "numericProofRows": 79,
+    "originalSourceHashRecomputed": false,
+    "privateNumericCatalogueIdentity": {
+      "bytes": 32541,
+      "sha256": "568b43c05471c72d862f5f244c54223a7255c995f1effdff1c02b421a6c3dc62"
+    },
+    "privateProofIdentity": {
+      "bytes": 241378,
+      "sha256": "353c365c39e9e4deb003768b2ca4846b25ba5104ae97a978e9b384cc98421f19"
+    },
+    "reportAndManifestAreNewSafeMetadataOnly": true,
+    "reviewerMetadataStops": 0,
+    "targetImportsTestsAuthenticatorsValidators": 0,
+    "typedProofRows": 324
+  },
+  "losslessMappingReview": {
+    "allDirectTypedMappingsEqual": true,
+    "allOriginalAndTargetNumericTokenByteSpansAgree": true,
+    "authorityContextFields": "Root-supplied 238/266/28 and +0 are explicitly attributed; they were not reconstructed from prior accepted sets.",
+    "derivedFieldCount": 3,
+    "derivedFields": [
+      {
+        "basis": "Length of saved receipt noticeFiles metadata.",
+        "targetPointer": "/census/selectedCandidateCount",
+        "value": 24
+      },
+      {
+        "basis": "Integer sum of saved declared byte counts for the 22 records whose utf8Valid field is true.",
+        "targetPointer": "/census/strictUTF8CandidateBytes",
+        "value": 63377
+      },
+      {
+        "basis": "Integer sum of saved declared byte counts for the two records whose utf8Valid field is false.",
+        "targetPointer": "/census/opaqueCandidateBytes",
+        "value": 3559
+      }
+    ],
+    "derivedFieldsAreMetadataArithmeticNotNewPayloadObservations": true,
+    "emptyArrayMappings": 2,
+    "numberComparison": "Exact original lexical spelling and JSON type; binary floating-point conversion was not used to decide equality.",
+    "numericMappings": 79,
+    "typeCounts": {
+      "boolean": 58,
+      "empty-array": 2,
+      "null": 24,
+      "number": 79,
+      "string": 161
+    },
+    "typedMappingCount": 324
+  },
+  "originalRecordCustody": {
+    "allCopiedOriginalBytesHashMatched": true,
+    "catalogueIdentity": {
+      "bytes": 32541,
+      "sha256": "568b43c05471c72d862f5f244c54223a7255c995f1effdff1c02b421a6c3dc62"
+    },
+    "originalNumericTokenCatalogueTotal": 201,
+    "originalNumericTokenCountsByRecord": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 88,
+      "stdout": 89
+    },
+    "originalSerializationReplacedOrNormalized": false,
+    "rawNumericCataloguedPrivately": true,
+    "recordCount": 6,
+    "records": [
+      {
+        "bytes": 2475,
+        "record": "provider",
+        "sha256": "cbde18f0d83bd8b8145c9cdf4a4e4cc1385616ac245ab4094c92e32cacffdb76"
+      },
+      {
+        "bytes": 2167,
+        "record": "root-closeout",
+        "sha256": "aaac37733f26bfd96f61e409257846ae73a8113d7297f3bf4a972bb9ea4fd3a3"
+      },
+      {
+        "bytes": 17373,
+        "record": "collector-receipt",
+        "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+      },
+      {
+        "bytes": 2005,
+        "record": "outer-result",
+        "sha256": "4d45a8cce477248b97194d93e4e0b8c25b617ee73486f25e4c3725654d3e5613"
+      },
+      {
+        "bytes": 15232,
+        "record": "collector-stdout",
+        "sha256": "9645a1f3057b0aff88a0920a961cb871d79df54f026852dd04226de27b614ee1"
+      },
+      {
+        "bytes": 0,
+        "record": "collector-stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "rootCloseoutBindsFiveOtherExecutionRecords": true,
+    "stderrEmpty": true,
+    "totalBytes": 39252
+  },
+  "privacyReview": {
+    "allOriginalOperationalValuesRemainPrivate": true,
+    "bytePreservation": "No original JSON source was rewritten, normalized or substituted. Private exact bytes remain separate from the new safe report.",
+    "historicalOwnedOutputStorageCountersIntentionallyProjected": true,
+    "passed": true,
+    "privateRetainedPayloadPathsExcluded": true,
+    "publicAbsoluteHostPaths": false,
+    "publicArgvEnvironmentOrWorkingDirectories": false,
+    "publicHostFreeSpaceOrFileDeviceInodeTimeMetadata": false,
+    "publicJobProcessReleaseIdentifiers": false,
+    "publicURLsOrSignedValues": false,
+    "safeArchiveRelativeMemberNamesAndSourceHashIdentitiesAllowed": true,
+    "storageScope": "Only the four exact recorded owned-output regular-file logical/allocated byte counters are projected. They do not mean host free space, reclaimed bytes, continuous capacity, a hard filesystem quota or a fresh admission."
+  },
+  "retainedInputAndHistory": {
+    "archiveIdentityFromSavedReceipt": {
+      "bytes": 9301563,
+      "sha256": "65cac79de403d368cc8333f3d9981f293248dc336662338749693ff99659d5e3",
+      "sha512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+    },
+    "completeRecordedBeforeAfterObjectsEqual": true,
+    "historicalUTF8FailureRewrittenOrPromoted": false,
+    "newDiagnosticIsAdditive": true,
+    "originalArchiveDisposition": "READ_ONLY_ORIGINAL_FILE_NOT_COPIED_OR_RENAMED",
+    "priorAttemptStatusPreserved": "FAILED",
+    "priorFailedReceiptIdentity": {
+      "bytes": 7335,
+      "sha256": "e76c9eb2bbe91b09180d5a40bf51917b16f2e2dce020585e9b21d934b484170e"
+    },
+    "recordedBeforeAfterEqualityFlagTrue": true,
+    "scope": "Whole saved before/after identity objects agree, including privately retained recorded file metadata. This review did not access the archive, reproduce hashing, establish an exclusive filesystem lease or infer continuous immutability between observations.",
+    "sourceFreezeNotRunLabelsRewritten": false
+  },
+  "reviewScope": {
+    "acceptanceAuthority": "Root alone owns any canonical intake, custody acceptance and future actual admission.",
+    "authorAndReviewerAreDifferentAgents": true,
+    "authorReviewRemainsAuthorReview": true,
+    "currentActualState": "CLOSED_SUCCESSFUL_NONACCEPTING_DIAGNOSTIC",
+    "method": "An independently retained byte-oriented JSON decoder compares the saved original bytes, typed JSON values, exact scalar tokens and byte spans. It does not import or invoke the author projector, collector, authenticator, parser or validator.",
+    "originalOperationReplayed": false,
+    "originalProjectorOrPureHelperSourceExecuted": false,
+    "role": "Independent different-author saved-data qualification of the frozen author cohort only.",
+    "sourceAndHistoricalPendingLabelsUnchanged": true,
+    "target": "One previously closed Pip retained-archive filename-selected candidate diagnostic."
+  },
+  "savedResultQualification": {
+    "archiveMembersExtractedLexeme": "0",
+    "classificationChecks": "Each safe candidate metadata object equals the corresponding saved receipt object after exclusion of its private retainedPath. All candidate paths are distinct. The 22 true utf8Valid records have STRICT_UTF8_VALID / FILENAME_SELECTED_TEXT_CANDIDATE and no decode failure; the two false records have NON_UTF8_OPAQUE_BYTES / FILENAME_SELECTED_OPAQUE_CANDIDATE_NOT_LICENSE_TEXT and preserve their original decode failure metadata.",
+    "declaredArchiveDigestAndGzipChecksRecordedPassed": true,
+    "diagnosticComplete": true,
+    "diagnosticOnly": true,
+    "expandedBytesIncludingHeadersAndPaddingLexeme": "16332800",
+    "extensionHeaderCountLexeme": "1",
+    "filenameSelectedCensusComplete": true,
+    "inventoryBytesLexeme": "261210",
+    "logicalMemberCountLexeme": "1228",
+    "nativeExecutionsLexeme": "0",
+    "networkCollectorInvoked": false,
+    "opaqueCandidateBytes": 3559,
+    "opaqueCandidateCount": 2,
+    "opaqueCandidates": [
+      {
+        "archivePath": "pip-26.2.1/tests/data/packages/license.dist-0.1-py2.py3-none-any.whl",
+        "bytesLexeme": "1789",
+        "decodeFailure": {
+          "encoding": "utf-8",
+          "endLexeme": "18",
+          "message": "'utf-8' codec can't decode byte 0xff in position 17: invalid start byte",
+          "reason": "invalid start byte",
+          "startLexeme": "17",
+          "type": "UnicodeDecodeError"
+        },
+        "encodingStatus": "NON_UTF8_OPAQUE_BYTES",
+        "evidenceClass": "FILENAME_SELECTED_OPAQUE_CANDIDATE_NOT_LICENSE_TEXT",
+        "sha256": "30142fba5d2f66fac0340263180b5baed529a9f8358e46c8766fed916b85764e"
+      },
+      {
+        "archivePath": "pip-26.2.1/tests/data/packages/license.dist-0.2-py2.py3-none-any.whl",
+        "bytesLexeme": "1770",
+        "decodeFailure": {
+          "encoding": "utf-8",
+          "endLexeme": "16",
+          "message": "'utf-8' codec can't decode byte 0xeb in position 15: invalid continuation byte",
+          "reason": "invalid continuation byte",
+          "startLexeme": "15",
+          "type": "UnicodeDecodeError"
+        },
+        "encodingStatus": "NON_UTF8_OPAQUE_BYTES",
+        "evidenceClass": "FILENAME_SELECTED_OPAQUE_CANDIDATE_NOT_LICENSE_TEXT",
+        "sha256": "f3d9a8fdd2cfb184c4be78704c681162a6366dc74dd2d333aa990d2dd59b4efa"
+      }
+    ],
+    "opaqueCandidatesAreLicenseText": false,
+    "originalOperationMode": "SINGLE_FIXED_RETAINED_ARCHIVE_LOCAL_CANDIDATE_INSPECTION",
+    "originalStatus": "ORIGINAL_PY3_PIP_RETAINED_NOTICE_CANDIDATE_CENSUS_COMPLETE_DIAGNOSTIC_ONLY",
+    "outerExitCodeLexeme": "0",
+    "packageInstallationsLexeme": "0",
+    "payloadScope": {
+      "nestedZIPIdentityOrContentsValidated": false,
+      "originalDiagnosticRecordedRetainedCandidatePayloads": true,
+      "reviewerOpenedOrRehashedAnyPayload": false,
+      "scope": "The safe metadata records observed original text decoding outcomes. The two wheel-name fixtures remain opaque bytes; neither their filenames nor saved hashes establish a nested ZIP, a valid wheel, or license text.",
+      "strictUTF8TextStatusEstablishesLicenseCompleteness": false,
+      "wheelNamesEstablishFormatOrPackageValidity": false
+    },
+    "physicalHeaderCountIncludingExtensionsLexeme": "1229",
+    "providerError": null,
+    "providerExitCodeLexeme": "0",
+    "providerOutputTruncated": false,
+    "providerState": "succeeded",
+    "redirectsFollowedLexeme": "0",
+    "requestsLexeme": "0",
+    "retriesLexeme": "0",
+    "selectedCandidateBytesLexeme": "66936",
+    "selectedCandidateCount": 24,
+    "strictUTF8CandidateBytes": 63377,
+    "strictUTF8TextCandidateCount": 22,
+    "substitutionsLexeme": "0"
+  },
+  "schemaVersion": 1,
+  "sourceBindings": {
+    "collectorSHA256": "49558b561f8ca200ad0fad8528557e37f76667d15899b954cfd7376da3c7030e",
+    "planSHA256": "732468c4ded34c041590520b678cc6a0cf2cd2ce7e53b23387d1e661fe56b412",
+    "previousSourcePeerSHA256": "57808a82a811f642c12eb6e8ccc47e8bc4d4f15a50a3c4d7b1e92777b4d142bb",
+    "receiptAndOuterCollectorPlanBindingsEqual": true,
+    "receiptOuterAndRootSourceCommitBindingsEqual": true,
+    "recordedSourceAndPlanUnchangedAfter": true,
+    "scope": "Saved identity correspondence only. The previous source peer and runtime source logic were not audited again.",
+    "sourceCommit": "d6f341fcf346cf8afdcdf9f931b93bc0013264cf"
+  },
+  "sourceCorrectionRequested": false,
+  "state": "CLOSED_DIFFERENT_AUTHOR_SAVED_DATA_PEER"
+}

@@ -1,0 +1,232 @@
+--- original-UNIT7/collect_readline_source.py
++++ nodejs/collect_nodejs_source.py
+@@ -20,20 +20,20 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-PREFIX = 'docs/runtime/linux/readline-source-unit7-20261208'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-nodejs-archive-source-ff770f81')
++PREFIX = 'docs/runtime/linux/nodejs-archive-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-nodejs-archive-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+-REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/'
++REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/'
+ LEDGER_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json'
+-URL = 'https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz'
+-HTTP_PATH = '/gnu/readline/readline-8.3.tar.gz'
+-ARCHIVE_NAME = 'readline-8.3.tar.gz'
+-ROOT_NAME = 'readline-8.3'
+-ORIGINAL_VERSION = '8.3'
+-APORTS_REVISION = 'a854c03acdac188901fb012f7acbee70a36e8041'
+-EXPECTED_SHA512 = '513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344'
++URL = 'https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz'
++HTTP_PATH = '/dist/v26.13.1/node-v26.13.1.tar.gz'
++ARCHIVE_NAME = 'node-v26.13.1.tar.gz'
++ROOT_NAME = 'node-v26.13.1'
++ORIGINAL_VERSION = '26.13.1'
++APORTS_REVISION = '6bdcbceabf866c50d9253a5294be9cbe946b4288'
++EXPECTED_SHA512 = '0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d'
+ MIB = 1024 * 1024
+ COMPRESSED_CAP = 8 * MIB
+ EXPANDED_CAP = 64 * MIB
+@@ -293,14 +293,14 @@
+         require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
+         docs[row['path']] = read_blob(revision, row['path'], row)
+     ledger = json.loads(docs[LEDGER_PATH])
+-    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'readline']
+-    require(len(origin_rows) == 1, 'one original readline origin required')
++    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'nodejs']
++    require(len(origin_rows) == 1, 'one original nodejs origin required')
+     origin = origin_rows[0]
+     require(origin['aportsCommitDeclared'] == APORTS_REVISION,
+-            'frozen original readline ledger identity mismatch')
++            'frozen original nodejs ledger identity mismatch')
+     package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}
+     require(len(origin['packages']) == 1 and package_identity ==
+-            {('readline', '8.3.3-r1', 'aarch64')}, 'closed installed package identity mismatch')
++            {('nodejs', '26.13.1-r1', 'aarch64')}, 'closed installed package identity mismatch')
+     recipe = docs[REF_PREFIX + 'APKBUILD']
+     api_bytes = docs[REF_PREFIX + 'response.body']
+     api = json.loads(api_bytes)
+@@ -309,7 +309,7 @@
+     auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
+     lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/readline/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/nodejs/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+@@ -319,7 +319,7 @@
+             and response['decodedRecipeSHA256'] == sha(recipe)
+             and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
+     require(request['expectedAportsCommit'] == APORTS_REVISION
+-            and request['expectedPath'] == 'main/readline/APKBUILD'
++            and request['expectedPath'] == 'main/nodejs/APKBUILD'
+             and request['url'] == response['responseURL'], 'original request binding mismatch')
+     require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
+             and auth['computedGitBlob'] == git_blob(recipe)
+@@ -330,26 +330,37 @@
+     text = recipe.decode('utf-8')
+     declarations = lexical['declarations']
+     require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+-    for name, value in [('pkgname', 'readline'), ('pkgver', '8.3.3'), ('pkgrel', '1')]:
++    for name, value in [('pkgname', 'nodejs'), ('pkgver', '26.13.1'), ('pkgrel', '1')]:
+         require(text.splitlines().count(name + '=' + value) == 1 and
+                 [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                 'ambiguous literal package identity declaration')
+-    require(text.splitlines().count('_myver=${pkgver%.*}') == 1,
+-            'original archive-version derivation statement mismatch')
+-    literal_pkgver = '8.3.3'
+-    derived_myver = literal_pkgver.rsplit('.', 1)[0]
+-    require(derived_myver == ORIGINAL_VERSION == '8.3', 'fixed archive-version derivation mismatch')
++    literal_pkgver = '26.13.1'
++    require(literal_pkgver == ORIGINAL_VERSION, 'fixed archive version mismatch')
+     source_rows = [d for d in declarations if d['name'] == 'source']
+     require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+             'one complete retained initial source declaration required')
+     source_text = source_rows[0]['rawAssignmentOrFirstLine']
+-    require(source_text.startswith('source="https://ftp.gnu.org/gnu/readline/readline-$_myver.tar.gz\n')
+-            and text.count(source_text) == 1, 'original archive URL/source statement mismatch')
++    fixed_source_text = 'source="https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t"'
++    require(source_text == fixed_source_text and text.count(source_text) == 1,
++            'complete fixed Node source declaration mismatch')
++    raw_archive_token = 'https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz'
++    require(raw_archive_token.count('$pkgver') == 2 and
++            raw_archive_token.replace('$pkgver', literal_pkgver) == URL,
++            'two fixed archive URL version substitutions mismatch')
++    require(URL.rsplit('/', 1)[1] == ARCHIVE_NAME == 'node-v26.13.1.tar.gz',
++            'fixed original archive filename mismatch')
++    raw_builddir = 'builddir="$srcdir/node-v$pkgver"'
++    require(text.splitlines().count(raw_builddir) == 1 and
++            ROOT_NAME == 'node-v26.13.1',
++            'fixed original Node build-directory expectation mismatch')
+     local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]
+-    require(local_tokens == ['fix-ncurses-underlinking.patch', 'inputrc'],
+-            'static local-input declaration boundary mismatch')
+-    require(text.splitlines().count('while [ $_i -le ${pkgver##*.} ]; do') == 1,
+-            'retained appended-source loop statement mismatch')
++    require(local_tokens == ['remove-unused-openssl-config.patch', 'fix-shared-simdutf.patch', 'ppc64le-adjust-gcc-toc-flags.patch', 'crates-auditable.patch', 'install-no-build.patch', 'v8-riscv-trap-handler.patch', 'v8-no-static-zlib.patch', 'v8-disable-trap-handler-on-riscv-sv39.patch', 'v8-ppc_vsx-inl.patch', 'v8-x86_mm_cvtsi128_si64.patch', 'v8-yield-processor.patch', 'v8-armhf_fixedtag.patch', 'v8-s390x_mmap.patch', 'v8-maglev-ir-riscv.patch', 'v8-temporal-zoneinfo64-length.patch', '$pkgname.pc.in'],
++            'complete fixed local-source token list mismatch')
++    require(local_tokens[-1] == '$pkgname.pc.in',
++            'fixed parameterized support-token mismatch')
++    mapped_local_names = local_tokens[:-1] + ['nodejs.pc.in']
++    require(mapped_local_names == ['remove-unused-openssl-config.patch', 'fix-shared-simdutf.patch', 'ppc64le-adjust-gcc-toc-flags.patch', 'crates-auditable.patch', 'install-no-build.patch', 'v8-riscv-trap-handler.patch', 'v8-no-static-zlib.patch', 'v8-disable-trap-handler-on-riscv-sv39.patch', 'v8-ppc_vsx-inl.patch', 'v8-x86_mm_cvtsi128_si64.patch', 'v8-yield-processor.patch', 'v8-armhf_fixedtag.patch', 'v8-s390x_mmap.patch', 'v8-maglev-ir-riscv.patch', 'v8-temporal-zoneinfo64-length.patch', 'nodejs.pc.in'],
++            'fixed nodejs support-name boundary mismatch')
+     sum_rows = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)
+             and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,
+@@ -362,24 +373,61 @@
+                 'unexpected literal checksum row')
+         declared[fields[1]] = fields[0]
+     recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}
+-    require(len(origin['literalChecksumRows']) == len(declared) == 6 and recorded == declared,
+-            'complete retained declaration-table parity mismatch')
+-    patch_names = ['readline83-001.patch', 'readline83-002.patch', 'readline83-003.patch']
++    fixed_checksum_rows = [('node-v26.13.1.tar.gz',
++      '0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d'),
++     ('remove-unused-openssl-config.patch',
++      'f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b'),
++     ('fix-shared-simdutf.patch',
++      '6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47'),
++     ('ppc64le-adjust-gcc-toc-flags.patch',
++      'c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890'),
++     ('crates-auditable.patch',
++      'c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293'),
++     ('install-no-build.patch',
++      '0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8'),
++     ('v8-riscv-trap-handler.patch',
++      '4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10'),
++     ('v8-no-static-zlib.patch',
++      '5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496'),
++     ('v8-disable-trap-handler-on-riscv-sv39.patch',
++      'be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092'),
++     ('v8-ppc_vsx-inl.patch',
++      'fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be'),
++     ('v8-x86_mm_cvtsi128_si64.patch',
++      '080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03'),
++     ('v8-yield-processor.patch',
++      '452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e'),
++     ('v8-armhf_fixedtag.patch',
++      '3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c'),
++     ('v8-s390x_mmap.patch',
++      '3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3'),
++     ('v8-maglev-ir-riscv.patch',
++      '64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348'),
++     ('v8-temporal-zoneinfo64-length.patch',
++      '124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae'),
++     ('nodejs.pc.in',
++      'f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6')]
++    require(len(origin['literalChecksumRows']) == len(declared) == 17 and
++            list(recorded.items()) == list(declared.items()) == fixed_checksum_rows,
++            'complete ordered original 17-row checksum binding mismatch')
+     require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and
+-            set(declared) == {ARCHIVE_NAME, *local_tokens, *patch_names},
+-            'archive/other-input declaration boundary mismatch')
++            list(declared) == [ARCHIVE_NAME, *mapped_local_names],
++            'archive/16-support-input declaration boundary mismatch')
+     return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),
+             'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,
+             'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),
+             'installedPackagesInClosedLedger': origin['packages'],
+-            'literalSubstitution': {'pkgver': literal_pkgver,
+-                                    'originalAssignment': '_myver=${pkgver%.*}',
+-                                    'derivedMyver': derived_myver, 'resultURL': URL,
++            'literalSubstitution': {'pkgver': literal_pkgver, 'rawArchiveToken': raw_archive_token,
++                                    'fixedOccurrences': 2, 'resultURL': URL,
++                                    'rawBuilddir': raw_builddir, 'expectedRoot': ROOT_NAME,
+                                     'shellEvaluated': False},
++            'fixedSupportNameBinding': {'pkgname': 'nodejs', 'rawToken': '$pkgname.pc.in',
++                                       'filename': 'nodejs.pc.in', 'genericEvaluator': False},
+             'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}
+-                                                for name in declared if name != ARCHIVE_NAME],
+-            'otherDeclaredInputCount': 5, 'staticLocalInputCount': 2,
+-            'appendedUpstreamPatchChecksumRowsNotCollected': patch_names,
++                                                for name in mapped_local_names],
++            'otherDeclaredInputCount': 16, 'staticLocalInputCount': 15,
++            'fixedParameterizedLocalInputCount': 1, 'wholeLiteralChecksumCount': 17,
++            'otherInputsNotRecountedByThisOperation': True,
+             'appendedSourceLoopEvaluated': False, 'vendorPatchesApplied': False,
+             'buildInputCompletenessEstablished': False, 'conditionalRecipeScopeEvaluated': False,
+             'shellEvaluated': False, 'sourceGitRevisionAsserted': False,
+@@ -400,7 +448,7 @@
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+     raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('ftp.gnu.org', timeout=REQUEST_SECONDS,
++    connection = http.client.HTTPSConnection('nodejs.org', timeout=REQUEST_SECONDS,
+                                             context=ssl.create_default_context())
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
+@@ -456,7 +504,7 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_NODEJS_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -468,7 +516,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_READLINE_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_NODEJS_ORIGINAL_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -488,8 +536,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_readline_source.py', 'unexpected controller path')
+-        for name in ('collect_readline_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_nodejs_source.py', 'unexpected controller path')
++        for name in ('collect_nodejs_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)

@@ -1,0 +1,1805 @@
+{
+  "GCC": {
+    "bothFullSourceAnd46ChecksumRowsBound": true,
+    "ceilingRaised": false,
+    "disjoint": true,
+    "first": [
+      "0001-posix_memalign.patch",
+      "0002-gcc-poison-system-directories.patch",
+      "0003-specs-turn-on-Wl-z-now-by-default.patch",
+      "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+      "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+      "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+      "0007-Enable-Wtrampolines-by-default.patch",
+      "0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch",
+      "0009-gcc-params-set-default-ssp-buffer-size-to-4.patch",
+      "0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+      "0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+      "0012-libiberty-copy-PIC-objects-during-build-process.patch",
+      "0013-libgcc_s.patch",
+      "0014-nopie.patch",
+      "0015-ada-fix-shared-linking.patch",
+      "0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+      "0017-add-fortify-headers-paths.patch",
+      "0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+      "0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+      "0020-aarch64-disable-multilib-support.patch",
+      "0021-s390x-disable-multilib-support.patch",
+      "0022-ppc64-le-disable-multilib-support.patch",
+      "0023-x86_64-disable-multilib-support.patch",
+      "0024-riscv-disable-multilib-support.patch",
+      "0025-always-build-libgcc_eh.a.patch",
+      "0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch",
+      "0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch",
+      "0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch",
+      "0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+      "0030-configure-fix-detection-of-atomic-builtins-in-libato.patch"
+    ],
+    "fixedAPIOrigin": "main/gcc",
+    "originalCeiling": 30,
+    "originalOrderPreserved": true,
+    "second": [
+      "0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+      "0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+      "0033-druntime-link-against-libucontext-on-all-platforms.patch",
+      "0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+      "0035-libphobos-do-not-use-LFS64-symbols.patch",
+      "0036-libgo-fix-lfs64-use.patch",
+      "0037-loongarch-disable-multilib-support.patch",
+      "0038-static-PIE-ensure-static-reaches-the-linker.patch",
+      "0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+      "0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+      "0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+      "0042-libsanitizer-struct_sock_fprog_sz.patch",
+      "0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+      "0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+      "0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch"
+    ],
+    "twoPkgnameDeclarationsBoundWithoutEvaluation": true,
+    "unionCount": 45
+  },
+  "allStaticBindingsConsistent": true,
+  "envelope": {
+    "capacityObserved": false,
+    "maximumSevenOwnedOutputsBytes": 469762048,
+    "perProfileOwnedCapBytes": 67108864,
+    "proposedReserveBytes": 67108864,
+    "proposedTotalBytes": 536870912
+  },
+  "globalExcluded": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+      "filename": "ada-4.1.1.tar.gz",
+      "origin": "ada",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+      "filename": "bash-5.3-1.tar.gz",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6",
+      "filename": "bash53-001",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158",
+      "filename": "bash53-002",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb",
+      "filename": "bash53-003",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb",
+      "filename": "bash53-004",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea",
+      "filename": "bash53-005",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391",
+      "filename": "bash53-006",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b",
+      "filename": "bash53-007",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1",
+      "filename": "bash53-008",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be",
+      "filename": "bash53-009",
+      "origin": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+      "filename": "gcc-15.2.0.tar.xz",
+      "origin": "gcc",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+      "filename": "git-2.56.1.tar.xz",
+      "origin": "git",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+      "filename": "openssl-3.5.10.tar.gz",
+      "origin": "openssl",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309",
+      "filename": "zstd-1.6.0.tar.gz",
+      "origin": "zstd",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "hypotheticalOnlyIfAllFutureResultsQualify": {
+    "referenced": 201,
+    "unresolved": 65
+  },
+  "newActualRows": 0,
+  "observedAtUTC": "2026-12-09T03:41:29.045237+00:00",
+  "otherFiveOriginsCount": 8,
+  "priorCoverage": {
+    "latest31DeltaReusedExact": true,
+    "originalReferencedRows": 76,
+    "previousEightDeltasReusedExact": true,
+    "referenced": 148,
+    "savedAdditiveChainOldestFirst": [
+      {
+        "after": 77,
+        "before": 76,
+        "reference": {
+          "bytes": 1869,
+          "gitBlobID": "ef90b0f003863b68055c451b6a5475eb9d172dc6",
+          "gitCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+          "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+          "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+        },
+        "rows": 1
+      },
+      {
+        "after": 78,
+        "before": 77,
+        "reference": {
+          "bytes": 5331,
+          "gitBlobID": "53603fe61470c572a494a9805c035dbe70ede8d2",
+          "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+          "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+          "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+        },
+        "rows": 1
+      },
+      {
+        "after": 92,
+        "before": 78,
+        "reference": {
+          "bytes": 9468,
+          "gitBlobID": "3459a8fd0ef315680c78126eb3e1230dd29e6643",
+          "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+          "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+          "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+        },
+        "rows": 14
+      },
+      {
+        "after": 93,
+        "before": 92,
+        "reference": {
+          "bytes": 3598,
+          "gitBlobID": "ca11b01b07fb9942c05b8ac68c84fca157320277",
+          "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+          "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+          "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+        },
+        "rows": 1
+      },
+      {
+        "after": 97,
+        "before": 93,
+        "reference": {
+          "bytes": 8991,
+          "gitBlobID": "2b71c40e18c919ca5aa57af96e6aa43b357e3dbf",
+          "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+          "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+          "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+        },
+        "rows": 4
+      },
+      {
+        "after": 106,
+        "before": 97,
+        "reference": {
+          "bytes": 13378,
+          "gitBlobID": "6fdfcabc8fe74d31bc486c28893e5b60588b9ba6",
+          "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+          "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+          "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+        },
+        "rows": 9
+      },
+      {
+        "after": 114,
+        "before": 106,
+        "reference": {
+          "bytes": 13194,
+          "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+          "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+          "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+          "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+        },
+        "rows": 8
+      },
+      {
+        "after": 117,
+        "before": 114,
+        "reference": {
+          "bytes": 6661,
+          "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+          "gitCommit": "872973f39cd81e480f87a6a770c5476479fd3a4f",
+          "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+          "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+        },
+        "rows": 3
+      },
+      {
+        "after": 148,
+        "before": 117,
+        "reference": {
+          "bytes": 42304,
+          "gitBlobID": "652d3837490675bdc9bad88d0c7e709c27f89a50",
+          "gitCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+          "path": "docs/runtime/linux/baselayout-icu-node-local-results-20261209/ledger-delta.json",
+          "sha256": "4ee7e2d3422be298d5dd266e5d05714fa2237fb7b68db836e2473173893789ec"
+        },
+        "rows": 31
+      }
+    ],
+    "total": 266,
+    "unresolved": 118
+  },
+  "profiles": {
+    "ada": {
+      "allChecksumCount": 2,
+      "aportsRevision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+      "changedModuleConstants": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorImportedOrExecuted": false,
+      "count": 1,
+      "deferredToOtherProfile": [],
+      "deltaSHA256": "d7da9669715b2a9539212fd65cc8a6101439996e5f99c605c5a8f406babd99af",
+      "excluded": [
+        {
+          "archivePayloadOpened": false,
+          "classification": "ARCHIVE_DECLARATION",
+          "declaredSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+          "filename": "ada-4.1.1.tar.gz",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        }
+      ],
+      "fixedAPIOrigin": "main/ada",
+      "fullInitialLocalCount": 1,
+      "initialDeclaration": "source=\"https://github.com/ada-url/ada/archive/v$pkgver/ada-$pkgver.tar.gz\n\tuse-any-simdjson-version.patch\n\t\"",
+      "initialDeclarationSHA256": "c3496f89427f8ebe02cd25c9299f15f51db6523aec37705b66046defaae3b615",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+          "name": "ada-libs",
+          "version": "4.1.1-r0"
+        }
+      ],
+      "installedVersion": "4.1.1-r0",
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 1,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "origin": "ada",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-ada-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-ada-local-inputs-ff770f81-r1",
+      "pkgnameDeclarations": [
+        {
+          "endLine": 3,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "ada",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=ada",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 3
+        }
+      ],
+      "planSHA256": "13dab9e7e50fede734b95c0881ab4c6c686d65a935be101b3fc7062a3dd5be79",
+      "recipeIdentityVerified": true,
+      "recipeReference": {
+        "bytes": 1809,
+        "gitBlobID": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/APKBUILD",
+        "sha256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9"
+      },
+      "runLiteralChanges": [
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "Exact14-file completion required",
+          "Exact 1-file completion required"
+        ],
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "musl",
+          "ada"
+        ]
+      ],
+      "selected": [
+        {
+          "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+          "filename": "use-any-simdjson-version.patch",
+          "origin": "ada"
+        }
+      ],
+      "sourceSHA256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063",
+      "specificationSHA256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+    },
+    "bash": {
+      "allChecksumCount": 13,
+      "aportsRevision": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "changedModuleConstants": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorImportedOrExecuted": false,
+      "count": 3,
+      "deferredToOtherProfile": [],
+      "deltaSHA256": "889f8c3f5c220fd340f75e3b10f98744dae3a10c0bc77cdfc43d618705dbd745",
+      "excluded": [
+        {
+          "archivePayloadOpened": false,
+          "classification": "ARCHIVE_DECLARATION",
+          "declaredSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+          "filename": "bash-5.3-1.tar.gz",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6",
+          "filename": "bash53-001",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158",
+          "filename": "bash53-002",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb",
+          "filename": "bash53-003",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb",
+          "filename": "bash53-004",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea",
+          "filename": "bash53-005",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391",
+          "filename": "bash53-006",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b",
+          "filename": "bash53-007",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1",
+          "filename": "bash53-008",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "classification": "APPENDED_UPSTREAM_PATCH",
+          "declaredSHA512": "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be",
+          "filename": "bash53-009",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        }
+      ],
+      "fixedAPIOrigin": "main/bash",
+      "fullInitialLocalCount": 3,
+      "initialDeclaration": "source=\"$pkgname-$_myver-1.tar.gz::https://ftp.gnu.org/gnu/bash/bash-$_myver.tar.gz\n\tbashrc\n\tbash-noinfo.patch\n\tprofile-bashrc.sh\n\t\"",
+      "initialDeclarationSHA256": "f37b14af89b0f4af91a0633f76326b2637cd141fd96340230677955ae7f69073",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-3.0-or-later",
+          "name": "bash",
+          "version": "5.3.9-r2"
+        }
+      ],
+      "installedVersion": "5.3.9-r2",
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 3,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "origin": "bash",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-bash-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-bash-local-inputs-ff770f81-r1",
+      "pkgnameDeclarations": [
+        {
+          "endLine": 4,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "bash",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=bash",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 4
+        }
+      ],
+      "planSHA256": "d54e9d24a65aa4702402f4444fcf78ca9e3010319e8a9068a040a02f78e30f9c",
+      "recipeIdentityVerified": true,
+      "recipeReference": {
+        "bytes": 4832,
+        "gitBlobID": "c4ddab566d6429d00afa2a10a8c9204e3b8977a4",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/APKBUILD",
+        "sha256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1"
+      },
+      "runLiteralChanges": [
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_3_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "Exact14-file completion required",
+          "Exact 3-file completion required"
+        ],
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_3_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "musl",
+          "bash"
+        ]
+      ],
+      "selected": [
+        {
+          "declaredSHA512": "a9ff38b7a11c7a4935726dddcdde320a0d9616f50bae390f149e23d47bdf07a4c6e09ade2eea2dd9fa8dc449f3d1992a327e19cd57af1b8aad77b39d681c7dff",
+          "filename": "bashrc",
+          "origin": "bash"
+        },
+        {
+          "declaredSHA512": "9d8845491d0fe335bdd8e9a2bd98bda54bfed2ae3c35b2196c6d5a38bdf96c4d97572ba7d6b19ab605ef4e8f001f64cf3312f87dedebb9e37a95ad2c44e33cdb",
+          "filename": "bash-noinfo.patch",
+          "origin": "bash"
+        },
+        {
+          "declaredSHA512": "9b44e2fc4a37fb97bdd75f1563a7b472c3f1260f2da5542f8f063b7647cf751006e70c683c573d0eea4c4bd64863b90997472f5fbc3f9c1ee775cd662b6eab31",
+          "filename": "profile-bashrc.sh",
+          "origin": "bash"
+        }
+      ],
+      "sourceSHA256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062",
+      "specificationSHA256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a"
+    },
+    "gcc-01": {
+      "allChecksumCount": 46,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "changedModuleConstants": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorImportedOrExecuted": false,
+      "count": 30,
+      "deferredToOtherProfile": [
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "eecc77e2a9cf956fd752693ad7f8ff8253a7bb557e00564bb488bbc1deac895e63104cc1182a0bdd700e440763f4a72e29876f560e13e4f5e6de2a1d9438c2f6",
+          "filename": "0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "2b09f90d9cb417170060c8ce198bd4aa2e4ef163286c8f24f6e6c5a673ae80f5a883b078b1a5dd5fa71bc1502e08c886687072694da039eb82baa1ea1948ac2c",
+          "filename": "0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "99c74242b6d79e6a814f1199b9fb0b56c6a43eb93e5d1a79b674cea750bb025363cdd1505d05cd2195a43c918831fa586c427556ee5bc826aa79cd82e7ee1c24",
+          "filename": "0033-druntime-link-against-libucontext-on-all-platforms.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "4f8f7876bf8647cda47cbd2b145ff31efe2a7ac21c012c4134174f93482aad1fbab2592c66aacc3b05fccd1a694ff97511b794139db4aac719e243c114373240",
+          "filename": "0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "0069da1d8cb9adb9bab081a34fec680a9ebb1236e606a2497e4565e99bef434518a0f06474a9a1fdfa70811ed3da5d35ca95d267268328f2764bf41c50e924de",
+          "filename": "0035-libphobos-do-not-use-LFS64-symbols.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "1cbe85b63ef13bdf2804bfd3173998a6e86752d8ffc09d4cc75a9ba80b98aec5a04efa732bce97a2f50a90c84b92c442ca8f6639841fe7d6618f928ea65916a6",
+          "filename": "0036-libgo-fix-lfs64-use.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "98fcd5b893a1646edab961a5d00246151c47b449f8eca99c51f4026ffdb53f60b5b9f6426437c0a6411342da10db8983e20337a29cd46ed22b70e0478573ea30",
+          "filename": "0037-loongarch-disable-multilib-support.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "1ad48e39dab351b7bb3e17d9b4b8b78e7de7c736e212638c9d6874b1dde0360dcfc85586c39f515fbd2a6d9910fedc4f0c6ad7ff652b10a5c288c47173671ec7",
+          "filename": "0038-static-PIE-ensure-static-reaches-the-linker.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "9f4c3fa0d17cfcd72626bdbaf51992ff3018f878d673ab19b9056047ee2630b581e5a5a4d4857444f08ba9bcdb0fc94f90dcda6180816e39690d1652843f0d8a",
+          "filename": "0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "d166475e340c91bbb24cf257240aab37129b04f2609e5ce323b530ab83853a4c34c525e0072c15732717f1681db07e6b3b0a4d268720c31f460435ccf4c99b7f",
+          "filename": "0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "c717764ef52c0226a23cbf434654cdefa6cbf38ec625648575d9143c5513b16d8914c25015db743033b8a46ac5b2c33ab75e1b67076128d67bb1319e5a83dd85",
+          "filename": "0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "5dd452a80c496a587a8826b04a4917045e4028631606e85cabd8e87e0460642d188a2156c4e0cf37a5d88e66ebd08a08393d48a6065045178c69eaba2edd063e",
+          "filename": "0042-libsanitizer-struct_sock_fprog_sz.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "aff3b00b6244b361a5936ca37823cfde3aa6824ab1845a9c5c8b69bbd93d4bffc9b581802d1f365dcf834d042688068551fa27a181bcf85fe3aeea92afd306af",
+          "filename": "0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "c3b64b05332bd4dd7fad3fff3cacd4f9de0512943f1548c6f1205fab1a74c83622024f30471805f57d625198cc32f647b32172914528fd5605d0bf61cb0c3ff1",
+          "filename": "0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "e91873055550eba051d9297bec5c6acd27abb9ee6ce8911cdd04b5faf37d77b6b2a7607ec588d2863f13f14b48af9398cb4ac42443d8567bfa5037dc6bd50404",
+          "filename": "0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        }
+      ],
+      "deltaSHA256": "8d7344079e97214614ab78935742641d27163cde881fc6e28642974579a4b557",
+      "excluded": [
+        {
+          "archivePayloadOpened": false,
+          "classification": "ARCHIVE_DECLARATION",
+          "declaredSHA512": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+          "filename": "gcc-15.2.0.tar.xz",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        }
+      ],
+      "fixedAPIOrigin": "main/gcc",
+      "fullInitialLocalCount": 45,
+      "initialDeclaration": "source=\"https://gcc.gnu.org/pub/gcc/releases/gcc-$_pkgbase/gcc-$_pkgbase.tar.xz\n\t0001-posix_memalign.patch\n\t0002-gcc-poison-system-directories.patch\n\t0003-specs-turn-on-Wl-z-now-by-default.patch\n\t0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch\n\t0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch\n\t0006-Enable-Wformat-and-Wformat-security-by-default.patch\n\t0007-Enable-Wtrampolines-by-default.patch\n\t0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch\n\t0009-gcc-params-set-default-ssp-buffer-size-to-4.patch\n\t0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch\n\t0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch\n\t0012-libiberty-copy-PIC-objects-during-build-process.patch\n\t0013-libgcc_s.patch\n\t0014-nopie.patch\n\t0015-ada-fix-shared-linking.patch\n\t0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch\n\t0017-add-fortify-headers-paths.patch\n\t0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch\n\t0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch\n\t0020-aarch64-disable-multilib-support.patch\n\t0021-s390x-disable-multilib-support.patch\n\t0022-ppc64-le-disable-multilib-support.patch\n\t0023-x86_64-disable-multilib-support.patch\n\t0024-riscv-disable-multilib-support.patch\n\t0025-always-build-libgcc_eh.a.patch\n\t0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch\n\t0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch\n\t0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch\n\t0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch\n\t0030-configure-fix-detection-of-atomic-builtins-in-libato.patch\n\t0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch\n\t0032-gdc-unconditionally-link-libgphobos-against-libucont.patch\n\t0033-druntime-link-against-libucontext-on-all-platforms.patch\n\t0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch\n\t0035-libphobos-do-not-use-LFS64-symbols.patch\n\t0036-libgo-fix-lfs64-use.patch\n\t0037-loongarch-disable-multilib-support.patch\n\t0038-static-PIE-ensure-static-reaches-the-linker.patch\n\t0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch\n\t0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch\n\t0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch\n\t0042-libsanitizer-struct_sock_fprog_sz.patch\n\t0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch\n\n\t0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch\n\t0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch\n\t\"",
+      "initialDeclarationSHA256": "88dca249f4ed3ec6a2aea066ac48aa26613a7baad5ff8e9bbf76b3ef206d672f",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "version": "15.2.0-r9"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "installedVersion": "15.2.0-r9",
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 30,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "origin": "gcc",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-ff770f81-r1",
+      "pkgnameDeclarations": [
+        {
+          "endLine": 3,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "gcc",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=gcc",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 3
+        },
+        {
+          "endLine": 13,
+          "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+          "literalValueIfUnambiguous": null,
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=\"$pkgname$_target\"",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 13
+        }
+      ],
+      "planSHA256": "1c52b9b9b2e1036f73735f626240f94ce3f4ae782ae25c99377bc88b2dac9b9d",
+      "recipeIdentityVerified": true,
+      "recipeReference": {
+        "bytes": 32262,
+        "gitBlobID": "8e27e6558695d60f8cdcf69076be611f94f50e93",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/12-gcc-main/APKBUILD",
+        "sha256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680"
+      },
+      "runLiteralChanges": [
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_30_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "Exact14-file completion required",
+          "Exact 30-file completion required"
+        ],
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_30_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "musl",
+          "gcc"
+        ]
+      ],
+      "selected": [
+        {
+          "declaredSHA512": "fd5cebc5deb1d588583424acbc1b5a6d8d6f5b1bfa9f4bdbc082cfd406723f423d87011ee30e04ed18128a7ed8021cbfc9262becff5419125dc1afb6f407defa",
+          "filename": "0001-posix_memalign.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "6634004cb9feea9ee0d063d6b6984d7db3b10c692b6139bb99169a4f2d74f0e10b5ca0ab31ce346ffef34b8eb9c3f536aa4d94bce1b27f8e0b8a9fc5cc4b7057",
+          "filename": "0002-gcc-poison-system-directories.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "37e089791dbcbad73af866b662cda611dc0970d93e28251c7a9aa898db3b96446654e8b778d7866eb8550ba7f4a57cf22e8514d562bfed0c66613e65550d9c85",
+          "filename": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "d4d5bfeb20a9fac968f37497d86d7eff4a9ac863e015dadbffae24c08236f5efde69b615d95191e2546672ce2d4b30d3627528c64a83fc64b715e8fa6fd4c372",
+          "filename": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "4806687c806154dd3d5423ea9ef1203db344dfb8fd21f3eb3543d9f05f4dc01aacc4f012f45db8e890eeddc7b1c75ec06a6b29e29a1ef7b9ec6f853d1854cfd0",
+          "filename": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "6b225df0dd76339b06d5efbe07edd6648391a7b9415a219041189c35c084ceffe8fb96b2660d60d62099e7afdfeb8e053622a2b6660d2e8a13adb924f4bc8c8a",
+          "filename": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "e419b7f20a74384bfb1ac792e3625f9bfe69f8031c2c0beb23f4015df9d48a6c6f107d89bea3c20fa56309b022637863c13e90c1565d027eb47c08154389b7a0",
+          "filename": "0007-Enable-Wtrampolines-by-default.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "e6307eec09196900bcd2c0154a62d6694576b4da48a1cf901750b97b4603cd694c4daee2476c33bce09f10bee92a72749face835eb18fbf2c2a50aa1dd251572",
+          "filename": "0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "969797f99602c119e1632f0c5be02a566be5fb4c7e59affefb5eb6084a06b97120d99d5ee63fef0dab6c0278c7cecf1d8caa53521cc5b6622de2aaa7deabf86e",
+          "filename": "0009-gcc-params-set-default-ssp-buffer-size-to-4.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "c15f062790367c9e786a4933deec33931438680176ec752b172c2a0504463a23d588ead4350d32e474603750ceb130ba0ccadfcde601bcf8e2eabca5af8322d0",
+          "filename": "0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "03a1012f1022cd68cf08440428e7d6cbf65ea2184e4a088a55976f34af627d80f42f15f713841ec9cbfc4afa39117d4fc384c3f27a4f9ad0ff3947bd45b71c4a",
+          "filename": "0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "8f098de9fcf4bbece0923dc4a2acfc67cf751c1d5c007535c5d88b8637a4482c1a42d5721a2760127498e327f6983bbc865a592a8e0db9ef7efc0e36b6d4102f",
+          "filename": "0012-libiberty-copy-PIC-objects-during-build-process.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "bbe2b561b5288ca724af37353e17b413df8bf247bce724391e75373aee5cdcdb85e6489d51622c11f4041ed8f317278cf687aee14dfc8756398f03f1a796feb9",
+          "filename": "0013-libgcc_s.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "ae34ca2bc5a53ed1c832651e3f6425ca29b5873f1e112b45613277fb9611693be41986d5879593f09149777e3e57d04ba17b142c43eaa990375d31e4e0b4adde",
+          "filename": "0014-nopie.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "2c91a1eadf7236efff42eb53037862a342807596e37c6cc3c270d25c2d89078bf8db68bb2e93e57a8ad39b3af825e33db72e2f48a6311951fff53776933bc48c",
+          "filename": "0015-ada-fix-shared-linking.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "1366d696a952ed35e5e56ab5bd1eba67e58a8ce752c0ef7e7fe4ad3eef44f25ce6016342d11add9548f9e719dc9ee0772064dda68784257a1a3234ae5957f3fb",
+          "filename": "0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "af739373285e89a4ab0000042b537ff7197b0b366019b56991008c43f3d2b76709d472841cda40e9fb61e6f0dacc0fe8c6b888abb31f393ec1a87acc1c0585b3",
+          "filename": "0017-add-fortify-headers-paths.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "c18f3eef4d7d6fcbfa64570edb71157a62dad1f3d7276f10fe3424e49caa33f57a0a5952f03189199472802a2dd966e4832789685a94911fe9a86bb1fd6c1d50",
+          "filename": "0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "341d39a40ffd896db152863c717798c6885bdde44c9ac645c5d099c2364cbd8f6f526f97cc98302c420682cb5d6d88bbe28d838c7141456f2ba5581f3edfd64f",
+          "filename": "0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "e603652f341909820789a2cec173b8e547ee607b040863f1745b998b8a69d51cb412a4ac55d2c9e3c5192cc298f6288f9dd48fa06fe53ba8f6b1cabbe61c997a",
+          "filename": "0020-aarch64-disable-multilib-support.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "26819f3c3a5844c96cee89fc9766a4f8153e7bb22f6296c6c9fd6a13d45648e3f6c7059397ad7e5be66f55addc21054614b38f480b52a7c9a967cf389735644a",
+          "filename": "0021-s390x-disable-multilib-support.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "8e6e6ed84c8cb39ecc35ad0986a91168fedbae2426c8ec1c83dec85a293777e0ec29eac13130193b1bdc2d98b6ffa180abf574dad70740d4720b4bfdab992ab8",
+          "filename": "0022-ppc64-le-disable-multilib-support.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "264eaa54a76ec5a12294d91ad2f995eddac9210a569ba85aef27176cb015354aa427840bb22f1e3ba2f7761f6f85cc98ddb3b00584b295c6a10a9770c59a2607",
+          "filename": "0023-x86_64-disable-multilib-support.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "47a1a407298b6c259d7faff774f26e4843c9d3764362d74230e7d3f77c46ea8bb51211e09a66bb51c04a9f276ea5b07570fb52312fdb1d354c72a0343bc40c57",
+          "filename": "0024-riscv-disable-multilib-support.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "b86fcf40e75861bdffb00069d3a0c9cec3fe8042d49d6ce2beae48ffeadccc576b8ab36e5a85421db5cffeb080a75f3a66dbcbb825d7f4462d40ec621964efe3",
+          "filename": "0025-always-build-libgcc_eh.a.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "1425543ce064bfd8e33d7e6e07f45cc16d94f156adcfe190c842722652d5ea0c9ba60f6a3e1b444bb0e5bc906ec4f9ca54720b306f274b441600b79bff47dc57",
+          "filename": "0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "b8851d0e7fc66201e323007f7c1d702ea8a0d0405aa5945621128ebfb93afd967ec8b3ab6fd4ea779ec10dca2a32e1797f7a2622124ccf8ace2a7596f66ff0bf",
+          "filename": "0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "12b09a171d61406a2bfa10bb25398cee8c92676b12506afe7aace7028e94cbf8d7df25f62ff7af07e8ed471c6edd3ab7811fa51dfaf3a221a6b367858b1f032c",
+          "filename": "0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "15bed06ee74a36e9f21f4b29d7bce9c4188769abb6391560e13ea6b165da51f5ae908e141de7510d3d7eec6b998d0fc53de1042fdb7bd056efa703d230a683b4",
+          "filename": "0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "4c5501256669fd33527a5394eaa4b84451ee341a943dd24a179b661d3c53ef70e87ed5d5f3e76c6c3f9cb79cb5d120ea40101278a7b9d04a55d9405e4cbf9796",
+          "filename": "0030-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+          "origin": "gcc"
+        }
+      ],
+      "sourceSHA256": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688",
+      "specificationSHA256": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b"
+    },
+    "gcc-02": {
+      "allChecksumCount": 46,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "changedModuleConstants": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorImportedOrExecuted": false,
+      "count": 15,
+      "deferredToOtherProfile": [
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "fd5cebc5deb1d588583424acbc1b5a6d8d6f5b1bfa9f4bdbc082cfd406723f423d87011ee30e04ed18128a7ed8021cbfc9262becff5419125dc1afb6f407defa",
+          "filename": "0001-posix_memalign.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "6634004cb9feea9ee0d063d6b6984d7db3b10c692b6139bb99169a4f2d74f0e10b5ca0ab31ce346ffef34b8eb9c3f536aa4d94bce1b27f8e0b8a9fc5cc4b7057",
+          "filename": "0002-gcc-poison-system-directories.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "37e089791dbcbad73af866b662cda611dc0970d93e28251c7a9aa898db3b96446654e8b778d7866eb8550ba7f4a57cf22e8514d562bfed0c66613e65550d9c85",
+          "filename": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "d4d5bfeb20a9fac968f37497d86d7eff4a9ac863e015dadbffae24c08236f5efde69b615d95191e2546672ce2d4b30d3627528c64a83fc64b715e8fa6fd4c372",
+          "filename": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "4806687c806154dd3d5423ea9ef1203db344dfb8fd21f3eb3543d9f05f4dc01aacc4f012f45db8e890eeddc7b1c75ec06a6b29e29a1ef7b9ec6f853d1854cfd0",
+          "filename": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "6b225df0dd76339b06d5efbe07edd6648391a7b9415a219041189c35c084ceffe8fb96b2660d60d62099e7afdfeb8e053622a2b6660d2e8a13adb924f4bc8c8a",
+          "filename": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "e419b7f20a74384bfb1ac792e3625f9bfe69f8031c2c0beb23f4015df9d48a6c6f107d89bea3c20fa56309b022637863c13e90c1565d027eb47c08154389b7a0",
+          "filename": "0007-Enable-Wtrampolines-by-default.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "e6307eec09196900bcd2c0154a62d6694576b4da48a1cf901750b97b4603cd694c4daee2476c33bce09f10bee92a72749face835eb18fbf2c2a50aa1dd251572",
+          "filename": "0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "969797f99602c119e1632f0c5be02a566be5fb4c7e59affefb5eb6084a06b97120d99d5ee63fef0dab6c0278c7cecf1d8caa53521cc5b6622de2aaa7deabf86e",
+          "filename": "0009-gcc-params-set-default-ssp-buffer-size-to-4.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "c15f062790367c9e786a4933deec33931438680176ec752b172c2a0504463a23d588ead4350d32e474603750ceb130ba0ccadfcde601bcf8e2eabca5af8322d0",
+          "filename": "0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "03a1012f1022cd68cf08440428e7d6cbf65ea2184e4a088a55976f34af627d80f42f15f713841ec9cbfc4afa39117d4fc384c3f27a4f9ad0ff3947bd45b71c4a",
+          "filename": "0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "8f098de9fcf4bbece0923dc4a2acfc67cf751c1d5c007535c5d88b8637a4482c1a42d5721a2760127498e327f6983bbc865a592a8e0db9ef7efc0e36b6d4102f",
+          "filename": "0012-libiberty-copy-PIC-objects-during-build-process.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "bbe2b561b5288ca724af37353e17b413df8bf247bce724391e75373aee5cdcdb85e6489d51622c11f4041ed8f317278cf687aee14dfc8756398f03f1a796feb9",
+          "filename": "0013-libgcc_s.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "ae34ca2bc5a53ed1c832651e3f6425ca29b5873f1e112b45613277fb9611693be41986d5879593f09149777e3e57d04ba17b142c43eaa990375d31e4e0b4adde",
+          "filename": "0014-nopie.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "2c91a1eadf7236efff42eb53037862a342807596e37c6cc3c270d25c2d89078bf8db68bb2e93e57a8ad39b3af825e33db72e2f48a6311951fff53776933bc48c",
+          "filename": "0015-ada-fix-shared-linking.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "1366d696a952ed35e5e56ab5bd1eba67e58a8ce752c0ef7e7fe4ad3eef44f25ce6016342d11add9548f9e719dc9ee0772064dda68784257a1a3234ae5957f3fb",
+          "filename": "0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "af739373285e89a4ab0000042b537ff7197b0b366019b56991008c43f3d2b76709d472841cda40e9fb61e6f0dacc0fe8c6b888abb31f393ec1a87acc1c0585b3",
+          "filename": "0017-add-fortify-headers-paths.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "c18f3eef4d7d6fcbfa64570edb71157a62dad1f3d7276f10fe3424e49caa33f57a0a5952f03189199472802a2dd966e4832789685a94911fe9a86bb1fd6c1d50",
+          "filename": "0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "341d39a40ffd896db152863c717798c6885bdde44c9ac645c5d099c2364cbd8f6f526f97cc98302c420682cb5d6d88bbe28d838c7141456f2ba5581f3edfd64f",
+          "filename": "0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "e603652f341909820789a2cec173b8e547ee607b040863f1745b998b8a69d51cb412a4ac55d2c9e3c5192cc298f6288f9dd48fa06fe53ba8f6b1cabbe61c997a",
+          "filename": "0020-aarch64-disable-multilib-support.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "26819f3c3a5844c96cee89fc9766a4f8153e7bb22f6296c6c9fd6a13d45648e3f6c7059397ad7e5be66f55addc21054614b38f480b52a7c9a967cf389735644a",
+          "filename": "0021-s390x-disable-multilib-support.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "8e6e6ed84c8cb39ecc35ad0986a91168fedbae2426c8ec1c83dec85a293777e0ec29eac13130193b1bdc2d98b6ffa180abf574dad70740d4720b4bfdab992ab8",
+          "filename": "0022-ppc64-le-disable-multilib-support.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "264eaa54a76ec5a12294d91ad2f995eddac9210a569ba85aef27176cb015354aa427840bb22f1e3ba2f7761f6f85cc98ddb3b00584b295c6a10a9770c59a2607",
+          "filename": "0023-x86_64-disable-multilib-support.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "47a1a407298b6c259d7faff774f26e4843c9d3764362d74230e7d3f77c46ea8bb51211e09a66bb51c04a9f276ea5b07570fb52312fdb1d354c72a0343bc40c57",
+          "filename": "0024-riscv-disable-multilib-support.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "b86fcf40e75861bdffb00069d3a0c9cec3fe8042d49d6ce2beae48ffeadccc576b8ab36e5a85421db5cffeb080a75f3a66dbcbb825d7f4462d40ec621964efe3",
+          "filename": "0025-always-build-libgcc_eh.a.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "1425543ce064bfd8e33d7e6e07f45cc16d94f156adcfe190c842722652d5ea0c9ba60f6a3e1b444bb0e5bc906ec4f9ca54720b306f274b441600b79bff47dc57",
+          "filename": "0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "b8851d0e7fc66201e323007f7c1d702ea8a0d0405aa5945621128ebfb93afd967ec8b3ab6fd4ea779ec10dca2a32e1797f7a2622124ccf8ace2a7596f66ff0bf",
+          "filename": "0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "12b09a171d61406a2bfa10bb25398cee8c92676b12506afe7aace7028e94cbf8d7df25f62ff7af07e8ed471c6edd3ab7811fa51dfaf3a221a6b367858b1f032c",
+          "filename": "0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "15bed06ee74a36e9f21f4b29d7bce9c4188769abb6391560e13ea6b165da51f5ae908e141de7510d3d7eec6b998d0fc53de1042fdb7bd056efa703d230a683b4",
+          "filename": "0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        },
+        {
+          "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+          "declaredSHA512": "4c5501256669fd33527a5394eaa4b84451ee341a943dd24a179b661d3c53ef70e87ed5d5f3e76c6c3f9cb79cb5d120ea40101278a7b9d04a55d9405e4cbf9796",
+          "filename": "0030-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+          "originPackage": "gcc",
+          "requestedByThisProfile": false
+        }
+      ],
+      "deltaSHA256": "2e19052cdff4d5ade69d721bc855c056047d33e18b4a381e04147f8605c96d3b",
+      "excluded": [
+        {
+          "archivePayloadOpened": false,
+          "classification": "ARCHIVE_DECLARATION",
+          "declaredSHA512": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+          "filename": "gcc-15.2.0.tar.xz",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        }
+      ],
+      "fixedAPIOrigin": "main/gcc",
+      "fullInitialLocalCount": 45,
+      "initialDeclaration": "source=\"https://gcc.gnu.org/pub/gcc/releases/gcc-$_pkgbase/gcc-$_pkgbase.tar.xz\n\t0001-posix_memalign.patch\n\t0002-gcc-poison-system-directories.patch\n\t0003-specs-turn-on-Wl-z-now-by-default.patch\n\t0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch\n\t0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch\n\t0006-Enable-Wformat-and-Wformat-security-by-default.patch\n\t0007-Enable-Wtrampolines-by-default.patch\n\t0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch\n\t0009-gcc-params-set-default-ssp-buffer-size-to-4.patch\n\t0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch\n\t0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch\n\t0012-libiberty-copy-PIC-objects-during-build-process.patch\n\t0013-libgcc_s.patch\n\t0014-nopie.patch\n\t0015-ada-fix-shared-linking.patch\n\t0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch\n\t0017-add-fortify-headers-paths.patch\n\t0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch\n\t0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch\n\t0020-aarch64-disable-multilib-support.patch\n\t0021-s390x-disable-multilib-support.patch\n\t0022-ppc64-le-disable-multilib-support.patch\n\t0023-x86_64-disable-multilib-support.patch\n\t0024-riscv-disable-multilib-support.patch\n\t0025-always-build-libgcc_eh.a.patch\n\t0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch\n\t0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch\n\t0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch\n\t0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch\n\t0030-configure-fix-detection-of-atomic-builtins-in-libato.patch\n\t0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch\n\t0032-gdc-unconditionally-link-libgphobos-against-libucont.patch\n\t0033-druntime-link-against-libucontext-on-all-platforms.patch\n\t0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch\n\t0035-libphobos-do-not-use-LFS64-symbols.patch\n\t0036-libgo-fix-lfs64-use.patch\n\t0037-loongarch-disable-multilib-support.patch\n\t0038-static-PIE-ensure-static-reaches-the-linker.patch\n\t0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch\n\t0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch\n\t0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch\n\t0042-libsanitizer-struct_sock_fprog_sz.patch\n\t0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch\n\n\t0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch\n\t0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch\n\t\"",
+      "initialDeclarationSHA256": "88dca249f4ed3ec6a2aea066ac48aa26613a7baad5ff8e9bbf76b3ef206d672f",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "version": "15.2.0-r9"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "installedVersion": "15.2.0-r9",
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 15,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "origin": "gcc",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1",
+      "pkgnameDeclarations": [
+        {
+          "endLine": 3,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "gcc",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=gcc",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 3
+        },
+        {
+          "endLine": 13,
+          "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+          "literalValueIfUnambiguous": null,
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=\"$pkgname$_target\"",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 13
+        }
+      ],
+      "planSHA256": "e9643ab5846e753d2b77f7cc127f9200b5150bac67c622673fe5b18240dc2445",
+      "recipeIdentityVerified": true,
+      "recipeReference": {
+        "bytes": 32262,
+        "gitBlobID": "8e27e6558695d60f8cdcf69076be611f94f50e93",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/12-gcc-main/APKBUILD",
+        "sha256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680"
+      },
+      "runLiteralChanges": [
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "Exact14-file completion required",
+          "Exact 15-file completion required"
+        ],
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "musl",
+          "gcc"
+        ]
+      ],
+      "selected": [
+        {
+          "declaredSHA512": "eecc77e2a9cf956fd752693ad7f8ff8253a7bb557e00564bb488bbc1deac895e63104cc1182a0bdd700e440763f4a72e29876f560e13e4f5e6de2a1d9438c2f6",
+          "filename": "0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "2b09f90d9cb417170060c8ce198bd4aa2e4ef163286c8f24f6e6c5a673ae80f5a883b078b1a5dd5fa71bc1502e08c886687072694da039eb82baa1ea1948ac2c",
+          "filename": "0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "99c74242b6d79e6a814f1199b9fb0b56c6a43eb93e5d1a79b674cea750bb025363cdd1505d05cd2195a43c918831fa586c427556ee5bc826aa79cd82e7ee1c24",
+          "filename": "0033-druntime-link-against-libucontext-on-all-platforms.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "4f8f7876bf8647cda47cbd2b145ff31efe2a7ac21c012c4134174f93482aad1fbab2592c66aacc3b05fccd1a694ff97511b794139db4aac719e243c114373240",
+          "filename": "0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "0069da1d8cb9adb9bab081a34fec680a9ebb1236e606a2497e4565e99bef434518a0f06474a9a1fdfa70811ed3da5d35ca95d267268328f2764bf41c50e924de",
+          "filename": "0035-libphobos-do-not-use-LFS64-symbols.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "1cbe85b63ef13bdf2804bfd3173998a6e86752d8ffc09d4cc75a9ba80b98aec5a04efa732bce97a2f50a90c84b92c442ca8f6639841fe7d6618f928ea65916a6",
+          "filename": "0036-libgo-fix-lfs64-use.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "98fcd5b893a1646edab961a5d00246151c47b449f8eca99c51f4026ffdb53f60b5b9f6426437c0a6411342da10db8983e20337a29cd46ed22b70e0478573ea30",
+          "filename": "0037-loongarch-disable-multilib-support.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "1ad48e39dab351b7bb3e17d9b4b8b78e7de7c736e212638c9d6874b1dde0360dcfc85586c39f515fbd2a6d9910fedc4f0c6ad7ff652b10a5c288c47173671ec7",
+          "filename": "0038-static-PIE-ensure-static-reaches-the-linker.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "9f4c3fa0d17cfcd72626bdbaf51992ff3018f878d673ab19b9056047ee2630b581e5a5a4d4857444f08ba9bcdb0fc94f90dcda6180816e39690d1652843f0d8a",
+          "filename": "0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "d166475e340c91bbb24cf257240aab37129b04f2609e5ce323b530ab83853a4c34c525e0072c15732717f1681db07e6b3b0a4d268720c31f460435ccf4c99b7f",
+          "filename": "0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "c717764ef52c0226a23cbf434654cdefa6cbf38ec625648575d9143c5513b16d8914c25015db743033b8a46ac5b2c33ab75e1b67076128d67bb1319e5a83dd85",
+          "filename": "0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "5dd452a80c496a587a8826b04a4917045e4028631606e85cabd8e87e0460642d188a2156c4e0cf37a5d88e66ebd08a08393d48a6065045178c69eaba2edd063e",
+          "filename": "0042-libsanitizer-struct_sock_fprog_sz.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "aff3b00b6244b361a5936ca37823cfde3aa6824ab1845a9c5c8b69bbd93d4bffc9b581802d1f365dcf834d042688068551fa27a181bcf85fe3aeea92afd306af",
+          "filename": "0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "c3b64b05332bd4dd7fad3fff3cacd4f9de0512943f1548c6f1205fab1a74c83622024f30471805f57d625198cc32f647b32172914528fd5605d0bf61cb0c3ff1",
+          "filename": "0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+          "origin": "gcc"
+        },
+        {
+          "declaredSHA512": "e91873055550eba051d9297bec5c6acd27abb9ee6ce8911cdd04b5faf37d77b6b2a7607ec588d2863f13f14b48af9398cb4ac42443d8567bfa5037dc6bd50404",
+          "filename": "0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+          "origin": "gcc"
+        }
+      ],
+      "sourceSHA256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+      "specificationSHA256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+    },
+    "git": {
+      "allChecksumCount": 3,
+      "aportsRevision": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "changedModuleConstants": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorImportedOrExecuted": false,
+      "count": 2,
+      "deferredToOtherProfile": [],
+      "deltaSHA256": "3e905f6220440af39a45308369e45eb8d968b2f895988e107bf7d6701f2d1241",
+      "excluded": [
+        {
+          "archivePayloadOpened": false,
+          "classification": "ARCHIVE_DECLARATION",
+          "declaredSHA512": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+          "filename": "git-2.56.1.tar.xz",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        }
+      ],
+      "fixedAPIOrigin": "main/git",
+      "fullInitialLocalCount": 2,
+      "initialDeclaration": "source=\"https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz\n\tgit-daemon.initd\n\tgit-daemon.confd\n\t\"",
+      "initialDeclarationSHA256": "af7a0178192863af8187e0bcf5389f40564a83d5de2722fe6e0dd05a5548c22d",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-only",
+          "name": "git",
+          "version": "2.56.1-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-only",
+          "name": "git-init-template",
+          "version": "2.56.1-r0"
+        }
+      ],
+      "installedVersion": "2.56.1-r0",
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 2,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "origin": "git",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-git-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-git-local-inputs-ff770f81-r1",
+      "pkgnameDeclarations": [
+        {
+          "endLine": 73,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "git",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=git",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 73
+        }
+      ],
+      "planSHA256": "f0f83cbc447637938be1fd247861e6828cf015c010f1e1bc69641b92967f607e",
+      "recipeIdentityVerified": true,
+      "recipeReference": {
+        "bytes": 9624,
+        "gitBlobID": "4c92b895f1d5facd4cbc4d87328ce56158ca8234",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/13-git-main/APKBUILD",
+        "sha256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02"
+      },
+      "runLiteralChanges": [
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "Exact14-file completion required",
+          "Exact 2-file completion required"
+        ],
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "musl",
+          "git"
+        ]
+      ],
+      "selected": [
+        {
+          "declaredSHA512": "89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a",
+          "filename": "git-daemon.initd",
+          "origin": "git"
+        },
+        {
+          "declaredSHA512": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+          "filename": "git-daemon.confd",
+          "origin": "git"
+        }
+      ],
+      "sourceSHA256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32",
+      "specificationSHA256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093"
+    },
+    "openssl": {
+      "allChecksumCount": 2,
+      "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "changedModuleConstants": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorImportedOrExecuted": false,
+      "count": 1,
+      "deferredToOtherProfile": [],
+      "deltaSHA256": "b259b5f10cc6d2af2705e8ed7a4a50f78259d102484cbb18daec0ea64d698b56",
+      "excluded": [
+        {
+          "archivePayloadOpened": false,
+          "classification": "ARCHIVE_DECLARATION",
+          "declaredSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+          "filename": "openssl-3.5.10.tar.gz",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        }
+      ],
+      "fixedAPIOrigin": "main/openssl",
+      "fullInitialLocalCount": 1,
+      "initialDeclaration": "source=\"https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz\n\tauxv.patch\n\t\"",
+      "initialDeclarationSHA256": "1e71f7c669691543c53cc4523ca83766a4da833730bb80dcf3ababcaf1628913",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Apache-2.0",
+          "name": "libcrypto3",
+          "version": "3.5.10-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Apache-2.0",
+          "name": "libssl3",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "installedVersion": "3.5.10-r0",
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 1,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "origin": "openssl",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-ff770f81-r1",
+      "pkgnameDeclarations": [
+        {
+          "endLine": 4,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "openssl",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=openssl",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 4
+        }
+      ],
+      "planSHA256": "5c690b778d5af355a39eeb7e6cb2d4e119a2ba1b4bcca8dd56620745252d9ea7",
+      "recipeIdentityVerified": true,
+      "recipeReference": {
+        "bytes": 7746,
+        "gitBlobID": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/APKBUILD",
+        "sha256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c"
+      },
+      "runLiteralChanges": [
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "Exact14-file completion required",
+          "Exact 1-file completion required"
+        ],
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "musl",
+          "openssl"
+        ]
+      ],
+      "selected": [
+        {
+          "declaredSHA512": "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62",
+          "filename": "auxv.patch",
+          "origin": "openssl"
+        }
+      ],
+      "sourceSHA256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688",
+      "specificationSHA256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+    },
+    "zstd": {
+      "allChecksumCount": 2,
+      "aportsRevision": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "changedModuleConstants": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorImportedOrExecuted": false,
+      "count": 1,
+      "deferredToOtherProfile": [],
+      "deltaSHA256": "6fa8ad0330ef469b8a0ddffeeb9883e2bcf2a724d52a5c830ba840c1c3b0ce2a",
+      "excluded": [
+        {
+          "archivePayloadOpened": false,
+          "classification": "ARCHIVE_DECLARATION",
+          "declaredSHA512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309",
+          "filename": "zstd-1.6.0.tar.gz",
+          "referencedCustodyEstablished": false,
+          "requestPrepared": false,
+          "sourceTokenExpansionPerformed": false
+        }
+      ],
+      "fixedAPIOrigin": "main/zstd",
+      "fullInitialLocalCount": 1,
+      "initialDeclaration": "source=\"zstd-$pkgver.tar.gz::https://github.com/facebook/zstd/archive/v$pkgver.tar.gz\n\tfix-32bit-multithread-tests_patch\n\t\"",
+      "initialDeclarationSHA256": "d875cc770ffea33a06e8c35cb7558060dd8c07f4623be1073b5f32f75dd018eb",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-3-Clause OR GPL-2.0-or-later",
+          "name": "zstd-libs",
+          "version": "1.6.0-r1"
+        }
+      ],
+      "installedVersion": "1.6.0-r1",
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 1,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "origin": "zstd",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-ff770f81-r1",
+      "pkgnameDeclarations": [
+        {
+          "endLine": 5,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "zstd",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=zstd",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 5
+        }
+      ],
+      "planSHA256": "4275d5b1af4a412a74c32edb949bf92003aaef1b02a8cc5a1751669f360b69cd",
+      "recipeIdentityVerified": true,
+      "recipeReference": {
+        "bytes": 2820,
+        "gitBlobID": "cb44eab538e38ea1c42a46b0487c6dab7dce930d",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/APKBUILD",
+        "sha256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4"
+      },
+      "runLiteralChanges": [
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "Exact14-file completion required",
+          "Exact 1-file completion required"
+        ],
+        [
+          "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        ],
+        [
+          "musl",
+          "zstd"
+        ]
+      ],
+      "selected": [
+        {
+          "declaredSHA512": "0dd23197fb6a4b4b64473e5a550e99dd4524117816cb084576c0e799d3dc947697e1966064c49c37e570c74b04691ac8c425610f087370ec0fca4db997dea97b",
+          "filename": "fix-32bit-multithread-tests_patch",
+          "origin": "zstd"
+        }
+      ],
+      "sourceSHA256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a",
+      "specificationSHA256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+    }
+  },
+  "reusedLedgerObservation": {
+    "canonicalReference": {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    "path": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/03-canonical-and-ledger-reference-records.json",
+    "sha256": "7511d1c4dff13e87e8c5342b405c2fae91570aecfb9199d2a5e0a44b361db588"
+  },
+  "schema": 1,
+  "scope": "Static AST/literal/data comparison of saved immutable text. No collector import, request, test, process query, preflight, native or archive operation.",
+  "selectedDistinctUnresolvedRows": 53,
+  "sourceCommit": "5773ba9be29a93161c055f54b399319abdff7986"
+}

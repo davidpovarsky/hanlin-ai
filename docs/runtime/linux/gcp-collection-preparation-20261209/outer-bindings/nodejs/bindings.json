@@ -1,0 +1,51 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualPathsCreatedOrProbed": false,
+  "closedSourcePeer": {
+    "bytes": 23399,
+    "copiedHere": false,
+    "filename": "nodejs-gcp-path-source-review.json",
+    "manifestSHA256": "61c38010ae6e816e61a68ad77207d136610411263c927e57468eb8d6e1d46ae9",
+    "sha256": "828b080ef7e55f2adc0cd0ca1c6afd5d72248e6b795c516c38d85c7ed2120cad"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4768,
+    "sha256": "b091706c8820c50f41d8de8e9e205f8a6e723eb054591c184b75a5bae6007bb2"
+  },
+  "privateOuter": {
+    "bytes": 4534,
+    "sha256": "e6edf51700f7b661e8baa92765358325f1193f76ff76597e70fa71ef499b1efb"
+  },
+  "schema": 1,
+  "sourceCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+  "sourceFiles": {
+    "collector": {
+      "bytes": 35306,
+      "commit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitBlobID": "c5c6b01b3e3cbb421f9b8649b79c9fa862fc9b8c",
+      "path": "docs/runtime/linux/nodejs-gcp-path-source-20261209/collect_nodejs_source.py",
+      "sha256": "e2f44b761fde004ed3d95884d13f166620982b97ed6926cf90eee3cb3628a64a"
+    },
+    "delta": {
+      "bytes": 1501,
+      "commit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitBlobID": "3aaf4cbdcfe08c52a14a6d42ac7bc0c151b805e7",
+      "path": "docs/runtime/linux/nodejs-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "7ebf4d96a8ae166c3adc4308d09ae563202c3acff7c08abc35c45ce4a3063932"
+    },
+    "plan": {
+      "bytes": 9027,
+      "commit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitBlobID": "e9d43d1d4b8843f40163e3c558530b97c24b31ed",
+      "path": "docs/runtime/linux/nodejs-gcp-path-source-20261209/plan.json",
+      "sha256": "3b46041bb677871fd7ce12123c118e799ff91e92f3054f3b0e6461d45c230aa6"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 1314,
+    "sha256": "e02045ecec1885874343f2702514a89678f128d8cb8a647e4091eefa7605ce76"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/nodejs-gcp-path-source-20261209"
+}

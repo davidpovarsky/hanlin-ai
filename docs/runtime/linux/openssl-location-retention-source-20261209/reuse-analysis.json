@@ -1,0 +1,210 @@
+{
+  "additionalBoundExplicit": {
+    "LocationValueUTF8Bytes": 8192
+  },
+  "allOriginalGlobalValuesExceptThreeIdentityPathsASTEqual": true,
+  "authenticatorByteASTEqual": true,
+  "collectAfterExactInsertionRemovalByteEqual": true,
+  "existingNumericCapsUnchanged": true,
+  "fixedIdentityChanges": [
+    {
+      "after": "/Users/m1/builds/hanlin-linux-openssl-location-retention-source-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-openssl-archive-source-ff770f81",
+      "occurrences": 1
+    },
+    {
+      "after": "docs/runtime/linux/openssl-location-retention-source-20261209",
+      "before": "docs/runtime/linux/openssl-archive-source-20261209",
+      "occurrences": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-openssl-archive-ff770f81-r1",
+      "occurrences": 1
+    },
+    {
+      "after": "UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE",
+      "before": "UNIT7_OPENSSL_ORIGINAL_SOURCE",
+      "occurrences": 1
+    }
+  ],
+  "fixedIdentitySites": 4,
+  "fullInverse": {
+    "equalsEntireOriginalSource": true,
+    "removeExactInsertionOnce": true,
+    "removeExactNewConstantOnce": true,
+    "restoredBytes": 30967,
+    "restoredSHA256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e",
+    "reverseFourIdentitiesOnceEach": true
+  },
+  "importsASTEqual": true,
+  "mainAfterSingleUnitStringReversalByteEqual": true,
+  "metadataInsertionUsesExistingWriteJsonAndSha": true,
+  "newConstant": {
+    "bytes": 8192,
+    "name": "LOCATION_CAP",
+    "source": "LOCATION_CAP = 8 * 1024"
+  },
+  "newIOLimit": "Private evidence writing consumes the original request timer and storage budget; an I/O failure may stop before body handling through the original exception path. No success equivalence is claimed in that failure case.",
+  "newStructuralBlock": {
+    "bytes": 2118,
+    "placement": "After original65536 header cap and original filtered-http receipt; before unchanged content-length/status/body checks.",
+    "sha256": "79a1c24a1c109da0239fa4a483d6fb080423360fe602bfde04a6378184312a15",
+    "within": "collect"
+  },
+  "original": {
+    "bytes": 30967,
+    "gitCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+    "logicalRecord": "original-collector",
+    "path": "docs/runtime/linux/openssl-archive-source-20261209/collect_openssl_source.py",
+    "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+  },
+  "original14HelperClassDefinitionsUnchanged": true,
+  "originalRequestAndConnectionExpressionsUnchanged": true,
+  "originalRequestDeadlineAndBodyLogicUnchanged": true,
+  "originalSafeHeaderAllowlistUnchanged": true,
+  "planChanges": {
+    "changedTopLevelKeys": [
+      "SQLiteProspectiveRowNotPromoted",
+      "collectorSHA256",
+      "currentAuthority",
+      "currentRootSuppliedAcceptedRows",
+      "currentRootSuppliedUnresolvedRows",
+      "failureDisposition",
+      "futureDispatch",
+      "historicalOriginalFailure",
+      "historicalOriginalPlanFlags",
+      "locationRetention",
+      "originalCustodyLineage",
+      "originalFrozenSource",
+      "outputDirectory",
+      "owner",
+      "proposedOuterDirectory",
+      "scopeLimitation",
+      "sourceBaseCommit",
+      "sourceQualification",
+      "sourceScopeSHA256",
+      "sourceTimeFieldsMeaning",
+      "state",
+      "storageDesign",
+      "unit"
+    ],
+    "newSHA256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1",
+    "originalSHA256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+  },
+  "proofScope": "Static source bytes, AST and fixed transformation only. No claim that the new block has run.",
+  "schema": 1,
+  "successorCollector": {
+    "bytes": 33152,
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "targetCodeImportedOrExecuted": false,
+  "targetTestsExecuted": false,
+  "unchangedDefinitions": [
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 34,
+      "name": "Refusal",
+      "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 85,
+      "name": "require",
+      "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 78,
+      "name": "utc",
+      "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 58,
+      "name": "sha",
+      "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 106,
+      "name": "git_blob",
+      "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 283,
+      "name": "git",
+      "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 479,
+      "name": "read_blob",
+      "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 443,
+      "name": "digest_file",
+      "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 305,
+      "name": "write_json",
+      "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 809,
+      "name": "storage_observation",
+      "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 520,
+      "name": "safe_name",
+      "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 456,
+      "name": "safe_link",
+      "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 1718,
+      "name": "physical_tar_inventory",
+      "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 6060,
+      "name": "inspect_archive",
+      "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 8408,
+      "name": "authenticate_references",
+      "sha256": "42e7338d2d5e252f59c48b782134b96af8a80321761f22e99f9132be060c1f46"
+    }
+  ]
+}

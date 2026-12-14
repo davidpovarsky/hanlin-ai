@@ -1,0 +1,77 @@
+{
+  "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+  "appendedSourceLoopEvaluated": false,
+  "appendedUpstreamPatchRowsUncollected": 3,
+  "archive": {
+    "bytes": 3419642,
+    "filename": "readline-8.3.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz",
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
+    "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+  },
+  "buildInputCompletenessEstablished": false,
+  "currentCustody": "UNIT7_PRIVATE_ORIGINAL_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "declaredFilename": "readline-8.3.tar.gz",
+  "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+  "distributionAllowed": false,
+  "installedPackageVersion": "8.3.3-r1",
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 36,
+    "archiveFilenameHintsWithoutCustodyBefore": 37,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 93,
+    "withReferencedCustodyBefore": 92,
+    "withoutReferencedCustodyAfter": 173,
+    "withoutReferencedCustodyBefore": 174
+  },
+  "noticeInventoryComplete": false,
+  "originPackage": "readline",
+  "originalSourceLedger": {
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "precedingAdditiveDelta": {
+    "bytes": 9468,
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+    "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+  },
+  "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+  "priorSnapshotModified": false,
+  "productAcceptance": false,
+  "receipt": {
+    "bytes": 6714,
+    "path": "capture/receipt.json",
+    "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+  },
+  "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+  "remainingReadlineRecipeInputs": [
+    {
+      "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+      "filename": "fix-ncurses-underlinking.patch"
+    },
+    {
+      "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+      "filename": "inputrc"
+    },
+    {
+      "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+      "filename": "readline83-001.patch"
+    },
+    {
+      "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+      "filename": "readline83-002.patch"
+    },
+    {
+      "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+      "filename": "readline83-003.patch"
+    }
+  ],
+  "schema": 1,
+  "sourceDeclarationsReparsed": false,
+  "sourceVersion": "8.3",
+  "staticLocalInputsUncollected": 2,
+  "type": "one_additive_archive_custody_row"
+}

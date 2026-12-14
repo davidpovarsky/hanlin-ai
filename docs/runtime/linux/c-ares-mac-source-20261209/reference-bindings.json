@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 1288,
+      "gitBlobID": "f3effc25ea65407d517e69bcf6fd835722691425",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/08-c-ares-main/APKBUILD",
+      "sha256": "c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40"
+    },
+    {
+      "bytes": 2150,
+      "gitBlobID": "0a458223f83acecd0a5123b98e269c9ac3f94a0e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/08-c-ares-main/response.body",
+      "sha256": "02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050"
+    },
+    {
+      "bytes": 1916,
+      "gitBlobID": "ea4b956314a1deea2a8f99fa05feddcc6d144e62",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/08-c-ares-main/response-receipt.json",
+      "sha256": "7a52bc15cf719a698e7ee7f11642266c564775ce0f4d1829e4a54ccef1929362"
+    },
+    {
+      "bytes": 701,
+      "gitBlobID": "360639551bb7de7c027fd43756691d2fba4ff377",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/08-c-ares-main/request.json",
+      "sha256": "93738035cb478800724f286547237bb227adac314afedda3dfb539dba689161c"
+    },
+    {
+      "bytes": 1336,
+      "gitBlobID": "08274b402a974df6ebf4e4a30d7b9cb1188d8172",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/08-c-ares-main/authenticated-source.json",
+      "sha256": "a78283f39fcc3dbcc147ab1fe3caf0a076b2fa281d0108421225631ea2de94c8"
+    },
+    {
+      "bytes": 5752,
+      "gitBlobID": "47d1dab6a762e266efcaa070d4b86a778df177c7",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/08-c-ares-main/lexical-declarations.json",
+      "sha256": "ba09692bb05973cee7c97bdabd746f4e1e632675aaddba0c1b5d936b521c9acf"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact original c-ares recipe/API and installed source-ledger Git blobs; no new request or recipe execution."
+}

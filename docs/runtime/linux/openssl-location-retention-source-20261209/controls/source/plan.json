@@ -1,0 +1,60 @@
+{
+  "collector": {
+    "bytes": 33152,
+    "commit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+    "path": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+    "scope": "Exact source binding only; target not imported or invoked during authoring.",
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "custodyAdded": 0,
+  "distributionAllowed": false,
+  "execution": "NOT_RUN",
+  "executionAuthority": "Root owns later concrete paths, bounded invocation and acceptance. This record does not authorize execution.",
+  "fixtureCountSemantics": "Eight unittest methods with parameterized subcases. No executed count or result exists.",
+  "fixtureStorage": "One scenario at a time. The largest generated body writes exactly 8388608 bytes to exercise the unchanged cap; physical allocation is unmeasured.",
+  "harness": {
+    "bytes": 28323,
+    "path": "test_openssl_location_retention.py",
+    "sha256": "2dae2303cb34f8d8aace7b1150ba8a9c7c40d02de639eb2c564bfca272e76995"
+  },
+  "invocationTemplate": [
+    "python3",
+    "<frozen-test_openssl_location_retention.py>",
+    "--run-controlled-fixtures",
+    "--collector",
+    "<exact-frozen-collect_openssl_source.py>"
+  ],
+  "limitations": [
+    "No real network, HTTP response, redirect destination, upstream archive, recipe/reference authentication or actual collector output is exercised.",
+    "The collector is loaded only in a future explicit invocation after exact size and SHA256 checks. Authoring used AST parsing only.",
+    "Original collect/write_json/digest comparison/archive inspector and all caps remain unchanged. A small authored USTAR/gzip fixture and its expected SHA512 are controlled inputs.",
+    "Authentication, free space, monotonic clock, alarm delivery, TLS and HTTPS are mocked. Real disk capacity and OS signal/timer delivery are not validated.",
+    "An OSError or original Refusal is injected through the owned trace stream. A zero-byte or partial private trace may remain until temporary-directory cleanup; no successful receipt identity is expected.",
+    "Location identities are UTF-8 of returned logical strings, not HTTP wire bytes or real-header/URL validity.",
+    "main, Git/recipe/API authentication, original outer/process cleanup, real deadlines, signature/product/distribution/legal acceptance remain outside the suite.",
+    "The historical seventeen HDR controls are source-pattern provenance only and are not rerun or transferred as acceptance."
+  ],
+  "originalDataAccess": "No actual destination, body, receipt, job, resource or process path was probed during preparation.",
+  "originalReferenceCoverage": "NOT_VALIDATED",
+  "productAcceptance": false,
+  "realArchive": "NOT_READ",
+  "realHTTP": "NOT_RUN",
+  "requiredStaging": "Exact collector file and an owned TMPDIR; no source or dependency edits.",
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceBaseCommit": "8bb2f747146ff7957c76c79c8ed1e6262258bf7c",
+  "stage": "SOURCE_ONLY_NOT_RUN",
+  "subjectCollectorCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+  "timeouts": "Original 120-second request and 570-second work timer arguments are recorded with a fake alarm. Root must supply a later real outer bound; no new process controller.",
+  "unchangedOriginalLimits": {
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "headerCharacterAccounting": 65536,
+    "locationValueUTF8Bytes": 8192,
+    "ownedStorageBytes": 100663296,
+    "requestSeconds": 120,
+    "totalSeconds": 600,
+    "workSeconds": 570
+  }
+}

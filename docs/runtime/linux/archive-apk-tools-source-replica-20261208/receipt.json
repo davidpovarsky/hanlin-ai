@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/apk-tools-v3.0.11-source.tar.gz",
+  "destinationAfter": {
+    "bytes": 406958,
+    "inode": 41480840,
+    "mtime_ns": 1796763707631520630,
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f"
+  },
+  "destinationPreflight": {
+    "freeBefore": 13229670400,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/apk-tools-v3.0.11-source.tar.gz"
+  },
+  "expected": {
+    "bytes": 406958,
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f"
+  },
+  "finishedAtUTC": "2026-12-08T21:01:51.056354+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-apk-tools-source-ff770f81-r1/apk-tools-v3.0.11.tar.gz",
+  "sourceAfter": {
+    "bytes": 406958,
+    "inode": 132676468,
+    "mtime_ns": 1796763414158272724,
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f"
+  },
+  "sourceBefore": {
+    "bytes": 406958,
+    "inode": 132676468,
+    "mtime_ns": 1796763414158272724,
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f"
+  },
+  "startedAtUTC": "2026-12-08T21:01:39.988564+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3187501
+}

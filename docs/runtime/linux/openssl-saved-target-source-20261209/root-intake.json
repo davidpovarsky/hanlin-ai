@@ -1,0 +1,235 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 3931,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "d14ac948dd4b35bbebe74f123f3061a5a5e29d62"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/README.md",
+      "sha256": "74cbb85b73433f682071e53e44ad5a191990a3a4c0cc875f4dfd32ce9ff97e34"
+    },
+    {
+      "bytes": 1208,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "a9582e69085377beb12dc0a8655692a0bda3af5e"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/authoring-history.json",
+      "sha256": "1658f560b051a1b3084a429c98f846c9d6104ba5bbb33cc97dc97763f6f9cb9f"
+    },
+    {
+      "bytes": 43194,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "a68de9ba1c1844649a409f4eb954fab749313ef2"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/collect_openssl_source.py",
+      "sha256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb"
+    },
+    {
+      "bytes": 14467,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "72f248da678872339c1ee8c3b1a612a547164e3f"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/collector-delta.patch",
+      "sha256": "5bff3f1af151b06030d55d6f59a206431763f4a87dd6ab8ecd7f0499f2654206"
+    },
+    {
+      "bytes": 1156,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "93299fc681869c77f1c14ddd2fb9aefe35758b31"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/coverage-assessment.json",
+      "sha256": "cc66321d39a6b0c54610156b6af5511da8b2ac31345493bb639c0e11e0f4027a"
+    },
+    {
+      "bytes": 2540,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "2ca7edcdbd0c26fcaf3ccbc8b2ff4f9abe3be7b5"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/fixture-controls.json",
+      "sha256": "c29283abdbd694032e0156e99c22f3a2502e785b4e8e1baea267e9bd3f426812"
+    },
+    {
+      "bytes": 1922,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "794ad6311dab950ff4cc6d4dbb4159866acd9e6a"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/lineage.json",
+      "sha256": "6c2078e84ca4d26b7d5b5adb88dc9fd60d6f2f0a509955e9842e58501659da8d"
+    },
+    {
+      "bytes": 2415,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "3cf957c0f9ad20f514158e53db6260bf74f41686"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/manifest.json",
+      "sha256": "c9bba1ded6a63c13148b7b99cc9d3fd5f5140223163d3392fc8cfe59ae46e293"
+    },
+    {
+      "bytes": 18823,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "def4d1bed60f5201413d3dee265839646dc5b891"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/plan-delta.patch",
+      "sha256": "9e305df2571c637157415d10378005f7b7a2d0fae7c659859f7655918252743b"
+    },
+    {
+      "bytes": 17975,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "bf351eb2add27cbb86048b3ce6fea25f2a6a7758"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/plan.json",
+      "sha256": "05dbdfbeb9ec9edf8e1b9ea35ef0eaa885f5bce3ec0c62a07f43798944a9b50a"
+    },
+    {
+      "bytes": 2706,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/reference-bindings.json",
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+    },
+    {
+      "bytes": 2257,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "79bea186aeef62ac52215323eb37883a00fa3742"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/reuse-analysis.json",
+      "sha256": "f8e6a0919cd2be4f9cfec717157f914e5ec1fa22dd5f2e8c696d90dc1ce96c0b"
+    },
+    {
+      "bytes": 3156,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "b220c445205e98d48bdffbc531c418fe9034464d"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/saved-target-chain.json",
+      "sha256": "ac40883bf80f7bc653b723ecf877e409567cfc04cb0a53602b87d66552cbab36"
+    },
+    {
+      "bytes": 2233,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "80f8c826a6bf9ea12d7c3f4039adce2734d4e66e"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/source-scope.json",
+      "sha256": "ef4d1d0ffbc71ed2bcc5dceb4177ccbda280c40b7db7cd3e87d116698486e98d"
+    },
+    {
+      "bytes": 13458,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "1c246f11e528311199aeb7277de71a65a288c709"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/source-transform.json",
+      "sha256": "7288868e2b433e96ff7343471088ff78f81e88ddea2a42a4151190c1888753f0"
+    },
+    {
+      "bytes": 22329,
+      "origin": {
+        "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+        "gitBlobID": "f2be05b5d6655492ec568b9c01b1a22bc104e205"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/test_saved_target_binding.py",
+      "sha256": "302e0f95eb995647bf008b589e418a8345ff90c2a3e2f34c5a93a1c9279bc9d6"
+    },
+    {
+      "bytes": 267,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/independent-review/manifest.json",
+      "sha256": "005a84dc748a190b30207dccbc3405d8bb73df3dab5df1f6788b91a9852e3c98"
+    },
+    {
+      "bytes": 25226,
+      "origin": {
+        "safeIndependentResultReview": "openssl-saved-target-source-review.json"
+      },
+      "path": "docs/runtime/linux/openssl-saved-target-source-20261209/independent-review/openssl-saved-target-source-review.json",
+      "sha256": "aeb4f189d5b073207754273fb0863841db591a7587ab94e5b50ee1060e2ba224"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "aeb4f189d5b073207754273fb0863841db591a7587ab94e5b50ee1060e2ba224",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "6932b89c7b65b3f2767a36b9bbf3ab538d83cf87",
+  "payloadBytes": 179263,
+  "payloadFiles": 18,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T13:04:43.356705+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualOperationAuthorizedByIntake": false,
+    "actualOperationExecuted": false,
+    "actualOutputOrOuterProbed": false,
+    "actualTargetValidityObserved": false,
+    "authorAndReviewerOnlyStaticStopsRetainedPrivately": true,
+    "authoredControlledMethods": 8,
+    "claimedExpiryCryptographicallyAuthenticated": false,
+    "collectorSHA256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb",
+    "compressedMiB": 64,
+    "controlledMethodsState": "NOT_RUN",
+    "exactSavedTargetDisposition": "NO_DISPATCH_EXPIRED_DECLARED_WINDOW",
+    "expandedMiB": 512,
+    "extraMarginMiB": 64,
+    "fallbacks": 0,
+    "fullInverseSteps": 14,
+    "harnessSHA256": "302e0f95eb995647bf008b589e418a8345ff90c2a3e2f34c5a93a1c9279bc9d6",
+    "maximumGETs": 1,
+    "newLiveTwoHopSuccessorRequiresSeparateSourceControlsAdmissionAndDispatch": true,
+    "originalCollectorInverseSHA256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
+    "originalImportsAuthenticatorResponseAndCleanupUnchanged": true,
+    "originalOperationsOrTestsReplayed": false,
+    "ownedMiB": 768,
+    "planSHA256": "05dbdfbeb9ec9edf8e1b9ea35ef0eaa885f5bce3ec0c62a07f43798944a9b50a",
+    "previousEightLocationControlsNotTransferredAsNewAcceptance": true,
+    "privateBindingBytes": 12610,
+    "privateBindingRecords": 4,
+    "redirects": 0,
+    "requestPathAndQueryBytes": 874,
+    "requestPathAndQuerySHA256": "361a54331e4d4ae70fcae85dec2b20bac1a3f8214d63d6eb57849e5cdfc2b26e",
+    "requestSeconds": 120,
+    "retries": 0,
+    "sourceTransportTruncationRecoveredFromSavedCompleteRowsAndFiveMissingTextsOnly": true,
+    "strictFullWindowChecksBeforeOutputAndBeforeGET": true,
+    "targetSHA256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab",
+    "targetUTF8Bytes": 918,
+    "unchangedDefinitions": 15
+  },
+  "schema": 1,
+  "sourceCommit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+  "sourceDirectParent": "b13283c817227a6b679132f668e5b32528afc761",
+  "sourceFiles": 16,
+  "status": "OPENSSL_EXACT_SAVED_TARGET_SOURCE_AND_PEER_RETAINED_NO_DISPATCH_EXPIRED_WINDOW_CONTROLS_NOT_RUN",
+  "unresolved": 29
+}

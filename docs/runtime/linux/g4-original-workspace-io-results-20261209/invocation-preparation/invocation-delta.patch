@@ -1,0 +1,26 @@
+--- closed-original-fetch-invocation.py
++++ prepared-original-workspace-io-invocation.py
+@@ -1,11 +1,11 @@
+ from pathlib import Path
+ import os,sys,json,hashlib,subprocess,datetime,time,signal,shutil,re,traceback
+-staging=Path('/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1');work=Path('/Users/m1/builds/hanlin-linux-g4-node-fetch-compatibility-ff770f81-r1');receipts=work/'receipts';profile=json.loads(sys.argv[1]);stem=profile['stem']
++staging=Path('/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1');work=Path('/Users/m1/builds/hanlin-linux-g4-node-workspace-io-ff770f81-r1');receipts=work/'receipts';profile=json.loads(sys.argv[1]);stem=profile['stem']
+ assert not work.exists()
+ work.mkdir();receipts.mkdir();(work/'tmp').mkdir();(work/'home').mkdir();(work/'npm-cache').mkdir()
+-(work/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da: original Fetch compatibility alternate-version evidence; root-owned\n')
++(work/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da: original Workspace I/O alternate-version evidence; root-owned\n')
+ for name in ['npm-user.config','npm-global.config']:(work/'home'/name).write_text('')
+-assert stem=='g4-node-fetch-compatibility'
++assert stem=='g4-node-workspace-io'
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p):
+  h=hashlib.sha256()
+@@ -45,7 +45,7 @@
+ command=['/usr/bin/nice','-n','19',str(node),'--test','--test-concurrency=1','--test-reporter=tap']
+ if profile.get('pattern'):command.append('--test-name-pattern='+profile['pattern'])
+ command.extend(str(test) for test in tests)
+-record={'schema':1,'operation':'ORIGINAL_NODE_HOST_FETCH_COMPATIBILITY_ALTERNATE_DESKTOP_VERSION_FIXTURE','profile':profile,'startedUTC':now(),'materializedHostRevision':m['hostRevision'],'currentQualifiedHostRevision':'3717cb0f5717e52983e36635a51e740339785aa1','hostTree':m['hostTree'],'latestSourceReconciliationSHA256':sha(reconciliation),'sourceManifestSHA256':sha(manifest),'sourceReviewSHA256':sha(review),'explicitAlternateDesktopVersionScope':True,'declared2450Acceptance':False,'freshOwnedWorkDirectory':str(work),'reusedReadOnlyStaging':str(staging),'actualDesktopNodeVersion':'24.22.1','declaredHostNodeVersion':'24.5.0','nodeSHA256':sha(node),'npmInstallOperationSHA256':sha(install),'command':command,'environment':env,'timeoutSeconds':180,'callerCancellationDeadlineSeconds':200,'initialFreeDiskBytes':free,'initialMemoryFreePercent':int(match.group(1)),'automaticRetry':False,'sourceTestsModified':False,'newTestHarness':False,'embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance':False,'performanceComparisonAcceptance':False,'status':'STARTED'}
++record={'schema':1,'operation':'ORIGINAL_NODE_HOST_WORKSPACE_IO_ALTERNATE_DESKTOP_VERSION_FIXTURE','profile':profile,'startedUTC':now(),'materializedHostRevision':m['hostRevision'],'currentQualifiedHostRevision':'3717cb0f5717e52983e36635a51e740339785aa1','hostTree':m['hostTree'],'latestSourceReconciliationSHA256':sha(reconciliation),'sourceManifestSHA256':sha(manifest),'sourceReviewSHA256':sha(review),'explicitAlternateDesktopVersionScope':True,'declared2450Acceptance':False,'freshOwnedWorkDirectory':str(work),'reusedReadOnlyStaging':str(staging),'actualDesktopNodeVersion':'24.22.1','declaredHostNodeVersion':'24.5.0','nodeSHA256':sha(node),'npmInstallOperationSHA256':sha(install),'command':command,'environment':env,'timeoutSeconds':180,'callerCancellationDeadlineSeconds':200,'initialFreeDiskBytes':free,'initialMemoryFreePercent':int(match.group(1)),'automaticRetry':False,'sourceTestsModified':False,'newTestHarness':False,'embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance':False,'performanceComparisonAcceptance':False,'status':'STARTED'}
+ write(stem+'-intent.json',record);(receipts/(stem+'-invocation.py')).write_bytes(Path(__file__).read_bytes())
+ sys.dont_write_bytecode=True;sys.path.insert(0,str(staging/'original-poc'));import vmm_driver
+ try:

@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "download-analysis-go.stderr": {
+      "sha256": "3301314107055adda08862ae7a24a69670b6a538f4b19bf2b5ac99c53bf4624e",
+      "sizeBytes": 476
+    },
+    "download-analysis-go.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "download-analysis-go.time": {
+      "sha256": "0e8359db818f8d5588133801e7c4ef78023ead435832cd10919354fbdc1c9293",
+      "sizeBytes": 777
+    }
+  },
+  "command": [
+    "curl",
+    "--fail",
+    "--location",
+    "--proto",
+    "=https",
+    "--proto-redir",
+    "=https",
+    "--tlsv1.2",
+    "--max-time",
+    "120",
+    "--max-filesize",
+    "68231011",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/go1.27.4.darwin-arm64.tar.gz",
+    "https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz"
+  ],
+  "compilerParallelism": 2,
+  "durationSeconds": 0.9362392919999999,
+  "finishedAtUTC": "2026-12-08T11:56:13.232904+00:00",
+  "nice": 10,
+  "returnCode": 0,
+  "startedAtUTC": "2026-12-08T11:56:12.296655+00:00",
+  "timedOut": false
+}

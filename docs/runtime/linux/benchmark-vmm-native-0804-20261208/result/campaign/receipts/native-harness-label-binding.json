@@ -1,0 +1,35 @@
+{
+  "actualPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "actualProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "actualRelease": "0.2.2026120804",
+  "behavioralUseOfRevisionLiteral": false,
+  "binarySHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+  "consumedReceiptSHA256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+  "historicalHarnessRevisionLiteral": "3ddefa0506f162e45c7191497f959726c9530334",
+  "literalDataflow": [
+    "prepare origin metadata only",
+    "benchmark result metadata only",
+    "separate soak result metadata; mode not invoked"
+  ],
+  "literalOccurrences": [
+    {
+      "line": 201,
+      "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+    },
+    {
+      "line": 273,
+      "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+    },
+    {
+      "line": 377,
+      "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+    }
+  ],
+  "mainSHA256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+  "rawLabelsRewritten": false,
+  "rootfsGuardPreserved": true,
+  "schema": 1,
+  "selection": "original .native(.swipterm); exact linked bytes, not the historical metadata label",
+  "singleUseRootGuardPreserved": true,
+  "status": "EXTERNALLY_AUTHENTICATED_0804_WITH_RETAINED_HISTORICAL_LABEL"
+}

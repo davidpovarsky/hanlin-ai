@@ -1,0 +1,152 @@
+{
+  "baseline": {
+    "bytes": 30650,
+    "commit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "behavioralTestsRun": false,
+  "collector": {
+    "bytes": 46798,
+    "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+  },
+  "collectorImported": false,
+  "collectorInvoked": false,
+  "immutableBlobDelta": "Only optional revision=REFERENCE plus using that fixed revision; normalized body is exact baseline. Each new fixed reference is bounded to its exact known byte length.",
+  "ledgerSchemaCorrection": {
+    "allOtherDefinitionCount": 17,
+    "allOtherDefinitionsByteAndASTIdentical": [
+      "StopOperation",
+      "DeadlineExceeded",
+      "require",
+      "sha",
+      "now",
+      "encoded",
+      "unique_json",
+      "EvidenceWriter",
+      "save",
+      "deadline_signal",
+      "cancellation_signal",
+      "arm",
+      "immutable_blob",
+      "authenticate_raw_body",
+      "request_once",
+      "run",
+      "main"
+    ],
+    "collectorImportedOrInvoked": false,
+    "historicalObjectAndSchemaBound": true,
+    "newConstant": "HISTORICAL_LEDGER_SCOPE",
+    "onlyChangedDefinition": "validate_spec",
+    "predecessorCollectorSHA256": "cd93f0ce42dca24186f7f2b56539f5b4f534fd9cd4ba893d82d01e3d4892a262",
+    "predecessorCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+    "rootIntake204AuthorityUnchanged": true,
+    "twoExactTextReversalsRecoverPredecessor": true
+  },
+  "modifiedDefinitions": [
+    "immutable_blob",
+    "validate_spec",
+    "request_once",
+    "run"
+  ],
+  "newRawDefinition": "authenticate_raw_body",
+  "profileCeiling14ExpectedCount": 9,
+  "removedAPISpecificDefinitions": [
+    "url_for",
+    "NoRedirect",
+    "authenticate_api"
+  ],
+  "runInvariantASTs": {
+    "appendStartedRow": true,
+    "closeoutDeadlineArming": true,
+    "exceptionHandler": true,
+    "finalTimerCancellation": true,
+    "perCandidateDeadlineBeforeAndAfterRequest": true,
+    "requestCounterIncrement": true,
+    "startDeadlineAndSignalSetup": true
+  },
+  "runTextRecoverableExactlyByReversingRecorded18Transforms": true,
+  "schema": 1,
+  "status": "SOURCE_ONLY_AST_AND_TEXT_PROOF_NOT_EXECUTION",
+  "unchangedDefinitionCount": 13,
+  "unchangedDefinitions": [
+    {
+      "astSHA256": "a44bb3e9c1f503555c9b2b839d997a47bce31aec1909be0c4abca539585831c6",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "StopOperation",
+      "sourceSHA256": "c4ca6ab305f11a87bae402571d9f5388b08de436b47e53bb8758bcccf6abc52e"
+    },
+    {
+      "astSHA256": "252e2e46f57a0c6ffdddfe2d1c5ac9ba8027acd7f069780128b62b261ea00fa9",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "DeadlineExceeded",
+      "sourceSHA256": "af2f6f9d5cefab3fd9acaee077f2116e86cc5981d49c01eeecfda404456be3fa"
+    },
+    {
+      "astSHA256": "5a3cfd98ec09e7f6280bdbf629b71f9c10f9dd3bc14b5b605d6ecc5b2563a7d7",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "require",
+      "sourceSHA256": "58f700bcf0bca772fc436766c7f8f34c62de3a5be604a23a60d846a39d333c06"
+    },
+    {
+      "astSHA256": "d551688a492a3e6577edc912ccdd132c850adaeb7dfb5b32afeb9a879aafb16d",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "sha",
+      "sourceSHA256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+    },
+    {
+      "astSHA256": "1cc5c01186a72665ac9c746e53518ea0e9381a39edef0d0620e69a86d5a802f2",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "now",
+      "sourceSHA256": "4947c8b7dae7be0e7963b915d710951c83b98a37e44432a37055d0bf3dd3eb9a"
+    },
+    {
+      "astSHA256": "4486cb8e567b50b0a622121a0e37c7d1cda43c4c068e70d9c1f40dfa80a580b2",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "encoded",
+      "sourceSHA256": "f6b494b44eb9a71d9d4cc957f84e0f7fb24e5a194a536683ca8599152319a385"
+    },
+    {
+      "astSHA256": "8f489182213cab07540993858ce157af4c33179bb1f4f1f3424eee6786a06e60",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "unique_json",
+      "sourceSHA256": "6db88cfb164949094ef90ce7b765b5efe8c5047679195cedd580fc5978baa1f9"
+    },
+    {
+      "astSHA256": "46fc9a7c76aa04daebbf8c46c97ad656334476ea01ac7a8e3c0b7411d0cf7304",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "EvidenceWriter",
+      "sourceSHA256": "0f3e1fea5c88e231b87c7af98d8e7f4cb8c80cab07cdf92b96cf54589bca945c"
+    },
+    {
+      "astSHA256": "c96668a54ae3a01bdeba45788f4dba6c34a2679bb013a73eab7e0dd6dd67078b",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "save",
+      "sourceSHA256": "fdebc59f79ab662b3e5639b3e41837e222e43b80ec044d95afce781094c1b184"
+    },
+    {
+      "astSHA256": "25399af02e012e7549a1325e251410e4b8a6271368f85d5b87d9299d03a6290a",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "deadline_signal",
+      "sourceSHA256": "11fe634ddbd2625e4f99a453212d259afdde253aaa5fc0bb004083e2b959877b"
+    },
+    {
+      "astSHA256": "2bd9984fb9481d249f1e004f77dba1a4e151d874ec5f3913d43b2ee73d03ca90",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "cancellation_signal",
+      "sourceSHA256": "1aa4b1e2d24b6b6ff87dd231d6ded3d1426b72549fb224c21515eef52fc0634d"
+    },
+    {
+      "astSHA256": "c4bb03ef2292816499bef998af8a3e385c001c05ddd9550f7f9ee593b38d5f8c",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "arm",
+      "sourceSHA256": "d5ee2c5af88ca3ae2fe0183e23535374f9d519112c54e0fa2281c19c1c181446"
+    },
+    {
+      "astSHA256": "3e69ff7f51eb5ca8b541fe6743eafc12edee8ec8f936cc8ba4df1aabf25868bb",
+      "byteAndASTIdenticalToUNIT6": true,
+      "name": "main",
+      "sourceSHA256": "aa857831eba72051cd1abea2fa26a8ff8857612b1b6ea74f596f24375623b530"
+    }
+  ]
+}

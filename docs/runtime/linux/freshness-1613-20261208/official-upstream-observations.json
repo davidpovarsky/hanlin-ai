@@ -1,0 +1,35 @@
+{
+  "atUTC": "2026-12-08T16:15:41.654399+00:00",
+  "observations": [
+    {
+      "command": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/releases/latest"
+      ],
+      "returncode": 0,
+      "stdout": "{\"url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/releases/473751750\",\"assets_url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/releases/473751750/assets\",\"upload_url\":\"https://uploads.github.com/repos/swipt-automation/SwiptermKit/releases/473751750/assets{?name,label}\",\"html_url\":\"https://github.com/swipt-automation/SwiptermKit/releases/tag/0.2.2026120804\",\"id\":473751750,\"author\":{\"login\":\"github-actions[bot]\",\"id\":41898282,\"node_id\":\"MDM6Qm90NDE4OTgyODI=\",\"avatar_url\":\"https://avatars.githubusercontent.com/in/15368?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/github-actions%5Bbot%5D\",\"html_url\":\"https://github.com/apps/github-actions\",\"followers_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/followers\",\"following_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/subscriptions\",\"organizations_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/orgs\",\"repos_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/repos\",\"events_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/github-actions%5Bbot%5D/received_events\",\"type\":\"Bot\",\"user_view_type\":\"public\",\"site_admin\":false},\"node_id\":\"RE_kwDOVzwi8c4cPODG\",\"tag_name\":\"0.2.2026120804\",\"target_commitish\":\"main\",\"name\":\"0.2.2026120804\",\"draft\":false,\"immutable\":false,\"prerelease\":false,\"created_at\":\"2026-12-08T13:08:36Z\",\"updated_at\":\"2026-12-08T13:08:39Z\",\"published_at\":\"2026-12-08T13:08:39Z\",\"assets\":[],\"tarball_url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/tarball/0.2.2026120804\",\"zipball_url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/zipball/0.2.2026120804\",\"body\":\"SwiptermKit 0.2.2026120804 (binary.b5c4478e10b3)\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/git/ref/tags/0.2.2026120804"
+      ],
+      "returncode": 0,
+      "stdout": "{\"ref\":\"refs/tags/0.2.2026120804\",\"node_id\":\"REF_kwDOVzwi8bhyZWZzL3RhZ3MvMC4yLjIwMjYxMjA4MDQ\",\"url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/git/refs/tags/0.2.2026120804\",\"object\":{\"sha\":\"12384d711b95fce50da5ec43acba78e3be45c0b6\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/git/commits/12384d711b95fce50da5ec43acba78e3be45c0b6\"}}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/git/ref/tags/binary.b5c4478e10b3"
+      ],
+      "returncode": 0,
+      "stdout": "{\"ref\":\"refs/tags/binary.b5c4478e10b3\",\"node_id\":\"REF_kwDOVzwi8b1yZWZzL3RhZ3MvYmluYXJ5LmI1YzQ0NzhlMTBiMw\",\"url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/git/refs/tags/binary.b5c4478e10b3\",\"object\":{\"sha\":\"3e36254af48c34214e739f5b5a0c09ae220a49ca\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/swipt-automation/SwiptermKit/git/commits/3e36254af48c34214e739f5b5a0c09ae220a49ca\"}}",
+      "stderr": ""
+    }
+  ]
+}

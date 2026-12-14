@@ -1,0 +1,62 @@
+{
+  "files": {
+    "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift": {
+      "bytes": 79714,
+      "sha256": "2c5c50ca46d15149f966e265e24ee77bb7836afe671fa8ddbd58a3c63b1166fc"
+    },
+    "Scripts/Runtime/linux-poc/compatibility_contract.py": {
+      "bytes": 20315,
+      "sha256": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e"
+    },
+    "Scripts/Runtime/linux-poc/compatibility_driver.py": {
+      "bytes": 20487,
+      "sha256": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c"
+    },
+    "Scripts/Runtime/linux-poc/test_compatibility.py": {
+      "bytes": 27591,
+      "sha256": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r4.json": {
+      "bytes": 4278,
+      "sha256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/README.md": {
+      "bytes": 4539,
+      "sha256": "c7845cd38ef95c61f599ad2f1cb70c6a9b4d87905679fa48020988e99dac44f5"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/original-query-binding.json": {
+      "bytes": 1868,
+      "sha256": "9d2c9880ae4c9380f1303ff37b93a48a37b658ab06caf322dd799994612889b5"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/pure-controls.json": {
+      "bytes": 3377,
+      "sha256": "b35c6ba7668880d598f6d72d8c0df359c2dc330b16b9a7a9066e03adf29a7ff8"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/pure-controls.stderr": {
+      "bytes": 1736,
+      "sha256": "a3f78eb67ff3337c186f9326ae4ef27d0074eb5d55781a6422d4fd762e1d590f"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/pure-controls.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch": {
+      "bytes": 12135,
+      "sha256": "9ff44ecfb4471a0ddb4da6600efb0d10ce51b7bb97bfc81df2470ed0b8f029ce"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-freeze.json": {
+      "bytes": 3052,
+      "sha256": "be3f9ecb00d32fb036e0fc9557388f1b7d0dacef751af7981945191cab0b2e5b"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-qualification.json": {
+      "bytes": 3165,
+      "sha256": "fa91c68d0315a36dbc3c3a9ab90f2db4e0da82b8a7283352328f58709d303641"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/staging-check.json": {
+      "bytes": 1130,
+      "sha256": "7dcebdcdc8a45dd9212be8daa40eed50ac3c03935831ab534846dea29b063f57"
+    }
+  },
+  "schema": 1,
+  "scope": "R4 source-only freeze; runtime not executed"
+}

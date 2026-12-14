@@ -1,0 +1,102 @@
+{
+  "actualAuthorization": false,
+  "anyLaterLimitFailureRemainsTerminal": true,
+  "capacityArithmetic": {
+    "additionalFreeMarginBytes": 67108864,
+    "collectorOwnEnvelopePlusMarginBytes": 1946157056,
+    "collectorOwnEnvelopePlusMarginMiB": 1856,
+    "compressedMiB": 160,
+    "expandedMiB": 1536,
+    "inventoryMiB": 8,
+    "listedStorageComponentsSumBytes": 1790967808,
+    "listedStorageComponentsSumMiB": 1708,
+    "noticeAggregateMiB": 4,
+    "originalAdditionalFreeMarginMiB": 64,
+    "ownedCapBytes": 1879048192,
+    "ownedCapMiB": 1792,
+    "remainingWithinOwnedCapBytes": 88080384,
+    "remainingWithinOwnedCapMiB": 84
+  },
+  "changedNumericConstants": [
+    {
+      "after": "COMPRESSED_CAP = 160 * MIB",
+      "afterBytes": 167772160,
+      "afterMiB": 160,
+      "before": "COMPRESSED_CAP = 8 * MIB",
+      "beforeBytes": 8388608,
+      "beforeMiB": 8,
+      "name": "COMPRESSED_CAP"
+    },
+    {
+      "after": "EXPANDED_CAP = 1536 * MIB",
+      "afterBytes": 1610612736,
+      "afterMiB": 1536,
+      "before": "EXPANDED_CAP = 64 * MIB",
+      "beforeBytes": 67108864,
+      "beforeMiB": 64,
+      "name": "EXPANDED_CAP"
+    },
+    {
+      "after": "STORAGE_CAP = 1792 * MIB",
+      "afterBytes": 1879048192,
+      "afterMiB": 1792,
+      "before": "STORAGE_CAP = 96 * MIB",
+      "beforeBytes": 100663296,
+      "beforeMiB": 96,
+      "name": "STORAGE_CAP"
+    }
+  ],
+  "declaredLengthRationale": {
+    "bodySizeActuallyMeasured": false,
+    "coversThatHistoricalDeclaration": true,
+    "futureResponseLengthPromised": false,
+    "historicalDeclaredBytes": 128969415,
+    "proposedCompressedCapBytes": 167772160
+  },
+  "expandedCapMeaning": "1536MiB is a finite root-selected admission ceiling, not an observed expanded size, compression ratio or proof of fit.",
+  "explicitRootRequestedRevision": true,
+  "newTestsForUnchangedLogicRequiredByThisPreparation": false,
+  "noAutomaticEscalationLoop": true,
+  "noFallbackOrAlternateArtifact": true,
+  "otherBoundsUnchanged": {
+    "SentinelSeconds": 660,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumArchivePathUTF8Bytes": 4096,
+    "maximumGETAttempts": 1,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedOutputPaths": 100,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerKILLGraceSeconds": 5,
+    "outerSeconds": 600,
+    "outerTERMGraceSeconds": 10,
+    "redirects": 0,
+    "requestSeconds": 120,
+    "retries": 0,
+    "workSeconds": 570
+  },
+  "rootSeparateAdmission": {
+    "collectorOwnSpaceCheckAloneIsNotRootAdmission": true,
+    "currentCapacityObserved": false,
+    "existing18GBHostFreeFloorRetained": true,
+    "floorEnforcementOwner": "Root must retain the existing floor with its original byte interpretation and fresh capacity/other-owner coordination; this source adds no substitute host gate.",
+    "freshInputAndResourceAuthorizationRequired": true,
+    "otherOwnersAndActiveWorkloadMustBeAccountedFor": true,
+    "requiredBeforeAnyActualOperation": true
+  },
+  "schema": 1,
+  "status": "SOURCE_ONLY_PROPOSED_FINITE_CAPACITY_NOT_ADMISSION",
+  "testsRun": 0,
+  "unknownLaterRefusalPoints": [
+    "Actual future HTTP status, declared length, received bytes, transfer completion and request deadline.",
+    "Original recipeSHA512 match, gzip/tar validity and exact expected archive root.",
+    "Expanded size including all headers and padding, physical and logical member counts.",
+    "Original path/link/type constraints,100 owned-output-path guard and4096-byte archive-path guard.",
+    "Notice count, individual and aggregate notice sizes and8MiB member inventory.",
+    "Actual owned allocation, disk availability, other-owner coordination and remaining570-second work budget."
+  ]
+}

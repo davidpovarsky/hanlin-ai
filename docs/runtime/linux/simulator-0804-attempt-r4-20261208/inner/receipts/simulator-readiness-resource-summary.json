@@ -1,0 +1,68 @@
+{
+  "caller_cancellation_callback_error": "TimeoutExpired: Command '['/usr/bin/du', '-sk', '/Users/m1/Library/Developer/CoreSimulator/Devices/9796432D-E3C2-4C16-B93F-2924DC8F9C28']' timed out after 3 seconds",
+  "cleanup": {
+    "complete": true,
+    "errors": [],
+    "finished_at": "2026-12-08T23:34:09.279729+00:00",
+    "frozen_cleanup": [
+      {
+        "pid": 42800,
+        "started": "Wed Dec 9 00:33:46 2026",
+        "status": "ORIGINAL_IDENTITY_GONE"
+      }
+    ],
+    "frozen_fallback_deadline_seconds": 4,
+    "last_recheck_at": "2026-12-08T23:34:09.265051+00:00",
+    "observed_identities": [],
+    "primary_deadline_seconds": 8,
+    "remaining": [],
+    "signals": [
+      {
+        "group": 42800,
+        "signal": 17
+      },
+      {
+        "pid": 42800,
+        "signal": 17,
+        "started": "Wed Dec 9 00:33:46 2026"
+      },
+      {
+        "pid": 42800,
+        "signal": 17,
+        "started": "Wed Dec 9 00:33:46 2026"
+      },
+      {
+        "group": 42800,
+        "signal": 9
+      }
+    ],
+    "started_at": "2026-12-08T23:34:07.602056+00:00",
+    "unresolved_frozen": []
+  },
+  "known_descendants": {},
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl bootstatus 9796432D-E3C2-4C16-B93F-2924DC8F9C28 -b",
+    "pgid": 42800,
+    "pid": 42800,
+    "ppid": 42466,
+    "rss_bytes": 11042816,
+    "started": "Wed Dec 9 00:33:46 2026"
+  },
+  "reason": "caller_cancellation_callback_error",
+  "samples": 5,
+  "samples_sha256": "859883196718b4dc9ce9c665437f1f6b2c177d4e11395c6c1fcfa71d185728cb",
+  "thread_closed": true
+}

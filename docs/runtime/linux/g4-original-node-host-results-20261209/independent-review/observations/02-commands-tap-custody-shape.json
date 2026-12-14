@@ -1,0 +1,1086 @@
+{
+  "correctionDecision": {
+    "actualPreviousFailure": "npm double-loading the same /dev/null config as global and user before config resolution",
+    "atUTC": "2026-12-09T01:07:37.154393+00:00",
+    "automaticRetry": false,
+    "correction": "Two distinct empty owned config files; same original npm/lock/source/guard/limits; no credential values or package substitutions.",
+    "explicitAttempt": 2,
+    "nodeModulesAbsentAndCacheEmpty": true,
+    "original162SourcesUnchanged": true,
+    "previousExit": 1,
+    "previousOperation": "g4-npm-install",
+    "schema": 1
+  },
+  "operations": [
+    {
+      "intentKeys": [
+        "actualDesktopNode",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "commandTimeoutSeconds",
+        "declaredHostNodeVersion",
+        "dependencyInstallScriptsAllowed",
+        "embeddedOrProductOrDistributionAcceptance",
+        "environment",
+        "hostRevision",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "nodeSHA256",
+        "npmPackageSHA256",
+        "npmVersion",
+        "operation",
+        "originalGuardSHA256",
+        "originalLauncherSHA256",
+        "retryCount",
+        "schema",
+        "sourceFilesBefore",
+        "sourceManifestSHA256",
+        "startedUTC",
+        "status",
+        "testsExecuted"
+      ],
+      "invocation": {
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "--prefix",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+          "--cache",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+          "--userconfig=/dev/null",
+          "--globalconfig=/dev/null",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--fetch-retries=0",
+          "--fetch-timeout=20000",
+          "--maxsockets=2"
+        ],
+        "duration_seconds": 0.24680058299999996,
+        "exit": 1,
+        "finished_at": "2026-12-09T01:03:42.282903+00:00",
+        "owned_pid": 99987,
+        "owned_process_group": 99987,
+        "started_at": "2026-12-09T01:03:42.036132+00:00",
+        "stderr_sha256": "250e369d730a46c4d41df37449a5c58c169b4b1d2ab546951a8bed0285805a95",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "timed_out": false,
+        "timeout_seconds": 180
+      },
+      "operationKeys": [
+        "actualDesktopNode",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "commandTimeoutSeconds",
+        "declaredHostNodeVersion",
+        "dependencyInstallScriptsAllowed",
+        "embeddedOrProductOrDistributionAcceptance",
+        "environment",
+        "error",
+        "errorType",
+        "finishedUTC",
+        "g4-npm-install-resource-summary.json",
+        "g4-npm-install-resources.jsonl",
+        "g4-npm-install.json",
+        "g4-npm-install.stderr.log",
+        "g4-npm-install.stdout.log",
+        "hostRevision",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "nodeSHA256",
+        "npmPackageSHA256",
+        "npmVersion",
+        "operation",
+        "originalGuardSHA256",
+        "originalLauncherSHA256",
+        "retryCount",
+        "schema",
+        "sourceFilesBefore",
+        "sourceManifestSHA256",
+        "startedUTC",
+        "status",
+        "testsExecuted",
+        "totalSeconds"
+      ],
+      "stderr": "Exit prior to config file resolving\ncause\ndouble-loading config \"/dev/null\" as \"global\", previously loaded as \"user\"\n",
+      "stem": "g4-npm-install",
+      "tapOrNpmStdout": "",
+      "terminalKeys": [
+        "job",
+        "ok"
+      ]
+    },
+    {
+      "intentKeys": [
+        "actualDesktopNode",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "commandTimeoutSeconds",
+        "declaredHostNodeVersion",
+        "dependencyInstallScriptsAllowed",
+        "embeddedOrProductOrDistributionAcceptance",
+        "environment",
+        "explicitAttempt",
+        "hostRevision",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "nodeSHA256",
+        "npmPackageSHA256",
+        "npmVersion",
+        "operation",
+        "originalGuardSHA256",
+        "originalLauncherSHA256",
+        "previousFailureRetained",
+        "retryCount",
+        "schema",
+        "sourceFilesBefore",
+        "sourceManifestSHA256",
+        "startedUTC",
+        "status",
+        "testsExecuted"
+      ],
+      "invocation": {
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "--prefix",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+          "--cache",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+          "--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+          "--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--fetch-retries=0",
+          "--fetch-timeout=20000",
+          "--maxsockets=2"
+        ],
+        "duration_seconds": 1.999255959,
+        "exit": 0,
+        "finished_at": "2026-12-09T01:07:39.265845+00:00",
+        "owned_pid": 1732,
+        "owned_process_group": 1732,
+        "started_at": "2026-12-09T01:07:37.266647+00:00",
+        "stderr_sha256": "6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e",
+        "stdout_sha256": "cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248",
+        "timed_out": false,
+        "timeout_seconds": 180
+      },
+      "operationKeys": [
+        "actualDesktopNode",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "commandTimeoutSeconds",
+        "declaredHostNodeVersion",
+        "dependencyInstallScriptsAllowed",
+        "embeddedOrProductOrDistributionAcceptance",
+        "environment",
+        "execution",
+        "explicitAttempt",
+        "finishedUTC",
+        "g4-npm-install-r2-resource-summary.json",
+        "g4-npm-install-r2-resources.jsonl",
+        "g4-npm-install-r2.json",
+        "g4-npm-install-r2.stderr.log",
+        "g4-npm-install-r2.stdout.log",
+        "hostRevision",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "installedLock",
+        "installedVersions",
+        "nodeSHA256",
+        "npmPackageSHA256",
+        "npmVersion",
+        "operation",
+        "originalGuardSHA256",
+        "originalHostLockSHA256After",
+        "originalLauncherSHA256",
+        "previousFailureRetained",
+        "retryCount",
+        "schema",
+        "sourceFilesAfterUnchanged",
+        "sourceFilesBefore",
+        "sourceManifestSHA256",
+        "startedUTC",
+        "status",
+        "testsExecuted",
+        "totalSeconds"
+      ],
+      "stderr": "npm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'hanlin-runtime-host@2.0.0',\nnpm warn EBADENGINE   required: { node: '24.5.0' },\nnpm warn EBADENGINE   current: { node: 'v24.22.1', npm: '11.19.1' }\nnpm warn EBADENGINE }\nnpm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm notice\nnpm notice New major version of npm available! 11.19.1 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+      "stem": "g4-npm-install-r2",
+      "tapOrNpmStdout": "\nadded 166 packages in 2s\n",
+      "terminalKeys": [
+        "job",
+        "ok"
+      ]
+    },
+    {
+      "intentKeys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "schema",
+        "sourceManifestSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "timeoutSeconds"
+      ],
+      "invocation": {
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+        ],
+        "duration_seconds": 1.6658708340000001,
+        "exit": 0,
+        "finished_at": "2026-12-09T01:13:22.284565+00:00",
+        "owned_pid": 2736,
+        "owned_process_group": 2736,
+        "started_at": "2026-12-09T01:13:20.618719+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "530b58f2ca8bc751ebac4898791bea2ddcc4db1504e67a50ffaf940da75ad058",
+        "timed_out": false,
+        "timeout_seconds": 180
+      },
+      "operationKeys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "execution",
+        "finishedUTC",
+        "g4-node-lifecycle-resource-summary.json",
+        "g4-node-lifecycle-resources.jsonl",
+        "g4-node-lifecycle.json",
+        "g4-node-lifecycle.stderr.log",
+        "g4-node-lifecycle.stdout.log",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "schema",
+        "sourceFilesAfterUnchanged",
+        "sourceManifestSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "tapSummary",
+        "timeoutSeconds",
+        "totalSeconds"
+      ],
+      "stderr": "",
+      "stem": "g4-node-lifecycle",
+      "tapOrNpmStdout": "TAP version 13\n# Subtest: actual Worker interruption retains its cause and full output through reopen\nok 1 - actual Worker interruption retains its cause and full output through reopen\n  ---\n  duration_ms: 30.48075\n  type: 'test'\n  ...\n# Subtest: explicit timeout retains partial output and is distinct from user cancellation\nok 2 - explicit timeout retains partial output and is distinct from user cancellation\n  ---\n  duration_ms: 1505.757458\n  type: 'test'\n  ...\n# Subtest: explicit cancellation terminates the actual worker and retains partial output\nok 3 - explicit cancellation terminates the actual worker and retains partial output\n  ---\n  duration_ms: 25.982583\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1607.807\n",
+      "terminalKeys": [
+        "ok",
+        "job"
+      ]
+    },
+    {
+      "intentKeys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "schema",
+        "sourceManifestSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "timeoutSeconds"
+      ],
+      "invocation": {
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs"
+        ],
+        "duration_seconds": 1.2069068330000001,
+        "exit": 0,
+        "finished_at": "2026-12-09T01:19:06.022708+00:00",
+        "owned_pid": 5019,
+        "owned_process_group": 5019,
+        "started_at": "2026-12-09T01:19:04.815862+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c574804c340bb5a989137ad3203179f57148e8f18e0b58fff1ebc3fdd682a3a4",
+        "timed_out": false,
+        "timeout_seconds": 180
+      },
+      "operationKeys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "execution",
+        "finishedUTC",
+        "g4-node-mcp-ordering-resource-summary.json",
+        "g4-node-mcp-ordering-resources.jsonl",
+        "g4-node-mcp-ordering.json",
+        "g4-node-mcp-ordering.stderr.log",
+        "g4-node-mcp-ordering.stdout.log",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "schema",
+        "sourceFilesAfterUnchanged",
+        "sourceManifestSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "tapSummary",
+        "timeoutSeconds",
+        "totalSeconds"
+      ],
+      "stderr": "",
+      "stem": "g4-node-mcp-ordering",
+      "tapOrNpmStdout": "TAP version 13\n# Subtest: a real Host POST header alone does not order an unentered stdin job before a later cancellation\nok 1 - a real Host POST header alone does not order an unentered stdin job before a later cancellation\n  ---\n  duration_ms: 212.231125\n  type: 'test'\n  ...\n# Subtest: joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation\nok 2 - joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation\n  ---\n  duration_ms: 188.2685\n  type: 'test'\n  ...\n# Subtest: joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation\nok 3 - joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation\n  ---\n  duration_ms: 190.522875\n  type: 'test'\n  ...\n# Subtest: false original cancellation ACK is resolved by the exact already-completed terminal journal\nok 4 - false original cancellation ACK is resolved by the exact already-completed terminal journal\n  ---\n  duration_ms: 180.097334\n  type: 'test'\n  ...\n# Subtest: an unknown status and failed original cancellation persistence do not create a usable terminal receipt\nok 5 - an unknown status and failed original cancellation persistence do not create a usable terminal receipt\n  ---\n  duration_ms: 178.281625\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 999.761625\n",
+      "terminalKeys": [
+        "ok",
+        "job"
+      ]
+    },
+    {
+      "intentKeys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "schema",
+        "sourceManifestSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "timeoutSeconds"
+      ],
+      "invocation": {
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+        ],
+        "duration_seconds": 0.7963847079999999,
+        "exit": 0,
+        "finished_at": "2026-12-09T01:20:13.220722+00:00",
+        "owned_pid": 5205,
+        "owned_process_group": 5205,
+        "started_at": "2026-12-09T01:20:12.424357+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "29cb3ff05fa93327078682b7c96cf8fd594f02610503c4f0d2d43c3a43494b4b",
+        "timed_out": false,
+        "timeout_seconds": 180
+      },
+      "operationKeys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "execution",
+        "finishedUTC",
+        "g4-node-typescript-resource-summary.json",
+        "g4-node-typescript-resources.jsonl",
+        "g4-node-typescript.json",
+        "g4-node-typescript.stderr.log",
+        "g4-node-typescript.stdout.log",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "schema",
+        "sourceFilesAfterUnchanged",
+        "sourceManifestSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "tapSummary",
+        "timeoutSeconds",
+        "totalSeconds"
+      ],
+      "stderr": "",
+      "stem": "g4-node-typescript",
+      "tapOrNpmStdout": "TAP version 13\n# Subtest: actual project compiler preserves >128 argv values, emits files and reports locked compiler identity\nok 1 - actual project compiler preserves >128 argv values, emits files and reports locked compiler identity\n  ---\n  duration_ms: 350.829084\n  type: 'test'\n  ...\n# Subtest: compiler diagnostics are preserved with actual failing exit and no emitted JavaScript\nok 2 - compiler diagnostics are preserved with actual failing exit and no emitted JavaScript\n  ---\n  duration_ms: 342.072542\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 745.825166\n",
+      "terminalKeys": [
+        "ok",
+        "job"
+      ]
+    }
+  ],
+  "privatePathRecords": [
+    {
+      "bytes": 3253,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-mcp-ordering-resource-summary.json",
+      "privateReason": "Raw child command contains ephemeral fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 3359,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-mcp-ordering-resources.jsonl",
+      "privateReason": "Raw child command contains ephemeral fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 2033,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/frames.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1514,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/host.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 13904,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/http.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 4488,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/ipc.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/382cbfd8-a5f9-409b-b3d7-9bfca2a78c01/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/382cbfd8-a5f9-409b-b3d7-9bfca2a78c01/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/382cbfd8-a5f9-409b-b3d7-9bfca2a78c01/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/41e71975-e57e-49ad-9b40-4b084f27553e/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/41e71975-e57e-49ad-9b40-4b084f27553e/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/41e71975-e57e-49ad-9b40-4b084f27553e/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/923e8816-baf9-4f67-80ce-7477d4a35b20/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/923e8816-baf9-4f67-80ce-7477d4a35b20/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/jobs/node/923e8816-baf9-4f67-80ce-7477d4a35b20/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 415,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/ownership.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 572,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/requests.ndjson",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/false-ack-terminal/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1720,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/frames.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1514,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/host.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 12230,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/http.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 4676,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/ipc.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/6393d2d0-6863-4049-a09e-f997067e9029/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/6393d2d0-6863-4049-a09e-f997067e9029/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/6393d2d0-6863-4049-a09e-f997067e9029/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/821db45b-d9aa-4e0d-8c6e-a124c731e5a9/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/821db45b-d9aa-4e0d-8c6e-a124c731e5a9/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/821db45b-d9aa-4e0d-8c6e-a124c731e5a9/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/8fa7ce11-5837-4638-a025-ca71f09092b8/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/8fa7ce11-5837-4638-a025-ca71f09092b8/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/jobs/node/8fa7ce11-5837-4638-a025-ca71f09092b8/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 415,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/ownership.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 537,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/requests.ndjson",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/header-is-not-submission/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 2404,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/frames.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1514,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/host.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 20804,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/http.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 7889,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/ipc.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/3b812393-dae9-4382-9510-793f88be49df/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/3b812393-dae9-4382-9510-793f88be49df/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/3b812393-dae9-4382-9510-793f88be49df/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/41c3f5e5-99ab-429e-a7a3-0b593bd271ce/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/41c3f5e5-99ab-429e-a7a3-0b593bd271ce/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/41c3f5e5-99ab-429e-a7a3-0b593bd271ce/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1348,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/469e543c-7ad9-4167-a39f-20b6b0e9ee23/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 391,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/469e543c-7ad9-4167-a39f-20b6b0e9ee23/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/469e543c-7ad9-4167-a39f-20b6b0e9ee23/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/893f4453-9ae8-4934-bb53-226cb044b2cd/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/893f4453-9ae8-4934-bb53-226cb044b2cd/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/893f4453-9ae8-4934-bb53-226cb044b2cd/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/95f65341-6e91-40ad-a569-7ae7d21d0cf8/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/95f65341-6e91-40ad-a569-7ae7d21d0cf8/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/jobs/node/95f65341-6e91-40ad-a569-7ae7d21d0cf8/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 503,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/ownership.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 741,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/requests.ndjson",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-cancel/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 2404,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/frames.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1514,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/host.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 21103,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/http.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 7967,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/ipc.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1418,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/001efea7-e313-4f50-87cf-a0639b5c03ae/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 391,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/001efea7-e313-4f50-87cf-a0639b5c03ae/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/001efea7-e313-4f50-87cf-a0639b5c03ae/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/0bd63283-943f-4a80-80e2-0211ca00b16b/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/0bd63283-943f-4a80-80e2-0211ca00b16b/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/0bd63283-943f-4a80-80e2-0211ca00b16b/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/41461f2e-a3fc-4792-94fe-65a3d2b20a83/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/41461f2e-a3fc-4792-94fe-65a3d2b20a83/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/41461f2e-a3fc-4792-94fe-65a3d2b20a83/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/de56addc-8649-4f2c-b7df-de48464c3a21/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/de56addc-8649-4f2c-b7df-de48464c3a21/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/jobs/node/de56addc-8649-4f2c-b7df-de48464c3a21/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 503,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/ownership.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 741,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/requests.ndjson",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/joined-interrupt/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1425,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/frames.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 1841,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/host.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 9935,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/http.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 3063,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/ipc.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/jobs/node/528a05a2-81fa-4d26-b12f-b064633475fa/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/jobs/node/528a05a2-81fa-4d26-b12f-b064633475fa/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/jobs/node/528a05a2-81fa-4d26-b12f-b064633475fa/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 952,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/jobs/node/b717ef96-aee8-4860-9386-36566bd6f20a/job.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/jobs/node/b717ef96-aee8-4860-9386-36566bd6f20a/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/jobs/node/b717ef96-aee8-4860-9386-36566bd6f20a/stdout.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 28,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/jobs/node/d7eb1cbb-595e-4e06-b223-94618f000a80/preexisting-owned-witness",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 371,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/ownership.json",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 406,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/requests.ndjson",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/mcp-evidence/missing-and-failed-ack/stderr.log",
+      "privateReason": "Original HTTP/IPC/journal/ownership evidence retained privately, including local fixture authorization material.",
+      "publicPath": null
+    },
+    {
+      "bytes": 14404,
+      "path": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-d691/commands/old-host-listing.stdout",
+      "privateReason": "Original raw Git tree bytes remain in source reconciliation custody.",
+      "publicPath": null
+    },
+    {
+      "bytes": 2481,
+      "path": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-d691/commands/old-host-tree-bytes.stdout",
+      "privateReason": "Original raw Git tree bytes remain in source reconciliation custody.",
+      "publicPath": null
+    }
+  ],
+  "scope": "Public actual argv/exit/TAP and private custody path classification only",
+  "toolchain": "{\"version\":\"v24.22.1\",\"arch\":\"arm64\",\"platform\":\"darwin\",\"versions\":{\"node\":\"24.22.1\",\"acorn\":\"8.18.0\",\"ada\":\"4.0.0\",\"amaro\":\"1.1.11\",\"ares\":\"1.34.9\",\"brotli\":\"1.2.0\",\"cldr\":\"48.0\",\"icu\":\"78.3\",\"llhttp\":\"9.4.3\",\"merve\":\"1.2.2\",\"modules\":\"137\",\"napi\":\"10\",\"nbytes\":\"0.1.4\",\"ncrypto\":\"0.0.1\",\"nghttp2\":\"1.70.0\",\"nghttp3\":\"\",\"ngtcp2\":\"\",\"openssl\":\"3.5.9\",\"simdjson\":\"4.6.11\",\"simdutf\":\"6.4.0\",\"sqlite\":\"3.53.4\",\"tz\":\"2026e\",\"undici\":\"7.30.1\",\"unicode\":\"17.0\",\"uv\":\"1.52.1\",\"uvwasi\":\"0.0.23\",\"v8\":\"13.6.233.17-node.58\",\"zlib\":\"1.3.2.1-motley-285e94b\",\"zstd\":\"1.5.7\"}}\n"
+}

@@ -1,0 +1,13 @@
+{
+  "atUTC": "2026-12-08T16:31:42.258395+00:00",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "status"
+  ],
+  "returncode": 0,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-08T16:31:42.252994+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"READY\", \"remote\": \"dev_archive_crypt:\", \"categories\": [\"IPA/\", \"archives/\", \"backups/\", \"builds/\", \"evidence/\"]}\n",
+  "stderr": "",
+  "uploadPerformed": false
+}

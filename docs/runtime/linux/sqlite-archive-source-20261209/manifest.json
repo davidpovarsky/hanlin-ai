@@ -1,0 +1,60 @@
+{
+  "baseCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "files": [
+    {
+      "bytes": 3191,
+      "path": "README.md",
+      "sha256": "fe1434010f660823278cea7d936b50c17f5d3e4a3093fa9f97b5c9e0f5fa4110"
+    },
+    {
+      "bytes": 9206,
+      "path": "authentication-template-delta.patch",
+      "sha256": "d2ae097842bd8beded7a794b24a5fe3f8725acb7f993f409ef815260b176cf04"
+    },
+    {
+      "bytes": 31756,
+      "path": "collect_sqlite_source.py",
+      "sha256": "f8114b7d82e808d926a9daab54b47aedae35127b547fc03e1cc0e5597b69396d"
+    },
+    {
+      "bytes": 14607,
+      "path": "collector-delta.patch",
+      "sha256": "456239137c09d198ff1c9fbf79c46b7a80411eacf42ada3eb271981cd5bfd5f3"
+    },
+    {
+      "bytes": 8430,
+      "path": "plan.json",
+      "sha256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a"
+    },
+    {
+      "bytes": 3350,
+      "path": "preparation.json",
+      "sha256": "8ee1b6ef905ac36e8807cb531b40649352d1f11253724cc0c5d6f3a16cdebf18"
+    },
+    {
+      "bytes": 14762,
+      "path": "qualification-bindings.json",
+      "sha256": "d96b1e81ed2c367152d53cc099edb70fcc747bd6d6d9994dbf610bfcb768a251"
+    },
+    {
+      "bytes": 2690,
+      "path": "reference-bindings.json",
+      "sha256": "de9edb6e2f8545c29ae61180759192a465766c2d727b491017970a3646bf33d6"
+    },
+    {
+      "bytes": 5117,
+      "path": "reuse-analysis.json",
+      "sha256": "5aebb17636e006fdf4dae0b500892ea8a020b38b811022b502fb2cd847ba1ffb"
+    },
+    {
+      "bytes": 4577,
+      "path": "source-scope.json",
+      "sha256": "14f357d9dbba873c48c58144e3030502fd92d8317d40b7d3384799e0a1636d10"
+    }
+  ],
+  "newCustodyRows": 0,
+  "payloadBytes": 97686,
+  "payloadFiles": 10,
+  "schema": 1,
+  "scope": "Frozen SQLite source/profile only; no collection or acceptance."
+}

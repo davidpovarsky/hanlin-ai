@@ -1,0 +1,256 @@
+{
+  "authorityContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Explicit root handoff only; no ledger reconstruction or new canonical query.",
+    "denominator": 266,
+    "newRows": 0,
+    "qualifiedRows": 238,
+    "releaseStatusFromRootHandoff": "RELEASED",
+    "remainingRows": 28
+  },
+  "classification": "CLOSED_FAILED_PARTIAL_COMPRESSED_RESPONSE_NOT_QUALIFIED_ARCHIVE",
+  "executionOutputIdentities": {
+    "collectorStderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collectorStdout": {
+      "bytes": 5867,
+      "sha256": "6ab8c63a0c5b2e832a2d5a80e27d4665d862496ef465f21370ef55a8076cba30"
+    },
+    "receiptIdentityFromStdout": {
+      "bytes": 6521,
+      "sha256": "0c35b4a0feb52bee466ca66cc62ce7a8737949a3dcd48ddff344ab9c59af0e04"
+    }
+  },
+  "limits": [
+    "This is one preserved FAILED actual. HTTP 200 after the allowed redirect does not establish a complete or qualified archive.",
+    "The retained response is an 8 MiB partial prefix. Neither its SHA256 nor its computed partial SHA512 proves the full recipe archive checksum, complete EOF, gzip CRC/length or archive structure.",
+    "The original one exact 302 follow is preserved as recorded metadata. No Location value, raw header set, private hop trace or destination policy was read or newly qualified by this author.",
+    "No archive, body, inventory or notice payload was read or rehashed. Only the six saved execution records supplied actual evidence.",
+    "Reference-authentication metadata describes an unobserved fixed archive-root policy candidate; no explicit builddir or observed archive root is inferred.",
+    "Source custody, complete build inputs, notice completeness, license/legal, signature, native execution, product and distribution acceptance are not established.",
+    "The source and plan unchanged flags and two known-leader/group absence samples are retained as recorded. No fresh process query, host-wide or complete-descendant closure, cleanup or reclaimed capacity is inferred.",
+    "Original timings and storage counters are observations of this closed run, not performance benchmarks, hard quotas, continuous resource guarantees or new admission.",
+    "No automatic cap increase, retry, fallback, source change or new actual is authorized by this cohort. Root retains sole intake and actual authority."
+  ],
+  "nonExecution": {
+    "archiveMembersExtracted": 0,
+    "nativeExecutions": 0,
+    "packageInstallations": 0
+  },
+  "originalOuter": {
+    "actions": [],
+    "elapsedSeconds": 2.0235703620128334,
+    "exitCode": 1,
+    "finishedUTC": "2026-12-10T05:04:25.746303+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "schema": 1,
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T05:04:23.722714+00:00",
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_SIMDJSON_ORIGINAL_RELEASE_ARCHIVE_GCP_PATH_R1"
+  },
+  "originalProvider": {
+    "created_at": 1796879063.5585756,
+    "duration_s": 2.18,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-10T05:04:25.764484+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-10T05:04:23.581770+00:00",
+    "status": "failed",
+    "timeout_s": 660
+  },
+  "originalReceipt": {
+    "archiveGitRevisionAsserted": false,
+    "distributionAllowed": false,
+    "elapsedSeconds": 1.743629866046831,
+    "failure": {
+      "message": "compressed cap reached without exact declared completion",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-10T05:04:25.695599+00:00",
+    "outputCreatedByThisInvocation": true,
+    "productAcceptance": false,
+    "requestStartedUTC": "2026-12-10T05:04:24.130725+00:00",
+    "schema": 1,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "sourceGitRevision": null,
+    "sourceVersion": "5.2.0",
+    "startedUTC": "2026-12-10T05:04:23.952051+00:00",
+    "status": "FAILED",
+    "unit": "UNIT7_SIMDJSON_ORIGINAL_RELEASE_ARCHIVE_GCP_PATH_R1",
+    "workElapsedSeconds": 1.6977781330933794,
+    "workFinishedUTC": "2026-12-10T05:04:25.649752+00:00"
+  },
+  "partialResponseBody": {
+    "classification": "PARTIAL_COMPRESSED_RESPONSE_PREFIX",
+    "completeEOFEstablished": false,
+    "digestScope": "Both recorded digests describe only the retained partial response prefix. The SHA512 field is not proof of the recipe checksum for a complete archive.",
+    "payloadOpenedOrRehashedByAuthor": false,
+    "qualifiedWholeArchive": false,
+    "recordedIdentity": {
+      "bytes": 8388608,
+      "sha256": "4c12719734cfe39663b1d9e7e85d2cbd35d78b04abb17e343cc82d54337e2dd5",
+      "sha512": "03462f6a38206b8eaecbb73100a68d474a7a04a4ff3c7b9264fef2101003d49cf27efe5ff20517997f62590f2d47a1d6047e60aa014ddddc688378c8bdab05f3"
+    }
+  },
+  "privateHopTraceMetadata": {
+    "bytes": 2024,
+    "identityBasis": "Copied only from the saved receipt; the private trace file, Location value and raw headers were not opened or hashed by this author.",
+    "privateOnly": true,
+    "sha256": "873b6349749eacaa534eb93c294c1cfb2601e98ef5ec43d68a23fa8861f45d3c"
+  },
+  "providerEmbeddedOuterTiming": {
+    "elapsedSeconds": 2.0235703620128334,
+    "exitCode": 1,
+    "finishedUTC": "2026-12-10T05:04:25.746303+00:00",
+    "startedUTC": "2026-12-10T05:04:23.722714+00:00",
+    "unit": "UNIT7_SIMDJSON_ORIGINAL_RELEASE_ARCHIVE_GCP_PATH_R1"
+  },
+  "recordType": "DERIVED_SAFE_PROJECTION_OF_SIX_CLOSED_ORIGINAL_RECORDS",
+  "savedClosure": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "knownProcessScopeSamples": [
+      {
+        "atUTC": "2026-12-10T05:05:59.040314+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      },
+      {
+        "atUTC": "2026-12-10T05:06:00.040505+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      }
+    ],
+    "newCustodyRows": 0,
+    "nextActualRequiresFreshAdmission": true,
+    "originalFailurePreserved": true,
+    "originalOuterActions": [],
+    "providerExitCode": 1,
+    "providerStatus": "failed",
+    "signalsDeliveredByRoot": 0,
+    "status": "CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT"
+  },
+  "savedFinalStorageObservation": {
+    "allocatedBytes": 8413184,
+    "logicalBytes": 8401949
+  },
+  "savedReferenceAuthentication": {
+    "aportsRevision": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+    "archiveRootObserved": false,
+    "archiveRootPolicyKind": "UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE",
+    "archiveRootPolicyMeaning": "The pinned recipe has no explicit builddir. The fixed simdjson-5.2.0 root is an unobserved source-policy hypothesis; unchanged archive inspection must refuse any other root.",
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4",
+    "expectedArchiveRoot": "simdjson-5.2.0",
+    "explicitBuilddirAbsentInPinnedRecipe": true,
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0 OR MIT",
+        "name": "simdjson",
+        "version": "5.2.0-r0"
+      }
+    ],
+    "literalSubstitution": {
+      "archiveVersion": "5.2.0",
+      "operation": "Replace exactly two occurrences of the one fixed literal pkgver=5.2.0 in the complete pinned original URL token. No shell evaluation or dynamic source resolver.",
+      "pkgver": "5.2.0",
+      "shellEvaluated": false
+    },
+    "officialRecipeResponseSHA256": "c84cacc6dc71856c00fbcabf07d2490cb2125d97d535f3f0f6417f136a4fb1bd",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "5.2.0",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "schemaVersion": 1,
+  "sourceBindings": {
+    "collectorSHA256": "a0498b6616b42713c3c938d42412292deeeb82bd394b20ac5ebf66d23bb4517f",
+    "independentSourceReviewSHA256": "6505e67845743eea450bd0a29e501a2b671caf1bbe38124027a30fe3fda637ed",
+    "planSHA256": "7ef45b5506516bc3bbe83be83db3cbbf587c6133b81560f5a8e45647c3a62a26",
+    "sourceAndPlanUnchanged": true,
+    "sourceCommit": "6e950e327e2c5529a568ac9d8ce75cc7fc396fd1"
+  },
+  "stageDisposition": {
+    "archiveInspection": "NOT_REACHED",
+    "basis": "Root closed-operation handoff, consistent with the exact cap refusal and partial-body receipt; no original collector was replayed.",
+    "gzipCRCAndLengthCheck": "NOT_REACHED",
+    "logicalInventoryAndNotices": "NOT_REACHED",
+    "originalCompressedCap": "8 MiB, unchanged",
+    "partialSHA512ComputationIsDistinctFromWholeArchiveVerification": true,
+    "recipeWholeArchiveSHA512Comparison": "NOT_REACHED"
+  },
+  "subject": "Original simdjson release-archive compressed-cap failure",
+  "transport": {
+    "finalResponse": {
+      "entityBytesOnlyNotHTTPFraming": true,
+      "reason": "OK",
+      "redirectsFollowed": 1,
+      "status": 200
+    },
+    "hopSummaries": [
+      {
+        "decision": "ALLOW_EXACT_LOCATION_FOR_NEXT_ATTEMPT",
+        "elapsedSeconds": 0.28548044490162283,
+        "finishedUTC": "2026-12-10T05:04:24.416191+00:00",
+        "headersSHA256": "65edc33319f332ae4eb762a016542d76ab1e6912cd117dec6fd3d760d79dff5f",
+        "index": 0,
+        "locationBytes": 69,
+        "locationFieldCount": 1,
+        "locationSHA256": "6f6a7fd8c9e44d99c6d1cc285b91529b881c62be5483423e227801546dac0d74",
+        "requestStartedUTC": "2026-12-10T05:04:24.130725+00:00",
+        "requestURLSHA256": "a0f397a8fc69042b67f2587816721bbb196483f8710699015d1bc86d733ebc2f",
+        "responseReceived": true,
+        "responseReceivedUTC": "2026-12-10T05:04:24.415957+00:00",
+        "status": 302
+      },
+      {
+        "decision": "FINAL_HTTP200_STREAM",
+        "elapsedSeconds": 1.2320970869623125,
+        "failureType": "Refusal",
+        "finishedUTC": "2026-12-10T05:04:25.648275+00:00",
+        "headersSHA256": "804c43457672a4dc52fb687e7cbf5c8a16a4aaaa849202fcad93ee558ad92da3",
+        "index": 1,
+        "locationFieldCount": 0,
+        "requestStartedUTC": "2026-12-10T05:04:24.416203+00:00",
+        "requestURLSHA256": "6f6a7fd8c9e44d99c6d1cc285b91529b881c62be5483423e227801546dac0d74",
+        "responseReceived": true,
+        "responseReceivedUTC": "2026-12-10T05:04:24.646498+00:00",
+        "status": 200
+      }
+    ],
+    "maximumRedirects": 1,
+    "maximumRequests": 2,
+    "redirectsFollowed": 1,
+    "requestCount": 2,
+    "requestCountSemantics": "At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives",
+    "responseFraming": {
+      "basis": "Classification of the saved safe-header list only; raw headers are omitted. No complete raw-wire-header or transfer-size inference is added.",
+      "chunkedTransferCodingRecorded": true,
+      "contentLengthFieldRetainedInReceipt": false
+    },
+    "retries": 0,
+    "substitutions": 0
+  }
+}

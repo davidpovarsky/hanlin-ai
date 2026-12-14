@@ -1,0 +1,299 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 2141,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "a38497ee57cbf97b3da7ee8b09d25760fd22fd7b"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/README.md",
+      "sha256": "ae5bb80fbe46c5d99706a29621a45fc33b9f046a2040d1e6f20aa0a0b0e3974c"
+    },
+    {
+      "bytes": 10840,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "add898d35dc36df389981b4f2c183d88f210a68a"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/authenticator-delta.patch",
+      "sha256": "cdbccd696a6b5cfd66508318cc5b354eebd06f1eb46af702bc6e32414e4dcb78"
+    },
+    {
+      "bytes": 38785,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "0ec57a7b9c122152fad3418175d5065a3660095a"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/collect_brotli_source.py",
+      "sha256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007"
+    },
+    {
+      "bytes": 14944,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "f62064fca2024f50c78b13ef90fbf52ee32a1339"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/collector-delta.patch",
+      "sha256": "3e38fad4bd2926102c83eec67e92548fdb65713f48d59e5dbdb5f6af6446c104"
+    },
+    {
+      "bytes": 1023,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "a6b10659eb90f37a9ad6bd63b676a139bcaf05ea"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/controlled-fixture-reuse.json",
+      "sha256": "d58c3f051ee8e74fbc9831b9b81ccd33c03b641cf73f0315e402328777282615"
+    },
+    {
+      "bytes": 2723,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "d868080e354a464fc46ed24f608adc4b7b739115"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/fixed-source-policy.json",
+      "sha256": "e47d267868218f8b6bc903acf3a8ce5fb56573b6311a8c5c6ae80c0f7832202c"
+    },
+    {
+      "bytes": 6108,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "87e752ab444832c6601b26fcfb7410be0714cb07"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/historical-metadata.json",
+      "sha256": "4627bb2f3f3a42194d5dd6fc9017f3445ef8d16e23818b9d7a08f6abb81292d6"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 2936,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "ee9c789b6636b90a6d9b9143fc2cf85023dcf355"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/manifest.json",
+      "sha256": "018963373c8e47a478c5a6f93987ffe31de09fc3c93b2c86f35ca83ffeaf0057"
+    },
+    {
+      "bytes": 9332,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "c6f3be6f75024eb2840b3620b4e176b8fa1fef8d"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/plan.json",
+      "sha256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356"
+    },
+    {
+      "bytes": 2717,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "7889f42169ada717a91b3da8da87921755fddda5"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/reference-bindings.json",
+      "sha256": "1f32b826256edeafd7cf2947d72d5cec888b75f324193a0b067d3d053e74668a"
+    },
+    {
+      "bytes": 5590,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "bb03e660739cfe4173c04d14549d31c67c7a2352"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/source-bindings.json",
+      "sha256": "fe3db639d11475e76ecf10e6f9bd541151f2aaebb2d585eb75c94698b47748c4"
+    },
+    {
+      "bytes": 26285,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "2320e67881710c159f58d6aaad183dcfa092efd8"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/source-reuse-analysis.json",
+      "sha256": "c637bc51b1de20b64cab72f1c28ea364f198cc2b257c4f4a9883dd7d4ebdfbaf"
+    },
+    {
+      "bytes": 3627,
+      "origin": {
+        "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+        "gitBlobID": "e039b0b8d8a0f9c635d88fd303d4fd7c9bfef2ea"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/source-scope.json",
+      "sha256": "12eed780cbb99eb700b5b6ee7f4e62e0d3ffd5ce3552124e1f2156f45650bbb5"
+    },
+    {
+      "bytes": 27450,
+      "origin": {
+        "safeIndependentResultReview": "brotli-gcp-source-review.json"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/independent-review/brotli-gcp-source-review.json",
+      "sha256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8"
+    },
+    {
+      "bytes": 266,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/independent-review/manifest.json",
+      "sha256": "7d29190f48679af2da6c4d346dbf10df4469e87c3173e65166e638a76bd85b2a"
+    },
+    {
+      "bytes": 1178,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/README.md",
+      "sha256": "adc3b9504089333f7e3b2df83f5847f03ca828e3cd4fcfdc9745d69b4567efdb"
+    },
+    {
+      "bytes": 4147,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/bindings.json",
+      "sha256": "d711bfbd42239b325512f9338e50fdc6b529c37941f21fe2762850e056b4cba4"
+    },
+    {
+      "bytes": 2676,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/lineage.json",
+      "sha256": "1b3ec2de2d5167e42f354a0932c2c85f670347ad36a5732b282ca30b70689f52"
+    },
+    {
+      "bytes": 1580,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/manifest.json",
+      "sha256": "cd5a07c361565bc93847a6abc49c12ca6ae70218ad7f76f2631552463aa4ecdb"
+    },
+    {
+      "bytes": 730,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/no-run-qualification.json",
+      "sha256": "539ece5b43e35b4ca8e7152467932d1c3d6dceea4ea1ba9a335bf8bf02582897"
+    },
+    {
+      "bytes": 2592,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/plan.json",
+      "sha256": "7b962bf53e1f616a84d96d5fe3f3ba51bb3330eacc25b6f00ee6383a9f6af79b"
+    },
+    {
+      "bytes": 1417,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/preparation.json",
+      "sha256": "f830bf6b1eb21fdcc83a27535222411a8142d34dfba7f23bbbfb24a1d4691cd4"
+    },
+    {
+      "bytes": 1362,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/gcp-outer-source/reuse-analysis.json",
+      "sha256": "2437438b1de71bda77b42e14d5392145ee5090b292cc869a1c4281987375fbbc"
+    },
+    {
+      "bytes": 16550,
+      "origin": {
+        "safeRetainedEvidence": "Exact independently reviewed original two-profile structural source report and file-key manifest; complete manifest correspondence root-verified before intake"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/two-profile-outer-structural-review/brotli-zstd-gcp-outers-structural-source-review.json",
+      "sha256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+    },
+    {
+      "bytes": 284,
+      "origin": {
+        "safeRetainedEvidence": "Exact independently reviewed original two-profile structural source report and file-key manifest; complete manifest correspondence root-verified before intake"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/two-profile-outer-structural-review/manifest.json",
+      "sha256": "e488ca58f623d89a6d779183147a9a27d4274c769d83c2ad9fb49f46e9de268f"
+    },
+    {
+      "bytes": 11125,
+      "origin": {
+        "safeRetainedEvidence": "Exact independently reviewed final digest-binding source report and file-key manifest; complete manifest correspondence root-verified before intake"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/two-profile-outer-final-binding-review/brotli-zstd-gcp-outers-final-binding-review.json",
+      "sha256": "1941c7567160b594d4c328ba49d399f2e4cd9ecb6241ff1210e95cc619d507a4"
+    },
+    {
+      "bytes": 272,
+      "origin": {
+        "safeRetainedEvidence": "Exact independently reviewed final digest-binding source report and file-key manifest; complete manifest correspondence root-verified before intake"
+      },
+      "path": "docs/runtime/linux/brotli-gcp-source-20261209/two-profile-outer-final-binding-review/manifest.json",
+      "sha256": "1f61978b8fb158f77b32224d02e0502bee35e3d26eb2fbcfeab5d5793b475d88"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+  "payloadBytes": 214106,
+  "payloadFiles": 28,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T17:40:46.417725+00:00",
+  "reviewFindings": [
+    {
+      "classification": "QUALIFICATION_LIMIT_NOT_RUNTIME_FAILURE_FOR_THIS_PROFILE",
+      "finding": "Closed original Ada Mac operation later refused its bare/dotted notice selector despite checksum-verified archive containing hyphenated license filenames. This source retains the same original inspector; no archive fit or notice success for this profile is implied, and no guard or historical source was changed."
+    }
+  ],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "GCPStaging": "NOT_PERFORMED",
+    "actualArchive": "NOT_RUN",
+    "collectorSHA256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007",
+    "combinedPeerCanonicalPrefix": "docs/runtime/linux/brotli-gcp-source-20261209",
+    "combinedPeersRetainedOnceUnderBrotli": true,
+    "exactTransferAndOriginalFullGitAuthorityStillRequired": true,
+    "finalBindingPeerSHA256": "1941c7567160b594d4c328ba49d399f2e4cd9ecb6241ff1210e95cc619d507a4",
+    "newCustodyRows": 0,
+    "original18GiBArchiveFloorUnchanged": true,
+    "originalSourceAndOutersUnmodified": true,
+    "outerSHA256": "0a79bdb2d04838165be15c35c9ffd857a73853202bce050fffd94669d52a9d01",
+    "planSHA256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356",
+    "positiveMacReferenceControls": "NOT_RUN_FOR_THIS_PROFILE",
+    "scope": "Source-only qualification and safe outer evidence; no archive or GCP operation",
+    "sourceCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+    "sourcePeerSHA256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8",
+    "structuralPeerSHA256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+  },
+  "schema": 1,
+  "sourceCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+  "sourceDirectParent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+  "sourceFiles": 14,
+  "status": "ROOT_RETAINED_FROZEN_BROTLI_SOURCE_AND_ORIGINAL_GCP_OUTER_NOT_EXECUTED",
+  "unresolved": 29
+}

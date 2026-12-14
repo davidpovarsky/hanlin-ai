@@ -1,0 +1,140 @@
+{
+  "accepted201CanonicalLedger": {
+    "bytes": 76192,
+    "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+    "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+    "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+    "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+  },
+  "accepted201Root": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+  "buildInputCompletenessEstablished": false,
+  "completeCorrespondingSource": false,
+  "declaredRecipeRowCoverageAfterThisLocalInputCustody": {
+    "nodejs": {
+      "total": 17,
+      "uncollectedDeclaredInputs": 1,
+      "withReferencedCustody": 16
+    }
+  },
+  "derived202NotYetCanonicalAcceptedCount": true,
+  "distributionAllowed": false,
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+      "filename": "node-v26.13.1.tar.gz",
+      "originPackage": "nodejs",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false
+    }
+  ],
+  "executedSourceCumulativeBinding": {
+    "bytes": 2205,
+    "gitBlobID": "a3e7c1adfab57dfc9603335bb9f24be227ade123",
+    "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+    "path": "docs/runtime/linux/nodejs-template-source-20261209/cumulative-row-binding.json",
+    "sha256": "055fcb766ab4403106c628f6115f6c1a4017d7b1ec71c9af604fa44bcb278944"
+  },
+  "full17NodeChecksumUniverseBoundBy": {
+    "bytes": 6112,
+    "gitBlobID": "6245bedb8d31438ce567b0b97f6d0eb58b2bb943",
+    "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+    "path": "docs/runtime/linux/nodejs-template-source-20261209/literal-template-binding.json",
+    "sha256": "911b83c3fc34be4620f7f28a5978ca14065778cb8305a0d653f0e9cb7fb50aca"
+  },
+  "fullPrior201UniqueKeysReconciled": true,
+  "historicalSourcePendingLabelsUnchanged": true,
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 32,
+    "archiveFilenameHintsWithoutCustodyBefore": 32,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 202,
+    "withReferencedCustodyBefore": 201,
+    "withoutReferencedCustodyAfter": 64,
+    "withoutReferencedCustodyBefore": 65
+  },
+  "newDistinctRows": 1,
+  "noticeInventoryComplete": false,
+  "originalSourceLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "precedingAdditiveDelta": {
+    "bytes": 76192,
+    "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+    "gitCommit": "421f6eea391d462bfc91a185c9be1880bf649412",
+    "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+    "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+  },
+  "previousFullCustodyBinding": {
+    "bytes": 44265,
+    "gitBlobID": "2d05b0108aa3edeae34cfec45078906cbb79f8a6",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/cumulative-custody-binding.json",
+    "sha256": "de263138a61f3d704d4cbf2d810936a3967ca3b97121a3c3e3298b4b6508024a"
+  },
+  "priorLedgerOrPayloadChanged": false,
+  "priorNode15AlreadyCustodied": [
+    "remove-unused-openssl-config.patch",
+    "fix-shared-simdutf.patch",
+    "ppc64le-adjust-gcc-toc-flags.patch",
+    "crates-auditable.patch",
+    "install-no-build.patch",
+    "v8-riscv-trap-handler.patch",
+    "v8-no-static-zlib.patch",
+    "v8-disable-trap-handler-on-riscv-sv39.patch",
+    "v8-ppc_vsx-inl.patch",
+    "v8-x86_mm_cvtsi128_si64.patch",
+    "v8-yield-processor.patch",
+    "v8-armhf_fixedtag.patch",
+    "v8-s390x_mmap.patch",
+    "v8-maglev-ir-riscv.patch",
+    "v8-temporal-zoneinfo64-length.patch"
+  ],
+  "priorNode15CountedAsUnresolved": false,
+  "productAcceptance": false,
+  "resultPeerAndRootAcceptance": "PENDING",
+  "rows": [
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "bytes": 208,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "nodejs.pc.in",
+      "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+      "gitBlob": "125775525018c58790a35c73739f72270eb5266c",
+      "originPackage": "nodejs",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "nodejs-template",
+      "recipeSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+      "retainedAuthentication": "capture/requests/01-nodejs.pc.in/authenticated-source.json",
+      "retainedDecodedText": "capture/requests/01-nodejs.pc.in/decoded-source.txt",
+      "sha256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538",
+      "summary": {
+        "bytes": 1953,
+        "path": "capture/summary.json",
+        "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+      }
+    }
+  ],
+  "schema": 1,
+  "selectedKeyAbsentFromPrior201": true,
+  "sourceLiteralMapping": {
+    "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+    "expectedSHA512FromExactRecipe": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+    "filename": "nodejs.pc.in",
+    "genericExpansion": false,
+    "literalPackageAssignment": "pkgname=nodejs",
+    "path": "main/nodejs/nodejs.pc.in",
+    "rawSourceToken": "$pkgname.pc.in",
+    "rawTokenLine": "\t$pkgname.pc.in",
+    "recipeEvaluation": false
+  },
+  "sourceToBinaryCorrespondence": false,
+  "type": "one_additive_original_node_template_source_custody_row"
+}

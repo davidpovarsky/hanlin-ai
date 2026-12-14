@@ -1,0 +1,11 @@
+--- pending-review/bash-dispatch.template.py
++++ bound-review/bash-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='5773ba9be29a93161c055f54b399319abdff7986'
+ expectedSource='f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062'
+ expectedSpec='7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-bash-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-bash-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

@@ -1,0 +1,104 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualNewResponseAndArchiveUnobserved": true,
+  "actualOutputOrCapacityProbes": 0,
+  "archiveBodyReadsHashesOrParses": 0,
+  "archiveCoversWholeNodeTree": true,
+  "archiveSizeAndFormat": {
+    "actualExpandedSize": null,
+    "actualSize": null,
+    "automaticExpansion": false,
+    "compressedCapBytes": 8388608,
+    "expandedCapBytes": 67108864,
+    "wholeNodeArchiveMayExceedCaps": true
+  },
+  "authenticatorByteAndASTEqualToOriginalLLHTTP": true,
+  "completeCorrespondingSource": false,
+  "declaredBuildSubtree": "deps/llhttp",
+  "distributionAllowed": false,
+  "expectedRoot": "node-e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+  "fixedAliasURLBinding": {
+    "downloadAlias": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "exactOccurrences": 2,
+    "fixedToken": "$_nodejs_commit",
+    "fixedURL": "https://github.com/nodejs/node/archive/e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "fixedValue": "e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+    "genericResolverOrShellEvaluation": false,
+    "rawToken": "nodejs-$_nodejs_commit.tar.gz::https://github.com/nodejs/node/archive/$_nodejs_commit.tar.gz"
+  },
+  "fixedDownloadAliasIsLocalOnly": true,
+  "fixedPolicyIsNotObservedLocation": true,
+  "inheritedScopeCopy": {
+    "bytes": 6226,
+    "interpretation": "Immutable predecessor source-time scope; no-redirect and unobserved labels remain historical.",
+    "path": "inherited-source-scope.json",
+    "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+  },
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "llhttp",
+      "version": "9.4.4-r0"
+    }
+  ],
+  "newCustodyRows": 0,
+  "noticeInventoryComplete": false,
+  "originalCustodyScopeIsInherited": true,
+  "originalLedgerOrAcceptedSetReconstructed": false,
+  "originalReferenceAuditReplayed": false,
+  "originalSourceScope": {
+    "bytes": 6226,
+    "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f",
+    "gitCommit": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+    "path": "docs/runtime/linux/llhttp-archive-source-20261209/source-scope.json",
+    "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+  },
+  "prior302ResultRemainsFailed": true,
+  "productAcceptance": false,
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/node-$_nodejs_commit/deps/llhttp\"",
+  "rawNodeCommitDeclaration": "_nodejs_commit=\"e9c277643b0249c50f6e6de5413be8a88ea11b6a\"",
+  "redirectPolicy": {
+    "bytes": 3642,
+    "path": "root-policy/llhttp-fixed-redirect-policy.json",
+    "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+  },
+  "requests": 0,
+  "schema": 1,
+  "selectedRow": {
+    "declaredSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+    "filename": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "originPackage": "llhttp"
+  },
+  "sourceBaseCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+  "sourceTimeCustody": {
+    "accepted": 235,
+    "added": 0,
+    "pendingBashAndHDRResultsCounted": false,
+    "total": 266,
+    "unresolved": 31
+  },
+  "sourceToBinaryCorrespondence": false,
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "subtreeIsNotSeparateArtifact": true,
+  "targetImports": 0,
+  "tests": 0,
+  "transportReuse": {
+    "collectEqualToClosedHDRExceptSuccessLabel": true,
+    "mainEqualToClosedHDRExceptUnitAndFilename": true,
+    "newRuntimeAcceptance": false
+  },
+  "unit": "UNIT7_LLHTTP_STRICT_REDIRECT_SOURCE_R2",
+  "wholeInitialSourceDeclaration": "source=\"nodejs-$_nodejs_commit.tar.gz::https://github.com/nodejs/node/archive/$_nodejs_commit.tar.gz\"",
+  "wholeLiteralChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 36,
+      "declaredSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+      "filename": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    }
+  ]
+}

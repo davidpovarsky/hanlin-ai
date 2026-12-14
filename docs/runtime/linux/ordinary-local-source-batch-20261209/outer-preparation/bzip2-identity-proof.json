@@ -1,0 +1,86 @@
+{
+  "activeOutputOrOuterDirectoryCreated": false,
+  "archivePayloadOperations": 0,
+  "baseline": {
+    "bytes": 4117,
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "changedStringLiterals": [
+    {
+      "after": "1b41c57d91f5c14eaff36560eb115fe2b5c9c894",
+      "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "line": 6
+    },
+    {
+      "after": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+      "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+      "line": 7
+    },
+    {
+      "after": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e",
+      "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6",
+      "line": 8
+    },
+    {
+      "after": "b78b0180ca31b460d77cb30278de2d9478aeb16a8cc88307591af2c55be38291",
+      "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e",
+      "line": 9
+    },
+    {
+      "after": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collect_support.py",
+      "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "line": 3
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-nine-local-source-review-ff770f81/closed/nine-local-inputs-source-review.json",
+      "before": "source-review/closed/musl-unit6-source-review.json",
+      "line": 5
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1",
+      "line": 10
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81",
+      "line": 11
+    },
+    {
+      "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original bzip2 local-input source custody; root owns archival\n",
+      "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n",
+      "line": 21
+    },
+    {
+      "after": "ORIGINAL_BZIP2_LOCAL_INPUTS_PROFILE",
+      "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS",
+      "line": 27
+    }
+  ],
+  "collectorOrOuterInvoked": false,
+  "controlASTUnchangedAfterStringLiteralNormalization": true,
+  "hostCapacityPreflightPerformed": false,
+  "originalOuterByteIdentityChangesOnly": true,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1",
+  "profile": "bzip2",
+  "requests": 0,
+  "review": {
+    "bytes": 25915,
+    "gate": "Root must place the exact attributed review before dispatch; the unchanged original hash assertion rejects a missing or mismatched file.",
+    "path": "/Users/m1/builds/hanlin-linux-nine-local-source-review-ff770f81/closed/nine-local-inputs-source-review.json",
+    "placedByThisPreparation": false,
+    "placementOwner": "/root",
+    "sha256": "b78b0180ca31b460d77cb30278de2d9478aeb16a8cc88307591af2c55be38291"
+  },
+  "reviewPathExpression": "Original source.parent / absolute review string; pathlib absolute RHS selects the external private path.",
+  "schema": 1,
+  "sourceCommit": "1b41c57d91f5c14eaff36560eb115fe2b5c9c894",
+  "sourcePath": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collect_support.py",
+  "sourceSHA256": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+  "specPath": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/specification.json",
+  "specSHA256": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e",
+  "tests": 0
+}

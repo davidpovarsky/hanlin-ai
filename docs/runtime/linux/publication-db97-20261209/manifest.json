@@ -1,0 +1,41 @@
+{
+  "bytesExcludingManifest": 28732,
+  "fileCountExcludingManifest": 6,
+  "files": [
+    {
+      "bytes": 1320,
+      "path": "README.md",
+      "sha256": "a2e4d86c671968cf4ecaf7baef8a638ee5b1a22a87838b22bc659186a997dc5a"
+    },
+    {
+      "bytes": 7668,
+      "path": "private-record-identities.json",
+      "sha256": "a2725380c6bc4c8c9f76c00fcbd218cb16793a07ad618d441aabd7e28c7bc4c3"
+    },
+    {
+      "bytes": 2384,
+      "path": "publication-audit-scope.json",
+      "sha256": "2add8c4140ad3154d84b9adc63e351760f0b51d9773b2c89faa19354ff7e0780"
+    },
+    {
+      "bytes": 3570,
+      "path": "publication-closure.json",
+      "sha256": "a693abfbd025c064ae00f61e44c24bb0fd65824109bcdc93fa142e01f1d55d0f"
+    },
+    {
+      "bytes": 8877,
+      "path": "publication-events.json",
+      "sha256": "bb9f0cd00cae746bee160f2f0a376af4e9ad9299dcce6e9cfcf9c88dd441d7fd"
+    },
+    {
+      "bytes": 4913,
+      "path": "publication-readback.json",
+      "sha256": "9f4cd135529b1a7fd9d8d981091d22f59d18527df474a3a7ef33ac9574c3d523"
+    }
+  ],
+  "kind": "SAFE_TEXT_PUBLICATION_CLOSURE",
+  "publicationHead": "db97a082004248672ec99e5380e43da5590c5527",
+  "rawBodiesIncluded": false,
+  "rootOwnsCanonicalIntake": true,
+  "schema": 1
+}

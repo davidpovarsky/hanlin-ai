@@ -1,0 +1,298 @@
+{
+  "baseline": {
+    "canonicalByteReadCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "originalCollector": {
+      "bytes": 37792,
+      "gitBlobID": "75283e2e16d0286ac3fce31953ab81780e79ca74",
+      "sha256": "d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245"
+    },
+    "originalPlan": {
+      "bytes": 17392,
+      "gitBlobID": "d1d91fec7280d74a09af11b2378be5b15e4a4dcf",
+      "sha256": "5a8893b3247d7ad11cfa1bff13fd84f61991359f106cb1eca3b3f42972b5e174"
+    },
+    "originalSevenReferenceAuthenticationAuditReplayed": false,
+    "originalSourceCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+    "priorSourceReviewSHA256": "d4d361036fe089ffa6898f49356be1c344b0997d8936b0a34074d6c23ec2a7c1",
+    "referenceBindings": {
+      "bytes": 2725,
+      "gitBlobID": "d6a5537daa583a1999afd09beb48e127faa5d884",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    }
+  },
+  "candidate": {
+    "collector": {
+      "bytes": 37786,
+      "gitBlobID": "2f7617eafacd4af227c98378b664d4197ce27411",
+      "sha256": "bdd951dc901afc667206d69491b1b5ce484c698171f03105a89c6573c37e8412"
+    },
+    "directParent": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "files": 10,
+    "gitCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+    "plan": {
+      "bytes": 7811,
+      "gitBlobID": "c3d64cb633ca52bec8d08b9a9fbb8249ff6dc1d7",
+      "sha256": "c9cd556962fe471449dc11f6a6b9e64c17aada67e810d75076e0693488edadcd"
+    },
+    "sourceDelta": {
+      "bytes": 1512,
+      "gitBlobID": "c59a0e7a2239fa9ebfea27ea83958a9c177f985a",
+      "sha256": "829e91fbda0ad0a3da1410d60c6a2f39580a418b699629dd78dba7c9904ef49d"
+    },
+    "sourceManifest": {
+      "bytes": 1481,
+      "gitBlobID": "e6a7f6477f5bb73598bc9e992cf5e2e70b81553b",
+      "sha256": "370c3a3d55373a2b8bf57e2705a1884c524dffb499d854d6a176c331112071ca"
+    },
+    "sourcePrefix": "docs/runtime/linux/py3-pip-gcp-path-source-20261209",
+    "totalBytes": 77836
+  },
+  "checks": {
+    "ast": "Full module non-string AST is identical; all numeric and other constants are unchanged.",
+    "authority": "The exact2725-byte reference bindings and3553-byte original redirect-policy document remain unchanged. Original two authority commits and seven fixed document identities are retained.",
+    "bounds": "The full bounds object matches the accepted original capacity plan. No capacity, request-count, timeout, redirect, checksum, member, inventory, notice, file-count or cleanup guard was changed.",
+    "collectorChange": "Exactly four string constants changed: repository, source prefix, output and unit. Full inverse restores all37792 original bytes and SHA256d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245.",
+    "definitions": "Sixteen definitions/classes are byte-identical, including original Git reader, read_blob, authenticator, transport, archive and notice inspectors, storage and cleanup. main changes only its unit string.",
+    "exactFrozenGitAndWorkingFileParity": "All10 files matched immutable Git blobs and their expected bytes/hashes; HEAD and direct parent matched the handoff. The commit diff has exactly those10 new-prefix paths.",
+    "imports": "All18 import statements are byte-identical. No new library, package-manager, runtime or resolver dependency was added.",
+    "inheritedHistory": "The complete17392-byte original capacity plan is retained byte-for-byte as a separate historical input; the shortened plan is not described as whole-plan identity.",
+    "manifest": "Nine payload entries totaling76355 bytes plus the1481-byte manifest agree with the full77836-byte freeze.",
+    "packageAndCounts": "Original installed package identities and accepted certifi record remain equal. Current237/266 and29 unresolved are separate from historical235-source and234-first-attempt labels; zero new custody is claimed.",
+    "retainedPatch": "The recorded1512-byte unified source delta exactly equals the independently derived difference.",
+    "runtimePlan": "The new7811-byte plan preserves all12 literal subscript paths actually read from plan by unchanged source. All values are equal to the old plan except the one authorized outputDirectory literal. The five top-level runtime keys are url, expectedSHA512, outputDirectory, referenceBindingsSHA256 and redirectPolicy.",
+    "sourceOnly": "All inspected actual-operation, path-probe, product, distribution, G0/G1/G6 and clearance flags remain false. Previous Mac NOT_ADMITTED and partial-response failures are preserved."
+  },
+  "closedUTC": "2026-12-09T13:37:00.428838+00:00",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_EXACT_FOUR_LITERAL_GCP_PATH_REVISION",
+  "evidence": {
+    "inputSnapshot": {
+      "bytes": 147541,
+      "sha256": "dada9bc707942d7e48ed4b2bcaa70b5da45a0c86d4b89ef464d4c39ff3759e69"
+    },
+    "mechanicalProof": {
+      "bytes": 8393,
+      "sha256": "e85968a7f9612c9ee4837a7ec38903b430c3c0134bda859eed8937943d34be68"
+    },
+    "sourceFiles": [
+      {
+        "bytes": 2234,
+        "gitBlobID": "35eb0c0481a5ab9c5b4d6b6f0e926b44f325b93d",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/README.md",
+        "sha256": "c6cabee4ce4b85f4db5801bb24ed56c83a303e53eba1f0a462f02fd799c9dae3"
+      },
+      {
+        "bytes": 37786,
+        "gitBlobID": "2f7617eafacd4af227c98378b664d4197ce27411",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/collect_py3_pip_source.py",
+        "sha256": "bdd951dc901afc667206d69491b1b5ce484c698171f03105a89c6573c37e8412"
+      },
+      {
+        "bytes": 1512,
+        "gitBlobID": "c59a0e7a2239fa9ebfea27ea83958a9c177f985a",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/collector-delta.patch",
+        "sha256": "829e91fbda0ad0a3da1410d60c6a2f39580a418b699629dd78dba7c9904ef49d"
+      },
+      {
+        "bytes": 17392,
+        "gitBlobID": "d1d91fec7280d74a09af11b2378be5b15e4a4dcf",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/inherited-capacity-plan.json",
+        "sha256": "5a8893b3247d7ad11cfa1bff13fd84f61991359f106cb1eca3b3f42972b5e174"
+      },
+      {
+        "bytes": 695,
+        "gitBlobID": "fdbbf90d52eba765cba52cb701c104e9badaf0e7",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/lineage.json",
+        "sha256": "a851f0c57db6cf7cde7e2613c5e435c697c9b0cd8cabe5a30b4df28ec842a852"
+      },
+      {
+        "bytes": 1481,
+        "gitBlobID": "e6a7f6477f5bb73598bc9e992cf5e2e70b81553b",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/manifest.json",
+        "sha256": "370c3a3d55373a2b8bf57e2705a1884c524dffb499d854d6a176c331112071ca"
+      },
+      {
+        "bytes": 7811,
+        "gitBlobID": "c3d64cb633ca52bec8d08b9a9fbb8249ff6dc1d7",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/plan.json",
+        "sha256": "c9cd556962fe471449dc11f6a6b9e64c17aada67e810d75076e0693488edadcd"
+      },
+      {
+        "bytes": 2725,
+        "gitBlobID": "d6a5537daa583a1999afd09beb48e127faa5d884",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/reference-bindings.json",
+        "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+      },
+      {
+        "bytes": 3553,
+        "gitBlobID": "078c248cd94db28e5e5798fc1b589b4ea28e7142",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/root-fixed-redirect-policy.json",
+        "sha256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6"
+      },
+      {
+        "bytes": 2647,
+        "gitBlobID": "442f4ca88dc9567272b0d5337481df33d7db2849",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/source-reuse-analysis.json",
+        "sha256": "cf85d5b40fc8701a25aac563d20471d395e07be7681e97d725d99bdc0d593be7"
+      }
+    ]
+  },
+  "findings": [],
+  "historicalLabelsOrSourceFilesRewritten": false,
+  "outcome": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "GCPAdmissionGranted": false,
+    "actualCollectionAuthorized": false,
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "sourceCustodyAdded": 0,
+    "sourceRevisionQualified": true,
+    "transferAuthorized": false
+  },
+  "proofDetails": {
+    "allNumericConstantsUnchanged": true,
+    "authenticationBytesIncludingTerminalLF": 8297,
+    "authenticationSHA256IncludingTerminalLF": "c7c53ed0446acfac802fcf3081b280891d7007726ebcf44f6d1f0a33a52816e8",
+    "definitionCountIncludingMain": 17,
+    "fullInverseSHA256": "d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245",
+    "helperHashEncoding": "Author helper hashes cover the exact AST source segment plus its terminal LF. The saved mechanical proof records segments without that LF; both old/new pairs are equal and the author's declared hashes/byte count were independently matched.",
+    "readBlobSHA256IncludingTerminalLF": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79",
+    "runtimePlanPaths": [
+      {
+        "path": [
+          "expectedSHA512"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "outputDirectory"
+        ],
+        "status": "EXACT_AUTHORIZED_OUTPUT_LITERAL_CHANGE"
+      },
+      {
+        "path": [
+          "redirectPolicy"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "referenceBindingsSHA256"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "url"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "redirectPolicy",
+          "allowedNextLocations"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "redirectPolicy",
+          "allowedRedirectStatus"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "redirectPolicy",
+          "initialURL"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "redirectPolicy",
+          "maximumGETAttempts"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "redirectPolicy",
+          "maximumLocationBytes"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "redirectPolicy",
+          "maximumRedirects"
+        ],
+        "status": "UNCHANGED"
+      },
+      {
+        "path": [
+          "redirectPolicy",
+          "sharedTransportSeconds"
+        ],
+        "status": "UNCHANGED"
+      }
+    ],
+    "unchangedDefinitions": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive",
+      "authenticate_references",
+      "collect"
+    ]
+  },
+  "remainingRootOwnedPreconditions": [
+    "Transfer and verify the true original Git authority and the complete fixed runtime readset before any collector operation; a file-only replacement or relaxed hash check is not qualified.",
+    "The unchanged Git helper inherits its process environment. The plan's prohibition on missing-object auto-fetch is an admission precondition, not a newly implemented transport guard; root must establish local availability and a no-lazy-fetch execution boundary.",
+    "Create and verify the new source/plan/outer bindings and clean sparse worktree under separately authorized root-controlled preparation. No GCP destination was probed or created by this review.",
+    "Qualify Linux Python/Git/POSIX/TLS behavior and fresh GCP input/resource/other-owner admission within root's assigned scope.",
+    "Bind an exact original outer and explicit one-operation authorization. This source review is not that authorization."
+  ],
+  "retainedBounds": {
+    "LocationBytes": 8192,
+    "additionalFreeMarginBytes": 67108864,
+    "closeoutSeconds": 30,
+    "compressedBytes": 33554432,
+    "expandedBytes": 268435456,
+    "inventoryBytes": 8388608,
+    "maximumGETAttempts": 2,
+    "maximumRedirects": 1,
+    "memberAndPhysicalHeaderLimit": 10000,
+    "noticeAggregateBytes": 4194304,
+    "noticeFileBytes": 262144,
+    "noticeFiles": 32,
+    "outerSeconds": 600,
+    "ownedBytes": 402653184,
+    "retries": 0,
+    "sharedTransportSeconds": 120,
+    "workSeconds": 570
+  },
+  "reviewType": "Focused independent static source delta; no target import, test or operation.",
+  "reviewer": "/root/mac2_inventory",
+  "schema": "INDEPENDENT_PIP_GCP_PATH_SOURCE_REVIEW_V1",
+  "scopeExclusions": [
+    "No repeated original recipe/API/checksum audit.",
+    "No target imports, functional tests or controlled-fixture reruns.",
+    "No Git fetch/clone/pack/export/transfer.",
+    "No body/archive reads or network requests.",
+    "No GCP source/output/outer/resource/process probe.",
+    "No owner or canonical-root mutation."
+  ]
+}

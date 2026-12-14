@@ -1,0 +1,3740 @@
+{
+  "derivedValueCount": 6,
+  "derivedValues": [
+    {
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/derivedCounts/retainedNoticeFileCount",
+      "meaning": "The saved empty notice-file array yields zero; no candidate payload was retained.",
+      "operation": "array length",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeFiles",
+      "valueLexeme": "0"
+    },
+    {
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/derivedCounts/outerActionCount",
+      "meaning": "The saved outer action list is empty.",
+      "operation": "array length",
+      "source": "node-outer",
+      "sourcePointer": "/actions",
+      "valueLexeme": "0"
+    },
+    {
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/derivedCounts/knownClosureObservationCount",
+      "meaning": "Two saved observations cover only the known leader/group.",
+      "operation": "array length",
+      "source": "node-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice",
+      "valueLexeme": "2"
+    },
+    {
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/derivedCounts/retainedNoticeFileCount",
+      "meaning": "The saved empty notice-file array yields zero; no candidate payload was retained.",
+      "operation": "array length",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeFiles",
+      "valueLexeme": "0"
+    },
+    {
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/derivedCounts/outerActionCount",
+      "meaning": "The saved outer action list is empty.",
+      "operation": "array length",
+      "source": "llhttp-outer",
+      "sourcePointer": "/actions",
+      "valueLexeme": "0"
+    },
+    {
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/derivedCounts/knownClosureObservationCount",
+      "meaning": "Two saved observations cover only the known leader/group.",
+      "operation": "array length",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice",
+      "valueLexeme": "2"
+    }
+  ],
+  "directMappings": [
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/status",
+      "source": "node-receipt",
+      "sourcePointer": "/status",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/controllerCommit",
+      "source": "node-receipt",
+      "sourcePointer": "/controllerCommit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/controllerSHA256",
+      "source": "node-receipt",
+      "sourcePointer": "/controllerSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/planSHA256",
+      "source": "node-receipt",
+      "sourcePointer": "/planSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/sourceVersion",
+      "source": "node-receipt",
+      "sourcePointer": "/sourceVersion",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/sourceGitRevision",
+      "source": "node-receipt",
+      "sourcePointer": "/sourceGitRevision",
+      "type": "null"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/archiveGitRevisionAsserted",
+      "source": "node-receipt",
+      "sourcePointer": "/archiveGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/archiveGlobalPAXCommentObserved",
+      "source": "node-receipt",
+      "sourcePointer": "/archiveGlobalPAXCommentObserved",
+      "type": "null"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/startedUTC",
+      "source": "node-receipt",
+      "sourcePointer": "/startedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/finishedUTC",
+      "source": "node-receipt",
+      "sourcePointer": "/finishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/workFinishedUTC",
+      "source": "node-receipt",
+      "sourcePointer": "/workFinishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/elapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 14377,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/elapsedSeconds",
+        "destinationStartByte": 14359,
+        "rawToken": "19.027395981014706",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 462,
+        "sourcePointer": "/elapsedSeconds",
+        "sourceStartByte": 444
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/workElapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 19007,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/workElapsedSeconds",
+        "destinationStartByte": 18989,
+        "rawToken": "19.027091949013993",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 10310,
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceStartByte": 10292
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/workElapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/acceptanceMemberLimit",
+      "numericToken": {
+        "destinationEndByteExclusive": 13895,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/acceptanceMemberLimit",
+        "destinationStartByte": 13890,
+        "rawToken": "44616",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 34,
+        "sourcePointer": "/acceptanceMemberLimit",
+        "sourceStartByte": 29
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/acceptanceMemberLimit",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/historicalAcceptanceMemberLimit",
+      "numericToken": {
+        "destinationEndByteExclusive": 14678,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/historicalAcceptanceMemberLimit",
+        "destinationStartByte": 14673,
+        "rawToken": "10000",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 862,
+        "sourcePointer": "/historicalAcceptanceMemberLimit",
+        "sourceStartByte": 857
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/historicalAcceptanceMemberLimit",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/expandedBytesIncludingHeadersAndPadding",
+      "numericToken": {
+        "destinationEndByteExclusive": 14439,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/expandedBytesIncludingHeadersAndPadding",
+        "destinationStartByte": 14430,
+        "rawToken": "715325440",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 518,
+        "sourcePointer": "/expandedBytesIncludingHeadersAndPadding",
+        "sourceStartByte": 509
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/expandedBytesIncludingHeadersAndPadding",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/gzipStreamCRCAndLengthChecked",
+      "source": "node-receipt",
+      "sourcePointer": "/gzipStreamCRCAndLengthChecked",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/physicalTar/extensionHeaderCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 16305,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/physicalTar/extensionHeaderCount",
+        "destinationStartByte": 16301,
+        "rawToken": "1916",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 2473,
+        "sourcePointer": "/physicalTar/extensionHeaderCount",
+        "sourceStartByte": 2469
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/physicalTar/extensionHeaderCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/physicalTar/physicalHeaderCountIncludingExtensions",
+      "numericToken": {
+        "destinationEndByteExclusive": 16364,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/physicalTar/physicalHeaderCountIncludingExtensions",
+        "destinationStartByte": 16359,
+        "rawToken": "44616",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 2526,
+        "sourcePointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+        "sourceStartByte": 2521
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/logicalMemberCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 14837,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/logicalMemberCount",
+        "destinationStartByte": 14832,
+        "rawToken": "42700",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 997,
+        "sourcePointer": "/logicalMemberCount",
+        "sourceStartByte": 992
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/logicalMemberCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/logicalInventoryComplete",
+      "source": "node-receipt",
+      "sourcePointer": "/logicalInventoryComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/inventoryBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 14714,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/inventoryBytes",
+        "destinationStartByte": 14706,
+        "rawToken": "10150583",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 892,
+        "sourcePointer": "/inventoryBytes",
+        "sourceStartByte": 884
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/inventoryBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/linksRecordedWithoutFollowing",
+      "numericToken": {
+        "destinationEndByteExclusive": 14758,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/linksRecordedWithoutFollowing",
+        "destinationStartByte": 14757,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 930,
+        "sourcePointer": "/linksRecordedWithoutFollowing",
+        "sourceStartByte": 929
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/linksRecordedWithoutFollowing",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/candidateCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 15021,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/candidateCount",
+        "destinationStartByte": 15018,
+        "rawToken": "250",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1145,
+        "sourcePointer": "/noticeCandidateCensus/candidateCount",
+        "sourceStartByte": 1142
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/candidateCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+      "numericToken": {
+        "destinationEndByteExclusive": 15072,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+        "destinationStartByte": 15071,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1190,
+        "sourcePointer": "/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+        "sourceStartByte": 1189
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/declaredCandidateBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 15116,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/declaredCandidateBytes",
+        "destinationStartByte": 15110,
+        "rawToken": "853708",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1228,
+        "sourcePointer": "/noticeCandidateCensus/declaredCandidateBytes",
+        "sourceStartByte": 1222
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/declaredCandidateBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/firstOriginalAggregateBytesLimitCrossingOrdinal",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/firstOriginalAggregateBytesLimitCrossingOrdinal",
+      "type": "null"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+      "numericToken": {
+        "destinationEndByteExclusive": 15239,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+        "destinationStartByte": 15237,
+        "rawToken": "33",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1339,
+        "sourcePointer": "/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+        "sourceStartByte": 1337
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/largestDeclaredCandidateBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 15290,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/largestDeclaredCandidateBytes",
+        "destinationStartByte": 15284,
+        "rawToken": "156386",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1384,
+        "sourcePointer": "/noticeCandidateCensus/largestDeclaredCandidateBytes",
+        "sourceStartByte": 1378
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/largestDeclaredCandidateBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/noticeContentUTF8Validated",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/noticeContentUTF8Validated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/noticePayloadBytesRetained",
+      "numericToken": {
+        "destinationEndByteExclusive": 15380,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/noticePayloadBytesRetained",
+        "destinationStartByte": 15379,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1462,
+        "sourcePointer": "/noticeCandidateCensus/noticePayloadBytesRetained",
+        "sourceStartByte": 1461
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/noticePayloadBytesRetained",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 15439,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+        "destinationStartByte": 15432,
+        "rawToken": "4194304",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1515,
+        "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+        "sourceStartByte": 1508
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 15501,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+        "destinationStartByte": 15495,
+        "rawToken": "262144",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1571,
+        "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+        "sourceStartByte": 1565
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+      "numericToken": {
+        "destinationEndByteExclusive": 15555,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+        "destinationStartByte": 15553,
+        "rawToken": "32",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1619,
+        "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+        "sourceStartByte": 1617
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalAggregateBytesLimitExceeded",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAggregateBytesLimitExceeded",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/originalCountLimitExceeded",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalCountLimitExceeded",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCandidateCensus/selectionTraversalComplete",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCandidateCensus/selectionTraversalComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeSelectionScope",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeSelectionScope",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCensusAttempted",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCensusAttempted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeCensusComplete",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeCensusComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeContentUTF8ValidationPerformed",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeContentUTF8ValidationPerformed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticePayloadRetentionPerformed",
+      "source": "node-receipt",
+      "sourcePointer": "/noticePayloadRetentionPerformed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeRetentionCompleteWithinOriginalSelection",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeRetentionCompleteWithinOriginalSelection",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeInventoryComplete",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeInventoryComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeFiles",
+      "source": "node-receipt",
+      "sourcePointer": "/noticeFiles",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/noticeBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 14953,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/noticeBytes",
+        "destinationStartByte": 14952,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1089,
+        "sourcePointer": "/noticeBytes",
+        "sourceStartByte": 1088
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/noticeBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/fullInspectionAttempted",
+      "source": "node-receipt",
+      "sourcePointer": "/fullInspectionAttempted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/fullInspectionComplete",
+      "source": "node-receipt",
+      "sourcePointer": "/fullInspectionComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedNoticeCensusMode",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedNoticeCensusMode",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedFullInspectionMode",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedFullInspectionMode",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/requestCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 16602,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/requestCount",
+        "destinationStartByte": 16601,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 8090,
+        "sourcePointer": "/requestCount",
+        "sourceStartByte": 8089
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/requestCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/requestCountSemantics",
+      "source": "node-receipt",
+      "sourcePointer": "/requestCountSemantics",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/maximumRequests",
+      "numericToken": {
+        "destinationEndByteExclusive": 14867,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/maximumRequests",
+        "destinationStartByte": 14866,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1021,
+        "sourcePointer": "/maximumRequests",
+        "sourceStartByte": 1020
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/maximumRequests",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/redirectsFollowed",
+      "numericToken": {
+        "destinationEndByteExclusive": 16575,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/redirectsFollowed",
+        "destinationStartByte": 16574,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 2779,
+        "sourcePointer": "/redirectsFollowed",
+        "sourceStartByte": 2778
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/redirectsFollowed",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retries",
+      "numericToken": {
+        "destinationEndByteExclusive": 18593,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retries",
+        "destinationStartByte": 18592,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 9817,
+        "sourcePointer": "/retries",
+        "sourceStartByte": 9816
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retries",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/archiveMembersExtracted",
+      "numericToken": {
+        "destinationEndByteExclusive": 14027,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/archiveMembersExtracted",
+        "destinationStartByte": 14026,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 148,
+        "sourcePointer": "/archiveMembersExtracted",
+        "sourceStartByte": 147
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/archiveMembersExtracted",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/nativeExecutions",
+      "numericToken": {
+        "destinationEndByteExclusive": 14898,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/nativeExecutions",
+        "destinationStartByte": 14897,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1046,
+        "sourcePointer": "/nativeExecutions",
+        "sourceStartByte": 1045
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/nativeExecutions",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/packageInstallations",
+      "numericToken": {
+        "destinationEndByteExclusive": 16240,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/packageInstallations",
+        "destinationStartByte": 16239,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 2317,
+        "sourcePointer": "/packageInstallations",
+        "sourceStartByte": 2316
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/packageInstallations",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/substitutions",
+      "numericToken": {
+        "destinationEndByteExclusive": 18957,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/substitutions",
+        "destinationStartByte": 18956,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 10148,
+        "sourcePointer": "/substitutions",
+        "sourceStartByte": 10147
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/substitutions",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/preexistingMemberComparisons",
+      "numericToken": {
+        "destinationEndByteExclusive": 16507,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/preexistingMemberComparisons",
+        "destinationStartByte": 16506,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 2651,
+        "sourcePointer": "/preexistingMemberComparisons",
+        "sourceStartByte": 2650
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/preexistingMemberComparisons",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/archive/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 17729,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/archive/bytes",
+        "destinationStartByte": 17720,
+        "rawToken": "128969415",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 9067,
+        "sourcePointer": "/retainedInputBefore/archive/bytes",
+        "sourceStartByte": 9058
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/archive/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/archive/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/archive/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/archive/sha512",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/archive/sha512",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/diagnosticReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 18045,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/diagnosticReceipt/bytes",
+        "destinationStartByte": 18041,
+        "rawToken": "8827",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 9353,
+        "sourcePointer": "/retainedInputBefore/diagnosticReceipt/bytes",
+        "sourceStartByte": 9349
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/diagnosticReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/diagnosticReceipt/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/diagnosticReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 18218,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+        "destinationStartByte": 18214,
+        "rawToken": "8750",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 9502,
+        "sourcePointer": "/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+        "sourceStartByte": 9498
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/fullInspectionFailureReceipt/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/fullInspectionFailureReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/receipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 18370,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/receipt/bytes",
+        "destinationStartByte": 18366,
+        "rawToken": "8690",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 9630,
+        "sourcePointer": "/retainedInputBefore/receipt/bytes",
+        "sourceStartByte": 9626
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/receipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBefore/receipt/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBefore/receipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/archive/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 16843,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/archive/bytes",
+        "destinationStartByte": 16834,
+        "rawToken": "128969415",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 8301,
+        "sourcePointer": "/retainedInputAfter/archive/bytes",
+        "sourceStartByte": 8292
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/archive/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/archive/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/archive/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/archive/sha512",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/archive/sha512",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/diagnosticReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 17159,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/diagnosticReceipt/bytes",
+        "destinationStartByte": 17155,
+        "rawToken": "8827",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 8587,
+        "sourcePointer": "/retainedInputAfter/diagnosticReceipt/bytes",
+        "sourceStartByte": 8583
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/diagnosticReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/diagnosticReceipt/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/diagnosticReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 17332,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+        "destinationStartByte": 17328,
+        "rawToken": "8750",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 8736,
+        "sourcePointer": "/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+        "sourceStartByte": 8732
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/fullInspectionFailureReceipt/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/fullInspectionFailureReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/receipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 17484,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/receipt/bytes",
+        "destinationStartByte": 17480,
+        "rawToken": "8690",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 8864,
+        "sourcePointer": "/retainedInputAfter/receipt/bytes",
+        "sourceStartByte": 8860
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/receipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfter/receipt/sha256",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfter/receipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputAfterAttempted",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputAfterAttempted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/retainedInputBeforeAfterEqual",
+      "source": "node-receipt",
+      "sourcePointer": "/retainedInputBeforeAfterEqual",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/diagnosticOnly",
+      "source": "node-receipt",
+      "sourcePointer": "/diagnosticOnly",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/custodyCandidatePendingIndependentReviewAndRoot",
+      "source": "node-receipt",
+      "sourcePointer": "/custodyCandidatePendingIndependentReviewAndRoot",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/sourceCustodyQualified",
+      "source": "node-receipt",
+      "sourcePointer": "/sourceCustodyQualified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/rootCustodyAcceptance",
+      "source": "node-receipt",
+      "sourcePointer": "/rootCustodyAcceptance",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/productAcceptance",
+      "source": "node-receipt",
+      "sourcePointer": "/productAcceptance",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/distributionAllowed",
+      "source": "node-receipt",
+      "sourcePointer": "/distributionAllowed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/signatureVerified",
+      "source": "node-receipt",
+      "sourcePointer": "/signatureVerified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/receipt/newCustodyRows",
+      "numericToken": {
+        "destinationEndByteExclusive": 14927,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/receipt/newCustodyRows",
+        "destinationStartByte": 14926,
+        "rawToken": "0",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 1069,
+        "sourcePointer": "/newCustodyRows",
+        "sourceStartByte": 1068
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/newCustodyRows",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/exitCode",
+      "numericToken": {
+        "destinationEndByteExclusive": 12152,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/exitCode",
+        "destinationStartByte": 12151,
+        "rawToken": "0",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 1368,
+        "sourcePointer": "/exitCode",
+        "sourceStartByte": 1367
+      },
+      "source": "node-outer",
+      "sourcePointer": "/exitCode",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/expectedCommit",
+      "source": "node-outer",
+      "sourcePointer": "/expectedCommit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/collectorSHA256",
+      "source": "node-outer",
+      "sourcePointer": "/collectorSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/planSHA256",
+      "source": "node-outer",
+      "sourcePointer": "/planSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/rootReviewSHA256",
+      "source": "node-outer",
+      "sourcePointer": "/rootReviewSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/startedUTC",
+      "source": "node-outer",
+      "sourcePointer": "/startedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/finishedUTC",
+      "source": "node-outer",
+      "sourcePointer": "/finishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/elapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 12129,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/elapsedSeconds",
+        "destinationStartByte": 12111,
+        "rawToken": "19.250603571068496",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 969,
+        "sourcePointer": "/elapsedSeconds",
+        "sourceStartByte": 951
+      },
+      "source": "node-outer",
+      "sourcePointer": "/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/ownedLeaderExited",
+      "source": "node-outer",
+      "sourcePointer": "/ownedLeaderExited",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/sourceUnchangedAfter",
+      "source": "node-outer",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/planUnchangedAfter",
+      "source": "node-outer",
+      "sourcePointer": "/planUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/retryCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 12542,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/retryCount",
+        "destinationStartByte": 12541,
+        "rawToken": "0",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 1747,
+        "sourcePointer": "/retryCount",
+        "sourceStartByte": 1746
+      },
+      "source": "node-outer",
+      "sourcePointer": "/retryCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/actions",
+      "source": "node-outer",
+      "sourcePointer": "/actions",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/outerProcessDeadlineSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 12356,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/outerProcessDeadlineSeconds",
+        "destinationStartByte": 12353,
+        "rawToken": "600",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 1548,
+        "sourcePointer": "/outerProcessDeadlineSeconds",
+        "sourceStartByte": 1545
+      },
+      "source": "node-outer",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/terminationGraceSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 12773,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/terminationGraceSeconds",
+        "destinationStartByte": 12771,
+        "rawToken": "10",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 1969,
+        "sourcePointer": "/terminationGraceSeconds",
+        "sourceStartByte": 1967
+      },
+      "source": "node-outer",
+      "sourcePointer": "/terminationGraceSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/killGraceSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 12312,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/killGraceSeconds",
+        "destinationStartByte": 12311,
+        "rawToken": "5",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 1510,
+        "sourcePointer": "/killGraceSeconds",
+        "sourceStartByte": 1509
+      },
+      "source": "node-outer",
+      "sourcePointer": "/killGraceSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/capturedStreams/stdout/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 11876,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/capturedStreams/stdout/bytes",
+        "destinationStartByte": 11872,
+        "rawToken": "9347",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 657,
+        "sourcePointer": "/collector.stdout/bytes",
+        "sourceStartByte": 653
+      },
+      "source": "node-outer",
+      "sourcePointer": "/collector.stdout/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/capturedStreams/stdout/sha256",
+      "source": "node-outer",
+      "sourcePointer": "/collector.stdout/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/capturedStreams/stderr/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 11725,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/outer/capturedStreams/stderr/bytes",
+        "destinationStartByte": 11724,
+        "rawToken": "0",
+        "source": "node-outer",
+        "sourceEndByteExclusive": 528,
+        "sourcePointer": "/collector.stderr/bytes",
+        "sourceStartByte": 527
+      },
+      "source": "node-outer",
+      "sourcePointer": "/collector.stderr/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/outer/capturedStreams/stderr/sha256",
+      "source": "node-outer",
+      "sourcePointer": "/collector.stderr/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/status",
+      "source": "node-closeout",
+      "sourcePointer": "/status",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/exitCode",
+      "numericToken": {
+        "destinationEndByteExclusive": 20116,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/rootCloseout/exitCode",
+        "destinationStartByte": 20115,
+        "rawToken": "0",
+        "source": "node-closeout",
+        "sourceEndByteExclusive": 43,
+        "sourcePointer": "/exitCode",
+        "sourceStartByte": 42
+      },
+      "source": "node-closeout",
+      "sourcePointer": "/exitCode",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/operationReceiptStatus",
+      "source": "node-closeout",
+      "sourcePointer": "/operationReceiptStatus",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/providerDurationSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 20637,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/rootCloseout/providerDurationSeconds",
+        "destinationStartByte": 20632,
+        "rawToken": "19.58",
+        "source": "node-closeout",
+        "sourceEndByteExclusive": 1002,
+        "sourcePointer": "/providerDurationSeconds",
+        "sourceStartByte": 997
+      },
+      "source": "node-closeout",
+      "sourcePointer": "/providerDurationSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/providerTerminalSHA256",
+      "source": "node-closeout",
+      "sourcePointer": "/providerTerminalSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/sourceUnchangedAfter",
+      "source": "node-closeout",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/planUnchangedAfter",
+      "source": "node-closeout",
+      "sourcePointer": "/planUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/signalsDelivered",
+      "numericToken": {
+        "destinationEndByteExclusive": 21026,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/rootCloseout/signalsDelivered",
+        "destinationStartByte": 21025,
+        "rawToken": "0",
+        "source": "node-closeout",
+        "sourceEndByteExclusive": 1382,
+        "sourcePointer": "/signalsDelivered",
+        "sourceStartByte": 1381
+      },
+      "source": "node-closeout",
+      "sourcePointer": "/signalsDelivered",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/sourceCustodyQualified",
+      "source": "node-closeout",
+      "sourcePointer": "/sourceCustodyQualified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/knownLeaderAndGroupAbsentTwice/0/atUTC",
+      "source": "node-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/0/atUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/knownLeaderAndGroupAbsentTwice/0/knownPIDOrGroupRows",
+      "source": "node-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/0/knownPIDOrGroupRows",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/knownLeaderAndGroupAbsentTwice/1/atUTC",
+      "source": "node-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/1/atUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/knownLeaderAndGroupAbsentTwice/1/knownPIDOrGroupRows",
+      "source": "node-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/1/knownPIDOrGroupRows",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/scope",
+      "source": "node-closeout",
+      "sourcePointer": "/scope",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/acceptedCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 20093,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/rootCloseout/acceptedCustody",
+        "destinationStartByte": 20090,
+        "rawToken": "238",
+        "source": "node-closeout",
+        "sourceEndByteExclusive": 26,
+        "sourcePointer": "/acceptedCustody",
+        "sourceStartByte": 23
+      },
+      "source": "node-closeout",
+      "sourcePointer": "/acceptedCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/totalCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 21211,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/rootCloseout/totalCustody",
+        "destinationStartByte": 21208,
+        "rawToken": "266",
+        "source": "node-closeout",
+        "sourceEndByteExclusive": 2022,
+        "sourcePointer": "/totalCustody",
+        "sourceStartByte": 2019
+      },
+      "source": "node-closeout",
+      "sourcePointer": "/totalCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/remainingCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 20771,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/rootCloseout/remainingCustody",
+        "destinationStartByte": 20769,
+        "rawToken": "28",
+        "source": "node-closeout",
+        "sourceEndByteExclusive": 1124,
+        "sourcePointer": "/remainingCustody",
+        "sourceStartByte": 1122
+      },
+      "source": "node-closeout",
+      "sourcePointer": "/remainingCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/rootCloseout/newCustodyRowsAcceptedByRoot",
+      "numericToken": {
+        "destinationEndByteExclusive": 20453,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/rootCloseout/newCustodyRowsAcceptedByRoot",
+        "destinationStartByte": 20452,
+        "rawToken": "0",
+        "source": "node-closeout",
+        "sourceEndByteExclusive": 345,
+        "sourcePointer": "/newCustodyRowsAcceptedByRoot",
+        "sourceStartByte": 344
+      },
+      "source": "node-closeout",
+      "sourcePointer": "/newCustodyRowsAcceptedByRoot",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/aportsRevision",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/aportsRevision",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/exactRecipeSHA256",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/exactRecipeSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/officialRecipeResponseSHA256",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/recipeGitBlobID",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/recipeGitBlobID",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/sourceVersion",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/sourceVersion",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/buildInputCompletenessEstablished",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/shellEvaluated",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/shellEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/signatureVerificationPerformed",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/sourceGitRevisionAsserted",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/staticLocalInputCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 19949,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/referenceAuthentication/staticLocalInputCount",
+        "destinationStartByte": 19947,
+        "rawToken": "15",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 7993,
+        "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+        "sourceStartByte": 7991
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/vendorPatchesApplied",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/vendorPatchesApplied",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/otherDeclaredInputCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 19623,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/referenceAuthentication/otherDeclaredInputCount",
+        "destinationStartByte": 19621,
+        "rawToken": "16",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 4036,
+        "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+        "sourceStartByte": 4034
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/appendedSourceLoopEvaluated",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/appendedSourceLoopEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/fixedParameterizedLocalInputCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 19476,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/referenceAuthentication/fixedParameterizedLocalInputCount",
+        "destinationStartByte": 19475,
+        "rawToken": "1",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 3149,
+        "sourcePointer": "/referenceAuthentication/fixedParameterizedLocalInputCount",
+        "sourceStartByte": 3148
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/fixedParameterizedLocalInputCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/otherInputsNotRecountedByThisOperation",
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/otherInputsNotRecountedByThisOperation",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/nodejs/referenceAuthentication/wholeLiteralChecksumCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 20029,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/nodejs/referenceAuthentication/wholeLiteralChecksumCount",
+        "destinationStartByte": 20027,
+        "rawToken": "17",
+        "source": "node-receipt",
+        "sourceEndByteExclusive": 8065,
+        "sourcePointer": "/referenceAuthentication/wholeLiteralChecksumCount",
+        "sourceStartByte": 8063
+      },
+      "source": "node-receipt",
+      "sourcePointer": "/referenceAuthentication/wholeLiteralChecksumCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/status",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/status",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/controllerCommit",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/controllerCommit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/controllerSHA256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/controllerSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/planSHA256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/planSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/sourceVersion",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/sourceVersion",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/sourceGitRevision",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/sourceGitRevision",
+      "type": "null"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/archiveGitRevisionAsserted",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/archiveGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/archiveGlobalPAXCommentObserved",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/archiveGlobalPAXCommentObserved",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/startedUTC",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/startedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/finishedUTC",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/finishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/workFinishedUTC",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/workFinishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/elapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 4342,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/elapsedSeconds",
+        "destinationStartByte": 4324,
+        "rawToken": "22.566026430926286",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 500,
+        "sourcePointer": "/elapsedSeconds",
+        "sourceStartByte": 482
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/workElapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 8999,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/workElapsedSeconds",
+        "destinationStartByte": 8981,
+        "rawToken": "22.564961756928824",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 7343,
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceStartByte": 7325
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/workElapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/acceptanceMemberLimit",
+      "numericToken": {
+        "destinationEndByteExclusive": 3822,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/acceptanceMemberLimit",
+        "destinationStartByte": 3817,
+        "rawToken": "56947",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 34,
+        "sourcePointer": "/acceptanceMemberLimit",
+        "sourceStartByte": 29
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/acceptanceMemberLimit",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/historicalAcceptanceMemberLimit",
+      "numericToken": {
+        "destinationEndByteExclusive": 4643,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/historicalAcceptanceMemberLimit",
+        "destinationStartByte": 4638,
+        "rawToken": "10000",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 900,
+        "sourcePointer": "/historicalAcceptanceMemberLimit",
+        "sourceStartByte": 895
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/historicalAcceptanceMemberLimit",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/expandedBytesIncludingHeadersAndPadding",
+      "numericToken": {
+        "destinationEndByteExclusive": 4404,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/expandedBytesIncludingHeadersAndPadding",
+        "destinationStartByte": 4395,
+        "rawToken": "750735360",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 556,
+        "sourcePointer": "/expandedBytesIncludingHeadersAndPadding",
+        "sourceStartByte": 547
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/expandedBytesIncludingHeadersAndPadding",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/gzipStreamCRCAndLengthChecked",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/gzipStreamCRCAndLengthChecked",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/physicalTar/extensionHeaderCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 6299,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/physicalTar/extensionHeaderCount",
+        "destinationStartByte": 6297,
+        "rawToken": "23",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 2534,
+        "sourcePointer": "/physicalTar/extensionHeaderCount",
+        "sourceStartByte": 2532
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/physicalTar/extensionHeaderCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/physicalTar/physicalHeaderCountIncludingExtensions",
+      "numericToken": {
+        "destinationEndByteExclusive": 6358,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/physicalTar/physicalHeaderCountIncludingExtensions",
+        "destinationStartByte": 6353,
+        "rawToken": "56947",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 2587,
+        "sourcePointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+        "sourceStartByte": 2582
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/logicalMemberCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 4802,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/logicalMemberCount",
+        "destinationStartByte": 4797,
+        "rawToken": "56924",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1035,
+        "sourcePointer": "/logicalMemberCount",
+        "sourceStartByte": 1030
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/logicalMemberCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/logicalInventoryComplete",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/logicalInventoryComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/inventoryBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 4679,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/inventoryBytes",
+        "destinationStartByte": 4671,
+        "rawToken": "15443629",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 930,
+        "sourcePointer": "/inventoryBytes",
+        "sourceStartByte": 922
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/inventoryBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/linksRecordedWithoutFollowing",
+      "numericToken": {
+        "destinationEndByteExclusive": 4723,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/linksRecordedWithoutFollowing",
+        "destinationStartByte": 4722,
+        "rawToken": "6",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 968,
+        "sourcePointer": "/linksRecordedWithoutFollowing",
+        "sourceStartByte": 967
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/linksRecordedWithoutFollowing",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/candidateCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 5017,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/candidateCount",
+        "destinationStartByte": 5014,
+        "rawToken": "255",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1208,
+        "sourcePointer": "/noticeCandidateCensus/candidateCount",
+        "sourceStartByte": 1205
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/candidateCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+      "numericToken": {
+        "destinationEndByteExclusive": 5068,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+        "destinationStartByte": 5067,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1253,
+        "sourcePointer": "/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+        "sourceStartByte": 1252
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/candidatesOverOriginalPerFileLimit",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/declaredCandidateBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 5112,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/declaredCandidateBytes",
+        "destinationStartByte": 5106,
+        "rawToken": "861403",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1291,
+        "sourcePointer": "/noticeCandidateCensus/declaredCandidateBytes",
+        "sourceStartByte": 1285
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/declaredCandidateBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/firstOriginalAggregateBytesLimitCrossingOrdinal",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/firstOriginalAggregateBytesLimitCrossingOrdinal",
+      "type": "null"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+      "numericToken": {
+        "destinationEndByteExclusive": 5235,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+        "destinationStartByte": 5233,
+        "rawToken": "33",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1402,
+        "sourcePointer": "/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+        "sourceStartByte": 1400
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/firstOriginalCountLimitCrossingOrdinal",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/largestDeclaredCandidateBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 5286,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/largestDeclaredCandidateBytes",
+        "destinationStartByte": 5280,
+        "rawToken": "156386",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1447,
+        "sourcePointer": "/noticeCandidateCensus/largestDeclaredCandidateBytes",
+        "sourceStartByte": 1441
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/largestDeclaredCandidateBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/noticeContentUTF8Validated",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/noticeContentUTF8Validated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/noticePayloadBytesRetained",
+      "numericToken": {
+        "destinationEndByteExclusive": 5376,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/noticePayloadBytesRetained",
+        "destinationStartByte": 5375,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1525,
+        "sourcePointer": "/noticeCandidateCensus/noticePayloadBytesRetained",
+        "sourceStartByte": 1524
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/noticePayloadBytesRetained",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 5435,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+        "destinationStartByte": 5428,
+        "rawToken": "4194304",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1578,
+        "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+        "sourceStartByte": 1571
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 5497,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+        "destinationStartByte": 5491,
+        "rawToken": "262144",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1634,
+        "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+        "sourceStartByte": 1628
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFileBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+      "numericToken": {
+        "destinationEndByteExclusive": 5551,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+        "destinationStartByte": 5549,
+        "rawToken": "32",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1682,
+        "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+        "sourceStartByte": 1680
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAcceptanceMaximumNoticeFiles",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalAggregateBytesLimitExceeded",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalAggregateBytesLimitExceeded",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/originalCountLimitExceeded",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/originalCountLimitExceeded",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCandidateCensus/selectionTraversalComplete",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCandidateCensus/selectionTraversalComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeSelectionScope",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeSelectionScope",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCensusAttempted",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCensusAttempted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeCensusComplete",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeCensusComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeContentUTF8ValidationPerformed",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeContentUTF8ValidationPerformed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticePayloadRetentionPerformed",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticePayloadRetentionPerformed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeRetentionCompleteWithinOriginalSelection",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeRetentionCompleteWithinOriginalSelection",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeInventoryComplete",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeInventoryComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeFiles",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeFiles",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/noticeBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 4949,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/noticeBytes",
+        "destinationStartByte": 4948,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1152,
+        "sourcePointer": "/noticeBytes",
+        "sourceStartByte": 1151
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/noticeBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/fullInspectionAttempted",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/fullInspectionAttempted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/fullInspectionComplete",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/fullInspectionComplete",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedNoticeCensusMode",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedNoticeCensusMode",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedFullInspectionMode",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedFullInspectionMode",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/requestCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 6596,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/requestCount",
+        "destinationStartByte": 6595,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 5092,
+        "sourcePointer": "/requestCount",
+        "sourceStartByte": 5091
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/requestCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/requestCountSemantics",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/requestCountSemantics",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/maximumRequests",
+      "numericToken": {
+        "destinationEndByteExclusive": 4863,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/maximumRequests",
+        "destinationStartByte": 4862,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1084,
+        "sourcePointer": "/maximumRequests",
+        "sourceStartByte": 1083
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/maximumRequests",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/redirectsFollowed",
+      "numericToken": {
+        "destinationEndByteExclusive": 6569,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/redirectsFollowed",
+        "destinationStartByte": 6568,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 2840,
+        "sourcePointer": "/redirectsFollowed",
+        "sourceStartByte": 2839
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/redirectsFollowed",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retries",
+      "numericToken": {
+        "destinationEndByteExclusive": 8587,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retries",
+        "destinationStartByte": 8586,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 6819,
+        "sourcePointer": "/retries",
+        "sourceStartByte": 6818
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retries",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/archiveMembersExtracted",
+      "numericToken": {
+        "destinationEndByteExclusive": 3992,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/archiveMembersExtracted",
+        "destinationStartByte": 3991,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 186,
+        "sourcePointer": "/archiveMembersExtracted",
+        "sourceStartByte": 185
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/archiveMembersExtracted",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/nativeExecutions",
+      "numericToken": {
+        "destinationEndByteExclusive": 4894,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/nativeExecutions",
+        "destinationStartByte": 4893,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1109,
+        "sourcePointer": "/nativeExecutions",
+        "sourceStartByte": 1108
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/nativeExecutions",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/packageInstallations",
+      "numericToken": {
+        "destinationEndByteExclusive": 6236,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/packageInstallations",
+        "destinationStartByte": 6235,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 2380,
+        "sourcePointer": "/packageInstallations",
+        "sourceStartByte": 2379
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/packageInstallations",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/substitutions",
+      "numericToken": {
+        "destinationEndByteExclusive": 8949,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/substitutions",
+        "destinationStartByte": 8948,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 7148,
+        "sourcePointer": "/substitutions",
+        "sourceStartByte": 7147
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/substitutions",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/preexistingMemberComparisons",
+      "numericToken": {
+        "destinationEndByteExclusive": 6501,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/preexistingMemberComparisons",
+        "destinationStartByte": 6500,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 2712,
+        "sourcePointer": "/preexistingMemberComparisons",
+        "sourceStartByte": 2711
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/preexistingMemberComparisons",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/archive/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 7723,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/archive/bytes",
+        "destinationStartByte": 7714,
+        "rawToken": "141114614",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 6069,
+        "sourcePointer": "/retainedInputBefore/archive/bytes",
+        "sourceStartByte": 6060
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/archive/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/archive/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/archive/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/archive/sha512",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/archive/sha512",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/diagnosticReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 8039,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/diagnosticReceipt/bytes",
+        "destinationStartByte": 8035,
+        "rawToken": "5847",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 6355,
+        "sourcePointer": "/retainedInputBefore/diagnosticReceipt/bytes",
+        "sourceStartByte": 6351
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/diagnosticReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/diagnosticReceipt/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/diagnosticReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 8212,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+        "destinationStartByte": 8208,
+        "rawToken": "5747",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 6504,
+        "sourcePointer": "/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+        "sourceStartByte": 6500
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/fullInspectionFailureReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/fullInspectionFailureReceipt/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/fullInspectionFailureReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/receipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 8364,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/receipt/bytes",
+        "destinationStartByte": 8360,
+        "rawToken": "7505",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 6632,
+        "sourcePointer": "/retainedInputBefore/receipt/bytes",
+        "sourceStartByte": 6628
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/receipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBefore/receipt/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBefore/receipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/archive/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 6837,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/archive/bytes",
+        "destinationStartByte": 6828,
+        "rawToken": "141114614",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 5303,
+        "sourcePointer": "/retainedInputAfter/archive/bytes",
+        "sourceStartByte": 5294
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/archive/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/archive/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/archive/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/archive/sha512",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/archive/sha512",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/diagnosticReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 7153,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/diagnosticReceipt/bytes",
+        "destinationStartByte": 7149,
+        "rawToken": "5847",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 5589,
+        "sourcePointer": "/retainedInputAfter/diagnosticReceipt/bytes",
+        "sourceStartByte": 5585
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/diagnosticReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/diagnosticReceipt/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/diagnosticReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 7326,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+        "destinationStartByte": 7322,
+        "rawToken": "5747",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 5738,
+        "sourcePointer": "/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+        "sourceStartByte": 5734
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/fullInspectionFailureReceipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/fullInspectionFailureReceipt/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/fullInspectionFailureReceipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/receipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 7478,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/receipt/bytes",
+        "destinationStartByte": 7474,
+        "rawToken": "7505",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 5866,
+        "sourcePointer": "/retainedInputAfter/receipt/bytes",
+        "sourceStartByte": 5862
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/receipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfter/receipt/sha256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfter/receipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputAfterAttempted",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputAfterAttempted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/retainedInputBeforeAfterEqual",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/retainedInputBeforeAfterEqual",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/diagnosticOnly",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/diagnosticOnly",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/custodyCandidatePendingIndependentReviewAndRoot",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/custodyCandidatePendingIndependentReviewAndRoot",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/sourceCustodyQualified",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/sourceCustodyQualified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/rootCustodyAcceptance",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/rootCustodyAcceptance",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/productAcceptance",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/productAcceptance",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/distributionAllowed",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/distributionAllowed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/signatureVerified",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/signatureVerified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/newCustodyRows",
+      "numericToken": {
+        "destinationEndByteExclusive": 4923,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/newCustodyRows",
+        "destinationStartByte": 4922,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1132,
+        "sourcePointer": "/newCustodyRows",
+        "sourceStartByte": 1131
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/newCustodyRows",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/receipt/maximumRedirects",
+      "numericToken": {
+        "destinationEndByteExclusive": 4833,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/receipt/maximumRedirects",
+        "destinationStartByte": 4832,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 1060,
+        "sourcePointer": "/maximumRedirects",
+        "sourceStartByte": 1059
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/maximumRedirects",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/exitCode",
+      "numericToken": {
+        "destinationEndByteExclusive": 2079,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/exitCode",
+        "destinationStartByte": 2078,
+        "rawToken": "0",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 1368,
+        "sourcePointer": "/exitCode",
+        "sourceStartByte": 1367
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/exitCode",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/expectedCommit",
+      "source": "llhttp-outer",
+      "sourcePointer": "/expectedCommit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/collectorSHA256",
+      "source": "llhttp-outer",
+      "sourcePointer": "/collectorSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/planSHA256",
+      "source": "llhttp-outer",
+      "sourcePointer": "/planSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/rootReviewSHA256",
+      "source": "llhttp-outer",
+      "sourcePointer": "/rootReviewSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/startedUTC",
+      "source": "llhttp-outer",
+      "sourcePointer": "/startedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/finishedUTC",
+      "source": "llhttp-outer",
+      "sourcePointer": "/finishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/elapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2056,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/elapsedSeconds",
+        "destinationStartByte": 2038,
+        "rawToken": "22.749402357032523",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 969,
+        "sourcePointer": "/elapsedSeconds",
+        "sourceStartByte": 951
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/ownedLeaderExited",
+      "source": "llhttp-outer",
+      "sourcePointer": "/ownedLeaderExited",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/sourceUnchangedAfter",
+      "source": "llhttp-outer",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/planUnchangedAfter",
+      "source": "llhttp-outer",
+      "sourcePointer": "/planUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/retryCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 2469,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/retryCount",
+        "destinationStartByte": 2468,
+        "rawToken": "0",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 1747,
+        "sourcePointer": "/retryCount",
+        "sourceStartByte": 1746
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/retryCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/actions",
+      "source": "llhttp-outer",
+      "sourcePointer": "/actions",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/outerProcessDeadlineSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2283,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/outerProcessDeadlineSeconds",
+        "destinationStartByte": 2280,
+        "rawToken": "600",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 1548,
+        "sourcePointer": "/outerProcessDeadlineSeconds",
+        "sourceStartByte": 1545
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/terminationGraceSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2700,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/terminationGraceSeconds",
+        "destinationStartByte": 2698,
+        "rawToken": "10",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 1969,
+        "sourcePointer": "/terminationGraceSeconds",
+        "sourceStartByte": 1967
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/terminationGraceSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/killGraceSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2239,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/killGraceSeconds",
+        "destinationStartByte": 2238,
+        "rawToken": "5",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 1510,
+        "sourcePointer": "/killGraceSeconds",
+        "sourceStartByte": 1509
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/killGraceSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/capturedStreams/stdout/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 1803,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/capturedStreams/stdout/bytes",
+        "destinationStartByte": 1799,
+        "rawToken": "6883",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 657,
+        "sourcePointer": "/collector.stdout/bytes",
+        "sourceStartByte": 653
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/collector.stdout/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/capturedStreams/stdout/sha256",
+      "source": "llhttp-outer",
+      "sourcePointer": "/collector.stdout/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/capturedStreams/stderr/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 1652,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/outer/capturedStreams/stderr/bytes",
+        "destinationStartByte": 1651,
+        "rawToken": "0",
+        "source": "llhttp-outer",
+        "sourceEndByteExclusive": 528,
+        "sourcePointer": "/collector.stderr/bytes",
+        "sourceStartByte": 527
+      },
+      "source": "llhttp-outer",
+      "sourcePointer": "/collector.stderr/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/outer/capturedStreams/stderr/sha256",
+      "source": "llhttp-outer",
+      "sourcePointer": "/collector.stderr/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/status",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/status",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/exitCode",
+      "numericToken": {
+        "destinationEndByteExclusive": 10340,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/rootCloseout/exitCode",
+        "destinationStartByte": 10339,
+        "rawToken": "0",
+        "source": "llhttp-closeout",
+        "sourceEndByteExclusive": 43,
+        "sourcePointer": "/exitCode",
+        "sourceStartByte": 42
+      },
+      "source": "llhttp-closeout",
+      "sourcePointer": "/exitCode",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/operationReceiptStatus",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/operationReceiptStatus",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/providerDurationSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 10861,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/rootCloseout/providerDurationSeconds",
+        "destinationStartByte": 10856,
+        "rawToken": "23.03",
+        "source": "llhttp-closeout",
+        "sourceEndByteExclusive": 1001,
+        "sourcePointer": "/providerDurationSeconds",
+        "sourceStartByte": 996
+      },
+      "source": "llhttp-closeout",
+      "sourcePointer": "/providerDurationSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/providerTerminalSHA256",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/providerTerminalSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/sourceUnchangedAfter",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/planUnchangedAfter",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/planUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/signalsDelivered",
+      "numericToken": {
+        "destinationEndByteExclusive": 11250,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/rootCloseout/signalsDelivered",
+        "destinationStartByte": 11249,
+        "rawToken": "0",
+        "source": "llhttp-closeout",
+        "sourceEndByteExclusive": 1381,
+        "sourcePointer": "/signalsDelivered",
+        "sourceStartByte": 1380
+      },
+      "source": "llhttp-closeout",
+      "sourcePointer": "/signalsDelivered",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/sourceCustodyQualified",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/sourceCustodyQualified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/knownLeaderAndGroupAbsentTwice/0/atUTC",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/0/atUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/knownLeaderAndGroupAbsentTwice/0/knownPIDOrGroupRows",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/0/knownPIDOrGroupRows",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/knownLeaderAndGroupAbsentTwice/1/atUTC",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/1/atUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/knownLeaderAndGroupAbsentTwice/1/knownPIDOrGroupRows",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/1/knownPIDOrGroupRows",
+      "type": "array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/scope",
+      "source": "llhttp-closeout",
+      "sourcePointer": "/scope",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/acceptedCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 10317,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/rootCloseout/acceptedCustody",
+        "destinationStartByte": 10314,
+        "rawToken": "238",
+        "source": "llhttp-closeout",
+        "sourceEndByteExclusive": 26,
+        "sourcePointer": "/acceptedCustody",
+        "sourceStartByte": 23
+      },
+      "source": "llhttp-closeout",
+      "sourcePointer": "/acceptedCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/totalCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 11435,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/rootCloseout/totalCustody",
+        "destinationStartByte": 11432,
+        "rawToken": "266",
+        "source": "llhttp-closeout",
+        "sourceEndByteExclusive": 2021,
+        "sourcePointer": "/totalCustody",
+        "sourceStartByte": 2018
+      },
+      "source": "llhttp-closeout",
+      "sourcePointer": "/totalCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/remainingCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 10995,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/rootCloseout/remainingCustody",
+        "destinationStartByte": 10993,
+        "rawToken": "28",
+        "source": "llhttp-closeout",
+        "sourceEndByteExclusive": 1123,
+        "sourcePointer": "/remainingCustody",
+        "sourceStartByte": 1121
+      },
+      "source": "llhttp-closeout",
+      "sourcePointer": "/remainingCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/rootCloseout/newCustodyRowsAcceptedByRoot",
+      "numericToken": {
+        "destinationEndByteExclusive": 10677,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/rootCloseout/newCustodyRowsAcceptedByRoot",
+        "destinationStartByte": 10676,
+        "rawToken": "0",
+        "source": "llhttp-closeout",
+        "sourceEndByteExclusive": 345,
+        "sourcePointer": "/newCustodyRowsAcceptedByRoot",
+        "sourceStartByte": 344
+      },
+      "source": "llhttp-closeout",
+      "sourcePointer": "/newCustodyRowsAcceptedByRoot",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/aportsRevision",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/aportsRevision",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/exactRecipeSHA256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/exactRecipeSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/officialRecipeResponseSHA256",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/recipeGitBlobID",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/recipeGitBlobID",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/sourceVersion",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/sourceVersion",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/buildInputCompletenessEstablished",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/shellEvaluated",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/shellEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/signatureVerificationPerformed",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/sourceGitRevisionAsserted",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/staticLocalInputCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 10132,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/referenceAuthentication/staticLocalInputCount",
+        "destinationStartByte": 10131,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 4954,
+        "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+        "sourceStartByte": 4953
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/vendorPatchesApplied",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/vendorPatchesApplied",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/otherDeclaredInputCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 9826,
+        "destinationFile": "notice-census-outcome.json",
+        "destinationPointer": "/profiles/llhttp/referenceAuthentication/otherDeclaredInputCount",
+        "destinationStartByte": 9825,
+        "rawToken": "0",
+        "source": "llhttp-receipt",
+        "sourceEndByteExclusive": 4509,
+        "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+        "sourceStartByte": 4508
+      },
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/archiveRootAndSubtreeObserved",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/archiveRootAndSubtreeObserved",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/declaredBuildSubtree",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/declaredBuildSubtree",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/declaredNodeCommitLiteral",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/declaredNodeCommitLiteral",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/expectedArchiveRoot",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/expectedArchiveRoot",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/historicalLexerCoversNodeCommit",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/historicalLexerCoversNodeCommit",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/remoteCommitVerified",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/remoteCommitVerified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "notice-census-outcome.json",
+      "destinationPointer": "/profiles/llhttp/referenceAuthentication/wholeNodeSourceArchiveDoesNotEstablishLLHTTPBinaryCorrespondence",
+      "source": "llhttp-receipt",
+      "sourcePointer": "/referenceAuthentication/wholeNodeSourceArchiveDoesNotEstablishLLHTTPBinaryCorrespondence",
+      "type": "boolean"
+    }
+  ],
+  "directTypedMappingCount": 290,
+  "inputBytes": 42100,
+  "inputCount": 10,
+  "inputs": [
+    {
+      "bytes": 10370,
+      "kind": "Saved original JSON record",
+      "label": "node-receipt",
+      "sha256": "d35e3cf51c6eb5b892c73a0c424ca00a4f042981815666a24c8d4cec75f5dfe2"
+    },
+    {
+      "bytes": 2025,
+      "kind": "Saved original JSON record",
+      "label": "node-closeout",
+      "sha256": "d60deaef375c13a0e7581cc99eeccffa6abeaeaef76d2593d8bb7a1eb79d3dd9"
+    },
+    {
+      "bytes": 7403,
+      "kind": "Saved original JSON record",
+      "label": "llhttp-receipt",
+      "sha256": "fb359ddc5f744cd9381aaa9f10e859f7c36a57f1126c2272fb180c4f6067b441"
+    },
+    {
+      "bytes": 2024,
+      "kind": "Saved original JSON record",
+      "label": "llhttp-closeout",
+      "sha256": "5389d5c0b796512a33138ea859be774b83e5e4c419aaa4ded786fc9e65db2ef2"
+    },
+    {
+      "bytes": 2024,
+      "kind": "Saved original JSON record",
+      "label": "node-outer",
+      "sha256": "ef0e3d7dc344b630bb3075f67238491c049f7cc96da5681df0ab5fcf8947fe8b"
+    },
+    {
+      "bytes": 9347,
+      "kind": "Saved original stream; raw bytes private",
+      "label": "node-stdout",
+      "sha256": "654fc4b4c968f77f59d30706dc66818e34622cf66e77b2650a6d70799326be8c"
+    },
+    {
+      "bytes": 0,
+      "kind": "Saved original stream; raw bytes private",
+      "label": "node-stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2024,
+      "kind": "Saved original JSON record",
+      "label": "llhttp-outer",
+      "sha256": "bbbe0ef20542917d2415810fafaf3a8d1d50ee036cd17b306b9c5b85f2c306f8"
+    },
+    {
+      "bytes": 6883,
+      "kind": "Saved original stream; raw bytes private",
+      "label": "llhttp-stdout",
+      "sha256": "830d689009c2fd862e76489128f6d0f9be11eb6c7e037be9a941c824d42a7c31"
+    },
+    {
+      "bytes": 0,
+      "kind": "Saved original stream; raw bytes private",
+      "label": "llhttp-stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "kind": "LosslessSavedOutcomeProjectionCorrespondence",
+  "noNewCustodyOrAcceptance": "Both original census outcomes remain diagnosticOnly true and sourceCustodyQualified false, with zero new custody rows. Later full-notice successors are not part of this cohort.",
+  "numericConvention": "Original JSON number tokens are emitted verbatim and bound to UTF8 byte spans. Numeric catalogues for all captured JSON remain private. No original record was reserialized or passed through JavaScript numbers.",
+  "originalNumericMappingCount": 113,
+  "providerQualification": "Only exact root-closeout duration and terminal digest fields are projected; terminal raw files were not read and no basename was guessed.",
+  "publicFieldSelection": "Explicit receipt, census, source, retained-input identity, outer control and root-closeout fields only. Raw URLs, process IDs, argv, environment, resource samples and operational paths remain private.",
+  "pureHelperReuse": {
+    "allDefinitionsByteIdentical": true,
+    "definitionCount": 13,
+    "fullOriginalProjectorBodyExecuted": false,
+    "originalSource": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "region": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    }
+  },
+  "receiptStdoutCorrespondence": {
+    "llhttp": {
+      "originalTimes": {
+        "outerElapsed": "22.749402357032523",
+        "providerDurationFromCloseout": "23.03",
+        "receiptElapsed": "22.566026430926286",
+        "workElapsed": "22.564961756928824"
+      },
+      "physicalLogicalCensusAndClosureBindingsAgree": true,
+      "rawSerializationsDistinct": true,
+      "receiptOnlyLeaves": 0,
+      "sharedReceiptStdoutLeaves": 134,
+      "sharedReceiptStdoutNumericTokens": 48,
+      "stdoutOnlyLeaves": 2
+    },
+    "nodejs": {
+      "originalTimes": {
+        "outerElapsed": "19.250603571068496",
+        "providerDurationFromCloseout": "19.58",
+        "receiptElapsed": "19.027395981014706",
+        "workElapsed": "19.027091949013993"
+      },
+      "physicalLogicalCensusAndClosureBindingsAgree": true,
+      "rawSerializationsDistinct": true,
+      "receiptOnlyLeaves": 0,
+      "sharedReceiptStdoutLeaves": 164,
+      "sharedReceiptStdoutNumericTokens": 50,
+      "stdoutOnlyLeaves": 2
+    }
+  },
+  "schemaVersion": 1,
+  "state": "FROZEN_PENDING_DIFFERENT_AUTHOR_PEER"
+}

@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+    "ControlJobTests.test_exact_read_only_job_captures_source_run_and_raw_suite_evidence",
+    "ControlJobTests.test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted"
+  ],
+  "baseCommit": "81b1c5591a50392cb3c8a15ad6330bfe701cc8bb",
+  "compatibilitySource": {
+    "commit": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+    "executedByThisLane": false,
+    "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "sha256": "45aca79dc60de0b8b4cb878162c76cbe02192a753924b314da81c1ac0db04aac",
+    "testMethodCount": 34
+  },
+  "dispatcherMethodCount": 24,
+  "distributionAllowed": false,
+  "durationSeconds": 0.14976,
+  "exit": 0,
+  "physicalDeviceAcceptance": false,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "requiredMinimums": {
+    "compatibility": 34,
+    "dispatcher": 24,
+    "frameworkIdentity": 24,
+    "poc": 91
+  },
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "scope": "Only two affected receipt-controller methods; synthetic34 PASS/33 fail and skipped fail scenarios; no compatibility/POC/comparator suite, CI or native execution",
+  "startedAt": "2026-12-08T18:04:58.232424+00:00",
+  "stderrSHA256": "fc4ec7842c26c002e65d9f3eff5028de7de922721b56ea16956bc68c0f7d8340",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "testSHA256": "f507f75bd845db749c8c29e1f68629fe493288800db7c5d96e607de7860f2ebc",
+  "totalMinimum": 173,
+  "unchangedFixturePathCount": 15,
+  "unchangedOther19TestMethodASTs": true,
+  "workflowDiffExactlyOneMinimumInteger": true,
+  "workflowSHA256": "4abe0c31fef7e8c942efd7f3a74a9bb7d78b70dd8127e553547abc65f76e9809"
+}

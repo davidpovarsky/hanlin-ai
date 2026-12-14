@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "scope": "Later retention of completed original immutable-Git G4 source-only qualification; no replay.",
+  "retainedAtUTC": "2026-12-09T01:22:47.141336+00:00",
+  "files": [
+    {
+      "path": "g4-host-source-qualification.json",
+      "bytes": 10895,
+      "sha256": "f97a3c09ff3b1a3f0a20f51dc00bb343327b2913fa4e27aec262648ebfdd2447"
+    },
+    {
+      "path": "../g4-host-source-observations/consumed-source-and-original-guard.json",
+      "bytes": 44796,
+      "sha256": "4d976f02383a112b1b572f0ecc3b8625a4f1296c8a061566213b06a9cbb88d29"
+    },
+    {
+      "path": "../g4-host-source-observations/eighteen-input-parity.json",
+      "bytes": 46435,
+      "sha256": "e17f38c43ca1e1216d9c95a6fd0015b7bfde78f644d156e067a3f11d8ed39c3d"
+    },
+    {
+      "path": "../g4-host-source-observations/fixture-environment-boundaries.json",
+      "bytes": 85975,
+      "sha256": "471bfcab2178134aa5688c619ab27cdefff8408bfaa8775fcf5410d07866b2bb"
+    },
+    {
+      "path": "../g4-host-source-observations/locked-compiler-dependencies.json",
+      "bytes": 29660,
+      "sha256": "7f2d7f76c806e12bddc1b9915cb39bedbfd9a1adaa371f4a04ce6cdff6bee64b"
+    },
+    {
+      "path": "../g4-host-source-observations/maintained-source-tree-comparison.json",
+      "bytes": 143078,
+      "sha256": "9253186a7e3a66de785ad412df7e0ea10495fa8e6bb39977ec76ca8d431f4963"
+    },
+    {
+      "path": "../g4-host-source-observations/original-host-environment-assignments.json",
+      "bytes": 22033,
+      "sha256": "771a69a91773e0599090267873993ccc34263f7f776df86e6f4430fdda3a17c8"
+    }
+  ],
+  "fileCount": 7,
+  "totalPayloadBytes": 382872,
+  "rootOwnsCanonicalRetention": true
+}

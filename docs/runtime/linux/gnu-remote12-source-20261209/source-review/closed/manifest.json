@@ -1,0 +1,48 @@
+{
+  "files": [
+    {
+      "bytes": 7092,
+      "path": "../observations/01-frozen-source-custody.json",
+      "sha256": "01ffd40bb46484ffb1e84f928ec410b077f6df4473d5301c675db14dddb7a019"
+    },
+    {
+      "bytes": 2638,
+      "path": "../observations/02-mechanical-source-bindings.json",
+      "sha256": "1d440a5b57c358221c494b8f8ceb62676ec3873ac341b0383ce8b294ab175606"
+    },
+    {
+      "bytes": 1876,
+      "path": "../observations/03-blocking-initial-source-finding.json",
+      "sha256": "15ca5ef4d5034f634b8fc4b18cc2d85af208e790f911c2ca19fae47445bc4933"
+    },
+    {
+      "bytes": 2447,
+      "path": "../observations/04-reviewer-history.json",
+      "sha256": "986a73202684b0a74d333ab0b8d5dc1d9d568fd7db5eedefb47a6ca3112a96e4"
+    },
+    {
+      "bytes": 4121,
+      "path": "../observations/05-inherited-and-changed-control-review.json",
+      "sha256": "6844233fdad9097751b3d338033fbb17ead7bf4b6b8a7d5e86f0ade59f850908"
+    },
+    {
+      "bytes": 11161,
+      "path": "../observations/06-successor-correction-closed.json",
+      "sha256": "8051e72cb224c20c9e642b528acacf8e44220f335c0093b653795696737fe634"
+    },
+    {
+      "bytes": 1432,
+      "path": "../observations/07-review-method-and-private-custody.json",
+      "sha256": "2f8c571f216eaf73ed24cfce1d09e88936c9eb60e75ce08c1eec7d51da217992"
+    },
+    {
+      "bytes": 9029,
+      "path": "gnu-remote12-source-review.json",
+      "sha256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6"
+    }
+  ],
+  "payloadBytes": 39796,
+  "payloadFiles": 8,
+  "schema": 1,
+  "scope": "Safe independent corrected GNU12 source review and exact read-only observations; private snapshots/readers excluded."
+}

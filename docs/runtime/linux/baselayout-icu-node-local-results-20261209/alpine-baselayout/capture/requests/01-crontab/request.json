@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+  "expectedPath": "main/alpine-baselayout/crontab",
+  "expectedRecipeSHA512": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+  "method": "GET",
+  "number": 1,
+  "origin": "alpine-baselayout",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:01:58.165082+00:00",
+  "startedMonotonic": 0.501857333,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fcrontab?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+}

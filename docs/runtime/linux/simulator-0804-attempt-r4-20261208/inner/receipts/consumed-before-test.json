@@ -1,0 +1,42 @@
+{
+  "actual_simulator_slices": [
+    {
+      "bytes": 18825496,
+      "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+      "sha256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33",
+      "target": "LibSwipterm"
+    },
+    {
+      "bytes": 22662576,
+      "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "sha256": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037",
+      "target": "LibSwiptermKernel"
+    }
+  ],
+  "at": "2026-12-08T23:33:45.739757+00:00",
+  "checkout_object_alternates": [
+    "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/repositories/SwiptermKit-6a01125a/objects"
+  ],
+  "checkout_origin": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/repositories/SwiptermKit-6a01125a",
+  "generated_lock_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/Package.resolved",
+  "lock_authored_by_dispatcher": false,
+  "lock_sha256": "d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de",
+  "package_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "resolved": {
+    "originHash": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+    "pins": [
+      {
+        "identity": "swiptermkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swipt-automation/SwiptermKit.git",
+        "state": {
+          "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "source_of_binary_expectations": "closed prior published/donor receipts",
+  "upstream_manifest_sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+  "workspace_state_sha256": "61e279d84060b7997fcbc5fd70b707fbd6ea2738471528d2ed1e4cea05be5148"
+}

@@ -1,0 +1,117 @@
+{
+  "analysisMethod": "Static AST and exact source-text comparison only; no collector import or call.",
+  "archiveParserOrCollectorImportedOrExecuted": false,
+  "baseline": {
+    "bytes": 30028,
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "changedDefinitions": [
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "collectOnlyEndpointAndStatusIdentityChanged": true,
+  "completeSourceAfterIdentityAndAuthNormalizationEqualsBaseline": true,
+  "identityReplacements": [
+    {
+      "after": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal",
+      "before": "docs/runtime/linux/readline-source-unit7-20261208",
+      "occurrences": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+      "occurrences": 1
+    },
+    {
+      "after": "requests/21-mpdecimal-main/",
+      "before": "requests/32-readline-main/",
+      "occurrences": 1
+    },
+    {
+      "after": "URL = 'https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz'",
+      "before": "URL = 'https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "HTTP_PATH = '/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz'",
+      "before": "HTTP_PATH = '/gnu/readline/readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ARCHIVE_NAME = 'mpdecimal-4.0.1.tar.gz'",
+      "before": "ARCHIVE_NAME = 'readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ROOT_NAME = 'mpdecimal-4.0.1'",
+      "before": "ROOT_NAME = 'readline-8.3'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_VERSION = '4.0.1'",
+      "before": "ORIGINAL_VERSION = '8.3'",
+      "occurrences": 1
+    },
+    {
+      "after": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "before": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "occurrences": 1
+    },
+    {
+      "after": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+      "before": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+      "occurrences": 1
+    },
+    {
+      "after": "http.client.HTTPSConnection('www.bytereef.org'",
+      "before": "http.client.HTTPSConnection('ftp.gnu.org'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_MPDECIMAL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "before": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "occurrences": 1
+    },
+    {
+      "after": "ORDINARY_MPDECIMAL_ORIGINAL_SOURCE",
+      "before": "UNIT7_READLINE_ORIGINAL_SOURCE",
+      "occurrences": 1
+    },
+    {
+      "after": "collect_source.py",
+      "before": "collect_readline_source.py",
+      "occurrences": 2
+    }
+  ],
+  "mainOnlyUnitAndFilenameIdentityChanged": true,
+  "newRequests": 0,
+  "schema": 1,
+  "successor": {
+    "bytes": 29895,
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/collect_source.py",
+    "sha256": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d"
+  },
+  "testsExecuted": 0,
+  "transportParserSizeTimeControlsUnchanged": true,
+  "unchangedDefinitionCount": 14,
+  "unchangedDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive"
+  ],
+  "unchangedDefinitionsExactTextAndAST": true
+}

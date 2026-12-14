@@ -1,0 +1,11 @@
+--- baseline0801/Package.swift
++++ candidate0804/Package.swift
+@@ -6,7 +6,7 @@
+     platforms: [.iOS("27.0")],
+     dependencies: [
+         .package(url: "https://github.com/swipt-automation/SwiptermKit.git",
+-                 revision: "3ddefa0506f162e45c7191497f959726c9530334")
++                 revision: "12384d711b95fce50da5ec43acba78e3be45c0b6")
+     ],
+     targets: [
+         .testTarget(

@@ -1,0 +1,279 @@
+{
+  "checks": [
+    {
+      "check": "g4-npm-install:original source qualifies omitted-field projection",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:printed operation projection exact",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install:preserved failure traceback",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:original source qualifies omitted-field projection",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:printed operation projection exact",
+      "passed": true
+    },
+    {
+      "check": "g4-npm-install-r2:no trailing diagnostic",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:original source qualifies omitted-field projection",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:printed operation projection exact",
+      "passed": true
+    },
+    {
+      "check": "g4-node-lifecycle:no trailing diagnostic",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:original source qualifies omitted-field projection",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:printed operation projection exact",
+      "passed": true
+    },
+    {
+      "check": "g4-node-mcp-ordering:no trailing diagnostic",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:original source qualifies omitted-field projection",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:printed operation projection exact",
+      "passed": true
+    },
+    {
+      "check": "g4-node-typescript:no trailing diagnostic",
+      "passed": true
+    },
+    {
+      "check": "exact five preliminary mismatches were projection assumptions only",
+      "passed": true
+    },
+    {
+      "check": "source162 count/unique staged paths",
+      "passed": true
+    },
+    {
+      "check": "source full-tree identity",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity Tests/execution-jobs.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity Tests/mcp-cancellation-ordering.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity Tests/typescript-jobs.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity package.json",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity package-lock.json",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity host.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity execution-jobs.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity execution-worker.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity execution-context.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity execution-modules.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity runtime-command-broker.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity execution-input.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity mcp-framing.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity typescript-compiler.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity global-package-state.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity apple-type-overlays.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity fetch-compatibility.mjs",
+      "passed": true
+    },
+    {
+      "check": "source qualification to staged identity mcp-package-generations.mjs",
+      "passed": true
+    },
+    {
+      "check": "selected original Git blob package.json",
+      "passed": true
+    },
+    {
+      "check": "selected original Git blob package-lock.json",
+      "passed": true
+    },
+    {
+      "check": "selected original Git blob Tests/execution-jobs.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "selected original Git blob Tests/mcp-cancellation-ordering.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "selected original Git blob Tests/typescript-jobs.test.mjs",
+      "passed": true
+    },
+    {
+      "check": "four original helper identities staged",
+      "passed": true
+    }
+  ],
+  "failedChecks": [],
+  "finishedUTC": "2026-12-09T01:36:28.297898+00:00",
+  "helperRecords": [
+    {
+      "bytes": 11363,
+      "gitID": "9370601ea228d348f9747b0885f2dacf42c81753",
+      "gitMode": "100644",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "sourcePath": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/candidate_identity.py"
+    },
+    {
+      "bytes": 18624,
+      "gitID": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+      "gitMode": "100644",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "sourcePath": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/rehearsal_driver.py"
+    },
+    {
+      "bytes": 25105,
+      "gitID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+      "gitMode": "100644",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "sourcePath": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/run_poc.py"
+    },
+    {
+      "bytes": 35819,
+      "gitID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+      "gitMode": "100644",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "sourcePath": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/vmm_driver.py"
+    }
+  ],
+  "scope": "Additive source-backed terminal print-projection disposition; no original operation replay",
+  "startedUTC": "2026-12-09T01:36:28.291320+00:00",
+  "status": "SOURCE_BACKED_PROJECTION_RECONCILED",
+  "terminalProjection": [
+    {
+      "jobOutputSHA256": "a6e8873a2afa5edc3578131e3721a8f91283bd284fc78e414fc253aebff789de",
+      "omittedFields": [
+        "environment",
+        "actualDesktopNode"
+      ],
+      "projectionEqual": true,
+      "sourceSHA256": "2e9b7bb51ee66555b4c649ff36d3f01dfaf0a83792c384ccbe8c9cb603f637af",
+      "stem": "g4-npm-install",
+      "trailingBytes": 813,
+      "trailingFailureTrace": true,
+      "trailingSHA256": "977503c367b7fec43dbd3d09bbb26995c417349f09ba222d1c8397a4721727cb"
+    },
+    {
+      "jobOutputSHA256": "9d1519d78131b2996e36fcde12dab0039b190b24175dde6696b9162385f019b6",
+      "omittedFields": [
+        "environment",
+        "actualDesktopNode"
+      ],
+      "projectionEqual": true,
+      "sourceSHA256": "31ffb17dc27a1923e5f933d06c2de1ab8a2f321a6e5cb1fefdd8d92f58bc49bf",
+      "stem": "g4-npm-install-r2",
+      "trailingBytes": 0,
+      "trailingFailureTrace": false,
+      "trailingSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "jobOutputSHA256": "0209eaecddb44123a7f79da43d35da4670c1ea5aa68181f4ddc4321be98a8d4f",
+      "omittedFields": [
+        "environment"
+      ],
+      "projectionEqual": true,
+      "sourceSHA256": "c9b44f59db3e310d0958f6bc60af1d42c9a44e453f4bcee832905a8fb4f07320",
+      "stem": "g4-node-lifecycle",
+      "trailingBytes": 0,
+      "trailingFailureTrace": false,
+      "trailingSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "jobOutputSHA256": "77c19385dd69d1bdc17a08e0ee09662ea8314c315f6fe3b30ea1e81d7628c280",
+      "omittedFields": [
+        "environment"
+      ],
+      "projectionEqual": true,
+      "sourceSHA256": "c9b44f59db3e310d0958f6bc60af1d42c9a44e453f4bcee832905a8fb4f07320",
+      "stem": "g4-node-mcp-ordering",
+      "trailingBytes": 0,
+      "trailingFailureTrace": false,
+      "trailingSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "jobOutputSHA256": "c14679e513e949f69d65a87aeb71ba64b61d1128024ca4bae3694b5d34d947a7",
+      "omittedFields": [
+        "environment"
+      ],
+      "projectionEqual": true,
+      "sourceSHA256": "c9b44f59db3e310d0958f6bc60af1d42c9a44e453f4bcee832905a8fb4f07320",
+      "stem": "g4-node-typescript",
+      "trailingBytes": 0,
+      "trailingFailureTrace": false,
+      "trailingSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

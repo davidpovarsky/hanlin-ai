@@ -1,0 +1,135 @@
+{
+  "actualDirectoriesCreatedOrProbed": false,
+  "adaptedSHA256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f",
+  "allNonStringASTValuesUnchanged": true,
+  "baselineSHA256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62",
+  "callerSeconds": 200,
+  "capacityProcessDeviceNativeProbes": 0,
+  "changedStringLiteralCount": 7,
+  "changedStringLiterals": [
+    {
+      "after": "/Users/m1/builds/hanlin-linux-g4-node-fetch-compatibility-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1",
+      "line": 3
+    },
+    {
+      "after": "conv-ff770f81be75451e8b0afb40f1d7e7da: original Fetch compatibility alternate-version evidence; root-owned\n",
+      "before": "conv-ff770f81be75451e8b0afb40f1d7e7da: original MCP event-stream lifetime alternate-version evidence; root-owned\n",
+      "line": 6
+    },
+    {
+      "after": "g4-node-fetch-compatibility",
+      "before": "g4-node-mcp-event-stream-lifetime",
+      "line": 8
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-custody148-owner-drift-reconciliation-ff770f81-3717/reconciliation.json",
+      "before": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/reconciliation.json",
+      "line": 20
+    },
+    {
+      "after": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0",
+      "before": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19",
+      "line": 20
+    },
+    {
+      "after": "ORIGINAL_NODE_HOST_FETCH_COMPATIBILITY_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "before": "ORIGINAL_NODE_HOST_MCP_EVENT_STREAM_LIFETIME_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "line": 48
+    },
+    {
+      "after": "3717cb0f5717e52983e36635a51e740339785aa1",
+      "before": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+      "line": 48
+    }
+  ],
+  "childContractsInsideSecondTest": 11,
+  "commandSeconds": 180,
+  "controlASTUnchangedAfterStringNormalization": true,
+  "currentClosedReconciliationRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "exactEdits": [
+    {
+      "after": "work=Path('/Users/m1/builds/hanlin-linux-g4-node-fetch-compatibility-ff770f81-r1')",
+      "before": "work=Path('/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1')",
+      "originalOccurrences": 1,
+      "reason": "fresh owned Fetch work path"
+    },
+    {
+      "after": "original Fetch compatibility alternate-version evidence; root-owned",
+      "before": "original MCP event-stream lifetime alternate-version evidence; root-owned",
+      "originalOccurrences": 1,
+      "reason": "owned marker description"
+    },
+    {
+      "after": "assert stem=='g4-node-fetch-compatibility'",
+      "before": "assert stem=='g4-node-mcp-event-stream-lifetime'",
+      "originalOccurrences": 1,
+      "reason": "Fetch operation stem"
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-custody148-owner-drift-reconciliation-ff770f81-3717/reconciliation.json",
+      "before": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/reconciliation.json",
+      "originalOccurrences": 1,
+      "reason": "distinct latest closed reconciliation path"
+    },
+    {
+      "after": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0",
+      "before": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19",
+      "originalOccurrences": 1,
+      "reason": "distinct latest closed reconciliation digest"
+    },
+    {
+      "after": "ORIGINAL_NODE_HOST_FETCH_COMPATIBILITY_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "before": "ORIGINAL_NODE_HOST_MCP_EVENT_STREAM_LIFETIME_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "originalOccurrences": 1,
+      "reason": "Fetch operation description"
+    },
+    {
+      "after": "'currentQualifiedHostRevision':'3717cb0f5717e52983e36635a51e740339785aa1'",
+      "before": "'currentQualifiedHostRevision':'2b9beac4be47617b669bf09dc64eeb73db0f9a75'",
+      "originalOccurrences": 1,
+      "reason": "latest qualified revision after root closed equality"
+    }
+  ],
+  "helperImports": 0,
+  "historicalQualificationRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "importsUnchanged": true,
+  "networkRequests": 0,
+  "originalHistoricalQualificationAndExecutedEventEvidenceMutated": false,
+  "pendingArtifactCreated": false,
+  "plannedRootToolSeconds": 240,
+  "reconciliationRemainsPending": false,
+  "retainedReferencesBound": [
+    {
+      "bytes": 15587,
+      "path": "/Users/m1/builds/hanlin-linux-g4-next-host-functional-source-review-ff770f81/closed/qualification.json",
+      "role": "Original immutable Fetch source qualification at2b9",
+      "sha256": "952faa4192e5ecd23ee7d0875fd62608e132fe1896cb623181fbf98887531cd2"
+    },
+    {
+      "bytes": 23383,
+      "path": "/Users/m1/builds/hanlin-linux-custody148-owner-drift-reconciliation-ff770f81-3717/reconciliation.json",
+      "role": "Distinct closed latest3717 reconciliation supplied by root",
+      "sha256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+    },
+    {
+      "bytes": 7048,
+      "path": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/invocation.py",
+      "role": "Exact just-closed original event invocation",
+      "sha256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62"
+    }
+  ],
+  "rootMutation": false,
+  "rootSuppliedClosedReconciliationBeforeFreeze": true,
+  "schema": 1,
+  "status": "SOURCE_PREPARED_AWAITING_ROOT_REVIEW_AND_SEPARATE_EXECUTION_AUTHORIZATION",
+  "tests": 0,
+  "topLevelTestCount": 2,
+  "wholeFunctionNamesUnchanged": [
+    "now",
+    "sha",
+    "write",
+    "bind_source",
+    "pending"
+  ]
+}

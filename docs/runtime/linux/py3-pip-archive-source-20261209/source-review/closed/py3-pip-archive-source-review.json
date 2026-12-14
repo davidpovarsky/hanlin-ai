@@ -1,0 +1,470 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualCollectionAuthorized": false,
+    "completeCorrespondingSource": false,
+    "completeNoticeInventory": false,
+    "distributionAllowed": false,
+    "licenseOrLegalClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceReviewOnly": true
+  },
+  "actions": {
+    "HTTPOrHEADRequests": 0,
+    "actualOutputOrCapacityProbes": 0,
+    "archiveBodyReads": 0,
+    "archiveParsing": 0,
+    "deviceProcessOrJobQueries": 0,
+    "dryRuns": 0,
+    "nativeOrCI": 0,
+    "patchBodyReadsOrApplication": 0,
+    "sourceAuthoringOrEdits": 0,
+    "sourceExecution": 0,
+    "targetImports": 0,
+    "targetInvocations": 0,
+    "tests": 0
+  },
+  "blockingFindings": [],
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "checks": [
+    {
+      "area": "Exact source freeze",
+      "detail": "All eleven files matched the frozen manifest and exact Git blobs at the reviewed commit. The source worktree was clean and the direct parent was the declared77a3319f checkpoint.",
+      "result": "PASS"
+    },
+    {
+      "area": "Original implementation reuse",
+      "detail": "Fourteen definitions, including all original gzip/tar/notice parsing and bounded storage helpers, remain byte/AST-identical. Imports and all nonidentity numeric/limit assignments match. collect and main differ by exactly two and three string identities, with identical non-string ASTs. Reverse substitution reconstructs the entire original collector, and both diff artifacts match.",
+      "result": "PASS"
+    },
+    {
+      "area": "Pinned authentication inputs",
+      "detail": "Thirteen fixed Git text objects were checked: original collector and inert preparer, seven consumed recipe/API/ledger references, two prior local-custody records and two current accounting records. API ref/commit/path/encoding, strict decoded bytes, SHA256/Git blob/size, saved request/response/authentication and original ledger recipe identity agree.",
+      "result": "PASS"
+    },
+    {
+      "area": "Explicit validator specialization",
+      "detail": "The validator binds exactly py3-pip and py3-pip-pyc26.2.1-r1/aarch64, literal package/version/release declarations, the complete source statement, raw builddir and both checksum rows. The original URL has exactly two occurrences of the same fixed pkgver token; both resolve only to26.2.1 without evaluation.",
+      "result": "NO_BLOCKER"
+    },
+    {
+      "area": "Previous local-input exclusion",
+      "detail": "The certifi-cacert-2026.10.23.patch row matches the exact prior accepted row by origin, filename, SHA512, retained byte count, SHA256, Git blob, recipe SHA and aports revision. Its canonical root intake records114 to117. The current profile has one tar request and neither fetches nor applies or counts this patch.",
+      "result": "PASS"
+    },
+    {
+      "area": "Source-time accepted-set membership",
+      "detail": "A bounded membership check reused the closed independent234-set observation. The certifi row appears once in the accepted set and is absent from remaining32; the selected pip archive appears once in remaining32 and is absent from accepted234. The saved set digest matches the canonical77a root intake. No original ledger reconstruction or GNU result review was repeated.",
+      "result": "PASS"
+    },
+    {
+      "area": "Transport and refusal behavior",
+      "detail": "The fixed hostname is github.com and the exact path matches the recipe token after the two substitutions. Original one-request HTTPS, status/encoding checks, body SHA512 admission, timers, no-redirect/no-retry behavior, closeout and first-failure preservation remain intact.",
+      "result": "UNCHANGED"
+    },
+    {
+      "area": "Accounting and historical labels",
+      "detail": "Source-time234/266 with32 unresolved remains historical. The old GNU result pending label is preserved separately from its later root acceptance. The original ledger's historical unreferenced patch label is not rewritten; separate accepted-local evidence establishes its later custody. Plan count one means the local input excluded from this profile, while global unresolved local rows remain zero.",
+      "result": "CONSISTENT"
+    }
+  ],
+  "closedAtUTC": "2026-12-09T07:10:01.305014+00:00",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "fixedScope": {
+    "alreadyAcceptedLocalInputExcluded": {
+      "acceptedHistoricalTranche": {
+        "after": 117,
+        "before": 114
+      },
+      "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "bytes": 14603,
+      "canonicalLedger": {
+        "bytes": 6661,
+        "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+        "role": "priorLocalPipLedger",
+        "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+      },
+      "canonicalRootIntake": {
+        "bytes": 23422,
+        "gitBlobID": "66dd7bf9fdd10cd65ba66e18ae4ec8aef2da1bd9",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/root-intake.json",
+        "role": "priorLocalPipIntake",
+        "sha256": "b28768be702e3711b9b5830e80600b86823a3261260384b0ee96a6c9a3f16e43"
+      },
+      "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+      "identity": [
+        "py3-pip",
+        "certifi-cacert-2026.10.23.patch",
+        "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+      ],
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "retrievedOrRecountedByThisProfile": false,
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+    },
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "dynamicSourceResolverIntroduced": false,
+    "exactLiteralVersionSubstitutions": 2,
+    "fixedValue": "26.2.1",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip",
+        "version": "26.2.1-r1"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip-pyc",
+        "version": "26.2.1-r1"
+      }
+    ],
+    "literalVersionDeclaration": "pkgver=26.2.1",
+    "origin": "py3-pip",
+    "originalRecipeBytes": 3697,
+    "originalRecipeGitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+    "originalRecipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "patchRetrievedAppliedOrRecounted": false,
+    "rawBuilddirDeclaration": "builddir=\"$srcdir/pip-$pkgver\"",
+    "selectedArchive": {
+      "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+      "expectedRoot": "pip-26.2.1",
+      "filename": "pip-26.2.1.tar.gz",
+      "httpPath": "/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+      "url": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz"
+    },
+    "shellFunctionsOrSourceEvaluated": false,
+    "sourceURLTemplate": "https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+    "staticLocalRecipeInputCount": 1,
+    "wholeInitialSourceDeclaration": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t\"",
+    "wholeLiteralChecksumRows": 2
+  },
+  "futureAdmission": {
+    "actualOutputFreshnessAndHostCapacityNotProbed": true,
+    "alternateURLs": 0,
+    "automaticRetry": false,
+    "firstAttemptOnly": true,
+    "originalAdditionalFreeMarginBytes": 67108864,
+    "originalCombinedFreeRequirementBytes": 167772160,
+    "originalOwnedStorageBytes": 100663296,
+    "outerBindingOutsideThisReview": true,
+    "redirects": 0,
+    "rootSoleActualDispatcher": true,
+    "separateExactHeadPlanAndClosedReviewBindingRequired": true,
+    "sourceReviewIsNotActualAcceptance": true
+  },
+  "independentObservationIdentities": [
+    {
+      "bytes": 125016,
+      "logicalLabel": "00-frozen-source.json",
+      "sha256": "38aa7e9e4c164b0de4ee6fccb7802e2ed1a742e9cd4e660063978c842bbb4a7e"
+    },
+    {
+      "bytes": 1032731,
+      "logicalLabel": "01-pinned-reference-text.json",
+      "sha256": "539d37ade261c593fd178ea9b60e22749b3f2d93d28a2e1a1a6b6f60e9922eab"
+    },
+    {
+      "bytes": 5695,
+      "logicalLabel": "02-static-delta-and-binding-proof.json",
+      "sha256": "06a897c701dbc6c86fea942e50b18ba1e8ea4319bf75ff98006a8ba81ddb5661"
+    },
+    {
+      "bytes": 1182,
+      "logicalLabel": "03-saved-set-membership.json",
+      "sha256": "b8237d7abdf2baa70dc3b259a7e7610f9256ef080e9982718d29d4ba5ab03637"
+    }
+  ],
+  "limitations": [
+    "The URL names a tag archive. The review does not establish an immutable remote Git commit, current availability, HTTP status or redirect behavior.",
+    "The original transport follows no redirect and accepts only200. A redirect or another non-200 response must remain the first failed operation, with no alternate endpoint or retry.",
+    "The body, actual compression/root, compressed and expanded sizes, members, notices and body SHA256 remain unobserved. Original caps may refuse an eventual attempt.",
+    "The fixed expected root comes from the retained builddir and literal version; it is not an observed archive layout.",
+    "The unchanged notice selector and finite caps do not establish full notice or corresponding-source completeness. No npm-specific package/LICENSE guard is inherited.",
+    "The certifi patch is already accepted and excluded here; a new tar receipt must not recount it.",
+    "Prior source-time and result-status labels remain immutable. This review adds no custody and does not transfer root acceptance to a future operation."
+  ],
+  "originalLineage": {
+    "allNonidentityNumericAndLimitAssignmentsIdentical": true,
+    "authenticationTemplate": {
+      "bytes": 42312,
+      "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+      "inertLiteralBytes": 7034,
+      "inertLiteralSHA256": "a815cfa7400ac51f09e1f8d2386582399309f62371ca6b67e44e4d059892dd75",
+      "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/prepare_profiles.py",
+      "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+    },
+    "authenticationTemplateDeltaExact": true,
+    "baseline": {
+      "bytes": 30028,
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "changedGlobalIdentityNames": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512"
+    ],
+    "collectIdentityStringChanges": 2,
+    "collectMainNonStringASTIdentical": true,
+    "fullCollectorDeltaExact": true,
+    "importsASTIdentical": true,
+    "mainIdentityStringChanges": 3,
+    "newTransportParserSchedulerExecutorOrRetryMechanism": false,
+    "templateReadOnlyAsInertASTLiteral": true,
+    "unchangedClass": "Refusal",
+    "unchangedDefinitionCount": 14,
+    "unchangedDefinitions": [
+      {
+        "bytes": 35,
+        "kind": "ClassDef",
+        "name": "Refusal",
+        "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+      },
+      {
+        "bytes": 86,
+        "kind": "FunctionDef",
+        "name": "require",
+        "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+      },
+      {
+        "bytes": 79,
+        "kind": "FunctionDef",
+        "name": "utc",
+        "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+      },
+      {
+        "bytes": 59,
+        "kind": "FunctionDef",
+        "name": "sha",
+        "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+      },
+      {
+        "bytes": 107,
+        "kind": "FunctionDef",
+        "name": "git_blob",
+        "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+      },
+      {
+        "bytes": 284,
+        "kind": "FunctionDef",
+        "name": "git",
+        "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+      },
+      {
+        "bytes": 480,
+        "kind": "FunctionDef",
+        "name": "read_blob",
+        "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+      },
+      {
+        "bytes": 444,
+        "kind": "FunctionDef",
+        "name": "digest_file",
+        "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+      },
+      {
+        "bytes": 306,
+        "kind": "FunctionDef",
+        "name": "write_json",
+        "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+      },
+      {
+        "bytes": 810,
+        "kind": "FunctionDef",
+        "name": "storage_observation",
+        "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+      },
+      {
+        "bytes": 521,
+        "kind": "FunctionDef",
+        "name": "safe_name",
+        "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+      },
+      {
+        "bytes": 457,
+        "kind": "FunctionDef",
+        "name": "safe_link",
+        "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+      },
+      {
+        "bytes": 1719,
+        "kind": "FunctionDef",
+        "name": "physical_tar_inventory",
+        "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+      },
+      {
+        "bytes": 6061,
+        "kind": "FunctionDef",
+        "name": "inspect_archive",
+        "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+      }
+    ],
+    "unchangedHelperFunctionCount": 13,
+    "unchangedParserBehaviorReviewNotRepeated": true,
+    "wholeSourceReverseReconstructionExact": true
+  },
+  "privateReviewManifest": {
+    "bytes": 2481,
+    "rawRecordsPublished": false,
+    "sha256": "4a774ea35c1a577f7424ad03a504cb0e25a98026c2a6818f655d8b68622a4835"
+  },
+  "referenceDocuments": [
+    {
+      "bytes": 3697,
+      "gitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+      "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+    },
+    {
+      "bytes": 5363,
+      "gitBlobID": "a6e70c55718cc6bcfdd71153b0b115122ace3507",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response.body",
+      "sha256": "3a971fb946fdf4034071e78bf3d0d6ce83a40c22bda29f15d8200ed911b23aab"
+    },
+    {
+      "bytes": 1921,
+      "gitBlobID": "71e136c122aec71daf6746d20f3ce3d047b3a918",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response-receipt.json",
+      "sha256": "804da465e2269576111f0ab7e97d78dc935cacd91778f01066bf46225144e3d2"
+    },
+    {
+      "bytes": 704,
+      "gitBlobID": "7d3e1216b12c730968b91613df249c074609affa",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/request.json",
+      "sha256": "1015feead81e64eea3eabe043153dcf7d1730f16ecd8d80951a0ed22c4643271"
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+      "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+    },
+    {
+      "bytes": 8152,
+      "gitBlobID": "a4f689e345c03faf925258eec7e5d360d199cf7a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/lexical-declarations.json",
+      "sha256": "4797bd3679c65ff62b626c03e02069cb5f43901557b7796fcbe995c73aa451d5"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "reviewerAndAuthorHistory": {
+    "privateReaderSourcesToolRecordsAndObservationsRetained": true,
+    "reviewerFailures": 0,
+    "reviewerTargetInvocationsOrTests": 0,
+    "rootAndOwnerSourceFilesModifiedByReviewer": false,
+    "sourceOwnerHistoryNotReclassifiedAsCollectorFailures": true,
+    "sourceOwnerHistoryPreservedIn": "preparation.json",
+    "sourceOwnerPreFreezePlanCorrection": "Inherited staticLocalRecipeInputsNotCollected2 was corrected to1 before freezing; the collector was unchanged and global unresolved local rows remain0.",
+    "sourceOwnerPreWriteStop": "A JavaScript author-source composition error stopped before remote author invocation or target-prefix writing."
+  },
+  "savedSetEvidence": {
+    "acceptedRows": 234,
+    "acceptedSetEncoding": "Sorted arrays [origin, filename, declared SHA512], compact ASCII JSON plus one LF.",
+    "acceptedSetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "bytes": 654854,
+    "localPatchAcceptedExactlyOnce": true,
+    "logicalLabel": "Closed independent GNU12 accepted-set observation",
+    "membershipOnlyNoOldResultReplay": true,
+    "originalRows": 266,
+    "remainingRows": 32,
+    "rootIntake": {
+      "bytes": 15483,
+      "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "role": "current234Intake",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "selectedArchiveUnresolvedExactlyOnce": true,
+    "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+  },
+  "schema": 1,
+  "scope": "Independent static review of the exact py3-pip archive source/profile. No target import, collection, request or archive operation was performed or authorized by this review.",
+  "source": {
+    "authenticationDelta": {
+      "bytes": 8149,
+      "path": "authentication-template-delta.patch",
+      "sha256": "dc8009cde1644656abc23462993a7565d928acebee264d0313afb038abfc07f1"
+    },
+    "collector": {
+      "bytes": 30789,
+      "path": "collect_py3_pip_source.py",
+      "sha256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb"
+    },
+    "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+    "directParent": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "filesIncludingManifest": 11,
+    "fullDelta": {
+      "bytes": 13604,
+      "path": "collector-delta.patch",
+      "sha256": "b1ab5c8f5819a652f8352fec9a3be37956ca4ec848acdf7b047a40f23b819385"
+    },
+    "manifest": {
+      "bytes": 1799,
+      "path": "manifest.json",
+      "sha256": "348a6900694c594f3dde082ffeeac4c259661359fe5c7021a213d6f3899852c0"
+    },
+    "plan": {
+      "bytes": 9223,
+      "path": "plan.json",
+      "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+    },
+    "prefix": "docs/runtime/linux/py3-pip-archive-source-20261209",
+    "referenceBindings": {
+      "bytes": 2725,
+      "path": "reference-bindings.json",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    "totalBytes": 90324,
+    "worktreeCleanAtSnapshot": true
+  }
+}

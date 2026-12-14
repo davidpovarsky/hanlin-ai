@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "observedAt": "2026-12-08T14:29:37Z",
+  "status": "LINUX_STAGES_AUTHENTICATED_NATIVE_QUEUED",
+  "runID": 48077466209,
+  "attempt": 1,
+  "controllerRevision": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+  "sourceProfile": "original-0804",
+  "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48077466209",
+  "linuxStageAuthentication": {
+    "schema": 1,
+    "at": "2026-12-08T14:25:55.338309+00:00",
+    "status": "BOTH_LINUX_STAGES_AUTHENTICATED",
+    "origin": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "headSHA": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+      "runID": 48077466209,
+      "attempt": 1,
+      "workflowID": 423297153
+    },
+    "sourceProfile": {
+      "name": "original-0804",
+      "release": "0.2.2026120804",
+      "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f",
+      "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+      "binaryTag": "binary.b5c4478e10b3",
+      "publishedArchives": {
+        "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+        "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+      },
+      "goVersion": "go1.26.8",
+      "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b"
+    },
+    "containers": {
+      "guest": {
+        "container": {
+          "sizeBytes": 23399716,
+          "sha256": "525cf5cc543b2c718741ae5a5148ea083bd3739ccb199b717c1b453cb9912c33"
+        },
+        "outputs": {
+          "build/initramfs.cpio.gz": {
+            "sizeBytes": 2536836,
+            "sha256": "a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc"
+          }
+        },
+        "sourceArchive": {
+          "sizeBytes": 883677,
+          "sha256": "a05b8312f4f85d3725dcc82b99a89759ad48b2ae6ba206dc39655c54bfe29258"
+        },
+        "receipt": {
+          "sizeBytes": 3677,
+          "sha256": "f339f79c515e01af9f273e844372f026bfde9572ba6e1c550a0755d41ec7ac88"
+        }
+      },
+      "kernel": {
+        "container": {
+          "sizeBytes": 293750145,
+          "sha256": "708aec8f419f611abfb251028a19323a949a4a1940791fc4bd7735b2183cce33"
+        },
+        "outputs": {
+          "build/asm/host.h": {
+            "sizeBytes": 5085,
+            "sha256": "b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3"
+          },
+          "build/modules.cpio": {
+            "sizeBytes": 241204,
+            "sha256": "35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39"
+          },
+          "build/vmlinux": {
+            "sizeBytes": 33462464,
+            "sha256": "055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea"
+          }
+        },
+        "sourceArchive": {
+          "sizeBytes": 883677,
+          "sha256": "a05b8312f4f85d3725dcc82b99a89759ad48b2ae6ba206dc39655c54bfe29258"
+        },
+        "receipt": {
+          "sizeBytes": 3410,
+          "sha256": "c18b12fcef9eb20e87cefd75602ce83daf125a1af77dcc1789e336ccedd3afb6"
+        }
+      }
+    },
+    "kernelSource": {
+      "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+      "sha256": "9feaf1f81298daae14ac9008fdab8a6ee64d19c01e076805e7bc3508821d9159",
+      "sizeBytes": 246552417
+    },
+    "rootModuleSources": {
+      "guest": {
+        "status": "COMPLETE",
+        "retainedCount": 24,
+        "receipt": {
+          "sizeBytes": 1266,
+          "sha256": "d4d0fbae12b483b1b9c91fd92ba2d115ef51d9660e5689cbf59618d7f9abb08c"
+        }
+      },
+      "kernel": {
+        "status": "COMPLETE",
+        "retainedCount": 24,
+        "receipt": {
+          "sizeBytes": 1266,
+          "sha256": "d4d0fbae12b483b1b9c91fd92ba2d115ef51d9660e5689cbf59618d7f9abb08c"
+        }
+      }
+    },
+    "controllerHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "nativeStatus": "QUEUED_NO_RUNNER_AS_OF_LAST_API_OBSERVATION",
+    "nativeExecutionPerformedLocally": false,
+    "fullSourceBuildAccepted": false,
+    "distributionAllowed": false
+  },
+  "nativeJob": {
+    "id": 147525048601,
+    "run_id": 48077466209,
+    "workflow_name": "Upstream linux-source-poc PRnone linux-0804-ff770f81-72d13260d4ad",
+    "head_branch": "hanlin/linux-admission-20261208-ff770f81",
+    "run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48077466209",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTTRem88AAAAiWS2ZGQ",
+    "head_sha": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/147525048601",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48077466209/job/147525048601",
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-08T14:19:06Z",
+    "started_at": "2026-12-08T14:19:06Z",
+    "completed_at": null,
+    "name": "Original SwiptermKit hosted Apple source producer",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/147525048601",
+    "labels": [
+      "macos-26"
+    ],
+    "runner_id": null,
+    "runner_name": null,
+    "runner_group_id": null,
+    "runner_group_name": null
+  },
+  "fullSourceBuildAccepted": false,
+  "localNativeExecutionPerformed": false,
+  "distributionAllowed": false,
+  "archiveUploadPerformed": false,
+  "noCI3ReceiptsBorrowed": true
+}

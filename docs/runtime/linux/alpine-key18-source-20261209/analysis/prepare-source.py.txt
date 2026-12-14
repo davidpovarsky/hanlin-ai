@@ -1,0 +1,293 @@
+from pathlib import Path
+import ast,difflib,hashlib,json,subprocess
+WORK=Path('/Users/m1/builds/hanlin-linux-alpine-key18-source-ff770f81')
+PREP=Path('/Users/m1/builds/hanlin-linux-alpine-key18-author-preparation-ff770f81')
+QUAL=Path('/Users/m1/builds/hanlin-linux-alpine-key18-source-qualification-ff770f81')
+BASE='d11136678a56c45ec71e14081eda566601cd4a82'
+PREFIX='docs/runtime/linux/alpine-key18-source-20261209'
+DEST=WORK/PREFIX
+OUTPUT='/Users/m1/builds/hanlin-linux-alpine-key18-local-inputs-ff770f81-r1'
+OUTER='/Users/m1/builds/hanlin-linux-alpine-key18-local-inputs-dispatch-ff770f81'
+def sha(b):return hashlib.sha256(b).hexdigest()
+def enc(v):return (json.dumps(v,indent=2,sort_keys=True,allow_nan=False)+'\n').encode()
+def git(*args,data=None):
+ return subprocess.run(['git','--no-optional-locks','-C',str(WORK),*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=20).stdout
+def obj(c,p,h):
+ b=git('show',c+':'+p);assert len(b)<2*1024*1024 and sha(b)==h
+ oid=git('rev-parse',c+':'+p).decode().strip()
+ assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==oid
+ return b,{'gitCommit':c,'path':p,'bytes':len(b),'sha256':sha(b),'gitBlobID':oid}
+def definitions(s):
+ lines=s.splitlines(keepends=True)
+ return {n.name:(n,''.join(lines[n.lineno-1:n.end_lineno])) for n in ast.parse(s).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+def norm(s):
+ t=ast.parse(s)
+ class Strings(ast.NodeTransformer):
+  def visit_Constant(self,n):
+   if isinstance(n.value,str):return ast.copy_location(ast.Constant(value='<string>'),n)
+   return n
+ return ast.dump(Strings().visit(t),include_attributes=False)
+assert git('rev-parse','HEAD').decode().strip()==BASE and not git('status','--porcelain').strip()
+assert not DEST.exists()
+qb=(QUAL/'qualification.json').read_bytes();mb=(QUAL/'manifest.json').read_bytes()
+assert sha(qb)=='db8973f13d47823b7311358fb442ef597684241f207e222828a071628d18975e'
+assert sha(mb)=='a3b7e03ae6fbdf9a357791258d5adaffa033c17d4e21126cf00e3cb41801808c'
+q=json.loads(qb);qm=json.loads(mb)
+mapb=(QUAL/q['fixedMap']['path']).read_bytes();assert sha(mapb)==q['fixedMap']['sha256']
+mapping=json.loads(mapb)
+baseline_b,baseline_ref=obj('8d0ae363524dfd3f16233b7bad224a4143b963a6',
+ 'docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py',
+ '6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb')
+source=baseline_b.decode();old_defs=definitions(source)
+ceiling_b,ceiling_ref=obj('0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7',
+ 'docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py',
+ '3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4')
+assert '\nMAX_REQUESTS = 30\n' in ceiling_b.decode()
+source_refs=json.loads((QUAL/'source-input-references.json').read_bytes())['gitSources']
+recipe_ref=next(r for r in source_refs if r['path'].endswith('/04-alpine-keys-main/APKBUILD'))
+lex_ref=next(r for r in source_refs if r['path'].endswith('/04-alpine-keys-main/lexical-declarations.json'))
+auth_ref=next(r for r in source_refs if r['path'].endswith('/04-alpine-keys-main/authenticated-source.json'))
+request_ref=next(r for r in source_refs if r['path'].endswith('/04-alpine-keys-main/request.json'))
+bound_refs=[]
+for ref in [recipe_ref,lex_ref,auth_ref,request_ref,q['baseline']['originalLedger'],q['baseline']['prior148Binding'],q['baseline']['accepted201Ledger']]:
+ b,r=obj(ref['gitCommit'],ref['path'],ref['sha256']);bound_refs.append(r)
+ assert r['bytes']==ref['bytes'] and r['gitBlobID']==ref['gitBlobID']
+recipe=(QUAL/'inputs/recipe/APKBUILD').read_bytes();lex=json.loads((QUAL/'inputs/recipe/lexical-declarations.json').read_bytes())
+assert sha(recipe)==recipe_ref['sha256']
+raw_source_declarations=[d for d in lex['declarations'] if d['name']=='source']
+keys=mapping['fixedMappingsInOriginalTableOrder'];assert len(keys)==18
+names=tuple(r['filename'] for r in keys)
+assert len(set(names))==18 and len(mapping['complete18ChecksumUniverse'])==18
+checks=[(r['declaredSHA512'],r['filename']) for r in mapping['complete18ChecksumUniverse']]
+assert {r[1] for r in checks}==set(names)
+selected=q['installedPackagesFromOriginalLedger'];assert selected==[{'architecture':'aarch64','declaredLicenseExpression':'MIT','name':'alpine-keys','version':'2.6-r0'}]
+# Header substitutions only; existing helper bodies are preserved separately.
+assigns={n.targets[0].id:n for n in ast.parse(source).body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)}
+new_assigns={
+ 'LEXICAL_PATH':repr(lex_ref['path']),'LEXICAL_SHA':repr(lex_ref['sha256']),
+ 'AUTHENTICATION_PATH':repr(auth_ref['path']),'AUTHENTICATION_SHA':repr(auth_ref['sha256']),
+ 'RECIPE_PATH':repr(recipe_ref['path']),'RECIPE_SHA':repr(recipe_ref['sha256']),'RECIPE_BLOB':repr(recipe_ref['gitBlobID']),
+ 'APORTS_COMMIT':repr(mapping['aportsCommit']),'PREFIX':repr(PREFIX),'REPOSITORY':'Path('+repr(str(WORK))+')',
+ 'OUTPUT':'Path('+repr(OUTPUT)+')','MAX_REQUESTS':'18','ALLOWED_FILES':'frozenset('+repr(names)+')'}
+lines=source.splitlines(keepends=True)
+for name,value in sorted(new_assigns.items(),key=lambda kv:assigns[kv[0]].lineno,reverse=True):
+ n=assigns[name];lines[n.lineno-1:n.end_lineno]=[name+' = '+value+'\n']
+source=''.join(lines)
+source=source.replace('"""One bounded exact-recipe musl local-input custody operation; never applies or executes source inputs."""',
+ '"""One bounded original alpine-keys public-source custody profile; never parses, imports or trusts keys."""',1)
+ledger_ref=q['baseline']['originalLedger']
+constants={
+ 'SELECTED_FILES':names,'EXPECTED_RAW_ARCH_TABLE':mapping['rawArchitectureTable'],
+ 'EXPECTED_SOURCE_APPEND_LOOP':mapping['rawSoleSourceAppendLoop'],
+ 'EXPECTED_SOURCE_APPEND_LINE':mapping['rawSoleSourceAppendLoop'].splitlines()[1],
+ 'EXPECTED_LEXICAL_SOURCE_DECLARATIONS':raw_source_declarations,
+ 'EXPECTED_ARCH_KEY_ROWS':tuple((r['architecturesLiteral'],r['filename']) for r in keys),
+ 'EXPECTED_CHECKSUM_PAIRS':checks,'EXPECTED_SELECTED_PACKAGE':selected[0],
+ 'ORIGINAL_LEDGER_REFERENCE':ledger_ref['gitCommit'],'ORIGINAL_LEDGER_PATH':ledger_ref['path'],'ORIGINAL_LEDGER_SHA':ledger_ref['sha256']}
+block='\n'.join(k+' = '+repr(v) for k,v in constants.items())+'\n'
+source=source.replace('SAFE_HEADER_NAMES = {',block+'SAFE_HEADER_NAMES = {',1)
+v=old_defs['validate_spec'][1]
+v=v.replace("'exact-musl-local-input-custody-unit6'","'exact-alpine-key18-local-input-custody-profile'")
+v=v.replace("'main/musl/APKBUILD'","'main/alpine-keys/APKBUILD'")
+v=v.replace("(('pkgname', 'musl'), ('pkgver', '1.2.6'), ('pkgrel', '7'))",
+ "(('pkgname', 'alpine-keys'), ('pkgver', '2.6'), ('pkgrel', '0'))")
+start=v.index("    source = [d for d in declarations if d['name'] == 'source']")
+end=v.index("    pairs = re.findall",start)
+replacement="""    recipe_text = recipe.decode('utf-8')
+    require([d for d in declarations if d['name'] == 'source'] == EXPECTED_LEXICAL_SOURCE_DECLARATIONS,
+            'Exact retained lexical source occurrences; no silently ignored declaration')
+    require(recipe_text.count(EXPECTED_RAW_ARCH_TABLE) == 1
+            and recipe_text.splitlines().count('_arch_keys="') == 1,
+            'One exact whole original architecture-key table')
+    require(recipe_text.count(EXPECTED_SOURCE_APPEND_LOOP) == 1,
+            'Exact sole original source-append loop; never evaluated')
+    require([line for line in recipe_text.splitlines() if re.match(r'^[ \\t]*source[+]?=', line)]
+            == [EXPECTED_SOURCE_APPEND_LINE], 'No additional source assignment')
+    source_names = list(SELECTED_FILES)
+    require(len(source_names) == MAX_REQUESTS == 18 and set(source_names) == ALLOWED_FILES,
+            'Exact eighteen fixed public-key filenames; no shell expansion')
+    require(tuple(name for _, name in EXPECTED_ARCH_KEY_ROWS) == SELECTED_FILES,
+            'Fixed table order and selected filenames differ')
+    require(spec['architecture_key_source_binding'] == {
+        'rawArchitectureTable': EXPECTED_RAW_ARCH_TABLE,
+        'rawSoleSourceAppendLoop': EXPECTED_SOURCE_APPEND_LOOP,
+        'fixedArchitectureAndFilenameRows': [{'architecturesLiteral': arches, 'filename': name}
+                                             for arches, name in EXPECTED_ARCH_KEY_ROWS],
+        'sourceLoopEvaluated': False, 'architectureSelectionExecuted': False,
+        'keyImportParsingOrTrustChange': False}, 'Full fixed table and no-execution binding')
+"""
+v=v[:start]+replacement+v[end:]
+old="""    require(len(checksums) == 15 and set(checksums) == ALLOWED_FILES | {'musl-1.2.6.tar.gz'},
+            'Exact original15 checksum rows; archive is excluded from this unit')
+"""
+new="""    require(len(checksums) == 18 and set(checksums) == ALLOWED_FILES and pairs == EXPECTED_CHECKSUM_PAIRS,
+            'Exact complete original eighteen-checksum universe and order')
+"""
+assert old in v;v=v.replace(old,new,1)
+anchor="    expected_inputs = [{'filename': name, 'path': 'main/musl/' + name,"
+idx=v.index(anchor)
+package_guard="""    ledger_object = ORIGINAL_LEDGER_REFERENCE + ':' + ORIGINAL_LEDGER_PATH
+    ledger_size = int(subprocess.check_output(['git', 'cat-file', '-s', ledger_object],
+                                             cwd=REPOSITORY, timeout=10).decode().strip())
+    require(0 < ledger_size <= 2 * 1024**2, 'Original selected-package ledger size bound')
+    ledger_raw = subprocess.check_output(['git', 'cat-file', 'blob', ledger_object],
+                                         cwd=REPOSITORY, timeout=10)
+    require(len(ledger_raw) == ledger_size and sha(ledger_raw) == ORIGINAL_LEDGER_SHA,
+            'Exact original selected-package source ledger')
+    groups = [g for g in unique_json(ledger_raw)['originGroups'] if g['originPackage'] == 'alpine-keys']
+    require(len(groups) == 1, 'Exactly one selected alpine-keys origin')
+    group = groups[0]
+    require(group['packages'] == [EXPECTED_SELECTED_PACKAGE]
+            and spec['selected_package_identity'] == EXPECTED_SELECTED_PACKAGE,
+            'Exact original installed alpine-keys2.6-r0/aarch64 identity')
+    recorded_recipe = group['exactRecipe']
+    require(group['aportsCommitDeclared'] == APORTS_COMMIT
+            and recorded_recipe['gitCommit'] == REFERENCE and recorded_recipe['path'] == RECIPE_PATH
+            and recorded_recipe['sha256'] == RECIPE_SHA and recorded_recipe['gitBlob'] == RECIPE_BLOB
+            and recorded_recipe['bytes'] == len(recipe), 'Selected package and exact recipe correspondence')
+    require([(r['declaredSHA512'], r['filename']) for r in group['literalChecksumRows']]
+            == EXPECTED_CHECKSUM_PAIRS, 'Original selected-package checksum universe')
+"""
+v=v[:idx]+package_guard+v[idx:]
+v=v.replace("'main/musl/'","'main/alpine-keys/'")
+v=v.replace("'Exact frozen14-input scope, recipe order and original SHA512'","'Exact frozen18-input scope, table order and original SHA512'")
+v=v.replace("'maximum_requests': 14","'maximum_requests': 18")
+run=old_defs['run'][1].replace("'musl'","'alpine-keys'").replace('Exact14-file','Exact18-file').replace('ALL_14_EXACT','ALL_18_EXACT')
+assert norm(run)==norm(old_defs['run'][1])
+source=source.replace(old_defs['validate_spec'][1],v,1)
+source=source.replace(old_defs['run'][1],run,1)
+defs=definitions(source)
+assert defs['validate_spec'][1]==v and defs['run'][1]==run
+helpers=sorted(set(old_defs)-{'validate_spec','run'});assert len(helpers)==18
+reuse=[]
+for name in helpers:
+ assert defs[name][1]==old_defs[name][1]
+ assert ast.dump(defs[name][0],include_attributes=False)==ast.dump(old_defs[name][0],include_attributes=False)
+ reuse.append({'name':name,'bytes':len(defs[name][1].encode()),'sha256':sha(defs[name][1].encode()),'byteEqual':True,'astEqual':True})
+old_imports=[ast.dump(n,include_attributes=False) for n in ast.parse(baseline_b.decode()).body if isinstance(n,(ast.Import,ast.ImportFrom))]
+new_imports=[ast.dump(n,include_attributes=False) for n in ast.parse(source).body if isinstance(n,(ast.Import,ast.ImportFrom))]
+assert old_imports==new_imports
+old_strings=[n.value for n in ast.walk(ast.parse(old_defs['run'][1])) if isinstance(n,ast.Constant) and isinstance(n.value,str)]
+new_strings=[n.value for n in ast.walk(ast.parse(run)) if isinstance(n,ast.Constant) and isinstance(n.value,str)]
+changes=[{'before':a,'after':b} for a,b in zip(old_strings,new_strings) if a!=b]
+assert len(changes)==4 and len(old_strings)==len(new_strings)
+# The retained origin ledger sorts checksum rows by filename; preserve that ordering in its own guard.
+# The literal recipe order remains separately fixed by EXPECTED_CHECKSUM_PAIRS.
+ledger_bytes,_=obj(ledger_ref['gitCommit'],ledger_ref['path'],ledger_ref['sha256'])
+original_group=next(g for g in json.loads(ledger_bytes)['originGroups'] if g['originPackage']=='alpine-keys')
+ledger_pairs=[(r['declaredSHA512'],r['filename']) for r in original_group['literalChecksumRows']]
+assert set(ledger_pairs)==set(checks)
+if ledger_pairs!=checks:
+ before_guard="""    require([(r['declaredSHA512'], r['filename']) for r in group['literalChecksumRows']]
+            == EXPECTED_CHECKSUM_PAIRS, 'Original selected-package checksum universe')
+"""
+ after_guard="""    require(len(group['literalChecksumRows']) == 18
+            and {(r['declaredSHA512'], r['filename']) for r in group['literalChecksumRows']}
+            == set(EXPECTED_CHECKSUM_PAIRS), 'Original selected-package checksum universe')
+"""
+ assert before_guard in source;source=source.replace(before_guard,after_guard,1);v=definitions(source)['validate_spec'][1]
+ledger_order_note={'originalLedgerOrderingEqualsRawRecipe':ledger_pairs==checks,'comparison':'Exact18 distinct identities as a set for ledger; exact recipe order for request specification','changedDuringAuthoringBeforeAnyCollectorImport':ledger_pairs!=checks}
+raw_source=source.encode();source_sha=sha(raw_source)
+limits={'maximum_requests':18,'maximum_response_bytes':2097152,'maximum_decoded_bytes':1048576,
+ 'maximum_aggregate_response_bytes':16777216,'maximum_aggregate_decoded_bytes':8388608,'request_seconds':20,
+ 'campaign_seconds':600,'work_seconds':570,'closeout_reserve_seconds':30,'maximum_owned_bytes':67108864,'minimum_host_free_bytes':134217728}
+inputs=[{k:r[k] for k in ('filename','path','url','expectedSHA512FromExactRecipe')}|
+ {'expectedBytes':None,'expectedSHA256':None,'status':'NOT_REQUESTED'} for r in keys]
+spec={'schema':1,'purpose':'exact-alpine-key18-local-input-custody-profile','collector_sha256':source_sha,
+ 'output_root':OUTPUT,'inputs':inputs,'limits':limits,'selected_package_identity':selected[0],
+ 'architecture_key_source_binding':{'rawArchitectureTable':mapping['rawArchitectureTable'],
+ 'rawSoleSourceAppendLoop':mapping['rawSoleSourceAppendLoop'],
+ 'fixedArchitectureAndFilenameRows':[{'architecturesLiteral':r['architecturesLiteral'],'filename':r['filename']} for r in keys],
+ 'sourceLoopEvaluated':False,'architectureSelectionExecuted':False,'keyImportParsingOrTrustChange':False}}
+spec_b=enc(spec)
+qualification_refs=[{'path':str(QUAL/n),'bytes':len((QUAL/n).read_bytes()),'sha256':sha((QUAL/n).read_bytes())}
+ for n in ['qualification.json','manifest.json','analysis/fixed-table-and-row-map.json','analysis/transport-suitability.json','read-history.json']]
+payload={'collect_support.py':raw_source,'specification.json':spec_b}
+payload['reference-bindings.json']=enc({'schema':1,'documents':bound_refs,'originalUnit6Collector':baseline_ref,
+ 'originalUnit2RequestCeiling':ceiling_ref,'qualificationReferences':qualification_refs,'qualificationBundleCopied':False})
+payload['source-scope.json']=enc({'schema':1,'profile':'alpine-key18','originPackage':'alpine-keys','aportsRevision':mapping['aportsCommit'],
+ 'recipe':recipe_ref,'installedPackageIdentity':selected[0],'selectedFixedInputs':inputs,'full18ChecksumUniverse':mapping['complete18ChecksumUniverse'],
+ 'wholeRawArchitectureTable':mapping['rawArchitectureTable'],'soleRawSourceAppendLoop':mapping['rawSoleSourceAppendLoop'],
+ 'rawLexicalSourceOccurrences':raw_source_declarations,'literalMetadataOnly':True,
+ 'tableArchitectureSelectionExecuted':False,'sourceLoopEvaluated':False,'keyPayloadReadParsedImportedOrTrusted':False,
+ 'excludedInputs':[],'all18SourceRowsRequired':True,'sourcePreparationAddsCustodyRows':0})
+payload['cumulative-row-binding.json']=enc({'schema':1,'sourceTimeHistoricalAcceptedBaseline':q['baseline'],
+ 'selectedRows':[{'origin':'alpine-keys','filename':r['filename'],'declaredSHA512':r['expectedSHA512FromExactRecipe'],'alreadyInHistorical201':False} for r in keys],
+ 'historical201Plus18OnlyAfterFutureCollectionAndAcceptance':{'referenced':219,'unresolved':47,'total':266},
+ 'rootMustReconcileLaterAcceptedNodeAndNetbaseTranchesBeforeResultIntake':True,'laterLaneAcceptanceAssumed':False,
+ 'actualNewCustodyRows':0,'priorLedgerModified':False})
+reuse_doc={'schema':1,'baseline':baseline_ref,'helpers':reuse,'unchangedHelperCount':18,'importsEqual':True,
+ 'runNonStringASTEqual':True,'runStringChanges':changes,'validatorStructurallyChanged':True,
+ 'validatorChanges':['Exact whole architecture-key table and sole source append loop without evaluation.',
+ 'Fixed18 names/order, complete18 checksum universe, no archive or derived-key selection.',
+ 'Hash-bound original selected-package ledger with exact alpine-keys2.6-r0/aarch64 and recipe/API correspondence.',
+ 'Source/spec/output/profile identity literals and18 requests under original30 ceiling.'],
+ 'originalRequestCeiling':ceiling_ref,'requestCount':18,'ancillaryHTTPRequests':0,'limitsUnchangedExceptFixedProfileCount':True,
+ 'ledgerOrderingDisposition':ledger_order_note,'collectorImportedOrExecuted':False,'tests':0,'networkRequests':0}
+payload['reuse-analysis.json']=enc(reuse_doc)
+payload['collector-delta.patch']=''.join(difflib.unified_diff(baseline_b.decode().splitlines(True),source.splitlines(True),
+ fromfile='original-unit6/collect_support.py',tofile='alpine-key18/collect_support.py')).encode()
+payload['validator-before.py.txt']=old_defs['validate_spec'][1].encode()
+payload['validator-after.py.txt']=v.encode()
+plan={'schema':1,'status':'SOURCE_PREPARED_ACTUAL_NOT_RUN','profile':'alpine-key18','origin':'alpine-keys',
+ 'owner':'/root/mac2_inventory','conversationID':'conv-ff770f81be75451e8b0afb40f1d7e7da','sourceBase':BASE,'prefix':PREFIX,
+ 'sourceWorktree':str(WORK),'outputRoot':OUTPUT,'outerRoot':OUTER,
+ 'source':{'path':'collect_support.py','bytes':len(raw_source),'sha256':source_sha},
+ 'specification':{'path':'specification.json','bytes':len(spec_b),'sha256':sha(spec_b)},
+ 'originalUnit6Collector':baseline_ref,'originalUnit2RequestCeiling':ceiling_ref,
+ 'qualificationReferences':qualification_refs,'fixedRequestCount':18,'fixedOrder':list(names),'inputs':inputs,
+ 'limits':limits,'requestTimeoutSeconds':20,'workSeconds':570,'closeoutReserveSeconds':30,
+ 'originalOuterTimeoutSeconds':600,'proposedSentinelSeconds':660,'firstFailureStops':True,'retryOrAlternateOrRedirect':False,
+ 'proposedEnvelope':{'ownedBytes':67108864,'marginBytes':67108864,'totalBytes':134217728,'currentCapacityObservation':False},
+ 'sourceTimeAcceptedCustodyBaseline':201,'newCustodyRows':0,'otherLaneAcceptanceAssumed':False,
+ 'collectorSourceReview':'PENDING','actualDispatchAuthorization':'NOT_PROVIDED',
+ 'actualOutputOrOuterCreatedOrProbed':False,'keyBodyParsingImportSignatureOrTrustStoreChange':False,
+ 'actions':{'networkRequests':0,'collectorImportsOrExecutions':0,'tests':0,'nativeOperations':0,'capacityOrProcessProbes':0,'keyBodyReads':0},
+ 'gates':{'G0Approved':False,'G1Approved':False,'completeCorrespondingSource':False,'licenseClearance':False,'securityClearance':False,'productAcceptance':False,'distributionAllowed':False}}
+payload['plan.json']=enc(plan)
+payload['preparation.json']=enc({'schema':1,'currentAuthorAttempt':1,'sourceOnly':True,'qualificationAuthoringHistoryReference':qualification_refs[-1],
+ 'previousQualificationDelimiterFailureReattributedToCurrentSourceOrCollection':False,'ledgerOrderingDisposition':ledger_order_note,
+ 'proofMethod':'Static source byte/AST and fixed metadata equality only; new collector never imported.',
+ 'actualDirectoriesProbed':False,'maintainedBranchesChanged':False})
+payload['README.md']=("""# Original Alpine key18 source-custody profile
+
+This source-only specialization reuses the original UNIT6 support collector and UNIT2 request ceiling. It declares18 sequential pinned GitLab file-API requests for the exact alpine-keys2.6-r0 source filenames. No key body has been collected, parsed, imported or trusted by this preparation.
+
+All18 original helper/class bodies and imports remain byte/AST equal. The run control is unchanged apart from one origin label and three completion/count strings. The validator is deliberately structural: it binds the whole literal architecture-key table, sole source-append loop, fixed request order and full18 checksum universe without evaluating the recipe or performing architecture selection.
+
+Both package identity and recipe correspondence are checked against the exact hash-bound original selected-package ledger: alpine-keys2.6-r0/aarch64, original aports revision, recipe Git blob and SHA256. That ledger's row order is distinguished from raw recipe order; exact distinct identities are required for the former and fixed literal recipe/table order for requests.
+
+The future profile retains20-second requests,570seconds of work plus30seconds of closure, the original600-second outer and proposed660-second Sentinel margin. Original per-response, decoded, aggregate and64MiB owned-storage bounds remain. Eighteen requests fit the original30 ceiling; no ancillary request, retry, redirect, alternate source, key import or signature action is introduced.
+
+The source-time accepted201 baseline is historical. Separate Node and Netbase acceptance is not assumed or rewritten. This preparation adds zero custody; root must reconcile later accepted tranches before result intake. Source review, exact original outer binding, fresh root authorization and one future operation remain separate gates.
+""").encode()
+method=Path(__file__).read_bytes();payload['analysis/prepare-source.py.txt']=method
+# Assert code statically only; do not import or execute any collector.
+final_defs=definitions(source)
+for name in helpers:assert final_defs[name][1]==old_defs[name][1]
+assert norm(final_defs['run'][1])==norm(old_defs['run'][1])
+assert all(len(b)<256*1024 for b in payload.values())
+DEST.mkdir(parents=True)
+for name,b in payload.items():
+ p=DEST/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+entries=[{'path':n,'bytes':len(b),'sha256':sha(b)} for n,b in sorted(payload.items())]
+manifest=enc({'schema':1,'files':entries,'fileCount':len(entries),'totalBytes':sum(r['bytes'] for r in entries),
+ 'scope':'Source-only Alpine key18 profile; zero key bodies, requests, imports or actual output paths.'})
+(DEST/'manifest.json').write_bytes(manifest)
+paths=sorted(p for p in DEST.rglob('*') if p.is_file())
+oids=git('hash-object','-w','--stdin-paths',data=('\n'.join(str(p) for p in paths)+'\n').encode()).decode().splitlines()
+git('update-index','--index-info',data=''.join('100644 '+oid+'\t'+str(p.relative_to(WORK))+'\n' for p,oid in zip(paths,oids)).encode())
+assert git('diff','--cached','--name-only').decode().splitlines()==sorted(str(p.relative_to(WORK)) for p in paths)
+git('diff','--cached','--check','--',*[PREFIX+'/'+n for n in ['collect_support.py','specification.json','plan.json','reuse-analysis.json','README.md']])
+git('commit','-m','docs(runtime): prepare original Alpine key18 source custody')
+head=git('rev-parse','HEAD').decode().strip()
+assert git('rev-parse','HEAD^').decode().strip()==BASE and not git('status','--porcelain').strip()
+rows=[{'path':str(p.relative_to(WORK)),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes()),'gitBlobID':oid} for p,oid in zip(paths,oids)]
+freeze={'schema':1,'commit':head,'parent':BASE,'worktree':str(WORK),'prefix':PREFIX,'clean':True,'files':rows,
+ 'fileCount':len(rows),'totalBytes':sum(r['bytes'] for r in rows),'manifest':{'bytes':len(manifest),'sha256':sha(manifest)},
+ 'collector':{'bytes':len(raw_source),'sha256':source_sha},'specification':{'bytes':len(spec_b),'sha256':sha(spec_b)},
+ 'plan':{'bytes':len(payload['plan.json']),'sha256':sha(payload['plan.json'])},
+ 'delta':{'bytes':len(payload['collector-delta.patch']),'sha256':sha(payload['collector-delta.patch'])},
+ 'helperBodiesUnchanged':18,'runStringChanges':len(changes),'collectorImportsRequestsTestsAndActualPaths':0}
+(PREP/'source-freeze.json').write_bytes(enc(freeze))
+print(json.dumps({k:v for k,v in freeze.items() if k!='files'},sort_keys=True))

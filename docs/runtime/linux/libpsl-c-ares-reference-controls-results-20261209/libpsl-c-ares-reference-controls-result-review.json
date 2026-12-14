@@ -1,0 +1,361 @@
+{
+  "acceptance": {
+    "actualTwoReferencePassesSupported": true,
+    "distributionAllowed": false,
+    "futureExecutionAuthorized": false,
+    "productAcceptance": false,
+    "retainedRecordsConsistent": true,
+    "rootSoleCanonicalRetentionAndDispatcher": true,
+    "sourceCustodyAdded": 0
+  },
+  "accounting": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "canonicalCountChangedByThisReview": false,
+    "historicalCheckpointOnly": true,
+    "newCustodyRows": 0,
+    "scope": "The original operation's 237/29 checkpoint remains literal history. Any later unrelated root intake is separate; these controls add no source tuple.",
+    "sourceCustodyAcceptedBefore": 237,
+    "totalRows": 266,
+    "unresolvedBefore": 29
+  },
+  "bindingChecks": {
+    "actualChildArgvEnvironmentAndCwdEqualFrozenInvocation": true,
+    "allNinePreparationAndPeerIdentitiesBeforeAfterEqualFrozenPlan": true,
+    "allSeventeenSavedInputRecordsBytesAndHashesVerified": true,
+    "bothRequiredAuthenticationSummariesMatchExpectedTypedFields": true,
+    "bothThreeInputSourceCheckpointsMatchFrozenHarnessPlan": true,
+    "exactClosedOuterPeerPresentInAuthorizationBindings": true,
+    "exactTwoProfilesOnly": true,
+    "normalSameSessionOwnedLeaderGroupMetadataConsistent": true,
+    "originalAdmissionCopyByteEqualToRootAuthorization": true,
+    "originalChildWaitAndCleanupLimitsMatchFrozenPlan": true,
+    "resultCaseAndStdoutRawIdentitiesIncludingTextGitBlobHashesMatch": true,
+    "rootAuthorizationBindsExactOuterHarnessPlansInvocationAndSourceTips": true,
+    "selectedChecksumAndWholeChecksumUniverseMetadataMatchPlan": true
+  },
+  "cases": [
+    {
+      "additionalActualSummaryFieldPaths": [],
+      "archiveRootObserved": false,
+      "expectedArchiveRoot": "libpsl-0.21.5",
+      "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+      "originalCaseIdentity": {
+        "bytes": 4134,
+        "sha256": "9f43974183bb008d88df61bed7db45024f61041042792624b10ccf9d04445b91"
+      },
+      "originalReferenceGitCalls": 14,
+      "profile": "libpsl",
+      "recordedCleanSourceCheckpoint": true,
+      "repositoryAssignmentValuePreserving": true,
+      "requiredSummaryFieldsTypedEqualFrozenPlan": true,
+      "selectedChecksum": {
+        "declaredSHA512": "c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5",
+        "filename": "libpsl-0.21.5.tar.gz"
+      },
+      "sourceCommit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+      "sourceInputsUnchanged": true,
+      "wholeChecksumUniverseCount": 1
+    },
+    {
+      "additionalActualSummaryFieldPaths": [],
+      "archiveRootObserved": false,
+      "expectedArchiveRoot": "c-ares-1.34.9",
+      "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+      "originalCaseIdentity": {
+        "bytes": 4136,
+        "sha256": "5e5cd66616813623aa5b3b62bb9058c4f90564aca969d089c69bda9b6f559b37"
+      },
+      "originalReferenceGitCalls": 14,
+      "profile": "c-ares",
+      "recordedCleanSourceCheckpoint": true,
+      "repositoryAssignmentValuePreserving": true,
+      "requiredSummaryFieldsTypedEqualFrozenPlan": true,
+      "selectedChecksum": {
+        "declaredSHA512": "f4be5818d14cec48e96cc66d3f7dea3de60e3ae3d990972cf2e055140ad995a3bbf38f2a6ffd5c671f04b5f105f28ef022af721477a2d126be0803355c7c297a",
+        "filename": "c-ares-1.34.9.tar.gz"
+      },
+      "sourceCommit": "38af208b585dfd306df0d37a58057eb094eab176",
+      "sourceInputsUnchanged": true,
+      "wholeChecksumUniverseCount": 1
+    }
+  ],
+  "closedUTC": "2026-12-09T19:51:18.302976+00:00",
+  "conclusion": "BOTH_ORIGINAL_REFERENCE_CONTROL_RESULTS_CONSISTENT",
+  "disposition": "NO_BLOCKING_RESULT_FINDINGS",
+  "failureAndHistory": {
+    "allEarlierSourceAndOuterNOT_RUNAndPendingLabelsRetainedUnchanged": true,
+    "earlierFourAndBrotliZstdControlsNotReplayedOrTransferred": true,
+    "firstOriginalFailurePreservedField": false,
+    "harnessFirstFailure": null,
+    "interpretation": "False means this actual had no first failure. It does not mean an earlier failure was erased.",
+    "otherProfilesAndArchiveOutcomesNotPromoted": true,
+    "outerFirstFailure": null,
+    "priorR1ResourcePrecheckNOT_ADMITTEDPreserved": true,
+    "reviewerIndependentValidationAttempts": 1,
+    "reviewerIndependentValidationFailure": false,
+    "reviewerPreparationHistory": [
+      "The initial retained-metadata capture was interrupted by an exec runtime replacement. Recovery found no durable intended snapshot; initial read completion could not be established. The new capture read only the already-closed saved files and did not rerun any original control.",
+      "A later display of the saved context capture exceeded the model display budget. Its completed result and exact snapshot were recovered from the stored response without another original-file capture.",
+      "The independent retained-record reader and the safe projection each passed on their first invocation; the earlier BZ readers were used as inert source patterns only."
+    ],
+    "thisResultIsAnAdditiveActualObservation": true
+  },
+  "findings": [],
+  "kind": "INDEPENDENT_SAVED_ORIGINAL_REFERENCE_CONTROLS_RESULT_REVIEW",
+  "observedOutcome": {
+    "actualHTTPRequests": 0,
+    "archiveBodiesRead": 0,
+    "archiveInspectorCalls": 0,
+    "assignmentValuePreservingForBothFrozenMacSources": true,
+    "authenticatorCalls": 2,
+    "checkpointGitReads": 20,
+    "collectCalls": 0,
+    "collectorMainCalls": 0,
+    "deniedProcessAttempts": 0,
+    "harnessFinishUTC": "2026-12-09T19:34:47.576145+00:00",
+    "harnessStartUTC": "2026-12-09T19:34:46.924476+00:00",
+    "harnessStatus": "BOTH_REAL_ORIGINAL_REFERENCES_AUTHENTICATED_OFFLINE",
+    "networkAttempts": 0,
+    "normalLeaderReaped": true,
+    "onlyCollectorGlobalAssigned": "REPO",
+    "originalOuterFinishUTC": "2026-12-09T19:34:48.720826+00:00",
+    "originalOuterStartUTC": "2026-12-09T19:34:45.615317+00:00",
+    "originalReferenceBytesModified": false,
+    "originalReferenceGitReads": 28,
+    "outerStatus": "PASS_ORIGINAL_REFERENCE_CONTROLS_ONLY",
+    "passingCases": 2,
+    "realOriginalReferencesUsed": true,
+    "returnCode": 0,
+    "signalsSent": [],
+    "sourceRecipeAuthenticationMocked": false,
+    "timedOut": false,
+    "totalGitCalls": 48
+  },
+  "originalExecutionOwner": "/root",
+  "projection": {
+    "derivedMappings": 17,
+    "directTypedMappings": 216,
+    "exactNumericTokenMappings": 5,
+    "explicitWhitelistAndTypedCorrespondenceVerified": true,
+    "noRawStreamsOrOperationalValuesCopied": true,
+    "privateSourceRecords": 17,
+    "rawLocalPathsArgvEnvironmentPIDsProviderRecordsSamplesAndReadersRemainPrivate": true,
+    "sourceRecipeMetadataAndDigestsDoNotPublishOriginalRecipeOrAPIBodies": true
+  },
+  "qualificationLimits": {
+    "archiveTransportOrParserQualified": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "distributionAllowed": false,
+    "existingDeclaredRowsNotRefetchedOrRecounted": true,
+    "expectedArchiveRootsRemainUnobserved": true,
+    "futureGCPAcceptance": false,
+    "newArchiveChecksumQualified": false,
+    "noticeCompletenessEstablished": false,
+    "productAcceptance": false,
+    "qualified": "Only the two original reference-authentication functions on the exact saved Mac Libpsl/C-ares source profiles, under the recorded invocation.",
+    "referenceBodyReauditPerformed": false,
+    "signatureVerificationPerformed": false,
+    "sourcePeerReauditPerformed": false,
+    "sourceRootObserved": false,
+    "sourceToBinaryParityEstablished": false,
+    "vendorPatchesApplied": false
+  },
+  "reviewer": "/root/quality_upstream",
+  "reviewerActions": {
+    "HTTPRequests": 0,
+    "archiveBodyReadsHashesOrParses": 0,
+    "authenticatorCalls": 0,
+    "canonicalOrOriginalArtifactMutation": 0,
+    "liveProcessResourceDeviceJobRefQueries": 0,
+    "originalOperationReplays": 0,
+    "originalReferenceBodyReads": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewerEvidence": {
+    "closedContextSnapshot": {
+      "bytes": 75654,
+      "sha256": "a2a95609281b7b05add89497092b37926d7b47a01e1a937055e3523231711cfb"
+    },
+    "closedResultSnapshot": {
+      "bytes": 42750,
+      "sha256": "066668da6fd4ffcfc4071f4ac0e902507386603b113b7c7a5fdcd07a434ec771"
+    },
+    "independentValidation": {
+      "bytes": 7601,
+      "sha256": "233cd4c45ec6d4df9e2ecdebdadcb8ae7b58be21c9a6428c58dccb6397f0efeb"
+    },
+    "method": {
+      "priorIndependentReader": {
+        "bytes": 13641,
+        "sha256": "5257c7ad10e7b6ef8bec0072b12c20901e4ed8e0b8d4b2d7db2dd9984a76120c"
+      },
+      "priorSafeProjectionReader": {
+        "bytes": 13139,
+        "sha256": "418b6980f231789891504b00df338a80c2b1830f5543ee812575e785d047b6c8"
+      },
+      "reuse": "Inert saved-reader source specialization for these 17 records, including explicit LC required-field comparator scope; no prior reader execution."
+    },
+    "projectionValidation": {
+      "bytes": 491,
+      "sha256": "88de84fd57584ac68a3aa04c2b31f2092b6663c90ffdc335f700efa22e7bfc33"
+    }
+  },
+  "savedAdmissionAndClosure": {
+    "actualTimelineWithinRecordedAuthorization": true,
+    "authorizationStatus": "AUTHORIZED_FOR_ONE_OFFLINE_REFERENCE_CONTROL",
+    "authorizedOnce": true,
+    "automaticRetryOrFallback": false,
+    "expiresUTC": "2026-12-09T19:39:26.487894+00:00",
+    "issuedUTC": "2026-12-09T19:34:26.487894+00:00",
+    "memoryMetricScope": "The original reported-free-memory calculation and saved thresholds were checked. These are saved sampled observations, not a fresh capacity or atomic owner-inventory assessment.",
+    "noFutureOperationAdmissionGranted": true,
+    "noNewCapacityObservationOrOwnerInventoryClaim": true,
+    "normalLeaderReaped": true,
+    "ownedTemporaryRootEmpty": true,
+    "physicalObservations": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T19:34:47.675755+00:00",
+        "ownedProcessGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T19:34:48.716117+00:00",
+        "ownedProcessGroupAbsent": true
+      }
+    ],
+    "physicalScope": "Only the recorded child leader and its owned process group at the two saved observations; no arbitrary descendant or host-wide clearance claim.",
+    "recordedSampleFreshnessAndCommitmentAgeWithinSavedLimits": true,
+    "resourceValuesCommandsOwnerNamesAndCommitmentIdentifiersRemainPrivate": true,
+    "twoSavedDispatchSamplesMeetEverySavedThreshold": true
+  },
+  "schema": 1,
+  "state": "CLOSED_RETAINED_RESULT_PEER",
+  "subject": {
+    "caresCase": {
+      "bytes": 4136,
+      "sha256": "5e5cd66616813623aa5b3b62bb9058c4f90564aca969d089c69bda9b6f559b37"
+    },
+    "closedHarnessSourcePeer": {
+      "bytes": 16739,
+      "sha256": "7b14880b3f07e25c69a3278a5116e5b2ed73f34d2964de129bb84a14dd2c1650"
+    },
+    "closedOuterSourcePeer": {
+      "bytes": 13100,
+      "sha256": "04261f7669908704bc55770522597cd400acb6b59935b61c49af2c4ab0fe1748"
+    },
+    "exactInvocation": {
+      "bytes": 1955,
+      "sha256": "9ff45fdbb8f8c839be6e8b2f7fa5d84243c08b25018c1fc5c7ca0c80a9c24dd0"
+    },
+    "harnessPlan": {
+      "bytes": 26122,
+      "sha256": "c9246a1df1cc5cf85d575360774c5a14b179d4b30ff734ca672773103b5a01d7"
+    },
+    "harnessResult": {
+      "bytes": 2021,
+      "sha256": "e1ba8fe2011fe2572ba8ef2aecdd8968d2baf0e87761e6ea35d4bc8c7263fe2b"
+    },
+    "libpslCase": {
+      "bytes": 4134,
+      "sha256": "9f43974183bb008d88df61bed7db45024f61041042792624b10ccf9d04445b91"
+    },
+    "originalHarnessSource": {
+      "bytes": 22183,
+      "sha256": "7c0bdb142eb5112645e012bb3ab5f7c17d5a32600e07ced5f6c240c18398a665"
+    },
+    "originalOuterSource": {
+      "bytes": 29518,
+      "sha256": "e92ef4fd37633c871f816f612056006b40bbde076f14b0cb9c1b7254ba6cfb4a"
+    },
+    "originalSavedInvocationsReviewed": 1,
+    "outerPlan": {
+      "bytes": 9872,
+      "sha256": "5146af052e96c88dabf03fdf470e9de7f4d4e6599011d50dd259084f1f0ac4a7"
+    },
+    "outerResult": {
+      "bytes": 6685,
+      "sha256": "617bd086323ed3dd7322d34926a63ffe0c1d79fd63fb37c7db4461b92b4d0009"
+    },
+    "profiles": [
+      "libpsl",
+      "c-ares"
+    ],
+    "rootAdmission": {
+      "bytes": 12226,
+      "sha256": "a7a327d5237e1624d8cef366719bf78196631b576ca1a1f99675122328ab57fb"
+    },
+    "rootResourceObservation": {
+      "bytes": 8752,
+      "sha256": "570a95929d472156ca0a5ff2713065810bda5c45cbb7be1ab72c908deeef44e8"
+    },
+    "safeOutcome": {
+      "bytes": 14369,
+      "filename": "outcome.json",
+      "sha256": "97eed69bb67bf4eb946499d3fe6f6fcd70536d82a19f647950f0258f7abf05fe"
+    },
+    "safeProvenance": {
+      "bytes": 52436,
+      "filename": "provenance.json",
+      "sha256": "c25c8aad0ed1d4b40b12c855e50fae956ca2b05432efceacc9d66bab2db21664"
+    }
+  },
+  "summaryComparatorScope": {
+    "actualAdditionalDictionaryFieldCount": 0,
+    "actualAdditionalFieldsByProfile": {
+      "c-ares": [],
+      "libpsl": []
+    },
+    "completeDictionaryKeySetEqualityIsNotTheAcceptanceRule": true,
+    "completeSummaryEqualityNotRequiredOrClaimed": true,
+    "explanation": "The frozen LC comparator permits extra actual dictionary fields. The independent retained-record comparison applies that required-field contract recursively, with exact list lengths/order and scalar types/values. Neither saved case has extra dictionary fields. This result does not convert the comparator into an exact-key-set guard.",
+    "installedPackageFieldsAreDeclaredMetadataOnly": true,
+    "originalTypedComparatorAllowsAdditionalDictionaryFields": true,
+    "requiredKeysTypesScalarValuesAndListLengthOrderChecked": true
+  },
+  "timingAndNumberPreservation": {
+    "KILLGraceSeconds": 2,
+    "TERMGraceSeconds": 5,
+    "absoluteChildEnvelopeSeconds": 127,
+    "allFiveTokensAppearUnchangedAsJSONNumbersInOutcome": true,
+    "harnessCloseoutSeconds": 30,
+    "harnessTotalSeconds": 120,
+    "harnessWorkSeconds": 90,
+    "metadataAndPairedPhysicalObservationsOutsideChildWaitEnvelope": true,
+    "originalNumericTokens": [
+      {
+        "jsonPointer": "/elapsedSeconds",
+        "record": "outerResult",
+        "token": "3.105344625"
+      },
+      {
+        "jsonPointer": "/childWaitAndCleanupElapsedSeconds",
+        "record": "outerResult",
+        "token": "0.98321975"
+      },
+      {
+        "jsonPointer": "/elapsedSeconds",
+        "record": "harnessResult",
+        "token": "0.651681"
+      },
+      {
+        "jsonPointer": "/elapsedSeconds",
+        "record": "libpslCase",
+        "token": "0.343510542"
+      },
+      {
+        "jsonPointer": "/elapsedSeconds",
+        "record": "caresCase",
+        "token": "0.30584783300000007"
+      }
+    ],
+    "originalUTF8HalfOpenTokenSpansRetainedInProvenance": true,
+    "outerChildWaitSeconds": 120,
+    "providerJobNotQueriedOrReplayed": true,
+    "rootExternalBudgetSeconds": 210
+  }
+}

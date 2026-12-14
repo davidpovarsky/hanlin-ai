@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/usr/bin/git",
+    "--git-dir=/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/PackageCache/repositories/SwiptermKit-6a01125a",
+    "rev-parse",
+    "--verify",
+    "12384d711b95fce50da5ec43acba78e3be45c0b6^{commit}"
+  ],
+  "exit": 0,
+  "finished_at": "2026-12-08T23:05:02.784777+00:00",
+  "owned_pid": 22240,
+  "seconds": 0.02582145800000002,
+  "started_at": "2026-12-08T23:05:02.758979+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "43cb019b70258cfb00a9c376f85d09e33b69c206c830ef657636f2d8119faf1c",
+  "timed_out": false
+}

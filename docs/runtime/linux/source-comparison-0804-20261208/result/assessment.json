@@ -1,0 +1,1616 @@
+{
+  "analysisCoverage": "COMPLETE",
+  "assessedAt": "2026-12-08T17:23:05.704798+00:00",
+  "attempts": 1,
+  "comparatorSHA256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5",
+  "compilerOrToolchainCauseEstablished": false,
+  "distributionAllowed": false,
+  "executedControllerCommit": "e963164ec459722731803cf19ca8a85765fee0c2",
+  "fullReport": {
+    "bytes": 16085576,
+    "path": "result/comparison.json",
+    "sha256": "a3446808c4f9e0963e2d4fc9bef7e8c1e41063aa0528dd68f7102a48139c6783"
+  },
+  "layoutDifferences": [
+    {
+      "added": [
+        {
+          "address": 23992,
+          "alignment": 0,
+          "fileOffset": 26128,
+          "filePayloadPresent": true,
+          "flags": 2,
+          "kind": 2,
+          "ordinal": 12,
+          "relocationCount": 0,
+          "relocationOffset": 0,
+          "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reserved": [
+            0,
+            0,
+            0
+          ],
+          "section": "__cstring",
+          "sectionHeaderSHA256": "dd5695a9f9468062cd2f8c89fcabfcf27bff10691e1d595f2acac4c7d2342283",
+          "segment": "__TEXT",
+          "sha256": "e866995b7e8c0d8086ffb5fb0a32312d93b0296777f817214c04af7271af9c42",
+          "size": 18
+        }
+      ],
+      "baselinePayloadSHA256": "09ebbfd9c4dee1b07c9595b30437cf0ff0371202f5184fb21d5ed4ba198b1f0e",
+      "baselineSectionCount": 19,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_classlist",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_classrefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_const",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_protolist",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_protorefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_superrefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__bitcode",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cmdline",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__objc_classname",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__text",
+          "segment": "__TEXT",
+          "sizeChanged": false
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "759ff3a550d18039c06bafdd2aa9aefadd55ab4c39c41e9470b3aa1b0a886b1d",
+      "localSectionCount": 20,
+      "member": "000005.o",
+      "platform": "macos-arm64",
+      "removed": []
+    },
+    {
+      "added": [],
+      "baselinePayloadSHA256": "4f0966a773cfc8b8ad4ed21f87d3ed6d17eba1b1f8be06ec8bbc88f05a92d18e",
+      "baselineSectionCount": 19,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_const",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__bitcode",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cmdline",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cstring",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__objc_classname",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "3207964115320f768e8af3c4242783230462e8dde79b0ee68124010cac9d2129",
+      "localSectionCount": 19,
+      "member": "000007.o",
+      "platform": "macos-arm64",
+      "removed": []
+    },
+    {
+      "added": [
+        {
+          "address": 20000,
+          "alignment": 4,
+          "fileOffset": 21448,
+          "filePayloadPresent": true,
+          "flags": 14,
+          "kind": 14,
+          "ordinal": 2,
+          "relocationCount": 0,
+          "relocationOffset": 0,
+          "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reserved": [
+            0,
+            0,
+            0
+          ],
+          "section": "__literal16",
+          "sectionHeaderSHA256": "7fcc8dcca1f7685548adb1043d40776726f0a32c99a6310856d318279ee457a9",
+          "segment": "__TEXT",
+          "sha256": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+          "size": 16
+        }
+      ],
+      "baselinePayloadSHA256": "81493a61211136883f8cb64aa729467a02c8342f5d2cc3a7cef9ba7efb6d018d",
+      "baselineSectionCount": 14,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__apple_names",
+          "segment": "__DWARF",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__apple_types",
+          "segment": "__DWARF",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "section": "__debug_info",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "section": "__debug_line",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__debug_loc",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__debug_ranges",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__debug_str",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__compact_unwind",
+          "segment": "__LD",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "section": "__text",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "0e747f1bbf42ebe3b57b4ceceb86444f8fb495a36289a4ee90652afda7b6f7fc",
+      "localSectionCount": 15,
+      "member": "ext4_writer.c.o",
+      "platform": "macos-arm64",
+      "removed": []
+    },
+    {
+      "added": [
+        {
+          "address": 23992,
+          "alignment": 0,
+          "fileOffset": 25976,
+          "filePayloadPresent": true,
+          "flags": 2,
+          "kind": 2,
+          "ordinal": 12,
+          "relocationCount": 0,
+          "relocationOffset": 0,
+          "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reserved": [
+            0,
+            0,
+            0
+          ],
+          "section": "__cstring",
+          "sectionHeaderSHA256": "79f7c0298976da77f9bf33994bb5e8c5f2641db9cd6b9b6fe3ef7413626dfa1e",
+          "segment": "__TEXT",
+          "sha256": "e866995b7e8c0d8086ffb5fb0a32312d93b0296777f817214c04af7271af9c42",
+          "size": 18
+        }
+      ],
+      "baselinePayloadSHA256": "88d8e6e5019aa7dc62254bdd8a98184968acf811dac19f31043adc2fcf0ec91c",
+      "baselineSectionCount": 19,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_classlist",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_classrefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_const",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_protolist",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_protorefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_superrefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__bitcode",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cmdline",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__objc_classname",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__text",
+          "segment": "__TEXT",
+          "sizeChanged": false
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "588bd4f346faf71b06859be5282757dbada1db9ec7894ea06e8d8804f34d3c9d",
+      "localSectionCount": 20,
+      "member": "000005.o",
+      "platform": "ios-arm64",
+      "removed": []
+    },
+    {
+      "added": [],
+      "baselinePayloadSHA256": "88288c7777076232fde029da1743a94f559699964d7691481e932db6759f7251",
+      "baselineSectionCount": 19,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_const",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__bitcode",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cmdline",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cstring",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__objc_classname",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "6c64080cba655c334694e81f6bdc23726b38b1ecd4476deafacdd617ada2e395",
+      "localSectionCount": 19,
+      "member": "000007.o",
+      "platform": "ios-arm64",
+      "removed": []
+    },
+    {
+      "added": [
+        {
+          "address": 23992,
+          "alignment": 0,
+          "fileOffset": 25976,
+          "filePayloadPresent": true,
+          "flags": 2,
+          "kind": 2,
+          "ordinal": 12,
+          "relocationCount": 0,
+          "relocationOffset": 0,
+          "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reserved": [
+            0,
+            0,
+            0
+          ],
+          "section": "__cstring",
+          "sectionHeaderSHA256": "79f7c0298976da77f9bf33994bb5e8c5f2641db9cd6b9b6fe3ef7413626dfa1e",
+          "segment": "__TEXT",
+          "sha256": "e866995b7e8c0d8086ffb5fb0a32312d93b0296777f817214c04af7271af9c42",
+          "size": 18
+        }
+      ],
+      "baselinePayloadSHA256": "f1eb9cc3ec88745c465f24ab508632d315ea6c2224b49c9f27ca37bb97577846",
+      "baselineSectionCount": 19,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_classlist",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_classrefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_const",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_protolist",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_protorefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_superrefs",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__bitcode",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cmdline",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__objc_classname",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__text",
+          "segment": "__TEXT",
+          "sizeChanged": false
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "8d9b966d5a920f134f37ea195f98a709442b1f9d56fcfc51a6375269823cfe2f",
+      "localSectionCount": 20,
+      "member": "000005.o",
+      "platform": "ios-arm64-simulator",
+      "removed": []
+    },
+    {
+      "added": [],
+      "baselinePayloadSHA256": "0b988f15e7891ec02c7a22fa51e989a2f95694a6320adaf3fb0f57c2d7929576",
+      "baselineSectionCount": 19,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_const",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": false,
+          "relocationsChanged": true,
+          "section": "__objc_data",
+          "segment": "__DATA",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__bitcode",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cmdline",
+          "segment": "__LLVM",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__cstring",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__objc_classname",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "c2cca20ffb7055f30c2efac4437d5322fee46ffe925f158c36549dee6a733905",
+      "localSectionCount": 19,
+      "member": "000007.o",
+      "platform": "ios-arm64-simulator",
+      "removed": []
+    },
+    {
+      "added": [
+        {
+          "address": 20000,
+          "alignment": 4,
+          "fileOffset": 21448,
+          "filePayloadPresent": true,
+          "flags": 14,
+          "kind": 14,
+          "ordinal": 2,
+          "relocationCount": 0,
+          "relocationOffset": 0,
+          "relocationsSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reserved": [
+            0,
+            0,
+            0
+          ],
+          "section": "__literal16",
+          "sectionHeaderSHA256": "7fcc8dcca1f7685548adb1043d40776726f0a32c99a6310856d318279ee457a9",
+          "segment": "__TEXT",
+          "sha256": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+          "size": 16
+        }
+      ],
+      "baselinePayloadSHA256": "8903c6d019a61b7bdf1621d07c63ba106dfe4897f8609c4c8584e0c95ade657b",
+      "baselineSectionCount": 14,
+      "commonChangedSections": [
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__apple_names",
+          "segment": "__DWARF",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__apple_types",
+          "segment": "__DWARF",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "section": "__debug_info",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "section": "__debug_line",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__debug_loc",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__debug_ranges",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__debug_str",
+          "segment": "__DWARF",
+          "sizeChanged": true
+        },
+        {
+          "metadataChanged": [
+            "ordinal",
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "section": "__compact_unwind",
+          "segment": "__LD",
+          "sizeChanged": false
+        },
+        {
+          "metadataChanged": [
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "section": "__text",
+          "segment": "__TEXT",
+          "sizeChanged": true
+        }
+      ],
+      "library": "LibSwipterm",
+      "localPayloadSHA256": "087e093d46bd693d06486b5257b796bdcb7b1b8c485e9c68581666fe0fcd5515",
+      "localSectionCount": 15,
+      "member": "ext4_writer.c.o",
+      "platform": "ios-arm64-simulator",
+      "removed": []
+    }
+  ],
+  "licenseAccepted": false,
+  "machO64Members": 334,
+  "nativeExecution": false,
+  "nonDWARFMeaning": "Difference entries include added/removed sections, actual payload changes and raw relocation changes; LLVM command-line/bitcode and Objective-C metadata are not all machine code. Header/offset-only differences are reported separately.",
+  "parserLimitations": 0,
+  "physicalDeviceAcceptance": false,
+  "preservedKernelNonDWARFDifferences": [
+    {
+      "baselinePayloadSHA256": "ed686adb0cfd53aad240d342f81f9747283e33695bd611fc868b02242783ba1d",
+      "localPayloadSHA256": "6720146f8c245bf6857fed5777a6196854825275c20b91f63c56aba19f65dc89",
+      "member": "runtime.c.o",
+      "nonDWARFDifferences": [
+        {
+          "baseline": {
+            "address": 34160,
+            "alignment": 3,
+            "fileOffset": 35848,
+            "filePayloadPresent": true,
+            "flags": 33554432,
+            "kind": 0,
+            "ordinal": 17,
+            "relocationCount": 36,
+            "relocationOffset": 45288,
+            "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__compact_unwind",
+            "sectionHeaderSHA256": "8229db6bb6da98e1d70ecad8286f6a715f1f3ef1ff178664c39281a5aae308cf",
+            "segment": "__LD",
+            "sha256": "ab8924837ee63c132cb3df93c2b49c680cfb0089dae87047017483aaa22afbf5",
+            "size": 1152
+          },
+          "local": {
+            "address": 34088,
+            "alignment": 3,
+            "fileOffset": 35776,
+            "filePayloadPresent": true,
+            "flags": 33554432,
+            "kind": 0,
+            "ordinal": 17,
+            "relocationCount": 36,
+            "relocationOffset": 45104,
+            "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__compact_unwind",
+            "sectionHeaderSHA256": "59b8af2f27657a1910cba8ed8eaaeabf05af961fe1d094dd87ae050657f703dc",
+            "segment": "__LD",
+            "sha256": "71152f815cbf8f10c0587d8fb3610e091b544b75e19dfbadafdbf7c0182e499f",
+            "size": 1152
+          },
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "sizeChanged": false
+        },
+        {
+          "baseline": {
+            "address": 0,
+            "alignment": 2,
+            "fileOffset": 1688,
+            "filePayloadPresent": true,
+            "flags": 2147484672,
+            "kind": 0,
+            "ordinal": 1,
+            "relocationCount": 235,
+            "relocationOffset": 41856,
+            "relocationsSHA256": "825136ad4fe118950a6309d02ff15e7679a8ea3598c4c1db858becc583c2b125",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__text",
+            "sectionHeaderSHA256": "227c56c02d2d8d42b7e5fa3ae11a5d1fcf61f55283f6d2ce780f1df3ace3d451",
+            "segment": "__TEXT",
+            "sha256": "8d9ea71014daf60e20268d17f721a2679a2311d6ee5284ae7b7cb7c9dee7faea",
+            "size": 4916
+          },
+          "local": {
+            "address": 0,
+            "alignment": 2,
+            "fileOffset": 1688,
+            "filePayloadPresent": true,
+            "flags": 2147484672,
+            "kind": 0,
+            "ordinal": 1,
+            "relocationCount": 230,
+            "relocationOffset": 41712,
+            "relocationsSHA256": "4b2ec2d3f71fb4146c513c9ad956cf8c47f073603cb9d9175d6c5ae2c2f365a4",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__text",
+            "sectionHeaderSHA256": "645af635dce2dd5436f7e46762041ee164738c813e544e00889fb666170062bf",
+            "segment": "__TEXT",
+            "sha256": "137073edb47a5bbf29a7c2bf1f6d9883cb40a4afa9aba068f28b32a52d50da98",
+            "size": 4872
+          },
+          "metadataChanged": [
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "sizeChanged": true
+        }
+      ],
+      "platform": "macos-arm64"
+    },
+    {
+      "baselinePayloadSHA256": "56c472807da3281c44dba58bdc033a63f7d8ec63495f8f3de5c864e2dd02bbbe",
+      "localPayloadSHA256": "aa748fc02a088b8b0b87142359cb8f23eda43c24016ee68e195721b854860dc0",
+      "member": "runtime.c.o",
+      "nonDWARFDifferences": [
+        {
+          "baseline": {
+            "address": 34176,
+            "alignment": 3,
+            "fileOffset": 35864,
+            "filePayloadPresent": true,
+            "flags": 33554432,
+            "kind": 0,
+            "ordinal": 17,
+            "relocationCount": 36,
+            "relocationOffset": 45320,
+            "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__compact_unwind",
+            "sectionHeaderSHA256": "0bb547b697775d9f86d51b628136a0472a7546899a71014989e25d91c76f0c6a",
+            "segment": "__LD",
+            "sha256": "118819fe0c86261f2a5e0e33b30496e60d85da5f9f72534da270c6c87246f6da",
+            "size": 1152
+          },
+          "local": {
+            "address": 34112,
+            "alignment": 3,
+            "fileOffset": 35800,
+            "filePayloadPresent": true,
+            "flags": 33554432,
+            "kind": 0,
+            "ordinal": 17,
+            "relocationCount": 36,
+            "relocationOffset": 45136,
+            "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__compact_unwind",
+            "sectionHeaderSHA256": "f8fef39ce9fcfb599b5f04a142099aceb775c2136f5daa2c9e7bcdde372ac0ce",
+            "segment": "__LD",
+            "sha256": "18cfaeb6a3b0336e418329a6cd95625577b8e08ef910433d0427b261a08cf8f7",
+            "size": 1152
+          },
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "sizeChanged": false
+        },
+        {
+          "baseline": {
+            "address": 0,
+            "alignment": 2,
+            "fileOffset": 1688,
+            "filePayloadPresent": true,
+            "flags": 2147484672,
+            "kind": 0,
+            "ordinal": 1,
+            "relocationCount": 235,
+            "relocationOffset": 41880,
+            "relocationsSHA256": "508475d026b06dd40132388b98eb6ab9d3a13ab712c6d935ea4242c2165d5c42",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__text",
+            "sectionHeaderSHA256": "494639b87d0afb8714c41b4b31fc7a3f58fee8fb81b31fe07399c491655c4756",
+            "segment": "__TEXT",
+            "sha256": "5dd3fe6406b7a2d043687af910890f52d018620e5735f0ef324f1d80864fff13",
+            "size": 5060
+          },
+          "local": {
+            "address": 0,
+            "alignment": 2,
+            "fileOffset": 1688,
+            "filePayloadPresent": true,
+            "flags": 2147484672,
+            "kind": 0,
+            "ordinal": 1,
+            "relocationCount": 230,
+            "relocationOffset": 41736,
+            "relocationsSHA256": "f43d9fb1190ab649b5c264af48c74ba4eb42aa6757a7b6360dfdee0bfe0776a3",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__text",
+            "sectionHeaderSHA256": "0fe5ecdbfbe7f220a1d23de9ca8b3c283fd00e2e69f2f234f79da581a4aa7853",
+            "segment": "__TEXT",
+            "sha256": "848e0da00fe56d9cc1ca1d3e2335611af57d8b5f92a9f07f2d881112df23dfe3",
+            "size": 5016
+          },
+          "metadataChanged": [
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "sizeChanged": true
+        }
+      ],
+      "platform": "ios-arm64"
+    },
+    {
+      "baselinePayloadSHA256": "a3cf1ddd6ff6161845377c5c859a542b83a2b1062bf5ac5ec4fb4bb6bfbcd3e6",
+      "localPayloadSHA256": "d9a0961755aafe64694e31ee1f8b735879bdd0e1e52a2f6ef701259b8b99feae",
+      "member": "runtime.c.o",
+      "nonDWARFDifferences": [
+        {
+          "baseline": {
+            "address": 34184,
+            "alignment": 3,
+            "fileOffset": 35872,
+            "filePayloadPresent": true,
+            "flags": 33554432,
+            "kind": 0,
+            "ordinal": 17,
+            "relocationCount": 36,
+            "relocationOffset": 45496,
+            "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__compact_unwind",
+            "sectionHeaderSHA256": "ab397bbbf0fd5f712ed4d3d6e055925f840152b43743e34ebb0bd43d3f36c7c3",
+            "segment": "__LD",
+            "sha256": "ab8924837ee63c132cb3df93c2b49c680cfb0089dae87047017483aaa22afbf5",
+            "size": 1152
+          },
+          "local": {
+            "address": 34120,
+            "alignment": 3,
+            "fileOffset": 35808,
+            "filePayloadPresent": true,
+            "flags": 33554432,
+            "kind": 0,
+            "ordinal": 17,
+            "relocationCount": 36,
+            "relocationOffset": 45320,
+            "relocationsSHA256": "ad73fae6be3cc7ed70e85874b19feb03ce4e9f434f5d8ee8010459fee0c2da34",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__compact_unwind",
+            "sectionHeaderSHA256": "132fddf468d4c7cc0a05ab9b8523e25d979804b87bd4e457bb0a21ebd66c9227",
+            "segment": "__LD",
+            "sha256": "71152f815cbf8f10c0587d8fb3610e091b544b75e19dfbadafdbf7c0182e499f",
+            "size": 1152
+          },
+          "metadataChanged": [
+            "address",
+            "fileOffset",
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": false,
+          "sizeChanged": false
+        },
+        {
+          "baseline": {
+            "address": 0,
+            "alignment": 2,
+            "fileOffset": 1688,
+            "filePayloadPresent": true,
+            "flags": 2147484672,
+            "kind": 0,
+            "ordinal": 1,
+            "relocationCount": 235,
+            "relocationOffset": 42064,
+            "relocationsSHA256": "825136ad4fe118950a6309d02ff15e7679a8ea3598c4c1db858becc583c2b125",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__text",
+            "sectionHeaderSHA256": "a1e1c7ca2d3023a86a99e5fb687871fb85541eb866db686e4398b7ada38488e2",
+            "segment": "__TEXT",
+            "sha256": "8d9ea71014daf60e20268d17f721a2679a2311d6ee5284ae7b7cb7c9dee7faea",
+            "size": 4916
+          },
+          "local": {
+            "address": 0,
+            "alignment": 2,
+            "fileOffset": 1688,
+            "filePayloadPresent": true,
+            "flags": 2147484672,
+            "kind": 0,
+            "ordinal": 1,
+            "relocationCount": 230,
+            "relocationOffset": 41928,
+            "relocationsSHA256": "4b2ec2d3f71fb4146c513c9ad956cf8c47f073603cb9d9175d6c5ae2c2f365a4",
+            "reserved": [
+              0,
+              0,
+              0
+            ],
+            "section": "__text",
+            "sectionHeaderSHA256": "20a4a88148ef70e1705fc3e4d1199d8c50942e1301b9a6668242b56932e1b972",
+            "segment": "__TEXT",
+            "sha256": "137073edb47a5bbf29a7c2bf1f6d9883cb40a4afa9aba068f28b32a52d50da98",
+            "size": 4872
+          },
+          "metadataChanged": [
+            "relocationOffset",
+            "sectionHeaderSHA256"
+          ],
+          "payloadChanged": true,
+          "relocationsChanged": true,
+          "sizeChanged": true
+        }
+      ],
+      "platform": "ios-arm64-simulator"
+    }
+  ],
+  "priorReport": {
+    "path": "docs/runtime/linux/source-native-0804-20261208/raw/comparison/local-native-artifact-comparison.json",
+    "rewritten": false,
+    "sha256": "d164876b3848c70b8e24846add5c4b24f1d5db56d902f85b61726b462c8f8fa8",
+    "status": "LIMITED"
+  },
+  "productAcceptance": false,
+  "rawBytesNormalized": false,
+  "rawOnlyKnownBSDArMetadataMembers": 6,
+  "rawRelocationsNormalized": false,
+  "reproducibilityEstablished": false,
+  "schema": 1,
+  "scope": "Read-only assessment of the single completed report, no supplemental analysis or artifact execution",
+  "securityAccepted": false,
+  "semanticEquivalenceClaim": false,
+  "sentinelJobID": "job_20c8a9929f84",
+  "slices": [
+    {
+      "library": "LibSwipterm",
+      "limitations": [],
+      "memberPayloadDifferences": 104,
+      "members": 106,
+      "nonDWARFDifferenceEntries": 93,
+      "nonDWARFDifferencesBySegment": {
+        "__DATA": 11,
+        "__LD": 14,
+        "__LLVM": 42,
+        "__TEXT": 26
+      },
+      "platform": "macos-arm64",
+      "sectionLayoutDifferentMembers": [
+        "000005.o",
+        "000007.o",
+        "ext4_writer.c.o"
+      ],
+      "sectionMetadataDifferentMembers": 102,
+      "status": "COMPARED",
+      "wholeARIdentical": false
+    },
+    {
+      "library": "LibSwipterm",
+      "limitations": [],
+      "memberPayloadDifferences": 106,
+      "members": 108,
+      "nonDWARFDifferenceEntries": 89,
+      "nonDWARFDifferencesBySegment": {
+        "__DATA": 10,
+        "__LD": 12,
+        "__LLVM": 46,
+        "__TEXT": 21
+      },
+      "platform": "ios-arm64",
+      "sectionLayoutDifferentMembers": [
+        "000005.o",
+        "000007.o"
+      ],
+      "sectionMetadataDifferentMembers": 104,
+      "status": "COMPARED",
+      "wholeARIdentical": false
+    },
+    {
+      "library": "LibSwipterm",
+      "limitations": [],
+      "memberPayloadDifferences": 106,
+      "members": 108,
+      "nonDWARFDifferenceEntries": 99,
+      "nonDWARFDifferencesBySegment": {
+        "__DATA": 11,
+        "__LD": 15,
+        "__LLVM": 46,
+        "__TEXT": 27
+      },
+      "platform": "ios-arm64-simulator",
+      "sectionLayoutDifferentMembers": [
+        "000005.o",
+        "000007.o",
+        "ext4_writer.c.o"
+      ],
+      "sectionMetadataDifferentMembers": 104,
+      "status": "COMPARED",
+      "wholeARIdentical": false
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "limitations": [],
+      "memberPayloadDifferences": 5,
+      "members": 6,
+      "nonDWARFDifferenceEntries": 2,
+      "nonDWARFDifferencesBySegment": {
+        "__LD": 1,
+        "__TEXT": 1
+      },
+      "platform": "macos-arm64",
+      "sectionLayoutDifferentMembers": [],
+      "sectionMetadataDifferentMembers": 3,
+      "status": "COMPARED",
+      "wholeARIdentical": false
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "limitations": [],
+      "memberPayloadDifferences": 5,
+      "members": 6,
+      "nonDWARFDifferenceEntries": 2,
+      "nonDWARFDifferencesBySegment": {
+        "__LD": 1,
+        "__TEXT": 1
+      },
+      "platform": "ios-arm64",
+      "sectionLayoutDifferentMembers": [],
+      "sectionMetadataDifferentMembers": 3,
+      "status": "COMPARED",
+      "wholeARIdentical": false
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "limitations": [],
+      "memberPayloadDifferences": 5,
+      "members": 6,
+      "nonDWARFDifferenceEntries": 2,
+      "nonDWARFDifferencesBySegment": {
+        "__LD": 1,
+        "__TEXT": 1
+      },
+      "platform": "ios-arm64-simulator",
+      "sectionLayoutDifferentMembers": [],
+      "sectionMetadataDifferentMembers": 3,
+      "status": "COMPARED",
+      "wholeARIdentical": false
+    }
+  ],
+  "totalArchiveMembers": 340,
+  "wholeARByteEquality": false
+}

@@ -1,0 +1,100 @@
+{
+  "changedDefinitionsReviewedInFull": [
+    "inspect_archive",
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "checks": [
+    "Manual full changed-definition/constants/plan/bindings review and exact original989-byte recipe inspection",
+    "Same reviewed UNIT3 bounded HTTP/TLS/hash-first/non-extracting tar/path/link/storage/deadline helpers",
+    "One original zlib.net URL with sole literal pkgver1.4 expansion and exact recipe SHA512",
+    "No fabricated Git/PAX revision; only actual bounded notice/header candidate bytes, no complete legal claim",
+    "Fresh exact output; credential-free once-only outer600s dispatch required; no retries or alternative"
+  ],
+  "collectorImportedOrExecuted": false,
+  "collectorSHA256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5",
+  "distributionAllowed": false,
+  "exactReferenceDocuments": [
+    {
+      "bytes": 989,
+      "gitBlob": "0a564069962027b16ec48ec2efd4747623be2642",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/APKBUILD",
+      "sha256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b"
+    },
+    {
+      "bytes": 1747,
+      "gitBlob": "5037e7526a84612eae2bdd5a11b683d090c549ae",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/response.body",
+      "sha256": "8128e1956f1a2c3904a8a10c52609455fb7dbbb1de9e7d51b53b803ceeac50e6"
+    },
+    {
+      "bytes": 1906,
+      "gitBlob": "bf380d7e778d5788458d0b6a981aab2a1a224d04",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/response-receipt.json",
+      "sha256": "d2aef0b5d1bc0c2163b22f0be1eeb7aea1e74df21044df89de13845fa5ef4aac"
+    },
+    {
+      "bytes": 696,
+      "gitBlob": "a3ca1bb14351bf5a870082d8ddd07f9431199bd0",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/request.json",
+      "sha256": "ae6a94b58b352a889c8ba3eebe0f8b4602cb7b6ada795410543a397285852faf"
+    },
+    {
+      "bytes": 1329,
+      "gitBlob": "0285a3d53ccb2890e74aed7b62e4ce502f24cf0b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/authenticated-source.json",
+      "sha256": "c3ed6d8e8c1cbeed31562bd6e8aceaef943f73e4312fda57770f5ffa1cfe7c24"
+    },
+    {
+      "bytes": 4865,
+      "gitBlob": "148b2a64f262baa4d85035ae04beea9bd4d22c11",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/lexical-declarations.json",
+      "sha256": "d8bd6a1eba8076bd7dc81cf34c017e337dbc5d15f1fdad908523055448ebae67"
+    },
+    {
+      "bytes": 2596,
+      "gitBlob": "0d88a949b4a1fe7783ce92cd6d9bb6abbd693aa1",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/next-unit-proposal.json",
+      "sha256": "f820926c970695b59e281c3c35ea1b1b9694ed87c3ed94c90460c7052863f27b"
+    }
+  ],
+  "findings": [],
+  "legalAcceptance": false,
+  "networkRequests": 0,
+  "nextAction": "Root authorizes exact one-operation dispatch separately after review retention",
+  "planSHA256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f",
+  "priorArchiveRehashed": false,
+  "productAcceptance": false,
+  "referenceBindingsSHA256": "774c3441a24821621db0e9dacc06e7cc4bf7af4d3e421397f2ee02680a511f69",
+  "reviewedAtUTC": "2026-12-08T21:37:14.341152+00:00",
+  "reviewer": "/root",
+  "schema": 1,
+  "securityClearance": false,
+  "sourceCommit": "f9ab15731ffd625e7737b189b7d3df91827077f8",
+  "sourceDeltaSHA256": "7097839a7282fa9393aa83713ac2c7029fe48420677e27d9f982a805e6d75b43",
+  "status": "NO_BLOCKING_SOURCE_FINDINGS_FOR_ONE_BOUNDED_ORIGINAL_ZLIB_ARCHIVE_CUSTODY",
+  "testsExecuted": 0,
+  "unchangedOriginalDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory"
+  ]
+}

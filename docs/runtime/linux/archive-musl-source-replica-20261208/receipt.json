@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/musl-1.2.6-source.tar.gz",
+  "destinationAfter": {
+    "bytes": 1082499,
+    "inode": 42119692,
+    "mtime_ns": 1796768624510761932,
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
+  },
+  "destinationPreflight": {
+    "freeBefore": 33699799040,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/musl-1.2.6-source.tar.gz"
+  },
+  "expected": {
+    "bytes": 1082499,
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
+  },
+  "finishedAtUTC": "2026-12-08T22:23:48.200339+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-musl-source-ff770f81-r1/musl-1.2.6.tar.gz",
+  "sourceAfter": {
+    "bytes": 1082499,
+    "inode": 133121394,
+    "mtime_ns": 1796767816063693163,
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
+  },
+  "sourceBefore": {
+    "bytes": 1082499,
+    "inode": 133121394,
+    "mtime_ns": 1796767816063693163,
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
+  },
+  "startedAtUTC": "2026-12-08T22:23:35.839138+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3246222
+}

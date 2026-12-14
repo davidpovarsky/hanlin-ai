@@ -1,0 +1,346 @@
+{
+  "canonicalHeadQueriedByThisTask": false,
+  "counts": {
+    "acceptedBeforeAndAfterThisDerivation": 238,
+    "allFourICUDeclarationsRetained": true,
+    "distinctRemainingOrigins": 25,
+    "filenameFormatHints": {
+      "bzip2_tar_filename_hint": 2,
+      "gzip_tar_filename_hint": 14,
+      "xz_tar_filename_hint": 8,
+      "zip_filename_hint": 4
+    },
+    "localPatchRowsRecounted": 0,
+    "secondarySQLiteZIPRetained": true,
+    "totalLiteralRows": 266,
+    "unresolvedIdentitiesDerived": 28
+  },
+  "currentAuthority": {
+    "bytes": 8510,
+    "path": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+    "sha256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e"
+  },
+  "decision": {
+    "accepted222234237238DigestsRecomputed": false,
+    "canonicalAcceptancePerformed": false,
+    "exactDerivationSupported": true,
+    "fullAccepted238SetReconstructed": false,
+    "missingInput": null,
+    "newCustodyRows": 0,
+    "original266LedgerBodyRead": false,
+    "rootAcceptance": "PENDING"
+  },
+  "gates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "distributionAllowed": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false
+  },
+  "history": {
+    "boundedSearch": "rg was attempted on the exact owned qualification prefix and was unavailable. A depth3,128-path-capped JSON-filename-only walk located13 files in that same prefix. No foreign scan.",
+    "checkpoint": {
+      "bytes": 3491,
+      "sha256": "9d9ebdf8e1a0126103d3c85c76ae9e2450c71bf4f51ec17b12a1ec302c36664b"
+    },
+    "originalHistoricalLabelsPreserved": true,
+    "sourceMetadataReadOnly": true
+  },
+  "identityProof": {
+    "GNU12Count": 12,
+    "GNU12DistinctCount": 12,
+    "GNU12IntersectionWithFixed32": [],
+    "comparison": "Exact case-sensitive full-string triples, including complete128-hex recipeSHA512; no package-only or filename-only match.",
+    "fourAcceptanceJoinMatchCounts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "fourAcceptedDistinctCount": 4,
+    "historical32Count": 32,
+    "historical32DistinctCount": 32,
+    "historical32IdentitySHA256": "4290f4e347c232c4ec3d255f4c63117276537cbb5a6118786d02e18ce0357546",
+    "keyFields": [
+      "originPackage",
+      "filename",
+      "declaredSHA512"
+    ],
+    "remaining28Vector": {
+      "bytes": 4658,
+      "sha256": "0772341c6302f0ee094110c9a8f8c6a3ee1ba8b515b1883233d05f82965f57c7"
+    },
+    "remainingCount": 28,
+    "remainingDistinctCount": 28,
+    "removedIntersectionRemaining": [],
+    "removedUnionRemainingEqualsFixed32": true,
+    "vectorEncoding": "Sorted arrays [originPackage, filename, declaredSHA512], compact ASCII JSON plus LF."
+  },
+  "inputRecords": {
+    "Ada238Authority": {
+      "bytes": 8510,
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+      "sha256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e"
+    },
+    "Bash236Authority": {
+      "bytes": 11744,
+      "path": "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json",
+      "sha256": "e79e40b12f2a76bada71d40b6bad3a75128368fd94251e17b13583751dcb58f1"
+    },
+    "GNU12Ledger": {
+      "bytes": 18239,
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/ledger-delta.json",
+      "sha256": "28fedb266a6dbcb97131d86695f2699cf50b9b54a67ed25d415b07a2b3b8e3f8"
+    },
+    "GNU234Authority": {
+      "bytes": 15483,
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "HDR237Authority": {
+      "bytes": 10890,
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "SQLite235Authority": {
+      "bytes": 11089,
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "SQLiteCanonicalReferences": {
+      "bytes": 6742,
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/canonical-source-references.json",
+      "sha256": "a476fdd3d47612fada95faa6f589d7a099aa4ffaf5900e0f12e0ff8417f15026"
+    },
+    "SQLiteLedger": {
+      "bytes": 4404,
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/ledger-delta.json",
+      "sha256": "83b989ba3a6feeed8c9e9ed57dcfa51b57836dc92cdbf89b4931c69502602dae"
+    },
+    "fixed32": {
+      "bytes": 201015,
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    "fixed32Disjointness": {
+      "bytes": 9395,
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/current222-disjointness.json",
+      "sha256": "627f4c4ba2a5834c8a929a0423024bab9d2877c76d6bceb8f7203b57cc2b76b4"
+    },
+    "fixed32Manifest": {
+      "bytes": 1952,
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/manifest.json",
+      "sha256": "fe87864fa9d405e02fc3032a68459a4cf94a6a200c3e3bf2c97cc6098aa48185"
+    },
+    "fixed32Qualification": {
+      "bytes": 7955,
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/qualification.json",
+      "sha256": "b0f4c08410187e28df635137e61e4322fdcd77f4ffa6c1e1ca9e6d41e32dbd36"
+    },
+    "fixed32RootIntake": {
+      "bytes": 5195,
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/root-intake.json",
+      "sha256": "395e50491f656e39a4c98ddfe7a3b7444dfb443e24e435a52d71a806ea62ee25"
+    }
+  },
+  "method": [
+    {
+      "conclusion": "The exact fixed32 map has32 unique identity triples. They equal the explicit selectedKeys in the root-retained222 disjointness record and reproduce its selected32 digest.",
+      "pointers": [
+        "fixed32#/rows/*/rowKey",
+        "fixed32Disjointness#/selectedKeys",
+        "fixed32Disjointness#/selected32SetSHA256",
+        "fixed32Disjointness#/selectedDisjointFromAccepted222"
+      ],
+      "records": [
+        "fixed32",
+        "fixed32Disjointness",
+        "fixed32Manifest",
+        "fixed32RootIntake"
+      ],
+      "step": 1
+    },
+    {
+      "conclusion": "GNU12 acceptance uses the same222 authority, accepted-set digest and266-row source universe. Its12 explicit newly accepted triples are distinct and have empty intersection with fixed32.",
+      "pointers": [
+        "GNU12Ledger#/rows/*/identity",
+        "GNU12Ledger#/baselineProof",
+        "GNU234Authority#/newAcceptedRows",
+        "GNU234Authority#/rootAcceptedIndependentSetProof"
+      ],
+      "records": [
+        "GNU12Ledger",
+        "GNU234Authority",
+        "fixed32Disjointness",
+        "fixed32Qualification"
+      ],
+      "step": 2
+    },
+    {
+      "conclusion": "The closed234 authority has32 unresolved rows. The32 known unresolved identities remain disjoint from its only12 additions, so they are its full unresolved complement. This is a finite set-partition argument using exact membership evidence, not a count-to-identity assumption.",
+      "pointers": [
+        "GNU234Authority#/custodyBefore",
+        "GNU234Authority#/custodyAfter",
+        "GNU234Authority#/unresolved",
+        "fixed32Disjointness#/allSelectedInOriginal266"
+      ],
+      "records": [
+        "GNU234Authority",
+        "fixed32Disjointness",
+        "GNU12Ledger"
+      ],
+      "step": 3
+    },
+    {
+      "conclusion": "The hash-linked SQLite235, Bash236, HDR237 and Ada238 root receipts each accept exactly one explicit triple. All four are unique and join bijectively to one row each of fixed32.",
+      "pointers": [
+        "SQLite235Authority#/acceptedAdditiveIdentities/0",
+        "Bash236Authority#/acceptedIdentity",
+        "HDR237Authority#/acceptedIdentity",
+        "Ada238Authority#/acceptedIdentity"
+      ],
+      "records": [
+        "SQLite235Authority",
+        "Bash236Authority",
+        "HDR237Authority",
+        "Ada238Authority"
+      ],
+      "step": 4
+    },
+    {
+      "conclusion": "Removing only those four triples yields28 unique identities, disjoint from the four removed identities, whose union restores fixed32. Current238/266/28 counts independently agree.",
+      "pointers": [
+        "Ada238Authority#/currentAcceptedCustody",
+        "Ada238Authority#/totalLiteralRows",
+        "Ada238Authority#/unresolved"
+      ],
+      "records": [
+        "fixed32",
+        "Ada238Authority"
+      ],
+      "step": 5
+    }
+  ],
+  "operations": {
+    "Git": 0,
+    "archiveReadsHashesParses": 0,
+    "canonicalWrites": 0,
+    "currentAcceptedSetReconstruction": 0,
+    "network": 0,
+    "newActuals": 0,
+    "resourceProcessDeviceOrFutureOutputProbes": 0,
+    "targetImportsAuthenticatorsValidatorsTests": 0
+  },
+  "proof": {
+    "checksAreSavedDataAssertionsNotTargetTests": true,
+    "privateDerivationProof": {
+      "bytes": 15187,
+      "sha256": "d0e88c34c3914f06d70ad2eef504862618be1fb4e44e3d09b2cdeab1365ff683"
+    },
+    "staticChecks": 132
+  },
+  "removedAlreadyAcceptedRows": [
+    {
+      "acceptanceJSONPointer": "/acceptedAdditiveIdentities/0",
+      "acceptanceRecord": {
+        "bytes": 11089,
+        "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+        "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+      },
+      "acceptedAfter": 235,
+      "acceptedBefore": 234,
+      "fixed32IdentityPointer": "/rows/28/rowKey",
+      "fixed32RowIndex": 28,
+      "identity": [
+        "sqlite",
+        "sqlite-autoconf-3540100.tar.gz",
+        "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+      ],
+      "newDistinctCustodyRowsAlreadyAccepted": 1,
+      "unresolvedAfter": 31,
+      "unresolvedBefore": 32
+    },
+    {
+      "acceptanceJSONPointer": "/acceptedIdentity",
+      "acceptanceRecord": {
+        "bytes": 11744,
+        "path": "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json",
+        "sha256": "e79e40b12f2a76bada71d40b6bad3a75128368fd94251e17b13583751dcb58f1"
+      },
+      "acceptedAfter": 236,
+      "acceptedBefore": 235,
+      "fixed32IdentityPointer": "/rows/1/rowKey",
+      "fixed32RowIndex": 1,
+      "identity": [
+        "bash",
+        "bash-5.3-1.tar.gz",
+        "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+      ],
+      "newDistinctCustodyRowsAlreadyAccepted": 1,
+      "unresolvedAfter": 30,
+      "unresolvedBefore": 31
+    },
+    {
+      "acceptanceJSONPointer": "/acceptedIdentity",
+      "acceptanceRecord": {
+        "bytes": 10890,
+        "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+        "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+      },
+      "acceptedAfter": 237,
+      "acceptedBefore": 236,
+      "fixed32IdentityPointer": "/rows/9/rowKey",
+      "fixed32RowIndex": 9,
+      "identity": [
+        "hdrhistogram-c",
+        "HdrHistogram_c-0.12.1.tar.gz",
+        "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+      ],
+      "newDistinctCustodyRowsAlreadyAccepted": 1,
+      "unresolvedAfter": 29,
+      "unresolvedBefore": 30
+    },
+    {
+      "acceptanceJSONPointer": "/acceptedIdentity",
+      "acceptanceRecord": {
+        "bytes": 8510,
+        "path": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+        "sha256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e"
+      },
+      "acceptedAfter": 238,
+      "acceptedBefore": 237,
+      "fixed32IdentityPointer": "/rows/0/rowKey",
+      "fixed32RowIndex": 0,
+      "identity": [
+        "ada",
+        "ada-4.1.1.tar.gz",
+        "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+      ],
+      "newDistinctCustodyRowsAlreadyAccepted": 1,
+      "unresolvedAfter": 28,
+      "unresolvedBefore": 29
+    }
+  ],
+  "reportType": "SAVED_LINEAGE_REMAINING28_DERIVATION",
+  "retainedSpecialCases": {
+    "Ada": "Only ada-4.1.1.tar.gz is excluded; its already accepted local patch is outside fixed32 and not recounted.",
+    "Bash": "Only bash-5.3-1.tar.gz is excluded; the earlier12 supports are not recounted.",
+    "ICU": "All four separate source/data/binary-data declarations retain their distinct identity triples.",
+    "SQLite": "Only sqlite-autoconf-3540100.tar.gz is excluded; sqlite-src-3540100.zip stays unresolved."
+  },
+  "rootProvidedCanonicalHead": "83d60a59e859e9cf61c9ccf7482815f19d69758b",
+  "schema": 1,
+  "scopeLimits": [
+    "This data artifact is pending root acceptance and is not a new custody authority.",
+    "The checkpoint9d9ebdf8 remains unchanged. It correctly recorded that no exact28-vector locator had then been recovered; this is a new explicit derivation, not a retrospective relabeling.",
+    "The fixed32 map was originally source-time222/44. It is not assumed to be the234 complement until the exactGNU12 disjointness and accepted lineage are applied.",
+    "Original result-ledger PENDING labels remain frozen. Later root intake receipts supply the already-closed acceptance decisions.",
+    "Current unresolved custody status does not mean collection has never run, that no bytes exist, that a prepared profile is runnable, or that any future operation is authorized.",
+    "Historical fixed URLs and filename-format hints are not new remote observations or format qualification.",
+    "No recipe, archive, accepted238-set or original266-ledger body was reopened or reconstructed.",
+    "No legal, complete-notice, distribution, build, product, runtime or signature acceptance is added."
+  ],
+  "sourceCommit": null,
+  "state": "CLOSED_DERIVATION_PENDING_ROOT_ACCEPTANCE"
+}

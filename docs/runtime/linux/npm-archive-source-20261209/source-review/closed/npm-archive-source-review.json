@@ -1,0 +1,321 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "actualOperationAuthorizedByThisReport": false,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "completeCorrespondingSource": false,
+  "custody": {
+    "laterRoot222IsSeparateAcceptance": true,
+    "newAcceptedRowsFromSourceReview": 0,
+    "previousLocalInputCount": 2,
+    "previousLocalInputReference": {
+      "bytes": 6661,
+      "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "previousLocalInputs": [
+      {
+        "bytes": 564,
+        "filename": "dont-check-for-last-version.patch",
+        "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "sha512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3"
+      },
+      {
+        "bytes": 95,
+        "filename": "npmrc",
+        "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+        "sha512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4"
+      }
+    ],
+    "previousLocalInputsRecounted": false,
+    "sourceTimeAccepted": 204,
+    "sourceTimeAuthority": {
+      "bytes": 11724,
+      "gitBlobID": "e9f0ed9d9297033de4f0ff526682487da4f76bf3",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+      "sha256": "0836fd661e5831d57036638f114eade6d552a3643c935f1ec220f65a52c6dc5d"
+    },
+    "sourceTimeUnresolved": 62,
+    "total": 266
+  },
+  "decisions": [
+    {
+      "detail": "All ten frozen manifest payloads match; the exact source commit contains only the eleven scoped files. The seven recipe/API/installed-ledger Git identities, plus template, prior npm local-input ledger and source-time root intake, match recorded byte counts, SHA256 and Git blob IDs.",
+      "id": "NPM-SOURCE-01",
+      "result": "CONSISTENT"
+    },
+    {
+      "detail": "The retained API's ref/commit, community/npm/APKBUILD path, strict base64 content, content SHA256, Git blob and size bind the original recipe. Saved request, response and authentication records agree, and the retained installed group is exactly npm 12.2.3-r0 for aarch64.",
+      "id": "NPM-SOURCE-02",
+      "result": "CONSISTENT"
+    },
+    {
+      "detail": "The complete three-row checksum universe and full initial source declaration match the retained recipe and ledger. One fixed $pkgver token becomes literal 12.2.3; no recipe evaluation or generalized source resolution occurs.",
+      "id": "NPM-SOURCE-03",
+      "result": "CONSISTENT"
+    },
+    {
+      "detail": "The fixed archive URL, filename and package root follow the retained recipe. Its exact root LICENSE move is bound. The new collect requirement runs after exact recipe SHA512 verification and original archive inspection, and before sourceCustodyQualified becomes true.",
+      "id": "NPM-SOURCE-04",
+      "result": "CONSISTENT"
+    },
+    {
+      "detail": "Fourteen helper definitions and imports are byte/AST identical to the original. Reversing fifteen recorded identity substitutions, removing the one root-LICENSE addition and restoring the saved original authentication definition recovers the entire original collector exactly. The AUTH_TEMPLATE is read only as a string literal.",
+      "id": "NPM-SOURCE-05",
+      "result": "CONSISTENT"
+    },
+    {
+      "detail": "Original one-request transport, refusal/no-retry behavior, deadline, owned-storage, gzip/tar/member/link and notice bounds are unchanged. No operation was performed to predict whether the archive fits those limits.",
+      "id": "NPM-SOURCE-06",
+      "result": "CONSISTENT"
+    },
+    {
+      "detail": "The two prior npm local inputs exactly match the canonical historical ledger and are not counted again. Source-time custody 204 remains the frozen historical context; later root acceptance of KEY18/current 222 is separate and does not change this controller.",
+      "id": "NPM-SOURCE-07",
+      "result": "CONSISTENT"
+    },
+    {
+      "detail": "The recipe's bundled license/README removal is disclosed. A retained root LICENSE does not prove complete bundled notices, corresponding source, installed-package equivalence or any legal/security/product approval.",
+      "id": "NPM-SOURCE-08",
+      "result": "CONSISTENT_WITH_LIMITS"
+    }
+  ],
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "distributionAllowed": false,
+  "exactRetainedReferences": [
+    {
+      "bytes": 2979,
+      "gitBlobID": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/APKBUILD",
+      "sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8"
+    },
+    {
+      "bytes": 4404,
+      "gitBlobID": "a3b89c3883477338081f8d4f575776527c3011e3",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/response.body",
+      "sha256": "91372b1caa10d1ce14fcf9eb4a1224e92ae1d65ecfc575dbfa74f681d8b42f48"
+    },
+    {
+      "bytes": 1923,
+      "gitBlobID": "02ffe9638b29dd2f7e9c884f0557da1cf74b1716",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/response-receipt.json",
+      "sha256": "4f8f2981f52ca64c25798a2cc42d70a2c9949c186691fea17acf9d6ef82103b7"
+    },
+    {
+      "bytes": 703,
+      "gitBlobID": "9223684d8bd9780ecb47f7a8ed527137f7f6e766",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/request.json",
+      "sha256": "d01dcf07d4d62b55dfb9f1d64f5641ed156232f797611d75686603e610e0f698"
+    },
+    {
+      "bytes": 1340,
+      "gitBlobID": "81c88d10b62d1cc79bc64405567fb3366e261986",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/authenticated-source.json",
+      "sha256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9"
+    },
+    {
+      "bytes": 6768,
+      "gitBlobID": "798b03b3b1d30c8dc3e1d2a97c48398693fc934f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/lexical-declarations.json",
+      "sha256": "5aafa78487b25f2fda4b635babb48c7523e084cc293132fe6c01d4344d98bea2"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "fixedInput": {
+    "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+    "architecture": "aarch64",
+    "archiveFilename": "npm-12.2.3.tgz",
+    "archiveRoot": "package",
+    "archiveVersion": "12.2.3",
+    "expectedArchiveBytes": null,
+    "expectedArchiveSHA256": null,
+    "expectedSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+    "installedVersion": "12.2.3-r0",
+    "origin": "npm",
+    "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+    "requiredRootLicense": "package/LICENSE",
+    "upstreamImmutableGitIdentityAsserted": false,
+    "url": "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz",
+    "wholeChecksumUniverse": [
+      {
+        "filename": "npm-12.2.3.tgz",
+        "sha512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5"
+      },
+      {
+        "filename": "dont-check-for-last-version.patch",
+        "sha512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3"
+      },
+      {
+        "filename": "npmrc",
+        "sha512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4"
+      }
+    ]
+  },
+  "licenseClearance": false,
+  "limitations": [
+    "This review establishes static source consistency and exact retained-input bindings, not an executed archive result.",
+    "No response body, archive format, member set, notice count, compressed size, expanded size or whole-archive SHA256 has been observed for this proposed operation.",
+    "The unchanged 32-notice, 4 MiB total-notice and 256 KiB individual-notice caps may refuse the first operation. Preserve any refusal without retry or relaxation.",
+    "The root LICENSE requirement verifies one retained candidate only. The recipe removes bundled notice material; complete corresponding source and notice completeness remain open.",
+    "The unchanged original parser and lifecycle were reused by exact text/AST parity; they were not reexecuted or broadened.",
+    "Root owns the separate outer binding, live admission, actual single dispatch, result review, archive custody and publication."
+  ],
+  "noActions": {
+    "actualOutputPathProbes": 0,
+    "archiveOrPatchBodyReads": 0,
+    "capacityProbes": 0,
+    "collectorImports": 0,
+    "collectorInvocations": 0,
+    "dryRuns": 0,
+    "networkRequests": 0,
+    "signatureOrIndexOperations": 0,
+    "sourceEditsByReviewer": 0,
+    "tests": 0
+  },
+  "noticeInventoryComplete": false,
+  "privateEvidenceManifest": {
+    "bytes": 3424,
+    "payloadFiles": 13,
+    "publicRawInputsIncluded": false,
+    "sha256": "ca7b63d3a35cea827e0610aad2e8d70068e618610fbd18e503c08394596bcc1c"
+  },
+  "privateEvidenceReferences": [
+    {
+      "bytes": 101627,
+      "path": "/Users/m1/builds/hanlin-linux-npm-archive-source-review-ff770f81/private/observations/00-frozen-source.json",
+      "sha256": "dd904fe06447eedc478284f7c50d52c30db971bb2621f57b47b2a8924546be15"
+    },
+    {
+      "bytes": 970463,
+      "path": "/Users/m1/builds/hanlin-linux-npm-archive-source-review-ff770f81/private/observations/01-references-and-static-parity.json",
+      "sha256": "f944759dbb71c6faa4b499dcd8d0d3f6b03d5aaa516ea39d36564ec8ddb273b8"
+    },
+    {
+      "bytes": 683,
+      "path": "/Users/m1/builds/hanlin-linux-npm-archive-source-review-ff770f81/private/observations/03-notice-schema-continuation.json",
+      "sha256": "2b7e8adf7ff6182d31be94eef0875d65b7af416b27cedb517362c451e97484f0"
+    }
+  ],
+  "productAcceptance": false,
+  "reusedOriginal": {
+    "authenticationTemplate": {
+      "bytes": 42312,
+      "gitBlobID": "8b91e1a1076657955877960318582fadff4e6aac",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/prepare_profiles.py",
+      "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+    },
+    "authenticationTemplateBytes": 7034,
+    "authenticationTemplateReadAsInertLiteralOnly": true,
+    "authenticationTemplateSHA256": "a815cfa7400ac51f09e1f8d2386582399309f62371ca6b67e44e4d059892dd75",
+    "changedDefinitions": [
+      "authenticate_references",
+      "collect",
+      "main"
+    ],
+    "collector": {
+      "bytes": 30028,
+      "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "entireOriginalRecoveredExactly": true,
+    "identitySubstitutionRecords": 15,
+    "importsASTIdentical": true,
+    "mainIdentityOnly": true,
+    "priorOriginalSourceReview": "Root's accepted UNIT7 source review 59229d7b is the unchanged-parser baseline; this review compares exact helper text/AST and the new delta.",
+    "unchangedDefinitionCount": 14,
+    "unchangedDefinitions": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive"
+    ]
+  },
+  "reviewScope": "Frozen source, retained reference identities and narrow original-tool adaptation only.",
+  "reviewedAtUTC": "2026-12-09T06:01:32.696963+00:00",
+  "reviewer": "/root/quality_upstream",
+  "reviewerHistory": {
+    "correction": "Read only the saved function snippet, then checked the actual AST field assignment and the remaining ordering predicates. Earlier checks were not rerun.",
+    "failedAssumption": "Expected a direct receipt['noticeFiles'] assignment in the original inspector.",
+    "firstStopReaderSHA256": "372a648ffefb62e1617d4b820f579e9d620355ce42c571f9f960b338b228957c",
+    "firstStopToolReceiptSHA256": "d39687b0e324bdf42a8a14ec2d57cd11946e85244770c9912281c751cf75421c",
+    "observedOriginal": "The unchanged original inspector populates noticeFiles through receipt.update and records archivePath in each notice dictionary.",
+    "rawFailureAndCorrectionRetainedPrivately": true,
+    "remainingNoticeSchemaAndOrderingClosed": true,
+    "scope": "Reviewer representation mistake only, after the other source binding assertions; no target import/invocation or source change.",
+    "sourceBindingReaderStoppedAtAnOwnTextSpellingAssertion": true,
+    "sourceBindingsPassedBeforeThatStop": true
+  },
+  "schema": 1,
+  "securityClearance": false,
+  "source": {
+    "bytes": 73662,
+    "collector": {
+      "bytes": 30335,
+      "path": "collect_source.py",
+      "sha256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a"
+    },
+    "commit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+    "files": 11,
+    "manifest": {
+      "bytes": 1737,
+      "path": "manifest.json",
+      "sha256": "37172de1d197d8accb409daa56c80be4ad8c039d3d53fa9876a7d55f608bf875"
+    },
+    "parent": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "plan": {
+      "bytes": 8744,
+      "path": "plan.json",
+      "sha256": "fd74487bfa3a19274927cc1f514a79374ad6deeaae3e711aea4e440788349a25"
+    },
+    "prefix": "docs/runtime/linux/npm-archive-source-20261209"
+  },
+  "sourceAuthor": "/root",
+  "type": "independent_npm_archive_source_review"
+}

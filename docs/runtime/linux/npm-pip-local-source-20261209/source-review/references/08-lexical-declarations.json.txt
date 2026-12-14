@@ -1,0 +1,173 @@
+{
+  "declarations": [
+    {
+      "endLine": 3,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "py3-pip",
+      "name": "pkgname",
+      "rawAssignmentOrFirstLine": "pkgname=py3-pip",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 3
+    },
+    {
+      "endLine": 4,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "26.2.1",
+      "name": "pkgver",
+      "rawAssignmentOrFirstLine": "pkgver=26.2.1",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 4
+    },
+    {
+      "endLine": 5,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "1",
+      "name": "pkgrel",
+      "rawAssignmentOrFirstLine": "pkgrel=1",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 5
+    },
+    {
+      "endLine": 6,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "Tool for installing and managing Python packages",
+      "name": "pkgdesc",
+      "rawAssignmentOrFirstLine": "pkgdesc=\"Tool for installing and managing Python packages\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 6
+    },
+    {
+      "endLine": 7,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "https://pip.pypa.io",
+      "name": "url",
+      "rawAssignmentOrFirstLine": "url=\"https://pip.pypa.io\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 7
+    },
+    {
+      "endLine": 8,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "noarch",
+      "name": "arch",
+      "rawAssignmentOrFirstLine": "arch=\"noarch\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 8
+    },
+    {
+      "endLine": 9,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "MIT",
+      "name": "license",
+      "rawAssignmentOrFirstLine": "license=\"MIT\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 9
+    },
+    {
+      "endLine": 12,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n\tpython3\n\t",
+      "name": "depends",
+      "rawAssignmentOrFirstLine": "depends=\"\n\tpython3\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 10
+    },
+    {
+      "endLine": 18,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n\tpy3-flit-core\n\tpy3-gpep517\n\tpy3-sphinx\n\tpy3-wheel\n\t",
+      "name": "makedepends",
+      "rawAssignmentOrFirstLine": "makedepends=\"\n\tpy3-flit-core\n\tpy3-gpep517\n\tpy3-sphinx\n\tpy3-wheel\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 13
+    },
+    {
+      "endLine": 28,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n\tpy3-cryptography\n\tpy3-freezegun\n\tpy3-pytest\n\tpy3-scripttest\n\tpy3-tomli-w\n\tpy3-virtualenv\n\tpy3-werkzeug\n\tgit\n\t",
+      "name": "checkdepends",
+      "rawAssignmentOrFirstLine": "checkdepends=\"\n\tpy3-cryptography\n\tpy3-freezegun\n\tpy3-pytest\n\tpy3-scripttest\n\tpy3-tomli-w\n\tpy3-virtualenv\n\tpy3-werkzeug\n\tgit\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 19
+    },
+    {
+      "endLine": 34,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "subpackages",
+      "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-doc\n\t$pkgname-pyc\n\t$pkgname-zsh-completion\n\t$pkgname-bash-completion\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 29
+    },
+    {
+      "endLine": 37,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "source",
+      "rawAssignmentOrFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 35
+    },
+    {
+      "endLine": 38,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "builddir",
+      "rawAssignmentOrFirstLine": "builddir=\"$srcdir/pip-$pkgver\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 38
+    },
+    {
+      "endLine": 40,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "provides",
+      "rawAssignmentOrFirstLine": "provides=\"py-pip=$pkgver-r$pkgrel\" # Backwards compatibility",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 40
+    },
+    {
+      "endLine": 41,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "py-pip",
+      "name": "replaces",
+      "rawAssignmentOrFirstLine": "replaces=\"py-pip\" # Backwards compatibility",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 41
+    },
+    {
+      "endLine": 110,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0  pip-26.2.1.tar.gz\n4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4  certifi-cacert-2026.10.23.patch\n",
+      "name": "sha512sums",
+      "rawAssignmentOrFirstLine": "sha512sums=\"\n03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0  pip-26.2.1.tar.gz\n4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4  certifi-cacert-2026.10.23.patch\n\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 107
+    }
+  ],
+  "legalOrBuildAcceptance": false,
+  "requestedFieldsWithoutLexicalOccurrence": [
+    "install",
+    "options",
+    "triggers"
+  ],
+  "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+  "shellEvaluated": false,
+  "sourceURLsResolved": false
+}

@@ -1,0 +1,47 @@
+{
+  "authoringHistory": {
+    "events": [
+      {
+        "cause": "An unescaped Markdown backtick ended the JavaScript template before evaluation.",
+        "collectorOrRequestReplay": false,
+        "correction": "Use plain Markdown prose inside the JavaScript string.",
+        "error": "SyntaxError: Unexpected number",
+        "filesWrittenByFailedPreparation": false,
+        "sentinelCalled": false,
+        "stage": "local-finalizer-source-preparation",
+        "worktreeCreatedByFailedPreparation": false
+      },
+      {
+        "collectorOrRequestReplay": false,
+        "commitsCreatedBeforeFailure": false,
+        "correction": "Populate only the owned worktree base index with git read-tree -mu HEAD; then require clean status and an absent public prefix.",
+        "error": "The clean-status precondition rejected the empty index created by git worktree add --no-checkout.",
+        "publicFilesWrittenBeforeFailure": false,
+        "savedFailure": "private/author-finalization-failure-01.json",
+        "savedObservation": "private/worktree-precondition-observation.json",
+        "sourceReader": "retain-safe-result.py",
+        "stage": "owned-safe-worktree-initialization"
+      }
+    ],
+    "schema": 1
+  },
+  "collectorRequestJobProcessSignatureTestOrNativeReplay": false,
+  "newPrivateRawCommitCreated": false,
+  "orderedMetadataErratumPreserved": {
+    "bytes": 1554,
+    "gitBlobID": "b792a906bae3b58de2436172aec72006cd74a2ea",
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/alpine-key18-source-20261209/source-review/observations/05-metadata-ordering-erratum.json",
+    "sha256": "fa341435be84da62eb1d7628c0d3fca5e6d7a43d11337ffacce06e68b4084d31"
+  },
+  "originalAuthorizationIntentPreserved": true,
+  "parentSourceCorrectionPreserved": {
+    "executedCorrectedSourceCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+    "originalSourceCommit": "e17519e5073894b6d458f167cd6456a39cbc0e2d",
+    "sourceReexecutionForResult": false
+  },
+  "priorPrivateRawCommitNotAncestor": true,
+  "schema": 1,
+  "sourceSpecNotRequestedLabelsPreserved": true,
+  "sourceTime201LabelsPreserved": true
+}

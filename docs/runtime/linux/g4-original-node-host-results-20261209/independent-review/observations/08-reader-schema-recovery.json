@@ -1,0 +1,173 @@
+{
+  "error": {
+    "error": "KeyError: 'id'",
+    "scope": "Reviewer-only saved-text reader failure; no original operation executed",
+    "time": "2026-12-09T01:35:12.946130+00:00",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9c35a7e1cebe43a89ac9a48cf5826541/script.py\", line 7, in <module>\n    exec(compile(s,str(p),\"exec\"),{\"__name__\":\"__main__\"})\n  File \"/Users/m1/builds/hanlin-linux-g4-retained-review-ff770f81/readers/07-mechanical-and-functional-binding.py\", line 37, in <module>\n    check(stem+\":saved terminal identity/status/exit\",terminal[\"id\"]==claim[\"jobID\"] and terminal[\"exit_code\"]==inv[\"exit\"] and terminal[\"status\"]==(\"failed\" if inv[\"exit\"] else \"succeeded\") and terminal[\"output_truncated\"] is False and terminal[\"timeout_s\"]==240)\nKeyError: 'id'\n"
+  },
+  "safeResourceShape": {
+    "memory": {
+      "command": [
+        "/usr/bin/memory_pressure"
+      ],
+      "exit": 0,
+      "free_percent": 72,
+      "stderr": "",
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 234350 \nPages purgeable: 756 \nPages purged: 179854086 \n\nSwap I/O:\nSwapins: 42411240 \nSwapouts: 51133537 \n\nPage Q counts:\nPages active: 170839 \nPages inactive: 307795 \nPages speculative: 21766 \nPages throttled: 0 \nPages wired down: 184880 \n\nCompressor Stats:\nPages used by compressor: 95418 \nPages decompressed: 2895449803 \nPages compressed: 4221128035 \n\nFile I/O:\nPageins: 2851572864 \nPageouts: 10889369 \n\nSystem-wide memory free percentage: 72%\n"
+    },
+    "ownedIdentity": {
+      "pgid": 2736,
+      "pid": 2736,
+      "ppid": 2734,
+      "rss_bytes": 53379072,
+      "started": "Wed Dec 9 02:13:20 2026"
+    }
+  },
+  "terminalShapes": {
+    "g4-node-lifecycle": {
+      "keys": [
+        "ok",
+        "job"
+      ],
+      "nested": {
+        "job": [
+          "id",
+          "type",
+          "source",
+          "severity",
+          "tool",
+          "host",
+          "status",
+          "exit_code",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "duration_s",
+          "error",
+          "output_truncated",
+          "timeout_s",
+          "read",
+          "notified",
+          "notify_spec",
+          "output"
+        ]
+      }
+    },
+    "g4-node-mcp-ordering": {
+      "keys": [
+        "ok",
+        "job"
+      ],
+      "nested": {
+        "job": [
+          "id",
+          "type",
+          "source",
+          "severity",
+          "tool",
+          "host",
+          "status",
+          "exit_code",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "duration_s",
+          "error",
+          "output_truncated",
+          "timeout_s",
+          "read",
+          "notified",
+          "notify_spec",
+          "output"
+        ]
+      }
+    },
+    "g4-node-typescript": {
+      "keys": [
+        "ok",
+        "job"
+      ],
+      "nested": {
+        "job": [
+          "id",
+          "type",
+          "source",
+          "severity",
+          "tool",
+          "host",
+          "status",
+          "exit_code",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "duration_s",
+          "error",
+          "output_truncated",
+          "timeout_s",
+          "read",
+          "notified",
+          "notify_spec",
+          "output"
+        ]
+      }
+    },
+    "g4-npm-install": {
+      "keys": [
+        "job",
+        "ok"
+      ],
+      "nested": {
+        "job": [
+          "created_at",
+          "duration_s",
+          "error",
+          "exit_code",
+          "finished_at",
+          "host",
+          "id",
+          "notified",
+          "notify_spec",
+          "output",
+          "output_truncated",
+          "read",
+          "severity",
+          "source",
+          "started_at",
+          "status",
+          "timeout_s",
+          "tool",
+          "type"
+        ]
+      }
+    },
+    "g4-npm-install-r2": {
+      "keys": [
+        "job",
+        "ok"
+      ],
+      "nested": {
+        "job": [
+          "created_at",
+          "duration_s",
+          "error",
+          "exit_code",
+          "finished_at",
+          "host",
+          "id",
+          "notified",
+          "notify_spec",
+          "output",
+          "output_truncated",
+          "read",
+          "severity",
+          "source",
+          "started_at",
+          "status",
+          "timeout_s",
+          "tool",
+          "type"
+        ]
+      }
+    }
+  }
+}

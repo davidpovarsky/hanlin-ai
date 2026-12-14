@@ -1,0 +1,74 @@
+{
+  "KILLGraceSeconds": 5,
+  "TERMGraceSeconds": 10,
+  "actualClosedReviewBoundAtFreeze": true,
+  "actualDestinationProbes": 0,
+  "actualDirectoriesCreated": false,
+  "actualExecutionAuthorized": false,
+  "ancestralUNIT7Outer": {
+    "bytes": 4355,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-bound-outer-preparation-ff770f81/private/original-dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "author": "/root/upstream_gate",
+  "automaticRetries": 0,
+  "boundOuter": {
+    "bytes": 4567,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-capacity-bound-outer-preparation-ff770f81/private/dispatch.py",
+    "sha256": "47880993a6ce1514b254721dda0acb67a5554ef77d36e27951c5bc592b17bda4"
+  },
+  "closedSourceReview": {
+    "bytes": 20699,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-review-ff770f81/public/nodejs-archive-capacity-source-review.json",
+    "sha256": "afd046dbfb1344a9ce248a8549fa42e4ac6f86f5d8ea74709e00d8d3e0fad0c1"
+  },
+  "closedSourceReviewManifest": {
+    "bytes": 340,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-review-ff770f81/public/manifest.json",
+    "sha256": "531f33893184769bfb3a23a64d8a468940e3231a37ec9d9e3fa90f128e3c04d3"
+  },
+  "collector": {
+    "bytes": 35296,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81/docs/runtime/linux/nodejs-archive-capacity-source-20261209/collect_nodejs_source.py",
+    "sha256": "a7911bba39e342d6a898ad445c407ae52cfb0ba1d280ab8bde95c1f1765c9ed8"
+  },
+  "collectorDelta": {
+    "bytes": 1865,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81/docs/runtime/linux/nodejs-archive-capacity-source-20261209/collector-delta.patch",
+    "sha256": "558d4e3752709bb2be574ca821da2a9870eaac5d1ea3c98f0e171f3b4ac187b1"
+  },
+  "collectorOutputDirectory": "/Users/m1/builds/hanlin-linux-nodejs-archive-ff770f81-r2",
+  "duplicatePublicPeerBundleCreated": false,
+  "originalOuterWaitSeconds": 600,
+  "outerDirectory": "/Users/m1/builds/hanlin-linux-nodejs-archive-dispatch-ff770f81-r2",
+  "pendingReviewDigestInvented": false,
+  "plan": {
+    "bytes": 13741,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81/docs/runtime/linux/nodejs-archive-capacity-source-20261209/plan.json",
+    "sha256": "dce2d4a76a2e4c6ac0d3f15728775e3085ef401947d41349c1c647e3847e51e5"
+  },
+  "preparedUTC": "2026-12-09T12:10:42.140499+00:00",
+  "previousNodeOuter": {
+    "bytes": 4498,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-bound-outer-preparation-ff770f81/private/dispatch.py",
+    "sha256": "c384ac79154367d8e1f9d0e010893c4cde62be80de223247bc684dfcdfd839ed"
+  },
+  "previousPreparationManifest": {
+    "bytes": 1154,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-bound-outer-preparation-ff770f81/public/manifest.json",
+    "sha256": "537702e4fca3c2867d81b232c28db6ab09ff9124162fde787f330d8c5e66c6f9"
+  },
+  "profileUnit": "UNIT7_NODEJS_ORIGINAL_CAPACITY_SOURCE_R2",
+  "requiredRootSentinelTimeoutSeconds": 660,
+  "reviewWasPendingAtAssignment": true,
+  "schema": 1,
+  "sourceCommit": "6eebac080d0b3cb4121200bb76d979feca687bf5",
+  "sourceManifest": {
+    "bytes": 1957,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81/docs/runtime/linux/nodejs-archive-capacity-source-20261209/manifest.json",
+    "sha256": "760fa10daef3b12107f66828e04d41935c1b2aff9e2186e7c9a118c43cd35191"
+  },
+  "sourcePrefix": "docs/runtime/linux/nodejs-archive-capacity-source-20261209",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81",
+  "state": "BOUND_SOURCE_ONLY_PENDING_ROOT_OUTER_REVIEW_AND_DISTINCT_CAPACITY_AUTHORIZATION"
+}

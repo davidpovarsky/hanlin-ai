@@ -1,0 +1,55 @@
+{
+  "events": [
+    {
+      "classification": "AUTHOR_LOCAL_TEMPLATE_PARSE_STOP",
+      "evidence": {
+        "bytes": 470,
+        "sha256": "bfc31b22dac0d441e9365f6e6be82c968b7d3b0fa5e46943c7a6d7bff93c4be7"
+      },
+      "originalOperationRepeated": false,
+      "stage": "Before remote authoring call"
+    },
+    {
+      "classification": "AUTHOR_LOCAL_COMMIT_IDENTITY_MISSING",
+      "evidence": {
+        "bytes": 349,
+        "sha256": "899e2ca8a4b96b218e0ec24fc485e10cae13e31318ac41bf84e19dcde70da80b"
+      },
+      "originalOperationRepeated": false,
+      "stage": "Result commit preparation"
+    },
+    {
+      "classification": "REVIEWER_TOP_LEVEL_LIST_SCHEMA_DISPLAY_ASSUMPTION",
+      "logicalInput": "Author history list",
+      "originalOperationRepeated": false,
+      "resolution": "Retain raw records and handle list and object types explicitly."
+    },
+    {
+      "classification": "REVIEWER_OVERBROAD_JOB_FIELD_PRIVACY_ASSERTION",
+      "correctionEvidence": {
+        "bytes": 608,
+        "sha256": "1daf668e4faf85a4bdeb69fca6cba18b39a89f6e15e5d30909cffbd508d52c32"
+      },
+      "evidence": {
+        "bytes": 697,
+        "sha256": "5a7cfe4b8a46160fb1090e506eaea4b1f05ef3211b4fe18cf4cddf91f5b3316d"
+      },
+      "logicalInput": "dispatch/terminal-projection.json:/job",
+      "originalOperationRepeated": false,
+      "resolution": "Permit only the exact seven status, timing and exit fields at this logical location; continue excluding identifiers, raw outputs and private values."
+    },
+    {
+      "classification": "LOCAL_REVIEWER_CORRECTION_ANCHOR_MISMATCH",
+      "originalOperationRepeated": false,
+      "stage": "Source preparation before remote call"
+    },
+    {
+      "classification": "LOCAL_REVIEWER_FINALIZER_TEMPLATE_PARSE_STOP",
+      "originalOperationRepeated": false,
+      "stage": "Source preparation before remote call"
+    }
+  ],
+  "historyIsNotAnOriginalOperationFailure": true,
+  "publicHistoryOmitsObservedEnvironmentValuesAndRuntimeIdentifiers": true,
+  "schema": 1
+}

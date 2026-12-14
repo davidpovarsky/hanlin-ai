@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "scope": "Final reviewed pre-execution VMM proposal and actual input/pure-control evidence; no VMM build/boot yet.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sizeBytes": 16,
+      "sha256": "3cacdde9d8c2edf1eba36178d8b0c211b10db5c0562fc9aaa4b15266fc4b26a4"
+    },
+    {
+      "path": "APKINDEX.tar.headers",
+      "sizeBytes": 644,
+      "sha256": "acfefdd59392bde23372dda841f1a46dd877d58cdc76f0b3fd321f8c3d06ba22"
+    },
+    {
+      "path": "CLEANUP_FINAL.md",
+      "sizeBytes": 2288,
+      "sha256": "8ef479f88838e63f5e58f5dbac49eadc674f09c67e6d4da73868ceb836dfb211"
+    },
+    {
+      "path": "PKGINFO.txt",
+      "sizeBytes": 506,
+      "sha256": "d0fc85fd4388cd5e54212dcdee297be361083f2082310c397411b2ff5db115f4"
+    },
+    {
+      "path": "PROPOSAL.md",
+      "sizeBytes": 8014,
+      "sha256": "382f72deadc2f5fcc430ed62384a288fbedd9e7693b5a32bf5285dc95298fbd9"
+    },
+    {
+      "path": "REVIEW_CORRECTIONS.md",
+      "sizeBytes": 2903,
+      "sha256": "26c5f1957a79db0ed729189ce940ab3ca8a64c7419fa281266b43c3f2fef680f"
+    },
+    {
+      "path": "capacity-source-plan.json",
+      "sizeBytes": 1687,
+      "sha256": "c0985d6cea1cf43f4bf5423f6fc0f7083070e71d16387d3278bc61fc91eda1f3"
+    },
+    {
+      "path": "cleanup-final-controls.json",
+      "sizeBytes": 3091,
+      "sha256": "cbf500cb21f3a4c27f36c7aba303027dff41431ea8a00b0f2ddc52381712c180"
+    },
+    {
+      "path": "cleanup-final-controls.stderr",
+      "sizeBytes": 932,
+      "sha256": "6c5da2b84cde0f105659be951b7ed5c3eb1ef693c823a24f022e30ba0d0882f2"
+    },
+    {
+      "path": "cleanup-final-controls.stdout",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dry-run.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dry-run.stdout",
+      "sizeBytes": 1550,
+      "sha256": "7d6443f477758ff30d4eea1252b86374b94d5addea1bc1c0b67a302836452f78"
+    },
+    {
+      "path": "index-authentication.json",
+      "sizeBytes": 1707,
+      "sha256": "4b41880e7bd3c328b68ac70983aaa27b7dd6f6c75a3c8ff5856cabd1d44ca51f"
+    },
+    {
+      "path": "index-download.json",
+      "sizeBytes": 2158,
+      "sha256": "adf8b87c03ac0782fe3154c25528b6ca33afd68f0e5b933579d90b626cb54927"
+    },
+    {
+      "path": "linux-virt-7.3.8-r0.headers",
+      "sizeBytes": 649,
+      "sha256": "c20542afe2b51cf87c3d9152302b77c085b7a9c8b702c0473755a8305062d1a8"
+    },
+    {
+      "path": "package-authentication.json",
+      "sizeBytes": 6364,
+      "sha256": "b3764ce68ae6852fde1ec677722b178c07404c000ac7a03bb6c98f166166c640"
+    },
+    {
+      "path": "package-download.json",
+      "sizeBytes": 1368,
+      "sha256": "0d096bd285ef99ff62cad4b060d4d3e9845bc0e0cd8d0d597e61ed17a91dbe0d"
+    },
+    {
+      "path": "package-member-inventory.json",
+      "sizeBytes": 328471,
+      "sha256": "ac5191a68d21cb6478b2f653ef8b7e7d998910b895aff202914bd2029929f492"
+    },
+    {
+      "path": "private-inputs-closure.json",
+      "sizeBytes": 3323,
+      "sha256": "e9753f4cd530b264b07fbd433e95c987a76e230e673907472f9fd96eb9d3e738"
+    },
+    {
+      "path": "private-inputs-manifest.json",
+      "sizeBytes": 3292,
+      "sha256": "4b82719c33c6de9835468c4e6d87bfdd5dd7f40fa3eee54b06853e67ade1b91a"
+    },
+    {
+      "path": "pure-controls-receipt.json",
+      "sizeBytes": 5055,
+      "sha256": "a82057aff8444940772393617d7c8bea671d8ed19809949d46300873c0f910f6"
+    },
+    {
+      "path": "pure-controls.stderr",
+      "sizeBytes": 2010,
+      "sha256": "100e03b084750614347c7dd8190e321e36f09369eaa2720874cf706063cb11a8"
+    },
+    {
+      "path": "pure-controls.stdout",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qualify_kernel.py",
+      "sizeBytes": 8770,
+      "sha256": "fb82209441bb5d791c475f922e954f92ea92f1f69a22becc8516966c8673cc24"
+    },
+    {
+      "path": "review-corrections-controls.json",
+      "sizeBytes": 2275,
+      "sha256": "52007893c5b9a29afd9fb5012fe08575956c501566af24824826845bb947920b"
+    },
+    {
+      "path": "review-corrections-controls.stderr",
+      "sizeBytes": 2269,
+      "sha256": "0546199db3dc07cd481ff654e225ca0239d739834d7dfde094e75da4c803b312"
+    },
+    {
+      "path": "review-corrections-controls.stdout",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source-qualification.json",
+      "sizeBytes": 3400,
+      "sha256": "3c7553165a939faf30759c6a96b5cdb4b303b9fae0623073ad8adb1ea5414a8e"
+    },
+    {
+      "path": "vmm-spec.json",
+      "sizeBytes": 1964,
+      "sha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9"
+    }
+  ]
+}

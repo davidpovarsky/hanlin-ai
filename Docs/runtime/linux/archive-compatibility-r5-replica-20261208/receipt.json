@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/compatibility-0804-r5-closed.zip",
+  "destinationAfter": {
+    "bytes": 23670016,
+    "inode": 41180247,
+    "mtime_ns": 1796758651024262763,
+    "sha256": "b8d428996ff0c1e266678d2356806856ad4770fd34f2b65e3eec573f2e434b56"
+  },
+  "destinationPreflight": {
+    "freeBefore": 22724247552,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/compatibility-0804-r5-closed.zip"
+  },
+  "expected": {
+    "bytes": 23670016,
+    "sha256": "b8d428996ff0c1e266678d2356806856ad4770fd34f2b65e3eec573f2e434b56"
+  },
+  "finishedAtUTC": "2026-12-08T19:37:34.340539+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-compatibility-closure-ff770f81-r5.zip",
+  "sourceAfter": {
+    "bytes": 23670016,
+    "inode": 132172510,
+    "mtime_ns": 1796758104719688967,
+    "sha256": "b8d428996ff0c1e266678d2356806856ad4770fd34f2b65e3eec573f2e434b56"
+  },
+  "sourceBefore": {
+    "bytes": 23670016,
+    "inode": 132172510,
+    "mtime_ns": 1796758104719688967,
+    "sha256": "b8d428996ff0c1e266678d2356806856ad4770fd34f2b65e3eec573f2e434b56"
+  },
+  "startedAtUTC": "2026-12-08T19:37:13.451013+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3145145
+}

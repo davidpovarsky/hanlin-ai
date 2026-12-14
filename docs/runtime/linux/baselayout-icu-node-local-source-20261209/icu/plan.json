@@ -1,0 +1,155 @@
+{
+  "G0Approved": false,
+  "aportsRevision": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+  "archiveParsing": false,
+  "archiveRequests": 0,
+  "cleanupScope": "Original HTTP context and owned evidence closure; unchanged outer manages only its own child on timeout.",
+  "collectorDeltaSHA256": "f7e411c2004a7b94749bc744476b4054ff153ca1dd8500845fff8794d2276b64",
+  "collectorSHA256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207",
+  "completeCorrespondingSource": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "declaredLimitsAreCapsNotPredictedMeasurements": true,
+  "dispatch": "Root binds a clean reviewed HEAD/spec/review into the original UNIT6 outer by identity/path strings only; nice19, credential-free allowlist,600s child,570s work plus30s closure.",
+  "distributionAllowed": false,
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245",
+      "filename": "icu4c-78.3-sources.tgz",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "d584523acb319be1e05489469cda580fb2929f0950c176a59244ef6565faf44f3506fd25d145dce6d8b57be3ff432af033e9ea6d324d2d3538944c5313edf327",
+      "filename": "icu4c-78.3-data.zip",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "99e984f706423eccd14507c43d479a116a69ccbcf28af765d4dad7d6397eaa9be60208febf45efefc1932479c7b26d3246d2c08b20f99ad9b81512761726b5a4",
+      "filename": "icu4c-78.3-data-bin-b.zip",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "4f0f083fe62c35da76a150498e04230bc2dfba6c07f32781f5173c13c3e1237e4157fa312dabb69909f495b84334f1ef544244268efa667927b20350a1d3d455",
+      "filename": "icu4c-78.3-data-bin-l.zip",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "expectedDownloadedByteSizes": null,
+  "failureDisposition": "Stop first access/rate/hash/path/size/format/deadline failure; no retry, remaining row or subsequent profile.",
+  "inputCount": 4,
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e",
+      "filename": "standardize-vtzone-output.patch",
+      "path": "main/icu/standardize-vtzone-output.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Fstandardize-vtzone-output.patch?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84",
+      "filename": "pc.patch",
+      "path": "main/icu/pc.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Fpc.patch?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4",
+      "filename": "data-filter-en.yml",
+      "path": "main/icu/data-filter-en.yml",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Fdata-filter-en.yml?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216",
+      "filename": "fix-32-bit-test.patch",
+      "path": "main/icu/fix-32-bit-test.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Ffix-32-bit-test.patch?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+    }
+  ],
+  "legalClearance": false,
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 4,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "minimumHostFreeBytes": 134217728,
+  "nativeBuildsOrGuestExecutions": 0,
+  "noLoadIdleOrOtherJobGate": true,
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "originalOuterConcreteBinding": "PENDING_NEW_SOURCE_FREEZE_AND_NEW_ATTRIBUTED_PEER_REVIEW",
+  "originalSourceAndResultFreezesChanged": false,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-ff770f81-r1",
+  "ownedStorageBytes": 67108864,
+  "owner": "/root/mac2_inventory",
+  "patchApplication": false,
+  "productAcceptance": false,
+  "profile": "icu",
+  "qualification": "Require API ref/commit/path/base64/content SHA256/Git-blob and exact original recipe SHA512 before each row qualifies.",
+  "recipeReferenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "recipeSHA256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54",
+  "requestsMadeDuringPreparation": 0,
+  "reuseBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "schema": 1,
+  "securityBehaviorTests": false,
+  "securityClearance": false,
+  "signatureOperations": 0,
+  "sourceBase": "872973f39cd81e480f87a6a770c5476479fd3a4f",
+  "sourceOrPatchEvaluation": false,
+  "sourceShellEvaluation": false,
+  "specificationSHA256": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e",
+  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_AND_ROOT_DISPATCH",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0,
+  "transport": "Original sequential HTTPS GitLab file API at the exact immutable revision; no redirects, proxies, credentials, retries or alternates.",
+  "unresolvedAfterPotentialCustody": [
+    "Target-selected source/build/toolchain obligations and complete notices remain unproven.",
+    "Corresponding-source distribution and legal/product acceptance remain open."
+  ],
+  "vulnerabilityReproduction": false
+}

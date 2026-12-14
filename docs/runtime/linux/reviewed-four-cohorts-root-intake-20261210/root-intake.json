@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "status": "ROOT_ACCEPTED_EXACT_REVIEWED_EVIDENCE_ONLY",
+  "atUTC": "2026-12-10T03:08:49.990730+00:00",
+  "parentCanonicalHead": "629eab53d83c136e642590cd8bf1f089f93ec816",
+  "scope": "Additive immutable retention of four already reviewed evidence cohorts; all original PENDING and historical observation labels remain unchanged. No original operation or test replay.",
+  "cohorts": [
+    {
+      "name": "derived remaining28 work queue",
+      "decision": "Retain original four files, exact single-field safe root-decision projection and different-author peer. Work-queue acceptance only; original decision still private.",
+      "differentAuthorPeerSHA256": "3825e0a23818c75dd098301542fcdcbe2ecdfcd810adca7e2014be1f6abe4784"
+    },
+    {
+      "name": "three earlier retained diagnostic outcomes",
+      "decision": "Node and llhttp physical diagnostics remain nonaccepting; pip UTF8 failure remains failed and member/site unknown.",
+      "differentAuthorPeerSHA256": "4d54297d187485292c4644e8a6b9079723379126619ca9f643cad34d7831a4c5"
+    },
+    {
+      "name": "Libpsl original GCP failure",
+      "decision": "One GET HTTP302 with zero follows/retries. Omitted Location value/multiplicity/destination unknown; empty retained body is not archive evidence.",
+      "differentAuthorPeerSHA256": "2a22d06bf096b7db6c43186741e4c74acc3435c02d51ce0da2a2112733d68d56"
+    },
+    {
+      "name": "original runtime retention CI",
+      "decision": "Original run48453771163 three successful jobs and29 skipped;10 guard cases distinct. Retained artifact metadata only in this frozen cohort. Later candidate/consumer actuals remain separate.",
+      "differentAuthorPeerSHA256": "2848c5a85aa422cfd57730bbc6f0a5659abcf832f881cf45818e99a47d930ca9"
+    }
+  ],
+  "payloads": [
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/remaining28-identities.json",
+      "bytes": 4658,
+      "sha256": "0772341c6302f0ee094110c9a8f8c6a3ee1ba8b515b1883233d05f82965f57c7"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/remaining28-row-map.json",
+      "bytes": 35351,
+      "sha256": "386c229a2d74bf0bb80683c04cd69fecddec8b03be8756f9440016b00c909fc2"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/remaining28-derivation-report.json",
+      "bytes": 14064,
+      "sha256": "67160d75551c9884c1523acc7a108e999fc785b471a07d4d765ae9aeb8a43b0a"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/manifest.json",
+      "bytes": 676,
+      "sha256": "e8b70435d93415a11c40300d16cfb95419874787377a67f15a79060be12de3ed"
+    },
+    {
+      "path": "docs/runtime/linux/three-retained-diagnostic-results-20261210/outcome.json",
+      "bytes": 30982,
+      "sha256": "27ff6d79a63ee8f40b153ac19143247bd24ecd0309fbcf43d22eae1095998990"
+    },
+    {
+      "path": "docs/runtime/linux/three-retained-diagnostic-results-20261210/provenance.json",
+      "bytes": 164659,
+      "sha256": "288ddc91d74d3395ed2e69fbff8576221580de5816abe2d2e7eda31b62d342d5"
+    },
+    {
+      "path": "docs/runtime/linux/three-retained-diagnostic-results-20261210/retained-results-review.json",
+      "bytes": 12155,
+      "sha256": "be8b9b88aa8f38b6cd91feb800f3b3c8c0360d864106ae730502a375f1378848"
+    },
+    {
+      "path": "docs/runtime/linux/three-retained-diagnostic-results-20261210/manifest.json",
+      "bytes": 523,
+      "sha256": "f35f9e88b3a7861d2cffcfd77072c2e7bc5c7461963c6fae029eaec92edd06be"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/root-decision/root-intake.safe.json",
+      "bytes": 2841,
+      "sha256": "44266ee4ad9771dfe8de47ea5facf16d7ad2693974963118faade1d5a9f868ee"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/root-decision/root-intake.provenance.json",
+      "bytes": 16683,
+      "sha256": "9e1ddb272a35a59f91ce4a635673002ac713413f38f286506415a80d141cc905"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/root-decision/manifest.json",
+      "bytes": 482,
+      "sha256": "7f81d1a8ece66e800fb0a8a4d22c893b05dd65491732410d58fae283c355c934"
+    },
+    {
+      "path": "docs/runtime/linux/three-retained-diagnostic-results-20261210/peer/three-retained-outcomes-independent-review.json",
+      "bytes": 12390,
+      "sha256": "4d54297d187485292c4644e8a6b9079723379126619ca9f643cad34d7831a4c5"
+    },
+    {
+      "path": "docs/runtime/linux/three-retained-diagnostic-results-20261210/peer/manifest.json",
+      "bytes": 218,
+      "sha256": "ea901576f79624f93a9a4bab34b32e2b3b415b9d78b4c2e292f1f185b5717062"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/root-decision/peer/remaining28-root-decision-projection-review.json",
+      "bytes": 4283,
+      "sha256": "3825e0a23818c75dd098301542fcdcbe2ecdfcd810adca7e2014be1f6abe4784"
+    },
+    {
+      "path": "docs/runtime/linux/derived-remaining28-results-20261210/root-decision/peer/manifest.json",
+      "bytes": 218,
+      "sha256": "be46e1db3c02e7fcc60fce6976205069cb8142bdfd7faccf90f434b03cc7c23e"
+    },
+    {
+      "path": "docs/runtime/linux/libpsl-original-gcp-failure-results-20261210/outcome.json",
+      "bytes": 7967,
+      "sha256": "382a579555a4d0063aa14d3caed82afe47df5a41c76cf439902ce6b3e2a993c5"
+    },
+    {
+      "path": "docs/runtime/linux/libpsl-original-gcp-failure-results-20261210/provenance.json",
+      "bytes": 43553,
+      "sha256": "e877b0a1af24eaede683ab7aab7aec4e5d79879ce9ea0ea091085de6af7bb46a"
+    },
+    {
+      "path": "docs/runtime/linux/libpsl-original-gcp-failure-results-20261210/libpsl-original-gcp-failure-review.json",
+      "bytes": 11849,
+      "sha256": "def2be71a71604411c975ccaf3820857097d00a7226171af1497be3d4acc21a9"
+    },
+    {
+      "path": "docs/runtime/linux/libpsl-original-gcp-failure-results-20261210/manifest.json",
+      "bytes": 589,
+      "sha256": "09d753998837080c885f4580d12089c6f795cc37a74a7ae6dd3bd17fb78f756f"
+    },
+    {
+      "path": "docs/runtime/linux/libpsl-original-gcp-failure-results-20261210/peer/libpsl-original-gcp-failure-result-review.json",
+      "bytes": 11524,
+      "sha256": "2a22d06bf096b7db6c43186741e4c74acc3435c02d51ce0da2a2112733d68d56"
+    },
+    {
+      "path": "docs/runtime/linux/libpsl-original-gcp-failure-results-20261210/peer/manifest.json",
+      "bytes": 295,
+      "sha256": "4f8a44ceed42777f643da28caa3a6cf58b6d77e6b49428b799d75b1e6cfc06d9"
+    },
+    {
+      "path": "docs/runtime/linux/upstream-retention-ci-results-20261210/manifest.json",
+      "bytes": 548,
+      "sha256": "922cb274edff76fd88188c4b541a2e64ee9ecdb1732e939167ef5f42bd31ac8b"
+    },
+    {
+      "path": "docs/runtime/linux/upstream-retention-ci-results-20261210/outcome.json",
+      "bytes": 20627,
+      "sha256": "36ac2916e92738f10389dbcb64c9846dc0d0381bcae1691a10b63ec8f7befc81"
+    },
+    {
+      "path": "docs/runtime/linux/upstream-retention-ci-results-20261210/provenance.json",
+      "bytes": 117020,
+      "sha256": "6b2bd92beb090e92a3f2459b0b74c5f9f09ea2986b8278249e77adfb064fc28f"
+    },
+    {
+      "path": "docs/runtime/linux/upstream-retention-ci-results-20261210/upstream-retention-ci-saved-result-review.json",
+      "bytes": 13278,
+      "sha256": "f9d927e21d71adaa534c1f95edeed44aee54908e117e73404336a0a1b16c554c"
+    },
+    {
+      "path": "docs/runtime/linux/upstream-retention-ci-results-20261210/peer/upstream-retention-ci-independent-review.json",
+      "bytes": 9657,
+      "sha256": "2848c5a85aa422cfd57730bbc6f0a5659abcf832f881cf45818e99a47d930ca9"
+    },
+    {
+      "path": "docs/runtime/linux/upstream-retention-ci-results-20261210/peer/manifest.json",
+      "bytes": 244,
+      "sha256": "36fe19223b5a5bf08a431612eccbc94ca0c90b3f2bc3fac11e25e20ad9a9255a"
+    }
+  ],
+  "exactOriginalByteCopies": true,
+  "originalNumericLexemesUnchanged": true,
+  "differentAuthorPeersRootRead": true,
+  "publicPrivacyCheckPassed": true,
+  "originalFailuresPreserved": true,
+  "custodyAuthority": {
+    "path": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+    "bytes": 8510,
+    "sha256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e"
+  },
+  "custody": {
+    "accepted": 238,
+    "total": 266,
+    "unresolved": 28,
+    "newRows": 0
+  },
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "legalClearance": false,
+  "productAcceptance": false,
+  "distributionAcceptance": false,
+  "cleanupOrReclaimedBytes": false
+}

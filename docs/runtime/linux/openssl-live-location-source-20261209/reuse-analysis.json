@@ -1,0 +1,159 @@
+{
+  "actualPathsProbed": false,
+  "bodyAndArchiveTail": "Inherited original HDR body loop, connection cleanup, trace closeout and digest/archive inspector retained; only listed location guard/retention/summary and OpenSSL success identity deltas.",
+  "capacityArithmeticMiB": {
+    "components": 588,
+    "headroom": 180,
+    "ownPlusFreeMargin": 832
+  },
+  "fixtureOnlySuccessor": {
+    "actualDestinationProbes": 0,
+    "allTwelveTestMethodsByteUnchanged": true,
+    "change": "Remove the one OUTPUT patch. Preserve the real frozen output identity with collect mocked and outputCreatedByThisInvocation absent; original main therefore never probes or writes that destination.",
+    "collectorChanged": false,
+    "finding": "run_main_entry replaced OUTPUT but retained the real frozen plan, so original main would reject plan identity before the policy controls.",
+    "newTargetImports": 0,
+    "onlyChangedHarnessFunction": "run_main_entry",
+    "preservedParent": "0824efe03582b5686a2ad4a8f776a6ece9932375",
+    "requests": 0,
+    "schema": 1,
+    "status": "HARNESS_ONLY_SOURCE_CORRECTION_NOT_RUN",
+    "testsExecuted": 0
+  },
+  "fullInverse": {
+    "bytes": 33152,
+    "exact": true,
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "harnessMethods": [
+    "test_01_closed_chain_supplies_fixed_identities_without_reviving_old_time_grant",
+    "test_02_five_variable_roles_are_validated_and_original_new_bytes_preserved",
+    "test_03_authority_asset_path_schema_duplicates_blanks_and_escaping_fail_closed",
+    "test_04_every_nonvariable_query_identity_and_fixed_representation_are_bound",
+    "test_05_jwt_and_signature_shapes_and_fixed_claims_are_explicit",
+    "test_06_new_claims_must_cover_remaining_shared_budget_and_finite_intervals",
+    "test_07_original_direct200_path_remains_one_request_with_real_fixture_inspection",
+    "test_08_new302_value_is_persisted_before_exact_second_get_and_no_budget_reset",
+    "test_09_missing_ambiguous_oversize_and_second_redirect_never_get_a_fallback",
+    "test_10_shared_expiry_and_private_write_failure_or_cancellation_stop_before_follow",
+    "test_11_main_accepts_real_frozen_plan_and_policy_before_controlled_collect_boundary",
+    "test_12_main_refuses_policy_hash_embedded_value_and_constant_mismatch_before_collect"
+  ],
+  "harnessReusedFourHDRDefinitions": [
+    "FixtureClock",
+    "FixtureResponse",
+    "FixtureHTTPS",
+    "fixture_archive"
+  ],
+  "mainAdmissionCorrection": {
+    "blockedCommit": "a4d8ccb1e0f45df53387891f5bad1cb79272bc7c",
+    "collectorFunctionsUnchangedFromBlockedSource": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive",
+      "authenticate_references",
+      "read_saved_binding_record",
+      "decode_fixed_query_value",
+      "parse_fixed_release_location",
+      "parse_release_utc",
+      "decode_release_jwt",
+      "decode_release_signature",
+      "release_time_claims",
+      "require_live_location_window",
+      "qualify_new_release_location",
+      "load_live_policy_baseline",
+      "collect"
+    ],
+    "composedFullInverseToOriginalCollector": true,
+    "fullInverseToBlockedCollector": true,
+    "mainLiteralOnlyClaim": false,
+    "newPolicyFileAndSchemaExplicitlyBound": true,
+    "onlyChangedDefinition": "main",
+    "strictMainInverseAfterTwoAdmissionEditsAndThreeIdentitySites": true
+  },
+  "newCollector": {
+    "bytes": 61366,
+    "sha256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a"
+  },
+  "newControlSourceOnly": true,
+  "newDefinitions": [
+    "read_saved_binding_record",
+    "decode_fixed_query_value",
+    "parse_fixed_release_location",
+    "parse_release_utc",
+    "decode_release_jwt",
+    "decode_release_signature",
+    "release_time_claims",
+    "require_live_location_window",
+    "qualify_new_release_location",
+    "load_live_policy_baseline"
+  ],
+  "newHarness": {
+    "bytes": 38998,
+    "sha256": "b3981e509aed9b10209ff63cf81538ac4b5db69ed3dcb0f3efa075008747cd40"
+  },
+  "originalCollector": {
+    "bytes": 33152,
+    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "originalImportsByteASTUnchanged": true,
+  "originalPlan": {
+    "bytes": 11947,
+    "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
+    "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+  },
+  "originalTenMethodsByteUnchanged": true,
+  "privateSavedTargetValuesWrittenToSource": false,
+  "requests": 0,
+  "reusedBindingFixtureSHA256": "ac6a9d86c1a898c87085db134387d1a3949f376ba2d77b73eebbf5668ab659dc",
+  "schema": 1,
+  "sourceOnly": true,
+  "strictCollector": {
+    "bytes": 38221,
+    "gitBlobID": "d8970b663d758c3f06255ff9781f2b24d0a76e62",
+    "gitCommit": "6932b89c7b65b3f2767a36b9bbf3ab538d83cf87",
+    "gitPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collect_hdrhistogram_c_source.py",
+    "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+  },
+  "strictOriginalInverse": {
+    "bytes": 10507,
+    "exact": true,
+    "sha256": "9ebf4bdcf65f0761d48c6bda3c5d075c5a7e7c384f2799fdce3ca0346178001c"
+  },
+  "targetImports": 0,
+  "testRuns": 0,
+  "unchangedDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references"
+  ],
+  "wholeASTUnchangedClaimed": false
+}

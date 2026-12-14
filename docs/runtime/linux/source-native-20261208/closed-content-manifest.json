@@ -1,0 +1,922 @@
+{
+  "members": {
+    "comparison-inputs/ci2/LibSwipterm.xcframework.zip": {
+      "sha256": "c678dccfc59e7ea1e0f55088259d3cbc2cca24be28927db73241aecae8192965",
+      "sizeBytes": 24404915
+    },
+    "comparison-inputs/ci2/LibSwiptermKernel.xcframework.zip": {
+      "sha256": "5131a953a4afec75a1c08994e2aba3d847238c4cbf9e0ada84c264d53b1d9126",
+      "sizeBytes": 30842746
+    },
+    "comparison-inputs/ci2/receipt.json": {
+      "sha256": "737068ec931d234088ebcbd684736ee17f3dcddf2b035c27022bf9a78a9d4875",
+      "sizeBytes": 1978
+    },
+    "comparison-inputs/ci2/toolchain.log": {
+      "sha256": "5db48374b34595a6a32ea8a4819c78ca03fa45672af4c89d7019b87314115350",
+      "sizeBytes": 1253
+    },
+    "comparison-inputs/published0801/LibSwipterm/ios-arm64-simulator.a": {
+      "sha256": "00a17cba5d0958c5d0bf02279fba11094b01f67f205db24aca9c0810c9b6714d",
+      "sizeBytes": 18806280
+    },
+    "comparison-inputs/published0801/LibSwipterm/ios-arm64.a": {
+      "sha256": "1138999ee36c9b872b56742ffc6b2f1fd9edd60976c35806c6f54731ff0e6ccd",
+      "sizeBytes": 18781408
+    },
+    "comparison-inputs/published0801/LibSwipterm/macos-arm64.a": {
+      "sha256": "f40c702902892497bf8d524b2efabfb29e0a75514290155afd69643312071c47",
+      "sizeBytes": 18804360
+    },
+    "comparison-inputs/published0801/LibSwiptermKernel/ios-arm64-simulator.a": {
+      "sha256": "aa25e2c1a368764133b26342f1d9d16ef6cbd8cd60b96d8524d0a0d9b430f9de",
+      "sizeBytes": 22662576
+    },
+    "comparison-inputs/published0801/LibSwiptermKernel/ios-arm64.a": {
+      "sha256": "7a39b8e422b5f191b69bcf3e4a0e52468bcfbe9681b799f3fbc0b08ee5e96728",
+      "sizeBytes": 22662360
+    },
+    "comparison-inputs/published0801/LibSwiptermKernel/macos-arm64.a": {
+      "sha256": "548b59868ea201abe724080a54271b5ff4a116c1522930104bd5711d4f3b2fbc",
+      "sizeBytes": 22662312
+    },
+    "comparison-inputs/source-ci2-framework-member-comparison.json": {
+      "sha256": "6f33de04177f0f08ed0e14354d28072fdb367feec9617ff4dca6a2fae122af15",
+      "sizeBytes": 226082
+    },
+    "comparison/local-native-artifact-comparison.json": {
+      "sha256": "d61b9dd1f1bf3878e377703015b0e4c7970dce2c322f4c69a81bb1dd9094edc5",
+      "sizeBytes": 195491
+    },
+    "comparison/retained-original-comparison-helper.py": {
+      "sha256": "658e4d43fc5a61caef9fa9f627bf96f647f458fd30e3f06ff3aa1ef2295fb79f",
+      "sizeBytes": 4086
+    },
+    "controller/Scripts/Runtime/Tests/test_linux_source_poc.py": {
+      "sha256": "814eabb3a2904e63661d2740cf4e034ed20650ebab6920f1c46a9cd63d2c21cf",
+      "sizeBytes": 34896
+    },
+    "controller/Scripts/Runtime/Tests/test_swipterm_local_continuation.py": {
+      "sha256": "545dff57aa67ac3f2e806cc8dd19a170e8533a9efad8561164b3b9fa2ee12c85",
+      "sizeBytes": 20413
+    },
+    "controller/Scripts/Runtime/Tests/test_swipterm_source_smoke.py": {
+      "sha256": "3c2ad553799b1fa18a51da13eccbe2d393245ee2275af04102e65aa40ddb87c7",
+      "sizeBytes": 11222
+    },
+    "controller/Scripts/Runtime/linux-poc/Package.swift": {
+      "sha256": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+      "sizeBytes": 563
+    },
+    "controller/Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift": {
+      "sha256": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+      "sizeBytes": 31220
+    },
+    "controller/Scripts/Runtime/linux-poc/candidate_identity.py": {
+      "sha256": "0741eda03198c93d30e6bc11694ca1193c3e7c8a32e308077c699305c6d03286",
+      "sizeBytes": 10515
+    },
+    "controller/Scripts/Runtime/linux-poc/run_poc.py": {
+      "sha256": "bcd86939ce7b516fec9f8a3dde8422c32ae128e5859d25f28a2235fe1e03c302",
+      "sizeBytes": 22331
+    },
+    "controller/Scripts/Runtime/swipterm-source-poc.py": {
+      "sha256": "3d579fd6f0d1b08356af45d8ee81871509504eb1e8c58c538e2efa291a71a879",
+      "sizeBytes": 69316
+    },
+    "initial-auth-only/authentication.json": {
+      "sha256": "323ee1d0d309b5d09509c92ed6f563b991e0d562a3ee5988b03300e56195e038",
+      "sizeBytes": 3515
+    },
+    "initial-auth-only/github/guest.json": {
+      "sha256": "e776178d0d90dafe751f4fceb260b130d3e0dfd29d940fdfa8ca4ad8e1218584",
+      "sizeBytes": 744
+    },
+    "initial-auth-only/github/guest.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "initial-auth-only/github/jobs.json": {
+      "sha256": "61e8b62184cebb7d2de97f5bad5cae0a7a83c83e4aa1bb4d36683867c7d7b40a",
+      "sizeBytes": 12723
+    },
+    "initial-auth-only/github/jobs.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "initial-auth-only/github/kernel.json": {
+      "sha256": "dd4db739471760c59e05216ca88a93e1662625511d2831ecaf887163b15fc39d",
+      "sizeBytes": 746
+    },
+    "initial-auth-only/github/kernel.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "initial-auth-only/github/run.json": {
+      "sha256": "fa39190b9696e8b2cb192211d75a2d991c47434f819575b231236e07adb61001",
+      "sizeBytes": 13301
+    },
+    "initial-auth-only/github/run.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "initial-auth-only/github/source.json": {
+      "sha256": "fab041a99b3e0cd9cc35b2ed37e98921ce1e30d3c79d9a0957227a8227055333",
+      "sizeBytes": 2455
+    },
+    "initial-auth-only/github/source.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/authentication-r2-result.json": {
+      "sha256": "7fd703ebbf6f7031949a3d9e7e54ae23d9b5f70df9ffe7e6e2bacd0d95e2744f",
+      "sizeBytes": 323
+    },
+    "inspection/authentication-r2.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/authentication-r2.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/authentication-result.json": {
+      "sha256": "7ba4195c02f7f6c4b2c1b30869e02f1782e1ab02f2dc73b03960ac5332907fae",
+      "sizeBytes": 245
+    },
+    "inspection/authentication.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/authentication.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/cpus.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/cpus.stdout": {
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469",
+      "sizeBytes": 3
+    },
+    "inspection/go-downloads.json": {
+      "sha256": "dff81fa9170d1a7c6a1f38b6cec38c0e3a9e67fd0354419c123ab7c8b8f3c3eb",
+      "sizeBytes": 2279774
+    },
+    "inspection/go1.26.8-selection.json": {
+      "sha256": "ce148ec84f4bd6b07b8f26ddb8e2e810248a45724aeb5fa47da83d70d2552dfa",
+      "sizeBytes": 436
+    },
+    "inspection/jobs.json": {
+      "sha256": "61e8b62184cebb7d2de97f5bad5cae0a7a83c83e4aa1bb4d36683867c7d7b40a",
+      "sizeBytes": 12723
+    },
+    "inspection/jobs.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/launcher-ownership-check.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/launcher-ownership-check.stdout": {
+      "sha256": "cbb931415a90e398dfe286f281edf0ad6ec2528b5adbdee69f7981f4cc7efd2b",
+      "sizeBytes": 1369
+    },
+    "inspection/local-continuation-controls.log": {
+      "sha256": "af4ab3e1d69aa8de2570aada7dad483dfaeb08ed0c61bb6e6b9d195bc5fbbf68",
+      "sizeBytes": 2893
+    },
+    "inspection/memory-pressure.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/memory-pressure.stdout": {
+      "sha256": "5874d46b605faa9f66016dc0f6ddb0ba8f4ae8e4a6ef2326e5f53d06b3a36709",
+      "sizeBytes": 536
+    },
+    "inspection/memory.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/memory.stdout": {
+      "sha256": "19bd5885ad8a6b00dadb745040ead6df276f7926d584005d0cadf615f88b0a8e",
+      "sizeBytes": 1247
+    },
+    "inspection/pre-dispatch-r2.json": {
+      "sha256": "c6e924d5b2a21a7e78dafc5095c89b61b943449a7c5b319eb922bb1b2be1a09e",
+      "sizeBytes": 925
+    },
+    "inspection/processes.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/processes.stdout": {
+      "sha256": "45792e96fdbc7bf82b25d16c64e79bb13a49572d271efa675e2880bc670c6a8b",
+      "sizeBytes": 70908
+    },
+    "inspection/run.json": {
+      "sha256": "fa39190b9696e8b2cb192211d75a2d991c47434f819575b231236e07adb61001",
+      "sizeBytes": 13301
+    },
+    "inspection/run.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/source-before-native-inventory.json": {
+      "sha256": "97ecdd86d3d75e8c971588fe0a8b00783b915bf20d20fb76aff4d7e3407373f5",
+      "sizeBytes": 64
+    },
+    "inspection/source-checkout.log": {
+      "sha256": "a65fad94dbb67e3cf23670121f04d4b3ca1f3f2c5a600d689f92d8fd80d5497e",
+      "sizeBytes": 279
+    },
+    "inspection/source.json": {
+      "sha256": "fab041a99b3e0cd9cc35b2ed37e98921ce1e30d3c79d9a0957227a8227055333",
+      "sizeBytes": 2455
+    },
+    "inspection/source.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/storage-plan.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "inspection/storage-plan.stdout": {
+      "sha256": "e6827f2c5edd289a2f3823102cdc5f40e6d5275bc4d9ae46653d1f20364dd5a1",
+      "sizeBytes": 522
+    },
+    "native/functional-smoke.execution.json": {
+      "sha256": "afff91ecae426ee8a1d27216775547ceff16d0c496a7ffb7c5b1d488cca0b26f",
+      "sizeBytes": 4813
+    },
+    "native/functional-smoke.resources.json": {
+      "sha256": "032f4d5a674516218498abcdcea7d2876924aa57be502da085f87a3ea7fc3508",
+      "sizeBytes": 3448
+    },
+    "native/functional-smoke.stderr.log": {
+      "sha256": "7cef1fa1a8ad4ce90197c47523efa5b226f34d4a5ba269480a26564b2287b7ea",
+      "sizeBytes": 317
+    },
+    "native/functional-smoke.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/functional/HanlinLinuxUpstreamPOC": {
+      "sha256": "4cea2df7add3af85f241b10660655cd1b9c309969547db3e20ffb3e906856520",
+      "sizeBytes": 34993432
+    },
+    "native/functional/Package.swift": {
+      "sha256": "48a5b8172cd3a9a5c404df6782ae2db381d265a2b9aab9c447dffefe75fba775",
+      "sizeBytes": 519
+    },
+    "native/functional/Sources/HanlinLinuxUpstreamPOC/main.swift": {
+      "sha256": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+      "sizeBytes": 31220
+    },
+    "native/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz": {
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "sizeBytes": 4043683
+    },
+    "native/functional/fixtures.json": {
+      "sha256": "de992d81590f520567f7188cd74746190d7de944400070c08973a0d910ba5704",
+      "sizeBytes": 410
+    },
+    "native/functional/fixtures/allowed.txt": {
+      "sha256": "b4683b8f4e809934e983ac90b296a4a0f47cf6a05c9bb72eb4cda8fe61233fc3",
+      "sizeBytes": 23
+    },
+    "native/functional/fixtures/outside-fixture.txt": {
+      "sha256": "c0d53e7c7ce2cff451ca1698dcca14648d1b69b65e0509df5d6d11afc45bd029",
+      "sizeBytes": 23
+    },
+    "native/functional/rootfs.json": {
+      "sha256": "d2947d3a247f500774f6282ad3814b53378f21a1be28daf7896c3b57888ae69e",
+      "sizeBytes": 511
+    },
+    "native/functional/runtime-time.log": {
+      "sha256": "ac425594e34596c2c53ad894bf2960a90581904ce9230cc4551c7ecc37ed93b7",
+      "sizeBytes": 777
+    },
+    "native/functional/runtime.json": {
+      "sha256": "f87a2321dd7e6a8e0d1e835d824c5d041183c6b5bc58bc284c7b3d93321e1c4e",
+      "sizeBytes": 935
+    },
+    "native/functional/runtime.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/functional/runtime.stdout.log": {
+      "sha256": "8112429b4da11a1e0480c9d334fe2d02428d6eb8aa7ef08a7d6521c4b464e925",
+      "sizeBytes": 2198
+    },
+    "native/functional/summary.json": {
+      "sha256": "60fa17c0450b0f91381620408b850f114f5aad4bb048b5fbfeaa3eafbe37e8f4",
+      "sizeBytes": 8355
+    },
+    "native/functional/swift-build.json": {
+      "sha256": "dcf8910a7310fd3213e0885d2e1126cb2d54f9596bc5af7da39e71bce8ee970b",
+      "sizeBytes": 969
+    },
+    "native/functional/swift-build.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/functional/swift-build.stdout.log": {
+      "sha256": "3bc962d56071e94a3b05e5a8f465dd14020e5ebcc5e1a67cd07ef007271e006e",
+      "sizeBytes": 643
+    },
+    "native/go-mod-download.execution.json": {
+      "sha256": "f86e99f14ab01db1c9937c133bf34a47dc86dfc6d41dc48a188d3dc92b0ebc31",
+      "sizeBytes": 1201
+    },
+    "native/go-mod-download.resources.json": {
+      "sha256": "c00652283fc14c111a1a9e283b394156bb7cadfb518d2431a75d65030753f798",
+      "sizeBytes": 556
+    },
+    "native/go-mod-download.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/go-mod-verify.execution.json": {
+      "sha256": "16cb2c022df8adf7514d2d6b03acf4f483dbc9d6970658e381a40708b3c86ea6",
+      "sizeBytes": 1192
+    },
+    "native/go-mod-verify.resources.json": {
+      "sha256": "b84564aac1be238f24b725d9d9b846f82d1e0e8f5c9c0b7116bc07b9ff1d2277",
+      "sizeBytes": 556
+    },
+    "native/go-mod-verify.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/go-mod-verify.stdout.log": {
+      "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+      "sizeBytes": 21
+    },
+    "native/go-modules.json": {
+      "sha256": "491f3d9ce5ecd97bc14a9c6422a50193e976c08aa2df9cf1415c26ec335d7d32",
+      "sizeBytes": 16766
+    },
+    "native/local-origin/authentication.json": {
+      "sha256": "90b36dd49f0f907351f3c4dfd30e1318a97c169507d1af8c0d139edc0a2088fc",
+      "sizeBytes": 3518
+    },
+    "native/local-origin/github/guest.json": {
+      "sha256": "e776178d0d90dafe751f4fceb260b130d3e0dfd29d940fdfa8ca4ad8e1218584",
+      "sizeBytes": 744
+    },
+    "native/local-origin/github/guest.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/local-origin/github/jobs.json": {
+      "sha256": "61e8b62184cebb7d2de97f5bad5cae0a7a83c83e4aa1bb4d36683867c7d7b40a",
+      "sizeBytes": 12723
+    },
+    "native/local-origin/github/jobs.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/local-origin/github/kernel.json": {
+      "sha256": "dd4db739471760c59e05216ca88a93e1662625511d2831ecaf887163b15fc39d",
+      "sizeBytes": 746
+    },
+    "native/local-origin/github/kernel.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/local-origin/github/run.json": {
+      "sha256": "ca263e3c70d5c9520b3177d3aa3494b7c1a1107de6bba37bf41305d65cfbe55d",
+      "sizeBytes": 13301
+    },
+    "native/local-origin/github/run.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/local-origin/github/source.json": {
+      "sha256": "fab041a99b3e0cd9cc35b2ed37e98921ce1e30d3c79d9a0957227a8227055333",
+      "sizeBytes": 2455
+    },
+    "native/local-origin/github/source.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/original-module-diff.execution.json": {
+      "sha256": "84c858727b90a4ace356e6a0487734df7df8e75f466fafa3b3dcdcf5b456bce4",
+      "sizeBytes": 995
+    },
+    "native/original-module-diff.resources.json": {
+      "sha256": "34d5a670ee566c621d828c446baac78c538bc4ee55e9a67694206abf651f8a4d",
+      "sizeBytes": 317
+    },
+    "native/original-module-diff.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/original-module-diff.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/original-native-producer.execution.json": {
+      "sha256": "267e47e637cb562107189b15e0d74326c70a2ee7292c31d6c58cb0f4c021fac8",
+      "sizeBytes": 27006
+    },
+    "native/original-native-producer.resources.json": {
+      "sha256": "6f4677c439b15ecfb366b0f37c681fe166075273dfca4c9fd2ff57c8c5ea836b",
+      "sizeBytes": 24190
+    },
+    "native/original-native-producer.stderr.log": {
+      "sha256": "543846c6e023bcb563ac4ed11458a1598d5c902c378dd3863820e551a5e82f84",
+      "sizeBytes": 20250
+    },
+    "native/original-native-producer.stdout.log": {
+      "sha256": "1acb610df68f6a6d2107397c78a38bfea16d6adbf1b1adf5f3eeac5aa377d0c4",
+      "sizeBytes": 528
+    },
+    "native/payload/build/LibSwipterm.xcframework.zip": {
+      "sha256": "b7ff5e0fbe9c1e4d778ee4c2278405ad39ffb2a8eeefad707b49f395834e076c",
+      "sizeBytes": 24409661
+    },
+    "native/payload/build/LibSwiptermKernel.xcframework.zip": {
+      "sha256": "399f3017f4e6d247d4c7be9741748d326945d630a18faeece51c5ad5c5139901",
+      "sizeBytes": 30842510
+    },
+    "native/preflight.json": {
+      "sha256": "e7785b20426c7c5d674f5a2a51bd443f20ae19b6786b48ed0b43f410e0599090",
+      "sizeBytes": 3584
+    },
+    "native/prepare.execution.json": {
+      "sha256": "eef417956f42886cfa01410c6a49a266c6791228b61cc3a0e2ec0af01ef742a6",
+      "sizeBytes": 1583
+    },
+    "native/prepare.resources.json": {
+      "sha256": "05ea2e968b5e916cdfc3993c667d84e8446e969daa35d9eb787fd77c0f99ea8e",
+      "sizeBytes": 562
+    },
+    "native/prepare.stderr.log": {
+      "sha256": "c8bce8ec8ca704fcd7f4c9c6bc76b7d1e71310d8daa95d29d063c2d8e22dc2a2",
+      "sizeBytes": 396
+    },
+    "native/prepare.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/producer-time.log": {
+      "sha256": "dc7c24282f779ca299707eb77363cd21c210068fd24b32ec922391683ee90b2c",
+      "sizeBytes": 777
+    },
+    "native/receipt.json": {
+      "sha256": "9caaeab35b7fb24c986e2ed5b73010ff27026bc421c61ca641d20687a02a4b13",
+      "sizeBytes": 12502
+    },
+    "native/record.execution.json": {
+      "sha256": "83626070a4affb5719fb802417cedcba7967ae2e3d1ecfafb9e13c3a2743f2e9",
+      "sizeBytes": 1613
+    },
+    "native/record.resources.json": {
+      "sha256": "bc6ee6d20b2008fa77766da559379fed145ca190a22a2c9f4164f228f77854ca",
+      "sizeBytes": 564
+    },
+    "native/record.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/record.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/retain-modules.execution.json": {
+      "sha256": "f3e121fa2c8b3f52490ccb44ff8df160d89672ba9112fcc30ca1947aa6888a32",
+      "sizeBytes": 1605
+    },
+    "native/retain-modules.resources.json": {
+      "sha256": "ccef157b36b0ca99ee5ef7af0421e28542975ff4bb552de52988e1de1d2348c2",
+      "sizeBytes": 563
+    },
+    "native/retain-modules.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/retain-modules.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/source/SwiptermKit-05619decd1b7af167232d589cbd9081931d2ad51.tar.gz": {
+      "sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c",
+      "sizeBytes": 882737
+    },
+    "native/source/aarchmrs/AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz": {
+      "sha256": "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc",
+      "sizeBytes": 5371270
+    },
+    "native/source/aarchmrs/README.md": {
+      "sha256": "514e17170d5f0065386051553bc46d3f246d4616aa9db7e5a63af0d2045b55d1",
+      "sizeBytes": 1242
+    },
+    "native/source/aarchmrs/docs/notice.html": {
+      "sha256": "226329bc6900d775b5fa9f1a2256354c9aab38f95f551d65a13dfb8360277291",
+      "sizeBytes": 3666
+    },
+    "native/source/aarchmrs/generated.json": {
+      "sha256": "84505a78c1d305e89bfbc94de65ccc622809788c99aaf4a005a42712048778a4",
+      "sizeBytes": 1512
+    },
+    "native/source/aarchmrs/preseed.json": {
+      "sha256": "2491a4f6fcd78595addb83c72c4dc71f750fc09e495c5704900b57ae241e9851",
+      "sizeBytes": 1642
+    },
+    "native/source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod": {
+      "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35",
+      "sizeBytes": 141
+    },
+    "native/source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip": {
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211
+    },
+    "native/source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.mod": {
+      "sha256": "b20d6c1f4b46742e6af828327160346aeb3e622ab1780ad51b80e1d67adfe95b",
+      "sizeBytes": 86
+    },
+    "native/source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.zip": {
+      "sha256": "19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c",
+      "sizeBytes": 172649
+    },
+    "native/source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.mod": {
+      "sha256": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+      "sizeBytes": 36
+    },
+    "native/source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.zip": {
+      "sha256": "ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd",
+      "sizeBytes": 25707
+    },
+    "native/source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.mod": {
+      "sha256": "53792e623827ef40be8f1af36dcf12790e82780b3d33b4b0944f56a3584bc429",
+      "sizeBytes": 301
+    },
+    "native/source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.zip": {
+      "sha256": "85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8",
+      "sizeBytes": 3553586
+    },
+    "native/source/go-bootstrap-tools.json": {
+      "sha256": "987c04a0b4532f90e8ac0d4af98ac48a22a73a67b2112188df0b628eaba1c73f",
+      "sizeBytes": 5817
+    },
+    "native/source/go-modules-retention.json": {
+      "sha256": "3911d41539394c08229ac12f29427df0adcded9ff9e17d87760bc52a9c5094db",
+      "sizeBytes": 655
+    },
+    "native/source/go-modules.json": {
+      "sha256": "d2bde7c86e4acc245cf90406c4f372e9d50038bfb73b35f64cfaadc5f67afe95",
+      "sizeBytes": 16889
+    },
+    "native/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.mod": {
+      "sha256": "226bacb99b8c5b372b58fa660895755cfc0997b45f9e71e7a144b4a68bdc963a",
+      "sizeBytes": 225
+    },
+    "native/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.zip": {
+      "sha256": "092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6",
+      "sizeBytes": 260654
+    },
+    "native/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod": {
+      "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35",
+      "sizeBytes": 141
+    },
+    "native/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip": {
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211
+    },
+    "native/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.mod": {
+      "sha256": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+      "sizeBytes": 41
+    },
+    "native/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.zip": {
+      "sha256": "64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539",
+      "sizeBytes": 130179
+    },
+    "native/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.mod": {
+      "sha256": "03043d103416a189dedb5a884419baa70de9af754238056f1d8fab7e58da7064",
+      "sizeBytes": 685
+    },
+    "native/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.zip": {
+      "sha256": "2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a",
+      "sizeBytes": 75541
+    },
+    "native/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.mod": {
+      "sha256": "7b2e411d7e8c51d3d06545aabc5eaf336b3801b51b5c3492a6d6490eea513799",
+      "sizeBytes": 170
+    },
+    "native/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.zip": {
+      "sha256": "0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af",
+      "sizeBytes": 29741
+    },
+    "native/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.mod": {
+      "sha256": "c32fed68937f07d01ffccfcec7c6741363f6737d32858fe2c5911baddd549bd7",
+      "sizeBytes": 349
+    },
+    "native/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.zip": {
+      "sha256": "657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac",
+      "sizeBytes": 7921
+    },
+    "native/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.mod": {
+      "sha256": "304fdcb314d1f04c31b24ae960eb1d3a25d63900585feae33a9a423304a49647",
+      "sizeBytes": 280
+    },
+    "native/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.zip": {
+      "sha256": "4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329",
+      "sizeBytes": 1646945
+    },
+    "native/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.mod": {
+      "sha256": "43e97dc4045dd409cea4b36c8de8f02e0bf6fe1e3eddfdc1a3a4585f747c2d2e",
+      "sizeBytes": 175
+    },
+    "native/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.zip": {
+      "sha256": "fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2",
+      "sizeBytes": 253905
+    },
+    "native/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.mod": {
+      "sha256": "d98884c49915c4e873b5ea67c88b72946c4fd580e0af7e0feee6d81443f934fe",
+      "sizeBytes": 368
+    },
+    "native/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.zip": {
+      "sha256": "b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d",
+      "sizeBytes": 118172
+    },
+    "native/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.mod": {
+      "sha256": "de8a0c0518c7841b4f04762ee7367c4ff1953381082e066793fa1c93e93883c2",
+      "sizeBytes": 78
+    },
+    "native/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.zip": {
+      "sha256": "cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429",
+      "sizeBytes": 13298
+    },
+    "native/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.mod": {
+      "sha256": "567ffe55c30a5346e382d4e54ef8a82a80704c9a3979e30bb66309a9a244a70b",
+      "sizeBytes": 414
+    },
+    "native/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.zip": {
+      "sha256": "e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044",
+      "sizeBytes": 29600
+    },
+    "native/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.mod": {
+      "sha256": "6c744305a5aaff56b64f371454dd10b5f3c8987cddc7d1df162af8e95ff90f3d",
+      "sizeBytes": 310
+    },
+    "native/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.zip": {
+      "sha256": "01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa",
+      "sizeBytes": 622649
+    },
+    "native/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.mod": {
+      "sha256": "33f9b3c2b1125a5d252e66b06a51393a107194fceb181577aac5452c71b160d3",
+      "sizeBytes": 266
+    },
+    "native/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.zip": {
+      "sha256": "872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524",
+      "sizeBytes": 374264
+    },
+    "native/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.mod": {
+      "sha256": "1ec2b9183f0adf8dc4d6d5dffb6eaece5457f5fb88fa3e8843941389e72f2977",
+      "sizeBytes": 86
+    },
+    "native/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.zip": {
+      "sha256": "9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46",
+      "sizeBytes": 172422
+    },
+    "native/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.mod": {
+      "sha256": "bfc4c34b9fa5d70e4837542577560e92f743e24f584a39877850650c19a444a1",
+      "sizeBytes": 157
+    },
+    "native/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.zip": {
+      "sha256": "f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80",
+      "sizeBytes": 1870963
+    },
+    "native/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.mod": {
+      "sha256": "6149b2491c92f67545fc5da0083a791e369b3f99670d30f52bde0604c48c9e69",
+      "sizeBytes": 36
+    },
+    "native/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.zip": {
+      "sha256": "8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84",
+      "sizeBytes": 15014
+    },
+    "native/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.mod": {
+      "sha256": "c75122d17c58778ae79480a393bbe3281820a0fb9cca327fee767108f43e2de2",
+      "sizeBytes": 301
+    },
+    "native/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.zip": {
+      "sha256": "5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780",
+      "sizeBytes": 2873030
+    },
+    "native/source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.mod": {
+      "sha256": "89300830457522375df3f4326c69d60da5746c5553625d368334e7e1b2951979",
+      "sizeBytes": 1121
+    },
+    "native/source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip": {
+      "sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+      "sizeBytes": 1370913
+    },
+    "native/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.mod": {
+      "sha256": "a3e29e76060bd561060454b1fa2bdcd66674f60c9ca93833b8106355e34c603c",
+      "sizeBytes": 36
+    },
+    "native/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.zip": {
+      "sha256": "7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375",
+      "sizeBytes": 25681
+    },
+    "native/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.mod": {
+      "sha256": "57f4393ea18d5446a12363b35c23a616d843fa1669c7121a70a2bc3a9677d665",
+      "sizeBytes": 35
+    },
+    "native/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.zip": {
+      "sha256": "cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b",
+      "sizeBytes": 2022425
+    },
+    "native/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.mod": {
+      "sha256": "fd8c1d520ba6bc2a185b6dc63325f2f7a83e922677e4b4ef7c73c9db8c218240",
+      "sizeBytes": 711
+    },
+    "native/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.zip": {
+      "sha256": "899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c",
+      "sizeBytes": 19151
+    },
+    "native/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.mod": {
+      "sha256": "da3713c5c57d252d25520de0e6b397b033858b3aff5dddf21164abe3297c9ff9",
+      "sizeBytes": 279
+    },
+    "native/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.zip": {
+      "sha256": "94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e",
+      "sizeBytes": 116946
+    },
+    "native/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.mod": {
+      "sha256": "fcf0840f2ff50fbc3b5a54b9d4cb240c64d47003ab03e420aeff0057015a8953",
+      "sizeBytes": 74
+    },
+    "native/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.zip": {
+      "sha256": "bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a",
+      "sizeBytes": 83920
+    },
+    "native/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.mod": {
+      "sha256": "671a2227c5628cbb94ce027ab4232858c4f0dd0cbb98aaa83d7a265d7ec194d7",
+      "sizeBytes": 629
+    },
+    "native/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.zip": {
+      "sha256": "11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2",
+      "sizeBytes": 31297
+    },
+    "native/source/gobind-build-info.log": {
+      "sha256": "92b218ee9558ce9a189163766e5c26c3b286f0dee861d9a85750aa4854efe218",
+      "sizeBytes": 952
+    },
+    "native/source/gomobile-build-info.log": {
+      "sha256": "f8dd2f3c45cdd2d29872891c9699e24a378ecfe5c30635415aa5b5f5a5175001",
+      "sizeBytes": 956
+    },
+    "native/source/notices/LICENSE": {
+      "sha256": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb",
+      "sizeBytes": 776
+    },
+    "native/source/notices/VMM/deps/xz/COPYING": {
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+      "sizeBytes": 3119
+    },
+    "native/source/notices/VMM/deps/zstd/LICENSE": {
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "sizeBytes": 1549
+    },
+    "native/toolchain.log": {
+      "sha256": "6b80af1d8b0c914eccf050a89e8971e3d77c5493584e711d1a5524f2450c223b",
+      "sizeBytes": 2064
+    },
+    "native/verified-inputs.json": {
+      "sha256": "1ae77890a3e47cff93fb7f224fcfb80003546e97504259dd713ebff440bba900",
+      "sizeBytes": 1419
+    },
+    "native/verify-inputs.execution.json": {
+      "sha256": "662f7728beb49400bfb458b1c678f26eea6b87e54983599d2664a4cfb22b8ffc",
+      "sizeBytes": 1690
+    },
+    "native/verify-inputs.resources.json": {
+      "sha256": "196cf6c56d54c526d03a4d2ec9a50a47d60818d3f9475ec0ad0708c5d9fab596",
+      "sizeBytes": 563
+    },
+    "native/verify-inputs.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "native/verify-inputs.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "origin-ci3/controls/.github/workflows/check-runtime-dependency-updates.yml": {
+      "sha256": "073ac89502cbc239d5e9724c79dd2caa61f22b17b5ef78c73b8ec04f1e8ba207",
+      "sizeBytes": 39929
+    },
+    "origin-ci3/controls/Scripts/Runtime/swipterm-source-poc.py": {
+      "sha256": "b83996872e8c8c68fbf569824974a177e2d52db4301d95891854664a06a606a5",
+      "sizeBytes": 49936
+    },
+    "origin-ci3/download-verification.json": {
+      "sha256": "4c601b30500333ad921ec189a57a159b5f715ad62a068ee4a83a81f2ff03b9d4",
+      "sizeBytes": 3401
+    },
+    "origin-ci3/github-artifacts.json": {
+      "sha256": "6e1d0084682b72c1d4943ebd28ae2555d4450065f64414b742b10ac10d9f91e3",
+      "sizeBytes": 1524
+    },
+    "origin-ci3/guest-artifact.zip": {
+      "sha256": "168962815c862e750a184c9cc1027afea77dfa037f8f6303f3ab109ab1e55aa1",
+      "sizeBytes": 23389794
+    },
+    "origin-ci3/kernel-artifact.zip": {
+      "sha256": "8b9253289a70966e56dc20856ddcde92c5a7b7a02d62911c70919ee703cd9b3c",
+      "sizeBytes": 293740302
+    },
+    "run/bind_local_go_license_sources.py": {
+      "sha256": "105ce08dc4aaba8d1b25bda254e413ce6cdfe7a52365eeee38e1b4ae2fd53a29",
+      "sizeBytes": 14457
+    },
+    "run/check-launcher-ownership.py": {
+      "sha256": "fa3a21498864be17487e9c74b7c410b066db3310de1653325b2df50a08cbce93",
+      "sizeBytes": 2833
+    },
+    "run/close-source-native.py": {
+      "sha256": "dfa94d7c72c27ca105a66e1524086abc8f55e8971e36fdfbda9d564be6edfe83",
+      "sizeBytes": 11854
+    },
+    "run/closure-summary.json": {
+      "sha256": "166bf6b3392abdac7c408606b8452398a18c1a950bdb169ba0d6844d9687bc01",
+      "sizeBytes": 4967
+    },
+    "run/compare-local-source-artifacts.py": {
+      "sha256": "f3a833ff2fb2e06c8874972eee7a076fd298029507699d9381937d291ef4f203",
+      "sizeBytes": 8727
+    },
+    "run/comparison-execution.json": {
+      "sha256": "213575ede01eccd530abe1425eab11978c843df3bd43c4c0b8f0ea9c3f8f7f96",
+      "sizeBytes": 206
+    },
+    "run/comparison.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "run/comparison.stdout": {
+      "sha256": "cc63c5efa7f5b7ed7752b467f035f9d0187f51f057f9923b35a52232034b1c14",
+      "sizeBytes": 21058
+    },
+    "run/environment-r2.json": {
+      "sha256": "1dc9ab17f750a007b40d31616d1477c093ea01d498b9ca899817351eee1fb631",
+      "sizeBytes": 2073
+    },
+    "run/execute-local-ci3.py": {
+      "sha256": "b4b7c1bae899de8340b7fdff4a77ec44cd5d152ade9b9a3dee75e7401d67fc75",
+      "sizeBytes": 15625
+    },
+    "run/go-local-ci3-license-binding.json": {
+      "sha256": "c91cac64cc3cfab2cdb3e19743c4170a51f6febd6e648fa22f00082dd1ee2c80",
+      "sizeBytes": 31513
+    },
+    "run/launcher-ownership-check.json": {
+      "sha256": "ff9d52e4d25b97dae3c2a60320590c201cb7f5376913c744354b8f76ad03f088",
+      "sizeBytes": 1741
+    },
+    "run/local-spec-r2.json": {
+      "sha256": "3ae7e03fa4dcdd91e04ae994e4e5fb4d8095a4d3b29ce1eb9dc1e52e86a4d1b2",
+      "sizeBytes": 1197
+    },
+    "run/local-spec.json": {
+      "sha256": "4411cecabb0e8dacd2f43b09aa3ea72e0f96975e43e77088d42b1d385783e41d",
+      "sizeBytes": 1191
+    },
+    "run/outcome-r2.json": {
+      "sha256": "7624834b39aa24e8f9167ac7837f4bdecc9e0fd37fa608c1a8bf6110faa39607",
+      "sizeBytes": 48939
+    },
+    "run/progress-r2.json": {
+      "sha256": "8120fdf16105c7961aee235e2e0b646319ba6674daa7677fa232c5dd5152f5f7",
+      "sizeBytes": 47913
+    },
+    "run/signatures-r2.json": {
+      "sha256": "6cc715380a5fccd9db6a5782d396dc168b2a3f7995db9996206dc025307df991",
+      "sizeBytes": 5657
+    },
+    "run/toolchain-consumed-r2.json": {
+      "sha256": "a05c97116f8ecafe6faf9e61690693666a45033694af42572ee70009eabd3730",
+      "sizeBytes": 1195
+    },
+    "toolchain/download.stderr": {
+      "sha256": "1c0ce2396be0c052c5d4c4bb27e1bced333d8a998fa40fbe3efe80cff897cec2",
+      "sizeBytes": 476
+    },
+    "toolchain/go1.26.8.darwin-arm64.tar.gz": {
+      "sha256": "a012b25b571bd0138a03dcd25375ceba866fe5ca822f426d2c66a4de56fd3f4b",
+      "sizeBytes": 64626620
+    },
+    "toolchain/receipt.json": {
+      "sha256": "1e46240a07be476e48ced02f5570f25ce84a61f1bac39e766220e6a94a687f51",
+      "sizeBytes": 431
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "Full closed binary/source ZIP contents; text subset is committed. All CI3 Linux containers and native producer/Go/Arm/module sources retained; no live cache or guest disk."
+}

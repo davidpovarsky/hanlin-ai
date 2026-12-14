@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "bytes": 19366,
+      "path": "nodejs-template-source-review.json",
+      "sha256": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add"
+    },
+    {
+      "bytes": 4897,
+      "path": "../observations/01-frozen-source-intake.json",
+      "sha256": "2c0f75ef945ff82666713361f5f20e29a95145153c8fc17d249203c937ec21fe"
+    },
+    {
+      "bytes": 10740,
+      "path": "../observations/02-source-bindings-and-static-parity.json",
+      "sha256": "ff378c9977758d8823f7c3b270c382d353bc330441a899737c7e538611940b00"
+    },
+    {
+      "bytes": 685,
+      "path": "../observations/02a-reader-schema-correction.json",
+      "sha256": "da64849f50200be23e626693df696330d6a46abe9f99fd7a540924e1fbe78d2f"
+    },
+    {
+      "bytes": 2376,
+      "path": "../readers/01-read-frozen-source.py.txt",
+      "sha256": "f772227ddb880909d94ae6e29fcc2628b55f62adf7fd6f5dcc6f7c7315ad3be5"
+    },
+    {
+      "bytes": 8526,
+      "path": "../readers/02-static-binding-first-reader.py.txt",
+      "sha256": "5e5962965fc5826ab73f070c0707f5e94b154e9050abe4a4d80913afb2be42ee"
+    },
+    {
+      "bytes": 9552,
+      "path": "../readers/03-static-binding-corrected-reader.py.txt",
+      "sha256": "459f711c73a42617c9e769c5fec105fcf3e2ad6ae7742c7b48205cf71e58a000"
+    }
+  ],
+  "payloadBytes": 56142,
+  "payloadFiles": 7,
+  "schema": 1,
+  "sourceCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+  "status": "CLOSED_INDEPENDENT_SOURCE_ONLY_REVIEW"
+}

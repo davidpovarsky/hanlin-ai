@@ -1,0 +1,45 @@
+{
+  "files": [
+    {
+      "bytes": 1417,
+      "path": "README.md",
+      "sha256": "6f633c31a7b508e6c17ed5f8a7b961171efe19b85fc830bc1dab6317a362eded"
+    },
+    {
+      "bytes": 5667,
+      "path": "netbase-result-review.json",
+      "sha256": "d4980bdcc40c40aa11a32da5b5ff102e6f4c3ed21283653b8cf036fc6b91a7d1"
+    },
+    {
+      "bytes": 3323,
+      "path": "safe-observations/01-public-git-bindings.json",
+      "sha256": "9495a52b2ed2e495c791b351b745608ba2acbb1599e1c5d381fa26dba074d44f"
+    },
+    {
+      "bytes": 4236,
+      "path": "safe-observations/02-operation-and-projection-bindings.json",
+      "sha256": "13182c56906c174663ad05d56ff8060f0a548a7b24896033b9d49789826db9e4"
+    },
+    {
+      "bytes": 2473,
+      "path": "safe-observations/03-ledger-distinctness.json",
+      "sha256": "609a8ff1ba744466ed9b01eab832a8ce38f4ffb67cc937a49b05c4197e2983fc"
+    },
+    {
+      "bytes": 1473,
+      "path": "safe-observations/04-reader-history.json",
+      "sha256": "d5820a8f0526e4934361fa1ad1c11d1da871222af20fc4b8f251d57023b8faa9"
+    },
+    {
+      "bytes": 1102,
+      "path": "safe-observations/05-private-custody-and-privacy.json",
+      "sha256": "5fbba9afe4e583f55003bcd29ab7638b67ef82d9d23ca721ea75bc92ff59a999"
+    }
+  ],
+  "payloadBytes": 19691,
+  "payloadFiles": 7,
+  "rawPrivateRecordsIncluded": false,
+  "reviewedCommit": "f4cc859f5ff33c6b2769e5830f05765c5b7feed3",
+  "schema": 1,
+  "scope": "SAFE independent Netbase result peer bundle only; private tree excluded."
+}

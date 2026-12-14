@@ -1,0 +1,110 @@
+{
+  "environment": "macOS27 arm64 Mac14,12",
+  "kind": "host",
+  "scope": "Single invocations only; no warmup/repeated/cold-cache control or cross-engine pairing",
+  "metrics": [
+    {
+      "name": "guest-identity",
+      "invocations": 1,
+      "status": "PASS",
+      "harnessDurationSeconds": 0.199369833,
+      "timeRealSeconds": 0.18,
+      "timeUserSeconds": 0.01,
+      "timeSystemSeconds": 0.01,
+      "maximumRSSBytes": 8093696,
+      "peakMemoryFootprintBytes": 6554008,
+      "rawEvidence": {
+        "path": "evidence/guest-identity.stderr.log",
+        "bytes": 777,
+        "sha256": "917774012d0d4a89869b21d4a3ef60398b4f33eebd3681241e00d27183d03b40"
+      }
+    },
+    {
+      "name": "guest-unicode-pipes-files",
+      "invocations": 1,
+      "status": "PASS",
+      "harnessDurationSeconds": 0.04741162499999996,
+      "timeRealSeconds": 0.02,
+      "timeUserSeconds": 0.01,
+      "timeSystemSeconds": 0.0,
+      "maximumRSSBytes": 8880128,
+      "peakMemoryFootprintBytes": 7324032,
+      "rawEvidence": {
+        "path": "evidence/guest-unicode-pipes-files.stderr.log",
+        "bytes": 777,
+        "sha256": "cc5eb644e07e65123aefcb4048da7d385c86e2599e864f1cf095ee810fa32ee0"
+      }
+    },
+    {
+      "name": "guest-persistence-fresh-process",
+      "invocations": 1,
+      "status": "PASS",
+      "harnessDurationSeconds": 0.021817333999999966,
+      "timeRealSeconds": 0.01,
+      "timeUserSeconds": 0.0,
+      "timeSystemSeconds": 0.0,
+      "maximumRSSBytes": 7520256,
+      "peakMemoryFootprintBytes": 6128000,
+      "rawEvidence": {
+        "path": "evidence/guest-persistence-fresh-process.stderr.log",
+        "bytes": 777,
+        "sha256": "a31fd85b577e55595f8d3e73569bf1d82b1ed99955be4a6d5acc43941c078f33"
+      }
+    },
+    {
+      "name": "guest-shell-arithmetic-process",
+      "invocations": 1,
+      "status": "PASS",
+      "harnessDurationSeconds": 0.2270776670000001,
+      "timeRealSeconds": 0.09,
+      "timeUserSeconds": 0.07,
+      "timeSystemSeconds": 0.0,
+      "maximumRSSBytes": 7421952,
+      "peakMemoryFootprintBytes": 6062488,
+      "rawEvidence": {
+        "path": "evidence/guest-shell-arithmetic-process.stderr.log",
+        "bytes": 777,
+        "sha256": "1973d317cc24e216808f8fac8ce29e9daf107aad045199fa2efbe8e9ae509526"
+      }
+    },
+    {
+      "name": "guest-exit-error",
+      "invocations": 1,
+      "status": "FAIL",
+      "harnessDurationSeconds": 0.023145417000000057,
+      "timeRealSeconds": 0.01,
+      "timeUserSeconds": 0.0,
+      "timeSystemSeconds": 0.0,
+      "maximumRSSBytes": 6520832,
+      "peakMemoryFootprintBytes": 5177752,
+      "rawEvidence": {
+        "path": "evidence/guest-exit-error.stderr.log",
+        "bytes": 798,
+        "sha256": "3de3300bec8c30774e6ce2679f3126246b59b049b0dd835982caf98254cdaed3"
+      }
+    },
+    {
+      "name": "guest-host-loopback-http",
+      "invocations": 1,
+      "status": "PASS",
+      "harnessDurationSeconds": 0.030878749999999844,
+      "timeRealSeconds": 0.01,
+      "timeUserSeconds": 0.0,
+      "timeSystemSeconds": 0.0,
+      "maximumRSSBytes": 6438912,
+      "peakMemoryFootprintBytes": 5063040,
+      "rawEvidence": {
+        "path": "evidence/guest-host-loopback-http.stderr.log",
+        "bytes": 777,
+        "sha256": "4b71808cf95fccd149d3078c78a6ff4c7dbf9f3579f423538d11f00e36606a22"
+      }
+    }
+  ],
+  "energy": "UNAVAILABLE",
+  "thermal": "NOT_RECORDED",
+  "iosPhysicalMetrics": "NOT_RUN",
+  "median": "NOT_ESTABLISHED",
+  "p95": "NOT_ESTABLISHED",
+  "variance": "NOT_ESTABLISHED",
+  "automaticEngineSelection": "NOT_AUTHORIZED_BY_THIS_EVIDENCE"
+}

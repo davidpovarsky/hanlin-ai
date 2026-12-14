@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+  "expectedPath": "main/alpine-baselayout/group",
+  "expectedRecipeSHA512": "e71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896",
+  "method": "GET",
+  "number": 8,
+  "origin": "alpine-baselayout",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:02:00.885358+00:00",
+  "startedMonotonic": 3.222139166,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fgroup?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+}

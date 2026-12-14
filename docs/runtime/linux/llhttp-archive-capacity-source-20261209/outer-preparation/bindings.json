@@ -1,0 +1,38 @@
+{
+  "actualOperationAuthorized": false,
+  "actualPathsExistence": "NOT_PROBED",
+  "closedSourcePeer": {
+    "bytes": 26595,
+    "copiedIntoThisPreparation": false,
+    "filename": "llhttp-capacity-source-review.json",
+    "sha256": "bca98bb353bfb6a0eb021ba791047ab031ae95fb72f66bc62118dd0aa0d58f76",
+    "status": "NO_BLOCKING_SOURCE_FINDINGS"
+  },
+  "collector": {
+    "bytes": 38694,
+    "path": "collect_llhttp_source.py",
+    "sha256": "1481f2e6594da41bbd9460d2af78e7796b2265070b3687f230eef95cc78e5864"
+  },
+  "plan": {
+    "bytes": 15920,
+    "path": "plan.json",
+    "sha256": "de7a40faa678f0627c4cd32ba6effa7bb20ff22cbc86b3298ec55d2bedae4c7a"
+  },
+  "privateFixedDelta": {
+    "bytes": 4181,
+    "sha256": "bf8c23e9029d50f78b32c385a70fa998d0b0c11cc48b8a50b71a139aa4a0d2aa"
+  },
+  "privateOuter": {
+    "bytes": 4556,
+    "sha256": "409ec4b3a02d39be7358f69606176d029db699e511c4b6ddad2677eaac60263e"
+  },
+  "schema": 1,
+  "sourceCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+  "sourceDelta": {
+    "bytes": 1879,
+    "path": "collector-delta.patch",
+    "sha256": "592d80bc7a1eb4c24346fb162c46db78d9292d8d17fda1fb4b8431fe78803fbc"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/llhttp-archive-capacity-source-20261209"
+}

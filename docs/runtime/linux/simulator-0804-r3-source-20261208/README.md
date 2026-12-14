@@ -1,0 +1,16 @@
+# Minimal Simulator0804 R3 source correction
+
+This source-only successor fixes the concrete local cache-staging defect documented separately at f7a1c19c. It preserves validated empty directory topology in the existing `stage()` and adds original-Git admission of the completed private bare repository before the unchanged resolver. The actual R2 outcome at `5db108527` remains immutable; its independent result review was retained canonically by root and is not duplicated here.
+
+The directory collection is bounded to 1,024 directories, eight relative path components, the existing active deadline, no-symlink/path checks and the existing file-count/byte limits. The completed private directory set must equal the admitted source set. The same existing byte-verified regular-file copy is used. The source explicitly does not claim full filesystem metadata equivalence; mode differences observed during diagnosis remain in that earlier raw record.
+
+The copied-cache checks use three original local Git commands, each bounded to 10 seconds within the existing campaign: bare repository, exact immutable commit and original package-manifest bytes. Their raw command receipts and the topology/admission receipts are preserved. If any check fails, the first failure is terminal before the resolver. No parallel copy utility, custom package manager, additional runtime, broad test infrastructure or new process watchdog was added.
+
+The only other code changes bind attempt 3/schema 3 and a unique fresh `-r3` workspace. Resolver/test argv differ from R2 only in owned workspace paths. Original sandbox configuration, network declaration, pin/artifact/rootfs identity, fixture, shared guard and every operation/resource limit remain unchanged. No user/global Git configuration or failed R1/R2 cache is modified.
+
+`source-qualification.json` records local AST/spec/argv comparisons only. It does not import or execute the dispatcher, create a Git fixture, resolve packages, fetch a resource, compile, boot a device or run a test. The corrected copied-cache admission and subsequent original resolver will be actual setup gates only if root separately authorizes a new operation. The original resolver-generated lock, workspace state and artifact handoff remain unproved and fail closed.
+
+Current 0804 Simulator acceptance, physical-device/product/security/distribution acceptance and G0/G1 are not established by this source change. The former source/controller/specs and every actual first outcome remain preserved at their original revisions. The final independent R3 source review is pending at this freeze.
+## Additive independent source review
+
+The pending statement above describes the original source freeze. The subsequent attributed review is retained byte-for-byte in `source-review/closed/simulator-0804-r3-source-review.json` with its original relative-layout manifest and nine observations/readers. It reports no blocking source findings for exact controller `ea6c895fca54ada0509859e9acfc695f1d0dde79`; the corrected cache admission, resolver, target build, Simulator and XCTest remain unexecuted. `review-retention.json` binds the report, source and spec identities. This docs-only supplement changes no consumed execution source. Root retains the separate live-resource and dispatch decision.

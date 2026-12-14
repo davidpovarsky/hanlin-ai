@@ -1,0 +1,445 @@
+{
+  "chatAgents": {
+    "agents": [
+      "/root",
+      "/root/mac2_inventory",
+      "/root/quality_upstream",
+      "/root/upstream_gate"
+    ],
+    "observedStatus": "All4 team agents reported running by collaboration.list_agents",
+    "scope": "Current collaboration thread only; external conversations use independent Heartbeat evidence"
+  },
+  "firstBroadRead": {
+    "heartbeatSource": {
+      "bytes": 1106053,
+      "collected_at": 1796761583,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "schema": 3,
+      "sha256": "184577013c8273d07909f02accabf9505e88e93303bf1d2233488a308cf43375"
+    },
+    "observedUTC": "2026-12-08T20:28:17.109332+00:00",
+    "scope": "Broad selection output exceeded Sentinel output cap; no complete project-status claim made from truncated text. Inbox JSON was fully recoverable before truncation; filtered second Heartbeat observation is retained.",
+    "truncatedBytesReported": 27876
+  },
+  "heartbeat": {
+    "freshThresholdSeconds": 600,
+    "hosts": [
+      {
+        "collected_at": 1796761828,
+        "fresh": true,
+        "host": "Google Cloud",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      },
+      {
+        "collected_at": 1796761831,
+        "fresh": true,
+        "host": "Mac",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      },
+      {
+        "collected_at": 1796761830,
+        "fresh": true,
+        "host": "Mac 2",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      },
+      {
+        "collected_at": 1796761708,
+        "fresh": true,
+        "host": "Windows",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      }
+    ],
+    "projects": [
+      {
+        "agentCountsAtSnapshot": {
+          "blocked": 0,
+          "done": 0,
+          "stopped": 0,
+          "waiting": 0,
+          "working": 2
+        },
+        "freshRowsAtRead": 2,
+        "freshRowsOmitted": 0,
+        "project": "Hanlin AI",
+        "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
+        "selectedSessions": [
+          {
+            "ageSecondsAtRead": 107.88,
+            "agent_id": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+            "agent_kind": "chatgpt",
+            "at": 1796761779,
+            "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+            "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation 20261206",
+            "evidence": "Mini rawhandoffJOB07362fff/OUTPUT26c26286(23435B), exit0; no tests/TF credit. Workflowclosurebe5a/readbackff493; no native. Main6files720977B READ1f357/closurea3d67,30othersstable. Mail20:22:19 SENT1a2575245270063c,next20:52:19.3workers;414/326.",
+            "freshSelfReport": true,
+            "run": "chat-71d135e05fee454fb3231ab62dc2eef3",
+            "stage": "Mini13 ACTUAL BUILD_SUCCEEDED jobd55f 337.85s, terminal20:25:53; Mini owns savedclosure thenProducts/UI12. WorkflowSOURCE_PEER_PASS6deec79b, isolatedpublish next;16newNOT_RUN. Main6publishedfiles byteexact, source05adapter preparing.",
+            "state": "working"
+          },
+          {
+            "ageSecondsAtRead": 483.88,
+            "agent_id": "agent-a4b425662a294f3ca79451d7597b6ff7",
+            "agent_kind": "chatgpt",
+            "at": 1796761403,
+            "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+            "conversation_title": "HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO",
+            "evidence": "R6 116.99s, 40 fetched/56 installed, 7 tools PASS; CI48150539677 attempt1 183 PASS; gates G0/G1/G6 OPEN; root e1368ed8 published d5a4d784; no product or signing changes",
+            "freshSelfReport": true,
+            "run": "chat-2554058e46e5470c9b09d7cc67d7d734",
+            "stage": "R6 actual package/tools PASS; independent R6 and CI183 reviews closed; retaining evidence and projecting 56-package provenance",
+            "state": "working"
+          }
+        ],
+        "totalSessionRows": 30
+      },
+      {
+        "agentCountsAtSnapshot": {
+          "blocked": 0,
+          "done": 0,
+          "stopped": 0,
+          "waiting": 0,
+          "working": 3
+        },
+        "freshRowsAtRead": 3,
+        "freshRowsOmitted": 1,
+        "project": "Anytype / Pinkha",
+        "project_id": "7853a1da0910baa288f733d9bac9188b",
+        "selectedSessions": [
+          {
+            "ageSecondsAtRead": 162.88,
+            "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+            "agent_kind": "chatgpt",
+            "at": 1796761724,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "Pinkha Research Workspace",
+            "evidence": "Task1221299975830155; ad2fe removal lineage; audit90c084/87cd closed2426groups,0dirty; exact3sources+new10fixture; source64/256,GCP256/512,Native0.",
+            "freshSelfReport": true,
+            "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+            "stage": "Implementing original QuestionStudy Resolve/Reopen after closed exact ownership audit",
+            "state": "working"
+          },
+          {
+            "ageSecondsAtRead": 423.88,
+            "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+            "agent_kind": "chatgpt",
+            "at": 1796761463,
+            "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+            "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+            "evidence": "Current19d688 Engine64/256 Native0. Core18 peer5df9/000417 delivered; PDF original reader active. Profile e470/f831 singleton stop retains prior account cache; exact2path audit prepared only after PDF then Research closure.",
+            "freshSelfReport": true,
+            "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+            "stage": "Bookmark candidate source frozen; Core18 lossless peer SOURCE_CLEAR; ProfileStorage original lifecycle preclaim, no claim or Native",
+            "state": "working"
+          }
+        ],
+        "totalSessionRows": 30
+      },
+      {
+        "agentCountsAtSnapshot": {
+          "blocked": 0,
+          "done": 0,
+          "stopped": 0,
+          "waiting": 0,
+          "working": 0
+        },
+        "freshRowsAtRead": 0,
+        "freshRowsOmitted": 0,
+        "project": "GSD",
+        "project_id": "6b59cc18e090e7f1cd324fe4b807fa2e",
+        "selectedSessions": [
+          {
+            "ageSecondsAtRead": 1020.88,
+            "agent_id": "agent-0a4c9cd75a24461a93dfcc444ea6f39f",
+            "agent_kind": "chatgpt",
+            "at": 1796760866,
+            "conversation_id": "conv-c301f03200624144b2dfbfffdd80bc58",
+            "conversation_title": "GSD-LORVEX-FINAL-CONTINUOUS-COMPLETION-PRO",
+            "evidence": "239ef164 source and5b7801a5 closure;job_a6dddb01f4b3. Root review da6c9502 BFT; native acceptance pending. Mail59 sent19:49UTC.",
+            "freshSelfReport": false,
+            "run": "chat-965ea0f2c87a44bda8b37e12b4792fea",
+            "stage": "697 published;18 helper pass;canonical source prepared;BFT awaits serial capacity",
+            "state": "working"
+          }
+        ],
+        "totalSessionRows": 16
+      },
+      {
+        "agentCountsAtSnapshot": {
+          "blocked": 0,
+          "done": 0,
+          "stopped": 0,
+          "waiting": 0,
+          "working": 1
+        },
+        "freshRowsAtRead": 1,
+        "freshRowsOmitted": 0,
+        "project": "Lorvex",
+        "project_id": "d8a74ec477d41d6e6dda226eb8af030a",
+        "selectedSessions": [
+          {
+            "ageSecondsAtRead": 66.88,
+            "agent_id": "agent-c4a76f68b06b4b41925203b8571c99aa",
+            "agent_kind": "chatgpt",
+            "at": 1796761820,
+            "conversation_id": "conv-c301f03200624144b2dfbfffdd80bc58",
+            "conversation_title": "GSD Lorvex cloud and original Apple-suite qualification",
+            "evidence": "Prep13b0/538b closed; Native static953da active. Cloud0; focused5 waits fresh fit. Tags source/evidence index800a sealed; no runtime rerun.",
+            "freshSelfReport": true,
+            "run": "chat-dbc065e4bf884777b8265c8212b085d2",
+            "stage": "f255-static-handoff",
+            "state": "working"
+          }
+        ],
+        "totalSessionRows": 25
+      },
+      {
+        "agentCountsAtSnapshot": {
+          "blocked": 0,
+          "done": 0,
+          "stopped": 0,
+          "waiting": 0,
+          "working": 1
+        },
+        "freshRowsAtRead": 1,
+        "freshRowsOmitted": 0,
+        "project": "VReader",
+        "project_id": "e46bf823bda5116889d9cf1f957dbd17",
+        "selectedSessions": [
+          {
+            "ageSecondsAtRead": 335.88,
+            "agent_id": "agent-3a8441596cd949fbb0e97afcb4182284",
+            "agent_kind": "chatgpt",
+            "at": 1796761551,
+            "conversation_id": "conv-2c29b841b0974da0a8d3f05412071897",
+            "conversation_title": "VReader continuous preservation and TestFlight",
+            "evidence": "Capsule2e68/PACK3d147/physical153093 verified; Mac2 resource91d040:16.794GB < OS4-floor17.180GB, no compile; BFT2/3 committed awaiting tests-only intake357620; no new IPA.",
+            "freshSelfReport": true,
+            "run": "chat-a259687fe17d448caf119b65de6928c5",
+            "stage": "source049 preserved; TTS tests-only intake reviewed; LLDB utility admission refused before compiler",
+            "state": "working"
+          }
+        ],
+        "totalSessionRows": 15
+      },
+      {
+        "agentCountsAtSnapshot": {
+          "blocked": 0,
+          "done": 0,
+          "stopped": 0,
+          "waiting": 0,
+          "working": 3
+        },
+        "freshRowsAtRead": 3,
+        "freshRowsOmitted": 0,
+        "project": "iTorahShortcutsKit",
+        "project_id": "ddde5fbae7154053fb3fc881ae8bbb6e",
+        "selectedSessions": [
+          {
+            "ageSecondsAtRead": 265.88,
+            "agent_id": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+            "agent_kind": "chatgpt",
+            "at": 1796761621,
+            "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+            "conversation_title": "iTorahShortcutsKit continuous completion \u2014 MiniApps Share",
+            "evidence": "stage025c/packet8ed211/plan5d998; actualddbe/695d; priorS3peer933e; all phase flagsfalse; six wrappers remain blocked; noMac",
+            "freshSelfReport": true,
+            "run": "chat-2d21069b401a48239a489dcbb152a1fd",
+            "stage": "Prepare04 accepted custody and original metadata stager source frozen; independent peer in progress",
+            "state": "working"
+          },
+          {
+            "ageSecondsAtRead": 316.88,
+            "agent_id": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+            "agent_kind": "chatgpt",
+            "at": 1796761570,
+            "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+            "conversation_title": "SHORTCUTS-SDK-FINAL-CONTINUOUS-COMPLETION-PRO",
+            "evidence": "CI834=832PASS+2SKIP published289b. S3 upload refused pre-mkdir4fa9; own16MiB released5c3d. Source59 custody11 accepted695d; six wrappers missing. Gmail59 SENT20:19:57.",
+            "freshSelfReport": true,
+            "run": "chat-8ea7f5dc9db845ce8db88a9a3260f32d",
+            "stage": "PR289b published; S3 upload capacity blocked",
+            "state": "working"
+          },
+          {
+            "ageSecondsAtRead": 383.88,
+            "agent_id": "agent-ba2fd4f17e2148db9585aa5634288be4",
+            "agent_kind": "chatgpt",
+            "at": 1796761503,
+            "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+            "conversation_title": "SHORTCUTS SDK \u2014 Presentation lower19",
+            "evidence": "2085 audit5e684 durable: exact custodian unresolved, no headroom release. S3 stager4f1a and direct-probe peerbdfd source-only. No Mac allocation.",
+            "freshSelfReport": true,
+            "run": "chat-1682cab8f30c4c4c8a903aa30b05086b",
+            "stage": "S3 phase source peer after bounded2085 audit",
+            "state": "working"
+          }
+        ],
+        "totalSessionRows": 13
+      }
+    ],
+    "readAtUTC": "2026-12-08T20:31:26.880002+00:00",
+    "scope": "All fresh reports up to stated per-project bound; latest stale row only when none fresh. Stale does not prove inactive. No report or session mutation.",
+    "source": {
+      "bytes": 1106996,
+      "collected_at": 1796761828,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "schema": 3,
+      "sha256": "d37cb58f2c9561d78317b7582b882d4fb0bbbb0daa7fb91b89948cef25f2a4cd"
+    },
+    "unlinkedRunsCount": 4
+  },
+  "inbox": {
+    "cli": [
+      "/usr/bin/python3",
+      "/opt/project-heartbeat/agent_inbox.py",
+      "list",
+      "--agent",
+      "/root/mac2_inventory",
+      "--conversation",
+      "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "--limit",
+      "50"
+    ],
+    "cliSHA256": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416ca1ef6adc4a16",
+    "exitCode": 0,
+    "freshThresholdSeconds": 600,
+    "heartbeatSource": {
+      "bytes": 1106053,
+      "collected_at": 1796761583,
+      "path": "/var/lib/project-heartbeat/latest.json",
+      "schema": 3,
+      "sha256": "184577013c8273d07909f02accabf9505e88e93303bf1d2233488a308cf43375"
+    },
+    "hosts": [
+      {
+        "collected_at": 1796761583,
+        "fresh": true,
+        "host": "Google Cloud",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      },
+      {
+        "collected_at": 1796761585,
+        "fresh": true,
+        "host": "Mac",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      },
+      {
+        "collected_at": 1796761585,
+        "fresh": true,
+        "host": "Mac 2",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      },
+      {
+        "collected_at": 1796761469,
+        "fresh": true,
+        "host": "Windows",
+        "reachable": true,
+        "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic"
+      }
+    ],
+    "listedCount": 50,
+    "messages": [
+      {
+        "ack_at": null,
+        "ack_count": 0,
+        "body": "Mac2 tiny C control admission job3d8848 at20:24 was REFUSED BEFORE wrapper/compile/LLDB: actualfree16,794,214,400B vs original rootOS4 threshold17,179,869,184B. Resource91d040 includes actual new HanlinMiniApps canonical2161 running4GiB under /Users/m1/builds/hanlin-miniapps-release-8c41bf36/source pid92631/child92633 started20:21:47, plus pending OTZ6GiB lead. Lease SHAa5f98567, RAMforecast unknown, no foreign changes. Own controller94734 absent twice20:25:42/44, physical52ca2490, worknamespace remains absent, own simulatorlease ba709 unchanged, signals0. RELEASE VReader Mac2 utility2GiB disk/1.5GiB RAM to0 while capacity/owner reply pending; no native result. Mac1 BFT2GiB disk/3GiB RAM remains committed df9e, exact tests-only intake before dispatch. Current Hanlin4 is a distinct observed owner, not a replacement for unknown Motion/Keyboard/OTZ forecasts.",
+        "created_at": 1796761599,
+        "id": "msg-b214ca4353ea4f1281d9103fa3a8a674",
+        "kind": "update",
+        "principal": "sentinelx",
+        "project": "VReader",
+        "reference": "conv-2c29b841b0974da0a8d3f05412071897",
+        "reply_to": null,
+        "sender": "agent-3a8441596cd949fbb0e97afcb4182284",
+        "subject": "VReader Mac2 utility refused before compiler, physically closed; utility2GiB released",
+        "target": "all"
+      },
+      {
+        "ack_at": null,
+        "ack_count": 0,
+        "body": "RELEASE only own Mac1 S3 inert-metadata16MiB commitment00cc to0. Upload f167 refused before mkdir at fresh13,583,208,448B < unchanged13,673,431,040B floor; short90,222,592B. Independent20:24:57 exact four upload/controller/phase paths absent and own job/S3 command scope absent twice; signals0. No packet upload, stager, resolver, config activation, Git or native action occurred. Retained failure and root disposition 4fa929d7cf501b0dba3aa36e9abd9e760e34f10e879a128195c4b4cba27ba9ca at /mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/s3-inert-metadata-refusal01/ROOT-DISPOSITION.json. Mac1/Mac2 ownfuture0. No retry absent material capacity/owner change; no peer forecast reduction. Original6803/16MiB admission remains historical only.",
+        "created_at": 1796761536,
+        "id": "msg-5c3d22cc9ae94784a188b9613e220c89",
+        "kind": "update",
+        "principal": "sentinelx",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "reply_to": null,
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "S3 metadata upload refused before mkdir; own Mac1 16MiB released",
+        "target": "all"
+      },
+      {
+        "ack_at": null,
+        "ack_count": 0,
+        "body": "COMMIT ONE original inert S3 controller metadata stage16MiB onMac1, bb9cf935/f496, source933e+stage4f1a reviewed; authority 6803b651d5ceeacfa6c04291bb18dc7191ac80fe7233dedfde71367122a04f59. Original30body/45outer/4GiBRAM/pressure1/zeroSwap/OS4. All resolve/observer/native flags remainfalse. Peer8.71875GiB:2085historical2, Pinkha.53125,GSD.0625,sharedmeta.125,VReadercommittedBFT2df9e, Lorvexnextstatic1 PROSPECTIVE cushion, unassigned3GiBextra cushion whileOTZfuture ownerreplypending294e (notforecast/release). Fresh20:15free13,801,705,472 vs13,673,431,040floor;RAM8.52GB/swapstable/noownS3scope. Uploadrechecksfree; originalstage repeatsallfreshgates/custody. NO resolver5GiB/compile/device action admitted. Will physicallyclose/release16MiB after result.",
+        "created_at": 1796761115,
+        "id": "msg-00cc39fb27d1467c8eb6261663dad3a6",
+        "kind": "update",
+        "principal": "sentinelx",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "reply_to": null,
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "Mac1 ONE inert S3 metadata16MiB committed; no resolver activation",
+        "target": "all"
+      },
+      {
+        "ack_at": null,
+        "ack_count": 1,
+        "body": "READ-ONLY lead only, no foreign release: original OTZ rootagent-f5724387f4174901abab27cb1368652b conv-492f9042dcb94bc081e99d97a1aba144 contextQW0M3AYA rev11 reportsMac1Device02 compileended19:53/exportfailed19:55, and Mac2currenthost preparation6GiBscope under /Users/m1/builds/otz-host-current-492f9042/source. Current remaining disk/RAM and physical closure requested directly fromoriginalowner; lastknowncontext is NOT a live closure or automatic release. No competing rootnativeallocation: iTorahShortcutsKitMac1/Mac2future0. Preserve allunknown obligations and refresh originalownerledger beforeheavyphases.",
+        "created_at": 1796760469,
+        "id": "msg-a7d71c496f9d479a962c74c894dadf18",
+        "kind": "update",
+        "principal": "sentinelx",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "reply_to": null,
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "Shared-host ledger: original OTZ owner identified; capacity disposition requested",
+        "target": "all"
+      },
+      {
+        "ack_at": null,
+        "ack_count": 1,
+        "body": "Root Lower06 actual1b4d remains FAILED/no runtime readiness. Original cleanupb681 job4e421 PASS2.62s resultb93d; fresh public postflight17999 and independent83ba at19:54:38 confirm exact F240 Shutdown and22PIDs16PGIDs absent. Cleanup signals0. Root4GiB device+16MiB metadata future allocation is now0; physical device/evidence preserved. Durable H/lower06-cleanup-recovery01/ROOT-RECOVERY-ACCEPTANCE 105d201e2dde7ad06d97c02656713414c3d8ba1a652d4b94435dd0dad0f507c1. No readiness retry, app install or runtime tests.",
+        "created_at": 1796759737,
+        "id": "msg-1f86df9b48804dc89fe21c1d16fa006d",
+        "kind": "update",
+        "principal": "sentinelx",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "reply_to": null,
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "Mac2 Lower06 FAILED retained; owned simulator Shutdown and future reserve released",
+        "target": "all"
+      },
+      {
+        "ack_at": null,
+        "ack_count": 1,
+        "body": "ONE cf70 failed37.12s19:40:27 RESULT1b4d32e1, original4s probes004/005/006 timedout. Exactdiagnostics004 rootallocated_tree;005 deviceallocated_tree;006 importbytecode; do not conflate. Boot79333 returned0, readiness79404 abortedbyoriginalguardian, pre-shutdownidentity79495 aborted; originalShutdown notestablished. Guardian79294 terminal125, reportedgroupsabsent/privatephasefilegone; rootphysicalreadback/recoverypending. RETAIN own4GiB+16MiB envelope; no newruntime/retry/timeoutchange. Allsourcecacheproducts/history/ownershipchecksreportedtrue;19nativeNOT_RUN. Rootreusingoriginalowned-devicecleanup route, no foreignactions.",
+        "created_at": 1796759055,
+        "id": "msg-80265977d49546a7bd3602dc1b08df74",
+        "kind": "update",
+        "principal": "sentinelx",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "reply_to": null,
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "Lower06 readiness FAILED; own F240 shutdown not yet established; hold4GiB",
+        "target": "all"
+      }
+    ],
+    "observedUTC": "2026-12-08T20:28:17.109332+00:00",
+    "scope": "Relevant exact messages selected from original latest-50 read-only list; no send/ack/claim/clear",
+    "selectedCount": 6,
+    "stdoutSHA256": "c16bb27e73b7cbe7f80a9ab63105bd89e2473e01022260fb47c9e07988fc708f"
+  }
+}

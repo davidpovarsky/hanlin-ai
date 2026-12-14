@@ -1,0 +1,184 @@
+{
+  "custody": {
+    "acceptedCustody": 238,
+    "newCustodyRowsAcceptedByRoot": 0,
+    "remainingCustody": 28,
+    "sourceCustodyQualified": false,
+    "totalCustody": 266
+  },
+  "failureDiagnosis": {
+    "bodyInterpretation": "The retained response body is empty. Its empty-content hashes identify retained bytes only; they are not an archive checksum and do not prove the complete server response length.",
+    "classification": "RECORDED_HTTP_STATUS_REFUSAL_WITHOUT_FOLLOW_OR_RETRY",
+    "destination": "UNOBSERVED",
+    "guardInterpretation": "The exact recorded Refusal names HTTP status302. The receipt records one attempt and zero follows/retries. No redirect destination or safe follow qualification is inferred.",
+    "locationFieldCount": "UNOBSERVED",
+    "locationHeaderNameOmitted": "Location",
+    "locationValueDisposition": "OMITTED_FROM_SAVED_RECEIPT",
+    "newFollowOrRetryAuthorized": false,
+    "newPolicyAuthored": false,
+    "newRequestAuthorized": false,
+    "observedFailure": {
+      "message": "HTTP status refused without retry: 302",
+      "type": "Refusal"
+    },
+    "observedStatus": 302,
+    "originalPolicyAttribution": "Root assignment identifies the unchanged original single-GET, required-200, no-follow policy. This saved-data projection does not re-audit the collector.",
+    "referenceInterpretation": "The operation recorded seven authenticated reference documents. The root candidate is expressly unobserved; no archive contents, full build inputs, legal clearance or custody success follow."
+  },
+  "outer": {
+    "actions": [],
+    "collector.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collector.stdout": {
+      "bytes": 3988,
+      "sha256": "f52d323541557e4e578e4c3ec1b7729e2f641b28ea30ccca7f998c4e5af5341e"
+    },
+    "collectorSHA256": "193ac79b3882d6a6cc66353e0300fc0478726bcb3878a68a50d19e11ce59260c",
+    "elapsedSeconds": 0.5672404470387846,
+    "exitCode": 1,
+    "expectedCommit": "98ad302242fcceb6c65487ebb9a3b10ee7aac415",
+    "finishedUTC": "2026-12-10T02:33:55.564833+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planSHA256": "02b6fd0c405aa8d5123cfed2e30b3522d08bdbbf14338b94c401d5c342a3bab8",
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "rootReviewSHA256": "fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03",
+    "schema": 1,
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T02:33:54.997591+00:00",
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_LIBPSL_ORIGINAL_RELEASE_ARCHIVE_GCP_R1"
+  },
+  "provider": {
+    "duration_s": 0.81,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-10T02:33:55.579103+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-10T02:33:54.770501+00:00",
+    "status": "failed",
+    "timeout_s": 660
+  },
+  "receipt": {
+    "archiveGitRevisionAsserted": false,
+    "archiveMembersExtracted": 0,
+    "controllerCommit": "98ad302242fcceb6c65487ebb9a3b10ee7aac415",
+    "controllerSHA256": "193ac79b3882d6a6cc66353e0300fc0478726bcb3878a68a50d19e11ce59260c",
+    "distributionAllowed": false,
+    "elapsedSeconds": 0.40725512302014977,
+    "errorBodyIsBoundedPrefix": false,
+    "failure": {
+      "message": "HTTP status refused without retry: 302",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-10T02:33:55.524029+00:00",
+    "maximumRequests": 1,
+    "nativeExecutions": 0,
+    "outputCreatedByThisInvocation": true,
+    "packageInstallations": 0,
+    "planSHA256": "02b6fd0c405aa8d5123cfed2e30b3522d08bdbbf14338b94c401d5c342a3bab8",
+    "productAcceptance": false,
+    "requestCount": 1,
+    "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+    "requestStartedUTC": "2026-12-10T02:33:55.306879+00:00",
+    "retries": 0,
+    "schema": 1,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "sourceGitRevision": null,
+    "sourceVersion": "0.21.5",
+    "startedUTC": "2026-12-10T02:33:55.116809+00:00",
+    "status": "FAILED",
+    "substitutions": 0,
+    "unit": "UNIT7_LIBPSL_ORIGINAL_RELEASE_ARCHIVE_GCP_R1",
+    "workElapsedSeconds": 0.4066808709176257,
+    "workFinishedUTC": "2026-12-10T02:33:55.523418+00:00"
+  },
+  "recordedClosureCount": 2,
+  "recordedClosureObservations": [
+    {
+      "atUTC": "2026-12-10T02:35:11.625130+00:00",
+      "recordedRows": []
+    },
+    {
+      "atUTC": "2026-12-10T02:35:12.640141+00:00",
+      "recordedRows": []
+    }
+  ],
+  "recordedReferenceAuthentication": {
+    "aportsRevision": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad",
+    "expectedArchiveRoot": "libpsl-0.21.5",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "libpsl",
+        "version": "0.21.5-r3"
+      }
+    ],
+    "officialRecipeResponseSHA256": "149eac6e99ec55562996d7a70cbae618e854c367fea8c7d1e11ed8112732b2c0",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "6102c2ba86d7ed7182873631307be5f8501f90ae",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "0.21.5",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "rootCloseout": {
+    "exitCode": 1,
+    "operationReceiptStatus": "FAILED",
+    "planUnchangedAfter": true,
+    "providerDurationSeconds": 0.81,
+    "providerTerminalSHA256": "8f0e97bb696aaee0637cb243854b1660af75f1c3b02546808aceb2f443ddc218",
+    "schema": 1,
+    "scope": "Only known leader/group closure; no host-wide or unknown descendant claim. Original failures and retained evidence preserved; no cleanup or reclaimed bytes. Source custody needs separate root acceptance.",
+    "signalsDelivered": 0,
+    "sourceCustodyQualified": false,
+    "sourceUnchangedAfter": true,
+    "status": "LIBPSL_ORIGINAL_OPERATION_FAILED_CLOSED"
+  },
+  "schema": 1,
+  "scope": {
+    "archiveOpenedHashedParsedOrTested": false,
+    "canonicalMutationPerformed": false,
+    "closureLimit": "Only the originally recorded owned leader/group was observed absent twice. This cohort makes no new observation or host-wide, unknown-descendant, exclusive-lease or intermediate-write claim.",
+    "gateLimit": "No new custody, legal, distribution, product, native, G0, G1 or G6 acceptance is established.",
+    "newActualDispatched": false,
+    "newSourcePolicyAuthored": false,
+    "originalFailedResultPreserved": true,
+    "projectionOnly": true,
+    "providerDurationMeaning": "The original provider and root-closeout token0.81 describes provider duration, distinct from the outer and collector elapsed times.",
+    "referenceLimit": "Reference-authentication fields are saved results from the original operation. No recipe/reference body was reread and no authenticator was called.",
+    "sourceStageLabelsPreserved": true,
+    "targetOrOriginalOperationReplayed": false
+  },
+  "state": "CLOSED_FAILED_ACTUAL_SAFE_PROJECTION_PENDING_ROOT_INTAKE",
+  "transport": {
+    "http": {
+      "entityBytesOnlyNotHTTPFraming": true,
+      "reason": "Found",
+      "redirectsFollowed": 0,
+      "status": 302
+    },
+    "retainedResponseBody": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+    }
+  }
+}

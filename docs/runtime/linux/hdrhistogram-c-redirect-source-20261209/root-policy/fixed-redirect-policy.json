@@ -1,0 +1,70 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualTestsAuthorizedByThisPolicy": false,
+  "allowedNextLocations": [
+    "https://codeload.github.com/HdrHistogram/HdrHistogram_c/tar.gz/0.12.1",
+    "https://codeload.github.com/HdrHistogram/HdrHistogram_c/tar.gz/refs/tags/0.12.1"
+  ],
+  "allowedRedirectStatus": 302,
+  "archiveRequestAuthorizedByThisPolicy": false,
+  "controlledTestHarnessMayBePrepared": true,
+  "destinationInterpretation": "These exact strings are root-chosen restrictive same-repository/version candidates. They are not observed historical Location values or provider guarantees. Follow only an actual single Location in a new qualified operation; never substitute or directly probe these targets.",
+  "distributionAllowed": false,
+  "existingHeaderBytesPerResponse": 65536,
+  "firstFailuresSuperseded": false,
+  "initialURL": "https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+  "maximumGETAttempts": 2,
+  "maximumLocationBytes": 8192,
+  "maximumRedirects": 1,
+  "newCustodyRows": 0,
+  "originalCollectorSHA256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18",
+  "preserved": {
+    "closeoutSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "memberCount": 10000,
+    "noticeBytes": 4194304,
+    "noticeFileBytes": 262144,
+    "noticeFiles": 32,
+    "originalArchiveInspector": true,
+    "originalFinalSHA512": true,
+    "originalOuter": true,
+    "originalRecipeAuthenticator": true,
+    "outerSeconds": 600,
+    "ownedBytes": 100663296,
+    "sentinelSeconds": 660,
+    "workSeconds": 570
+  },
+  "priorLocationValuesRetainedOrInferred": false,
+  "privateProviderRecord": {
+    "bytes": 41287,
+    "serialization": "Saved representation of returned web tool objects; not original provider HTTP bytes.",
+    "sha256": "a9d84927becc4d2e814c618e2aeba99b6a2457af69b1eb38c392abd4f7ee3202"
+  },
+  "productAcceptance": false,
+  "providerEvidence": [
+    {
+      "primaryPublisher": "GitHub",
+      "rootObservation": "GitHub documents a 302 archive response and a subsequent GET using Location. This supports redirect handling as a normal archive-download mechanism; it does not establish this profile's actual destination.",
+      "section": "Download a repository archive (tar)",
+      "url": "https://docs.github.com/en/rest/repos/contents"
+    },
+    {
+      "primaryPublisher": "GitHub",
+      "rootObservation": "GitHub lists codeload.github.com among GitHub-owned endpoints used for action downloads. This supports the chosen exact host; it supplies no observation of the historical failed responses.",
+      "section": "Communication requirements for GitHub-hosted runners",
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+    }
+  ],
+  "rawProviderRetrievalsPrivate": true,
+  "recordedContext": "Active integration execution; original failed attempts remain immutable.",
+  "recordedUTC": "2026-12-09T09:09:50.786766+00:00",
+  "rootMustReadAndIndependentlyReviewNewSource": true,
+  "schema": 1,
+  "sharedTransportSeconds": 120,
+  "sourceAuthorMayImplement": true,
+  "status": "ROOT_FIXED_POLICY_FOR_NEW_HDR_COLLECTOR_SOURCE_REVISION_ONLY",
+  "validation": "Require exactly one nonempty ASCII Location and exact equality to one permitted full URL before creating the next connection. No normalization, alternate, query, fragment, credentials, explicit port, whitespace or broad hostname match. First policy, network, deadline, checksum or archive failure stops."
+}

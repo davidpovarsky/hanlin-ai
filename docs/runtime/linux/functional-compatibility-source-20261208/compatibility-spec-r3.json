@@ -1,0 +1,58 @@
+{
+  "apk_tools_aports_revision": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+  "help_semantics": {
+    "all_other_command_exit": 0,
+    "fixed_help_exit": 1,
+    "global_options_source": "apk add --help",
+    "source_reference": "06d2fcf249ff45257f695d422c00aca108c4fb23:src/applet.c",
+    "source_sha256": "d8509c12a07c2344837539dc5e8a1aeebcf74d7abafa13e75600313910d93011",
+    "top_level_scope": "APK command-list only",
+    "verbosity_changes_help_scope": false
+  },
+  "input_closure_sha256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+  "limits": {
+    "build_seconds": 180,
+    "maximum_archive_bytes": 104857600,
+    "maximum_installed_bytes": 314572800,
+    "maximum_new_packages": 64,
+    "outer_seconds": 540,
+    "package_seconds": 180,
+    "root_and_boot_seconds": 45,
+    "stream_bytes": 4194304,
+    "tools_seconds": 90
+  },
+  "metadata_review_sha256": "2e6b4c2a2bd591d6ad5c793ca91d5080c676e70bdc26739111c64947a4666787",
+  "metadata_snapshot_scope": "Existing r2 original-apk update capture; main unchanged, community independently authenticated; no new fetch during preparation",
+  "prior_attempt": {
+    "receipt_commit": "9c6f7a00f1a6e65f22426d6d39f0cbd81630b097",
+    "run_id": "compatibility-0804-ff770f81-r2",
+    "status": "FAILED_CLOSED_ON_AUTHENTICATED_INDEX_DRIFT",
+    "summary_sha256": "e2d312cd635b5b6f3080135bd0b5b27a406ec0c37f6d7d46091c299c279e98f6"
+  },
+  "purpose": "internal-original0804-ordinary-compatibility",
+  "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "run_id": "compatibility-0804-ff770f81-r3",
+  "schema": 1,
+  "source_files_sha256": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "compatibility/catalog.json": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "compatibility/fixtures.json": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "compatibility/installed-rootfs.db": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "compatibility_contract.py": "aa073652b139f07cb70d0d4c1e051f004e99f0e9237459af1e1629b9db4ca8b5",
+    "compatibility_driver.py": "adececa7c4d390075f1b997d5bdf944ba2483866a5975e91fbeeeeaaf638eb26",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "source_oracle_sha256": "2684e04ed4799e5d011eb15d218fae4cc2469752f91a656a4d5c6fcd3143c7de",
+  "source_receipt_sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "status": "SOURCE_FROZEN_EXECUTION_NOT_RUN",
+  "watchdog_limits": {
+    "maximum_owned_allocated_bytes": 1073741824,
+    "maximum_owned_group_rss_bytes": 2147483648,
+    "minimum_host_free_disk_bytes": 6442450944
+  }
+}

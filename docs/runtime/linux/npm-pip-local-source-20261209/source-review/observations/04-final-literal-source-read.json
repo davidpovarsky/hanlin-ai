@@ -1,0 +1,183 @@
+{
+  "pipLiteralChanges": [
+    {
+      "after": "exact-py3-pip-local-input-custody-profile",
+      "before": "exact-musl-local-input-custody-unit6",
+      "kind": "literal",
+      "path": ".body[9].value.args[0].values[0].comparators[0]",
+      "type": "str"
+    },
+    {
+      "after": "main/py3-pip/APKBUILD",
+      "before": "main/musl/APKBUILD",
+      "kind": "literal",
+      "path": ".body[15].value.args[0].values[1].comparators[0]",
+      "type": "str"
+    },
+    {
+      "after": "py3-pip",
+      "before": "musl",
+      "kind": "literal",
+      "path": ".body[17].iter.elts[0].elts[1]",
+      "type": "str"
+    },
+    {
+      "after": "26.2.1",
+      "before": "1.2.6",
+      "kind": "literal",
+      "path": ".body[17].iter.elts[1].elts[1]",
+      "type": "str"
+    },
+    {
+      "after": "1",
+      "before": "7",
+      "kind": "literal",
+      "path": ".body[17].iter.elts[2].elts[1]",
+      "type": "str"
+    },
+    {
+      "after": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+      "before": "source=\"https://musl.libc.org/releases/musl-$pkgver.tar.gz",
+      "kind": "literal",
+      "path": ".body[23].value.args[0].values[0].comparators[0]",
+      "type": "str"
+    },
+    {
+      "after": "Exact 1 declared initial local names; no source URL or shell evaluation",
+      "before": "Exact14 declared local names; no source URL or shell evaluation",
+      "kind": "literal",
+      "path": ".body[25].value.args[1]",
+      "type": "str"
+    },
+    {
+      "after": 2,
+      "before": 15,
+      "kind": "literal",
+      "path": ".body[29].value.args[0].values[0].comparators[0]",
+      "type": "int"
+    },
+    {
+      "after": "pip-26.2.1.tar.gz",
+      "before": "musl-1.2.6.tar.gz",
+      "kind": "literal",
+      "path": ".body[29].value.args[0].values[1].comparators[0].right.elts[0]",
+      "type": "str"
+    },
+    {
+      "after": "Exact original 2 checksum rows; archive excluded",
+      "before": "Exact original15 checksum rows; archive is excluded from this unit",
+      "kind": "literal",
+      "path": ".body[29].value.args[1]",
+      "type": "str"
+    },
+    {
+      "after": "main/py3-pip/",
+      "before": "main/musl/",
+      "kind": "literal",
+      "path": ".body[32].value.elt.values[1].left",
+      "type": "str"
+    },
+    {
+      "after": "main/py3-pip/",
+      "before": "main/musl/",
+      "kind": "literal",
+      "path": ".body[32].value.elt.values[2].args[0].left",
+      "type": "str"
+    },
+    {
+      "after": "Exact frozen 1-input scope, recipe order and original SHA512",
+      "before": "Exact frozen14-input scope, recipe order and original SHA512",
+      "kind": "literal",
+      "path": ".body[33].value.args[1]",
+      "type": "str"
+    },
+    {
+      "after": "main/py3-pip/",
+      "before": "main/musl/",
+      "kind": "literal",
+      "path": ".body[35].body[3].value.args[0].values[0].comparators[0].left",
+      "type": "str"
+    },
+    {
+      "after": 1,
+      "before": 14,
+      "kind": "literal",
+      "path": ".body[37].value.values[0]",
+      "type": "int"
+    }
+  ],
+  "originalFixedHelpers": {
+    "url_for": "def url_for(path, revision):\n    return ORIGIN + API_PREFIX + urllib.parse.quote(path, safe='') + '?ref=' + revision",
+    "NoRedirect": "class NoRedirect(urllib.request.HTTPRedirectHandler):\n    def redirect_request(self, req, fp, code, msg, headers, newurl):\n        return None",
+    "arm": "def arm(deadline, request=False):\n    remaining = deadline - time.monotonic()\n    require(remaining > 0, 'Campaign deadline reached')\n    signal.setitimer(signal.ITIMER_REAL, min(REQUEST_SECONDS, remaining) if request else remaining)",
+    "immutable_blob": "def immutable_blob(path, expected, maximum):\n    spec = REFERENCE + ':' + path\n    command = ['git', 'cat-file', '-s', spec]\n    size = int(subprocess.check_output(command, cwd=REPOSITORY, timeout=10))\n    require(0 <= size <= maximum, 'Immutable reference size cap')\n    data = subprocess.check_output(['git', 'cat-file', 'blob', spec], cwd=REPOSITORY, timeout=10)\n    require(len(data) == size and sha(data) == expected, 'Immutable reference digest mismatch')\n    return data"
+  },
+  "runStringChanges": [
+    {
+      "profile": "npm",
+      "changes": [
+        {
+          "after": "npm",
+          "before": "musl",
+          "kind": "literal",
+          "path": ".body[18].body[4].body[2].value.values[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact 2-file completion required",
+          "before": "Exact14-file completion required",
+          "kind": "literal",
+          "path": ".body[18].body[5].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[18].body[7].value",
+          "type": "str"
+        },
+        {
+          "after": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[19].value.test.comparators[0]",
+          "type": "str"
+        }
+      ]
+    },
+    {
+      "profile": "py3-pip",
+      "changes": [
+        {
+          "after": "py3-pip",
+          "before": "musl",
+          "kind": "literal",
+          "path": ".body[18].body[4].body[2].value.values[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact 1-file completion required",
+          "before": "Exact14-file completion required",
+          "kind": "literal",
+          "path": ".body[18].body[5].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[18].body[7].value",
+          "type": "str"
+        },
+        {
+          "after": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[19].value.test.comparators[0]",
+          "type": "str"
+        }
+      ]
+    }
+  ]
+}

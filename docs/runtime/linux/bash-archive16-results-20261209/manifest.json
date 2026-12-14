@@ -1,0 +1,107 @@
+{
+  "archiveBodyIncluded": false,
+  "files": [
+    {
+      "bytes": 3279,
+      "path": "README.md",
+      "sha256": "4228e4e7698ba25f6bbc13922f781f2aa657f3ef6e47b3cfbcf9a879c6f673e9"
+    },
+    {
+      "bytes": 7003,
+      "path": "canonical-source-references.json",
+      "sha256": "b9346ca8813502edf25d16acde244763535eb565df5cae9326169e11a5595278"
+    },
+    {
+      "bytes": 326401,
+      "path": "capture/members.jsonl",
+      "sha256": "029a67ae60b8f00f81377bdd6336ff05dda29cd397b24e95354a33f7153b6383"
+    },
+    {
+      "bytes": 4848,
+      "path": "capture/notice-text/0000.txt",
+      "sha256": "0dda3f5817ac4d88c4cc17ecbe42f05223db368fb353d88e01fcb7259a50fe07"
+    },
+    {
+      "bytes": 35147,
+      "path": "capture/notice-text/0001.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "bytes": 35147,
+      "path": "capture/notice-text/0002.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "bytes": 35281,
+      "path": "capture/notice-text/0003.txt",
+      "sha256": "5908bd3b6f430bffa4f8a20290eebdd933b62e2213908b83da1230355f3e9c1a"
+    },
+    {
+      "bytes": 367,
+      "path": "capture/notice-text/0004.txt",
+      "sha256": "e649815d1b6becdc545dda87c91f1b65497ddf6461240b904b2d8511a63476fb"
+    },
+    {
+      "bytes": 9127,
+      "path": "capture/receipt-projection.json",
+      "sha256": "a80146308ad703042516440748adeec9fa045cdf0350995ccec585c7f6563e95"
+    },
+    {
+      "bytes": 3703,
+      "path": "closure.json",
+      "sha256": "c746b0b682b2a93e97dc4c02f35bf9b951dadfbf2fb67733e1d9854f6cdd1eb4"
+    },
+    {
+      "bytes": 2444,
+      "path": "dispatch/authorization-projection.json",
+      "sha256": "f964e29f4c225a573993a9bfcfa752197b53b292d31925aa4bf61db0407471f7"
+    },
+    {
+      "bytes": 758,
+      "path": "dispatch/outer-intent-projection.json",
+      "sha256": "c056b6f81cfa2593f9eb939c662f8b5881bd94015ef2d02a5290e2ca72326923"
+    },
+    {
+      "bytes": 988,
+      "path": "dispatch/outer-result-projection.json",
+      "sha256": "ed8614b10aba00f2f07a50163fc2d982ed12f08943bb37bfc6c1e5a8c51e4eda"
+    },
+    {
+      "bytes": 2580,
+      "path": "dispatch/root-closeout-projection.json",
+      "sha256": "76ed083707678f8fe2e1165a60d85480de9614e0246647bfe9a10e1102864d73"
+    },
+    {
+      "bytes": 456,
+      "path": "dispatch/terminal-projection.json",
+      "sha256": "9d0d4952ce29911d2fcf9c69c061499f0111854f5a0301573a1cd551c02a7adb"
+    },
+    {
+      "bytes": 2146,
+      "path": "inventory-and-notices.json",
+      "sha256": "3e3168ec805f2ebc88c52469e009602fee72a2f8e694aea7e4a116c4258eb21d"
+    },
+    {
+      "bytes": 7201,
+      "path": "ledger-delta.json",
+      "sha256": "8a77439cac0856f00c3491793d6ee0fa8c3fb3137d27418d5644c7dec16472f3"
+    },
+    {
+      "bytes": 6505,
+      "path": "private-record-identities.json",
+      "sha256": "185175c76a5a500c031f377211c8f2d9ca60331e5a89dcdf389217d7a62864f5"
+    },
+    {
+      "bytes": 119572,
+      "path": "projection-correspondence.json",
+      "sha256": "910e4a42cbaa8a71636a17d382565a71197fb32c6aee7dd6d344af8f4ee902b7"
+    }
+  ],
+  "payloadBytes": 602953,
+  "payloadFiles": 19,
+  "privateOriginalRecordsExcluded": true,
+  "safeBaseCommit": "92485b640febebe27817afc65f80af9f311cddae",
+  "schema": 1,
+  "scope": "Bash16 saved original success, safe public text only",
+  "status": "PENDING_INDEPENDENT_RESULT_REVIEW_AND_ROOT_INTAKE"
+}

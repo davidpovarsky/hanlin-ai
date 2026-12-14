@@ -1,0 +1,282 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G4Complete": false,
+  "actualJobID": "job_9b9bca3f482e",
+  "actualPasses": 2,
+  "actualTests": 2,
+  "all12OriginalActualRawReceiptsStayPrivate": true,
+  "derivedDesktopPasses": 15,
+  "distributionAllowed": false,
+  "exactDeclaredVersionAcceptance": false,
+  "executedRootCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+  "files": [
+    {
+      "bytes": 3175,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/README.md",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/README.md",
+      "sha256": "082a3b321fb871791354ab2e8d13de95549c5ffce748351622e8f9c57a285130"
+    },
+    {
+      "bytes": 1034,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/command-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/command-projection.json",
+      "sha256": "b0e2a3de843992c733f10f1373f24a5ae5ba06a5cb4018813dd3cba6b6843973"
+    },
+    {
+      "bytes": 1019,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/environment-names-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/environment-names-projection.json",
+      "sha256": "dbfddb8a0a7895ea2d09b45e72cfda7e5dedff523f9687eaa75df5aa79bbbb4d"
+    },
+    {
+      "bytes": 2043,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/intent-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/intent-projection.json",
+      "sha256": "d3b7da999a84e43bd66ac647de12c1dfa642751a645d5d85c0aa72382fe24f06"
+    },
+    {
+      "bytes": 2791,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/operation-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/operation-projection.json",
+      "sha256": "1ebd1da3535d1c85a05612b18928d936f7ef244be424f8f3955fb0c956351ba5"
+    },
+    {
+      "bytes": 1636,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/resource-samples-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/resource-samples-projection.json",
+      "sha256": "6501e340dffbe01e3857dadae25db7765f341ecc2d06243c1fec648c2597c4cd"
+    },
+    {
+      "bytes": 1696,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/resource-summary-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/resource-summary-projection.json",
+      "sha256": "e5e7308271ef491d1604525f885e708c85deec174dbc108dcac51f73c49e4d77"
+    },
+    {
+      "bytes": 1889,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/tap-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/tap-projection.json",
+      "sha256": "ac7ada2b6745188bd397e395b360b8d8a119e0c75b23d8380aa7060d6b7ed92c"
+    },
+    {
+      "bytes": 988,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/actual/terminal-projection.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/actual/terminal-projection.json",
+      "sha256": "0406b511b826f25a8b725d7c3cec1da209b35e97c7dc7a9ee4810e578b45074c"
+    },
+    {
+      "bytes": 1905,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/closure.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/closure.json",
+      "sha256": "ba7f317375b8b57b379cdc5cce9dce938bd6b998084863f65dbc68f982be7280"
+    },
+    {
+      "bytes": 18031,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/evidence-custody.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/evidence-custody.json",
+      "sha256": "b5cb194147beda0ce2a1b097e98cd4d94c9ff6205a2fa95fb85a74975e1b2332"
+    },
+    {
+      "bytes": 4082,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/PLAN.md",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/PLAN.md",
+      "sha256": "2d7dde93d8c754343e7b16edc271edd9043ba7d0be41796e06e0fa3bd5a006b6"
+    },
+    {
+      "bytes": 1247,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/input-bindings.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/input-bindings.json",
+      "sha256": "61353daccd19b9e601727f48056a262ca4e5ac971e4a269bff6615c4b1dee5c4"
+    },
+    {
+      "bytes": 6144,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/invocation-delta.patch",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/invocation-delta.patch",
+      "sha256": "94728600b56eaa3885d1b4c743912957a3e0ef1d877207ae0863e92132a08802"
+    },
+    {
+      "bytes": 7048,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/invocation.py",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/invocation.py",
+      "sha256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62"
+    },
+    {
+      "bytes": 1234,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/manifest.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/manifest.json",
+      "sha256": "3f9973f2e0c5530c1599eccca20002f9917bb6ed4a178c9c85acb95ef8099d00"
+    },
+    {
+      "bytes": 7081,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/original-invocation.py.txt",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/original-invocation.py.txt",
+      "sha256": "ce7f2d98c1860489f8f534639cd045cd9f497b295379153bb2fc2a5ad61c44dd"
+    },
+    {
+      "bytes": 1277,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/profile.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/profile.json",
+      "sha256": "118edd50092fb2a0caf4b919ef87ebed28772098d105fad51dfb32bc219e5de6"
+    },
+    {
+      "bytes": 4267,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/reuse-analysis.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/invocation-preparation/reuse-analysis.json",
+      "sha256": "039a1fadfd05e4f9df700fc7e3da56975f00c55aa8fed0db782c1e76b2152438"
+    },
+    {
+      "bytes": 911,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/privacy.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/privacy.json",
+      "sha256": "7730c159154c7b7d05416c073cd7fbf5fea7a7073ef2750579dd966c6738fec3"
+    },
+    {
+      "bytes": 14843,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/review-sources/result-review-reader.py.txt",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/review-sources/result-review-reader.py.txt",
+      "sha256": "c1d76e3773e928148cd083a14a3648cfd8c8b9290d15d024f2f47e0090768c54"
+    },
+    {
+      "bytes": 10349,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/review.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/review.json",
+      "sha256": "f0b9b7c9eb88d6a4a00ce5721a86723403f6dd81d27ee63d9229d5be8bb475ad"
+    },
+    {
+      "bytes": 5156,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/root-authorization/authorization-source.py",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/root-authorization/authorization-source.py",
+      "sha256": "c78be7d6cd058490cda0f42640acca0a4abe5d4b6551003f9f95a332373716d8"
+    },
+    {
+      "bytes": 5089,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/root-authorization/authorization.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/root-authorization/authorization.json",
+      "sha256": "a7125599f3c564877da850bcb4a6cf7d3c21a625092c29a53665e45b87777065"
+    },
+    {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/root-authorization/memory.stderr",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/root-authorization/memory.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/root-authorization/memory.stdout",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/root-authorization/memory.stdout",
+      "sha256": "da41f4c03243190457bf04832170d9945258302344f8dac6bb732bc66f2e210f"
+    },
+    {
+      "bytes": 1254,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/root-authorization/read-history.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/root-authorization/read-history.json",
+      "sha256": "ba8f51557e4055af30067d941cbb0842a6665d04b13cc2f375208310e08cceae"
+    },
+    {
+      "bytes": 4956,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/source-qualification/README.md",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/source-qualification/README.md",
+      "sha256": "8c2dfcd0bbc13917ca606c197a05deb303782304f9385260bb5dc8bba996b2f5"
+    },
+    {
+      "bytes": 7435,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/source-qualification/input-bindings.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/source-qualification/input-bindings.json",
+      "sha256": "bb09a07dd1b23580229e36b1ef00755f549a2b9df52b1b922d5aac4cc92f86f3"
+    },
+    {
+      "bytes": 948,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/source-qualification/manifest.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/source-qualification/manifest.json",
+      "sha256": "7833f5835606e42e2f751d20490e0b23605f7544eadda137bb391bee5fa051a0"
+    },
+    {
+      "bytes": 2656,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/source-qualification/proposed-profile.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/source-qualification/proposed-profile.json",
+      "sha256": "96a6233395b8fa26b5fbf78879456a15688e3582a04e772b9105a9dc90fab590"
+    },
+    {
+      "bytes": 21921,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/source-qualification/qualification.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/source-qualification/qualification.json",
+      "sha256": "8dca72d85da4273539f1972c672bc37539db07459cdb0d728965cf58a309cafe"
+    },
+    {
+      "bytes": 732,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/source-qualification/read-history.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/source-qualification/read-history.json",
+      "sha256": "5c59f39ef5a16a2f8f0575e791d3f39d707d448ff6ca21c7384df291dc142c76"
+    },
+    {
+      "bytes": 5822,
+      "origin": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/manifest.json",
+      "path": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/manifest.json",
+      "sha256": "e2c288bad5ca657b475607764a84b3126394ec1d0de716c475b23f45bbf4244e"
+    }
+  ],
+  "independentReviewSHA256": "f0b9b7c9eb88d6a4a00ce5721a86723403f6dd81d27ee63d9229d5be8bb475ad",
+  "networkOrProcessProbe": false,
+  "normalFixtureHostClosures": [
+    {
+      "actualPidRetainedPrivately": true,
+      "closed": true,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "fixtureOrdinal": 1,
+      "forced": false,
+      "signals": [
+        {
+          "accepted": true,
+          "signal": "SIGTERM"
+        }
+      ],
+      "spawnError": null
+    },
+    {
+      "actualPidRetainedPrivately": true,
+      "closed": true,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "fixtureOrdinal": 2,
+      "forced": false,
+      "signals": [
+        {
+          "accepted": true,
+          "signal": "SIGTERM"
+        }
+      ],
+      "spawnError": null
+    }
+  ],
+  "overviewChanges": [
+    {
+      "afterSHA256": "ade11b9f37de5085817ab0bb021594c9eb14e327bc608f20fb220ab8e8337698",
+      "beforeSHA256": "89013fb5f5fe3d901e26096907349177849ddec57b9b3b89614a86d0d191522f",
+      "path": "docs/runtime/linux/README.md"
+    },
+    {
+      "afterSHA256": "3aa4df248a41520d71273c982fcbe780ab500fa72559d4573c49d58c5232c425",
+      "beforeSHA256": "3ea9bf88bf15a0fd2fa3e150b2fb5300d5b469765bdef9741e88ac4ee0ff24f5",
+      "path": "docs/runtime/linux/admission-status.json"
+    }
+  ],
+  "parentRootCommit": "c1e4964f714a7ebecd442660f052295ef9555aed",
+  "payloadBytes": 150769,
+  "payloadFiles": 34,
+  "preservedHistoricalStartedNotRunAndReaderErrorRecords": true,
+  "previousDesktopPasses": 13,
+  "productAcceptance": false,
+  "publicManifestSHA256": "e2c288bad5ca657b475607764a84b3126394ec1d0de716c475b23f45bbf4244e",
+  "resourceSamplingLimitation": "Both samples contain only the test-runner leader. Neither of the two fixture Host children appears in the samples; known_descendants is empty. Fixture TAP exit diagnostics supply their scoped closure observations. No process-tree-wide clearance or memory peak is inferred.",
+  "retainedUTC": "2026-12-09T03:24:10.921544+00:00",
+  "runtimeOrTestReplay": false,
+  "schema": 1,
+  "sourceAndLockAfterEvidence": "The exact executed controller asserts the same lock SHA after bind_source and before status PASS. There is no separately emitted after-lock hash receipt.",
+  "status": "TWO_ORIGINAL_MCP_EVENT_STREAM_RESULTS_AND_REVIEW_CANONICALLY_RETAINED"
+}

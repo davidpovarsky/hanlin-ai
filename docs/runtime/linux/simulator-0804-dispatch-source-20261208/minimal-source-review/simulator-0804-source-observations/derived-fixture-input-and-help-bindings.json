@@ -1,0 +1,43 @@
+{
+  "all10PreparationManifestEntriesMatchFrozenBlobReads": true,
+  "atUTC": "2026-12-08T21:19:13.623212+00:00",
+  "candidateAssetAndDonorReceiptBindings": [
+    {
+      "archiveSHA256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "freshBinaryRehashByReviewer": false,
+      "inheritedReceiptBindingMatches": true,
+      "name": "LibSwipterm",
+      "simulatorMember": "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+      "simulatorMemberSHA256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33"
+    },
+    {
+      "archiveSHA256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "freshBinaryRehashByReviewer": false,
+      "inheritedReceiptBindingMatches": true,
+      "name": "LibSwiptermKernel",
+      "simulatorMember": "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "simulatorMemberSHA256": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037"
+    }
+  ],
+  "commit": "abade5a72962d76d5dcf4ca37752c90564465864",
+  "dispatcherImplementationNotInReviewedCommit": true,
+  "expected11PassedLabelsEqualOriginalFixture": [
+    "rootfs_hash",
+    "jitless",
+    "rootfs_install",
+    "native_boot",
+    "process_pty_exit",
+    "file_roundtrip",
+    "host_mount_boundary",
+    "cancel_process",
+    "suspend_resume",
+    "shutdown",
+    "simulator_poc"
+  ],
+  "historicalBaselineManifestLockAndTestByteIdentical": true,
+  "noTestResolveBuildBootDownloadOrSignatureExecution": true,
+  "retainedHelpMetadataAndSelectedLinesMatchRawHelp": true,
+  "schema": "hanlin.read-only-simulator0804-plan-binding/1",
+  "singleRevisionReplacementOnly": true,
+  "skipPackageUpdatesIsNotGeneralNetworkDenial": true
+}

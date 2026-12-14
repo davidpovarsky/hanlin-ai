@@ -1,0 +1,5 @@
+# Root acceptance of the original GNU12 source bytes
+
+Twelve disjoint original source-text identities advance222 to234 of266 literal checksum rows, leaving32 unresolved. The29-file frozen result and exact independent retained-result review are copied unchanged. The two separately authorized original operations returned12 HTTP200 bodies,25,898 bytes, all matching the retained recipes. All58 captured payload identities are accounted for without exposing raw runtime records. The source-time204, qualification202 and preflight-only assertion stop remain historical. The original pending result labels are preserved; this additive root receipt records acceptance.
+
+This intake reuses the independent full correspondence/set/privacy proof and verifies exact safe Git blobs, manifests and twelve body hashes. No original operation, archive parse, process query, test or native workload ran. Source-byte custody does not establish patch application, remote immutable Git provenance, complete corresponding source or notices, source-to-binary equivalence, security or legal clearance, product/device acceptance or distribution permission. G0/G1/G6 remain open.

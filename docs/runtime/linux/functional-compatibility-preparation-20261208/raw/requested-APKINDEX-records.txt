@@ -1,0 +1,112 @@
+C:Q1qSqGTv5237WXCuw+tr0GAdBIYl0=
+P:bash
+V:5.3.9-r2
+A:aarch64
+S:542094
+I:3563731
+T:The GNU Bourne Again shell
+U:https://www.gnu.org/software/bash/bash.html
+L:GPL-3.0-or-later
+o:bash
+m:Natanael Copa <ncopa@alpinelinux.org>
+t:1789452462
+c:052899da729dfcd14a202ddd63e5d5cc5e2fb533
+D:/bin/sh so:libc.musl-aarch64.so.1 so:libreadline.so.8
+p:cmd:bash=5.3.9-r2
+
+C:Q1laTPQ5DOiYX6Xecoawz6h1ehLH8=
+P:git
+V:2.56.1-r0
+A:aarch64
+S:3771020
+I:7592096
+T:Distributed version control system
+U:https://www.git-scm.com/
+L:GPL-2.0-only
+o:git
+m:Natanael Copa <ncopa@alpinelinux.org>
+t:1794350194
+c:f2a107417b574d025cbde2a6631fbc54017d6a85
+D:so:libc.musl-aarch64.so.1 so:libcurl.so.4 so:libexpat.so.1 so:libpcre2-8.so.0 so:libz.so.1
+p:cmd:git-receive-pack=2.56.1-r0 cmd:git-shell=2.56.1-r0 cmd:git-upload-archive=2.56.1-r0 cmd:git-upload-pack=2.56.1-r0 cmd:git=2.56.1-r0
+
+C:Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=
+P:icu-data-full
+V:78.3-r0
+A:aarch64
+S:12731144
+I:33107232
+T:Full ICU data
+U:https://icu.unicode.org/
+L:ICU
+o:icu
+m:Natanael Copa <ncopa@alpinelinux.org>
+t:1795016271
+c:272562d96b1c5b44645b90b79985b1e9530fa1e3
+k:10
+p:icu-data=78.3-r0
+
+C:Q1xwe8tQV158NjlZmlTRSqsW9E4/M=
+P:nodejs
+V:26.13.1-r1
+A:aarch64
+S:21441791
+I:58153648
+T:JavaScript runtime built on V8 engine - LTS version
+U:https://nodejs.org/
+L:MIT
+o:nodejs
+m:Jakub Jirutka <jakub@jirutka.cz>
+t:1796075652
+c:6bdcbceabf866c50d9253a5294be9cbe946b4288
+k:100
+D:ca-certificates /bin/sh so:libada.so.4 so:libbrotlidec.so.1 so:libbrotlienc.so.1 so:libc.musl-aarch64.so.1 so:libcares.so.2 so:libcrypto.so.3 so:libffi.so.8 so:libgcc_s.so.1 so:libhdr_histogram.so.6 so:libicui18n.so.78 so:libicuuc.so.78 so:libllhttp.so.9.4 so:libnghttp2.so.14 so:libsimdjson.so.37 so:libsimdutf.so.38 so:libsqlite3.so.0 so:libssl.so.3 so:libstdc++.so.6 so:libz.so.1 so:libzstd.so.1
+p:nodejs-lts=26.13.1-r1 cmd:node=26.13.1-r1
+
+C:Q1YCRlnFzJ8DWL800XdqB8SGwUdOw=
+P:npm
+V:12.2.3-r0
+A:aarch64
+S:2428162
+I:8833979
+T:The package manager for JavaScript
+U:https://www.npmjs.com/
+L:Artistic-2.0
+o:npm
+m:Jakub Jirutka <jakub@jirutka.cz>
+t:1796116890
+c:1f81e150c97ef27dfe07a8739fc128dc3bdab4c9
+D:nodejs
+p:cmd:node-gyp=12.2.3-r0 cmd:npm=12.2.3-r0 cmd:npx=12.2.3-r0
+
+C:Q1nXs5QxL0DGU6F+7Lt/RIS+2EGPw=
+P:py3-pip
+V:26.2.1-r1
+A:aarch64
+S:1672644
+I:5667068
+T:Tool for installing and managing Python packages
+U:https://pip.pypa.io
+L:MIT
+o:py3-pip
+m:Achill Gilgenast <achill@achill.org>
+t:1795217299
+c:f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0
+D:python3 python3~3.14
+p:py-pip=26.2.1-r1 cmd:pip3=26.2.1-r1 cmd:pip=26.2.1-r1 py3.14:pip=26.2.1-r1
+
+C:Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=
+P:python3
+V:3.14.10-r1
+A:aarch64
+S:8394781
+I:26403910
+T:High-level scripting language
+U:https://www.python.org/
+L:PSF-2.0
+o:python3
+m:Natanael Copa <ncopa@alpinelinux.org>
+t:1793094784
+c:576bdecb74452b7f9dbc0b7086d746880bf1afc6
+D:libssl3>=3.3.0 libexpat>=2.9.0 so:libbz2.so.1 so:libc.musl-aarch64.so.1 so:libcrypto.so.3 so:libexpat.so.1 so:libffi.so.8 so:liblzma.so.5 so:libmpdec.so.4 so:libncursesw.so.6 so:libpanelw.so.6 so:libreadline.so.8 so:libsqlite3.so.0 so:libssl.so.3 so:libz.so.1
+p:pythonispython3=3.14.10-r1 cmd:pydoc3.14=3.14.10-r1 cmd:pydoc3=3.14.10-r1 cmd:python3.14=3.14.10-r1 cmd:python3=3.14.10-r1 cmd:python=3.14.10-r1 so:libpython3.14.so.1.0=1.0 so:libpython3.so=0

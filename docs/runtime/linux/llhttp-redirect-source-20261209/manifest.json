@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "bytes": 4350,
+      "path": "README.md",
+      "sha256": "6dee71b6a9bccc04473005d6c3ebaa8968ffaae5299d689cbeb35e0d88878dc6"
+    },
+    {
+      "bytes": 38663,
+      "path": "collect_llhttp_source.py",
+      "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+    },
+    {
+      "bytes": 16812,
+      "path": "collector-delta.patch",
+      "sha256": "42f1688db2c25605d3896cec7f3a6896a66d52be3d2c4663aed4a4c46f0108fa"
+    },
+    {
+      "bytes": 3555,
+      "path": "fixture-reuse.json",
+      "sha256": "93c164458add2f34b8065da32fa5f1bf5c32f0da0a155c8b501887a695355c66"
+    },
+    {
+      "bytes": 6226,
+      "path": "inherited-source-scope.json",
+      "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+    },
+    {
+      "bytes": 5422,
+      "path": "lineage.json",
+      "sha256": "8bc13739321ec068cc667de92a50fe12ad1cc26871dd103d43e4eb67396c1e2d"
+    },
+    {
+      "bytes": 750,
+      "path": "no-run-qualification.json",
+      "sha256": "c57478189c4476b0c074adb184bdb6a589fbbef1188758bf210e725bb299ce39"
+    },
+    {
+      "bytes": 13410,
+      "path": "plan.json",
+      "sha256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7"
+    },
+    {
+      "bytes": 900,
+      "path": "preparation.json",
+      "sha256": "c246e7a97b734419857cc3c66379376cf60ee702a46a6d035712981ede96f8ca"
+    },
+    {
+      "bytes": 2698,
+      "path": "reference-bindings.json",
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+    },
+    {
+      "bytes": 8571,
+      "path": "reuse-analysis.json",
+      "sha256": "b672984ba87618511da7e7d6e61f1fb2505b7be8191b5c4d3a642202ee2a9b1b"
+    },
+    {
+      "bytes": 3642,
+      "path": "root-policy/llhttp-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    },
+    {
+      "bytes": 4228,
+      "path": "source-scope.json",
+      "sha256": "d5b7d70d6f7e4602152d75ffbc6b6d3c7d7cb0c4f7c05b19daff8440db83307a"
+    },
+    {
+      "bytes": 1860,
+      "path": "transport-delta.patch",
+      "sha256": "832dfe81fe82ae1ecab95112f34d4c716e9a0abda9634e2382efdc607d340515"
+    }
+  ],
+  "schema": 1,
+  "sourceOnly": true
+}

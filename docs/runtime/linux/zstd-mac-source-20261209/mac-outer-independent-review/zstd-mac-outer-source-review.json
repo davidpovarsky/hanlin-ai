@@ -1,0 +1,218 @@
+{
+  "actions": {
+    "archiveBodyReadsOrParses": 0,
+    "authenticatorCalls": 0,
+    "canonicalMutations": 0,
+    "futurePathProbes": 0,
+    "networkRequests": 0,
+    "resourceOrProcessQueries": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "boundary": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualAuthorized": false,
+    "archiveFitOrNoticeSuccessObserved": false,
+    "automaticExecutionFromAdaFailure": false,
+    "distributionAllowed": false,
+    "historicalNOT_RUNPendingLabelsPreserved": true,
+    "oldAdaFailurePreserved": true,
+    "productAcceptance": false,
+    "resourceFloorOrCurrentCapacityMeasured": false,
+    "rootArchiveFloorGiB": 18,
+    "rootSoleAdmissionAndDispatcher": true,
+    "sourceOnly": true,
+    "sourceTimeCustody": {
+      "accepted": 237,
+      "added": 0,
+      "total": 266,
+      "unresolved": 29
+    }
+  },
+  "conclusion": "NO_BLOCKING_SOURCE_FINDINGS",
+  "controls": {
+    "additionalAdaRetainedNoticeExceptionsImported": false,
+    "childWaitSeconds": 600,
+    "external660ImplementedByOuter": false,
+    "externalQualification": "Root owns binding and admission of the external invocation. This static wrapper review is not execution authority or a live cleanup observation.",
+    "interpreter": "Original Xcode Python 3",
+    "killGraceSeconds": 5,
+    "minimalEnvironmentAndArgvUnchanged": true,
+    "nicePriority": 19,
+    "normalExitAndBeforeAfterSourcePlanChecksUnchanged": true,
+    "originalCollectorBounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 2,
+      "maximumInventoryBytes": 8388608,
+      "maximumLocationBytes": 8192,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedPaths": 100,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 1,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "unchangedFreeSpaceMarginBytes": 67108864,
+      "workDeadlineSeconds": 570
+    },
+    "originalNoticeAndArchiveGuardsUnchanged": true,
+    "ownedProcessGroupAndNewSessionChecksUnchanged": true,
+    "proposedExternalInvocationSeconds": 660,
+    "retries": 0,
+    "stdoutStderrCaptureAndResultSuffixUnchanged": true,
+    "termGraceSeconds": 10
+  },
+  "findings": [],
+  "identityBindings": {
+    "absoluteDeltaOperandPurePathProof": true,
+    "actualClosedPeerBytesAndDigestVerified": true,
+    "actualPeerDigestBoundAtTwoSites": true,
+    "noFuturePathProbe": true,
+    "qualification": "The wrapper binds the exact closed profile review, collector, plan and delta. Its original review.parent / absolute-path operand resolves to the frozen source delta by pure path semantics; no future filesystem path was inspected.",
+    "sourceCommitCollectorPlanAndDeltaHashesExact": true,
+    "sourceOutputAndOuterPathsDistinct": true,
+    "workSourceOutputOuterAndUnitAgreeWithFrozenPlan": true
+  },
+  "privacy": {
+    "publicClosedSourcePeerBundleDuplicated": false,
+    "publicContent": "Exact identities and independently derived scope/proof summaries only.",
+    "rawOperationalWrapperEnvironmentArgumentAndPathJournalPrivate": true
+  },
+  "profile": "zstd",
+  "referenceControlScope": {
+    "earlierControlResultInferred": false,
+    "earlierFourProfileMacControlsCoverThisProfile": false,
+    "newTwoCaseHarnessReviewedOrExecutedHere": false,
+    "newTwoCaseHarnessSeparate": true,
+    "scope": "No positive Brotli/Zstd Mac reference authentication is claimed from these frozen records. The separately assigned two-case harness and any later actual result remain distinct evidence.",
+    "stateInFrozenSourceAndOuterMetadata": "NOT_RUN_FOR_THIS_PROFILE"
+  },
+  "remainingPrerequisites": [
+    "Root reads the exact outer and peer and independently admits the current owners/resources and external invocation.",
+    "Any reference-control or actual collector result must be separately observed and reviewed; this source-only decision grants none.",
+    "The original parser, notice and finite resource limits may still refuse a future operation. Only root can accept a later retained result or change custody."
+  ],
+  "reusedEvidence": {
+    "closedMechanismSuccessorPeer": {
+      "bytes": 10123,
+      "profile": "simdjson",
+      "sha256": "ddc4328f46878bbf0995cce1570af9edbd8027d45a6bf04602255b6a7a9ba5bd"
+    },
+    "closedOriginalAdaOuterPeer": {
+      "bytes": 11416,
+      "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+    },
+    "originalReferenceAuthenticationRepeated": false,
+    "originalTransportOrParserAuditRepeated": false,
+    "profileSourceAuditRepeated": false
+  },
+  "review": "Independent fixed original UNIT7 Mac outer source binding",
+  "reviewedChange": {
+    "allOtherStringNodesExact": true,
+    "argvAndEnvironmentExpressionsByteExact": true,
+    "bothDeltasAndLiteralJournalsIndependentlyRecomputed": true,
+    "changedStringSites": 13,
+    "classes": [
+      "repository",
+      "collector relative path",
+      "expected source HEAD",
+      "collector SHA256",
+      "plan SHA256",
+      "new output",
+      "new outer directory",
+      "closed profile-peer path",
+      "source-delta path",
+      "actual closed peer SHA256 at two sites",
+      "delta SHA256",
+      "receipt unit"
+    ],
+    "fullInverseToAda": {
+      "bytes": 4463,
+      "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+    },
+    "fullInverseToUNIT7": {
+      "bytes": 4355,
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    "importsExact": true,
+    "literalClasses": 12,
+    "noNewRunnerOrControlFlow": true,
+    "nonStringASTExact": true,
+    "nonStringConstantsExact": 24,
+    "processSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    }
+  },
+  "reviewerEvidence": {
+    "authorIndex": {
+      "bytes": 8933,
+      "sha256": "ed3769cc7a1aa0951313d87e000522c8df6195034533ec78f4a5f82dd290136a"
+    },
+    "independentObservation": {
+      "bytes": 8266,
+      "sha256": "2432761748f4e17386fff2993230824fb08fdd7d035cb04a79e0d8d8d3b8f283"
+    },
+    "readerFailuresDuringThisReview": 0,
+    "sourceAndPreparationsMutated": false,
+    "sourceSnapshot": {
+      "bytes": 245143,
+      "sha256": "739bc7f217ea3d92bf49fccfda1e3ba03ae4863a8304cc04c2fa22bb7552c60e"
+    }
+  },
+  "schema": 1,
+  "state": "CLOSED_SOURCE_ONLY_PEER",
+  "subject": {
+    "actualClosedSourcePeer": {
+      "bytes": 17603,
+      "sha256": "e8309d135852fb14d90fa4986e943fa85aeb9c7923ad031580958fa44cea8544"
+    },
+    "authorFreeze": {
+      "bytes": 4457,
+      "sha256": "00f7837f6ade0c83cb3215a46eb2ca478092e15729f7a2e58cda597cb3875bb9"
+    },
+    "authorPublicBytes": 16497,
+    "authorPublicFiles": 8,
+    "authorPublicManifest": {
+      "bytes": 1215,
+      "sha256": "a71fe1852903868305887913c3ab905cb7fbc4e7915505833e41362452b0cb98"
+    },
+    "collector": {
+      "bytes": 38541,
+      "gitBlobID": "d1c0cfb9bb5956c07b7736481f46e7d6248ee6d9",
+      "sha256": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db"
+    },
+    "outer": {
+      "bytes": 4473,
+      "sha256": "b918b5ff843c4ccb20e7638402c736c6afb9ac987c9674e21d7ad7c7b4de50b6"
+    },
+    "plan": {
+      "bytes": 10086,
+      "gitBlobID": "a8db3558f854e489f54fc39ddaf76325f29019a7",
+      "sha256": "87e60dc2e69d8f9093b618ad82e1f1878e460da06ad1f601db83da92591ab4d1"
+    },
+    "sourceCommit": "cddc851f4ead9f43a48f3e1101f2efd71110cbf9",
+    "sourceDelta": {
+      "bytes": 1435,
+      "gitBlobID": "e4e7b176daf99ce10ea768947241503d2efa4642",
+      "sha256": "96a4acf2e898838ba1d531242ab000ac4732eeefc3323900d187f6c3f754dee6"
+    },
+    "sourceManifest": {
+      "bytes": 3084,
+      "gitBlobID": "46b8d0519e96f1a3e16a24a672dbaf9af307208e",
+      "sha256": "44e2de0c34cf662a1df8fe239be4aad6689e0c09c6aed4c4f0f65e6c891ec918"
+    },
+    "sourceParent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+    "sourcePrefix": "docs/runtime/linux/zstd-mac-source-20261209"
+  }
+}

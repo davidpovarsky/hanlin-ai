@@ -1,0 +1,133 @@
+{
+  "actualFrozenPlanAndReferencesMatchCanonicalIntake": true,
+  "actualReviewAndOuterIdentitiesMatchAuthorizationAndIntake": true,
+  "canonicalMetadata": [
+    {
+      "bytes": 11703,
+      "gitBlobID": "c2ae533d5c8b8480235a5ae198f9feb11b67dd79",
+      "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+      "name": "source-root-intake.json",
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/root-intake.json",
+      "sha256": "c3f0ab208816c84cf2ebd2f48df1bf0227e5f928703ec9aa22969ee6f537d4ba"
+    },
+    {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+      "name": "current237-authority.json",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    {
+      "bytes": 2182,
+      "gitBlobID": "757ebe54a4eb67660f3410c961e7f82297e98228",
+      "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+      "name": "historical-pip302-closure.json",
+      "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/closure.json",
+      "sha256": "e9a472cbba91db5a3bb4cf378e1ba5704ec3081a9aae496b04bbab43167bff5f"
+    }
+  ],
+  "frozenResultBaseCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+  "frozenSourceBindings": {
+    "collect_py3_pip_source.py": {
+      "bytes": 37764,
+      "origin": {
+        "commit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+        "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77"
+      },
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+      "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+    },
+    "collector-delta.patch": {
+      "bytes": 16773,
+      "origin": {
+        "commit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+        "gitBlobID": "b25e6fcf58fec2accb71acde317cfa130ba1a2a8"
+      },
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collector-delta.patch",
+      "sha256": "f0e8e2c1143a900a41a0e1acdc4c8d081b846f3a0db43c5ab1d57ee15ffc3c5e"
+    },
+    "plan.json": {
+      "bytes": 15426,
+      "origin": {
+        "commit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    "reference-bindings.json": {
+      "bytes": 2725,
+      "origin": {
+        "commit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+        "gitBlobID": "d6a5537daa583a1999afd09beb48e127faa5d884"
+      },
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/reference-bindings.json",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    "root-fixed-redirect-policy.json": {
+      "bytes": 3553,
+      "origin": {
+        "commit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+        "gitBlobID": "078c248cd94db28e5e5798fc1b589b4ea28e7142"
+      },
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/root-fixed-redirect-policy.json",
+      "sha256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6"
+    }
+  },
+  "historicalSourceAndFirstFailureLabelsPreserved": true,
+  "recordedSevenOriginalReferenceBindings": [
+    {
+      "bytes": 3697,
+      "gitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+      "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+    },
+    {
+      "bytes": 5363,
+      "gitBlobID": "a6e70c55718cc6bcfdd71153b0b115122ace3507",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response.body",
+      "sha256": "3a971fb946fdf4034071e78bf3d0d6ce83a40c22bda29f15d8200ed911b23aab"
+    },
+    {
+      "bytes": 1921,
+      "gitBlobID": "71e136c122aec71daf6746d20f3ce3d047b3a918",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response-receipt.json",
+      "sha256": "804da465e2269576111f0ab7e97d78dc935cacd91778f01066bf46225144e3d2"
+    },
+    {
+      "bytes": 704,
+      "gitBlobID": "7d3e1216b12c730968b91613df249c074609affa",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/request.json",
+      "sha256": "1015feead81e64eea3eabe043153dcf7d1730f16ecd8d80951a0ed22c4643271"
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+      "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+    },
+    {
+      "bytes": 8152,
+      "gitBlobID": "a4f689e345c03faf925258eec7e5d360d199cf7a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/lexical-declarations.json",
+      "sha256": "4797bd3679c65ff62b626c03e02069cb5f43901557b7796fcbe995c73aa451d5"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "sourceCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+  "sourceRecipeAPIOrLedgerAuditReplayed": false
+}

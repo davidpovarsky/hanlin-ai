@@ -1,0 +1,67 @@
+{
+  "allImportsUnchanged": true,
+  "ancillaryHTTPRequestsInSource": 0,
+  "authenticationTransportPredecodeBoundsAndDeadlinesUnchanged": true,
+  "baseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "changeScope": "Fixed identities, whole raw initial-declaration equality, fixed selected-name list, explicit excluded-token rejection, allowlists, counts, paths and labels. validate_spec has a declared structural specialization; run changes string literals only.",
+  "changedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "collectorCalls": 0,
+  "collectorImports": 0,
+  "collectorSHA256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688",
+  "definitionsUnchangedInASTAndBytes": [
+    "StopOperation",
+    "DeadlineExceeded",
+    "require",
+    "sha",
+    "now",
+    "encoded",
+    "unique_json",
+    "EvidenceWriter",
+    "save",
+    "url_for",
+    "NoRedirect",
+    "deadline_signal",
+    "cancellation_signal",
+    "arm",
+    "immutable_blob",
+    "authenticate_api",
+    "request_once",
+    "main"
+  ],
+  "entireValidatorLiteralOnlyASTClaimed": false,
+  "networkRequests": 0,
+  "originalGlobalRequestCeiling": 30,
+  "profileRequestCount": 1,
+  "runControlStructureUnchangedExceptStringLiterals": true,
+  "schema": 1,
+  "soleRunRequestOnceCallSite": 1,
+  "testsExecuted": 0,
+  "validatorSpecialization": {
+    "bothExactGCCPkgnameDeclarationsRequired": false,
+    "completeRawDeclarationBytes": 114,
+    "completeRawDeclarationSHA256": "1e71f7c669691543c53cc4523ca83766a4da833730bb80dcf3ababcaf1628913",
+    "declaredPkgnameStatements": null,
+    "deferredFixedNamesCannotBeRequestedByThisProfile": [],
+    "excludedFixedTokenAndChecksumIdentifiers": [
+      "https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz",
+      "openssl-3.5.10.tar.gz"
+    ],
+    "explicitExcludedTokenGuardRequired": true,
+    "fixedAPIOrigin": "main/openssl",
+    "fixedLiteralListRequired": true,
+    "noRuntimeParserOrDynamicSourceSelection": true,
+    "selectedFixedNames": [
+      "auxv.patch"
+    ],
+    "wholeDeclarationEqualityRequired": true
+  }
+}

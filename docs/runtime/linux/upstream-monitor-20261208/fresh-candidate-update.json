@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-08T12:23:49.088049+00:00",
+  "historical0801ManifestSHA256": "ac71f7ed09454181755bf05e1729dc99126999b9a3d06952872df669d31e99d8",
+  "currentManifestSHA256": "57dddb1822d2eacd43fefab062248aac1a70e9522c5e3c6b1e5523037831ee2a",
+  "candidate": {
+    "tag": "0.2.2026120802",
+    "revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+    "binaryTag": "binary.ac4d23dd3c3e",
+    "binaryTagRevision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+    "immutable": false
+  },
+  "sourceRevision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+  "authenticatedRefreshReceipt": "Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/upstream-refresh-summary.json",
+  "refreshReceiptSHA256": "a79bc5282d9bdb28e419fbbbbfaed5c257fd35db3a8e04e20e41a324440218b1",
+  "promoted": false,
+  "inheritedPasses": [],
+  "command": [
+    "/opt/homebrew/bin/node",
+    "--test",
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs"
+  ],
+  "controlsExit": 0,
+  "testTail": [
+    "  ...",
+    "1..48",
+    "# tests 48",
+    "# suites 0",
+    "# pass 48",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 361.647709"
+  ]
+}

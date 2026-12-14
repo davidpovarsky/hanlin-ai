@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "verifiedAtUTC": "2026-12-08T13:04:53.372347+00:00",
+  "status": "RETAINED_OUTPUT_VERIFIED",
+  "uncompressedBytes": 991163,
+  "uncompressedSHA256": "bcec297993e64b6bcf426160bafc84c389ece7beef1d7e1f02c1d98a2aaba8b4",
+  "findingMessages": 841,
+  "uniqueIDs": 16,
+  "strongestEvidence": {
+    "functionSymbol": [
+      "GO-2026-6603",
+      "GO-2026-6605",
+      "GO-2026-6607",
+      "GO-2026-6608",
+      "GO-2026-6610",
+      "GO-2026-6611",
+      "GO-2026-6612",
+      "GO-2026-6613",
+      "GO-2026-6617",
+      "GO-2026-6809",
+      "GO-2026-6859"
+    ],
+    "package": [
+      "GO-2026-6609"
+    ],
+    "moduleVersion": [
+      "GO-2026-6599",
+      "GO-2026-6600",
+      "GO-2026-6860",
+      "GO-2026-6866"
+    ]
+  },
+  "embeddedGo1268": true,
+  "embeddedCandidateSingTun": true,
+  "additionalScannerRuns": 0,
+  "additionalEngineRuns": 0
+}

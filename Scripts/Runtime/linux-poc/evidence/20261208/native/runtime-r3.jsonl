@@ -1,0 +1,6 @@
+{"at":"2026-12-08T10:23:59Z","check":"jitless","enabled":false,"prepared":false,"status":"passed"}
+{"at":"2026-12-08T10:23:59Z","check":"rootfs","seconds":0.00022566700000000001,"status":"passed"}
+{"at":"2026-12-08T10:23:59Z","check":"native_boot","device_kind":"macOS_host_not_iOS","kernel_mode":"native","seconds":0.21360145899999999,"status":"passed"}
+{"at":"2026-12-08T10:24:00Z","check":"guest_loopback","host_forwarding_enabled":false,"output":"LOOPBACK_OK\r\n","status":"passed","termination":"exited(0)"}
+{"at":"2026-12-08T10:24:00Z","check":"shutdown","seconds":0.013641500000000001,"status":"passed"}
+{"at":"2026-12-08T10:24:00Z","check":"poc","g0":"blocked_external_license_model","g1":"incomplete_physical_device_and_rebuild","not_claimed":["Hanlin integration","iOS device acceptance","source rebuild reproducibility","performance comparison","separate stdout stderr","outbound network policy"],"status":"passed"}

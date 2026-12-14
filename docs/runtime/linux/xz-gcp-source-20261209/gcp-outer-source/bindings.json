@@ -1,0 +1,70 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualDestinationsProbedOrCreated": false,
+  "closedSourcePeer": {
+    "bytes": 24859,
+    "copiedHere": false,
+    "filename": "xz-gcp-source-review.json",
+    "manifestSHA256": "81c960b6cd6268ac9caa76dfc4010760598a17b002ddf47eb9616fba9e2a6a2f",
+    "nonRuntimeDescriptiveErratumPreserved": true,
+    "sha256": "b82ef2268b082fd7935c149e8a0baacc0a795000d018183e94306fd6020a36ab"
+  },
+  "embeddedPolicyNeedsNoFourthRuntimeFile": true,
+  "privateFullUnit7Delta": {
+    "bytes": 4481,
+    "gitBlobID": "8f4cbefc34155fff6f6571ccf8f6181cec49681e",
+    "sha256": "b87826ff0d80b64d599e5b15522e741ef2361b5cffb76539eb6b3348a65f6558"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4137,
+    "gitBlobID": "4bd623b9273cbc119e300c6db4d3b02f4781d4b3",
+    "sha256": "81cc247cd9e945ee757a0936ddfbc3051c6e7400bee9cb70f6e2ed6494ebf19d"
+  },
+  "privateOuter": {
+    "bytes": 4464,
+    "gitBlobID": "023d77e25a6a0a7316dfdc5ef8fb07a42fe6e8f5",
+    "sha256": "c4aafff7354589eac6284cb34eae5efe5e5417b0d478860d722bc89285510bbc"
+  },
+  "profile": "xz",
+  "runtimeInputCount": 3,
+  "schema": 1,
+  "sourceCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+  "sourceFiles": {
+    "collect_xz_source.py": {
+      "bytes": 38004,
+      "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "gitBlobID": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690",
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+    },
+    "collector-delta.patch": {
+      "bytes": 13616,
+      "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "gitBlobID": "eb0f7d0dd52c199e94ff9c49a420ea29160d0883",
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collector-delta.patch",
+      "sha256": "9b25506257772906c2129c77dab71561794747b6935c0b8de6353c7260cbce6d"
+    },
+    "plan.json": {
+      "bytes": 8088,
+      "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "gitBlobID": "19fa05cbb15fe96969338b6561e7dce245007af6",
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+    },
+    "reference-bindings.json": {
+      "bytes": 2690,
+      "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "gitBlobID": "bf6362300f85a20eda2519814944dfa35e22779f",
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/reference-bindings.json",
+      "sha256": "ad674bfd2710152629e4c0ff99deeeff9247002ede1799b7ead29cba9a847a61"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 2206,
+    "gitBlobID": "52e2f241d7b9119823f8ad6cafe1dd89ecbbed17",
+    "sha256": "a82f86b8e2113ad67566cebd4c1de9c1a06d4109c654a97d93d0afb86476c1a1"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/xz-gcp-source-20261209"
+}

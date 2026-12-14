@@ -1,0 +1,35 @@
+{
+  "actions": [],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 4234,
+    "sha256": "1bd15fd2dbb07870b24732953631fed59037d71001f05665bac595327a1f1404"
+  },
+  "collectorSHA256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb",
+  "elapsedSeconds": 0.710116541,
+  "exitCode": 1,
+  "expectedCommit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+  "finishedUTC": "2026-12-09T07:29:30.948415+00:00",
+  "killGraceSeconds": 5,
+  "observedCommandEnvironmentAndProcessIdentitiesExcluded": true,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "planSHA256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457",
+  "planUnchangedAfter": true,
+  "retryCount": 0,
+  "rootReviewSHA256": "3aa68dc84af103094f6cdbf08cdd95ef345bdf77225d21322dec5378e0c44e2e",
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "sourceRecord": {
+    "bytes": 1959,
+    "logicalLabel": "dispatch-result.json",
+    "sha256": "4ade0fcc885de1e2184f0fe12bdf334cf3a9b336adcec6ec8985dd7a76e9e459"
+  },
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-09T07:29:30.238202+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_PY3_PIP_ORIGINAL_SOURCE"
+}

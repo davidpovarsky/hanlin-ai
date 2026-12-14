@@ -1,0 +1,161 @@
+{
+  "bytesExcludingManifest": 1159468,
+  "fileCountExcludingManifest": 30,
+  "files": [
+    {
+      "bytes": 26477,
+      "path": "baselayout-icu-node-source-review.json",
+      "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408"
+    },
+    {
+      "bytes": 520,
+      "path": "../observations/00-display-transport-history.json",
+      "sha256": "ca90244260aa21e0ef06883442a6afbc9fa8e6c08fed588afab2f8c1f699545d"
+    },
+    {
+      "bytes": 443678,
+      "path": "../observations/01-frozen-source-payload-map.json",
+      "sha256": "c8bc67c835d4774e52b2b882f0c50abf404a09106e0df47399932d162082882f"
+    },
+    {
+      "bytes": 100306,
+      "path": "../observations/02-source-ast-and-validator-deltas.json",
+      "sha256": "ebbbecb4dfcb427103b46c45eca934490e565ffa42808c3993ba86f98caaca08"
+    },
+    {
+      "bytes": 3142,
+      "path": "../observations/02a-metadata-serialization-history.json",
+      "sha256": "fb6566ebceebc3af0952ec47c155f343c953e0d5f8b847dfd2da4b04fbe7d3c7"
+    },
+    {
+      "bytes": 3104,
+      "path": "../observations/02b-metadata-correction-history.json",
+      "sha256": "379736ae4891143d3e624b8eaf3a702fc7235a75047f601789be930e6e7cab4d"
+    },
+    {
+      "bytes": 190187,
+      "path": "../observations/03-exact-recipe-and-ledger-reference-binding.json",
+      "sha256": "487a1e50367136face41d7f0e593299791b39ef73667f8f544d2c951c3a568ec"
+    },
+    {
+      "bytes": 28587,
+      "path": "../observations/04-structural-validator-and-input-binding.json",
+      "sha256": "70e840f4f5289a32ab604ec21597ed971b04f8901506e1d8d6ac47674bd5e6be"
+    },
+    {
+      "bytes": 1651,
+      "path": "../observations/04a-static-reader-schema-history.json",
+      "sha256": "b9f973bbd69859d08f5f204756fca934a64fdb0fcca8d0e82d6f29c8b56a0873"
+    },
+    {
+      "bytes": 4855,
+      "path": "../observations/05-artifact-closure-history.json",
+      "sha256": "a7026bd03e7b54262000130f21f80c875b0ecc46ce4c9d2b8962adf20922d41e"
+    },
+    {
+      "bytes": 124356,
+      "path": "../observations/tool-01-next31SourceOverview.json",
+      "sha256": "36c6ee3eed9b53b0ac52f45373e497412d28c4a803bbc1594afd229256b5b73c"
+    },
+    {
+      "bytes": 17487,
+      "path": "../observations/tool-02-next31DisplayRecovery.json",
+      "sha256": "77953f2f1959492c66a7781d2788af28cd1f4f1d450d7075fa4e0f632cd10c9c"
+    },
+    {
+      "bytes": 3348,
+      "path": "../observations/tool-03-next31Mechanical.json",
+      "sha256": "583f79c5a06f7598fe385c28572a1cbf3a113666cc73b461b02a7a56d026f1fb"
+    },
+    {
+      "bytes": 3487,
+      "path": "../observations/tool-04-next31MechanicalR2.json",
+      "sha256": "10b8be754c44df9e8f00f9df36aba2264a4cc302289ea12a717b33d8c3a0509f"
+    },
+    {
+      "bytes": 23169,
+      "path": "../observations/tool-05-next31MechanicalR3.json",
+      "sha256": "59833975e27d811d708d75006d1f010b6dd003c5e38e7b4196b1601b30d03739"
+    },
+    {
+      "bytes": 6050,
+      "path": "../observations/tool-06-next31References.json",
+      "sha256": "b33d857dfe6a2b059d52309f46eabd7ebc5bfbb53fcd081e271b325ac8da75d9"
+    },
+    {
+      "bytes": 110664,
+      "path": "../observations/tool-07-next31FocusedDisplay.json",
+      "sha256": "e9c1287df493760691a75c5f311d46c64c29a10073874a4ef5584ee14e7b8bae"
+    },
+    {
+      "bytes": 1752,
+      "path": "../observations/tool-08-next31StaticBinding.json",
+      "sha256": "5807f86180735d18af52b13f951fc0b77b935233ab413af200c42c76af94c6fa"
+    },
+    {
+      "bytes": 3288,
+      "path": "../observations/tool-09-next31RequestSchema.json",
+      "sha256": "0309a59f61a666586508680a076b8263ac27007e3d3f0cde840e6c28311c736f"
+    },
+    {
+      "bytes": 7495,
+      "path": "../observations/tool-10-next31StaticBindingR2.json",
+      "sha256": "ef9753659e6704392c4145681a61c26929a5ae66d1ff060f9c2d97036f17296d"
+    },
+    {
+      "bytes": 3906,
+      "path": "../readers/01-next31SourceOverview.py",
+      "sha256": "80fbc15d4f2bd85046f4329d89ba82c727dad48a503b8affe7dc4ff21d3cc7bb"
+    },
+    {
+      "bytes": 1401,
+      "path": "../readers/02-next31DisplayRecovery.py",
+      "sha256": "6dd43fb0727d4946acc2fb8cae8850867b975caf42de4c25ddf4ca6af0677691"
+    },
+    {
+      "bytes": 3072,
+      "path": "../readers/03-next31Mechanical.py",
+      "sha256": "8c642c8d62f047965bac6ffed03e0269c462a753a513d9481f0bfdcf564a68d6"
+    },
+    {
+      "bytes": 6628,
+      "path": "../readers/04-next31MechanicalR2.py",
+      "sha256": "96f19ef66de6ab115066d8fdde88dc7b72db36622afaa953b881a479b41dd7d8"
+    },
+    {
+      "bytes": 6299,
+      "path": "../readers/05-next31MechanicalR3.py",
+      "sha256": "0e364b57fe8d7d2e84c1c8a39da0c48f10d0dc3b9320cea154134442dd546546"
+    },
+    {
+      "bytes": 4158,
+      "path": "../readers/06-next31References.py",
+      "sha256": "6027682f286c12b6593c267dcdb2eeddc45c575ca1a823e9b9caeb74428d783f"
+    },
+    {
+      "bytes": 1151,
+      "path": "../readers/07-next31FocusedDisplay.py",
+      "sha256": "4148f90d9247478c5733ebc755705a3cbdd230e72454ff62d20fd17fb3e72a08"
+    },
+    {
+      "bytes": 14342,
+      "path": "../readers/08-next31StaticBinding.py",
+      "sha256": "b7c3ed6c8e9ed0250c2139c98eeb8eff3a10e8b42537347012340882e75dbae4"
+    },
+    {
+      "bytes": 314,
+      "path": "../readers/09-next31RequestSchema.py",
+      "sha256": "d2b20db81465e70b964f120e6b6044f78d0a0700254b36292dc09e366e894994"
+    },
+    {
+      "bytes": 14594,
+      "path": "../readers/10-next31StaticBindingR2.py",
+      "sha256": "abee71d1dcc78869156f3de8ea6bd7b02548ad2f02448e354c05416e1e83812a"
+    }
+  ],
+  "kind": "INDEPENDENT_SOURCE_REVIEW_BUNDLE",
+  "pathBase": "closed",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "sourceCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6"
+}

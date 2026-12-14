@@ -1,0 +1,163 @@
+--- a/docs/runtime/linux/hdrhistogram-c-archive-source-20261209/collect_hdrhistogram_c_source.py
++++ b/docs/runtime/linux/libpsl-mac-source-20261209/collect_libpsl_source.py
+@@ -20,20 +20,20 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-hdrhistogram-c-archive-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/hdrhistogram-c-archive-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-hdrhistogram-c-archive-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-libpsl-mac-source-ff770f81')
++PREFIX = 'docs/runtime/linux/libpsl-mac-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-libpsl-mac-execution-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+-REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/'
++REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/'
+ LEDGER_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json'
+-URL = 'https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz'
+-HTTP_PATH = '/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz'
+-ARCHIVE_NAME = 'HdrHistogram_c-0.12.1.tar.gz'
+-ROOT_NAME = 'HdrHistogram_c-0.12.1'
+-ORIGINAL_VERSION = '0.12.1'
+-APORTS_REVISION = 'c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f'
+-EXPECTED_SHA512 = '742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8'
++URL = 'https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz'
++HTTP_PATH = '/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz'
++ARCHIVE_NAME = 'libpsl-0.21.5.tar.gz'
++ROOT_NAME = 'libpsl-0.21.5'
++ORIGINAL_VERSION = '0.21.5'
++APORTS_REVISION = '6bd45b53fb316dc01bda59f5feaf1e127eb64f22'
++EXPECTED_SHA512 = 'c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5'
+ MIB = 1024 * 1024
+ COMPRESSED_CAP = 8 * MIB
+ EXPANDED_CAP = 64 * MIB
+@@ -293,14 +293,14 @@
+         require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
+         docs[row['path']] = read_blob(revision, row['path'], row)
+     ledger = json.loads(docs[LEDGER_PATH])
+-    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'hdrhistogram-c']
++    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'libpsl']
+     require(len(origin_rows) == 1, 'one fixed original origin required')
+     origin = origin_rows[0]
+     require(origin['aportsCommitDeclared'] == APORTS_REVISION,
+             'frozen original ledger identity mismatch')
+     package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}
+     require(len(origin['packages']) == 1 and package_identity ==
+-            {('hdrhistogram-c', '0.12.1-r0', 'aarch64')}, 'closed installed package identity mismatch')
++            {('libpsl', '0.21.5-r3', 'aarch64')}, 'closed installed package identity mismatch')
+     recipe = docs[REF_PREFIX + 'APKBUILD']
+     api_bytes = docs[REF_PREFIX + 'response.body']
+     api = json.loads(api_bytes)
+@@ -309,7 +309,7 @@
+     auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
+     lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/hdrhistogram-c/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/libpsl/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+@@ -319,7 +319,7 @@
+             and response['decodedRecipeSHA256'] == sha(recipe)
+             and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
+     require(request['expectedAportsCommit'] == APORTS_REVISION
+-            and request['expectedPath'] == 'main/hdrhistogram-c/APKBUILD'
++            and request['expectedPath'] == 'main/libpsl/APKBUILD'
+             and request['url'] == response['responseURL'], 'original request binding mismatch')
+     require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
+             and auth['computedGitBlob'] == git_blob(recipe)
+@@ -330,35 +330,33 @@
+     text = recipe.decode('utf-8')
+     declarations = lexical['declarations']
+     require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+-    for name, value in [('pkgname', 'hdrhistogram-c'), ('pkgver', '0.12.1'), ('pkgrel', '0')]:
++    for name, value in [('pkgname', 'libpsl'), ('pkgver', '0.21.5'), ('pkgrel', '3')]:
+         require(text.splitlines().count(name + '=' + value) == 1 and
+                 [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                 'ambiguous literal package identity declaration')
+-    literal_pkgver = '0.12.1'
++    literal_pkgver = '0.21.5'
+     archive_version = literal_pkgver
+-    project_name = 'HdrHistogram_c'
+-    # The historical lexical snapshot omits _projname; the exact raw recipe is bound above.
+-    require(text.splitlines().count('_projname=' + project_name) == 1,
+-            'sole fixed raw project-name declaration mismatch')
+-    require(literal_pkgver == ORIGINAL_VERSION == '0.12.1', 'fixed original version mismatch')
+-    raw_builddir = 'builddir="$srcdir/$_projname-$pkgver"'
+-    require(text.splitlines().count(raw_builddir) == 1 and
+-            ROOT_NAME == project_name + '-' + archive_version and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',
+-            'fixed original builddir/root expectation mismatch')
++    require(literal_pkgver == ORIGINAL_VERSION == '0.21.5', 'fixed original version mismatch')
++    # No retained builddir exists. This is a fixed filename-derived fail-closed policy,
++    # not a recipe builddir, observed root, or assertion of the release asset contents.
++    require([d for d in declarations if d['name'] == 'builddir'] == []
++            and not any(line.startswith('builddir=') for line in text.splitlines()),
++            'unexpected retained builddir declaration')
++    require(ROOT_NAME == 'libpsl-0.21.5' and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',
++            'fixed filename-derived unobserved root policy mismatch')
+     source_rows = [d for d in declarations if d['name'] == 'source']
+     require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+             'one complete retained initial source declaration required')
+     source_text = source_rows[0]['rawAssignmentOrFirstLine']
+-    require(source_text == 'source="https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz"' and text.count(source_text) == 1,
++    require(source_text == 'source="https://github.com/rockdaboot/libpsl/releases/download/$pkgver/libpsl-$pkgver.tar.gz"' and text.count(source_text) == 1,
+             'exact original archive URL/source statement mismatch')
+-    source_url_template = 'https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz'
++    source_url_template = 'https://github.com/rockdaboot/libpsl/releases/download/$pkgver/libpsl-$pkgver.tar.gz'
+     require(source_url_template.count('$pkgver') == 2
+-            and source_url_template.count('$_projname') == 1
+-            and source_url_template.replace('$pkgver', archive_version).replace('$_projname', project_name) == URL,
++            and source_url_template.replace('$pkgver', archive_version) == URL,
+             'fixed literal URL substitution mismatch')
+     local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]
+     require(local_tokens == [], 'static local-input declaration boundary mismatch')
+-    expected_checksums = {'HdrHistogram_c-0.12.1.tar.gz': '742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8'}
++    expected_checksums = {'libpsl-0.21.5.tar.gz': 'c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5'}
+     sum_rows = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)
+             and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,
+@@ -382,11 +380,12 @@
+             'installedPackagesInClosedLedger': origin['packages'],
+             'literalSubstitution': {'pkgver': literal_pkgver, 'archiveVersion': archive_version,
+                                     'sourceURLTemplate': source_url_template, 'resultURL': URL,
+-                                    'operation': 'Exactly two fixed pkgver substitutions and one fixed _projname substitution in the complete original URL token; no generic resolver or shell evaluation.', 'shellEvaluated': False},
++                                    'operation': 'Exactly two fixed pkgver substitutions in the complete original release-asset URL token; no generic resolver or shell evaluation.', 'shellEvaluated': False},
+             'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}
+                                                 for name in declared if name != ARCHIVE_NAME],
+             'otherDeclaredInputCount': 0, 'staticLocalInputCount': 0,
+-            'fixedProjectName': project_name, 'fixedBuilddirDeclaration': raw_builddir,
++            'fixedBuilddirDeclaration': None, 'recipeBuilddirDeclared': False,
++            'expectedRootPolicyBasis': 'UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY',
+             'expectedArchiveRoot': ROOT_NAME, 'archiveRootObserved': False,
+             'vendorPatchesApplied': False, 'buildInputCompletenessEstablished': False,
+             'conditionalRecipeScopeEvaluated': False, 'shellEvaluated': False,
+@@ -463,7 +462,7 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_LIBPSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -475,7 +474,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_HDRHISTOGRAM_C_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_LIBPSL_ORIGINAL_RELEASE_ARCHIVE_MAC_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -495,8 +494,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_hdrhistogram_c_source.py', 'unexpected controller path')
+-        for name in ('collect_hdrhistogram_c_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_libpsl_source.py', 'unexpected controller path')
++        for name in ('collect_libpsl_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)

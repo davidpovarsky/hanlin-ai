@@ -1,0 +1,166 @@
+{
+  "actualArchiveIdentity": "NOT_REQUESTED_NOT_MEASURED",
+  "atUTC": "2026-12-08T22:04:19.447124+00:00",
+  "baseline": {
+    "bytes": 26902,
+    "gitBlobID": "7e6dfd3e665165c289a8e1597105da0b39656fc7",
+    "sha256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5"
+  },
+  "baselineCommit": "f9ab15731ffd625e7737b189b7d3df91827077f8",
+  "boundedPlan": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "changedDefinitions": [
+    "authenticate_references",
+    "collect",
+    "inspect_archive",
+    "main"
+  ],
+  "exactPatchMatchesRecomputedDiff": true,
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "musl",
+      "version": "1.2.6-r7"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+      "name": "musl-utils",
+      "version": "1.2.6-r7"
+    }
+  ],
+  "legalSecurityProductAndDistributionClearance": false,
+  "localRecipeInputsNotAdmitted": 14,
+  "manifestPayloads": 9,
+  "method": "Read/parse saved text and AST records only; neither collector nor any archive was imported or executed.",
+  "networkRequestsByReviewer": 0,
+  "newOrRemovedDefinitions": [],
+  "onlyAdmittedArchiveSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+  "onlyAdmittedURL": "https://musl.libc.org/releases/musl-1.2.6.tar.gz",
+  "originalAportsRevision": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "otherSupportFilenameHints": 5,
+  "patchFilenameHints": 9,
+  "recipeChecksumRows": [
+    {
+      "declaredSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+      "filename": "musl-1.2.6.tar.gz"
+    },
+    {
+      "declaredSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+      "filename": "handle-aux-at_base.patch"
+    },
+    {
+      "declaredSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+      "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch"
+    },
+    {
+      "declaredSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+      "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch"
+    },
+    {
+      "declaredSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+      "filename": "fix-loongarch64-zero-len-extcontext.patch"
+    },
+    {
+      "declaredSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+      "filename": "CVE-2026-6042.patch"
+    },
+    {
+      "declaredSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+      "filename": "CVE-2026-40200.patch"
+    },
+    {
+      "declaredSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+      "filename": "fstatat-null.patch"
+    },
+    {
+      "declaredSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+      "filename": "adjust-paths.patch"
+    },
+    {
+      "declaredSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+      "filename": "CVE-2026-107891.patch"
+    },
+    {
+      "declaredSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+      "filename": "ldconfig"
+    },
+    {
+      "declaredSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+      "filename": "__stack_chk_fail_local.c"
+    },
+    {
+      "declaredSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+      "filename": "getconf.c"
+    },
+    {
+      "declaredSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+      "filename": "getent.c"
+    },
+    {
+      "declaredSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+      "filename": "iconv.c"
+    }
+  ],
+  "recipeIdentity": {
+    "bytes": 7092,
+    "gitBlobID": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+    "sha256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06"
+  },
+  "referenceBytesRead": 644483,
+  "referenceDocuments": 7,
+  "schema": 1,
+  "sourceCommit": "a6f89e41e6eeb4f6cd836cc732110ef781977773",
+  "sourceCustodyExecution": "NOT_RUN",
+  "sourceTextBytes": 81293,
+  "sourceTextFiles": 10,
+  "status": "EXACT_SOURCE_REFERENCE_AND_AST_BINDINGS_CONSISTENT",
+  "testsByReviewer": 0,
+  "unchangedASTSHA256": {
+    "Refusal": "72d6fa1250c2dbaf70503a2f870efa2e2f2e3a6680acf919a31e575ca1bc6f99",
+    "digest_file": "0dbaa43cd705035a8a9eca38f161731eabca11f2118fbab8c1f3d41dc5dc7986",
+    "git": "75516c071c290815b157fa98fb3ed9ce8fe164270eb93d97cfb447d526a2f7b2",
+    "git_blob": "cd55cc21c94ac1688deffdcb0aec0cb258c76ac15639b407449f2af6ddc1dd57",
+    "physical_tar_inventory": "2e6bb3950e113201f237c75b9d8161bef9f7bc8811b160cc080a0e53087a2d77",
+    "read_blob": "9106c0116ffd39c81bb0720b9fb8eb6bee9b47933b4a6bf2d9d82029ab3d1976",
+    "require": "2355e57f6af101b6358245646bd933392a7baada60cba18dfe1c909763a17181",
+    "safe_link": "f5bba78f4eeb23a29e61fd61104da15e5844eeafac57b133fdca5bc984540769",
+    "safe_name": "d03f736f975c99f85e0449c01845dc24832355a50e2d5f41ef59fe724902b940",
+    "sha": "d551688a492a3e6577edc912ccdd132c850adaeb7dfb5b32afeb9a879aafb16d",
+    "storage_observation": "ea4da4072b6a6cad7450a59facef453eeeb0f2501c8a777d053faf6f6e0f3597",
+    "utc": "96e60e7d63abd59def32dd78e130fbb42bf60a393ad962dc62c0fd6f602deb57",
+    "write_json": "0ebc7a111be1b2bcc2aa6fc794ecfe342fa58717dc15c007f1ee2047068aba11"
+  },
+  "unchangedDefinitions": [
+    "Refusal",
+    "digest_file",
+    "git",
+    "git_blob",
+    "physical_tar_inventory",
+    "read_blob",
+    "require",
+    "safe_link",
+    "safe_name",
+    "sha",
+    "storage_observation",
+    "utc",
+    "write_json"
+  ]
+}

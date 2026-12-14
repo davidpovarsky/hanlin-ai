@@ -1,0 +1,24 @@
+--- a/docs/runtime/linux/libunistring-mac1-source-20261210/collect_libunistring_source.py
++++ b/docs/runtime/linux/libunistring-source-ci-20261210/collect_libunistring_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-libunistring-mac1-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/libunistring-mac1-source-20261210'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-libunistring-archive-ff770f81-mac1-r1')
++REPO = Path('/home/runner/work/hanlin-ai/hanlin-ai')
++PREFIX = 'docs/runtime/linux/libunistring-source-ci-20261210'
++OUTPUT = Path('/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-execution-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/19-libunistring-main/'
+@@ -545,7 +545,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_MAC1_R1', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,

@@ -1,0 +1,26 @@
+{
+  "READMEscope": "README.md line7 separates ledger identity and recipe/request order but does not explicitly assert unequal orders; use this precise operative guard statement.",
+  "blockingExecutionFinding": false,
+  "dryRunPerformed": false,
+  "frozenSourceUnchanged": true,
+  "guardWeakened": false,
+  "items": [
+    {
+      "correction": "The operative validator checks exact ordered-list equality against EXPECTED_CHECKSUM_PAIRS, and the frozen original ledger checksum rows have the same order as the recipe. The weaker authoring description does not control validation.",
+      "jsonPointer": "/ledgerOrderingDisposition/comparison",
+      "path": "preparation.json",
+      "retainedValue": "Exact18 distinct identities as a set for ledger; exact recipe order for request specification"
+    },
+    {
+      "correction": "The operative validator checks exact ordered-list equality against EXPECTED_CHECKSUM_PAIRS, and the frozen original ledger checksum rows have the same order as the recipe. The weaker authoring description does not control validation.",
+      "jsonPointer": "/ledgerOrderingDisposition/comparison",
+      "path": "reuse-analysis.json",
+      "retainedValue": "Exact18 distinct identities as a set for ledger; exact recipe order for request specification"
+    }
+  ],
+  "neighboringOriginalLedgerOrderingEqualsRawRecipeTrueIsCorrect": true,
+  "rootDirectedAdditiveErratumInsteadOfSourceSuccessor": true,
+  "schema": 1,
+  "sourceCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+  "type": "ADDITIVE_SOURCE_METADATA_ERRATUM"
+}

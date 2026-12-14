@@ -1,0 +1,292 @@
+{
+  "actualOutcome": {
+    "archiveMembersExtracted": 0,
+    "elapsedNumbersOriginalTokens": {
+      "outer": "0.640835709",
+      "receipt": "0.267346083",
+      "work": "0.267143708"
+    },
+    "nativeExecutions": 0,
+    "naturalOuterExitCode": 0,
+    "networkCollectorInvoked": false,
+    "newGETAttempts": 0,
+    "newRedirects": 0,
+    "newRetries": 0,
+    "noticeInventoryCompleteRecorded": false,
+    "operationMode": "SINGLE_FIXED_RETAINED_ARCHIVE_LOCAL_NOTICE_INSPECTION",
+    "originalInvocationsReviewed": 1,
+    "outerFinishedUTC": "2026-12-09T19:06:58.221660+00:00",
+    "outerStartedUTC": "2026-12-09T19:06:57.580756+00:00",
+    "packageInstallations": 0,
+    "preexistingMemberComparisons": 0,
+    "providerTerminalRequeried": false,
+    "receiptFinishedUTC": "2026-12-09T19:06:58.055658+00:00",
+    "receiptStartedUTC": "2026-12-09T19:06:57.788322+00:00",
+    "scope": "The saved outer and collector times are directly verified. Provider job timing remains the separate root handoff; this reviewer did not query it.",
+    "signalActions": [],
+    "sourceAndPlanUnchangedAfterRecorded": true,
+    "sourceCustodyQualifiedRecorded": true,
+    "status": "ORIGINAL_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_VERIFIED"
+  },
+  "archiveEvidence": {
+    "beforeAfterEqualityIsNotExclusiveLeaseOrIntermediateWriteProof": true,
+    "bytes": 624569,
+    "expandedBytesIncludingHeadersAndPadding": 3379200,
+    "extensionHeaders": 1,
+    "filename": "ada-4.1.1.tar.gz",
+    "gzipCRCAndLengthCheckedByOriginalOperation": true,
+    "logicalMembers": 244,
+    "observedPAXCommentIsNotAuthenticatedRevision": true,
+    "physicalHeaders": 245,
+    "recipeSHA512VerifiedByOriginalOperation": true,
+    "reviewerArchiveBodyReadsHashesDecodesOrParses": 0,
+    "savedInventoryRoot": "ada-4.1.1",
+    "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+    "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false
+  },
+  "closedUTC": "2026-12-09T19:18:40.521943+00:00",
+  "conclusion": "ORIGINAL_ADA_RETAINED_NOTICE_RESULT_CONSISTENT",
+  "conclusionMeaning": [
+    "The saved original local-inspection result is internally consistent with its frozen plan, authorized source/outer bindings, exact notice copies and saved inventory.",
+    "The collector recorded sourceCustodyQualified=true for this exact archive. This peer accepts the evidence consistency only; the single custody-row candidate remains pending root intake.",
+    "The prior failed archive operation and earlier R1 NO_DISPATCH remain historical, unchanged outcomes. The reviewed operation is a distinct zero-GET local inspection."
+  ],
+  "custody": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedByThisReview": 0,
+    "candidateArchiveIdentity": {
+      "declaredSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+      "filename": "ada-4.1.1.tar.gz",
+      "originPackage": "ada"
+    },
+    "candidateCustodyAdditionPendingRoot": 1,
+    "canonicalCountAfterThisReview": 237,
+    "canonicalUnresolvedAfterThisReview": 29,
+    "conditionalAfterRootAcceptsThisOneRowWithoutInterveningChanges": {
+      "accepted": 238,
+      "unresolved": 28
+    },
+    "full237SetNotReconstructed": true,
+    "historical237Authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "priorAcceptedLocalPatchAdditionalCount": 0,
+    "rootDeduplicationAndCanonicalIntakeRemainRequired": true,
+    "sourceTimeAcceptedRows": 237,
+    "sourceTimeUnresolvedRows": 29,
+    "totalRows": 266
+  },
+  "disposition": "NO_BLOCKING_RESULT_FINDINGS",
+  "exactPublicTextCopies": [
+    {
+      "bytes": 48969,
+      "publicPath": "capture/members.jsonl",
+      "sha256": "e8e3883fec0ea57d8782043669a0a285d375f1314b89c0e05ef297b5b514d1f1",
+      "sourceRecord": "savedInventory"
+    },
+    {
+      "bytes": 11342,
+      "publicPath": "capture/notice-text/0000.txt",
+      "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f",
+      "sourceRecord": "apacheNotice"
+    },
+    {
+      "bytes": 1071,
+      "publicPath": "capture/notice-text/0001.txt",
+      "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160",
+      "sourceRecord": "mitNotice"
+    }
+  ],
+  "exactPublicTextCopyBytes": 61382,
+  "historicalStates": {
+    "actualSavedInventoryRootQualifiedSeparately": true,
+    "actualSourceSuccessorAuthor": "/root/upstream_gate",
+    "earlierR1NoDispatchPreserved": true,
+    "explanation": "The inherited plan.owner annotation does not identify the successor author or grant execution authority. Source-stage unobserved-root and NOT_RUN fields remain intact; this additive actual record is separate.",
+    "originalAuthenticationRootObservedFalseRetained": true,
+    "originalFailedReceipt": {
+      "bytes": 7562,
+      "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7"
+    },
+    "originalFirstArchiveAttempt": "FAILED",
+    "originalFirstArchiveAttemptCustodyAdded": 0,
+    "planOwnerAnnotationIsInheritedNonRuntimeMetadata": true,
+    "sourcePlanHistoricalNOT_RUNAndPendingFieldsUnmodified": true
+  },
+  "independentChecks": [
+    {
+      "check": "Exact saved identities",
+      "finding": "All ten retained text records match their captured byte/SHA256 identities; handoff identities match the receipt, outer, admission, physical closure and both notices."
+    },
+    {
+      "check": "Source and authorization binding",
+      "finding": "Receipt and outer bind the exact source commit, collector and frozen plan. Saved admission binds the closed source peer, original outer, outer peer and owner annotation. No source/authenticator audit was repeated."
+    },
+    {
+      "check": "Invocation correspondence",
+      "finding": "The private argv agrees with original UNIT7 flags, exact interpreter, source, commit and plan bindings. The minimal environment whitelist and owned temporary path agree. Raw values remain private."
+    },
+    {
+      "check": "Receipt and stdout",
+      "finding": "Saved stdout equals the complete receipt plus one exact receiptIdentity. Every shared original JSON numeric token is equal; distinct raw serialized identities remain separately retained."
+    },
+    {
+      "check": "Authorization window",
+      "finding": "The saved outer and local-inspection times are ordered within the saved one-operation dispatch window. This is historical authorization correspondence, not a fresh resource or owner assessment."
+    },
+    {
+      "check": "Fixed retained input",
+      "finding": "The original operation records the same whole archive SHA256/SHA512 and prior FAILED receipt identity before and after inspection. Regular-file metadata matches at both observations, with all 19-digit file-time integers preserved privately. The reviewer did not open or hash the archive or reread the prior original archive."
+    },
+    {
+      "check": "Notice and inventory correspondence",
+      "finding": "The two exact retained notice byte strings match the frozen policy, receipt and saved inventory rows 36 and 37. Their sizes sum to 12,413 bytes. The exact 48,969-byte saved inventory has 244 unique logical paths in the fixed root; 245 physical headers minus one extension equals 244, with zero recorded links."
+    },
+    {
+      "check": "Existing local patch",
+      "finding": "The excluded use-any-simdjson-version.patch filename/checksum matches the frozen prior-accepted row. It is neither recollected nor counted as a new row."
+    },
+    {
+      "check": "Original closure",
+      "finding": "The outer records natural leader exit with no signal actions. The separately saved physical closure binds that result and records only the owned leader/group absent twice, more than one second apart. No hostwide or arbitrary-descendant clearance is inferred."
+    },
+    {
+      "check": "Privacy and numerical custody",
+      "finding": "201 typed mappings and 14 explicit derivations bind the safe outcome. All 264 original number-token spans across six JSON records were verified privately; the three public elapsed values use exact original numeric lexemes. Eight 19-digit file-time occurrences in the receipt and their repeated stdout values remain exact and private."
+    }
+  ],
+  "kind": "INDEPENDENT_SAVED_ADA_RETAINED_ARCHIVE_NOTICE_RESULT_REVIEW",
+  "limitations": [
+    "Original archive identity, gzip and parser success are retained execution evidence; this peer did not independently rerun those checks against the binary.",
+    "Before/after file equality does not prove exclusive ownership or no intermediate write.",
+    "Saved cleanup proves only the recorded owned leader/group absence observations; no fresh process query or whole-host clearance occurred.",
+    "Neither the PAX comment nor a tag-derived root is authenticated Git provenance.",
+    "The two notice candidates do not establish complete notice inventory or clearance for every part of the declared license expression.",
+    "The recorded source-custody qualification is a candidate for one root-accepted archive row, not an automatic ledger increment.",
+    "Saved authorization/resource facts grant no current or subsequent admission."
+  ],
+  "nextAuthority": "Root alone decides and records any custody acceptance, canonical retention or later operation.",
+  "originalExecutionOwner": "/root",
+  "privacy": {
+    "originalJSONBytesReserializedThroughJavaScript": false,
+    "private": "Original receipt/outer/stdout/admission/closure texts, filesystem identifiers and nanosecond metadata, argv/environment/absolute paths, raw reader code and original token-span proof.",
+    "published": "Explicit outcome whitelist, safe attributed report, field/byte correspondence and three exact original text captures.",
+    "rawFilesystemIdentifiersOrFileTimesPublished": false,
+    "rawLocationsHeadersQueriesProviderIdentifiersPublished": false
+  },
+  "reviewHistory": {
+    "canonicalRootMutation": false,
+    "liveProcessOrResourceQueries": 0,
+    "networkQueries": 0,
+    "originalHistoryOrSourceMutations": false,
+    "reviewerOnlyMetadataClarification": "A pre-freeze projection label was narrowed to say that the eight large file-time occurrences are counted in the receipt. The predecessor candidate and exact byte-reversal proof are retained privately; no original result or number changed.",
+    "sourceAuthenticationCalls": 0,
+    "targetImports": 0,
+    "targetOrOriginalOperationReplays": 0,
+    "tests": 0,
+    "validationFailures": 0
+  },
+  "reviewer": "/root/quality_upstream",
+  "safeProjectionVerification": {
+    "derivedMappings": 14,
+    "directTypedMappings": 201,
+    "exactTextCopies": 3,
+    "exactTextCopyBytes": 61382,
+    "originalJSONNumberTokensVerified": 264,
+    "originalRecords": 10,
+    "originalStdoutRepeatsVerifiedByFullSharedNumericTokenEquality": true,
+    "privateValidation": {
+      "bytes": 93551,
+      "sha256": "9c5b1936b326423197ec3745e7937d4d9ca1f9a803ec041818fb4ae994d7b26b"
+    },
+    "publicExactElapsedNumberTokens": 3,
+    "receiptNineteenDigitFileTimeOccurrencesVerifiedPrivately": 8
+  },
+  "schema": 1,
+  "sourceAndLicenseScope": {
+    "allNoticeInventoryAccepted": false,
+    "buildInputCompletenessAccepted": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "explanation": "Retaining the two original notice candidates does not establish complete coverage of the declared license expression, legal/distribution approval, vendor-patch integration or product build-input acceptance.",
+    "installedPackage": {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+      "name": "ada-libs",
+      "version": "4.1.1-r0"
+    },
+    "legalClearance": false,
+    "noticeBytes": 12413,
+    "noticePaths": [
+      "ada-4.1.1/LICENSE-APACHE",
+      "ada-4.1.1/LICENSE-MIT"
+    ],
+    "productAcceptance": false,
+    "sourceToBinaryProof": false
+  },
+  "state": "CLOSED_RETAINED_RESULT_PEER",
+  "subject": {
+    "closedOuterPeer": {
+      "bytes": 9166,
+      "sha256": "63821f57bd8b237ba3c55e25e792754892dabe3529de9d107f5fb7ce24628af2"
+    },
+    "closedSourcePeer": {
+      "bytes": 13495,
+      "sha256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2"
+    },
+    "collector": {
+      "bytes": 46452,
+      "sha256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25"
+    },
+    "collectorStderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collectorStdout": {
+      "bytes": 6994,
+      "sha256": "f5fc4b2b5c8ad5afedb44e88a56d2bd2dad06d9089d89b75eb7bfacd6a380b21"
+    },
+    "frozenPlan": {
+      "bytes": 14156,
+      "sha256": "85e550835a53ff2d9f348a570602a64290f553e506cbf3a1a997dd971aad21e5"
+    },
+    "originalOuter": {
+      "bytes": 4575,
+      "sha256": "6496e06ecf89f227a7d9fb56b72e2a57226464350c95fd3d9fb9422b0c621071"
+    },
+    "outerResult": {
+      "bytes": 2004,
+      "sha256": "b531556b209c0cd3a413465c928d8c6546515e01c0780b72e4ebe72e225ca327"
+    },
+    "physicalClosure": {
+      "bytes": 709,
+      "sha256": "71f5224dffeca98024fcc9fb7e836ac7f6d6300904c5b116491d43c23b792eb1"
+    },
+    "publicOutcome": {
+      "bytes": 16205,
+      "sha256": "2102199115cd9bd5381839116b6645da401486d9ab1b7cf3f282c1feca5106bc"
+    },
+    "publicProvenance": {
+      "bytes": 58421,
+      "sha256": "d02927d14be020b922dcfb239f81f8052c37ef550e8d99740112bda1955f7f8a"
+    },
+    "receipt": {
+      "bytes": 7652,
+      "sha256": "0aeb678834868fdf345b860b86e945e75506e4c5fa411dc5251c6b6b58bffb36"
+    },
+    "rootAdmission": {
+      "bytes": 10802,
+      "sha256": "74027f4e8f82eff0c0aab69e12da10475128eaa0eab5707ea9b3acb6d6da2aeb"
+    },
+    "sourceCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+    "sourcePrefix": "docs/runtime/linux/ada-retained-notice-source-20261209"
+  }
+}

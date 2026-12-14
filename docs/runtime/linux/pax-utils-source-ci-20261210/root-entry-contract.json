@@ -1,0 +1,135 @@
+{
+  "actualAuthorized": false,
+  "admissionBinding": "PENDING_ROOT_HOSTED_RESOURCE_AND_WORKFLOW_QUALIFICATION",
+  "argvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/pax-utils-source-ci-20261210/collect_pax_utils_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6"
+  ],
+  "collector": {
+    "bytes": 34881,
+    "sha256": "cdb3eb7f48b46403bc77ed32e717b1b122e8ee8a222465b7f89500c8f92086d4"
+  },
+  "collectorFilename": "collect_pax_utils_source.py",
+  "commitBinding": "PENDING_ROOT_GENUINE_HOSTED_SOURCE_COMMIT",
+  "committedRuntimeFileGuard": "All three runtime inputs must equal genuine Git blobs at the exact supplied source commit. The collector also requires an otherwise clean checkout and the fixed script path.",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "externalBoundOwnership": "Root and workflow owner must enforce the original finite external660 mechanism and physical closure. This source/data preparation grants no admission and executes no supervisor.",
+  "fixedTMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1/tmp",
+  "forecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "frozenGCPEntry": {
+    "bytes": 4217,
+    "sha256": "9da3d6d241de8a2af2f285eb52e9d4d48ce5ff84694b8c8a396396399f6d28d3"
+  },
+  "futureOuter": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1",
+  "futureOutput": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-execution-ff770f81-r1",
+  "futurePathsProbed": false,
+  "genuineReferenceProtocol": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "PENDING_ROOT_WORKFLOW_QUALIFICATION",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "syntheticAuthenticationAllowed": false
+  },
+  "hostedPeer": "PENDING_DIFFERENT_AUTHOR_SOURCE_REVIEW",
+  "newCodecControls": "No new codec tests or replay. The exact closed original XZ helper and existing closed-control lineage are reused as source evidence only.",
+  "newCustodyRows": 0,
+  "newDependency": "No new dependency. The unchanged standard-library lzma helper is reused; this preparation performs no interpreter capability probe.",
+  "noAlternateInterpreterOrPackageInstall": true,
+  "observedSourceAnchor": {
+    "commit": "71b3c8bf19a427573d7b3cde2b2422b1113d8525",
+    "qualification": "Historical observation only; stage parent must be refreshed by root."
+  },
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalGCPEntryLineage": {
+    "bytes": 3817,
+    "sha256": "f2a1829c81a7f267c702c23a5bc544513ccb4cacf43f4c26d7c46fd0af06ebe3"
+  },
+  "originalMacEntryLineage": {
+    "bytes": 4493,
+    "path": "private/inputs/original-libpsl-mac-dispatch.py",
+    "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+  },
+  "outerBinding": "Pending root fixed literal binding of exact new source commit and hosted peer. Original supervisor logic, genuine HEAD and clean checkout checks are preserved.",
+  "outerStatus": "ORIGINAL_UNIT7_TEMPLATE_PENDING_GENUINE_COMMIT_AND_PEER_BINDING",
+  "plan": {
+    "bytes": 10833,
+    "sha256": "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "referenceBindings": {
+    "bytes": 2759,
+    "sha256": "4c958878b68bcee9db5e489e4fb29a2506b914924fffb0f7f98c472af2f3f52c"
+  },
+  "runtimeFiles": [
+    "collect_pax_utils_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "schemaVersion": 1,
+  "selectedSourceParentContext": {
+    "commit": "d63d74715790e3521036fee14ecbfa066659cddf",
+    "qualification": "Root-selected parent only. Expected runtime commit must be the genuine new source commit after stage; it is not inferred from HEAD or this parent."
+  },
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourcePrefix": "docs/runtime/linux/pax-utils-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "DATA_ONLY_INITIAL_HOSTED_ENTRY_NOT_RUN",
+  "unit": "UNIT7_PAX_UTILS_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1"
+}

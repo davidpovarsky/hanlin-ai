@@ -1,0 +1,85 @@
+{
+  "absolutePeerPathViaOriginalPathJoin": "The original source.parent / string expression is retained; its fixed absolute Path operand resolves directly to the existing private peer path.",
+  "baseline": {
+    "bytes": 4117,
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "gitPath": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "boundedTiming": {
+    "collectorCloseoutSeconds": 30,
+    "collectorWorkSeconds": 570,
+    "killGraceSeconds": 5,
+    "outerWaitSeconds": 600,
+    "plannedSentinelSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "changedStringOccurrences": 11,
+  "dispatcher": {
+    "bytes": 4219,
+    "path": "dispatch.py",
+    "sha256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe"
+  },
+  "exactChangedStringLiterals": [
+    {
+      "new": "/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81",
+      "old": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+    },
+    {
+      "new": "docs/runtime/linux/nodejs-template-source-20261209/collect_support.py",
+      "old": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py"
+    },
+    {
+      "new": "/Users/m1/builds/hanlin-linux-nodejs-template-source-review-ff770f81/closed/nodejs-template-source-review.json",
+      "old": "source-review/closed/musl-unit6-source-review.json"
+    },
+    {
+      "new": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "old": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+    },
+    {
+      "new": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865",
+      "old": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    {
+      "new": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e",
+      "old": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+    },
+    {
+      "new": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add",
+      "old": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+    },
+    {
+      "new": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1",
+      "old": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1"
+    },
+    {
+      "new": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81",
+      "old": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81"
+    },
+    {
+      "new": "conv-ff770f81be75451e8b0afb40f1d7e7da original nodejs template local-input source custody; root owns archival\n",
+      "old": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n"
+    },
+    {
+      "new": "UNIT6_NODEJS_TEMPLATE_ORIGINAL_LOCAL_INPUTS",
+      "old": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+    }
+  ],
+  "importsByteEqual": true,
+  "newHelperDefinitionCount": 0,
+  "noCapacityOrProcessProbe": true,
+  "noCollectorImportOrExecution": true,
+  "noOuterImportOrExecution": true,
+  "noProbeOfActualOutputPaths": true,
+  "nonStringASTEqual": true,
+  "originalHelperDefinitionCount": 0,
+  "originalNoRetryAndOwnedGroupSignalsUnchanged": true,
+  "rootOrSourceWorktreeMutation": false,
+  "schema": 1,
+  "sourceCollectorOUTPUT": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1",
+  "sourceCollectorREPOSITORY": "/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81",
+  "status": "SOURCE_ONLY_PREPARED_NOT_EXECUTED",
+  "subprocessEnvironmentCommandWaitAndCleanupControlUnchanged": true,
+  "whyEleven": "The prior same-worktree profiles used ten substitutions; this isolated source worktree also changes the work path, so eleven literals are explicitly bound."
+}

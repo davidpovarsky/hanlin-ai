@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "delete_erase_or_restart_requested": false,
+  "device_creation_attempted": false,
+  "errors": [],
+  "finished_at": "2026-12-08T22:30:38.809587+00:00",
+  "observed_owned_identities": [
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve",
+      "pgid": 90917,
+      "pid": 90917,
+      "ppid": 90891,
+      "rss_bytes": 18694144,
+      "started": "Tue Dec 8 23:30:37 2026"
+    },
+    {
+      "command": "(swift-frontend)",
+      "pgid": 90919,
+      "pid": 90919,
+      "ppid": 90917,
+      "rss_bytes": 4243456,
+      "started": "Tue Dec 8 23:30:37 2026"
+    }
+  ],
+  "other_devices_targeted": false,
+  "owned_udid": null,
+  "remaining_matching_identities": [],
+  "started_at": "2026-12-08T22:30:38.774473+00:00"
+}

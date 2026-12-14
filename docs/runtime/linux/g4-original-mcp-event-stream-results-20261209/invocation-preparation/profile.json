@@ -1,0 +1,27 @@
+{
+  "currentQualifiedHostRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "declaredNode2450Acceptance": false,
+  "expectedPass": 2,
+  "files": [
+    {
+      "path": "Tests/mcp-event-stream-lifetime.test.mjs",
+      "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756"
+    }
+  ],
+  "fixtureGitBlob": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+  "fixtureQualifiedSnapshot": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "latestSourceReconciliationSHA256": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19",
+  "mcpEvidence": false,
+  "names": [
+    "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal",
+    "pending MCP attachment preserves older spool before the next frame in the same Worker batch"
+  ],
+  "noNewEngineTestOrGuard": true,
+  "pattern": null,
+  "sourceReviewBytes": 21921,
+  "sourceReviewKind": "RETAINED_SOURCE_QUALIFICATION_NOT_INVOCATION_EXECUTION_AUTHORIZATION",
+  "sourceReviewPath": "/Users/m1/builds/hanlin-linux-g4-qualitylab-next-source-review-ff770f81/closed/qualification.json",
+  "sourceReviewSHA256": "8dca72d85da4273539f1972c672bc37539db07459cdb0d728965cf58a309cafe",
+  "stem": "g4-node-mcp-event-stream-lifetime"
+}

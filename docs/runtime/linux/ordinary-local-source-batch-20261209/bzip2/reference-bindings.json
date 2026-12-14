@@ -1,0 +1,58 @@
+{
+  "collectorRechecks": [
+    "APKBUILD",
+    "lexical-declarations.json",
+    "authenticated-source.json"
+  ],
+  "documents": [
+    {
+      "bytes": 2540,
+      "gitBlobID": "6e5ba04a7413a8b300d0c40d3528496181c219b6",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/APKBUILD",
+      "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2"
+    },
+    {
+      "bytes": 6953,
+      "gitBlobID": "bf6c083b04eee92018307905e90950fd1f58399f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/lexical-declarations.json",
+      "sha256": "b21bfa864f9bbeea505bc2ee437a48ba5f04abdeb820131e14277a4c2b6fccb8"
+    },
+    {
+      "bytes": 1334,
+      "gitBlobID": "61fdd6274426c8d39e34ce328b0e8d614c3f331e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/authenticated-source.json",
+      "sha256": "93ea8ca22b6cc4d0b4ea448b79fbfc07876855341ed8d39d00fe9fceac94f764"
+    },
+    {
+      "bytes": 698,
+      "gitBlobID": "2ef08669b06ec68fe1f223b2b7c9479b2997b37b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/request.json",
+      "sha256": "9a6539b6e0e7487b65ead265c8e38476bf6a6dca8d3779798ee29c066117a140"
+    },
+    {
+      "bytes": 5096,
+      "gitBlobID": "507f6afe616c36c046f3d35733d4ebbc5ac74dc9",
+      "gitCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+      "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/source-scope.json",
+      "sha256": "e8ab2b9d506ae4e2c3c80243df75192516ccc8413747aac9c44f266496e5652a"
+    },
+    {
+      "bytes": 6830,
+      "gitBlobID": "f9d7383fb99525c496acdce6d189ade1ab2afef8",
+      "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+      "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/bzip2/capture/receipt.json",
+      "sha256": "0f930976c82f549e74d139ff146b57d66d2d3764186e6d11e8f4ac644235b4fd"
+    }
+  ],
+  "preparationAlsoCompared": [
+    "request.json",
+    "prior source-scope.json",
+    "closed archive receipt text"
+  ],
+  "schema": 1,
+  "scope": "Immutable retained Git text only; no source download, archive payload read or recipe evaluation."
+}

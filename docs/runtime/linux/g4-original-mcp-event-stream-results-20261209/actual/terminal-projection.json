@@ -1,0 +1,26 @@
+{
+  "kind": "EXPLICIT_PUBLIC_PROJECTION_NOT_ORIGINAL_RAW_BYTES",
+  "projection": {
+    "job": {
+      "duration_s": 1.81,
+      "exit_code": 0,
+      "finished_at": "2026-12-09T03:13:47.772197+00:00",
+      "id": "job_9b9bca3f482e",
+      "output_truncated": false,
+      "started_at": "2026-12-09T03:13:45.961802+00:00",
+      "status": "succeeded",
+      "timeout_s": 240
+    },
+    "ok": true,
+    "rawOutputEqualsOperationExceptEnvironment": true,
+    "rawOutputOmitted": true,
+    "rawOutputSHA256": "614b4e77b7e22b5ce46150659b7fe2eb91b0731263ed6003f22f83dbc8441462"
+  },
+  "rawSource": {
+    "bytes": 5522,
+    "originalPath": "/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1/receipts/sentinel-job.json",
+    "privateSnapshotPath": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/private/snapshot/receipts/sentinel-job.json",
+    "sha256": "0c783743480ffbc67b0019946fb3c02fcb03fff2b68f2893ac10004aa6ee91a1"
+  },
+  "schema": 1
+}

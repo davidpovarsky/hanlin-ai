@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+  "expectedPath": "main/libffi/test-cls-struct-overaligned.patch",
+  "expectedRecipeSHA512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+  "method": "GET",
+  "number": 3,
+  "origin": "libffi",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T01:36:49.112540+00:00",
+  "startedMonotonic": 0.739430791,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2Ftest-cls-struct-overaligned.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+}

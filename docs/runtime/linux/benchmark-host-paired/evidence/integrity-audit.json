@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-12-08T11:16:28.379938+00:00",
+  "status": "VERIFIED",
+  "uniqueInvocations": 70,
+  "warmupPerEngine": 5,
+  "timedPerEngine": 30,
+  "rawArtifactReferencesVerified": 280,
+  "alternatingOrderVerified": true,
+  "allCompleteExpectedOutputsVerified": true,
+  "currentIntakeStatisticsEqualOriginalSummary": true,
+  "preservedPrefixChecks": [
+    "immutable first15 ish records preserved as exact prefix",
+    "immutable first15 swipterm records preserved as exact prefix"
+  ],
+  "interruptionGapSeconds": 256.808163,
+  "lastPreInterruptionInvocation": "mac2-timed-14-swipterm",
+  "firstPostInterruptionInvocation": "mac2-timed-15-swipterm",
+  "remainingActiveRoots": 0,
+  "physicalAcceptance": "NOT_RUN",
+  "eligibleToChangeRouting": false
+}

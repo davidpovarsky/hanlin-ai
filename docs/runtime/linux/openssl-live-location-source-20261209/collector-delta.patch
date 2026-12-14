@@ -1,0 +1,726 @@
+--- a/5cac/collect_openssl_source.py
++++ b/live-location-corrected/collect_openssl_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/openssl-location-retention-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-openssl-live-location-source-ff770f81')
++PREFIX = 'docs/runtime/linux/openssl-live-location-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-live-location-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/'
+@@ -35,9 +35,9 @@
+ APORTS_REVISION = '50ad5d792191f346db948d0ca6614c561e3d3b4b'
+ EXPECTED_SHA512 = '49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd'
+ MIB = 1024 * 1024
+-COMPRESSED_CAP = 8 * MIB
+-EXPANDED_CAP = 64 * MIB
+-STORAGE_CAP = 96 * MIB
++COMPRESSED_CAP = 64 * MIB
++EXPANDED_CAP = 512 * MIB
++STORAGE_CAP = 768 * MIB
+ METADATA_CAP = 8 * MIB
+ NOTICE_CAP = 4 * MIB
+ NOTICE_FILE_CAP = 256 * 1024
+@@ -52,6 +52,50 @@
+                          'last-modified', 'cache-control', 'retry-after',
+                          'ratelimit-limit', 'ratelimit-remaining',
+                          'ratelimit-reset', 'ratelimit-observed', 'x-request-id'])
++
++# These are closed private text identities, not authorization or a live URL lookup.
++SAVED_SOURCE_COMMIT = '5cac28f1b25ff42db2c3cb0a4fab93401720def5'
++SAVED_SOURCE_SHA256 = '6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d'
++SAVED_PLAN_SHA256 = '1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1'
++SAVED_TARGET_HOST = 'release-assets.githubusercontent.com'
++SAVED_TARGET_PREFIX = 'https://release-assets.githubusercontent.com'
++SAVED_TARGET_BYTES = 918
++SAVED_TARGET_SHA256 = 'f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab'
++SAVED_REQUEST_PATH_BYTES = 874
++SAVED_REQUEST_PATH_SHA256 = '361a54331e4d4ae70fcae85dec2b20bac1a3f8214d63d6eb57849e5cdfc2b26e'
++SAVED_BINDING_RECORDS = {
++    'proposal': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-observed-location-assessment-ff770f81/private/03-exact-target-continuation-proposal.private.json',
++        'bytes': 2787,
++        'sha256': 'dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188'},
++    'trace': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/location-evidence.private.json',
++        'bytes': 1543,
++        'sha256': '5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8'},
++    'receipt': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/receipt.json',
++        'bytes': 5526,
++        'sha256': '9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52'},
++    'closeout': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-dispatch-ff770f81/root-closeout.json',
++        'bytes': 2754,
++        'sha256': '371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0'}}
++
++
++MAX_GET_ATTEMPTS = 2
++MAX_REDIRECTS = 1
++SAVED_ASSET_PATH_BYTES = 77
++SAVED_ASSET_PATH_SHA256 = '4d4ae4e328baad35aadf241699963f2a6d526d2c27016420e2e8d33d4c254158'
++QUERY_KEYS = ('sp', 'sv', 'sr', 'spr', 'se', 'rscd', 'rsct', 'skoid', 'sktid',
++              'skt', 'ske', 'sks', 'skv', 'sig', 'jwt',
++              'response-content-disposition', 'response-content-type')
++QUERY_VARIABLE_KEYS = ('se', 'skt', 'ske', 'sig', 'jwt')
++QUERY_FIXED_KEYS = tuple(key for key in QUERY_KEYS if key not in QUERY_VARIABLE_KEYS)
++JWT_CLAIM_KEYS = ('aud', 'exp', 'iss', 'key', 'nbf', 'path')
++JWT_FIXED_CLAIMS = ('aud', 'iss', 'key', 'path')
++MAX_JWT_INTERVAL_SECONDS = 1800
++MAX_SAS_INTERVAL_SECONDS = 3604
++
+ 
+ 
+ class Refusal(Exception):
+@@ -391,8 +435,317 @@
+             'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}
+ 
+ 
++def read_saved_binding_record(role):
++    identity = SAVED_BINDING_RECORDS[role]
++    path = Path(identity['path'])
++    require(stat.S_ISREG(path.lstat().st_mode), 'saved binding is not a regular nonsymlink file: ' + role)
++    with path.open('rb') as stream:
++        require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode), 'saved binding opened a nonregular file: ' + role)
++        raw = stream.read(identity['bytes'] + 1)
++    require(len(raw) == identity['bytes'] and sha(raw) == identity['sha256'],
++            'saved binding exact byte identity mismatch: ' + role)
++    value = json.loads(raw)
++    require(type(value) is dict, 'saved binding JSON object required: ' + role)
++    return value
++
++
++def decode_fixed_query_value(raw_value):
++    require(type(raw_value) is str and bool(raw_value), 'blank query value refused')
++    value = bytearray()
++    index = 0
++    while index < len(raw_value):
++        character = raw_value[index]
++        if character == '%':
++            require(index + 2 < len(raw_value)
++                    and all(x in '0123456789abcdefABCDEF' for x in raw_value[index + 1:index + 3]),
++                    'invalid percent escape refused')
++            value.append(int(raw_value[index + 1:index + 3], 16))
++            index += 3
++        else:
++            require(33 <= ord(character) <= 126, 'non-ASCII/raw query control refused')
++            value.append(ord(character))
++            index += 1
++    try:
++        decoded = bytes(value).decode('utf-8')
++    except UnicodeError:
++        raise Refusal('invalid query UTF-8 refused')
++    require(bool(decoded) and not any(ord(x) < 32 or ord(x) == 127 for x in decoded),
++            'decoded query control refused')
++    # Plus is not converted to space, and the request always uses the original raw value.
++    return decoded
++
++
++def parse_fixed_release_location(location):
++    require(type(location) is str and bool(location)
++            and len(location.encode('utf-8')) <= LOCATION_CAP,
++            'Location must be one complete bounded string')
++    require(location.startswith(SAVED_TARGET_PREFIX + '/')
++            and all(33 <= ord(x) <= 126 for x in location)
++            and '#' not in location and location.count('?') == 1,
++            'Location HTTPS authority, characters or query delimiter refused')
++    request_path = location[len(SAVED_TARGET_PREFIX):]
++    raw_path, raw_query = request_path.split('?', 1)
++    require(len(raw_path.encode('ascii')) == SAVED_ASSET_PATH_BYTES
++            and sha(raw_path.encode('ascii')) == SAVED_ASSET_PATH_SHA256,
++            'Location exact original asset path refused')
++    pairs = raw_query.split('&')
++    require(len(pairs) == len(QUERY_KEYS), 'Location query key count refused')
++    raw_values = {}
++    values = {}
++    for expected_key, pair in zip(QUERY_KEYS, pairs):
++        key, separator, raw_value = pair.partition('=')
++        require(separator == '=' and key == expected_key and key not in raw_values,
++                'Location query schema/order/duplicate refused')
++        raw_values[key] = raw_value
++        values[key] = decode_fixed_query_value(raw_value)
++    require(values['sp'] == 'r' and values['sr'] == 'b' and values['spr'] == 'https',
++            'Location read-only HTTPS/blob scope refused')
++    require(values['rscd'] == values['response-content-disposition']
++            and values['rsct'] == values['response-content-type']
++            and values['rscd'] == 'attachment; filename=' + ARCHIVE_NAME,
++            'Location artifact disposition/type relationship refused')
++    return {'requestPath': request_path, 'rawPath': raw_path,
++            'rawValues': raw_values, 'values': values}
++
++
++def parse_release_utc(value):
++    require(type(value) is str and len(value) == 20 and value.endswith('Z'),
++            'declared UTC time format refused')
++    try:
++        parsed = datetime.datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ').replace(
++            tzinfo=datetime.timezone.utc)
++    except (ValueError, OverflowError):
++        raise Refusal('declared UTC time value refused')
++    require(parsed.strftime('%Y-%m-%dT%H:%M:%SZ') == value,
++            'declared UTC time representation refused')
++    return parsed.timestamp()
++
++
++def decode_release_jwt(value):
++    require(type(value) is str and 0 < len(value) <= LOCATION_CAP
++            and value.isascii(), 'JWT structure length/encoding refused')
++    segments = value.split('.')
++    require(len(segments) == 3, 'JWT must have three nonempty segments')
++    decoded = []
++    for segment in segments:
++        require(bool(segment) and all(x in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_' for x in segment),
++                'JWT base64url segment refused')
++        try:
++            raw = base64.b64decode(segment.replace('-', '+').replace('_', '/') +
++                                   '=' * ((-len(segment)) % 4), validate=True)
++        except (ValueError, UnicodeError):
++            raise Refusal('JWT base64url encoding refused')
++        require(base64.urlsafe_b64encode(raw).decode('ascii').rstrip('=') == segment,
++                'JWT noncanonical segment refused')
++        decoded.append(raw)
++    require(len(decoded[2]) == 32, 'JWT signature field structure refused')
++    def unique_object(pairs):
++        result = {}
++        for key, item in pairs:
++            require(key not in result, 'duplicate JWT JSON key refused')
++            result[key] = item
++        return result
++    def no_nonfinite(value):
++        raise Refusal('nonfinite JWT JSON value refused')
++    objects = []
++    for raw in decoded[:2]:
++        try:
++            item = json.loads(raw.decode('utf-8'), object_pairs_hook=unique_object,
++                              parse_constant=no_nonfinite)
++        except (ValueError, UnicodeError, RecursionError):
++            raise Refusal('JWT JSON representation refused')
++        require(type(item) is dict, 'JWT JSON object required')
++        objects.append(item)
++    header, claims = objects
++    require(header == {'alg': 'HS256', 'typ': 'JWT'}, 'fixed JWT header refused')
++    require(set(claims) == set(JWT_CLAIM_KEYS)
++            and all(type(claims[k]) is str and bool(claims[k]) for k in JWT_FIXED_CLAIMS)
++            and type(claims['nbf']) is int and type(claims['exp']) is int,
++            'fixed JWT claim schema/types refused')
++    require(claims['aud'] == SAVED_TARGET_HOST and claims['iss'] == 'github.com',
++            'fixed JWT issuer/audience refused')
++    return header, claims
++
++
++def decode_release_signature(value):
++    require(type(value) is str and len(value) == 44
++            and all(x in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=' for x in value),
++            'SAS signature field structure refused')
++    try:
++        raw = base64.b64decode(value, validate=True)
++    except (ValueError, UnicodeError):
++        raise Refusal('SAS signature field encoding refused')
++    require(len(raw) == 32 and base64.b64encode(raw).decode('ascii') == value,
++            'SAS signature canonical structure refused')
++    # This decodes a bounded opaque field; it does not verify a signature.
++
++
++def release_time_claims(values, claims):
++    times = {'skt': parse_release_utc(values['skt']),
++             'ske': parse_release_utc(values['ske']),
++             'se': parse_release_utc(values['se']),
++             'nbf': claims['nbf'], 'exp': claims['exp']}
++    require(0 < times['skt'] <= times['nbf'] < times['exp'] <= times['se'] <= times['ske'],
++            'declared time ordering refused')
++    require(0 < times['exp'] - times['nbf'] <= MAX_JWT_INTERVAL_SECONDS
++            and 0 < times['ske'] - times['skt'] <= MAX_SAS_INTERVAL_SECONDS,
++            'declared time interval bounds refused')
++    return times
++
++
++def require_live_location_window(qualified, request_deadline):
++    remaining = request_deadline - time.monotonic()
++    now = time.time()
++    require(type(now) in (int, float) and 0 <= now < 1000000000000
++            and 0 < remaining <= REQUEST_SECONDS,
++            'live Location clock/shared budget refused')
++    times = qualified['privateDeclaredTimes']
++    require(times['skt'] <= times['nbf'] <= now
++            and now + remaining < times['exp'] <= times['se'] <= times['ske'],
++            'new declared time claims cannot cover remaining original transport budget')
++
++
++def qualify_new_release_location(location, baseline, request_deadline):
++    parsed = parse_fixed_release_location(location)
++    require(parsed['rawPath'] == baseline['rawPath'], 'new asset path differs from saved qualification')
++    for key in QUERY_FIXED_KEYS:
++        require(parsed['rawValues'][key] == baseline['rawValues'][key],
++                'fixed query identity/representation changed: ' + key)
++    header, claims = decode_release_jwt(parsed['values']['jwt'])
++    require(header == baseline['jwtHeader']
++            and all(claims[key] == baseline['jwtClaims'][key] for key in JWT_FIXED_CLAIMS),
++            'fixed JWT non-time identity changed')
++    decode_release_signature(parsed['values']['sig'])
++    times = release_time_claims(parsed['values'], claims)
++    qualified = {
++        'requestPath': parsed['requestPath'], 'privateDeclaredTimes': times,
++        'safeSummary': {
++            'fixedAssetPathBytes': SAVED_ASSET_PATH_BYTES,
++            'fixedAssetPathSHA256': SAVED_ASSET_PATH_SHA256,
++            'newLocationSHA256': sha(location.encode('utf-8')),
++            'newLocationUTF8Bytes': len(location.encode('utf-8')),
++            'fixedQueryIdentitiesMatched': True,
++            'fixedJWTNonTimeIdentitiesMatched': True,
++            'queryVariableRoles': list(QUERY_VARIABLE_KEYS),
++            'declaredIntervalsBounded': True,
++            'remainingOriginalTransportWindowRequired': True,
++            'signatureCryptographicallyVerified': False,
++            'timeClaimsCryptographicallyVerified': False,
++            'remoteAcceptanceProven': False}}
++    require_live_location_window(qualified, request_deadline)
++    return qualified
++
++
++def load_live_policy_baseline():
++    proposal = read_saved_binding_record('proposal')
++    trace = read_saved_binding_record('trace')
++    previous = read_saved_binding_record('receipt')
++    closed = read_saved_binding_record('closeout')
++    require(proposal['schema'] == 1 and proposal['sourceCommit'] == SAVED_SOURCE_COMMIT
++            and proposal['actualAuthorization'] is False
++            and proposal['status'] == 'PROPOSAL_ONLY_ROOT_DECISION_REQUIRED',
++            'saved proposal identity/stage mismatch')
++    require(proposal['provenanceOriginalDeclaredURL'] == URL
++            and proposal['originalRecipeSHA512'] == EXPECTED_SHA512
++            and proposal['newDistinctOperationMaximumGETs'] == 1
++            and proposal['newFiniteRequestBudgetSeconds'] == REQUEST_SECONDS
++            and proposal['redirects'] == 0 and proposal['retries'] == 0
++            and proposal['targetFallbackAllowed'] is False
++            and proposal['targetReserializationOrNormalizationAllowed'] is False
++            and proposal['expirySignatureVerified'] is False
++            and proposal['oldClosedOperationDeadlineNotExtended'] is True
++            and proposal['initialRequestWouldNotBeReplayed'] is True
++            and proposal['savedTrace'] == SAVED_BINDING_RECORDS['trace'],
++            'saved proposal fixed target policy mismatch')
++    require(trace['schema'] == 1 and trace['privateOnly'] is True
++            and trace['responseStatus'] == 302 and trace['locationFieldCount'] == 1
++            and trace['completeValueRetained'] is True
++            and trace['maximumLocationValueBytes'] == LOCATION_CAP
++            and trace['outcome'] == 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'
++            and trace['redirectsFollowed'] == 0
++            and trace['destinationParsedNormalizedOrContacted'] is False
++            and trace['priorLocationValueInferred'] is False,
++            'saved single complete Location trace mismatch')
++    expected_field = {'index': 0, 'bytes': SAVED_TARGET_BYTES, 'sha256': SAVED_TARGET_SHA256}
++    require(trace['fieldIdentities'] == [expected_field]
++            and proposal['exactLocationBytes'] == SAVED_TARGET_BYTES
++            and proposal['exactLocationSHA256'] == SAVED_TARGET_SHA256
++            and proposal['exactTargetField'] == '/privateLocationValue',
++            'saved target field identity mismatch')
++    expected_trace = {key: SAVED_BINDING_RECORDS['trace'][key] for key in ('bytes', 'sha256')}
++    expected_receipt = {key: SAVED_BINDING_RECORDS['receipt'][key] for key in ('bytes', 'sha256')}
++    expected_summary = {
++        'responseStatus': 302, 'locationFieldCount': 1,
++        'maximumLocationValueBytes': LOCATION_CAP,
++        'outcome': 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED',
++        'completeValueRetained': True, 'singleFieldIdentity': expected_field}
++    require(previous['controllerCommit'] == SAVED_SOURCE_COMMIT
++            and previous['controllerSHA256'] == SAVED_SOURCE_SHA256
++            and previous['planSHA256'] == SAVED_PLAN_SHA256
++            and previous['status'] == 'FAILED' and previous['url'] == URL
++            and previous['requestCount'] == 1 and previous['maximumRequests'] == 1
++            and previous['retries'] == 0 and previous['sourceCustodyQualified'] is False
++            and previous['http']['status'] == 302 and previous['http']['redirectsFollowed'] == 0
++            and previous['locationEvidenceIdentity'] == dict(expected_trace,
++                logicalName='location-evidence.private.json', privateOnly=True)
++            and previous['locationEvidenceSummary'] == expected_summary,
++            'saved receipt to trace/source chain mismatch')
++    require(closed['status'] == 'ORIGINAL_FAILED_OPERATION_CLOSED_WITH_PRIVATE_LOCATION_EVIDENCE'
++            and closed['sourceCommit'] == SAVED_SOURCE_COMMIT
++            and closed['originalStatus'] == 'FAILED'
++            and closed['httpStatus'] == 302 and closed['requestCount'] == 1
++            and closed['newCustodyRows'] == 0
++            and closed['originalSourceAndPlanUnchanged'] is True
++            and closed['originalLeaderExited'] is True
++            and closed['rootObservedLeaderAbsent'] is True
++            and closed['fullDescendantClearanceClaimed'] is False
++            and closed['receiptIdentity'] == expected_receipt
++            and closed['privateLocationIdentity'] == expected_trace
++            and closed['locationEvidenceSummary'] == expected_summary,
++            'saved closed-operation chain mismatch')
++    target_url = trace['privateLocationValue']
++    require(type(target_url) is str and target_url == proposal['exactPrivateLocation'],
++            'saved target value correspondence mismatch')
++    target_bytes = target_url.encode('utf-8')
++    require(len(target_bytes) == SAVED_TARGET_BYTES and sha(target_bytes) == SAVED_TARGET_SHA256,
++            'saved complete target identity mismatch')
++    require(target_url.startswith(SAVED_TARGET_PREFIX + '/')
++            and all(33 <= ord(character) <= 126 for character in target_url)
++            and '#' not in target_url and target_url.count('?') == 1,
++            'saved fixed HTTPS target form mismatch')
++    request_path = target_url[len(SAVED_TARGET_PREFIX):]
++    require(len(request_path.encode('ascii')) == SAVED_REQUEST_PATH_BYTES
++            and sha(request_path.encode('ascii')) == SAVED_REQUEST_PATH_SHA256,
++            'saved exact request path/query mismatch')
++    parsed = parse_fixed_release_location(target_url)
++    header, claims = decode_release_jwt(parsed['values']['jwt'])
++    decode_release_signature(parsed['values']['sig'])
++    saved_times = release_time_claims(parsed['values'], claims)
++    require(saved_times['exp'] - saved_times['nbf'] == MAX_JWT_INTERVAL_SECONDS
++            and saved_times['ske'] - saved_times['skt'] == MAX_SAS_INTERVAL_SECONDS,
++            'saved interval basis mismatch')
++    # The old expiry is deliberately not a live grant. This baseline provides
++    # only the exact asset path and fixed query/token identities for a NEW302.
++    return {
++        'rawPath': parsed['rawPath'], 'rawValues': parsed['rawValues'],
++        'jwtHeader': header, 'jwtClaims': claims,
++        'safeIdentity': {
++            'basis': 'CLOSED_SAVED_CHAIN_FOR_NEW_LOCATION_FIXED_IDENTITIES_ONLY',
++            'savedCompleteLocationSHA256': SAVED_TARGET_SHA256,
++            'savedAssetPathBytes': SAVED_ASSET_PATH_BYTES,
++            'savedAssetPathSHA256': SAVED_ASSET_PATH_SHA256,
++            'privateRecordIdentities': {
++                role: {key: identity[key] for key in ('bytes', 'sha256')}
++                for role, identity in SAVED_BINDING_RECORDS.items()},
++            'expiredSavedTargetWillNotBeRequested': True,
++            'oldProposalIsNotNewAuthorization': True,
++            'signatureVerified': False}}
++
++
+ def collect(plan, bindings, receipt, deadline):
+     receipt['referenceAuthentication'] = authenticate_references(bindings)
++    baseline = load_live_policy_baseline()
++    receipt['liveLocationPolicyBaseline'] = baseline['safeIdentity']
+     require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'one-run output path already exists')
+     require(OUTPUT.parent.resolve() == OUTPUT.parent, 'owned output parent is a symlink')
+     free = os.statvfs(OUTPUT.parent).f_bavail * os.statvfs(OUTPUT.parent).f_frsize
+@@ -400,91 +753,168 @@
+     OUTPUT.mkdir(mode=0o700)
+     receipt['outputCreatedByThisInvocation'] = True
+     write_json(OUTPUT / 'one-request-marker.json', {'startedUTC': receipt['startedUTC'],
+-               'url': URL, 'maximumRequests': 1, 'controllerCommit': receipt['controllerCommit']})
++               'url': URL, 'initialRecipeURL': URL, 'privateOnly': True,
++               'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++               'followTargetSource': 'NEW_COMPLETE_LOCATION_AFTER_FIXED_POLICY_ADMISSION',
++               'controllerCommit': receipt['controllerCommit']})
+     write_json(OUTPUT / 'frozen-plan.json', plan)
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+     raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('github.com', timeout=REQUEST_SECONDS,
+-                                            context=ssl.create_default_context())
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
++    hops = []
++    connection = None
++    qualified_location = None
++    request_host, request_path, request_url = 'github.com', HTTP_PATH, URL
++    receipt['redirectsFollowed'] = 0
++    receipt['maximumRedirects'] = MAX_REDIRECTS
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
+     try:
+-        receipt['requestCount'] = 1
+-        receipt['requestStartedUTC'] = utc()
+-        connection.request('GET', HTTP_PATH, headers={'Accept': 'application/gzip, application/octet-stream',
+-                           'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1', 'Connection': 'close'})
+-        response = connection.getresponse()
+-        headers = response.getheaders()
+-        require(sum(len(k) + len(v) + 4 for k, v in headers) <= 65536, 'HTTP header size exceeded')
+-        receipt['http'] = {'status': response.status, 'reason': response.reason,
+-                           'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
+-                           'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
+-                           'redirectsFollowed': 0, 'entityBytesOnlyNotHTTPFraming': True}
+-        # Retain Location evidence privately; it never selects a request target.
+-        location_values = [v for k, v in headers if k.lower() == 'location']
+-        location_bytes = [value.encode('utf-8') for value in location_values]
+-        location_identities = [
+-            {'index': index, 'bytes': len(value), 'sha256': sha(value)}
+-            for index, value in enumerate(location_bytes)]
+-        location_trace = {
+-            'schema': 1, 'privateOnly': True, 'responseStatus': response.status,
+-            'locationFieldCount': len(location_values),
+-            'maximumLocationValueBytes': LOCATION_CAP,
+-            'valueEncoding': 'UTF-8 of each unchanged HTTPResponse.getheaders() value; not HTTP wire bytes',
+-            'fieldIdentities': location_identities, 'completeValueRetained': False,
+-            'destinationParsedNormalizedOrContacted': False,
+-            'redirectsFollowed': 0, 'priorLocationValueInferred': False}
+-        if not location_values:
+-            location_trace['outcome'] = 'NO_LOCATION_FIELD'
+-        elif len(location_values) != 1:
+-            location_trace['outcome'] = 'MULTIPLE_LOCATION_FIELDS_VALUES_NOT_RETAINED'
+-        elif len(location_bytes[0]) > LOCATION_CAP:
+-            location_trace['outcome'] = 'SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED'
+-        else:
+-            location_trace['outcome'] = 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'
+-            location_trace['completeValueRetained'] = True
+-            location_trace['privateLocationValue'] = location_values[0]
+-        receipt['locationEvidenceIdentity'] = dict(
+-            write_json(OUTPUT / 'location-evidence.private.json', location_trace),
+-            logicalName='location-evidence.private.json', privateOnly=True)
+-        receipt['locationEvidenceSummary'] = {
+-            key: location_trace[key]
+-            for key in ('responseStatus', 'locationFieldCount', 'maximumLocationValueBytes',
+-                        'outcome', 'completeValueRetained')}
+-        if len(location_identities) == 1:
+-            receipt['locationEvidenceSummary']['singleFieldIdentity'] = location_identities[0]
+-        lengths = [v for k, v in headers if k.lower() == 'content-length']
+-        require(len(lengths) <= 1, 'ambiguous HTTP content length')
+-        length = int(lengths[0]) if lengths else None
+-        if response.status != 200:
+-            with raw.open('xb') as stream:
+-                stream.write(response.read(65536))
+-            receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length
+-            raise Refusal('HTTP status refused without retry: ' + str(response.status))
+-        require(length is None or 0 < length <= COMPRESSED_CAP, 'HTTP archive length outside cap')
+-        encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']
+-        require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')
+-        count = 0
+-        with raw.open('xb') as stream:
+-            while True:
+-                require(time.monotonic() < request_deadline, 'single request deadline exceeded')
+-                if count == COMPRESSED_CAP:
+-                    require(length == count, 'compressed cap reached without exact declared completion')
+-                    break
+-                block = response.read(min(65536, COMPRESSED_CAP - count))
+-                if not block:
+-                    break
+-                stream.write(block)
+-                count += len(block)
+-                if count % MIB < 65536:
+-                    storage_observation()
+-        require(count > 0 and (length is None or count == length), 'incomplete HTTP archive body')
+-        receipt['responseBodyComplete'] = True
+-        receipt['requestFinishedUTC'] = utc()
++        for hop_index in range(MAX_GET_ATTEMPTS):
++            require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++            hop_started = time.monotonic()
++            hop = {'index': hop_index, 'requestStartedUTC': utc(),
++                   'requestURLSHA256': sha(request_url.encode('ascii')),
++                   'decision': 'REQUEST_STARTED', 'responseReceived': False}
++            hops.append(hop)
++            receipt['requestCount'] = hop_index + 1
++            receipt['redirectsFollowed'] = hop_index
++            if hop_index == 0:
++                receipt['requestStartedUTC'] = hop['requestStartedUTC']
++            try:
++                connection = http.client.HTTPSConnection(
++                    request_host, timeout=max(0.001, request_deadline - time.monotonic()),
++                    context=ssl.create_default_context())
++                if hop_index == 1:
++                    require_live_location_window(qualified_location, request_deadline)
++                connection.request('GET', request_path, headers={
++                    'Accept': 'application/gzip, application/octet-stream',
++                    'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1',
++                    'Connection': 'close'})
++                response = connection.getresponse()
++                hop.update({'status': response.status, 'responseReceived': True,
++                            'responseReceivedUTC': utc(), 'decision': 'RESPONSE_RECEIVED'})
++                require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                headers = response.getheaders()
++                require(sum(len(k) + len(v) + 4 for k, v in headers) <= 65536,
++                        'HTTP header size exceeded')
++                hop['headersSHA256'] = sha(json.dumps(headers, ensure_ascii=True,
++                                                      separators=(',', ':')).encode())
++                locations = [v for k, v in headers if k.lower() == 'location']
++                hop['locationFieldCount'] = len(locations)
++                hop['locationFieldIdentities'] = [
++                    {'bytes': len(value.encode('utf-8')), 'sha256': sha(value.encode('utf-8'))}
++                    for value in locations]
++                if len(locations) == 1:
++                    location_bytes = locations[0].encode('utf-8')
++                    hop['locationBytes'] = len(location_bytes)
++                    hop['locationSHA256'] = sha(location_bytes)
++                    if len(location_bytes) <= LOCATION_CAP:
++                        hop['privateLocationValue'] = locations[0]
++                        location_name = 'location-hop-' + str(hop_index) + '.private.json'
++                        hop['locationEvidenceIdentity'] = dict(write_json(OUTPUT / location_name, {
++                            'schema': 1, 'privateOnly': True, 'hopIndex': hop_index,
++                            'responseStatus': response.status, 'completeValueRetained': True,
++                            'valueEncoding': 'UTF-8 of the unchanged getheaders string; not wire bytes',
++                            'privateLocationValue': locations[0],
++                            'logicalUTF8Bytes': len(location_bytes), 'sha256': sha(location_bytes)}),
++                            logicalName=location_name, privateOnly=True)
++                    else:
++                        hop['privateLocationValueOmittedAboveCap'] = True
++                receipt['http'] = {
++                    'status': response.status, 'reason': response.reason,
++                    'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
++                    'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
++                    'redirectsFollowed': receipt['redirectsFollowed'],
++                    'entityBytesOnlyNotHTTPFraming': True}
++                lengths = [v for k, v in headers if k.lower() == 'content-length']
++                require(len(lengths) <= 1, 'ambiguous HTTP content length')
++                length = int(lengths[0]) if lengths else None
++                if response.status == 302:
++                    hop['decision'] = 'REFUSE_REDIRECT_BUDGET'
++                    require(hop_index == 0 and receipt['redirectsFollowed'] < MAX_REDIRECTS,
++                            'second redirect refused')
++                    hop['decision'] = 'REFUSE_LOCATION_FIELD_COUNT'
++                    require(len(locations) == 1, 'redirect requires exactly one Location field')
++                    location = locations[0]
++                    hop['decision'] = 'REFUSE_LOCATION_VALUE'
++                    require(bool(location) and location.isascii(), 'Location must be nonempty ASCII')
++                    require(len(location.encode('ascii')) <= LOCATION_CAP, 'Location exceeds fixed cap')
++                    qualified_location = qualify_new_release_location(location, baseline, request_deadline)
++                    hop['newLocationQualification'] = qualified_location['safeSummary']
++                    hop['privateDeclaredTimes'] = qualified_location['privateDeclaredTimes']
++                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                    request_host, request_path, request_url = (
++                        SAVED_TARGET_HOST, qualified_location['requestPath'], location)
++                    hop['decision'] = 'ALLOW_NEW_LOCATION_AFTER_FIXED_ASSET_QUERY_TIME_POLICY'
++                    hop['redirectBodyDisposition'] = 'NOT_READ'
++                    continue
++                if response.status != 200:
++                    hop['decision'] = 'REFUSE_HTTP_STATUS'
++                    with raw.open('xb') as stream:
++                        stream.write(response.read(65536))
++                    receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length
++                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                    raise Refusal('HTTP status refused without retry: ' + str(response.status))
++                hop['decision'] = 'FINAL_HTTP200_STREAM'
++                require(length is None or 0 < length <= COMPRESSED_CAP, 'HTTP archive length outside cap')
++                encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']
++                require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')
++                count = 0
++                with raw.open('xb') as stream:
++                    while True:
++                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                        if count == COMPRESSED_CAP:
++                            require(length == count, 'compressed cap reached without exact declared completion')
++                            break
++                        block = response.read(min(65536, COMPRESSED_CAP - count))
++                        if block:
++                            stream.write(block)
++                            count += len(block)
++                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                        if not block:
++                            break
++                        if count % MIB < 65536:
++                            storage_observation()
++                require(count > 0 and (length is None or count == length), 'incomplete HTTP archive body')
++                receipt['responseBodyComplete'] = True
++                receipt['requestFinishedUTC'] = utc()
++                hop['decision'] = 'FINAL_HTTP200_BODY_COMPLETE'
++                hop['retainedBodyBytes'] = count
++                break
++            except BaseException as exc:
++                hop['failureType'] = type(exc).__name__
++                raise
++            finally:
++                try:
++                    if connection is not None:
++                        connection.close()
++                finally:
++                    connection = None
++                    hop['finishedUTC'] = utc()
++                    hop['elapsedSeconds'] = time.monotonic() - hop_started
++        require(receipt.get('responseBodyComplete') is True, 'fixed GET attempt budget exhausted')
+     finally:
+-        connection.close()
++        if connection is not None:
++            connection.close()
+         signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))
++        trace = {'schema': 1, 'privateOnly': True, 'initialRecipeURLUnchanged': True,
++                 'maximumGETAttempts': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++                 'sharedTransportSeconds': REQUEST_SECONDS, 'maximumLocationBytes': LOCATION_CAP,
++                 'requestCount': receipt['requestCount'],
++                 'redirectsFollowed': receipt['redirectsFollowed'],
++                 'locationValuesAreObservedOnlyInThisNewOperation': True,
++                 'priorLocationValueInferred': False, 'hops': hops}
++        receipt['httpHopTraceIdentity'] = dict(
++            write_json(OUTPUT / 'http-hop-trace.private.json', trace),
++            logicalName='http-hop-trace.private.json', privateOnly=True)
++        summary_keys = ('index', 'requestStartedUTC', 'responseReceivedUTC', 'finishedUTC',
++                        'elapsedSeconds', 'status', 'responseReceived', 'decision', 'failureType',
++                        'requestURLSHA256', 'headersSHA256', 'locationFieldCount',
++                        'locationBytes', 'locationSHA256', 'retainedBodyBytes',
++                        'locationEvidenceIdentity', 'newLocationQualification')
++        receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}
++                                       for hop in hops]
+     identity = digest_file(raw)
+     receipt['receivedBodyIdentity'] = identity
+     require(identity['sha512'] == EXPECTED_SHA512, 'exact APKBUILD SHA512 mismatch; bytes retained')
+@@ -506,14 +936,15 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_LIVE_LOCATION_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+                'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,
+                'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,
+-               'url': URL, 'maximumRequests': 1, 'retries': 0, 'substitutions': 0,
+-               'requestCountSemantics': 'One connection/request attempt; server receipt is known only if a response arrives'}
++               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++               'redirectsFollowed': 0, 'retries': 0, 'substitutions': 0,
++               'requestCountSemantics': 'At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives'}
+     def interrupted(signum, frame):
+         raise Refusal('bounded deadline or cancellation signal: ' + str(signum))
+     signal.signal(signal.SIGALRM, interrupted)
+@@ -527,7 +958,7 @@
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+         require(script == REPO / PREFIX / 'collect_openssl_source.py', 'unexpected controller path')
+-        for name in ('collect_openssl_source.py', 'plan.json', 'reference-bindings.json'):
++        for name in ('collect_openssl_source.py', 'plan.json', 'reference-bindings.json', 'live-location-policy.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)
+@@ -539,6 +970,55 @@
+         bindings = json.loads(bindings_bytes)
+         require(plan['url'] == URL and plan['expectedSHA512'] == EXPECTED_SHA512
+                 and plan['outputDirectory'] == str(OUTPUT), 'plan identity mismatch')
++        policy_bytes = (script.parent / 'live-location-policy.json').read_bytes()
++        require(sha(policy_bytes) == plan['liveLocationPolicySHA256'],
++                'live Location policy SHA256 mismatch')
++        live_policy = json.loads(policy_bytes)
++        require(live_policy == plan['liveLocationPolicy'],
++                'embedded live Location policy differs from frozen policy file')
++        require(type(live_policy['schema']) is int and live_policy['schema'] == 1
++                and live_policy['state'] == 'SOURCE_POLICY_ONLY_NOT_AUTHORIZATION'
++                and live_policy['initialRecipeURL'] == URL
++                and live_policy['initialHost'] == 'github.com'
++                and live_policy['allowedInitialStatuses'] == [200, 302]
++                and live_policy['maximumGETAttempts'] == MAX_GET_ATTEMPTS
++                and live_policy['maximumRedirects'] == MAX_REDIRECTS
++                and live_policy['completeNewLocationMaximumUTF8Bytes'] == LOCATION_CAP
++                and live_policy['sharedOriginalTransportSeconds'] == REQUEST_SECONDS
++                and live_policy['retries'] == 0 and live_policy['fallbacks'] == 0
++                and live_policy['newBudgetPerHop'] is False
++                and live_policy['followOnlyAfterNewInitial302'] is True
++                and live_policy['rawLocationNormalizationOrReencoding'] is False,
++                'fixed live Location transport policy mismatch')
++        require(live_policy['fixedFollowAuthority'] == {
++                    'scheme': 'https', 'host': SAVED_TARGET_HOST,
++                    'userinfo': False, 'explicitPort': False, 'fragment': False}
++                and live_policy['assetPath']['bytes'] == SAVED_ASSET_PATH_BYTES
++                and live_policy['assetPath']['sha256'] == SAVED_ASSET_PATH_SHA256
++                and live_policy['assetPath']['byteEqualToSavedPathRequired'] is True,
++                'fixed live Location authority or asset policy mismatch')
++        query_policy = live_policy['querySchema']
++        require(query_policy['orderedKeys'] == list(QUERY_KEYS)
++                and query_policy['keyCount'] == len(QUERY_KEYS)
++                and set(query_policy['variableRoles']) == set(QUERY_VARIABLE_KEYS)
++                and [row['key'] for row in query_policy['rawFixedValues']] == list(QUERY_FIXED_KEYS)
++                and query_policy['duplicatesAllowed'] is False
++                and query_policy['blankValuesAllowed'] is False
++                and query_policy['exactKeyOrderAndFixedRawEncodingRequired'] is True,
++                'fixed live Location query policy mismatch')
++        token_policy = live_policy['jwtStructure']
++        require(token_policy['header'] == {'alg': 'HS256', 'typ': 'JWT'}
++                and token_policy['claimKeys'] == list(JWT_CLAIM_KEYS)
++                and [row['key'] for row in token_policy['fixedClaimIdentities']] == list(JWT_FIXED_CLAIMS)
++                and token_policy['variableTimeClaims'] == ['nbf', 'exp']
++                and token_policy['signatureDecodedBytes'] == 32
++                and token_policy['signatureCryptographicallyVerified'] is False
++                and token_policy['duplicateJSONKeysAllowed'] is False
++                and token_policy['unknownHeaderOrClaimKeysAllowed'] is False
++                and live_policy['timePolicy']['maximumJWTIntervalSeconds'] == MAX_JWT_INTERVAL_SECONDS
++                and live_policy['timePolicy']['maximumDelegationIntervalSeconds'] == MAX_SAS_INTERVAL_SECONDS
++                and live_policy['timePolicy']['declaredTimesCryptographicallyAuthenticated'] is False,
++                'fixed live Location token/time policy mismatch')
+         receipt['controllerSHA256'] = sha(script.read_bytes())
+         receipt['planSHA256'] = sha(plan_bytes)
+         receipt['pythonVersion'] = sys.version

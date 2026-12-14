@@ -1,0 +1,25 @@
+test_candidate_source_must_match_campaign (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_consumer_cannot_be_relabelled (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_duplicate_invocation_is_not_independent (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_duplicate_matrix_ids_and_unavailable_without_evidence_rejected (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_escaping_and_symlink_evidence_paths_are_rejected (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_existing_runner_evidence_only_mode_never_starts_xcode (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_fixture_or_device_mismatch_prevents_comparison (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_long_tasks_require_five_timed_samples (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_macos_measurements_cannot_establish_ipad_comparison (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_missing_and_explicit_not_run_have_no_statistics (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_missing_metric_cannot_be_silently_zero_filled (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_missing_or_mismatched_physical_signing_receipt_rejected (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_mock_samples_cannot_be_admitted (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_non_alternating_measurements_are_not_comparable (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_nonfinite_json_and_duplicate_keys_are_rejected (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_output_mismatch_and_crash_are_failures (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_paired_physical_comparison_is_descriptive_not_routing_approval (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_raw_counts_statistics_and_unavailable_energy_are_preserved (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_short_tasks_require_thirty_timed_and_five_warmup_samples (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+test_tampered_raw_file_is_rejected (test_runtime_benchmark_evidence.RuntimeBenchmarkEvidenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.116s
+
+OK

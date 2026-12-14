@@ -1,0 +1,387 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "acceptanceScope": "Exactly the original Libunistring archive/checksum row is accepted as limited source custody under the existing root-owned rule. This does not accept complete corresponding source, all build inputs, legal, runtime, product, security, engine benchmarking or distribution gates.",
+  "acceptedIdentity": [
+    "libunistring",
+    "libunistring-1.4.2.tar.xz",
+    "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f"
+  ],
+  "actualHostedOperation": {
+    "GETs": 1,
+    "HTTPStatus": 200,
+    "attempt": 1,
+    "closure": "Two saved direct-leader/equal-group absence snapshots,1.000124seconds apart; no full-descendant or continuous-absence claim.",
+    "collectorElapsedSecondsOriginalToken": "1.0373166130000016",
+    "collectorExitCode": 0,
+    "collectorWorkElapsedSecondsOriginalToken": "1.037055954000003",
+    "conclusion": "SUCCESS",
+    "expandedBytesIncludingHeadersAndPadding": 37324800,
+    "externalExitCode": 0,
+    "jobID": 149537998514,
+    "logicalArchiveMembers": 2396,
+    "outerElapsedSecondsOriginalToken": "1.121208769999999",
+    "outerExitCode": 0,
+    "physicalHeadersIncludingExtensions": 2396,
+    "redirects": 0,
+    "retries": 0,
+    "runID": 48654356761,
+    "selectedNoticeBytes": 45767,
+    "selectedNoticeFiles": 3,
+    "sourceAndPlanUnchanged": true,
+    "timingsAreNotEngineBenchmarks": true
+  },
+  "archiveGitRevisionAsserted": false,
+  "archiveIdentity": {
+    "bytes": 2786084,
+    "sha256": "5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c",
+    "sha512": "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f"
+  },
+  "baseCommit": "e07382232a75c55cbb11399795e4e63be7996b27",
+  "buildInputCompletenessAccepted": false,
+  "completeCorrespondingSource": false,
+  "currentAcceptedCustody": 243,
+  "custodyAfter": 243,
+  "custodyBefore": 242,
+  "distributionAllowed": false,
+  "engineBenchmarkAcceptance": false,
+  "evidence": {
+    "knownScopeClosure": {
+      "bytes": 1172,
+      "sha256": "22a37ddca1508dfc3ec943cf9b3d7643088b9af40e5b354d02b168e588bc8fd1"
+    },
+    "labelledActualResultPeerProjection": {
+      "bytes": 14707,
+      "isExactOriginalPeerCopy": false,
+      "sha256": "3eb2e0fa112206663760df1049cf83701c080c5e55d63277cb58b393daeca6e0"
+    },
+    "originalCollectorReceipt": {
+      "bytes": 6581,
+      "sha256": "49f1a9fee05fa6be1923eb8e433e5d35904a9dcb8db6fbb2f4c1e33e1a36cda5"
+    },
+    "originalIndependentActualResultPeer": {
+      "bytes": 15709,
+      "rawOriginalRetainedPrivately": true,
+      "sha256": "036217838bff549c74567d3cf3bf041e4df168b995c42560cab981c50e6ecedf"
+    },
+    "rawArtifact": {
+      "bytes": 3560359,
+      "id": 16459930374,
+      "memberBytes": 3551937,
+      "memberCount": 37,
+      "sha256": "7e41c46878fed8617b6c3e736dc4637e4b18560b040e64a974aef32f89676271"
+    },
+    "rootPayloadComparison": {
+      "bytes": 4459,
+      "sha256": "1c50818d243f8aad4703f58133f089476f00397db8f1cf1253d8c798c51fbc04"
+    },
+    "safeProjection": {
+      "bytes": 12636,
+      "sha256": "3a8e8ac1ae04fb5b32936bc296147d3dc96fa4054e37517c96838bcefb238473"
+    }
+  },
+  "files": [
+    {
+      "bytes": 14707,
+      "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/libunistring-hosted-actual-result-review.public.json",
+      "sha256": "3eb2e0fa112206663760df1049cf83701c080c5e55d63277cb58b393daeca6e0"
+    },
+    {
+      "bytes": 98994,
+      "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/libunistring-hosted-actual-result-review.provenance.json",
+      "sha256": "42ad65dee02efc1ae9569c7ed65b19abc78be2cddbee31f116777ce04af48e2a"
+    },
+    {
+      "bytes": 12636,
+      "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/actual-outcome.public.json",
+      "sha256": "3a8e8ac1ae04fb5b32936bc296147d3dc96fa4054e37517c96838bcefb238473"
+    },
+    {
+      "bytes": 71439,
+      "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/actual-outcome.provenance.json",
+      "sha256": "196747ff77188371c5a01204dcf0845ee87639865cb1eacec8e196a436769b70"
+    },
+    {
+      "bytes": 5085,
+      "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/README.md",
+      "sha256": "ed4f9249c8a57cb0c4aafa308186793008cf2bbb2b0b1b16d2d15d4409a8329e"
+    },
+    {
+      "bytes": 965,
+      "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/manifest.json",
+      "sha256": "f6b1d1f6aad3b0a373a17ff13ba3657ea06cec6def0ec25668e06c53a7ec1025"
+    },
+    {
+      "bytes": 4306,
+      "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/remaining23-identities.json",
+      "sha256": "d002dd80da8cc8c05e40386edfdf6c85ed7a5fdfb63d18e0e86e03d2598e7901"
+    }
+  ],
+  "legalClearance": false,
+  "newDistinctCustodyRows": 1,
+  "noticeInventoryComplete": false,
+  "noticeQualification": "Three original filename-selected texts do not establish complete documentation licensing, notice inventory or corresponding source; the README declares another documentation license without completing its inventory.",
+  "noveltyProof": {
+    "acceptedCurlAndAllPrior242Preserved": true,
+    "allOtherOrderedTuplesPreserved": true,
+    "currentRemainingVector": {
+      "bytes": 4503,
+      "candidateOccurrences": 1,
+      "candidateZeroBasedIndex": 12,
+      "length": 24,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/remaining24-identities.json",
+      "sha256": "edf7c9db8e11c23950a59ca0b466f0111c245b9614bdbe8c58518f7bea622e3b",
+      "uniqueTuples": 24
+    },
+    "exactTupleOccurrence": 1,
+    "fullAccepted242SetReconstructed": false,
+    "olderMissingCustodyLabelNotUsedAsCurrentAbsenceProof": true
+  },
+  "originalIntakeMechanism": {
+    "differentAuthorRouteAssessment": {
+      "bytes": 9004,
+      "sha256": "6fc3e159d1763739f823d9a75b2c84b6ce904d37f90886bce44b92bd4738be1b"
+    },
+    "everyCommittedBodyAndFinalRefReadbackRequired": true,
+    "exactChangeSetRequired": "Eight additions under the selected new intake prefix plus only the single current-custody README paragraph modification.",
+    "existingPublicationContract": {
+      "bytes": 3498,
+      "sha256": "89004f4ee52074d2c02894e43a8b95c90e9894e9c8b86183a60714ba56fd8763"
+    },
+    "failureOrExpectedHeadMismatchStopsWithoutBlindRetry": true,
+    "forceUpdateAllowed": false,
+    "historicalNativeCurlBindingLineageOnly": {
+      "bytes": 5879,
+      "sha256": "efc46b92eb84991bc565c6b27db98d678f8e462797798427a02c036fa5383268"
+    },
+    "historicalNativeRouteRefusalsRetained": true,
+    "nativeMacHelperExecuted": false,
+    "nativeWorktreeOrIndexWrittenBySelectedRoute": false,
+    "newDestinationsRequiredAbsentAtSelectedBase": true,
+    "newMechanismCreated": false,
+    "ordinarySoleParentAndExpectedHeadRequired": true,
+    "originalCurlPreparation": {
+      "bytes": 15459,
+      "sha256": "b60dbe6478b4f09577a86c56153cd08d1f58f47f513e89cbd17bd92bc2613fbc"
+    },
+    "originalDiffCheckRequiredBeforePublication": "Original exact-path/mode/blob validation and diff check, performed by root only.",
+    "originalOrderedFilterAndSerializationReused": true,
+    "selectedPublicationRoute": "The already-used original GitHub create_tree/create_commit/update_ref publisher with the same complete parent/tree/ancestry/body/diff/lease/readback predicates. The native helper is not invoked or represented as executed."
+  },
+  "originalRecipeBinding": {
+    "aportsRevision": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+    "architecture": "aarch64",
+    "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+    "installedPackageNames": [
+      "libunistring"
+    ],
+    "installedPackageVersion": "1.4.2-r0",
+    "licenseDeclarationIsLegalClearance": false,
+    "origin": "libunistring",
+    "recipeGitBlobID": "007ad0c05a8c9c7f118f7d4b0dd3797adc5ab452",
+    "recipeSHA256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa",
+    "referenceBodiesNotRereadHere": true
+  },
+  "packaging": {
+    "actualPeerProjectionExplicitlyLabelledAndOriginalIdentityRetained": true,
+    "operationalPathsProcessIdentifiersArgumentsEnvironmentAndHeadersExcluded": true,
+    "rawOriginalsAndHistoricalFailuresRetainedPrivately": true,
+    "safeMetadataBytes": 203826,
+    "safeMetadataFiles": 6
+  },
+  "previousCustodyAuthority": {
+    "bytes": 13365,
+    "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/root-intake.json",
+    "sha256": "fc3679548288b3668b408e729b7944a6a0f6788894cb4fd3053694843cb52beb"
+  },
+  "productAcceptance": false,
+  "remainingVector": {
+    "bytes": 4306,
+    "derivation": "Remove exactly the accepted Libunistring tuple from the unchanged root-accepted remaining24 vector; preserve all other ordered tuples.",
+    "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/remaining23-identities.json",
+    "sha256": "d002dd80da8cc8c05e40386edfdf6c85ed7a5fdfb63d18e0e86e03d2598e7901"
+  },
+  "retentionQualification": {
+    "copyAndNativeExportPairedAbsence": "NOT_ESTABLISHED",
+    "newEvidenceCopyHelperExplicit": true,
+    "noNewTargetHTTPByTransfer": true,
+    "possibleEarlierReadonlyParts40Through43Outcome": "UNKNOWN",
+    "retainedChunks": 109,
+    "totalHistoricalReaderInvocations": "NOT_ESTABLISHED_BY_THIS_HELPER"
+  },
+  "reviewedAtUTC": "2026-12-10T23:20:00.897840+00:00",
+  "rootReview": {
+    "archiveInventoryOrNoticePayloadReopenedByIntake": false,
+    "blockingEvidenceFindings": [],
+    "currentCurlAuthorityAndRemaining24ReadAtSelectedBase": true,
+    "differentAuthorActualResultPeerRead": true,
+    "historicalPayloadAndPeerCutoffLabelsRemainUnchanged": true,
+    "originalCollectorAuthenticatorCodecOrArchiveOperationRepeated": false,
+    "originalIntakeSourceAndIndependentPeerRead": true,
+    "originalJSONAndNumericLexemesPreserved": true,
+    "safeCopiedMetadataRead": true,
+    "separateExistingPublisherAssessmentReused": true,
+    "sixOriginalOrderedNumericCatalogueRowsVerified": true,
+    "typedAndNumericProjectionCounts": {
+      "projections": [
+        {
+          "allPublicLeavesCovered": true,
+          "containers": 17,
+          "declarations": 18,
+          "durationTokens": [
+            "1.0373166130000016",
+            "1.037055954000003",
+            "1.121208769999999"
+          ],
+          "numeric": 74,
+          "projection": "actual-outcome",
+          "typed": 194
+        },
+        {
+          "allPublicLeavesCovered": true,
+          "containers": 36,
+          "declarations": 10,
+          "durationTokens": [],
+          "numeric": 101,
+          "projection": "libunistring-hosted-actual-result-review",
+          "typed": 250
+        }
+      ],
+      "rawProducerNumericMappings": 56,
+      "sixOriginalOrderedNumericCatalogueJoinsVerified": true
+    }
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "securityClearance": false,
+  "selectedBaseAncestry": {
+    "allReturnedCommitsReachable": true,
+    "completeJoinedCommitCount": 4684,
+    "completeOriginalWClosure": {
+      "bytes": 732520,
+      "sha256": "df315fb24b2403a067407559b4caed7fac87acb11bd62d1cceefc4600957c94c"
+    },
+    "forbidden": [
+      {
+        "present": false,
+        "sha": "67937c41e1dc2a33bc33c84ed90d76380aa19115"
+      },
+      {
+        "present": false,
+        "sha": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0"
+      }
+    ],
+    "missingParents": 0,
+    "nativeRevListExecuted": false,
+    "newSoleParentEdges": [
+      {
+        "parents": [
+          "5bd42a8d6e10c648c8b9af9f8ed194cbc684c7f0"
+        ],
+        "sha": "e07382232a75c55cbb11399795e4e63be7996b27",
+        "tree": "fa8540d75a18ae46d6fd070b26712c54ac20cd0e"
+      },
+      {
+        "parents": [
+          "deb24fea009211b1a038a1e2128d40b61bda8ec9"
+        ],
+        "sha": "5bd42a8d6e10c648c8b9af9f8ed194cbc684c7f0",
+        "tree": "5d06bb3e9ead3cae3662fb189b6fdbb8fafc1692"
+      },
+      {
+        "parents": [
+          "f61e768295e3000fcc70478950929dbf94cd0152"
+        ],
+        "sha": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+        "tree": "d187bdc9352ffc42760138ebfa66a6d03514cf71"
+      },
+      {
+        "parents": [
+          "8c13394cb5f92126509fa9283ce0d3e0a95c0e07"
+        ],
+        "sha": "f61e768295e3000fcc70478950929dbf94cd0152",
+        "tree": "542c3f5ba00b3cdb3a167a63bc937b2040ced81a"
+      },
+      {
+        "parents": [
+          "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109"
+        ],
+        "sha": "8c13394cb5f92126509fa9283ce0d3e0a95c0e07",
+        "tree": "849b092c9c9c5b0a831f667b432889083c16769e"
+      },
+      {
+        "parents": [
+          "6d565c172a8e395eb7da1ec0220b1d5aac96240a"
+        ],
+        "sha": "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109",
+        "tree": "5ed1e243790e5893887ba412f18b1dd1609a55d8"
+      },
+      {
+        "parents": [
+          "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2"
+        ],
+        "sha": "6d565c172a8e395eb7da1ec0220b1d5aac96240a",
+        "tree": "c32244bb5b5d13a1d968cd4a0c4024d316574e3c"
+      },
+      {
+        "parents": [
+          "0464e4fb4454c85a1bb851880ae16e051fdeb07b"
+        ],
+        "sha": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+        "tree": "60418e4a2e25418b56a4b2d00fdafd9f672c0a99"
+      },
+      {
+        "parents": [
+          "d4c7a04377b70e39ea0e7b925b0c9488e9d84691"
+        ],
+        "sha": "0464e4fb4454c85a1bb851880ae16e051fdeb07b",
+        "tree": "a33aacf62588f5d34521520fabeec802ac3e780c"
+      },
+      {
+        "parents": [
+          "9a291c687ec2ab77c787378fe2cff554b49fb6cc"
+        ],
+        "sha": "d4c7a04377b70e39ea0e7b925b0c9488e9d84691",
+        "tree": "b21daff445d8e2ea9b54dfa9e9419cfe7762134c"
+      }
+    ],
+    "originalPageCount": 47,
+    "originalSelectedBase": "9a291c687ec2ab77c787378fe2cff554b49fb6cc",
+    "originalWCommitCount": 4674,
+    "rootCurrentGuardIdentity": {
+      "bytes": 3188,
+      "sha256": "dc3c18bff69b38f1e5217ec13b6d201edf45c6edcf6da0e6d13135e791e0feae"
+    },
+    "rootNormalizedJoinIdentity": {
+      "bytes": 4413,
+      "sha256": "d871845ca9995518390c8aa7b7dfeeee43c43e9f00c5db5984d01c3620aacb3f"
+    },
+    "selectedBase": "e07382232a75c55cbb11399795e4e63be7996b27"
+  },
+  "separateConsumer": {
+    "applicableCandidateAcceptance": false,
+    "desiredTrustedPinActivationEstablished": false,
+    "mergeAccepted": false,
+    "otherPackageResultInherited": false,
+    "priorProtection403Cleared": false,
+    "proofAccepted": false,
+    "status": "UNKNOWN_NOT_REVIEWED"
+  },
+  "signatureVerified": false,
+  "signedBuildOrTestFlight": false,
+  "sourceBindings": {
+    "boundOuterSHA256": "7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e",
+    "closedSourcePeerSHA256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37",
+    "collectorSHA256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532",
+    "commit": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+    "planSHA256": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf",
+    "workflowCommit": "5bd42a8d6e10c648c8b9af9f8ed194cbc684c7f0"
+  },
+  "sourceGitRevision": null,
+  "sourceToInstalledBuildCorrespondence": false,
+  "state": "ORIGINAL_LIBUNISTRING_REVIEWED_HOSTED_SOURCE_SINGLE_ADDITIVE_CUSTODY_ACCEPTED",
+  "totalLiteralRows": 266,
+  "unresolved": 23,
+  "unresolvedBefore": 24
+}

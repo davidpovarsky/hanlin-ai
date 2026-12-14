@@ -1,0 +1,99 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveGlobalPAXCommentObserved": "30e9ce6ef5dcdc60f9270e1ca03c0966eaaf71d0",
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+  "controllerSHA256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.8537382500000001,
+  "expandedBytesIncludingHeadersAndPadding": 1105920,
+  "finishedUTC": "2026-12-09T10:19:48.149650+00:00",
+  "gzipStreamCRCAndLengthChecked": true,
+  "inventoryBytes": 25751,
+  "linksRecordedWithoutFollowing": 0,
+  "logicalMemberCount": 124,
+  "maximumRedirects": 1,
+  "maximumRequests": 2,
+  "nativeExecutions": 0,
+  "noticeBytes": 9256,
+  "noticeFiles": [
+    {
+      "archivePath": "HdrHistogram_c-0.12.1/COPYING.txt",
+      "bytes": 7048,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "archivePath": "HdrHistogram_c-0.12.1/LICENSE.txt",
+      "bytes": 2208,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "93a583ec58cd981232ec6fab797ff6f17f350c97b83ae0700b2d9350c91028af"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "noticeSelectionScope": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance",
+  "packageInstallations": 0,
+  "physicalTar": {
+    "extensionHeaderCount": 1,
+    "physicalHeaderCountIncludingExtensions": 125
+  },
+  "planSHA256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4",
+  "preexistingMemberComparisons": 0,
+  "productAcceptance": false,
+  "qualifiedArchive": {
+    "bytes": 513193,
+    "filename": "HdrHistogram_c-0.12.1.tar.gz",
+    "sha256": "b2cff564b49f900e7f951c95428100a4aed36561703237ffc5e41b4843d804ce",
+    "sha512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+  },
+  "receivedBodyIdentity": {
+    "bytes": 513193,
+    "sha256": "b2cff564b49f900e7f951c95428100a4aed36561703237ffc5e41b4843d804ce",
+    "sha512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+  },
+  "recipeArchiveSHA512Verified": true,
+  "redirectsFollowed": 1,
+  "referenceAuthentication": {
+    "aportsRevision": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "exactRecipeSHA256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0",
+    "expectedArchiveRoot": "HdrHistogram_c-0.12.1",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "BSD-2-Clause",
+        "name": "hdrhistogram-c",
+        "version": "0.12.1-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "116393c707bc984fc50201a03e678d14306cd9309e6341fd1d6a1dd9e7952248",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "recipeGitBlobID": "35f34e70f78d20d49b1f3ff72d3d830c69c9cf99",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "0.12.1",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 2,
+  "requestCountSemantics": "At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives",
+  "requestFinishedUTC": "2026-12-09T10:19:48.113161+00:00",
+  "requestStartedUTC": "2026-12-09T10:19:47.487557+00:00",
+  "responseBodyComplete": true,
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": true,
+  "sourceGitRevision": null,
+  "sourceVersion": "0.12.1",
+  "startedUTC": "2026-12-09T10:19:47.295929+00:00",
+  "status": "ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "substitutions": 0,
+  "unit": "UNIT7_HDRHISTOGRAM_C_STRICT_REDIRECT_SOURCE_R2",
+  "workElapsedSeconds": 0.8534347500000001,
+  "workFinishedUTC": "2026-12-09T10:19:48.149340+00:00"
+}

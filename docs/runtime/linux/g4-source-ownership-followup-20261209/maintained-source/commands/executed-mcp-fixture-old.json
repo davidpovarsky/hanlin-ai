@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "cat-file",
+    "blob",
+    "2c8e2c7d462839a04dc62346db9149c30e2609b3"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.010410583000000084,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.781874+00:00",
+  "startedUTC": "2026-12-09T01:42:17.771477+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/executed-mcp-fixture-old.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 17905,
+    "path": "commands/executed-mcp-fixture-old.stdout",
+    "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

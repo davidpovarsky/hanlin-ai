@@ -1,0 +1,332 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "acceptanceScope": "Exactly the original Curl archive/checksum row is accepted as limited source custody under the existing root-owned rule. This does not accept complete corresponding source, all build inputs, legal, runtime, product, security, engine benchmarking or distribution gates.",
+  "acceptedIdentity": [
+    "curl",
+    "curl-8.23.0.tar.xz",
+    "69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840"
+  ],
+  "actualHostedOperation": {
+    "GETs": 1,
+    "HTTPStatus": 200,
+    "attempt": 1,
+    "closure": "Two saved direct-leader/equal-group absence samples,1000182microseconds apart; no full-descendant or continuous-absence claim.",
+    "collectorElapsedSecondsOriginalToken": "1.0573038839999995",
+    "collectorExitCode": 0,
+    "collectorWorkElapsedSecondsOriginalToken": "1.0569389509999993",
+    "conclusion": "SUCCESS",
+    "expandedBytesIncludingHeadersAndPadding": 26040320,
+    "externalExitCode": 0,
+    "jobID": 149448063129,
+    "logicalArchiveMembers": 4553,
+    "outerElapsedSecondsOriginalToken": "1.1671327369999993",
+    "outerExitCode": 0,
+    "physicalHeadersIncludingExtensions": 4553,
+    "redirects": 0,
+    "retries": 0,
+    "runID": 48629167242,
+    "selectedNoticeBytes": 2549,
+    "selectedNoticeFiles": 2,
+    "sourceAndPlanUnchanged": true,
+    "timingsAreNotEngineBenchmarks": true
+  },
+  "archiveGitRevisionAsserted": false,
+  "archiveIdentity": {
+    "bytes": 2990916,
+    "sha256": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
+    "sha512": "69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840"
+  },
+  "baseCommit": "8c13394cb5f92126509fa9283ce0d3e0a95c0e07",
+  "buildInputCompletenessAccepted": false,
+  "completeCorrespondingSource": false,
+  "currentAcceptedCustody": 242,
+  "custodyAfter": 242,
+  "custodyBefore": 241,
+  "distributionAllowed": false,
+  "engineBenchmarkAcceptance": false,
+  "evidence": {
+    "knownScopeClosure": {
+      "bytes": 1172,
+      "sha256": "4fd6eedfe85c3f28d74092a0996219bcac7d46f1f2bb0e5e22f0cef044f8c2dc"
+    },
+    "labelledActualResultPeerProjection": {
+      "bytes": 14852,
+      "isExactOriginalPeerCopy": false,
+      "sha256": "0bf9d41beca55008189d2d806d456b12084c30122c05cbd85474df59bfd0b698"
+    },
+    "originalCollectorReceipt": {
+      "bytes": 6577,
+      "sha256": "c3490a7cdfe12385c524283a970fa39ee0d06dd7d8757aa721c2fc2c1124f510"
+    },
+    "originalIndependentActualResultPeer": {
+      "bytes": 18154,
+      "rawOriginalRetainedPrivately": true,
+      "sha256": "523e42c164ed4b3a8db64101adaca05b7a19a41bfefb206174828adf947056e1"
+    },
+    "rawArtifact": {
+      "bytes": 4149327,
+      "id": 16447145836,
+      "memberBytes": 4141745,
+      "memberCount": 36,
+      "sha256": "b95a18eebececfdb7879791ecf46404e832cf05b7098831ea3535131882abbd1"
+    },
+    "rootPayloadComparison": {
+      "bytes": 4879,
+      "sha256": "314215666f419499d4784f1ce95794ad3839b1fa7467c56bbbdedd5516d5be5d"
+    },
+    "safeProjection": {
+      "bytes": 14018,
+      "sha256": "52adcdeb06fa6f6c3ee52e05616f93b5dff9a4f72299b84469966ae98fd90357"
+    }
+  },
+  "files": [
+    {
+      "bytes": 14852,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/curl-hosted-actual-result-review.public.json",
+      "sha256": "0bf9d41beca55008189d2d806d456b12084c30122c05cbd85474df59bfd0b698"
+    },
+    {
+      "bytes": 97676,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/curl-hosted-actual-result-review.provenance.json",
+      "sha256": "8cb6eb3c8b5ebda50a642c928aed4212d5cc6bfda1f525da1ddff4df84dfe53f"
+    },
+    {
+      "bytes": 14071,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/curl-current-intake-source-review.json",
+      "sha256": "7c3553b2c733e89fc686522cc66c24d35617f4afa0b735dff4b89fb1186a56e1"
+    },
+    {
+      "bytes": 7782,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/curl-consumer-applicability-independent-review.json",
+      "sha256": "919f71bcc8ca0d89c737b07faf1bab4eb094c8a0f3c264e7bf323f70c69e0d43"
+    },
+    {
+      "bytes": 14018,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/actual-outcome.public.json",
+      "sha256": "52adcdeb06fa6f6c3ee52e05616f93b5dff9a4f72299b84469966ae98fd90357"
+    },
+    {
+      "bytes": 79786,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/actual-outcome.provenance.json",
+      "sha256": "e562c3a403d8c3fd719a4ed9b063318ad2d8b635070423f71eedb91b86a979f7"
+    },
+    {
+      "bytes": 6561,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/README.md",
+      "sha256": "83f943e214e29bc2209a510e355913f3cfa2a5e9629a41b376aa9e8374a9a6a4"
+    },
+    {
+      "bytes": 1309,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/manifest.json",
+      "sha256": "4c0d01eef5c80016d63610e421d248bd81c071202696ffa81ff7c679b8ecb2a4"
+    },
+    {
+      "bytes": 4503,
+      "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/remaining24-identities.json",
+      "sha256": "edf7c9db8e11c23950a59ca0b466f0111c245b9614bdbe8c58518f7bea622e3b"
+    }
+  ],
+  "legalClearance": false,
+  "newDistinctCustodyRows": 1,
+  "noticeInventoryComplete": false,
+  "noveltyProof": {
+    "acceptedPaxAndAllPrior241Preserved": true,
+    "allOtherOrderedTuplesPreserved": true,
+    "currentRemainingVector": {
+      "bytes": 4685,
+      "candidateOccurrences": 1,
+      "candidateZeroBasedIndex": 3,
+      "length": 25,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/remaining25-identities.json",
+      "sha256": "bc04a1ca3277a27118f1bdc1fa11bca83db221b92c0d33e5af425cff233937b1",
+      "uniqueTuples": 25
+    },
+    "exactTupleOccurrence": 1,
+    "fullAccepted241SetReconstructed": false,
+    "olderMissingCustodyLabelNotUsedAsCurrentAbsenceProof": true
+  },
+  "originalIntakeMechanism": {
+    "closedNativeSourcePeer": {
+      "bytes": 14071,
+      "sha256": "7c3553b2c733e89fc686522cc66c24d35617f4afa0b735dff4b89fb1186a56e1"
+    },
+    "differentAuthorRouteAssessment": {
+      "bytes": 9004,
+      "sha256": "6fc3e159d1763739f823d9a75b2c84b6ce904d37f90886bce44b92bd4738be1b"
+    },
+    "everyCommittedBodyAndFinalRefReadbackRequired": true,
+    "exactAdditiveChangeSetRequired": true,
+    "existingPublicationContract": {
+      "bytes": 3498,
+      "sha256": "89004f4ee52074d2c02894e43a8b95c90e9894e9c8b86183a60714ba56fd8763"
+    },
+    "failureOrExpectedHeadMismatchStopsWithoutBlindRetry": true,
+    "forceUpdateAllowed": false,
+    "historicalNativeRouteRefusalRetained": true,
+    "nativeMacHelperExecuted": false,
+    "nativeWorktreeOrIndexWrittenBySelectedRoute": false,
+    "newDestinationsRequiredAbsentAtSelectedBase": true,
+    "newMechanismCreated": false,
+    "ordinarySoleParentAndExpectedHeadRequired": true,
+    "originalDiffCheckRequiredBeforePublication": "git diff --cached --check on the exact ten added files in an isolated local validation index, with exact staged path and Git-blob correspondence.",
+    "originalOrderedFilterAndSerializationReused": true,
+    "reviewedCurlNativeBinding": {
+      "bytes": 5879,
+      "sha256": "efc46b92eb84991bc565c6b27db98d678f8e462797798427a02c036fa5383268"
+    },
+    "selectedPublicationRoute": "Separately reviewed use of the already-used original GitHub create_tree/create_commit/update_ref publisher. The native helper was not invoked or represented as executed."
+  },
+  "originalRecipeBinding": {
+    "aportsRevision": "b92ab102bb2a752ea3f69911889ebd462b801121",
+    "architecture": "aarch64",
+    "declaredLicenseExpression": "curl",
+    "installedPackageNames": [
+      "libcurl"
+    ],
+    "installedPackageVersion": "8.23.0-r0",
+    "licenseDeclarationIsLegalClearance": false,
+    "origin": "curl",
+    "recipeGitBlobID": "925998a08d860b6b8e85d568776c5a6ced0754ae",
+    "recipeSHA256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f",
+    "referenceBodiesNotRereadHere": true
+  },
+  "packaging": {
+    "actualPeerProjectionExplicitlyLabelledAndOriginalIdentityRetained": true,
+    "operationalPathsProcessIdentifiersArgumentsEnvironmentAndHeadersExcluded": true,
+    "originalRawArtifactAlreadyRetained": true,
+    "rawOriginalsAndHistoricalFailuresRetainedPrivately": true,
+    "safeMetadataBytes": 236055,
+    "safeMetadataFiles": 8
+  },
+  "previousCustodyAuthority": {
+    "bytes": 11291,
+    "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/root-intake.json",
+    "sha256": "0bc91427bae0f35695de3b3515e1005caca6286c289777ab305fdb6ff7641c69"
+  },
+  "productAcceptance": false,
+  "remainingVector": {
+    "bytes": 4503,
+    "derivation": "Remove exactly the accepted Curl tuple from the unchanged root-accepted remaining25 vector; preserve all other ordered tuples.",
+    "path": "docs/runtime/linux/curl-source-ci-root-intake-20261210/remaining24-identities.json",
+    "sha256": "edf7c9db8e11c23950a59ca0b466f0111c245b9614bdbe8c58518f7bea622e3b"
+  },
+  "reviewedAtUTC": "2026-12-10T20:54:02.510796+00:00",
+  "rootReview": {
+    "all217MainTypedAnd82NumericMappingsVerified": true,
+    "all239PeerTypedAnd102NumericMappingsVerified": true,
+    "archiveInventoryOrNoticePayloadReopenedByIntake": false,
+    "blockingEvidenceFindings": [],
+    "currentPaxAuthorityAndRemaining25ReadAtSelectedBase": true,
+    "differentAuthorActualResultPeerRead": true,
+    "historicalPayloadAndPeerCutoffLabelsRemainUnchanged": true,
+    "originalCollectorAuthenticatorCodecOrArchiveOperationRepeated": false,
+    "originalIntakeSourceAndIndependentPeerRead": true,
+    "originalJSONAndNumericLexemesPreserved": true,
+    "safeCopiedMetadataRead": true,
+    "separateExistingPublisherAssessmentRead": true,
+    "sixOriginalOrderedNumericCatalogueRowsAnd54ExposedRawMappingsVerified": true
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "securityClearance": false,
+  "selectedBaseAncestry": {
+    "allReturnedCommitsReachable": true,
+    "completeJoinedCommitCount": 4680,
+    "completeOriginalWClosure": {
+      "bytes": 732520,
+      "sha256": "df315fb24b2403a067407559b4caed7fac87acb11bd62d1cceefc4600957c94c"
+    },
+    "forbidden": [
+      {
+        "present": false,
+        "sha": "67937c41e1dc2a33bc33c84ed90d76380aa19115"
+      },
+      {
+        "present": false,
+        "sha": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0"
+      }
+    ],
+    "missingParents": 0,
+    "nativeRevListExecuted": false,
+    "newSoleParentEdges": [
+      {
+        "parents": [
+          "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109"
+        ],
+        "sha": "8c13394cb5f92126509fa9283ce0d3e0a95c0e07",
+        "tree": "849b092c9c9c5b0a831f667b432889083c16769e"
+      },
+      {
+        "parents": [
+          "6d565c172a8e395eb7da1ec0220b1d5aac96240a"
+        ],
+        "sha": "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109",
+        "tree": "5ed1e243790e5893887ba412f18b1dd1609a55d8"
+      },
+      {
+        "parents": [
+          "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2"
+        ],
+        "sha": "6d565c172a8e395eb7da1ec0220b1d5aac96240a",
+        "tree": "c32244bb5b5d13a1d968cd4a0c4024d316574e3c"
+      },
+      {
+        "parents": [
+          "0464e4fb4454c85a1bb851880ae16e051fdeb07b"
+        ],
+        "sha": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+        "tree": "60418e4a2e25418b56a4b2d00fdafd9f672c0a99"
+      },
+      {
+        "parents": [
+          "d4c7a04377b70e39ea0e7b925b0c9488e9d84691"
+        ],
+        "sha": "0464e4fb4454c85a1bb851880ae16e051fdeb07b",
+        "tree": "a33aacf62588f5d34521520fabeec802ac3e780c"
+      },
+      {
+        "parents": [
+          "9a291c687ec2ab77c787378fe2cff554b49fb6cc"
+        ],
+        "sha": "d4c7a04377b70e39ea0e7b925b0c9488e9d84691",
+        "tree": "b21daff445d8e2ea9b54dfa9e9419cfe7762134c"
+      }
+    ],
+    "originalPageCount": 47,
+    "originalSelectedBase": "9a291c687ec2ab77c787378fe2cff554b49fb6cc",
+    "originalWCommitCount": 4674,
+    "selectedBase": "8c13394cb5f92126509fa9283ce0d3e0a95c0e07"
+  },
+  "separateConsumer": {
+    "actions": [],
+    "applicableCandidateAcceptance": false,
+    "desiredTrustedPinActivationEstablished": false,
+    "independentReview": {
+      "bytes": 7782,
+      "sha256": "919f71bcc8ca0d89c737b07faf1bab4eb094c8a0f3c264e7bf323f70c69e0d43"
+    },
+    "mergePerformed": false,
+    "priorProtection403Cleared": false,
+    "proofVerified": false,
+    "runID": 48629234585,
+    "status": "NOT_APPLICABLE"
+  },
+  "signatureVerified": false,
+  "signedBuildOrTestFlight": false,
+  "sourceBindings": {
+    "boundOuterSHA256": "34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee",
+    "closedSourcePeerSHA256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa",
+    "collectorSHA256": "a6e621d1d8055240db1892633cb2ca5da1b20b30209ddd675e205d8eb2def3e1",
+    "commit": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "planSHA256": "a7111a869241665310608cd90d0240fa9af07c67c4618ee2e8f79626bf9f9d6b",
+    "workflowCommit": "6d565c172a8e395eb7da1ec0220b1d5aac96240a"
+  },
+  "sourceGitRevision": null,
+  "sourceToInstalledBuildCorrespondence": false,
+  "state": "ORIGINAL_CURL_REVIEWED_HOSTED_SOURCE_SINGLE_ADDITIVE_CUSTODY_ACCEPTED",
+  "totalLiteralRows": 266,
+  "unresolved": 24,
+  "unresolvedBefore": 25
+}

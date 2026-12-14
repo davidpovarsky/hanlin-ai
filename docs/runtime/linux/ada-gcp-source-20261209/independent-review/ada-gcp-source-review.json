@@ -1,0 +1,483 @@
+{
+  "accounting": {
+    "authorityBytes": 10890,
+    "authorityCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+    "authorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "authoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+    "full237LedgerReconstructionRepeated": false,
+    "newAcceptedRows": 0,
+    "priorAcceptedPatch": {
+      "bytes": 661,
+      "filename": "use-any-simdjson-version.patch",
+      "gitBlobID": "a22a4690263fb0d23f9f66ceba4a3d03dfa2d0b4",
+      "sha256": "ca1af491012bf5eb6425e9beb02cafa6619ba1369f3454ccaeca9a1b17d61459"
+    },
+    "savedPatchMembershipChecked": true,
+    "scope": "This source proposal and peer add no custody row. An eventual original archive result, its independent retained-result review and root acceptance remain separate.",
+    "sourceTimeAccepted": 237,
+    "totalRows": 266,
+    "unresolved": 29
+  },
+  "bounds": {
+    "aggregateNoticeBytes": 4194304,
+    "closeoutSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "freeMarginBytes": 67108864,
+    "inventoryBytes": 8388608,
+    "limits": "All are inherited finite refusal boundaries, not observed archive sizes, fit guarantees, fresh capacity grants or instantaneous filesystem quotas. The reused sample/accounting semantics are not expanded by this review.",
+    "maxGETAttempts": 2,
+    "maxMembers": 10000,
+    "maxNotices": 32,
+    "maxOwnedPaths": 100,
+    "maxRedirects": 1,
+    "maxRetries": 0,
+    "outerWaitSeconds": 600,
+    "ownedBytes": 100663296,
+    "perNoticeBytes": 262144,
+    "proposedSentinelSeconds": 660,
+    "requestSeconds": 120,
+    "storageArithmetic": "8 + 64 + 8 + 4 = 84 MiB, leaving 12 MiB inside the 96 MiB owned cap; the existing 64 MiB free-space margin makes a 160 MiB planning envelope.",
+    "workSeconds": 570
+  },
+  "closedAtUTC": "2026-12-09T14:54:58.412523+00:00",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_dc6e0f65",
+  "evidenceObservations": [
+    {
+      "bytes": 183235,
+      "path": "observations/00-frozen-source.json",
+      "sha256": "f97a937ac40990dc3e6cea1ecb77dd9817e8d5fce9aec13bb0ae6d81e86b530b"
+    },
+    {
+      "bytes": 1229691,
+      "path": "observations/01-reference-and-static-bindings.json",
+      "sha256": "93d87bb33099ba476fcb03d3a787d79a6fb4c45948889b7d2e520f1dcb76c8f1"
+    },
+    {
+      "bytes": 1895,
+      "path": "observations/02-membership-and-map-type.json",
+      "sha256": "bfaca7a9cfd7c84fb0653bd6de058153c06997794daa6d037b2255776a76439d"
+    },
+    {
+      "bytes": 203991,
+      "path": "observations/03-status-correction.json",
+      "sha256": "8f7d5de5befc1ee9f238255436702648b65e1df08314ce2aadd4794657cf3543"
+    },
+    {
+      "bytes": 203276,
+      "path": "observations/04-map-provenance-correction.json",
+      "sha256": "3f337af1dac022a9b175c5ead609ac6d293f25e2d525041e63ebd8414703d0de"
+    }
+  ],
+  "execution": {
+    "actualOutputPathProbes": 0,
+    "admission": "Root must separately retain the exact source and peer, qualify any original outer and required Git/reference hydration, and make fresh platform/resource/owner and actual-dispatch decisions.",
+    "archiveBodyReads": 0,
+    "archiveParses": 0,
+    "collectorCalls": 0,
+    "collectorImports": 0,
+    "fixtureRuns": 0,
+    "futureGitTransferOperations": 0,
+    "networkRequests": 0,
+    "ownerOrCanonicalRootMutations": 0,
+    "processOrDeviceQueries": 0,
+    "resourceObservations": 0,
+    "status": "NOT_RUN"
+  },
+  "findings": [
+    {
+      "affected": "collect_ada_source.py: collect success receipt identity",
+      "correction": "The exact 1b7 direct child changes only this collector literal to ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED, with dependent source proofs and plan metadata.",
+      "finding": "The original f6b6 source inherited a Pip success-status literal while collecting the Ada archive.",
+      "id": "ADA-SOURCE-001",
+      "independentlyVerified": "Replacing the new label with the predecessor label restores every collector byte at f6b6. All other sixteen top-level definitions, including the Ada authenticator and main, remain byte-identical; collect differs only by the label.",
+      "severity": "BLOCKING_BEFORE_CORRECTION",
+      "status": "CLOSED_AT_1b7db5b8"
+    },
+    {
+      "affected": "source-bindings.json /originalFixed32Map/gitCommit",
+      "correction": "The metadata-only direct child identifies befa3fd3e3f8093b3284902651a25f2fafdcd1ab as the actual commit and records be03532e8bf8bc648b0de6366fd29a321b80d797 separately as gitBlobID. The exact local commit:path resolves to that blob; its saved bytes and SHA256 remain unchanged.",
+      "finding": "The value be03532e8bf8bc648b0de6366fd29a321b80d797 was labeled a Git commit but is the exact map's blob ID. The computed blob ID agrees and one bounded local object-type read reports blob.",
+      "id": "ADA-SOURCE-002",
+      "independentlyVerified": "Exactly README.md, source-bindings.json, manifest.json and the new fixed-map-provenance-correction.json change. The thirteen other files\u2014including collector, plan, runtime references, policy, deltas and original correction proof\u2014are byte-identical to 1b7.",
+      "runtimeImpact": "This descriptive map reference is separate from the seven runtime reference bindings, all of which resolved and matched. It does not establish a runtime authenticator failure.",
+      "severity": "BLOCKING_PROVENANCE_METADATA_BEFORE_CORRECTION",
+      "status": "CLOSED_AT_dc6e0f65"
+    }
+  ],
+  "findingsSummary": {
+    "correctedFindings": 2,
+    "initialBlockingFindings": 2,
+    "remainingBlockingFindings": 0
+  },
+  "initialSource": {
+    "commit": "f6b6d1ef6fbee3762b780b9c0b18a399c5f66055",
+    "manifestSHA256": "f41575182e7f2ee6ff7e24858dd5b6e114828d662ee50c2489a150cfdd2a4ac9",
+    "parent": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab"
+  },
+  "limitations": [
+    "Source review does not execute or prove the authenticator, parser, cleanup or HTTP behavior on the target host.",
+    "The unobserved proposed root and redirect may cause a future bounded operation to fail, without fallback.",
+    "Full corresponding-source, source-to-binary, build/runtime, license/distribution, signature/security and product gates remain unestablished.",
+    "G0, G1 and G6 remain open; this peer establishes no native, Simulator, device or product acceptance."
+  ],
+  "privateProofIndex": {
+    "bytes": 3193,
+    "fileCount": 17,
+    "path": "private/proof-index.json",
+    "rawFilesRemainPrivate": true,
+    "sha256": "031c19511ff827b9942f6df56cc6904817323c702e3e75f3c6920bd5718ef6b6"
+  },
+  "publicBoundary": {
+    "rawOperationalValuesPublished": false,
+    "rawReaderAndSnapshotLocation": "Separate private reviewer evidence; not copied into the public peer bundle.",
+    "safeReportContains": "Source identities, logical Git paths, fixed public recipe URL/checksum facts, bounded review conclusions and observation digests.",
+    "scope": "No original runtime environment, PID, argv, job, signed target or private source body is promoted by this review."
+  },
+  "readerHistory": [
+    {
+      "event": "INITIAL_NON_RUNTIME_MAP_COMMIT_PATH_LOOKUP_FAILED",
+      "meaning": "The first reviewer reference reader tried the authored gitCommit:path descriptor and stopped with Git128. This was a metadata-reader failure, not a collector/runtime failure.",
+      "recovery": "The exact already-saved qualified map bytes were reused by SHA256; a later bounded object-type read established that the descriptor value was a blob ID."
+    },
+    {
+      "event": "CORRECTION_FREEZE_PATH_INTERPRETATION_ERROR",
+      "meaning": "A reviewer interpreted an ambiguous sibling locator as a file under private/. The file was absent and the reader stopped before the new Git/source reads.",
+      "recovery": "The author supplied the unchanged root-level correction freeze path. A distinct reader retained the failure and validated the exact bytes and final metadata-only successor.",
+      "targetOperation": false
+    }
+  ],
+  "reuse": {
+    "allOriginalNumericCapsUnchanged": true,
+    "authenticator": "Structural fixed Ada specialization, independently reviewed as new source.",
+    "baselineCollectorBytes": 37764,
+    "baselineCollectorPath": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "baselineCollectorSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+    "baselineCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "baselineSourcePeerSHA256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db",
+    "collect": "Whole original function restores byte-for-byte after reversing the Ada success-status literal. Transport, checksum, archive inspection, partial-evidence and failure control remain unchanged.",
+    "existingEightTipGitTransferChanged": false,
+    "fixedGlobalNames": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512",
+      "REDIRECT_TARGETS"
+    ],
+    "fixtureReuse": "Previously closed strict transport controls support only identical inherited transport logic. They establish no Ada-specific authenticator, URL, root, body, checksum, notice, platform or custody acceptance.",
+    "fullInverseBasis": "The complete original f6b6 inverse was independently checked once. The exact one-string inverse from 1b7 restores f6b6; dc6 changes metadata only and leaves that collector unchanged. This composes to the exact original 37,764-byte strict collector without repeating its old source audit.",
+    "fullInverseToOriginalExact": true,
+    "importStatementsUnchanged": 18,
+    "main": "Only the two collector-filename string sites and the profile unit label differ from the inherited main.",
+    "newControlOrTestExecution": false,
+    "ordinaryHelperDefinitionsUnchanged": 14,
+    "ordinaryHelperNames": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive"
+    ]
+  },
+  "reviewMode": "FROZEN_SOURCE_AND_SAVED_METADATA_ONLY",
+  "reviewedOriginalBindings": {
+    "aportsRevision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+    "authenticationReview": "The saved API request, HTTP response receipt, response-body content, authenticated-source receipt, exact decoded APKBUILD, lexical declarations and original source-coverage ledger agree on the fixed recipe identity. The new authenticator's structural checks bind that chain; no target authenticator was imported or invoked.",
+    "authorityLedgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "authorityLedgerSHA256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+    "authorityRecipeCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "exactRuntimeReferenceIdentities": [
+      {
+        "bytes": 1809,
+        "gitBlobID": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/APKBUILD",
+        "role": "runtime-reference",
+        "sha256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9"
+      },
+      {
+        "bytes": 2839,
+        "gitBlobID": "9bbc1ca1df53ce2423f47406b1a235b62f58a762",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/response.body",
+        "role": "runtime-reference",
+        "sha256": "f459d94229bde763f3141bbc3af20a3cba235a6c095dce32805c92014b1962c9"
+      },
+      {
+        "bytes": 1906,
+        "gitBlobID": "4b24323c576d11229abc5f5bb81655e81d167c02",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/response-receipt.json",
+        "role": "runtime-reference",
+        "sha256": "d73c752f5a6e4c99581521e308c6250fba01329cde0de60798e83228104b7c1a"
+      },
+      {
+        "bytes": 692,
+        "gitBlobID": "c13df1efbd3148e01e2bb9104eb01e0444508bf7",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/request.json",
+        "role": "runtime-reference",
+        "sha256": "0e440cb20b61e3d5fc6c4cd52547dfbb81633643fd5f2d1f6b77a8d3a25d49af"
+      },
+      {
+        "bytes": 1330,
+        "gitBlobID": "45ae2fc956c87aba98240b5fc41b8a60440b7fbc",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/authenticated-source.json",
+        "role": "runtime-reference",
+        "sha256": "83eaf87706440fa471da0cb14ec3eed80ead5622e24f18a576823b43ed0b77e0"
+      },
+      {
+        "bytes": 6351,
+        "gitBlobID": "10c807369e40ebfb0ddbb82926c1a47499346a70",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/lexical-declarations.json",
+        "role": "runtime-reference",
+        "sha256": "b75a1105c4a467909d15a96747a66efd86bd99a1703c32e9bf511785b6c5baf5"
+      },
+      {
+        "bytes": 613061,
+        "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+        "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+        "role": "runtime-reference",
+        "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+      }
+    ],
+    "fixedMapBytes": 201015,
+    "fixedMapQualifiedReference": {
+      "bytes": 201015,
+      "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+      "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+      "gitObjectType": "blob",
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+      "runtimeGitDependency": false,
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    "fixedMapSHA256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+    "fixedMapSelectedJSONPath": [
+      "rows",
+      0
+    ],
+    "fullSourceDeclaration": "Exactly one fixed two-line source declaration is retained, comprising the original version-parameterized Ada URL and one local patch. The URL is specialized only by the two known pkgver replacements; no shell, general variable evaluator or recipe execution is introduced.",
+    "installedSelection": {
+      "architecture": "aarch64",
+      "declaredLicense": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+      "package": "ada-libs",
+      "version": "4.1.1-r0"
+    },
+    "noExplicitBuilddir": "Neither the exact recipe nor its lexical-declaration record establishes an explicit builddir. The closed archive qualification's root is unobserved, and remains so.",
+    "recipeSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+    "sevenRuntimeReferenceBlobsIndependentlyBound": true,
+    "wholeChecksumUniverse": [
+      {
+        "filename": "ada-4.1.1.tar.gz",
+        "selected": true,
+        "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+      },
+      {
+        "filename": "use-any-simdjson-version.patch",
+        "reason": "Previously accepted exact local input; excluded from recount.",
+        "selected": false,
+        "sha512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0"
+      }
+    ]
+  },
+  "reviewedSource": {
+    "allFrozenGitAndWorktreeBytesMatched": true,
+    "cleanSourceStatusObserved": true,
+    "collector": {
+      "bytes": 38240,
+      "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+    },
+    "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+    "fileCount": 17,
+    "files": [
+      {
+        "bytes": 5477,
+        "gitBlobID": "e01c690e1b8c81363f4cc977be5176957cc76f48",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/README.md",
+        "sha256": "58b3a7b6f0548ec17d0ad7457677efdd12b83fcc9247b70a9c614b5371539fcb"
+      },
+      {
+        "bytes": 9405,
+        "gitBlobID": "2af29857130ce213c5c2e0d75b170fcbaa6ea5c9",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/authenticator-delta.patch",
+        "sha256": "d7e0bf00dc7fd0df2c40bab737973c823932b3984b6388a14fcadd2ca85b3517"
+      },
+      {
+        "bytes": 38240,
+        "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/collect_ada_source.py",
+        "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+      },
+      {
+        "bytes": 13500,
+        "gitBlobID": "8e271a94ced2c2fcb67b4113d177dddfbd6d7d31",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/collector-delta.patch",
+        "sha256": "8739109bed4008e9c83bb0fa777f494293dd023fddbcd82fbefe63f654de822a"
+      },
+      {
+        "bytes": 2773,
+        "gitBlobID": "c5aa8f5317c3cfc28318c29e068ecda3e1b350fd",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/controlled-fixture-reuse.json",
+        "sha256": "2ed8ebe4de198ece0d1cdd1f48350e4fba787adeff49656dbc1ff59b7941561c"
+      },
+      {
+        "bytes": 2094,
+        "gitBlobID": "2873e0b28677b7f1aa1af7e55fdaba3ac373b8a1",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/fixed-map-provenance-correction.json",
+        "sha256": "88b44b30911e22d2e7f1bd1f858681e128cccdd8b566cd3e9c106905c04ff79f"
+      },
+      {
+        "bytes": 2524,
+        "gitBlobID": "f2e83e49194bdcf640131dfe5252425bab9e94d5",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/fixed-source-policy.json",
+        "sha256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3"
+      },
+      {
+        "bytes": 6857,
+        "gitBlobID": "c4841664b7e07fd05fe68bb56f9ddfbec7ed56f2",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/historical-metadata.json",
+        "sha256": "168cc743a7df1e3a4b17d5d7e6b8f1560f4f337ee40dda3c625d13024ddd5f51"
+      },
+      {
+        "bytes": 15426,
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/inherited-strict-plan.json",
+        "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+      },
+      {
+        "bytes": 2841,
+        "gitBlobID": "1d725ed3bc6519c39eea499fd3b3d4bd1330db71",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/manifest.json",
+        "sha256": "3cc5fde358351ab79a02917844553c1bd749d739c46c3b6d0e94615fc0d97633"
+      },
+      {
+        "bytes": 9254,
+        "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/plan.json",
+        "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+      },
+      {
+        "bytes": 514,
+        "gitBlobID": "6bfffe6c44e66560c8d51dad63bd138963f3e1f6",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/receipt-label-delta.patch",
+        "sha256": "c07d678fed1ce61113338fdee65d471c344104117c34361bf90f51e8ed7243b2"
+      },
+      {
+        "bytes": 2697,
+        "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/reference-bindings.json",
+        "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+      },
+      {
+        "bytes": 6189,
+        "gitBlobID": "ab27971c599062e967c866b15ea03940e5ff8233",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/source-bindings.json",
+        "sha256": "b2eebf80f5223f87ec3435cf2f37e687868890f5c609405ace13ae7b856d7c21"
+      },
+      {
+        "bytes": 1880,
+        "gitBlobID": "eb495836d3b09ac5404f61c71a390094c2019f69",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/source-correction.json",
+        "sha256": "12c84a1be27a07e71c0c630a4e83c4630dc2a382215daea2e40849a593a4d005"
+      },
+      {
+        "bytes": 48052,
+        "gitBlobID": "15bb2675b8025d0a3bcf3f009e6f8cb675f7d7df",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/source-reuse-analysis.json",
+        "sha256": "590d8147134207abe602ec478548b1572f580cea2bb29ba78db84184857092e6"
+      },
+      {
+        "bytes": 6025,
+        "gitBlobID": "f4e3ac01d59266197bfb8831a0f243948f6a013d",
+        "mode": "100644",
+        "path": "docs/runtime/linux/ada-gcp-source-20261209/source-scope.json",
+        "sha256": "52dbaf2d00f2901554b217fa3e8d292476cdc70997699606053ef2179b1d5c98"
+      }
+    ],
+    "manifest": {
+      "bytes": 2841,
+      "sha256": "3cc5fde358351ab79a02917844553c1bd749d739c46c3b6d0e94615fc0d97633"
+    },
+    "originalBase": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "parent": "1b7db5b83b3c3855e4be288073f9df758a5290e4",
+    "plan": {
+      "bytes": 9254,
+      "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+    },
+    "prefix": "docs/runtime/linux/ada-gcp-source-20261209",
+    "totalBytes": 173748
+  },
+  "reviewer": "upstream_gate",
+  "runtimeInputs": {
+    "actualTopLevelPlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "redirectPolicy",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "files": [
+      "collect_ada_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ],
+    "planAndCollectorBindingChecked": true,
+    "supportingPolicy": "fixed-source-policy.json is descriptive supporting metadata whose operative values are embedded in plan.json and checked against fixed collector constants; it is not a separately loaded fourth runtime file."
+  },
+  "schema": "ADA_GCP_SOURCE_INDEPENDENT_REVIEW_V1",
+  "sourcePolicy": {
+    "archiveRootObserved": false,
+    "artifactIdentity": "The original recipe archive and checksum remain the selected artifact. The proposed codeload URL is a possible transport continuation, not an alternate artifact accepted in advance.",
+    "bodyObserved": false,
+    "flow": "A future operation begins with the original declared URL, accepts at most one exact HTTP 302 transition to the fixed same-tag target, rejects a second redirect and retains the original recipe SHA512 gate before archive inspection.",
+    "meaning": "The root and exact redirect are explicit fail-closed source policy candidates. Their spelling does not establish an observed Location, archive layout, size, checksum, notice set or acceptance.",
+    "originalURL": "https://github.com/ada-url/ada/archive/v4.1.1/ada-4.1.1.tar.gz",
+    "proposedArchiveRoot": "ada-4.1.1",
+    "proposedExactRedirect": "https://codeload.github.com/ada-url/ada/tar.gz/refs/tags/v4.1.1",
+    "redirectObserved": false,
+    "rootMismatch": "A body with a different archive root fails the unchanged inspector; no inferred-root fallback is authorized."
+  },
+  "statusCorrection": {
+    "collectorBytes": 38240,
+    "collectorSHA256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211",
+    "commit": "1b7db5b83b3c3855e4be288073f9df758a5290e4",
+    "manifestSHA256": "be3508d382939e0959f239c686bac77425a7a40407d22b339c6c86844ea28646",
+    "planBytes": 9254,
+    "planSHA256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+  }
+}

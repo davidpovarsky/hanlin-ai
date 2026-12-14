@@ -1,0 +1,17 @@
+--- original-single-list
++++ fresh-single-list
+@@ -9,12 +9,12 @@
+ import subprocess
+ import time
+ 
+-ROOT = pathlib.Path('/Users/m1/builds/hanlin-linux-device-readiness-late-20261208-ff770f81')
++ROOT = pathlib.Path('/Users/m1/builds/hanlin-linux-device-readiness-20261209T042800Z-ff770f81')
+ TOOL = '/Applications/Xcode.app/Contents/Developer/usr/bin/devicectl'
+ assert not ROOT.exists() and not ROOT.is_symlink()
+ os.umask(0o077)
+ ROOT.mkdir(mode=0o700)
+-(ROOT / '.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da /root/mac2_inventory private physical-device observation; root owns retention\n')
++(ROOT / '.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da /root private physical-device observation; root owns retention\n')
+ (ROOT / 'observation-reader.py').write_bytes(pathlib.Path(__file__).read_bytes())
+ 
+ 

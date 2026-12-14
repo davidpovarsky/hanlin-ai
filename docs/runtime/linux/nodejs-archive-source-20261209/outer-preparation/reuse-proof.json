@@ -1,0 +1,125 @@
+{
+  "absoluteDeltaOperand": {
+    "duplicateReviewOrDeltaBundleNotRequired": true,
+    "expressionShapeUnchanged": true,
+    "fixedAbsoluteOperandSelected": true,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-source-ff770f81/docs/runtime/linux/nodejs-archive-source-20261209/collector-delta.patch",
+    "pointsToExistingFrozenCollectorDelta": true,
+    "sha256": "776af307c66e5e36ab4db9c5c62e10315bfd056703b0b1fe4026f4f722da85a3",
+    "standardPathSemanticsVerified": true
+  },
+  "allOriginalNonStringLiteralsUnchanged": true,
+  "argvExpressionByteEqual": true,
+  "argvExpressionSHA256": "a50b44f97b2bd39e05eca89f048cadbffb390c87cd86abd558925417da5d454d",
+  "boundOuterSHA256": "c384ac79154367d8e1f9d0e010893c4cde62be80de223247bc684dfcdfd839ed",
+  "changedLiteralLocations": [
+    {
+      "afterSHA256": "4bb0942c7fba33090d426d646b0b8aa2cdfa685b866a791c60cf31f4715bc6e8",
+      "beforeSHA256": "ef0611efb01c557791c30d2686212afeb034797407be7a2be46f02c671425ffe",
+      "originalLine": 5,
+      "successorLine": 5
+    },
+    {
+      "afterSHA256": "4f72b520d7804e21c3e674ddad8346d9ef5fd1793fdabc529a8ff5c870d7a987",
+      "beforeSHA256": "8006de19d7c6acfa59d20025e114afca1e7128578469b224a7af7ffd3a34cf32",
+      "originalLine": 6,
+      "successorLine": 6
+    },
+    {
+      "afterSHA256": "1b95db80ebac006dd42ed90023b83d7541bde0bf1f172dd05182f9bee75e3580",
+      "beforeSHA256": "ebc8dbd49527bea66425afb3c249e06e7c5588beb22aad6b800e3b1434ae5022",
+      "originalLine": 7,
+      "successorLine": 7
+    },
+    {
+      "afterSHA256": "01578456902a2ddcb13990f101ca8951957b2639a9fd10aaaaed1d1a3a5a9a09",
+      "beforeSHA256": "6e587bf76cb746856e382c503dfbcc88fb3cb2245ca96e28b7d8fecd9fd5e520",
+      "originalLine": 2,
+      "successorLine": 2
+    },
+    {
+      "afterSHA256": "cfdce87cddb5fab289445ffb22f557e043ec54da22003b78d1c10009465a7426",
+      "beforeSHA256": "a3f2a9762e11dd452f1f351f70545c3e165dfff32de853155f710666c016e9b4",
+      "originalLine": 3,
+      "successorLine": 3
+    },
+    {
+      "afterSHA256": "157325e697e089f3922950e810bce0304e7eee969397027ff3659edd6ad62a92",
+      "beforeSHA256": "b5a54b52fe9f6c8deff5062a8e6a28e205c22ba88c23bea3c769c39395543097",
+      "originalLine": 8,
+      "successorLine": 8
+    },
+    {
+      "afterSHA256": "76afcc996839d4e2bf4f4b2301b6d0cd82c271d209d80e93a45b52f18fda9e09",
+      "beforeSHA256": "d56febb3686c3d347db7df32c9927e27dd1225224f53ee498c2adb6b0db0132f",
+      "originalLine": 9,
+      "successorLine": 9
+    },
+    {
+      "afterSHA256": "1cacea93586f9563fb85ca80bef2f997db23e3278e4df9dd09d20554cfdaa07f",
+      "beforeSHA256": "d0c097640732ce42cebe2c4336a9f9e1eabf13c15d2c27b2c39a49e3b8fbcbf2",
+      "originalLine": 10,
+      "successorLine": 10
+    },
+    {
+      "afterSHA256": "0e50de522826e0e875e5ee3793fa0465f44d3634f4127ea4bc2de70e6c8de166",
+      "beforeSHA256": "b30d2d9bbd7d76d94d2cefe711c92f0b27b71a70ac039e3039c2b921fcdf760e",
+      "originalLine": 11,
+      "successorLine": 11
+    },
+    {
+      "afterSHA256": "8de37937211cf836f1fe87e818de32ca63b66ab59a7956b8cb626c5fee716250",
+      "beforeSHA256": "95dfdc4e2c1c583086f19a2f8a59362485e6221bcde2de6909ac4e4da226653e",
+      "originalLine": 14,
+      "successorLine": 14
+    },
+    {
+      "afterSHA256": "6df194bbf5581974b13cc3eecfcc3ef48708347868f527d66d69ddf7e4515e6a",
+      "beforeSHA256": "7fabb1a89d5f202559001966df24b4389ebd9e346efb0a10c7e8d33be6cbf505",
+      "originalLine": 15,
+      "successorLine": 15
+    },
+    {
+      "afterSHA256": "57c5a3e29db3d5ee5aa07390e48dce988b2c3ba2fb00ce7fc9d91988f44fe2cc",
+      "beforeSHA256": "d4815da99c3367010bc8a6cdf117cf0330d18f8a99aba1602283ab0529a5863e",
+      "originalLine": 31,
+      "successorLine": 31
+    },
+    {
+      "afterSHA256": "8de37937211cf836f1fe87e818de32ca63b66ab59a7956b8cb626c5fee716250",
+      "beforeSHA256": "95dfdc4e2c1c583086f19a2f8a59362485e6221bcde2de6909ac4e4da226653e",
+      "originalLine": 31,
+      "successorLine": 31
+    }
+  ],
+  "changedStringLiteralSites": 13,
+  "completeInverseRestoresOriginalBytes": true,
+  "controlFlowPreserved": [
+    "owned new session and process group",
+    "600-second child wait",
+    "TERM 10 then KILL 5 grace on that owned group",
+    "original result/stream identity retention",
+    "original leader-exit and timeout-based return decision",
+    "zero retry"
+  ],
+  "environmentExpressionByteEqual": true,
+  "environmentExpressionSHA256": "c4d2d237f9bcce3eae1e6aabc14d55ca7e5574afacf2ef9abd416b15d269c219",
+  "fixedBindings": 12,
+  "formattingAndOriginalEscapesPreserved": true,
+  "importsASTEqual": true,
+  "newFunctionsClassesImports": 0,
+  "noClaimOfCompleteDescendantClearanceOrHard600SecondIncludingGrace": true,
+  "noTargetImportsTestsOrExecution": true,
+  "nonStringModuleASTEqual": true,
+  "normalizedModuleASTSHA256": "d8646ea252bc42871b504a4a7c2e95fe63287167042f78dea938b6cf29a8dc4d",
+  "originalFutureLiveChecksPreserved": [
+    "source/plan/review/delta exact SHA256",
+    "exact source HEAD and clean worktree",
+    "fresh output and outer paths",
+    "post-operation source and plan byte identities"
+  ],
+  "originalOuterSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+  "privateRawEnvironmentOrArgvPublished": false,
+  "schema": 1,
+  "unchangedDefinedHelpers": 0
+}

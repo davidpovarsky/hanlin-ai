@@ -1,0 +1,79 @@
+{
+  "files": [
+    {
+      "bytes": 4744,
+      "path": "README.md",
+      "sha256": "3450cec33ec9f0d7de5dd4e978e979fcda5c88cf0ee700a5aa3f61aad5a6fa0d"
+    },
+    {
+      "bytes": 9525,
+      "path": "authenticator-delta.patch",
+      "sha256": "f164988d763fa367811e4278c871d3104206d41f39e0d5a3e6339ccb2b1ab9e9"
+    },
+    {
+      "bytes": 38085,
+      "path": "collect_simdjson_source.py",
+      "sha256": "aaa3688d4cc9670d4cd328799ee167680bac34111060227da6768a5535e54b4a"
+    },
+    {
+      "bytes": 13709,
+      "path": "collector-delta.patch",
+      "sha256": "14cbba811501469e543c71a5c9f78dd50bedf45a79e532c09b3b5b84e740b92e"
+    },
+    {
+      "bytes": 2740,
+      "path": "controlled-fixture-reuse.json",
+      "sha256": "88fbe21aaa02d53f303762733c42018f790dc53374338582ec9b5cdb236af9db"
+    },
+    {
+      "bytes": 2308,
+      "path": "fixed-map-provenance-correction.json",
+      "sha256": "e345d042f910f2bec0109587ff9a3ab1b1e9263c584ae192a984356ffb56e79b"
+    },
+    {
+      "bytes": 2560,
+      "path": "fixed-source-policy.json",
+      "sha256": "98eda04f32429aee9f10bf7b25d3d08e55075b63546a6ebe11754eb420a5399e"
+    },
+    {
+      "bytes": 5247,
+      "path": "historical-metadata.json",
+      "sha256": "d9b4caf6f08f78663363b14e7f99b65579e4c5ec2ad05ba7704f5ffe09f99e85"
+    },
+    {
+      "bytes": 15426,
+      "path": "inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 8109,
+      "path": "plan.json",
+      "sha256": "f1b1424c41be777de1dddcab0d0c657c9a277db0b2fa720e3352443c7136933f"
+    },
+    {
+      "bytes": 2732,
+      "path": "reference-bindings.json",
+      "sha256": "05cd08223d91c070c9c995a25b5586afe8a1159e7a41d243fa4786771cc26bfc"
+    },
+    {
+      "bytes": 5638,
+      "path": "source-bindings.json",
+      "sha256": "1acd4f9d351c74357b8d04fbaef2665c1910fa206eb376eee3cb47bf4682b2b2"
+    },
+    {
+      "bytes": 68814,
+      "path": "source-reuse-analysis.json",
+      "sha256": "628e7b23c4e98e873a0ae86310e51049782543748e7b07417ef0903f916907de"
+    },
+    {
+      "bytes": 4146,
+      "path": "source-scope.json",
+      "sha256": "f9d022079dc5cf270d33914f051b68a772a6a708e5ad8403b249348657f9468e"
+    }
+  ],
+  "metadataCorrectionParent": "03aa8b886f4fa83816e0b6dbd0a3e6c423b20daf",
+  "schema": 1,
+  "scope": "SIMDJSON_ORIGINAL_STRICT_GCP_SOURCE_ONLY",
+  "selfExcluded": true,
+  "sourceBaseCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163"
+}

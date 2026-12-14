@@ -1,0 +1,37 @@
+--- original3cec2cce/collect_py3_pip_source.py
++++ pip-capacity/collect_py3_pip_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-py3-pip-redirect-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/py3-pip-redirect-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r2')
++REPO = Path('/Users/m1/builds/hanlin-linux-py3-pip-archive-capacity-source-ff770f81')
++PREFIX = 'docs/runtime/linux/py3-pip-archive-capacity-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r3')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/'
+@@ -35,9 +35,9 @@
+ APORTS_REVISION = 'f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0'
+ EXPECTED_SHA512 = '03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0'
+ MIB = 1024 * 1024
+-COMPRESSED_CAP = 8 * MIB
+-EXPANDED_CAP = 64 * MIB
+-STORAGE_CAP = 96 * MIB
++COMPRESSED_CAP = 32 * MIB
++EXPANDED_CAP = 256 * MIB
++STORAGE_CAP = 384 * MIB
+ METADATA_CAP = 8 * MIB
+ NOTICE_CAP = 4 * MIB
+ NOTICE_FILE_CAP = 256 * 1024
+@@ -572,7 +572,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_PY3_PIP_STRICT_REDIRECT_CAPACITY_SOURCE_R3', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,

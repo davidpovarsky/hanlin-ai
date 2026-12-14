@@ -1,0 +1,7 @@
+# Original OpenSSL archive source and outer accepted
+
+Root read the complete frozen collector, plan, closed independent review and original-derived outer. Eleven exact source files, two peer files and seven safe outer-preparation files are accepted by exact Git bytes and manifests. Fourteen original definitions and all parser, transport and numeric limits remain unchanged. The complete recipe token has exactly two substitutions of the same fixed3.5.10 version. Both installed library identities and both checksum rows remain bound. The auxiliary ABI variable is neither evaluated nor assumed to be present in the historical lexical snapshot.
+
+auxv.patch was already accepted and remains excluded from retrieval, application and counting. The named release URL does not establish an immutable upstream Git revision. Original first-response policy and caps may refuse this first operation. No npm-specific LICENSE guard or full-notice claim is added. Current235 of266/31 unresolved is bound to the separately accepted SQLite result; the original source-time234 and pending labels remain unchanged. Prior pip and HDR first attempts stopped at302 and added zero.
+
+Fresh source, output ownership and160MiB free-space admission remain separate prerequisites for one original request. Raw operational outer/delta and reader history stay private. No retry, cap change, product, security, legal or distribution acceptance is granted.

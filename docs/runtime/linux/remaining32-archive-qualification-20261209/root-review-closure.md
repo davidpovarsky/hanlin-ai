@@ -1,0 +1,5 @@
+# Remaining32 archive metadata accepted without new custody
+
+Root reviewed the fixed32 filename/checksum/URL/declaration mappings, safe qualification, lineage, original history and precise projection rules, current222 disjointness and full independent review. All10 safe files and the two-file peer are retained exactly. The peer verifies130 immutable Git text objects, all165 original private metadata files, all56 installed identities and the selected28 recipe/authentication groups. No raw private input or reader body is intaken.
+
+The32 selected keys remain within the44 unresolved rows at the pinned222 checkpoint. These are filename format hints and declared source/data categories. Fourteen require a separately reviewed format path; none is admitted by this metadata record. Actual body, size, root, notices and redirect properties were unobserved at this snapshot. Subsequent GNU/npm operations remain separately attributed and do not rewrite the source-time record. This intake adds zero custody and grants no collection, legal, security, product or distribution acceptance.

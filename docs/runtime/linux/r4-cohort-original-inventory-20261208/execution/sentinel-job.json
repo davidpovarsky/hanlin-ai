@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796773592.383882,
+    "duration_s": 1.9,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T23:46:34.329312+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_8dc2673ec6af",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"receiptSHA256\": \"acf39394c9e07823dd23149d429bd846016b7d32e77af4c63949cd966da1b28c\", \"receipt\": {\"schema\": 1, \"conversationID\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\", \"head\": \"7af662dcaf9eda324141db783be57fc29fee8f90\", \"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"Scripts/Runtime/inventory-upstream-dependencies.mjs\", \"/Users/m1/builds/hanlin-linux-r4-cohort-inventory-ff770f81/execution/inventory-report.json\"], \"source\": {\"Scripts/Runtime/inventory-upstream-dependencies.mjs\": {\"bytes\": 11759, \"sha256\": \"c7ec33ace17d5628f80c25e51081085a083a8a029a9ff8a07ace5b456bbc03f6\"}, \"Scripts/Runtime/upstream-source-monitor.mjs\": {\"bytes\": 15825, \"sha256\": \"f330efd4acd61e8544f85dd63c26d369e64fd728b222114fb74f008051c37c9e\"}}, \"nodeVersionPreviouslyQualified\": \"v24.22.1\", \"qualifiedToolingReceiptSHA256\": \"6738142ef67eddaf9a66dcefe57e81207e790af1a470b66d3e3088543dd699bf\", \"startedAtUTC\": \"2026-12-08T23:46:32.570065+00:00\", \"inventoryInvocations\": 1, \"separateMonitorLoaderInvocations\": 0, \"timeoutSeconds\": 90, \"status\": \"ORIGINAL_INVENTORY_EXECUTED_PASS\", \"exit\": 0, \"report\": {\"bytes\": 7457422, \"sha256\": \"11bb80c213f05b2d8d15bafc1fbee9e9c21ad4c751608ebc3f969f7459ad6359\"}, \"headAfter\": \"7af662dcaf9eda324141db783be57fc29fee8f90\", \"durationSeconds\": 1.754179375, \"finishedAtUTC\": \"2026-12-08T23:46:34.324578+00:00\", \"stdout.log\": {\"bytes\": 202, \"sha256\": \"eb0d7c1ed62202359d2f8b6e3ba3aec8741508d8c9d0cafd7c1942f4e1a688f2\"}, \"stderr.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"execution-script.py\": {\"bytes\": 3075, \"sha256\": \"b1cf8bf113cc35bb0bab057a8a1389cb4e43319c8194f2d7c543468ccf912534\"}}, \"stdout\": \"{\\\"path\\\":\\\"/Users/m1/builds/hanlin-linux-r4-cohort-inventory-ff770f81/execution/inventory-report.json\\\",\\\"manifests\\\":1932,\\\"sourceSHA\\\":\\\"7af662dcaf9eda324141db783be57fc29fee8f90\\\",\\\"gitBlobFallbackCount\\\":1884}\\n\", \"stderr\": \"\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T23:46:32.433517+00:00",
+    "status": "succeeded",
+    "timeout_s": 120,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

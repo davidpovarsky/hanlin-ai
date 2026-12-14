@@ -1,0 +1,69 @@
+{
+  "bytesExcludingManifest": 283322,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "fileCountExcludingManifest": 11,
+  "files": [
+    {
+      "bytes": 15619,
+      "path": "../simulator-0804-r4-result-observations/close-r4-result-review.py",
+      "sha256": "16e5e172124ed6c4df6cfef3f7aa2d6e6823e64cad3d29c44abb8cca4d398eb9"
+    },
+    {
+      "bytes": 725,
+      "path": "../simulator-0804-r4-result-observations/derivation-self-review-disposition.json",
+      "sha256": "f1ca098999086fc8f24a5266d1305ba3227c0aa7688cfa22cea874bb49daacbf"
+    },
+    {
+      "bytes": 18621,
+      "path": "../simulator-0804-r4-result-observations/derive-r4-result-bindings.py",
+      "sha256": "f9d9fd1518e83a5611045c9b1e4862ca172a17a124ae7072b0e074fc74a3aee4"
+    },
+    {
+      "bytes": 6318,
+      "path": "../simulator-0804-r4-result-observations/derived-r4-result-bindings.json",
+      "sha256": "dd00702e61ac1a0289f38488b1317704e6c46b959e52dd5f070caa85ba881b08"
+    },
+    {
+      "bytes": 464,
+      "path": "../simulator-0804-r4-result-observations/derived-reader-result.json",
+      "sha256": "3f3c7afa68f736ce2521898651b50bc41c01563ae755c41f0c8c01b22d847dc6"
+    },
+    {
+      "bytes": 56431,
+      "path": "../simulator-0804-r4-result-observations/frozen-execution-guard-and-manifest-parity.json",
+      "sha256": "39c72012ce4a411b0b262ce57d77bfc4ff3fdabc4eac3cb9d2b6b4415857d67e"
+    },
+    {
+      "bytes": 34071,
+      "path": "../simulator-0804-r4-result-observations/frozen-generated-admissions-and-custody.json",
+      "sha256": "3dc902d2e2eaea46daec45d7fba6cc61d5dd5617cffff1a18ee82c855b087eb2"
+    },
+    {
+      "bytes": 41893,
+      "path": "../simulator-0804-r4-result-observations/frozen-input-resource-and-device-records.json",
+      "sha256": "50a1dcbb4ca5f207eb0f7d5a8c513573b400c45d41da8a714507dadd22bfb250"
+    },
+    {
+      "bytes": 52377,
+      "path": "../simulator-0804-r4-result-observations/frozen-manifest-and-outcome.json",
+      "sha256": "edc9e48199eb9c660f22092672c0a22ac057e4338307c5a22a127836b9bdacdb"
+    },
+    {
+      "bytes": 3628,
+      "path": "../simulator-0804-r4-result-observations/frozen-original-text-custody-map.json",
+      "sha256": "53a25f2824a381dad1c3ceab8544671f94f57a78a73c963569e6ef03ccc3c903"
+    },
+    {
+      "bytes": 53175,
+      "path": "simulator-0804-r4-result-review.json",
+      "sha256": "d8bd4fab2a2fe1000a77b3fbc019c3ff9bdfb3d3efe150f428edf83f5304492f"
+    }
+  ],
+  "kind": "Independent R4 retained-result peer bundle",
+  "preserveRelativeLayout": true,
+  "resultCommit": "57c3bb8d1b008d10d187e8fc284b4058b386ced8",
+  "retentionOwner": "/root",
+  "reviewFile": "simulator-0804-r4-result-review.json",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1
+}

@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "bytes": 427552,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "github.com/sagernet/sing-tun",
+      "path": "internal/wintun/amd64/wintun.dll",
+      "previous_sha256": "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "bytes": 364552,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "github.com/sagernet/sing-tun",
+      "path": "internal/wintun/arm/wintun.dll",
+      "previous_sha256": "daad267411ecdc70a0535e274d2c3e9da3d0084bdac7662cb8424dd4a031b4d9",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "daad267411ecdc70a0535e274d2c3e9da3d0084bdac7662cb8424dd4a031b4d9",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "bytes": 222488,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "github.com/sagernet/sing-tun",
+      "path": "internal/wintun/arm64/wintun.dll",
+      "previous_sha256": "f7ba89005544be9d85231a9e0d5f23b2d15b3311667e2dad0debd344918a3f80",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "f7ba89005544be9d85231a9e0d5f23b2d15b3311667e2dad0debd344918a3f80",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "bytes": 550928,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "github.com/sagernet/sing-tun",
+      "path": "internal/wintun/x86/wintun.dll",
+      "previous_sha256": "d694fa46ab4cfebcb2632d094c7aa97278eef2f8052438621766d863ae98a931",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "d694fa46ab4cfebcb2632d094c7aa97278eef2f8052438621766d863ae98a931",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "bytes": 802,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "golang.org/x/tools",
+      "path": "go/gccgoexportdata/testdata/long.a",
+      "previous_sha256": "974ee9e45a4d2a537574bdf4ed0258cf7b514a51ce927b77f898fe601f582340",
+      "previous_version": "v0.40.0",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "974ee9e45a4d2a537574bdf4ed0258cf7b514a51ce927b77f898fe601f582340",
+      "version": "v0.36.0"
+    },
+    {
+      "bytes": 710,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "golang.org/x/tools",
+      "path": "go/gccgoexportdata/testdata/short.a",
+      "previous_sha256": "dcf24bf57de20aef049bf7899ab25239e3b7bcd07fa2760cc55cbe8f77785ad2",
+      "previous_version": "v0.40.0",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "dcf24bf57de20aef049bf7899ab25239e3b7bcd07fa2760cc55cbe8f77785ad2",
+      "version": "v0.36.0"
+    },
+    {
+      "bytes": 9302,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "golang.org/x/tools",
+      "path": "go/internal/gccgoimporter/testdata/libimportsar.a",
+      "previous_sha256": "6c174e63a8992d4de9de2d5aabf4f9179622f1c694cf8d07303fbd45f6984d49",
+      "previous_version": "v0.40.0",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "6c174e63a8992d4de9de2d5aabf4f9179622f1c694cf8d07303fbd45f6984d49",
+      "version": "v0.36.0"
+    },
+    {
+      "bytes": 4288,
+      "detection": "filename extension candidate; not a target selection or execution claim",
+      "module": "golang.org/x/tools",
+      "path": "internal/gcimporter/testdata/versions/test_go1.20_u.a",
+      "previous_sha256": "4be1225900c887798248dbd58ec87d045358bd764529b7c6aee5df6ab128a373",
+      "previous_version": "v0.40.0",
+      "same_bytes_as_previously_reviewed": true,
+      "sha256": "4be1225900c887798248dbd58ec87d045358bd764529b7c6aee5df6ab128a373",
+      "version": "v0.36.0"
+    }
+  ],
+  "scope": "extension-selected archive members; no execution or target-selected package evidence"
+}

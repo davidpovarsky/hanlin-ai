@@ -1,0 +1,39 @@
+{
+  "name": "guest-identity",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+    "-f",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+    "/bin/sh",
+    "-c",
+    "printf 'HANLIN_ISH_READY\\n'; uname -m; cat /etc/alpine-release"
+  ],
+  "startedAt": "2026-12-08T10:42:39.619070+00:00",
+  "durationSeconds": 0.199369833,
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "timedOut": false,
+  "assertions": {
+    "exitCode": true,
+    "completedBeforeTimeout": true,
+    "stdoutContains:HANLIN_ISH_READY\n": true,
+    "stdoutContains:aarch64\n": true,
+    "stdoutContains:3.25.0\n": true
+  },
+  "status": "PASS",
+  "stdout": {
+    "path": "evidence/guest-identity.stdout.log",
+    "bytes": 32,
+    "sha256": "e11e9e811cbd9090f0771a7361c268b7e64650151b5b0929ef760772231cff0f"
+  },
+  "stderr": {
+    "path": "evidence/guest-identity.stderr.log",
+    "bytes": 777,
+    "sha256": "917774012d0d4a89869b21d4a3ef60398b4f33eebd3681241e00d27183d03b40"
+  },
+  "normalizedStdoutSHA256": "e11e9e811cbd9090f0771a7361c268b7e64650151b5b0929ef760772231cff0f",
+  "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+  "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+}

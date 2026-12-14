@@ -1,0 +1,125 @@
+{
+  "currentSourceTimeAcceptedRows": 237,
+  "currentSourceTimeUnresolvedRows": 29,
+  "existingFirstFailuresOrSourceRecordsSuperseded": false,
+  "newCustodyRows": 0,
+  "newSimdjsonFirstActualOperationPerformed": false,
+  "originalLedgerSimdjsonCustodyLabelsRemainHistorical": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "filename": "simdutf-9.4.0.tar.gz"
+    }
+  ],
+  "originalSimdjsonFixed32RowUnchanged": {
+    "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+    "URLFinalPathName": "simdutf-9.4.0.tar.gz",
+    "actualContentFormat": "UNOBSERVED",
+    "aportsRevision": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+    "blockers": [
+      "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+      "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+      "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+      "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+      "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW",
+      "NO_EXPLICIT_TOP_LEVEL_ROOT_CANDIDATE_QUALIFIED_FROM_RETAINED_BUILDDIR"
+    ],
+    "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+    "collection": "NOT_RUN",
+    "contentsAndNotices": "UNOBSERVED",
+    "custodyAdded": 0,
+    "declaredSHA512": "5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254",
+    "exactRawTokenOccurrences": [
+      {
+        "line": 21,
+        "literalComment": false,
+        "raw": "source=\"https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz"
+      }
+    ],
+    "expectedCompressedBytes": null,
+    "expectedExpandedBytes": null,
+    "expectedSHA256": null,
+    "explicitDownloadAlias": null,
+    "filename": "simdutf-9.4.0.tar.gz",
+    "filenameFormatHint": "gzip_tar_filename_hint",
+    "fixedLiteralBindings": [
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 4,
+            "raw": "pkgver=9.4.0"
+          }
+        ],
+        "fixedValue": "9.4.0",
+        "name": "pkgver",
+        "shellEvaluated": false
+      }
+    ],
+    "fixedURL": "https://github.com/simdutf/simdutf/archive/v9.4.0/simdutf-9.4.0.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0 OR MIT",
+        "name": "simdutf",
+        "version": "9.4.0-r0"
+      }
+    ],
+    "origin": "simdutf",
+    "originalBuildDirectoryDeclarations": [],
+    "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": true,
+    "originalRecipe": {
+      "bytes": 1578,
+      "gitBlob": "6ff1e045a0965c19994abc5f1bc39bde2c881f59",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/APKBUILD",
+      "sha256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb"
+    },
+    "originalRecipeAuthentication": {
+      "bytes": 1338,
+      "gitBlob": "d63e28f03f103e07f2b1171487a1d20ae16f9f0a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/authenticated-source.json",
+      "sha256": "4d7155e6a7dc04e928e619c4b8e0bf42f524b7c0474ef49f2ee3c2ac948233dd"
+    },
+    "originalTransportPolicy": {
+      "HTTPS": true,
+      "alternateURLs": 0,
+      "firstNon200Stops": true,
+      "maximumRequests": 1,
+      "redirects": 0,
+      "retries": 0
+    },
+    "rawSourceToken": "https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz",
+    "redirectBehavior": "UNOBSERVED",
+    "remoteImmutableCommitVerified": false,
+    "remoteReferenceKind": "NAMED_TAG_ARCHIVE_URL_NOT_REMOTE_VERIFIED",
+    "rowKey": {
+      "declaredSHA512": "5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254",
+      "filename": "simdutf-9.4.0.tar.gz",
+      "originPackage": "simdutf"
+    },
+    "sourceCorrespondence": "UNOBSERVED",
+    "specialFixedMappingExplanation": null,
+    "topLevelRootCandidate": null,
+    "unselectedChecksumRows": [],
+    "wholeChecksumUniverseIdentity": {
+      "count": 1,
+      "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "recipeSHA256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb"
+    },
+    "wholeInitialSourceDeclarations": [
+      {
+        "endLine": 22,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "source",
+        "rawAssignmentOrFirstLine": "source=\"https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz\n\t\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 21
+      }
+    ]
+  },
+  "originalStrictPipPlanRetainedUnchangedInSeparateFile": true,
+  "originalStrictPipSourceTimeAcceptedRows": 235,
+  "schema": 1
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "started_at": "2026-12-13T06:19:59.230306+00:00",
+  "finished_at": "2026-12-13T06:20:06.075057+00:00",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "historical_host_id": "host_4b47bdb65d00e49d",
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--start",
+    "2026-12-09 00:11:08+0000",
+    "--end",
+    "2026-12-09 00:15:09+0000",
+    "--timezone",
+    "UTC",
+    "--style",
+    "ndjson",
+    "--info",
+    "--predicate",
+    "eventMessage CONTAINS \"EC4E0E5C-D3A0-4ADF-8352-0F12C49F38BD\" OR (process == \"CoreSimulatorService\" AND (eventMessage CONTAINS \"AddressBookLegacy\" OR eventMessage CONTAINS \"addressbook.migrator\"))"
+  ],
+  "pid": 24018,
+  "returncode": 0,
+  "parent_reaped": true,
+  "duration_seconds": 6.8446365,
+  "early_stop_reason": null,
+  "scope": "existing current-store read for historical R5 identity/time; no simulator/source/service mutation",
+  "original_runtime_replayed": false,
+  "files": {
+    "stdout": {
+      "bytes": 25,
+      "sha256": "6a105b91d25933f6c54289af691d9c991a86c63c340ca13a472b5a44aa88c346"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "owner": "Guy / agent-40e5a119ec5745e980476c20a1f24bb0",
+  "conversation": "conv-37f1ec2403794b598be924905c5d7982",
+  "at": "2026-12-13T06:00:44.847423+00:00",
+  "base_commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+  "findings": [
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "baseline": {
+        "bytes": 38557,
+        "sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152"
+      },
+      "candidate": {
+        "bytes": 38566,
+        "sha256": "6137ad6c99aefc8058fb5f9eb8ac7a1249126998b94136f8a6d545603600505a"
+      },
+      "relevant_source": [
+        {
+          "line": 469,
+          "source": "hop['privateLocationValue'] = locations[0]"
+        },
+        {
+          "line": 474,
+          "source": "'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],"
+        },
+        {
+          "line": 555,
+          "source": "write_json(OUTPUT / 'http-hop-trace.private.json', trace),"
+        },
+        {
+          "line": 561,
+          "source": "receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}"
+        },
+        {
+          "line": 654,
+          "source": "print(json.dumps(receipt, sort_keys=True, allow_nan=False))"
+        }
+      ],
+      "affected_stream": "retained private-named JSON trace",
+      "receipt_and_main_stdout": "hash/length/summary only for the Location path; main() unchanged and reviewed, not executed in synthetic tests",
+      "direct_raw_Location_exception_forwarding": "none in this explicit header-copy branch"
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+      "baseline": {
+        "bytes": 38541,
+        "sha256": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db"
+      },
+      "candidate": {
+        "bytes": 38550,
+        "sha256": "70e1abe6b4c41ab245405c73c224b64110a9b728edbfc6d5a2275612e04d891b"
+      },
+      "relevant_source": [
+        {
+          "line": 469,
+          "source": "hop['privateLocationValue'] = locations[0]"
+        },
+        {
+          "line": 474,
+          "source": "'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],"
+        },
+        {
+          "line": 555,
+          "source": "write_json(OUTPUT / 'http-hop-trace.private.json', trace),"
+        },
+        {
+          "line": 561,
+          "source": "receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}"
+        },
+        {
+          "line": 654,
+          "source": "print(json.dumps(receipt, sort_keys=True, allow_nan=False))"
+        }
+      ],
+      "affected_stream": "retained private-named JSON trace",
+      "receipt_and_main_stdout": "hash/length/summary only for the Location path; main() unchanged and reviewed, not executed in synthetic tests",
+      "direct_raw_Location_exception_forwarding": "none in this explicit header-copy branch"
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "baseline": {
+        "bytes": 38004,
+        "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+      },
+      "candidate": {
+        "bytes": 38013,
+        "sha256": "f06930f595e529f35f0978f62f76bb701cff9c490f6ead127530344dcd996647"
+      },
+      "relevant_source": [
+        {
+          "line": 465,
+          "source": "hop['privateLocationValue'] = locations[0]"
+        },
+        {
+          "line": 470,
+          "source": "'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],"
+        },
+        {
+          "line": 551,
+          "source": "write_json(OUTPUT / 'http-hop-trace.private.json', trace),"
+        },
+        {
+          "line": 557,
+          "source": "receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}"
+        },
+        {
+          "line": 650,
+          "source": "print(json.dumps(receipt, sort_keys=True, allow_nan=False))"
+        }
+      ],
+      "affected_stream": "retained private-named JSON trace",
+      "receipt_and_main_stdout": "hash/length/summary only for the Location path; main() unchanged and reviewed, not executed in synthetic tests",
+      "direct_raw_Location_exception_forwarding": "none in this explicit header-copy branch"
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "baseline": {
+        "bytes": 37988,
+        "sha256": "956a230e5059f81e5b7cdb46f706bb0bfd5e64071610907292607f9d1a179c5d"
+      },
+      "candidate": {
+        "bytes": 37997,
+        "sha256": "5ff53b67db3c40a09f7b69966e954b3a28541f3c256a68604040036f0aff2d25"
+      },
+      "relevant_source": [
+        {
+          "line": 465,
+          "source": "hop['privateLocationValue'] = locations[0]"
+        },
+        {
+          "line": 470,
+          "source": "'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],"
+        },
+        {
+          "line": 551,
+          "source": "write_json(OUTPUT / 'http-hop-trace.private.json', trace),"
+        },
+        {
+          "line": 557,
+          "source": "receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}"
+        },
+        {
+          "line": 650,
+          "source": "print(json.dumps(receipt, sort_keys=True, allow_nan=False))"
+        }
+      ],
+      "affected_stream": "retained private-named JSON trace",
+      "receipt_and_main_stdout": "hash/length/summary only for the Location path; main() unchanged and reviewed, not executed in synthetic tests",
+      "direct_raw_Location_exception_forwarding": "none in this explicit header-copy branch"
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+      "baseline": {
+        "bytes": 37856,
+        "sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f"
+      },
+      "candidate": {
+        "bytes": 37806,
+        "sha256": "b56d878efc321a63e5a71670451c37186a28084072bf21530447d577cf72fd73"
+      },
+      "relevant_source": [
+        {
+          "line": 494,
+          "source": "'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],"
+        },
+        {
+          "line": 520,
+          "source": "location_trace['privateLocationValue'] = location_values[0]"
+        },
+        {
+          "line": 522,
+          "source": "write_json(OUTPUT / 'location-evidence.private.json', location_trace),"
+        },
+        {
+          "line": 524,
+          "source": "receipt['locationEvidenceSummary'] = {"
+        },
+        {
+          "line": 659,
+          "source": "print(json.dumps(receipt, sort_keys=True, allow_nan=False))"
+        }
+      ],
+      "affected_stream": "retained private-named JSON trace",
+      "receipt_and_main_stdout": "hash/length/summary only for the Location path; main() unchanged and reviewed, not executed in synthetic tests",
+      "direct_raw_Location_exception_forwarding": "none in this explicit header-copy branch"
+    }
+  ],
+  "workflow": {
+    "path": ".github/workflows/check-runtime-dependency-updates.yml",
+    "sha256": "5b5254712080d4db9a56d4478141180e159fdfe0b32ae22604595e8f8f538086",
+    "relevant_lines": [
+      {
+        "line": 56,
+        "source": "options: [pax-utils, curl, nghttp2, libunistring, git, pcre2, ca-certificates]"
+      },
+      {
+        "line": 147,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 569,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 694,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 707,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 745,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 868,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 997,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 1521,
+        "source": "- name: Retain bounded source evidence on success or failure"
+      },
+      {
+        "line": 1522,
+        "source": "if: always()"
+      },
+      {
+        "line": 1523,
+        "source": "uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 1524,
+        "source": "with:"
+      },
+      {
+        "line": 1525,
+        "source": "name: linux-source-archive-${{ github.run_id }}-${{ github.run_attempt }}"
+      },
+      {
+        "line": 1526,
+        "source": "path: |"
+      },
+      {
+        "line": 1527,
+        "source": "${{ steps.archive-profile.outputs.bound }}"
+      },
+      {
+        "line": 1528,
+        "source": "${{ steps.archive-profile.outputs.outer }}"
+      },
+      {
+        "line": 1529,
+        "source": "${{ steps.archive-profile.outputs.output }}"
+      },
+      {
+        "line": 1530,
+        "source": "if-no-files-found: error"
+      },
+      {
+        "line": 1531,
+        "source": "include-hidden-files: true"
+      },
+      {
+        "line": 1532,
+        "source": "compression-level: 0"
+      },
+      {
+        "line": 1533,
+        "source": "retention-days: 14"
+      }
+    ],
+    "current_Zstd_XZ_or_nghttp2_diagnostic_selector": false,
+    "actual_current_hosted_nghttp2_path": "docs/runtime/linux/nghttp2-source-ci-20261210/collect_nghttp2_source.py",
+    "normal_nghttp2_path_has_no_explicit_raw_Location_sink": true,
+    "actual_CI_leak_claimed": false,
+    "meaning": "privateOnly and .private are labels, not exclusions from whole-output artifact upload; fixing retained-output producers prevents the explicit raw field from entering a later authorized upload."
+  },
+  "changes": {
+    "zstd_xz": "Only raw assignment becomes omission flag; each plan collector SHA-256 rebound. No predicates or request targets change.",
+    "nghttp2_diagnostic": "Raw value assignment and true retention assertion replaced by truthful identity-only outcome/omission flag; original completeValueRetained default remains false. Active policy and plan current hashes/outcome reflect this. Historical donor block identities remain unchanged lineage.",
+    "unchanged": [
+      "all original reference authenticator source",
+      "HTTP URLs and fixed redirect destinations",
+      "header/Location/count/size limits",
+      "SHA512 source acceptance",
+      "archive and license gates",
+      "time and storage envelopes",
+      "normal nghttp2 archive collector",
+      "workflow",
+      "Brotli",
+      "Main UI SDK and MiniApps",
+      "historical source and receipts"
+    ]
+  },
+  "validation": {
+    "test_methods_each_phase": 9,
+    "scenario_executions_each_phase": 32,
+    "baseline_failures_exactly_five_privacy_methods": true,
+    "green_failures_errors_skips": 0,
+    "guard_methods_each_phase": 4,
+    "comparison_32_scenarios_identical_for_requests_responses_refusals_timers": true,
+    "semantic_comparison_sha256": "3def99da779831f2e3adf8fdebba9d3dbc0ad67160962343c88fc117ffd505b8",
+    "actual_network_or_process_attempts": 0,
+    "collect_called_with_named_controlled_seams": true,
+    "main_called": false,
+    "all_green_retained_scenario_artifacts_without_synthetic_private_marker": true,
+    "limits": "New offline source tests only; real source custody, archive authentication, actual provider response and native platform behavior remain untested."
+  },
+  "status": {
+    "SOURCE_LOCAL_SYNTHETIC": "PASS",
+    "SOURCE_INDEPENDENT_REVIEW": "PENDING",
+    "BUILD": "NOT_RUN",
+    "NATIVE": "NOT_RUN",
+    "PHYSICAL": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "G0_G1_G6": "UNCHANGED_OPEN"
+  },
+  "next_owner": "Matan publishes only after independent review, then binds any future collector/plan/pack/workflow to the genuine successor commit and new admission. No new request authorized by this handoff."
+}

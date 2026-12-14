@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "evidence",
+    "--subpath",
+    "hanlin-linux/conv-ff770f81/canonical-414127e4b",
+    "--source",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/closed-canonical-poc-414127e4b.zip"
+  ],
+  "exit": 0,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-08T10:53:43.466721+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/hanlin-linux-poc-ff770f81/closed-canonical-poc-414127e4b.zip\", \"remote\": \"dev_archive_crypt:evidence/hanlin-linux/conv-ff770f81/canonical-414127e4b/closed-canonical-poc-414127e4b.zip\", \"bytes\": 16801273, \"sha256\": \"22569f11eedce5ecd607a69763d99e2871c847d6b8ede364b6685e989fe8cb22\", \"local_deleted\": false}\n",
+  "stderr": "2026/12/08 11:52:57 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/08 11:53:39 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+  "retry": "one bounded retry after unrelated work, no loop"
+}

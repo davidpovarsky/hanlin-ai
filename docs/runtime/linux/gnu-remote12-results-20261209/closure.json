@@ -1,0 +1,134 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "acceptedCustodyBefore": 222,
+  "canonicalCapturedSourceAndSpecReferences": 4,
+  "canonicalSourceIntakeSHA256": "2ed3dcd8ffacc48302b271fe0bf4422769bb6fdfb82754e444c288c916d5942e",
+  "completeCorrespondingSource": false,
+  "conditionalCustodyAfterAcceptance": 234,
+  "conditionalUnresolvedAfterAcceptance": 32,
+  "distributionAllowed": false,
+  "exactPublicSourceBodies": 12,
+  "exactPublicSourceBodyBytes": 25898,
+  "executedSourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+  "historicalQualification202Unchanged": true,
+  "historicalSourceTime204Unchanged": true,
+  "independentReview": "PENDING",
+  "legalClearance": false,
+  "licenseNoticeCompleteness": false,
+  "newDistinctRowsPendingAcceptance": 12,
+  "noNewOperationInResultAuthoring": {
+    "collector": true,
+    "jobQuery": true,
+    "keyOrSignature": true,
+    "processOrDeviceProbe": true,
+    "request": true,
+    "testOrNative": true
+  },
+  "originalCapturePayloadsVerified": 58,
+  "productAcceptance": false,
+  "profiles": {
+    "bash9": {
+      "allRequestAuthenticationAndRecipeBindingsMatch": true,
+      "allSourceAndSpecCanonicalBytesMatch": true,
+      "authenticatedInputs": 9,
+      "authorization": {
+        "bytes": 1899,
+        "sha256": "af3a43849b5a55bb2c59a9956ce42891856b50f00e137c1c6e7fb9cf37d151ef"
+      },
+      "captureBytes": 125230,
+      "captureManifest": {
+        "bytes": 7240,
+        "sha256": "dc3423f92d0577237e6549e6b1edfa2ad6584623de758953a3562bcf87b218a0"
+      },
+      "capturePayloads": 41,
+      "collectorDurationOriginalJSONToken": "3.4746724999999996",
+      "dispatch": {
+        "bytes": 1972,
+        "sha256": "93b4780ca754afcc6eedd427e001ef4ce8536ab2cf7ad6589407ea17d376693d"
+      },
+      "noRetryOrRedirect": true,
+      "originalStdoutEventsMatchCountAndNames": true,
+      "rawBodiesStrictUTF8NoNUL": true,
+      "rawBytes": 20155,
+      "responseBytes": 20155,
+      "rootCloseout": {
+        "bytes": 1210,
+        "sha256": "ef881507b5988308852c6bcd05d92253b676fbcf80216a91091c5a2608cb194d"
+      },
+      "rootCloseoutAcceptedForSerialNextDecisionOnly": true,
+      "summary": {
+        "bytes": 9026,
+        "sha256": "ae16a3e7457cfd5ebac672d851cd790a0384dd68bc8b66847e4d37c1230e8fbb"
+      },
+      "terminal": {
+        "bytes": 2442,
+        "sha256": "fc6631e1b0f4f9c1c2fe0f101ec77b60c77c27732f6260a331d12a8ab77ebd05"
+      }
+    },
+    "readline3": {
+      "allRequestAuthenticationAndRecipeBindingsMatch": true,
+      "allSourceAndSpecCanonicalBytesMatch": true,
+      "authenticatedInputs": 3,
+      "authorization": {
+        "bytes": 1903,
+        "sha256": "99771d8bbfc6c3ae068746b424e5409f5d11abbc73c3e4966f7a49710caec2a7"
+      },
+      "captureBytes": 81391,
+      "captureManifest": {
+        "bytes": 3202,
+        "sha256": "e39358eab091a3fe316bd30bf0294b9ce8c787848eabd00cae507cb240e4e4ff"
+      },
+      "capturePayloads": 17,
+      "collectorDurationOriginalJSONToken": "1.2929871659999999",
+      "dispatch": {
+        "bytes": 1983,
+        "sha256": "0f92dfc43915824f79ba582c8789bc0be8078bae611aad07ffa142f76d380bae"
+      },
+      "noRetryOrRedirect": true,
+      "originalStdoutEventsMatchCountAndNames": true,
+      "rawBodiesStrictUTF8NoNUL": true,
+      "rawBytes": 5743,
+      "responseBytes": 5743,
+      "rootCloseout": {
+        "bytes": 1212,
+        "sha256": "f1c627c165c8ef938fcbe22001dc19a0d2c114307c368607432fef859332cfaf"
+      },
+      "rootCloseoutAcceptedForSerialNextDecisionOnly": true,
+      "summary": {
+        "bytes": 3922,
+        "sha256": "45fb6e4d180e2f595f70946ecc99340ad9b06ea087c146446e80bcade037f237"
+      },
+      "terminal": {
+        "bytes": 2453,
+        "sha256": "35302912c84f3b39bb72c4ded2944a0bcd8bf9e824b350a15fb43efa2b3e248c"
+      }
+    }
+  },
+  "remoteCommitIdentityEstablished": false,
+  "rootAcceptance": "PENDING",
+  "rootPreflightCompositionFailurePreserved": true,
+  "safeBaseCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "savedCleanupScope": "Each normal leader reaped; one later numeric-PID absence observation and tmp emptiness saved by root. No arbitrary descendant or current-host clearance.",
+  "schema": 1,
+  "securityClearance": false,
+  "serialOrderEvidence": [
+    {
+      "authorizationTime": "2026-12-09T06:08:45.889643+00:00",
+      "collectorEnd": "2026-12-09T06:09:08.220548+00:00",
+      "collectorStart": "2026-12-09T06:09:04.745906+00:00",
+      "profile": "bash9",
+      "rootCloseout": "2026-12-09T06:11:32.554232+00:00"
+    },
+    {
+      "authorizationTime": "2026-12-09T06:12:40.959914+00:00",
+      "collectorEnd": "2026-12-09T06:12:45.254889+00:00",
+      "collectorStart": "2026-12-09T06:12:43.961925+00:00",
+      "profile": "readline3",
+      "rootCloseout": "2026-12-09T06:14:29.496295+00:00"
+    }
+  ],
+  "sourcePatchApplicationOrRuntimeExecution": false,
+  "sourceReviewSHA256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6",
+  "status": "SAFE_ORIGINAL_GNU12_RESULT_PENDING_INDEPENDENT_REVIEW_AND_ROOT_ACCEPTANCE"
+}

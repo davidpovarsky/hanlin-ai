@@ -1,0 +1,92 @@
+{
+  "allFilesMatchGitAndWorktree": true,
+  "bytes": 104432,
+  "cleanHeldTargetConfirmed": true,
+  "fileCount": 13,
+  "files": [
+    {
+      "bytes": 3853,
+      "gitBlobID": "dab9f7e3287c1f2ad921f2fa665b7353ed02407e",
+      "path": "README.md",
+      "sha256": "60d22a9827ebdcdb4c8d8b75a346382fd4ea829f39f96c008c075006fe3c24ba"
+    },
+    {
+      "bytes": 9144,
+      "gitBlobID": "c5a6b0982f1c995f09cc9f44aae54f943f39db2b",
+      "path": "canonical-references.json",
+      "sha256": "6c3095d361714c9c9b252c80630f8f8f7f215ffac8a01409ace74d4c2769d08a"
+    },
+    {
+      "bytes": 5029,
+      "gitBlobID": "b4c90342c73fdcda8594ed33198a70b82624e26b",
+      "path": "closure.json",
+      "sha256": "db294c1c2a4b2aee9d47e26d06e797d2f0700dbb4a0f32a02e9f7aeee0bae83a"
+    },
+    {
+      "bytes": 16546,
+      "gitBlobID": "799f183d30f68d7f28b9b1ad7e0a542efb50f3f5",
+      "path": "ledger-delta.json",
+      "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+    },
+    {
+      "bytes": 2409,
+      "gitBlobID": "678e1c2cc9e212e3c022d07a673c49a62c9db801",
+      "path": "manifest.json",
+      "sha256": "5d819303ff5b57c698720addeca0ea4c4ef1119c13b8f4acb37629e71c0bed9d"
+    },
+    {
+      "bytes": 3144,
+      "gitBlobID": "2fcc52fa0a1220002460b722b0ad85a1f3b351b0",
+      "path": "payloads/protocols-6.4",
+      "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46"
+    },
+    {
+      "bytes": 12813,
+      "gitBlobID": "f90e9de67987064565cab0035f0b7d5f8db4e5be",
+      "path": "payloads/services-6.4",
+      "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48"
+    },
+    {
+      "bytes": 7128,
+      "gitBlobID": "2c6da8a27a34d2cd74b073fd6f4853c3b6e81390",
+      "path": "private-record-identities.json",
+      "sha256": "4c603d13bf05f755be472e3a1a04ec3597174ca0f34abf1aefaad2b9794e1806"
+    },
+    {
+      "bytes": 2845,
+      "gitBlobID": "b3b1b0377866fdc1fc1eb482941571a7a7156f8c",
+      "path": "profiles/netbase-protocols/outer-projection.json",
+      "sha256": "3e6dba209823b406d69fe7eaba82b52ac642c61d13b7b888dcb43daee1a6374c"
+    },
+    {
+      "bytes": 3346,
+      "gitBlobID": "edfd6923fbf7f34aebd54a2cc787fe40cc435010",
+      "path": "profiles/netbase-protocols/result.json",
+      "sha256": "b447639f95f270a004a6511e45a4f30b573e192ab7cfef8f61dfd7aafda7a42b"
+    },
+    {
+      "bytes": 2838,
+      "gitBlobID": "cdfc4830a544cc35346217139fd4fcf16c05130d",
+      "path": "profiles/netbase-services/outer-projection.json",
+      "sha256": "573983a4ed0e22bc51089538eaee8bd27cb50bd606ae6d1d9d7f0499a6e62249"
+    },
+    {
+      "bytes": 3351,
+      "gitBlobID": "cd47a36a97adf1bee9c17b72b3551ab3da730ee3",
+      "path": "profiles/netbase-services/result.json",
+      "sha256": "415131310a138df24fcf59554de4050e63f1199a6299172e64a29f1902faa5a2"
+    },
+    {
+      "bytes": 31986,
+      "gitBlobID": "c4cfcfd7e209e97604a4e3f488af96eb6e216b81",
+      "path": "projection-bindings.json",
+      "sha256": "a15c1fc4a81b8e7ad258d43e49c49c3726c49414ba39a5d3dab2f1b16b676307"
+    }
+  ],
+  "manifestPathsetExact": true,
+  "parent": "d11136678a56c45ec71e14081eda566601cd4a82",
+  "prefix": "docs/runtime/linux/netbase-raw-text-results-20261209",
+  "reviewedCommit": "f4cc859f5ff33c6b2769e5830f05765c5b7feed3",
+  "reviewerSourceMutation": false,
+  "schema": 1
+}

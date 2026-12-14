@@ -1,0 +1,46 @@
+{
+  "actualCollectionExecuted": false,
+  "closedFourReferenceControlPeer": {
+    "bytes": 5727,
+    "repeated": false,
+    "sha256": "d350d4b938146e8b736ff0ee4124ba78d4464627bd24465491d27e4b852e46d6",
+    "wholeCollectorAcceptance": false
+  },
+  "collector": {
+    "bytes": 37988,
+    "relativePath": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+    "sha256": "956a230e5059f81e5b7cdb46f706bb0bfd5e64071610907292607f9d1a179c5d"
+  },
+  "collectorDelta": {
+    "bytes": 1409,
+    "relativePath": "docs/runtime/linux/xz-mac-source-20261209/collector-delta.patch",
+    "sha256": "33cb746ed05465d83f7c714ade1a13b0b02f8bbca6e9d18e676831c06b161820"
+  },
+  "independentProfilePeer": {
+    "copiedIntoSafeBundle": false,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "manifestBytes": 196,
+    "manifestSHA256": "6ec642e1f7c781682c3b3a11ed0557a2e1b1e3dfacd79f8ba3f374d5c0584842",
+    "reportBytes": 30214,
+    "reportSHA256": "14dc3b84215c7412f32b4e0f4685be2c390e682024811eae180f2a4d23568daf",
+    "sourceCommit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a"
+  },
+  "inheritedSimdutfXZErrataPreserved": true,
+  "noticeGuardsPreservedByExactCollectorIdentity": true,
+  "plan": {
+    "bytes": 9138,
+    "relativePath": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+    "sha256": "f674e2fc210d920c19414ccc3a41e1fce9ab27a955a0f960acec8714c309b54b"
+  },
+  "schema": 1,
+  "sourceCommit": "ee55a57ec3316a8c8598c9eca3f64631eda60d8a",
+  "sourceFrozenStatePreserved": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+  "sourceManifest": {
+    "bytes": 3310,
+    "sha256": "9f94410bc16ad077e01149ee2d811ece8698b348f8756bb287f5a3afce93d4d6"
+  },
+  "sourceParent": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+  "sourcePrefix": "docs/runtime/linux/xz-mac-source-20261209",
+  "sourceReferenceAuthenticationRepeated": false,
+  "sourceWorktreeMutated": false
+}

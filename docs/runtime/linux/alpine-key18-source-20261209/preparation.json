@@ -1,0 +1,23 @@
+{
+  "actualDirectoriesProbed": false,
+  "currentAuthorAttempt": 1,
+  "ledgerOrderingDisposition": {
+    "changedDuringAuthoringBeforeAnyCollectorImport": false,
+    "comparison": "Exact18 distinct identities as a set for ledger; exact recipe order for request specification",
+    "originalLedgerOrderingEqualsRawRecipe": true
+  },
+  "maintainedBranchesChanged": false,
+  "previousQualificationDelimiterFailureReattributedToCurrentSourceOrCollection": false,
+  "proofMethod": "Static source byte/AST and fixed metadata equality only; new collector never imported.",
+  "qualificationAuthoringHistoryReference": {
+    "bytes": 890,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-qualification-ff770f81/read-history.json",
+    "sha256": "f697be371705f056d0fe085733ce988826b733d34d91e4bf2febab3712f05b7a"
+  },
+  "schema": 1,
+  "sourceCorrectionAfterFreeze": {
+    "path": "analysis/escape-correction.json",
+    "sha256": "e75f1b7567900dd4e75157cf58b583adb7644fe4989f4b0723b5fbbd4eeb2a7d"
+  },
+  "sourceOnly": true
+}

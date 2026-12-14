@@ -1,0 +1,1834 @@
+{
+  "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+  "localRunID": "hanlin-local-0804-ff770f81-20261208-02",
+  "originAttempt": 1,
+  "originRunID": 48077466209,
+  "payloads": {
+    "bootstrap-bin/gobind": {
+      "mode": "0o755",
+      "sha256": "01c936af297290ff2a58816d0d21a5de31ff44d86a63ab1e984e31e05fa01469",
+      "sizeBytes": 8122354,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/go/bin/gobind"
+    },
+    "bootstrap-bin/gomobile": {
+      "mode": "0o755",
+      "sha256": "e0ccf533abb9beca5a0a75418c899d186d98f51e9773eb291a7bb4f3fca5ba54",
+      "sizeBytes": 11726242,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/go/bin/gomobile"
+    },
+    "closure/controller-1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96.tar.gz": {
+      "mode": "0o644",
+      "sha256": "5c4cc94fcc4cea667a5dc98082b27754c57cfdbe2ee61b2ee909994433acaa96",
+      "sizeBytes": 44860,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/controller-1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96.tar.gz"
+    },
+    "closure/generated-bytes-supplement.json": {
+      "mode": "0o644",
+      "sha256": "897a8c0e3104afa0eb0a0c0642ecda44f9ced8fc2cbdae21d64a0e98162d528e",
+      "sizeBytes": 3220,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/generated-bytes-supplement.json"
+    },
+    "closure/generated/a64_decode.inc": {
+      "mode": "0o644",
+      "sha256": "6b771cabda9d4f98310c61f145b4bac809ef8dddc44bd6fad36fadf11dff5036",
+      "sizeBytes": 472141,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/generated/a64_decode.inc"
+    },
+    "closure/generated/a64_leaves.inc": {
+      "mode": "0o644",
+      "sha256": "346c7c89afcc30eb096219e65757c94a3873d8f4f3be9d5a18f814b4b69c56c2",
+      "sizeBytes": 381658,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/generated/a64_leaves.inc"
+    },
+    "closure/generated/a64_passthrough.inc": {
+      "mode": "0o644",
+      "sha256": "57f4f90f2772b57c58d4615a8202e0b71122fe789ab867bd1630414bfb554acf",
+      "sizeBytes": 338037,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/generated/a64_passthrough.inc"
+    },
+    "closure/generated/a64_passthrough_code.inc": {
+      "mode": "0o644",
+      "sha256": "4ccc703cb846b0df1608a522cafffaa41d5497068d88e1b6d7dba72ff07bfe91",
+      "sizeBytes": 1051596,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/generated/a64_passthrough_code.inc"
+    },
+    "closure/generated/a64_passthrough_offsets.inc": {
+      "mode": "0o644",
+      "sha256": "c079e008863d03c661a22aeeb994a9b2ec70fdd9536e94bfd5d1e7101f397949",
+      "sizeBytes": 614560,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/generated/a64_passthrough_offsets.inc"
+    },
+    "closure/generated/a64_sysreg_gen.inc": {
+      "mode": "0o644",
+      "sha256": "2be15addd8a54c7cba3378216dbd2bf3f7abc09e6d4ebe4cf3342363b3c9c47f",
+      "sizeBytes": 12398,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/generated/a64_sysreg_gen.inc"
+    },
+    "closure/local-source-0804-summary.json": {
+      "mode": "0o644",
+      "sha256": "1d1e97a79fa7fa49c85beabe04522416ada580e0ee763c8bcc2bbb9bba809019",
+      "sizeBytes": 4264,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closure/local-source-0804-summary.json"
+    },
+    "comparison/LibSwipterm-local-zip-members.json": {
+      "mode": "0o644",
+      "sha256": "4e8b09505a271d287876f22f0c2a2c44594f807f064dc7b85e58af972ff89965",
+      "sizeBytes": 10029,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/comparison/LibSwipterm-local-zip-members.json"
+    },
+    "comparison/LibSwipterm-published-zip-members.json": {
+      "mode": "0o644",
+      "sha256": "d1c364a5992ca63fef36648415fa07f98c17ea87136bbbd0227fa218b881c557",
+      "sizeBytes": 9976,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/comparison/LibSwipterm-published-zip-members.json"
+    },
+    "comparison/LibSwiptermKernel-local-zip-members.json": {
+      "mode": "0o644",
+      "sha256": "f4b377b62a91d7c34067c392c784d8c87050f47719998d2febe16d1c497dae16",
+      "sizeBytes": 6877,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/comparison/LibSwiptermKernel-local-zip-members.json"
+    },
+    "comparison/LibSwiptermKernel-published-zip-members.json": {
+      "mode": "0o644",
+      "sha256": "540dd4522dcd4b88c88f561514315adb5d6e1b7849811f8e5aad60ac2b32afe7",
+      "sizeBytes": 6860,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/comparison/LibSwiptermKernel-published-zip-members.json"
+    },
+    "comparison/local-native-artifact-comparison.json": {
+      "mode": "0o644",
+      "sha256": "d164876b3848c70b8e24846add5c4b24f1d5db56d902f85b61726b462c8f8fa8",
+      "sizeBytes": 103184,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/comparison/local-native-artifact-comparison.json"
+    },
+    "comparison/retained-original-comparison-helper.py": {
+      "mode": "0o644",
+      "sha256": "658e4d43fc5a61caef9fa9f627bf96f647f458fd30e3f06ff3aa1ef2295fb79f",
+      "sizeBytes": 4086,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/comparison/retained-original-comparison-helper.py"
+    },
+    "functional-input/Package.swift": {
+      "mode": "0o644",
+      "sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6",
+      "sizeBytes": 529,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/Package.swift"
+    },
+    "functional-input/alpine-minirootfs-3.25.0-aarch64.tar.gz": {
+      "mode": "0o644",
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "sizeBytes": 4043683,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz"
+    },
+    "hosted/api/20261208T140821Z-artifacts.json": {
+      "mode": "0o644",
+      "sha256": "0ea127057065ccfdec99b00be7b29e2b1335d4a1dab0e1d5106b4dfc7781f62c",
+      "sizeBytes": 776,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T140821Z-artifacts.json"
+    },
+    "hosted/api/20261208T140821Z-artifacts.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T140821Z-artifacts.stderr.txt"
+    },
+    "hosted/api/20261208T140821Z-jobs.json": {
+      "mode": "0o644",
+      "sha256": "81cae8d585a73c86a894742976d9affbf822c028e10e4c0d41662d702fbc21a7",
+      "sizeBytes": 12313,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T140821Z-jobs.json"
+    },
+    "hosted/api/20261208T140821Z-jobs.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T140821Z-jobs.stderr.txt"
+    },
+    "hosted/api/20261208T140821Z-observation.json": {
+      "mode": "0o644",
+      "sha256": "fc88f1d1cb956e84a9782169cc0daf0c59e9da7a592d0fc4f53aafbc5bba94e1",
+      "sizeBytes": 9884,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T140821Z-observation.json"
+    },
+    "hosted/api/20261208T140821Z-run.json": {
+      "mode": "0o644",
+      "sha256": "e5cd9e19d431c33216bd7fe77804d280657190c7e799ebe0d1e865043daa5db6",
+      "sizeBytes": 13322,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T140821Z-run.json"
+    },
+    "hosted/api/20261208T140821Z-run.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T140821Z-run.stderr.txt"
+    },
+    "hosted/api/20261208T141135Z-artifacts.json": {
+      "mode": "0o644",
+      "sha256": "0ea127057065ccfdec99b00be7b29e2b1335d4a1dab0e1d5106b4dfc7781f62c",
+      "sizeBytes": 776,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141135Z-artifacts.json"
+    },
+    "hosted/api/20261208T141135Z-artifacts.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141135Z-artifacts.stderr.txt"
+    },
+    "hosted/api/20261208T141135Z-jobs.json": {
+      "mode": "0o644",
+      "sha256": "81cae8d585a73c86a894742976d9affbf822c028e10e4c0d41662d702fbc21a7",
+      "sizeBytes": 12313,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141135Z-jobs.json"
+    },
+    "hosted/api/20261208T141135Z-jobs.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141135Z-jobs.stderr.txt"
+    },
+    "hosted/api/20261208T141135Z-observation.json": {
+      "mode": "0o644",
+      "sha256": "3d37dbe354c96f08430d82eb93969ebaf1f85aba87966620019b9fda5e47a1fc",
+      "sizeBytes": 3606,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141135Z-observation.json"
+    },
+    "hosted/api/20261208T141135Z-run.json": {
+      "mode": "0o644",
+      "sha256": "e5cd9e19d431c33216bd7fe77804d280657190c7e799ebe0d1e865043daa5db6",
+      "sizeBytes": 13322,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141135Z-run.json"
+    },
+    "hosted/api/20261208T141135Z-run.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141135Z-run.stderr.txt"
+    },
+    "hosted/api/20261208T141651Z-artifacts.json": {
+      "mode": "0o644",
+      "sha256": "0ea127057065ccfdec99b00be7b29e2b1335d4a1dab0e1d5106b4dfc7781f62c",
+      "sizeBytes": 776,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141651Z-artifacts.json"
+    },
+    "hosted/api/20261208T141651Z-artifacts.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141651Z-artifacts.stderr.txt"
+    },
+    "hosted/api/20261208T141651Z-jobs.json": {
+      "mode": "0o644",
+      "sha256": "81cae8d585a73c86a894742976d9affbf822c028e10e4c0d41662d702fbc21a7",
+      "sizeBytes": 12313,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141651Z-jobs.json"
+    },
+    "hosted/api/20261208T141651Z-jobs.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141651Z-jobs.stderr.txt"
+    },
+    "hosted/api/20261208T141651Z-observation.json": {
+      "mode": "0o644",
+      "sha256": "faa174ba0ab4e2524f4673e227c1a6872743887e3fbdafd9c4caa0914a88252b",
+      "sizeBytes": 3606,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141651Z-observation.json"
+    },
+    "hosted/api/20261208T141651Z-run.json": {
+      "mode": "0o644",
+      "sha256": "53eb8a9423a0b83170a59a4ccb7f60ad56facb9ed6dc1f292bcbb537911d42fb",
+      "sizeBytes": 13322,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141651Z-run.json"
+    },
+    "hosted/api/20261208T141651Z-run.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T141651Z-run.stderr.txt"
+    },
+    "hosted/api/20261208T142340Z-artifacts.json": {
+      "mode": "0o644",
+      "sha256": "a620f3ec2a717a50880a351a183ef41c664b423ddac1300f4211b0e8511cdfe4",
+      "sizeBytes": 1523,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142340Z-artifacts.json"
+    },
+    "hosted/api/20261208T142340Z-artifacts.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142340Z-artifacts.stderr.txt"
+    },
+    "hosted/api/20261208T142340Z-jobs.json": {
+      "mode": "0o644",
+      "sha256": "8b213b0ce199d2c155743ca6dd0b02f967e099586501c53cc9692bf35af76c4c",
+      "sizeBytes": 13688,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142340Z-jobs.json"
+    },
+    "hosted/api/20261208T142340Z-jobs.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142340Z-jobs.stderr.txt"
+    },
+    "hosted/api/20261208T142340Z-observation.json": {
+      "mode": "0o644",
+      "sha256": "58471c4cfcf09ed963728a52bd625dcd99417aa0266e484eda5e45167e5a5caa",
+      "sizeBytes": 4852,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142340Z-observation.json"
+    },
+    "hosted/api/20261208T142340Z-run.json": {
+      "mode": "0o644",
+      "sha256": "73f7e9b2c7e4a4a3714d058530a9b5eed8ba60ef828826b539b5d722d0f6bd8e",
+      "sizeBytes": 13317,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142340Z-run.json"
+    },
+    "hosted/api/20261208T142340Z-run.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142340Z-run.stderr.txt"
+    },
+    "hosted/api/20261208T142937Z-artifacts.json": {
+      "mode": "0o644",
+      "sha256": "a620f3ec2a717a50880a351a183ef41c664b423ddac1300f4211b0e8511cdfe4",
+      "sizeBytes": 1523,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142937Z-artifacts.json"
+    },
+    "hosted/api/20261208T142937Z-artifacts.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142937Z-artifacts.stderr.txt"
+    },
+    "hosted/api/20261208T142937Z-jobs.json": {
+      "mode": "0o644",
+      "sha256": "8b213b0ce199d2c155743ca6dd0b02f967e099586501c53cc9692bf35af76c4c",
+      "sizeBytes": 13688,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142937Z-jobs.json"
+    },
+    "hosted/api/20261208T142937Z-jobs.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142937Z-jobs.stderr.txt"
+    },
+    "hosted/api/20261208T142937Z-observation.json": {
+      "mode": "0o644",
+      "sha256": "9236898e8a607adbd4f928b1054318c482a77588eddc47abc1478fac561937f9",
+      "sizeBytes": 4852,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142937Z-observation.json"
+    },
+    "hosted/api/20261208T142937Z-run.json": {
+      "mode": "0o644",
+      "sha256": "73f7e9b2c7e4a4a3714d058530a9b5eed8ba60ef828826b539b5d722d0f6bd8e",
+      "sizeBytes": 13317,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142937Z-run.json"
+    },
+    "hosted/api/20261208T142937Z-run.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T142937Z-run.stderr.txt"
+    },
+    "hosted/api/20261208T143745Z-artifacts.json": {
+      "mode": "0o644",
+      "sha256": "a620f3ec2a717a50880a351a183ef41c664b423ddac1300f4211b0e8511cdfe4",
+      "sizeBytes": 1523,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143745Z-artifacts.json"
+    },
+    "hosted/api/20261208T143745Z-artifacts.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143745Z-artifacts.stderr"
+    },
+    "hosted/api/20261208T143745Z-jobs.json": {
+      "mode": "0o644",
+      "sha256": "39ecc22e5f41a7584b0c59ba065feab623ba435e277a4f8aa999c200ad4e595b",
+      "sizeBytes": 13706,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143745Z-jobs.json"
+    },
+    "hosted/api/20261208T143745Z-jobs.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143745Z-jobs.stderr"
+    },
+    "hosted/api/20261208T143745Z-observation.json": {
+      "mode": "0o644",
+      "sha256": "8941137a58f3a2c034d8d924df22124845ef50831db84b52ee0fbebc364cc5c8",
+      "sizeBytes": 1880,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143745Z-observation.json"
+    },
+    "hosted/api/20261208T143745Z-run.json": {
+      "mode": "0o644",
+      "sha256": "38ccab95ba12d9b064fae3f4b03bf863f545e4d0c4575cfc073be654f97dfee2",
+      "sizeBytes": 13325,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143745Z-run.json"
+    },
+    "hosted/api/20261208T143745Z-run.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143745Z-run.stderr"
+    },
+    "hosted/api/20261208T143801Z-native-annotations.json": {
+      "mode": "0o644",
+      "sha256": "eec1b137ca9041249453413a74e08e38e1ed81c1e77e4e5d8b43e09986c06cf1",
+      "sizeBytes": 708,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143801Z-native-annotations.json"
+    },
+    "hosted/api/20261208T143801Z-native-annotations.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143801Z-native-annotations.stderr"
+    },
+    "hosted/api/20261208T143801Z-native-check.json": {
+      "mode": "0o644",
+      "sha256": "6e696262bd2c583f9e9fdca013533888e0c82a7fa6f9a7632cacf07b6294dff9",
+      "sizeBytes": 3638,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143801Z-native-check.json"
+    },
+    "hosted/api/20261208T143801Z-native-check.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143801Z-native-check.stderr"
+    },
+    "hosted/api/20261208T143801Z-run-attempt.json": {
+      "mode": "0o644",
+      "sha256": "98f3c6e4c7ae343b3ac49e447910d60bf724ca2daebfcaf12c79b6249776aeb4",
+      "sizeBytes": 13347,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143801Z-run-attempt.json"
+    },
+    "hosted/api/20261208T143801Z-run-attempt.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143801Z-run-attempt.stderr"
+    },
+    "hosted/api/20261208T143917Z-original-producer-api.json": {
+      "mode": "0o644",
+      "sha256": "a7b7f4b2ba0ae269c16e15bbebf3128e991135a5edc44febae37d162dab7debe",
+      "sizeBytes": 16817,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143917Z-original-producer-api.json"
+    },
+    "hosted/api/20261208T143917Z-original-producer-api.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/20261208T143917Z-original-producer-api.stderr"
+    },
+    "hosted/api/guest-artifact-after.json": {
+      "mode": "0o644",
+      "sha256": "5cfb7959fa1bbf6ac665d709ddf0133c302a0f694cb1d789ef7e8d311433cdca",
+      "sizeBytes": 744,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/guest-artifact-after.json"
+    },
+    "hosted/api/guest-artifact-after.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/guest-artifact-after.stderr.txt"
+    },
+    "hosted/api/guest-artifact-before.json": {
+      "mode": "0o644",
+      "sha256": "5cfb7959fa1bbf6ac665d709ddf0133c302a0f694cb1d789ef7e8d311433cdca",
+      "sizeBytes": 744,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/guest-artifact-before.json"
+    },
+    "hosted/api/guest-artifact-before.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/guest-artifact-before.stderr.txt"
+    },
+    "hosted/api/kernel-artifact-after.json": {
+      "mode": "0o644",
+      "sha256": "44fe6937342eb8b282a3ee7ad324655d780efc46c4398e77598aa1cd3557a263",
+      "sizeBytes": 746,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/kernel-artifact-after.json"
+    },
+    "hosted/api/kernel-artifact-after.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/kernel-artifact-after.stderr.txt"
+    },
+    "hosted/api/kernel-artifact-before.json": {
+      "mode": "0o644",
+      "sha256": "44fe6937342eb8b282a3ee7ad324655d780efc46c4398e77598aa1cd3557a263",
+      "sizeBytes": 746,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/kernel-artifact-before.json"
+    },
+    "hosted/api/kernel-artifact-before.stderr.txt": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/kernel-artifact-before.stderr.txt"
+    },
+    "hosted/api/producer-readonly-source.json": {
+      "mode": "0o644",
+      "sha256": "cad0bfd2403e1a9b398dc16309bf0b590dc65da25478037cd4fee0e66061a2be",
+      "sizeBytes": 841,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/api/producer-readonly-source.json"
+    },
+    "hosted/artifacts/guest-artifact.zip": {
+      "mode": "0o444",
+      "sha256": "525cf5cc543b2c718741ae5a5148ea083bd3739ccb199b717c1b453cb9912c33",
+      "sizeBytes": 23399716,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/guest-artifact.zip"
+    },
+    "hosted/artifacts/guest-closure.json": {
+      "mode": "0o644",
+      "sha256": "288b55129fe1c6ba26c30b105b75fb30baedf9062e2a4cfd7f3c62346e67efe4",
+      "sizeBytes": 2389,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/guest-closure.json"
+    },
+    "hosted/artifacts/guest-members.json": {
+      "mode": "0o644",
+      "sha256": "1355cd92e2012656c14dc31f38c5b5bbc82692444362cd4060d8bf14c57647c7",
+      "sizeBytes": 12858,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/guest-members.json"
+    },
+    "hosted/artifacts/kernel-artifact.zip": {
+      "mode": "0o444",
+      "sha256": "708aec8f419f611abfb251028a19323a949a4a1940791fc4bd7735b2183cce33",
+      "sizeBytes": 293750145,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/kernel-artifact.zip"
+    },
+    "hosted/artifacts/kernel-closure.json": {
+      "mode": "0o644",
+      "sha256": "d107ff27d48e6fcdf028a2a02c5af3e35d1ef1e705a292ce378c197192d711e3",
+      "sizeBytes": 2671,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/kernel-closure.json"
+    },
+    "hosted/artifacts/kernel-members.json": {
+      "mode": "0o644",
+      "sha256": "d0baa7f7866704b6b835de0329b4fda5e099f7b625f1ac440ece0a1128475b83",
+      "sizeBytes": 13352,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/kernel-members.json"
+    },
+    "hosted/artifacts/linux-stage-authentication.json": {
+      "mode": "0o644",
+      "sha256": "214188837b9a74f3647a4ef7d79705e75355cda62f28057b7c515f9739dcbd6c",
+      "sizeBytes": 3639,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/linux-stage-authentication.json"
+    },
+    "hosted/logs/github-guest-job-147516155180-api.log": {
+      "mode": "0o644",
+      "sha256": "5db6fb7f1fa3801d9060d840029f01e0497c3eff8c8b5a820a4fe84c68d70d6c",
+      "sizeBytes": 104688,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-job-147516155180-api.log"
+    },
+    "hosted/logs/github-guest-job-147516155180-api.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-job-147516155180-api.stderr.log"
+    },
+    "hosted/logs/github-guest-job-147516155180-r2.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-job-147516155180-r2.log"
+    },
+    "hosted/logs/github-guest-job-147516155180-r2.stderr.log": {
+      "mode": "0o644",
+      "sha256": "235e74b0aa3fe12f504fb4cb1de772b15fa02f2ccfcea4ed8692fac3f67fdff3",
+      "sizeBytes": 842,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-job-147516155180-r2.stderr.log"
+    },
+    "hosted/logs/github-guest-job-147516155180.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-job-147516155180.log"
+    },
+    "hosted/logs/github-guest-job-147516155180.stderr.log": {
+      "mode": "0o644",
+      "sha256": "03d38001fa55bc6038f77b095f07bf28e8e12848ab11d1ec438c8709661c3f3a",
+      "sizeBytes": 419,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-job-147516155180.stderr.log"
+    },
+    "hosted/logs/github-guest-log-api-receipt.json": {
+      "mode": "0o644",
+      "sha256": "56abbe4b809866c4f76c4e3f3852f9699feba469edd1cfad9a169f59719562b6",
+      "sizeBytes": 570,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-log-api-receipt.json"
+    },
+    "hosted/logs/github-guest-log-receipt-r2.json": {
+      "mode": "0o644",
+      "sha256": "5d5d4d62b5899ed3da52cf69547791df7a21d697d356a6b4b94ac40dfa045b5b",
+      "sizeBytes": 552,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-log-receipt-r2.json"
+    },
+    "hosted/logs/github-guest-log-receipt.json": {
+      "mode": "0o644",
+      "sha256": "1d4c6f847fa07909a1d9c419fda7975b3dfb82e0bc43029c81ffc3e0246eaeaa",
+      "sizeBytes": 619,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-guest-log-receipt.json"
+    },
+    "hosted/logs/github-kernel-job-147516154482-api.log": {
+      "mode": "0o644",
+      "sha256": "61366e987cbc2c7032986ffce0b57699e8c79a06d50c09b0806238fb9247a2cd",
+      "sizeBytes": 65456,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-kernel-job-147516154482-api.log"
+    },
+    "hosted/logs/github-kernel-job-147516154482-api.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-kernel-job-147516154482-api.stderr.log"
+    },
+    "hosted/logs/github-kernel-log-api-receipt.json": {
+      "mode": "0o644",
+      "sha256": "c967eb99ae9ca7bf16b9178595797b410ca9b5e479151422eafaadfab43a9a64",
+      "sizeBytes": 569,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-kernel-log-api-receipt.json"
+    },
+    "hosted/logs/github-native-job-147525048601-api.log": {
+      "mode": "0o644",
+      "sha256": "c8c65dad6e039fbd0df290052938e55778684187a43f07b0e1357a694f631f2f",
+      "sizeBytes": 215,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-native-job-147525048601-api.log"
+    },
+    "hosted/logs/github-native-job-147525048601-api.stderr": {
+      "mode": "0o644",
+      "sha256": "6c5ec582d3b25e97273d17fd4088d0e13837c8384ee94aba555afc35856ec3ae",
+      "sizeBytes": 13,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-native-job-147525048601-api.stderr"
+    },
+    "hosted/logs/github-native-job-147525048601-log-api-receipt.json": {
+      "mode": "0o644",
+      "sha256": "ab08d630e893fa6ee88a692ee4d18a7b37e73c0068886dfc681f978275b03176",
+      "sizeBytes": 775,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-native-job-147525048601-log-api-receipt.json"
+    },
+    "hosted/logs/guest-artifact-download.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/guest-artifact-download.stderr.log"
+    },
+    "hosted/logs/kernel-artifact-download.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/kernel-artifact-download.stderr.log"
+    },
+    "hosted/logs/producer-readonly-checkout.stderr.log": {
+      "mode": "0o644",
+      "sha256": "2eb1283e84ecb008fc746260f205bb6e2197898271bfef1b60c614dc8c54c5c5",
+      "sizeBytes": 146,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/producer-readonly-checkout.stderr.log"
+    },
+    "hosted/logs/producer-readonly-checkout.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/producer-readonly-checkout.stdout.log"
+    },
+    "hosted/logs/producer-readonly-clone.stderr.log": {
+      "mode": "0o644",
+      "sha256": "a1308605dfb3257763e7b982835c9beaccbd3a1fe4f5cd37c0011199455aef2d",
+      "sizeBytes": 90,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/producer-readonly-clone.stderr.log"
+    },
+    "hosted/logs/producer-readonly-clone.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/producer-readonly-clone.stdout.log"
+    },
+    "initial-auth-only/local-origin/authentication.json": {
+      "mode": "0o644",
+      "sha256": "6316d5cae68712e89b2c413e646b775786ba134a32b1a73a30c9b61cecab0aab",
+      "sizeBytes": 4294,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/authentication.json"
+    },
+    "initial-auth-only/local-origin/github/guest.json": {
+      "mode": "0o644",
+      "sha256": "5cfb7959fa1bbf6ac665d709ddf0133c302a0f694cb1d789ef7e8d311433cdca",
+      "sizeBytes": 744,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/guest.json"
+    },
+    "initial-auth-only/local-origin/github/guest.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/guest.stderr"
+    },
+    "initial-auth-only/local-origin/github/jobs.json": {
+      "mode": "0o644",
+      "sha256": "39ecc22e5f41a7584b0c59ba065feab623ba435e277a4f8aa999c200ad4e595b",
+      "sizeBytes": 13706,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/jobs.json"
+    },
+    "initial-auth-only/local-origin/github/jobs.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/jobs.stderr"
+    },
+    "initial-auth-only/local-origin/github/kernel.json": {
+      "mode": "0o644",
+      "sha256": "44fe6937342eb8b282a3ee7ad324655d780efc46c4398e77598aa1cd3557a263",
+      "sizeBytes": 746,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/kernel.json"
+    },
+    "initial-auth-only/local-origin/github/kernel.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/kernel.stderr"
+    },
+    "initial-auth-only/local-origin/github/run.json": {
+      "mode": "0o644",
+      "sha256": "98f3c6e4c7ae343b3ac49e447910d60bf724ca2daebfcaf12c79b6249776aeb4",
+      "sizeBytes": 13347,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/run.json"
+    },
+    "initial-auth-only/local-origin/github/run.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/run.stderr"
+    },
+    "initial-auth-only/local-origin/github/source.json": {
+      "mode": "0o644",
+      "sha256": "b103064ff5e6e12aad4c135962b40f63d570a829dcda355bfbecc609da5ed277",
+      "sizeBytes": 1707,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/source.json"
+    },
+    "initial-auth-only/local-origin/github/source.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native/local-origin/github/source.stderr"
+    },
+    "inspection/authenticate-local-execution.json": {
+      "mode": "0o644",
+      "sha256": "5b988adee38ba5b863c019c9882f1fabfeb7efd8d5a2c86ca78e5821f3156d3a",
+      "sizeBytes": 916,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/authenticate-local-execution.json"
+    },
+    "inspection/authenticate-local-r2-execution.json": {
+      "mode": "0o644",
+      "sha256": "55af6e4e1c808dda072c1adc4d6b57f7e4824514f4e56748e124a2dea1f860bf",
+      "sizeBytes": 922,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/authenticate-local-r2-execution.json"
+    },
+    "inspection/authenticate-local-r2.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/authenticate-local-r2.stderr"
+    },
+    "inspection/authenticate-local-r2.stdout": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/authenticate-local-r2.stdout"
+    },
+    "inspection/authenticate-local.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/authenticate-local.stderr"
+    },
+    "inspection/authenticate-local.stdout": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/authenticate-local.stdout"
+    },
+    "inspection/capacity-reserve-scope.json": {
+      "mode": "0o644",
+      "sha256": "8aac254d8619ff9823e8877051b1d954888b0860591af181a04cfa65d5b44d1f",
+      "sizeBytes": 921,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/capacity-reserve-scope.json"
+    },
+    "inspection/compare-framework-macho-sections.py": {
+      "mode": "0o644",
+      "sha256": "658e4d43fc5a61caef9fa9f627bf96f647f458fd30e3f06ff3aa1ef2295fb79f",
+      "sizeBytes": 4086,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/compare-framework-macho-sections.py"
+    },
+    "inspection/comparison-execution.json": {
+      "mode": "0o644",
+      "sha256": "0df0839584e1c516dcf9b92b12a169b1d4fbabae8bd3452d1e3e5ff55ec65f4e",
+      "sizeBytes": 284,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/comparison-execution.json"
+    },
+    "inspection/comparison.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/comparison.stderr"
+    },
+    "inspection/comparison.stdout": {
+      "mode": "0o644",
+      "sha256": "cd29d0cf9c7dfca5b081695b8cdfed0ec5ab53b7d9e1127ad11a48e027b4c8a7",
+      "sizeBytes": 2970,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/comparison.stdout"
+    },
+    "inspection/final-pre-dispatch.json": {
+      "mode": "0o644",
+      "sha256": "9f2e0812ddeb1f313d65547f4fa527a404ba03c34530cd532cd421373d6f04cd",
+      "sizeBytes": 1893,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/final-pre-dispatch.json"
+    },
+    "inspection/isolated-input-setup.json": {
+      "mode": "0o644",
+      "sha256": "cc526542e29799688a61c3fb923e9c4fe96f3de42dfffddce157b4dfab7dce51",
+      "sizeBytes": 731,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/isolated-input-setup.json"
+    },
+    "inspection/launcher-delta-r2.patch": {
+      "mode": "0o644",
+      "sha256": "006e23e64d01383f00c4fa62d5440e2e43c23e5369974ca2698fe5fddde332fa",
+      "sizeBytes": 6769,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/launcher-delta-r2.patch"
+    },
+    "inspection/launcher-delta.patch": {
+      "mode": "0o644",
+      "sha256": "686c83fc89ca2d9375e846a5892861304782c20d8af91173595b2c488e0e9395",
+      "sizeBytes": 6759,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/launcher-delta.patch"
+    },
+    "inspection/original-comparison-wrapper.py": {
+      "mode": "0o644",
+      "sha256": "f3a833ff2fb2e06c8874972eee7a076fd298029507699d9381937d291ef4f203",
+      "sizeBytes": 8727,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/original-comparison-wrapper.py"
+    },
+    "inspection/original-go-license-binding.py": {
+      "mode": "0o644",
+      "sha256": "105ce08dc4aaba8d1b25bda254e413ce6cdfe7a52365eeee38e1b4ae2fd53a29",
+      "sizeBytes": 14457,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/original-go-license-binding.py"
+    },
+    "inspection/peer-review/launcher-static-diff.txt": {
+      "mode": "0o644",
+      "sha256": "86bf43bc49546a6fa9e860ec380dfb4d8e3d13dc45cd81a5e5581bda36640713",
+      "sizeBytes": 6586,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/peer-review/launcher-static-diff.txt"
+    },
+    "inspection/peer-review/manifest.json": {
+      "mode": "0o644",
+      "sha256": "5e80774cf736d766355d9a552d694b172186a16b4e28f4810f4bec8a8e92ca70",
+      "sizeBytes": 799,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/peer-review/manifest.json"
+    },
+    "inspection/peer-review/r2-authentication-binding-observation.json": {
+      "mode": "0o644",
+      "sha256": "1dee054ccae6f070b2f563559f276b258cfb9978a698788ca5373bdcca30ebef",
+      "sizeBytes": 10691,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/peer-review/r2-authentication-binding-observation.json"
+    },
+    "inspection/peer-review/r2-frozen-file-observation.json": {
+      "mode": "0o644",
+      "sha256": "46adb8a9e68dc99ec111b60df034326efb39b4948f30d827bc0a72ea51512d52",
+      "sizeBytes": 25038,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/peer-review/r2-frozen-file-observation.json"
+    },
+    "inspection/peer-review/review.json": {
+      "mode": "0o644",
+      "sha256": "272d90ff53bba663aa74c15871af5d1e76f5726ace65053f2924d1d1d09eddbe",
+      "sizeBytes": 8061,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/peer-review/review.json"
+    },
+    "inspection/setup-resource-before.json": {
+      "mode": "0o644",
+      "sha256": "47483405e2ce909b6c29f6319e24986d9aaacf68ece856d9e88a5d77711b7bae",
+      "sizeBytes": 802,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/inspection/setup-resource-before.json"
+    },
+    "license-binding/audit-execution.json": {
+      "mode": "0o644",
+      "sha256": "dc2aa3c45153359ce22e746e4adfbbe6d7d626fc0b6dfc9fdbb0e80cf4805a9e",
+      "sizeBytes": 306,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/license-binding/audit-execution.json"
+    },
+    "license-binding/audit.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/license-binding/audit.stderr"
+    },
+    "license-binding/go-local-0804-license-binding.json": {
+      "mode": "0o644",
+      "sha256": "a726e6e805f408dad5ca66678a6b14f3dabc1dc32cc087cf8bd960867a7fad5b",
+      "sizeBytes": 29023,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/license-binding/go-local-0804-license-binding.json"
+    },
+    "native/functional-smoke.execution.json": {
+      "mode": "0o644",
+      "sha256": "560b3918281f338a7c1a4a5c159cbcf8e2bbca3de7928708359d96ab8236f9ca",
+      "sizeBytes": 6289,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional-smoke.execution.json"
+    },
+    "native/functional-smoke.resources.json": {
+      "mode": "0o644",
+      "sha256": "7d7a6b0e3d83f7f19c14aa28bcc2719772491fe5c796f4f0cdaeb20c72e2d635",
+      "sizeBytes": 4737,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional-smoke.resources.json"
+    },
+    "native/functional-smoke.stderr.log": {
+      "mode": "0o644",
+      "sha256": "0378bb26d0a13e0aa5b403dba255139f8160ea138f6dc96fda05ddbcd300705c",
+      "sizeBytes": 317,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional-smoke.stderr.log"
+    },
+    "native/functional-smoke.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional-smoke.stdout.log"
+    },
+    "native/functional/HanlinLinuxUpstreamPOC": {
+      "mode": "0o644",
+      "sha256": "eb8572f5e29976a5162f50b865d260e7cfa1c11383b082347950b79d0e549c58",
+      "sizeBytes": 35142120,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/HanlinLinuxUpstreamPOC"
+    },
+    "native/functional/Package.swift": {
+      "mode": "0o644",
+      "sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6",
+      "sizeBytes": 529,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/Package.swift"
+    },
+    "native/functional/Sources/HanlinLinuxUpstreamPOC/main.swift": {
+      "mode": "0o644",
+      "sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+      "sizeBytes": 43368,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/Sources/HanlinLinuxUpstreamPOC/main.swift"
+    },
+    "native/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz": {
+      "mode": "0o644",
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "sizeBytes": 4043683,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz"
+    },
+    "native/functional/fixtures.json": {
+      "mode": "0o644",
+      "sha256": "c859e2068739968172b0642de6718846d53c2b8dd24412334f75f816dd1400a6",
+      "sizeBytes": 411,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/fixtures.json"
+    },
+    "native/functional/fixtures/allowed.txt": {
+      "mode": "0o644",
+      "sha256": "b4683b8f4e809934e983ac90b296a4a0f47cf6a05c9bb72eb4cda8fe61233fc3",
+      "sizeBytes": 23,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/fixtures/allowed.txt"
+    },
+    "native/functional/fixtures/outside-fixture.txt": {
+      "mode": "0o644",
+      "sha256": "c0d53e7c7ce2cff451ca1698dcca14648d1b69b65e0509df5d6d11afc45bd029",
+      "sizeBytes": 23,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/fixtures/outside-fixture.txt"
+    },
+    "native/functional/rootfs.json": {
+      "mode": "0o644",
+      "sha256": "d2947d3a247f500774f6282ad3814b53378f21a1be28daf7896c3b57888ae69e",
+      "sizeBytes": 511,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/rootfs.json"
+    },
+    "native/functional/runtime-running.json": {
+      "mode": "0o644",
+      "sha256": "e9ee3eaba42768fe77b38efc789213fe76571c0f3f5ac255880d9022883ff3a3",
+      "sizeBytes": 690,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/runtime-running.json"
+    },
+    "native/functional/runtime-time.log": {
+      "mode": "0o644",
+      "sha256": "4092e79d52dfc394b4a24496d1cfb4583bbbec80986df6c400501ee9597e0e03",
+      "sizeBytes": 777,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/runtime-time.log"
+    },
+    "native/functional/runtime.json": {
+      "mode": "0o644",
+      "sha256": "f45ca72a51c30f97ce565404ed0656fdf334d9d7f914edf0bb02b4275c7230e5",
+      "sizeBytes": 994,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/runtime.json"
+    },
+    "native/functional/runtime.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/runtime.stderr.log"
+    },
+    "native/functional/runtime.stdout.log": {
+      "mode": "0o644",
+      "sha256": "fffc83a081ed161e016b0b9ecd70cc891a105c7b73d4e95a4feadda8a9c2b57c",
+      "sizeBytes": 2163,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/runtime.stdout.log"
+    },
+    "native/functional/summary.json": {
+      "mode": "0o644",
+      "sha256": "e0fb820cffcf942e2dd6d00b32cd9d395640cceaa18304e872f0db59893cfac7",
+      "sizeBytes": 9261,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/summary.json"
+    },
+    "native/functional/swift-build-running.json": {
+      "mode": "0o644",
+      "sha256": "f189b9fcc65d170d36fdfda32d9ea7516508627cbddfac0793284493bc0996e5",
+      "sizeBytes": 730,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/swift-build-running.json"
+    },
+    "native/functional/swift-build.json": {
+      "mode": "0o644",
+      "sha256": "7ca96e5703d1258538337bc748c7256dd08e7fa1cbe118c2fe2cb2cf665bba7a",
+      "sizeBytes": 1034,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/swift-build.json"
+    },
+    "native/functional/swift-build.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/swift-build.stderr.log"
+    },
+    "native/functional/swift-build.stdout.log": {
+      "mode": "0o644",
+      "sha256": "1d07df41becd9e7915344982121cf7e63c90bf34c000b233c30d3c8232584968",
+      "sizeBytes": 671,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/swift-build.stdout.log"
+    },
+    "native/go-mod-download.execution.json": {
+      "mode": "0o644",
+      "sha256": "59a8084d152d9bfc8479e526b2a4a81e291120499a9fa83c072e79f89ca8ed90",
+      "sizeBytes": 1197,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-mod-download.execution.json"
+    },
+    "native/go-mod-download.resources.json": {
+      "mode": "0o644",
+      "sha256": "99dc74602145aa9cfeeed7b4a0eaeee1d56348b7ab2ea076ddd3046fac109357",
+      "sizeBytes": 557,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-mod-download.resources.json"
+    },
+    "native/go-mod-download.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-mod-download.stderr.log"
+    },
+    "native/go-mod-verify.execution.json": {
+      "mode": "0o644",
+      "sha256": "a1ba7bdba2bbe0a21626c43090b8e391e2aeb02e600f29b5ce3f9e2334f1b52c",
+      "sizeBytes": 1194,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-mod-verify.execution.json"
+    },
+    "native/go-mod-verify.resources.json": {
+      "mode": "0o644",
+      "sha256": "7411092cc02e1e3be907b01d03a4465808836f41603367aacb81528e93391a21",
+      "sizeBytes": 557,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-mod-verify.resources.json"
+    },
+    "native/go-mod-verify.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-mod-verify.stderr.log"
+    },
+    "native/go-mod-verify.stdout.log": {
+      "mode": "0o644",
+      "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+      "sizeBytes": 21,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-mod-verify.stdout.log"
+    },
+    "native/go-modules.json": {
+      "mode": "0o644",
+      "sha256": "967ab41884e41fb7528d249bedea9900c0e33a3cdc6d09e70216eb3d479b0972",
+      "sizeBytes": 16862,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/go-modules.json"
+    },
+    "native/local-origin/authentication.json": {
+      "mode": "0o644",
+      "sha256": "50275bd816f1846b8ac6ee2db7be7315c4728464b95ce21f0a974475d671bc0c",
+      "sizeBytes": 4294,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/authentication.json"
+    },
+    "native/local-origin/github/guest.json": {
+      "mode": "0o644",
+      "sha256": "5cfb7959fa1bbf6ac665d709ddf0133c302a0f694cb1d789ef7e8d311433cdca",
+      "sizeBytes": 744,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/guest.json"
+    },
+    "native/local-origin/github/guest.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/guest.stderr"
+    },
+    "native/local-origin/github/jobs.json": {
+      "mode": "0o644",
+      "sha256": "39ecc22e5f41a7584b0c59ba065feab623ba435e277a4f8aa999c200ad4e595b",
+      "sizeBytes": 13706,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/jobs.json"
+    },
+    "native/local-origin/github/jobs.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/jobs.stderr"
+    },
+    "native/local-origin/github/kernel.json": {
+      "mode": "0o644",
+      "sha256": "44fe6937342eb8b282a3ee7ad324655d780efc46c4398e77598aa1cd3557a263",
+      "sizeBytes": 746,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/kernel.json"
+    },
+    "native/local-origin/github/kernel.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/kernel.stderr"
+    },
+    "native/local-origin/github/run.json": {
+      "mode": "0o644",
+      "sha256": "98f3c6e4c7ae343b3ac49e447910d60bf724ca2daebfcaf12c79b6249776aeb4",
+      "sizeBytes": 13347,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/run.json"
+    },
+    "native/local-origin/github/run.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/run.stderr"
+    },
+    "native/local-origin/github/source.json": {
+      "mode": "0o644",
+      "sha256": "b103064ff5e6e12aad4c135962b40f63d570a829dcda355bfbecc609da5ed277",
+      "sizeBytes": 1707,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/source.json"
+    },
+    "native/local-origin/github/source.stderr": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/local-origin/github/source.stderr"
+    },
+    "native/original-module-diff.execution.json": {
+      "mode": "0o644",
+      "sha256": "c7fc04767feb0225319e5cdf9b4fa4299df383b4db650773259548a53a03f1c1",
+      "sizeBytes": 999,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-module-diff.execution.json"
+    },
+    "native/original-module-diff.resources.json": {
+      "mode": "0o644",
+      "sha256": "e24dfd5482d853fae916cab8b04653eb7e6304dc01d8980e3407484ebe73617e",
+      "sizeBytes": 318,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-module-diff.resources.json"
+    },
+    "native/original-module-diff.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-module-diff.stderr.log"
+    },
+    "native/original-module-diff.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-module-diff.stdout.log"
+    },
+    "native/original-native-producer.execution.json": {
+      "mode": "0o644",
+      "sha256": "55d7a05cb601379945df16862e8e77c69066b8af2ed7dac9e4793ce29458eff4",
+      "sizeBytes": 28301,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-native-producer.execution.json"
+    },
+    "native/original-native-producer.resources.json": {
+      "mode": "0o644",
+      "sha256": "9f300ce196b33a4c7a7c61ca34624f57991876e5da1e74c874efde2bc2b8a735",
+      "sizeBytes": 25376,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-native-producer.resources.json"
+    },
+    "native/original-native-producer.stderr.log": {
+      "mode": "0o644",
+      "sha256": "b68b1da72209515dc1f489e9fe122c285fb0c04e502b4c8efede31c358f9e01c",
+      "sizeBytes": 20195,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-native-producer.stderr.log"
+    },
+    "native/original-native-producer.stdout.log": {
+      "mode": "0o644",
+      "sha256": "35e1088b75321379103de5a1ff1cb25ed65ea6d7c37d863d4829771c7f0f4fdb",
+      "sizeBytes": 558,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/original-native-producer.stdout.log"
+    },
+    "native/payload/build/LibSwipterm.xcframework.zip": {
+      "mode": "0o644",
+      "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757",
+      "sizeBytes": 24432993,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip"
+    },
+    "native/payload/build/LibSwiptermKernel.xcframework.zip": {
+      "mode": "0o644",
+      "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b",
+      "sizeBytes": 30842556,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwiptermKernel.xcframework.zip"
+    },
+    "native/preflight.json": {
+      "mode": "0o644",
+      "sha256": "25471356a11aa346bbd4ef3ea4cbeb68e54a636d6cbdc138d21fbb5840b37ca3",
+      "sizeBytes": 4362,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/preflight.json"
+    },
+    "native/prepare.execution.json": {
+      "mode": "0o644",
+      "sha256": "15e38ba6b197b6ecdb0e60d7728ea28a1bc38677b195ff55bfbde9417ce34454",
+      "sizeBytes": 1666,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/prepare.execution.json"
+    },
+    "native/prepare.resources.json": {
+      "mode": "0o644",
+      "sha256": "c825bebdd5ba052c6761d86270c95d7c41098b30c3502b85ce7c88131dbf2737",
+      "sizeBytes": 563,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/prepare.resources.json"
+    },
+    "native/prepare.stderr.log": {
+      "mode": "0o644",
+      "sha256": "3166fd8882d49f98910567e7ee130fc89a9dde42eaeb221e1fb304ad90e2e266",
+      "sizeBytes": 396,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/prepare.stderr.log"
+    },
+    "native/prepare.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/prepare.stdout.log"
+    },
+    "native/producer-time.log": {
+      "mode": "0o644",
+      "sha256": "5dec3dedbb4d496932297f17d13a9236ed0c65bb4f903106b1b0a3c6738e799f",
+      "sizeBytes": 777,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/producer-time.log"
+    },
+    "native/receipt.json": {
+      "mode": "0o644",
+      "sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+      "sizeBytes": 14088,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/receipt.json"
+    },
+    "native/record.execution.json": {
+      "mode": "0o644",
+      "sha256": "cadb06e3df30739e71bdc47c81689770cc4d25af8538c9f83bfc09fb5fc2e28f",
+      "sizeBytes": 1695,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/record.execution.json"
+    },
+    "native/record.resources.json": {
+      "mode": "0o644",
+      "sha256": "926be29ae425f8c78ea7545f4f4c338959892eaf5a8a9f8855d2d0a4fca1e814",
+      "sizeBytes": 564,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/record.resources.json"
+    },
+    "native/record.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/record.stderr.log"
+    },
+    "native/record.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/record.stdout.log"
+    },
+    "native/retain-modules.execution.json": {
+      "mode": "0o644",
+      "sha256": "21dc94d552ca04888be45f5401a973bc5981b871d5009440f32078ea61043731",
+      "sizeBytes": 1694,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/retain-modules.execution.json"
+    },
+    "native/retain-modules.resources.json": {
+      "mode": "0o644",
+      "sha256": "cb71b280c18a4601b7e7df50ab9b8edc0e19884d98463f3f64d22cf0f72f59ee",
+      "sizeBytes": 563,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/retain-modules.resources.json"
+    },
+    "native/retain-modules.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/retain-modules.stderr.log"
+    },
+    "native/retain-modules.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/retain-modules.stdout.log"
+    },
+    "native/source/SwiptermKit-3e36254af48c34214e739f5b5a0c09ae220a49ca.tar.gz": {
+      "mode": "0o644",
+      "sha256": "a05b8312f4f85d3725dcc82b99a89759ad48b2ae6ba206dc39655c54bfe29258",
+      "sizeBytes": 883677,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/SwiptermKit-3e36254af48c34214e739f5b5a0c09ae220a49ca.tar.gz"
+    },
+    "native/source/aarchmrs/AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz": {
+      "mode": "0o644",
+      "sha256": "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc",
+      "sizeBytes": 5371270,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/aarchmrs/AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz"
+    },
+    "native/source/aarchmrs/README.md": {
+      "mode": "0o644",
+      "sha256": "514e17170d5f0065386051553bc46d3f246d4616aa9db7e5a63af0d2045b55d1",
+      "sizeBytes": 1242,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/aarchmrs/README.md"
+    },
+    "native/source/aarchmrs/docs/notice.html": {
+      "mode": "0o644",
+      "sha256": "226329bc6900d775b5fa9f1a2256354c9aab38f95f551d65a13dfb8360277291",
+      "sizeBytes": 3666,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/aarchmrs/docs/notice.html"
+    },
+    "native/source/aarchmrs/generated.json": {
+      "mode": "0o644",
+      "sha256": "3a0aa36a7be1b0d945de0c55d6b514bdffef5b8c155ad14a4fdc5cdd1e4f9aea",
+      "sizeBytes": 1513,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/aarchmrs/generated.json"
+    },
+    "native/source/aarchmrs/preseed.json": {
+      "mode": "0o644",
+      "sha256": "244f40c761e5035e3a3220ae4b037790637b97a82fc61c1d979ac88e7c910282",
+      "sizeBytes": 1644,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/aarchmrs/preseed.json"
+    },
+    "native/source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod": {
+      "mode": "0o644",
+      "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35",
+      "sizeBytes": 141,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod"
+    },
+    "native/source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip": {
+      "mode": "0o644",
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/0-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip"
+    },
+    "native/source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.mod": {
+      "mode": "0o644",
+      "sha256": "b20d6c1f4b46742e6af828327160346aeb3e622ab1780ad51b80e1d67adfe95b",
+      "sizeBytes": 86,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.mod"
+    },
+    "native/source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.zip": {
+      "mode": "0o644",
+      "sha256": "19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c",
+      "sizeBytes": 172649,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/1-19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c.zip"
+    },
+    "native/source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.mod": {
+      "mode": "0o644",
+      "sha256": "720b98f1bf033d6b64a454ca8c29cdca6e9265ab7d70db3b834dff49560f1587",
+      "sizeBytes": 36,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.mod"
+    },
+    "native/source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.zip": {
+      "mode": "0o644",
+      "sha256": "ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd",
+      "sizeBytes": 25707,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/2-ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd.zip"
+    },
+    "native/source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.mod": {
+      "mode": "0o644",
+      "sha256": "53792e623827ef40be8f1af36dcf12790e82780b3d33b4b0944f56a3584bc429",
+      "sizeBytes": 301,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.mod"
+    },
+    "native/source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.zip": {
+      "mode": "0o644",
+      "sha256": "85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8",
+      "sizeBytes": 3553586,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-modules/3-85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8.zip"
+    },
+    "native/source/go-bootstrap-tools.json": {
+      "mode": "0o644",
+      "sha256": "b6ba6f1e92dac3f6ece626e0e7f8cd7ba47291c32cf8efbf526e6f6886ffc8d8",
+      "sizeBytes": 6593,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-bootstrap-tools.json"
+    },
+    "native/source/go-modules-retention.json": {
+      "mode": "0o644",
+      "sha256": "1fdffcbac143b194b5481a14a7d29f970fab0a4030088237e7388fd1fae7e664",
+      "sizeBytes": 1431,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules-retention.json"
+    },
+    "native/source/go-modules.json": {
+      "mode": "0o644",
+      "sha256": "f3d1ea6dd2fef5de5ae3382e54adf11b4526d5128cd9d15dfab6be4a503c5f99",
+      "sizeBytes": 16889,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules.json"
+    },
+    "native/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.mod": {
+      "mode": "0o644",
+      "sha256": "226bacb99b8c5b372b58fa660895755cfc0997b45f9e71e7a144b4a68bdc963a",
+      "sizeBytes": 225,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.mod"
+    },
+    "native/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.zip": {
+      "mode": "0o644",
+      "sha256": "092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6",
+      "sizeBytes": 260654,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.zip"
+    },
+    "native/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod": {
+      "mode": "0o644",
+      "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35",
+      "sizeBytes": 141,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod"
+    },
+    "native/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip": {
+      "mode": "0o644",
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip"
+    },
+    "native/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.mod": {
+      "mode": "0o644",
+      "sha256": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+      "sizeBytes": 41,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.mod"
+    },
+    "native/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.zip": {
+      "mode": "0o644",
+      "sha256": "64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539",
+      "sizeBytes": 130179,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.zip"
+    },
+    "native/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.mod": {
+      "mode": "0o644",
+      "sha256": "03043d103416a189dedb5a884419baa70de9af754238056f1d8fab7e58da7064",
+      "sizeBytes": 685,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.mod"
+    },
+    "native/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.zip": {
+      "mode": "0o644",
+      "sha256": "2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a",
+      "sizeBytes": 75541,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.zip"
+    },
+    "native/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.mod": {
+      "mode": "0o644",
+      "sha256": "7b2e411d7e8c51d3d06545aabc5eaf336b3801b51b5c3492a6d6490eea513799",
+      "sizeBytes": 170,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.mod"
+    },
+    "native/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.zip": {
+      "mode": "0o644",
+      "sha256": "0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af",
+      "sizeBytes": 29741,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.zip"
+    },
+    "native/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.mod": {
+      "mode": "0o644",
+      "sha256": "c32fed68937f07d01ffccfcec7c6741363f6737d32858fe2c5911baddd549bd7",
+      "sizeBytes": 349,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.mod"
+    },
+    "native/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.zip": {
+      "mode": "0o644",
+      "sha256": "657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac",
+      "sizeBytes": 7921,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.zip"
+    },
+    "native/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.mod": {
+      "mode": "0o644",
+      "sha256": "304fdcb314d1f04c31b24ae960eb1d3a25d63900585feae33a9a423304a49647",
+      "sizeBytes": 280,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.mod"
+    },
+    "native/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.zip": {
+      "mode": "0o644",
+      "sha256": "4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329",
+      "sizeBytes": 1646945,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.zip"
+    },
+    "native/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.mod": {
+      "mode": "0o644",
+      "sha256": "43e97dc4045dd409cea4b36c8de8f02e0bf6fe1e3eddfdc1a3a4585f747c2d2e",
+      "sizeBytes": 175,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.mod"
+    },
+    "native/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.zip": {
+      "mode": "0o644",
+      "sha256": "fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2",
+      "sizeBytes": 253905,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.zip"
+    },
+    "native/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.mod": {
+      "mode": "0o644",
+      "sha256": "d98884c49915c4e873b5ea67c88b72946c4fd580e0af7e0feee6d81443f934fe",
+      "sizeBytes": 368,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.mod"
+    },
+    "native/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.zip": {
+      "mode": "0o644",
+      "sha256": "b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d",
+      "sizeBytes": 118172,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.zip"
+    },
+    "native/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.mod": {
+      "mode": "0o644",
+      "sha256": "de8a0c0518c7841b4f04762ee7367c4ff1953381082e066793fa1c93e93883c2",
+      "sizeBytes": 78,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.mod"
+    },
+    "native/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.zip": {
+      "mode": "0o644",
+      "sha256": "cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429",
+      "sizeBytes": 13298,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.zip"
+    },
+    "native/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.mod": {
+      "mode": "0o644",
+      "sha256": "567ffe55c30a5346e382d4e54ef8a82a80704c9a3979e30bb66309a9a244a70b",
+      "sizeBytes": 414,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.mod"
+    },
+    "native/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.zip": {
+      "mode": "0o644",
+      "sha256": "e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044",
+      "sizeBytes": 29600,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.zip"
+    },
+    "native/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.mod": {
+      "mode": "0o644",
+      "sha256": "6c744305a5aaff56b64f371454dd10b5f3c8987cddc7d1df162af8e95ff90f3d",
+      "sizeBytes": 310,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.mod"
+    },
+    "native/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.zip": {
+      "mode": "0o644",
+      "sha256": "01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa",
+      "sizeBytes": 622649,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.zip"
+    },
+    "native/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.mod": {
+      "mode": "0o644",
+      "sha256": "33f9b3c2b1125a5d252e66b06a51393a107194fceb181577aac5452c71b160d3",
+      "sizeBytes": 266,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.mod"
+    },
+    "native/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.zip": {
+      "mode": "0o644",
+      "sha256": "872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524",
+      "sizeBytes": 374264,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.zip"
+    },
+    "native/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.mod": {
+      "mode": "0o644",
+      "sha256": "1ec2b9183f0adf8dc4d6d5dffb6eaece5457f5fb88fa3e8843941389e72f2977",
+      "sizeBytes": 86,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.mod"
+    },
+    "native/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.zip": {
+      "mode": "0o644",
+      "sha256": "9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46",
+      "sizeBytes": 172422,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.zip"
+    },
+    "native/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.mod": {
+      "mode": "0o644",
+      "sha256": "bfc4c34b9fa5d70e4837542577560e92f743e24f584a39877850650c19a444a1",
+      "sizeBytes": 157,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.mod"
+    },
+    "native/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.zip": {
+      "mode": "0o644",
+      "sha256": "f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80",
+      "sizeBytes": 1870963,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.zip"
+    },
+    "native/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.mod": {
+      "mode": "0o644",
+      "sha256": "6149b2491c92f67545fc5da0083a791e369b3f99670d30f52bde0604c48c9e69",
+      "sizeBytes": 36,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.mod"
+    },
+    "native/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.zip": {
+      "mode": "0o644",
+      "sha256": "8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84",
+      "sizeBytes": 15014,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.zip"
+    },
+    "native/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.mod": {
+      "mode": "0o644",
+      "sha256": "c75122d17c58778ae79480a393bbe3281820a0fb9cca327fee767108f43e2de2",
+      "sizeBytes": 301,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.mod"
+    },
+    "native/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.zip": {
+      "mode": "0o644",
+      "sha256": "5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780",
+      "sizeBytes": 2873030,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.zip"
+    },
+    "native/source/go-modules/3-cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a.mod": {
+      "mode": "0o644",
+      "sha256": "89300830457522375df3f4326c69d60da5746c5553625d368334e7e1b2951979",
+      "sizeBytes": 1121,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/3-cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a.mod"
+    },
+    "native/source/go-modules/3-cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a.zip": {
+      "mode": "0o644",
+      "sha256": "cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a",
+      "sizeBytes": 1375431,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/3-cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a.zip"
+    },
+    "native/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.mod": {
+      "mode": "0o644",
+      "sha256": "a3e29e76060bd561060454b1fa2bdcd66674f60c9ca93833b8106355e34c603c",
+      "sizeBytes": 36,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.mod"
+    },
+    "native/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.zip": {
+      "mode": "0o644",
+      "sha256": "7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375",
+      "sizeBytes": 25681,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.zip"
+    },
+    "native/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.mod": {
+      "mode": "0o644",
+      "sha256": "57f4393ea18d5446a12363b35c23a616d843fa1669c7121a70a2bc3a9677d665",
+      "sizeBytes": 35,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.mod"
+    },
+    "native/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.zip": {
+      "mode": "0o644",
+      "sha256": "cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b",
+      "sizeBytes": 2022425,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.zip"
+    },
+    "native/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.mod": {
+      "mode": "0o644",
+      "sha256": "fd8c1d520ba6bc2a185b6dc63325f2f7a83e922677e4b4ef7c73c9db8c218240",
+      "sizeBytes": 711,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.mod"
+    },
+    "native/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.zip": {
+      "mode": "0o644",
+      "sha256": "899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c",
+      "sizeBytes": 19151,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.zip"
+    },
+    "native/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.mod": {
+      "mode": "0o644",
+      "sha256": "da3713c5c57d252d25520de0e6b397b033858b3aff5dddf21164abe3297c9ff9",
+      "sizeBytes": 279,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.mod"
+    },
+    "native/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.zip": {
+      "mode": "0o644",
+      "sha256": "94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e",
+      "sizeBytes": 116946,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.zip"
+    },
+    "native/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.mod": {
+      "mode": "0o644",
+      "sha256": "fcf0840f2ff50fbc3b5a54b9d4cb240c64d47003ab03e420aeff0057015a8953",
+      "sizeBytes": 74,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.mod"
+    },
+    "native/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.zip": {
+      "mode": "0o644",
+      "sha256": "bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a",
+      "sizeBytes": 83920,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.zip"
+    },
+    "native/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.mod": {
+      "mode": "0o644",
+      "sha256": "671a2227c5628cbb94ce027ab4232858c4f0dd0cbb98aaa83d7a265d7ec194d7",
+      "sizeBytes": 629,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.mod"
+    },
+    "native/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.zip": {
+      "mode": "0o644",
+      "sha256": "11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2",
+      "sizeBytes": 31297,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.zip"
+    },
+    "native/source/gobind-build-info.log": {
+      "mode": "0o644",
+      "sha256": "b610cc11f21abedfcc31ea10ad66956ca0d01d9cc33e3409670b20ccfbe84183",
+      "sizeBytes": 953,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/gobind-build-info.log"
+    },
+    "native/source/gomobile-build-info.log": {
+      "mode": "0o644",
+      "sha256": "161ca6945fefad881b7e24e3ea1a841ed1f0a03f704ef96bdd5b5d73a2d026bf",
+      "sizeBytes": 957,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/gomobile-build-info.log"
+    },
+    "native/source/notices/LICENSE": {
+      "mode": "0o644",
+      "sha256": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb",
+      "sizeBytes": 776,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/notices/LICENSE"
+    },
+    "native/source/notices/VMM/deps/xz/COPYING": {
+      "mode": "0o644",
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+      "sizeBytes": 3119,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/notices/VMM/deps/xz/COPYING"
+    },
+    "native/source/notices/VMM/deps/zstd/LICENSE": {
+      "mode": "0o644",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "sizeBytes": 1549,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/source/notices/VMM/deps/zstd/LICENSE"
+    },
+    "native/toolchain.log": {
+      "mode": "0o644",
+      "sha256": "92b3361fea63fa4921110b90fdd885276e0b5a081838b1c9f2bbd2b689a5cee9",
+      "sizeBytes": 2065,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/toolchain.log"
+    },
+    "native/verified-inputs.json": {
+      "mode": "0o644",
+      "sha256": "5cdf358a213fdf2131229bd83af3e219d6867a54c31655a9950a0fa25182deaa",
+      "sizeBytes": 2195,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/verified-inputs.json"
+    },
+    "native/verify-inputs.execution.json": {
+      "mode": "0o644",
+      "sha256": "5b35ad5a2f47225403f92b4dae06a48cbb7903005897de7b2e6cd796900710a0",
+      "sizeBytes": 1771,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/verify-inputs.execution.json"
+    },
+    "native/verify-inputs.resources.json": {
+      "mode": "0o644",
+      "sha256": "41fbec5b6436b9cd0429f7194c05d8f07163e5831d2351899fff88e8a252585a",
+      "sizeBytes": 563,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/verify-inputs.resources.json"
+    },
+    "native/verify-inputs.stderr.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/verify-inputs.stderr.log"
+    },
+    "native/verify-inputs.stdout.log": {
+      "mode": "0o644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/verify-inputs.stdout.log"
+    },
+    "published0804/LibSwipterm.xcframework.zip": {
+      "mode": "0o444",
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "sizeBytes": 24422555,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip"
+    },
+    "published0804/LibSwiptermKernel.xcframework.zip": {
+      "mode": "0o444",
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "sizeBytes": 30842714,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip"
+    },
+    "published0804/closed-assets.json": {
+      "mode": "0o444",
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+      "sizeBytes": 6944,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/closed-assets.json"
+    },
+    "run/bind-local-0804-go-license-sources.py": {
+      "mode": "0o644",
+      "sha256": "45456be562edaa2f25679ff8bde41efac1e9a426213affd677b6d408638a5a41",
+      "sizeBytes": 16465,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/bind-local-0804-go-license-sources.py"
+    },
+    "run/capacity-admission.json": {
+      "mode": "0o644",
+      "sha256": "3d89082fbab4a11260e32a11300dfa472ec1905f1c3b55655f28d33f1add973f",
+      "sizeBytes": 323,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/capacity-admission.json"
+    },
+    "run/capacity-plan-r2.json": {
+      "mode": "0o644",
+      "sha256": "cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d",
+      "sizeBytes": 2141,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/capacity-plan-r2.json"
+    },
+    "run/capacity-plan.json": {
+      "mode": "0o644",
+      "sha256": "79bd5405d7433a5ac866b2926be5dfced611254e0d3eae968e39796274a857c0",
+      "sizeBytes": 1790,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/capacity-plan.json"
+    },
+    "run/close-source-0804.py": {
+      "mode": "0o644",
+      "sha256": "a5d64f056c3f575215c53a16fee435b2eef57c6a4842e62dfef8f92157d44dda",
+      "sizeBytes": 8329,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/close-source-0804.py"
+    },
+    "run/compare-local-0804.py": {
+      "mode": "0o644",
+      "sha256": "94a2c261253449fdb46905101e974d49d831b763be35b5a5fc87cb4bd130346a",
+      "sizeBytes": 11293,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/compare-local-0804.py"
+    },
+    "run/environment.json": {
+      "mode": "0o644",
+      "sha256": "5fba924c56bda5c457fdff380d98652e85a5a654986a4f344c0f93c49dc66dee",
+      "sizeBytes": 2083,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/environment.json"
+    },
+    "run/execute-local-0804-r2.py": {
+      "mode": "0o644",
+      "sha256": "a1a1a333de21a364484119f20635a4053b3a28b32e6536b35d700e31725e64c5",
+      "sizeBytes": 16580,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/execute-local-0804-r2.py"
+    },
+    "run/execute-local-0804.py": {
+      "mode": "0o644",
+      "sha256": "8156b19fb239c578e7f4c7122e7e22985a4f39a458c9ae9e0be034d79824a8d2",
+      "sizeBytes": 16571,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/execute-local-0804.py"
+    },
+    "run/local-spec-r2.json": {
+      "mode": "0o644",
+      "sha256": "91c0a90dc8030ab9ba722b7bd6311a6218d7d01e1c306d3c635a28860c2cc343",
+      "sizeBytes": 1983,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/local-spec-r2.json"
+    },
+    "run/local-spec.json": {
+      "mode": "0o644",
+      "sha256": "4e0d95ec2fddaa50b62713aebef286dd1531c1cb46672b759cb5f58a234e4380",
+      "sizeBytes": 1980,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/local-spec.json"
+    },
+    "run/outcome.json": {
+      "mode": "0o644",
+      "sha256": "835cf0947e67be6f6d2a7ed1d4fcced3bb8c16c24969abf8fd4805871c99c216",
+      "sizeBytes": 52536,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/outcome.json"
+    },
+    "run/progress.json": {
+      "mode": "0o644",
+      "sha256": "655f7830effea9230933d7ae77623f97f3311cf30e6befabd1e325c05500d70a",
+      "sizeBytes": 51509,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/progress.json"
+    },
+    "run/toolchain-consumed.json": {
+      "mode": "0o644",
+      "sha256": "91f8c71526506390c456bf4da09aa6741e7e0af64aea374c6070f00f14b0e0a0",
+      "sizeBytes": 1197,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/toolchain-consumed.json"
+    },
+    "toolchain/go1.26.8.darwin-arm64.tar.gz": {
+      "mode": "0o644",
+      "sha256": "a012b25b571bd0138a03dcd25375ceba866fe5ca822f426d2c66a4de56fd3f4b",
+      "sizeBytes": 64626620,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/toolchain/go1.26.8.darwin-arm64.tar.gz"
+    },
+    "toolchain/original-installer-receipt.json": {
+      "mode": "0o644",
+      "sha256": "1e46240a07be476e48ced02f5570f25ce84a61f1bac39e766220e6a94a687f51",
+      "sizeBytes": 431,
+      "sourcePath": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/toolchain/original-installer-receipt.json"
+    }
+  },
+  "schemaVersion": 1,
+  "sourceProfile": "original-0804"
+}

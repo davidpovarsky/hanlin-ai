@@ -1,0 +1,131 @@
+{
+  "actionableResultDiscrepancies": [],
+  "blockingFindings": [],
+  "cleanupLimits": "Saved normal leader reap, one later numeric-PID absence and owned temporary-directory emptiness; no arbitrary descendant or current host clearance.",
+  "custody": {
+    "acceptedBefore": 222,
+    "afterKeySetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "beforeKeySetSHA256": "a2f9ff7572109c696431ff2af96030a17763541edcc9add69766bc9d3dbc3794",
+    "conditionalAfter": 234,
+    "conditionalRemaining": 32,
+    "newDistinctRowsPendingRootAcceptance": 12,
+    "originalUniverse": 266,
+    "rootSoleFinalAcceptance": true,
+    "sourceTime204AndQualification202Unchanged": true
+  },
+  "disposition": "ALL_12_ORIGINAL_GNU_RAW_TEXT_RECORDS_CONSISTENT",
+  "gates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "licenseNoticeCompleteness": false,
+    "productAcceptance": false,
+    "securityClearance": false
+  },
+  "outcomes": [
+    {
+      "collectorFinalStatus": "ALL_FIXED_GNU_RAW_TEXTS_AUTHENTICATED",
+      "collectorSecondsExactJSONToken": "3.4746724999999996",
+      "profile": "bash9",
+      "rawBytes": 20155,
+      "requests": 9,
+      "savedCloseoutSHA256": "ef881507b5988308852c6bcd05d92253b676fbcf80216a91091c5a2608cb194d",
+      "wrapperExit": 0
+    },
+    {
+      "collectorFinalStatus": "ALL_FIXED_GNU_RAW_TEXTS_AUTHENTICATED",
+      "collectorSecondsExactJSONToken": "1.2929871659999999",
+      "profile": "readline3",
+      "rawBytes": 5743,
+      "requests": 3,
+      "savedCloseoutSHA256": "f1c627c165c8ef938fcbe22001dc19a0d2c114307c368607432fef859332cfaf",
+      "wrapperExit": 0
+    }
+  ],
+  "preservedHistory": [
+    "Blocked d01 source evidence remains canonical history.",
+    "Root's duplicated Readline expected-order check stopped before any actual operation.",
+    "Owner post-commit Path-plus-string metadata failure preserved; successful safe commit unchanged.",
+    "Reviewer locale assumption corrected against exact original outer source; both private reader outcomes retained."
+  ],
+  "privacy": {
+    "originalBodiesPreserveGNUAttribution": true,
+    "publicProjectionAndDigestReferencesOnly": true,
+    "rawObservedOperationalRecordsRemainPrivate": true,
+    "safeCommitHasNoPrivateRawCommitAncestor": true
+  },
+  "reviewedAtUTC": "2026-12-09T06:42:22.092762+00:00",
+  "reviewedResult": {
+    "bytes": 539747,
+    "closureSHA256": "9da15478fdaa35bd45bc31b6515fe3b8cb9c46591be17ae64acf39fddf472403",
+    "directParent": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+    "files": 29,
+    "gitCommit": "75131a2d0adce02de67610c1f34ff75848a2ef29",
+    "ledgerSHA256": "28fedb266a6dbcb97131d86695f2699cf50b9b54a67ed25d415b07a2b3b8e3f8",
+    "manifestSHA256": "868a078a4471f018b32c58f34e6917652c292199d13683515a7be2bb1b9a6305",
+    "prefix": "docs/runtime/linux/gnu-remote12-results-20261209"
+  },
+  "reviewer": "/root/mac2_inventory",
+  "reviewerOperations": {
+    "archiveReadOrParse": false,
+    "canonicalGitMetadataRead": true,
+    "jobOrProcessQuery": false,
+    "originalCollectorOrRequestReplay": false,
+    "patchApplication": false,
+    "savedTextReadAndHash": true,
+    "sourceAuthoring": false,
+    "sourceOrCollectorImport": false,
+    "testOrRuntime": false
+  },
+  "safeObservations": [
+    {
+      "bytes": 2276,
+      "path": "safe-observations/record-bindings.json",
+      "sha256": "d23529f99b89470ecb54c2d14afe0feea1d34b1b2f9e54efd2f178e0e671116a"
+    },
+    {
+      "bytes": 2909,
+      "path": "safe-observations/actual-outcomes.json",
+      "sha256": "f368f402cbb7f735d75863eb72632d1cb0942e1f36b755a78895f86bef366f8e"
+    },
+    {
+      "bytes": 9544,
+      "path": "safe-observations/ledger-disjointness.json",
+      "sha256": "ccc6ad1b8b9252dd472a5460e0e09cfbceab60d2837a49fbb6f12b838dab918d"
+    },
+    {
+      "bytes": 2421,
+      "path": "safe-observations/privacy-and-history.json",
+      "sha256": "2a0f2c2cd414ce08335a8a7dc8608fca42ef9438f90cc00fd265ed3f4a2e2caa"
+    },
+    {
+      "bytes": 1058,
+      "path": "private-evidence-custody.json",
+      "sha256": "01bfaf03098fc4caec21044de4f9653d2dd36cbc23e1a0d71332548a2bee4b8f"
+    }
+  ],
+  "schema": 1,
+  "scope": "Independent retained-record review of the frozen safe GNU12 actual result, its private-to-public correspondence, exact checksum custody, serial closeout and unique ledger delta. No new source/collector/test/network/process operation.",
+  "source": {
+    "acceptedSourceReviewSHA256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6",
+    "canonicalSourceIntakeSHA256": "2ed3dcd8ffacc48302b271fe0bf4422769bb6fdfb82754e444c288c916d5942e",
+    "executedCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+    "sourceReviewNotRepeated": true
+  },
+  "verification": {
+    "automaticRetries": 0,
+    "canonicalGitReferences": 13,
+    "exactFieldProjections": 802,
+    "exactFloatLexemes": 34,
+    "frozenPublicGitAndManifestFiles": 29,
+    "newRequestsByReviewer": 0,
+    "originalBodies": 12,
+    "originalBodyBytes": 25898,
+    "originalCapturePayloads": 58,
+    "privateIdentityReferences": 85,
+    "redirectsFollowed": 0,
+    "successfulOriginalHTTP200Requests": 12
+  }
+}

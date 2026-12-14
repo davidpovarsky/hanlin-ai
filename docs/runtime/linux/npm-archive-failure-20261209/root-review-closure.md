@@ -1,0 +1,5 @@
+# Root retention of the original npm notice-cap failure
+
+The45-file frozen safe result and exact independent retained-result review preserve the original FAILED outcome. One3,072,353-byte HTTP200 body matched its recipeSHA512, but the unchanged notice gate stopped logical inspection at35 member rows and32 notices totaling90,266 bytes. The9,742-byte root LICENSE was retained; the separate required-LICENSE guard after inspection was not reached. No custody row is added.
+
+The original dispatch checkpoint remains222. The combined root commit reaches234 only through12 independent GNU source rows, so this failure leaves the later234 total unchanged. The two earlier local npm inputs are not recounted. This intake reads saved safe text only; the archive body is not reopened or parsed, and no collector, request, process probe, test or limit adjustment is repeated. Raw archive/headers/marker/terminal/argv/environment/PID records remain private. Complete source/notices, legal/security/product acceptance and G0/G1/G6 stay open.

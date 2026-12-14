@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-08T14:06:06.795505+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "ref": "hanlin/linux-admission-20261208-ff770f81",
+  "expectedHead": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+  "inputs": {
+    "operation": "linux-source-poc",
+    "source_profile": "original-0804",
+    "source_native_executor": "hosted",
+    "dispatch_token": "linux-0804-ff770f81-72d13260d4ad"
+  },
+  "workflowSHA256": "d322b5afb666fff54364639411f3965e49247d209f5eff5786c737ae921b5c9b",
+  "reviewSHA256": "deebc8ee4b02b606bfa3c8d47cc2c9fd23e58a42092984dff4cb67ca77dc842a",
+  "status": "queued",
+  "productAcceptance": false,
+  "distributionAllowed": false,
+  "dispatchReturnCode": 0,
+  "runID": 48077466209,
+  "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48077466209",
+  "runAttempt": 1,
+  "actualHead": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+  "sourceMatched": true
+}

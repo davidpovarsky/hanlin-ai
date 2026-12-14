@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-08 16:52:28 UTC",
+  "reviewer": "/root/quality_upstream",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "PRECISE_LAYOUT_ASSUMPTION_IDENTIFIED_NARROW_COMPARISON_FIX_FEASIBLE",
+  "scope": "Read-only inspection of exact retained 0804 comparator source, source receipts, ZIP bytes, six selected ARM64 object headers and small section payloads. No original comparator execution, parser patch, build, runtime, test, archive upload or kernel comparison rerun.",
+  "baseline": {
+    "comparisonReceiptPath": "docs/runtime/linux/source-native-0804-20261208/raw/comparison/local-native-artifact-comparison.json",
+    "comparisonReceiptSHA256": "d164876b3848c70b8e24846add5c4b24f1d5db56d902f85b61726b462c8f8fa8",
+    "comparisonOriginalStatus": "LIMITED",
+    "originalPureParserPath": "docs/runtime/linux/source-native-0804-20261208/raw/inspection/compare-framework-macho-sections.py",
+    "originalPureParserSHA256": "658e4d43fc5a61caef9fa9f627bf96f647f458fd30e3f06ff3aa1ef2295fb79f",
+    "wrapperPath": "docs/runtime/linux/source-native-0804-20261208/raw/run/compare-local-0804.py",
+    "wrapperSHA256": "94a2c261253449fdb46905101e974d49d831b763be35b5a5fc87cb4bd130346a",
+    "sourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "localProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02",
+    "originRunID": 48077466209,
+    "originAttempt": 1,
+    "executedControllerCommit": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96"
+  },
+  "authenticatedContainers": [
+    {
+      "container": "local",
+      "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip",
+      "bytes": 24432993,
+      "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757"
+    },
+    {
+      "container": "published0804",
+      "path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+      "bytes": 24422555,
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8"
+    }
+  ],
+  "objectIdentification": {
+    "archiveMember": "000005.o",
+    "zeroBasedMemberIndex": 7,
+    "format": "Little-endian 64-bit Mach-O ARM64 MH_OBJECT on both sides",
+    "magicHex": "0xfeedfacf",
+    "cpuTypeHex": "0x0100000c",
+    "fileType": 1,
+    "decoderFailure": false,
+    "actualStop": "compare_ar() explicitly raises ValueError when ordered (segment, section) lists differ; sections() can read both objects.",
+    "publishedSectionCount": 19,
+    "localSectionCount": 20,
+    "publishedSegmentCommandBytes": 1592,
+    "localSegmentCommandBytes": 1672,
+    "addedLocalSection": {
+      "segment": "__TEXT",
+      "section": "__cstring",
+      "oneBasedOrdinal": 12,
+      "sizeBytes": 18,
+      "kind": 2,
+      "flagsHex": "0x2",
+      "sha256": "e866995b7e8c0d8086ffb5fb0a32312d93b0296777f817214c04af7271af9c42",
+      "hex": "010001000100010001000100010001000100"
+    },
+    "changedClassNameSection": {
+      "segment": "__TEXT",
+      "section": "__objc_classname",
+      "publishedBytes": 274,
+      "localBytes": 256,
+      "publishedSHA256": "9efe248a77f98d98962bb597062c309af6d7fcf4082489c49f42b8150b0f458b",
+      "localSHA256": "da23aa4ca65d662dff93391a6ffed92052f28f5e655ef53c4a0ddbb67eb2c46b"
+    },
+    "smallPayloadObservation": "Published class-name section includes nine 01 00 entries interspersed among strings. Local separate cstring consists of those nine entries; local class-name bytes contain the strings without those entries. This is a byte-layout observation, not a compiler-cause or semantic-equivalence claim.",
+    "allThreePlatformLayoutsMatchThisPattern": true
+  },
+  "objects": [
+    {
+      "side": "local",
+      "platform": "macos-arm64",
+      "archiveSHA256": "1c0d2f1c96e90e39da22f18368d66c5c943fbfae630476150fc8b38bb5e078e7",
+      "memberBytes": 157008,
+      "memberSHA256": "759ff3a550d18039c06bafdd2aa9aefadd55ab4c39c41e9470b3aa1b0a886b1d",
+      "headerHex": "cffaedfe0c00000100000000010000000c000000380800000020000000000000",
+      "sectionCount": 20,
+      "uniqueSectionKeys": true
+    },
+    {
+      "side": "local",
+      "platform": "ios-arm64",
+      "archiveSHA256": "5f96b33d3d2b135aa2c931a3c4c067b42ea93eaaa6e50e72aaf097d387c7d4eb",
+      "memberBytes": 156152,
+      "memberSHA256": "588bd4f346faf71b06859be5282757dbada1db9ec7894ea06e8d8804f34d3c9d",
+      "headerHex": "cffaedfe0c000001000000000100000008000000a00700000020000000000000",
+      "sectionCount": 20,
+      "uniqueSectionKeys": true
+    },
+    {
+      "side": "local",
+      "platform": "ios-arm64-simulator",
+      "archiveSHA256": "23da89cc869c2409e84dc25483c5694393157608dc906e722f084b9f73f3ed25",
+      "memberBytes": 156784,
+      "memberSHA256": "8d9b966d5a920f134f37ea195f98a709442b1f9d56fcfc51a6375269823cfe2f",
+      "headerHex": "cffaedfe0c000001000000000100000008000000a00700000020000000000000",
+      "sectionCount": 20,
+      "uniqueSectionKeys": true
+    },
+    {
+      "side": "published0804",
+      "platform": "macos-arm64",
+      "archiveSHA256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+      "memberBytes": 156624,
+      "memberSHA256": "09ebbfd9c4dee1b07c9595b30437cf0ff0371202f5184fb21d5ed4ba198b1f0e",
+      "headerHex": "cffaedfe0c00000100000000010000000c000000e80700000020000000000000",
+      "sectionCount": 19,
+      "uniqueSectionKeys": true
+    },
+    {
+      "side": "published0804",
+      "platform": "ios-arm64",
+      "archiveSHA256": "70e96034cec4d0914027237e381281c01c27139d37a2684d0506d43619576157",
+      "memberBytes": 155776,
+      "memberSHA256": "88d8e6e5019aa7dc62254bdd8a98184968acf811dac19f31043adc2fcf0ec91c",
+      "headerHex": "cffaedfe0c000001000000000100000008000000500700000020000000000000",
+      "sectionCount": 19,
+      "uniqueSectionKeys": true
+    },
+    {
+      "side": "published0804",
+      "platform": "ios-arm64-simulator",
+      "archiveSHA256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33",
+      "memberBytes": 156384,
+      "memberSHA256": "f1eb9cc3ec88745c465f24ab508632d315ea6c2224b49c9f27ca37bb97577846",
+      "headerHex": "cffaedfe0c000001000000000100000008000000500700000020000000000000",
+      "sectionCount": 19,
+      "uniqueSectionKeys": true
+    }
+  ],
+  "proposedMinimalChange": {
+    "implementationAuthorizedOrStarted": false,
+    "layer": "Existing wrapper's comparison/matching layer; the observed object format is already decoded.",
+    "steps": [
+      "Preserve original authenticated ZIP/member hashes, historical reports and source helpers unchanged.",
+      "Validate each object's unique (segment,section) identities and retain original ordinals; reject ambiguous duplicate keys explicitly.",
+      "Compare the union of those keys, emitting explicit only-published/only-local sections and order/count/layout changes.",
+      "Compare common section sizes/payload SHA256 and raw relocation counts/bytes without deleting or normalizing data.",
+      "Continue subsequent members after a valid reported layout difference; keep malformed bounds/unknown formats explicitly unsupported.",
+      "Retain full object hash and table metadata; distinguish complete byte/structure comparison from equality, reproducibility or runtime acceptance."
+    ],
+    "meaningfulFutureControls": [
+      "Added and removed sections are reported as differences, not ignored.",
+      "Reordering is reported; matching by identity does not claim full layout equality.",
+      "Duplicate section identities reject ambiguous matching.",
+      "Truncated/out-of-bounds command, section and relocation records remain rejected.",
+      "Current six actual000005.o objects parse under bounded original format support and report the addition/size changes.",
+      "Previously observed kernel __text and __compact_unwind differences remain visible, with no normalized-equivalence claim."
+    ],
+    "relocationLimit": "Apple SDK reloc.h states r_symbolnum is a symbol index for external relocations and a section ordinal for local relocations. Section insertion can change those ordinals. Raw relocation bytes remain exact observations; semantic target normalization is outside this narrow change.",
+    "noNewBinaryFormatRequired": true
+  },
+  "preservedKernelFindings": {
+    "source": "Existing unchanged comparison receipt, not a rerun",
+    "platforms": [
+      "macos-arm64",
+      "ios-arm64",
+      "ios-arm64-simulator"
+    ],
+    "membersComparedPerSlice": 6,
+    "member": "runtime.c.o",
+    "nonDWARFDifferences": [
+      {
+        "segment": "__TEXT",
+        "section": "__text",
+        "payloadChanged": true,
+        "sizeChanged": true,
+        "relocationsChanged": true
+      },
+      {
+        "segment": "__LD",
+        "section": "__compact_unwind",
+        "payloadChanged": true,
+        "sizeChanged": false,
+        "relocationsChanged": false
+      }
+    ],
+    "timestampOnlyClaim": false,
+    "debugOnlyClaim": false,
+    "equivalenceClaim": false,
+    "causalAttribution": false
+  },
+  "primaryFormatDefinitions": [
+    {
+      "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach-o/loader.h",
+      "bytes": 74809,
+      "sha256": "5862aeb7fbf183453080bc887c0d502fe25a86ff5bd81291bbcc408bd7fe6e74",
+      "selectedDefinitions": [
+        {
+          "line": 92,
+          "text": "#define MH_MAGIC_64 0xfeedfacf /* the 64-bit mach magic number */"
+        },
+        {
+          "line": 473,
+          "text": "struct section_64 { /* for 64-bit architectures */"
+        },
+        {
+          "line": 494,
+          "text": "#define SECTION_TYPE\t\t 0x000000ff\t/* 256 section types */"
+        }
+      ]
+    },
+    {
+      "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach/machine.h",
+      "bytes": 18584,
+      "sha256": "00d57dcf5a8332ba5a759b447f8305b3ef8bf15a9025c142af04e13c2a5b14f5",
+      "selectedDefinitions": [
+        {
+          "line": 87,
+          "text": "#define CPU_ARCH_ABI64          0x01000000      /* 64 bit ABI */"
+        },
+        {
+          "line": 88,
+          "text": "#define CPU_ARCH_ABI64_32       0x02000000      /* ABI for 64-bit hardware with 32-bit types; LP32 */"
+        },
+        {
+          "line": 104,
+          "text": "#define CPU_TYPE_X86_64         (CPU_TYPE_X86 | CPU_ARCH_ABI64)"
+        },
+        {
+          "line": 111,
+          "text": "#define CPU_TYPE_ARM64          (CPU_TYPE_ARM | CPU_ARCH_ABI64)"
+        },
+        {
+          "line": 112,
+          "text": "#define CPU_TYPE_ARM64_32       (CPU_TYPE_ARM | CPU_ARCH_ABI64_32)"
+        },
+        {
+          "line": 119,
+          "text": "#define CPU_TYPE_POWERPC64              (CPU_TYPE_POWERPC | CPU_ARCH_ABI64)"
+        }
+      ]
+    },
+    {
+      "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/mach-o/reloc.h",
+      "bytes": 10506,
+      "sha256": "2c011c2a5266c4f3966a3eed80fb3348e0c0dc3a545bff36319a8b46d984f327",
+      "selectedDefinitions": [
+        {
+          "line": 59,
+          "text": " * of the r_symbolnum field for \"local\" (r_extern == 0) relocation entries."
+        },
+        {
+          "line": 67,
+          "text": "   uint32_t     r_symbolnum:24,\t/* symbol index if r_extern == 1 or section"
+        },
+        {
+          "line": 68,
+          "text": "\t\t\t\t   ordinal if r_extern == 0 */"
+        },
+        {
+          "line": 71,
+          "text": "\t\tr_extern:1,\t/* does not include value of sym referenced */"
+        },
+        {
+          "line": 74,
+          "text": "#define\tR_ABS\t0\t\t/* absolute relocation type for Mach-O files */"
+        },
+        {
+          "line": 84,
+          "text": " * In 4.3BSD a.out objects if r_extern is zero then r_symbolnum is an ordinal"
+        },
+        {
+          "line": 92,
+          "text": " * by the link-editor.  The value R_ABS is used for relocation entries for"
+        },
+        {
+          "line": 128,
+          "text": " * \"external\" relocation entries are used the r_extern field has been removed."
+        }
+      ]
+    }
+  ],
+  "reviewerOperations": {
+    "boundedBinaryAndSourceReads": true,
+    "originalComparatorExecutions": 0,
+    "sourceEdits": 0,
+    "tests": 0,
+    "builds": 0,
+    "runtimeInvocations": 0,
+    "archiveUploads": 0
+  },
+  "limits": [
+    "This investigation establishes why the existing positional matcher stops, not complete comparison of the remaining archive members.",
+    "No engine behavior, maliciousness, licensing or security clearance follows from object layout inspection.",
+    "The new comparison layer must retain all genuine non-DWARF and relocation differences and must not promote comparison completeness to equivalence."
+  ]
+}

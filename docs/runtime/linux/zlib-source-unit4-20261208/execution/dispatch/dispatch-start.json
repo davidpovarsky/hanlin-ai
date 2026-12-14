@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/zlib-source-unit4-20261208/collect_zlib_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "06b49894a03d2e3c9d6c217abd531963bb96a702",
+    "--expected-plan-sha256",
+    "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f"
+  ],
+  "collectorSHA256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "06b49894a03d2e3c9d6c217abd531963bb96a702",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "planSHA256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f",
+  "retryCount": 0,
+  "rootReviewSHA256": "8a87f2c3c02c14bd571dd70d3e76988b8a36358d01b811843f87461dc91ffb1d",
+  "schema": 1,
+  "startedUTC": "2026-12-08T21:38:20.200740+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT4_ZLIB_ORIGINAL_SOURCE"
+}

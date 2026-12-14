@@ -1,0 +1,115 @@
+{
+  "absoluteDeltaOperand": "Only the fixed string operand changes in the existing Path join. This selects the frozen collector delta without duplicating review evidence.",
+  "changes": [
+    {
+      "binding": "repository_path",
+      "fixedStringOnly": true,
+      "newUTF8SHA256": "0aeac8d04dc516f83fa646a7936a6974d581f72c53b771f1240248c870d0bed2",
+      "occurrences": 1,
+      "oldUTF8SHA256": "6e587bf76cb746856e382c503dfbcc88fb3cb2245ca96e28b7d8fecd9fd5e520",
+      "physicalPathValuesPublished": false
+    },
+    {
+      "binding": "collector_relative_path",
+      "fixedStringOnly": true,
+      "newLiteral": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collect_hdrhistogram_c_source.py",
+      "newUTF8SHA256": "ce4590ef0de093b4c8a1c47ffb8865f8d653186c19469e3b32f7e20326b0c951",
+      "occurrences": 1,
+      "oldLiteral": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "oldUTF8SHA256": "a3f2a9762e11dd452f1f351f70545c3e165dfff32de853155f710666c016e9b4"
+    },
+    {
+      "binding": "controller_commit",
+      "fixedStringOnly": true,
+      "newLiteral": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+      "newUTF8SHA256": "f0c94563c5de065c45141d80b1dfe98e4d8cf7dc8ddd128a6ca79cce289c8f97",
+      "occurrences": 1,
+      "oldLiteral": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "oldUTF8SHA256": "ef0611efb01c557791c30d2686212afeb034797407be7a2be46f02c671425ffe"
+    },
+    {
+      "binding": "collector_sha256",
+      "fixedStringOnly": true,
+      "newLiteral": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9",
+      "newUTF8SHA256": "7b49ac24efe3dcd31c92042302f56e78023dc4342f0bcf0eb6eef1da2d0562ef",
+      "occurrences": 1,
+      "oldLiteral": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+      "oldUTF8SHA256": "8006de19d7c6acfa59d20025e114afca1e7128578469b224a7af7ffd3a34cf32"
+    },
+    {
+      "binding": "plan_sha256",
+      "fixedStringOnly": true,
+      "newLiteral": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4",
+      "newUTF8SHA256": "368805be362dbfe644d24216c6c7694e3e46c9acede4c4bb3bba99da37701bfe",
+      "occurrences": 1,
+      "oldLiteral": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+      "oldUTF8SHA256": "ebc8dbd49527bea66425afb3c249e06e7c5588beb22aad6b800e3b1434ae5022"
+    },
+    {
+      "binding": "output_path",
+      "fixedStringOnly": true,
+      "newUTF8SHA256": "ac486af9f802d86bf85ee3a0aa749c03b95de3d08615bcd9c9d0516caa434dc8",
+      "occurrences": 1,
+      "oldUTF8SHA256": "b5a54b52fe9f6c8deff5062a8e6a28e205c22ba88c23bea3c769c39395543097",
+      "physicalPathValuesPublished": false
+    },
+    {
+      "binding": "outer_path",
+      "fixedStringOnly": true,
+      "newUTF8SHA256": "3347d2723caab84acf7a9f2dbc859d3c2426f45ae14a6d1d5392188f2304152b",
+      "occurrences": 1,
+      "oldUTF8SHA256": "d56febb3686c3d347db7df32c9927e27dd1225224f53ee498c2adb6b0db0132f",
+      "physicalPathValuesPublished": false
+    },
+    {
+      "binding": "review_path",
+      "fixedStringOnly": true,
+      "newUTF8SHA256": "8b32cc78dca1115d1bdd688c8718f0bcd1c1300ebfcad92245cd05ef77bbf8e7",
+      "occurrences": 1,
+      "oldUTF8SHA256": "d0c097640732ce42cebe2c4336a9f9e1eabf13c15d2c27b2c39a49e3b8fbcbf2",
+      "physicalPathValuesPublished": false
+    },
+    {
+      "binding": "delta_absolute_operand",
+      "fixedStringOnly": true,
+      "newUTF8SHA256": "db677833f3181f08eddc6be9371b1ec1e27296d190948a30a000956d2c5c0fbb",
+      "occurrences": 1,
+      "oldUTF8SHA256": "b30d2d9bbd7d76d94d2cefe711c92f0b27b71a70ac039e3039c2b921fcdf760e",
+      "physicalPathValuesPublished": false
+    },
+    {
+      "binding": "review_sha256",
+      "fixedStringOnly": true,
+      "newLiteral": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5",
+      "newUTF8SHA256": "3ad4b58c678fee2e4d7c069c34e0054f6211176f466311ca0a5d18865d0c1e4a",
+      "occurrences": 2,
+      "oldLiteral": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+      "oldUTF8SHA256": "95dfdc4e2c1c583086f19a2f8a59362485e6221bcde2de6909ac4e4da226653e"
+    },
+    {
+      "binding": "delta_sha256",
+      "fixedStringOnly": true,
+      "newLiteral": "931e40ff801538cefa3d088f53df7fbfa7b69c7d630e4fdea5d9f8ebbfec696c",
+      "newUTF8SHA256": "3ebed155ff7a58e9bca7ab0f67a394481aba8a60e5a603625e8e250cd23232b6",
+      "occurrences": 1,
+      "oldLiteral": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634",
+      "oldUTF8SHA256": "7fabb1a89d5f202559001966df24b4389ebd9e346efb0a10c7e8d33be6cbf505"
+    },
+    {
+      "binding": "unit_label",
+      "fixedStringOnly": true,
+      "newLiteral": "UNIT7_HDRHISTOGRAM_C_STRICT_REDIRECT_SOURCE_R2",
+      "newUTF8SHA256": "13b73752b4d5a5a002084b2e72253ecdea6b9bb224d2621a338b849b96a6544b",
+      "occurrences": 1,
+      "oldLiteral": "UNIT7_READLINE_ORIGINAL_SOURCE",
+      "oldUTF8SHA256": "d4815da99c3367010bc8a6cdf117cf0330d18f8a99aba1602283ab0529a5863e"
+    }
+  ],
+  "controlOrNonStringChanges": false,
+  "rawDeltaIdentity": {
+    "bytes": 4065,
+    "sha256": "b93017967da73386c6ceccca2791ef4dcf06fa5767dcfc70a634ed2725ce061a"
+  },
+  "rawDeltaPrivate": true,
+  "schema": 1
+}

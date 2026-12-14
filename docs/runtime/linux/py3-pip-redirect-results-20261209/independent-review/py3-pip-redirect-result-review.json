@@ -1,0 +1,377 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "blockingFindings": [],
+  "canonicalMetadata": [
+    {
+      "bytes": 11703,
+      "gitBlobID": "c2ae533d5c8b8480235a5ae198f9feb11b67dd79",
+      "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+      "name": "source-root-intake.json",
+      "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/root-intake.json",
+      "sha256": "c3f0ab208816c84cf2ebd2f48df1bf0227e5f928703ec9aa22969ee6f537d4ba"
+    },
+    {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+      "name": "current237-authority.json",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    {
+      "bytes": 2182,
+      "gitBlobID": "757ebe54a4eb67660f3410c961e7f82297e98228",
+      "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+      "name": "historical-pip302-closure.json",
+      "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/closure.json",
+      "sha256": "e9a472cbba91db5a3bb4cf378e1ba5704ec3081a9aae496b04bbab43167bff5f"
+    }
+  ],
+  "captureAccounting": {
+    "bodyIdentityRecomputed": false,
+    "metadataSumReconciled": true,
+    "originalMetadataBytes": 8463136,
+    "originalMetadataFiles": 17,
+    "partialBodyBytes": 8388608,
+    "partialBodyMetadataFiles": 1,
+    "savedTextBytes": 74528,
+    "savedTextFilesDecodedAndHashVerified": 16
+  },
+  "cleanup": {
+    "fullDescendantClearanceClaimed": false,
+    "newProcessOrTemporaryDirectoryObservation": false,
+    "originalNormalLeaderExit": true,
+    "rootSignalsRecorded": 0,
+    "serialNextAcceptance": "Preserved as the saved root closeout decision; it is not an independent new execution authorization.",
+    "singleSavedLaterNumericPIDAbsence": true,
+    "sourceAndPlanUnchanged": "Recorded by the original outer, not re-executed by this review."
+  },
+  "closedUTC": "2026-12-09T11:46:08.375935+00:00",
+  "completeCorrespondingSource": false,
+  "correspondence": {
+    "allValuesAndJSONTypesAgree": true,
+    "completedChecksPreservedAcrossReviewerMetadataCorrections": true,
+    "derivedFieldsVerified": 4,
+    "exactOriginalNumericTokens": 6,
+    "privateRecordIdentitiesVerified": 23,
+    "publicRawCopies": 0,
+    "rootOriginalNumericSpansVerified": 6,
+    "safeDeclaredSourcePointerLabelsAreNotObservedValues": true,
+    "stdoutIsReceiptPlusMatchingReceiptIdentity": true,
+    "terminalOutputParsedEqualsOuter": true,
+    "terminalOutputRawBytesEqualOuter": false,
+    "typedFieldsCompared": 248
+  },
+  "custody": {
+    "acceptedAfterThisFailure": 237,
+    "currentAcceptedBefore": 237,
+    "full237SetRecomputed": false,
+    "globalCountPromotionByReviewer": false,
+    "historicalFirst302AttemptAccepted": 234,
+    "historicalRedirectSourceAccepted": 235,
+    "newAcceptedRows": 0,
+    "priorCertifiPatchAlreadyAccepted": true,
+    "priorCertifiPatchRecounted": false,
+    "selectedArchiveRemainsUnresolved": true,
+    "totalLiteralRows": 266,
+    "unresolvedBeforeAndAfter": 29
+  },
+  "derivedChecks": [
+    "Saved observed Location exactly matches the sole fixed candidate; neither value is newly discovered and the observed value remains private.",
+    "The saved final transfer-encoding is chunked; the header list remains private.",
+    "The saved empty outer action list has length zero.",
+    "No outerTimedOut field is reported; the saved normal child exit1 and leader exit are preserved without a new timing probe."
+  ],
+  "disposition": "ORIGINAL_PIP_R2_FAILED_PARTIAL_BODY_RECORDS_AND_SAFE_PROJECTIONS_CONSISTENT",
+  "distributionAllowed": false,
+  "exactNumericTokens": [
+    {
+      "publicByteEnd": 292,
+      "publicByteStart": 281,
+      "publicPath": "projections/receipt.json",
+      "publicPointer": "/elapsedSeconds",
+      "publicSHA256": "a2dd0adfa1b33ba3394524dc8091e663badc2f2f4dfe4f8019ed23c10f7a5ca7",
+      "sourceByteEnd": 292,
+      "sourceByteStart": 281,
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "receipt.json",
+      "sourceRecordSHA256": "83f1c8b6c070a1bc9323455f6745ecfb5cea51c6c28043ee46663d310c46cc74",
+      "token": "1.409356958"
+    },
+    {
+      "publicByteEnd": 3121,
+      "publicByteStart": 3103,
+      "publicPath": "projections/receipt.json",
+      "publicPointer": "/workElapsedSeconds",
+      "publicSHA256": "a2dd0adfa1b33ba3394524dc8091e663badc2f2f4dfe4f8019ed23c10f7a5ca7",
+      "sourceByteEnd": 6481,
+      "sourceByteStart": 6463,
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceRecord": "receipt.json",
+      "sourceRecordSHA256": "83f1c8b6c070a1bc9323455f6745ecfb5cea51c6c28043ee46663d310c46cc74",
+      "token": "1.3825958329999999"
+    },
+    {
+      "publicByteEnd": 149,
+      "publicByteStart": 138,
+      "publicPath": "projections/transport.json",
+      "publicPointer": "/hops/0/elapsedSeconds",
+      "publicSHA256": "ce4cabd7018a20184f5a568d0409a7d17f5436e906f1df9251c4c2f2937f17b2",
+      "sourceByteEnd": 114,
+      "sourceByteStart": 103,
+      "sourcePointer": "/hops/0/elapsedSeconds",
+      "sourceRecord": "http-hop-trace.private.json",
+      "sourceRecordSHA256": "b95272618ae27edac0aeeecb3abd829fa450b65fbd11e328db4bc746689ccdd3",
+      "token": "0.295126166"
+    },
+    {
+      "publicByteEnd": 579,
+      "publicByteStart": 561,
+      "publicPath": "projections/transport.json",
+      "publicPointer": "/hops/1/elapsedSeconds",
+      "publicSHA256": "ce4cabd7018a20184f5a568d0409a7d17f5436e906f1df9251c4c2f2937f17b2",
+      "sourceByteEnd": 1116,
+      "sourceByteStart": 1098,
+      "sourcePointer": "/hops/1/elapsedSeconds",
+      "sourceRecord": "http-hop-trace.private.json",
+      "sourceRecordSHA256": "b95272618ae27edac0aeeecb3abd829fa450b65fbd11e328db4bc746689ccdd3",
+      "token": "0.8950666659999998"
+    },
+    {
+      "publicByteEnd": 153,
+      "publicByteStart": 142,
+      "publicPath": "projections/outer.json",
+      "publicPointer": "/elapsedSeconds",
+      "publicSHA256": "7e4834789f20df32d20e81eb4b727feede414f77c8ef5ebb0fa14d7e8c96b512",
+      "sourceByteEnd": 948,
+      "sourceByteStart": 937,
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "dispatch-result.json",
+      "sourceRecordSHA256": "68bc517c4959949ce5d73549080b416f72c52ca4a94178053f4a1e81a9adc0e1",
+      "token": "1.644980417"
+    },
+    {
+      "publicByteEnd": 22,
+      "publicByteStart": 18,
+      "publicPath": "projections/terminal.json",
+      "publicPointer": "/duration_s",
+      "publicSHA256": "81da973febb27a8065869f4bb11af4a33cdde7567f05df8e7250871e018eb48f",
+      "sourceByteEnd": 356,
+      "sourceByteStart": 352,
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "root-original-terminal.json",
+      "sourceRecordSHA256": "7cac2c06ecf34a1e1d32741adcb480fa9ae145c4ffb71af9dca2d52b65f48ef0",
+      "token": "1.76"
+    }
+  ],
+  "history": {
+    "authorStopsPreserved": [
+      "An initial comparison treated two saved certifi metadata representations as directly equal; continuation used the fixed filename/checksum identity.",
+      "The author history wrapper encountered a boolean-spelling error before public writes."
+    ],
+    "originalOperationsRepeated": false,
+    "originalSourceAndResultPendingLabelsUnchanged": true,
+    "reviewerPrivateFailureEvidenceRetained": true,
+    "reviewerStopsPreserved": [
+      "A private identity-wrapper schema assumption.",
+      "An original numeric-span source-role schema assumption.",
+      "A privacy scanner matched a correspondence field-name label; a subsequent exact-value and emitted-key check confirmed that no observed Location value was disclosed."
+    ]
+  },
+  "legalClearance": false,
+  "observedResult": {
+    "archiveInspectionReached": false,
+    "automaticExpansionRetryAlternateOrFallbackAuthorized": false,
+    "exactPermittedFollows": 1,
+    "finalResponseTransferClassification": "chunked",
+    "memberInventoryProduced": false,
+    "noticeOutputProduced": false,
+    "outerAndOriginalChildExitCode": 1,
+    "partialBody": {
+      "bodyComplete": false,
+      "bodyOpenedByAuthorOrReviewer": false,
+      "bytes": 8388608,
+      "identitySource": "Original collector identity, cross-bound through saved root capture and closeout only.",
+      "recipeArchiveChecksumQualified": false,
+      "sha256": "4286333c8de2d72a8e97a34dd6cb6354bde916e4d7218e7398257707b746a93f"
+    },
+    "publicOriginalPayloadCopies": 0,
+    "refusal": "compressed cap reached without exact declared completion",
+    "requestAttempts": 2,
+    "responseStatuses": [
+      302,
+      200
+    ],
+    "retries": 0,
+    "status": "FAILED",
+    "unchangedCompressedCap": 8388608
+  },
+  "privacy": {
+    "actualLocationAndRawHeadersPublished": false,
+    "all13SafeFilesReviewed": true,
+    "fieldNameInCorrespondenceDoesNotPublishItsObservedValue": true,
+    "observedEnvironmentArgvPIDJobHostAndOperationalPathsPublished": false,
+    "onlySafeProjectionsAndCryptographicIdentities": true,
+    "privateBodyOrPrivateRawAncestorCopied": false,
+    "rawStreamsMarkersTerminalsAndReadersPublished": false
+  },
+  "privateReviewEvidence": {
+    "completedReview": {
+      "bytes": 84739,
+      "sha256": "e11d6acbd069b2d24ce7fcd0e95ae3126f52258c43b88b05b089da5e62432be0"
+    },
+    "decodedSavedRecordIdentities": {
+      "bytes": 9009,
+      "sha256": "77bcbe6bca5ac54e538eb3740891bc190aad64884ea8f9363f59f36146792151"
+    },
+    "frozenInputBindings": {
+      "bytes": 6622,
+      "sha256": "74b87c4a5745f72d1ec712ef42447768821ce287096c73690ab4b8d47ba6794b"
+    },
+    "privateEvidenceNotPublished": true
+  },
+  "productAcceptance": false,
+  "reviewScope": {
+    "capacityOrDeviceProbes": 0,
+    "exactDirectParentAndOnlyPrefixVerified": true,
+    "frozenGitBlobAndWorktreeParity": true,
+    "liveJobOrProcessQueries": 0,
+    "networkRequests": 0,
+    "originalBodyReadStatHashDecodeParse": false,
+    "originalOperationsRepeated": 0,
+    "originalSourceAuditRepeated": false,
+    "rootWorktreeChanged": false,
+    "savedRecordReviewOnly": true,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewer": "mac2_inventory",
+  "rootOwnsCanonicalIntakeAndAnyFutureAuthorization": true,
+  "safeGitFiles": [
+    {
+      "bytes": 2313,
+      "gitBlobID": "842052ab736164b72bf34e68e62a1166f24f22ac",
+      "path": "README.md",
+      "sha256": "a92a48fd6d4180b08e84cbea3485f5a7a5935c29b1bc24fdc7585b5eed8d7a09"
+    },
+    {
+      "bytes": 6097,
+      "gitBlobID": "93d21eeb4805b9c0358829f3793d6a69cd3215f5",
+      "path": "canonical-references.json",
+      "sha256": "f4877224aab7d3a054be13f562d784b20d19e143bd681760795d9fd132207d63"
+    },
+    {
+      "bytes": 3128,
+      "gitBlobID": "3c3930add20b4c062e4b5f4c5f407a6147f4bc2c",
+      "path": "closure.json",
+      "sha256": "9a63aa2d347a01f1e8c14b2a8ff8df52af9fca8267a0e563723806ab864bfcf1"
+    },
+    {
+      "bytes": 1996,
+      "gitBlobID": "bc11c7f2ac9da4eb1e9bacb501e6beb346a7b0bf",
+      "path": "ledger-delta.json",
+      "sha256": "725ca12f97c7fcaa42cea4d4d3c39936d9c27462a6e722677faafe172758c0bf"
+    },
+    {
+      "bytes": 6898,
+      "gitBlobID": "3674327502778c48e35f82d4030e278e209599d5",
+      "path": "private-record-identities.json",
+      "sha256": "afb4e616cf98623bd4aac1362e965558ba6541ad84a296dc78f7ad1460531336"
+    },
+    {
+      "bytes": 65524,
+      "gitBlobID": "12cf52e2e29253c9639dee8cc43030c851bd059a",
+      "path": "projection-correspondence.json",
+      "sha256": "f752b29c929928699a165a866c283600569893dba32adac0f3e3fd71211f5314"
+    },
+    {
+      "bytes": 1634,
+      "gitBlobID": "4dced2064af681cae2a115ee644863df4965387b",
+      "path": "projections/authorization.json",
+      "sha256": "2b47d53ab3877c1bfbf39d02963e1b98653e789198f3b1979e00d2420895819d"
+    },
+    {
+      "bytes": 823,
+      "gitBlobID": "ca36849d58c516188f67fe2568c56f019f110800",
+      "path": "projections/outer.json",
+      "sha256": "7e4834789f20df32d20e81eb4b727feede414f77c8ef5ebb0fa14d7e8c96b512"
+    },
+    {
+      "bytes": 3181,
+      "gitBlobID": "d94ce21b2d429e5e4e21a57c781b1803afe5378a",
+      "path": "projections/receipt.json",
+      "sha256": "a2dd0adfa1b33ba3394524dc8091e663badc2f2f4dfe4f8019ed23c10f7a5ca7"
+    },
+    {
+      "bytes": 2462,
+      "gitBlobID": "75b5e86099ea8c38b831b8544a11e34c19293df8",
+      "path": "projections/root-closeout.json",
+      "sha256": "8ccf5e0372816aad387ceb8f575c9e236693799d79b5dcdcf5212dedfd54e5ab"
+    },
+    {
+      "bytes": 236,
+      "gitBlobID": "a43552392e8b05562c9c6ffe98b7c610ba7ef54f",
+      "path": "projections/terminal.json",
+      "sha256": "81da973febb27a8065869f4bb11af4a33cdde7567f05df8e7250871e018eb48f"
+    },
+    {
+      "bytes": 1430,
+      "gitBlobID": "5c77e67e76641048e0419a48791ff8413c170ab3",
+      "path": "projections/transport.json",
+      "sha256": "ce4cabd7018a20184f5a568d0409a7d17f5436e906f1df9251c4c2f2937f17b2"
+    },
+    {
+      "bytes": 2303,
+      "gitBlobID": "341798cce15cacdb7a555ad68c9a593ed7ef4782",
+      "path": "manifest.json",
+      "sha256": "a2ad82a1034a79624eefdf133a994e6268dbc7b13708ae229163daee889c34ca"
+    }
+  ],
+  "schema": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "sourceAndAuthority": {
+    "closedIndependentSourcePeerSHA256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db",
+    "collectorSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+    "current237AuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+    "outerSHA256": "8e07bad1539df81635c25c805e292f44e9df42280304e5cb271b1b5435c25367",
+    "planSHA256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1",
+    "rootSourceIntakeSHA256": "c3f0ab208816c84cf2ebd2f48df1bf0227e5f928703ec9aa22969ee6f537d4ba",
+    "savedSourcePlanPeerOuterAuthorizationIdentitiesAgree": true,
+    "sevenOriginalRecipeReferenceIdentitiesReusedWithoutRepeatedRecipeAudit": true,
+    "sourceCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "threeCanonicalMetadataGitBlobsVerified": true
+  },
+  "sourceToInstalledBuildCorrespondence": false,
+  "status": "NO_BLOCKING_RESULT_FINDINGS",
+  "subject": {
+    "authorSourceFreezeIdentity": {
+      "bytes": 4344,
+      "sha256": "e187e1dd7b7cf0539834bf14d17887cd9b8bb81c3f5c9404afd2291270a92810"
+    },
+    "bytes": 98025,
+    "closure": {
+      "bytes": 3128,
+      "sha256": "9a63aa2d347a01f1e8c14b2a8ff8df52af9fca8267a0e563723806ab864bfcf1"
+    },
+    "commit": "7ee284209b96137478d967ca1b830aca2f5c01a6",
+    "correspondence": {
+      "bytes": 65524,
+      "sha256": "f752b29c929928699a165a866c283600569893dba32adac0f3e3fd71211f5314"
+    },
+    "directParent": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+    "files": 13,
+    "ledger": {
+      "bytes": 1996,
+      "sha256": "725ca12f97c7fcaa42cea4d4d3c39936d9c27462a6e722677faafe172758c0bf"
+    },
+    "manifest": {
+      "bytes": 2303,
+      "sha256": "a2ad82a1034a79624eefdf133a994e6268dbc7b13708ae229163daee889c34ca"
+    },
+    "prefix": "docs/runtime/linux/py3-pip-redirect-results-20261209"
+  },
+  "thisReviewAuthorizesAnActualOperation": false
+}

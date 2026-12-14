@@ -1,0 +1,30 @@
+{
+  "authorPrivateManifest": {
+    "bytes": 4913,
+    "sha256": "d95adc22dcee9d675eac7ebdf2c65c48729b7640cccafe169e29668a46127dfe",
+    "verifiedPayloadBytes": 2235593,
+    "verifiedPayloadFiles": 26
+  },
+  "authorPrivateSnapshot": {
+    "bytes": 401160,
+    "sha256": "2934cda7ae64a4c006f0e192388c6a666afecc8f6b9655fc4185d8df5c5f3446"
+  },
+  "privateReviewManifest": {
+    "bytes": 5207,
+    "logicalRecord": "private/manifest.json",
+    "payloadBytes": 2356841,
+    "payloadFiles": 27,
+    "sha256": "3d2352b093492f890c506a58d0c625f5e6c27cb0b44bebb2f8b3c5ca16faa882"
+  },
+  "publicProjectionPolicy": {
+    "all146ExplicitFieldMappingsMatch": true,
+    "logicalRecordDigestsAllowed": true,
+    "observedPIDArgumentsEnvironmentExcluded": true,
+    "onlyTwoExactOriginalPayloadsInAuthorResult": true,
+    "privateReadersExcluded": true,
+    "rawHeadersExcluded": true,
+    "rawTerminalsAndMarkersExcluded": true
+  },
+  "schema": 1,
+  "scopeLimit": "This field/path and source correspondence review does not claim that every numeric string in original public source text is globally unique or secret."
+}

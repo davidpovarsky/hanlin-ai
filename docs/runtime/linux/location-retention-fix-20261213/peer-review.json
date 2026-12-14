@@ -1,0 +1,709 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-13 06:09:36 UTC",
+  "decision": "SOURCE_CLEAR_ZSTD_XZ_NGHTTP2_LOCATION_RETENTION_FIXES_ONLY",
+  "reviewer": {
+    "name": "אבנר",
+    "agent_id": "agent-35b497261945413ab48233150a1388a6",
+    "conversation_id": "conv-37f1ec2403794b598be924905c5d7982"
+  },
+  "sole_writer": "Guy agent-40e5a119ec5745e980476c20a1f24bb0",
+  "sole_publisher_and_dispatcher": "Matan agent-3aae29ac29ab446899788596fb4a0629",
+  "base_repository": "davidpovarsky/hanlin-ai",
+  "base_commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+  "publication_root": "/workspace/scratch/aacc42e7b21c/guy_source_retention_fix/publication-candidate",
+  "publication_manifest": {
+    "bytes": 6996,
+    "sha256": "374522450bc8c11ae579e10e0ab26e4b0cdea0f636fb275d9cb2203042294ca2"
+  },
+  "executed_source_manifest": {
+    "bytes": 6600,
+    "sha256": "cc1996d841ba27854e2cc0f81464bd1cd2b22c48d01dc305c5c7099bb43fb554"
+  },
+  "publication_files": [
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "family": "zstd",
+      "bytes": 38566,
+      "sha256": "6137ad6c99aefc8058fb5f9eb8ac7a1249126998b94136f8a6d545603600505a",
+      "git_blob": "78043cebe5582c3e6bf521932029c3557a58dc57",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+      "family": "zstd",
+      "bytes": 9085,
+      "sha256": "1f3b31d31605894b25d27702cf8454af40a7a596e8cb280b465140defd5c1bdc",
+      "git_blob": "75130a03d5448af4117213450dece111d83bbcee",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+      "family": "zstd",
+      "bytes": 38550,
+      "sha256": "70e1abe6b4c41ab245405c73c224b64110a9b728edbfc6d5a2275612e04d891b",
+      "git_blob": "116ef8fdb20259906f266424b5ef371b22e365b5",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/plan.json",
+      "family": "zstd",
+      "bytes": 10086,
+      "sha256": "59b55ebcab012faf0737bcaf76a495413a1ecfed2ac0e35e818c1ae7de6b9aee",
+      "git_blob": "18b0c4beab0a5aef8f7c443360b7615e96a9150d",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "family": "xz",
+      "bytes": 38013,
+      "sha256": "f06930f595e529f35f0978f62f76bb701cff9c490f6ead127530344dcd996647",
+      "git_blob": "8e50b72a9a02600390547ebcfca5d3436b938f6f",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "family": "xz",
+      "bytes": 8088,
+      "sha256": "85dd27fe0d9801a9886c56e5f87204f79f9024902d6ae9325b0564ee41ab1428",
+      "git_blob": "f2527d701fd13a9065768814136b7c97ccd60245",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "family": "xz",
+      "bytes": 37997,
+      "sha256": "5ff53b67db3c40a09f7b69966e954b3a28541f3c256a68604040036f0aff2d25",
+      "git_blob": "fbab40e0ae7edf680af5c8e3a779b4b20ab41291",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+      "family": "xz",
+      "bytes": 9138,
+      "sha256": "a919fd7a7c2f36dbee19607205ea528f3ef2e36ab3a883beec4c47faad8f173a",
+      "git_blob": "fcce95c1d3af0ab8a75e3f779b0e8bf68c9cf9e7",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+      "family": "nghttp2",
+      "bytes": 37806,
+      "sha256": "b56d878efc321a63e5a71670451c37186a28084072bf21530447d577cf72fd73",
+      "git_blob": "bc091099db966471158f1faa9d4b76d90fe8956f",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/diagnostic-policy.json",
+      "family": "nghttp2",
+      "bytes": 1998,
+      "sha256": "bab49fa27e627d6b11d48b4d553352be0801b0b5c7b7124ee8475a4c3cf218db",
+      "git_blob": "43de4309b1e572dbdd92ab6ec73b465bcdf90dce",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/plan.json",
+      "family": "nghttp2",
+      "bytes": 18436,
+      "sha256": "638a4ae96fedc3552dc99a431bfab9d50da886f7ac966ce03a0e76bf4826a93e",
+      "git_blob": "33b1f9e717c96fe8eeb46a4d3d20c7b47f24daa1",
+      "manifestExact": true
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/README.md",
+      "family": "nghttp2",
+      "bytes": 4112,
+      "sha256": "07010ffd5965eeb632912180bc2edf1fea305f18cb5998bab454d0e1e92d1dbb",
+      "git_blob": "2873349a2a07f7e581cb547759ef03088f41d408",
+      "manifestExact": true
+    }
+  ],
+  "exactly_twelve_publication_files": true,
+  "patches": {
+    "zstd.patch": {
+      "bytes": 2268,
+      "sha256": "8cb10ebf477830b2d9111521fe0c763ba931628eb4db43d3e51ba4d77b6a59fe",
+      "fullDeltaExact": true
+    },
+    "xz.patch": {
+      "bytes": 2244,
+      "sha256": "1d0f320352ea6d1673f39114900ab46ba579573396bc7a3052a7e60ea816f852",
+      "fullDeltaExact": true
+    },
+    "nghttp2-r2.patch": {
+      "bytes": 9248,
+      "sha256": "a61021da206cdae4aada61da8614f2165dd7db0c044e3940216b9a5fe1a3a7a7",
+      "fullDeltaExact": true
+    }
+  },
+  "primary_github_readbacks": [
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129"
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+      "commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "d1c0cfb9bb5956c07b7736481f46e7d6248ee6d9"
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690"
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "13203c27b18c0280b7c0f7e26549b82bae9dcb2c"
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+      "commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+      "git_blob": "ec05316773331ee540e728b925d9d15a93e7912a"
+    }
+  ],
+  "baseline_and_candidate_file_identity_checks": [
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129",
+      "candidateGitBlob": "78043cebe5582c3e6bf521932029c3557a58dc57"
+    },
+    {
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "f1471a4112c27e10993c649353fa2f730adcc090",
+      "candidateGitBlob": "75130a03d5448af4117213450dece111d83bbcee"
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "d1c0cfb9bb5956c07b7736481f46e7d6248ee6d9",
+      "candidateGitBlob": "116ef8fdb20259906f266424b5ef371b22e365b5"
+    },
+    {
+      "path": "docs/runtime/linux/zstd-mac-source-20261209/plan.json",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "a8db3558f854e489f54fc39ddaf76325f29019a7",
+      "candidateGitBlob": "18b0c4beab0a5aef8f7c443360b7615e96a9150d"
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690",
+      "candidateGitBlob": "8e50b72a9a02600390547ebcfca5d3436b938f6f"
+    },
+    {
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "19fa05cbb15fe96969338b6561e7dce245007af6",
+      "candidateGitBlob": "f2527d701fd13a9065768814136b7c97ccd60245"
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "13203c27b18c0280b7c0f7e26549b82bae9dcb2c",
+      "candidateGitBlob": "fbab40e0ae7edf680af5c8e3a779b4b20ab41291"
+    },
+    {
+      "path": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "3ea41395d620bb42a31122c2bcd867174be64414",
+      "candidateGitBlob": "fcce95c1d3af0ab8a75e3f779b0e8bf68c9cf9e7"
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "ec05316773331ee540e728b925d9d15a93e7912a",
+      "candidateGitBlob": "bc091099db966471158f1faa9d4b76d90fe8956f"
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/diagnostic-policy.json",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "ef6e0dfdf6399e62f229dec839d439a033b6470d",
+      "candidateGitBlob": "43de4309b1e572dbdd92ab6ec73b465bcdf90dce"
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/plan.json",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "2fe5a2825672b90a52957ad6eb1e709772cd9859",
+      "candidateGitBlob": "33b1f9e717c96fe8eeb46a4d3d20c7b47f24daa1"
+    },
+    {
+      "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/README.md",
+      "baselineExact": true,
+      "candidateExact": true,
+      "baselineGitBlob": "04dee21b0aba75401725ad9d3f88cd82e91d6073",
+      "candidateGitBlob": "2cc6320990ac983916595bf198d22da2fc2db20d"
+    }
+  ],
+  "source_checks": {
+    "five_collector_inverses": [
+      {
+        "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+        "fullInverse": true,
+        "changedDefinitions": [
+          "collect"
+        ],
+        "mainUnchanged": true,
+        "noRawLocationFieldLiteral": true
+      },
+      {
+        "path": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+        "fullInverse": true,
+        "changedDefinitions": [
+          "collect"
+        ],
+        "mainUnchanged": true,
+        "noRawLocationFieldLiteral": true
+      },
+      {
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+        "fullInverse": true,
+        "changedDefinitions": [
+          "collect"
+        ],
+        "mainUnchanged": true,
+        "noRawLocationFieldLiteral": true
+      },
+      {
+        "path": "docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py",
+        "fullInverse": true,
+        "changedDefinitions": [
+          "collect"
+        ],
+        "mainUnchanged": true,
+        "noRawLocationFieldLiteral": true
+      },
+      {
+        "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/collect_nghttp2_source.py",
+        "fullInverse": true,
+        "changedDefinitions": [
+          "collect"
+        ],
+        "mainUnchanged": true,
+        "noRawLocationFieldLiteral": true
+      }
+    ],
+    "plan_leaf_changes_and_collector_bindings": [
+      {
+        "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+        "changedJSONLeaves": [
+          ".collectorSHA256"
+        ],
+        "collectorSHA256Matches": true
+      },
+      {
+        "path": "docs/runtime/linux/zstd-mac-source-20261209/plan.json",
+        "changedJSONLeaves": [
+          ".collectorSHA256"
+        ],
+        "collectorSHA256Matches": true
+      },
+      {
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+        "changedJSONLeaves": [
+          ".collectorSHA256"
+        ],
+        "collectorSHA256Matches": true
+      },
+      {
+        "path": "docs/runtime/linux/xz-mac-source-20261209/plan.json",
+        "changedJSONLeaves": [
+          ".collectorSHA256"
+        ],
+        "collectorSHA256Matches": true
+      },
+      {
+        "path": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/plan.json",
+        "changedJSONLeaves": [
+          ".collectorSHA256",
+          ".diagnosticPolicy.outcomes.1.completeValueRetained",
+          ".diagnosticPolicy.outcomes.1.outcome",
+          ".diagnosticPolicySHA256"
+        ],
+        "collectorSHA256Matches": true
+      }
+    ],
+    "all_runtime_predicates_and_caps_preserved": true,
+    "Zstd_XZ": "Each GCP/Mac collector changes one stored raw Location assignment to a privacy-omission flag. Each plan changes only collectorSHA256.",
+    "nghttp2_diagnostic": "Only the raw-retention branch changes to identity-retained/value-omitted. completeValueRetained remains false. Outcome and plan/policy digests are updated together. Historical donor identity fields remain lineage rather than falsely describing the successor.",
+    "ordinary_nghttp2_archive_collector_modified": false,
+    "workflow_modified": false,
+    "Brotli_modified": false,
+    "preserved_fields": [
+      "Ordered header-value UTF8 byte lengths and SHA256 identities",
+      "Location counts and exact-cap outcomes",
+      "Exact fixed redirect request targets and request budgets",
+      "Header/source/reference/checksum/body/archive predicates",
+      "Receipt summaries, trace identities, explicit nonaccepting diagnostic status",
+      "Original time, storage, cleanup and license/admission gates"
+    ],
+    "privacy_dataflow": "Candidate sources contain no remaining raw privateLocationValue field. Location values remain in memory for hashing, length checks and original exact validation; no new destination or request is derived. SAFE_HEADERS excludes Location, public summaries use identities/outcomes, and Location refusal messages do not interpolate the value. Existing raw reason/safe-header/body policies remain separate; no blanket artifact publication guarantee is claimed.",
+    "main_unchanged_in_all_five_collectors": true,
+    "main_executed_by_existing_Guy_controls": false
+  },
+  "source_findings": [],
+  "documentation_findings_resolved": [
+    {
+      "issue": "Inherited first paragraph described original preparation as having run no tests without distinguishing the privacy successor.",
+      "resolution": "Publication README explicitly separates the historical source-only composition from the later offline collect()/writer synthetic RED/GREEN; main/auth/realHTTP/codec remain unexecuted."
+    },
+    {
+      "issue": "Inherited242/266 and24 unresolved wording read as current context.",
+      "resolution": "Those exact original values are preserved and labelled the original composition's historical snapshot. Successor adds zero rows and does not imply regression from current custody243/266."
+    }
+  ],
+  "documentation_successor": {
+    "only_file_changed_relative_to_executed_candidate": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210/README.md",
+    "prose_patch": {
+      "bytes": 2153,
+      "sha256": "3375bbcaa6cf728c656ef1b7dda46134d004a7a9a8b733de945d127c3d049cf7"
+    },
+    "all_eleven_other_publication_files_exact_to_executed_candidate": true,
+    "all_collector_plan_policy_bytes_unchanged": true,
+    "original_candidate_manifest_inputs_raw_evidence_preserved": true,
+    "no_rerun": true
+  },
+  "workflow_scope": {
+    "commit": "8433f1b055cbd29bc059db518d6a0635e82e89b3",
+    "git_blob": "b6015cc1e9849820c4e195d2fc874809ba8ed6ab",
+    "independently_read": true,
+    "archive_profile_choices": [
+      "pax-utils",
+      "curl",
+      "nghttp2",
+      "libunistring",
+      "git",
+      "pcre2",
+      "ca-certificates"
+    ],
+    "selected_nghttp2_prefix": "docs/runtime/linux/nghttp2-source-ci-20261210",
+    "Zstd_XZ_or_nghttp2_diagnostic_selector_present": false,
+    "selected_archive_outputs_uploaded_wholesale_on_success_or_failure": true,
+    "conclusion": "Concrete raw retention in these source producers is a latent retained-output/privacy defect. This is not evidence of an actual current hosted selection, execution or exposure of these five affected producers."
+  },
+  "synthetic_evidence": {
+    "runner": {
+      "bytes": 18907,
+      "sha256": "5245ccb926e5853fa00b9333106c50b708a0d67272f0e66f6584d0e8e8977263"
+    },
+    "supervisor": {
+      "bytes": 8688,
+      "sha256": "4e93167a303afc215e5d7c6c5e0c87cab507b97fa5bbe864dbd29954a2d15373"
+    },
+    "test_inputs": {
+      "bytes": 6307,
+      "sha256": "bbad06e9ffe7466461719018fdc4fad7c20b02298cea43126eca61de996c43cc"
+    },
+    "test_plan": {
+      "bytes": 2165,
+      "sha256": "887726834aeab0c7204eae8babb2a395a8a4d8dd59e5f1030ecd5e7396d628f9"
+    },
+    "test_input_files": 31,
+    "all_test_inputs_exact": true,
+    "actual_existing_scope": "Original collect() and original JSON writer on five exact source bodies, with explicit reference-authentication/HTTPS/TLS/clock/timer doubles and isolated output paths. main() is not run. Imports occur under a non-main module name; no live archive request, native Git/authenticator, codec or archive inspection is claimed.",
+    "RED": {
+      "result_sha256": "e1a6cfd3892ec3dec5899d075835f835f064cee2645c7bbb3df73084a6fc79e3",
+      "result_bytes": 101880,
+      "methods": 9,
+      "scenarios": 32,
+      "failures": 5,
+      "errors": 0,
+      "skips": 0,
+      "failure_methods": [
+        "__main__.PrivacyControls.test_nghttp2_diagnostic_raw_value_omitted",
+        "__main__.PrivacyControls.test_xz_gcp_raw_value_omitted",
+        "__main__.PrivacyControls.test_xz_mac_raw_value_omitted",
+        "__main__.PrivacyControls.test_zstd_gcp_raw_value_omitted",
+        "__main__.PrivacyControls.test_zstd_mac_raw_value_omitted"
+      ],
+      "case_files_checked": 225,
+      "all_case_file_hashes_exact": true,
+      "all_scenario_sources_exact": true,
+      "all_original_serialized_receipt_bindings_match": true,
+      "case_JSON_raw_location_keys": 15,
+      "case_files_with_synthetic_marker": 5,
+      "execution": {
+        "stage": "red",
+        "started_at": "2026-12-13T05:59:07.220518+00:00",
+        "signals": [],
+        "supervisor_ownership_scope": "one actually launched Python child/private session; no descendant claim",
+        "launched_pid": 6,
+        "observed_pgid": 6,
+        "returncode": 1,
+        "child_reaped": true,
+        "timed_out": false,
+        "input_hashes_unchanged": true,
+        "result_sha256": "e1a6cfd3892ec3dec5899d075835f835f064cee2645c7bbb3df73084a6fc79e3",
+        "stdout_sha256": "e5ccfefd57ddb956029464e0b0cf1f9f82758d4277c41fcf957316c89d8d60df",
+        "stderr_sha256": "869ae11caa040c6c3cd54372d0dace981952341c22fff4f81d7cc82165886df6",
+        "observed_parent_peak_RSS_bytes": 42598400,
+        "observed_child_peak_RSS_bytes": 42598400,
+        "conservative_peak_RSS_sum_bytes": 85196800,
+        "all_runtime_evidence_mirrored_before_final_measurement": true,
+        "combined_owned_allocated_bytes_after_mirror": 4009984,
+        "finished_at": "2026-12-13T05:59:07.715575+00:00",
+        "elapsed_seconds_after_process_hash_disk_and_mirror_closure": 0.49507001600431977,
+        "status": "EXPECTED_RED_REPRODUCED",
+        "elapsed_seconds_at_terminal_record": 0.49507418100256473,
+        "uninterruptible_OS_calls_have_no_universal_hard_deadline_guarantee": true
+      }
+    },
+    "GREEN": {
+      "result_sha256": "874cb650bd37d0a44eae86407af4df6d6b05c73beae91228ab21cb8f3be08a92",
+      "result_bytes": 102009,
+      "methods": 9,
+      "scenarios": 32,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "case_files_checked": 225,
+      "all_case_file_hashes_exact": true,
+      "all_scenario_sources_exact": true,
+      "all_original_serialized_receipt_bindings_match": true,
+      "case_JSON_raw_location_keys": 0,
+      "case_files_with_synthetic_marker": 0,
+      "execution": {
+        "stage": "green",
+        "started_at": "2026-12-13T05:59:14.841034+00:00",
+        "signals": [],
+        "supervisor_ownership_scope": "one actually launched Python child/private session; no descendant claim",
+        "launched_pid": 6,
+        "observed_pgid": 6,
+        "returncode": 0,
+        "child_reaped": true,
+        "timed_out": false,
+        "input_hashes_unchanged": true,
+        "result_sha256": "874cb650bd37d0a44eae86407af4df6d6b05c73beae91228ab21cb8f3be08a92",
+        "stdout_sha256": "e311e7be48c72880d178d41a32617a35ef507596a782c30daeb19eb315f60207",
+        "stderr_sha256": "b7dc63c0ef7e35aad04234afad00509604ac5c1d3984194b9b96c9acb2461573",
+        "observed_parent_peak_RSS_bytes": 42598400,
+        "observed_child_peak_RSS_bytes": 42598400,
+        "conservative_peak_RSS_sum_bytes": 85196800,
+        "all_runtime_evidence_mirrored_before_final_measurement": true,
+        "combined_owned_allocated_bytes_after_mirror": 6414336,
+        "finished_at": "2026-12-13T05:59:15.345327+00:00",
+        "elapsed_seconds_after_process_hash_disk_and_mirror_closure": 0.5043067539954791,
+        "status": "SYNTHETIC_SOURCE_PASS",
+        "elapsed_seconds_at_terminal_record": 0.50431087299512,
+        "uninterruptible_OS_calls_have_no_universal_hard_deadline_guarantee": true
+      }
+    },
+    "all_thirty_two_pair_semantics_exact": true,
+    "pair_comparison_keys": [
+      "profile",
+      "scenario",
+      "failure",
+      "receipt_status",
+      "request_events",
+      "connections_closed",
+      "response_read_calls",
+      "timer_calls",
+      "authentication_stub_calls",
+      "trace_present",
+      "real_network_attempts",
+      "process_launch_attempts"
+    ],
+    "paired_scenarios": [
+      {
+        "profile": "nghttp2",
+        "scenario": "private-location",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "private-location",
+        "exact": true
+      },
+      {
+        "profile": "xz_mac",
+        "scenario": "private-location",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "private-location",
+        "exact": true
+      },
+      {
+        "profile": "zstd_mac",
+        "scenario": "private-location",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "header-cap",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "header-cap",
+        "exact": true
+      },
+      {
+        "profile": "nghttp2",
+        "scenario": "header-cap",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "archive-cap",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "deadline",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "archive-cap",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "deadline",
+        "exact": true
+      },
+      {
+        "profile": "nghttp2",
+        "scenario": "no-location",
+        "exact": true
+      },
+      {
+        "profile": "nghttp2",
+        "scenario": "multiple",
+        "exact": true
+      },
+      {
+        "profile": "nghttp2",
+        "scenario": "oversize",
+        "exact": true
+      },
+      {
+        "profile": "nghttp2",
+        "scenario": "http200",
+        "exact": true
+      },
+      {
+        "profile": "nghttp2",
+        "scenario": "duplicate-length",
+        "exact": true
+      },
+      {
+        "profile": "nghttp2",
+        "scenario": "invalid-length",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "missing",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "multiple",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "empty",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "nonascii",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "oversize",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "second302",
+        "exact": true
+      },
+      {
+        "profile": "xz_gcp",
+        "scenario": "allowed-then-checksum",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "missing",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "multiple",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "empty",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "nonascii",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "oversize",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "second302",
+        "exact": true
+      },
+      {
+        "profile": "zstd_gcp",
+        "scenario": "allowed-then-checksum",
+        "exact": true
+      }
+    ],
+    "both_stage_stdout_summaries_match_full_results": true,
+    "both_stage_stdout_stderr_result_execution_hashes_exact": true,
+    "both_entry_capacity_source_runner_supervisor_input_bindings_exact": true,
+    "no_synthetic_marker_in_both_stage_stderr": true,
+    "runtime_limits_scope": "The retained supervisor records a20s monitored child/work/closure interval after entry preparation,15s work/5s cleanup,512MiB address-space and conservative parent-plus-child peak RSS, and32MiB combined owned storage. Recorded post-process/hash/disk/mirror intervals are about0.495s RED and0.504s GREEN. No universal hard deadline for uninterruptible calls or whole-host descendant absence is claimed.",
+    "terminal_scope": "Execution records retain actual child return1 for expectedRED and0 forGREEN, child reaped, no signals/timeouts, unchanged input hashes and mirrored evidence. The supervisor itself is separate from the collector; this does not prove real collector transport or product acceptance.",
+    "main_stdout_and_finalizer_limit": "Guy's harness captures collect stdout/stderr and serializes the actual receipt object with the original writer; original main stdout/finalizer was not executed. Source review checks the unchanged main error/public serialization path. Full-main synthetic coverage is separately described only in Nevo's Brotli receipt, not transferred as executed coverage for these five files."
+  },
+  "review_actions": {
+    "candidate_or_harness_executed_by_reviewer": false,
+    "network_collection": false,
+    "source_mutation_by_reviewer": false,
+    "method": "Static exact-source/AST/inverse/diff/blob checks and read-only verification of31 input files plus450 recorded case files, actual entry/terminal records, stdout/stderr and paired scenario results."
+  },
+  "acceptance_boundaries": {
+    "SOURCE_REVIEW": "PASS for exact publication manifest37452245 and retained synthetic controls only",
+    "SYNTHETIC_SOURCE_CONTROLS": "GREEN9 methods/32scenarios; recorded expectedRED5privacy failures",
+    "BUILD": "NOT_RUN",
+    "NATIVE_PRODUCT": "NOT_RUN",
+    "PHYSICAL": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "new_custody_rows": 0,
+    "current_custody_context": "243/266; G0/G1/G6 open",
+    "actual_current_resource_admission": false,
+    "public_release_of_complete_artifact_set": false
+  },
+  "next_owner_action": "Matan may publish these exact accepted twelve file identities and peer evidence. Any future collector/plan/source-pack/workflow or outer must bind the genuine successor source and actual existing-authority admission; no new request or host allocation is implied."
+}

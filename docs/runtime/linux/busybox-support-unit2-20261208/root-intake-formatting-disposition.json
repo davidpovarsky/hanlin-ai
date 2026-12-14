@@ -1,0 +1,63 @@
+{
+  "collectorOrNetworkRepeated": false,
+  "disposition": "Retain exact authenticated upstream source and frozen correction patch bytes; do not normalize evidence",
+  "firstIntakeCommitAttempt": "Stopped before commit because ordinary whitespace check inspected preserved source/patch bytes",
+  "observedAtUTC": "2026-12-08T21:35:24.088206+00:00",
+  "originalCheckExit": 2,
+  "originalCheckStdout": "docs/runtime/linux/busybox-support-unit2-20261208/decoded-bound-correction.diff:6: trailing whitespace.\n+ \ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/02-acpid.initd/decoded-source.txt:15: new blank line at EOF.\ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/04-bbsuid.c/decoded-source.txt:5: trailing whitespace.\n+ * This program is free software; you can redistribute it and/or modify it \ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/04-bbsuid.c/decoded-source.txt:107: new blank line at EOF.\ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/10-dnsd.initd/decoded-source.txt:13: new blank line at EOF.\ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/13-inetd.initd/decoded-source.txt:13: new blank line at EOF.\ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/18-mdev.initd/decoded-source.txt:39: trailing whitespace.\n+\teend \ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/22-rdate.initd/decoded-source.txt:18: new blank line at EOF.\ndocs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/29-watchdog.confd/decoded-source.txt:3: new blank line at EOF.\n",
+  "originalCheckStdoutSHA256": "6f0bbf849e489e36b09e97b27e0f5aa32f7cf45d04038e20b34cd5d693d57a10",
+  "otherStagedPaths": 219,
+  "otherStagedWhitespaceCheckExit": 0,
+  "preservedOriginalPaths": [
+    {
+      "bytes": 2274,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/decoded-bound-correction.diff",
+      "sha256": "e4e8859e5417716c4f81d7f35c5437fd36dc755667699ffaf4c375208d2b0372"
+    },
+    {
+      "bytes": 267,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/02-acpid.initd/decoded-source.txt",
+      "sha256": "e9a57d04084733e20b57c4f17e94e8d277ef42f2836f33d96be1250e9672b2a8"
+    },
+    {
+      "bytes": 2182,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/04-bbsuid.c/decoded-source.txt",
+      "sha256": "99f6275a53a4005d8f03d87e5361699419b33a52b2b2e2fe1c45e90ab6d51f58"
+    },
+    {
+      "bytes": 198,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/10-dnsd.initd/decoded-source.txt",
+      "sha256": "4a2b86475c9a3e06729265093cfc71711575089472b68671fe59158999f829c3"
+    },
+    {
+      "bytes": 216,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/13-inetd.initd/decoded-source.txt",
+      "sha256": "bc35f55a9cb9930f5ffbde4cd93037b29a384b155a45a9bd1e1c7ea0a9139138"
+    },
+    {
+      "bytes": 745,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/18-mdev.initd/decoded-source.txt",
+      "sha256": "754d37775157f138ed8834e041765ee6aed3a14915a783be480d1f34a6d5783d"
+    },
+    {
+      "bytes": 253,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/22-rdate.initd/decoded-source.txt",
+      "sha256": "0c6eb4dc269386472f475cf9c549ba53b73aa33f044fbfb3b6bc6dd2574bb341"
+    },
+    {
+      "bytes": 40,
+      "matchesFrozenOriginal": true,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/requests/29-watchdog.confd/decoded-source.txt",
+      "sha256": "77f6f9069afdbb477a7e822aa2c7265d64fd22fdd9338bb3beb0cee901d202ce"
+    }
+  ],
+  "schema": 1,
+  "sourceDataChanged": false
+}

@@ -1,0 +1,11 @@
+--- f6b6d1ef6fbee3762b780b9c0b18a399c5f66055:docs/runtime/linux/ada-gcp-source-20261209/collect_ada_source.py
++++ docs/runtime/linux/ada-gcp-source-20261209/collect_ada_source.py
+@@ -566,7 +566,7 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():

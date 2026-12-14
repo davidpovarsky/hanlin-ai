@@ -1,0 +1,9 @@
+{
+  "cause": "Initial local reader assumed the periodic memory observation exists in every resource row. Actual recorded schema includes rows without that optional observation.",
+  "correction": "Derived memory min/max/count only from actual recorded memory observations; RSS/allocation/disk sample counts remain all recorded rows.",
+  "initial_reader_error": "KeyError: 'memory_pressure'",
+  "raw_observations_modified": false,
+  "runtime_reexecuted": false,
+  "schema": 1,
+  "scope": "Local post-terminal text analysis only; no native/resource sampling replay"
+}

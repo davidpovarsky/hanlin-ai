@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-08T13:46:52.452695+00:00",
+  "exit": 0,
+  "host": "macOS owner-isolated control suite",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_rehearsal"
+  ],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "f87ce8b663cbbe053e57311e942e3cc41a2e976e28e5ef33dfa3a38bc8432a83",
+  "codeSHA256": {
+    "run_poc.py": "2147667099300264f9cdf9c2973deaf36c74323e918cc00311f2b14fff23c4fe",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "test_rehearsal.py": "65eb5d8f19ce142d52454d17942575a67ee275820d1eb4b720364533a5d8567f"
+  },
+  "nativeAcceptance": false
+}

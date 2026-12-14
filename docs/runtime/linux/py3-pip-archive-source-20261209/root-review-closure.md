@@ -1,0 +1,7 @@
+# Original py3-pip archive source and outer accepted
+
+Root read the complete frozen collector, plan, closed independent review and complete original-derived outer. Eleven exact source files, two peer files and seven safe outer-preparation files are accepted by exact Git bytes and manifests. Fourteen original helper definitions and all parser, transport and budgets remain unchanged. The complete recipe token has exactly two substitutions of the same fixed26.2.1 version. The two installed package identities and both checksum rows remain bound.
+
+The certifi patch was already accepted and remains excluded from retrieval, application and counting. The named-tag URL is not proof of an immutable upstream Git revision. Original first-response policy and caps may refuse this first operation. No npm-specific LICENSE guard or full-notice claim is added. Current234 of266/32 unresolved and all historical pending labels remain unchanged. SQLite has a successful original closeout, but its one prospective custody row still awaits independent result review and root intake.
+
+Fresh source, output ownership and160MiB free-space admission remain separate prerequisites for one original request. Raw operational outer/delta, reader and truncation history stay private. The first source-read response was truncated; complete frozen source, peer and outer inputs were bound without repeating an audit, original request or collector operation. No retry, cap change, product, security, legal or distribution acceptance is granted.

@@ -1,0 +1,46 @@
+{
+  "afterAuthoringScript": {
+    "bytes": 31845,
+    "sha256": "cdf7cea3228d163db4bb73aa693ab420eb7ff6a419e1db6e92df227333d75e36"
+  },
+  "beforeAuthoringScript": {
+    "bytes": 31846,
+    "sha256": "210dd8ef1760b1be113dee4f704c4784d9658337a62e2b9e47da0269b016ff7d"
+  },
+  "collectorChanges": 0,
+  "disposition": "The first source freeze stopped because prepare_profiles.py had one extra terminal blank line. Removed only that extra EOF newline and updated its self-hash/manifest. Collector, plan, specification and reference bytes are unchanged.",
+  "firstSourceFreezeAttempt": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_091667e0ed284550bc1d51df2bcf7a2a/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.37,
+    "hub_request_id": "hreq_107fb846f6c24d48",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_091667e0ed284550bc1d51df2bcf7a2a/script.py\", line 32, in <module>\n    git('diff','--cached','--check','--',*[str(p.relative_to(w)) for p in files if p.suffix!='.patch'])\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_091667e0ed284550bc1d51df2bcf7a2a/script.py\", line 7, in git\n    def git(*a,data=None):return subprocess.run(['git','--no-optional-locks','-C',str(w),*a],input=data,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15).stdout\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 528, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '--no-optional-locks', '-C', '/Users/m1/builds/hanlin-linux-ci-controls-ff770f81', 'diff', '--cached', '--check', '--', 'docs/runtime/linux/libffi-python-brotli-source-20261209/README.md', 'docs/runtime/linux/libffi-python-brotli-source-20261209/batch-plan.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py', 'docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/plan.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/reference-bindings.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/reuse-analysis.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/source-scope.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/specification.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/cumulative-custody-binding.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collect_support.py', 'docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/plan.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/reference-bindings.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/reuse-analysis.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/source-scope.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/specification.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/manifest.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/preparation.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/prepare_profiles.py', 'docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collect_support.py', 'docs/runtime/linux/libffi-python-brotli-source-20261209/python3/plan.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/python3/reference-bindings.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/python3/reuse-analysis.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/python3/source-scope.json', 'docs/runtime/linux/libffi-python-brotli-source-20261209/python3/specification.json']' returned non-zero exit status 2.",
+    "returncode": 1,
+    "sudo": false
+  },
+  "preparationManifestBeforeSHA256": "6b0f368c2d5895bf803f3d695a93aaf4bdc886d115c230525b067acdcb9ffbd0",
+  "requests": 0,
+  "schema": 1,
+  "scope": "Source-authoring metadata only; no collector or operation was executed.",
+  "scopedFormattingObservation": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_b9c4c249e4dc46dd9b6255c90f613dd7/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.12,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"returncode\": 2, \"stdout\": \"docs/runtime/linux/libffi-python-brotli-source-20261209/prepare_profiles.py:387: new blank line at EOF.\\n\", \"stderr\": \"\", \"head\": \"f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92\", \"scopedStagedFileCount\": 28}",
+    "returncode": 0,
+    "sudo": false
+  },
+  "testsExecuted": 0
+}

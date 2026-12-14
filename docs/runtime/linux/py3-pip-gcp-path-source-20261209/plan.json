@@ -1,0 +1,170 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "GitAuthorityFileSubstitutionAllowed": false,
+  "MacCapacityAdmissionR1AndR2NotAdmittedPreserved": true,
+  "actualOperationAuthorized": false,
+  "actualOperationExecuted": false,
+  "actualOutputOrOuterProbed": false,
+  "alreadyAcceptedLocalInputsNotRecounted": [
+    {
+      "acceptedHistoricalTranche": {
+        "after": 117,
+        "before": 114
+      },
+      "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "bytes": 14603,
+      "canonicalLedger": {
+        "bytes": 6661,
+        "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+        "role": "priorLocalPipLedger",
+        "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+      },
+      "canonicalRootIntake": {
+        "bytes": 23422,
+        "gitBlobID": "66dd7bf9fdd10cd65ba66e18ae4ec8aef2da1bd9",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/root-intake.json",
+        "role": "priorLocalPipIntake",
+        "sha256": "b28768be702e3711b9b5830e80600b86823a3261260384b0ee96a6c9a3f16e43"
+      },
+      "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+      "identity": [
+        "py3-pip",
+        "certifi-cacert-2026.10.23.patch",
+        "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+      ],
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "retrievedOrRecountedByThisProfile": false,
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+    }
+  ],
+  "aportsRecipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+  "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+  "archiveFilename": "pip-26.2.1.tar.gz",
+  "automaticCapExpansion": false,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 33554432,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 268435456,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 2,
+    "maximumInventoryBytes": 8388608,
+    "maximumLocationBytes": 8192,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 402653184,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 1,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "collectorSHA256": "bdd951dc901afc667206d69491b1b5ce484c698171f03105a89c6573c37e8412",
+  "completeCorrespondingSource": false,
+  "current237Authority": {
+    "bytes": 10890,
+    "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "currentRootAcceptedRows": 237,
+  "currentRootUnresolvedRows": 29,
+  "currentTotalRows": 266,
+  "distributionAllowed": false,
+  "exactGitReferencesRequiredBeforeActual": true,
+  "expectedGCPRepository": "/mnt/development/projects/hanlin-linux-py3-pip-gcp-path-source-ff770f81",
+  "expectedRootDirectory": "pip-26.2.1",
+  "expectedSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+  "fallbacks": 0,
+  "freshGCPInputResourceOwnerAndTLSAdmissionRequired": true,
+  "historicalOriginalPipSourceAcceptedRows": 234,
+  "historicalSourceAcceptedRows": 235,
+  "initialURLAndExact302DestinationUnchanged": true,
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "py3-pip",
+      "version": "26.2.1-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "py3-pip-pyc",
+      "version": "26.2.1-r1"
+    }
+  ],
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "licenseClearance": false,
+  "maximumGETs": 2,
+  "maximumRedirects": 1,
+  "missingGitObjectAutoFetchDuringCollectorAllowed": false,
+  "newCustodyRows": 0,
+  "newTestsAuthored": 0,
+  "onlyCollectorChanges": [
+    "repository",
+    "prefix",
+    "output",
+    "unit"
+  ],
+  "originalCapacityPlanPath": "inherited-capacity-plan.json",
+  "originalCapacityPlanSHA256": "5a8893b3247d7ad11cfa1bff13fd84f61991359f106cb1eca3b3f42972b5e174",
+  "originalCapacitySourceCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+  "originalCapacitySourceSHA256": "d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245",
+  "originalPartialBodyFailurePreserved": true,
+  "originalReferenceBytesAndAuthenticatorUnchanged": true,
+  "originalSourceAndArchiveAreNotLinuxExecutableEnvironment": true,
+  "originalSourceVersion": "26.2.1",
+  "outerState": "NOT_AUTHORED_OR_EXECUTED; original outer binding follows closed source review",
+  "outputDirectory": "/mnt/development/projects/hanlin-linux-py3-pip-archive-ff770f81-gcp-r1",
+  "platformBoundary": "The original Python standard-library/Git reader is relocated for execution on x86_64 Linux. No ARM64 executable environment, package installation, product code or submodule is moved. Original aarch64 installed identities remain provenance, not host-execution claims.",
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/mnt/development/projects/hanlin-linux-py3-pip-archive-dispatch-ff770f81-gcp-r1",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "redirectPolicy": {
+    "LocationValueNormalization": false,
+    "allowedNextLocations": [
+      "https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1"
+    ],
+    "allowedRedirectStatus": 302,
+    "candidateNotObservedLocation": true,
+    "genericResolver": false,
+    "initialRecipeURLUnchanged": true,
+    "initialURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+    "maximumGETAttempts": 2,
+    "maximumLocationBytes": 8192,
+    "maximumRedirects": 1,
+    "privatePerHopTrace": true,
+    "rootPolicySHA256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6",
+    "secondRedirectAllowed": false,
+    "sharedTransportSeconds": 120
+  },
+  "referenceBindingsSHA256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806",
+  "retries": 0,
+  "rootPolicyPath": "root-fixed-redirect-policy.json",
+  "rootPolicySHA256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6",
+  "schema": 1,
+  "securityClearance": false,
+  "sourceBaseCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+  "sourcePrefix": "docs/runtime/linux/py3-pip-gcp-path-source-20261209",
+  "sourceToBinaryProof": false,
+  "state": "FROZEN_GCP_PATH_ONLY_SOURCE_PENDING_REVIEW_TRANSFER_AND_ROOT_ADMISSION",
+  "testDecision": "Four identity literals only; all original sixteen other definitions and imports remain exact, and main changes only its unit label. No duplicate tests of unchanged implementation. First separately admitted original GCP operation must still exercise its original complete input gate.",
+  "testsExecuted": 0,
+  "unit": "UNIT7_PY3_PIP_STRICT_REDIRECT_GCP_R1",
+  "url": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz"
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Reviewer saved-source reader only",
+  "initialFailure": "AssertionError on incorrect assumed29-file count before any output write",
+  "hubRequestId": "hreq_afe2b1758db049e4",
+  "correction": "Bound actual Git count below64 and bind exact parent-provided manifest/plan digests; reviewer validates manifest coverage separately.",
+  "actualCollectorOrRequestExecution": false
+}

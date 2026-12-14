@@ -1,0 +1,342 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualCollectionAuthorized": false,
+  "aportsRecipeSHA256": "49a612c42929ff12532525282be2e7bb2146b40321e170ca8c03ec6824de25be",
+  "aportsRevision": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+  "archiveFilename": "pcre2-10.49.tar.bz2",
+  "archiveFitWithinOriginalCapsEstablished": false,
+  "archiveReadsOrParses": 0,
+  "archiveRootObserved": false,
+  "authenticatorCalls": 0,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreCapsNotObservedSizes": true,
+  "buildInputCompletenessEstablished": false,
+  "bzip2CodecPolicy": {
+    "allowedHeaderBytes": [
+      "BZh1",
+      "BZh2",
+      "BZh3",
+      "BZh4",
+      "BZh5",
+      "BZh6",
+      "BZh7",
+      "BZh8",
+      "BZh9"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "authorship": "NEW_BZIP2_CODEC_IMPLEMENTATION_IN_ORIGINAL_COLLECTOR_INFRASTRUCTURE",
+    "bufferedTrailingBytesAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "compressedOverflowProbeBytes": 1,
+    "concatenatedStreamsAllowed": false,
+    "decoder": "bz2.BZ2Decompressor",
+    "decoderMemoryLimitBytes": null,
+    "decoderMemoryLimitImplemented": false,
+    "decoderWorkingMemoryQualification": "The new BZh1..BZh9 gate corresponds to the BZIP2 format100000..900000-byte block range. Root-read primary libbzip2 documentation estimates normal decoder algorithm memory as100000+4*blockSize (approximately3.7MB at maximum). This is not a hard allocator limit, Python/native total-RSS guarantee, selected-runtime observation, OS quota, or inherited64MiB XZ memlimit. Independent source peer and separate runtime admission remain required.",
+    "existingAuthenticationHTTPDeadlineTarPathLinkPaddingAndNoticeCodeChanged": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "BZIP2",
+    "hardProcessRAMQuotaImplemented": false,
+    "integrity": "Standard-library BZIP2 format/integrity checks must finish at EOF; not a cryptographic signature or distribution clearance.",
+    "invalidFormatOrIntegrity": "REFUSE",
+    "marginBytesUnchanged": 67108864,
+    "maximumCompressedBytesAccepted": 8388608,
+    "maximumExpandedBytesAccepted": 67108864,
+    "maximumInputChunkBytes": 65536,
+    "maximumOutputChunkBytes": 65536,
+    "maximumOwnedStorageBytesUnchanged": 100663296,
+    "originalXZImplementationChanged": false,
+    "packageEntryStatus": "UNBOUND",
+    "rootRAMForecastBytesUnchanged": 1073741824,
+    "rootRetainedPrimaryDocumentation": {
+      "headerBlockBytesMaximum": 900000,
+      "headerBlockBytesMinimum": 100000,
+      "libbzip2": "https://sourceware.org/bzip2/manual/manual.html",
+      "noInheritedXZMemlimit": true,
+      "normalDecoderMemoryAlgorithmEstimate": "100000 + 4 * blockSize bytes; approximately3700000 at the maximum format block size",
+      "notAPythonRSSGuaranteeOrOSQuota": true,
+      "observationBasis": "Root message; this author performed no web call",
+      "python": "https://docs.python.org/3/library/bz2.html",
+      "section": "2.5"
+    },
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unreadTrailingBytesAllowed": false
+  },
+  "bzip2CodecPolicyQualification": "Exact frozen infrastructure policy retains its historical NOT_RUN annotation; the later root-reported local synthetic result is separate evidence, not a changed policy or package admission.",
+  "bzip2CodecPolicySHA256": "592a9b31bcaacb43b31f05182cd16e54e1c5a5567e74395435e68401f760643b",
+  "closedOriginalPCRE2Source": {
+    "authorFreeze": {
+      "bytes": 3875,
+      "sha256": "a249a9f4547b770043a91071b59f932a0eac4a6ea20c4d34bf68315287297b06"
+    },
+    "collector": {
+      "bytes": 41376,
+      "sha256": "388a5208c585d48be3e55fcb3a4a3923111bedfa65efe3b728252ed3f295dc89"
+    },
+    "entry": {
+      "bytes": 4320,
+      "sha256": "d608d09afd00092b8bd2399e8e993a220dd7aca8e81f653d334d105f68e78445"
+    },
+    "peerFreeze": {
+      "bytes": 1634,
+      "sha256": "3f97fd19a856a13261199ecb95754990c884a0f3f8c41691b557a2b85aae59e5"
+    },
+    "plan": {
+      "bytes": 11231,
+      "sha256": "67d085b2622e925c722da46eadab6949e9fdcf9c61be23fab5f9cc8f81313222"
+    },
+    "referenceBindings": {
+      "bytes": 2729,
+      "sha256": "ceaa8ef20780c812d2855129d8ad133637e8673666b81d783bce2830900f0f36"
+    },
+    "sourcePeer": {
+      "bytes": 13198,
+      "sha256": "3223538b2851c4674f77d5ace629855f12e80d2e8c2ae129c715631542de219f"
+    }
+  },
+  "codecControlResultRootAttribution": {
+    "cases": 16,
+    "classification": "ROOT_REPORTED_SAVED_RESULT_NOT_REPLAYED_OR_REVIEWED_BY_THIS_AUTHOR",
+    "expectedRefusal": 11,
+    "harness": {
+      "bytes": 12671,
+      "sha256": "6c3c55f3d05e645e2bb64bf3a4f804a0e64d2679bde74e060856d2160fe9c3a1"
+    },
+    "outer": {
+      "bytes": 13740,
+      "sha256": "51a9a35c3a98b39bf80689045f22296ba51760d6e4807c90f4df9af16cd75ba2"
+    },
+    "packageAcceptanceOrAdmission": false,
+    "status": "PASS_LOCAL_BZIP2_CODEC_CONTROLS_ONLY",
+    "success": 5
+  },
+  "collectorSHA256": "e36a52f4b834d13a99e246631d0b511cb45baa2d7b5386d2aa6130ca762bbade",
+  "completeCorrespondingSource": false,
+  "declaredLicenseExpression": "BSD-3-Clause",
+  "declaredLicenseIsClearance": false,
+  "distributionAllowed": false,
+  "exactReferenceRecovery": {
+    "bytes": 627243,
+    "completeBodiesAvailableLocally": true,
+    "documents": 7,
+    "noAuthenticatorReexecution": true,
+    "originalReferenceBindings": {
+      "bytes": 2729,
+      "sha256": "ceaa8ef20780c812d2855129d8ad133637e8673666b81d783bce2830900f0f36"
+    }
+  },
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedInterpreter": null,
+  "expectedMacRepository": null,
+  "expectedRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "expectedRootDirectory": "pcre2-10.49",
+  "expectedRootObservation": "UNOBSERVED",
+  "expectedRootPolicySelection": "Root explicitly selected pcre2-10.49 as a filename-derived expectation. No archive observation is asserted.",
+  "expectedRootQualification": "EXACT_FILENAME_DERIVED_EXPECTATION",
+  "expectedRuntimeHost": null,
+  "expectedSHA512": "eb8351788a479cb24bcc263243d6a00d28cc7285f26901d7f6001826aba7f7171a5bb3e7c944725432df6f303c10a794fd3a398429483bf4c1104df3de159687",
+  "fixedLiteralSubstitutionCounts": {
+    "pkgverInSelectedURL": 2
+  },
+  "fixedSourcePolicySHA256": "847677ac49b4c8f7aa39cd1b7e0d9e4c994e50fa74b1b52eb6e71a2bcdc5abf1",
+  "futurePaths": "NOT_PROBED_OR_CREATED",
+  "genuineReferenceLeafObjectID": null,
+  "genuineReferenceObjectAvailability": "UNBOUND. Saved metadata bodies do not supply the exact native Git objects required by the original fourteen reads.",
+  "genuineReferenceObjectPayloadBytes": null,
+  "genuineReferencePackIdentity": null,
+  "genuineReferencePackObjectCount": null,
+  "historicalAuthorityFromOriginalDonor": {
+    "accepted": 239,
+    "basis": "Root-supplied authority; no Git or accepted-set query.",
+    "bytes": 13058,
+    "gitCommit": "0cb5442d12f70cbff0f66f53c07bd863a73c8d5f",
+    "newRows": 0,
+    "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/root-intake.json",
+    "sha256": "a8f973a50821971f4d550bf054ae1442c0dd9eab62adfd31ffddc9434441b70e",
+    "total": 266,
+    "unresolved": 27
+  },
+  "historicalAuthorityQualification": "Original Node239 donor record is preserved as historical evidence only; it is not the current custody vector.",
+  "historicalProfilesAndAttemptsQualification": "The original PCRE2 unbound profile, initial compatibility gap, root narrow semantic authorization, closed package peer and earlier codec history remain immutable. Prior package use stays UNKNOWN; this distinct hosted profile is NOT_RUN. No automatic retry or fallback and no first-ever package execution claim.",
+  "hostedBindingMechanismLineage": {
+    "fourLiteralJournal": {
+      "bytes": 2386,
+      "sha256": "bd1fb106b79bf6c0fcd68d133a18ab7dfffd0686368e8c784fb3385a32eec794"
+    },
+    "freeze": {
+      "bytes": 5131,
+      "sha256": "0dbca189e0de82d510a81893e78f0a882fe2373c5945e3a1ff66740e86fe3688"
+    },
+    "scope": "Existing fixed hosted namespace/interpreter/entry adaptation only; no new runner, policy or actual result.",
+    "sourcePeer": {
+      "bytes": 9709,
+      "sha256": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162"
+    }
+  },
+  "hostedInterpreterAndCodecQualification": "UNKNOWN. The declared /usr/bin/python3 must supply the unchanged top-level lzma import and function-local bz2 import. No capability import, installation or fallback occurred.",
+  "inactiveOriginalXZCodecPolicy": {
+    "allowedIntegrityChecks": [
+      "CRC32",
+      "CRC64",
+      "SHA256"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "anyTrailingBytesAllowed": false,
+    "checkNoneAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "concatenatedStreamsAllowed": false,
+    "decoder": "lzma.LZMADecompressor",
+    "decoderMemoryLimitBytes": 67108864,
+    "decoderMemoryLimitIsProcessRSSQuota": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "FORMAT_XZ",
+    "inputChunkBytes": 65536,
+    "integrityCheckMustBeSupportedByRuntime": true,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOutputChunkBytes": 65536,
+    "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+    "rawXZHeaderParser": false,
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unknownOrUnsupportedChecksAllowed": false
+  },
+  "inactiveOriginalXZQualification": "Original XZ function, import and policy constant remain byte-exact in the new source; this profile explicitly invokes BZIP2 only. Existing XZ and gzip profiles are untouched.",
+  "inheritedMacFieldsQualification": "Original Mac provenance, null expectedMacRepository and historical Node239 authority remain exact. The explicit hosted sourceRepository/expectedRepository and declared runtimeHostSelection govern this source binding; they are not an observed runtime.",
+  "inheritedPolicyQualification": "The byte-exact source-policy.json and BZIP2 policy retain their original unbound/historical annotations. This hosted plan and entry declare only the selected fixed source paths and interpreter. Root expectation, HTTP200-only single request, zero follow/retry, BZIP2 selection and every guard remain unchanged; no runtime acceptance or capability observation is inherited.",
+  "inheritedPreparationCountersQualification": "Original counters, null runtime fields and policy NOT_RUN annotations describe their frozen scope. This new preparation separately records fixed hosted source declarations without rewriting that history.",
+  "inheritedXZConstantAssertionQualification": "The unchanged XZ_DECODER_MEMORY_CAP == 64 * MIB source-constant assertion remains as an inherited invariant only. It is not passed to BZIP2 and does not impose or claim a BZIP2 decoder memory limit.",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "BSD-3-Clause",
+      "name": "pcre2",
+      "version": "10.49-r0"
+    }
+  ],
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "legalClearance": false,
+  "nativeExporterPrepared": false,
+  "networkRequestsExecuted": 0,
+  "newCodecControlsExecutedByThisAuthor": false,
+  "newCustodyRows": 0,
+  "newHostedControlsExecuted": false,
+  "noticeInventoryComplete": false,
+  "originalBuildDirectoryDeclarations": [],
+  "originalMacTemplate": {
+    "closedPeer": {
+      "bytes": 18520,
+      "sha256": "ce9f986e9bda81a3b204782923d37993d871ba05d47205e31f4977a396a4b3a7"
+    },
+    "collector": {
+      "bytes": 31938,
+      "sha256": "dcb268ed9bbcf6d5db62c332126c403a90e4a1e6b1dc8f47c55f3e9c8a5c6955"
+    },
+    "plan": {
+      "bytes": 7285,
+      "sha256": "2da79273eae140f59a795d6287b4adb662ad9dc9af4561af97102849e874e632"
+    }
+  },
+  "originalRecordNumericalLexemesPreserved": "Exact private seven-reference bytes are retained without reserialization.",
+  "outerPrepared": false,
+  "outerSourcePreparationState": "NOT_AUTHORED; root must separately reuse and bind the original UNIT7 hosted supervisor.",
+  "outputDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-execution-ff770f81-r1",
+  "packIdentity": null,
+  "plannedOwnedStorageAndMarginBytes": 167772160,
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-dispatch-ff770f81-r1",
+  "prospectiveExternalSentinelSeconds": 660,
+  "rawBuilddirDeclaration": null,
+  "rawRecipeSourceDeclaration": "source=\"https://github.com/PCRE2Project/pcre2/releases/download/pcre2-$pkgver/pcre2-$pkgver.tar.bz2\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "referenceBindingsSHA256": "ceaa8ef20780c812d2855129d8ad133637e8673666b81d783bce2830900f0f36",
+  "remainingRecipeInputsNotCollected": 0,
+  "resourceAdmission": "NOT_GRANTED_BY_SOURCE. Original fixed96MiB owned+64MiB margin/1GiB forecast and root admission policy unchanged.",
+  "rootAssignmentContext": {
+    "accepted": 243,
+    "newRows": 0,
+    "qualification": "Root-attributed source and custody context only; root must freshly bind the actual parent and runtime commit. No branch read, runtime qualification or authority update occurs here.",
+    "remaining": 23,
+    "sourceHead": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+    "total": 266
+  },
+  "rootContextAtPreparation": {
+    "accepted": 243,
+    "classification": "ROOT_MESSAGE_ATTRIBUTION_ONLY",
+    "newRows": 0,
+    "remaining": 23,
+    "sourceHead": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+    "total": 266
+  },
+  "rootRAMForecastBytes": 1073741824,
+  "rootSelectionDoesNotAuthorizeActual": true,
+  "routeSelection": "Root selected a distinct hosted source binding of the closed PCRE2 BZIP2 profile through the original hosted mechanism. This is a declaration only; no host admission or actual is authorized.",
+  "runtimeBindingRequiredBeforeExecution": true,
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimeSourceCommitBinding": "UNBOUND_PCRE2_HOSTED_SOURCE",
+  "schema": 1,
+  "selectedCodec": "BZIP2",
+  "selectedSourceParentContext": {
+    "commit": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+    "qualification": "Root-attributed source and custody context only; root must freshly bind the actual parent and runtime commit. No branch read, runtime qualification or authority update occurs here."
+  },
+  "sourceBaseAuthority": "PCRE2_HOSTED_SOURCE and its actual publication parent remain UNBOUND until root genuine publication. S7 is preparation context only.",
+  "sourceBaseCommit": null,
+  "sourceCodeExecuted": false,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourceFilename": "collect_pcre2_source.py",
+  "sourcePackagePriorArchiveUse": "UNKNOWN",
+  "sourcePrefix": "docs/runtime/linux/pcre2-source-ci-20261211",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "SOURCE_ONLY_PCRE2_BZIP2_INITIAL_HOSTED_PROFILE_NOT_RUN",
+  "staticLocalInputsNotCollected": 0,
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "unit": "UNIT7_PCRE2_ORIGINAL_BZIP2_SOURCE_ARCHIVE_HOSTED_R1",
+  "url": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2",
+  "wholeChecksumUniverseRows": 1,
+  "workflowCommit": null,
+  "xzControlsExecuted": false
+}

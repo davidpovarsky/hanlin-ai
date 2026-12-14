@@ -1,0 +1,51 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualPathsCreatedOrProbed": false,
+  "closedSourcePeer": {
+    "bytes": 31790,
+    "copiedHere": false,
+    "filename": "openssl-live-gcp-path-source-review.json",
+    "manifestSHA256": "13d1c7b768c792d1878c33b34249534df5ea06548ce0beb3a32cf95cf352856c",
+    "sha256": "fc8c78754beb6667fbcb3e4028a2ec8e6f352622200059b2a1d8ee86cce78686"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4822,
+    "sha256": "a95eca2a2a576d15a5da456b8a59006d4837740701e2ae7a31b461f71b566606"
+  },
+  "privateOuter": {
+    "bytes": 4584,
+    "sha256": "69116140e7e23299802d6ff80561fd35ccd91de2116ee728a40de2cf73458d96"
+  },
+  "schema": 1,
+  "sourceCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+  "sourceFiles": {
+    "collector": {
+      "bytes": 62081,
+      "commit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "gitBlobID": "86d85c2eff3715e4b73cc0fa21cafade473d2c3c",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/collect_openssl_source.py",
+      "sha256": "2eac6cebf176f66ed44ce4dba7dc0c2dee4cb472c1bc1b24245b6ba7f75e663a"
+    },
+    "delta": {
+      "bytes": 2824,
+      "commit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "gitBlobID": "e8896f29c79ca4005ec78bd9a59f6a9dd1a9b175",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "a120412f2e4fc861239fea6eba7bc0210fa2ac08d8fb9d30b752e3716043f8e3"
+    },
+    "plan": {
+      "bytes": 27658,
+      "commit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "gitBlobID": "4f98cf2f50f4fb627ffe9588776c3aab57d761d6",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/plan.json",
+      "sha256": "8dd53705d0714fb3e136a06c99ab790a48cd0ecd28ad58e2bbabb06a6d622be3"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 2596,
+    "sha256": "fcb9142823f7436b3059d06d9e5bcf90a980fbab85deb0a8315012d335f57f5a"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/openssl-live-gcp-path-source-20261209"
+}

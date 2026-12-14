@@ -1,0 +1,215 @@
+{
+  "assessedRoot": "161a15ff1a0c79f20b92ad1ae14003efaea0f5a7",
+  "distributionAllowed": false,
+  "fileCount": 34,
+  "files": [
+    {
+      "bytes": 3370,
+      "path": "README.md",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/README.md",
+      "sha256": "57fa67f10aa149b0d8839441f2f205f7066e9a280ccc1bae863f35fe07fc8177"
+    },
+    {
+      "bytes": 2598,
+      "path": "capture_coordination_r2.py",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/capture_coordination_r2.py",
+      "sha256": "1bb62aa88ab27afb5e53c4305645556f128086c7b6c2b57502c97e9d6e703874"
+    },
+    {
+      "bytes": 3947,
+      "path": "capture_refs.py",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/capture_refs.py",
+      "sha256": "95d2ae6bda747ca504952e840d8bec7cb45e5d2785585de6019ee698c80fbb44"
+    },
+    {
+      "bytes": 3699,
+      "path": "compare_incremental_sources.py",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/compare_incremental_sources.py",
+      "sha256": "6ea30e06c1181685282f1cd981efbdd2c41da2c62ee12acb2ecddbf5ee7a95bb"
+    },
+    {
+      "bytes": 2819,
+      "path": "compare_root_successor.py",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/compare_root_successor.py",
+      "sha256": "46f1fc99964cf140c1a8c97c09ecf0cd782b4d1ffdabe3541faa4fbf1341662b"
+    },
+    {
+      "bytes": 24999,
+      "path": "comparison-inputs.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/comparison-inputs.json",
+      "sha256": "1cfad640f736ddbdbcc00ca5098e0693ba493f0d26cf98e2ea944baa58b31b7a"
+    },
+    {
+      "bytes": 678,
+      "path": "coordination-access-failure.txt",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/coordination-access-failure.txt",
+      "sha256": "d50237e7b2394f127c2e970869dea12f3cc3a6ae4dbf22aecdd244d328555fd0"
+    },
+    {
+      "bytes": 10931,
+      "path": "coordination-public.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/coordination-public.json",
+      "sha256": "33ab66ec1b00f18cce8f5f5c7a3af942ba6949474645b9e0e2e78f0391dec7e3"
+    },
+    {
+      "bytes": 207,
+      "path": "gcp-private-custody.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/gcp-private-custody.json",
+      "sha256": "e63a05ad83f7820262b457f7973a49533b500e07b5e0f092f7ec2498e3cbfad1"
+    },
+    {
+      "bytes": 1039,
+      "path": "miniapps-fetch.command.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/miniapps-fetch.command.json",
+      "sha256": "efaa346cc81553ff8daccdbaeabef6fb5dfab5c8bc234b2100f3ebffca797849"
+    },
+    {
+      "bytes": 174,
+      "path": "miniapps-fetch.stderr",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/miniapps-fetch.stderr",
+      "sha256": "81ed77483c4b844e12623315d1cc3f1b8c0e57d94a80b885689487a70c573ff0"
+    },
+    {
+      "bytes": 0,
+      "path": "miniapps-fetch.stdout",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/miniapps-fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12546,
+      "path": "miniapps-incremental-paths.txt",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/miniapps-incremental-paths.txt",
+      "sha256": "9234fb3132971e7bd51d4449802909451173584056f955c587e8ab7c090b991a"
+    },
+    {
+      "bytes": 352,
+      "path": "miniapps-object-presence.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/miniapps-object-presence.json",
+      "sha256": "fa5cf02d14d47471a24fc92d5ac757e5d1c02324774be8083c8a7adca0ca9ceb"
+    },
+    {
+      "bytes": 4045,
+      "path": "observations.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/observations.json",
+      "sha256": "8cc1f2cec373b73ac954b2a696e0a06a7ec60bab1914a591b2bd9ab383f1a7af"
+    },
+    {
+      "bytes": 706,
+      "path": "official-application-ref.command.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-application-ref.command.json",
+      "sha256": "137c880c981f402ca611ee431a47f37170d2cbb158d453e50aaa5196647edc04"
+    },
+    {
+      "bytes": 0,
+      "path": "official-application-ref.stderr",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-application-ref.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 348,
+      "path": "official-application-ref.stdout",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-application-ref.stdout",
+      "sha256": "f5153e4623a52362c806c570dcbe46e18da9133a5aa6adbd298332e692c0eff1"
+    },
+    {
+      "bytes": 714,
+      "path": "official-kit-latest.command.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-kit-latest.command.json",
+      "sha256": "0c6a7641ecc7a6b790c756c37f549c555275614eb2bb52883208a679f992d6d7"
+    },
+    {
+      "bytes": 0,
+      "path": "official-kit-latest.stderr",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-kit-latest.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2052,
+      "path": "official-kit-latest.stdout",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-kit-latest.stdout",
+      "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+    },
+    {
+      "bytes": 786,
+      "path": "official-kit-refs.command.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-kit-refs.command.json",
+      "sha256": "0aa85c4a4e1fd2dfdd6309f53df1cf05aa64f6e8d049f0765db9f32d27d1ed81"
+    },
+    {
+      "bytes": 0,
+      "path": "official-kit-refs.stderr",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-kit-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 123,
+      "path": "official-kit-refs.stdout",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/official-kit-refs.stdout",
+      "sha256": "12cb6429ba15cac7c8cf3b4832b965f099c47d3d3ac9bf7ed35b463a104fdc4c"
+    },
+    {
+      "bytes": 91884,
+      "path": "owned-incremental-paths.txt",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/owned-incremental-paths.txt",
+      "sha256": "aaac6cbbe5b47a614be959be96671b4000c8a9aa6cc0115007a7d0ec7731ea3e"
+    },
+    {
+      "bytes": 93937,
+      "path": "owned-successor-incremental-paths.txt",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/owned-successor-incremental-paths.txt",
+      "sha256": "452a582c2fc9e6bcce38c0156fd50c45ecb966dfc512f850c09b7f8e304b8248"
+    },
+    {
+      "bytes": 0,
+      "path": "release-incremental-paths.txt",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/release-incremental-paths.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 405,
+      "path": "retention-observation.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/retention-observation.json",
+      "sha256": "026d65c22dfa5193040cd1da6fe818fa75a2539f13affefc2eafb807e82708c0"
+    },
+    {
+      "bytes": 11040,
+      "path": "root-successor-comparison.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/root-successor-comparison.json",
+      "sha256": "77c8dcc79525e5de993278dee9d1325b664fd1dd2cda7ef98a93720f9c328a21"
+    },
+    {
+      "bytes": 4804,
+      "path": "select_coordination.py",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/select_coordination.py",
+      "sha256": "b2c758aec147d32a2d98d84bcba19fb1bdd8975457136ce467f52b6a50baf855"
+    },
+    {
+      "bytes": 22394,
+      "path": "source-comparison.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/source-comparison.json",
+      "sha256": "046545823bf18672697ed8343a3eb9be5a84616a8b6511fd8ff34190b7a858cc"
+    },
+    {
+      "bytes": 980,
+      "path": "source-refs.command.json",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/source-refs.command.json",
+      "sha256": "a2e622e446c11bdab006070877837eac0e742b77acdacb1ed43ca7698ca769c0"
+    },
+    {
+      "bytes": 0,
+      "path": "source-refs.stderr",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/source-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 499,
+      "path": "source-refs.stdout",
+      "privateOrigin": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/source-refs.stdout",
+      "sha256": "9be182c6eea5d9bfdf2d83d448eae258f5c09d638493c1b4feb14c280a9f0b72"
+    }
+  ],
+  "productAcceptance": false,
+  "schema": 1,
+  "scope": "Safe incremental source/coordination evidence; full Heartbeat/inbox/private full path set excluded.",
+  "totalBytes": 302076
+}

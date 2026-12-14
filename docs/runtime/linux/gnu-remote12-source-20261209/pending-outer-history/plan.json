@@ -1,0 +1,56 @@
+{
+  "cleanupScope": "Original owned leader/session/group logic only; no new arbitrary-descendant or PID-start-time guarantee is added.",
+  "expectedSourceCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+  "independentCollectorReview": {
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-review-ff770f81/closed/gnu-remote12-source-review.json",
+    "sha256": null,
+    "status": "PENDING"
+  },
+  "noNewRunnerOrPackageEngine": true,
+  "order": [
+    "bash9",
+    "readline3"
+  ],
+  "originalCollectorBounds": {
+    "aggregateRawBytes": 8388608,
+    "closeoutSeconds": 30,
+    "expectedCounts": [
+      9,
+      3
+    ],
+    "maximumRequestsCeiling": 14,
+    "minimumFreeBytesPerProfile": 134217728,
+    "ownedBytesPerProfile": 67108864,
+    "perFileBytes": 1048576,
+    "requestSeconds": 20,
+    "workSeconds": 570
+  },
+  "originalOuterControls": {
+    "killGraceSeconds": 5,
+    "minimalEnvironmentUnchanged": true,
+    "newOwnedSessionAndGroup": true,
+    "nice": 19,
+    "processTimeoutSeconds": 600,
+    "retryCount": 0,
+    "sentinelEnvelopeSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "rootPrerequisites": [
+    "Actual independent source review closure and explicit binding of its exact bytes/hash in distinct frozen successor templates",
+    "Root review/intake of exact collector/spec/source/outer identities",
+    "Root's own fresh source/output/capacity checks at authorized dispatch",
+    "Bash9 closes before any Readline3 operation; no retry or automatic continuation",
+    "After each actual outer result, root must inspect the actual collector result and source/spec post-hash records; wrapper exit alone is not custody acceptance"
+  ],
+  "rootStartsNextOnlyAfterClosedFirstOutcome": true,
+  "schema": 1,
+  "serialOnly": true,
+  "sourceOnlyAccounting": {
+    "acceptedAtSource": 204,
+    "newAcceptedCustody": 0,
+    "pendingKey18Excluded": true,
+    "total": 266
+  },
+  "status": "SOURCE_ONLY_NOT_AUTHORIZED_TO_DISPATCH",
+  "templateReviewBindingCannotMatchASHA256": true
+}

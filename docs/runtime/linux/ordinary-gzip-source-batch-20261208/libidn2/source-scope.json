@@ -1,0 +1,77 @@
+{
+  "aportsRevision": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+  "archiveDeclaration": {
+    "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "declarationStartLine": 50,
+    "declaredSHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+    "filename": "libidn2-2.3.8.tar.gz",
+    "filenameHintOnly": "archive_filename_hint"
+  },
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "exactRecipe": {
+    "bytes": 1132,
+    "gitBlobID": "f83f454aa58d2c05fefb0b55f6fe65d5a6765b45",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/17-libidn2-main/APKBUILD",
+    "sha256": "b10c820249ffdf9eea4864bee27618a56163a297f06708362203d553de54a34a"
+  },
+  "expectedRootDirectoryIsAdmissionConstraintNotObservation": "libidn2-2.3.8",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "name": "libidn2",
+      "version": "2.3.8-r0"
+    }
+  ],
+  "limits": [
+    "Literal checksum-row coverage does not prove selected build inputs or complete corresponding source.",
+    "All other declared local inputs, build/toolchain/transitive dependencies and complete notice obligations remain open.",
+    "Recipe, shell, source, patches and control flow are not evaluated or executed."
+  ],
+  "networkRequests": 0,
+  "noticeSelection": "Original bounded LICENSE/COPYING/NOTICE/COPYRIGHT basename and exact root README rules, at least one candidate; actual names/contents/hashes unknown before collection.",
+  "originPackage": "libidn2",
+  "rawControlFlowHints": [],
+  "rawInitialSourceDeclaration": "source=\"https://ftp.gnu.org/gnu/libidn/libidn2-$pkgver.tar.gz\"",
+  "remainingRecipeInputCount": 0,
+  "remainingRecipeInputsNotFetched": [],
+  "retainedDependencyDeclarationsNotEvaluated": [
+    {
+      "endLine": 9,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "libunistring-dev",
+      "name": "makedepends",
+      "rawAssignmentOrFirstLine": "makedepends=\"libunistring-dev\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 9
+    },
+    {
+      "endLine": 10,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "diffutils",
+      "name": "checkdepends",
+      "rawAssignmentOrFirstLine": "checkdepends=\"diffutils\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 10
+    }
+  ],
+  "schema": 1,
+  "sourceExecuted": false,
+  "sourceVersionExpansion": {
+    "alternateURL": false,
+    "archiveVersion": "2.3.8",
+    "conditionalRecipeScopeEvaluated": false,
+    "operation": "Substitute the one retained literal pkgver into the exact original archive URL.",
+    "pkgverLiteral": "2.3.8",
+    "resultURL": "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz",
+    "shellEvaluated": false,
+    "sourceToken": "$pkgver",
+    "sourceURLTemplate": "https://ftp.gnu.org/gnu/libidn/libidn2-$pkgver.tar.gz"
+  },
+  "staticLocalInputsNotFetched": [],
+  "testsExecuted": 0
+}

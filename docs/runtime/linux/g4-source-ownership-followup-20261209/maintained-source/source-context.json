@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "scope": "Additive interpretation of the saved immutable source reads; no workflow/test dispatch",
+  "sourceReconciliation": {
+    "path": "reconciliation.json",
+    "sha256": "f43b0c49869de5a6a2e02bf664639067bc7cef72934618ad2c441375c75f12c7"
+  },
+  "newestObservedRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "previousQualifiedRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "entireHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "entireHostTreeEqual": true,
+  "repositoryIncrementalPaths": 57,
+  "hostIncrementalPaths": 0,
+  "allSixSelectedSourcesEqual": true,
+  "noRestagingRequired": true,
+  "workflowScope": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "interpretation": "The original 'Verify MCP host on pinned Node 24.5.0' step explicitly asserts v24.5.0, invokes prepare-runtime-host.sh, and exercises packaged Host integration. It is a broader original workflow path; it was not run here. Other jobs in the same file specify Node24.22.1 or22.17.0, so the whole workflow is not uniformly24.5."
+    },
+    {
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92",
+      "interpretation": "Original updater setup specifies24.5.0; its candidate branch separately selects24.5.0 and asserts the version before prepare-runtime-host.sh. Other verification tooling uses24.22.1. These source facts do not establish actual candidate or exact24.5 execution."
+    }
+  ],
+  "proposedCLI": {
+    "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+    "bytes": 1726,
+    "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+    "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+    "oldAndNewEqual": true,
+    "originalSourceSemantics": "One original test creates owned temporary files, resolves an extensionless script and a directory main with original Node resolution, executes both through ExecutionJobs in CLI mode, checks exact nonce/Hebrew output and requires MODULE_NOT_FOUND for an absent path. The generated filename postinstall.js is a local test fixture; no package-manager lifecycle script is invoked by this source inspection.",
+    "executed": false
+  },
+  "acceptance": {
+    "historicalTenDesktopHostPassesPreserved": true,
+    "newRuntimeTest": false,
+    "proposedCLIRuntime": false,
+    "exactDeclaredNode24_5Runtime": false,
+    "embeddedNode": false,
+    "SwiftBroker": false,
+    "product": false,
+    "device": false,
+    "performance": false,
+    "distribution": false
+  },
+  "rootHEADObservations": {
+    "after": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "before": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "noCheckoutOrHEADWriteByReviewer": true,
+    "unchangedDuringThisObservation": true
+  },
+  "noAdditionalGitOrNetworkDuringThisAddendum": true
+}

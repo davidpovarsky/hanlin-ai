@@ -1,0 +1,31 @@
+{
+  "command": [
+    "xcrun",
+    "swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/build",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache",
+    "--config-path",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-config",
+    "--security-path",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-security",
+    "-c",
+    "release",
+    "-j",
+    "2"
+  ],
+  "duration_seconds": 17.161123583,
+  "exit": 0,
+  "finished_at": "2026-12-08T13:48:43.788275+00:00",
+  "owned_pid": 3647,
+  "owned_process_group": 3647,
+  "started_at": "2026-12-08T13:48:26.627225+00:00",
+  "stderr_sha256": "cacf39425a642b4ef9c0c4d819d391fdd40fd8ff2240eb8d56da3451350e7acb",
+  "stdout_sha256": "fd37a94687956a135d081359dba853bce27ff85d1bc6097cdcce41f99e924042",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

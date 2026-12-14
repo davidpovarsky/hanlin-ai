@@ -1,0 +1,43 @@
+{
+  "allowed_untracked_ownership_marker": ".storage-pin",
+  "controller_revision": "ea6c895fca54ada0509859e9acfc695f1d0dde79",
+  "full_status_lines": [
+    "?? .storage-pin"
+  ],
+  "observed_head": "aee75dca479b48f1f740c422e7271c1ea529002a",
+  "source_files": {
+    "Scripts/Runtime/linux-poc/candidate_identity.py": {
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": {
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    "Scripts/Runtime/linux-poc/run_poc.py": {
+      "bytes": 25105,
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": {
+      "bytes": 8721,
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+    },
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": {
+      "bytes": 101,
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+    },
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": {
+      "bytes": 736,
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+    },
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": {
+      "bytes": 48084,
+      "sha256": "7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128"
+    },
+    "Scripts/Runtime/linux-poc/vmm_driver.py": {
+      "bytes": 35819,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    }
+  },
+  "specification_sha256": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7"
+}

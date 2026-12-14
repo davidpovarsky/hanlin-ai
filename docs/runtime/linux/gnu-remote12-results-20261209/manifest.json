@@ -1,0 +1,146 @@
+{
+  "files": [
+    {
+      "bytes": 3725,
+      "path": "README.md",
+      "sha256": "12a6562d398bca92e7cd8352abc7fd5171da20d590959ab8910a6bf1db0a9be2"
+    },
+    {
+      "bytes": 15031,
+      "path": "canonical-references.json",
+      "sha256": "52d9a0bcaee43df0689a5e0078e23473905d2cde1756578fc060e1dba13006b4"
+    },
+    {
+      "bytes": 21082,
+      "path": "capture-disposition.json",
+      "sha256": "97b6500223d00ea6633f3d49e8627d133539ff49a15aecd87ed2186ae1a1f572"
+    },
+    {
+      "bytes": 5036,
+      "path": "closure.json",
+      "sha256": "9da15478fdaa35bd45bc31b6515fe3b8cb9c46591be17ae64acf39fddf472403"
+    },
+    {
+      "bytes": 6812,
+      "path": "copy-map.json",
+      "sha256": "8bcc794c8ab4dd42f2c0cd658eb2677ea4f1bb1d6099dd8860443c5a3d781c85"
+    },
+    {
+      "bytes": 1077,
+      "path": "history-projection.json",
+      "sha256": "21ce04b9b7c184403961c413bd175f46a9e0e60f9ffffe2fb9a8b52ed345aee1"
+    },
+    {
+      "bytes": 18239,
+      "path": "ledger-delta.json",
+      "sha256": "28fedb266a6dbcb97131d86695f2699cf50b9b54a67ed25d415b07a2b3b8e3f8"
+    },
+    {
+      "bytes": 1531,
+      "path": "payloads/bash9/bash53-001",
+      "sha256": "1f608434364af86b9b45c8b0ea3fb3b165fb830d27697e6cdfc7ac17dee3287f"
+    },
+    {
+      "bytes": 2635,
+      "path": "payloads/bash9/bash53-002",
+      "sha256": "e385548a00130765ec7938a56fbdca52447ab41fabc95a25f19ade527e282001"
+    },
+    {
+      "bytes": 2683,
+      "path": "payloads/bash9/bash53-003",
+      "sha256": "f245d9c7dc3f5a20d84b53d249334747940936f09dc97e1dcb89fc3ab37d60ed"
+    },
+    {
+      "bytes": 1266,
+      "path": "payloads/bash9/bash53-004",
+      "sha256": "9591d245045529f32f0812f94180b9d9ce9023f5a765c039b852e5dfc99747d0"
+    },
+    {
+      "bytes": 1072,
+      "path": "payloads/bash9/bash53-005",
+      "sha256": "cca1ef52dbbf433bc98e33269b64b2c814028efe2538be1e2c9a377da90bc99d"
+    },
+    {
+      "bytes": 1346,
+      "path": "payloads/bash9/bash53-006",
+      "sha256": "29119addefed8eff91ae37fd51822c31780ee30d4a28376e96002706c995ff10"
+    },
+    {
+      "bytes": 1437,
+      "path": "payloads/bash9/bash53-007",
+      "sha256": "c0976bbfffa1453c7cfdd62058f206a318568ff2d690f5d4fa048793fa3eb299"
+    },
+    {
+      "bytes": 5717,
+      "path": "payloads/bash9/bash53-008",
+      "sha256": "097cd723cbfb8907674ac32214063a3fd85282657ec5b4e544d2c0f719653fb4"
+    },
+    {
+      "bytes": 2468,
+      "path": "payloads/bash9/bash53-009",
+      "sha256": "eee30fe78a4b0cb2fe20e010e00308899cfc613e0774ebb3c8557a1552f24f8c"
+    },
+    {
+      "bytes": 1846,
+      "path": "payloads/readline3/readline83-001.patch",
+      "sha256": "21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de"
+    },
+    {
+      "bytes": 1613,
+      "path": "payloads/readline3/readline83-002.patch",
+      "sha256": "e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472"
+    },
+    {
+      "bytes": 2284,
+      "path": "payloads/readline3/readline83-003.patch",
+      "sha256": "72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29"
+    },
+    {
+      "bytes": 901,
+      "path": "privacy-boundary.json",
+      "sha256": "7441de23f5faf3926e4d3de0145de1861624907760f5c25e3a7c4a4442095307"
+    },
+    {
+      "bytes": 21685,
+      "path": "private-record-identities.json",
+      "sha256": "c1f5fd54a44872084909a151a475ccee648294c39f1e4cc52fd0a4aad28c30a3"
+    },
+    {
+      "bytes": 4766,
+      "path": "profiles/bash9/operation.json",
+      "sha256": "27e70da66d733dbd2d75c2b597ae1fdbc7e125732391794ec7527f84f23128a9"
+    },
+    {
+      "bytes": 36605,
+      "path": "profiles/bash9/requests.json",
+      "sha256": "de4d3a1e96d804c841b9310f8f8903fc05991bae51f6eee380c463f3ba7cdba7"
+    },
+    {
+      "bytes": 1572,
+      "path": "profiles/bash9/summary.json",
+      "sha256": "2387b6f78bffb49b107e76785fe2426793cb7e2085885e46a3de24c41af6db48"
+    },
+    {
+      "bytes": 4780,
+      "path": "profiles/readline3/operation.json",
+      "sha256": "8dae302e7269a16a43045ed65d2273e732a748c7f270844effd821706db4a6d8"
+    },
+    {
+      "bytes": 12732,
+      "path": "profiles/readline3/requests.json",
+      "sha256": "740a05ef43382b1913b9b7bffac00be3813b5d62e0a73db24f245ab1cbe72405"
+    },
+    {
+      "bytes": 1578,
+      "path": "profiles/readline3/summary.json",
+      "sha256": "d6f920a642744b79800ccc3240c1f9dd37f03c50dc9633087b60064492ca83ef"
+    },
+    {
+      "bytes": 353619,
+      "path": "projection-bindings.json",
+      "sha256": "3318819ac2f519aeefcfaa4499847743bf6cf99c27f77119355a7085a2f55339"
+    }
+  ],
+  "schema": 1,
+  "scope": "Safe GNU12 result payloads; manifest itself excluded"
+}

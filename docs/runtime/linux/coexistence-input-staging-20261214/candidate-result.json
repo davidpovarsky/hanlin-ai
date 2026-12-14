@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cwd": "/workspace/scratch/30b7eebebda3/elad-linux/Scripts/Runtime/linux-poc/coexistence",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_input_staging.InputStagingTests.test_source_growth_during_preflight_hash_has_a_bounded_read",
+    "test_input_staging.InputStagingTests.test_source_growth_after_hash_never_writes_past_the_copy_budget",
+    "test_input_staging.InputStagingTests.test_interrupted_copy_removes_only_its_created_target",
+    "test_input_staging.InputStagingTests.test_source_identity_change_after_copy_removes_the_rejected_target",
+    "test_input_staging.InputStagingTests.test_copy_requires_exact_hash_and_never_overwrites",
+    "test_input_staging.InputStagingTests.test_copy_refuses_symlink_and_oversized_original"
+  ],
+  "sourceSHA256": "28efcb42aed4e57e9f211ec122df4b9bc2f57558ba5f182707733008ac9364ad",
+  "testsSHA256": "ac1c1de8aab9f2f32a595fa261db59837c5afd99491a610aab05ad493965bb29",
+  "exitCode": 0,
+  "methods": 6,
+  "failures": 0,
+  "errors": 0,
+  "toolChunkID": "78631e",
+  "output": "test_source_growth_during_preflight_hash_has_a_bounded_read (test_input_staging.InputStagingTests.test_source_growth_during_preflight_hash_has_a_bounded_read) ... ok\ntest_source_growth_after_hash_never_writes_past_the_copy_budget (test_input_staging.InputStagingTests.test_source_growth_after_hash_never_writes_past_the_copy_budget) ... ok\ntest_interrupted_copy_removes_only_its_created_target (test_input_staging.InputStagingTests.test_interrupted_copy_removes_only_its_created_target) ... ok\ntest_source_identity_change_after_copy_removes_the_rejected_target (test_input_staging.InputStagingTests.test_source_identity_change_after_copy_removes_the_rejected_target) ... ok\ntest_copy_requires_exact_hash_and_never_overwrites (test_input_staging.InputStagingTests.test_copy_requires_exact_hash_and_never_overwrites) ... ok\ntest_copy_refuses_symlink_and_oversized_original (test_input_staging.InputStagingTests.test_copy_refuses_symlink_and_oversized_original) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK\n"
+}

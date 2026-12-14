@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796763412.9401248,
+    "duration_s": 1.29,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T20:56:54.272523+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_9ce2631ddddc",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"actions\": [], \"argv\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/apk-tools-source-unit3-20261208/collect_apk_tools_source.py\", \"--execute-authorized-once\", \"--expected-commit\", \"06b029c46b85ee8beb28ff09cbd7e830a134c157\", \"--expected-plan-sha256\", \"294a0f217421c5e392e75a993574b68b0116fcbb301c042c9a4f0e49bac97d60\"], \"collector.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"collector.stdout\": {\"bytes\": 4534, \"sha256\": \"20500b245eea71d9a3f0d161230e555114c57cae0e7eaaa5303f271de4539f17\"}, \"collectorSHA256\": \"6e817f9b30604416f945ec2343fb94cc6a4d883e5054e7ad59b976f7cb7f5815\", \"cwd\": \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81\", \"elapsedSeconds\": 1.146937333, \"environment\": {\"GIT_CONFIG_GLOBAL\": \"/dev/null\", \"GIT_CONFIG_NOSYSTEM\": \"1\", \"GIT_TERMINAL_PROMPT\": \"0\", \"LANG\": \"C\", \"LC_ALL\": \"C\", \"PATH\": \"/usr/bin:/bin:/usr/sbin:/sbin\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONNOUSERSITE\": \"1\", \"TMPDIR\": \"/Users/m1/builds/hanlin-linux-apk-tools-unit3-dispatch-ff770f81/tmp\"}, \"exitCode\": 0, \"expectedCommit\": \"06b029c46b85ee8beb28ff09cbd7e830a134c157\", \"finishedUTC\": \"2026-12-08T20:56:54.267190+00:00\", \"killGraceSeconds\": 5, \"outerProcessDeadlineSeconds\": 600, \"ownedLeaderExited\": true, \"pgid\": 32646, \"pid\": 32646, \"planSHA256\": \"294a0f217421c5e392e75a993574b68b0116fcbb301c042c9a4f0e49bac97d60\", \"planUnchangedAfter\": true, \"retryCount\": 0, \"rootReviewSHA256\": \"f4b2fc1e6e0fcde842b024036cd082748e3bed89bcc43aa95eae6cf671f31e77\", \"schema\": 1, \"sourceUnchangedAfter\": true, \"startedUTC\": \"2026-12-08T20:56:53.120112+00:00\", \"terminationGraceSeconds\": 10, \"unit\": \"UNIT3_APK_TOOLS_ORIGINAL_SOURCE\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T20:56:52.985984+00:00",
+    "status": "succeeded",
+    "timeout_s": 640,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

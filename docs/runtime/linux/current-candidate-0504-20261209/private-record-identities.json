@@ -1,0 +1,140 @@
+{
+  "records": [
+    {
+      "bytes": 0,
+      "logicalRecord": "actual/activation-names.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 444,
+      "logicalRecord": "actual/activation-names.stdout.json",
+      "sha256": "54367940662f51c9416a29e7e38b9be452efb345e230dfb1cbc21076c443b890"
+    },
+    {
+      "bytes": 722,
+      "logicalRecord": "actual/activation-readiness.json",
+      "sha256": "83c50360ffe8f6c2e3893302a3eb6cbb6eb34b922a85d3f1d5a520e946f7fe8b"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "actual/app160-base.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 473,
+      "logicalRecord": "actual/app160-base.stdout.json",
+      "sha256": "0f13f034f2c005cf24530e78dadfd861c9d7405b71a15615112fc980d88d146a"
+    },
+    {
+      "bytes": 3704,
+      "logicalRecord": "actual/capture-source.py",
+      "sha256": "1e1365e041c9723bb6b9cfc96e2433099d04306587888b451de7e475291d5ee5"
+    },
+    {
+      "bytes": 1941,
+      "logicalRecord": "actual/current-gates.json",
+      "sha256": "4b569ee2145ca1823e710c3cd2d25e41d51eebe081e7da16094f0fbf62bd7b1d"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "actual/kit-0804-tag.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 384,
+      "logicalRecord": "actual/kit-0804-tag.stdout.json",
+      "sha256": "462d19bfcace7a9e9da8dfd1d52c7f8c28585fdc7170463262baa5d12597cc5b"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "actual/kit-binary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5464,
+      "logicalRecord": "actual/kit-binary.stdout.json",
+      "sha256": "93d08fe326b632aa38fc2f6051cf376395eced01cdf1dcbb8dc462337520d36b"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "actual/kit-latest.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2052,
+      "logicalRecord": "actual/kit-latest.stdout.json",
+      "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "actual/kit-main.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 354,
+      "logicalRecord": "actual/kit-main.stdout.json",
+      "sha256": "ba3b0eef89cf922aceed6a62e748dc21a432506dd2c70f2cf81a4b0eb8302fa1"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "actual/own-pr48.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24467,
+      "logicalRecord": "actual/own-pr48.stdout.json",
+      "sha256": "a60dc469279cc0c1a8f409756ba2d72d258bda7244d9e267bc2a7ade61104ec1"
+    },
+    {
+      "bytes": 2763,
+      "logicalRecord": "actual/request-records.json",
+      "sha256": "4348ae29b67d0125d29f0a89141b92495eef8831c54775ead24f7e6a09a822bc"
+    },
+    {
+      "bytes": 2656,
+      "logicalRecord": "actual/sentinel-job.json",
+      "sha256": "0dfbc87c66f25854525ef083fd8e70b66d650a4e0ff704a8168480ef87c43170"
+    },
+    {
+      "bytes": 3704,
+      "logicalRecord": "preparation/capture-source.py",
+      "sha256": "1e1365e041c9723bb6b9cfc96e2433099d04306587888b451de7e475291d5ee5"
+    },
+    {
+      "bytes": 2763,
+      "logicalRecord": "preparation/endpoint-input.json",
+      "sha256": "f5e99e7bd402b85c1bbb8a4bff0740ff7c8ae7999e562d73e1e92cb8a640f141"
+    },
+    {
+      "bytes": 966,
+      "logicalRecord": "preparation/manifest.json",
+      "sha256": "373cbf9358043e0124a58721da50fd463352ba1d2279bcb57e0842fdd753cde3"
+    },
+    {
+      "bytes": 3692,
+      "logicalRecord": "preparation/original-capture-source.py.txt",
+      "sha256": "8364fcac2037815c04db6afccdfd0275a1a00968ba148764dac4649385873749"
+    },
+    {
+      "bytes": 728,
+      "logicalRecord": "preparation/output-path-only.patch",
+      "sha256": "25c854531e3eaef6f91ab9fe5f0796de232dc05db2ef269290ae6023cf32ec0f"
+    },
+    {
+      "bytes": 3382,
+      "logicalRecord": "preparation/prepare-source.py",
+      "sha256": "6aef1ac04145674146acc6017c5ca04c632438e1aa729e6e61c3087abf085967"
+    },
+    {
+      "bytes": 1154,
+      "logicalRecord": "preparation/source-reuse.json",
+      "sha256": "2c7b06258fe6f98e6345d1ddf4ff57bd3594b140e0f2cc9311ccdfedf72361ef"
+    }
+  ],
+  "schema": 1,
+  "scope": "Logical labels and exact digest references only; original paths, job identifiers and raw content stay private.",
+  "snapshotIdentity": {
+    "bytes": 237098,
+    "sha256": "2928da3d1795eb8cf48b3d96554dde5507d9c7765d606f1e71cefb4ce3e2afef"
+  }
+}

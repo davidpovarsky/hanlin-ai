@@ -1,0 +1,39 @@
+{
+  "actualOperations": {
+    "archiveReads": 0,
+    "binaryRehashes": 0,
+    "capacityOrProcessOrDeviceProbes": 0,
+    "collectorImports": 0,
+    "collectorInvocations": 0,
+    "dryRuns": 0,
+    "keyOperations": 0,
+    "outputPathProbes": 0,
+    "packageOperations": 0,
+    "requests": 0,
+    "tests": 0
+  },
+  "authorQualificationReused": {
+    "manifestSHA256": "09df1219e51abe8bef48b57201d80684b996bfcc4b6ae63ee47a9c17c83e20e2",
+    "originalRecipeAPIOrSignatureChecksRepeated": false,
+    "qualifiedMapSHA256": "41b3c05c159d2fee91f54643cf50319ec4bbf927960af2d5137e084fdb9af192",
+    "qualifiedRecipeBindingsSHA256": "8a0986b0dce02c29059cbcf484cb05789a2a741840e1416dc08c200e60b39ba3",
+    "reportSHA256": "fd47d33851e09d1ad9c40eaa3931d71695b9f7ee1a4b5a7f2ee5a18a43f09aad"
+  },
+  "correctedSourceSnapshot": {
+    "bytes": 383385,
+    "sha256": "6788fddc0881761a0fe1f0726b85f7405ba40e757302c62638a3fe4e627ab9e9"
+  },
+  "executionAuthorizationGrantedByReviewer": false,
+  "initialSourceSnapshot": {
+    "bytes": 350750,
+    "sha256": "e03d03a9c9d64b8a32ff34558f4ad1b0180bcf892dc34f9382bb85306e44802d"
+  },
+  "privateCustodyManifest": {
+    "bytes": 3474,
+    "sha256": "bc6fc356f24d1bbb9a7a845ce6694214dcaa07665727705f34d3146e65e8229b"
+  },
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "Read-only static source review and immutable saved metadata correspondence.",
+  "sourceOrRootFilesChangedByReviewer": false
+}

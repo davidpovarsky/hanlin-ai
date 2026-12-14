@@ -1,0 +1,66 @@
+{
+  "runID": 48045992874,
+  "artifactID": 16161345769,
+  "artifactName": "linux-source-guest-48045992874-1",
+  "files": {
+    "apt-install.log": {
+      "sizeBytes": 5391,
+      "sha256": "e92f919323e7cc063b09906d08b432ae86bcbc4ccc33f67a932b5638940732fa"
+    },
+    "apt-update.log": {
+      "sizeBytes": 2081,
+      "sha256": "6c0acfdd018c620cb37eacfb803c67e8e4673d92ef99dfda68a89d065c80bc39"
+    },
+    "go-mod-verify.log": {
+      "sizeBytes": 21,
+      "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd"
+    },
+    "go-modules.json": {
+      "sizeBytes": 17054,
+      "sha256": "46117ccd83e11eefde28192916c668f4e899498083ab99a8183090443d326cfc"
+    },
+    "preflight.json": {
+      "sizeBytes": 1391,
+      "sha256": "2bd926f5b8625ab6abcb2a1f2d915e14063ab9902e97dd2c104b1e7274453784"
+    },
+    "preflight.log": {
+      "sizeBytes": 317,
+      "sha256": "c3dff8ff095f25114b53ef6d6d3b4820f3f309d5dd9b90169cb52103713beb46"
+    },
+    "producer.log": {
+      "sizeBytes": 10737,
+      "sha256": "8976def8fa26c3833f0b528023932e6856a57593881ee6bd3a34241a8f78ba99"
+    },
+    "receipt.json": {
+      "sizeBytes": 1672,
+      "sha256": "96e62bad0a3852a28b951c34eaec7154902d3568981592c9fb3d094921d13975"
+    },
+    "source/SwiptermKit-05619decd1b7af167232d589cbd9081931d2ad51.tar.gz": {
+      "sizeBytes": 882737,
+      "sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c"
+    },
+    "source/e2fsprogs-1.47.4.tar.xz": {
+      "sizeBytes": 7337236,
+      "sha256": "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b"
+    },
+    "source/notices/LICENSE": {
+      "sizeBytes": 776,
+      "sha256": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb"
+    },
+    "source/notices/VMM/deps/xz/COPYING": {
+      "sizeBytes": 3119,
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
+    },
+    "source/notices/VMM/deps/zstd/LICENSE": {
+      "sizeBytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    "toolchain.log": {
+      "sizeBytes": 41111,
+      "sha256": "536cf0e152fdd3b17be4b1a0e6840de78196a02350bbea1638f3590a3013769c"
+    }
+  },
+  "localEvidencePath": "/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48045992874/guest",
+  "producerPassed": true,
+  "stageAdmissionPassed": false
+}

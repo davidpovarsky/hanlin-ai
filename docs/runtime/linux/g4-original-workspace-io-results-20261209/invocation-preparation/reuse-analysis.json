@@ -1,0 +1,106 @@
+{
+  "NodeInvocations": 0,
+  "actualDirectoriesCreatedOrProbed": false,
+  "adaptedSHA256": "45f04d599bc7897e608d241c6b050364dc71ded3c588012db5286373bedfb875",
+  "allNonStringASTValuesUnchanged": true,
+  "baselineSHA256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f",
+  "callerSeconds": 200,
+  "capacityProcessDeviceNativeProbes": 0,
+  "changedStringLiteralCount": 4,
+  "changedStringLiterals": [
+    {
+      "after": "/Users/m1/builds/hanlin-linux-g4-node-workspace-io-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-g4-node-fetch-compatibility-ff770f81-r1",
+      "line": 3
+    },
+    {
+      "after": "conv-ff770f81be75451e8b0afb40f1d7e7da: original Workspace I/O alternate-version evidence; root-owned\n",
+      "before": "conv-ff770f81be75451e8b0afb40f1d7e7da: original Fetch compatibility alternate-version evidence; root-owned\n",
+      "line": 6
+    },
+    {
+      "after": "g4-node-workspace-io",
+      "before": "g4-node-fetch-compatibility",
+      "line": 8
+    },
+    {
+      "after": "ORIGINAL_NODE_HOST_WORKSPACE_IO_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "before": "ORIGINAL_NODE_HOST_FETCH_COMPATIBILITY_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "line": 48
+    }
+  ],
+  "commandSeconds": 180,
+  "controlASTUnchangedAfterStringNormalization": true,
+  "currentClosedReconciliationRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "exactEdits": [
+    {
+      "after": "work=Path('/Users/m1/builds/hanlin-linux-g4-node-workspace-io-ff770f81-r1')",
+      "before": "work=Path('/Users/m1/builds/hanlin-linux-g4-node-fetch-compatibility-ff770f81-r1')",
+      "reason": "fresh owned Workspace I/O work path"
+    },
+    {
+      "after": "original Workspace I/O alternate-version evidence; root-owned",
+      "before": "original Fetch compatibility alternate-version evidence; root-owned",
+      "reason": "distinct ownership description"
+    },
+    {
+      "after": "assert stem=='g4-node-workspace-io'",
+      "before": "assert stem=='g4-node-fetch-compatibility'",
+      "reason": "distinct operation stem"
+    },
+    {
+      "after": "ORIGINAL_NODE_HOST_WORKSPACE_IO_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "before": "ORIGINAL_NODE_HOST_FETCH_COMPATIBILITY_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "reason": "distinct operation label"
+    }
+  ],
+  "helperImports": 0,
+  "historicalFetchInvocationOrOutcomesMutated": false,
+  "importsByteIdentical": true,
+  "networkRequests": 0,
+  "newFreshnessObservation": false,
+  "originalHostOrFixtureOrGuardChanged": false,
+  "originalWorkerThreadFixture": true,
+  "plannedRootToolSeconds": 240,
+  "profileCopiedExactly": true,
+  "reconciliationAssertionUnchanged": true,
+  "retainedReferencesBound": [
+    {
+      "bytes": 7033,
+      "path": "/Users/m1/builds/hanlin-linux-g4-fetch-result-review-ff770f81/public/invocation-preparation/invocation.py",
+      "role": "Exact closed original Fetch invocation",
+      "sha256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f"
+    },
+    {
+      "bytes": 13058,
+      "path": "/Users/m1/builds/hanlin-linux-g4-workspace-io-source-review-ff770f81/closed/qualification.json",
+      "role": "Frozen Workspace I/O source qualification",
+      "sha256": "b35d47dc7b8f1120eda095d175152faa713cdca32420bd314af439db37a553a3"
+    },
+    {
+      "bytes": 1223,
+      "path": "/Users/m1/builds/hanlin-linux-g4-workspace-io-source-review-ff770f81/closed/proposed-profile.json",
+      "role": "Exact original qualified profile",
+      "sha256": "3f90eb2cafdf07b919b7f65d52aa0c39ca324bb203c04b4b0ab09449afd806f4"
+    },
+    {
+      "bytes": 2490,
+      "path": "/Users/m1/builds/hanlin-linux-g4-workspace-io-source-review-ff770f81/closed/manifest.json",
+      "role": "Frozen qualification manifest identity; discovery and review not repeated",
+      "sha256": "01dc8930e6e1ae65e9b3ac837eef5aaace416cda54515140b47c5b9e61ebc8f5"
+    }
+  ],
+  "rootMutation": false,
+  "schema": 1,
+  "status": "SOURCE_PREPARED_AWAITING_ROOT_PUBLICATION_REVIEW_AND_SEPARATE_AUTHORIZATION",
+  "tests": 0,
+  "topLevelTestCount": 2,
+  "wholeFunctionNamesUnchanged": [
+    "now",
+    "sha",
+    "write",
+    "bind_source",
+    "pending"
+  ],
+  "wholeFunctionsByteIdentical": true
+}

@@ -1,0 +1,56 @@
+{
+  "observations": [
+    {
+      "bytes": 18202,
+      "path": "../r6-source-read-observations/attributed-special-cases-corrected.json",
+      "sha256": "bac8dddd42c1a8232141b40e43a67a119bf02d06ae50b22c6e5ecceb1e9dd336"
+    },
+    {
+      "bytes": 1284,
+      "path": "../r6-source-read-observations/attributed-special-cases.json",
+      "sha256": "517f7e2b92c87270c0b2d4932e1779c2bf275efe8e89e81dfc6d7376fef45877"
+    },
+    {
+      "bytes": 42255,
+      "path": "../r6-source-read-observations/attributed-uniqueness-and-disposition.json",
+      "sha256": "a960b9011744340053607057cbdcd3db0d816f8d2fa9210fa01956f8321c2e0c"
+    },
+    {
+      "bytes": 8783,
+      "path": "../r6-source-read-observations/attributed-uniqueness-schema-read.json",
+      "sha256": "af1be6536925f12a5184f65b4d835d3020dabc9fbd2ac5bcfa68d2a3dc43c1a9"
+    },
+    {
+      "bytes": 15410,
+      "path": "../r6-source-read-observations/closed-preflight-readback.json",
+      "sha256": "4e1be25dc12b41d3f7df3ebf26f57a23c18dee9ffbb7d979790d9873824aacf9"
+    },
+    {
+      "bytes": 39122,
+      "path": "../r6-source-read-observations/controls-proof-and-git-parity.json",
+      "sha256": "ff331032311517028ca5977964abaed3db18bc4e63251591fbe84c9ba0f67b27"
+    },
+    {
+      "bytes": 68673,
+      "path": "../r6-source-read-observations/frozen-r6-source-and-proof.json",
+      "sha256": "1356e0cb6a37006f126ef846618cb517bddd580ef7a57794feb8a201aff4ac5e"
+    },
+    {
+      "bytes": 1638,
+      "path": "../r6-source-read-observations/single-preflight-execution.json",
+      "sha256": "7243806ffdf95b82ad825c3ec8ad6f8b3809bf214aaa8113d003ffc1e6f79ded"
+    }
+  ],
+  "preflightScript": {
+    "bytes": 9927,
+    "path": "../r6-preflight.py",
+    "sha256": "edcacf9b4737e2eaf831c129556ba907e6253cb978da1c38aa9725972ac3ba2d"
+  },
+  "review": {
+    "bytes": 35445,
+    "path": "r6-fetch-binding-source-review.json",
+    "sha256": "9e2628f2d128b2cd79c1e13a7510f9c97d5882c894c1489c6510bd53373657ae"
+  },
+  "schema": 1,
+  "scope": "Independent R6 frozen source review, raw read-only observations and the single read-only preflight; no R6 runtime execution"
+}

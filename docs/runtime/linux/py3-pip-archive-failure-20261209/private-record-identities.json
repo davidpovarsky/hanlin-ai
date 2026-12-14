@@ -1,0 +1,93 @@
+{
+  "rawOperationalRecordsCommitted": false,
+  "rawPathsPublished": false,
+  "records": [
+    {
+      "bytes": 2433,
+      "logicalLabel": "authorization.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "065d309811aaacb04621d027cee4997bc88c709fa61e660ebbd5c8ae3aa36cab"
+    },
+    {
+      "bytes": 0,
+      "logicalLabel": "collector.stderr",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4234,
+      "logicalLabel": "collector.stdout",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "1bd15fd2dbb07870b24732953631fed59037d71001f05665bac595327a1f1404"
+    },
+    {
+      "bytes": 1959,
+      "logicalLabel": "dispatch-result.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "4ade0fcc885de1e2184f0fe12bdf334cf3a9b336adcec6ec8985dd7a76e9e459"
+    },
+    {
+      "bytes": 1177,
+      "logicalLabel": "failed-capture-manifest.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "848c53894328b4fa335990ad9ce74df521e3eb9ab94c105a2b477efbc0cbf73e"
+    },
+    {
+      "bytes": 9223,
+      "logicalLabel": "frozen-plan.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+    },
+    {
+      "bytes": 218,
+      "logicalLabel": "one-request-marker.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "b7350d5489b51c3d427c3c078bd21390885b73dc8e17d5c11e7d75980971add8"
+    },
+    {
+      "bytes": 4734,
+      "logicalLabel": "receipt.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "aad3c6bc7e6398e7a4b3a31fe25038313a933ea0d776abf5361eb82ef37da034"
+    },
+    {
+      "bytes": 2725,
+      "logicalLabel": "reference-bindings.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    {
+      "bytes": 1636,
+      "logicalLabel": "root-closeout.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "c4c7c00a29c612da6b58fb3966e203a1f655272452e3c523aed0b6063453e38d"
+    },
+    {
+      "bytes": 2429,
+      "logicalLabel": "sentinel-job.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "55c4d615bba75a467c073a85080be1d03a7452c66951351974618ab5160a0bad"
+    },
+    {
+      "authorReopened": false,
+      "bytes": 0,
+      "logicalLabel": "response-body.bin",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_ZERO_LENGTH_ARTIFACT_IDENTITY_FROM_ORIGINAL_RECEIPT_AND_ROOT_MANIFEST",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema": 1,
+  "zeroLengthArtifactNotArchiveAcceptance": true
+}

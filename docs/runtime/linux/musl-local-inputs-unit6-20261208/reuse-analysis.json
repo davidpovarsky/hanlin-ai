@@ -1,0 +1,42 @@
+{
+  "addedOrRemovedDefinitions": [],
+  "baselineCommit": "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+  "baselinePath": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py",
+  "baselineSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+  "changeScope": [
+    "Exact original musl ref/path/SHA and14-name allowlist instead of BusyBox30.",
+    "Validate retained recipe authentication, literal package/source declaration and15 original checksum rows; exclude the archive.",
+    "Preserve original request/authentication/byte caps, timers, credentials policy, failure closure and main dispatch.",
+    "Change only unit/origin/count/receipt labels and metadata within run."
+  ],
+  "changedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "collectorImportedOrExecuted": false,
+  "collectorSHA256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+  "proofMethod": "Read-only Python AST parse/comparison; neither collector imported or invoked.",
+  "schema": 1,
+  "testsExecuted": 0,
+  "unchangedDefinitions": [
+    "StopOperation",
+    "DeadlineExceeded",
+    "require",
+    "sha",
+    "now",
+    "encoded",
+    "unique_json",
+    "EvidenceWriter",
+    "save",
+    "url_for",
+    "NoRedirect",
+    "deadline_signal",
+    "cancellation_signal",
+    "arm",
+    "immutable_blob",
+    "authenticate_api",
+    "request_once",
+    "main"
+  ],
+  "unchangedTopLevelDefinitionCount": 18
+}

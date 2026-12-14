@@ -1,0 +1,13 @@
+{
+  "atUTC": "2026-12-09T00:26:29.032353+00:00",
+  "dryRunObservedReason": "These exact36 raw .log files are ignored by Git. check-ignore earlier returned no paths; the captured git-add dry-run supplies the actual diagnostic.",
+  "dryRunSHA256": "f7a1d90fcc803c061acd9f29748c83f31e5e5140b34a75a8f80199c5f1ab46cb",
+  "firstGitAddExit": 1,
+  "firstStagedPaths": 67,
+  "firstToolFailureSHA256": "0884c1f46a08f56633c6f21dabb07478c6febbca88a9d8c8502bdae66c3e7d2b",
+  "remainingActualRawLogPaths": 36,
+  "resolution": "Explicitly add only these36 already authenticated original result logs with git add -f; no ignore rule/config/source/result bytes changed.",
+  "runtimeOrCollectorReexecuted": false,
+  "schema": 1,
+  "sourcePayloadBytesRewritten": false
+}

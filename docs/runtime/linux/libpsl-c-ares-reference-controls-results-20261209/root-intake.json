@@ -1,0 +1,109 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e",
+  "custodyAccepted": 238,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 14926,
+      "origin": {
+        "commit": "91a8800336d11d34a1da0c7fbf45e5dfe3ac8926",
+        "gitBlobID": "76086e3cc5427b0b005e6c787e33ac2d4c116ccb"
+      },
+      "path": "docs/runtime/linux/libpsl-c-ares-reference-controls-results-20261209/libpsl-c-ares-reference-controls-result-review.json",
+      "sha256": "7c1f32832339c16e4213d56dd22eec1819aa3cf93fa0c472a9927cd9c6c42061"
+    },
+    {
+      "bytes": 521,
+      "origin": {
+        "commit": "91a8800336d11d34a1da0c7fbf45e5dfe3ac8926",
+        "gitBlobID": "3669dbd8d87f8882d09751b933f86de5aa57bd43"
+      },
+      "path": "docs/runtime/linux/libpsl-c-ares-reference-controls-results-20261209/manifest.json",
+      "sha256": "5431222e88bab720d7c7eb9f7e7c62333b285934e1da9f496d7501b7d74b7894"
+    },
+    {
+      "bytes": 14369,
+      "origin": {
+        "commit": "91a8800336d11d34a1da0c7fbf45e5dfe3ac8926",
+        "gitBlobID": "ab62129688c3fb2995c54d38e4ba9a93cd44a33e"
+      },
+      "path": "docs/runtime/linux/libpsl-c-ares-reference-controls-results-20261209/outcome.json",
+      "sha256": "97eed69bb67bf4eb946499d3fe6f6fcd70536d82a19f647950f0258f7abf05fe"
+    },
+    {
+      "bytes": 52436,
+      "origin": {
+        "commit": "91a8800336d11d34a1da0c7fbf45e5dfe3ac8926",
+        "gitBlobID": "cda186f8a61554bdbcdcf0075c2daed0077387d2"
+      },
+      "path": "docs/runtime/linux/libpsl-c-ares-reference-controls-results-20261209/provenance.json",
+      "sha256": "c25c8aad0ed1d4b40b12c855e50fae956ca2b05432efceacc9d66bab2db21664"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full238SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "7c1f32832339c16e4213d56dd22eec1819aa3cf93fa0c472a9927cd9c6c42061",
+  "independentReviewFiles": 1,
+  "independentReviewIncludedInSourceFiles": true,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "0e0b8f863ccd29a15c6fd9e4fb4ba41ded0fd5f2",
+  "payloadBytes": 82252,
+  "payloadFiles": 4,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T20:13:39.093700+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadSafeResultAndIndependentPeerComplete": true,
+  "savedOutcome": {
+    "actualAdditionalDictionaryFieldCount": 0,
+    "actualPositiveCases": 2,
+    "archiveReads": 0,
+    "authenticatorCalls": 2,
+    "checkpointGitReads": 20,
+    "collectCalls": 0,
+    "collectorMainCalls": 0,
+    "completeKeySetEqualityNotClaimed": true,
+    "derivedMappings": 17,
+    "directTypedMappings": 216,
+    "historicalActualAcceptedCustody": 237,
+    "historicalActualUnresolved": 29,
+    "networkRequests": 0,
+    "newArchiveOrLegalAcceptance": false,
+    "normalLeaderReaped": true,
+    "originalInputIdentitiesUnchanged": true,
+    "originalNumericTokens": [
+      "3.105344625",
+      "0.98321975",
+      "0.651681",
+      "0.343510542",
+      "0.30584783300000007"
+    ],
+    "originalReferenceGitReads": 28,
+    "pairedOwnedLeaderAndGroupAbsence": true,
+    "priorFourProfileAndBrotliZstdActualsNotReplayed": true,
+    "priorR1NotAdmittedUnmodified": true,
+    "privateSavedRecords": 17,
+    "qualifiedScope": "Only two original-reference authentication controls on the frozen Mac Libpsl/C-ares sources",
+    "requiredFieldComparatorAllowsAdditionalDictionaryFields": true,
+    "signalsSent": 0,
+    "sourceCustodyAdded": 0,
+    "totalGitReads": 48
+  },
+  "schema": 1,
+  "sourceCommit": "91a8800336d11d34a1da0c7fbf45e5dfe3ac8926",
+  "sourceDirectParent": "0e0b8f863ccd29a15c6fd9e4fb4ba41ded0fd5f2",
+  "sourceFiles": 4,
+  "status": "ROOT_ACCEPTED_TWO_ORIGINAL_LIBPSL_C_ARES_REFERENCE_CONTROLS_ONLY",
+  "unresolved": 28
+}

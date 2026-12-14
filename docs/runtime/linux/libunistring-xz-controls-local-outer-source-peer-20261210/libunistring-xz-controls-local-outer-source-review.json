@@ -1,0 +1,313 @@
+{
+  "accounting": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "legalClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "rootSuppliedAcceptedRows": 239,
+    "rootSuppliedRemainingRows": 27,
+    "rootSuppliedTotalRows": 266
+  },
+  "actual": "NOT_RUN",
+  "admissionBoundary": {
+    "diskForecastBytes": 167772160,
+    "encoderRSSBound": "No new memory limit is introduced; the previously disclosed normal-encoder allocation uncertainty remains.",
+    "forecastsAreHardQuotas": false,
+    "freshness": "Root authorization age is an integer1..600 seconds; issue/expiry ordering, present validity and resource-observation age are checked. Admission is checked before output creation and again immediately before launch.",
+    "memoryForecastBytes": 1073741824,
+    "providedArtifact": "Required schema only; no fresh executable root-admission record is supplied by the source cohort.",
+    "requiredBindings": [
+      "Exact operation and one-shot scope",
+      "Runner and outer-plan SHA256",
+      "Frozen driver, driver plan and exact child invocation SHA256",
+      "Actual closed Linux source-peer SHA256",
+      "Isolated Linux route with no shared Mac/GCP reservation",
+      "No network or actual collector operation",
+      "Fixed160MiB disk and1GiB memory forecasts",
+      "Root resource-evidence identity and fresh observation timestamp"
+    ],
+    "resourceEvidence": "The supervisor verifies the root-supplied evidence identity format and timestamps; it does not read the resource-evidence body or remeasure resources. Root remains responsible for the substantive fresh admission decision.",
+    "resourceSamplingRemoved": "Original Mac sampling and owner-ledger calculations are inapplicable to this isolated Linux entry and are removed explicitly."
+  },
+  "author": "mac2_inventory",
+  "boundsAndPrivacy": {
+    "caseOrHarnessResultReadBytes": 262144,
+    "fixedInputReadBytes": 262144,
+    "noNewNetworkOrTargetMechanism": true,
+    "outerMetadataRecordBytes": 1048576,
+    "outerOwnedFileCountCheck": "At most32 regular outer files before writing the final result; explicit result/case naming and fixed16-case scope remain finite.",
+    "rawRuntimeRecords": "Argv, environment, process identifiers, raw errors and admission/resource details are runtime-private outputs; none is a live observation in this public source review.",
+    "rootAdmissionReadBytes": 65536,
+    "streamReadbackBytesEach": 8388608
+  },
+  "conclusion": "ONE_OPERATION_SUPERVISOR_SOURCE_BINDS_THE_CLOSED_LINUX_CONTROLS_AND_PRESERVES_ORIGINAL_LIFECYCLE",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "fileQuotaDecision": {
+    "originalHook": "child_limits contained only resource.setrlimit(RLIMIT_FSIZE,(8*M,8*M)); its call keyword, function and resource import are removed.",
+    "reason": "The fixed exact-cap control intentionally writes a64MiB synthetic temporary. The old8MiB per-file limit is incompatible with that case.",
+    "remainingGuard": "The unchanged driver and collector retain their source-enforced input/output/storage limits.",
+    "removedLimitBytes": 8388608,
+    "replacementQuotaAdded": false,
+    "rootSelectedRemoval": true,
+    "streams": "The8MiB-per-stream limit is an after-completion bounded readback guard. It is not a child file-size quota."
+  },
+  "findings": [],
+  "independentSourceProof": {
+    "PopenASTOnlyPreexecRemoval": true,
+    "allSourceEntryPlanAndClosedPeerBindingsAgree": true,
+    "composition": {
+      "fullForwardExact": true,
+      "fullInverseExact": true,
+      "lineTransforms": 30,
+      "regeneratedDelta": {
+        "bytes": 41253,
+        "sha256": "2b29fcd4db6e243a3d38c8eef54b203cb7bac0d97d2d5913383c4a4bb7b3b093"
+      },
+      "wholeRunnerLiteralOnly": false
+    },
+    "exactBlocks": {
+      "cleanupAndPairedAbsence": {
+        "bytes": 1531,
+        "sha256": "42bc7a393d77ac7223057c9df79500186a2d56a31c6feef7ac8d2911dd2288b4"
+      },
+      "fullCoreAdapted": {
+        "bytes": 2366,
+        "sha256": "f1de4b38820bf205ab2ebc3f9a456504e623a940618f0eadf1096f425e826f35"
+      },
+      "fullCoreOriginal": {
+        "bytes": 2390,
+        "sha256": "d8a3d6a64c5ffe40231abaf89f4cbb09554ccac287e3d2b902efb5fb2425402f"
+      },
+      "wait": {
+        "bytes": 498,
+        "sha256": "135f55947cfc67047ccd0231f444f87f5606ec0f2a8fdca8e0096abacf763f7c"
+      }
+    },
+    "frozenInputs": 10,
+    "helperCount": 12,
+    "helpers": [
+      {
+        "bytes": 64,
+        "name": "require",
+        "sha256": "752a7355cce53d994d063c05254faf1adf8c728abbc0aa9596d5a4aa689f1241"
+      },
+      {
+        "bytes": 80,
+        "name": "identity",
+        "sha256": "7c8d5406e93116a53d3a51e53815f5a383057fd428aa2358ef657d1ca3149164"
+      },
+      {
+        "bytes": 75,
+        "name": "utc",
+        "sha256": "72f8dfde668317654587814fc80c646391179abb0025936e2686ebd55c7f2c93"
+      },
+      {
+        "bytes": 146,
+        "name": "read_bounded",
+        "sha256": "7ef7306ccc390de9ef663c232248fd09662d59030b86e24e289e9aa3b789ee2d"
+      },
+      {
+        "bytes": 239,
+        "name": "write",
+        "sha256": "a3e459e911cd500b3079198c400c124be091bfb0567d569c6700d414baa91f4e"
+      },
+      {
+        "bytes": 251,
+        "name": "write_raw",
+        "sha256": "7cf54637c3d709290543bb0dc9e4d3384630f5bcc42b610565a2f98417bea05c"
+      },
+      {
+        "bytes": 318,
+        "name": "checked_inputs",
+        "sha256": "d0107b0d2282ffb99b40e5477eb99580db7deb3851a270ae796af295302e08d3"
+      },
+      {
+        "bytes": 269,
+        "name": "timestamp",
+        "sha256": "850ff531c6a8ca457cf362d8973cbc5a68ed70fc3c51577f3d8604e3dd1cbbe8"
+      },
+      {
+        "bytes": 153,
+        "name": "integer",
+        "sha256": "adbc1ff0e9ddda35ee83d0720c6dd4ec7e19d46ec2c3985560ad217738191a54"
+      },
+      {
+        "bytes": 169,
+        "name": "first_error",
+        "sha256": "f24ec103c9741b6a8f4387330ca57ec6581a3245b48c10e5c71f29668b34c7aa"
+      },
+      {
+        "bytes": 294,
+        "name": "raw_elapsed_token",
+        "sha256": "717b5876a518e512e317c002f2831f30123fc5da32f77efea87f9615d16de81f"
+      },
+      {
+        "bytes": 86,
+        "name": "cancelled",
+        "sha256": "7a0aca137f124d78912cf6696b1e278f32fe337e7a65817864245711d6722de8"
+      }
+    ],
+    "method": "Exact byte hashing/copies, source parsing,30-transform forward/inverse reconstruction, regenerated line delta, AST call comparison and fixed schema/value joins only. No target source was imported or executed.",
+    "proofIdentity": {
+      "bytes": 5658,
+      "sha256": "10fee982b765e0539ab6d8beebacbc3e09d9e02ad56e209b36f3dd9ba1280062"
+    },
+    "singlePopen": true
+  },
+  "inputAndEntryBindings": {
+    "beforeAfter": "All ten frozen inputs are size/hash checked before and after. Outer source, outer plan and root admission are also compared byte-for-byte after invocation.",
+    "childInvocation": "The frozen portable argv/environment and cwd/output are matched exactly; no extra child argument or environment override is added.",
+    "closedBaselinePeer": {
+      "bytes": 18957,
+      "sha256": "3e8ac35544cc2142b83fe1452f58b8dda6aa5d25bc6ec2b72a5517fc2941b887"
+    },
+    "closedLinuxBindingPeer": {
+      "bytes": 11833,
+      "sha256": "d8cee11f49b003d8eaaa1da93400205bd6f3f4467c5f2839add2c0295c02fe95"
+    },
+    "collectorInputs": {
+      "collect_libunistring_source.py": {
+        "bytes": 34853,
+        "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+      },
+      "collector-plan.json": {
+        "bytes": 6661,
+        "sha256": "3d366ffc22fa55c65b003f10726ed4b5bb3e88954f6ba424aa0a55b1ab9317af"
+      },
+      "reference-bindings.json": {
+        "bytes": 2780,
+        "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+      },
+      "xz-codec-policy.json": {
+        "bytes": 853,
+        "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+      }
+    },
+    "exclusiveOutputs": "The original guards reject existing or symlinked outer and child output namespaces before exclusive creation.",
+    "futurePaths": "Fixed metadata only. No supervisor or child future path was probed or created by this reviewer.",
+    "outerEntry": "Pinned root-selected Linux interpreter with isolated/no-bytecode flags, exact source path, outer plan digest and required fresh admission digest. No admission value is guessed.",
+    "portableDriver": {
+      "bytes": 35977,
+      "sha256": "d06fd3ab999e360cefd7909e498e9d7fc07444c9aa07402695baeca4cd9ffea2"
+    },
+    "portableEntry": {
+      "bytes": 4180,
+      "sha256": "c0a14a03d5dbe355d8b0f52ff69f4c38c4673187bfc237e207543e39507ddc92"
+    },
+    "portablePlan": {
+      "bytes": 8436,
+      "sha256": "e1a8c767e82c051fb468e8fa34efbc8ddd1b8609e944d2be9f2a532486d46f24"
+    }
+  },
+  "launchAndClosure": {
+    "KILLSeconds": 2,
+    "TERMSeconds": 5,
+    "cleanup": "Original cleanup sends TERM then KILL only to the saved child group when its leader still owns that group, with waits bounded by the original absolute cleanup deadline.",
+    "closure": "Two observations, one second apart, of only the saved leader and owned process group. No arbitrary-descendant or host-wide absence claim.",
+    "externalRootEnvelopeSeconds": 210,
+    "firstFailure": "Original first failure remains primary; later cleanup or result-closeout failures are retained separately.",
+    "launch": "One original subprocess.Popen; stdin DEVNULL, file-backed stdout/stderr, exact bound argv/cwd/environment and start_new_session=True. Removing the preexec keyword is its only AST change.",
+    "maximumChildWaitAndCleanupSeconds": 127,
+    "originalFirstFailureCleanupAndAbsenceBytes": 1531,
+    "originalWaitAndRecordBytes": 498,
+    "outsideChildBudget": "Pre-dispatch metadata, after-checks, saved-result validation and paired absence observations are outside the127-second child wait/cleanup budget. Root must supply the separate external210-second supervision.",
+    "pInitializationPreserved": "p=None before launch; first-error recording and cleanup remain scoped to the process object actually returned.",
+    "retry": false,
+    "singleOperation": true,
+    "successNeedsNormalExit": "Normal reaping, rc0, no timeout, no delivered cleanup signals, no outer error, accepted result validation, paired owned-scope absence, empty own and child temporary directories, and unchanged input identities.",
+    "waitSeconds": 120
+  },
+  "limits": [
+    "All supervisor/codec actuals remain NOT_RUN.",
+    "No fresh host compatibility, resource fit or process closure is established by this source peer.",
+    "Linux control results cannot transfer Mac pinned-Xcode/Python compatibility.",
+    "Synthetic codec controls do not establish original authentication, real archive, tar/notice, custody, legal or product acceptance.",
+    "No RLIMIT_FSIZE or replacement hard quota is applied; source guards and root admission remain distinct.",
+    "Root owns external supervision, physical closure and interpretation."
+  ],
+  "nextBoundary": "Root may consider the exact frozen source after its own review, staging and fresh isolated admission. This peer is source qualification only and authorizes no actual.",
+  "originalLineage": {
+    "additionalMacArchiveOuter": {
+      "bytes": 4493,
+      "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+    },
+    "additionalMacScope": "The original Mac outer supplies the previously established one-child/new-session/file-backed process convention; the exact timed wait/cleanup comparison is to the31609-byte controls runner.",
+    "classification": "Explicit structural specialization of the original controls runner. The whole runner is not claimed to be literal-only or identical to the Mac archive outer.",
+    "immediateControlsRunner": {
+      "bytes": 31609,
+      "sha256": "cb0a8214f9e268430405e36a166cb6059fd44a340d08821e0297211d754ebf79"
+    }
+  },
+  "resultValidator": {
+    "beforeAfter": "All four copied collector-source records must match each other and the frozen input identities.",
+    "caseGroups": 11,
+    "caseJoins": "Each ordered summary joins the exact raw case size/SHA256/Git blob ID; status and codecCalled agree. Unexpected failures are refused.",
+    "completeRuntimeCoverage": "A result with optional gaps explicitly reports complete16CaseRuntimeCoverage=false.",
+    "failure": "A nonpassing child result remains rejected and retains the original raw result and elapsed token. No retry or automatic fallback is scheduled.",
+    "fixedCaseOrder": 16,
+    "optionalCases": [
+      "crc64",
+      "sha256"
+    ],
+    "optionalHandling": "Only these two may be UNSUPPORTED_OPTIONAL_CHECK_NOT_RUN, with codecCalled=false. Aggregate passed/unsupported/called counts and the capability-gap status must agree.",
+    "positiveOrExpectedRefusal": "Each called case must have its fixed expected status and a closed temporary.",
+    "rawPreservation": "Exact child result and every successful-suite case JSON are copied without reserialization. Original elapsed numeric lexemes are retained as strings in the derived summary.",
+    "scopeAccounting": "Zero network/process attempts and custody additions; authentication/main/transport/tar and product/distribution flags remain false.",
+    "sourceNotRuntime": "These predicates were read statically; no result or PASS was fabricated.",
+    "stdoutJoin": "Child stdout resultIdentity, including Git blob ID, and status must agree with the raw result."
+  },
+  "reviewTarget": {
+    "admissionSchema": {
+      "bytes": 1401,
+      "sha256": "d397070f0920d9b677a9922eb2cf2770193d90b24dac2a5c0dd0b3af386c55e3"
+    },
+    "authorFreeze": {
+      "bytes": 4583,
+      "sha256": "a306ffa41e7d88022b4842494a66e892a109e1a145d10beaf44cc2c82452fd5c"
+    },
+    "authorJournal": {
+      "bytes": 42745,
+      "sha256": "677973116c51fadfb8ffa8a4adc0a3772761a39f796564103f9600acb4262179"
+    },
+    "authorProof": {
+      "bytes": 5028,
+      "sha256": "16e96e490e1383e051a38349a1a88984ba91a27b95c8263fd96eaf1e9339b07b"
+    },
+    "candidateBytes": 116485,
+    "candidateFiles": 10,
+    "candidateManifest": {
+      "bytes": 1397,
+      "sha256": "01d256efec7d0c7559d944c9cb96f6f2705701d38fcda9cbe69a8275016b447c"
+    },
+    "delta": {
+      "bytes": 41253,
+      "sha256": "2b29fcd4db6e243a3d38c8eef54b203cb7bac0d97d2d5913383c4a4bb7b3b093"
+    },
+    "entry": {
+      "bytes": 3449,
+      "sha256": "315b8078fde1be461aa2da5c5c9144944d91ab01919ce9375f3076399b6d2427"
+    },
+    "plan": {
+      "bytes": 6830,
+      "sha256": "3cc74f6fb7e2469a910e0479fe975b284dc3d05e0cf1a16fd90461ca8024c2b6"
+    },
+    "runner": {
+      "bytes": 24505,
+      "sha256": "deec6180a11e70696c4972c42fdfe7b4434a7bac229216b6b7f0a1297d695010"
+    }
+  },
+  "reviewer": "upstream_gate",
+  "reviewerHistory": {
+    "authorInputsChanged": false,
+    "metadataStops": 0,
+    "sourceCorrectionsRequested": false,
+    "targetOperations": 0
+  },
+  "schemaVersion": 1,
+  "scope": "Focused review of new entry/admission/result adaptations and exact original process-core reuse. The already closed codec driver and Linux-binding peers are reused, not repeated.",
+  "sourceCommit": null,
+  "sourceOnly": true,
+  "state": "CLOSED_INDEPENDENT_SOURCE_REVIEW"
+}

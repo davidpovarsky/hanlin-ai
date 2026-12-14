@@ -1,0 +1,96 @@
+{
+  "acceptedRowsAdded": 0,
+  "boundOuter": {
+    "bytes": 4498,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "58e6cbe9d6c43fa5d4185cb9609479f0dce8f880d69af2b261f32e2bd1d06684"
+  },
+  "currentRootCustodyRecomputedOrRelabeled": false,
+  "executionStatus": "NOT_RUN",
+  "historicalMapAcceptedRowsBeforeSQLite": 234,
+  "historicalSourceAcceptedRows": 235,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 21084,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "logicalName": "llhttp-archive-source-review.json",
+    "manifest": {
+      "bytes": 491,
+      "sha256": "53276581275e6779f7cc8c616ef3bba94f0349129c15f57ccd59b6a3fb5d1c71"
+    },
+    "sha256": "4a6a74d34fffdd1485a653f9741349f5b7cf983787a5e11378d8138b171539ad"
+  },
+  "llhttpBoundary": {
+    "allSourceAndNoticeObligationsEstablished": false,
+    "declaredBuildSubtree": "deps/llhttp",
+    "expectedArchiveRootObserved": false,
+    "fixedQuotedNodeCommitTokensOnly": true,
+    "otherChecksumRows": 0,
+    "remoteGitCommitVerified": false,
+    "wholeChecksumRows": 1,
+    "wholeNodeArchive": true
+  },
+  "originalControlsPreserved": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared fresh output/outer paths are held in private bindings. They were not probed or created. The source delta uses one absolute fixed operand in the original Path join expression.",
+  "preparedAtUTC": "2026-12-09T08:28:30.541390+00:00",
+  "rootOwnsFutureAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+  "sourceCommit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+  "sourceHistory": {
+    "historical234AndAcceptedSQLite235AuthorityRetainedByReference": true,
+    "originalFrozenSource": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+    "originalOperationReplayed": false,
+    "otherProfilesFirstOutcomesRemainSeparate": true,
+    "sourceQualificationOnly": true
+  },
+  "sourceReferences": {
+    "collect_llhttp_source.py": {
+      "bytes": 31634,
+      "gitBlobID": "0be6b3ab7f7fb08f91037d861eb92aeec717c37c",
+      "logicalPath": "docs/runtime/linux/llhttp-archive-source-20261209/collect_llhttp_source.py",
+      "sha256": "c87ddf4ecdb3cd50e5654038111c64460def414499f7bc90f5d068cc5eb08967"
+    },
+    "collector-delta.patch": {
+      "bytes": 14389,
+      "gitBlobID": "a6fc7b766e9f9b9654f33b53c159d2926de74c40",
+      "logicalPath": "docs/runtime/linux/llhttp-archive-source-20261209/collector-delta.patch",
+      "sha256": "fb93048ea9dfb006838debf97ac5e045080deb5c3e9951d144e7d0c9343d3d5d"
+    },
+    "manifest.json": {
+      "bytes": 1805,
+      "gitBlobID": "0dc908ab86033d489b9b89b58a1753aa71c573fc",
+      "logicalPath": "docs/runtime/linux/llhttp-archive-source-20261209/manifest.json",
+      "sha256": "c2fe964b5ee9d1ae66070dc1518f2356ed9491cf87e131c7ada1bc1bb0deb83a"
+    },
+    "plan.json": {
+      "bytes": 8200,
+      "gitBlobID": "a64e6b9a0b31097db6081c0ca197fd49c49422f3",
+      "logicalPath": "docs/runtime/linux/llhttp-archive-source-20261209/plan.json",
+      "sha256": "c16b5e4662a6c7ea28e4b882a83e7a41c68df689e66461d53b6ba5659428316f"
+    }
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureRootAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "maximumOwnedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_LLHTTP_ORIGINAL_SOURCE"
+}

@@ -1,0 +1,31 @@
+from pathlib import Path
+import subprocess,os,hashlib,json
+repo=Path("/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81")
+rev="d51797c9192d1f07e8723fa82b84cd623ffebdd2";parent="50e3ad1d00186ee1352b26899f11b6e7c7ad2113";prefix="docs/runtime/linux/netbase-raw-text-source-20261209"
+out=Path("/Users/m1/builds/hanlin-linux-netbase-raw-source-review-ff770f81")
+if out.exists() or out.is_symlink():raise RuntimeError("private review exists")
+env=dict(os.environ);env["GIT_OPTIONAL_LOCKS"]="0"
+def git(*args):
+ p=subprocess.run(["/usr/bin/git","-C",str(repo),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10,check=True)
+ assert not p.stderr
+ return p.stdout
+def sha(b):return hashlib.sha256(b).hexdigest()
+head=git("rev-parse","HEAD").decode().strip();assert head==rev
+assert git("rev-parse",rev+"^").decode().strip()==parent
+status=git("status","--porcelain=v1","--untracked-files=all").decode();assert status==""
+paths=git("diff-tree","--no-commit-id","--name-only","-r",parent,rev).decode().splitlines()
+assert len(paths)==23 and all(x.startswith(prefix+"/") for x in paths)
+manifest_raw=git("show",rev+":"+prefix+"/manifest.json")
+assert len(manifest_raw)==3918 and sha(manifest_raw)=="8567ed8f40a91b71f9cf95526e82dfeb4172f4b99dc5810c6706dc03a4c71871"
+manifest=json.loads(manifest_raw)
+out.mkdir(mode=0o700);(out/"observations").mkdir()
+selected={}
+for name in ["batch-plan.json","README.md","protocols/plan.json","services/plan.json","protocols/source-scope.json","protocols/reuse-analysis.json"]:
+ p=prefix+"/"+name
+ if p not in paths:continue
+ b=git("show",rev+":"+p);assert len(b)<32*1024
+ selected[name]={"bytes":len(b),"sha256":sha(b),"text":b.decode()}
+observation={"schema":1,"sourceCommit":rev,"parent":parent,"sourceWorktree":str(repo),"status":status,"paths":paths,"manifest":manifest,"selectedBindings":{k:{"bytes":v["bytes"],"sha256":v["sha256"]} for k,v in selected.items()}}
+b=(json.dumps(observation,indent=2,sort_keys=True)+"\n").encode()
+(out/"observations/01-source-intake.json").write_bytes(b)
+print(json.dumps({"root":str(out),"observation":{"bytes":len(b),"sha256":sha(b)},"paths":paths,"manifest":manifest,"selected":selected}))

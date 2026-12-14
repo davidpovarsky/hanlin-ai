@@ -1,0 +1,122 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "currentCandidateSimulatorAcceptance": "NOT_RUN",
+    "distributionAllowed": false,
+    "physicalDeviceAcceptance": false,
+    "productAcceptance": false,
+    "securityClearance": false
+  },
+  "blockingFindingsInMinimalSourceDelta": [],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS_FOR_MINIMAL_FROZEN_SOURCE_PLAN; EXECUTION_DISPATCHER_NOT_REVIEWED",
+  "executionPrerequisitesStillOpen": [
+    {
+      "item": "Concrete dispatcher review",
+      "requirement": "Root-owned executable launcher, exact source/spec/dependency hashes, fresh guards, owned PID/start-time watchdog and owned-UDID teardown must be frozen and independently reviewed before native execution."
+    },
+    {
+      "item": "Cache-only network policy",
+      "requirement": "Use an explicitly reviewed OS-level network restriction for the resolver or obtain root authorization for an exact bounded fetch scope. Do not infer network denial from -skipPackageUpdates. Preserve the first cache-only failure and do not silently fall back."
+    },
+    {
+      "item": "Fresh consumed identity and capacity",
+      "requirement": "Verify newly copied archives/member bytes/rootfs and original checkout/pin/manifest, actual simulator/runtime availability, competing ownership and measured capacity before creation or test. Do not mutate donor/global caches or old devices."
+    },
+    {
+      "item": "Actual outcome evidence",
+      "requirement": "A later single execution must retain resolver-generated lock/originHash, actual test host/binary/source/input identity, XCResult plus original11 rows, owned-device/descendant cleanup and first-failure records. No present result is claimed."
+    }
+  ],
+  "frozenIdentity": {
+    "baselineManifestSHA256": "4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084",
+    "baselineResolvedSHA256": "e4a755e4f3477154bf3444fe00e55d32ff3a3eddada793b3b8b09580c886acfd",
+    "candidateManifestPath": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+    "candidateManifestSHA256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+    "candidateSpecificationPath": "Scripts/Runtime/linux-poc/simulator/candidate-0804/specification.json",
+    "candidateSpecificationSHA256": "05042f64ba82fd0377efce9acaee3fe1a7563de812fe83126176248ace1eb56e",
+    "commit": "abade5a72962d76d5dcf4ca37752c90564465864",
+    "donorConsumedReceiptSHA256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+    "historicalBaselineCommit": "050c4254162d9e582c7c34cfcd89b5d993b93b53",
+    "originalFixturePath": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+    "originalFixtureSHA256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+    "originalUpstreamManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "preparationManifestSHA256": "ba87001722d87ec037bdabf09889a9672aa36b9b725f80e66c576381024dd1d7",
+    "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "publishedAssetClosureSHA256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+    "worktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81"
+  },
+  "observations": [
+    {
+      "bytes": 30768,
+      "path": "simulator-0804-source-observations/frozen-fixture-and-plan.json",
+      "sha256": "b635ae2012332bb236ae3061795eb55d294431294346e755ac346e5af27ecff7"
+    },
+    {
+      "bytes": 51838,
+      "path": "simulator-0804-source-observations/frozen-preparation-and-inherited-inputs.json",
+      "sha256": "f1769ff61ffe45a61fc50567cf05064b320996d9db7e91c3a3613833b891cbe6"
+    },
+    {
+      "bytes": 3497,
+      "path": "simulator-0804-source-observations/historical-fixture-byte-parity.json",
+      "sha256": "6714182948008789d80904ad48dd07b0f9ea6171b64f9f76d20984b51936a520"
+    },
+    {
+      "bytes": 1775,
+      "path": "simulator-0804-source-observations/derived-fixture-input-and-help-bindings.json",
+      "sha256": "b849953de8e66e0a562ef743afc9f2cd3099ce11bc9dc7a1106cd49ebefba7b2"
+    }
+  ],
+  "owner": "/root/upstream_gate",
+  "reviewActions": {
+    "buildResolveBootOrTestExecutions": 0,
+    "collectorOrOriginalFixtureImportedOrExecuted": false,
+    "liveDonorOrSimulatorOrCapacityProbe": false,
+    "localTextAndRecordedHashComparisons": true,
+    "oldBinaryHashesRepeated": false,
+    "readOnlyFrozenGitAndReceiptObservations": 3,
+    "readerFailures": [],
+    "signatureCommands": 0,
+    "sourceOrArchiveDownloads": 0
+  },
+  "reviewedAtUTC": "2026-12-08T21:19:13.624031+00:00",
+  "reviewer": "/root/quality_upstream",
+  "schema": "hanlin.independent-source-plan-review/1",
+  "scope": "Source-only assessment of the existing Simulator fixture continued from exact 0801 to exact 0804. This receipt is not native, resolution or network execution clearance.",
+  "scopeLimits": [
+    "Only exact0804 coverage is proposed; prior0801 evidence remains historical.",
+    "The cache copies are a source plan, and actual original resolver behavior remains unproved.",
+    "Future network enforcement and the concrete dispatcher are outside this reviewed commit.",
+    "This genuine staging Package.swift adds an original inventory input; refresh belongs to root on the later integrated revision.",
+    "All physical, product, licensing/G0, fullG1, security and distribution gates remain separate."
+  ],
+  "verifiedSourceFacts": [
+    {
+      "area": "Original workload and minimal manifest change",
+      "finding": "All baseline Package.swift, Package.resolved and XCTest bytes are exactly unchanged from historical commit050c425. Candidate Package.swift changes only the single dependency revision3ddefa to12384d7. It still imports the original SwiptermKit and SwiptermKernel products with the same iOS27 platform/resource definition. The nested manifest is a staging input, not a runnable second fixture."
+    },
+    {
+      "area": "Original11-row behavior",
+      "finding": "The expected passed labels exactly equal the original test: rootfs hash, JIT disabled/unprepared, rootfs installation, native boot, combined PTY/exit status, Unicode file roundtrip, controlled mount boundary, upstream process cancellation, suspend/resume, shutdown and simulator summary. The test explicitly requires Simulator and original native Swipterm kernel. The unchanged100ms PTY drain is functional only. No general network, physical device, performance or product acceptance follows."
+    },
+    {
+      "area": "Exact candidate and inherited input bindings",
+      "finding": "The full original0804 package/producer/upstream-manifest identity matches the retained published asset closure and donor consumed receipt. Both specified published ZIP hashes/sizes and iOS arm64 Simulator member hashes/sizes match those closed receipts. This preparation inherits those byte proofs and correctly requires fresh verification of actually copied/consumed bytes before execution; no old binaries were rehashed in this review."
+    },
+    {
+      "area": "Private staging and preserved baseline",
+      "finding": "The plan uses a fresh owned workspace, copies unchanged Tests plus the verified rootfs and only private artifact/repository caches, and requires original Xcode/SwiftPM to generate a fresh checkout/state/lock. It does not copy the donor checkout with its absolute alternates/origin, donor workspace-state or stale0801 lock, and does not invent originHash. The old workspace/device are explicitly untouched."
+    },
+    {
+      "area": "Command and operation scope",
+      "finding": "The planned single resolve and single selected XCTest use private cache/source/DerivedData/result paths, two build jobs, no parallel tests and one destination. Proposed limits are120s resolution,120s owned-device readiness,300s outer test/90s XCTest,650s campaign, separate2GiB workspace and simulator growth caps and6GiB reserve. These are proposed execution budgets; current resources, device availability and concrete watchdog/cleanup code are not established by this source plan."
+    },
+    {
+      "area": "Network qualification caveat",
+      "finding": "Retained current xcodebuild help and its hashes are consistent. The help for -skipPackageUpdates says only that remote updating is skipped; it does not prove all network access denied. Source plan honestly leaves cache-only resolution NOT_RUN and disallows an automatic download/fallback, but the listed command alone does not enforce that policy."
+    }
+  ]
+}

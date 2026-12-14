@@ -1,0 +1,222 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package version to publish. Empty derives <latest major.minor>.<UTC YYYYMMDD><NN> (NN: that day's revision, 01 first); pass one to move major or minor."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+      guest-tag: ${{ steps.resolve.outputs.guest-tag }}
+      guest-exists: ${{ steps.resolve.outputs.guest-exists }}
+      kernel-tag: ${{ steps.resolve.outputs.kernel-tag }}
+      kernel-exists: ${{ steps.resolve.outputs.kernel-exists }}
+      binary-tag: ${{ steps.resolve.outputs.binary-tag }}
+      binary-exists: ${{ steps.resolve.outputs.binary-exists }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Resolve Release
+        id: resolve
+        run: go run ./internal/cmd/release resolve "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
+
+  guest:
+    needs: resolve
+    if: needs.resolve.outputs.guest-exists != 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Cache Guest Dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/swipterm-guest
+            build/e2fsprogs
+          key: guest-e2fsprogs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('internal/cmd/build_guest/build.go') }}
+          restore-keys: |
+            guest-e2fsprogs-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Install Dependencies
+        run: |
+          if ! command -v gcc clang make xz >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends gcc clang make xz-utils
+          fi
+
+      - name: Build Guest
+        run: go run ./internal/cmd/build_guest
+
+      - name: Publish Guest
+        run: |
+          gh release create "$GUEST_TAG" build/initramfs.cpio.gz --target "$GITHUB_SHA" \
+            --title "$GUEST_TAG" --notes "initramfs $(git rev-parse --short HEAD)" --prerelease
+        env:
+          GUEST_TAG: ${{ needs.resolve.outputs.guest-tag }}
+
+  kernel:
+    needs: resolve
+    if: needs.resolve.outputs.kernel-exists != 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Cache Kernel Build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/swipterm-kernel
+            ~/.cache/ccache
+          key: kernel-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('internal/cmd/build_kernel/main.go') }}
+          restore-keys: |
+            kernel-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Install Dependencies
+        run: |
+          missing=()
+          for cmd in bc bison clang depmod flex ld.lld llvm-ar make perl python3 ccache; do
+            command -v "$cmd" >/dev/null || missing+=("$cmd")
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends bc bison ccache clang flex kmod libc6-dev lld llvm make perl python3
+          fi
+          echo "/usr/lib/ccache" >> "$GITHUB_PATH"
+
+      - name: Build Kernel
+        run: go run ./internal/cmd/build_kernel
+
+      - name: Publish Kernel
+        run: |
+          gh release create "$KERNEL_TAG" build/vmlinux build/asm/host.h build/modules.cpio --target "$GITHUB_SHA" \
+            --title "$KERNEL_TAG" --notes "vmlinux $(git rev-parse --short HEAD)" --prerelease
+        env:
+          KERNEL_TAG: ${{ needs.resolve.outputs.kernel-tag }}
+
+  release:
+    needs:
+      - resolve
+      - guest
+      - kernel
+    if: ${{ always() && needs.resolve.result == 'success' && (needs.guest.result == 'success' || needs.guest.result == 'skipped') && (needs.kernel.result == 'success' || needs.kernel.result == 'skipped') }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Cache Native Build
+        if: needs.resolve.outputs.binary-exists != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/go/bin
+            build/macosx
+            build/iphoneos
+            build/iphonesimulator
+          key: libswipterm-${{ runner.os }}-${{ runner.arch }}-${{ needs.resolve.outputs.binary-tag }}
+          restore-keys: |
+            libswipterm-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Build Binary
+        if: needs.resolve.outputs.binary-exists != 'true'
+        run: |
+          gh release download "$GUEST_TAG" --pattern initramfs.cpio.gz --dir build &
+          p1=$!
+          gh release download "$KERNEL_TAG" --pattern vmlinux --dir build &
+          p2=$!
+          gh release download "$KERNEL_TAG" --pattern host.h --dir build/asm &
+          p3=$!
+          gh release download "$KERNEL_TAG" --pattern modules.cpio --dir build &
+          p4=$!
+          wait "$p1" && wait "$p2" && wait "$p3" && wait "$p4"
+          go run ./internal/cmd/build_libswipterm
+        env:
+          GUEST_TAG: ${{ needs.resolve.outputs.guest-tag }}
+          KERNEL_TAG: ${{ needs.resolve.outputs.kernel-tag }}
+
+      - name: Download Binary
+        if: needs.resolve.outputs.binary-exists == 'true'
+        run: |
+          gh release download "$BINARY_TAG" --pattern '*.xcframework.zip' --dir build
+          ditto -x -k build/LibSwipterm.xcframework.zip Frameworks
+          ditto -x -k build/LibSwiptermKernel.xcframework.zip Frameworks
+        env:
+          BINARY_TAG: ${{ needs.resolve.outputs.binary-tag }}
+
+      - name: Test Package
+        run: |
+          swift build --scratch-path build/spm &
+          p1=$!
+          xcodebuild build -quiet -derivedDataPath build/dd-ios -scheme SwiptermKit-Package -destination 'generic/platform=iOS' &
+          p2=$!
+          xcodebuild build -quiet -derivedDataPath build/dd-sim -scheme SwiptermKit-Package -destination 'generic/platform=iOS Simulator' ARCHS=arm64 &
+          p3=$!
+          wait "$p1" && wait "$p2" && wait "$p3"
+
+      - name: Publish Binary
+        if: needs.resolve.outputs.binary-exists != 'true'
+        run: |
+          gh release create "$BINARY_TAG" build/LibSwipterm.xcframework.zip build/LibSwiptermKernel.xcframework.zip \
+            --target "$GITHUB_SHA" --title "$BINARY_TAG" --notes "LibSwipterm $(git rev-parse --short HEAD)" --prerelease
+        env:
+          BINARY_TAG: ${{ needs.resolve.outputs.binary-tag }}
+
+      - name: Publish
+        run: |
+          go run ./internal/cmd/release manifest -repository "$GITHUB_REPOSITORY" -binary-tag "$BINARY_TAG"
+          git diff Package.swift
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --detach
+          git add Package.swift
+          git commit -m "release: $VERSION"
+          git push origin "HEAD:refs/tags/$VERSION"
+          gh release create "$VERSION" --verify-tag --title "$VERSION" \
+            --notes "SwiptermKit $VERSION ($BINARY_TAG)"
+        env:
+          VERSION: ${{ needs.resolve.outputs.version }}
+          BINARY_TAG: ${{ needs.resolve.outputs.binary-tag }}

@@ -1,0 +1,194 @@
+{
+  "previousFullCustodyBinding": {
+    "bytes": 26149,
+    "gitBlobID": "f8b8f5514188624f48ae8524c6c136e4ec5d7a8e",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/cumulative-custody-binding.json",
+    "sha256": "968a9e3fc8d590d1473cbb5341e390c7754c36c96c49d5401d019dc720f5aa14"
+  },
+  "references": [
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 31450,
+        "gitBlobID": "9743afbf2d6320836ac20b0cb8966a2dd4c02241",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/collect_support.py",
+        "sha256": "6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 7160,
+        "gitBlobID": "25acd600aaa19906ef272c245f546591fb7f413b",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/specification.json",
+        "sha256": "376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4254,
+        "gitBlobID": "39323524bf2340fd749828fe461996926e4d7364",
+        "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/alpine-baselayout-dispatch.py",
+        "sha256": "85712a448b096ad145b21d23a3085f70db4a8350c65a98c716cf2319e42907f4"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 26477,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "07b3cd96667b540e791efb469c4e914fd697e8b8",
+        "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/baselayout-icu-node-source-review.json",
+        "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 31582,
+        "gitBlobID": "f4cd076d4de9379a7b897e02b7e633cd4f53e0e9",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/collect_support.py",
+        "sha256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-icu-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 2825,
+        "gitBlobID": "14846b6cb4d63197a121d0ccb058c5367576e248",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/specification.json",
+        "sha256": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-icu-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4184,
+        "gitBlobID": "81d1d26df1350ee07da4e96e44b7ab8b1c843ca5",
+        "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/icu-dispatch.py",
+        "sha256": "e805ca25ae234ce1aabd90dcea7fbe5d9cb8e8c11f482e722f8a1acdc5c2ec25"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 26477,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "07b3cd96667b540e791efb469c4e914fd697e8b8",
+        "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/baselayout-icu-node-source-review.json",
+        "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 32010,
+        "gitBlobID": "b0668608d06b884641705c991166e14afab9bba0",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+        "sha256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 9166,
+        "gitBlobID": "4f3de83f6260fdb42c6bfb00b8fdd25488318ed8",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/specification.json",
+        "sha256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4199,
+        "gitBlobID": "cde1a964b7f69cbc81533a95fcbda96c52978ce9",
+        "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/nodejs-dispatch.py",
+        "sha256": "241248bab1f1197d722e07c1c2ad547c6e7bd7275e13acce48dff1b22fb5e8b2"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 26477,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "07b3cd96667b540e791efb469c4e914fd697e8b8",
+        "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/baselayout-icu-node-source-review.json",
+        "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    }
+  ],
+  "rootAuthorization": {
+    "bytes": 1263,
+    "gitBlobID": "cfa12844cff90468958d99c2534de21ff861f882",
+    "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/root-authorization.json",
+    "sha256": "8c849664de1ce80acff47d6dcfdecc6e73e1ae66e61b9a54e37f0daa1e2ff696"
+  },
+  "rootCanonicalSourcePeerOuterPayloadsRecopied": false,
+  "schema": 1,
+  "sourceBatch": {
+    "bytes": 9111,
+    "gitBlobID": "9e34a102ce240fb601512d125bb30d6760a369cc",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/batch-plan.json",
+    "sha256": "15656016dd101bbaaab2f060b5446c84225d97bdd2f05bf45d044a856eb482ac"
+  },
+  "sourceReview": {
+    "bytes": 26477,
+    "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+    "gitBlobID": "07b3cd96667b540e791efb469c4e914fd697e8b8",
+    "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/baselayout-icu-node-source-review.json",
+    "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408"
+  }
+}

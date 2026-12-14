@@ -1,0 +1,2659 @@
+{
+  "observedUTC": "2026-12-09T02:48:06.306544+00:00",
+  "references": {
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/APKBUILD": {
+      "bytes": 8642,
+      "gitBlobID": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+      "reference": {
+        "bytes": 8642,
+        "gitBlobID": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/APKBUILD",
+        "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f"
+      },
+      "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f",
+      "text": "# Contributor: S\u00f6ren Tempel <soeren+alpine@soeren-tempel.net>\n# Maintainer: Natanael Copa <ncopa@alpinelinux.org>\npkgname=alpine-baselayout\npkgver=3.8.0\npkgrel=0\npkgdesc=\"Alpine base dir structure and init scripts\"\nurl=\"https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout\"\narch=\"noarch\"\nlicense=\"GPL-2.0-only\"\npkggroups=\"shadow\"\nreplaces_priority=1000\noptions=\"!fhs !check keepdirs\"\ndepends=\"$pkgname-data=$pkgver-r$pkgrel\"\nsubpackages=\"$pkgname-data usr-merge-nag:nag $pkgname-doc\"\ninstall=\"$pkgname.pre-install $pkgname.pre-upgrade $pkgname.post-upgrade\n\t$pkgname.post-install\"\n_nbver=6.4\nsource=\"crontab\n\tcolor_prompt.sh.disabled\n\t20locale.sh\n\tusr_merge_nag.sh\n\n\taliases.conf\n\tblacklist.conf\n\ti386.conf\n\n\tgroup\n\tinittab\n\tpasswd\n\tprofile\n\tprotocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols\n\tservices-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services\n\thier.7\n\t\"\nbuilddir=\"$srcdir\"\n\nprepare() {\n\tdefault_prepare\n\tmv \"$srcdir\"/protocols-$_nbver \"$srcdir\"/protocols\n\tmv \"$srcdir\"/services-$_nbver \"$srcdir\"/services\n}\n\nbuild() {\n\t# generate shadow\n\tawk -F: '{\n\t\tpw = \":!:\"\n\t\tif ($1 == \"root\") { pw = \"::\" }\n\t\tprint($1 pw \":0:::::\")\n\t}' \"$srcdir\"/passwd > shadow\n}\n\ndata() {\n\treplaces=\"alpine-baselayout\"\n\tdepends=\n\n\tamove etc/fstab\n\tamove etc/group\n\tamove etc/hostname\n\tamove etc/hosts\n\tamove etc/inittab\n\tamove etc/nsswitch.conf\n\tamove etc/modules\n\tamove etc/mtab\n\tamove etc/passwd\n\tamove etc/profile\n\tamove etc/protocols\n\tamove etc/services\n\tamove etc/shadow\n\tamove etc/shells\n\tamove etc/sysctl.conf\n}\n\npackage() {\n\tmkdir -p \"$pkgdir\"\n\tcd \"$pkgdir\"\n\tinstall -m 0755 -d \\\n\t\tdev \\\n\t\tdev/pts \\\n\t\tdev/shm \\\n\t\tetc \\\n\t\tetc/crontabs \\\n\t\tetc/modprobe.d \\\n\t\tetc/modules-load.d \\\n\t\tetc/network \\\n\t\tetc/network/if-down.d \\\n\t\tetc/network/if-post-down.d \\\n\t\tetc/network/if-pre-up.d \\\n\t\tetc/network/if-up.d \\\n\t\tetc/opt \\\n\t\tetc/periodic \\\n\t\tetc/periodic/15min \\\n\t\tetc/periodic/daily \\\n\t\tetc/periodic/hourly \\\n\t\tetc/periodic/monthly \\\n\t\tetc/periodic/weekly \\\n\t\tetc/profile.d \\\n\t\tetc/sysctl.d \\\n\t\thome \\\n\t\tlib \\\n\t\tlib/firmware \\\n\t\tlib/modules-load.d \\\n\t\tlib/sysctl.d \\\n\t\tmedia \\\n\t\tmedia/cdrom \\\n\t\tmedia/floppy \\\n\t\tmedia/usb \\\n\t\tmnt \\\n\t\tproc \\\n\t\topt \\\n\t\trun \\\n\t\trun/lock \\\n\t\tsbin \\\n\t\tsrv \\\n\t\tsys \\\n\t\tusr \\\n\t\tusr/bin \\\n\t\tusr/lib \\\n\t\tusr/lib/modules-load.d \\\n\t\tusr/lib/sysctl.d \\\n\t\tusr/local \\\n\t\tusr/local/bin \\\n\t\tusr/local/lib \\\n\t\tusr/local/share \\\n\t\tusr/sbin \\\n\t\tusr/share \\\n\t\tusr/share/man \\\n\t\tusr/share/misc \\\n\t\tvar \\\n\t\tvar/cache \\\n\t\tvar/cache/misc \\\n\t\tvar/lib \\\n\t\tvar/lib/misc \\\n\t\tvar/local \\\n\t\tvar/log \\\n\t\tvar/opt \\\n\t\tvar/spool \\\n\t\tvar/spool/cron \\\n\t\tvar/mail\n\n\tln -s ../run var/run\n\tln -s ../run/lock var/lock\n\tinstall -d -m 0555 var/empty\n\tinstall -d -m 0700 \"$pkgdir\"/root\n\tinstall -d -m 1777 \"$pkgdir\"/tmp \"$pkgdir\"/var/tmp\n\n\tinstall -m600 \"$srcdir\"/crontab \"$pkgdir\"/etc/crontabs/root\n\tinstall -m644 \\\n\t\t\"$srcdir\"/color_prompt.sh.disabled \\\n\t\t\"$srcdir\"/20locale.sh \\\n\t\t\"$pkgdir\"/etc/profile.d/\n\tinstall -m644 \\\n\t\t\"$srcdir\"/aliases.conf \\\n\t\t\"$srcdir\"/blacklist.conf \\\n\t\t\"$srcdir\"/i386.conf \\\n\t\t\"$pkgdir\"/etc/modprobe.d/\n\n\techo \"localhost\" > \"$pkgdir\"/etc/hostname\n\tcat > \"$pkgdir\"/etc/hosts <<-EOF\n\t\t127.0.0.1\tlocalhost localhost.localdomain\n\t\t::1\t\tlocalhost localhost.localdomain\n\tEOF\n\tcat > \"$pkgdir\"/etc/modules <<-EOF\n\t\taf_packet\n\t\tipv6\n\tEOF\n\tcat > \"$pkgdir\"/etc/shells <<-EOF\n\t\t# valid login shells\n\t\t/bin/sh\n\t\t/bin/ash\n\tEOF\n\tcat > \"$pkgdir\"/etc/motd <<-EOF\n\t\tWelcome to Alpine!\n\n\t\tThe Alpine Wiki contains a large amount of how-to guides and general\n\t\tinformation about administrating Alpine systems.\n\t\tSee <https://wiki.alpinelinux.org/>.\n\n\t\tYou can setup the system with the command: setup-alpine\n\n\t\tYou may change this message by editing /etc/motd.\n\n\tEOF\n\tcat > \"$pkgdir\"/etc/sysctl.conf <<-EOF\n\t\t# content of this file will override /etc/sysctl.d/*\n\tEOF\n\tcat > \"$pkgdir\"/usr/lib/sysctl.d/00-alpine.conf <<-EOF\n\t\t# Prevents SYN DOS attacks. Applies to ipv6 as well, despite name.\n\t\tnet.ipv4.tcp_syncookies = 1\n\n\t\t# Prevents ip spoofing.\n\t\tnet.ipv4.conf.default.rp_filter = 1\n\t\tnet.ipv4.conf.all.rp_filter = 1\n\n\t\t# Only groups within this id range can use ping.\n\t\tnet.ipv4.ping_group_range=999 59999\n\n\t\t# Redirects can potentially be used to maliciously alter hosts\n\t\t# routing tables.\n\t\tnet.ipv4.conf.all.accept_redirects = 0\n\t\tnet.ipv4.conf.all.secure_redirects = 1\n\t\tnet.ipv6.conf.all.accept_redirects = 0\n\n\t\t# The source routing feature includes some known vulnerabilities.\n\t\tnet.ipv4.conf.all.accept_source_route = 0\n\t\tnet.ipv6.conf.all.accept_source_route = 0\n\n\t\t# See RFC 1337\n\t\tnet.ipv4.tcp_rfc1337 = 1\n\n\t\t## Enable IPv6 Privacy Extensions (see RFC4941 and RFC3041)\n\t\tnet.ipv6.conf.default.use_tempaddr = 2\n\t\tnet.ipv6.conf.all.use_tempaddr = 2\n\n\t\t# Restarts computer after 120 seconds after kernel panic\n\t\tkernel.panic = 120\n\n\t\t# Users should not be able to create soft or hard links to files\n\t\t# which they do not own. This mitigates several privilege\n\t\t# escalation vulnerabilities.\n\t\tfs.protected_hardlinks = 1\n\t\tfs.protected_symlinks = 1\n\n\t\t# Disable unprivileged use of the bpf(2) syscall.\n\t\t# Allowing unprivileged use of the bpf(2) syscall may allow a\n\t\t# malicious user to compromise the machine.\n\t\tkernel.unprivileged_bpf_disabled = 1\n\tEOF\n\tcat > \"$pkgdir\"/etc/fstab <<-EOF\n\t\t/dev/cdrom\t/media/cdrom\tiso9660\tnoauto,ro 0 0\n\t\t/dev/usbdisk\t/media/usb\tvfat\tnoauto,ro 0 0\n\tEOF\n\tcat > \"$pkgdir\"/etc/profile.d/README <<-EOF\n\t\tThis directory should contain shell scripts configuring system-wide\n\t\tenvironment on users' shells.\n\n\t\tFiles with the .sh extension found in this directory are evaluated by\n\t\tBourne-compatible shells (like ash, bash or zsh) when started as a\n\t\tlogin shell.\n\tEOF\n\tcat > \"$pkgdir\"/etc/nsswitch.conf <<-EOF\n\t\t# musl itself does not support NSS, however some third-party DNS\n\t\t# implementations use the nsswitch.conf file to determine what\n\t\t# policy to follow.\n\t\t# Editing this file is not recommended.\n\t\thosts: files dns\n\tEOF\n\n\tinstall -m644 \\\n\t\t\"$srcdir\"/group \\\n\t\t\"$srcdir\"/passwd \\\n\t\t\"$srcdir\"/inittab \\\n\t\t\"$srcdir\"/profile \\\n\t\t\"$srcdir\"/protocols \\\n\t\t\"$srcdir\"/services \\\n\t\t\"$pkgdir\"/etc/\n\n\tinstall -m640 -g shadow \"$builddir\"/shadow \\\n\t\t\"$pkgdir\"/etc/\n\n\tinstall -Dm 644 \"$srcdir/hier.7\" \"$pkgdir/usr/share/man/man7/hier.7\"\n\n\t# symlinks\n\tln -s ../../../etc/crontabs \"$pkgdir\"/var/spool/cron/crontabs\n\tln -s ../proc/mounts \"$pkgdir\"/etc/mtab\n\tln -s ../mail \"$pkgdir\"/var/spool/mail\n\n\tinstall -Dm755 \"$srcdir\"/usr_merge_nag.sh \\\n\t\t-t \"$pkgdir\"/lib/apk/commit_hooks.d/\n}\n\nnag() {\n\t# Disable nag script by default for now.  See aports#17759.\n\t#install_if=\"alpine-baselayout=$pkgver-r$pkgrel\"\n\tamove lib/apk/commit_hooks.d\n}\n\nsha512sums=\"\n6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82  crontab\n558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e  color_prompt.sh.disabled\n03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90  20locale.sh\na3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb  usr_merge_nag.sh\nbfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65  aliases.conf\nb5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3  blacklist.conf\n49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95  i386.conf\ne71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896  group\n37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22  inittab\nf0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d  passwd\n4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa  profile\n3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15  protocols-6.4\n47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888  services-6.4\n1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550  hier.7\n\"\n"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/authenticated-source.json": {
+      "bytes": 1358,
+      "gitBlobID": "80160b18e0b3b4a1efda323fbaac51de72e45e8c",
+      "record": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+        "commit_id": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "computedGitBlob": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+        "content_sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f",
+        "decodedBytes": 8642,
+        "decodedSHA256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "APKBUILD",
+        "file_path": "main/alpine-baselayout/APKBUILD",
+        "last_commit_id": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+          "x-gitlab-commit-id": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+          "x-gitlab-content-sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "APKBUILD",
+          "x-gitlab-file-path": "main/alpine-baselayout/APKBUILD",
+          "x-gitlab-last-commit-id": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+          "x-gitlab-ref": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+          "x-gitlab-size": "8642"
+        },
+        "ref": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "size": 8642
+      },
+      "reference": {
+        "bytes": 1358,
+        "gitBlobID": "80160b18e0b3b4a1efda323fbaac51de72e45e8c",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/authenticated-source.json",
+        "sha256": "301f54fd20ffd0272b205104bfa82ff06723750855cf50dde859b30685c100a4"
+      },
+      "sha256": "301f54fd20ffd0272b205104bfa82ff06723750855cf50dde859b30685c100a4"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/lexical-declarations.json": {
+      "bytes": 10758,
+      "gitBlobID": "067deee90e7b6297031d9e0fe4a297b29efebcf3",
+      "record": {
+        "declarations": [
+          {
+            "endLine": 3,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "alpine-baselayout",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=alpine-baselayout",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 3
+          },
+          {
+            "endLine": 4,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "3.8.0",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=3.8.0",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 4
+          },
+          {
+            "endLine": 5,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "0",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=0",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 5
+          },
+          {
+            "endLine": 6,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "Alpine base dir structure and init scripts",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"Alpine base dir structure and init scripts\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 6
+          },
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 8,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "noarch",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"noarch\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 8
+          },
+          {
+            "endLine": 9,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "GPL-2.0-only",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"GPL-2.0-only\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 9
+          },
+          {
+            "endLine": 12,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "!fhs !check keepdirs",
+            "name": "options",
+            "rawAssignmentOrFirstLine": "options=\"!fhs !check keepdirs\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 12
+          },
+          {
+            "endLine": 13,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "depends",
+            "rawAssignmentOrFirstLine": "depends=\"$pkgname-data=$pkgver-r$pkgrel\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 14,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-data usr-merge-nag:nag $pkgname-doc\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 14
+          },
+          {
+            "endLine": 16,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "install",
+            "rawAssignmentOrFirstLine": "install=\"$pkgname.pre-install $pkgname.pre-upgrade $pkgname.post-upgrade\n\t$pkgname.post-install\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 15
+          },
+          {
+            "endLine": 34,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"crontab\n\tcolor_prompt.sh.disabled\n\t20locale.sh\n\tusr_merge_nag.sh\n\n\taliases.conf\n\tblacklist.conf\n\ti386.conf\n\n\tgroup\n\tinittab\n\tpasswd\n\tprofile\n\tprotocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols\n\tservices-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services\n\thier.7\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 18
+          },
+          {
+            "endLine": 35,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 35
+          },
+          {
+            "endLine": 292,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82  crontab\n558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e  color_prompt.sh.disabled\n03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90  20locale.sh\na3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb  usr_merge_nag.sh\nbfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65  aliases.conf\nb5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3  blacklist.conf\n49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95  i386.conf\ne71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896  group\n37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22  inittab\nf0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d  passwd\n4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa  profile\n3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15  protocols-6.4\n47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888  services-6.4\n1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550  hier.7\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\n6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82  crontab\n558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e  color_prompt.sh.disabled\n03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90  20locale.sh\na3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb  usr_merge_nag.sh\nbfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65  aliases.conf\nb5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3  blacklist.conf\n49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95  i386.conf\ne71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896  group\n37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22  inittab\nf0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d  passwd\n4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa  profile\n3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15  protocols-6.4\n47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888  services-6.4\n1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550  hier.7\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 277
+          }
+        ],
+        "legalOrBuildAcceptance": false,
+        "requestedFieldsWithoutLexicalOccurrence": [
+          "checkdepends",
+          "makedepends",
+          "provides",
+          "replaces",
+          "triggers"
+        ],
+        "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+        "shellEvaluated": false,
+        "sourceURLsResolved": false
+      },
+      "reference": {
+        "bytes": 10758,
+        "gitBlobID": "067deee90e7b6297031d9e0fe4a297b29efebcf3",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/lexical-declarations.json",
+        "sha256": "d7651052a283193a668ddcfea4f3190d6f487bfe1ab18a9d54b8eefee2b7257a"
+      },
+      "sha256": "d7651052a283193a668ddcfea4f3190d6f487bfe1ab18a9d54b8eefee2b7257a"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/request.json": {
+      "bytes": 733,
+      "gitBlobID": "3cf26550c157dc5f6b1928d24d7e3fd7fd470827",
+      "record": {
+        "authorizationOrCookiesSent": false,
+        "candidateOrder": 1,
+        "expectedAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "expectedPath": "main/alpine-baselayout/APKBUILD",
+        "method": "GET",
+        "number": 3,
+        "origin": "alpine-baselayout",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-08T20:51:58.827453+00:00",
+        "startedMonotonic": 0.34610675,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2FAPKBUILD?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+      },
+      "reference": {
+        "bytes": 733,
+        "gitBlobID": "3cf26550c157dc5f6b1928d24d7e3fd7fd470827",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/request.json",
+        "sha256": "a2d24a94e6c959f67f818e931b2fcb020fa6ae728a97aa68caf51276b55445c8"
+      },
+      "sha256": "a2d24a94e6c959f67f818e931b2fcb020fa6ae728a97aa68caf51276b55445c8"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/APKBUILD": {
+      "bytes": 5009,
+      "gitBlobID": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+      "reference": {
+        "bytes": 5009,
+        "gitBlobID": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/APKBUILD",
+        "sha256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54"
+      },
+      "sha256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54",
+      "text": "# Contributor: Sergey Lukin <sergej.lukin@gmail.com>\n# Contributor: Jakub Jirutka <jakub@jirutka.cz>\n# Maintainer: Natanael Copa <ncopa@alpinelinux.org>\npkgname=icu\npkgver=78.3\npkgrel=0\npkgdesc=\"International Components for Unicode library\"\nurl=\"https://icu.unicode.org/\"\narch=\"all\"\nlicense=\"ICU\"\ndepends_dev=\"$pkgname=$pkgver-r$pkgrel\"\nmakedepends=\"python3 py3-yaml\"\ncheckdepends=\"diffutils\"\ninstall=\"$pkgname-data-en.post-install\"\nsubpackages=\"\n\t$pkgname-static\n\t$pkgname-dev\n\t$pkgname-doc\n\t$pkgname-libs\n\t$pkgname-data-en:_data_en:noarch\n\t$pkgname-data-full:_data_full:noarch\n\t\"\nsource=\"https://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-sources.tgz\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data.zip\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-b.zip\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-l.zip\n\tstandardize-vtzone-output.patch\n\tpc.patch\n\tdata-filter-en.yml\n\tfix-32-bit-test.patch\n\t\"\nbuilddir=\"$srcdir/icu/source\"\n\n# secfixes:\n#   76.1-r1:\n#     - CVE-2025-5222\n#   66.1-r0:\n#     - CVE-2020-21913\n#   65.1-r1:\n#     - CVE-2020-10531\n#   57.1-r1:\n#     - CVE-2016-6293\n#   58.1-r1:\n#     - CVE-2016-7415\n#   58.2-r2:\n#     - CVE-2017-7867\n#     - CVE-2017-7868\n\ncase \"$CARCH\" in\n\ts390x|ppc64) _icudtfile=icudt${pkgver%%.*}b.dat;;\n\t*) _icudtfile=icudt${pkgver%%.*}l.dat;;\nesac\n\nprepare() {\n\tdefault_prepare\n\n\trm -rf data\n\tmv \"$srcdir\"/data .\n}\n\nbuild() {\n\t_yaml2json \"$srcdir\"/data-filter-en.yml > data-filter-en.json\n\texport ICU_DATA_FILTER_FILE=\"./data-filter-en.json\"\n\n\tcase \"$CARCH\" in\n\tarmv7)\n\t\t# bus error with -Os for some reason\n\t\texport CFLAGS=\"$CFLAGS -O2\"\n\t\texport CXXFLAGS=\"$CXXFLAGS -O2\"\n\t\t;;\n\tesac\n\n\t./configure \\\n\t\t--build=$CBUILD \\\n\t\t--host=$CHOST \\\n\t\t--prefix=/usr \\\n\t\t--sysconfdir=/etc \\\n\t\t--with-data-packaging=archive \\\n\t\t--disable-samples \\\n\t\t--enable-static \\\n\t\t--mandir=/usr/share/man\n\tmake\n}\n\ncheck() {\n\t# Tests need full data.\n\texport ICU_DATA=\"$srcdir\"/$_icudtfile\n\n\tCINTLTST_OPTS='-w' make check\n}\n\npackage() {\n\tmake DESTDIR=\"$pkgdir\" install\n\n\tinstall -Dm644 \"$srcdir\"/icu/license.html -t \"$pkgdir\"/usr/share/licenses/icu/\n}\n\ndev() {\n\tdefault_dev\n\n\tamove usr/lib/icu\n\tamove usr/lib/libicutest.so.*\n\tamove usr/share/icu/*/LICENSE\n\tamove usr/share/icu/*/config\n\tamove usr/share/icu/*/install-sh\n\tamove usr/share/icu/*/mkinstalldirs\n}\n\nlibs() {\n\tpkgdesc=\"$pkgdesc (libraries)\"\n\tdepends=\"$pkgname-data=$pkgver-r$pkgrel\"\n\treplaces=\"icu\"\n\n\t# Data stub required by the Common and I18n libraries.\n\tamove usr/lib/libicudata.so.[0-9]*\n\t# A library that contains many locale based internationalization (i18n) functions.\n\tamove usr/lib/libicui18n.so.[0-9]*\n\t# An optional library that provides a stdio like API with Unicode support.\n\tamove usr/lib/libicuio.so.[0-9]*\n\t# Base library required by all other ICU libraries.\n\tamove usr/lib/libicuuc.so.[0-9]*\n\n\t# An internal library that contains internal APIs that are only used by ICU\u2019s tools.\n\t# Keep in the base package.\n\t#amove usr/lib/libicutu.so.[0-9]*\n}\n\n_data_en() {\n\tpkgdesc=\"Stripped down ICU data with only en_US/GB locale and no legacy charset converters\"\n\tprovides=\"$pkgname-data=$pkgver-r$pkgrel\"\n\tprovider_priority=100  # highest (other provider is icu-data-full)\n\treplaces=\"$pkgname-data<71.1-r1\"\n\n\tamove usr/share/icu/$pkgver/$_icudtfile\n}\n\n_data_full() {\n\tpkgdesc=\"Full ICU data\"\n\tprovides=\"$pkgname-data=$pkgver-r$pkgrel\"\n\tprovider_priority=10  # lowest (other provider is icu-data-en)\n\treplaces=\"$pkgname-data<71.1-r1\"\n\n\tinstall -D -m644 \"$srcdir\"/$_icudtfile -t \"$subpkgdir\"/usr/share/icu/$pkgver/\n}\n\n_yaml2json() {\n\tpython3 -c 'import sys, yaml, json; json.dump(yaml.safe_load(sys.stdin), sys.stdout)' <\"$1\"\n}\n\nsha512sums=\"\n04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245  icu4c-78.3-sources.tgz\nd584523acb319be1e05489469cda580fb2929f0950c176a59244ef6565faf44f3506fd25d145dce6d8b57be3ff432af033e9ea6d324d2d3538944c5313edf327  icu4c-78.3-data.zip\n99e984f706423eccd14507c43d479a116a69ccbcf28af765d4dad7d6397eaa9be60208febf45efefc1932479c7b26d3246d2c08b20f99ad9b81512761726b5a4  icu4c-78.3-data-bin-b.zip\n4f0f083fe62c35da76a150498e04230bc2dfba6c07f32781f5173c13c3e1237e4157fa312dabb69909f495b84334f1ef544244268efa667927b20350a1d3d455  icu4c-78.3-data-bin-l.zip\nc76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e  standardize-vtzone-output.patch\nc42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84  pc.patch\n609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4  data-filter-en.yml\nc01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216  fix-32-bit-test.patch\n\"\n"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/authenticated-source.json": {
+      "bytes": 1330,
+      "gitBlobID": "c05f1dc92b8621c84c22c8e4467e511c1c941949",
+      "record": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+        "commit_id": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "computedGitBlob": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+        "content_sha256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54",
+        "decodedBytes": 5009,
+        "decodedSHA256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "APKBUILD",
+        "file_path": "main/icu/APKBUILD",
+        "last_commit_id": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+          "x-gitlab-commit-id": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "x-gitlab-content-sha256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "APKBUILD",
+          "x-gitlab-file-path": "main/icu/APKBUILD",
+          "x-gitlab-last-commit-id": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "x-gitlab-ref": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "x-gitlab-size": "5009"
+        },
+        "ref": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "size": 5009
+      },
+      "reference": {
+        "bytes": 1330,
+        "gitBlobID": "c05f1dc92b8621c84c22c8e4467e511c1c941949",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/authenticated-source.json",
+        "sha256": "fcb6921b00d47869fd2719a7ac27163e8d94de631d291d7d22217ecdc72b5e3c"
+      },
+      "sha256": "fcb6921b00d47869fd2719a7ac27163e8d94de631d291d7d22217ecdc72b5e3c"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/lexical-declarations.json": {
+      "bytes": 9232,
+      "gitBlobID": "d0be6fccc24fd0a795c758dea65fdeb4ca1ef633",
+      "record": {
+        "declarations": [
+          {
+            "endLine": 4,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "icu",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=icu",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 4
+          },
+          {
+            "endLine": 5,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "78.3",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=78.3",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 5
+          },
+          {
+            "endLine": 6,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "0",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=0",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 6
+          },
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "International Components for Unicode library",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"International Components for Unicode library\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 8,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://icu.unicode.org/",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://icu.unicode.org/\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 8
+          },
+          {
+            "endLine": 9,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "all",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"all\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 9
+          },
+          {
+            "endLine": 10,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "ICU",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"ICU\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 10
+          },
+          {
+            "endLine": 12,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "python3 py3-yaml",
+            "name": "makedepends",
+            "rawAssignmentOrFirstLine": "makedepends=\"python3 py3-yaml\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 12
+          },
+          {
+            "endLine": 13,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "diffutils",
+            "name": "checkdepends",
+            "rawAssignmentOrFirstLine": "checkdepends=\"diffutils\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 14,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "install",
+            "rawAssignmentOrFirstLine": "install=\"$pkgname-data-en.post-install\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 14
+          },
+          {
+            "endLine": 22,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-static\n\t$pkgname-dev\n\t$pkgname-doc\n\t$pkgname-libs\n\t$pkgname-data-en:_data_en:noarch\n\t$pkgname-data-full:_data_full:noarch\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 15
+          },
+          {
+            "endLine": 31,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"https://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-sources.tgz\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data.zip\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-b.zip\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-l.zip\n\tstandardize-vtzone-output.patch\n\tpc.patch\n\tdata-filter-en.yml\n\tfix-32-bit-test.patch\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 23
+          },
+          {
+            "endLine": 32,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir/icu/source\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 32
+          },
+          {
+            "endLine": 159,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245  icu4c-78.3-sources.tgz\nd584523acb319be1e05489469cda580fb2929f0950c176a59244ef6565faf44f3506fd25d145dce6d8b57be3ff432af033e9ea6d324d2d3538944c5313edf327  icu4c-78.3-data.zip\n99e984f706423eccd14507c43d479a116a69ccbcf28af765d4dad7d6397eaa9be60208febf45efefc1932479c7b26d3246d2c08b20f99ad9b81512761726b5a4  icu4c-78.3-data-bin-b.zip\n4f0f083fe62c35da76a150498e04230bc2dfba6c07f32781f5173c13c3e1237e4157fa312dabb69909f495b84334f1ef544244268efa667927b20350a1d3d455  icu4c-78.3-data-bin-l.zip\nc76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e  standardize-vtzone-output.patch\nc42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84  pc.patch\n609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4  data-filter-en.yml\nc01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216  fix-32-bit-test.patch\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\n04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245  icu4c-78.3-sources.tgz\nd584523acb319be1e05489469cda580fb2929f0950c176a59244ef6565faf44f3506fd25d145dce6d8b57be3ff432af033e9ea6d324d2d3538944c5313edf327  icu4c-78.3-data.zip\n99e984f706423eccd14507c43d479a116a69ccbcf28af765d4dad7d6397eaa9be60208febf45efefc1932479c7b26d3246d2c08b20f99ad9b81512761726b5a4  icu4c-78.3-data-bin-b.zip\n4f0f083fe62c35da76a150498e04230bc2dfba6c07f32781f5173c13c3e1237e4157fa312dabb69909f495b84334f1ef544244268efa667927b20350a1d3d455  icu4c-78.3-data-bin-l.zip\nc76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e  standardize-vtzone-output.patch\nc42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84  pc.patch\n609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4  data-filter-en.yml\nc01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216  fix-32-bit-test.patch\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 150
+          }
+        ],
+        "legalOrBuildAcceptance": false,
+        "requestedFieldsWithoutLexicalOccurrence": [
+          "depends",
+          "options",
+          "provides",
+          "replaces",
+          "triggers"
+        ],
+        "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+        "shellEvaluated": false,
+        "sourceURLsResolved": false
+      },
+      "reference": {
+        "bytes": 9232,
+        "gitBlobID": "d0be6fccc24fd0a795c758dea65fdeb4ca1ef633",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/lexical-declarations.json",
+        "sha256": "d282fda3e6b78f6e17039ad8f9b8057026714c49841e2d70c1a4174fd591dde0"
+      },
+      "sha256": "d282fda3e6b78f6e17039ad8f9b8057026714c49841e2d70c1a4174fd591dde0"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/request.json": {
+      "bytes": 692,
+      "gitBlobID": "5b894c2399f6b3dada6040dfed5ae87329c01485",
+      "record": {
+        "authorizationOrCookiesSent": false,
+        "candidateOrder": 1,
+        "expectedAportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "expectedPath": "main/icu/APKBUILD",
+        "method": "GET",
+        "number": 15,
+        "origin": "icu",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-08T20:52:00.647606+00:00",
+        "startedMonotonic": 2.16626625,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2FAPKBUILD?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+      },
+      "reference": {
+        "bytes": 692,
+        "gitBlobID": "5b894c2399f6b3dada6040dfed5ae87329c01485",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/request.json",
+        "sha256": "a903e504f997f2392110b4150cf867c61e597c26ee702ac5257949dec3c591b8"
+      },
+      "sha256": "a903e504f997f2392110b4150cf867c61e597c26ee702ac5257949dec3c591b8"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD": {
+      "bytes": 14119,
+      "gitBlobID": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+      "reference": {
+        "bytes": 14119,
+        "gitBlobID": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD",
+        "sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf"
+      },
+      "sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+      "text": "# Contributor: Jose-Luis Rivas <ghostbar@riseup.net>\n# Contributor: Jakub Jirutka <jakub@jirutka.cz>\n# Contributor: Dave Esaias <dave@containership.io>\n# Contributor: Tadahisa Kamijo <kamijin@live.jp>\n# Contributor: Eivind Uggedal <eu@eju.no>\n# Maintainer: Jakub Jirutka <jakub@jirutka.cz>\npkgname=nodejs\n# Note: Update only to LTS versions! Other versions are supported only for\n#  9 months by upstream.\npkgver=26.13.1\npkgrel=1\npkgdesc=\"JavaScript runtime built on V8 engine - LTS version\"\nurl=\"https://nodejs.org/\"\narch=\"all\"\nlicense=\"MIT\"\ndepends=\"ca-certificates\"\nmakedepends=\"\n\tada-dev\n\tbrotli-dev\n\tc-ares-dev\n\tcargo-auditable\n\tgtest-dev\n\tgyp\n\thdrhistogram-c-dev\n\thighway-dev\n\ticu-dev\n\tlibffi-dev\n\tlinux-headers\n\tllhttp-dev\n\tnghttp2-dev\n\topenssl-dev\n\tpy3-jinja2\n\tpython3\n\tsamurai\n\tsimdjson-dev\n\tsimdutf-dev\n\tsqlite-dev\n\tzlib-dev\n\tzstd-dev\n\t\"\ninstall=\"$pkgname.post-upgrade\"\nsubpackages=\"\n\t$pkgname-dev\n\t$pkgname-libs\n\t$pkgname-doc\n\t\"\nprovider_priority=100  # highest priority (other provider is nodejs-current)\nprovides=\"nodejs-lts=$pkgver-r$pkgrel\"  # for backward compatibility\nreplaces=\"nodejs-current nodejs-lts\"  # nodejs-lts for backward compatibility\nsource=\"https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t\"\nbuilddir=\"$srcdir/node-v$pkgver\"\n\n# secfixes:\n#   24.22.3-r0:\n#     - CVE-2026-123828\n#     - CVE-2026-123829\n#     - CVE-2026-123862\n#     - CVE-2026-123863\n#     - CVE-2026-123864\n#     - CVE-2026-123865\n#     - CVE-2026-123866\n#     - CVE-2026-123867\n#     - CVE-2026-123868\n#     - CVE-2026-123871\n#     - CVE-2026-123872\n#     - CVE-2026-123873\n#     - CVE-2026-123874\n#     - CVE-2026-123875\n#     - CVE-2026-123877\n#     - CVE-2026-126051\n#   24.22.1-r0:\n#     - CVE-2026-105481\n#     - CVE-2026-105482\n#     - CVE-2026-105483\n#     - CVE-2026-106069\n#     - CVE-2026-106070\n#     - CVE-2026-106071\n#     - CVE-2026-106072\n#     - CVE-2026-106073\n#     - CVE-2026-106074\n#   24.18.1-r0:\n#     - CVE-2026-56846\n#     - CVE-2026-56848\n#     - CVE-2026-58043\n#     - CVE-2026-56850\n#     - CVE-2026-58040\n#     - CVE-2026-58041\n#     - CVE-2026-58042\n#     - CVE-2026-58045\n#     - CVE-2026-56847\n#     - CVE-2026-58039\n#     - CVE-2026-58044\n#   24.17.0-r0:\n#     - CVE-2026-48618\n#     - CVE-2026-48933\n#     - CVE-2026-48615\n#     - CVE-2026-48619\n#     - CVE-2026-48928\n#     - CVE-2026-48930\n#     - CVE-2026-48934\n#     - CVE-2026-48937\n#     - CVE-2026-48617\n#     - CVE-2026-48931\n#     - CVE-2026-48935\n#   24.14.1-r0:\n#     - CVE-2026-21637\n#     - CVE-2026-21710\n#     - CVE-2026-21712\n#     - CVE-2026-21713\n#     - CVE-2026-21714\n#     - CVE-2026-21715\n#     - CVE-2026-21716\n#     - CVE-2026-21717\n#   24.13.0-r0:\n#     - CVE-2025-55132\n#     - CVE-2025-55130\n#     - CVE-2025-59466\n#     - CVE-2025-55131\n#   22.16.0-r0:\n#     - CVE-2025-23166\n#   22.13.1-r0:\n#     - CVE-2025-23083\n#     - CVE-2025-23084\n#     - CVE-2025-23085\n#     - CVE-2025-22150\n#   20.15.1-r0:\n#     - CVE-2024-22018\n#     - CVE-2024-22020\n#     - CVE-2024-36137\n#   20.12.1-r0:\n#     - CVE-2024-27982\n#     - CVE-2024-27983\n#   18.18.2-r0:\n#     - CVE-2023-45143\n#     - CVE-2023-38552\n#     - CVE-2023-39333\n#   18.17.1-r0:\n#     - CVE-2023-32002\n#     - CVE-2023-32006\n#     - CVE-2023-32559\n#   18.14.1-r0:\n#     - CVE-2023-23918\n#     - CVE-2023-23919\n#     - CVE-2023-23920\n#     - CVE-2023-23936\n#     - CVE-2023-24807\n#   18.12.1-r0:\n#     - CVE-2022-3602\n#     - CVE-2022-3786\n#     - CVE-2022-43548\n#   16.17.1-r0:\n#     - CVE-2022-32213\n#     - CVE-2022-32214\n#     - CVE-2022-32215\n#     - CVE-2022-35255\n#     - CVE-2022-35256\n#   16.13.2-r0:\n#     - CVE-2021-44531\n#     - CVE-2021-44532\n#     - CVE-2021-44533\n#     - CVE-2022-21824\n#   14.18.1-r0:\n#     - CVE-2021-22959\n#     - CVE-2021-22960\n#   14.17.6-r0:\n#     - CVE-2021-37701\n#     - CVE-2021-37712\n#     - CVE-2021-37713\n#     - CVE-2021-39134\n#     - CVE-2021-39135\n#   14.17.5-r0:\n#     - CVE-2021-3672\n#     - CVE-2021-22931\n#     - CVE-2021-22939\n#   14.17.4-r0:\n#     - CVE-2021-22930\n#   14.16.1-r0:\n#     - CVE-2020-7774\n#   14.16.0-r0:\n#     - CVE-2021-22883\n#     - CVE-2021-22884\n#   14.15.5-r0:\n#     - CVE-2021-21148\n#   14.15.4-r0:\n#     - CVE-2020-8265\n#     - CVE-2020-8287\n#   14.15.1-r0:\n#     - CVE-2020-8277\n#   12.18.4-r0:\n#     - CVE-2020-8201\n#     - CVE-2020-8252\n#   12.18.0-r0:\n#     - CVE-2020-8172\n#     - CVE-2020-11080\n#     - CVE-2020-8174\n#   12.15.0-r0:\n#     - CVE-2019-15606\n#     - CVE-2019-15605\n#     - CVE-2019-15604\n#   10.16.3-r0:\n#     - CVE-2019-9511\n#     - CVE-2019-9512\n#     - CVE-2019-9513\n#     - CVE-2019-9514\n#     - CVE-2019-9515\n#     - CVE-2019-9516\n#     - CVE-2019-9517\n#     - CVE-2019-9518\n#   10.15.3-r0:\n#     - CVE-2019-5737\n#   10.14.0-r0:\n#     - CVE-2018-12121\n#     - CVE-2018-12122\n#     - CVE-2018-12123\n#     - CVE-2018-0735\n#     - CVE-2018-0734\n#   8.11.4-r0:\n#     - CVE-2018-12115\n#   8.11.3-r0:\n#     - CVE-2018-7167\n#     - CVE-2018-7161\n#     - CVE-2018-1000168\n#   8.11.0-r0:\n#     - CVE-2018-7158\n#     - CVE-2018-7159\n#     - CVE-2018-7160\n#   8.9.3-r0:\n#     - CVE-2017-15896\n#     - CVE-2017-15897\n#   6.11.5-r0:\n#     - CVE-2017-14919\n#   6.11.1-r0:\n#     - CVE-2017-1000381\n#   0:\n#     - CVE-2021-43803\n#     - CVE-2022-32212\n#     - CVE-2023-44487\n#     - CVE-2024-36138\n#     - CVE-2024-37372\n#     - CVE-2026-111497\n\nexport CARGO_NET_OFFLINE=true\n\nprepare() {\n\tdefault_prepare\n\n\t# Remove bundled dependencies that we're not using.\n\t#\n\t# NOTE: nghttp3 and ngtcp2 are only used when building with OpenSSL\n\t#  that supports QUIC. After the QUIC support is added to openssl, add\n\t#  options --shared-nghttp3 and --shared-ngtcp2.\n\t#\n\t# NOTE: All bundled dependencies are described in\n\t#  doc/contributing/maintaining/maintaining-dependencies.md.\n\trm -r deps/ada \\\n\t\tdeps/LIEF \\\n\t\tdeps/brotli \\\n\t\tdeps/cares \\\n\t\tdeps/googletest \\\n\t\tdeps/histogram \\\n\t\tdeps/icu-small \\\n\t\tdeps/libffi \\\n\t\tdeps/llhttp \\\n\t\tdeps/nghttp2 \\\n\t\tdeps/ngtcp2 \\\n\t\tdeps/npm \\\n\t\tdeps/openssl \\\n\t\tdeps/simdjson \\\n\t\tdeps/sqlite \\\n\t\tdeps/v8/third_party/highway \\\n\t\tdeps/v8/third_party/jinja2 \\\n\t\tdeps/v8/third_party/markupsafe \\\n\t\tdeps/v8/third_party/simdutf \\\n\t\tdeps/v8/third_party/zlib \\\n\t\tdeps/zlib \\\n\t\tdeps/zstd \\\n\t\ttools/gyp \\\n\t\ttools/inspector_protocol/jinja2 \\\n\t\ttools/inspector_protocol/markupsafe\n\n\t# Remove prebuilt .o files (deps/v8/third_party/ittapi).\n\tfind deps -name '*.o' -exec rm -v {} \\;\n}\n\nbuild() {\n\t# Add defines recommended in libuv readme.\n\tlocal common_flags=\"-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64\"\n\t# Disable use of OpenSSL ENGINE API - it's deprecated since OpenSSL 3.0\n\t#   (https://issues.redhat.com/browse/RHEL-33743).\n\tcommon_flags=\"$common_flags -DOPENSSL_NO_ENGINE\"\n\n\t# -Os overwrites the optimizations enabled by BUILDTYPE=Release.\n\t# Compiling with O2 instead of Os increases binary size by ~10%\n\t# (53.1 MiB -> 58.6 MiB), but also increases performance by ~20%\n\t# according to v8/web-tooling-benchmark. Node.js is quite huge anyway;\n\t# there are better options for size constrained environments.\n\texport CFLAGS=\"${CFLAGS/-Os} $common_flags\"\n\texport CXXFLAGS=\"${CXXFLAGS/-Os} $common_flags\"\n\texport CPPFLAGS=\"${CPPFLAGS/-Os} $common_flags\"\n\n\t# avoid error \"CAN_USE_ARMV7_INSTRUCTIONS should match CAN_USE_VFP3_INSTRUCTIONS\"\n\tif [ \"$CARCH\" = \"armhf\" ]; then\n\t\texport CXXFLAGS=\"$CXXFLAGS -DCAN_USE_ARMV7_INSTRUCTIONS=1 -DCAN_USE_VFP3_INSTRUCTIONS=1\"\n\tfi\n\n\t# When building shared libnode.so, the resulting package size is +15 %\n\t# (~8 MiB), so we rather build it twice to keep the node binary smaller\n\t# (there are currently no packages using libnode.so).\n\tif ! [ -x out/node ]; then\n\t\tmsg 'Building node binary'\n\t\t_build\n\t\tcp out/Release/node out/\n\tfi\n\n\tmsg 'Building libnode.so'\n\t# Without node code cache to avoid illegal instruction\n\t# was implicit before https://github.com/nodejs/node/commit/87e0675f51\n\t_build --shared --without-node-code-cache\n\tcp out/Release/lib/libnode.so* out/Release/\n\n\tsed \"s/@VERSION@/$pkgver/\" \"$srcdir\"/$pkgname.pc.in > out/Release/$pkgname.pc\n}\n\n_build() {\n\t# avoid lto1: fatal error: target specific builtin not available\n\tlocal lto_flag=\"--enable-lto\"\n\tif [ \"$CARCH\" = \"riscv64\" ]; then\n\t\tlto_flag=\"\"\n\tfi\n\n\t# NOTE: We use bundled libuv because they don't care much about backward\n\t# compatibility and it has happened several times in past that we\n\t# couldn't upgrade nodejs package in stable branches to fix CVEs due to\n\t# libuv incompatibility.\n\t#\n\t# NOTE: We don't package the bundled npm - it's a separate project with\n\t# its own release cycle and version numbering, so it's better to keep\n\t# it in a standalone aport.\n\t#\n\t# NOTE: LIEF is only needed for the built-in --build-sea command. It\n\t# adds ~5 MB of bundled code, including Mbed TLS and other dependencies.\n\t# SEA remains usable via the external postject tool.\n\t#\n\t# NOTE: node code cache costs +4.3 MiB in the node binary size; this can\n\t# be disabled with --without-node-code-cache.\n\t#\n\t# TODO: Create aport for amaro and use --shared-builtin-amaro (amaro\n\t#   contains pre-built wasm binary).\n\tpython3 configure.py \\\n\t\t--prefix=/usr \\\n\t\t--use-prefix-to-find-headers \\\n\t\t--ninja \\\n\t\t$lto_flag \\\n\t\t--shared-ada \\\n\t\t--shared-brotli \\\n\t\t--shared-zlib \\\n\t\t--shared-openssl \\\n\t\t--shared-cares \\\n\t\t--shared-ffi \\\n\t\t--shared-gtest \\\n\t\t--shared-hdr-histogram \\\n\t\t--shared-http-parser \\\n\t\t--shared-highway \\\n\t\t--shared-nghttp2 \\\n\t\t--shared-simdjson \\\n\t\t--shared-simdutf \\\n\t\t--shared-sqlite \\\n\t\t--shared-zstd \\\n\t\t--openssl-use-def-ca-store \\\n\t\t--with-icu-default-data-dir=\"$(icu-config --icudatadir)\" \\\n\t\t--with-intl=system-icu \\\n\t\t--without-npm \\\n\t\t--without-lief \\\n\t\t\"$@\"\n\n\t# V8 built with -O3 and fat LTO objects needs up to ~1.8 GiB per\n\t# cc1plus, ~1 GiB on average. Cap the number of jobs by available\n\t# memory (1.25 GiB per job) to avoid getting OOM killed when multiple\n\t# builders share the same host.\n\tlocal jobs=\"${JOBS:-$(nproc)}\"\n\tlocal memjobs=$(awk '/^MemAvailable:/ {n = int($2 / 1310720); print (n > 0 ? n : 1)}' /proc/meminfo)\n\tif [ -n \"$memjobs\" ] && [ \"$memjobs\" -lt \"$jobs\" ]; then\n\t\tjobs=$memjobs\n\tfi\n\tmsg \"Building with $jobs jobs\"\n\n\tmake BUILDTYPE=Release JOBS=\"$jobs\"\n}\n\n# TODO Run provided test suite.\ncheck() {\n\t# out/node is the binary we ship in the package, out/Release/node is\n\t# built against libnode.so.\n\tlocal node\n\tfor node in ./out/node ./out/Release/node; do\n\t\tmsg \"Testing $node\"\n\n\t\t\"$node\" -e 'console.log(\"Hello, world!\")'\n\t\t\"$node\" -e \"require('assert').equal(process.versions.node, '$pkgver')\"\n\t\t\"$node\" -e 'require(\"assert\").equal(\n\t\t\tBuffer.from(Buffer.from(\"foo\").toString(\"base64\"), \"base64\").toString(\"ascii\"),\n\t\t\t\"foo\")'\n\t\t\"$node\" -e 'console.log(Temporal.Now.zonedDateTimeISO(\"Europe/Amsterdam\").toString())'\n\tdone\n}\n\npackage() {\n\tmake DESTDIR=\"$pkgdir\" install\n\n\t# node binary built without libnode.so.\n\tinstall -D -m755 out/node -t \"$pkgdir\"/usr/bin/\n\n\tinstall -D -m644 out/Release/$pkgname.pc -t \"$pkgdir\"/usr/lib/pkgconfig/\n\n\t(cd \"$pkgdir\"/usr/lib; ln -sf libnode.so.* libnode.so)\n}\n\ndev() {\n\tprovides=\"nodejs-lts-dev=$pkgver\"  # for backward compatibility\n\tdefault_dev\n}\n\nsha512sums=\"\n0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d  node-v26.13.1.tar.gz\nf538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b  remove-unused-openssl-config.patch\n6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47  fix-shared-simdutf.patch\nc41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890  ppc64le-adjust-gcc-toc-flags.patch\nc0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293  crates-auditable.patch\n0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8  install-no-build.patch\n4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10  v8-riscv-trap-handler.patch\n5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496  v8-no-static-zlib.patch\nbe11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092  v8-disable-trap-handler-on-riscv-sv39.patch\nfb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be  v8-ppc_vsx-inl.patch\n080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03  v8-x86_mm_cvtsi128_si64.patch\n452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e  v8-yield-processor.patch\n3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c  v8-armhf_fixedtag.patch\n3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3  v8-s390x_mmap.patch\n64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348  v8-maglev-ir-riscv.patch\n124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae  v8-temporal-zoneinfo64-length.patch\nf908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6  nodejs.pc.in\n\"\n"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json": {
+      "bytes": 1339,
+      "gitBlobID": "db95f59eae3d23dbba93f227008c539c97003477",
+      "record": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+        "commit_id": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "computedGitBlob": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+        "content_sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+        "decodedBytes": 14119,
+        "decodedSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "APKBUILD",
+        "file_path": "main/nodejs/APKBUILD",
+        "last_commit_id": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+          "x-gitlab-commit-id": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+          "x-gitlab-content-sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "APKBUILD",
+          "x-gitlab-file-path": "main/nodejs/APKBUILD",
+          "x-gitlab-last-commit-id": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+          "x-gitlab-ref": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+          "x-gitlab-size": "14119"
+        },
+        "ref": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "size": 14119
+      },
+      "reference": {
+        "bytes": 1339,
+        "gitBlobID": "db95f59eae3d23dbba93f227008c539c97003477",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json",
+        "sha256": "9ad7daabac9bc26facca1a3ad2a5f60f66f68057c438240bafcf3877be2d98d6"
+      },
+      "sha256": "9ad7daabac9bc26facca1a3ad2a5f60f66f68057c438240bafcf3877be2d98d6"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json": {
+      "bytes": 13618,
+      "gitBlobID": "e93fd1faa393ee7d9130cd99c2e06b7117a52987",
+      "record": {
+        "declarations": [
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "nodejs",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=nodejs",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 10,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "26.13.1",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=26.13.1",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 10
+          },
+          {
+            "endLine": 11,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "1",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=1",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 11
+          },
+          {
+            "endLine": 12,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "JavaScript runtime built on V8 engine - LTS version",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"JavaScript runtime built on V8 engine - LTS version\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 12
+          },
+          {
+            "endLine": 13,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://nodejs.org/",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://nodejs.org/\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 14,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "all",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"all\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 14
+          },
+          {
+            "endLine": 15,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "MIT",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"MIT\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 15
+          },
+          {
+            "endLine": 16,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "ca-certificates",
+            "name": "depends",
+            "rawAssignmentOrFirstLine": "depends=\"ca-certificates\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 16
+          },
+          {
+            "endLine": 40,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n\tada-dev\n\tbrotli-dev\n\tc-ares-dev\n\tcargo-auditable\n\tgtest-dev\n\tgyp\n\thdrhistogram-c-dev\n\thighway-dev\n\ticu-dev\n\tlibffi-dev\n\tlinux-headers\n\tllhttp-dev\n\tnghttp2-dev\n\topenssl-dev\n\tpy3-jinja2\n\tpython3\n\tsamurai\n\tsimdjson-dev\n\tsimdutf-dev\n\tsqlite-dev\n\tzlib-dev\n\tzstd-dev\n\t",
+            "name": "makedepends",
+            "rawAssignmentOrFirstLine": "makedepends=\"\n\tada-dev\n\tbrotli-dev\n\tc-ares-dev\n\tcargo-auditable\n\tgtest-dev\n\tgyp\n\thdrhistogram-c-dev\n\thighway-dev\n\ticu-dev\n\tlibffi-dev\n\tlinux-headers\n\tllhttp-dev\n\tnghttp2-dev\n\topenssl-dev\n\tpy3-jinja2\n\tpython3\n\tsamurai\n\tsimdjson-dev\n\tsimdutf-dev\n\tsqlite-dev\n\tzlib-dev\n\tzstd-dev\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 17
+          },
+          {
+            "endLine": 41,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "install",
+            "rawAssignmentOrFirstLine": "install=\"$pkgname.post-upgrade\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 41
+          },
+          {
+            "endLine": 46,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-dev\n\t$pkgname-libs\n\t$pkgname-doc\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 42
+          },
+          {
+            "endLine": 48,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "provides",
+            "rawAssignmentOrFirstLine": "provides=\"nodejs-lts=$pkgver-r$pkgrel\"  # for backward compatibility",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 48
+          },
+          {
+            "endLine": 49,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "nodejs-current nodejs-lts",
+            "name": "replaces",
+            "rawAssignmentOrFirstLine": "replaces=\"nodejs-current nodejs-lts\"  # nodejs-lts for backward compatibility",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 49
+          },
+          {
+            "endLine": 67,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 50
+          },
+          {
+            "endLine": 68,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir/node-v$pkgver\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 68
+          },
+          {
+            "endLine": 458,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d  node-v26.13.1.tar.gz\nf538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b  remove-unused-openssl-config.patch\n6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47  fix-shared-simdutf.patch\nc41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890  ppc64le-adjust-gcc-toc-flags.patch\nc0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293  crates-auditable.patch\n0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8  install-no-build.patch\n4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10  v8-riscv-trap-handler.patch\n5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496  v8-no-static-zlib.patch\nbe11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092  v8-disable-trap-handler-on-riscv-sv39.patch\nfb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be  v8-ppc_vsx-inl.patch\n080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03  v8-x86_mm_cvtsi128_si64.patch\n452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e  v8-yield-processor.patch\n3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c  v8-armhf_fixedtag.patch\n3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3  v8-s390x_mmap.patch\n64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348  v8-maglev-ir-riscv.patch\n124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae  v8-temporal-zoneinfo64-length.patch\nf908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6  nodejs.pc.in\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\n0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d  node-v26.13.1.tar.gz\nf538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b  remove-unused-openssl-config.patch\n6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47  fix-shared-simdutf.patch\nc41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890  ppc64le-adjust-gcc-toc-flags.patch\nc0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293  crates-auditable.patch\n0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8  install-no-build.patch\n4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10  v8-riscv-trap-handler.patch\n5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496  v8-no-static-zlib.patch\nbe11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092  v8-disable-trap-handler-on-riscv-sv39.patch\nfb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be  v8-ppc_vsx-inl.patch\n080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03  v8-x86_mm_cvtsi128_si64.patch\n452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e  v8-yield-processor.patch\n3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c  v8-armhf_fixedtag.patch\n3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3  v8-s390x_mmap.patch\n64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348  v8-maglev-ir-riscv.patch\n124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae  v8-temporal-zoneinfo64-length.patch\nf908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6  nodejs.pc.in\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 440
+          }
+        ],
+        "legalOrBuildAcceptance": false,
+        "requestedFieldsWithoutLexicalOccurrence": [
+          "checkdepends",
+          "options",
+          "triggers"
+        ],
+        "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+        "shellEvaluated": false,
+        "sourceURLsResolved": false
+      },
+      "reference": {
+        "bytes": 13618,
+        "gitBlobID": "e93fd1faa393ee7d9130cd99c2e06b7117a52987",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json",
+        "sha256": "5efb982d32b461df1cfaa6ac371cd50099ceed829a2707f653ddba27cc00b460"
+      },
+      "sha256": "5efb982d32b461df1cfaa6ac371cd50099ceed829a2707f653ddba27cc00b460"
+    },
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/request.json": {
+      "bytes": 700,
+      "gitBlobID": "c87018e2622a3ffe6bb6e6ba5027284d7332c571",
+      "record": {
+        "authorizationOrCookiesSent": false,
+        "candidateOrder": 1,
+        "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "expectedPath": "main/nodejs/APKBUILD",
+        "method": "GET",
+        "number": 25,
+        "origin": "nodejs",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-08T20:52:02.047444+00:00",
+        "startedMonotonic": 3.5661075,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2FAPKBUILD?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+      },
+      "reference": {
+        "bytes": 700,
+        "gitBlobID": "c87018e2622a3ffe6bb6e6ba5027284d7332c571",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/request.json",
+        "sha256": "306fb2211e84e5bdd5ed10070c8703a292fabc30fec3ef304de3973cd5b20cdb"
+      },
+      "sha256": "306fb2211e84e5bdd5ed10070c8703a292fabc30fec3ef304de3973cd5b20cdb"
+    }
+  },
+  "reusedLatestAcceptedResult": {
+    "ledgerIdentity": {
+      "bytes": 6661,
+      "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "ledgerRecord": {
+      "buildInputCompletenessEstablished": false,
+      "completeCorrespondingSource": false,
+      "declaredRecipeRowCoverageAfterThisLocalInputCustody": {
+        "npm": {
+          "missingArchiveRows": 1,
+          "total": 3,
+          "withReferencedCustody": 2
+        },
+        "py3-pip": {
+          "missingArchiveRows": 1,
+          "total": 2,
+          "withReferencedCustody": 1
+        }
+      },
+      "distributionAllowed": false,
+      "excludedUncollectedArchiveCount": 2,
+      "excludedUncollectedArchives": [
+        {
+          "archivePayloadOpened": false,
+          "archiveRequestPrepared": false,
+          "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+          "filename": "npm-12.2.3.tgz",
+          "originPackage": "npm",
+          "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+          "referencedCustodyEstablished": false
+        },
+        {
+          "archivePayloadOpened": false,
+          "archiveRequestPrepared": false,
+          "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+          "filename": "pip-26.2.1.tar.gz",
+          "originPackage": "py3-pip",
+          "originalSourceFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+          "referencedCustodyEstablished": false
+        }
+      ],
+      "literalChecksumRowAccountingOnly": {
+        "archiveFilenameHintsWithoutCustodyAfter": 32,
+        "archiveFilenameHintsWithoutCustodyBefore": 32,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 117,
+        "withReferencedCustodyBefore": 114,
+        "withoutReferencedCustodyAfter": 149,
+        "withoutReferencedCustodyBefore": 152
+      },
+      "newDistinctRows": 3,
+      "noticeInventoryComplete": false,
+      "originalSourceLedger": {
+        "bytes": 613061,
+        "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+        "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+        "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+      },
+      "originalUnresolvedRowsMatchedExactly": true,
+      "precedingAdditiveDelta": {
+        "bytes": 13194,
+        "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+        "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+        "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+        "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+      },
+      "previousFullCustodyBinding": {
+        "bytes": 16931,
+        "gitBlobID": "8d99ac14c1d00243836e546047003b9a05c6275a",
+        "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/cumulative-custody-binding.json",
+        "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+      },
+      "priorSnapshotModified": false,
+      "productAcceptance": false,
+      "rows": [
+        {
+          "actualHTTPStatus": 200,
+          "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "bytes": 564,
+          "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+          "declaredFilename": "dont-check-for-last-version.patch",
+          "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+          "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+          "originPackage": "npm",
+          "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+          "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+          "retainedAuthentication": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+          "retainedDecodedText": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+          "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+          "summary": {
+            "bytes": 2931,
+            "path": "npm/capture/summary.json",
+            "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+          }
+        },
+        {
+          "actualHTTPStatus": 200,
+          "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "bytes": 95,
+          "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+          "declaredFilename": "npmrc",
+          "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+          "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+          "originPackage": "npm",
+          "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+          "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+          "retainedAuthentication": "npm/capture/requests/02-npmrc/authenticated-source.json",
+          "retainedDecodedText": "npm/capture/requests/02-npmrc/decoded-source.txt",
+          "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+          "summary": {
+            "bytes": 2931,
+            "path": "npm/capture/summary.json",
+            "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+          }
+        },
+        {
+          "actualHTTPStatus": 200,
+          "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "bytes": 14603,
+          "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+          "declaredFilename": "certifi-cacert-2026.10.23.patch",
+          "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+          "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+          "originPackage": "py3-pip",
+          "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+          "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+          "retainedAuthentication": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+          "retainedDecodedText": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+          "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+          "summary": {
+            "bytes": 2037,
+            "path": "py3-pip/capture/summary.json",
+            "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+          }
+        }
+      ],
+      "schema": 1,
+      "sourceCodeBehaviorAnalyzed": false,
+      "sourceDeclarationsReparsedOrEvaluated": false,
+      "type": "three_additive_original_npm_pip_local_source_custody_rows"
+    },
+    "observationPath": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/02-frozen-payload-record-map.json",
+    "observationSHA256": "ba02efce00433b05c0ae079723ed1e71eab77069839ba497608f941fec3cbbd4"
+  },
+  "reusedLedger": {
+    "canonicalReference": {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    "counts": {
+      "exactRetainedRecipeOriginsNow": 40,
+      "exactRetainedRecipeOriginsPreviously": 2,
+      "filenameHints": {
+        "archive_filename_hint": 41,
+        "other_support_filename_hint": 89,
+        "patch_filename_hint": 136
+      },
+      "installedPackages": 56,
+      "literalChecksumRows": 266,
+      "literalChecksumRowsWithReferencedCustody": 76,
+      "literalChecksumRowsWithoutReferencedCustody": 190,
+      "originCommitGroups": 40,
+      "originsWithChecksumSyntaxUnresolved": 0
+    },
+    "observationPath": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/03-canonical-and-ledger-reference-records.json",
+    "observationSHA256": "7511d1c4dff13e87e8c5342b405c2fae91570aecfb9199d2a5e0a44b361db588",
+    "originGroups": [
+      {
+        "aportsCommitDeclared": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "buildToolchainAndTransitiveSources": "NOT_ESTABLISHED",
+        "checksumSyntaxUnresolved": [],
+        "completeCorrespondingSource": "NOT_ESTABLISHED",
+        "completeLicenseNoticeInventory": "NOT_ESTABLISHED",
+        "computedOrIncompleteFields": [
+          "builddir",
+          "depends",
+          "install",
+          "source",
+          "subpackages"
+        ],
+        "controlFlowLexicalHintsNotEvaluated": [
+          {
+            "line": 47,
+            "raw": "\t\tif ($1 == \"root\") { pw = \"::\" }"
+          }
+        ],
+        "exactRecipe": {
+          "bytes": 8642,
+          "gitBlob": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/APKBUILD",
+          "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f"
+        },
+        "fieldsWithoutColumnZeroLexicalOccurrence": [
+          "checkdepends",
+          "makedepends",
+          "provides",
+          "replaces",
+          "triggers"
+        ],
+        "historicalRecipeEvidenceWasAbsent": true,
+        "lexicalEvidence": {
+          "bytes": 10758,
+          "gitBlob": "067deee90e7b6297031d9e0fe4a297b29efebcf3",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/lexical-declarations.json",
+          "sha256": "d7651052a283193a668ddcfea4f3190d6f487bfe1ab18a9d54b8eefee2b7257a"
+        },
+        "limits": [
+          "Checksum rows and filename hints are declarations, not a selected or complete build-input graph.",
+          "Raw build/dependency/license assignments remain authoritative; shell scope and branches were not evaluated.",
+          "Inherited custody receipts are not a new archive, patch, signature, payload or license audit."
+        ],
+        "literalChecksumRows": [
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+            "filename": "crontab",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e",
+            "filename": "color_prompt.sh.disabled",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90",
+            "filename": "20locale.sh",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "a3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb",
+            "filename": "usr_merge_nag.sh",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "bfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65",
+            "filename": "aliases.conf",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "b5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3",
+            "filename": "blacklist.conf",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95",
+            "filename": "i386.conf",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "e71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896",
+            "filename": "group",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22",
+            "filename": "inittab",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d",
+            "filename": "passwd",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa",
+            "filename": "profile",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+            "filename": "protocols-6.4",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+            "filename": "services-6.4",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 277,
+            "declaredSHA512": "1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550",
+            "filename": "hier.7",
+            "filenameHintOnly": "other_support_filename_hint"
+          }
+        ],
+        "originPackage": "alpine-baselayout",
+        "packages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-only",
+            "name": "alpine-baselayout",
+            "version": "3.8.0-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-only",
+            "name": "alpine-baselayout-data",
+            "version": "3.8.0-r0"
+          }
+        ],
+        "rawRecipeDeclarations": [
+          {
+            "endLine": 3,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "alpine-baselayout",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=alpine-baselayout",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 3
+          },
+          {
+            "endLine": 4,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "3.8.0",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=3.8.0",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 4
+          },
+          {
+            "endLine": 5,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "0",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=0",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 5
+          },
+          {
+            "endLine": 6,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "Alpine base dir structure and init scripts",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"Alpine base dir structure and init scripts\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 6
+          },
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 8,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "noarch",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"noarch\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 8
+          },
+          {
+            "endLine": 9,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "GPL-2.0-only",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"GPL-2.0-only\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 9
+          },
+          {
+            "endLine": 12,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "!fhs !check keepdirs",
+            "name": "options",
+            "rawAssignmentOrFirstLine": "options=\"!fhs !check keepdirs\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 12
+          },
+          {
+            "endLine": 13,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "depends",
+            "rawAssignmentOrFirstLine": "depends=\"$pkgname-data=$pkgver-r$pkgrel\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 14,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-data usr-merge-nag:nag $pkgname-doc\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 14
+          },
+          {
+            "endLine": 16,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "install",
+            "rawAssignmentOrFirstLine": "install=\"$pkgname.pre-install $pkgname.pre-upgrade $pkgname.post-upgrade\n\t$pkgname.post-install\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 15
+          },
+          {
+            "endLine": 34,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"crontab\n\tcolor_prompt.sh.disabled\n\t20locale.sh\n\tusr_merge_nag.sh\n\n\taliases.conf\n\tblacklist.conf\n\ti386.conf\n\n\tgroup\n\tinittab\n\tpasswd\n\tprofile\n\tprotocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols\n\tservices-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services\n\thier.7\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 18
+          },
+          {
+            "endLine": 35,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 35
+          },
+          {
+            "endLine": 292,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82  crontab\n558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e  color_prompt.sh.disabled\n03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90  20locale.sh\na3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb  usr_merge_nag.sh\nbfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65  aliases.conf\nb5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3  blacklist.conf\n49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95  i386.conf\ne71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896  group\n37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22  inittab\nf0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d  passwd\n4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa  profile\n3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15  protocols-6.4\n47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888  services-6.4\n1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550  hier.7\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\n6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82  crontab\n558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e  color_prompt.sh.disabled\n03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90  20locale.sh\na3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb  usr_merge_nag.sh\nbfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65  aliases.conf\nb5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3  blacklist.conf\n49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95  i386.conf\ne71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896  group\n37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22  inittab\nf0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d  passwd\n4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa  profile\n3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15  protocols-6.4\n47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888  services-6.4\n1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550  hier.7\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 277
+          }
+        ],
+        "recipeAuthenticationEvidence": {
+          "bytes": 1358,
+          "gitBlob": "80160b18e0b3b4a1efda323fbaac51de72e45e8c",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/authenticated-source.json",
+          "sha256": "301f54fd20ffd0272b205104bfa82ff06723750855cf50dde859b30685c100a4"
+        },
+        "repeatedLexicalFields": []
+      },
+      {
+        "aportsCommitDeclared": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "buildToolchainAndTransitiveSources": "NOT_ESTABLISHED",
+        "checksumSyntaxUnresolved": [],
+        "completeCorrespondingSource": "NOT_ESTABLISHED",
+        "completeLicenseNoticeInventory": "NOT_ESTABLISHED",
+        "computedOrIncompleteFields": [
+          "builddir",
+          "install",
+          "source",
+          "subpackages"
+        ],
+        "controlFlowLexicalHintsNotEvaluated": [
+          {
+            "line": 49,
+            "raw": "case \"$CARCH\" in"
+          },
+          {
+            "line": 65,
+            "raw": "\tcase \"$CARCH\" in"
+          }
+        ],
+        "exactRecipe": {
+          "bytes": 5009,
+          "gitBlob": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/APKBUILD",
+          "sha256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54"
+        },
+        "fieldsWithoutColumnZeroLexicalOccurrence": [
+          "depends",
+          "options",
+          "provides",
+          "replaces",
+          "triggers"
+        ],
+        "historicalRecipeEvidenceWasAbsent": true,
+        "lexicalEvidence": {
+          "bytes": 9232,
+          "gitBlob": "d0be6fccc24fd0a795c758dea65fdeb4ca1ef633",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/lexical-declarations.json",
+          "sha256": "d282fda3e6b78f6e17039ad8f9b8057026714c49841e2d70c1a4174fd591dde0"
+        },
+        "limits": [
+          "Checksum rows and filename hints are declarations, not a selected or complete build-input graph.",
+          "Raw build/dependency/license assignments remain authoritative; shell scope and branches were not evaluated.",
+          "Inherited custody receipts are not a new archive, patch, signature, payload or license audit."
+        ],
+        "literalChecksumRows": [
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245",
+            "filename": "icu4c-78.3-sources.tgz",
+            "filenameHintOnly": "archive_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "d584523acb319be1e05489469cda580fb2929f0950c176a59244ef6565faf44f3506fd25d145dce6d8b57be3ff432af033e9ea6d324d2d3538944c5313edf327",
+            "filename": "icu4c-78.3-data.zip",
+            "filenameHintOnly": "archive_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "99e984f706423eccd14507c43d479a116a69ccbcf28af765d4dad7d6397eaa9be60208febf45efefc1932479c7b26d3246d2c08b20f99ad9b81512761726b5a4",
+            "filename": "icu4c-78.3-data-bin-b.zip",
+            "filenameHintOnly": "archive_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "4f0f083fe62c35da76a150498e04230bc2dfba6c07f32781f5173c13c3e1237e4157fa312dabb69909f495b84334f1ef544244268efa667927b20350a1d3d455",
+            "filename": "icu4c-78.3-data-bin-l.zip",
+            "filenameHintOnly": "archive_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "c76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e",
+            "filename": "standardize-vtzone-output.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "c42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84",
+            "filename": "pc.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4",
+            "filename": "data-filter-en.yml",
+            "filenameHintOnly": "other_support_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 150,
+            "declaredSHA512": "c01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216",
+            "filename": "fix-32-bit-test.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          }
+        ],
+        "originPackage": "icu",
+        "packages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "ICU",
+            "name": "icu-data-full",
+            "version": "78.3-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "ICU",
+            "name": "icu-libs",
+            "version": "78.3-r0"
+          }
+        ],
+        "rawRecipeDeclarations": [
+          {
+            "endLine": 4,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "icu",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=icu",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 4
+          },
+          {
+            "endLine": 5,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "78.3",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=78.3",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 5
+          },
+          {
+            "endLine": 6,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "0",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=0",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 6
+          },
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "International Components for Unicode library",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"International Components for Unicode library\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 8,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://icu.unicode.org/",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://icu.unicode.org/\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 8
+          },
+          {
+            "endLine": 9,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "all",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"all\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 9
+          },
+          {
+            "endLine": 10,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "ICU",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"ICU\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 10
+          },
+          {
+            "endLine": 12,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "python3 py3-yaml",
+            "name": "makedepends",
+            "rawAssignmentOrFirstLine": "makedepends=\"python3 py3-yaml\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 12
+          },
+          {
+            "endLine": 13,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "diffutils",
+            "name": "checkdepends",
+            "rawAssignmentOrFirstLine": "checkdepends=\"diffutils\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 14,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "install",
+            "rawAssignmentOrFirstLine": "install=\"$pkgname-data-en.post-install\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 14
+          },
+          {
+            "endLine": 22,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-static\n\t$pkgname-dev\n\t$pkgname-doc\n\t$pkgname-libs\n\t$pkgname-data-en:_data_en:noarch\n\t$pkgname-data-full:_data_full:noarch\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 15
+          },
+          {
+            "endLine": 31,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"https://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-sources.tgz\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data.zip\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-b.zip\n\thttps://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-l.zip\n\tstandardize-vtzone-output.patch\n\tpc.patch\n\tdata-filter-en.yml\n\tfix-32-bit-test.patch\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 23
+          },
+          {
+            "endLine": 32,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir/icu/source\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 32
+          },
+          {
+            "endLine": 159,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245  icu4c-78.3-sources.tgz\nd584523acb319be1e05489469cda580fb2929f0950c176a59244ef6565faf44f3506fd25d145dce6d8b57be3ff432af033e9ea6d324d2d3538944c5313edf327  icu4c-78.3-data.zip\n99e984f706423eccd14507c43d479a116a69ccbcf28af765d4dad7d6397eaa9be60208febf45efefc1932479c7b26d3246d2c08b20f99ad9b81512761726b5a4  icu4c-78.3-data-bin-b.zip\n4f0f083fe62c35da76a150498e04230bc2dfba6c07f32781f5173c13c3e1237e4157fa312dabb69909f495b84334f1ef544244268efa667927b20350a1d3d455  icu4c-78.3-data-bin-l.zip\nc76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e  standardize-vtzone-output.patch\nc42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84  pc.patch\n609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4  data-filter-en.yml\nc01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216  fix-32-bit-test.patch\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\n04a49455e1489030c520a4bfd2664fa2171e7938d08f2acdbbcb1fda976639fd8b1f0704f2eec89ba59a7b6d118ceaab6ec5a096e40d9085a0895d91ce225245  icu4c-78.3-sources.tgz\nd584523acb319be1e05489469cda580fb2929f0950c176a59244ef6565faf44f3506fd25d145dce6d8b57be3ff432af033e9ea6d324d2d3538944c5313edf327  icu4c-78.3-data.zip\n99e984f706423eccd14507c43d479a116a69ccbcf28af765d4dad7d6397eaa9be60208febf45efefc1932479c7b26d3246d2c08b20f99ad9b81512761726b5a4  icu4c-78.3-data-bin-b.zip\n4f0f083fe62c35da76a150498e04230bc2dfba6c07f32781f5173c13c3e1237e4157fa312dabb69909f495b84334f1ef544244268efa667927b20350a1d3d455  icu4c-78.3-data-bin-l.zip\nc76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e  standardize-vtzone-output.patch\nc42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84  pc.patch\n609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4  data-filter-en.yml\nc01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216  fix-32-bit-test.patch\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 150
+          }
+        ],
+        "recipeAuthenticationEvidence": {
+          "bytes": 1330,
+          "gitBlob": "c05f1dc92b8621c84c22c8e4467e511c1c941949",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/authenticated-source.json",
+          "sha256": "fcb6921b00d47869fd2719a7ac27163e8d94de631d291d7d22217ecdc72b5e3c"
+        },
+        "repeatedLexicalFields": []
+      },
+      {
+        "aportsCommitDeclared": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "buildToolchainAndTransitiveSources": "NOT_ESTABLISHED",
+        "checksumSyntaxUnresolved": [],
+        "completeCorrespondingSource": "NOT_ESTABLISHED",
+        "completeLicenseNoticeInventory": "NOT_ESTABLISHED",
+        "computedOrIncompleteFields": [
+          "builddir",
+          "install",
+          "provides",
+          "source",
+          "subpackages"
+        ],
+        "controlFlowLexicalHintsNotEvaluated": [
+          {
+            "line": 319,
+            "raw": "\tif [ \"$CARCH\" = \"armhf\" ]; then"
+          },
+          {
+            "line": 326,
+            "raw": "\tif ! [ -x out/node ]; then"
+          },
+          {
+            "line": 344,
+            "raw": "\tif [ \"$CARCH\" = \"riscv64\" ]; then"
+          },
+          {
+            "line": 399,
+            "raw": "\tif [ -n \"$memjobs\" ] && [ \"$memjobs\" -lt \"$jobs\" ]; then"
+          },
+          {
+            "line": 412,
+            "raw": "\tfor node in ./out/node ./out/Release/node; do"
+          }
+        ],
+        "exactRecipe": {
+          "bytes": 14119,
+          "gitBlob": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD",
+          "sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf"
+        },
+        "fieldsWithoutColumnZeroLexicalOccurrence": [
+          "checkdepends",
+          "options",
+          "triggers"
+        ],
+        "historicalRecipeEvidenceWasAbsent": true,
+        "lexicalEvidence": {
+          "bytes": 13618,
+          "gitBlob": "e93fd1faa393ee7d9130cd99c2e06b7117a52987",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json",
+          "sha256": "5efb982d32b461df1cfaa6ac371cd50099ceed829a2707f653ddba27cc00b460"
+        },
+        "limits": [
+          "Checksum rows and filename hints are declarations, not a selected or complete build-input graph.",
+          "Raw build/dependency/license assignments remain authoritative; shell scope and branches were not evaluated.",
+          "Inherited custody receipts are not a new archive, patch, signature, payload or license audit."
+        ],
+        "literalChecksumRows": [
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+            "filename": "node-v26.13.1.tar.gz",
+            "filenameHintOnly": "archive_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b",
+            "filename": "remove-unused-openssl-config.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47",
+            "filename": "fix-shared-simdutf.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+            "filename": "ppc64le-adjust-gcc-toc-flags.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293",
+            "filename": "crates-auditable.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+            "filename": "install-no-build.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+            "filename": "v8-riscv-trap-handler.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496",
+            "filename": "v8-no-static-zlib.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092",
+            "filename": "v8-disable-trap-handler-on-riscv-sv39.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be",
+            "filename": "v8-ppc_vsx-inl.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03",
+            "filename": "v8-x86_mm_cvtsi128_si64.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e",
+            "filename": "v8-yield-processor.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+            "filename": "v8-armhf_fixedtag.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3",
+            "filename": "v8-s390x_mmap.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348",
+            "filename": "v8-maglev-ir-riscv.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae",
+            "filename": "v8-temporal-zoneinfo64-length.patch",
+            "filenameHintOnly": "patch_filename_hint"
+          },
+          {
+            "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "declarationStartLine": 440,
+            "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+            "filename": "nodejs.pc.in",
+            "filenameHintOnly": "other_support_filename_hint"
+          }
+        ],
+        "originPackage": "nodejs",
+        "packages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "nodejs",
+            "version": "26.13.1-r1"
+          }
+        ],
+        "rawRecipeDeclarations": [
+          {
+            "endLine": 7,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "nodejs",
+            "name": "pkgname",
+            "rawAssignmentOrFirstLine": "pkgname=nodejs",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 7
+          },
+          {
+            "endLine": 10,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "26.13.1",
+            "name": "pkgver",
+            "rawAssignmentOrFirstLine": "pkgver=26.13.1",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 10
+          },
+          {
+            "endLine": 11,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "1",
+            "name": "pkgrel",
+            "rawAssignmentOrFirstLine": "pkgrel=1",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 11
+          },
+          {
+            "endLine": 12,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "JavaScript runtime built on V8 engine - LTS version",
+            "name": "pkgdesc",
+            "rawAssignmentOrFirstLine": "pkgdesc=\"JavaScript runtime built on V8 engine - LTS version\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 12
+          },
+          {
+            "endLine": 13,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "https://nodejs.org/",
+            "name": "url",
+            "rawAssignmentOrFirstLine": "url=\"https://nodejs.org/\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          },
+          {
+            "endLine": 14,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "all",
+            "name": "arch",
+            "rawAssignmentOrFirstLine": "arch=\"all\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 14
+          },
+          {
+            "endLine": 15,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "MIT",
+            "name": "license",
+            "rawAssignmentOrFirstLine": "license=\"MIT\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 15
+          },
+          {
+            "endLine": 16,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "ca-certificates",
+            "name": "depends",
+            "rawAssignmentOrFirstLine": "depends=\"ca-certificates\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 16
+          },
+          {
+            "endLine": 40,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n\tada-dev\n\tbrotli-dev\n\tc-ares-dev\n\tcargo-auditable\n\tgtest-dev\n\tgyp\n\thdrhistogram-c-dev\n\thighway-dev\n\ticu-dev\n\tlibffi-dev\n\tlinux-headers\n\tllhttp-dev\n\tnghttp2-dev\n\topenssl-dev\n\tpy3-jinja2\n\tpython3\n\tsamurai\n\tsimdjson-dev\n\tsimdutf-dev\n\tsqlite-dev\n\tzlib-dev\n\tzstd-dev\n\t",
+            "name": "makedepends",
+            "rawAssignmentOrFirstLine": "makedepends=\"\n\tada-dev\n\tbrotli-dev\n\tc-ares-dev\n\tcargo-auditable\n\tgtest-dev\n\tgyp\n\thdrhistogram-c-dev\n\thighway-dev\n\ticu-dev\n\tlibffi-dev\n\tlinux-headers\n\tllhttp-dev\n\tnghttp2-dev\n\topenssl-dev\n\tpy3-jinja2\n\tpython3\n\tsamurai\n\tsimdjson-dev\n\tsimdutf-dev\n\tsqlite-dev\n\tzlib-dev\n\tzstd-dev\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 17
+          },
+          {
+            "endLine": 41,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "install",
+            "rawAssignmentOrFirstLine": "install=\"$pkgname.post-upgrade\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 41
+          },
+          {
+            "endLine": 46,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "subpackages",
+            "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-dev\n\t$pkgname-libs\n\t$pkgname-doc\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 42
+          },
+          {
+            "endLine": 48,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "provides",
+            "rawAssignmentOrFirstLine": "provides=\"nodejs-lts=$pkgver-r$pkgrel\"  # for backward compatibility",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 48
+          },
+          {
+            "endLine": 49,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "nodejs-current nodejs-lts",
+            "name": "replaces",
+            "rawAssignmentOrFirstLine": "replaces=\"nodejs-current nodejs-lts\"  # nodejs-lts for backward compatibility",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 49
+          },
+          {
+            "endLine": 67,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 50
+          },
+          {
+            "endLine": 68,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "builddir",
+            "rawAssignmentOrFirstLine": "builddir=\"$srcdir/node-v$pkgver\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 68
+          },
+          {
+            "endLine": 458,
+            "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+            "literalValueIfUnambiguous": "\n0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d  node-v26.13.1.tar.gz\nf538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b  remove-unused-openssl-config.patch\n6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47  fix-shared-simdutf.patch\nc41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890  ppc64le-adjust-gcc-toc-flags.patch\nc0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293  crates-auditable.patch\n0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8  install-no-build.patch\n4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10  v8-riscv-trap-handler.patch\n5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496  v8-no-static-zlib.patch\nbe11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092  v8-disable-trap-handler-on-riscv-sv39.patch\nfb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be  v8-ppc_vsx-inl.patch\n080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03  v8-x86_mm_cvtsi128_si64.patch\n452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e  v8-yield-processor.patch\n3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c  v8-armhf_fixedtag.patch\n3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3  v8-s390x_mmap.patch\n64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348  v8-maglev-ir-riscv.patch\n124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae  v8-temporal-zoneinfo64-length.patch\nf908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6  nodejs.pc.in\n",
+            "name": "sha512sums",
+            "rawAssignmentOrFirstLine": "sha512sums=\"\n0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d  node-v26.13.1.tar.gz\nf538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b  remove-unused-openssl-config.patch\n6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47  fix-shared-simdutf.patch\nc41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890  ppc64le-adjust-gcc-toc-flags.patch\nc0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293  crates-auditable.patch\n0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8  install-no-build.patch\n4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10  v8-riscv-trap-handler.patch\n5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496  v8-no-static-zlib.patch\nbe11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092  v8-disable-trap-handler-on-riscv-sv39.patch\nfb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be  v8-ppc_vsx-inl.patch\n080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03  v8-x86_mm_cvtsi128_si64.patch\n452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e  v8-yield-processor.patch\n3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c  v8-armhf_fixedtag.patch\n3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3  v8-s390x_mmap.patch\n64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348  v8-maglev-ir-riscv.patch\n124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae  v8-temporal-zoneinfo64-length.patch\nf908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6  nodejs.pc.in\n\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 440
+          }
+        ],
+        "recipeAuthenticationEvidence": {
+          "bytes": 1339,
+          "gitBlob": "db95f59eae3d23dbba93f227008c539c97003477",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json",
+          "sha256": "9ad7daabac9bc26facca1a3ad2a5f60f66f68057c438240bafcf3877be2d98d6"
+        },
+        "repeatedLexicalFields": []
+      }
+    ],
+    "originalReferencedKeys": [
+      {
+        "declaredSHA512": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b",
+        "filename": "apk-tools-v3.0.11.tar.gz",
+        "origin": "apk-tools"
+      },
+      {
+        "declaredSHA512": "6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd",
+        "filename": "repo-hash-sha1.patch",
+        "origin": "apk-tools"
+      },
+      {
+        "declaredSHA512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+        "filename": "busybox-1.38.0.tar.bz2",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "3e56f8854b64a32621757492b3c8170ba33b07084f4bbfed2c0921fd474d87925899a5781366a97a289e71ef393458f5c033055d5ff503ac236f958662463de5",
+        "filename": "0001-ash-exec-busybox.static.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "f33ebf9cc7c002bcac9679a1525baad77eff5ba8e7a6ea9e25818de10285ca3fffd268a4f9ae797a016260acd0bf1f79b1d0d38c42ff2c133411ae3ccb9b257e",
+        "filename": "0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d837429bd3058fe2d3b09be845787154ccef8f8ffb1347ff338e8a73d5b17dcc5e4d5550fa23a6deb31ae798613a3064f955b84bceec58b1bb9c9f2434f28df6",
+        "filename": "0003-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b0d99e46b350287bb2ca2c8ac0b0cb5e1d7b8070ab67932da3fde32c1219808e599dfe2acf7eee235f1f8fe5d371d66769fb182fdd37b165d889f8c6aa60d796",
+        "filename": "0004-hexdump-fix-regression-with-n4-e-u.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b23f11208704a9f3535cbee1df7a18d59f1c15fc941a2e4dbbb477bf8123bd02dbb4ca21c3688c3d0eb2cfc6bc9fd509b5035f8c6aa90a8af164ffa7139e99cf",
+        "filename": "0005-init-add-support-for-separate-reboot-action.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "c4e96396e8874899bd301305169902d6f28b9f40623526e048c2c55374a565c500f420e41967263b6501ee479e2b21492e1c89f1c2bab53db85d8412604e0cbd",
+        "filename": "0006-mount-fix-parsing-proc-mounts-with-long-lines.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "35fc444eeed26c3a70c1abbe3b8a7ba0c7f737a5460245314c0be268f0dfcf21bc81fd083ce3bf854f04ee83836279bb53f516214243448224298f18a67a6241",
+        "filename": "0007-tar-fix-TOCTOU-symlink-race-condition.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b23decc42b67941fb4166f29f28eff6e7a9837e42d3486f575216a55c4782b4209286e3dfadae7ea7a69ec690dcb9ce5dda59691a0e7d4fd71fcf514b6f44f1a",
+        "filename": "0008-tunctl-fix-segfault-on-ioctl-failure.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "4a6a0b065e65210dae1214bf9311efcf4aa0174a7fb28cb0a746aadefd06d52a5e1defb0e2cecc22ea4a5989a5f9cf42baa9cab9f56a000bea67effa771429ed",
+        "filename": "0009-wget-add-header-Accept.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "785d231f28cc476116d633b52dfd49f66ccd0c50fff28e4baaf0fad202504341563f201f33b58c0d55d8394e0ae7c02cb76e92b797815e88b72d18b0b9773611",
+        "filename": "0010-adduser-default-to-sbin-nologin-as-shell-for-system-.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "1f3a18b5fa772b011990a280c023be3b8de67c712424488daaa2ef45f64d2dc61d17b2de8de33263dd118bf018aae4823750375927aa2aa24a758bd8a2a33178",
+        "filename": "0011-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "e285112252dd6b7e20fa324490c989b186fff38731375aff8bcf4b45daca3f4c60bc66c2600b7381df1c3c45036290698bb0ed708eca07e1d792fb676f307f95",
+        "filename": "0012-Avoid-redefined-warnings-when-buiding-with-utmps.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a3a6b77e5ee76183cae230d3e9b6abc0e23d11b7967f0b4b8146c09e76ae8ef1986abf6dd07bd1050f67b67e08534623589ae25a942255c6b9eeb390ff8829f2",
+        "filename": "0013-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d39f55e0b629fa0ef5668d4ba8f1758fd9fb3fec4137102f0e72f4dc69daf30c352ab5751689f478277a4c8704b98b6ed9a9615df187124e945171a6071b8d31",
+        "filename": "0014-modinfo-add-k-option-for-kernel-version.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b50ae37eba3fe06368fae49a053796156a4e8f1ecc775bf3328d8105fca1ba2ae10246146ce92b44df845b4250660aca3e613177dda8330b7b6621a2a8017362",
+        "filename": "0015-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b434b370937768c08c723fe025269f17eecc84780d931718ec43c1064c9068fb99b453062a4532e573f4869db98dcc0a9902580148d3901e3ef629a779cae68f",
+        "filename": "0016-pgrep-add-support-for-matching-against-UID-and-RUID.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "697ece602ed3252a50c7185ed2432059fd1cd777cd280e8b3026ea2f25c303e6833cce1e7db0f075227aeddbc99223b1fa9aab61fb35e0ece44290a397b16553",
+        "filename": "0017-properly-fix-wget-https-support.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "4209527e55975eeadde8328ccb5b0d131e4ae058db375aaaa7614308edc0995561ef3115550ea8b39a7b334de557d5efc811aa0decd80893fe22c71290b1fea0",
+        "filename": "0018-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "c22f3c8fafdae6bb84e896122cb5ad2c066fe47bcbaf739588467f274b68ba7a4969d1dab76f24fac6e2be2448758847a8fcf8d84ef07f318a2f264e560d6a46",
+        "filename": "0019-nslookup-sanitize-all-printed-strings-with-printable.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a3813834ab36d080ca4de1bb1f8a59f53951f0cfdcf68684d8eb1b73f6de353170d804207e96d1fc1a8694447ac6a27672baf22132ee0f65485f14b238346040",
+        "filename": "0020-app-location-for-cpio-vi-and-lspci.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "07ca83a30987dfd2d9975453ffd7db1fbf7df676fbc77bd2d827f206c2d1502b41e0e4a9bc603213a7f4a9942bfddf09015ac9889499c24db2ea63e86df7fb2f",
+        "filename": "0021-udhcpc-set-default-discover-retries-to-5.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "97c8a257d4788399f709a18e7c824f3fd95b8f389b42a91bc757b098264865f91b83639d79444f4d7679cdd5ac58e9f70f7b1bedb8d5934d092ee7fd114664de",
+        "filename": "0022-ping-make-ping-work-without-root-privileges.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6d8e3c061e6f276cb1054a673c1634ecbeecd5c40a692b39452a8351fdf21e04a07f42c365b8aec44a16cd7d47993c20c6410631f16f014b3cc0dc50d02eed80",
+        "filename": "0023-fbsplash-support-console-switching.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "cee1fd91286b610a2340dc6cb780b4d4868b8c65e28c7447b0881bebd50453b06595c73020b09a9658dc1c1dec13f3b2234f1f3d2e393326b8dbc369eb838955",
+        "filename": "0024-fbsplash-support-image-and-bar-alignment-and-positio.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "618de33cbc2931e302c9edc6e2b2ea619869e3d4928e4a0c1055d58b6143522f77f61e42ab54870191c9b27abe971d5c69dd8636995237196ab0efbe8f599792",
+        "filename": "0025-depmod-support-generating-kmod-binary-index-files.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "14461300e96d4dae6e84d35b95bf8a579c6226de55d724103b9a4b2d844bb187b65920af8c81297a4af442eb6c718ec3e97b8640df1aded9ccb6e5bfa88a0fb8",
+        "filename": "0026-Add-flag-for-not-following-symlinks-when-recursing.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "66493b2b13864879fe74fa717085e50d36d691ac1ef84a6c2f2d77604ec40e420a850ce3bb145b16dcfd7a7a7c81f2ed3eb9534986edf52abe1b6af152ecf940",
+        "filename": "0027-udhcpc-Don-t-background-if-n-is-given.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "00f9ac92ea49ca23b817100234d299bc307e28425292063bf2501fd53f7d67b3c0b441a6f4320a4bda8620cb7c978d67f5f65fc8b9d4fb9cbcdbba640e9f4ac4",
+        "filename": "0028-tests-fix-tarball-creation.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "2265f53109de032cd3e14f15394169a0545e1f22a0e2e6213a4dd1a91f122feb74e0aa887bdaf3347ede5d5c427c85f3f11a6f9efc2a8403d97f291d041b1762",
+        "filename": "0029-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "33f560f8d7bff95b9d1c4db6fb61d786269bc884e6ced2ee740c1ce783d66666a6f61cc7dcba9b7373b17e882a8921c8a0a0eff528d2eb3a5d1170626c05846e",
+        "filename": "0030-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "cc97840ca1b3f04c253ae9dde543f703841cf982570565f3c2d0ea47346531d99993f6508d0bf1c3f54a60b3730226af77a2142fb47b5ea01c180a13b19afa68",
+        "filename": "0031-umount-Implement-O-option-to-unmount-by-mount-option.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6d5ad2dad11382cba30e53bfe1be64407e3d7056a49b0ca9ed73117b9de21112753f88600ea93977fbf8b32a22983590e614b566f43a2cacc27fd41e3fb77fa7",
+        "filename": "0032-find-fix-xdev-depth-and-delete.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "076171546f488e59c069ea49512d2851d3401cb9af624139b62432d4218e1ed5fc6d9dbbab6c3273a79965ee8bf09afd5deba1444fda6bd34875596aeedd5150",
+        "filename": "0033-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "788d17e524d95c9f52cc67a3357d457f196cd3a9bf24a45f16a5e1ac9931c878d300aa65d35bf0751367f7540a17e4ced73e9adc683924783e998c0788f4daa6",
+        "filename": "0034-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "bb97a718e4882a6c87a32b63feab352e443c43b958c9f996b1df4e37f71177d5ef9651e096eb4456d395f48d7b3746d4dfd9a8a472d6edc3c6e0c21ac6dd932a",
+        "filename": "0035-syslogd-fix-wrong-OPT_locallog-flag-detection.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "871f38ad67c6a98237687bc8c8f3b2eacafa1e8d8483c9fda9ebe1c0ca33941881c3b991ef7ddfb5c787ea71cea76ee9f978f78109e4f5d6df95c730d5767c20",
+        "filename": "0036-Fix-CVE-2024-58251-sanitize-process-names-when-calli.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "567bf9e57f7c4cc5731d50af7726501f27afe9b56dc3a2793b694e831cc2ebe964dc3b7986dfc1e8bcc6746f6f3adac7f7078a17783a9af80fb27164182eecb9",
+        "filename": "0037-Skip-additional-hexdump-test-on-big-endian-systems.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "91d3575ea87ff93de50c79268753136780b1796b5c6dabc61bfec292f50621a4013513d66ca92390d3205e39f4cacdea8a713ce64168f0bae19559b6bf5e0cda",
+        "filename": "0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "46bcad2d297847cf3c2be3f49b85502bb643fa1aebe4eefd064b2f077da8b990e7a136b8af8a73e8a694fc2e0945849c7fdeb60b76d1b3325a286775a29a355c",
+        "filename": "0039-Install-lsblk-to-bin-instead-of-usr-bin.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "c06c83698e54a62ba9bc4ecedfaf9a7bf4794d870d2c9d5e649e4b190b69bfc8e25fdb35deb2ecd376d8d74b9e62ec3ee8ea9817d8faaeb93c02b6cb7c9643bf",
+        "filename": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "7aaefe3b78756a130d9efdc4c6045655e73f047e9b5c31726ca6c34b783df03294e81302a82a715ae3b32ad6bea07d22db47f9e1218b91f14ea7271af4103844",
+        "filename": "0041-less-Support-the-T-option.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "e00589e1de81af7a64c5716a376b14cbb4a693128aedb04995a01ea07dfdfaa941f201747f897bc91c4786e799418f7bf1c1014e2af70f46bab07eb24c4b9e9a",
+        "filename": "0042-modprobe-Check-for-ELF-header-to-determine-if-module.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "aa93095e20de88730f526c6f463cef711b290b9582cdbd8c1ba2bd290019150cbeaa7007c2e15f0362d5b9315dd63f60511878f0ea05e893f4fdfb4a54af3fb1",
+        "filename": "acpid.logrotate",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d84416b9f78c82f389ff0e810187083b11a632b081265fa63eda264296c90b87e77d5b6f2b3344bb37e67e690b5fcbcf28e119cd637b5a58cc9c77e48ffb145a",
+        "filename": "busyboxconfig",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "33dbba1a23ae4f15a1c778f7cdbe2edb1d8ac39d6617ce4d2421237fe87ec2facba7ad45716ffb6ebaf12c99bd6ee216d2ea1be101aa7a973a92dd140baecfa6",
+        "filename": "busyboxconfig-extras",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "0becc2186d6c32fb0c401cf7bc0e46268b38ce8892db33be1daf40273024c1c02d518283f44086a313a2ccef34230a1d945ec148cc173f26e6aa9d88a7426e54",
+        "filename": "bbsuid.c",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "afc27da5f95bec3e3ccb5b1fcb5bd80a8317d8753e6c70cc0750d0875313e44bf2e487472c8499d7bbe5afba3e583c75548ccdcff4dcadc94bb791f53fb77ba3",
+        "filename": "dad.if-up",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "1c7c78afb274d1316725b22585452efd7de9a80ad326f099f25e34d0877c5d81ced579e2dc795314221e316f58071374f61ee22c6ffd34072266525f65d3614c",
+        "filename": "ssl_client.c",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6a34185447d48537317379181abc703f47f93f6a5399d8dcb33fcb0d9247c8659ef739b011ec9e16052505d9a5e4950d557d7f5a8236f5744be0b206390e9a10",
+        "filename": "default.script",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "5f9ff70f99a970e88460c0de81a6637d8a82252fba6715e259833f16ed8cbfc3440972b1fa454eb77dbbcd1e244774c96b4eef96f71a2b67a9039a0dd5e6fc1e",
+        "filename": "udhcpc.conf",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "38d6ce0dfff65ce7ec644f5d7aca70de943f4d5fb8820c772f5d945926b678de280f19831d3f3d0dc0dcda16812841748b57eaa745b784a5e216a59657afbd71",
+        "filename": "securetty",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "95187d7f4f91a1be353d9c5922238da6ff1f688a1a7366678c10163c683ba7fd82b3fecc71e86e04197aa322322e0152a3cf86b4ceca19dd04e9a9c763fede2f",
+        "filename": "acpid-poweroff.sh",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "fcb532233fd7ba8cad302d037b88cff00ee8b96b37c90b34fc823479208cf7cdda48818c972ce2c4703b7283fd58e99ba8a724818f884f3b09eaa7e2d6ffad21",
+        "filename": "acpid.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "34c6f3197064bb91619b899b28a201bd4d920b18bded3845440b2cb36dc6f16cabf447c96878349b16e46c30184cbe48bac00a01c5f7cf1be038c0b7136064c5",
+        "filename": "crond.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "0e8266b1bf1d533de7531f32b27c815db00378df6e9ee98232ba3b9cb4f3e1770db65290d338ac0745aca52dd99c3c128dde3fa81ed110dd02c4a298a2f62b1b",
+        "filename": "crond.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "f9bf43b72142bbb4c0665c1268a3d91586ef8a057dfe64c53b6923815d2db1f669b8080a38311ad89cda0b783a8628700fc5414d834a21d8e48515760bb910f7",
+        "filename": "klogd.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "50b975ac94722e8584249a73b7f36134cb954ad19716b7f3437a6e2cde2a81465ef153b04a0b8e734fc7971320df71cd8c75e669bb4da86233c1991bc516260f",
+        "filename": "klogd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b0ba67585f39d83320ed6de183d7463a0e163807b9f3dc6f0baa212236056f22aeb2c5399dfdcd54929eb5ae06a15714c2fed133b5888869ed9d9cf589cef843",
+        "filename": "ntpd.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "49d3b84e7f3fde1fe4f8d38e74fa175c55e6edd1c82e3e41c5ea368abdeea359207c984c644550bc6f96949e09cd4a8da6a473c495287a163a0248a9bb452411",
+        "filename": "ntpd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "11b2a71c38c87d95cd19307481b5f05d9aa980f1ee8348a90b14d698a78b5d0109974fef782ae6538177bcf8bb9fc9cd6f8e4a368ff6b6266276745f1394c2e0",
+        "filename": "rdate.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a95d03564712803fc58c48534f2fbbf23dd8418ffd3a6a06f840e969627892eea518b4fe17f059850665fc056cedf972c26aee52c309805987fb5c59a710bd30",
+        "filename": "rdate.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "bf8173ee33a5d2b61cbdbc1b070e599a17a21e5433a0d8aa9beef71e4ac831304076af8e7e58dc594cdee61562329793afdc57af91e5496bf5fffb9b734a3d9c",
+        "filename": "syslog.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a13a6add6f7fb10a3a2563391b6f8b68161249147e9f50e6d857c5689123f6d974368ce4f13b8d93312fa38d05f604d67c4c976d8a7eef301af50a3a6ad50c23",
+        "filename": "syslog.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "acbba3385fb2c416362eb9176f24146b617a2e394ee0e00b9eff89350f82468a5ab8396f4f52b0aaf03d341ac6150c73182e808fa3f29a2dc71c69271cdfb811",
+        "filename": "loadkmap.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d01dcfcf721cd6cd7ec13c53108745f55c9d3427a6d5b394dd047d2327f48fd145c8364deaff24005723b168b5a33b6528abbcd5d1d8d2e61b37de78133ee4d7",
+        "filename": "loadkmap.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "359af0a4a1841dd6557eaf3e71d39f0d7a2687bad6a8fc6ef436eccf72a40f85c6400a3b7880c7f64d8e460b6af8a0ff3dd5ffc3a4b1aa8eb0d8f7eaf99ee3e4",
+        "filename": "watchdog.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "53d19009e571dcd3920890c88da815709bfadfffc6946e2dec347d80291622475381a61e9b5cccc15f69f15c0778c192c0112a9f70f379205490b1924ad44a20",
+        "filename": "watchdog.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6ce0b2a8fe69cc7ea657c5b9076aba51c8f0beeaafa4a887d8673bcc9f9cf8ee40f4b07d2d901ec7a1a1e4f29c150c496559559e803595d0bd487dec56b530a2",
+        "filename": "mdev.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "8af4a5652c418274c3f9ea2698d5026ebea78cd6cbd78e7779125d039aa5807fe92a44e70062b53fe6b830c3fe479f0e6d6ee4a61f37cf4814e895cf1b6ea215",
+        "filename": "dnsd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "814f7fd5bae85881f28c928c68d508abea863689c12b9a003ccd4b7e9994f0bea7744ae3bf84b5932e6d8bc8e9ad1325a56a484ce80e2ac451faf79a960228e1",
+        "filename": "httpd.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "e1f7a53923858ff4ce0c2ef2cee7b2f48362c03cc4afb99f546d002ff92509c8dc61cb38a1a307394fdb8f4263ace6e0dc6d2a2acf11860301965d0c5f1b3b0d",
+        "filename": "httpd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "7b286eaba66a4c86366eec38cd94d8547a15bff72923456edf8c683d4e02bf55d85628adbdb7c1c44f3b16b545ea0ca238afa14a73fc1ade0c33ed7e9fcf2b49",
+        "filename": "inetd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "4a8d1e924284fca730a262fedc3cb76b4f4689a6c650b0c5544b65eeab6cfd9e8eb91f448d9ebbba6efbb056695428c1b26e5eaeb7233bae090676d1789954cc",
+        "filename": "udhcpd.initd",
+        "origin": "busybox"
+      }
+    ],
+    "priorEightInputCumulativeRecord": {
+      "allCumulativeRowIdentitiesDistinctAndInOriginalLedger": true,
+      "archiveObjectsReopened": 0,
+      "custodiedRowsBefore": 114,
+      "missingRowsBefore": 152,
+      "originalLedger": {
+        "bytes": 613061,
+        "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+        "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+        "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+      },
+      "priorLedgerOrPayloadChanged": false,
+      "savedAdditiveChainNewestFirst": [
+        {
+          "accounting": {
+            "archiveFilenameHintsWithoutCustodyAfter": 32,
+            "archiveFilenameHintsWithoutCustodyBefore": 32,
+            "originalFrozenWithReferencedCustody": 76,
+            "total": 266,
+            "withReferencedCustodyAfter": 114,
+            "withReferencedCustodyBefore": 106,
+            "withoutReferencedCustodyAfter": 152,
+            "withoutReferencedCustodyBefore": 160
+          },
+          "reference": {
+            "bytes": 13194,
+            "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+            "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+            "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+            "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+          },
+          "rows": [
+            {
+              "declaredSHA512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+              "filename": "fix-tests-fortify.patch",
+              "origin": "libffi"
+            },
+            {
+              "declaredSHA512": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+              "filename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+              "origin": "libffi"
+            },
+            {
+              "declaredSHA512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+              "filename": "test-cls-struct-overaligned.patch",
+              "origin": "libffi"
+            },
+            {
+              "declaredSHA512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+              "filename": "idle.desktop",
+              "origin": "python3"
+            },
+            {
+              "declaredSHA512": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+              "filename": "externally-managed",
+              "origin": "python3"
+            },
+            {
+              "declaredSHA512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+              "filename": "musl-find_library.patch",
+              "origin": "python3"
+            },
+            {
+              "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+              "filename": "optimize-mips.patch",
+              "origin": "brotli"
+            },
+            {
+              "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+              "filename": "fix-lp64.patch",
+              "origin": "brotli"
+            }
+          ]
+        },
+        {
+          "accounting": {
+            "archiveFilenameHintsWithoutCustodyAfter": 32,
+            "archiveFilenameHintsWithoutCustodyBefore": 32,
+            "originalFrozenWithReferencedCustody": 76,
+            "total": 266,
+            "withReferencedCustodyAfter": 106,
+            "withReferencedCustodyBefore": 97,
+            "withoutReferencedCustodyAfter": 160,
+            "withoutReferencedCustodyBefore": 169
+          },
+          "reference": {
+            "bytes": 13378,
+            "gitBlobID": "6fdfcabc8fe74d31bc486c28893e5b60588b9ba6",
+            "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+            "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+            "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+          },
+          "rows": [
+            {
+              "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+              "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+              "origin": "bzip2"
+            },
+            {
+              "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+              "filename": "bzip2-1.0.4-man-links.patch",
+              "origin": "bzip2"
+            },
+            {
+              "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+              "filename": "bzip2-1.0.2-progress.patch",
+              "origin": "bzip2"
+            },
+            {
+              "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+              "filename": "bzip2-1.0.3-no-test.patch",
+              "origin": "bzip2"
+            },
+            {
+              "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+              "filename": "saneso.patch",
+              "origin": "bzip2"
+            },
+            {
+              "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+              "filename": "bzip2.pc.in",
+              "origin": "bzip2"
+            },
+            {
+              "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+              "filename": "cleanup-pkgconfig-ldflags.patch",
+              "origin": "ncurses"
+            },
+            {
+              "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+              "filename": "fix-ncurses-underlinking.patch",
+              "origin": "readline"
+            },
+            {
+              "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+              "filename": "inputrc",
+              "origin": "readline"
+            }
+          ]
+        },
+        {
+          "accounting": {
+            "archiveFilenameHintsWithoutCustodyAfter": 32,
+            "archiveFilenameHintsWithoutCustodyBefore": 36,
+            "originalFrozenWithReferencedCustody": 76,
+            "total": 266,
+            "withReferencedCustodyAfter": 97,
+            "withReferencedCustodyBefore": 93,
+            "withoutReferencedCustodyAfter": 169,
+            "withoutReferencedCustodyBefore": 173
+          },
+          "reference": {
+            "bytes": 8991,
+            "gitBlobID": "2b71c40e18c919ca5aa57af96e6aa43b357e3dbf",
+            "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+            "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+            "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+          },
+          "rows": [
+            {
+              "declaredSHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+              "filename": "libidn2-2.3.8.tar.gz",
+              "origin": "libidn2"
+            },
+            {
+              "declaredSHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+              "filename": "mpdecimal-4.0.1.tar.gz",
+              "origin": "mpdecimal"
+            },
+            {
+              "declaredSHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+              "filename": "bzip2-1.0.8.tar.gz",
+              "origin": "bzip2"
+            },
+            {
+              "declaredSHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+              "filename": "ncurses-6.6-20261114.tgz",
+              "origin": "ncurses"
+            }
+          ]
+        },
+        {
+          "accounting": {
+            "archiveFilenameHintsWithoutCustodyAfter": 36,
+            "archiveFilenameHintsWithoutCustodyBefore": 37,
+            "originalFrozenWithReferencedCustody": 76,
+            "total": 266,
+            "withReferencedCustodyAfter": 93,
+            "withReferencedCustodyBefore": 92,
+            "withoutReferencedCustodyAfter": 173,
+            "withoutReferencedCustodyBefore": 174
+          },
+          "reference": {
+            "bytes": 3598,
+            "gitBlobID": "ca11b01b07fb9942c05b8ac68c84fca157320277",
+            "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+            "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+            "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+          },
+          "rows": [
+            {
+              "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+              "filename": "readline-8.3.tar.gz",
+              "origin": "readline"
+            }
+          ]
+        },
+        {
+          "accounting": {
+            "archiveFilenameHintsWithoutCustodyAfter": 37,
+            "archiveFilenameHintsWithoutCustodyBefore": 37,
+            "originalFrozenWithReferencedCustody": 76,
+            "total": 266,
+            "withReferencedCustodyAfter": 92,
+            "withReferencedCustodyBefore": 78,
+            "withoutReferencedCustodyAfter": 174,
+            "withoutReferencedCustodyBefore": 188
+          },
+          "reference": {
+            "bytes": 9468,
+            "gitBlobID": "3459a8fd0ef315680c78126eb3e1230dd29e6643",
+            "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+            "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+            "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+          },
+          "rows": [
+            {
+              "declaredSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+              "filename": "handle-aux-at_base.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+              "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+              "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+              "filename": "fix-loongarch64-zero-len-extcontext.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+              "filename": "CVE-2026-6042.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+              "filename": "CVE-2026-40200.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+              "filename": "fstatat-null.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+              "filename": "adjust-paths.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+              "filename": "CVE-2026-107891.patch",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+              "filename": "ldconfig",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+              "filename": "__stack_chk_fail_local.c",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+              "filename": "getconf.c",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+              "filename": "getent.c",
+              "origin": "musl"
+            },
+            {
+              "declaredSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+              "filename": "iconv.c",
+              "origin": "musl"
+            }
+          ]
+        },
+        {
+          "accounting": {
+            "archiveFilenameHintsWithoutCustodyAfter": 37,
+            "archiveFilenameHintsWithoutCustodyBefore": 38,
+            "originalFrozenWithReferencedCustody": 76,
+            "total": 266,
+            "withReferencedCustodyAfter": 78,
+            "withReferencedCustodyBefore": 77,
+            "withoutReferencedCustodyAfter": 188,
+            "withoutReferencedCustodyBefore": 189
+          },
+          "reference": {
+            "bytes": 5331,
+            "gitBlobID": "53603fe61470c572a494a9805c035dbe70ede8d2",
+            "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+            "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+            "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+          },
+          "rows": [
+            {
+              "declaredSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+              "filename": "musl-1.2.6.tar.gz",
+              "origin": "musl"
+            }
+          ]
+        },
+        {
+          "accounting": {
+            "archiveFilenameHintsWithoutCustodyAfter": 38,
+            "archiveFilenameHintsWithoutCustodyBefore": 39,
+            "total": 266,
+            "withReferencedCustodyAfter": 77,
+            "withReferencedCustodyBefore": 76,
+            "withoutReferencedCustodyAfter": 189,
+            "withoutReferencedCustodyBefore": 190
+          },
+          "reference": {
+            "bytes": 1869,
+            "gitBlobID": "ef90b0f003863b68055c451b6a5475eb9d172dc6",
+            "gitCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+            "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+            "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+          },
+          "rows": [
+            {
+              "declaredSHA512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859",
+              "filename": "zlib-1.4.tar.gz",
+              "origin": "zlib"
+            }
+          ]
+        }
+      ],
+      "schema": 1,
+      "selectedRows": [
+        {
+          "alreadyReferenced": false,
+          "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+          "filename": "dont-check-for-last-version.patch",
+          "origin": "npm"
+        },
+        {
+          "alreadyReferenced": false,
+          "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+          "filename": "npmrc",
+          "origin": "npm"
+        },
+        {
+          "alreadyReferenced": false,
+          "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+          "filename": "certifi-cacert-2026.10.23.patch",
+          "origin": "py3-pip"
+        }
+      ],
+      "selectedRowsAreOriginalUnresolvedAndNotPreviouslyCollectedInReferencedChain": true,
+      "separateArchivedObjectCountNotReinterpretedAsSourceRows": true,
+      "total": 266
+    }
+  },
+  "schema": 1,
+  "scope": "Twelve exact retained recipe/API/lexical/request Git text blobs, plus hash-bound reuse of the completed prior literal ledger review. No original collector, network, archive, signature, test or preflight operation."
+}

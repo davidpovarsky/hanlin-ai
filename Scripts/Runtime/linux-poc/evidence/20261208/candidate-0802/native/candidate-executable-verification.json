@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-08T12:41:32.083402+00:00",
+  "binary_sha256": "f6ffe64bdfcfffe370dde44a392b14484123f9b9cedd02eb86a91932dd8de5ff",
+  "command": [
+    "/usr/bin/codesign",
+    "--verify",
+    "--strict",
+    "--verbose=2",
+    "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native/build/out/Products/Release/HanlinLinuxUpstreamPOC"
+  ],
+  "consumer_manifest_sha256": "b9a0aecb3f8fd4c86f3eb75de1a53487a0a668c692f23472890b0c1370d1cad6",
+  "exit": 0,
+  "product_signature_claim": false,
+  "source_basis_sha256": {
+    "Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+    "candidate-0802.json": "4a96e4664f3e19e791fe3b7f9a4c75baffa659e2d0bc2c0f069c102b099b81c3",
+    "candidate_identity.py": "0741eda03198c93d30e6bc11694ca1193c3e7c8a32e308077c699305c6d03286",
+    "run_poc.py": "bcd86939ce7b516fec9f8a3dde8422c32ae128e5859d25f28a2235fe1e03c302"
+  },
+  "stderr": "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native/build/out/Products/Release/HanlinLinuxUpstreamPOC: valid on disk\n/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native/build/out/Products/Release/HanlinLinuxUpstreamPOC: satisfies its Designated Requirement\n",
+  "stdout": ""
+}

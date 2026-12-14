@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/swift-build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "prepare",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/templates/swipterm"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 0.636712167,
+  "stdoutSHA256": "3ddce3d37f4079e25c2a43e57a09b269cbe5da3ab5afd16e61a1face00c7c38c",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "preparedAt": "2026-12-08T11:00:08.568526+00:00",
+  "stdout": "{\"at\":\"2026-12-08T11:00:08Z\",\"check\":\"benchmark_prepare\",\"rootfs_sha256\":\"d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672\",\"runtime_started\":false,\"seconds\":0.081309875000000004,\"status\":\"passed\"}\n",
+  "stderr": ""
+}

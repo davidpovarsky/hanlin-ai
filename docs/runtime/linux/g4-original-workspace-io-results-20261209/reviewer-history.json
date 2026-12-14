@@ -1,0 +1,24 @@
+{
+  "actualFixtureExecutionsByReviewer": 0,
+  "automaticRuntimeRetries": 0,
+  "events": [
+    {
+      "correction": "The read-only inspection used the mapping values; no actual record changed.",
+      "effect": "The reader stopped before writing its observation.",
+      "observation": "The reader assumed known_descendants was a list; the saved original guard record uses a mapping.",
+      "stage": "Saved-record schema inspection"
+    },
+    {
+      "correction": "The directive predicate was limited to test-result lines. The separate exact summary assertion still requires zero skipped and todo cases.",
+      "effect": "The reader stopped before writing the result binding.",
+      "observation": "A case-insensitive negative-directive expression also matched the ordinary summary footer # todo 0.",
+      "stage": "TAP verification"
+    }
+  ],
+  "originalReceiptChanges": 0,
+  "rawFailureRecordsAndReaderSourcesRemainPrivate": true,
+  "schema": 1,
+  "scope": "Independent reader history only; no original test or source failure.",
+  "serializedToolResultsAreNotTransportByteClaims": true,
+  "sourceTestsChanged": false
+}

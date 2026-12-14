@@ -1,0 +1,232 @@
+﻿2026-12-08T12:56:41.2741638Z Current runner version: '2.338.2'
+2026-12-08T12:56:41.2775563Z ##[group]Runner Image Provisioner
+2026-12-08T12:56:41.2776678Z Hosted Compute Agent
+2026-12-08T12:56:41.2777279Z Version: 20261111.635
+2026-12-08T12:56:41.2778105Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T12:56:41.2778864Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T12:56:41.2779664Z Worker ID: {7d94c4be-aed3-43f0-8ba4-b9b5c6191933}
+2026-12-08T12:56:41.2781093Z Region: westus
+2026-12-08T12:56:41.2781703Z Cloud: Azure
+2026-12-08T12:56:41.2782436Z ##[endgroup]
+2026-12-08T12:56:41.2784837Z ##[group]Operating System
+2026-12-08T12:56:41.2785858Z Ubuntu
+2026-12-08T12:56:41.2786449Z 24.04.5
+2026-12-08T12:56:41.2786973Z LTS
+2026-12-08T12:56:41.2787570Z ##[endgroup]
+2026-12-08T12:56:41.2788180Z ##[group]Runner Image
+2026-12-08T12:56:41.2788815Z Image: ubuntu-24.04-arm
+2026-12-08T12:56:41.2789647Z Version: 20261129.199.1
+2026-12-08T12:56:41.2791400Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-08T12:56:41.2793145Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-08T12:56:41.2794323Z ##[endgroup]
+2026-12-08T12:56:41.2795563Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T12:56:41.2799069Z Contents: write
+2026-12-08T12:56:41.2800088Z Metadata: read
+2026-12-08T12:56:41.2800743Z ##[endgroup]
+2026-12-08T12:56:41.2804600Z Secret source: Actions
+2026-12-08T12:56:41.2805700Z Cache mode: write
+2026-12-08T12:56:41.2806888Z Prepare workflow directory
+2026-12-08T12:56:41.3448813Z Prepare all required actions
+2026-12-08T12:56:41.3507406Z Getting action download info
+2026-12-08T12:56:41.7885470Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-08T12:56:41.9402343Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-08T12:56:42.4147935Z Complete job name: resolve
+2026-12-08T12:56:42.5184873Z ##[group]Run actions/checkout@v5
+2026-12-08T12:56:42.5186646Z with:
+2026-12-08T12:56:42.5187466Z   repository: swipt-automation/SwiptermKit
+2026-12-08T12:56:42.5192679Z   token: ***
+2026-12-08T12:56:42.5193396Z   ssh-strict: true
+2026-12-08T12:56:42.5194154Z   ssh-user: git
+2026-12-08T12:56:42.5194898Z   persist-credentials: true
+2026-12-08T12:56:42.5195637Z   clean: true
+2026-12-08T12:56:42.5196384Z   sparse-checkout-cone-mode: true
+2026-12-08T12:56:42.5198442Z   fetch-depth: 1
+2026-12-08T12:56:42.5199368Z   fetch-tags: false
+2026-12-08T12:56:42.5200490Z   show-progress: true
+2026-12-08T12:56:42.5201256Z   lfs: false
+2026-12-08T12:56:42.5202130Z   submodules: false
+2026-12-08T12:56:42.5202862Z   set-safe-directory: true
+2026-12-08T12:56:42.5203628Z   allow-unsafe-pr-checkout: false
+2026-12-08T12:56:42.5205163Z env:
+2026-12-08T12:56:42.5209959Z   GH_TOKEN: ***
+2026-12-08T12:56:42.5210885Z ##[endgroup]
+2026-12-08T12:56:42.6160169Z Syncing repository: swipt-automation/SwiptermKit
+2026-12-08T12:56:42.6163627Z ##[group]Getting Git version info
+2026-12-08T12:56:42.6164809Z Working directory is '/home/runner/work/SwiptermKit/SwiptermKit'
+2026-12-08T12:56:42.6166546Z [command]/usr/bin/git version
+2026-12-08T12:56:42.6241367Z git version 2.56.1
+2026-12-08T12:56:42.6262668Z ##[endgroup]
+2026-12-08T12:56:42.6278211Z Temporarily overriding HOME='/home/runner/work/_temp/e133ed5c-7d2e-4efa-8dc3-8cc232f83f60' before making global git config changes
+2026-12-08T12:56:42.6280741Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T12:56:42.6283317Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SwiptermKit/SwiptermKit
+2026-12-08T12:56:42.6331861Z Deleting the contents of '/home/runner/work/SwiptermKit/SwiptermKit'
+2026-12-08T12:56:42.6337713Z ##[group]Initializing the repository
+2026-12-08T12:56:42.6342478Z [command]/usr/bin/git init /home/runner/work/SwiptermKit/SwiptermKit
+2026-12-08T12:56:42.6445366Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T12:56:42.6448068Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T12:56:42.6454597Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T12:56:42.6456270Z hint: call:
+2026-12-08T12:56:42.6457599Z hint:
+2026-12-08T12:56:42.6458868Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T12:56:42.6460324Z hint:
+2026-12-08T12:56:42.6461817Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T12:56:42.6463366Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T12:56:42.6464830Z hint:
+2026-12-08T12:56:42.6465995Z hint: 	git branch -m <name>
+2026-12-08T12:56:42.6467182Z hint:
+2026-12-08T12:56:42.6468618Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T12:56:42.6470933Z Initialized empty Git repository in /home/runner/work/SwiptermKit/SwiptermKit/.git/
+2026-12-08T12:56:42.6474811Z [command]/usr/bin/git remote add origin https://github.com/swipt-automation/SwiptermKit
+2026-12-08T12:56:42.6523406Z ##[endgroup]
+2026-12-08T12:56:42.6524740Z ##[group]Disabling automatic garbage collection
+2026-12-08T12:56:42.6525852Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T12:56:42.6558916Z ##[endgroup]
+2026-12-08T12:56:42.6560415Z ##[group]Setting up auth
+2026-12-08T12:56:42.6563761Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T12:56:42.6599123Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T12:56:42.6953407Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T12:56:42.6987116Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T12:56:42.7221392Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T12:56:42.7256265Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T12:56:42.7485047Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T12:56:42.7530134Z ##[endgroup]
+2026-12-08T12:56:42.7531819Z ##[group]Fetching the repository
+2026-12-08T12:56:42.7538174Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3e36254af48c34214e739f5b5a0c09ae220a49ca:refs/remotes/origin/main
+2026-12-08T12:56:43.3671537Z From https://github.com/swipt-automation/SwiptermKit
+2026-12-08T12:56:43.3673671Z  * [new ref]         3e36254af48c34214e739f5b5a0c09ae220a49ca -> origin/main
+2026-12-08T12:56:43.3678234Z ##[endgroup]
+2026-12-08T12:56:43.3680752Z ##[group]Determining the checkout info
+2026-12-08T12:56:43.3683277Z ##[endgroup]
+2026-12-08T12:56:43.3684613Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T12:56:43.3729737Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T12:56:43.3761000Z ##[group]Checking out the ref
+2026-12-08T12:56:43.3764922Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-08T12:56:43.3975943Z Switched to a new branch 'main'
+2026-12-08T12:56:43.3977464Z branch 'main' set up to track 'origin/main'.
+2026-12-08T12:56:43.3983867Z ##[endgroup]
+2026-12-08T12:56:43.4027060Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T12:56:43.4052708Z 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T12:56:43.4408802Z ##[group]Run actions/setup-go@v5
+2026-12-08T12:56:43.4410642Z with:
+2026-12-08T12:56:43.4411497Z   go-version-file: go.mod
+2026-12-08T12:56:43.4412497Z   check-latest: false
+2026-12-08T12:56:43.4420220Z   token: ***
+2026-12-08T12:56:43.4421125Z   cache: true
+2026-12-08T12:56:43.4422489Z env:
+2026-12-08T12:56:43.4429722Z   GH_TOKEN: ***
+2026-12-08T12:56:43.4430895Z ##[endgroup]
+2026-12-08T12:56:43.5607751Z Setup go version spec 1.26.8
+2026-12-08T12:56:43.5616138Z Attempting to download 1.26.8...
+2026-12-08T12:56:43.5724783Z (node:2258) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T12:56:43.5727380Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T12:56:44.2387906Z matching 1.26.8...
+2026-12-08T12:56:44.2446035Z Acquiring 1.26.8 from https://github.com/actions/go-versions/releases/download/1.26.8-33583485350/go-1.26.8-linux-arm64.tar.gz
+2026-12-08T12:56:45.1720547Z Extracting Go...
+2026-12-08T12:56:45.1820997Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/c769b79a-8cca-417d-a0be-9f711513e9b6 -f /home/runner/work/_temp/5b3b1a37-a2e1-4647-a2b8-ed2b7cca9372
+2026-12-08T12:56:46.3165927Z Successfully extracted go to /home/runner/work/_temp/c769b79a-8cca-417d-a0be-9f711513e9b6
+2026-12-08T12:56:46.3167184Z Adding to the cache ...
+2026-12-08T12:56:51.9047679Z Successfully cached go to /opt/hostedtoolcache/go/1.26.8/arm64
+2026-12-08T12:56:51.9048281Z Added go to the path
+2026-12-08T12:56:51.9050430Z Successfully set up Go version 1.26.8
+2026-12-08T12:56:51.9302805Z [command]/opt/hostedtoolcache/go/1.26.8/arm64/bin/go env GOMODCACHE
+2026-12-08T12:56:51.9344021Z [command]/opt/hostedtoolcache/go/1.26.8/arm64/bin/go env GOCACHE
+2026-12-08T12:56:51.9391225Z /home/runner/go/pkg/mod
+2026-12-08T12:56:51.9411138Z /home/runner/.cache/go-build
+2026-12-08T12:56:52.1840426Z Cache hit for: setup-go-Linux-arm64-ubuntu24-arm64-go-1.26.8-486ab423346ef4ca78e628b5f55d95d82573a3e44f38660c38f8ad9080542256
+2026-12-08T12:56:52.1937352Z (node:2258) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T12:56:53.4736543Z Received 5781782 of 22558998 (25.6%), 5.5 MBs/sec
+2026-12-08T12:56:53.6684767Z Received 22558998 of 22558998 (100.0%), 18.0 MBs/sec
+2026-12-08T12:56:53.6685761Z Cache Size: ~22 MB (22558998 B)
+2026-12-08T12:56:53.6710121Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ee619f0c-24c4-46d2-b9cf-8a37256a5300/cache.tzst -P -C /home/runner/work/SwiptermKit/SwiptermKit --use-compress-program unzstd
+2026-12-08T12:56:53.7835951Z Cache restored successfully
+2026-12-08T12:56:53.7850387Z Cache restored from key: setup-go-Linux-arm64-ubuntu24-arm64-go-1.26.8-486ab423346ef4ca78e628b5f55d95d82573a3e44f38660c38f8ad9080542256
+2026-12-08T12:56:53.7877680Z go version go1.26.8 linux/arm64
+2026-12-08T12:56:53.7878104Z 
+2026-12-08T12:56:53.7878547Z ##[group]go env
+2026-12-08T12:56:53.7999519Z AR='ar'
+2026-12-08T12:56:53.8000163Z CC='gcc'
+2026-12-08T12:56:53.8000857Z CGO_CFLAGS='-O2 -g'
+2026-12-08T12:56:53.8001303Z CGO_CPPFLAGS=''
+2026-12-08T12:56:53.8001590Z CGO_CXXFLAGS='-O2 -g'
+2026-12-08T12:56:53.8002016Z CGO_ENABLED='1'
+2026-12-08T12:56:53.8002307Z CGO_FFLAGS='-O2 -g'
+2026-12-08T12:56:53.8003280Z CGO_LDFLAGS='-O2 -g'
+2026-12-08T12:56:53.8003602Z CXX='g++'
+2026-12-08T12:56:53.8004003Z GCCGO='gccgo'
+2026-12-08T12:56:53.8004281Z GO111MODULE=''
+2026-12-08T12:56:53.8004567Z GOARCH='arm64'
+2026-12-08T12:56:53.8004921Z GOARM64='v8.0'
+2026-12-08T12:56:53.8005202Z GOAUTH='netrc'
+2026-12-08T12:56:53.8005530Z GOBIN=''
+2026-12-08T12:56:53.8005857Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-08T12:56:53.8006300Z GOCACHEPROG=''
+2026-12-08T12:56:53.8006584Z GODEBUG=''
+2026-12-08T12:56:53.8006883Z GOENV='/home/runner/.config/go/env'
+2026-12-08T12:56:53.8007257Z GOEXE=''
+2026-12-08T12:56:53.8007553Z GOEXPERIMENT=''
+2026-12-08T12:56:53.8008517Z GOFIPS140='off'
+2026-12-08T12:56:53.8008874Z GOFLAGS=''
+2026-12-08T12:56:53.8009592Z GOGCCFLAGS='-fPIC -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1462655549=/tmp/go-build -gno-record-gcc-switches'
+2026-12-08T12:56:53.8011245Z GOHOSTARCH='arm64'
+2026-12-08T12:56:53.8011601Z GOHOSTOS='linux'
+2026-12-08T12:56:53.8011929Z GOINSECURE=''
+2026-12-08T12:56:53.8012311Z GOMOD='/home/runner/work/SwiptermKit/SwiptermKit/go.mod'
+2026-12-08T12:56:53.8012761Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-08T12:56:53.8013202Z GONOPROXY=''
+2026-12-08T12:56:53.8013494Z GONOSUMDB=''
+2026-12-08T12:56:53.8013794Z GOOS='linux'
+2026-12-08T12:56:53.8014124Z GOPATH='/home/runner/go'
+2026-12-08T12:56:53.8014396Z GOPRIVATE=''
+2026-12-08T12:56:53.8014854Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-08T12:56:53.8015258Z GOROOT='/opt/hostedtoolcache/go/1.26.8/arm64'
+2026-12-08T12:56:53.8015728Z GOSUMDB='sum.golang.org'
+2026-12-08T12:56:53.8016041Z GOTELEMETRY='local'
+2026-12-08T12:56:53.8016396Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-08T12:56:53.8016903Z GOTMPDIR=''
+2026-12-08T12:56:53.8017186Z GOTOOLCHAIN='auto'
+2026-12-08T12:56:53.8017646Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.8/arm64/pkg/tool/linux_arm64'
+2026-12-08T12:56:53.8018079Z GOVCS=''
+2026-12-08T12:56:53.8018315Z GOVERSION='go1.26.8'
+2026-12-08T12:56:53.8018857Z GOWORK=''
+2026-12-08T12:56:53.8019121Z PKG_CONFIG='pkg-config'
+2026-12-08T12:56:53.8019277Z 
+2026-12-08T12:56:53.8020051Z ##[endgroup]
+2026-12-08T12:56:53.8232792Z ##[group]Run go run ./internal/cmd/release resolve "$VERSION"
+2026-12-08T12:56:53.8233510Z [36;1mgo run ./internal/cmd/release resolve "$VERSION"[0m
+2026-12-08T12:56:53.8272395Z shell: /usr/bin/bash -e {0}
+2026-12-08T12:56:53.8272785Z env:
+2026-12-08T12:56:53.8275938Z   GH_TOKEN: ***
+2026-12-08T12:56:53.8276283Z   VERSION: 
+2026-12-08T12:56:53.8276636Z ##[endgroup]
+2026-12-08T12:56:57.1337323Z Post job cleanup.
+2026-12-08T12:56:57.2448220Z (node:2394) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T12:56:57.2449030Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T12:56:57.2525015Z [command]/opt/hostedtoolcache/go/1.26.8/arm64/bin/go env GOMODCACHE
+2026-12-08T12:56:57.2562651Z [command]/opt/hostedtoolcache/go/1.26.8/arm64/bin/go env GOCACHE
+2026-12-08T12:56:57.2588408Z /home/runner/go/pkg/mod
+2026-12-08T12:56:57.2605112Z /home/runner/.cache/go-build
+2026-12-08T12:56:57.2616573Z Cache hit occurred on the primary key setup-go-Linux-arm64-ubuntu24-arm64-go-1.26.8-486ab423346ef4ca78e628b5f55d95d82573a3e44f38660c38f8ad9080542256, not saving cache.
+2026-12-08T12:56:57.2764924Z Post job cleanup.
+2026-12-08T12:56:57.3583706Z [command]/usr/bin/git version
+2026-12-08T12:56:57.3621877Z git version 2.56.1
+2026-12-08T12:56:57.3661626Z Temporarily overriding HOME='/home/runner/work/_temp/4f60aed9-a5fb-4b5e-a018-52fff69c8b31' before making global git config changes
+2026-12-08T12:56:57.3662625Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T12:56:57.3665287Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/SwiptermKit/SwiptermKit
+2026-12-08T12:56:57.3703672Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T12:56:57.3739750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T12:56:57.3993031Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T12:56:57.4020540Z http.https://github.com/.extraheader
+2026-12-08T12:56:57.4043338Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T12:56:57.4085775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T12:56:57.4337312Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T12:56:57.4373345Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T12:56:57.4755549Z Evaluate and set job outputs
+2026-12-08T12:56:57.4766224Z Set output 'version'
+2026-12-08T12:56:57.4769100Z Set output 'guest-tag'
+2026-12-08T12:56:57.4770467Z Set output 'guest-exists'
+2026-12-08T12:56:57.4770905Z Set output 'kernel-tag'
+2026-12-08T12:56:57.4771390Z Set output 'kernel-exists'
+2026-12-08T12:56:57.4771776Z Set output 'binary-tag'
+2026-12-08T12:56:57.4772241Z Set output 'binary-exists'
+2026-12-08T12:56:57.4773587Z Cleaning up orphan processes
+2026-12-08T12:56:57.5254469Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

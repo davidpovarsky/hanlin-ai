@@ -1,0 +1,64 @@
+{
+  "alreadyAcceptedRowsNotRecounted": 2,
+  "newCustodyRows": 0,
+  "newRequests": 0,
+  "reference": {
+    "bytes": 6661,
+    "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+    "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+  },
+  "retainedHistoricalArchiveObservation": {
+    "archivePayloadOpened": false,
+    "archiveRequestPrepared": false,
+    "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+    "filename": "npm-12.2.3.tgz",
+    "originPackage": "npm",
+    "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+    "referencedCustodyEstablished": false
+  },
+  "rows": [
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "bytes": 564,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "dont-check-for-last-version.patch",
+      "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+      "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+      "originPackage": "npm",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "retainedAuthentication": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+      "retainedDecodedText": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+      "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+      "summary": {
+        "bytes": 2931,
+        "path": "npm/capture/summary.json",
+        "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "bytes": 95,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "npmrc",
+      "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+      "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+      "originPackage": "npm",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "retainedAuthentication": "npm/capture/requests/02-npmrc/authenticated-source.json",
+      "retainedDecodedText": "npm/capture/requests/02-npmrc/decoded-source.txt",
+      "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+      "summary": {
+        "bytes": 2931,
+        "path": "npm/capture/summary.json",
+        "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+      }
+    }
+  ],
+  "schema": 1
+}

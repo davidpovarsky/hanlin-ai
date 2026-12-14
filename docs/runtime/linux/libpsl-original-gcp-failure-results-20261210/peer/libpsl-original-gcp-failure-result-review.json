@@ -1,0 +1,275 @@
+{
+  "LocationQualification": {
+    "destination": "UNOBSERVED",
+    "fieldMultiplicity": "UNOBSERVED",
+    "limit": "The omitted header name supplies no exact Location, destination, field count, signed value or permissible follow.",
+    "nameAppearsInOmittedHeaderNames": true,
+    "newFollowRetryOrRequestAuthorized": false,
+    "savedSafeHeaderPairsContainLocationValue": false,
+    "value": "UNOBSERVED"
+  },
+  "accounting": {
+    "G0G1G6": "No new acceptance; original gates remain unchanged.",
+    "acceptedCustody": 238,
+    "fullAcceptedSetReconstructed": false,
+    "fullBuildInputCompletenessEstablished": false,
+    "legalDistributionProductOrMergeAcceptance": false,
+    "newCustodyRows": 0,
+    "remainingCustody": 28,
+    "sourceCustodyQualified": false,
+    "totalCustody": 266
+  },
+  "bodyQualification": {
+    "archiveChecksumOrArchiveInspectionEstablished": false,
+    "checkScope": "Saved retained-body hashes equal the hashes of empty bytes computed as constants. No body artifact was opened, hashed or parsed.",
+    "completeResponseLengthEstablished": false,
+    "logicalInventoryOrNoticeCompletionEstablished": false,
+    "retainedBytes": 0,
+    "savedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "savedSHA512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+  },
+  "correspondence": {
+    "allDirectMappedValuesAndTypesMatch": true,
+    "allOriginalNumericCatalogueEntries": 66,
+    "derivedMappings": 1,
+    "directTypedMappings": 116,
+    "mappedEmptyContainersChecked": true,
+    "numericMethod": "The closed original token parser and strict typed comparator were applied to exact retained bytes. Original numbers are compared as their literal tokens, including source and destination byte spans.",
+    "numericSourceAndDestinationByteSlicesMatch": true,
+    "originalCopiesRetainedByteExactly": true,
+    "originalRawJSONReserialized": false,
+    "publicNumericTokenSpans": 37,
+    "soleDerivation": {
+      "destinationPointer": "/recordedClosureCount",
+      "rule": "Length of the saved array; both saved row arrays are empty.",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice",
+      "value": 2
+    },
+    "sourceAndDestinationPointersChecked": true,
+    "unmappedAnnotationLimit": "Narrative policy, phase and scope statements are interpretations of the named saved fields and root's assignment, not additional runtime observations.",
+    "unmappedNumericOutputFields": [
+      "/schema",
+      "/recordedClosureCount"
+    ]
+  },
+  "decision": {
+    "executionAuthorized": false,
+    "newCustodyAccepted": false,
+    "rootCanonicalIntakePending": true,
+    "safeProjectionAcceptedByThisPeer": true
+  },
+  "disposition": "NO_BLOCKING_SAVED_DATA_OR_PRIVACY_FINDINGS",
+  "elapsedScope": "The provider 0.81 token, outer 0.5672404470387846 token and collector 0.40725512302014977 / 0.4066808709176257 tokens describe different recorded intervals. No performance benchmark or cross-operation equivalence is asserted.",
+  "exactElapsedLexemes": {
+    "outer/elapsedSeconds": "0.5672404470387846",
+    "provider-terminal/job/duration_s": "0.81",
+    "receipt/elapsedSeconds": "0.40725512302014977",
+    "receipt/workElapsedSeconds": "0.4066808709176257",
+    "root-closeout/providerDurationSeconds": "0.81"
+  },
+  "findings": [],
+  "frozenInputs": {
+    "authorFreeze": {
+      "bytes": 1348,
+      "sha256": "ecaced64c641d2f57614a84a737d7f42682a085f85b94122d79615701da5c36c"
+    },
+    "emptyStderrRecords": 1,
+    "originalJSONDocuments": 5,
+    "originalRecordBytes": 14713,
+    "originalRecordCount": 6,
+    "originalRecords": [
+      {
+        "bytes": 4410,
+        "kind": "original actual saved JSON text",
+        "label": "receipt",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "fb4943b060824a946ad3c7379d83eaf4387013275dfb83934841305c48d223eb"
+      },
+      {
+        "bytes": 1977,
+        "kind": "original actual saved JSON text",
+        "label": "outer",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "b2a5a1daa4595a5b22e4630be9be15864a31795dfbc12ec05a11ba32cd313013"
+      },
+      {
+        "bytes": 3988,
+        "kind": "original actual saved JSON text",
+        "label": "stdout",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "f52d323541557e4e578e4c3ec1b7729e2f641b28ea30ccca7f998c4e5af5341e"
+      },
+      {
+        "bytes": 0,
+        "kind": "empty stderr text",
+        "label": "stderr",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1891,
+        "kind": "original actual saved JSON text",
+        "label": "root-closeout",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "6c4b9b9556c462a03154d9d44a4786ebff2e245803dd202414c534db46da4c5d"
+      },
+      {
+        "bytes": 2447,
+        "kind": "original actual saved JSON text",
+        "label": "provider-terminal",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "8f0e97bb696aaee0637cb243854b1660af75f1c3b02546808aceb2f443ddc218"
+      }
+    ],
+    "privateManifest": {
+      "bytes": 4971,
+      "sha256": "c473a900908a124c4ed4c13b0d491596a8a7668f64172c2555d873939a4844c8"
+    },
+    "privatePayloadsHashChecked": 28,
+    "privateProjectionValidation": {
+      "bytes": 13620,
+      "sha256": "09f6c7f089943c349acd55f15272e9fa99bcdeac677cf321825026b76f812c29"
+    },
+    "publicBytes": 63958,
+    "publicFileCount": 4,
+    "publicFiles": [
+      {
+        "bytes": 7967,
+        "path": "outcome.json",
+        "sha256": "382a579555a4d0063aa14d3caed82afe47df5a41c76cf439902ce6b3e2a993c5"
+      },
+      {
+        "bytes": 43553,
+        "path": "provenance.json",
+        "sha256": "e877b0a1af24eaede683ab7aab7aec4e5d79879ce9ea0ea091085de6af7bb46a"
+      },
+      {
+        "bytes": 11849,
+        "path": "libpsl-original-gcp-failure-review.json",
+        "sha256": "def2be71a71604411c975ccaf3820857097d00a7226171af1497be3d4acc21a9"
+      },
+      {
+        "bytes": 589,
+        "path": "manifest.json",
+        "sha256": "09d753998837080c885f4580d12089c6f795cc37a74a7ae6dd3bd17fb78f756f"
+      }
+    ]
+  },
+  "helperBodyReuse": {
+    "additionalMappingDefinitions": 3,
+    "authorProjectorOrFinalizerExecutedByReviewer": false,
+    "finalizerDefinitions": 3,
+    "method": "Inert source comparison of retained metadata helpers; the reviewer used only the pure JSON/token helper definitions for its own correspondence calculations.",
+    "originalProjectionDefinitions": 13,
+    "unchangedOriginalHelperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    }
+  },
+  "history": {
+    "authorMetadataStopsPreserved": "The safeHeaders shape assumption and author wrapper self-location comparison stop are retained by the frozen author inputs; they are not target failures or retries.",
+    "authorSourceAndResultPendingLabelsUnchanged": true,
+    "originalFailedOutcomeUnchanged": true,
+    "priorOpenSSLAndOtherCohortsUnchanged": true,
+    "reviewerBlockingFinding": false
+  },
+  "kind": "DifferentAuthorSavedResultProjectionReview",
+  "originalRecordRelationships": {
+    "outerBindsExactStdoutAndEmptyStderr": true,
+    "providerEmbeddedAndOuterRawSerializationsRemainDifferent": true,
+    "providerEmbeddedOuterNumericPairs": 11,
+    "providerEmbeddedOuterParsedFieldsAgree": true,
+    "providerExitAndDurationAgreeWithRootCloseout": true,
+    "receiptAndStdoutParsedFieldsAgree": true,
+    "receiptAndStdoutRemainDifferentRawSerializations": true,
+    "receiptStdoutNumericPairs": 19,
+    "rootCloseoutBindsReceiptOuterStreamsAndProviderTerminal": true,
+    "sourcePlanReviewBindingsAgree": true,
+    "stdoutIdentityBindsExactReceiptBytes": true,
+    "stdoutOnlyAdditionalField": "receiptIdentity"
+  },
+  "privacy": {
+    "LocationValueInventedOrExposed": false,
+    "absoluteOperationalPathsExcluded": true,
+    "argvEnvironmentPIDAndProcessGroupFieldsExcluded": true,
+    "exactPrivateURLIdentifierAndPathValuesAbsent": true,
+    "providerIdentifiersAndRawStreamsExcluded": true,
+    "publicFilesChecked": 4,
+    "publicTokenPathMarkersAndJWTShapeCheckPassed": true,
+    "rawOriginalsAndNumericCataloguePrivate": true,
+    "rawRequestURLsHeaderValuesAndSignedValuesExcluded": true,
+    "rawResourceAndInterpreterObservationsExcluded": true
+  },
+  "privateProof": {
+    "bytes": 78229,
+    "sha256": "12ad4d1c3d7c336006379c28cc785c46c00ff37da11204a6c2f48d9b43fa0254"
+  },
+  "recordedClosure": {
+    "knownLeaderGroupObservations": 2,
+    "newPhysicalProbe": false,
+    "outerActionsEmpty": true,
+    "outerOwnedLeaderExited": true,
+    "savedKnownRowsEmptyTwice": true,
+    "scope": "Only the recorded owned leader/group observations. No host-wide, unknown-descendant, intermediate-write, exclusive-lease, cleanup or reclaimed-space claim.",
+    "signalsDelivered": 0
+  },
+  "recordedFailure": {
+    "HTTPStatus": 302,
+    "exitCode": 1,
+    "failureMessage": "HTTP status refused without retry: 302",
+    "failureType": "Refusal",
+    "maximumRequests": 1,
+    "policyQualification": "Root identifies the existing required-200, single-GET, no-follow policy. This peer checks the saved refusal and counters without re-auditing that source or authorizing a different policy.",
+    "providerError": null,
+    "providerOutputTruncated": false,
+    "providerTimeoutSeconds": 660,
+    "redirectsFollowed": 0,
+    "requests": 1,
+    "retries": 0
+  },
+  "recordedReferences": {
+    "archiveRootObserved": false,
+    "authenticatorReplayed": false,
+    "buildInputCompletenessEstablished": false,
+    "expectedArchiveRoot": "libpsl-0.21.5",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "recipeBuilddirDeclared": false,
+    "referenceBodiesReread": false,
+    "referenceDocuments": 7
+  },
+  "reviewerRelationship": {
+    "assignmentBasis": "Root supplied the author attribution and assigned this separate peer.",
+    "authorReportRole": "The author's report explicitly describes projection authorship; this report supplies the separate saved-data peer.",
+    "cohortAuthor": "upstream_gate",
+    "differentAuthor": true,
+    "reviewer": "quality_upstream"
+  },
+  "schema": 1,
+  "scope": {
+    "archiveBodyReadsHashesOrParses": 0,
+    "authorCohortEdits": 0,
+    "canonicalMutations": 0,
+    "futureOutputProbes": 0,
+    "newGitCalls": 0,
+    "newNetworkOrAPIQueries": 0,
+    "newSourcePolicyOrExecutionAuthorization": false,
+    "recipeOrLedgerBodyReads": 0,
+    "resourceOrProcessProbes": 0,
+    "rootOwnsSoleIntakeAndAnyLaterOperation": true,
+    "savedDataOnly": true,
+    "sourceEdits": 0,
+    "targetImportsExecutionsValidatorsOrTests": 0
+  },
+  "state": "CLOSED_DIFFERENT_AUTHOR_SAVED_DATA_PEER",
+  "subject": {
+    "cohortCommit": null,
+    "collectorSHA256": "193ac79b3882d6a6cc66353e0300fc0478726bcb3878a68a50d19e11ce59260c",
+    "operation": "Original Libpsl GCP archive attempt",
+    "originalOutcome": "FAILED",
+    "planSHA256": "02b6fd0c405aa8d5123cfed2e30b3522d08bdbbf14338b94c401d5c342a3bab8",
+    "rootSourceReviewSHA256": "fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03",
+    "sourceBindingLimit": "These identities are cross-checked among the saved actual records. No source/authenticator or Git review was replayed.",
+    "sourceCommit": "98ad302242fcceb6c65487ebb9a3b10ee7aac415"
+  }
+}

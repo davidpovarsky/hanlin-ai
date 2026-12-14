@@ -1,0 +1,98 @@
+from pathlib import Path,PurePosixPath
+import json,hashlib,ast,copy,difflib,os
+data=json.loads("{\"baseline\":\"import pathlib,subprocess,hashlib,json,datetime,os,signal,time,shutil,sys\\nwork=pathlib.Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')\\nsource=work/'docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py'\\nspec=source.parent/'specification.json'\\nreview=source.parent/'source-review/closed/musl-unit6-source-review.json'\\nexpectedHead='8d0ae363524dfd3f16233b7bad224a4143b963a6'\\nexpectedSource='6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb'\\nexpectedSpec='44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6'\\nexpectedReview='9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e'\\nout=pathlib.Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')\\nouter=pathlib.Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81')\\nassert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource\\nassert hashlib.sha256(spec.read_bytes()).hexdigest()==expectedSpec\\nassert hashlib.sha256(review.read_bytes()).hexdigest()==expectedReview\\nassert subprocess.check_output(['git','rev-parse','HEAD'],cwd=work,text=True).strip()==expectedHead\\nassert not subprocess.check_output(['git','status','--porcelain'],cwd=work).strip()\\nassert not out.exists() and not out.is_symlink()\\nassert not outer.exists()\\nos.umask(0o077)\\nouter.mkdir(mode=0o700);(outer/'tmp').mkdir()\\n(outer/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\\\\n')\\n(outer/'dispatch.py').write_bytes(pathlib.Path(__file__).read_bytes())\\nshutil.copyfile(review,outer/'independent-source-review.json')\\nenv={'PATH':'/usr/bin:/bin:/usr/sbin:/sbin','LANG':'C','LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null','GIT_TERMINAL_PROMPT':'0','TMPDIR':str(outer/'tmp')}\\nargv=['/usr/bin/nice','-n','19','/Applications/Xcode.app/Contents/Developer/usr/bin/python3',str(source),'--execute-authorized-once','--expected-commit',expectedHead,'--expected-spec-sha256',expectedSpec]\\nstarted=datetime.datetime.now(datetime.timezone.utc).isoformat();t0=time.monotonic()\\nrecord={'schema':1,'unit':'UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS','startedUTC':started,'argv':argv,'cwd':str(work),'environment':env,'expectedCommit':expectedHead,'collectorSHA256':expectedSource,'specSHA256':expectedSpec,'independentSourceReviewSHA256':expectedReview,'outerProcessDeadlineSeconds':600,'terminationGraceSeconds':10,'killGraceSeconds':5,'retryCount':0,'actions':[]}\\n(outer/'dispatch-start.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\\\\n')\\nwith (outer/'collector.stdout').open('xb') as stdout,(outer/'collector.stderr').open('xb') as stderr:\\n p=subprocess.Popen(argv,cwd=work,env=env,stdout=stdout,stderr=stderr,start_new_session=True)\\n record['pid']=p.pid;record['pgid']=os.getpgid(p.pid)\\n try:\\n  record['exitCode']=p.wait(timeout=600)\\n except subprocess.TimeoutExpired:\\n  record['outerTimedOut']=True\\n  for sig,grace in [(signal.SIGTERM,10),(signal.SIGKILL,5)]:\\n   if p.poll() is not None:break\\n   try:\\n    if os.getpgid(p.pid)==p.pid:\\n     os.killpg(p.pid,sig);record['actions'].append({'signal':int(sig),'ownedPGID':p.pid})\\n   except ProcessLookupError:pass\\n   try:record['exitCode']=p.wait(timeout=grace)\\n   except subprocess.TimeoutExpired:continue\\n  record['exitCode']=p.poll()\\nrecord['finishedUTC']=datetime.datetime.now(datetime.timezone.utc).isoformat();record['elapsedSeconds']=time.monotonic()-t0\\nrecord['ownedLeaderExited']=p.poll() is not None\\nfor name in ['collector.stdout','collector.stderr']:\\n b=(outer/name).read_bytes();record[name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\\nrecord['sourceUnchangedAfter']=hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource\\nrecord['specUnchangedAfter']=hashlib.sha256(spec.read_bytes()).hexdigest()==expectedSpec\\n(outer/'dispatch-result.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\\\\n')\\nprint(json.dumps(record,sort_keys=True))\\nsys.exit(0 if record.get('exitCode')==0 and record['ownedLeaderExited'] and not record.get('outerTimedOut') else 1)\\n\",\"baselineIdentity\":{\"gitCommit\":\"e18bc0373c4f4316cf3165fa585e91613e584f52\",\"gitPath\":\"docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py\",\"bytes\":4117,\"sha256\":\"bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e\"},\"substitutions\":[[\"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81\",\"/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81\"],[\"docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py\",\"docs/runtime/linux/nodejs-template-source-20261209/collect_support.py\"],[\"source-review/closed/musl-unit6-source-review.json\",\"/Users/m1/builds/hanlin-linux-nodejs-template-source-review-ff770f81/closed/nodejs-template-source-review.json\"],[\"8d0ae363524dfd3f16233b7bad224a4143b963a6\",\"50e3ad1d00186ee1352b26899f11b6e7c7ad2113\"],[\"6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb\",\"48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865\"],[\"44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6\",\"db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e\"],[\"9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e\",\"d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add\"],[\"/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1\",\"/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1\"],[\"/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81\",\"/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81\"],[\"conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\\n\",\"conv-ff770f81be75451e8b0afb40f1d7e7da original nodejs template local-input source custody; root owns archival\\n\"],[\"UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS\",\"UNIT6_NODEJS_TEMPLATE_ORIGINAL_LOCAL_INPUTS\"]],\"source\":{\"worktree\":\"/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81\",\"commit\":\"50e3ad1d00186ee1352b26899f11b6e7c7ad2113\",\"prefix\":\"docs/runtime/linux/nodejs-template-source-20261209\",\"collectorSHA256\":\"48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865\",\"specSHA256\":\"db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e\",\"reviewPath\":\"/Users/m1/builds/hanlin-linux-nodejs-template-source-review-ff770f81/closed/nodejs-template-source-review.json\",\"reviewBytes\":19366,\"reviewSHA256\":\"d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add\",\"expectedCollectorREPOSITORY\":\"/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81\",\"expectedCollectorOUTPUT\":\"/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1\",\"outerRoot\":\"/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81\"}}")
+base=Path("/Users/m1/builds/hanlin-linux-nodejs-template-outer-preparation-ff770f81")
+if base.exists() or base.is_symlink():raise RuntimeError("private preparation directory exists")
+old=data["baseline"].encode()
+assert len(old)==4117 and hashlib.sha256(old).hexdigest()=="bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+new=old.decode()
+changes=[]
+for before,after in data["substitutions"]:
+ old_literal=repr(before);new_literal=repr(after)
+ assert new.count(old_literal)==1
+ new=new.replace(old_literal,new_literal,1)
+ changes.append({"old":before,"new":after})
+new_bytes=new.encode()
+ot=ast.parse(old.decode());nt=ast.parse(new)
+class Strings(ast.NodeTransformer):
+ def visit_Constant(self,node):
+  return ast.copy_location(ast.Constant(value="<string>"),node) if type(node.value) is str else node
+assert ast.dump(Strings().visit(copy.deepcopy(ot)),include_attributes=False)==ast.dump(Strings().visit(copy.deepcopy(nt)),include_attributes=False)
+os_list=[n.value for n in ast.walk(ot) if isinstance(n,ast.Constant) and type(n.value) is str]
+ns_list=[n.value for n in ast.walk(nt) if isinstance(n,ast.Constant) and type(n.value) is str]
+assert len(os_list)==len(ns_list)
+actual=[(a,b) for a,b in zip(os_list,ns_list) if a!=b]
+assert len(actual)==11 and set(actual)==set(tuple(x) for x in data["substitutions"])
+def segment(text,tree,cls):return "\n".join(ast.get_source_segment(text,n) for n in tree.body if isinstance(n,cls))
+assert segment(old.decode(),ot,(ast.Import,ast.ImportFrom))==segment(new,nt,(ast.Import,ast.ImportFrom))
+assert not any(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) for n in ot.body)
+assert not any(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)) for n in nt.body)
+for call in ("p.wait(timeout=600)","[(signal.SIGTERM,10),(signal.SIGKILL,5)]","start_new_session=True","os.killpg(p.pid,sig)"):
+ assert old.decode().count(call)==new.count(call)==1
+src=data["source"]
+expected_source=PurePosixPath(src["worktree"])/src["prefix"]/"collect_support.py"
+assert str(expected_source.parent/PurePosixPath(src["reviewPath"]))==src["reviewPath"]
+assert src["worktree"]==src["expectedCollectorREPOSITORY"]
+assert src["expectedCollectorOUTPUT"]==data["substitutions"][7][1]
+assert str(base) not in (src["expectedCollectorOUTPUT"],src["outerRoot"])
+base.mkdir(mode=0o700)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def save(name,b):
+ p=base/name
+ with p.open("xb") as f:f.write(b)
+ return {"path":name,"bytes":len(b),"sha256":sha(b)}
+def js(name,o):return save(name,(json.dumps(o,indent=2,sort_keys=True)+"\n").encode())
+baseline=save("original-unit6-dispatch.py.txt",old)
+dispatcher=save("dispatch.py",new_bytes)
+delta=save("outer-delta.patch","".join(difflib.unified_diff(old.decode().splitlines(keepends=True),new.splitlines(keepends=True),fromfile="original-unit6/dispatch.py",tofile="nodejs-template/dispatch.py")).encode())
+reuse=js("reuse.json",{
+ "schema":1,"status":"SOURCE_ONLY_PREPARED_NOT_EXECUTED",
+ "baseline":data["baselineIdentity"],"dispatcher":dispatcher,
+ "exactChangedStringLiterals":changes,"changedStringOccurrences":11,
+ "whyEleven":"The prior same-worktree profiles used ten substitutions; this isolated source worktree also changes the work path, so eleven literals are explicitly bound.",
+ "importsByteEqual":True,"nonStringASTEqual":True,
+ "originalHelperDefinitionCount":0,"newHelperDefinitionCount":0,
+ "subprocessEnvironmentCommandWaitAndCleanupControlUnchanged":True,
+ "boundedTiming":{"collectorWorkSeconds":570,"collectorCloseoutSeconds":30,"outerWaitSeconds":600,"terminationGraceSeconds":10,"killGraceSeconds":5,"plannedSentinelSeconds":660},
+ "originalNoRetryAndOwnedGroupSignalsUnchanged":True,
+ "sourceCollectorREPOSITORY":src["expectedCollectorREPOSITORY"],"sourceCollectorOUTPUT":src["expectedCollectorOUTPUT"],
+ "absolutePeerPathViaOriginalPathJoin":"The original source.parent / string expression is retained; its fixed absolute Path operand resolves directly to the existing private peer path.",
+ "noCollectorImportOrExecution":True,"noOuterImportOrExecution":True,"noProbeOfActualOutputPaths":True,"noCapacityOrProcessProbe":True,"rootOrSourceWorktreeMutation":False
+})
+plan=js("plan.json",{
+ "schema":1,"status":"PREPARED_FOR_ROOT_REVIEW_NOT_AUTHORIZED_NOT_EXECUTED","source":src,
+ "preparedDispatcher":dispatcher,"unit":"UNIT6_NODEJS_TEMPLATE_ORIGINAL_LOCAL_INPUTS",
+ "intendedActualDispatcherPath":src["outerRoot"]+"/dispatch.py",
+ "preparedLocation":str(base/"dispatch.py"),"actualOutputRoot":src["expectedCollectorOUTPUT"],"actualOuterRoot":src["outerRoot"],
+ "actualPathsCreated":False,"actualPathsProbed":False,
+ "futureOriginalArgv":["/usr/bin/nice","-n","19","/Applications/Xcode.app/Contents/Developer/usr/bin/python3",str(expected_source),"--execute-authorized-once","--expected-commit",src["commit"],"--expected-spec-sha256",src["specSHA256"]],
+ "futureOriginalEnvironment":{"PATH":"/usr/bin:/bin:/usr/sbin:/sbin","LANG":"C","LC_ALL":"C","PYTHONDONTWRITEBYTECODE":"1","PYTHONNOUSERSITE":"1","GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_TERMINAL_PROMPT":"0","TMPDIR":src["outerRoot"]+"/tmp"},
+ "limits":{"maximumRequests":1,"requestSeconds":20,"collectorWorkSeconds":570,"collectorCloseoutReserveSeconds":30,"collectorCampaignSeconds":600,"outerSeconds":600,"terminationGraceSeconds":10,"killGraceSeconds":5,"sentinelSeconds":660,"maximumDecodedFileBytes":1048576,"maximumResponseBytes":2097152,"maximumAggregateDecodedBytes":8388608,"maximumAggregateResponseBytes":16777216,"maximumOwnedCollectorBytes":67108864,"proposedAdditionalMarginBytes":67108864,"totalProposedBytes":134217728,"existingCollectorMinimumFreeBytes":134217728},
+ "sourceReviewIsNotExecutionAuthorization":True,"freshRootCapacityAndAuthorizationPending":True,
+ "rootMustBindAtDispatch":["Exact source worktree HEAD, clean status, collector/spec and peer SHA256.","Fresh actual input/output identities through unchanged original gates.","Current resource/reservation decision; no prepared evidence asserts live capacity.","Original one-call Sentinel timeout660 and once-only operation."],
+ "noNewSchedulerOrTransport":True,"retryCount":0,
+ "custodyAcceptance":False,"completeCorrespondingSource":False,"G0Approved":False,"securityClearance":False,"productAcceptance":False,"distributionAllowed":False
+})
+readme="""# One Node template: original outer preparation
+
+This private source-only wrapper reuses the exact original UNIT6 subprocess dispatcher. It is not imported or executed here. The prospective actual collector and outer directories are not created or probed.
+
+The collector's fixed REPOSITORY is /Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81, and its fixed OUTPUT is /Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1. It requires source HEAD 50e3ad1d00186ee1352b26899f11b6e7c7ad2113 and its exact reviewed collector/spec. The planned outer directory is /Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81.
+
+Exactly eleven string constants change: worktree, source path, peer path, source commit, collector digest, specification digest, peer digest, collector output, outer output, ownership text and unit label. The extra worktree substitution distinguishes this isolated source from prior same-worktree ten-string profiles. Imports and the complete non-string AST are unchanged. The original outer contains no helper function/class definitions; none are added.
+
+The original 600-second wait, owned process group, 10-second TERM and 5-second KILL grace, minimal environment, nice19 command, no retry, raw result custody and exit behavior are unchanged. The collector retains 570 seconds work plus30 seconds closeout; planned Sentinel timeout remains660 seconds. The source unit prepares one request. Root still owns fresh capacity and the separate execution authorization.
+
+Files here are preparation evidence only. No new scheduler, transport, request, collector invocation, runtime, key/signature operation, archive read or root/source-worktree mutation occurs.
+"""
+save("README.md",readme.encode())
+save("prepare_outer.py.txt",Path(__file__).read_bytes())
+files=[]
+for p in sorted(base.iterdir()):
+ assert p.is_file() and not p.is_symlink()
+ b=p.read_bytes();assert len(b)<128*1024;b.decode()
+ files.append({"path":p.name,"bytes":len(b),"sha256":sha(b)})
+manifest=js("manifest.json",{"schema":1,"status":"SOURCE_ONLY_ORIGINAL_OUTER_PREPARATION","files":files,"payloadFiles":len(files),"payloadBytes":sum(x["bytes"] for x in files)})
+for p in base.iterdir():os.chmod(p,0o444)
+os.chmod(base,0o555)
+print(json.dumps({"base":str(base),"dispatcher":dispatcher,"delta":delta,"reuse":reuse,"plan":plan,"manifest":manifest,"filesIncludingManifest":len(files)+1,"payloadBytes":sum(x["bytes"] for x in files),"changedStrings":11,"nonStringASTEqual":True,"actualOperation":False,"sourceRepository":src["expectedCollectorREPOSITORY"],"sourceOutput":src["expectedCollectorOUTPUT"],"outerOutput":src["outerRoot"],"unit":"UNIT6_NODEJS_TEMPLATE_ORIGINAL_LOCAL_INPUTS"}))

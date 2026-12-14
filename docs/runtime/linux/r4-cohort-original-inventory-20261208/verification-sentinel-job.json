@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796773692.4961772,
+    "duration_s": 0.58,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T23:48:13.118886+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_3921cd1388e1",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"startedUTC\": \"2026-12-08T23:48:12.641591+00:00\", \"head\": \"7af662dcaf9eda324141db783be57fc29fee8f90\", \"argv\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-linux-r4-cohort-inventory-ff770f81/verify_final_inventory.py\", \"--root\", \"/Users/m1/builds/hanlin-linux-admission-ff770f81\", \"--expected-head\", \"7af662dcaf9eda324141db783be57fc29fee8f90\", \"--report\", \"/Users/m1/builds/hanlin-linux-r4-cohort-inventory-ff770f81/execution/inventory-report.json\", \"--report-sha256\", \"11bb80c213f05b2d8d15bafc1fbee9e9c21ad4c751608ebc3f969f7459ad6359\", \"--output\", \"/Users/m1/builds/hanlin-linux-r4-cohort-inventory-ff770f81/verification.json\"], \"timeoutSeconds\": 120, \"originalInventoryInvocationsByThisVerification\": 0, \"nativeOrTestExecutions\": 0, \"exit\": 0, \"finishedUTC\": \"2026-12-08T23:48:13.114360+00:00\", \"durationSeconds\": 0.47239100000000006, \"verification.stdout\": {\"bytes\": 217, \"sha256\": \"2886670c2543f1e8087da44e2d3547be247c3b44dce3dce4ebd0fac1f95e3097\"}, \"verification.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"verification.json\": {\"bytes\": 899932, \"sha256\": \"d826ad5a6605e02356f7b1d36d24a1644e16917ca5c2dbc5df7d65926e6c3633\"}}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T23:48:12.542312+00:00",
+    "status": "succeeded",
+    "timeout_s": 140,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

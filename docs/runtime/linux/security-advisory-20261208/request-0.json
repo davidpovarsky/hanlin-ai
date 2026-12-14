@@ -1,0 +1,277 @@
+{
+  "queries": [
+    {
+      "package": {
+        "name": "github.com/miekg/dns",
+        "ecosystem": "Go"
+      },
+      "version": "v1.1.72"
+    },
+    {
+      "package": {
+        "name": "github.com/sagernet/gomobile",
+        "ecosystem": "Go"
+      },
+      "version": "v0.1.13"
+    },
+    {
+      "package": {
+        "name": "github.com/sagernet/sing",
+        "ecosystem": "Go"
+      },
+      "version": "v0.9.7-0.20261110095940-27b73774b240"
+    },
+    {
+      "package": {
+        "name": "github.com/sagernet/sing-tun",
+        "ecosystem": "Go"
+      },
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/sync",
+        "ecosystem": "Go"
+      },
+      "version": "v0.20.0"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/sys",
+        "ecosystem": "Go"
+      },
+      "version": "v0.47.0"
+    },
+    {
+      "package": {
+        "name": "github.com/florianl/go-nfqueue/v2",
+        "ecosystem": "Go"
+      },
+      "version": "v2.1.0"
+    },
+    {
+      "package": {
+        "name": "github.com/fsnotify/fsnotify",
+        "ecosystem": "Go"
+      },
+      "version": "v1.9.0"
+    },
+    {
+      "package": {
+        "name": "github.com/go-ole/go-ole",
+        "ecosystem": "Go"
+      },
+      "version": "v1.3.0"
+    },
+    {
+      "package": {
+        "name": "github.com/google/btree",
+        "ecosystem": "Go"
+      },
+      "version": "v1.1.3"
+    },
+    {
+      "package": {
+        "name": "github.com/google/go-cmp",
+        "ecosystem": "Go"
+      },
+      "version": "v0.7.0"
+    },
+    {
+      "package": {
+        "name": "github.com/mdlayher/netlink",
+        "ecosystem": "Go"
+      },
+      "version": "v1.11.2"
+    },
+    {
+      "package": {
+        "name": "github.com/mdlayher/socket",
+        "ecosystem": "Go"
+      },
+      "version": "v0.6.0"
+    },
+    {
+      "package": {
+        "name": "github.com/sagernet/fswatch",
+        "ecosystem": "Go"
+      },
+      "version": "v0.1.2"
+    },
+    {
+      "package": {
+        "name": "github.com/sagernet/gvisor",
+        "ecosystem": "Go"
+      },
+      "version": "v0.0.0-20260727.0-sing-box-mod.1"
+    },
+    {
+      "package": {
+        "name": "github.com/sagernet/netlink",
+        "ecosystem": "Go"
+      },
+      "version": "v0.0.0-20261125120807-b006b90aa077"
+    },
+    {
+      "package": {
+        "name": "github.com/sagernet/nftables",
+        "ecosystem": "Go"
+      },
+      "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b"
+    },
+    {
+      "package": {
+        "name": "github.com/vishvananda/netns",
+        "ecosystem": "Go"
+      },
+      "version": "v0.0.4"
+    },
+    {
+      "package": {
+        "name": "go4.org/netipx",
+        "ecosystem": "Go"
+      },
+      "version": "v0.0.0-20231129151722-fdeea329fbba"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/exp",
+        "ecosystem": "Go"
+      },
+      "version": "v0.0.0-20250711185948-6ae5c78190dc"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/mod",
+        "ecosystem": "Go"
+      },
+      "version": "v0.31.0"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/net",
+        "ecosystem": "Go"
+      },
+      "version": "v0.57.0"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/time",
+        "ecosystem": "Go"
+      },
+      "version": "v0.15.0"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/tools",
+        "ecosystem": "Go"
+      },
+      "version": "v0.40.0"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/mod",
+        "ecosystem": "Go"
+      },
+      "version": "v0.27.0"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/sync",
+        "ecosystem": "Go"
+      },
+      "version": "v0.16.0"
+    },
+    {
+      "package": {
+        "name": "golang.org/x/tools",
+        "ecosystem": "Go"
+      },
+      "version": "v0.36.0"
+    },
+    {
+      "package": {
+        "name": "stdlib",
+        "ecosystem": "Go"
+      },
+      "version": "1.26.8"
+    },
+    {
+      "package": {
+        "name": "toolchain",
+        "ecosystem": "Go"
+      },
+      "version": "1.26.8"
+    },
+    {
+      "package": {
+        "name": "alpine-base",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "3.25.0-r0"
+    },
+    {
+      "package": {
+        "name": "alpine-baselayout",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "3.8.0-r0"
+    },
+    {
+      "package": {
+        "name": "alpine-keys",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "2.6-r0"
+    },
+    {
+      "package": {
+        "name": "apk-tools",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "3.0.11-r0"
+    },
+    {
+      "package": {
+        "name": "busybox",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "1.38.0-r9"
+    },
+    {
+      "package": {
+        "name": "ca-certificates",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "20261020-r0"
+    },
+    {
+      "package": {
+        "name": "musl",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "1.2.6-r7"
+    },
+    {
+      "package": {
+        "name": "openssl",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "3.5.10-r0"
+    },
+    {
+      "package": {
+        "name": "pax-utils",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "1.3.11-r0"
+    },
+    {
+      "package": {
+        "name": "zlib",
+        "ecosystem": "Alpine:v3.25"
+      },
+      "version": "1.4-r0"
+    }
+  ]
+}

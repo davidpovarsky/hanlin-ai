@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/source/Scripts/Runtime/swipterm-source-poc.py",
+    "authenticate-local",
+    "--profile",
+    "original-0804",
+    "--native-executor",
+    "local",
+    "--stage",
+    "native",
+    "--source",
+    "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/upstream-source",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2",
+    "--local-spec",
+    "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/local-spec-r2.json"
+  ],
+  "startedAt": "2026-12-08T14:45:12.491709+00:00",
+  "completedAt": "2026-12-08T14:45:15.978297+00:00",
+  "exitCode": 0,
+  "childEnvironmentVariableNames": [
+    "GH_PROMPT_DISABLED",
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_NOSYSTEM",
+    "GIT_TERMINAL_PROMPT",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "PATH"
+  ],
+  "nativeOrCompilerExecutionPerformed": false
+}

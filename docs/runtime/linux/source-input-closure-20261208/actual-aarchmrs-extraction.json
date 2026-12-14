@@ -1,0 +1,43 @@
+{
+  "archive": {
+    "sha256": "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc",
+    "sizeBytes": 5371270
+  },
+  "distributionAllowed": false,
+  "durationSeconds": 0.5353991250012768,
+  "expandedBytes": 212545729,
+  "generatorExecuted": false,
+  "generatorSHA256": "be58d641c9c053075a08f484babc4af4542a063745e979b0a790bd9f77be4833",
+  "helper": {
+    "sha256": "189fc1cbb69ca2671b90f1ccb0c23bb3db620e451ea46836a705f696844e2869",
+    "sizeBytes": 48323
+  },
+  "memberCount": 374,
+  "nativeProducerExecuted": false,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "producerRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "productAcceptance": false,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "schemaVersion": 1,
+  "scope": "Actual exact upstream Arm archive hash and bounded selected extraction; no generator/native/CI execution",
+  "selected": {
+    "Instructions.json": {
+      "sha256": "bedf5f8fc142d6232f15caaa170b9fab996a732db0b04bf4604e91fb10c3244b",
+      "sizeBytes": 115312065
+    },
+    "README.md": {
+      "sha256": "514e17170d5f0065386051553bc46d3f246d4616aa9db7e5a63af0d2045b55d1",
+      "sizeBytes": 1242
+    },
+    "Registers.json": {
+      "sha256": "fe5d92734031cb61af4c00f63b63d29c6934dbf0091730c03e9c43cdfc7c4baf",
+      "sizeBytes": 93461804
+    },
+    "docs/notice.html": {
+      "sha256": "226329bc6900d775b5fa9f1a2256354c9aab38f95f551d65a13dfb8360277291",
+      "sizeBytes": 3666
+    }
+  },
+  "status": "EXECUTED_PASS",
+  "url": "https://developer.arm.com/-/cdn-downloads/permalink/Exploration-Tools-OS-Machine-Readable-Data/AARCHMRS_BSD/AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz"
+}

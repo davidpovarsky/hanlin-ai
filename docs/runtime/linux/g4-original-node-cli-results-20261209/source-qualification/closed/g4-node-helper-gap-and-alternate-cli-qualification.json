@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "closedAtUTC": "2026-12-09 02:00:46 UTC",
+  "disposition": "NO_BLOCKING_SOURCE_FINDING_FOR_ONE_EXPLICIT_ALTERNATE_NODE_24_22_1_CLI_OBSERVATION",
+  "runtimeStatus": "NOT_RUN",
+  "kind": "ADDITIVE_HELPER_RETENTION_GAP_AND_ALTERNATE_VERSION_SOURCE_QUALIFICATION",
+  "originalQualificationPreserved": {
+    "path": "closed/g4-exact-node-cli-source-qualification.json",
+    "bytes": 11342,
+    "sha256": "d3a53965a85e77c99c0f72cd23347bfbc339f01c64c9c010f679bf043f694167",
+    "manifestPath": "closed/g4-exact-node-cli-source-qualification-manifest.json",
+    "manifestSHA256": "3e4e0f2881f9da7ad8a523eacce4d3a885c8f739e973871fd526be3d519631b7",
+    "bundleFiles": 17,
+    "bundleBytes": 103112,
+    "modifiedOrRecopied": false
+  },
+  "parentScopeDecision": {
+    "source": "/root explicit collaboration assignment",
+    "decision": "Use already authenticated desktop Node 24.22.1 for another independent compatible-version desktop observation of three original CLI names, with unchanged source/dependencies/guard.",
+    "declaredOriginalHostVersion": "24.5.0",
+    "selectedObservedVersion": "24.22.1",
+    "exactDeclaredVersionStaging": "NOT_RUN",
+    "installerReuse": false,
+    "automaticRetry": false,
+    "priorTenFixturesRepeated": false,
+    "fullSuiteSelected": false,
+    "note": "The alternate version is an explicit scope choice. Neither original package engine metadata nor prior exact-version proposal is edited or relabelled."
+  },
+  "narrowHelperRetentionFinding": {
+    "conclusion": "The actual source that created the earlier desktop Node 24.22.1 installation was not located or source-bound in the authorized retained locations inspected.",
+    "scopeCommit": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+    "sourceSearch": {
+      "method": "git grep -l -I -E",
+      "pattern": "SHASUMS256|node-v24[.]22[.]1|nodejs[.]org/dist",
+      "paths": [
+        "Scripts/Runtime",
+        "docs/runtime/linux/maintenance-20261208"
+      ],
+      "matchingFiles": [
+        "docs/runtime/linux/maintenance-20261208/extract-renovate.log",
+        "docs/runtime/linux/maintenance-20261208/node-SHASUMS256.txt"
+      ]
+    },
+    "maintenancePrefixFileCount": 36,
+    "existingReceipt": {
+      "path": "docs/runtime/linux/maintenance-20261208/tooling-install.json",
+      "sha256": "6738142ef67eddaf9a66dcefe57e81207e790af1a470b66d3e3088543dd699bf",
+      "version": "24.22.1",
+      "archiveSHA256": "89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7",
+      "bytes": 53062778
+    },
+    "existingLog": {
+      "path": "docs/runtime/linux/maintenance-20261208/tooling-install.log",
+      "sha256": "65d1fc5df668d448fce6a5390b11220bf924d03ea9cf870d9781d83982bbccd6",
+      "interpretation": "Saved npm installation output, not the archive download/extraction program source."
+    },
+    "boundedDirectoryObservation": {
+      "path": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling",
+      "names": [
+        "node-v24.22.1-darwin-arm64",
+        "node-v24.22.1-darwin-arm64.tar.gz",
+        "npm-cache"
+      ],
+      "additionalPaths": [
+        "/Users/m1/builds/hanlin-linux-upstream-ff770f81",
+        "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build",
+        "/Users/m1/builds/hanlin-linux-upstream-ff770f81/.scratch",
+        "/Users/m1/builds/hanlin-linux-upstream-ff770f81/.scratch/upstream-renovate"
+      ],
+      "candidateInstallerFound": false,
+      "binaryOrArchiveContentsRead": false
+    },
+    "inferenceLimit": "Scoped retention gap only; not a global machine-absence assertion and not proof that the original one-off source was deleted. No replacement installer is invented.",
+    "exactVersionOption": "The already qualified original actions/setup-node@v7.1.0 recipe with node-version 24.5.0 remains source evidence only; it was not invoked."
+  },
+  "reusedActualEvidence": {
+    "schema": 1,
+    "source": "/root/upstream_gate",
+    "channel": "collaboration message",
+    "role": "Accepted independent G4 actual-result reviewer",
+    "contentBasis": "Existing closed receipts supplied by the peer; no new probe requested or performed for this qualification.",
+    "independentlyRereadByThisReviewer": false,
+    "transportByteAttestation": false,
+    "sourceHostRoot": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+    "privateGuardRoot": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc",
+    "executable": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "executableRecordedSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+    "recordedNodeVersion": "24.22.1",
+    "recordedNpmVersion": "11.19.1",
+    "publicRoot": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public",
+    "receipts": [
+      {
+        "path": "receipts/g4-npm-install-r2-operation.json",
+        "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+      },
+      {
+        "path": "receipts/source-manifest.json",
+        "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+      },
+      {
+        "path": "dependency-staging/installed-lock.snapshot.json",
+        "sha256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2"
+      }
+    ],
+    "originalHostLockSHA256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+    "installedPackageRowsBoundByAcceptedPeer": 166,
+    "originalGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "originalInvokeSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "peerReport": {
+      "path": "/Users/m1/builds/hanlin-linux-g4-retained-review-ff770f81/closed/g4-node-host-result-review.json",
+      "sha256": "79be7ab89edea5e0ad84923994df225e492341a5d07b2aee209540a94c575070",
+      "rootIntakeCommitAbbreviation": "d92bef0c"
+    },
+    "maintainedTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "laterFreshness": "Peer reports current 82b6 entire Host tree equals the prior maintained tree, with reconciliation f43b0c49 under hanlin-linux-g4-host-reconciliation-ff770f81-82b6. This qualification does not repeat that source-parity or reference query.",
+    "recordedAbsoluteTestPath": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs",
+    "recordedOriginalCommandShape": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "<exact Node>",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "<exact pattern if selected>",
+      "<absolute original test>"
+    ]
+  },
+  "sourceAssessment": {
+    "testRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "priorSourceAndEnvironmentQualification": {
+      "reportSHA256": "f97a3c09ff3b1a3f0a20f51dc00bb343327b2913fa4e27aec262648ebfdd2447",
+      "manifestSHA256": "e2ff0bc84f75c54d4041222917aada749a95ca0ebde9700a4f434fb1f4bef0b6",
+      "repeated": false
+    },
+    "sources": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+        "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+        "sourceBasis": "Saved original source observation; not reread."
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+        "sourceBasis": "Saved original selected-body observation; not reread."
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/cli-preload.mjs",
+        "bytes": 772,
+        "sha256": "f1443f786a3fe2e80c735c819242c311399f666cbaf80c6d89813e2903e5a833",
+        "sourceBasis": "One narrow additional immutable source read to qualify the CLI-specific preload; no import or execution."
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs",
+        "sha256": "2a0f274b8a7e63512fdd53df3f713abfa717a8e6cec8c373d96ed131d3bb98b6"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-modules.mjs",
+        "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-context.mjs",
+        "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7"
+      }
+    ],
+    "findings": [
+      "No selected test-body exact-24.5 assertion or fixture-specific installer is present. The package's declared engine remains exactly 24.5.0.",
+      "Original CLI mode starts the actual entry file in a Worker with stdin/stdout/stderr and the unchanged CLI preload; it is not the ordinary exported-value Worker adapter.",
+      "The original preload imports existing fetch/context helpers, restores or removes launch NODE_OPTIONS before user code, sets original DNS result order, and applies the existing context with setArguments=false. Its source has no exact-version gate.",
+      "Original Node resolution, CommonJS main, >10 MiB Unicode/binary stdin/output, late stderr and cancellation/frozen-launch-environment assertions remain unchanged.",
+      "Prior ten-case execution supports availability of the recorded 24.22.1 desktop toolchain and staged dependencies, but does not establish results of these three unselected CLI names.",
+      "No concrete incompatible source interface was identified. This is sufficient for one bounded alternate-version observation, not a guarantee of cross-version behavior or a transfer of prior PASS."
+    ],
+    "selectedFixtureCount": 3,
+    "expectedActualResult": "NOT_RUN until parent's new guarded operation",
+    "noNetworkAfterStaging": "Selected test bodies require no external credentials/network or service account. This is source-based scope, not a network-denial measurement."
+  },
+  "boundedInvocation": {
+    "argv": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(actual CLI Worker resolves extensionless scripts and directory mains using Node resolution|actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout|CLI cancellation stops the actual main and retains partial output; launch environment is frozen)$",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/cli-entry-resolution.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+    ],
+    "guard": {
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc/vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "call": "guarded_invoke(argv, new_owned_work, explicit_environment, 180, unique_stem)",
+      "runPocSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "commandLimitSeconds": 180,
+      "originalLimitsUnchanged": true
+    },
+    "workAndEnvironment": "Parent binds a fresh owned guard work directory, receipts and TMPDIR, with the original explicit credential-free environment pattern. Existing closed Host/dependencies are read-only inputs; original fixture roots live under the new TMPDIR and retain their original cleanup.",
+    "sourceOrDependencyEdits": false,
+    "packageInstall": false,
+    "originalFullSuite": false,
+    "automaticRetry": false,
+    "existingWorkspacesReusedForNewEvidence": false,
+    "output": "Retain original TAP/stdout/stderr, selected-name counts, actual version identity and original guard/cleanup receipts. Nonselected tests remain unselected; do not normalize away a first failure.",
+    "parentPreDispatchResponsibilities": [
+      "Fresh ownership/capacity assessment, including the active Apple qualification reported by parent.",
+      "Bind unchanged private source/dependency/tool identities to the actual one-shot invocation.",
+      "No old actual result is promoted to the three new tests."
+    ],
+    "capacityOrOwnerStateQueriedByReviewer": false,
+    "timingLimit": "No guaranteed 16-second observer join is claimed; filesystem traversal is not a hard subdeadline."
+  },
+  "acceptanceLimits": [
+    "Desktop Host CLI/Worker behavior on the recorded alternate 24.22.1 only.",
+    "Exact declared Node 24.5.0 staging and acceptance remain NOT_RUN.",
+    "No embedded NodeMobile, native-engine coexistence, physical device, Simulator, product, security or distribution acceptance.",
+    "No G0/G1 closure."
+  ],
+  "noNewOperations": {
+    "nodeOrNpmInvocations": 0,
+    "downloads": 0,
+    "installations": 0,
+    "importsOfHarnessOrCollector": 0,
+    "testsOrFixtures": 0,
+    "jobQueries": 0,
+    "processOrDeviceQueries": 0,
+    "binaryReads": 0,
+    "archiveReadsOrParses": 0
+  },
+  "retention": {
+    "helperObservationsReRead": false,
+    "oldQualificationFilesModified": false,
+    "rootOwnsCanonicalRetention": true,
+    "savedObservationOutputsPreserved": true
+  },
+  "observations": [
+    {
+      "name": "retained-source-filenames",
+      "output": "../node-helper-alternate-cli-observations/retained-source-filenames.stdout.json",
+      "reader": "../node-helper-alternate-cli-observations/retained-source-filenames.reader.txt",
+      "metadata": "../node-helper-alternate-cli-observations/retained-source-filenames.invocation.json"
+    },
+    {
+      "name": "retained-metadata-and-staging-directory-names",
+      "output": "../node-helper-alternate-cli-observations/retained-metadata-and-staging-directory-names.stdout.json",
+      "reader": "../node-helper-alternate-cli-observations/retained-metadata-and-staging-directory-names.reader.txt",
+      "metadata": "../node-helper-alternate-cli-observations/retained-metadata-and-staging-directory-names.invocation.json"
+    },
+    {
+      "name": "scratch-helper-filenames",
+      "output": "../node-helper-alternate-cli-observations/scratch-helper-filenames.stdout.json",
+      "reader": "../node-helper-alternate-cli-observations/scratch-helper-filenames.reader.txt",
+      "metadata": "../node-helper-alternate-cli-observations/scratch-helper-filenames.invocation.json"
+    },
+    {
+      "name": "bounded-additional-staging-directory-names",
+      "output": "../node-helper-alternate-cli-observations/bounded-additional-staging-directory-names.stdout.json",
+      "reader": "../node-helper-alternate-cli-observations/bounded-additional-staging-directory-names.reader.txt",
+      "metadata": "../node-helper-alternate-cli-observations/bounded-additional-staging-directory-names.invocation.json"
+    },
+    {
+      "name": "original-cli-preload-source",
+      "output": "../node-helper-alternate-cli-observations/original-cli-preload-source.stdout.json",
+      "reader": "../node-helper-alternate-cli-observations/original-cli-preload-source.reader.txt",
+      "metadata": "../node-helper-alternate-cli-observations/original-cli-preload-source.invocation.json"
+    }
+  ]
+}

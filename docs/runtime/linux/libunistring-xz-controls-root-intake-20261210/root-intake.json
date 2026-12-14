@@ -1,0 +1,111 @@
+{
+  "actual": {
+    "childResult": {
+      "bytes": 11106,
+      "sha256": "c94e8cbf9594161a23dc52860eb248c27f37035c059ec834fd8c5a27d679224c"
+    },
+    "cleanupSignalsSent": [],
+    "closureScope": "Recorded owned child leader and its process group only; no host-wide or arbitrary descendant claim",
+    "codecElapsedSecondsOriginalToken": "1.8044439229997806",
+    "expectedRefusals": 11,
+    "expectedSuccessfulDecodes": 5,
+    "normalExit": true,
+    "optionalNotRun": 0,
+    "outerElapsedSecondsOriginalToken": "2.8852034699957585",
+    "outerResult": {
+      "bytes": 11306,
+      "sha256": "507ff786aa8590dd6cb47500cbbc54cb25f7817821cba0dec5c97ce2d9e5658a"
+    },
+    "ownTemporaryRootsEmpty": true,
+    "ownedLeaderAndGroupAbsentTwice": true,
+    "passedCases": 16,
+    "requestedCases": 16,
+    "requestedGroups": 11,
+    "returncode": 0,
+    "runCount": 1,
+    "sourceInputsBeforeAfterEqual": true,
+    "timedOut": false
+  },
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "custody": {
+    "accepted": 239,
+    "added": 0,
+    "existingAuthorityUnchanged": true,
+    "remaining": 27,
+    "total": 266
+  },
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "TestFlightUploadPerformed": false,
+    "distributionAllowed": false,
+    "productIntegrationAllowed": false
+  },
+  "independentReview": {
+    "baselineSourcePeerSHA256": "3e8ac35544cc2142b83fe1452f58b8dda6aa5d25bc6ec2b72a5517fc2941b887",
+    "disposition": "All four focused peers CLOSED; no blocking findings; no duplicate test execution",
+    "portableBindingPeerSHA256": "d8cee11f49b003d8eaaa1da93400205bd6f3f4467c5f2839add2c0295c02fe95",
+    "savedResultPeerSHA256": "9960f5c70ec7ecf481688093a861fe57b69bbc8f5cb1bc10f132ee2f52d21216",
+    "supervisorSourcePeerSHA256": "582c416dab8dacd575a0988cf32d10620b0190c4419bbe0b807a58297ad4ecee"
+  },
+  "limits": [
+    "Portable Linux Python3.12.16 synthetic codec scope only; Mac pinned-Xcode compatibility remains NOT_RUN.",
+    "No actual upstream archive, reference authentication, HTTP, tar parsing, licensing or full notice acceptance.",
+    "No production collector570/600 timeout, TERM or KILL path was exercised.",
+    "No unknown-check-ID/no-progress injection, compressed8MiB crossing or exhaustive corruption coverage.",
+    "Runtime duration is a codec control measurement, not an engine/app benchmark or RSS/energy result.",
+    "Before/after equality does not prove exclusive access or absence of intermediate writes.",
+    "The inherited process mechanism is reused; no runtime, job manager, permission system or package manager is introduced."
+  ],
+  "next": [
+    "Preserve original Mac/Linux source plans with their historical NOT_RUN labels.",
+    "Execute distinct Mac compatibility and original archive scopes only after fresh source/resource admission.",
+    "Continue original source/legal/kernel/rootfs/signature/reproducibility gates before product integration."
+  ],
+  "retention": {
+    "archive": {
+      "bytes": 165029,
+      "sha256": "c3f2a31172aab810690b715c3e0fd6417a66375eb676c9f51aa96978d8a193cd"
+    },
+    "manifest": {
+      "bytes": 21569,
+      "sha256": "a8a9ad79aa25912733ab712b6a097b8133a5c438e91ed43f9e3e916183bab301"
+    },
+    "originalPayloadBytes": 421205,
+    "originalPayloadFiles": 92,
+    "publicArtifactsOmit": "Operational paths, process identifiers, argv/environment, filesystem identifiers, nanosecond values and exception tracebacks",
+    "rawFilesReencoded": false,
+    "rawNumericLexemesPreserved": true
+  },
+  "rootOwner": "agent-a4b425662a294f3ca79451d7597b6ff7",
+  "schemaVersion": 1,
+  "sourceBase": "64be999747d2c9cf547f97235b06fdbf7316c040",
+  "sourceLineage": {
+    "baselineDriver": {
+      "bytes": 35938,
+      "sha256": "18d7f6a0e7c1b33b4ef5059ac8c30ec9b8611a17e4306f69cbab0b00ac4a1e01"
+    },
+    "originalCollector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "portableDriver": {
+      "bytes": 35977,
+      "sha256": "d06fd3ab999e360cefd7909e498e9d7fc07444c9aa07402695baeca4cd9ffea2"
+    },
+    "portablePlan": {
+      "bytes": 8436,
+      "sha256": "e1a8c767e82c051fb468e8fa34efbc8ddd1b8609e944d2be9f2a532486d46f24"
+    },
+    "supervisor": {
+      "bytes": 24505,
+      "sha256": "deec6180a11e70696c4972c42fdfe7b4434a7bac229216b6b7f0a1297d695010"
+    },
+    "supervisorPlan": {
+      "bytes": 6830,
+      "sha256": "3cc74f6fb7e2469a910e0479fe975b284dc3d05e0cf1a16fd90461ca8024c2b6"
+    }
+  },
+  "state": "ROOT_ACCEPTED_PORTABLE_LINUX_SYNTHETIC_CODEC_EVIDENCE_ONLY"
+}

@@ -1,0 +1,746 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "archiveHintGap": 32,
+  "closureSHA256": "83631b09191f55b4390c674b0c815beada282c49219e255c1fb9f16e94e89a5c",
+  "collectionReplay": false,
+  "completeCorrespondingSource": false,
+  "decodedSourceBytes": 11609,
+  "distributionAllowed": false,
+  "exactOriginalRows": 8,
+  "excludedUncollectedPackageArchives": 3,
+  "files": [
+    {
+      "bytes": 2938,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/README.md",
+      "sha256": "063f5b90cb7b10f8b395dba77512af8f3692bd144f3a261ad2fc905aadd0af51",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "e0f540d0f809a62223ee5ee36e42b2646d06cb91"
+    },
+    {
+      "bytes": 596,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/reader-attempt-r1-result.json",
+      "sha256": "f5d50f8e028ec4c35c175bbbfe28bd04e6b9ccd9a9453da1cd5ad94dfb4d1d57",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "aca8096214219c340bc4ce43bf0e6054ddf9d507"
+    },
+    {
+      "bytes": 36256,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/reader-attempt-r1.py",
+      "sha256": "50e55ea2e4b1272c77908b007097620ca497e4f8732219494737ef2eaea02a37",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "49b22c4c978e3230beb9125ed3a58151babe8058"
+    },
+    {
+      "bytes": 1451,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/reader-correction.json",
+      "sha256": "201d838470db7e743bfa2594d3d689ebf1fee3cec834acb6a9217d7acc9e2a7e",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "cb151edf18f944432d0a3bdfc95a029437ea9d3a"
+    },
+    {
+      "bytes": 37635,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/retain-result-text.py",
+      "sha256": "d16f3fc5a29d6be1344f20d3ccc8ffb141d6b7780fe4d059ae63193c5dbe0b43",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "f60e96a1a44f9ed14f1683b49e849150b1383b84"
+    },
+    {
+      "bytes": 1434,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/retention-method.json",
+      "sha256": "b88e0a06dfdd0a3bb702cb2ce9f081e35b84ad5a3e6c820edae09d9c74231519",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "360117cf215f2874785c55ae6b8764ce49121deb"
+    },
+    {
+      "bytes": 2182,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/root-terminal-handoff.json",
+      "sha256": "5612c31f1b78eec6d8f0d963755cf89ed7917b718113b1ecf064a00002d6d2a6",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "59ee78cbadd0429de290ff7bf4a3df9e91644ffc"
+    },
+    {
+      "bytes": 2154,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/schema-reading-observation.json",
+      "sha256": "947d0517139d7f7cc46e91a7e4a02ba28ccfc372913bade9edbcdf534d98f7b0",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "6de877fcd512d66da7f8b4ffe8cb92529a9e4d50"
+    },
+    {
+      "bytes": 2592,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/manifest.json",
+      "sha256": "a09d2ada7ab8625c3177254bd502e2264ff168bfb434ba60820954b1fb1e7664",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "2555778d09d579023aab4db75d9af059e0caf8a0"
+    },
+    {
+      "bytes": 1532,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/one-campaign-marker.json",
+      "sha256": "f656e81ec0458ed4d7f2d6b9a4cfec26e5ea21813ba7591f21378be3fe18fbbe",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "fdf6c8c1708742ecd28c401a59c7b204eb6842c6"
+    },
+    {
+      "bytes": 1571,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/01-optimize-mips.patch/authenticated-source.json",
+      "sha256": "7a7533951b05fb1bf1c495ebaa37653213182b1f5615932d7bf40dd5e5dfd8e1",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "fe6e9f5d5ea0590e1c1b7edfd6a5dc8fcefa4cd3"
+    },
+    {
+      "bytes": 1474,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/01-optimize-mips.patch/decoded-source.txt",
+      "sha256": "b30d0c6164132d2e7d76f0229e941f51660816af3af1f0edd47640f1f74a7f53",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "e8a5bfb3708641b3aa0fba14d0bb5471b703835f"
+    },
+    {
+      "bytes": 858,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/01-optimize-mips.patch/request.json",
+      "sha256": "f3ed8b68c446d8e541830cf9ffd20c026442bbf1c9d3bd3d23910deec3d828e8",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "5382fc5c146ee3212635580a2dd7bf5006c0bbe5"
+    },
+    {
+      "bytes": 2103,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/01-optimize-mips.patch/response-receipt.json",
+      "sha256": "d316007917e12aa45cbb3aface5c00d5d5d73a118bc7c9d1ceb47bf8b5a511ed",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "92c81717b86180b50e255612c0b7ad30eb21d68a"
+    },
+    {
+      "bytes": 2420,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/01-optimize-mips.patch/response.body",
+      "sha256": "712a93fc5a37e30961cb9358a6069b8b3a700e3430727e2390ad8bc315613135",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "4986599923826360f5fb46c841f4c090a8e8c6a2"
+    },
+    {
+      "bytes": 1551,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/02-fix-lp64.patch/authenticated-source.json",
+      "sha256": "4700e939da80a9f940a59ceb36029c10418c1f9f52f823f58516642c66e12c67",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "5d984bb11016f1bde1096072bcc2bf387c0bd973"
+    },
+    {
+      "bytes": 1630,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/02-fix-lp64.patch/decoded-source.txt",
+      "sha256": "5e8d058bc4a37b06f36004e9b0d890978059f598abd6855dbce9a82a61617857",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "55daa5421eec8c56aed36c8d7fe90e94834ff59c"
+    },
+    {
+      "bytes": 848,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/02-fix-lp64.patch/request.json",
+      "sha256": "b5ebe75cbdeb49d2a9314156b37afe688240300166b4b4f74db4546f024e928f",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "295e062fc1f406f1bafff665c8d4ca50a82c9450"
+    },
+    {
+      "bytes": 2091,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/02-fix-lp64.patch/response-receipt.json",
+      "sha256": "df1d52ab332d44a5269f147184d01bdd06cf8cdc08c22c3305b983862667db32",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "42b90271550e4dbddf1ec33e7d00361c7d1feb08"
+    },
+    {
+      "bytes": 2618,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/requests/02-fix-lp64.patch/response.body",
+      "sha256": "a3b3fbffb5bb51d40a2e775b6ad31dcaa3f80e8b524ff4081dfed3e8ba0cd2a6",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "306816631e92791d5c3fbd46da9b9ba39e4ea9be"
+    },
+    {
+      "bytes": 2918,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/capture/summary.json",
+      "sha256": "b9db0c7693dfbef13d29bd55a2449c6ec240cc20fe53a919e5d3786ab78edf59",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "faef4442139e6616a6d3c7e2ea521ad1df054732"
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "bytes": 722,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/dispatch/collector.stdout",
+      "sha256": "66de02041c12662aedae2341a517aa81fce86e2ae97777e2883138f2548d4038",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "fe1bc7e2bc519d750b0540c5f04c40c2633339bc"
+    },
+    {
+      "bytes": 1967,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/dispatch/dispatch-result.json",
+      "sha256": "14bdb9860c592542ef65ff77458f5ec544243e9c5119617a782cb5d3e102a863",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "366c4fe21e1f0a7b5de5a3d6619ddf09cc0f2edc"
+    },
+    {
+      "bytes": 1486,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/dispatch/dispatch-start.json",
+      "sha256": "36caef7868ca1fd367be5948506e9fc11b439765c8971232598dc3497a370632",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "e1bab0294fae7d8ea8871c4f7e566cf6c6c9bad0"
+    },
+    {
+      "bytes": 989,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/dispatch/root-closeout.json",
+      "sha256": "e91529c21326ed5d3a58b13728c09ce8b75a11eeea462dc20b2bf04bb0db43be",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "7c88a01db8f06a3d6a42698d8f4dc82fe2930fac"
+    },
+    {
+      "bytes": 2585,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/brotli/dispatch/sentinel-job.json",
+      "sha256": "d5276cdd3688b4edcdbcb3d8425cf39e6f885d3d2de992032ee3ec9c06c67975",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "5c82b91f07cd43f1658e3ff96d3f9d3b8b520923"
+    },
+    {
+      "bytes": 9721,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/canonical-input-references.json",
+      "sha256": "4131cb2e75490119578832767b06555faf06dc2d31d8576ca32d23cd05100171",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "3779b4708801a61e2491078a5dcf4ff5bad7c8e8"
+    },
+    {
+      "bytes": 11557,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/closure.json",
+      "sha256": "83631b09191f55b4390c674b0c815beada282c49219e255c1fb9f16e94e89a5c",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "1f7061aa8eecb49e1d4bca24b83dd0e264ea8334"
+    },
+    {
+      "bytes": 22354,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/copy-map.json",
+      "sha256": "53b94f656ac2393e2c05bb49ccd501c847352b0a7badc6787aea38879e35d5b7",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "6ce095c71a80337280fc32fbdf294f50e3017826"
+    },
+    {
+      "bytes": 13194,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+      "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "f615c9cde2290b02e49305c8e0b33254613fc275"
+    },
+    {
+      "bytes": 3824,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/manifest.json",
+      "sha256": "2fc23c9b261d529ec9808514a284c0ea5df2578c7308c3522a7335704686f1e6",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "8107702b9ff35e6a8cab55b1435be26e2e842dab"
+    },
+    {
+      "bytes": 1532,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/one-campaign-marker.json",
+      "sha256": "efa48395ef5183d7449dfc5c9a4f102ee7e58717d4fb9ed74d6f7503b064bfe1",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "edcdb1ef4bf2786561f5a8f489c38c57765cda4e"
+    },
+    {
+      "bytes": 1584,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/01-fix-tests-fortify.patch/authenticated-source.json",
+      "sha256": "98b1a63a397e3c6b58f0a4bdb8ec77293258541803c28521aa547aef72b5e011",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "d0362304ad284f3c6cdbc2fdc111dc06160b9478"
+    },
+    {
+      "bytes": 783,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/01-fix-tests-fortify.patch/decoded-source.txt",
+      "sha256": "3b4481a269c79b8e8d89bb5b4c85db622691680d7230361e37f1ee842bbcbe8f",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "793a0a36dbb06e17b214ddb9986333526e8f27be"
+    },
+    {
+      "bytes": 866,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/01-fix-tests-fortify.patch/request.json",
+      "sha256": "a7f97cee4f83d7230f5b68794be4555750c60fc82595b4dcac70e9ec5a6e9404",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "19d64fb292f8cbdd9fd8ac98c752aa4684e0b629"
+    },
+    {
+      "bytes": 2121,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/01-fix-tests-fortify.patch/response-receipt.json",
+      "sha256": "765064123f8feec25c7943788534e2f5bb88b94a11d870095631ab7d89b8de36",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "47906c722344f3b6561f80bdf09a5bda6f4ffce1"
+    },
+    {
+      "bytes": 1503,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/01-fix-tests-fortify.patch/response.body",
+      "sha256": "93487340ca61444751451135f8f42edbe8663b342b1f49e72fbb34585a1b3dc7",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "6fda4dd93b88a9324607a85266b69fd2e1e0b909"
+    },
+    {
+      "bytes": 1727,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/authenticated-source.json",
+      "sha256": "43a07f0562439df93b27aecb2d938d8fdb0f21854780f877119feccbab03ed18",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "a8af99f853fc84bd08406ffbf32b78a7991a450c"
+    },
+    {
+      "bytes": 3805,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/decoded-source.txt",
+      "sha256": "adbc6f643e23e0e56fb9f9e98c210b111e8004533c5bf3f205daa7047cd59c58",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "d323f8a29a1c9e4b9d90c22f6a0555674b538f72"
+    },
+    {
+      "bytes": 934,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/request.json",
+      "sha256": "023ec8e8099d784da051bd32e375112d48e827d2edc276be0a594ed70e599203",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "33cb1b5230dbdb8bba9d6aeb442a5a49e41edecb"
+    },
+    {
+      "bytes": 2231,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/response-receipt.json",
+      "sha256": "171b834a6462414cc82ec30e8e34f192ab6b8b1f64d9cef4de509ee8f01d1ea2",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "4b92e4e034b650034040286ceb8b04165e01a91e"
+    },
+    {
+      "bytes": 5606,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/response.body",
+      "sha256": "f003db03e8c9f606783f1be289911ab33f11195f673b3ea690f8943bc777cbac",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "7777e8d68798f78be98a00289c81a559a516f1e0"
+    },
+    {
+      "bytes": 1627,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/03-test-cls-struct-overaligned.patch/authenticated-source.json",
+      "sha256": "d67e448259648db1e9da188bef7d1a2be83882c3d3bd46c757f715063bf01b87",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "2ab173115767ea8fd548769d6c3a067f50cb1f3c"
+    },
+    {
+      "bytes": 1105,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/03-test-cls-struct-overaligned.patch/decoded-source.txt",
+      "sha256": "1e49289639318513a1af39a0d0aba9f2d88c8b9a086097131fa611bc410f0956",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "c4a0dc89884969c739dc29e514fab8b714efc09c"
+    },
+    {
+      "bytes": 886,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/03-test-cls-struct-overaligned.patch/request.json",
+      "sha256": "56829b60117c92ab195657aca7352ebc79fac84bf146833e1f9b4bfce43828f8",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "4e0e058b311db3360a0c5d4b9ab785581e7c10c1"
+    },
+    {
+      "bytes": 2156,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/03-test-cls-struct-overaligned.patch/response-receipt.json",
+      "sha256": "39449d0e8582bb904083d8f97328a69d8d67cb67a4b96834560bd03531e33fb0",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "cb3b942507a1fbf2eb213bd3973a965fd234b367"
+    },
+    {
+      "bytes": 1956,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/requests/03-test-cls-struct-overaligned.patch/response.body",
+      "sha256": "4c1b9682d51556cbe5a804b36fe2b9e88b17f710e32d0fbdbf7ee4230269ece3",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "3e8ee0eddfabf82a2b896454b3edd9036dc67f28"
+    },
+    {
+      "bytes": 4134,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/capture/summary.json",
+      "sha256": "157749622e779ebe29cdf89b45e6d756ede1188ebff2fdb0766939294ae28f78",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "48b8d04484a8d428bdb3cc2c2839d045f223971f"
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "bytes": 994,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/dispatch/collector.stdout",
+      "sha256": "514de8ab99fd8aeb934bad12702f6ab9b3bb3914ed5151d69b3ddcefe15f4d38",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "947aa8873d258fec3d83fb160395390cba493ab7"
+    },
+    {
+      "bytes": 1967,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/dispatch/dispatch-result.json",
+      "sha256": "b168d7acf41fcd2421f0c842dc4e15dbe9bffe02e45e6f04a4a9c68894d1513b",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "72d3eb56aec6831e04ed38ea514e22728d56ca3f"
+    },
+    {
+      "bytes": 1486,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/dispatch/dispatch-start.json",
+      "sha256": "52fb13666d7d8a3f32f0b8af99f1db8c2609ff59dded16487871fb4b45c709ec",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "738d8cae434e66f0796c212088650631c9269976"
+    },
+    {
+      "bytes": 996,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/dispatch/root-closeout.json",
+      "sha256": "f5b85fbd7de6751f3de4fd1230ca569becbbc3c877243e1ad0218859869553f4",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "c40ff9d65f21a7e08bfdaeae674410f40c69c3d5"
+    },
+    {
+      "bytes": 2585,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/libffi/dispatch/sentinel-job.json",
+      "sha256": "36e9b85107ab68697e0170ba9d6919c29db5eae68ea5dd0478f1ff2a98ce9e44",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "f5c2fdd6c0b238c7d9c8bdf0a51f2051c4605e3d"
+    },
+    {
+      "bytes": 14992,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/manifest.json",
+      "sha256": "f6f7964623034df4b76c17e507e13934d9f8c275cbf32de11ba8113fd271803c",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "d58d9ade50acc71889de7f2b3a9ac92a31c530be"
+    },
+    {
+      "bytes": 3517,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/manifest.json",
+      "sha256": "850d83ed42a96ee13646f0dd1332baecf7266afd0449057fc68392f03301f319",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "3b9606d6ec8663bd180709c68a63402692fcfdce"
+    },
+    {
+      "bytes": 1533,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/one-campaign-marker.json",
+      "sha256": "4e05114f8c91a94bce6e4634ae6f3419e17de6cdd4919c92de174a944ac53fe3",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "495f624a932e0b8f23940d20c7d4cffc7b1ce6f1"
+    },
+    {
+      "bytes": 1542,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/01-idle.desktop/authenticated-source.json",
+      "sha256": "45419d1f5c790feff556f5ca9d296259d29a014037928a19f3c7fb80dd5f0224",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "5d24815376ace050326d24cb5bfe4563fb2d6b0e"
+    },
+    {
+      "bytes": 348,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/01-idle.desktop/decoded-source.txt",
+      "sha256": "3954890455adcba7f0183136e33b9064a34d4af2e2f5d8e00b925cd2aa76f78d",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "24f08549474d8d55d63e2be91b8784ab89321e36"
+    },
+    {
+      "bytes": 847,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/01-idle.desktop/request.json",
+      "sha256": "4095e447e1e8516ea408e3a0e2f1a51669b287852584334134d6db7b4eff9563",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "37f88a43e6f0442d1d4fb96a4884f691ada32116"
+    },
+    {
+      "bytes": 2078,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/01-idle.desktop/response-receipt.json",
+      "sha256": "02e7d1e185b2be1706596495465341bf6ee7e8ec83adb3b9fe593e1cb8cfe0a0",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "0163a48f0f0dd0b9bfe6bd9a30da922bc1e1a157"
+    },
+    {
+      "bytes": 902,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/01-idle.desktop/response.body",
+      "sha256": "3d5cf1aede27148b70ee8379757ce2f3c34fa43f2ea26c91998b9ce12390c3c9",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "7067a866b981935600fd7fc243c058c6a26bfe53"
+    },
+    {
+      "bytes": 1566,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/02-externally-managed/authenticated-source.json",
+      "sha256": "898cdb9c2a75113470d8a536628bdac21edb3f46ac001e3e488d09bf875110ef",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "2e43312b10614f433e267d9cff8b000ce7448f47"
+    },
+    {
+      "bytes": 647,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/02-externally-managed/decoded-source.txt",
+      "sha256": "b7dfbb20d125c63c9ddfe7e1e3ce3d340eac751af599fcfaee4693c89ec15c55",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "b13f594df8c13a7e116637bb7ef7f38c9f006ccf"
+    },
+    {
+      "bytes": 859,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/02-externally-managed/request.json",
+      "sha256": "41be53b1ae90230781fb815570b53fd39598abe0392bc0940d8848eb2a29c1a4",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "4b0d5c6909801929064de6bd1bfcb12b765b93c8"
+    },
+    {
+      "bytes": 2110,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/02-externally-managed/response-receipt.json",
+      "sha256": "a78edf8abdf0e79640e7660ca33a09f9dbef75344ec93f8d032bfbd5ac47ff7c",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "a1d9c37d7ffbf12ce1653ae435ca89c29eb04459"
+    },
+    {
+      "bytes": 1314,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/02-externally-managed/response.body",
+      "sha256": "0bb36bac4483436e6ab7a95967f12c117f04ff4a89c7928f9771f396c1508313",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "a3c85635ea6b7f72425cc3832011f432a264b0b5"
+    },
+    {
+      "bytes": 1589,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/03-musl-find_library.patch/authenticated-source.json",
+      "sha256": "e4e8e577c039bc1ad7e655db98b6730cbb2606cc95d863e8aa939ab2c817d58d",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "87f1a8e65eba7ca3f02d2d8f23af1cad6ab4ffe0"
+    },
+    {
+      "bytes": 1817,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/03-musl-find_library.patch/decoded-source.txt",
+      "sha256": "83fd071bc556d4e88373a35fde74cb9c464ee4b8e95e5583b55f2e36d4f33cf2",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "7899abb7360307209a1e3aa71ff28c6bcf8c63d7"
+    },
+    {
+      "bytes": 865,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/03-musl-find_library.patch/request.json",
+      "sha256": "8e75ede063961629f939c3199b2b7c940a78f273f300735436191d74697ab8c2",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "3f9eb27e2bcb06ff770a0283e18e6d5fb056aa4c"
+    },
+    {
+      "bytes": 2120,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/03-musl-find_library.patch/response-receipt.json",
+      "sha256": "b9217c53990763faa0ece73c94a38ccd37e3b50f9c168e6f435fb556b4ea6436",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "adcfb538121639bbf390a1b030ce1567a1cd32cb"
+    },
+    {
+      "bytes": 2885,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/requests/03-musl-find_library.patch/response.body",
+      "sha256": "5259ca9ee4da7ad3fae3749908737ffd450e92b1f3255b5c4d746c91e543e954",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "523ce7eccf0f3f40c13a7b30311dc67bb39e9101"
+    },
+    {
+      "bytes": 3888,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/capture/summary.json",
+      "sha256": "d431a06d7e5c49fe1a516c3541d8a57d741c7feb1d5fd1749b741c820a85051a",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "5ef6e91b86a84e33047c7302a9b3d467af146772"
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "bytes": 931,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/dispatch/collector.stdout",
+      "sha256": "3575888e55e665831a0e0b795944ee72ea4c2de1daf3d37769cbf2ea9d9d9f0d",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "5799361b63fe5e197e6563440c45e127b4e0e85b"
+    },
+    {
+      "bytes": 1970,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/dispatch/dispatch-result.json",
+      "sha256": "226fc914cde01ff3478be10fd03ebfeff2e756dafeb43a3e6412fc22e5766030",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "cae1fb7e28128e9071b2c0609ec293387bfa2655"
+    },
+    {
+      "bytes": 1489,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/dispatch/dispatch-start.json",
+      "sha256": "950e98591ad90aa45b0176d50b7609053dc0403e8ef6dddc0dbfc65cb5d5684b",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "6ca9989a1eea1d26ee3389693fcd6f7b5658f8c6"
+    },
+    {
+      "bytes": 990,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/dispatch/root-closeout.json",
+      "sha256": "cb0c72a3c16f91c21cc83d5559c15681bf8d1b08f9cdad2ac734bf3c7ef5a82d",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "b0ddc0ee50027f611cfdfbbd4d2084be72a9e18d"
+    },
+    {
+      "bytes": 2588,
+      "mode": "100644",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/python3/dispatch/sentinel-job.json",
+      "sha256": "6020c4151ddc9f54947350b63b818a06a450e8da2bf1396947aeb5fe060b1d56",
+      "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "sourceGitBlob": "555a890f99e57a665766ad01bf7a77adcba934fc"
+    },
+    {
+      "bytes": 2423,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/closed/eight-local-inputs-result-review-manifest.json",
+      "sha256": "3b7c5aede51d1e9f5e7bc2036c4681af27397798aa80b9ae6e452e926319d5f3",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/closed/eight-local-inputs-result-review-manifest.json"
+    },
+    {
+      "bytes": 40663,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/frozen-manifest-closure-ledger-schema.stdout.json",
+      "sha256": "9bb16fde730a8345d6caacfa86fa8b535bf930fc3659d71d77825fa86940a8bc",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/frozen-manifest-closure-ledger-schema.stdout.json"
+    },
+    {
+      "bytes": 1531,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/frozen-manifest-closure-ledger-schema.reader.py",
+      "sha256": "9f2d4175e02e128fbc8558b9b88e45c167e65bf6ec902c7066ad9bda4f3f971d",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/frozen-manifest-closure-ledger-schema.reader.py"
+    },
+    {
+      "bytes": 435,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/frozen-manifest-closure-ledger-schema.invocation.json",
+      "sha256": "c3187772d4cec730c3824cd866c5a764f177c3e10f5cfacb67fd3db3674f6d01",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/frozen-manifest-closure-ledger-schema.invocation.json"
+    },
+    {
+      "bytes": 34473,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/frozen-record-and-cumulative-proof-schema.stdout.json",
+      "sha256": "62b28ddc804e618ea1961f2af29ea53d617c9e6016661c03091cb239f0325397",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/frozen-record-and-cumulative-proof-schema.stdout.json"
+    },
+    {
+      "bytes": 1426,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/frozen-record-and-cumulative-proof-schema.reader.py",
+      "sha256": "8c2f0a2ed6c39cc6ca3b877adbf1b9c1ef3274faee0437eb0b0dba8f4a3e74e8",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/frozen-record-and-cumulative-proof-schema.reader.py"
+    },
+    {
+      "bytes": 435,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/frozen-record-and-cumulative-proof-schema.invocation.json",
+      "sha256": "524407555da5f96797494b4aa343258125273a2be07eba9e3987c4b3cc9636db",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/frozen-record-and-cumulative-proof-schema.invocation.json"
+    },
+    {
+      "bytes": 17847,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/retained-record-reconciliation.stdout.json",
+      "sha256": "c3399241908411a9581a32a68e93f8f62705079078cba90beb7e808cc453b9a9",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/retained-record-reconciliation.stdout.json"
+    },
+    {
+      "bytes": 25574,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/retained-record-reconciliation.reader.py",
+      "sha256": "b1347104714fcb7814a49d3fd5cc3a686e23d1ddae844cd7097b78d1007ddb88",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/retained-record-reconciliation.reader.py"
+    },
+    {
+      "bytes": 435,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/eight-local-result-observations/retained-record-reconciliation.invocation.json",
+      "sha256": "c18ff844ad4a3eedfa722536bbc2a35fd1dab49e9dc097df969c853880d0d22e",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/eight-local-result-observations/retained-record-reconciliation.invocation.json"
+    },
+    {
+      "bytes": 27765,
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/result-review/closed/eight-local-inputs-result-review.json",
+      "sha256": "e4b9c86b22bd0ea204ff60f25960c0fc3b46f2d7f2712b10fbb42ccfe5ee2580",
+      "sourcePath": "/Users/m1/builds/hanlin-linux-eight-local-result-review-ff770f81/closed/eight-local-inputs-result-review.json"
+    }
+  ],
+  "ledgerDeltaSHA256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b",
+  "legalOrSecurityClearance": false,
+  "literalChecksumRowTotal": 266,
+  "parentRootCommit": "d92bef0c48a72ce9248fcc3b44bbc109503a84c0",
+  "payloadBytes": 426229,
+  "payloadFiles": 91,
+  "peerFiles": 11,
+  "peerManifestSHA256": "3b7c5aede51d1e9f5e7bc2036c4681af27397798aa80b9ae6e452e926319d5f3",
+  "peerSHA256": "e4b9c86b22bd0ea204ff60f25960c0fc3b46f2d7f2712b10fbb42ccfe5ee2580",
+  "privateCustody": {
+    "path": "/Users/m1/builds/hanlin-linux-runtime-local-results-ff770f81/private-custody.json",
+    "sha256": "caaea84b87a27c836c56280af65230dc7b80bffcfd978bd94d0a654da48fe56d"
+  },
+  "productAcceptance": false,
+  "rawResponseBytes": 19204,
+  "referencedCustodyAfter": 114,
+  "referencedCustodyBefore": 106,
+  "retainedUTC": "2026-12-09T01:55:22.542189+00:00",
+  "schema": 1,
+  "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+  "sourceFiles": 80,
+  "sourceManifestSHA256": "f6f7964623034df4b76c17e507e13934d9f8c275cbf32de11ba8113fd271803c",
+  "sourcePeerBundleRecopied": false,
+  "sourcePrefix": "docs/runtime/linux/libffi-python-brotli-results-20261209",
+  "status": "ROOT_RETAINED_EIGHT_ACTUAL_INPUTS_AND_INDEPENDENT_RESULT_REVIEW",
+  "withoutReferencedCustody": 152
+}

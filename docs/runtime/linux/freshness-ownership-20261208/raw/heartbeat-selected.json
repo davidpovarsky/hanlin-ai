@@ -1,0 +1,264 @@
+{
+  "read_at_utc": "2026-12-08T14:22:40.679131+00:00",
+  "source": {
+    "path": "/var/lib/project-heartbeat/latest.json",
+    "bytes": 1143211,
+    "sha256": "2c1eeaee6da0b9f425e6465515dbb125e15913fb15fad3ee16330b38e2b9f234",
+    "collected_at": 1796739718,
+    "schema_version": 3
+  },
+  "fresh_threshold_seconds": 600,
+  "unlinked_runs_count": 4,
+  "projects": [
+    {
+      "project": "Hanlin AI",
+      "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
+      "agent_counts_at_snapshot": {
+        "working": 2,
+        "waiting": 0,
+        "blocked": 0,
+        "done": 0,
+        "stopped": 0
+      },
+      "selected_sessions": [
+        {
+          "project": "Hanlin AI",
+          "run": "chat-71d135e05fee454fb3231ab62dc2eef3",
+          "state": "working",
+          "stage": "Mini BFT10 actual native exit65/outer1 at14:12:58Z,not timeout;Mini owns saved-log diagnosis/full closure. All producer groups closed,deviceShutdown;0tests/ProductsNOT_RUN. Appcopy04closed44e896,H resolver freeze;repro03ready.",
+          "evidence": "BFT stateca36482d,buildreceiptf9c52046,stdout11.5MB preserved; no native success or new UI credit. ROOT no replay/Products sweep; Mini closure pending before next allocation. Repro03 peer4a5a/installb538. Skill Unicode fix owned after both-host checks. Mail next14:20:20Z.",
+          "at": 1796739463,
+          "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+          "agent_id": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+          "agent_kind": "chatgpt",
+          "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation 20261206",
+          "age_seconds_at_read": 297.68,
+          "fresh_self_report": true
+        },
+        {
+          "project": "Hanlin AI",
+          "run": "chat-6a384c25ddb74623998de07baff433be",
+          "state": "working",
+          "stage": "Resume Mac1 identical heavy workload campaign; original iOS engine probes built",
+          "evidence": "Prior native Node 24.5.0 and CPython 3.14.6 actual smoke; Alpine packages installed; iOS SwiptermKit 0804 probe built; continuing.",
+          "at": 1796738918,
+          "conversation_id": "conv-b80134302b114f8ba4e67e686ceba4be",
+          "agent_id": "agent-fd03a98ba8f545069987d39907a7b7f1",
+          "agent_kind": "chatgpt",
+          "conversation_title": "Hanlin Linux — comparative runtime load QA",
+          "age_seconds_at_read": 842.68,
+          "fresh_self_report": false
+        },
+        {
+          "project": "Hanlin AI",
+          "run": "chat-2554058e46e5470c9b09d7cc67d7d734",
+          "state": "working",
+          "stage": "0804 published native+rollback PASS; exact source CI48077466209 running; original pairing test lane active",
+          "evidence": "G0/G1/G6 OPEN.0804 12/12 +19 fixture rows PASS;16 advisory IDs remain. Source CI48077466209 head08eb5e7 exact. No product/device/distribution acceptance. PR48. Archive403 APIquota; local closures pinned.",
+          "at": 1796738908,
+          "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+          "agent_id": "agent-a4b425662a294f3ca79451d7597b6ff7",
+          "agent_kind": "chatgpt",
+          "conversation_title": "HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO",
+          "age_seconds_at_read": 852.68,
+          "fresh_self_report": false
+        },
+        {
+          "project": "Hanlin AI",
+          "run": "chat-c64b6f13620c4a9e9a055b45a714c9a6",
+          "state": "working",
+          "stage": "Mini BFT09 closed; App44 donor window held; archive source review in memory",
+          "evidence": "BFT09 CLOSURE af5b95e81e2b0eeea57473d0f549ae410d7c93dd0eee59dc5b00f5089327ad3f; 114 groups/228 streams closed. No storage inventory dispatched. Mac2 source/donor/payload hold until root App44 job_8cdc7a6efd0a closure; native/payload allocation zero.",
+          "at": 1796721174,
+          "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+          "agent_id": "agent-b1715a4c0d744d34b380e953f9374e1c",
+          "agent_kind": "chatgpt",
+          "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation20261206",
+          "age_seconds_at_read": 18586.68,
+          "fresh_self_report": false
+        },
+        {
+          "project": "Hanlin AI",
+          "run": "chat-11fb9750dd5a44b1831fabef43e86da9",
+          "state": "working",
+          "stage": "Snapshot50a published; native28 procedure peer PASS, awaiting sequenced fresh Mac1 admission; Cloud71 source impact sealed",
+          "evidence": "Snapshot peer d46bc3fd; Cloud impact77ac055e:1 affected/70 source-unaffected,37 files pending; native0",
+          "at": 1796690371,
+          "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+          "agent_id": "agent-cf7d493dff674e1796c233fab290d414",
+          "agent_kind": "chatgpt",
+          "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation20261206",
+          "age_seconds_at_read": 49389.68,
+          "fresh_self_report": false
+        },
+        {
+          "project": "Hanlin AI",
+          "run": "chat-234a052a2df94e00a52fdeaacef3ec42",
+          "state": "working",
+          "stage": "Enumeration02 source frozen; independent root peer pending",
+          "evidence": "Mac2 source02 d67d58e9; driver byte-exact adafbe8a; new controls8 PASS d811d05d, PG36104 EMPTY; plan30/enum700/outer1800 preserved; actual enumeration NOT_RUN; native/payload allocation0.",
+          "at": 1796677900,
+          "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+          "agent_id": "agent-06f59e79f12e4d54b051b5c076ebeebf",
+          "agent_kind": "chatgpt",
+          "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation20261206",
+          "age_seconds_at_read": 61860.68,
+          "fresh_self_report": false
+        }
+      ]
+    },
+    {
+      "project": "Lorvex",
+      "project_id": "d8a74ec477d41d6e6dda226eb8af030a",
+      "agent_counts_at_snapshot": {
+        "working": 1,
+        "waiting": 0,
+        "blocked": 0,
+        "done": 0,
+        "stopped": 0
+      },
+      "selected_sessions": [
+        {
+          "project": "Lorvex",
+          "run": "chat-dbc065e4bf884777b8265c8212b085d2",
+          "state": "working",
+          "stage": "Original full Apple SwiftPM actual job62e active; preparing task-tag backup and compatible deployment evidence",
+          "evidence": "68a original verify_swift.sh --core PID11094; prepare4a33/7d001 closed. ARM146+15/1/95/9 qualified; production unchanged; QL12 no owner ACK7074.",
+          "at": 1796739646,
+          "conversation_id": "conv-c301f03200624144b2dfbfffdd80bc58",
+          "agent_id": "agent-c4a76f68b06b4b41925203b8571c99aa",
+          "agent_kind": "chatgpt",
+          "conversation_title": "GSD/Lorvex original source and native delivery",
+          "age_seconds_at_read": 114.68,
+          "fresh_self_report": true
+        },
+        {
+          "project": "Lorvex",
+          "run": "chat-b1a8825606144b78a1f487f51c41d10c",
+          "state": "working",
+          "stage": "Original Interaction0/1 FAIL physically closed; Root starts independent Today readiness",
+          "evidence": "Private68a restore0f23/b2d exact5051/75/223; Interaction1ba0/815a original geometry874>611.333. TodayE0FD e6e1 readiness2GiB one original run. FullApple source4a33/7d001 closed; compiler waits specific VReader short phase.",
+          "at": 1796738853,
+          "conversation_id": "conv-c301f03200624144b2dfbfffdd80bc58",
+          "agent_id": "agent-0a4c9cd75a24461a93dfcc444ea6f39f",
+          "agent_kind": "chatgpt",
+          "conversation_title": "GSD-LORVEX-FINAL-CONTINUOUS-COMPLETION-PRO",
+          "age_seconds_at_read": 907.68,
+          "fresh_self_report": false
+        },
+        {
+          "project": "Lorvex",
+          "run": "chat-4a81ee3a4cc04271b680a30e31e2016a",
+          "state": "working",
+          "stage": "private68a Interaction failed closed; geometry analysis and encrypted archive preparation",
+          "evidence": "restore0f23/b2d35 PASS; Interaction1ba0/815a FAIL0of1 original line673; no replay; ownMac2 growth0",
+          "at": 1796738449,
+          "conversation_id": "conv-c301f03200624144b2dfbfffdd80bc58",
+          "agent_id": "agent-43b33aa057a643da86449ffd29b0c402",
+          "agent_kind": "chatgpt",
+          "conversation_title": "GSD-LORVEX-FINAL-CONTINUOUS-COMPLETION-PRO",
+          "age_seconds_at_read": 1311.68,
+          "fresh_self_report": false
+        }
+      ]
+    },
+    {
+      "project": "iTorahShortcutsKit",
+      "project_id": "ddde5fbae7154053fb3fc881ae8bbb6e",
+      "agent_counts_at_snapshot": {
+        "working": 2,
+        "waiting": 0,
+        "blocked": 0,
+        "done": 0,
+        "stopped": 0
+      },
+      "selected_sessions": [
+        {
+          "project": "iTorahShortcutsKit",
+          "run": "chat-2d21069b401a48239a489dcbb152a1fd",
+          "state": "working",
+          "stage": "Source59 Mac1 source-only feasibility; prepare01 RAM refusal closed; traversal peer8118 delivered",
+          "evidence": "6cfb/f1bc/693381 all closed; Mac1 no copy/probe/reservation; current owner inbox48169/cc1408/8d573 read",
+          "at": 1796739384,
+          "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+          "agent_id": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+          "agent_kind": "chatgpt",
+          "conversation_title": "iTorahShortcutsKit continuous completion — MiniApps Share",
+          "age_seconds_at_read": 376.68,
+          "fresh_self_report": true
+        },
+        {
+          "project": "iTorahShortcutsKit",
+          "run": "chat-8ea7f5dc9db845ce8db88a9a3260f32d",
+          "state": "working",
+          "stage": "S2 15 native artifacts accepted; source59 prepare01 refused before child by original 4GiB RAM gate; reviewing traversal successor and original resolver",
+          "evidence": "S2 root0fe6; install190dae/closure46e320; prepare first6cfb1327 and closuref1bc9c3e; readiness02 FAILED5c178/cleanupbe756 closed; 178 evidence files copied, uncommitted",
+          "at": 1796739152,
+          "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+          "agent_id": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+          "agent_kind": "chatgpt",
+          "conversation_title": "SHORTCUTS-SDK-FINAL-CONTINUOUS-COMPLETION-PRO",
+          "age_seconds_at_read": 608.68,
+          "fresh_self_report": false
+        },
+        {
+          "project": "iTorahShortcutsKit",
+          "run": "chat-c93670e47e7c45239f4e302f4c335d38",
+          "state": "working",
+          "stage": "S2 accepted; original S3 resolver source preparation only",
+          "evidence": "Root S2 acceptance 0fe6ad3e; original15 artifacts/36 slices/23846 source files; independent closure. No active Mac allocation; S3 controls not admitted.",
+          "at": 1796738993,
+          "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+          "agent_id": "agent-14daa35ad629433db81cee0c1ee427f6",
+          "agent_kind": "chatgpt",
+          "conversation_title": "iTorahShortcutsKit continuous completion",
+          "age_seconds_at_read": 767.68,
+          "fresh_self_report": false
+        },
+        {
+          "project": "iTorahShortcutsKit",
+          "run": "chat-1682cab8f30c4c4c8a903aa30b05086b",
+          "state": "working",
+          "stage": "Lower19 Packaging03 generation closed PASS; immutable signed-build proposal under review; preparing original lifecycle acceptance.",
+          "evidence": "Stage4ae88a06; generation6210de0b/run488b;3files+3PID/PGID ESRCH14ec; GCP28payloads2cb95579; build4c2c/config47bd false; runtime19 NOT_RUN.",
+          "at": 1796722875,
+          "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+          "agent_id": "agent-ba2fd4f17e2148db9585aa5634288be4",
+          "agent_kind": "chatgpt",
+          "conversation_title": "iTorahShortcutsKit continuous completion",
+          "age_seconds_at_read": 16885.68,
+          "fresh_self_report": false
+        }
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "host": "Google Cloud",
+      "collected_at": 1796739718,
+      "os": "Linux",
+      "disk_free_gib": 17.1,
+      "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic",
+      "reachable": true,
+      "fresh": true
+    },
+    {
+      "host": "Mac",
+      "collected_at": 1796739720,
+      "os": "Darwin",
+      "disk_free_gib": 16.1,
+      "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic",
+      "reachable": true,
+      "fresh": true
+    },
+    {
+      "host": "Mac 2",
+      "collected_at": 1796739721,
+      "os": "Darwin",
+      "disk_free_gib": 35,
+      "scope": "up to 2 recent named Git worktrees per project; matched development processes; attribution heuristic",
+      "reachable": true,
+      "fresh": true
+    }
+  ]
+}

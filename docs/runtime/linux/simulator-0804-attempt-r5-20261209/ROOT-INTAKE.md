@@ -1,0 +1,3 @@
+# Root intake of actual R5 outcome
+
+Exact101 original result text files from9f034323 are retained. R5 is FAILED: wrapper0 carried controller1 and actual240.131416583-second readiness timeout before target build or XCTest. Last saved status remained nonterminal Data Migration/AddressBookLegacy.migrator; this is not an established underlying cause. Owned shutdown/cleanup and30 unchanged input records are retained. Genuine actual Package.swift and Package.resolved filenames are preserved for the original inventory. Independent actual-result review is pending at this immutable intake. No later attempt or acceptance is inferred.

@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "reviewer": {
+    "name": "אבנר",
+    "agent_id": "agent-35b497261945413ab48233150a1388a6",
+    "run_id": "chat-9e0ef1a2eade496a9e39858c987c8811",
+    "conversation_id": "conv-37f1ec2403794b598be924905c5d7982",
+    "task": "/root/avner_backlog",
+    "parent": "מתן"
+  },
+  "scope": "Independent read-only source and saved-result review of two separately authored Linux changes; no product-source edits, test execution, pack decoding/import, collector dispatch or archive request by reviewer.",
+  "reviewed_at_utc": "2026-12-13 03:52:45 UTC",
+  "poc_cleanup": {
+    "decision": "SOURCE_CLEAR_AND_FOCUSED_ACTUAL_OS_EVIDENCE_ACCEPTED",
+    "baseline": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+    "files": [
+      {
+        "path": "Scripts/Runtime/linux-poc/run_poc.py",
+        "bytes": 25117,
+        "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+        "git_blob": "f23af03f01a0923557ecae23f211121e4fdf6804"
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+        "bytes": 48846,
+        "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66",
+        "git_blob": "919343ec03a39bae4e8044c251b75962b4521983"
+      }
+    ],
+    "patch_sha256": "fc106da9c60a85fd7cb023aef1372a6c70967fe7a603bf0efcf4e04ccf12a4bf",
+    "production_change": "Only each initial process receipt write is moved inside its existing cleanup-protected try, in invoke and invoke_soak.",
+    "preserved": [
+      "Initial receipt precedes on_start",
+      "Invoke propagates the identical injected OSError after cleanup",
+      "Soak produces its original negative acceptance and watchdog_exception summary",
+      "Existing signals, wait bounds, thresholds, source pins and product gates"
+    ],
+    "mock_evidence": {
+      "root": "/mnt/development/projects/hanlin-matan-shared-cancellation-37f1ec24/evidence/receipt-write-cleanup",
+      "red": {
+        "result_sha256": "c174cb36be0aafeaf0ece2f838e7d5f83b18d19ef1e07ae72b22cb593d82d39b",
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "cause": "Expected killpg calls absent before fix"
+      },
+      "green": {
+        "result_sha256": "bfc010417963e5b0cda9e61d9162b7067127c147f87119cfcf8caa3681df4bfc",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "reviewed_binding": "Exact saved runner, manifest, entry, execution and result hashes read and joined; mock process endpoints prove control flow only."
+    },
+    "actual_os_evidence": {
+      "root": "/workspace/scratch/aacc42e7b21c/guy_poc_receipt_fix/evidence/actual-os-local",
+      "runner_sha256": "3b875e0be856f472bc137f952545b3bee6fcaf9b355d60794924988f792d0524",
+      "result_sha256": "3cb81f89c3db986d67b94f9843b7d40087adf6f25c69ab534116e2869967046b",
+      "execution_sha256": "529571097ef45e5820dcff37d9c4411f06bb4b8f953dc8c00af39d71f6112c91",
+      "entry_sha256": "12cfae8cb40305ed76c6d26466f25f17f0846250798f08834d9f9a10fe49914c",
+      "manifest_sha256": "f5e17f672431b147d858d66c42a1cdcbdfc4120a6999250edf47cc7bd0a4e592",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "invoke": {
+        "pid": 7,
+        "pgid": 7,
+        "signal": 9,
+        "production_returncode": -9,
+        "production_reaped_confirmed": true
+      },
+      "soak": {
+        "pid": 8,
+        "pgid": 8,
+        "signal": 15,
+        "production_returncode": -15,
+        "production_reaped_confirmed": true,
+        "acceptance": false
+      },
+      "reap_attribution": "Both production returncodes were recorded before direct waitpid. Both waitpid calls raised ChildProcessError. Neither case used any test-side fallback cleanup.",
+      "execution": {
+        "local_linux": true,
+        "gcp_entered": false,
+        "seconds": 0.21648244200332556,
+        "peak_rss_bytes": 21078016,
+        "supervisor_returncode": 0,
+        "supervisor_reaped": true
+      },
+      "qualifications": [
+        "Two actual short Python child processes with controlled injected receipt-write failure",
+        "No guest, full-soak, build, native product, physical device or TestFlight acceptance",
+        "Current source and runner hashes independently read; no replay by reviewer"
+      ]
+    },
+    "blocking_findings": [],
+    "inherited_limits": "The change does not add general handling for killpg ProcessLookupError in invoke or prove descendant cleanup after a leader has already exited. These are retained pre-existing limits outside the exact initial-receipt defect."
+  },
+  "git_source_acquisition": {
+    "decision": "SOURCE_CLEAR_FOR_FIXED_PROFILE_BINDING",
+    "author": "נבו",
+    "workflow_base": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+    "runtime_source": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+    "files": [
+      {
+        "path": ".github/workflows/check-runtime-dependency-updates.yml",
+        "bytes": 84974,
+        "sha256": "341b3b7029d77689752b56718629906a2f62e86414d7966717b9b00e38c2216a",
+        "git_blob": "aa88a103cec45a747d5829d3f4dbd32eb5c6ed90"
+      },
+      {
+        "path": "docs/runtime/linux/git-package-source-ci-20261210/dispatch.bound.py",
+        "bytes": 4448,
+        "sha256": "4c96c74f158ac133ed330d42e491aec8d70da7940c367109805e32304c548b04",
+        "git_blob": "22d8d52d8c255dcf15558f1744a0a0566623c7d9"
+      }
+    ],
+    "patch_sha256": "13b3d9940cf7fae4a42468691b5c1c6e12371ab3b0972c79ad7036fe7fffcd75",
+    "original_outer_sha256": "7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e",
+    "independent_observations": [
+      "Actual workflow diff matches provided patch section exactly: add git choice and fixed profile data only",
+      "All existing four profiles, selector implementation and workflow tail remain byte-exact",
+      "All eleven outer literal classes and twelve sites independently counted; inverse restores original outer bytes",
+      "Read complete bound outer, entire linux-source-archive runtime tail, original plan, reference bindings, closed peer and collector delta",
+      "No original source collector changes in this candidate"
+    ],
+    "preserved": {
+      "disk_forecast_bytes": 167772160,
+      "ram_forecast_bytes": 1073741824,
+      "work_seconds": 570,
+      "outer_wait_seconds": 600,
+      "term_seconds": 10,
+      "kill_seconds": 5,
+      "external_total_seconds": 660,
+      "environment_keys": 9,
+      "attempt": 1,
+      "non_main_only": true,
+      "workflow_contents": "read",
+      "offline_git_import": true,
+      "retries": 0,
+      "original_failure_retention": true
+    },
+    "pack": {
+      "bytes": 100117,
+      "sha256": "53aacd5814e3d4e85f79f95eaeef67971bfce9ffa14ec964e8ee96e667e6e9aa",
+      "git_blob": "06ab06af994c3ac202e25c5b552f595808051a24",
+      "native_trailer_id": "5ca75c62da57a3ffa30c7bb9b5236d9d8a0bb82b",
+      "opaque_bytes_rehashed": true,
+      "decoded_or_imported_by_reviewer": false,
+      "git_blob_field_qualification": "Fixed publication provenance; no new runtime validation claimed."
+    },
+    "saved_export_receipt": {
+      "sha256": "f839f385968af02ca8f4ba99e38fe3d8aeb6d9971123a40ee613fd362ef9d178",
+      "bytes": 18532,
+      "actual_native_calls": 51,
+      "nonzero_calls": 0,
+      "stderr_calls": 0,
+      "objects": 25,
+      "object_payload_bytes": 672131,
+      "fixed_refs": 7,
+      "fixed_ref_bytes": 647032,
+      "independent_fixed_ref_matches": 7,
+      "network_calls": 0,
+      "archive_requests": 0
+    },
+    "blocking_findings": [],
+    "remaining": [
+      "Root guarded publication of workflow W including exact existing pack",
+      "Fresh original hosted prerequisites and once-only collector execution",
+      "Independent complete raw-result and known-scope closure review",
+      "Root source-custody intake; no automatic legal/product acceptance"
+    ],
+    "custody": {
+      "accepted": 243,
+      "total": 266,
+      "new_rows_from_this_review": 0
+    },
+    "gates": {
+      "G0": "OPEN",
+      "G1": "OPEN",
+      "G6": "OPEN",
+      "distribution_allowed": false
+    }
+  },
+  "backlog_comments_addendum": {
+    "comments_read": "All returned comments for MASTER, eight Linux children, original POC, UPSTREAM and Runtime05; no task reached limit50.",
+    "asana_readback": "include_comments=true with schema-valid comment_limit50 returned comments. Earlier no-comment observation is superseded.",
+    "bind_receipts_verified": [
+      "1221443018359176",
+      "1221442984837593"
+    ],
+    "upstream_latest_source_story": "1221163027776255",
+    "upstream_owner": "Original PRO-03 retains original live acceptance. Preserve prior59 portable source checks, dedicated protection-read prerequisite and producer152PASS/1SKIP; current safe handoff required before overlapping action.",
+    "runtime05": "Original owners retain five App methods/twelve planned invocations and physical/full acceptance.",
+    "l06": "Owner standalone physical observations and simulator174/186 remain separate from PR48 integrated acceptance."
+  },
+  "resource_coordination": {
+    "new_fleet_story": "1221442653836415",
+    "gcp_floor_bytes": 42949672960,
+    "disposition": "Forwarded newly readable 40GiB floor and observed green capacity to root and Guy before further GCP execution. Root holds new GCP source writes/tests; OS complement ran on separate authorized local executor. Reviewer performed only local source/data reads."
+  },
+  "global_status": {
+    "SOURCE": "Focused source review clear as described",
+    "BUILD": "NOT_RUN_BY_REVIEWER",
+    "NATIVE": "NOT_RUN_BY_REVIEWER",
+    "PHYSICAL": "NOT_RUN_BY_REVIEWER",
+    "TestFlight": "NOT_RUN_BY_REVIEWER",
+    "project_done": false
+  }
+}

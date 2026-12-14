@@ -1,0 +1,72 @@
+{
+  "KILLGraceSeconds": 5,
+  "TERMGraceSeconds": 10,
+  "actualDestinationProbes": 0,
+  "actualDirectoriesCreated": false,
+  "actualOperationAuthorized": false,
+  "author": "/root/upstream_gate",
+  "boundOuter": {
+    "bytes": 4527,
+    "path": "/Users/m1/builds/hanlin-linux-pip-redirect-bound-outer-preparation-ff770f81/private/dispatch.py",
+    "sha256": "8e07bad1539df81635c25c805e292f44e9df42280304e5cb271b1b5435c25367"
+  },
+  "closedSourceReview": {
+    "bytes": 14496,
+    "path": "/Users/m1/builds/hanlin-linux-py3-pip-redirect-source-review-ff770f81/public/py3-pip-redirect-source-review.json",
+    "sha256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db"
+  },
+  "closedSourceReviewManifest": {
+    "bytes": 319,
+    "path": "/Users/m1/builds/hanlin-linux-py3-pip-redirect-source-review-ff770f81/public/manifest.json",
+    "sha256": "0f95f0c5daad97556fe79f148d9c5072271b858e2d2c2f8107612590c721ebb3"
+  },
+  "collector": {
+    "bytes": 37764,
+    "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+    "gitCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+  },
+  "collectorDelta": {
+    "bytes": 16773,
+    "gitBlobID": "b25e6fcf58fec2accb71acde317cfa130ba1a2a8",
+    "gitCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collector-delta.patch",
+    "sha256": "f0e8e2c1143a900a41a0e1acdc4c8d081b846f3a0db43c5ab1d57ee15ffc3c5e"
+  },
+  "independentCollectorSourceReviewIsNotOuterOrExecutionApproval": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitBlobID": "e1f4d1958c521695ed086d661b03daf5361779f4",
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "outerDirectory": "/Users/m1/builds/hanlin-linux-py3-pip-archive-dispatch-ff770f81-r2",
+  "outerWaitSeconds": 600,
+  "outputDirectory": "/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r2",
+  "plan": {
+    "bytes": 15426,
+    "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+    "gitCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/plan.json",
+    "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+  },
+  "preparedUTC": "2026-12-09T10:53:19.871053+00:00",
+  "priorSourceAndResultHistoryPreserved": true,
+  "requiredRootSentinelTimeoutSeconds": 660,
+  "retryCount": 0,
+  "rootHeldHeadAttributed": "400810b1f21e6021be2df85722b42e242cfc5237",
+  "schema": 1,
+  "sourceCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+  "sourceManifest": {
+    "bytes": 2493,
+    "gitBlobID": "50ecd648378fbe350c37d9bf3c06762dcfe93cb6",
+    "gitCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/manifest.json",
+    "sha256": "e656e2c75a4d8b9701ae1d480b759616ab4dba11cb7b2bbe603ccc809596b7ec"
+  },
+  "sourcePrefix": "docs/runtime/linux/py3-pip-redirect-source-20261209",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-py3-pip-redirect-source-ff770f81",
+  "status": "BOUND_SOURCE_ONLY_PENDING_ROOT_OUTER_REVIEW_AND_ACTUAL_AUTHORIZATION"
+}

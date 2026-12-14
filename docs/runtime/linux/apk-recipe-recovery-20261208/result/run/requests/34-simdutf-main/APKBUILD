@@ -1,0 +1,70 @@
+# Contributor: lauren n. liberda <lauren@selfisekai.rocks>
+# Maintainer: lauren n. liberda <lauren@selfisekai.rocks>
+pkgname=simdutf
+pkgver=9.4.0
+pkgrel=0
+pkgdesc="Unicode validation and transcoding at billions of characters per second"
+url="https://simdutf.github.io/simdutf/"
+arch="all"
+_llvmver=23
+makedepends="
+	cmake
+	samurai
+	"
+license="Apache-2.0 OR MIT"
+subpackages="
+	$pkgname-dev
+	$pkgname-doc
+	fastbase64
+	sutf
+	"
+source="https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz
+	"
+
+case "$CARCH" in
+	loongarch64)
+		# lasx impl fails on gcc with https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65873
+		makedepends="$makedepends clang$_llvmver"
+		export CC="clang-$_llvmver"
+		export CXX="clang++-$_llvmver"
+		export CXXFLAGS="$CXXFLAGS -mlasx -mlsx"
+		;;
+	*) ;;
+esac
+
+build() {
+	if [ "$CBUILD" != "$CHOST" ]; then
+		local crossopts="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake -B build -G Ninja \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=ON \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DSIMDUTF_CXX_STANDARD=20 \
+		$crossopts
+	cmake --build build
+}
+
+check() {
+	ctest --test-dir build
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+
+	install -Dm644 LICENSE-MIT -t "$pkgdir"/usr/share/licenses/$pkgname/
+}
+
+fastbase64() {
+	amove usr/bin/fastbase64
+	amove usr/bin/fastbase64.coreutils
+}
+
+sutf() {
+	amove usr/bin/sutf
+}
+
+sha512sums="
+5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254  simdutf-9.4.0.tar.gz
+"

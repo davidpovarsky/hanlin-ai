@@ -1,0 +1,43 @@
+{
+  "classification": "REVIEW_ARTIFACT_PATH_NORMALIZATION_ERROR_BEFORE_WRITES",
+  "correction": "Lexically resolve the own closed/../observations path before reading when the closed directory has not yet been created.",
+  "failingStatement": "p=closed/evidence[\"path\"];b=p.read_bytes()",
+  "originalArtifactWritesBeforeFailure": 0,
+  "originalResult": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_bae2aad55297429c84a22fefd9eda327/script.py"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "duration": 0.06,
+    "hub_request_id": "hreq_e71fd5b6ab644f76",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_bae2aad55297429c84a22fefd9eda327/script.py\", line 9, in <module>\n    p=closed/evidence[\"path\"];b=p.read_bytes()\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1249, in read_bytes\n    with self.open(mode='rb') as f:\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/../observations/01-frozen-source-payload-map.json'",
+    "returncode": 1,
+    "sudo": false
+  },
+  "schema": 1,
+  "secondAssemblyCorrection": "Use direct JSON payload interpolation rather than JavaScript String.replace replacement semantics; the failed script did not parse and made no writes.",
+  "secondAssemblyResult": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_97c9fc0e6ac8445ba683add6e18d0554/script.py"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "duration": 0.09,
+    "hub_request_id": "hreq_866107c163cb4743",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 267, in run_path\n    code, fname = _get_code_from_file(run_name, path_name)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 242, in _get_code_from_file\n    code = compile(f.read(), fname, 'exec')\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_97c9fc0e6ac8445ba683add6e18d0554/script.py\", line 3\n    -1].strip() == '\\\\\\\\\\\\\\\"', 'Original literal declaration boundaries')\\\\\\\\n    source_names = [line.strip() for line in lines[1:-1] if line.strip()]\\\\\\\\n    require(len(source_names) == MAX_REQUESTS and set(source_names) == ALLOWED_FILES,\\\\\\\\n            'Exact14 declared local names; no source URL or shell evaluation')\\\\\\\\n    pairs = re.findall(r'(?m)^([0-9a-f]{128})  ([^\\\\\\\\\\\\\\\\s]+)\\\\\\\\\\\\\\\\s*\n                                                                                                                                                                                                                                                                                                                                                                                                                 ^\nSyntaxError: EOL while scanning string literal",
+    "returncode": 1,
+    "sudo": false
+  },
+  "sourceReauditOrCollectorReplay": false
+}

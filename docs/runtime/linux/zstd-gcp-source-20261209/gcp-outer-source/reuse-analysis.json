@@ -1,0 +1,36 @@
+{
+  "GCPAndAncestralCompleteInversesPreserved": true,
+  "GCPInverse": {
+    "classes": 12,
+    "sha256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2",
+    "sites": 13
+  },
+  "GCPPeerTargetNotProbedOrStaged": true,
+  "UNIT7Inverse": {
+    "classes": 13,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "sites": 14
+  },
+  "actualAuthorization": false,
+  "comparisonKind": "AUTHOR_STATIC_BINDING_PROOF_NOT_INDEPENDENT_REVIEW",
+  "dependentMetadataOnlyOutsideDispatch": true,
+  "finalIndependentLiteralReview": "PENDING",
+  "importsNumericControlFlowEnvironmentArgvAndAllRuntimePathsUnchanged": true,
+  "onlySourceChange": "The same pending review string is replaced at its two original literal sites by the exact closed profile peer SHA256.",
+  "originalReturnPredicateUnchanged": true,
+  "pendingInverse": {
+    "allNonStringASTEqual": true,
+    "fixedStringClasses": 1,
+    "fullByteInverse": true,
+    "literalSites": 2,
+    "originalSHA256": "80e87d604b35df715b486a8ac9767b221a6b80f9bf4ce3971ca14d0e722197d7"
+  },
+  "processSuffix": {
+    "bytes": 1530,
+    "gitBlobID": "5b8f9df776a0cefc08215b3deb858088a6c3c2f1",
+    "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+  },
+  "profile": "zstd",
+  "schema": 1,
+  "sourcePlanPrechecksAndRecordedPostChecksUnchanged": true
+}

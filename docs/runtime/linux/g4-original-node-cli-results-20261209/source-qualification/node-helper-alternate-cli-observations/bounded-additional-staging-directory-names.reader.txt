@@ -1,0 +1,16 @@
+import pathlib,os,json
+base=pathlib.Path("/Users/m1/builds/hanlin-linux-upstream-ff770f81")
+out={"scope":"Bounded filename/type inspection only; no installer, binary, archive or process read.","directories":{}}
+for rel in (".",".scratch/upstream-renovate","build"):
+ path=base/rel
+ if not path.exists():out["directories"][str(path)]={"exists":False};continue
+ if path.is_symlink() or not path.is_dir():raise ValueError("unexpected directory")
+ entries=list(os.scandir(path))
+ if len(entries)>500:raise ValueError("name count cap")
+ relevant=[]
+ for e in sorted(entries,key=lambda e:e.name):
+  name=e.name.lower()
+  if not e.is_dir(follow_symlinks=False) and (name.endswith((".py",".sh")) or any(s in name for s in ("install","tooling","node","maintenance"))):
+   relevant.append({"name":e.name,"isSymlink":e.is_symlink()})
+ out["directories"][str(path)]={"exists":True,"topLevelEntryCount":len(entries),"candidateTextFilenames":relevant}
+print(json.dumps(out,sort_keys=True))

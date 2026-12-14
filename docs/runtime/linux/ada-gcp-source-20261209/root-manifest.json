@@ -1,0 +1,258 @@
+{
+  "bytesExcludingManifest": 249463,
+  "fileCountExcludingManifest": 30,
+  "files": [
+    {
+      "bytes": 5477,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "e01c690e1b8c81363f4cc977be5176957cc76f48"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/README.md",
+      "sha256": "58b3a7b6f0548ec17d0ad7457677efdd12b83fcc9247b70a9c614b5371539fcb"
+    },
+    {
+      "bytes": 9405,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "2af29857130ce213c5c2e0d75b170fcbaa6ea5c9"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/authenticator-delta.patch",
+      "sha256": "d7e0bf00dc7fd0df2c40bab737973c823932b3984b6388a14fcadd2ca85b3517"
+    },
+    {
+      "bytes": 38240,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/collect_ada_source.py",
+      "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+    },
+    {
+      "bytes": 13500,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "8e271a94ced2c2fcb67b4113d177dddfbd6d7d31"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/collector-delta.patch",
+      "sha256": "8739109bed4008e9c83bb0fa777f494293dd023fddbcd82fbefe63f654de822a"
+    },
+    {
+      "bytes": 2773,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "c5aa8f5317c3cfc28318c29e068ecda3e1b350fd"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/controlled-fixture-reuse.json",
+      "sha256": "2ed8ebe4de198ece0d1cdd1f48350e4fba787adeff49656dbc1ff59b7941561c"
+    },
+    {
+      "bytes": 2094,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "2873e0b28677b7f1aa1af7e55fdaba3ac373b8a1"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/fixed-map-provenance-correction.json",
+      "sha256": "88b44b30911e22d2e7f1bd1f858681e128cccdd8b566cd3e9c106905c04ff79f"
+    },
+    {
+      "bytes": 2524,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "f2e83e49194bdcf640131dfe5252425bab9e94d5"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/fixed-source-policy.json",
+      "sha256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3"
+    },
+    {
+      "bytes": 6857,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "c4841664b7e07fd05fe68bb56f9ddfbec7ed56f2"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/historical-metadata.json",
+      "sha256": "168cc743a7df1e3a4b17d5d7e6b8f1560f4f337ee40dda3c625d13024ddd5f51"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 2841,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "1d725ed3bc6519c39eea499fd3b3d4bd1330db71"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/manifest.json",
+      "sha256": "3cc5fde358351ab79a02917844553c1bd749d739c46c3b6d0e94615fc0d97633"
+    },
+    {
+      "bytes": 9254,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/plan.json",
+      "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+    },
+    {
+      "bytes": 514,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "6bfffe6c44e66560c8d51dad63bd138963f3e1f6"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/receipt-label-delta.patch",
+      "sha256": "c07d678fed1ce61113338fdee65d471c344104117c34361bf90f51e8ed7243b2"
+    },
+    {
+      "bytes": 2697,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/reference-bindings.json",
+      "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+    },
+    {
+      "bytes": 6189,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "ab27971c599062e967c866b15ea03940e5ff8233"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/source-bindings.json",
+      "sha256": "b2eebf80f5223f87ec3435cf2f37e687868890f5c609405ace13ae7b856d7c21"
+    },
+    {
+      "bytes": 1880,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "eb495836d3b09ac5404f61c71a390094c2019f69"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/source-correction.json",
+      "sha256": "12c84a1be27a07e71c0c630a4e83c4630dc2a382215daea2e40849a593a4d005"
+    },
+    {
+      "bytes": 48052,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "15bb2675b8025d0a3bcf3f009e6f8cb675f7d7df"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/source-reuse-analysis.json",
+      "sha256": "590d8147134207abe602ec478548b1572f580cea2bb29ba78db84184857092e6"
+    },
+    {
+      "bytes": 6025,
+      "origin": {
+        "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+        "gitBlobID": "f4e3ac01d59266197bfb8831a0f243948f6a013d"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/source-scope.json",
+      "sha256": "52dbaf2d00f2901554b217fa3e8d292476cdc70997699606053ef2179b1d5c98"
+    },
+    {
+      "bytes": 24137,
+      "origin": {
+        "safeIndependentResultReview": "ada-gcp-source-review.json"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/independent-review/ada-gcp-source-review.json",
+      "sha256": "d54a4c0739487fa316e0418ff3a947824b4982ccf24aae48a548927d960df449"
+    },
+    {
+      "bytes": 413,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/independent-review/manifest.json",
+      "sha256": "28ace6e2872a794c7a8b6ee8b7c4d535364217fe914f187e6c84d60ee8ce8f1a"
+    },
+    {
+      "bytes": 2885,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/gcp-outer-source/bindings.json",
+      "sha256": "c43938553cefb3805146dc667935a62a481d9675408d73743adb16555354ea53"
+    },
+    {
+      "bytes": 1332,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/gcp-outer-source/lineage.json",
+      "sha256": "9dd2b2f06716242bf15c6dac99391e4c7f2171eb476a86d521e5d3030d6ba8c6"
+    },
+    {
+      "bytes": 1337,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/gcp-outer-source/manifest.json",
+      "sha256": "cca600f9ebdb57c3b96c28272d3b1400434185c161c3d405ccb242c7cd5e1f98"
+    },
+    {
+      "bytes": 437,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/gcp-outer-source/no-run-qualification.json",
+      "sha256": "ab68e3bf36f6b31c991e28152910c9a4735256a4aa36e97ae1685f2847da1559"
+    },
+    {
+      "bytes": 2481,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/gcp-outer-source/plan.json",
+      "sha256": "4fbe9a0fc0714706f9c1bb130b7eafb3137d0fca017311fcc11f8f926eb8b448"
+    },
+    {
+      "bytes": 429,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/gcp-outer-source/preparation.json",
+      "sha256": "98522b1127ef4820729bf7d9949cf5d0733479e0a6cd366984512c4a4f21b88b"
+    },
+    {
+      "bytes": 2088,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/gcp-outer-source/reuse-analysis.json",
+      "sha256": "f0d10d46f24754e2ed739dc080e9dc1088f9bbf57ce55254a4c21c6cdd626d51"
+    },
+    {
+      "bytes": 25948,
+      "origin": {
+        "safeRetainedEvidence": "Combined four-profile original outer SOURCE review, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/four-profile-outer-review/four-new-gcp-outers-source-review.json",
+      "sha256": "fca442ede44912019440b39ea9f5565398ac7ca0a757bd5dfaf962568382278b"
+    },
+    {
+      "bytes": 302,
+      "origin": {
+        "safeRetainedEvidence": "Combined four-profile original outer SOURCE review, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/four-profile-outer-review/manifest.json",
+      "sha256": "df2ff1f653bd9ceee01dfecd9f6837c820f3cb31aa3ce844248d587b4da8675b"
+    },
+    {
+      "bytes": 12848,
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/root-intake.json",
+      "sha256": "109fca427b3b20f4ba69278558b3f02b2f1136c0d2570844e23e52ec7feb4c59"
+    },
+    {
+      "bytes": 1078,
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/root-review-closure.md",
+      "sha256": "65b8dbbaa18e630425090e727759051ac14ff5fb102c0d8feab69fc8f487e73c"
+    }
+  ],
+  "schema": 1
+}

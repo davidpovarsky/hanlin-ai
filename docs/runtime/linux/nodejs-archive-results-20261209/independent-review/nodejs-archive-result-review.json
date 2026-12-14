@@ -1,0 +1,339 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualOutcome": {
+    "archiveInspectionReached": false,
+    "bodyFileCreated": false,
+    "bodyIdentityIssued": false,
+    "completeRecipeChecksumQualified": false,
+    "declaredNotMeasuredBodyOrArtifactBytes": true,
+    "exactPublicPayloadCopies": 0,
+    "failure": {
+      "message": "HTTP archive length outside cap",
+      "type": "Refusal"
+    },
+    "httpStatuses": [
+      200
+    ],
+    "membersOrNoticesProduced": false,
+    "newCustodyRows": 0,
+    "originalChildAndOuterExitCode": 1,
+    "redirectsFollowed": 0,
+    "requestAttempts": 1,
+    "responseBodyBytesRead": 0,
+    "retries": 0,
+    "savedDeclaredLengthBytes": 128969415,
+    "savedDeclaredLengthDecimal": "128969415",
+    "status": "FAILED",
+    "syntheticEmptyBodyHashCreated": false,
+    "unchangedCompressedCapBytes": 8388608
+  },
+  "blockingFindings": [],
+  "canonicalMetadata": [
+    {
+      "bytes": 11165,
+      "gitBlobID": "5b688fc2152297641631979768d1b0b3796fa223",
+      "gitCommit": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/root-intake.json",
+      "sha256": "1ee6dc606153998405e8a2badff64c9b77073d5eb2cb898e6a9e42c27829584b"
+    },
+    {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    }
+  ],
+  "cleanup": {
+    "arbitraryDescendantClearanceClaimed": false,
+    "newProcessObservation": false,
+    "newTemporaryDirectoryObservation": false,
+    "originalOuterRecordedNormalLeaderExit": true,
+    "rootSignalsRecorded": 0,
+    "serialNextDecision": "Preserved as the original root decision, not a new authorization by this peer.",
+    "singleLaterSavedNumericPIDAbsence": true,
+    "sourceAndPlanUnchanged": "Original saved outer observations only."
+  },
+  "closedUTC": "2026-12-09T11:50:49.840822+00:00",
+  "completeCorrespondingSource": false,
+  "custody": {
+    "acceptedAfterThisFailure": 237,
+    "actualAttemptAccepted": 237,
+    "currentAcceptedBefore": 237,
+    "fixedLocalRows": 15,
+    "fixedParameterizedTemplateRows": 1,
+    "full237LedgerReconstructed": false,
+    "newAcceptedRows": 0,
+    "previouslyAcceptedSupportRows": 16,
+    "selectedArchiveRemainsUnresolved": true,
+    "sixteenNamesAndChecksumsMatchFrozenPlanAndSavedAuthenticatorRecord": true,
+    "sourceAndOuterPendingLabelsUnchanged": true,
+    "sourceTimeAccepted": 237,
+    "supportRowsRecounted": false,
+    "totalLiteralRows": 266,
+    "unresolvedBeforeAndAfter": 29,
+    "wholeDeclaredChecksumRows": 17
+  },
+  "declaredLengthCorrespondence": {
+    "decimalLiteral": "128969415",
+    "integerPointer": "/declaredArchiveBytes",
+    "integerRecord": "root-closeout.json",
+    "noProbeUsedToEstablishBodyAbsence": true,
+    "originalPointer": "/http/safeHeaders",
+    "originalRecord": "receipt.json",
+    "publicIntegerCopiedFromSavedRootRecord": true,
+    "refusalBeforeAnyBodyReadOrFile": true,
+    "savedInteger": 128969415,
+    "soleContentLengthIsExactASCIIDecimal": true
+  },
+  "derivedChecks": [
+    "Saved outer actions is an empty list, so cleanupActionsRecorded is zero.",
+    "The saved result has no outerTimedOut field and records normal child exit1 and leader exit. This is a report of saved evidence, not a new timing or process probe."
+  ],
+  "disposition": "ORIGINAL_NODEJS_DECLARED_SIZE_FAILURE_SAVED_RECORDS_AND_SAFE_PROJECTIONS_CONSISTENT",
+  "distributionAllowed": false,
+  "exactNumericTokenMappings": [
+    {
+      "jsonType": "number",
+      "publicByteEnd": 343,
+      "publicByteStart": 324,
+      "publicPath": "projections/receipt.json",
+      "publicPointer": "/elapsedSeconds",
+      "publicSHA256": "2f6f10c13d121a69eba169747cfaf1472f785f6539ca4965d01660281d1a39f2",
+      "sourceByteEnd": 300,
+      "sourceByteStart": 281,
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "receipt.json",
+      "sourceRecordSHA256": "27d6c101b599c1cd67a7d930814c1b91840c25b5a73a61b905b629245e255be6",
+      "token": "0.48665262500000006"
+    },
+    {
+      "jsonType": "number",
+      "publicByteEnd": 6228,
+      "publicByteStart": 6209,
+      "publicPath": "projections/receipt.json",
+      "publicPointer": "/workElapsedSeconds",
+      "publicSHA256": "2f6f10c13d121a69eba169747cfaf1472f785f6539ca4965d01660281d1a39f2",
+      "sourceByteEnd": 7657,
+      "sourceByteStart": 7638,
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceRecord": "receipt.json",
+      "sourceRecordSHA256": "27d6c101b599c1cd67a7d930814c1b91840c25b5a73a61b905b629245e255be6",
+      "token": "0.48561862499999997"
+    },
+    {
+      "jsonType": "number",
+      "publicByteEnd": 153,
+      "publicByteStart": 142,
+      "publicPath": "projections/outer.json",
+      "publicPointer": "/elapsedSeconds",
+      "publicSHA256": "9f36c6c8e31a1b17d4a4d16f03d180caa4e45a7d2d97a54b2ba58b4a2721436c",
+      "sourceByteEnd": 941,
+      "sourceByteStart": 930,
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "dispatch-result.json",
+      "sourceRecordSHA256": "c15b9fc3d818290b951a34733246001d92893686a31c8f08f0b87b0af5981c5e",
+      "token": "0.782592417"
+    },
+    {
+      "jsonType": "number",
+      "publicByteEnd": 22,
+      "publicByteStart": 18,
+      "publicPath": "projections/terminal.json",
+      "publicPointer": "/duration_s",
+      "publicSHA256": "2fa3c7ffe10511d7b4c2e5cd1e7f23df5e4ca11af178696dbfd55c107434f597",
+      "sourceByteEnd": 356,
+      "sourceByteStart": 352,
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "root-original-terminal.json",
+      "sourceRecordSHA256": "59a999f708902280d118a9ef98b9a9cb1bd8afbf7d3d33685a79d3de537a7c1b",
+      "token": "0.91"
+    }
+  ],
+  "history": {
+    "authorSchemaObservationReused": true,
+    "frozenResultAndPendingFieldsNotModified": true,
+    "newOriginalExecutionOrSourceAudit": false,
+    "originalFailureAndSourceLabelsPreserved": true,
+    "reviewerStops": []
+  },
+  "legalClearance": false,
+  "privacy": {
+    "all12SafeFilesReviewed": true,
+    "bodyOrPrivateRawAncestorCopied": false,
+    "declaredLengthException": "The explicitly whitelisted Content-Length metadata is not a measured artifact identity.",
+    "observedEnvironmentArgvPIDJobHostOrOperationalPathsPublished": false,
+    "publicScope": "Safe projections, exact numeric correspondence and cryptographic identity references only.",
+    "rawHTTPHeadersPublished": false,
+    "rawStreamsMarkersTerminalsAndReadersPublished": false
+  },
+  "privateReviewEvidence": {
+    "completeReview": {
+      "bytes": 79354,
+      "sha256": "64b084e08ccf0b9a3edf6fe64cb572f26b04db2ec54566b44d69aa2859b210bc"
+    },
+    "inputBindings": {
+      "bytes": 5881,
+      "sha256": "e7c9edda634b59e0589d0f080807de6442772fa6b419c661936ec98e591f43a0"
+    },
+    "privateEvidenceRetained": true,
+    "rawPrivateEvidencePublished": false,
+    "savedRecordIdentities": {
+      "bytes": 8110,
+      "sha256": "6362a5a061b90ca51d4b1da0dfc43ee2d286c50b0e2ed3e4f5e2745de01feb1b"
+    }
+  },
+  "productAcceptance": false,
+  "recordCorrespondence": {
+    "chronologyAgrees": true,
+    "derivedFieldsCompared": 2,
+    "exactOriginalNumericTokens": 4,
+    "explicitASCIIContentLengthDecimalToSavedIntegerVerified": true,
+    "originalBodyOpened": false,
+    "originalCaptureBytes": 81635,
+    "originalCaptureFiles": 15,
+    "privateOriginalOrEmbeddedRecordIdentitiesVerified": 21,
+    "rootOriginalNumberSpansVerified": 4,
+    "savedTextCaptureBytesIndependentlyDecodedAndHashVerified": 81635,
+    "sourcePlanPeerOuterAuthorizationAndIntakeAgree": true,
+    "stdoutEqualsReceiptPlusMatchingReceiptIdentity": true,
+    "terminalOutputParsedEqualsSavedOuter": true,
+    "terminalOutputRawSerializationEqualsOuter": false,
+    "typedFieldsCompared": 250
+  },
+  "reviewScope": {
+    "exactDirectParentAndOnlyPrefixVerified": true,
+    "immutableSavedRecordReviewOnly": true,
+    "liveJobProcessDeviceCapacityQueries": 0,
+    "originalCollectorsOrRequestsReplayed": 0,
+    "originalSourceRecipeAPILedgerAuditReplayed": false,
+    "publicGitBlobWorktreeAndManifestParity": true,
+    "responseBodyReadStatHashDecodeParseOrAbsenceProbe": false,
+    "rootWorktreeChanged": false,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewer": "mac2_inventory",
+  "rootOwnsCanonicalIntakeAndAnyLaterActualAuthorization": true,
+  "safeGitFiles": [
+    {
+      "bytes": 1665,
+      "gitBlobID": "b52483cb9cf152f032f7987f89578cb0235c221f",
+      "path": "README.md",
+      "sha256": "ca12a954b95c4ac7ff956f30d8c64ba09e023f6406f5697463e0960318617aa7"
+    },
+    {
+      "bytes": 5297,
+      "gitBlobID": "2f139780f3e7da215d64f02bf92b08a8a928d67a",
+      "path": "canonical-references.json",
+      "sha256": "bc8c3b1901bc3be81e30c0f4f834894b2964873a460bbbc07fde2304e2773767"
+    },
+    {
+      "bytes": 2432,
+      "gitBlobID": "5078ac3eda4cefbd21e0d1d290a4b7a19d927092",
+      "path": "closure.json",
+      "sha256": "d67ec7dc4ca0a7086e2c8d60be15a0b4e661504922c396c3776221c454aa2256"
+    },
+    {
+      "bytes": 2021,
+      "gitBlobID": "7dace04f4dc2a57e53141ce0276798035d948fd5",
+      "path": "ledger-delta.json",
+      "sha256": "4f8b2d62456c5c374056cdbd961c7f1d2ecc6557ebb07acd63caaffa5d11571f"
+    },
+    {
+      "bytes": 5939,
+      "gitBlobID": "c487820f7630d5f6aa8640b38f15a293e8aa0f2d",
+      "path": "private-record-identities.json",
+      "sha256": "55b6acaf3e63fb77a4ecb9a21f1749d2cfe36f7ddd8fb5357413bcbfeb437c37"
+    },
+    {
+      "bytes": 66221,
+      "gitBlobID": "48bd7f5023b84d9ffbc110eb376629c008f16956",
+      "path": "projection-correspondence.json",
+      "sha256": "777b5072f45fcd5d037d4b227d67699609ce55f0006a68c46e0be610d30cf443"
+    },
+    {
+      "bytes": 1529,
+      "gitBlobID": "b70dbee29e6f84e57810abf0974a687efbf762a1",
+      "path": "projections/authorization.json",
+      "sha256": "bfa9da59eaa2ff155f13325303807eb284149da0e4ad6d3aab3413f92755f9de"
+    },
+    {
+      "bytes": 812,
+      "gitBlobID": "2b65334734feca38a1c32d1db01fb21c3298f38f",
+      "path": "projections/outer.json",
+      "sha256": "9f36c6c8e31a1b17d4a4d16f03d180caa4e45a7d2d97a54b2ba58b4a2721436c"
+    },
+    {
+      "bytes": 6288,
+      "gitBlobID": "627edff80a3a7a7766b8b586c6be810b52aa0c50",
+      "path": "projections/receipt.json",
+      "sha256": "2f6f10c13d121a69eba169747cfaf1472f785f6539ca4965d01660281d1a39f2"
+    },
+    {
+      "bytes": 2444,
+      "gitBlobID": "259b53270676d45dffaf3c271059279526ed662c",
+      "path": "projections/root-closeout.json",
+      "sha256": "160aa6cc72af32481d65d0be9dbc68b071fa742b7a323e86be07f872fbb93907"
+    },
+    {
+      "bytes": 236,
+      "gitBlobID": "872b5b51315590bfa738a4c7d5a537569e2fbf1b",
+      "path": "projections/terminal.json",
+      "sha256": "2fa3c7ffe10511d7b4c2e5cd1e7f23df5e4ca11af178696dbfd55c107434f597"
+    },
+    {
+      "bytes": 2132,
+      "gitBlobID": "e1bb7aeb74290b52911a1c764c8179225f8b5768",
+      "path": "manifest.json",
+      "sha256": "4350848b3b9e9a4eeb4b5f3b3e3c9521bcf6f06f4aa35f5da7f50f0b06fa4bbd"
+    }
+  ],
+  "schema": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "sourceBindings": {
+    "closedIndependentSourcePeerSHA256": "45ad5199c03984f7cbfc1f80b7773f27ba3964568639b944ca307782292a67b4",
+    "collectorSHA256": "d1c0248f856f34798133d503a12e528a3d7ff2d4974ae5e74e4970e3d1c0cd1b",
+    "current237AuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+    "fourFrozenSourceArtifactIdentityEntriesMatchCanonicalIntake": true,
+    "originalSevenReferenceIdentitiesReusedWithoutAnotherSourceAudit": true,
+    "outerSHA256": "c384ac79154367d8e1f9d0e010893c4cde62be80de223247bc684dfcdfd839ed",
+    "planSHA256": "c64d70315627479875dbe528455249ffcab21c07bdc066c4a89a2db9927d0bd2",
+    "rootSourceIntakeSHA256": "1ee6dc606153998405e8a2badff64c9b77073d5eb2cb898e6a9e42c27829584b",
+    "sourceCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+    "twoCanonicalMetadataGitObjectsChecked": true
+  },
+  "sourceToInstalledBuildCorrespondence": false,
+  "status": "NO_BLOCKING_RESULT_FINDINGS",
+  "subject": {
+    "authorSourceFreeze": {
+      "bytes": 4041,
+      "sha256": "ead439c2c909ecf84f962d9cd15e87e9132ba33b307e24c630a3572784434a8b"
+    },
+    "bytes": 97016,
+    "closure": {
+      "bytes": 2432,
+      "sha256": "d67ec7dc4ca0a7086e2c8d60be15a0b4e661504922c396c3776221c454aa2256"
+    },
+    "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+    "correspondence": {
+      "bytes": 66221,
+      "sha256": "777b5072f45fcd5d037d4b227d67699609ce55f0006a68c46e0be610d30cf443"
+    },
+    "directParent": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+    "files": 12,
+    "ledger": {
+      "bytes": 2021,
+      "sha256": "4f8b2d62456c5c374056cdbd961c7f1d2ecc6557ebb07acd63caaffa5d11571f"
+    },
+    "manifest": {
+      "bytes": 2132,
+      "sha256": "4350848b3b9e9a4eeb4b5f3b3e3c9521bcf6f06f4aa35f5da7f50f0b06fa4bbd"
+    },
+    "prefix": "docs/runtime/linux/nodejs-archive-results-20261209"
+  },
+  "thisReviewAuthorizesAnotherRequestOrCapChange": false
+}

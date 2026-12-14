@@ -1,0 +1,44 @@
+{
+  "callerSeconds": 0.504211541,
+  "exactNamesAndPlanMatched": true,
+  "noSkipTodoCancellationOrFailure": true,
+  "originalCommandSeconds": 0.325766333,
+  "originalStderr": {
+    "bytes": 0,
+    "path": "g4-node-workspace-io.stderr.log",
+    "payloadPublished": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "originalStdout": {
+    "bytes": 562,
+    "path": "g4-node-workspace-io.stdout.log",
+    "payloadPublished": false,
+    "sha256": "4300bb2fefc47c12e3cbe292e9f623c6603acc3a3bb42e8d2cdece86223b69bd"
+  },
+  "performanceAcceptance": false,
+  "schema": 1,
+  "summary": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 2,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 2,
+    "todo": 0
+  },
+  "supervisorSeconds": 0.66,
+  "tapDurationMilliseconds": 91.855792,
+  "tests": [
+    {
+      "durationMilliseconds": 25.803375,
+      "name": "named fs and fs/promises imports use the execution workspace",
+      "result": "PASS"
+    },
+    {
+      "durationMilliseconds": 20.202709,
+      "name": "relative copy and rename destinations plus native realpath stay in the execution workspace",
+      "result": "PASS"
+    }
+  ],
+  "type": "SAFE_PROJECTION_OF_ORIGINAL_TAP_RESULT"
+}

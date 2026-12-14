@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "preparedAtUTC": "2026-12-13T05:15:49.192216+00:00",
+  "state": "SOURCE_PREPARED_PENDING_INDEPENDENT_PEER_ROOT_PUBLICATION_AND_ADMISSION",
+  "author": "Nevo",
+  "workflowBaseCommit": "9e8c98a4850fd2656d9f98f0f223de15eedf75c1",
+  "workflowBase": {
+    "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/original-workflow.yml",
+    "bytes": 84974,
+    "sha256": "341b3b7029d77689752b56718629906a2f62e86414d7966717b9b00e38c2216a",
+    "gitBlobID": "aa88a103cec45a747d5829d3f4dbd32eb5c6ed90"
+  },
+  "workflowCandidate": {
+    "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/candidate/.github/workflows/check-runtime-dependency-updates.yml",
+    "bytes": 90686,
+    "sha256": "5b5254712080d4db9a56d4478141180e159fdfe0b32ae22604595e8f8f538086",
+    "gitBlobID": "b6015cc1e9849820c4e195d2fc874809ba8ed6ab"
+  },
+  "donorOuter": {
+    "path": "/workspace/scratch/aacc42e7b21c/nevo_git_source_acquisition/candidate/docs/runtime/linux/git-package-source-ci-20261210/dispatch.bound.py",
+    "bytes": 4448,
+    "sha256": "4c96c74f158ac133ed330d42e491aec8d70da7940c367109805e32304c548b04",
+    "gitBlobID": "22d8d52d8c255dcf15558f1744a0a0566623c7d9"
+  },
+  "existingFiveProfileDataExact": true,
+  "selectorFunctionByteExact": true,
+  "workflowCompleteInverseExact": true,
+  "workflowChangedStepNames": [
+    "Select the fixed original archive profile",
+    "Observe fixed hosted prerequisites and the original forecast"
+  ],
+  "allJobConditionsAndOtherJobsExact": true,
+  "onlyAdditionalCodecCapability": "bz2.BZ2Decompressor callable, only the two new fixed prefixes; no codec invocation",
+  "workflowYAMLAndInlinePythonParsed": true,
+  "outerSourceParsedNotExecuted": true,
+  "cohorts": [
+    {
+      "profile": "pcre2",
+      "sourceCommit": "1d33cf93dfb052d1ee6e1fbcb155275a6d5805b5",
+      "originalRuntimeAndPolicies": {
+        "collect_pcre2_source.py": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/collect_pcre2_source.py",
+          "bytes": 41412,
+          "sha256": "e36a52f4b834d13a99e246631d0b511cb45baa2d7b5386d2aa6130ca762bbade",
+          "gitBlobID": "f79e3c323aff5230c813b122200b36bbe923814e"
+        },
+        "plan.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/plan.json",
+          "bytes": 16526,
+          "sha256": "72f66c18ff8c0e0e0e0e0c5efb39ebac25a97a1386a24f47a5b8eeebd214419f",
+          "gitBlobID": "8eb7d9d65307645582568c4fc8cb4ac0d2c8a930"
+        },
+        "reference-bindings.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/reference-bindings.json",
+          "bytes": 2729,
+          "sha256": "ceaa8ef20780c812d2855129d8ad133637e8673666b81d783bce2830900f0f36",
+          "gitBlobID": "d713b398fbbb2be89561c301f2feafe5e0f7d886"
+        },
+        "source-policy.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/source-policy.json",
+          "bytes": 1861,
+          "sha256": "847677ac49b4c8f7aa39cd1b7e0d9e4c994e50fa74b1b52eb6e71a2bcdc5abf1",
+          "gitBlobID": "005625feb5db96491d36bf2c1ec2732f505ea663"
+        },
+        "bzip2-codec-policy.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/bzip2-codec-policy.json",
+          "bytes": 2442,
+          "sha256": "592a9b31bcaacb43b31f05182cd16e54e1c5a5567e74395435e68401f760643b",
+          "gitBlobID": "677002b77dedac7738dd67ec67a3157be0ce7637"
+        },
+        "root-entry-contract.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/root-entry-contract.json",
+          "bytes": 7415,
+          "sha256": "094ab42f74b1bd336e86a44aa7f77cdce6fd23ac96acbfcadff2e0cb745ff087",
+          "gitBlobID": "d680d54e76904ddd987b7624215be3505169aa69"
+        },
+        "collector-delta.patch": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/collector-delta.patch",
+          "bytes": 1395,
+          "sha256": "13439ccebb8692b008624634f02f1fadd841850bd770fc29aea765ff8fc0388e",
+          "gitBlobID": "142c0d76ef1267c73979cfcf0ee87139ce788314"
+        },
+        "hosted-binding-contract.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/hosted-binding-contract.json",
+          "bytes": 8442,
+          "sha256": "7f11888efb6788b96419db834334e49e7c723974ad484df2c1fc73343ad3e3a6",
+          "gitBlobID": "c8ed8c16c584f1f9d48ff87b47f4b55a446c8a4c"
+        },
+        "source-reuse-proof.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/source-reuse-proof.json",
+          "bytes": 14144,
+          "sha256": "c5a04a9e85dd0d7157217d5b0d466571f0fe26213c3e4b20a65b1ba1333d7cc1",
+          "gitBlobID": "4b658b4cff1ffce619e4e2df7d6c3f64be306336"
+        }
+      },
+      "hostedSourcePeer": {
+        "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/pcre2-source-ci-20261211/hosted-source-peer.json",
+        "bytes": 8387,
+        "sha256": "0c4bea6af5dd866c500d09f8f4341828a6839766fa803310b1405498c1fefa05",
+        "gitBlobID": "d16d39b6ec64e71b9caf10fa520828db17a2733a"
+      },
+      "outer": {
+        "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/candidate/docs/runtime/linux/pcre2-source-ci-20261211/dispatch.bound.py",
+        "bytes": 4412,
+        "sha256": "9eca0f875c761ba8bd90a9c568feb5e832560dc2fe59eb69d161168c7ad398b9",
+        "gitBlobID": "4f7b0c1ae31a5bb32013d2eb9dd01afa32cd43e8"
+      },
+      "pack": {
+        "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/candidate/docs/runtime/linux/pcre2-source-ci-20261211/pcre2-source-objects.pack",
+        "bytes": 93692,
+        "sha256": "ff4f989b0ffba385fa944a7a4088b7dcbdf9a5da40e7c1c2d0c02c1ea5406703",
+        "gitBlobID": "3ee0d71778833554fd818450af5571d81b584bc7"
+      },
+      "originalOuterInverseExact": true,
+      "literalClasses": 11,
+      "literalSites": 12,
+      "literalMappings": [
+        {
+          "from": "docs/runtime/linux/git-package-source-ci-20261210/collect_git_package_source.py",
+          "to": "docs/runtime/linux/pcre2-source-ci-20261211/collect_pcre2_source.py",
+          "sites": 1
+        },
+        {
+          "from": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+          "to": "1d33cf93dfb052d1ee6e1fbcb155275a6d5805b5",
+          "sites": 1
+        },
+        {
+          "from": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119",
+          "to": "e36a52f4b834d13a99e246631d0b511cb45baa2d7b5386d2aa6130ca762bbade",
+          "sites": 1
+        },
+        {
+          "from": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8",
+          "to": "72f66c18ff8c0e0e0e0e0c5efb39ebac25a97a1386a24f47a5b8eeebd214419f",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-execution-ff770f81-r1",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-execution-ff770f81-r1",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-dispatch-ff770f81-r1",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/hosted-source-peer.json",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1/hosted-source-peer.json",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/collector-delta.patch",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1/collector-delta.patch",
+          "sites": 1
+        },
+        {
+          "from": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162",
+          "to": "0c4bea6af5dd866c500d09f8f4341828a6839766fa803310b1405498c1fefa05",
+          "sites": 2
+        },
+        {
+          "from": "ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842",
+          "to": "13439ccebb8692b008624634f02f1fadd841850bd770fc29aea765ff8fc0388e",
+          "sites": 1
+        },
+        {
+          "from": "UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+          "to": "UNIT7_PCRE2_ORIGINAL_BZIP2_SOURCE_ARCHIVE_HOSTED_R1",
+          "sites": 1
+        }
+      ],
+      "originalHTTPPolicy": {
+        "maximumRequests": 1,
+        "requiredHTTPStatus": 200,
+        "redirects": 0,
+        "retries": 0,
+        "alternateURLs": 0
+      },
+      "collectorsPlansBindingsAndPoliciesChanged": false,
+      "custodyRowsAdded": 0
+    },
+    {
+      "profile": "ca-certificates",
+      "sourceCommit": "33098916f9950d27d4c47991b91074d57b3c166e",
+      "originalRuntimeAndPolicies": {
+        "collect_ca_certificates_source.py": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/collect_ca_certificates_source.py",
+          "bytes": 41740,
+          "sha256": "a75ad4bcf1362b5dee0b067639a92698a5e79bbb5ef46840ec32ddb4000afdea",
+          "gitBlobID": "d535c2f98406bd72d4d1c9e25dbd0dd35e9b3631"
+        },
+        "plan.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/plan.json",
+          "bytes": 20077,
+          "sha256": "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053",
+          "gitBlobID": "4e12053d692a8eec0685b658804f825226778c37"
+        },
+        "reference-bindings.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/reference-bindings.json",
+          "bytes": 2789,
+          "sha256": "acab042b678230f769dcc7867d72d608368f9451898d71fd9709e87ce0364b91",
+          "gitBlobID": "0f0f22be788cba4555cbbdf32aedf4dc27149902"
+        },
+        "source-policy.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/source-policy.json",
+          "bytes": 5206,
+          "sha256": "54f5b457902a575e259b3414fa7ae5c56052670b31cba0f0855e1b595d5bc001",
+          "gitBlobID": "de5753c1a356cd685a8eb0513a7552f1e5f54c67"
+        },
+        "bzip2-codec-policy.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/bzip2-codec-policy.json",
+          "bytes": 2442,
+          "sha256": "592a9b31bcaacb43b31f05182cd16e54e1c5a5567e74395435e68401f760643b",
+          "gitBlobID": "677002b77dedac7738dd67ec67a3157be0ce7637"
+        },
+        "root-entry-contract.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/root-entry-contract.json",
+          "bytes": 10355,
+          "sha256": "b659a75049ba87cfca80c0e46faa579015ce36d198ed5748a9b8a1961737d98f",
+          "gitBlobID": "86f18615dfd942872bdbfe49524f822d8b256fdf"
+        },
+        "collector-delta.patch": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/collector-delta.patch",
+          "bytes": 1515,
+          "sha256": "2e24f56de553db26b440eb4faf37824b23a438953c494b970189851128071d4c",
+          "gitBlobID": "a8f840503fc5957db15282c59f4fcd1ebfb6cadb"
+        },
+        "hosted-binding-contract.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/hosted-binding-contract.json",
+          "bytes": 11390,
+          "sha256": "998cd9e2a83d37f5dec6cdf7ee199763197ad731dbe54ee38da4cf8c0ffc8c6c",
+          "gitBlobID": "012c84d90557a20a94dd4037192eb1635e1c3ad7"
+        },
+        "source-reuse-proof.json": {
+          "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/source-reuse-proof.json",
+          "bytes": 14370,
+          "sha256": "7c00bd27381d4cfca7da987c6806ab016594f1eaccafd1072841d3bd6992a261",
+          "gitBlobID": "d630b61af590e1709231ac0ade50bbd4fdd021cd"
+        }
+      },
+      "hostedSourcePeer": {
+        "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/originals/docs/runtime/linux/ca-certificates-source-ci-20261211/hosted-source-peer.json",
+        "bytes": 9190,
+        "sha256": "7020e0be6947ac0a666195efdd67d3806ddbd45e88f3e64c8a80207ecb4f9d97",
+        "gitBlobID": "816149348a0acff8361cab070e7598d12c853787"
+      },
+      "outer": {
+        "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/candidate/docs/runtime/linux/ca-certificates-source-ci-20261211/dispatch.bound.py",
+        "bytes": 4482,
+        "sha256": "c811f40f8180520570bb927120dd724c3bdd3ce71f335adee5cd646277ad14d1",
+        "gitBlobID": "c39a77be521ad6674172ea024df788d0b7a9f80b"
+      },
+      "pack": {
+        "path": "/workspace/scratch/aacc42e7b21c/matan_source_profiles/candidate/docs/runtime/linux/ca-certificates-source-ci-20261211/ca-certificates-source-objects.pack",
+        "bytes": 94342,
+        "sha256": "c76c4b85a00c60f1fb8934e8d152a4b74061c58bb3cda6131a18c93f5aded8f6",
+        "gitBlobID": "4c63f19442bf44e456e19a943f2072191a0849e9"
+      },
+      "originalOuterInverseExact": true,
+      "literalClasses": 11,
+      "literalSites": 12,
+      "literalMappings": [
+        {
+          "from": "docs/runtime/linux/git-package-source-ci-20261210/collect_git_package_source.py",
+          "to": "docs/runtime/linux/ca-certificates-source-ci-20261211/collect_ca_certificates_source.py",
+          "sites": 1
+        },
+        {
+          "from": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+          "to": "33098916f9950d27d4c47991b91074d57b3c166e",
+          "sites": 1
+        },
+        {
+          "from": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119",
+          "to": "a75ad4bcf1362b5dee0b067639a92698a5e79bbb5ef46840ec32ddb4000afdea",
+          "sites": 1
+        },
+        {
+          "from": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8",
+          "to": "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-execution-ff770f81-r1",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-execution-ff770f81-r1",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-dispatch-ff770f81-r1",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/hosted-source-peer.json",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1/hosted-source-peer.json",
+          "sites": 1
+        },
+        {
+          "from": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/collector-delta.patch",
+          "to": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-bound-ff770f81-r1/collector-delta.patch",
+          "sites": 1
+        },
+        {
+          "from": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162",
+          "to": "7020e0be6947ac0a666195efdd67d3806ddbd45e88f3e64c8a80207ecb4f9d97",
+          "sites": 2
+        },
+        {
+          "from": "ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842",
+          "to": "2e24f56de553db26b440eb4faf37824b23a438953c494b970189851128071d4c",
+          "sites": 1
+        },
+        {
+          "from": "UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+          "to": "UNIT7_CA_CERTIFICATES_ORIGINAL_BZIP2_SOURCE_ARCHIVE_HOSTED_R1",
+          "sites": 1
+        }
+      ],
+      "originalHTTPPolicy": {
+        "maximumRequests": 1,
+        "requiredHTTPStatus": 200,
+        "redirects": 0,
+        "retries": 0,
+        "alternateURLs": 0
+      },
+      "collectorsPlansBindingsAndPoliciesChanged": false,
+      "custodyRowsAdded": 0
+    }
+  ],
+  "targetImportsOrCollectorsOrArchiveHTTPOrWorkflowDispatches": 0,
+  "custody": {
+    "current": 243,
+    "total": 266,
+    "newRows": 0,
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN"
+  }
+}

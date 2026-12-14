@@ -1,0 +1,72 @@
+{
+  "actualOperationAuthorized": false,
+  "candidateRowsAdded": 0,
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "historicalFirstFailure": {
+    "addedRows": 0,
+    "receipt": {
+      "bytes": 7717,
+      "logicalRecord": "closed-first-receipt",
+      "sha256": "27d6c101b599c1cd67a7d930814c1b91840c25b5a73a61b905b629245e255be6"
+    },
+    "rootCloseout": {
+      "bytes": 2935,
+      "logicalRecord": "closed-first-root-closeout",
+      "sha256": "7ed99034b86c5cb6fdd46c05057bc736e8d0239da785f0fe3d01ee3f7ea50f0a"
+    },
+    "status": "FAILED"
+  },
+  "originalSourcePeer": {
+    "bytes": 23875,
+    "scope": "Original3023121c source only; no capacity-successor approval inferred.",
+    "sha256": "45ad5199c03984f7cbfc1f80b7773f27ba3964568639b944ca307782292a67b4"
+  },
+  "originalUNIT7": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "parentCommit": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+  "priorSourceAndOutcomeUnchanged": true,
+  "schema": 1,
+  "sourceInputs": [
+    {
+      "bytes": 35260,
+      "gitBlobID": "1a79c591d79d74ca98826440401263bf0733206f",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/collect_nodejs_source.py",
+      "sha256": "d1c0248f856f34798133d503a12e528a3d7ff2d4974ae5e74e4970e3d1c0cd1b"
+    },
+    {
+      "bytes": 12269,
+      "gitBlobID": "86f8bebd25141f26eec666a0455289eb573525ea",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/plan.json",
+      "sha256": "c64d70315627479875dbe528455249ffcab21c07bdc066c4a89a2db9927d0bd2"
+    },
+    {
+      "bytes": 10767,
+      "gitBlobID": "c95f46dcad12e19f3e2285e8e70a91b59ecbc737",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/source-scope.json",
+      "sha256": "a8c6aae392dd6e0353b04282427035b4e011b655835224c0fa0082eb1d2bf78e"
+    },
+    {
+      "bytes": 2567,
+      "gitBlobID": "25ab5575d88ce046a75944c93bc6eae8fcb7107a",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/reference-bindings.json",
+      "sha256": "a7060bf9f117401840bc802796de41368cd9ff79226fbae1343ad18c45931b00"
+    }
+  ],
+  "sourceTimeAccepted": 237,
+  "sourceTimeUnresolved": 29
+}

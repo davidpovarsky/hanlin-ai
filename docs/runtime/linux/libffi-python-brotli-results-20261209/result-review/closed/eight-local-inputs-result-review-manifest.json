@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "kind": "INDEPENDENT_RETAINED_RECORD_RESULT_REVIEW",
+  "subjectCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+  "reviewClosedAtUTC": "2026-12-09 01:52:41 UTC",
+  "rootOwnsCanonicalRetention": true,
+  "files": [
+    {
+      "path": "../eight-local-result-observations/frozen-manifest-closure-ledger-schema.stdout.json",
+      "bytes": 40663,
+      "sha256": "9bb16fde730a8345d6caacfa86fa8b535bf930fc3659d71d77825fa86940a8bc"
+    },
+    {
+      "path": "../eight-local-result-observations/frozen-manifest-closure-ledger-schema.reader.py",
+      "bytes": 1531,
+      "sha256": "9f2d4175e02e128fbc8558b9b88e45c167e65bf6ec902c7066ad9bda4f3f971d"
+    },
+    {
+      "path": "../eight-local-result-observations/frozen-manifest-closure-ledger-schema.invocation.json",
+      "bytes": 435,
+      "sha256": "c3187772d4cec730c3824cd866c5a764f177c3e10f5cfacb67fd3db3674f6d01"
+    },
+    {
+      "path": "../eight-local-result-observations/frozen-record-and-cumulative-proof-schema.stdout.json",
+      "bytes": 34473,
+      "sha256": "62b28ddc804e618ea1961f2af29ea53d617c9e6016661c03091cb239f0325397"
+    },
+    {
+      "path": "../eight-local-result-observations/frozen-record-and-cumulative-proof-schema.reader.py",
+      "bytes": 1426,
+      "sha256": "8c2f0a2ed6c39cc6ca3b877adbf1b9c1ef3274faee0437eb0b0dba8f4a3e74e8"
+    },
+    {
+      "path": "../eight-local-result-observations/frozen-record-and-cumulative-proof-schema.invocation.json",
+      "bytes": 435,
+      "sha256": "524407555da5f96797494b4aa343258125273a2be07eba9e3987c4b3cc9636db"
+    },
+    {
+      "path": "../eight-local-result-observations/retained-record-reconciliation.stdout.json",
+      "bytes": 17847,
+      "sha256": "c3399241908411a9581a32a68e93f8f62705079078cba90beb7e808cc453b9a9"
+    },
+    {
+      "path": "../eight-local-result-observations/retained-record-reconciliation.reader.py",
+      "bytes": 25574,
+      "sha256": "b1347104714fcb7814a49d3fd5cc3a686e23d1ddae844cd7097b78d1007ddb88"
+    },
+    {
+      "path": "../eight-local-result-observations/retained-record-reconciliation.invocation.json",
+      "bytes": 435,
+      "sha256": "c18ff844ad4a3eedfa722536bbc2a35fd1dab49e9dc097df969c853880d0d22e"
+    },
+    {
+      "path": "eight-local-inputs-result-review.json",
+      "bytes": 27765,
+      "sha256": "e4b9c86b22bd0ea204ff60f25960c0fc3b46f2d7f2712b10fbb42ccfe5ee2580"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r4/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "compatibility",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r4/compatibility-phase.json"
+  ],
+  "duration_seconds": 0.551860542,
+  "exit": 1,
+  "finished_at": "2026-12-08T18:52:14.183398+00:00",
+  "owned_pid": 27856,
+  "owned_process_group": 27856,
+  "started_at": "2026-12-08T18:52:13.631547+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f012bbecf17b2c6c9457b52d5d43ed3b0c2acc04b43e2f984585869c182c6676",
+  "timed_out": false,
+  "timeout_seconds": 330
+}

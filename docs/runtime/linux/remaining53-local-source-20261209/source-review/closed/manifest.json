@@ -1,0 +1,145 @@
+{
+  "files": [
+    {
+      "bytes": 36702,
+      "path": "remaining53-source-review.json",
+      "rootRelativePath": "closed/remaining53-source-review.json",
+      "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+    },
+    {
+      "bytes": 853510,
+      "path": "../observations/01-frozen-source-map.json",
+      "rootRelativePath": "observations/01-frozen-source-map.json",
+      "sha256": "c0b880835860a9b9fda877bcddc4c4344bb7ce86dd3a94c904ff8f9846d25e4e"
+    },
+    {
+      "bytes": 552596,
+      "path": "../observations/02-source-parity-and-deltas.json",
+      "rootRelativePath": "observations/02-source-parity-and-deltas.json",
+      "sha256": "97483893d377b2cf9dced9fc15798d4d36cf332c561be64e17b97517ae2f2141"
+    },
+    {
+      "bytes": 215204,
+      "path": "../observations/03-original-reference-bindings.json",
+      "rootRelativePath": "observations/03-original-reference-bindings.json",
+      "sha256": "3b6e17c185efde564a6a82209cae0a44ea795a79a6ba1b572f7b2927b0a574f1"
+    },
+    {
+      "bytes": 5030,
+      "path": "../observations/04-declaration-projection-schema.json",
+      "rootRelativePath": "observations/04-declaration-projection-schema.json",
+      "sha256": "c1130b51671d4a9130a21e5d0ce99e1275aec101b8a7be630422f8d893b03dc5"
+    },
+    {
+      "bytes": 840,
+      "path": "../observations/04-ledger-projection-schema.json",
+      "rootRelativePath": "observations/04-ledger-projection-schema.json",
+      "sha256": "97885fc9ac75ba4437c476873c5110fd72f2051652a51ccb8d49245954c3e9b2"
+    },
+    {
+      "bytes": 1650,
+      "path": "../observations/04-static-bindings-attempt-r1-result.json",
+      "rootRelativePath": "observations/04-static-bindings-attempt-r1-result.json",
+      "sha256": "6e6b6b5633c487c75098ac43fc6fc8ed5a51590875e3614c39570900b19a8f3d"
+    },
+    {
+      "bytes": 1604,
+      "path": "../observations/04-static-bindings-attempt-r2-result.json",
+      "rootRelativePath": "observations/04-static-bindings-attempt-r2-result.json",
+      "sha256": "b1920e21b13bf2f03cbe28269dad22d2f4d555380629351370d19f80b1b45b7f"
+    },
+    {
+      "bytes": 87123,
+      "path": "../observations/04-static-scope-and-cumulative-bindings.json",
+      "rootRelativePath": "observations/04-static-scope-and-cumulative-bindings.json",
+      "sha256": "f0967ecf893a6fa15694cfb4d7dd9eb563404ca10d17922ce977707e336951a7"
+    },
+    {
+      "bytes": 13555,
+      "path": "../observations/05-review-reader-history.json",
+      "rootRelativePath": "observations/05-review-reader-history.json",
+      "sha256": "3e00389974d8f42e7d5742b6934e46729363adc2740b9cc8bab273b8fefbfc4c"
+    },
+    {
+      "bytes": 14888,
+      "path": "../observations/06-source-scope-and-freeze-disposition.json",
+      "rootRelativePath": "observations/06-source-scope-and-freeze-disposition.json",
+      "sha256": "912484ffc4b3957668c524de942fa3b8bc1dd42db4708b64059038b56bb30779"
+    },
+    {
+      "bytes": 2125,
+      "path": "../readers/01-frozen-source-map.py",
+      "rootRelativePath": "readers/01-frozen-source-map.py",
+      "sha256": "02250bc47885f1a4872592c10988f0c4b4c5ad905dc3c460280e9920cefb52eb"
+    },
+    {
+      "bytes": 3199,
+      "path": "../readers/02-source-parity-and-deltas.py",
+      "rootRelativePath": "readers/02-source-parity-and-deltas.py",
+      "sha256": "e90e84c252afae981bbcfa80c339eb538b2d3f2d38977ebf895b98c4a5a72892"
+    },
+    {
+      "bytes": 3444,
+      "path": "../readers/03-original-reference-bindings.py",
+      "rootRelativePath": "readers/03-original-reference-bindings.py",
+      "sha256": "91ab21190f2b4e8a222db570e0ca2b9873023aa391af6fda574ee226f51cf3c1"
+    },
+    {
+      "bytes": 18698,
+      "path": "../readers/04-static-bindings-attempt-r1.py",
+      "rootRelativePath": "readers/04-static-bindings-attempt-r1.py",
+      "sha256": "c9ab9ea6bf0f0aab86c8f94f983f17e7ad29df1a762056e7fb0d3d3f8dd6a86f"
+    },
+    {
+      "bytes": 18919,
+      "path": "../readers/04-static-bindings-attempt-r2.py",
+      "rootRelativePath": "readers/04-static-bindings-attempt-r2.py",
+      "sha256": "8953218aab976d88d015fe0053bad74e6ddd163955e28fd546431664a7569198"
+    },
+    {
+      "bytes": 18992,
+      "path": "../readers/04-static-bindings-closed.py",
+      "rootRelativePath": "readers/04-static-bindings-closed.py",
+      "sha256": "a693c627234f3b696e63ed44f69beaca955c8a4e031e9273704a2fa766687833"
+    },
+    {
+      "bytes": 528,
+      "path": "../readers/bash-delta-display.py",
+      "rootRelativePath": "readers/bash-delta-display.py",
+      "sha256": "510f31cfd1e52005e49a8a1d975c166d57dbf6a69780e2a86954ae2c9a26696e"
+    },
+    {
+      "bytes": 1557,
+      "path": "../readers/binding-schema-display.py",
+      "rootRelativePath": "readers/binding-schema-display.py",
+      "sha256": "456970ed5ec391984c1c7752a0738bd9fdd2eac40a831e31b48a1ec0af113dc2"
+    },
+    {
+      "bytes": 1410,
+      "path": "../readers/ledger-shape-display.py",
+      "rootRelativePath": "readers/ledger-shape-display.py",
+      "sha256": "d329f088787a1208691e22b018a733bbf284aab89637e8dea14f207f466de3ba"
+    },
+    {
+      "bytes": 1126,
+      "path": "../readers/schema-reading.py",
+      "rootRelativePath": "readers/schema-reading.py",
+      "sha256": "375f42b7fbb4c138116182bea05f64e4e124fa0670ffb67b8baa1cb5e21a9fe1"
+    },
+    {
+      "bytes": 1092,
+      "path": "../readers/scope-and-history-display.py",
+      "rootRelativePath": "readers/scope-and-history-display.py",
+      "sha256": "98130389b7790d0d63eeabc1c411a1c0a50c20cf7012b60df33b6355b3d6c0bc"
+    }
+  ],
+  "payloadBytes": 1853792,
+  "payloadFiles": 22,
+  "priorPeerBundleDuplicated": false,
+  "relativePathBase": "closed/",
+  "root": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81",
+  "rootCanonicalRetentionOwner": "/root",
+  "schema": 1,
+  "sourceCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "type": "INDEPENDENT_SOURCE_REVIEW_BUNDLE"
+}

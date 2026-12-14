@@ -1,0 +1,278 @@
+{
+  "G0Approved": false,
+  "allThreeSavedRootCloseoutsBound": true,
+  "archiveOperations": 0,
+  "attempts": [
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 12,
+      "collectorSeconds": 4.144359875,
+      "collectorStatus": "ALL_12_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "decodedBytes": 14615,
+      "dispatch": {
+        "bytes": 2004,
+        "sha256": "4d8f513623ad2b2731e59005e8c5db7ff54b5b03fb10a0b4110908210b62df78"
+      },
+      "httpRequests": 12,
+      "jobID": "job_a3fb4872fa54",
+      "normalLeaderReaped": true,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originalCaptureManifest": {
+        "bytes": 11315,
+        "sha256": "e1fe87c87c1761a90203fac1ef1e7bd6daa7b773de0e1db33b8e6cb895b71401"
+      },
+      "originalCapturePayloadCount": 64,
+      "outerFinishedUTC": "2026-12-09T03:02:02.143875+00:00",
+      "outerSeconds": 4.5063015,
+      "outerStartedUTC": "2026-12-09T03:01:57.637345+00:00",
+      "pid": 47396,
+      "profile": "alpine-baselayout",
+      "profileQualified": true,
+      "rawResponseBytes": 24838,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "savedLaterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "savedRootCloseout": {
+        "bytes": 1003,
+        "sha256": "6fe340afa85e6c002606d8b9e6b24982bc2b0bd285f8565d789167905b79d710"
+      },
+      "savedRootCloseoutUTC": "2026-12-09T03:03:15.695931+00:00",
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 5.12,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/collect_support.py",
+        "sha256": "6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38"
+      },
+      "sourceScope": {
+        "bytes": 13741,
+        "gitBlobID": "3ea76f864dfc3e03a481ddee2f6d079e40a18810",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/source-scope.json",
+        "sha256": "4605208e4bb613b022188cc3757ec7c63e32ed830d916030773f7523cc9555d5"
+      },
+      "specification": {
+        "bytes": 7160,
+        "gitBlobID": "25acd600aaa19906ef272c245f546591fb7f413b",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/specification.json",
+        "sha256": "376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c"
+      },
+      "summary": {
+        "bytes": 12404,
+        "sha256": "3a78a392fef7f8f81a65342fb8ef0abbb400ec0e7f55ded0a6771d77f3ac2de2"
+      },
+      "terminal": {
+        "bytes": 2474,
+        "sha256": "04318d9cbd6afe1c09399b8deba6a59baf5625565a112e99de78e2e7c75297ad"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 4,
+      "collectorSeconds": 1.2943632919999999,
+      "collectorStatus": "ALL_4_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "decodedBytes": 5439,
+      "dispatch": {
+        "bytes": 1971,
+        "sha256": "772e13ab5ecc4fdb581f5d6e6ab1fd0b7ba9a2235844a51216761d1dfe71deb7"
+      },
+      "httpRequests": 4,
+      "jobID": "job_514dcb738dfe",
+      "normalLeaderReaped": true,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originalCaptureManifest": {
+        "bytes": 4472,
+        "sha256": "11b0767ddce98dd7d70634bebe4eb1435c8836132dfaa7110ae3c7fa66c73afe"
+      },
+      "originalCapturePayloadCount": 24,
+      "outerFinishedUTC": "2026-12-09T03:03:30.904902+00:00",
+      "outerSeconds": 1.5448765420000001,
+      "outerStartedUTC": "2026-12-09T03:03:29.359884+00:00",
+      "pid": 47662,
+      "profile": "icu",
+      "profileQualified": true,
+      "rawResponseBytes": 9055,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "savedLaterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "savedRootCloseout": {
+        "bytes": 993,
+        "sha256": "9675ab5d3fbbee1cb63ab28d9937b6bc565c0f3f14b73e481a3f9943768fc46d"
+      },
+      "savedRootCloseoutUTC": "2026-12-09T03:04:05.900466+00:00",
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 1.78,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/collect_support.py",
+        "sha256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207"
+      },
+      "sourceScope": {
+        "bytes": 9495,
+        "gitBlobID": "ded12c28e34a04417a85c8317ffa3ab9815a6c23",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/source-scope.json",
+        "sha256": "4f4375f0a6242de5693760f4fc1df49a05366398ccbbb3f448c0966ecc418daa"
+      },
+      "specification": {
+        "bytes": 2825,
+        "gitBlobID": "14846b6cb4d63197a121d0ccb058c5367576e248",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/specification.json",
+        "sha256": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e"
+      },
+      "summary": {
+        "bytes": 4852,
+        "sha256": "3be6e12def3ef5c4e3940e094b5a18b96095b1eb34dd954c1ff619f7563ac980"
+      },
+      "terminal": {
+        "bytes": 2441,
+        "sha256": "50ab8507155c973c0d6fea49c87f88b8e7a3725cda4b74fc21a122fe7d140d78"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 15,
+      "collectorSeconds": 2.6093246249999997,
+      "collectorStatus": "ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "decodedBytes": 18585,
+      "dispatch": {
+        "bytes": 1973,
+        "sha256": "4197b54f6b1052528acd7c79d7c792d49de39f6998c0fef7d2a8bd6a0427558e"
+      },
+      "httpRequests": 15,
+      "jobID": "job_ff29b56999a2",
+      "normalLeaderReaped": true,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originalCaptureManifest": {
+        "bytes": 15197,
+        "sha256": "ae75d28043d5322c0480f34e02e5c218f595dc892d2101c07a29db89e9992a10"
+      },
+      "originalCapturePayloadCount": 79,
+      "outerFinishedUTC": "2026-12-09T03:04:19.496960+00:00",
+      "outerSeconds": 2.876066458,
+      "outerStartedUTC": "2026-12-09T03:04:16.620728+00:00",
+      "pid": 47755,
+      "profile": "nodejs",
+      "profileQualified": true,
+      "rawResponseBytes": 31806,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "savedLaterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "savedRootCloseout": {
+        "bytes": 999,
+        "sha256": "cb041cdebd7608e2649aea766376e7fee6ee969da38cd851a4d7b7cc4579d2f3"
+      },
+      "savedRootCloseoutUTC": "2026-12-09T03:04:54.115991+00:00",
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 3.09,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+        "sha256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496"
+      },
+      "sourceScope": {
+        "bytes": 17415,
+        "gitBlobID": "bb24e3d2073a20f529aaf3ed162e74b4e94cdf91",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/source-scope.json",
+        "sha256": "3f266d71d700b7d210dbc19dbcbdc48353a1a6d48b569898f5553a6278e9ef9b"
+      },
+      "specification": {
+        "bytes": 9166,
+        "gitBlobID": "4f3de83f6260fdb42c6bfb00b8fdd25488318ed8",
+        "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/specification.json",
+        "sha256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7"
+      },
+      "summary": {
+        "bytes": 15924,
+        "sha256": "906ebfa447fb869a21bdeb855e3af712fd6d812e1033bab01cb765e778a3a13c"
+      },
+      "terminal": {
+        "bytes": 2443,
+        "sha256": "d27920db37573a686317d78dcb4e869bd4296b6ca6c726569bc9605ca2c2b95f"
+      }
+    }
+  ],
+  "canonicalPayloadReferences": 12,
+  "canonicalRootCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+  "cleanupScope": "Original normal leader reap and root saved later numeric PID absence/tmp-empty records only; no live query or arbitrary descendant/host clearance.",
+  "closedAtUTC": "2026-12-09T03:08:19.370499+00:00",
+  "collectorOrJobReplays": 0,
+  "completeCorrespondingSource": false,
+  "decodedOriginalSourceTextBytes": 38639,
+  "distributionAllowed": false,
+  "legalClearance": false,
+  "newDistinctLiteralRows": 31,
+  "originalCaptureManifestPayloadsVerified": 167,
+  "packageOrNativeExecutions": 0,
+  "privateCustody": {
+    "bytes": 61295,
+    "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-local-results-ff770f81/private-custody.json",
+    "sha256": "4a6479658b791bf00dd7283f6a2b98b94d5e1eb6544cbae0c80917ac3ede0e8a"
+  },
+  "productAcceptance": false,
+  "publicRawTextCopies": 182,
+  "rawAPIResponseBytes": 65699,
+  "rootAuthorization": {
+    "bytes": 1263,
+    "gitBlobID": "cfa12844cff90468958d99c2534de21ff861f882",
+    "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/root-authorization.json",
+    "sha256": "8c849664de1ce80acff47d6dcfdecc6e73e1ae66e61b9a54e37f0daa1e2ff696"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "savedSerialOrderVerified": true,
+  "schema": 1,
+  "securityBehaviorOrReproducerExecuted": false,
+  "securityClearance": false,
+  "signatureVerifications": 0,
+  "sourceBatch": {
+    "bytes": 9111,
+    "gitBlobID": "9e34a102ce240fb601512d125bb30d6760a369cc",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/batch-plan.json",
+    "sha256": "15656016dd101bbaaab2f060b5446c84225d97bdd2f05bf45d044a856eb482ac"
+  },
+  "sourceCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "sourceHeadersNoticesAndAttribution": "All31 original decoded text files retained byte-for-byte with original API bodies/authentication records; no semantic or security-behavior analysis.",
+  "sourcePatchesApplied": false,
+  "sourceReview": {
+    "bytes": 26477,
+    "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+    "gitBlobID": "07b3cd96667b540e791efb469c4e914fd697e8b8",
+    "gitCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/baselayout-icu-node-source-review.json",
+    "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408"
+  },
+  "sourceShellEvaluated": false,
+  "sourceToBinaryCorrespondenceEstablished": false,
+  "status": "ALL_THIRTY_ONE_EXACT_ORIGINAL_LOCAL_INPUT_RECORDS_BOUND",
+  "testsExecuted": 0
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "sourceHost": "host_4b47bdb65d00e49d",
+  "destinationHost": "host_a7a5c99a2800101b",
+  "bridgeUser": "ubuntu",
+  "startedAtUTC": "2026-12-08T15:59:32.168549+00:00",
+  "command": [
+    "scp",
+    "-3",
+    "-B",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "scaleway-mac:/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-0804-r1-closed.zip",
+    "scaleway-mac-2:/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/vmm-0804-r1-closed.zip"
+  ],
+  "sourceBefore": {
+    "bytes": 112801585,
+    "sha256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337"
+  },
+  "destinationPreflight": {
+    "reserved": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/vmm-0804-r1-closed.zip",
+    "freeBytes": 38649843712
+  },
+  "strictHostVerification": true,
+  "status": "TRANSFERRED_AND_SHA256_VERIFIED",
+  "returncode": 0,
+  "destinationAfter": {
+    "bytes": 112801585,
+    "sha256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337"
+  },
+  "sourceAfter": {
+    "bytes": 112801585,
+    "sha256": "5f9d0c37ce93c9834abe6104ec456eb4679a0cc6d44a48613293fc0363338337"
+  },
+  "finishedAtUTC": "2026-12-08T15:59:46.738415+00:00"
+}

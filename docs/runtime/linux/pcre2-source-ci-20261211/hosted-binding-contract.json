@@ -1,0 +1,183 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/pcre2-source-ci-20261211/collect_pcre2_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "72f66c18ff8c0e0e0e0e0c5efb39ebac25a97a1386a24f47a5b8eeebd214419f"
+  ],
+  "collectorDelta": {
+    "bytes": 1395,
+    "sha256": "13439ccebb8692b008624634f02f1fadd841850bd770fc29aea765ff8fc0388e"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "existingExternalAndClosureContract": {
+    "artifactRetention": "Preserve raw stdout/stderr and numeric external status even on failure. Existing upload includes hidden evidence and compression-level0.",
+    "attempt": 1,
+    "closure": "Require the original saved result, pid==pgid and ownedLeaderExited, then read-only leader/group absence twice1s apart. Only ProcessLookupError establishes absence; missing/alive/denied/error is FAIL or UNKNOWN. No uncertain or foreign signals.",
+    "externalArgvTemplate": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "655s",
+      "/usr/bin/python3",
+      "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1/dispatch.py"
+    ],
+    "externalScheduleSeconds": 660,
+    "forecastsAreQuotas": false,
+    "freshDiskForecastBytes": 167772160,
+    "freshMemAvailableForecastBytes": 1073741824,
+    "notAuthoredOrExecutedHere": true
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "allSevenSavedOriginalBodiesExact": true,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "hostedObjectPresenceEstablished": false,
+    "nativeExporterAuthored": false,
+    "otherPackagePackSubstitutionAllowed": false,
+    "packIdentity": null,
+    "referenceBindings": {
+      "bytes": 2729,
+      "sha256": "ceaa8ef20780c812d2855129d8ad133637e8673666b81d783bce2830900f0f36"
+    },
+    "rootOwnsPackCreationAndImport": true,
+    "savedReferenceBytes": 627243,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "historicalProfilesAndAttemptsQualification": "The original PCRE2 unbound profile, initial compatibility gap, root narrow semantic authorization, closed package peer and earlier codec history remain immutable. Prior package use stays UNKNOWN; this distinct hosted profile is NOT_RUN. No automatic retry or fallback and no first-ever package execution claim.",
+  "historicalProfilesAndPermissionStopsPreserved": true,
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "currentEntryTextSites": 1,
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine later PCRE2_HOSTED_SOURCE commit, not preparation context, caller-selected branch or dynamically read HEAD."
+    },
+    {
+      "currentOuterTextSites": null,
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "qualification": "No outer is authored here; later literal sites must be separately counted and reviewed.",
+      "requiredValue": "Exact future different-author hosted PCRE2 source-peer digest, for a separately prepared original outer."
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "nativeLeafObjectID": null,
+  "nativeObjectCount": null,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "Existing original absolute-path/delta join is a future binding prerequisite; no outer source is changed or authored here.",
+  "originalSelfCopyPreserved": "Original supervisor self-copy remains a future binding prerequisite. Stage the future dispatcher outside the clean PCRE2_HOSTED_SOURCE checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-pcre2-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerMechanismLineage": {
+    "closedHostedFreeze": {
+      "bytes": 5131,
+      "sha256": "0dbca189e0de82d510a81893e78f0a882fe2373c5945e3a1ff66740e86fe3688"
+    },
+    "closedHostedPeer": {
+      "bytes": 9709,
+      "sha256": "8c33224bc4acab72b1514327c88b95b806e98faff3f5328d65353a65d99a7162"
+    },
+    "originalBindingContract": {
+      "bytes": 8855,
+      "sha256": "7052790d4758ec86fad278151a8b4db690f5932c4419e1708ba1b7f7797cb34b"
+    },
+    "thisCohortDoesNotClaimAnOuterExists": true
+  },
+  "outerPreparationState": "NOT_AUTHORED; root must separately bind the original UNIT7 hosted mechanism.",
+  "outerTemplate": null,
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+  "rootSelectedParentQualification": "Root-attributed source and custody context only; root must freshly bind the actual parent and runtime commit. No branch read, runtime qualification or authority update occurs here.",
+  "rootSelectedWorkflowSequence": [
+    "Root freshly verifies the publication parent and publishes the exact runtime profile as PCRE2_HOSTED_SOURCE.",
+    "After the genuine commit and closed hosted source peer exist, root separately binds and reviews the original UNIT7 supervisor.",
+    "Root separately binds the existing workflow, outer and exact genuine reference pack at a later workflow commit W.",
+    "The existing W checkout copies exact outer, peer, delta and pack outside the source checkout.",
+    "The fixed PCRE2_HOSTED_SOURCE checkout remains clean and receives only the separately qualified original offline object import.",
+    "Only after original fresh prerequisites may root select one original invocation with literal expectedHead=PCRE2_HOSTED_SOURCE. This source cohort does not authorize it."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 41412,
+      "sha256": "e36a52f4b834d13a99e246631d0b511cb45baa2d7b5386d2aa6130ca762bbade"
+    },
+    "entry": {
+      "bytes": 7415,
+      "sha256": "094ab42f74b1bd336e86a44aa7f77cdce6fd23ac96acbfcadff2e0cb745ff087"
+    },
+    "plan": {
+      "bytes": 16526,
+      "sha256": "72f66c18ff8c0e0e0e0e0c5efb39ebac25a97a1386a24f47a5b8eeebd214419f"
+    },
+    "prefix": "docs/runtime/linux/pcre2-source-ci-20261211",
+    "referenceBindings": {
+      "bytes": 2729,
+      "sha256": "ceaa8ef20780c812d2855129d8ad133637e8673666b81d783bce2830900f0f36"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_pcre2_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitLabel": "PCRE2_HOSTED_SOURCE",
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_PCRE2_BZIP2_INITIAL_HOSTED_PROFILE_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "Root owns all later fixed existing-workflow binding and actual. No workflow, test, native exporter or dispatcher is authored here."
+}

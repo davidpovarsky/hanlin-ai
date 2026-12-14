@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 1460,
+      "gitBlobID": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/APKBUILD",
+      "sha256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4"
+    },
+    {
+      "bytes": 2380,
+      "gitBlobID": "9665f5e8f796cf002154548d611ffdfb875fcd92",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/response.body",
+      "sha256": "c84cacc6dc71856c00fbcabf07d2490cb2125d97d535f3f0f6417f136a4fb1bd"
+    },
+    {
+      "bytes": 1924,
+      "gitBlobID": "21adcbaf8cb20ebe12d42230d68215bd036c6344",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/response-receipt.json",
+      "sha256": "75c12d2eb10e0f1ca34b8255e531ef4420667d4075b21887f034846bdb0af2f3"
+    },
+    {
+      "bytes": 708,
+      "gitBlobID": "79f5efb9d1bc8136b5bd7015cdc7a12c0eb64c09",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/request.json",
+      "sha256": "2b80683f47012dd32bc45e4433c6599a9b07f6eb31a61023840a2135d51bd26b"
+    },
+    {
+      "bytes": 1340,
+      "gitBlobID": "bec1ecce6d293ba03953d6acf0f4962500496203",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/authenticated-source.json",
+      "sha256": "ddac358f2ec8169423777bb3ffba1804636f53ea884b5e7dc80a481264cac76f"
+    },
+    {
+      "bytes": 5743,
+      "gitBlobID": "05fa0d111026ce8441ed36f230fb0457188ea775",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/lexical-declarations.json",
+      "sha256": "4f2aad78722990f6c168de10aa384f5f7a703b40a8cde5e334da56cfacda03e4"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact retained simdjson recipe/API and original installed-ledger Git blobs. Unchanged original read_blob contract; no recipe execution."
+}

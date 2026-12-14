@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 30559,
+      "path": "collector.py",
+      "sha256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063"
+    },
+    {
+      "bytes": 1529,
+      "path": "one-campaign-marker.json",
+      "sha256": "189fbc96c3ad82b4ec887e563331531c195bab1dd84f7f4ef7b4a755eb6c1ca8"
+    },
+    {
+      "bytes": 1606,
+      "path": "requests/01-use-any-simdjson-version.patch/authenticated-source.json",
+      "sha256": "0ae819e046895a2b7de4d441ac6206fbe47ea501c9c1699650e22b7de60046fa"
+    },
+    {
+      "bytes": 661,
+      "path": "requests/01-use-any-simdjson-version.patch/decoded-source.txt",
+      "sha256": "ca1af491012bf5eb6425e9beb02cafa6619ba1369f3454ccaeca9a1b17d61459"
+    },
+    {
+      "bytes": 871,
+      "path": "requests/01-use-any-simdjson-version.patch/request.json",
+      "sha256": "5334087ce9a5da74ab030ae7b67f52d2305376212c352b879b20303e9665471d"
+    },
+    {
+      "bytes": 2135,
+      "path": "requests/01-use-any-simdjson-version.patch/response-receipt.json",
+      "sha256": "36b7c60cd0e7b56aba7829557d06fbe5ebefc34a05fb6a357ecf55e9c9bb26d0"
+    },
+    {
+      "bytes": 1354,
+      "path": "requests/01-use-any-simdjson-version.patch/response.body",
+      "sha256": "39ad523570c0b24523600fb94b2939ecf15a5dde5926753c95fa25b00cc2aa38"
+    },
+    {
+      "bytes": 1244,
+      "path": "specification.json",
+      "sha256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+    },
+    {
+      "bytes": 2012,
+      "path": "summary.json",
+      "sha256": "2ed78ea565569da4209353499b1501e34f3c5195a809d4a3c053407f09d1ad8b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

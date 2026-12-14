@@ -1,0 +1,14 @@
+{
+  "command": [
+    "xcrun",
+    "simctl",
+    "create",
+    "Hanlin-Coexistence-f615d08dfc",
+    "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+    "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+  ],
+  "startedAt": "2026-12-08T12:49:31.666616+00:00",
+  "timeoutSeconds": 30,
+  "ownedPID": 43159,
+  "ownedProcessGroup": 43159
+}

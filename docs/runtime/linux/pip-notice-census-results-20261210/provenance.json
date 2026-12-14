@@ -1,0 +1,3289 @@
+{
+  "derivedFieldCount": 3,
+  "derivedFields": [
+    {
+      "rule": "length of the exact saved receipt noticeFiles array",
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles",
+      "targetPointer": "/census/selectedCandidateCount",
+      "value": 24
+    },
+    {
+      "rule": "sum saved byte counts where utf8Valid is true; metadata only",
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles",
+      "targetPointer": "/census/strictUTF8CandidateBytes",
+      "value": 63377
+    },
+    {
+      "rule": "sum saved byte counts where utf8Valid is false; metadata only",
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles",
+      "targetPointer": "/census/opaqueCandidateBytes",
+      "value": 3559
+    }
+  ],
+  "externalAuthorityContext": {
+    "basis": "Root's explicitly supplied current 238/266/28 context; not a newly queried or independently reconstructed ledger.",
+    "field": "/authorityContext"
+  },
+  "limits": "Typed metadata correspondence does not repeat, authorize or accept the original target operation, source authentication, payload inspection, license or product validation.",
+  "originalNumericTokenMappingCount": 79,
+  "originalNumericTokenMappings": [
+    {
+      "source": "provider",
+      "sourcePointer": "/job/exit_code",
+      "sourceSpan": {
+        "endByteExclusive": 209,
+        "rawToken": "0",
+        "startByte": 208
+      },
+      "targetPointer": "/originalProvider/exit_code",
+      "targetSpan": {
+        "endByteExclusive": 14995,
+        "rawToken": "0",
+        "startByte": 14994
+      }
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/created_at",
+      "sourceSpan": {
+        "endByteExclusive": 241,
+        "rawToken": "1796875975.4513052",
+        "startByte": 223
+      },
+      "targetPointer": "/originalProvider/created_at",
+      "targetSpan": {
+        "endByteExclusive": 14932,
+        "rawToken": "1796875975.4513052",
+        "startByte": 14914
+      }
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/duration_s",
+      "sourceSpan": {
+        "endByteExclusive": 356,
+        "rawToken": "0.95",
+        "startByte": 352
+      },
+      "targetPointer": "/originalProvider/duration_s",
+      "targetSpan": {
+        "endByteExclusive": 14956,
+        "rawToken": "0.95",
+        "startByte": 14952
+      }
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/timeout_s",
+      "sourceSpan": {
+        "endByteExclusive": 410,
+        "rawToken": "660",
+        "startByte": 407
+      },
+      "targetPointer": "/originalProvider/timeout_s",
+      "targetSpan": {
+        "endByteExclusive": 15184,
+        "rawToken": "660",
+        "startByte": 15181
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 947,
+        "rawToken": "0.8188011390157044",
+        "startByte": 929
+      },
+      "targetPointer": "/originalOuter/elapsedSeconds",
+      "targetSpan": {
+        "endByteExclusive": 14449,
+        "rawToken": "0.8188011390157044",
+        "startByte": 14431
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/exitCode",
+      "sourceSpan": {
+        "endByteExclusive": 1338,
+        "rawToken": "0",
+        "startByte": 1337
+      },
+      "targetPointer": "/originalOuter/exitCode",
+      "targetSpan": {
+        "endByteExclusive": 14468,
+        "rawToken": "0",
+        "startByte": 14467
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/retryCount",
+      "sourceSpan": {
+        "endByteExclusive": 1713,
+        "rawToken": "0",
+        "startByte": 1712
+      },
+      "targetPointer": "/originalOuter/retryCount",
+      "targetSpan": {
+        "endByteExclusive": 14674,
+        "rawToken": "0",
+        "startByte": 14673
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 1518,
+        "rawToken": "600",
+        "startByte": 1515
+      },
+      "targetPointer": "/originalOuter/outerProcessDeadlineSeconds",
+      "targetSpan": {
+        "endByteExclusive": 14590,
+        "rawToken": "600",
+        "startByte": 14587
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/terminationGraceSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 1935,
+        "rawToken": "10",
+        "startByte": 1933
+      },
+      "targetPointer": "/originalOuter/terminationGraceSeconds",
+      "targetSpan": {
+        "endByteExclusive": 14797,
+        "rawToken": "10",
+        "startByte": 14795
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/killGraceSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 1480,
+        "rawToken": "5",
+        "startByte": 1479
+      },
+      "targetPointer": "/originalOuter/killGraceSeconds",
+      "targetSpan": {
+        "endByteExclusive": 14550,
+        "rawToken": "5",
+        "startByte": 14549
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/schema",
+      "sourceSpan": {
+        "endByteExclusive": 16746,
+        "rawToken": "1",
+        "startByte": 16745
+      },
+      "targetPointer": "/originalReceipt/schema",
+      "targetSpan": {
+        "endByteExclusive": 15639,
+        "rawToken": "1",
+        "startByte": 15638
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 17313,
+        "rawToken": "0.6583280740305781",
+        "startByte": 17295
+      },
+      "targetPointer": "/originalReceipt/workElapsedSeconds",
+      "targetSpan": {
+        "endByteExclusive": 15968,
+        "rawToken": "0.6583280740305781",
+        "startByte": 15950
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 436,
+        "rawToken": "0.6587854051031172",
+        "startByte": 418
+      },
+      "targetPointer": "/originalReceipt/elapsedSeconds",
+      "targetSpan": {
+        "endByteExclusive": 15347,
+        "rawToken": "0.6587854051031172",
+        "startByte": 15329
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/newCustodyRows",
+      "sourceSpan": {
+        "endByteExclusive": 986,
+        "rawToken": "0",
+        "startByte": 985
+      },
+      "targetPointer": "/originalReceipt/newCustodyRows",
+      "targetSpan": {
+        "endByteExclusive": 15471,
+        "rawToken": "0",
+        "startByte": 15470
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/requestCount",
+      "sourceSpan": {
+        "endByteExclusive": 14735,
+        "rawToken": "0",
+        "startByte": 14734
+      },
+      "targetPointer": "/transport/requestCount",
+      "targetSpan": {
+        "endByteExclusive": 19890,
+        "rawToken": "0",
+        "startByte": 19889
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/maximumRequests",
+      "sourceSpan": {
+        "endByteExclusive": 902,
+        "rawToken": "0",
+        "startByte": 901
+      },
+      "targetPointer": "/transport/maximumRequests",
+      "targetSpan": {
+        "endByteExclusive": 19801,
+        "rawToken": "0",
+        "startByte": 19800
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/maximumRedirects",
+      "sourceSpan": {
+        "endByteExclusive": 878,
+        "rawToken": "0",
+        "startByte": 877
+      },
+      "targetPointer": "/transport/maximumRedirects",
+      "targetSpan": {
+        "endByteExclusive": 19775,
+        "rawToken": "0",
+        "startByte": 19774
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/redirectsFollowed",
+      "sourceSpan": {
+        "endByteExclusive": 12659,
+        "rawToken": "0",
+        "startByte": 12658
+      },
+      "targetPointer": "/transport/redirectsFollowed",
+      "targetSpan": {
+        "endByteExclusive": 19867,
+        "rawToken": "0",
+        "startByte": 19866
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retries",
+      "sourceSpan": {
+        "endByteExclusive": 16731,
+        "rawToken": "0",
+        "startByte": 16730
+      },
+      "targetPointer": "/transport/retries",
+      "targetSpan": {
+        "endByteExclusive": 20098,
+        "rawToken": "0",
+        "startByte": 20097
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/substitutions",
+      "sourceSpan": {
+        "endByteExclusive": 17071,
+        "rawToken": "0",
+        "startByte": 17070
+      },
+      "targetPointer": "/transport/substitutions",
+      "targetSpan": {
+        "endByteExclusive": 20122,
+        "rawToken": "0",
+        "startByte": 20121
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeBytes",
+      "sourceSpan": {
+        "endByteExclusive": 1010,
+        "rawToken": "66936",
+        "startByte": 1005
+      },
+      "targetPointer": "/census/noticeBytes",
+      "targetSpan": {
+        "endByteExclusive": 9910,
+        "rawToken": "66936",
+        "startByte": 9905
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/strictUTF8TextCandidateCount",
+      "sourceSpan": {
+        "endByteExclusive": 17049,
+        "rawToken": "22",
+        "startByte": 17047
+      },
+      "targetPointer": "/census/strictUTF8TextCandidateCount",
+      "targetSpan": {
+        "endByteExclusive": 10614,
+        "rawToken": "22",
+        "startByte": 10612
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/opaqueCandidateCount",
+      "sourceSpan": {
+        "endByteExclusive": 11365,
+        "rawToken": "2",
+        "startByte": 11364
+      },
+      "targetPointer": "/census/opaqueCandidateCount",
+      "targetSpan": {
+        "endByteExclusive": 10303,
+        "rawToken": "2",
+        "startByte": 10302
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/inventoryBytes",
+      "sourceSpan": {
+        "endByteExclusive": 785,
+        "rawToken": "261210",
+        "startByte": 779
+      },
+      "targetPointer": "/census/inventoryBytes",
+      "targetSpan": {
+        "endByteExclusive": 9812,
+        "rawToken": "261210",
+        "startByte": 9806
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/logicalMemberCount",
+      "sourceSpan": {
+        "endByteExclusive": 853,
+        "rawToken": "1228",
+        "startByte": 849
+      },
+      "targetPointer": "/census/logicalMemberCount",
+      "targetSpan": {
+        "endByteExclusive": 9884,
+        "rawToken": "1228",
+        "startByte": 9880
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/expandedBytesIncludingHeadersAndPadding",
+      "sourceSpan": {
+        "endByteExclusive": 491,
+        "rawToken": "16332800",
+        "startByte": 483
+      },
+      "targetPointer": "/census/expandedBytesIncludingHeadersAndPadding",
+      "targetSpan": {
+        "endByteExclusive": 9782,
+        "rawToken": "16332800",
+        "startByte": 9774
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/physicalTar/extensionHeaderCount",
+      "sourceSpan": {
+        "endByteExclusive": 11846,
+        "rawToken": "1",
+        "startByte": 11845
+      },
+      "targetPointer": "/census/physicalTar/extensionHeaderCount",
+      "targetSpan": {
+        "endByteExclusive": 10402,
+        "rawToken": "1",
+        "startByte": 10401
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+      "sourceSpan": {
+        "endByteExclusive": 11898,
+        "rawToken": "1229",
+        "startByte": 11894
+      },
+      "targetPointer": "/census/physicalTar/physicalHeaderCountIncludingExtensions",
+      "targetSpan": {
+        "endByteExclusive": 10456,
+        "rawToken": "1229",
+        "startByte": 10452
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/linksRecordedWithoutFollowing",
+      "sourceSpan": {
+        "endByteExclusive": 823,
+        "rawToken": "0",
+        "startByte": 822
+      },
+      "targetPointer": "/census/linksRecordedWithoutFollowing",
+      "targetSpan": {
+        "endByteExclusive": 9852,
+        "rawToken": "0",
+        "startByte": 9851
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/archiveMembersExtracted",
+      "sourceSpan": {
+        "endByteExclusive": 152,
+        "rawToken": "0",
+        "startByte": 151
+      },
+      "targetPointer": "/census/archiveMembersExtracted",
+      "targetSpan": {
+        "endByteExclusive": 402,
+        "rawToken": "0",
+        "startByte": 401
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/preexistingMemberComparisons",
+      "sourceSpan": {
+        "endByteExclusive": 12023,
+        "rawToken": "0",
+        "startByte": 12022
+      },
+      "targetPointer": "/census/preexistingMemberComparisons",
+      "targetSpan": {
+        "endByteExclusive": 10501,
+        "rawToken": "0",
+        "startByte": 10500
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/qualifiedArchive/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 12214,
+        "rawToken": "9301563",
+        "startByte": 12207
+      },
+      "targetPointer": "/qualifiedRetainedArchive/bytes",
+      "targetSpan": {
+        "endByteExclusive": 16367,
+        "rawToken": "9301563",
+        "startByte": 16360
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBefore/archiveIdentity/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 16074,
+        "rawToken": "9301563",
+        "startByte": 16067
+      },
+      "targetPointer": "/originalInputBinding/before/archiveIdentity/bytes",
+      "targetSpan": {
+        "endByteExclusive": 13751,
+        "rawToken": "9301563",
+        "startByte": 13744
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBefore/priorReceiptIdentity/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 16570,
+        "rawToken": "7335",
+        "startByte": 16566
+      },
+      "targetPointer": "/originalInputBinding/before/priorReceiptIdentity/bytes",
+      "targetSpan": {
+        "endByteExclusive": 14050,
+        "rawToken": "7335",
+        "startByte": 14046
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputAfter/archiveIdentity/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 15203,
+        "rawToken": "9301563",
+        "startByte": 15196
+      },
+      "targetPointer": "/originalInputBinding/after/archiveIdentity/bytes",
+      "targetSpan": {
+        "endByteExclusive": 13283,
+        "rawToken": "9301563",
+        "startByte": 13276
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputAfter/priorReceiptIdentity/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 15699,
+        "rawToken": "7335",
+        "startByte": 15695
+      },
+      "targetPointer": "/originalInputBinding/after/priorReceiptIdentity/bytes",
+      "targetSpan": {
+        "endByteExclusive": 13582,
+        "rawToken": "7335",
+        "startByte": 13578
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/nativeExecutions",
+      "sourceSpan": {
+        "endByteExclusive": 927,
+        "rawToken": "0",
+        "startByte": 926
+      },
+      "targetPointer": "/originalValidationClaims/nativeExecutions",
+      "targetSpan": {
+        "endByteExclusive": 16174,
+        "rawToken": "0",
+        "startByte": 16173
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/packageInstallations",
+      "sourceSpan": {
+        "endByteExclusive": 11695,
+        "rawToken": "0",
+        "startByte": 11694
+      },
+      "targetPointer": "/originalValidationClaims/packageInstallations",
+      "targetSpan": {
+        "endByteExclusive": 16205,
+        "rawToken": "0",
+        "startByte": 16204
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/referenceDocuments",
+      "sourceSpan": {
+        "endByteExclusive": 14498,
+        "rawToken": "7",
+        "startByte": 14497
+      },
+      "targetPointer": "/savedReferenceAuthentication/referenceDocuments",
+      "targetSpan": {
+        "endByteExclusive": 18780,
+        "rawToken": "7",
+        "startByte": 18779
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "sourceSpan": {
+        "endByteExclusive": 14069,
+        "rawToken": "1",
+        "startByte": 14068
+      },
+      "targetPointer": "/savedReferenceAuthentication/otherDeclaredInputCount",
+      "targetSpan": {
+        "endByteExclusive": 18351,
+        "rawToken": "1",
+        "startByte": 18350
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+      "sourceSpan": {
+        "endByteExclusive": 14675,
+        "rawToken": "1",
+        "startByte": 14674
+      },
+      "targetPointer": "/savedReferenceAuthentication/staticLocalInputCount",
+      "targetSpan": {
+        "endByteExclusive": 18957,
+        "rawToken": "1",
+        "startByte": 18956
+      }
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/providerExitCode",
+      "sourceSpan": {
+        "endByteExclusive": 721,
+        "rawToken": "0",
+        "startByte": 720
+      },
+      "targetPointer": "/savedClosure/providerExitCode",
+      "targetSpan": {
+        "endByteExclusive": 17286,
+        "rawToken": "0",
+        "startByte": 17285
+      }
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/signalsDeliveredByRoot",
+      "sourceSpan": {
+        "endByteExclusive": 2006,
+        "rawToken": "0",
+        "startByte": 2005
+      },
+      "targetPointer": "/savedClosure/signalsDeliveredByRoot",
+      "targetSpan": {
+        "endByteExclusive": 17354,
+        "rawToken": "0",
+        "startByte": 17353
+      }
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/newCustodyRows",
+      "sourceSpan": {
+        "endByteExclusive": 511,
+        "rawToken": "0",
+        "startByte": 510
+      },
+      "targetPointer": "/savedClosure/newCustodyRows",
+      "targetSpan": {
+        "endByteExclusive": 17143,
+        "rawToken": "0",
+        "startByte": 17142
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/finalStorageObservation/allocatedBytes",
+      "sourceSpan": {
+        "endByteExclusive": 594,
+        "rawToken": "421888",
+        "startByte": 588
+      },
+      "targetPointer": "/savedStorageObservations/finalStorageObservation/allocatedBytes",
+      "targetSpan": {
+        "endByteExclusive": 19093,
+        "rawToken": "421888",
+        "startByte": 19087
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/finalStorageObservation/logicalBytes",
+      "sourceSpan": {
+        "endByteExclusive": 622,
+        "rawToken": "345820",
+        "startByte": 616
+      },
+      "targetPointer": "/savedStorageObservations/finalStorageObservation/logicalBytes",
+      "targetSpan": {
+        "endByteExclusive": 19123,
+        "rawToken": "345820",
+        "startByte": 19117
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/peakStageStorageObservation/allocatedBytes",
+      "sourceSpan": {
+        "endByteExclusive": 11762,
+        "rawToken": "16756736",
+        "startByte": 11754
+      },
+      "targetPointer": "/savedStorageObservations/peakStageStorageObservation/allocatedBytes",
+      "targetSpan": {
+        "endByteExclusive": 19200,
+        "rawToken": "16756736",
+        "startByte": 19192
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/peakStageStorageObservation/logicalBytes",
+      "sourceSpan": {
+        "endByteExclusive": 11792,
+        "rawToken": "16678620",
+        "startByte": 11784
+      },
+      "targetPointer": "/savedStorageObservations/peakStageStorageObservation/logicalBytes",
+      "targetSpan": {
+        "endByteExclusive": 19232,
+        "rawToken": "16678620",
+        "startByte": 19224
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/collector.stdout/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 643,
+        "rawToken": "15232",
+        "startByte": 638
+      },
+      "targetPointer": "/executionOutputIdentities/collectorStdout/bytes",
+      "targetSpan": {
+        "endByteExclusive": 10887,
+        "rawToken": "15232",
+        "startByte": 10882
+      }
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/collector.stderr/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 513,
+        "rawToken": "0",
+        "startByte": 512
+      },
+      "targetPointer": "/executionOutputIdentities/collectorStderr/bytes",
+      "targetSpan": {
+        "endByteExclusive": 10750,
+        "rawToken": "0",
+        "startByte": 10749
+      }
+    },
+    {
+      "source": "stdout",
+      "sourcePointer": "/receiptIdentity/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 10977,
+        "rawToken": "17373",
+        "startByte": 10972
+      },
+      "targetPointer": "/executionOutputIdentities/receiptIdentityFromStdout/bytes",
+      "targetSpan": {
+        "endByteExclusive": 11034,
+        "rawToken": "17373",
+        "startByte": 11029
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 1103,
+        "rawToken": "1093",
+        "startByte": 1099
+      },
+      "targetPointer": "/census/candidates/0/bytes",
+      "targetSpan": {
+        "endByteExclusive": 502,
+        "rawToken": "1093",
+        "startByte": 498
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 1482,
+        "rawToken": "215",
+        "startByte": 1479
+      },
+      "targetPointer": "/census/candidates/1/bytes",
+      "targetSpan": {
+        "endByteExclusive": 853,
+        "rawToken": "215",
+        "startByte": 850
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 1878,
+        "rawToken": "558",
+        "startByte": 1875
+      },
+      "targetPointer": "/census/candidates/2/bytes",
+      "targetSpan": {
+        "endByteExclusive": 1221,
+        "rawToken": "558",
+        "startByte": 1218
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 2265,
+        "rawToken": "989",
+        "startByte": 2262
+      },
+      "targetPointer": "/census/candidates/3/bytes",
+      "targetSpan": {
+        "endByteExclusive": 1580,
+        "rawToken": "989",
+        "startByte": 1577
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 2658,
+        "rawToken": "14531",
+        "startByte": 2653
+      },
+      "targetPointer": "/census/candidates/4/bytes",
+      "targetSpan": {
+        "endByteExclusive": 1945,
+        "rawToken": "14531",
+        "startByte": 1940
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 3046,
+        "rawToken": "11325",
+        "startByte": 3041
+      },
+      "targetPointer": "/census/candidates/5/bytes",
+      "targetSpan": {
+        "endByteExclusive": 2305,
+        "rawToken": "11325",
+        "startByte": 2300
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 3434,
+        "rawToken": "1541",
+        "startByte": 3430
+      },
+      "targetPointer": "/census/candidates/6/bytes",
+      "targetSpan": {
+        "endByteExclusive": 2665,
+        "rawToken": "1541",
+        "startByte": 2661
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 3821,
+        "rawToken": "614",
+        "startByte": 3818
+      },
+      "targetPointer": "/census/candidates/7/bytes",
+      "targetSpan": {
+        "endByteExclusive": 3024,
+        "rawToken": "614",
+        "startByte": 3021
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 4210,
+        "rawToken": "197",
+        "startByte": 4207
+      },
+      "targetPointer": "/census/candidates/8/bytes",
+      "targetSpan": {
+        "endByteExclusive": 3385,
+        "rawToken": "197",
+        "startByte": 3382
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 4608,
+        "rawToken": "10174",
+        "startByte": 4603
+      },
+      "targetPointer": "/census/candidates/9/bytes",
+      "targetSpan": {
+        "endByteExclusive": 3755,
+        "rawToken": "10174",
+        "startByte": 3750
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 5002,
+        "rawToken": "1344",
+        "startByte": 4998
+      },
+      "targetPointer": "/census/candidates/10/bytes",
+      "targetSpan": {
+        "endByteExclusive": 4121,
+        "rawToken": "1344",
+        "startByte": 4117
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 5396,
+        "rawToken": "1023",
+        "startByte": 5392
+      },
+      "targetPointer": "/census/candidates/11/bytes",
+      "targetSpan": {
+        "endByteExclusive": 4487,
+        "rawToken": "1023",
+        "startByte": 4483
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 5789,
+        "rawToken": "1089",
+        "startByte": 5785
+      },
+      "targetPointer": "/census/candidates/12/bytes",
+      "targetSpan": {
+        "endByteExclusive": 4852,
+        "rawToken": "1089",
+        "startByte": 4848
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 6178,
+        "rawToken": "1331",
+        "startByte": 6174
+      },
+      "targetPointer": "/census/candidates/13/bytes",
+      "targetSpan": {
+        "endByteExclusive": 5213,
+        "rawToken": "1331",
+        "startByte": 5209
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 6574,
+        "rawToken": "1081",
+        "startByte": 6570
+      },
+      "targetPointer": "/census/candidates/14/bytes",
+      "targetSpan": {
+        "endByteExclusive": 5581,
+        "rawToken": "1081",
+        "startByte": 5577
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 6964,
+        "rawToken": "10142",
+        "startByte": 6959
+      },
+      "targetPointer": "/census/candidates/15/bytes",
+      "targetSpan": {
+        "endByteExclusive": 5943,
+        "rawToken": "10142",
+        "startByte": 5938
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 7354,
+        "rawToken": "751",
+        "startByte": 7351
+      },
+      "targetPointer": "/census/candidates/16/bytes",
+      "targetSpan": {
+        "endByteExclusive": 6305,
+        "rawToken": "751",
+        "startByte": 6302
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 7739,
+        "rawToken": "1056",
+        "startByte": 7735
+      },
+      "targetPointer": "/census/candidates/17/bytes",
+      "targetSpan": {
+        "endByteExclusive": 6662,
+        "rawToken": "1056",
+        "startByte": 6658
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 8125,
+        "rawToken": "1072",
+        "startByte": 8121
+      },
+      "targetPointer": "/census/candidates/18/bytes",
+      "targetSpan": {
+        "endByteExclusive": 7020,
+        "rawToken": "1072",
+        "startByte": 7016
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 8513,
+        "rawToken": "1072",
+        "startByte": 8509
+      },
+      "targetPointer": "/census/candidates/19/bytes",
+      "targetSpan": {
+        "endByteExclusive": 7380,
+        "rawToken": "1072",
+        "startByte": 7376
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 8904,
+        "rawToken": "1086",
+        "startByte": 8900
+      },
+      "targetPointer": "/census/candidates/20/bytes",
+      "targetSpan": {
+        "endByteExclusive": 7743,
+        "rawToken": "1086",
+        "startByte": 7739
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 9296,
+        "rawToken": "1093",
+        "startByte": 9292
+      },
+      "targetPointer": "/census/candidates/21/bytes",
+      "targetSpan": {
+        "endByteExclusive": 8107,
+        "rawToken": "1093",
+        "startByte": 8103
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 9710,
+        "rawToken": "1789",
+        "startByte": 9706
+      },
+      "targetPointer": "/census/candidates/22/bytes",
+      "targetSpan": {
+        "endByteExclusive": 8493,
+        "rawToken": "1789",
+        "startByte": 8489
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/end",
+      "sourceSpan": {
+        "endByteExclusive": 9783,
+        "rawToken": "18",
+        "startByte": 9781
+      },
+      "targetPointer": "/census/candidates/22/decodeFailure/end",
+      "targetSpan": {
+        "endByteExclusive": 8572,
+        "rawToken": "18",
+        "startByte": 8570
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/start",
+      "sourceSpan": {
+        "endByteExclusive": 9938,
+        "rawToken": "17",
+        "startByte": 9936
+      },
+      "targetPointer": "/census/candidates/22/decodeFailure/start",
+      "targetSpan": {
+        "endByteExclusive": 8733,
+        "rawToken": "17",
+        "startByte": 8731
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 10393,
+        "rawToken": "1770",
+        "startByte": 10389
+      },
+      "targetPointer": "/census/candidates/23/bytes",
+      "targetSpan": {
+        "endByteExclusive": 9162,
+        "rawToken": "1770",
+        "startByte": 9158
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/end",
+      "sourceSpan": {
+        "endByteExclusive": 10466,
+        "rawToken": "16",
+        "startByte": 10464
+      },
+      "targetPointer": "/census/candidates/23/decodeFailure/end",
+      "targetSpan": {
+        "endByteExclusive": 9241,
+        "rawToken": "16",
+        "startByte": 9239
+      }
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/start",
+      "sourceSpan": {
+        "endByteExclusive": 10635,
+        "rawToken": "15",
+        "startByte": 10633
+      },
+      "targetPointer": "/census/candidates/23/decodeFailure/start",
+      "targetSpan": {
+        "endByteExclusive": 9416,
+        "rawToken": "15",
+        "startByte": 9414
+      }
+    }
+  ],
+  "outcome": {
+    "bytes": 20129,
+    "file": "outcome.json",
+    "sha256": "41436234c76869bb7bddbcab29e74a3ed62fe35922ceea0ec10b66d9304246b2"
+  },
+  "privacy": {
+    "originalPathsArgvEnvironmentProcessIdentifiersAndRawURLFields": "PRIVATE_ONLY",
+    "originalProviderJobAndReleaseIdentifiers": "Private root handoff context only.",
+    "privateOriginalsByteIdentical": true,
+    "rawRecordsOrPayloadsCopiedPublicly": false,
+    "retainedPayloadOutputPaths": "Omitted.",
+    "safeArchiveRelativeMemberNames": "Included exactly from saved noticeFiles metadata."
+  },
+  "recordCorrespondence": {
+    "providerAndOuter": {
+      "allScalarTokenLexemesEqual": true,
+      "decodedOutputIdentity": {
+        "bytes": 1844,
+        "sha256": "7ba8229f3f571401dcc1081b80b75364d88f67caeebf8a660114abd5c97902cb"
+      },
+      "decodedProviderOutputIsExactTypedOuterObject": true,
+      "originalEnvelopeNotReserialized": true,
+      "originalOuterFileSerializationRetainedSeparately": true
+    },
+    "receiptAndStdout": {
+      "exactNumericTokenMappings": 88,
+      "exactScalarTokenMappings": 338,
+      "originalByteSerializationsDiffer": true,
+      "persistedReceiptHasNoReceiptIdentityProperty": true,
+      "sameTypedReceiptObjectExcludingStdoutReceiptIdentity": true,
+      "stdoutReceiptIdentityMatchesPersistedReceipt": true
+    },
+    "receiptOuterRoot": {
+      "sourceCommitCollectorHashAndPlanHashAgree": true,
+      "successfulExitMetadataAgree": true,
+      "unchangedSourceAndPlanAgree": true,
+      "zeroNewCustodyAgree": true
+    },
+    "rootCloseout": {
+      "files": [
+        {
+          "bytes": 2475,
+          "sha256": "cbde18f0d83bd8b8145c9cdf4a4e4cc1385616ac245ab4094c92e32cacffdb76",
+          "source": "provider"
+        },
+        {
+          "bytes": 2005,
+          "sha256": "4d45a8cce477248b97194d93e4e0b8c25b617ee73486f25e4c3725654d3e5613",
+          "source": "outer"
+        },
+        {
+          "bytes": 15232,
+          "sha256": "9645a1f3057b0aff88a0920a961cb871d79df54f026852dd04226de27b614ee1",
+          "source": "stdout"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source": "stderr"
+        },
+        {
+          "bytes": 17373,
+          "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284",
+          "source": "receipt"
+        }
+      ],
+      "matchedRootFileCount": 5
+    }
+  },
+  "recordType": "DERIVED_SAFE_PROJECTION_CORRESPONDENCE",
+  "reusedPureProjectionHelpers": {
+    "historicalProjectorTopLevelExecuted": false,
+    "pureDefinitionRegion": {
+      "bytes": 3347,
+      "definitionCount": 13,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1",
+      "terminalLFExcluded": true
+    },
+    "scope": "Pure saved-JSON parsing, exact numeric-token serialization, comparison and metadata file helpers only.",
+    "sourceIdentity": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    }
+  },
+  "schema": 1,
+  "sources": [
+    {
+      "bytes": 2475,
+      "id": "provider",
+      "serializationRole": "Exact saved provider response JSON; job.output is a JSON-encoded original outer serialization.",
+      "sha256": "cbde18f0d83bd8b8145c9cdf4a4e4cc1385616ac245ab4094c92e32cacffdb76"
+    },
+    {
+      "bytes": 2167,
+      "id": "closeout",
+      "serializationRole": "Exact saved root closeout JSON with five original file identities and two known-scope closure observations.",
+      "sha256": "aaac37733f26bfd96f61e409257846ae73a8113d7297f3bf4a972bb9ea4fd3a3"
+    },
+    {
+      "bytes": 17373,
+      "id": "receipt",
+      "serializationRole": "Exact persisted collector receipt JSON.",
+      "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+    },
+    {
+      "bytes": 2005,
+      "id": "outer",
+      "serializationRole": "Exact persisted original outer result JSON.",
+      "sha256": "4d45a8cce477248b97194d93e4e0b8c25b617ee73486f25e4c3725654d3e5613"
+    },
+    {
+      "bytes": 15232,
+      "id": "stdout",
+      "serializationRole": "Exact original collector stdout bytes; a distinct receipt serialization with receiptIdentity.",
+      "sha256": "9645a1f3057b0aff88a0920a961cb871d79df54f026852dd04226de27b614ee1"
+    },
+    {
+      "bytes": 0,
+      "id": "stderr",
+      "serializationRole": "Exact original collector stderr bytes, empty.",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "typedMappingCount": 324,
+  "typedMappings": [
+    {
+      "source": "receipt",
+      "sourcePointer": "/controllerCommit",
+      "targetPointer": "/sourceBindings/sourceCommit",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/controllerSHA256",
+      "targetPointer": "/sourceBindings/collectorSHA256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/planSHA256",
+      "targetPointer": "/sourceBindings/planSHA256",
+      "type": "string"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/rootReviewSHA256",
+      "targetPointer": "/sourceBindings/independentSourceReviewSHA256",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/sourceAndPlanUnchanged",
+      "targetPointer": "/sourceBindings/sourceAndPlanUnchanged",
+      "type": "boolean"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/status",
+      "targetPointer": "/originalProvider/status",
+      "type": "string"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/exit_code",
+      "targetPointer": "/originalProvider/exit_code",
+      "type": "number"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/created_at",
+      "targetPointer": "/originalProvider/created_at",
+      "type": "number"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/started_at",
+      "targetPointer": "/originalProvider/started_at",
+      "type": "string"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/finished_at",
+      "targetPointer": "/originalProvider/finished_at",
+      "type": "string"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/duration_s",
+      "targetPointer": "/originalProvider/duration_s",
+      "type": "number"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/error",
+      "targetPointer": "/originalProvider/error",
+      "type": "null"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/output_truncated",
+      "targetPointer": "/originalProvider/output_truncated",
+      "type": "boolean"
+    },
+    {
+      "source": "provider",
+      "sourcePointer": "/job/timeout_s",
+      "targetPointer": "/originalProvider/timeout_s",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/unit",
+      "targetPointer": "/originalOuter/unit",
+      "type": "string"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/startedUTC",
+      "targetPointer": "/originalOuter/startedUTC",
+      "type": "string"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/finishedUTC",
+      "targetPointer": "/originalOuter/finishedUTC",
+      "type": "string"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/elapsedSeconds",
+      "targetPointer": "/originalOuter/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/exitCode",
+      "targetPointer": "/originalOuter/exitCode",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/actions",
+      "targetPointer": "/originalOuter/actions",
+      "type": "empty-array"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/ownedLeaderExited",
+      "targetPointer": "/originalOuter/ownedLeaderExited",
+      "type": "boolean"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/retryCount",
+      "targetPointer": "/originalOuter/retryCount",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "targetPointer": "/originalOuter/outerProcessDeadlineSeconds",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/terminationGraceSeconds",
+      "targetPointer": "/originalOuter/terminationGraceSeconds",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/killGraceSeconds",
+      "targetPointer": "/originalOuter/killGraceSeconds",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "targetPointer": "/originalOuter/sourceUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/planUnchangedAfter",
+      "targetPointer": "/originalOuter/planUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/schema",
+      "targetPointer": "/originalReceipt/schema",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/unit",
+      "targetPointer": "/originalReceipt/unit",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/status",
+      "targetPointer": "/originalReceipt/status",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/operationMode",
+      "targetPointer": "/originalReceipt/operationMode",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/sourceVersion",
+      "targetPointer": "/originalReceipt/sourceVersion",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/startedUTC",
+      "targetPointer": "/originalReceipt/startedUTC",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/workFinishedUTC",
+      "targetPointer": "/originalReceipt/workFinishedUTC",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/finishedUTC",
+      "targetPointer": "/originalReceipt/finishedUTC",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/workElapsedSeconds",
+      "targetPointer": "/originalReceipt/workElapsedSeconds",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/elapsedSeconds",
+      "targetPointer": "/originalReceipt/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/diagnosticComplete",
+      "targetPointer": "/originalReceipt/diagnosticComplete",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/diagnosticOnly",
+      "targetPointer": "/originalReceipt/diagnosticOnly",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/filenameSelectedCensusComplete",
+      "targetPointer": "/originalReceipt/filenameSelectedCensusComplete",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeInventoryComplete",
+      "targetPointer": "/originalReceipt/noticeInventoryComplete",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/sourceCustodyQualified",
+      "targetPointer": "/originalReceipt/sourceCustodyQualified",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/productAcceptance",
+      "targetPointer": "/originalReceipt/productAcceptance",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/distributionAllowed",
+      "targetPointer": "/originalReceipt/distributionAllowed",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/newCustodyRows",
+      "targetPointer": "/originalReceipt/newCustodyRows",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/requestCount",
+      "targetPointer": "/transport/requestCount",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/maximumRequests",
+      "targetPointer": "/transport/maximumRequests",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/maximumRedirects",
+      "targetPointer": "/transport/maximumRedirects",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/redirectsFollowed",
+      "targetPointer": "/transport/redirectsFollowed",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retries",
+      "targetPointer": "/transport/retries",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/networkCollectorInvoked",
+      "targetPointer": "/transport/networkCollectorInvoked",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/requestCountSemantics",
+      "targetPointer": "/transport/requestCountSemantics",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/substitutions",
+      "targetPointer": "/transport/substitutions",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeBytes",
+      "targetPointer": "/census/noticeBytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/strictUTF8TextCandidateCount",
+      "targetPointer": "/census/strictUTF8TextCandidateCount",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/opaqueCandidateCount",
+      "targetPointer": "/census/opaqueCandidateCount",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/opaqueCandidatesAreLicenseText",
+      "targetPointer": "/census/opaqueCandidatesAreLicenseText",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeSelectionScope",
+      "targetPointer": "/census/noticeSelectionScope",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/inventoryBytes",
+      "targetPointer": "/census/inventoryBytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/logicalMemberCount",
+      "targetPointer": "/census/logicalMemberCount",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/expandedBytesIncludingHeadersAndPadding",
+      "targetPointer": "/census/expandedBytesIncludingHeadersAndPadding",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/physicalTar/extensionHeaderCount",
+      "targetPointer": "/census/physicalTar/extensionHeaderCount",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/physicalTar/physicalHeaderCountIncludingExtensions",
+      "targetPointer": "/census/physicalTar/physicalHeaderCountIncludingExtensions",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/linksRecordedWithoutFollowing",
+      "targetPointer": "/census/linksRecordedWithoutFollowing",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/archiveMembersExtracted",
+      "targetPointer": "/census/archiveMembersExtracted",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/preexistingMemberComparisons",
+      "targetPointer": "/census/preexistingMemberComparisons",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/qualifiedArchive/filename",
+      "targetPointer": "/qualifiedRetainedArchive/filename",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/qualifiedArchive/bytes",
+      "targetPointer": "/qualifiedRetainedArchive/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/qualifiedArchive/sha256",
+      "targetPointer": "/qualifiedRetainedArchive/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/qualifiedArchive/sha512",
+      "targetPointer": "/qualifiedRetainedArchive/sha512",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBefore/archiveIdentity/bytes",
+      "targetPointer": "/originalInputBinding/before/archiveIdentity/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBefore/archiveIdentity/sha256",
+      "targetPointer": "/originalInputBinding/before/archiveIdentity/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBefore/archiveIdentity/sha512",
+      "targetPointer": "/originalInputBinding/before/archiveIdentity/sha512",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBefore/priorReceiptIdentity/bytes",
+      "targetPointer": "/originalInputBinding/before/priorReceiptIdentity/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBefore/priorReceiptIdentity/sha256",
+      "targetPointer": "/originalInputBinding/before/priorReceiptIdentity/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputAfter/archiveIdentity/bytes",
+      "targetPointer": "/originalInputBinding/after/archiveIdentity/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputAfter/archiveIdentity/sha256",
+      "targetPointer": "/originalInputBinding/after/archiveIdentity/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputAfter/archiveIdentity/sha512",
+      "targetPointer": "/originalInputBinding/after/archiveIdentity/sha512",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputAfter/priorReceiptIdentity/bytes",
+      "targetPointer": "/originalInputBinding/after/priorReceiptIdentity/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputAfter/priorReceiptIdentity/sha256",
+      "targetPointer": "/originalInputBinding/after/priorReceiptIdentity/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/retainedInputBeforeAfterIdentitiesEqual",
+      "targetPointer": "/originalInputBinding/beforeAfterIdentitiesEqual",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/priorAttemptStatusPreserved",
+      "targetPointer": "/originalInputBinding/priorAttemptStatusPreserved",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/originalArchiveStorageDisposition",
+      "targetPointer": "/originalInputBinding/originalArchiveStorageDisposition",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/originalFailurePreserved",
+      "targetPointer": "/originalInputBinding/originalFailurePreserved",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/recipeArchiveSHA512Verified",
+      "targetPointer": "/originalValidationClaims/recipeArchiveSHA512Verified",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/gzipStreamCRCAndLengthChecked",
+      "targetPointer": "/originalValidationClaims/gzipStreamCRCAndLengthChecked",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/signatureVerified",
+      "targetPointer": "/originalValidationClaims/signatureVerified",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/sourceGitRevision",
+      "targetPointer": "/originalValidationClaims/sourceGitRevision",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/archiveGitRevisionAsserted",
+      "targetPointer": "/originalValidationClaims/archiveGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/nativeExecutions",
+      "targetPointer": "/originalValidationClaims/nativeExecutions",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/packageInstallations",
+      "targetPointer": "/originalValidationClaims/packageInstallations",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/referenceDocuments",
+      "targetPointer": "/savedReferenceAuthentication/referenceDocuments",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/aportsRevision",
+      "targetPointer": "/savedReferenceAuthentication/aportsRevision",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/sourceVersion",
+      "targetPointer": "/savedReferenceAuthentication/sourceVersion",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/exactRecipeSHA256",
+      "targetPointer": "/savedReferenceAuthentication/exactRecipeSHA256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "targetPointer": "/savedReferenceAuthentication/officialRecipeResponseSHA256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/recipeGitBlobID",
+      "targetPointer": "/savedReferenceAuthentication/recipeGitBlobID",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/expectedArchiveRoot",
+      "targetPointer": "/savedReferenceAuthentication/expectedArchiveRoot",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/fixedBuilddirDeclaration",
+      "targetPointer": "/savedReferenceAuthentication/fixedBuilddirDeclaration",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/archiveRootObserved",
+      "targetPointer": "/savedReferenceAuthentication/archiveRootObserved",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "targetPointer": "/savedReferenceAuthentication/buildInputCompletenessEstablished",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "targetPointer": "/savedReferenceAuthentication/conditionalRecipeScopeEvaluated",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/architecture",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/1/architecture",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/declaredLicenseExpression",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/1/declaredLicenseExpression",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/name",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/1/name",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/version",
+      "targetPointer": "/savedReferenceAuthentication/installedPackagesInClosedLedger/1/version",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "targetPointer": "/savedReferenceAuthentication/otherDeclaredInputCount",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/declaredSHA512",
+      "targetPointer": "/savedReferenceAuthentication/otherDeclaredInputsNotCollected/0/declaredSHA512",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/filename",
+      "targetPointer": "/savedReferenceAuthentication/otherDeclaredInputsNotCollected/0/filename",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherInputsNotCollectedMeansThisProfileOnly",
+      "targetPointer": "/savedReferenceAuthentication/otherInputsNotCollectedMeansThisProfileOnly",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+      "targetPointer": "/savedReferenceAuthentication/staticLocalInputCount",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/shellEvaluated",
+      "targetPointer": "/savedReferenceAuthentication/shellEvaluated",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "targetPointer": "/savedReferenceAuthentication/signatureVerificationPerformed",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "targetPointer": "/savedReferenceAuthentication/sourceGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/vendorPatchesApplied",
+      "targetPointer": "/savedReferenceAuthentication/vendorPatchesApplied",
+      "type": "boolean"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/status",
+      "targetPointer": "/savedClosure/status",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/providerStatus",
+      "targetPointer": "/savedClosure/providerStatus",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/providerExitCode",
+      "targetPointer": "/savedClosure/providerExitCode",
+      "type": "number"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/0/atUTC",
+      "targetPointer": "/savedClosure/knownProcessScopeSamples/0/atUTC",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/0/knownLeaderPresent",
+      "targetPointer": "/savedClosure/knownProcessScopeSamples/0/knownLeaderPresent",
+      "type": "boolean"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/0/knownProcessGroupPresent",
+      "targetPointer": "/savedClosure/knownProcessScopeSamples/0/knownProcessGroupPresent",
+      "type": "boolean"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/1/atUTC",
+      "targetPointer": "/savedClosure/knownProcessScopeSamples/1/atUTC",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/1/knownLeaderPresent",
+      "targetPointer": "/savedClosure/knownProcessScopeSamples/1/knownLeaderPresent",
+      "type": "boolean"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/knownProcessScopeSamples/1/knownProcessGroupPresent",
+      "targetPointer": "/savedClosure/knownProcessScopeSamples/1/knownProcessGroupPresent",
+      "type": "boolean"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/originalOuterActions",
+      "targetPointer": "/savedClosure/originalOuterActions",
+      "type": "empty-array"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/signalsDeliveredByRoot",
+      "targetPointer": "/savedClosure/signalsDeliveredByRoot",
+      "type": "number"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/originalFailurePreserved",
+      "targetPointer": "/savedClosure/originalFailurePreserved",
+      "type": "boolean"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/nextActualRequiresFreshAdmission",
+      "targetPointer": "/savedClosure/nextActualRequiresFreshAdmission",
+      "type": "boolean"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/G0",
+      "targetPointer": "/savedClosure/G0",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/G1",
+      "targetPointer": "/savedClosure/G1",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/G6",
+      "targetPointer": "/savedClosure/G6",
+      "type": "string"
+    },
+    {
+      "source": "closeout",
+      "sourcePointer": "/newCustodyRows",
+      "targetPointer": "/savedClosure/newCustodyRows",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/finalStorageObservation/allocatedBytes",
+      "targetPointer": "/savedStorageObservations/finalStorageObservation/allocatedBytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/finalStorageObservation/logicalBytes",
+      "targetPointer": "/savedStorageObservations/finalStorageObservation/logicalBytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/peakStageStorageObservation/allocatedBytes",
+      "targetPointer": "/savedStorageObservations/peakStageStorageObservation/allocatedBytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/peakStageStorageObservation/logicalBytes",
+      "targetPointer": "/savedStorageObservations/peakStageStorageObservation/logicalBytes",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/collector.stdout/bytes",
+      "targetPointer": "/executionOutputIdentities/collectorStdout/bytes",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/collector.stdout/sha256",
+      "targetPointer": "/executionOutputIdentities/collectorStdout/sha256",
+      "type": "string"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/collector.stderr/bytes",
+      "targetPointer": "/executionOutputIdentities/collectorStderr/bytes",
+      "type": "number"
+    },
+    {
+      "source": "outer",
+      "sourcePointer": "/collector.stderr/sha256",
+      "targetPointer": "/executionOutputIdentities/collectorStderr/sha256",
+      "type": "string"
+    },
+    {
+      "source": "stdout",
+      "sourcePointer": "/receiptIdentity/bytes",
+      "targetPointer": "/executionOutputIdentities/receiptIdentityFromStdout/bytes",
+      "type": "number"
+    },
+    {
+      "source": "stdout",
+      "sourcePointer": "/receiptIdentity/sha256",
+      "targetPointer": "/executionOutputIdentities/receiptIdentityFromStdout/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/archivePath",
+      "targetPointer": "/census/candidates/0/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/bytes",
+      "targetPointer": "/census/candidates/0/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/sha256",
+      "targetPointer": "/census/candidates/0/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/encodingStatus",
+      "targetPointer": "/census/candidates/0/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/utf8Valid",
+      "targetPointer": "/census/candidates/0/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/evidenceClass",
+      "targetPointer": "/census/candidates/0/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/0/decodeFailure",
+      "targetPointer": "/census/candidates/0/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/archivePath",
+      "targetPointer": "/census/candidates/1/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/bytes",
+      "targetPointer": "/census/candidates/1/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/sha256",
+      "targetPointer": "/census/candidates/1/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/encodingStatus",
+      "targetPointer": "/census/candidates/1/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/utf8Valid",
+      "targetPointer": "/census/candidates/1/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/evidenceClass",
+      "targetPointer": "/census/candidates/1/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/1/decodeFailure",
+      "targetPointer": "/census/candidates/1/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/archivePath",
+      "targetPointer": "/census/candidates/2/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/bytes",
+      "targetPointer": "/census/candidates/2/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/sha256",
+      "targetPointer": "/census/candidates/2/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/encodingStatus",
+      "targetPointer": "/census/candidates/2/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/utf8Valid",
+      "targetPointer": "/census/candidates/2/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/evidenceClass",
+      "targetPointer": "/census/candidates/2/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/2/decodeFailure",
+      "targetPointer": "/census/candidates/2/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/archivePath",
+      "targetPointer": "/census/candidates/3/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/bytes",
+      "targetPointer": "/census/candidates/3/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/sha256",
+      "targetPointer": "/census/candidates/3/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/encodingStatus",
+      "targetPointer": "/census/candidates/3/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/utf8Valid",
+      "targetPointer": "/census/candidates/3/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/evidenceClass",
+      "targetPointer": "/census/candidates/3/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/3/decodeFailure",
+      "targetPointer": "/census/candidates/3/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/archivePath",
+      "targetPointer": "/census/candidates/4/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/bytes",
+      "targetPointer": "/census/candidates/4/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/sha256",
+      "targetPointer": "/census/candidates/4/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/encodingStatus",
+      "targetPointer": "/census/candidates/4/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/utf8Valid",
+      "targetPointer": "/census/candidates/4/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/evidenceClass",
+      "targetPointer": "/census/candidates/4/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/4/decodeFailure",
+      "targetPointer": "/census/candidates/4/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/archivePath",
+      "targetPointer": "/census/candidates/5/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/bytes",
+      "targetPointer": "/census/candidates/5/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/sha256",
+      "targetPointer": "/census/candidates/5/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/encodingStatus",
+      "targetPointer": "/census/candidates/5/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/utf8Valid",
+      "targetPointer": "/census/candidates/5/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/evidenceClass",
+      "targetPointer": "/census/candidates/5/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/5/decodeFailure",
+      "targetPointer": "/census/candidates/5/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/archivePath",
+      "targetPointer": "/census/candidates/6/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/bytes",
+      "targetPointer": "/census/candidates/6/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/sha256",
+      "targetPointer": "/census/candidates/6/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/encodingStatus",
+      "targetPointer": "/census/candidates/6/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/utf8Valid",
+      "targetPointer": "/census/candidates/6/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/evidenceClass",
+      "targetPointer": "/census/candidates/6/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/6/decodeFailure",
+      "targetPointer": "/census/candidates/6/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/archivePath",
+      "targetPointer": "/census/candidates/7/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/bytes",
+      "targetPointer": "/census/candidates/7/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/sha256",
+      "targetPointer": "/census/candidates/7/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/encodingStatus",
+      "targetPointer": "/census/candidates/7/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/utf8Valid",
+      "targetPointer": "/census/candidates/7/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/evidenceClass",
+      "targetPointer": "/census/candidates/7/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/7/decodeFailure",
+      "targetPointer": "/census/candidates/7/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/archivePath",
+      "targetPointer": "/census/candidates/8/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/bytes",
+      "targetPointer": "/census/candidates/8/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/sha256",
+      "targetPointer": "/census/candidates/8/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/encodingStatus",
+      "targetPointer": "/census/candidates/8/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/utf8Valid",
+      "targetPointer": "/census/candidates/8/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/evidenceClass",
+      "targetPointer": "/census/candidates/8/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/8/decodeFailure",
+      "targetPointer": "/census/candidates/8/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/archivePath",
+      "targetPointer": "/census/candidates/9/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/bytes",
+      "targetPointer": "/census/candidates/9/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/sha256",
+      "targetPointer": "/census/candidates/9/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/encodingStatus",
+      "targetPointer": "/census/candidates/9/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/utf8Valid",
+      "targetPointer": "/census/candidates/9/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/evidenceClass",
+      "targetPointer": "/census/candidates/9/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/9/decodeFailure",
+      "targetPointer": "/census/candidates/9/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/archivePath",
+      "targetPointer": "/census/candidates/10/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/bytes",
+      "targetPointer": "/census/candidates/10/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/sha256",
+      "targetPointer": "/census/candidates/10/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/encodingStatus",
+      "targetPointer": "/census/candidates/10/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/utf8Valid",
+      "targetPointer": "/census/candidates/10/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/evidenceClass",
+      "targetPointer": "/census/candidates/10/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/10/decodeFailure",
+      "targetPointer": "/census/candidates/10/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/archivePath",
+      "targetPointer": "/census/candidates/11/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/bytes",
+      "targetPointer": "/census/candidates/11/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/sha256",
+      "targetPointer": "/census/candidates/11/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/encodingStatus",
+      "targetPointer": "/census/candidates/11/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/utf8Valid",
+      "targetPointer": "/census/candidates/11/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/evidenceClass",
+      "targetPointer": "/census/candidates/11/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/11/decodeFailure",
+      "targetPointer": "/census/candidates/11/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/archivePath",
+      "targetPointer": "/census/candidates/12/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/bytes",
+      "targetPointer": "/census/candidates/12/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/sha256",
+      "targetPointer": "/census/candidates/12/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/encodingStatus",
+      "targetPointer": "/census/candidates/12/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/utf8Valid",
+      "targetPointer": "/census/candidates/12/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/evidenceClass",
+      "targetPointer": "/census/candidates/12/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/12/decodeFailure",
+      "targetPointer": "/census/candidates/12/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/archivePath",
+      "targetPointer": "/census/candidates/13/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/bytes",
+      "targetPointer": "/census/candidates/13/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/sha256",
+      "targetPointer": "/census/candidates/13/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/encodingStatus",
+      "targetPointer": "/census/candidates/13/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/utf8Valid",
+      "targetPointer": "/census/candidates/13/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/evidenceClass",
+      "targetPointer": "/census/candidates/13/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/13/decodeFailure",
+      "targetPointer": "/census/candidates/13/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/archivePath",
+      "targetPointer": "/census/candidates/14/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/bytes",
+      "targetPointer": "/census/candidates/14/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/sha256",
+      "targetPointer": "/census/candidates/14/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/encodingStatus",
+      "targetPointer": "/census/candidates/14/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/utf8Valid",
+      "targetPointer": "/census/candidates/14/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/evidenceClass",
+      "targetPointer": "/census/candidates/14/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/14/decodeFailure",
+      "targetPointer": "/census/candidates/14/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/archivePath",
+      "targetPointer": "/census/candidates/15/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/bytes",
+      "targetPointer": "/census/candidates/15/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/sha256",
+      "targetPointer": "/census/candidates/15/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/encodingStatus",
+      "targetPointer": "/census/candidates/15/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/utf8Valid",
+      "targetPointer": "/census/candidates/15/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/evidenceClass",
+      "targetPointer": "/census/candidates/15/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/15/decodeFailure",
+      "targetPointer": "/census/candidates/15/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/archivePath",
+      "targetPointer": "/census/candidates/16/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/bytes",
+      "targetPointer": "/census/candidates/16/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/sha256",
+      "targetPointer": "/census/candidates/16/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/encodingStatus",
+      "targetPointer": "/census/candidates/16/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/utf8Valid",
+      "targetPointer": "/census/candidates/16/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/evidenceClass",
+      "targetPointer": "/census/candidates/16/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/16/decodeFailure",
+      "targetPointer": "/census/candidates/16/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/archivePath",
+      "targetPointer": "/census/candidates/17/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/bytes",
+      "targetPointer": "/census/candidates/17/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/sha256",
+      "targetPointer": "/census/candidates/17/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/encodingStatus",
+      "targetPointer": "/census/candidates/17/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/utf8Valid",
+      "targetPointer": "/census/candidates/17/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/evidenceClass",
+      "targetPointer": "/census/candidates/17/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/17/decodeFailure",
+      "targetPointer": "/census/candidates/17/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/archivePath",
+      "targetPointer": "/census/candidates/18/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/bytes",
+      "targetPointer": "/census/candidates/18/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/sha256",
+      "targetPointer": "/census/candidates/18/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/encodingStatus",
+      "targetPointer": "/census/candidates/18/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/utf8Valid",
+      "targetPointer": "/census/candidates/18/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/evidenceClass",
+      "targetPointer": "/census/candidates/18/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/18/decodeFailure",
+      "targetPointer": "/census/candidates/18/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/archivePath",
+      "targetPointer": "/census/candidates/19/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/bytes",
+      "targetPointer": "/census/candidates/19/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/sha256",
+      "targetPointer": "/census/candidates/19/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/encodingStatus",
+      "targetPointer": "/census/candidates/19/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/utf8Valid",
+      "targetPointer": "/census/candidates/19/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/evidenceClass",
+      "targetPointer": "/census/candidates/19/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/19/decodeFailure",
+      "targetPointer": "/census/candidates/19/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/archivePath",
+      "targetPointer": "/census/candidates/20/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/bytes",
+      "targetPointer": "/census/candidates/20/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/sha256",
+      "targetPointer": "/census/candidates/20/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/encodingStatus",
+      "targetPointer": "/census/candidates/20/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/utf8Valid",
+      "targetPointer": "/census/candidates/20/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/evidenceClass",
+      "targetPointer": "/census/candidates/20/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/20/decodeFailure",
+      "targetPointer": "/census/candidates/20/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/archivePath",
+      "targetPointer": "/census/candidates/21/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/bytes",
+      "targetPointer": "/census/candidates/21/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/sha256",
+      "targetPointer": "/census/candidates/21/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/encodingStatus",
+      "targetPointer": "/census/candidates/21/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/utf8Valid",
+      "targetPointer": "/census/candidates/21/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/evidenceClass",
+      "targetPointer": "/census/candidates/21/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/21/decodeFailure",
+      "targetPointer": "/census/candidates/21/decodeFailure",
+      "type": "null"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/archivePath",
+      "targetPointer": "/census/candidates/22/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/bytes",
+      "targetPointer": "/census/candidates/22/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/sha256",
+      "targetPointer": "/census/candidates/22/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/encodingStatus",
+      "targetPointer": "/census/candidates/22/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/utf8Valid",
+      "targetPointer": "/census/candidates/22/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/evidenceClass",
+      "targetPointer": "/census/candidates/22/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/encoding",
+      "targetPointer": "/census/candidates/22/decodeFailure/encoding",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/end",
+      "targetPointer": "/census/candidates/22/decodeFailure/end",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/message",
+      "targetPointer": "/census/candidates/22/decodeFailure/message",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/reason",
+      "targetPointer": "/census/candidates/22/decodeFailure/reason",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/start",
+      "targetPointer": "/census/candidates/22/decodeFailure/start",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/22/decodeFailure/type",
+      "targetPointer": "/census/candidates/22/decodeFailure/type",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/archivePath",
+      "targetPointer": "/census/candidates/23/archivePath",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/bytes",
+      "targetPointer": "/census/candidates/23/bytes",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/sha256",
+      "targetPointer": "/census/candidates/23/sha256",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/encodingStatus",
+      "targetPointer": "/census/candidates/23/encodingStatus",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/utf8Valid",
+      "targetPointer": "/census/candidates/23/utf8Valid",
+      "type": "boolean"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/evidenceClass",
+      "targetPointer": "/census/candidates/23/evidenceClass",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/encoding",
+      "targetPointer": "/census/candidates/23/decodeFailure/encoding",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/end",
+      "targetPointer": "/census/candidates/23/decodeFailure/end",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/message",
+      "targetPointer": "/census/candidates/23/decodeFailure/message",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/reason",
+      "targetPointer": "/census/candidates/23/decodeFailure/reason",
+      "type": "string"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/start",
+      "targetPointer": "/census/candidates/23/decodeFailure/start",
+      "type": "number"
+    },
+    {
+      "source": "receipt",
+      "sourcePointer": "/noticeFiles/23/decodeFailure/type",
+      "targetPointer": "/census/candidates/23/decodeFailure/type",
+      "type": "string"
+    }
+  ]
+}

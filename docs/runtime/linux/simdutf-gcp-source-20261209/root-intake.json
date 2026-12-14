@@ -1,0 +1,303 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 4643,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "f71dc50720c561011a53f77ea44a5c853b65d9db"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/README.md",
+      "sha256": "3c24476a5eb172e4ac821a37b3b63b1877ed4ed97f792429f72567901dd0ae40"
+    },
+    {
+      "bytes": 9518,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "1bd403b777ed01d96c01c1f5e268b471993d4664"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/authenticator-delta.patch",
+      "sha256": "3c962017c1522bb8fd17b8aca5f2d4b68f22f925573f652286b2de9d52078368"
+    },
+    {
+      "bytes": 38059,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "57606add4c78d71cb6abacb1553bd2321a2a5dca"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/collect_simdutf_source.py",
+      "sha256": "79cfa9c3f0fc4c9e225611d531b59dccfc556532cb4e58687a07629d9f9600e8"
+    },
+    {
+      "bytes": 13681,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "e4d20db9cc7e35d9498ac764e1ff3006c089762f"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/collector-delta.patch",
+      "sha256": "34a6ad2e34660d731ac2e7f8e3a892feb82dbed975d4b9f41b186b76bd0037db"
+    },
+    {
+      "bytes": 2737,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "e895c063399e6d0c423a86d9fbe37ed4c2a6c4f8"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/controlled-fixture-reuse.json",
+      "sha256": "ad6c4c9f63b4a908c7770392139c8f27d75aa39af1e9981db0ebce8e940ccd8f"
+    },
+    {
+      "bytes": 2549,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "efafa4db83da161bd962ea2827ab34d687e10673"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/fixed-source-policy.json",
+      "sha256": "484b10cbe3e5ef0b640353c9e974229d4afee09b4733401dacf59874d22dba9b"
+    },
+    {
+      "bytes": 5228,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "cdfd0b76efc92de0280b4aa415b6786946149022"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/historical-metadata.json",
+      "sha256": "bf754ac415883afe6a4ff23b563b86bc6beb0b52c16be72d3d62c16d6442d544"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 2216,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "e47c62524beecfd4a84e0640842976f00988911a"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/manifest.json",
+      "sha256": "36fcc430240761787b40feae4057090b088873f3f5bbcfe80c6a34c03295d863"
+    },
+    {
+      "bytes": 8087,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "0ab2fd413b81be78bb7036bbf971e8739388a32a"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/plan.json",
+      "sha256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591"
+    },
+    {
+      "bytes": 2725,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "be3e572633c56792ac42dc8c5c0271246640efe3"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/reference-bindings.json",
+      "sha256": "6cf78ee66b3f09884ae857b9cd8fc9bc6f06fd3f159f270bd62b43a59e670c70"
+    },
+    {
+      "bytes": 5471,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "810dba5f4ca1a18ece2f74ec929472ab5872bd18"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/source-bindings.json",
+      "sha256": "3aafdd87968252de828d2a4bcb2b12901c2d7193d6a7426f81cf812102ba5346"
+    },
+    {
+      "bytes": 68789,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "683171017a38cc0f4ec2c7fd905071ea78342e53"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/source-reuse-analysis.json",
+      "sha256": "47fe1054c1fa98d78a055e15a77e6297d38f5215d6becefe62d134853181015a"
+    },
+    {
+      "bytes": 4269,
+      "origin": {
+        "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+        "gitBlobID": "12819907704d4ef6ae9bf6ecb3eaa35363f91dcd"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/source-scope.json",
+      "sha256": "fbd6d80768f78c1690ba23c5af8360aacc5c0dbafbabe72b1bd2e5d0c3ff32cb"
+    },
+    {
+      "bytes": 421,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/independent-review/manifest.json",
+      "sha256": "01237611f1b416767746d2a75ab1124f24e4ad3da030ced08cee12f305c46d07"
+    },
+    {
+      "bytes": 24732,
+      "origin": {
+        "safeIndependentResultReview": "simdutf-gcp-source-review.json"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/independent-review/simdutf-gcp-source-review.json",
+      "sha256": "fc65125e0a0e329d5ae019a41a11548350f826f873af1368668753f222527d1a"
+    },
+    {
+      "bytes": 2920,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/gcp-outer-source/bindings.json",
+      "sha256": "64c4920e35444e8b5b5324e543f123653745eeffd3f098dd3f9ac2be659dba55"
+    },
+    {
+      "bytes": 1335,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/gcp-outer-source/lineage.json",
+      "sha256": "b58d3c070d1e17095efbf39f271d0398ade8b7ac3cf60ca69a926442b20c3c8a"
+    },
+    {
+      "bytes": 1337,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/gcp-outer-source/manifest.json",
+      "sha256": "748ace262586a1b7f25be426bde82cd8cf295be6acd860a7c1e9c551202d72ac"
+    },
+    {
+      "bytes": 437,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/gcp-outer-source/no-run-qualification.json",
+      "sha256": "ab68e3bf36f6b31c991e28152910c9a4735256a4aa36e97ae1685f2847da1559"
+    },
+    {
+      "bytes": 2489,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/gcp-outer-source/plan.json",
+      "sha256": "5532a8dfaa150377717e3cb4c17f899c5a29bce78b919e8c91122a37ea7e7339"
+    },
+    {
+      "bytes": 429,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/gcp-outer-source/preparation.json",
+      "sha256": "fdb2e86ac2d81dccaaa32a941409a5d2fc915aa08c0e890af8226e44d2492557"
+    },
+    {
+      "bytes": 2092,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/gcp-outer-source/reuse-analysis.json",
+      "sha256": "e4f2c2693b3c881f3dab6e334d89747d1fc13122500e64358fa16ce56dbc5230"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "fc65125e0a0e329d5ae019a41a11548350f826f873af1368668753f222527d1a",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "d6661377764bf36f787e95807b0c411c6ea7945b",
+  "payloadBytes": 219590,
+  "payloadFiles": 23,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T17:02:47.905778+00:00",
+  "reviewFindings": [
+    {
+      "disposition": "Retained exact independent peer erratum; no collector defect or runtime correction claimed",
+      "finding": {
+        "erratum": "For this frozen simdutf profile, the eight listed descriptive keys refer to simdutf. Their original Simdjson spellings remain unchanged in the source. The contained identities, the actual runtime source selection and the absence of new simdutf execution are independently established in this report; none of these keys supplies an operative check or approval.",
+        "exactPointers": [
+          "controlled-fixture-reuse.json/independentSourceReviewRequiredForSimdjsonDeclarationRootAndRedirectBindings",
+          "controlled-fixture-reuse.json/newSimdjsonMethodsAuthored",
+          "controlled-fixture-reuse.json/newSimdjsonMethodsExecuted",
+          "historical-metadata.json/newSimdjsonFirstActualOperationPerformed",
+          "historical-metadata.json/originalLedgerSimdjsonCustodyLabelsRemainHistorical",
+          "historical-metadata.json/originalSimdjsonFixed32RowUnchanged",
+          "plan.json/newSimdjsonTransferNeedsDistinctRootBinding",
+          "source-bindings.json/futureSimdjsonTransferIsDistinctIncremental"
+        ],
+        "finding": "Eight current-profile descriptive JSON keys still use the inherited Simdjson name. Their values and selected row bodies describe simdutf; all runtime inputs, authenticator, unit and success-status identities are simdutf.",
+        "id": "SIMDUTF-METADATA-001",
+        "meaning": "This is a source-metadata attribution defect. It does not alter a collector predicate, request, checksum, byte limit or source selection.",
+        "rootDecision": "Root may retain this explicit source-attribution erratum or request a distinct metadata-only successor. This review neither rewrites the source nor treats the inherited keys as evidence of simdjson execution or authorization.",
+        "runtimeRead": false,
+        "severity": "NON_RUNTIME_ATTRIBUTION",
+        "status": "EXPLICIT_NON_RUNTIME_PEER_ERRATUM"
+      },
+      "scope": "Non-runtime descriptive metadata only"
+    }
+  ],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualArchiveCollection": "NOT_RUN",
+    "collectorSHA256": "79cfa9c3f0fc4c9e225611d531b59dccfc556532cb4e58687a07629d9f9600e8",
+    "combinedOuterSourceReviewCanonicalPath": "docs/runtime/linux/ada-gcp-source-20261209/four-profile-outer-review/four-new-gcp-outers-source-review.json",
+    "combinedOuterSourceReviewSHA256": "fca442ede44912019440b39ea9f5565398ac7ca0a757bd5dfaf962568382278b",
+    "fixedEightTipTransferUnchanged": true,
+    "futureGCPAuthorityAndExactPeerStagingStillRequired": true,
+    "metadataAttributionErratum": {
+      "erratum": "For this frozen simdutf profile, the eight listed descriptive keys refer to simdutf. Their original Simdjson spellings remain unchanged in the source. The contained identities, the actual runtime source selection and the absence of new simdutf execution are independently established in this report; none of these keys supplies an operative check or approval.",
+      "exactPointers": [
+        "controlled-fixture-reuse.json/independentSourceReviewRequiredForSimdjsonDeclarationRootAndRedirectBindings",
+        "controlled-fixture-reuse.json/newSimdjsonMethodsAuthored",
+        "controlled-fixture-reuse.json/newSimdjsonMethodsExecuted",
+        "historical-metadata.json/newSimdjsonFirstActualOperationPerformed",
+        "historical-metadata.json/originalLedgerSimdjsonCustodyLabelsRemainHistorical",
+        "historical-metadata.json/originalSimdjsonFixed32RowUnchanged",
+        "plan.json/newSimdjsonTransferNeedsDistinctRootBinding",
+        "source-bindings.json/futureSimdjsonTransferIsDistinctIncremental"
+      ],
+      "finding": "Eight current-profile descriptive JSON keys still use the inherited Simdjson name. Their values and selected row bodies describe simdutf; all runtime inputs, authenticator, unit and success-status identities are simdutf.",
+      "id": "SIMDUTF-METADATA-001",
+      "meaning": "This is a source-metadata attribution defect. It does not alter a collector predicate, request, checksum, byte limit or source selection.",
+      "rootDecision": "Root may retain this explicit source-attribution erratum or request a distinct metadata-only successor. This review neither rewrites the source nor treats the inherited keys as evidence of simdjson execution or authorization.",
+      "runtimeRead": false,
+      "severity": "NON_RUNTIME_ATTRIBUTION",
+      "status": "EXPLICIT_NON_RUNTIME_PEER_ERRATUM"
+    },
+    "newCustodyRows": 0,
+    "newOuterSHA256": "db045339e1256130609f6b61dbd19b48d4d4ac33a43354aaf6c76d18408094e7",
+    "offlineReferenceControlsResult": "SEPARATE_RECORD; no execution acceptance conferred by source intake",
+    "originalFailedAndNotRunOperationsUnchanged": true,
+    "originalGCPOuterSHA256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2",
+    "originalOuterBehaviorUnchanged": true,
+    "originalUNIT7OuterSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "physicalOrDistributionAcceptance": false,
+    "planSHA256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591",
+    "redirectTargetObserved": false,
+    "rootArchiveHypothesisObserved": false,
+    "scope": "Frozen original-source adaptation and safe independent source review; no collector/archive/transfer execution or new source-custody row",
+    "sourceHead": "469e631adece321619d2235dc88f7c9beaa455d0",
+    "sourceOrigin": "Original strict Pip collector ed43d62b, unchanged transport/inspector helpers with fixed profile authentication and literals",
+    "sourcePeerDisposition": "NO_BLOCKING_COLLECTOR_FINDINGS_WITH_EXPLICIT_METADATA_ATTRIBUTION_ERRATUM"
+  },
+  "schema": 1,
+  "sourceCommit": "469e631adece321619d2235dc88f7c9beaa455d0",
+  "sourceDirectParent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+  "sourceFiles": 14,
+  "status": "ROOT_RETAINED_FROZEN_SIMDUTF_SOURCE_AND_ORIGINAL_GCP_OUTER_NOT_EXECUTED",
+  "unresolved": 29
+}

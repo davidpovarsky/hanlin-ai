@@ -1,0 +1,861 @@
+{
+  "G0Approved": false,
+  "baseProjectionCommit": "1b53c301e43987c110c260b2e9bf6f62df1d5130",
+  "baseProjectionSHA256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4",
+  "combinedExactRecipeOrigins": 40,
+  "combinedInstalledPackagesWithExactRecipeReference": 56,
+  "distributionAllowed": false,
+  "existingExactRecipeOrigins": 2,
+  "historicalProjectionModified": false,
+  "legalClearance": false,
+  "newExactRecipeOrigins": 38,
+  "newlyCoveredInstalledPackages": 51,
+  "productAcceptance": false,
+  "recipes": [
+    {
+      "apiResponsePath": "run/requests/01-ada-main/response.body",
+      "aportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+      "installedPackages": [
+        "ada-libs"
+      ],
+      "lexicalObservationPath": "run/requests/01-ada-main/lexical-declarations.json",
+      "origin": "ada",
+      "recipeBytes": 1809,
+      "recipePath": "run/requests/01-ada-main/APKBUILD",
+      "recipeSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+      "responseReceiptPath": "run/requests/01-ada-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/01-ada-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/02-alpine-base-main/response.body",
+      "aportsCommit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+      "computedOrUnresolvedFields": [
+        "builddir"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "22551eb20a62237dede466037e104eb35c02b944",
+      "installedPackages": [
+        "alpine-release"
+      ],
+      "lexicalObservationPath": "run/requests/02-alpine-base-main/lexical-declarations.json",
+      "origin": "alpine-base",
+      "recipeBytes": 1526,
+      "recipePath": "run/requests/02-alpine-base-main/APKBUILD",
+      "recipeSHA256": "505180d42f7aceb900fe6f6f7f0063c0d5469b45c6f405dde3d4e7aa34aae666",
+      "responseReceiptPath": "run/requests/02-alpine-base-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/02-alpine-base-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/03-alpine-baselayout-main/response.body",
+      "aportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "depends",
+        "install",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+      "installedPackages": [
+        "alpine-baselayout",
+        "alpine-baselayout-data"
+      ],
+      "lexicalObservationPath": "run/requests/03-alpine-baselayout-main/lexical-declarations.json",
+      "origin": "alpine-baselayout",
+      "recipeBytes": 8642,
+      "recipePath": "run/requests/03-alpine-baselayout-main/APKBUILD",
+      "recipeSHA256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f",
+      "responseReceiptPath": "run/requests/03-alpine-baselayout-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/03-alpine-baselayout-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/04-alpine-keys-main/response.body",
+      "aportsCommit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+      "computedOrUnresolvedFields": [
+        "builddir"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "ce73c58e12d1687ca50e27c962c159aaf99e6180",
+      "installedPackages": [
+        "alpine-keys"
+      ],
+      "lexicalObservationPath": "run/requests/04-alpine-keys-main/lexical-declarations.json",
+      "origin": "alpine-keys",
+      "recipeBytes": 5259,
+      "recipePath": "run/requests/04-alpine-keys-main/APKBUILD",
+      "recipeSHA256": "cb352e13b9e481b424763bd36d3afdb81ac308e508abed15eb7175530050bd3f",
+      "responseReceiptPath": "run/requests/04-alpine-keys-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/04-alpine-keys-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/05-bash-main/response.body",
+      "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "install",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "c4ddab566d6429d00afa2a10a8c9204e3b8977a4",
+      "installedPackages": [
+        "bash"
+      ],
+      "lexicalObservationPath": "run/requests/05-bash-main/lexical-declarations.json",
+      "origin": "bash",
+      "recipeBytes": 4832,
+      "recipePath": "run/requests/05-bash-main/APKBUILD",
+      "recipeSHA256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+      "responseReceiptPath": "run/requests/05-bash-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/05-bash-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/06-brotli-main/response.body",
+      "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "fc05f72e7cee892a5696413b25aae0604622e5bc",
+      "installedPackages": [
+        "brotli-libs"
+      ],
+      "lexicalObservationPath": "run/requests/06-brotli-main/lexical-declarations.json",
+      "origin": "brotli",
+      "recipeBytes": 2460,
+      "recipePath": "run/requests/06-brotli-main/APKBUILD",
+      "recipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+      "responseReceiptPath": "run/requests/06-brotli-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/06-brotli-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/07-bzip2-main/response.body",
+      "aportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "6e5ba04a7413a8b300d0c40d3528496181c219b6",
+      "installedPackages": [
+        "libbz2"
+      ],
+      "lexicalObservationPath": "run/requests/07-bzip2-main/lexical-declarations.json",
+      "origin": "bzip2",
+      "recipeBytes": 2540,
+      "recipePath": "run/requests/07-bzip2-main/APKBUILD",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "responseReceiptPath": "run/requests/07-bzip2-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/07-bzip2-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/08-c-ares-main/response.body",
+      "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "f3effc25ea65407d517e69bcf6fd835722691425",
+      "installedPackages": [
+        "c-ares"
+      ],
+      "lexicalObservationPath": "run/requests/08-c-ares-main/lexical-declarations.json",
+      "origin": "c-ares",
+      "recipeBytes": 1288,
+      "recipePath": "run/requests/08-c-ares-main/APKBUILD",
+      "recipeSHA256": "c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40",
+      "responseReceiptPath": "run/requests/08-c-ares-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/08-c-ares-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/09-ca-certificates-main/response.body",
+      "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "computedOrUnresolvedFields": [
+        "install",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "c76805bafbc2a5867c1fe67aa0437573022a36fd",
+      "installedPackages": [
+        "ca-certificates",
+        "ca-certificates-bundle"
+      ],
+      "lexicalObservationPath": "run/requests/09-ca-certificates-main/lexical-declarations.json",
+      "origin": "ca-certificates",
+      "recipeBytes": 2520,
+      "recipePath": "run/requests/09-ca-certificates-main/APKBUILD",
+      "recipeSHA256": "7b35fb8e11790105578f47d57a3b22831227b0d8ad7d064e575bad146023f3da",
+      "responseReceiptPath": "run/requests/09-ca-certificates-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/09-ca-certificates-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/10-curl-main/response.body",
+      "aportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+      "computedOrUnresolvedFields": [
+        "provides",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "925998a08d860b6b8e85d568776c5a6ced0754ae",
+      "installedPackages": [
+        "libcurl"
+      ],
+      "lexicalObservationPath": "run/requests/10-curl-main/lexical-declarations.json",
+      "origin": "curl",
+      "recipeBytes": 7759,
+      "recipePath": "run/requests/10-curl-main/APKBUILD",
+      "recipeSHA256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f",
+      "responseReceiptPath": "run/requests/10-curl-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/10-curl-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/11-expat-main/response.body",
+      "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "26e072120af3cc5bade88ce27ff73d9d07bd0511",
+      "installedPackages": [
+        "libexpat"
+      ],
+      "lexicalObservationPath": "run/requests/11-expat-main/lexical-declarations.json",
+      "origin": "expat",
+      "recipeBytes": 2750,
+      "recipePath": "run/requests/11-expat-main/APKBUILD",
+      "recipeSHA256": "639f1221c09ac2f3598cd8b4497c78be21a9e20ce671b298becf8531473ddf57",
+      "responseReceiptPath": "run/requests/11-expat-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/11-expat-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/12-gcc-main/response.body",
+      "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "depends",
+        "pkgname",
+        "source"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "8e27e6558695d60f8cdcf69076be611f94f50e93",
+      "installedPackages": [
+        "libgcc",
+        "libstdc++"
+      ],
+      "lexicalObservationPath": "run/requests/12-gcc-main/lexical-declarations.json",
+      "origin": "gcc",
+      "recipeBytes": 32262,
+      "recipePath": "run/requests/12-gcc-main/APKBUILD",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "responseReceiptPath": "run/requests/12-gcc-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/12-gcc-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/13-git-main/response.body",
+      "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "4c92b895f1d5facd4cbc4d87328ce56158ca8234",
+      "installedPackages": [
+        "git",
+        "git-init-template"
+      ],
+      "lexicalObservationPath": "run/requests/13-git-main/lexical-declarations.json",
+      "origin": "git",
+      "recipeBytes": 9624,
+      "recipePath": "run/requests/13-git-main/APKBUILD",
+      "recipeSHA256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02",
+      "responseReceiptPath": "run/requests/13-git-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/13-git-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/14-hdrhistogram-c-main/response.body",
+      "aportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "35f34e70f78d20d49b1f3ff72d3d830c69c9cf99",
+      "installedPackages": [
+        "hdrhistogram-c"
+      ],
+      "lexicalObservationPath": "run/requests/14-hdrhistogram-c-main/lexical-declarations.json",
+      "origin": "hdrhistogram-c",
+      "recipeBytes": 1107,
+      "recipePath": "run/requests/14-hdrhistogram-c-main/APKBUILD",
+      "recipeSHA256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0",
+      "responseReceiptPath": "run/requests/14-hdrhistogram-c-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/14-hdrhistogram-c-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/15-icu-main/response.body",
+      "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "install",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+      "installedPackages": [
+        "icu-data-full",
+        "icu-libs"
+      ],
+      "lexicalObservationPath": "run/requests/15-icu-main/lexical-declarations.json",
+      "origin": "icu",
+      "recipeBytes": 5009,
+      "recipePath": "run/requests/15-icu-main/APKBUILD",
+      "recipeSHA256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54",
+      "responseReceiptPath": "run/requests/15-icu-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/15-icu-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/16-libffi-main/response.body",
+      "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "197d9b802b984b91513d7b243e7d39566ac9e3da",
+      "installedPackages": [
+        "libffi"
+      ],
+      "lexicalObservationPath": "run/requests/16-libffi-main/lexical-declarations.json",
+      "origin": "libffi",
+      "recipeBytes": 1501,
+      "recipePath": "run/requests/16-libffi-main/APKBUILD",
+      "recipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "responseReceiptPath": "run/requests/16-libffi-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/16-libffi-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/17-libidn2-main/response.body",
+      "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "f83f454aa58d2c05fefb0b55f6fe65d5a6765b45",
+      "installedPackages": [
+        "libidn2"
+      ],
+      "lexicalObservationPath": "run/requests/17-libidn2-main/lexical-declarations.json",
+      "origin": "libidn2",
+      "recipeBytes": 1132,
+      "recipePath": "run/requests/17-libidn2-main/APKBUILD",
+      "recipeSHA256": "b10c820249ffdf9eea4864bee27618a56163a297f06708362203d553de54a34a",
+      "responseReceiptPath": "run/requests/17-libidn2-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/17-libidn2-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/18-libpsl-main/response.body",
+      "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "6102c2ba86d7ed7182873631307be5f8501f90ae",
+      "installedPackages": [
+        "libpsl"
+      ],
+      "lexicalObservationPath": "run/requests/18-libpsl-main/lexical-declarations.json",
+      "origin": "libpsl",
+      "recipeBytes": 1146,
+      "recipePath": "run/requests/18-libpsl-main/APKBUILD",
+      "recipeSHA256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad",
+      "responseReceiptPath": "run/requests/18-libpsl-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/18-libpsl-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/19-libunistring-main/response.body",
+      "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "007ad0c05a8c9c7f118f7d4b0dd3797adc5ab452",
+      "installedPackages": [
+        "libunistring"
+      ],
+      "lexicalObservationPath": "run/requests/19-libunistring-main/lexical-declarations.json",
+      "origin": "libunistring",
+      "recipeBytes": 926,
+      "recipePath": "run/requests/19-libunistring-main/APKBUILD",
+      "recipeSHA256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa",
+      "responseReceiptPath": "run/requests/19-libunistring-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/19-libunistring-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/20-llhttp-main/response.body",
+      "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "5df9e330bba972df04e666da4ee70ffb870dc7b6",
+      "installedPackages": [
+        "llhttp"
+      ],
+      "lexicalObservationPath": "run/requests/20-llhttp-main/lexical-declarations.json",
+      "origin": "llhttp",
+      "recipeBytes": 1054,
+      "recipePath": "run/requests/20-llhttp-main/APKBUILD",
+      "recipeSHA256": "759783a4fd17c5af180221f7a47a755cb7e68a1a1f879befeab7ea6e2b3c238c",
+      "responseReceiptPath": "run/requests/20-llhttp-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/20-llhttp-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/21-mpdecimal-main/response.body",
+      "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "b6ccc73cf45463586ec9e1cd63352f50886de1fc",
+      "installedPackages": [
+        "mpdecimal"
+      ],
+      "lexicalObservationPath": "run/requests/21-mpdecimal-main/lexical-declarations.json",
+      "origin": "mpdecimal",
+      "recipeBytes": 947,
+      "recipePath": "run/requests/21-mpdecimal-main/APKBUILD",
+      "recipeSHA256": "3838e02aad7a5984e8c1296c3741ac4f82e643d24bbc1aade02288b600d62bb7",
+      "responseReceiptPath": "run/requests/21-mpdecimal-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/21-mpdecimal-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/22-musl-main/response.body",
+      "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+      "installedPackages": [
+        "musl",
+        "musl-utils"
+      ],
+      "lexicalObservationPath": "run/requests/22-musl-main/lexical-declarations.json",
+      "origin": "musl",
+      "recipeBytes": 7092,
+      "recipePath": "run/requests/22-musl-main/APKBUILD",
+      "recipeSHA256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06",
+      "responseReceiptPath": "run/requests/22-musl-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/22-musl-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/23-ncurses-main/response.body",
+      "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "22040a534041560838810d4cc04f37d09e280666",
+      "installedPackages": [
+        "libncursesw",
+        "libpanelw",
+        "ncurses-terminfo-base"
+      ],
+      "lexicalObservationPath": "run/requests/23-ncurses-main/lexical-declarations.json",
+      "origin": "ncurses",
+      "recipeBytes": 4624,
+      "recipePath": "run/requests/23-ncurses-main/APKBUILD",
+      "recipeSHA256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+      "responseReceiptPath": "run/requests/23-ncurses-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/23-ncurses-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/24-nghttp2-main/response.body",
+      "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "4854a8dd12e88a6e6672f663b55b9f31d015a9ac",
+      "installedPackages": [
+        "nghttp2-libs"
+      ],
+      "lexicalObservationPath": "run/requests/24-nghttp2-main/lexical-declarations.json",
+      "origin": "nghttp2",
+      "recipeBytes": 1909,
+      "recipePath": "run/requests/24-nghttp2-main/APKBUILD",
+      "recipeSHA256": "4211a7593ef71e0f1461a79e0289856d724174013e1d92c875bb29a2687ab1eb",
+      "responseReceiptPath": "run/requests/24-nghttp2-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/24-nghttp2-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/25-nodejs-main/response.body",
+      "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "install",
+        "provides",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+      "installedPackages": [
+        "nodejs"
+      ],
+      "lexicalObservationPath": "run/requests/25-nodejs-main/lexical-declarations.json",
+      "origin": "nodejs",
+      "recipeBytes": 14119,
+      "recipePath": "run/requests/25-nodejs-main/APKBUILD",
+      "recipeSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+      "responseReceiptPath": "run/requests/25-nodejs-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/25-nodejs-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/26-npm-community/response.body",
+      "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+      "installedPackages": [
+        "npm"
+      ],
+      "lexicalObservationPath": "run/requests/26-npm-community/lexical-declarations.json",
+      "origin": "npm",
+      "recipeBytes": 2979,
+      "recipePath": "run/requests/26-npm-community/APKBUILD",
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "responseReceiptPath": "run/requests/26-npm-community/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/26-npm-community/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/27-openssl-main/response.body",
+      "aportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "install",
+        "makedepends",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+      "installedPackages": [
+        "libcrypto3",
+        "libssl3"
+      ],
+      "lexicalObservationPath": "run/requests/27-openssl-main/lexical-declarations.json",
+      "origin": "openssl",
+      "recipeBytes": 7746,
+      "recipePath": "run/requests/27-openssl-main/APKBUILD",
+      "recipeSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+      "responseReceiptPath": "run/requests/27-openssl-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/27-openssl-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/28-pax-utils-main/response.body",
+      "aportsCommit": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "c06e49c648056caf964a15fdd4a1d3bbbdb3480f",
+      "installedPackages": [
+        "scanelf"
+      ],
+      "lexicalObservationPath": "run/requests/28-pax-utils-main/lexical-declarations.json",
+      "origin": "pax-utils",
+      "recipeBytes": 1571,
+      "recipePath": "run/requests/28-pax-utils-main/APKBUILD",
+      "recipeSHA256": "8731be0854ad4a44a34ceeb48adc769b3fa7c7cde001bc240601c5263367affa",
+      "responseReceiptPath": "run/requests/28-pax-utils-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/28-pax-utils-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/29-pcre2-main/response.body",
+      "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+      "computedOrUnresolvedFields": [
+        "makedepends",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "a6fc029f2fe909470eebfa97a1efe9969b0d4f84",
+      "installedPackages": [
+        "pcre2"
+      ],
+      "lexicalObservationPath": "run/requests/29-pcre2-main/lexical-declarations.json",
+      "origin": "pcre2",
+      "recipeBytes": 1871,
+      "recipePath": "run/requests/29-pcre2-main/APKBUILD",
+      "recipeSHA256": "49a612c42929ff12532525282be2e7bb2146b40321e170ca8c03ec6824de25be",
+      "responseReceiptPath": "run/requests/29-pcre2-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/29-pcre2-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/30-py3-pip-main/response.body",
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "provides",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "installedPackages": [
+        "py3-pip",
+        "py3-pip-pyc"
+      ],
+      "lexicalObservationPath": "run/requests/30-py3-pip-main/lexical-declarations.json",
+      "origin": "py3-pip",
+      "recipeBytes": 3697,
+      "recipePath": "run/requests/30-py3-pip-main/APKBUILD",
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "responseReceiptPath": "run/requests/30-py3-pip-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/30-py3-pip-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/31-python3-main/response.body",
+      "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "provides",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "67878f566044b54d994ce724643513ee48ad8029",
+      "installedPackages": [
+        "pyc",
+        "python3",
+        "python3-pyc",
+        "python3-pycache-pyc0"
+      ],
+      "lexicalObservationPath": "run/requests/31-python3-main/lexical-declarations.json",
+      "origin": "python3",
+      "recipeBytes": 8689,
+      "recipePath": "run/requests/31-python3-main/APKBUILD",
+      "recipeSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "responseReceiptPath": "run/requests/31-python3-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/31-python3-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/32-readline-main/response.body",
+      "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+      "installedPackages": [
+        "readline"
+      ],
+      "lexicalObservationPath": "run/requests/32-readline-main/lexical-declarations.json",
+      "origin": "readline",
+      "recipeBytes": 2415,
+      "recipePath": "run/requests/32-readline-main/APKBUILD",
+      "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "responseReceiptPath": "run/requests/32-readline-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/32-readline-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/33-simdjson-main/response.body",
+      "aportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+      "installedPackages": [
+        "simdjson"
+      ],
+      "lexicalObservationPath": "run/requests/33-simdjson-main/lexical-declarations.json",
+      "origin": "simdjson",
+      "recipeBytes": 1460,
+      "recipePath": "run/requests/33-simdjson-main/APKBUILD",
+      "recipeSHA256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4",
+      "responseReceiptPath": "run/requests/33-simdjson-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/33-simdjson-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/34-simdutf-main/response.body",
+      "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "6ff1e045a0965c19994abc5f1bc39bde2c881f59",
+      "installedPackages": [
+        "simdutf"
+      ],
+      "lexicalObservationPath": "run/requests/34-simdutf-main/lexical-declarations.json",
+      "origin": "simdutf",
+      "recipeBytes": 1578,
+      "recipePath": "run/requests/34-simdutf-main/APKBUILD",
+      "recipeSHA256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb",
+      "responseReceiptPath": "run/requests/34-simdutf-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/34-simdutf-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/35-sqlite-main/response.body",
+      "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+      "computedOrUnresolvedFields": [
+        "builddir",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "8e8d31c21bb22078a3cce37830d948e212cde0dd",
+      "installedPackages": [
+        "sqlite-libs"
+      ],
+      "lexicalObservationPath": "run/requests/35-sqlite-main/lexical-declarations.json",
+      "origin": "sqlite",
+      "recipeBytes": 2972,
+      "recipePath": "run/requests/35-sqlite-main/APKBUILD",
+      "recipeSHA256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd",
+      "responseReceiptPath": "run/requests/35-sqlite-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/35-sqlite-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/36-xz-main/response.body",
+      "aportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "82d7e3aa0632d1bc205f0990dde1f073d55fdb61",
+      "installedPackages": [
+        "xz-libs"
+      ],
+      "lexicalObservationPath": "run/requests/36-xz-main/lexical-declarations.json",
+      "origin": "xz",
+      "recipeBytes": 1571,
+      "recipePath": "run/requests/36-xz-main/APKBUILD",
+      "recipeSHA256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147",
+      "responseReceiptPath": "run/requests/36-xz-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/36-xz-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/37-zlib-main/response.body",
+      "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+      "computedOrUnresolvedFields": [
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "0a564069962027b16ec48ec2efd4747623be2642",
+      "installedPackages": [
+        "zlib"
+      ],
+      "lexicalObservationPath": "run/requests/37-zlib-main/lexical-declarations.json",
+      "origin": "zlib",
+      "recipeBytes": 989,
+      "recipePath": "run/requests/37-zlib-main/APKBUILD",
+      "recipeSHA256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+      "responseReceiptPath": "run/requests/37-zlib-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/37-zlib-main/authenticated-source.json"
+    },
+    {
+      "apiResponsePath": "run/requests/38-zstd-main/response.body",
+      "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "computedOrUnresolvedFields": [
+        "depends",
+        "source",
+        "subpackages"
+      ],
+      "correspondingSourceCompleteness": "NOT_ESTABLISHED",
+      "gitBlob": "cb44eab538e38ea1c42a46b0487c6dab7dce930d",
+      "installedPackages": [
+        "zstd-libs"
+      ],
+      "lexicalObservationPath": "run/requests/38-zstd-main/lexical-declarations.json",
+      "origin": "zstd",
+      "recipeBytes": 2820,
+      "recipePath": "run/requests/38-zstd-main/APKBUILD",
+      "recipeSHA256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4",
+      "responseReceiptPath": "run/requests/38-zstd-main/response-receipt.json",
+      "sourceArchivesAndSupportInputs": "NOT_FETCHED_BY_THIS_OPERATION",
+      "sourceIdentityPath": "run/requests/38-zstd-main/authenticated-source.json"
+    }
+  ],
+  "schema": 1,
+  "scope": "Official API bytes/ref/path/SHA/Git-blob custody; not an independently reconstructed commit-tree proof, complete corresponding source, deterministic APK rebuild or legal conclusion.",
+  "securityClearance": false,
+  "sourceControllerCommit": "dfd99be7194045e9860fd141df7d7475a39597da",
+  "sourceReviewSHA256": "4d21b144ac6ef638a5ebd8857e808cd0071b3377e94034d29784ff592c885ca0",
+  "status": "EXACT_RECIPE_CUSTODY_ADDED; SOURCE_ARCHIVE_AND_BUILD_CLOSURE_REMAIN_OPEN"
+}

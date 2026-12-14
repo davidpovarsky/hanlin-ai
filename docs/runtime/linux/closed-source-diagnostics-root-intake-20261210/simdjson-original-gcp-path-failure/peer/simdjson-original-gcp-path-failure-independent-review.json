@@ -1,0 +1,265 @@
+{
+  "actions": {
+    "GitNetworkAPIProcessResourceQueries": 0,
+    "canonicalOrAuthorMutations": 0,
+    "partialArchiveBodyHopTraceInventoryNoticePayloadReadsOrHashes": 0,
+    "sixSavedOriginalReads": 6,
+    "targetImportsTestsValidatorsAuthenticators": 0
+  },
+  "author": "quality_upstream",
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "addedByThisResultOrPeer": 0,
+    "basis": "Historical root-supplied context in the immutable author freeze; no new ledger query or reconstruction.",
+    "denominator": 266,
+    "futureCapChangeRetryFallbackOrDispatchAuthorized": false,
+    "legalBuildInputSignatureNativeProductDistributionAcceptance": false,
+    "qualifiedRows": 238,
+    "remainingRows": 28,
+    "rootCustodyAcceptance": false
+  },
+  "closure": {
+    "freshProcessQueryPerformed": false,
+    "limits": "Known owned leader/group observations only; no host-wide or arbitrary-descendant absence, cleanup, reclaimed capacity or new admission is inferred.",
+    "normalOwnedLeaderExitRecorded": true,
+    "releaseStatus": "Root-attributed RELEASED",
+    "signalsRecorded": 0,
+    "sourceAndPlanUnchangedRecorded": true,
+    "twoSavedKnownLeaderAndGroupAbsenceSamples": true
+  },
+  "decision": {
+    "actualOrCustodyAuthorizationGranted": false,
+    "authorCorrectionRequested": false,
+    "findings": [],
+    "rootSoleIntakeAndActualOwner": true
+  },
+  "independentCorrespondence": {
+    "additionalNumericTokens": {
+      "historicalRootCustodyContext": 4,
+      "schema": 1
+    },
+    "allMappedTypedValuesEqual": true,
+    "allSourceAndTargetNumericByteSpansAndLexemesEqual": true,
+    "copiedSubtreeLeafCoverageVerified": true,
+    "derivedMetadata": {
+      "chunkedTransferCodingRecorded": true,
+      "contentLengthFieldRetainedInReceipt": false,
+      "count": 2,
+      "scope": "Derived only from the saved receipt safe-header list; no complete wire-header or total-transfer-length inference. Raw header pairs remain private."
+    },
+    "numericMappings": 49,
+    "originalNativeNumericCounts": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 31,
+      "stdout": 32
+    },
+    "originalNativeNumericTokens": 87,
+    "outerStdoutAndStderrIdentitiesAgree": true,
+    "providerOutput": {
+      "allTypedValuesAndScalarSpellingsEqual": true,
+      "decodedIdentity": {
+        "bytes": 1834,
+        "sha256": "c3c822ba44f7186504ea434ca4bf69c2e18462a7e83cd1b4e581238791de7820"
+      },
+      "decodedStringIsDerivedNotAnAdditionalOriginalFile": true,
+      "numericPairsToOuter": 11,
+      "originalProviderEnvelopeNumericSpansChecked": 11,
+      "scalarPairsToOuter": 43
+    },
+    "publicOutcomeNumericTokens": 54,
+    "receiptStdout": {
+      "allTypedValuesAndRawTokensEqual": true,
+      "numericPairs": 31,
+      "originalSerializationsRemainDistinct": true,
+      "scalarPairs": 126,
+      "stdoutAddsOnlyBoundReceiptIdentity": true
+    },
+    "rootFiveExecutionRecordIdentitiesAgree": true,
+    "sourcePlanFailureAndExitBindingsAgree": true,
+    "typedMappings": 152,
+    "typedTypes": {
+      "boolean": 31,
+      "empty-array": 3,
+      "null": 3,
+      "number": 49,
+      "string": 66
+    }
+  },
+  "kind": "DIFFERENT_AUTHOR_SAVED_DATA_PEER",
+  "metadataReaderReuse": {
+    "authorOriginal13HelperRegionBoundAsInertSource": {
+      "bytes": 3347,
+      "definitions": 13,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "authorProjectorOrTargetImportedOrExecuted": false,
+    "independentDecoderFromPriorClosedPeer": {
+      "bytes": 3497,
+      "sha256": "206677502d048ba4eba258f4ca06baff94099bbbef33c303661f2702d27cdc5e"
+    },
+    "independentStandardDecoderCrossCheck": true
+  },
+  "privacy": {
+    "allFourPublicFilesChecked": true,
+    "hopTraceBodyRead": false,
+    "partialBodyArchiveInventoryNoticePayloadReadsOrHashes": 0,
+    "privateMaterial": [
+      "raw original execution records",
+      "raw header pairs and URL values present in those records",
+      "argv/environment/cwd",
+      "process/job/host/release identifiers",
+      "host free-space observation"
+    ],
+    "rawURLsLocationHeadersJWTSignatureOperationalValuesPublished": false,
+    "scope": "Safe receipt summaries retain fixed digests, timing lexemes and original recorded output counters; counters are not quotas, benchmarks or continuous capacity guarantees."
+  },
+  "privateInputBindings": {
+    "all18PrivateManifestPayloadsHashBound": true,
+    "authorPrivateManifest": {
+      "bytes": 3311,
+      "path": "private/manifest.json",
+      "sha256": "3df2b096c228ecc1da72a8110e42e6b6cad5d8b5ceea54a105bb3a7e82dcd81f"
+    },
+    "originalBytes": 19035,
+    "originalCount": 6,
+    "originalJSONReserialized": false,
+    "records": [
+      {
+        "bytes": 2465,
+        "id": "provider",
+        "sha256": "463c04f5282bf3c121a55364954e8e041a270d9db8277e6807b83741cd43ab59"
+      },
+      {
+        "bytes": 2187,
+        "id": "closeout",
+        "sha256": "2b2edb0c22ea77a3afb081544ca14b762cdf2406c33a9faa17f8edc89266beb0"
+      },
+      {
+        "bytes": 1995,
+        "id": "outer",
+        "sha256": "4626600a360c9d9da11718c607eb2e0218a79779bd140d3b0fcdaba5ead74eb5"
+      },
+      {
+        "bytes": 5867,
+        "id": "stdout",
+        "sha256": "6ab8c63a0c5b2e832a2d5a80e27d4665d862496ef465f21370ef55a8076cba30"
+      },
+      {
+        "bytes": 0,
+        "id": "stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 6521,
+        "id": "receipt",
+        "sha256": "0c35b4a0feb52bee466ca66cc62ce7a8737949a3dcd48ddff344ab9c59af0e04"
+      }
+    ],
+    "sixOriginalCopiesMatchExactSavedOriginals": true
+  },
+  "proofIdentities": {
+    "independentPrivateProof": {
+      "bytes": 111640,
+      "sha256": "cea03dfd286164ed54a7983badaf4eb588faa55248f68fae7ef24b12cfb486be"
+    },
+    "originalNumericCatalogue": {
+      "bytes": 18712,
+      "sha256": "e99a220dcf08a48833bf2b2514b1528e00333470c3dd643c55e5f0e1e8d1860d"
+    }
+  },
+  "recordedElapsedNumericLexemes": {
+    "hop0Elapsed": "0.28548044490162283",
+    "hop1Elapsed": "1.2320970869623125",
+    "outerElapsed": "2.0235703620128334",
+    "providerCreatedAt": "1796879063.5585756",
+    "providerDuration": "2.18",
+    "receiptElapsed": "1.743629866046831",
+    "receiptWorkElapsed": "1.6977781330933794"
+  },
+  "recordedResult": {
+    "GETAttempts": 2,
+    "archiveInspection": "NOT_REACHED",
+    "archiveMembersExtracted": 0,
+    "archiveRootObserved": false,
+    "failureMessage": "compressed cap reached without exact declared completion",
+    "failureType": "Refusal",
+    "gzipCRCAndLength": "NOT_REACHED",
+    "logicalInventoryAndNotices": "NOT_REACHED",
+    "newCustodyRows": 0,
+    "originalCapChanged": false,
+    "originalCompressedCapBytes": 8388608,
+    "outerExitCode": 1,
+    "partialPrefix": {
+      "completeEOFEstablished": false,
+      "digestMeaning": "Recorded SHA256 and SHA512 are partial-prefix metadata, not verification of the complete recipe archive.",
+      "qualifiedWholeArchive": false,
+      "recordedIdentity": {
+        "bytes": 8388608,
+        "sha256": "4c12719734cfe39663b1d9e7e85d2cbd35d78b04abb17e343cc82d54337e2dd5",
+        "sha512": "03462f6a38206b8eaecbb73100a68d474a7a04a4ff3c7b9264fef2101003d49cf27efe5ff20517997f62590f2d47a1d6047e60aa014ddddc688378c8bdab05f3"
+      }
+    },
+    "providerExitCode": 1,
+    "providerStatus": "failed",
+    "recordedStatuses": [
+      302,
+      200
+    ],
+    "redirectScope": "The original exact-location follow is recorded by receipt metadata. This peer neither opened the private hop trace nor inspected or contacted a destination.",
+    "redirectsFollowed": 1,
+    "retries": 0,
+    "sourceCustodyQualified": false,
+    "status": "FAILED",
+    "unreachedStageEvidenceType": "Explicit original root closed-operation attribution, consistent with the saved cap refusal; no new collector or payload execution.",
+    "wholeRecipeSHA512Comparison": "NOT_REACHED"
+  },
+  "reviewedAuthorFreeze": {
+    "bytes": 2281,
+    "sha256": "94206c989c1c82e14b690b7cac4b07cd78f97fe5948d34d1d42e1419d49d2b11"
+  },
+  "reviewedPublicBytes": 68663,
+  "reviewedPublicFiles": [
+    {
+      "bytes": 11347,
+      "path": "public/outcome.json",
+      "sha256": "6f3776e0ca3ca0630c02ba8c9e31e8dc949bde83e688c7c5b12f6bff6c65d2b1"
+    },
+    {
+      "bytes": 53118,
+      "path": "public/provenance.json",
+      "sha256": "66c859057227725dfa1df906837e4d0a0d296f5b4c21fa4b604548744c24975e"
+    },
+    {
+      "bytes": 3584,
+      "path": "public/simdjson-original-gcp-path-failure-author-review.json",
+      "sha256": "9d0d1bd4582c180d1e0e933d59785809f241fb9da78931925a9aea19a4a76981"
+    },
+    {
+      "bytes": 614,
+      "path": "public/manifest.json",
+      "sha256": "7ef10dbc7adb5584efc07c23a1f01ba680be38c2b6fca201d2a606627fcf2a7a"
+    }
+  ],
+  "reviewer": "upstream_gate",
+  "reviewerHistory": {
+    "authorMetadataStops": 0,
+    "description": "A reviewer-only source-byte proof initially included one extra separator newline before the review entry. All preceding data/privacy checks had passed. The first reader and traceback were preserved; a distinct corrected reader removed that separator and completed the proof. Author files and all data predicates were unchanged.",
+    "metadataStops": 1,
+    "originalOperationReplays": 0,
+    "sourceOrAuthorMutation": false
+  },
+  "schemaVersion": 1,
+  "scope": "Independent qualification of the frozen safe projection and its six saved originals only. The compressed-cap failure remains immutable, and the partial prefix gains no whole-archive, custody, legal or product acceptance.",
+  "sourceBindings": {
+    "collectorSHA256": "a0498b6616b42713c3c938d42412292deeeb82bd394b20ac5ebf66d23bb4517f",
+    "independentSourceReviewSHA256": "6505e67845743eea450bd0a29e501a2b671caf1bbe38124027a30fe3fda637ed",
+    "planSHA256": "7ef45b5506516bc3bbe83be83db3cbbf587c6133b81560f5a8e45647c3a62a26",
+    "sourceAndPlanUnchanged": true,
+    "sourceCommit": "6e950e327e2c5529a568ac9d8ce75cc7fc396fd1"
+  },
+  "state": "CLOSED_NO_BLOCKING_SAVED_DATA_FINDINGS"
+}

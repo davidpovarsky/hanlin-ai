@@ -1,0 +1,79 @@
+{
+  "scope": "filename-extension candidates only; no binary execution or nested archive extraction; not an exhaustive binary detector",
+  "candidate_modules": [
+    {
+      "module": "github.com/sagernet/gomobile",
+      "version": "v0.1.13",
+      "members": [
+        {
+          "path": "internal/binres/testdata/bootstrap.bin",
+          "bytes": 2416,
+          "sha256": "7ace9159dfa6b772f63e68b8ff9cb3b6ca357ad2c815ef01bd35e4ab85d662c8"
+        }
+      ]
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "members": [
+        {
+          "path": "internal/wintun/amd64/wintun.dll",
+          "bytes": 427552,
+          "sha256": "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce"
+        },
+        {
+          "path": "internal/wintun/arm/wintun.dll",
+          "bytes": 364552,
+          "sha256": "daad267411ecdc70a0535e274d2c3e9da3d0084bdac7662cb8424dd4a031b4d9"
+        },
+        {
+          "path": "internal/wintun/arm64/wintun.dll",
+          "bytes": 222488,
+          "sha256": "f7ba89005544be9d85231a9e0d5f23b2d15b3311667e2dad0debd344918a3f80"
+        },
+        {
+          "path": "internal/wintun/x86/wintun.dll",
+          "bytes": 550928,
+          "sha256": "d694fa46ab4cfebcb2632d094c7aa97278eef2f8052438621766d863ae98a931"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.47.0",
+      "members": [
+        {
+          "path": "windows/testdata/ev-signed-file.exe",
+          "bytes": 18152,
+          "sha256": "5d92ebb58e887fe05878ac8805bc125eb47916764678668cd8cbd4c092cd6667"
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/tools",
+      "version": "v0.40.0",
+      "members": [
+        {
+          "path": "go/gccgoexportdata/testdata/long.a",
+          "bytes": 802,
+          "sha256": "974ee9e45a4d2a537574bdf4ed0258cf7b514a51ce927b77f898fe601f582340"
+        },
+        {
+          "path": "go/gccgoexportdata/testdata/short.a",
+          "bytes": 710,
+          "sha256": "dcf24bf57de20aef049bf7899ab25239e3b7bcd07fa2760cc55cbe8f77785ad2"
+        },
+        {
+          "path": "go/internal/gccgoimporter/testdata/libimportsar.a",
+          "bytes": 9302,
+          "sha256": "6c174e63a8992d4de9de2d5aabf4f9179622f1c694cf8d07303fbd45f6984d49"
+        },
+        {
+          "path": "internal/gcimporter/testdata/versions/test_go1.20_u.a",
+          "bytes": 4288,
+          "sha256": "4be1225900c887798248dbd58ec87d045358bd764529b7c6aee5df6ab128a373"
+        }
+      ]
+    }
+  ]
+}

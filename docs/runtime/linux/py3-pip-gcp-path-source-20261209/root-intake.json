@@ -1,0 +1,169 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 2234,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "35eb0c0481a5ab9c5b4d6b6f0e926b44f325b93d"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/README.md",
+      "sha256": "c6cabee4ce4b85f4db5801bb24ed56c83a303e53eba1f0a462f02fd799c9dae3"
+    },
+    {
+      "bytes": 37786,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "2f7617eafacd4af227c98378b664d4197ce27411"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/collect_py3_pip_source.py",
+      "sha256": "bdd951dc901afc667206d69491b1b5ce484c698171f03105a89c6573c37e8412"
+    },
+    {
+      "bytes": 1512,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "c59a0e7a2239fa9ebfea27ea83958a9c177f985a"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "829e91fbda0ad0a3da1410d60c6a2f39580a418b699629dd78dba7c9904ef49d"
+    },
+    {
+      "bytes": 17392,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "d1d91fec7280d74a09af11b2378be5b15e4a4dcf"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/inherited-capacity-plan.json",
+      "sha256": "5a8893b3247d7ad11cfa1bff13fd84f61991359f106cb1eca3b3f42972b5e174"
+    },
+    {
+      "bytes": 695,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "fdbbf90d52eba765cba52cb701c104e9badaf0e7"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/lineage.json",
+      "sha256": "a851f0c57db6cf7cde7e2613c5e435c697c9b0cd8cabe5a30b4df28ec842a852"
+    },
+    {
+      "bytes": 1481,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "e6a7f6477f5bb73598bc9e992cf5e2e70b81553b"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/manifest.json",
+      "sha256": "370c3a3d55373a2b8bf57e2705a1884c524dffb499d854d6a176c331112071ca"
+    },
+    {
+      "bytes": 7811,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "c3d64cb633ca52bec8d08b9a9fbb8249ff6dc1d7"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/plan.json",
+      "sha256": "c9cd556962fe471449dc11f6a6b9e64c17aada67e810d75076e0693488edadcd"
+    },
+    {
+      "bytes": 2725,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "d6a5537daa583a1999afd09beb48e127faa5d884"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/reference-bindings.json",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    {
+      "bytes": 3553,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "078c248cd94db28e5e5798fc1b589b4ea28e7142"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/root-fixed-redirect-policy.json",
+      "sha256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6"
+    },
+    {
+      "bytes": 2647,
+      "origin": {
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "442f4ca88dc9567272b0d5337481df33d7db2849"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/source-reuse-analysis.json",
+      "sha256": "cf85d5b40fc8701a25aac563d20471d395e07be7681e97d725d99bdc0d593be7"
+    },
+    {
+      "bytes": 291,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/independent-review/manifest.json",
+      "sha256": "e83618176dcd03b0060ff81a58c4ff642640ebe7adb0a6f8c704ba43ff1b16a8"
+    },
+    {
+      "bytes": 12877,
+      "origin": {
+        "safeIndependentResultReview": "py3-pip-gcp-path-source-review.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/independent-review/py3-pip-gcp-path-source-review.json",
+      "sha256": "a3f8073ca9e6ef7f2a223c02f646d72ed886c81d33cf26b7a357371a0936413f"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "a3f8073ca9e6ef7f2a223c02f646d72ed886c81d33cf26b7a357371a0936413f",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+  "payloadBytes": 91004,
+  "payloadFiles": 12,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T13:56:11.140850+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualGCPGitTransferAndOuterAdmissionPending": true,
+    "actualRequests": 0,
+    "changedIdentityLiterals": 4,
+    "collectorSHA256": "bdd951dc901afc667206d69491b1b5ce484c698171f03105a89c6573c37e8412",
+    "compressedMiB": 32,
+    "expandedMiB": 256,
+    "extraMarginMiB": 64,
+    "fullInverseBytes": 37792,
+    "fullInverseSHA256": "d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245",
+    "importsUnchanged": 18,
+    "maximumGETs": 2,
+    "maximumRedirects": 1,
+    "missingObjectAutofetchForbiddenAtActualAdmission": true,
+    "newCustodyRows": 0,
+    "newTests": 0,
+    "onlyRuntimePlanOutputChanged": true,
+    "originalFullPlanRetained": true,
+    "originalRuntimePlanPaths": 12,
+    "ownedMiB": 384,
+    "planSHA256": "c9cd556962fe471449dc11f6a6b9e64c17aada67e810d75076e0693488edadcd",
+    "referenceBindingsAndPolicyExact": true,
+    "retries": 0,
+    "sharedRequestSeconds": 120,
+    "unchangedDefinitions": 16
+  },
+  "schema": 1,
+  "sourceCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+  "sourceDirectParent": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+  "sourceFiles": 10,
+  "status": "PIP_GCP_PATH_ONLY_SOURCE_AND_INDEPENDENT_PEER_RETAINED_NO_ACTUAL_DISPATCH",
+  "unresolved": 29
+}

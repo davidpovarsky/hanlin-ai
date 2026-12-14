@@ -1,0 +1,528 @@
+{
+  "actualImports": 0,
+  "allDefinitions": [
+    {
+      "byteIdentical": true,
+      "name": "Refusal",
+      "original": {
+        "bytes": 34,
+        "gitBlobID": "df22afd13e4644b2e5c88345a7c9115dbf7bac8c",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      "successor": {
+        "bytes": 34,
+        "gitBlobID": "df22afd13e4644b2e5c88345a7c9115dbf7bac8c",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "require",
+      "original": {
+        "bytes": 85,
+        "gitBlobID": "73bf8509cca71be16bff91aa6fac0b0f889a6acd",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      "successor": {
+        "bytes": 85,
+        "gitBlobID": "73bf8509cca71be16bff91aa6fac0b0f889a6acd",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "utc",
+      "original": {
+        "bytes": 78,
+        "gitBlobID": "b6e32250513f0024c7758bedd08f6bba4ef8ebb0",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      "successor": {
+        "bytes": 78,
+        "gitBlobID": "b6e32250513f0024c7758bedd08f6bba4ef8ebb0",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "sha",
+      "original": {
+        "bytes": 58,
+        "gitBlobID": "74054dcdd1e824476b4c0f18d4a6b172c2631fc1",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      "successor": {
+        "bytes": 58,
+        "gitBlobID": "74054dcdd1e824476b4c0f18d4a6b172c2631fc1",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "git_blob",
+      "original": {
+        "bytes": 106,
+        "gitBlobID": "10b5c2627f0dbc186eb7d1679d0d2816f9ea446e",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      "successor": {
+        "bytes": 106,
+        "gitBlobID": "10b5c2627f0dbc186eb7d1679d0d2816f9ea446e",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "git",
+      "original": {
+        "bytes": 283,
+        "gitBlobID": "dac30b1f6c08c7db4fed50f5e3b6af2c07c4e091",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      "successor": {
+        "bytes": 283,
+        "gitBlobID": "dac30b1f6c08c7db4fed50f5e3b6af2c07c4e091",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "read_blob",
+      "original": {
+        "bytes": 479,
+        "gitBlobID": "d3bb227d585e28fbb689380992737c37d3baff60",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      "successor": {
+        "bytes": 479,
+        "gitBlobID": "d3bb227d585e28fbb689380992737c37d3baff60",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "digest_file",
+      "original": {
+        "bytes": 443,
+        "gitBlobID": "3d44e658d4f98d66ebbec83e1d4952ef3128ff5b",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      "successor": {
+        "bytes": 443,
+        "gitBlobID": "3d44e658d4f98d66ebbec83e1d4952ef3128ff5b",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "write_json",
+      "original": {
+        "bytes": 305,
+        "gitBlobID": "c6fba2e3ab5d97114f9cf8493eb1f41d368b510c",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      "successor": {
+        "bytes": 305,
+        "gitBlobID": "c6fba2e3ab5d97114f9cf8493eb1f41d368b510c",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "storage_observation",
+      "original": {
+        "bytes": 809,
+        "gitBlobID": "f4a5b8c4cbe5936c858a4c68a50d972082bc3613",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      "successor": {
+        "bytes": 809,
+        "gitBlobID": "f4a5b8c4cbe5936c858a4c68a50d972082bc3613",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "safe_name",
+      "original": {
+        "bytes": 520,
+        "gitBlobID": "4881e0974363b28a6f7dd76f4ad22229051fe8a0",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      "successor": {
+        "bytes": 520,
+        "gitBlobID": "4881e0974363b28a6f7dd76f4ad22229051fe8a0",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "safe_link",
+      "original": {
+        "bytes": 456,
+        "gitBlobID": "d95413ab8b7a79d79f611e55db4eaf260023cd5a",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      "successor": {
+        "bytes": 456,
+        "gitBlobID": "d95413ab8b7a79d79f611e55db4eaf260023cd5a",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "physical_tar_inventory",
+      "original": {
+        "bytes": 1718,
+        "gitBlobID": "4f46fc5e6817b46ec2615fccab3eb81d981750f1",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      "successor": {
+        "bytes": 1718,
+        "gitBlobID": "4f46fc5e6817b46ec2615fccab3eb81d981750f1",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      }
+    },
+    {
+      "byteIdentical": true,
+      "name": "inspect_archive",
+      "original": {
+        "bytes": 6060,
+        "gitBlobID": "eac0af0e5d349e2e96a3824e68fb4eaa69d82a65",
+        "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      },
+      "successor": {
+        "bytes": 6060,
+        "gitBlobID": "eac0af0e5d349e2e96a3824e68fb4eaa69d82a65",
+        "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      }
+    },
+    {
+      "byteIdentical": false,
+      "name": "authenticate_references",
+      "original": {
+        "bytes": 8296,
+        "gitBlobID": "8956a1716f1ded117dd00fe67dee0dfdb0739bdd",
+        "sha256": "1fa669dbddc8dfc0d3e38e595cd423ec5a829e9c4922bec6f5b599ca38366417"
+      },
+      "successor": {
+        "bytes": 8507,
+        "gitBlobID": "8eb84aa6a75c1acc2fd188b1867edde997fb7bc0",
+        "sha256": "b546f2f3cb1beda8fe7e99680913c827506fdf792a8a60df9e4211202ffd42da"
+      }
+    },
+    {
+      "byteIdentical": false,
+      "name": "collect",
+      "original": {
+        "bytes": 10500,
+        "gitBlobID": "d646c6933613ce33a838870cff91df6580ac0799",
+        "sha256": "20ede51f6559555f6025b8931fcafee466446422f64ffb0497d98ec8a38de7fe"
+      },
+      "successor": {
+        "bytes": 10495,
+        "gitBlobID": "f72f4aed8e7573cc0ee92611e2cbbc0799f103e3",
+        "sha256": "95cae0e57b28276a74dc92a2fbcbf18e0308f621a039033f05f8dd4dc0f77ca7"
+      }
+    },
+    {
+      "byteIdentical": false,
+      "name": "main",
+      "original": {
+        "bytes": 5222,
+        "gitBlobID": "db76f3a40a20e4660e5be842c0fed55c8487b7b6",
+        "sha256": "3be91973b54c068dab8c884d6807250c783e9d2b6d4689628d327cbb61c1d102"
+      },
+      "successor": {
+        "bytes": 5213,
+        "gitBlobID": "fc3cebcc186001ac1f6bcd7ab22550bf49ffcd69",
+        "sha256": "c1a760918a52492f5264ad1893af03220bd0e6be3d50c964d51b8750c9b139b6"
+      }
+    }
+  ],
+  "allOriginalGlobalNumericCapsAndUnchangedAssignmentsIdentical": true,
+  "authenticatorChange": "Explicit structural specialization, not literal-only. Package/API/source/one-checksum bindings change; the original explicit-builddir guard becomes a pinned absence plus fixed unobserved root-policy guard.",
+  "baselineSource": {
+    "bytes": 37764,
+    "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+  },
+  "collectByteIdentical": false,
+  "collectChange": "Only the success receipt status identity; exact inverse restores all original collect bytes. Transport, checksum, inspection, failure and timing controls are unchanged.",
+  "collectControlAndNonStringASTUnchanged": true,
+  "collectWholeBytesEqualAfterSuccessStatusInverse": true,
+  "fixedGlobalAssignmentCount": 12,
+  "fixedGlobalAssignmentsChanged": [
+    "REPO",
+    "PREFIX",
+    "OUTPUT",
+    "REF_PREFIX",
+    "URL",
+    "HTTP_PATH",
+    "ARCHIVE_NAME",
+    "ROOT_NAME",
+    "ORIGINAL_VERSION",
+    "APORTS_REVISION",
+    "EXPECTED_SHA512",
+    "REDIRECT_TARGETS"
+  ],
+  "fullReverseExact": true,
+  "fullTransformationCount": 15,
+  "importCount": 18,
+  "importsByteAndASTIdentical": true,
+  "mainChange": "Only two collector-filename string sites and one unit string.",
+  "original14HelpersByteIdentical": true,
+  "redirectCandidateUnobserved": true,
+  "requestsExecuted": 0,
+  "restoredOriginalBytes": 37764,
+  "restoredOriginalGitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+  "restoredOriginalSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+  "runtimePlanTopLevelKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "redirectPolicy",
+    "referenceBindingsSHA256",
+    "url"
+  ],
+  "schema": 1,
+  "scope": "Static source specialization proof; no collector import or test execution.",
+  "sourcePolicyNoEvaluator": true,
+  "sourceRootHypothesisUnobserved": true,
+  "successfulReceiptStatus": "ORIGINAL_XZ_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "successorSource": {
+    "bytes": 38004,
+    "gitBlobID": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690",
+    "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+  },
+  "targetPathsProbed": false,
+  "testsExecuted": 0,
+  "transformations": [
+    {
+      "new": "REPO = Path('/mnt/development/projects/hanlin-linux-xz-gcp-source-ff770f81')",
+      "newIdentity": {
+        "bytes": 76,
+        "gitBlobID": "e7f7b17461cb1f7a6e5ff6f8ee64d9e062365a7b",
+        "sha256": "1e4b1e0fd7d4bc385f7e58192cfe339d86c6e4f4fb8c787bf0144ac85fb4f5d7"
+      },
+      "old": "REPO = Path('/Users/m1/builds/hanlin-linux-py3-pip-redirect-source-ff770f81')",
+      "oldIdentity": {
+        "bytes": 77,
+        "gitBlobID": "0cf9ab08100824d8505b2baeedf5d2815903be91",
+        "sha256": "55ac4a0cc420af2d856ff86eaa54561a1f28fc12b17087036c5856a793cf7827"
+      },
+      "role": "fixed-global-REPO"
+    },
+    {
+      "new": "PREFIX = 'docs/runtime/linux/xz-gcp-source-20261209'",
+      "newIdentity": {
+        "bytes": 52,
+        "gitBlobID": "677693da8f9b35054c3b6b09d0106c9f5bc2e65b",
+        "sha256": "892b6efa9b23873b8fe6a334302fa6ec6bef3a2948bfa3804b68a1b6e8d06ac8"
+      },
+      "old": "PREFIX = 'docs/runtime/linux/py3-pip-redirect-source-20261209'",
+      "oldIdentity": {
+        "bytes": 62,
+        "gitBlobID": "fbb1e0923b4b9f260844a397c928bf2f91199306",
+        "sha256": "9410d18188e146de7d7b78777fe4bf71e78dd8a0919d388ed7eec89b6d89a61d"
+      },
+      "role": "fixed-global-PREFIX"
+    },
+    {
+      "new": "OUTPUT = Path('/mnt/development/projects/hanlin-linux-xz-archive-ff770f81-gcp-r1')",
+      "newIdentity": {
+        "bytes": 82,
+        "gitBlobID": "ddffb1378ecbe8fd831942092abc04e76127d6ad",
+        "sha256": "08b407566373e877dfd8012822e59f8f430adc9ae3e285aa20eb2aaa6d9a7d0b"
+      },
+      "old": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r2')",
+      "oldIdentity": {
+        "bytes": 74,
+        "gitBlobID": "62b933484afb3c2d260123b9a37d297ec67dd154",
+        "sha256": "7b5843683b979c0f6657841fee95f0dabc09271d22d1f5a84cf3864acddba256"
+      },
+      "role": "fixed-global-OUTPUT"
+    },
+    {
+      "new": "REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/'",
+      "newIdentity": {
+        "bytes": 94,
+        "gitBlobID": "d417d0035353ebf8558aeea7983369de5b96ff15",
+        "sha256": "b4e2a1a4ee02c09985ea787c401baf68d0daa5b42a959f793040d2ba082d93d1"
+      },
+      "old": "REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/'",
+      "oldIdentity": {
+        "bytes": 99,
+        "gitBlobID": "f79f44ffabbe962fc2db35ca1e9077a9801cd8aa",
+        "sha256": "9692f5c17a3474d9be56b1a27594382b2ab6516d21f74a7bf5da69b8ed4812fc"
+      },
+      "role": "fixed-global-REF_PREFIX"
+    },
+    {
+      "new": "URL = 'https://github.com/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz'",
+      "newIdentity": {
+        "bytes": 86,
+        "gitBlobID": "61e16f9e4fb83308249187777795337d71531d00",
+        "sha256": "9966b24e592e4b6dc7fd21954a87202d76a86cfde3baf8d5cb2bc1adf6b95fed"
+      },
+      "old": "URL = 'https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz'",
+      "oldIdentity": {
+        "bytes": 68,
+        "gitBlobID": "ecca94ea65447828e49283bb099af3465edf0a74",
+        "sha256": "06c803e40d52d435f7fd9a09e66a32a76f63ca2aaa3f1d4dd94a0774ec2837fb"
+      },
+      "role": "fixed-global-URL"
+    },
+    {
+      "new": "HTTP_PATH = '/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz'",
+      "newIdentity": {
+        "bytes": 74,
+        "gitBlobID": "4fa7f54d8a4aec9f97bbd85e3e0ff1898a84a019",
+        "sha256": "4ac452b09449882ce508512e8bfdb14b13544613f5ea4002a9421e34b7183cd8"
+      },
+      "old": "HTTP_PATH = '/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz'",
+      "oldIdentity": {
+        "bytes": 56,
+        "gitBlobID": "1f5af1c47ecd87350b952c2233119c6739341446",
+        "sha256": "65f96bf284a0ac794e4297ce0bf60904b2cba835a2911ec89cf950b09d74b73f"
+      },
+      "role": "fixed-global-HTTP_PATH"
+    },
+    {
+      "new": "ARCHIVE_NAME = 'xz-5.8.5.tar.gz'",
+      "newIdentity": {
+        "bytes": 32,
+        "gitBlobID": "5dfed56b2bc3e28f50c173e745bbd788a6b87a85",
+        "sha256": "7627cf4918172633138e84ba67c0bd83db902b32818ec9f0201066daaa5b57f8"
+      },
+      "old": "ARCHIVE_NAME = 'pip-26.2.1.tar.gz'",
+      "oldIdentity": {
+        "bytes": 34,
+        "gitBlobID": "221a43c25adf2f3a42486baba1166d3798e77473",
+        "sha256": "099d18b7cc7d61305967c3c823efcae6b306d5b1361f6c2281196275ce526228"
+      },
+      "role": "fixed-global-ARCHIVE_NAME"
+    },
+    {
+      "new": "ROOT_NAME = 'xz-5.8.5'",
+      "newIdentity": {
+        "bytes": 22,
+        "gitBlobID": "5d1706a0546944b1aa9c1d2478e8b1bd3f03ddf1",
+        "sha256": "94950b6e3a0e38ce353b540e455577ac3a8332ae56b23be0b95040c1aa710a31"
+      },
+      "old": "ROOT_NAME = 'pip-26.2.1'",
+      "oldIdentity": {
+        "bytes": 24,
+        "gitBlobID": "c939e3356fb8f306514bdb016e554817ce95e0f3",
+        "sha256": "5520a055da5a2f693f2b4e581c85a110726c016c43639d69a44c7ea17b9059c3"
+      },
+      "role": "fixed-global-ROOT_NAME"
+    },
+    {
+      "new": "ORIGINAL_VERSION = '5.8.5'",
+      "newIdentity": {
+        "bytes": 26,
+        "gitBlobID": "8fd1083724ead8c3c2e938923ae56408ac898664",
+        "sha256": "c6e723911936006903add8950cc39e5cb3507fced189d8879493fcccdb4e2a91"
+      },
+      "old": "ORIGINAL_VERSION = '26.2.1'",
+      "oldIdentity": {
+        "bytes": 27,
+        "gitBlobID": "f9cd3dfc7df698ab9272dd259c2237c1efeda6e4",
+        "sha256": "936ad13ecb1e6dbdc52e7eb015ea8b642d26de9b991a0b8f74a8f61060577ae5"
+      },
+      "role": "fixed-global-ORIGINAL_VERSION"
+    },
+    {
+      "new": "APORTS_REVISION = '9d880e4d52b41141cc81ecd3e4ad39d7eb607923'",
+      "newIdentity": {
+        "bytes": 60,
+        "gitBlobID": "d574aa995a0f2510107818091579f2f6d9a23aed",
+        "sha256": "0e578cda8976935d09a392e5725ea44c7dde952046f48c98a156c05ff9398e21"
+      },
+      "old": "APORTS_REVISION = 'f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0'",
+      "oldIdentity": {
+        "bytes": 60,
+        "gitBlobID": "523a51b4b75d3b09e6413d109d8fe36117f5b9ea",
+        "sha256": "fe70f77374b5a15508850b29c1f39f4c89f04baeb7ea5450041e5533ee401240"
+      },
+      "role": "fixed-global-APORTS_REVISION"
+    },
+    {
+      "new": "EXPECTED_SHA512 = '7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481'",
+      "newIdentity": {
+        "bytes": 148,
+        "gitBlobID": "28ef8cf5f975d207f33eeac073080ed5dcf6525c",
+        "sha256": "4c63cf4a21cd8db528329a4fdaba54fa68b93258ae08bbd3be12f4390634b2ff"
+      },
+      "old": "EXPECTED_SHA512 = '03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0'",
+      "oldIdentity": {
+        "bytes": 148,
+        "gitBlobID": "7fc797ee2ee66e93bb57082f30f0fa4943491cc7",
+        "sha256": "76e7f048cab04a61be4f3d47701f34d2ffd6bf9a998cf32fb532ae48e52ec266"
+      },
+      "role": "fixed-global-EXPECTED_SHA512"
+    },
+    {
+      "new": "REDIRECT_TARGETS = {\n    'https://codeload.github.com/tukaani-project/xz/tar.gz/refs/tags/v5.8.5':\n        '/tukaani-project/xz/tar.gz/refs/tags/v5.8.5',\n}",
+      "newIdentity": {
+        "bytes": 155,
+        "gitBlobID": "e5da323f93bc3a4c052a5d2ecc4f705fee6695ad",
+        "sha256": "be25829ecedafe4ff20508d62cec0e3ef67f8bbcc2394073ee286389d25918b6"
+      },
+      "old": "REDIRECT_TARGETS = {\n    'https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1':\n        '/pypa/pip/tar.gz/refs/tags/26.2.1',\n}",
+      "oldIdentity": {
+        "bytes": 135,
+        "gitBlobID": "e06509400aa8c04bc9168b5f9aaa1bcb8fb96732",
+        "sha256": "42bd88ce8038ade48e2a4f51c9b6f747164b6815cc1a8e665e3c5a966ead4e7a"
+      },
+      "role": "fixed-global-REDIRECT_TARGETS"
+    },
+    {
+      "new": "def authenticate_references(bindings):\n    expected_paths = {REF_PREFIX + name for name in\n                      ('APKBUILD', 'response.body', 'response-receipt.json',\n                       'request.json', 'authenticated-source.json', 'lexical-declarations.json')}\n    expected_paths.add(LEDGER_PATH)\n    require(len(bindings['documents']) == len(expected_paths) and\n            {row['path'] for row in bindings['documents']} == expected_paths,\n            'fixed original reference document set mismatch')\n    docs = {}\n    for row in bindings['documents']:\n        revision = LEDGER_REFERENCE if row['path'] == LEDGER_PATH else REFERENCE\n        require(row['gitCommit'] == revision, 'fixed reference commit mismatch')\n        docs[row['path']] = read_blob(revision, row['path'], row)\n    ledger = json.loads(docs[LEDGER_PATH])\n    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'xz']\n    require(len(origin_rows) == 1, 'one fixed original origin required')\n    origin = origin_rows[0]\n    require(origin['aportsCommitDeclared'] == APORTS_REVISION,\n            'frozen original ledger identity mismatch')\n    package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}\n    require(len(origin['packages']) == 1 and package_identity ==\n            {('xz-libs', '5.8.5-r0', 'aarch64')}, 'closed installed package identity mismatch')\n    recipe = docs[REF_PREFIX + 'APKBUILD']\n    api_bytes = docs[REF_PREFIX + 'response.body']\n    api = json.loads(api_bytes)\n    response = json.loads(docs[REF_PREFIX + 'response-receipt.json'])\n    request = json.loads(docs[REF_PREFIX + 'request.json'])\n    auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])\n    lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])\n    require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')\n    require(api['file_path'] == 'main/xz/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')\n    require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')\n    require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)\n            and api['size'] == len(recipe), 'recipe API content identity mismatch')\n    require(response['httpStatus'] == 200 and response['responseBodyComplete'] is True\n            and response['status'] == 'AUTHENTICATED_EXACT_RECIPE_CONTENT'\n            and response['responseBodySHA256'] == sha(api_bytes)\n            and response['decodedRecipeSHA256'] == sha(recipe)\n            and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')\n    require(request['expectedAportsCommit'] == APORTS_REVISION\n            and request['expectedPath'] == 'main/xz/APKBUILD'\n            and request['url'] == response['responseURL'], 'original request binding mismatch')\n    require(auth['ref'] == auth['commit_id'] == APORTS_REVISION\n            and auth['computedGitBlob'] == git_blob(recipe)\n            and auth['decodedSHA256'] == sha(recipe), 'original authenticated source receipt mismatch')\n    require(origin['exactRecipe']['sha256'] == sha(recipe)\n            and origin['exactRecipe']['gitBlob'] == git_blob(recipe)\n            and origin['exactRecipe']['bytes'] == len(recipe), 'ledger recipe identity mismatch')\n    text = recipe.decode('utf-8')\n    declarations = lexical['declarations']\n    require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')\n    for name, value in [('pkgname', 'xz'), ('pkgver', '5.8.5'), ('pkgrel', '0')]:\n        require(text.splitlines().count(name + '=' + value) == 1 and\n                [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],\n                'ambiguous literal package identity declaration')\n    literal_pkgver = '5.8.5'\n    archive_version = literal_pkgver\n    require(literal_pkgver == ORIGINAL_VERSION == '5.8.5',\n            'fixed original source version mismatch')\n    builddir_rows = [d for d in declarations if d['name'] == 'builddir']\n    require(not builddir_rows and\n            not any(line.lstrip().startswith('builddir=') for line in text.splitlines()),\n            'unexpected explicit builddir; unobserved fixed root policy no longer applies')\n    require(ROOT_NAME == 'xz-5.8.5' and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',\n            'fixed unobserved archive-root policy mismatch')\n    source_rows = [d for d in declarations if d['name'] == 'source']\n    require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,\n            'one complete retained initial source declaration required')\n    source_text = source_rows[0]['rawAssignmentOrFirstLine']\n    require(source_text == 'source=\"https://github.com/tukaani-project/xz/archive/refs/tags/v$pkgver/xz-$pkgver.tar.gz\"' and text.count(source_text) == 1,\n            'exact original archive URL/source statement mismatch')\n    source_url_template = 'https://github.com/tukaani-project/xz/archive/refs/tags/v$pkgver/xz-$pkgver.tar.gz'\n    require(source_url_template.count('$pkgver') == 2\n            and source_url_template.replace('$pkgver', archive_version) == URL,\n            'fixed literal URL substitution mismatch')\n    require(source_text == 'source=\"' + source_url_template + '\"',\n            'exact one-archive initial declaration required')\n    expected_checksums = {'xz-5.8.5.tar.gz': '7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481'}\n    sum_rows = [d for d in declarations if d['name'] == 'sha512sums']\n    require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)\n            and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,\n            'one literal original checksum statement required')\n    declared = {}\n    for line in sum_rows[0]['literalValueIfUnambiguous'].strip().splitlines():\n        fields = line.split()\n        require(len(fields) == 2 and len(fields[0]) == 128\n                and set(fields[0]) <= set('0123456789abcdef') and fields[1] not in declared,\n                'unexpected literal checksum row')\n        declared[fields[1]] = fields[0]\n    recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}\n    require(len(origin['literalChecksumRows']) == len(declared) == 1 and recorded == declared,\n            'complete retained declaration-table parity mismatch')\n    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and declared == expected_checksums,\n            'archive/other-input declaration boundary mismatch')\n    return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),\n            'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,\n            'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),\n            'installedPackagesInClosedLedger': origin['packages'],\n            'literalSubstitution': {'pkgver': literal_pkgver, 'archiveVersion': archive_version,\n                                    'sourceURLTemplate': source_url_template, 'resultURL': URL,\n                                    'operation': 'Replace exactly two occurrences of the one fixed literal pkgver=5.8.5 in the complete pinned original URL token. No shell evaluation or dynamic source resolver.',\n                                    'shellEvaluated': False},\n            'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}\n                                                for name in declared if name != ARCHIVE_NAME],\n            'otherDeclaredInputCount': 0, 'staticLocalInputCount': 0,\n            'fixedBuilddirDeclaration': None, 'explicitBuilddirAbsentInPinnedRecipe': True,\n            'expectedArchiveRoot': ROOT_NAME, 'archiveRootObserved': False,\n            'archiveRootPolicyKind': 'UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE',\n            'archiveRootPolicyMeaning': 'The pinned recipe has no explicit builddir. The fixed xz-5.8.5 root is an unobserved source-policy hypothesis; unchanged archive inspection must refuse any other root.',\n            'otherInputsNotCollectedMeansThisProfileOnly': True,\n            'vendorPatchesApplied': False, 'buildInputCompletenessEstablished': False,\n            'conditionalRecipeScopeEvaluated': False, 'shellEvaluated': False,\n            'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}",
+      "newIdentity": {
+        "bytes": 8507,
+        "gitBlobID": "8eb84aa6a75c1acc2fd188b1867edde997fb7bc0",
+        "sha256": "b546f2f3cb1beda8fe7e99680913c827506fdf792a8a60df9e4211202ffd42da"
+      },
+      "old": "def authenticate_references(bindings):\n    expected_paths = {REF_PREFIX + name for name in\n                      ('APKBUILD', 'response.body', 'response-receipt.json',\n                       'request.json', 'authenticated-source.json', 'lexical-declarations.json')}\n    expected_paths.add(LEDGER_PATH)\n    require(len(bindings['documents']) == len(expected_paths) and\n            {row['path'] for row in bindings['documents']} == expected_paths,\n            'fixed original reference document set mismatch')\n    docs = {}\n    for row in bindings['documents']:\n        revision = LEDGER_REFERENCE if row['path'] == LEDGER_PATH else REFERENCE\n        require(row['gitCommit'] == revision, 'fixed reference commit mismatch')\n        docs[row['path']] = read_blob(revision, row['path'], row)\n    ledger = json.loads(docs[LEDGER_PATH])\n    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'py3-pip']\n    require(len(origin_rows) == 1, 'one fixed original origin required')\n    origin = origin_rows[0]\n    require(origin['aportsCommitDeclared'] == APORTS_REVISION,\n            'frozen original ledger identity mismatch')\n    package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}\n    require(len(origin['packages']) == 2 and package_identity ==\n            {('py3-pip', '26.2.1-r1', 'aarch64'), ('py3-pip-pyc', '26.2.1-r1', 'aarch64')}, 'closed installed package identity mismatch')\n    recipe = docs[REF_PREFIX + 'APKBUILD']\n    api_bytes = docs[REF_PREFIX + 'response.body']\n    api = json.loads(api_bytes)\n    response = json.loads(docs[REF_PREFIX + 'response-receipt.json'])\n    request = json.loads(docs[REF_PREFIX + 'request.json'])\n    auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])\n    lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])\n    require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')\n    require(api['file_path'] == 'main/py3-pip/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')\n    require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')\n    require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)\n            and api['size'] == len(recipe), 'recipe API content identity mismatch')\n    require(response['httpStatus'] == 200 and response['responseBodyComplete'] is True\n            and response['status'] == 'AUTHENTICATED_EXACT_RECIPE_CONTENT'\n            and response['responseBodySHA256'] == sha(api_bytes)\n            and response['decodedRecipeSHA256'] == sha(recipe)\n            and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')\n    require(request['expectedAportsCommit'] == APORTS_REVISION\n            and request['expectedPath'] == 'main/py3-pip/APKBUILD'\n            and request['url'] == response['responseURL'], 'original request binding mismatch')\n    require(auth['ref'] == auth['commit_id'] == APORTS_REVISION\n            and auth['computedGitBlob'] == git_blob(recipe)\n            and auth['decodedSHA256'] == sha(recipe), 'original authenticated source receipt mismatch')\n    require(origin['exactRecipe']['sha256'] == sha(recipe)\n            and origin['exactRecipe']['gitBlob'] == git_blob(recipe)\n            and origin['exactRecipe']['bytes'] == len(recipe), 'ledger recipe identity mismatch')\n    text = recipe.decode('utf-8')\n    declarations = lexical['declarations']\n    require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')\n    for name, value in [('pkgname', 'py3-pip'), ('pkgver', '26.2.1'), ('pkgrel', '1')]:\n        require(text.splitlines().count(name + '=' + value) == 1 and\n                [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],\n                'ambiguous literal package identity declaration')\n    literal_pkgver = '26.2.1'\n    archive_version = literal_pkgver\n    require(literal_pkgver == ORIGINAL_VERSION == '26.2.1',\n            'fixed original source version mismatch')\n    raw_builddir = 'builddir=\"$srcdir/pip-$pkgver\"'\n    require(text.splitlines().count(raw_builddir) == 1 and\n            ROOT_NAME == 'pip-' + archive_version and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',\n            'fixed original builddir/root expectation mismatch')\n    source_rows = [d for d in declarations if d['name'] == 'source']\n    require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,\n            'one complete retained initial source declaration required')\n    source_text = source_rows[0]['rawAssignmentOrFirstLine']\n    require(source_text == 'source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\\n\\tcertifi-cacert-2026.10.23.patch\\n\\t\"' and text.count(source_text) == 1,\n            'exact original archive URL/source statement mismatch')\n    source_url_template = 'https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz'\n    require(source_url_template.count('$pkgver') == 2\n            and source_url_template.replace('$pkgver', archive_version) == URL,\n            'fixed literal URL substitution mismatch')\n    local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]\n    require(local_tokens == ['certifi-cacert-2026.10.23.patch'], 'static local-input declaration boundary mismatch')\n    expected_checksums = {'pip-26.2.1.tar.gz': '03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0', 'certifi-cacert-2026.10.23.patch': '4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4'}\n    sum_rows = [d for d in declarations if d['name'] == 'sha512sums']\n    require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)\n            and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,\n            'one literal original checksum statement required')\n    declared = {}\n    for line in sum_rows[0]['literalValueIfUnambiguous'].strip().splitlines():\n        fields = line.split()\n        require(len(fields) == 2 and len(fields[0]) == 128\n                and set(fields[0]) <= set('0123456789abcdef') and fields[1] not in declared,\n                'unexpected literal checksum row')\n        declared[fields[1]] = fields[0]\n    recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}\n    require(len(origin['literalChecksumRows']) == len(declared) == 2 and recorded == declared,\n            'complete retained declaration-table parity mismatch')\n    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and\n            declared == expected_checksums,\n            'archive/other-input declaration boundary mismatch')\n    return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),\n            'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,\n            'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),\n            'installedPackagesInClosedLedger': origin['packages'],\n            'literalSubstitution': {'pkgver': literal_pkgver, 'archiveVersion': archive_version,\n                                    'sourceURLTemplate': source_url_template, 'resultURL': URL,\n                                    'operation': 'Replace exactly two occurrences of the one fixed literal pkgver=26.2.1 in the complete pinned original URL token. No shell evaluation or dynamic source resolver.', 'shellEvaluated': False},\n            'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}\n                                                for name in declared if name != ARCHIVE_NAME],\n            'otherDeclaredInputCount': 1, 'staticLocalInputCount': 1,\n            'fixedBuilddirDeclaration': raw_builddir, 'expectedArchiveRoot': ROOT_NAME,\n            'archiveRootObserved': False, 'otherInputsNotCollectedMeansThisProfileOnly': True,\n            'vendorPatchesApplied': False, 'buildInputCompletenessEstablished': False,\n            'conditionalRecipeScopeEvaluated': False, 'shellEvaluated': False,\n            'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}",
+      "oldIdentity": {
+        "bytes": 8296,
+        "gitBlobID": "8956a1716f1ded117dd00fe67dee0dfdb0739bdd",
+        "sha256": "1fa669dbddc8dfc0d3e38e595cd423ec5a829e9c4922bec6f5b599ca38366417"
+      },
+      "role": "structural-fixed-xz-authenticator"
+    },
+    {
+      "new": "def collect(plan, bindings, receipt, deadline):\n    receipt['referenceAuthentication'] = authenticate_references(bindings)\n    require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'one-run output path already exists')\n    require(OUTPUT.parent.resolve() == OUTPUT.parent, 'owned output parent is a symlink')\n    free = os.statvfs(OUTPUT.parent).f_bavail * os.statvfs(OUTPUT.parent).f_frsize\n    require(free >= STORAGE_CAP + 64 * MIB, 'insufficient space for own fixed envelope and64MiB margin')\n    OUTPUT.mkdir(mode=0o700)\n    receipt['outputCreatedByThisInvocation'] = True\n    write_json(OUTPUT / 'one-request-marker.json', {'startedUTC': receipt['startedUTC'],\n               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'controllerCommit': receipt['controllerCommit']})\n    write_json(OUTPUT / 'frozen-plan.json', plan)\n    write_json(OUTPUT / 'reference-bindings.json', bindings)\n    receipt['freeDiskBytesBefore'] = free\n    raw = OUTPUT / 'response-body.bin'\n    request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)\n    hops = []\n    connection = None\n    request_host, request_path, request_url = 'github.com', HTTP_PATH, URL\n    receipt['redirectsFollowed'] = 0\n    receipt['maximumRedirects'] = MAX_REDIRECTS\n    signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))\n    try:\n        for hop_index in range(MAX_GET_ATTEMPTS):\n            require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n            hop_started = time.monotonic()\n            hop = {'index': hop_index, 'requestStartedUTC': utc(),\n                   'requestURLSHA256': sha(request_url.encode('ascii')),\n                   'decision': 'REQUEST_STARTED', 'responseReceived': False}\n            hops.append(hop)\n            receipt['requestCount'] = hop_index + 1\n            receipt['redirectsFollowed'] = hop_index\n            if hop_index == 0:\n                receipt['requestStartedUTC'] = hop['requestStartedUTC']\n            try:\n                connection = http.client.HTTPSConnection(\n                    request_host, timeout=max(0.001, request_deadline - time.monotonic()),\n                    context=ssl.create_default_context())\n                connection.request('GET', request_path, headers={\n                    'Accept': 'application/gzip, application/octet-stream',\n                    'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1',\n                    'Connection': 'close'})\n                response = connection.getresponse()\n                hop.update({'status': response.status, 'responseReceived': True,\n                            'responseReceivedUTC': utc(), 'decision': 'RESPONSE_RECEIVED'})\n                require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                headers = response.getheaders()\n                require(sum(len(k) + len(v) + 4 for k, v in headers) <= 65536,\n                        'HTTP header size exceeded')\n                hop['headersSHA256'] = sha(json.dumps(headers, ensure_ascii=True,\n                                                      separators=(',', ':')).encode())\n                locations = [v for k, v in headers if k.lower() == 'location']\n                hop['locationFieldCount'] = len(locations)\n                hop['locationFieldIdentities'] = [\n                    {'bytes': len(value.encode('utf-8')), 'sha256': sha(value.encode('utf-8'))}\n                    for value in locations]\n                if len(locations) == 1:\n                    location_bytes = locations[0].encode('utf-8')\n                    hop['locationBytes'] = len(location_bytes)\n                    hop['locationSHA256'] = sha(location_bytes)\n                    if len(location_bytes) <= LOCATION_CAP:\n                        hop['privateLocationValue'] = locations[0]\n                    else:\n                        hop['privateLocationValueOmittedAboveCap'] = True\n                receipt['http'] = {\n                    'status': response.status, 'reason': response.reason,\n                    'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],\n                    'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),\n                    'redirectsFollowed': receipt['redirectsFollowed'],\n                    'entityBytesOnlyNotHTTPFraming': True}\n                lengths = [v for k, v in headers if k.lower() == 'content-length']\n                require(len(lengths) <= 1, 'ambiguous HTTP content length')\n                length = int(lengths[0]) if lengths else None\n                if response.status == 302:\n                    hop['decision'] = 'REFUSE_REDIRECT_BUDGET'\n                    require(hop_index == 0 and receipt['redirectsFollowed'] < MAX_REDIRECTS,\n                            'second redirect refused')\n                    hop['decision'] = 'REFUSE_LOCATION_FIELD_COUNT'\n                    require(len(locations) == 1, 'redirect requires exactly one Location field')\n                    location = locations[0]\n                    hop['decision'] = 'REFUSE_LOCATION_VALUE'\n                    require(bool(location) and location.isascii(), 'Location must be nonempty ASCII')\n                    require(len(location.encode('ascii')) <= LOCATION_CAP, 'Location exceeds fixed cap')\n                    require(location in REDIRECT_TARGETS, 'Location is outside the exact fixed policy')\n                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                    request_host, request_path, request_url = (\n                        'codeload.github.com', REDIRECT_TARGETS[location], location)\n                    hop['decision'] = 'ALLOW_EXACT_LOCATION_FOR_NEXT_ATTEMPT'\n                    hop['redirectBodyDisposition'] = 'NOT_READ'\n                    continue\n                if response.status != 200:\n                    hop['decision'] = 'REFUSE_HTTP_STATUS'\n                    with raw.open('xb') as stream:\n                        stream.write(response.read(65536))\n                    receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length\n                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                    raise Refusal('HTTP status refused without retry: ' + str(response.status))\n                hop['decision'] = 'FINAL_HTTP200_STREAM'\n                require(length is None or 0 < length <= COMPRESSED_CAP, 'HTTP archive length outside cap')\n                encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']\n                require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')\n                count = 0\n                with raw.open('xb') as stream:\n                    while True:\n                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                        if count == COMPRESSED_CAP:\n                            require(length == count, 'compressed cap reached without exact declared completion')\n                            break\n                        block = response.read(min(65536, COMPRESSED_CAP - count))\n                        if block:\n                            stream.write(block)\n                            count += len(block)\n                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                        if not block:\n                            break\n                        if count % MIB < 65536:\n                            storage_observation()\n                require(count > 0 and (length is None or count == length), 'incomplete HTTP archive body')\n                receipt['responseBodyComplete'] = True\n                receipt['requestFinishedUTC'] = utc()\n                hop['decision'] = 'FINAL_HTTP200_BODY_COMPLETE'\n                hop['retainedBodyBytes'] = count\n                break\n            except BaseException as exc:\n                hop['failureType'] = type(exc).__name__\n                raise\n            finally:\n                try:\n                    if connection is not None:\n                        connection.close()\n                finally:\n                    connection = None\n                    hop['finishedUTC'] = utc()\n                    hop['elapsedSeconds'] = time.monotonic() - hop_started\n        require(receipt.get('responseBodyComplete') is True, 'fixed GET attempt budget exhausted')\n    finally:\n        if connection is not None:\n            connection.close()\n        signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))\n        trace = {'schema': 1, 'privateOnly': True, 'initialRecipeURLUnchanged': True,\n                 'maximumGETAttempts': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,\n                 'sharedTransportSeconds': REQUEST_SECONDS, 'maximumLocationBytes': LOCATION_CAP,\n                 'requestCount': receipt['requestCount'],\n                 'redirectsFollowed': receipt['redirectsFollowed'],\n                 'locationValuesAreObservedOnlyInThisNewOperation': True,\n                 'priorLocationValueInferred': False, 'hops': hops}\n        receipt['httpHopTraceIdentity'] = dict(\n            write_json(OUTPUT / 'http-hop-trace.private.json', trace),\n            logicalName='http-hop-trace.private.json', privateOnly=True)\n        summary_keys = ('index', 'requestStartedUTC', 'responseReceivedUTC', 'finishedUTC',\n                        'elapsedSeconds', 'status', 'responseReceived', 'decision', 'failureType',\n                        'requestURLSHA256', 'headersSHA256', 'locationFieldCount',\n                        'locationBytes', 'locationSHA256', 'retainedBodyBytes')\n        receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}\n                                       for hop in hops]\n    identity = digest_file(raw)\n    receipt['receivedBodyIdentity'] = identity\n    require(identity['sha512'] == EXPECTED_SHA512, 'exact APKBUILD SHA512 mismatch; bytes retained')\n    archive = OUTPUT / ARCHIVE_NAME\n    raw.rename(archive)\n    receipt['qualifiedArchive'] = dict(identity, filename=ARCHIVE_NAME, privatePath=str(archive))\n    receipt['recipeArchiveSHA512Verified'] = True\n    inspect_archive(archive, receipt)\n    receipt['sourceCustodyQualified'] = True\n    receipt['status'] = 'ORIGINAL_XZ_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'",
+      "newIdentity": {
+        "bytes": 10495,
+        "gitBlobID": "f72f4aed8e7573cc0ee92611e2cbbc0799f103e3",
+        "sha256": "95cae0e57b28276a74dc92a2fbcbf18e0308f621a039033f05f8dd4dc0f77ca7"
+      },
+      "old": "def collect(plan, bindings, receipt, deadline):\n    receipt['referenceAuthentication'] = authenticate_references(bindings)\n    require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'one-run output path already exists')\n    require(OUTPUT.parent.resolve() == OUTPUT.parent, 'owned output parent is a symlink')\n    free = os.statvfs(OUTPUT.parent).f_bavail * os.statvfs(OUTPUT.parent).f_frsize\n    require(free >= STORAGE_CAP + 64 * MIB, 'insufficient space for own fixed envelope and64MiB margin')\n    OUTPUT.mkdir(mode=0o700)\n    receipt['outputCreatedByThisInvocation'] = True\n    write_json(OUTPUT / 'one-request-marker.json', {'startedUTC': receipt['startedUTC'],\n               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'controllerCommit': receipt['controllerCommit']})\n    write_json(OUTPUT / 'frozen-plan.json', plan)\n    write_json(OUTPUT / 'reference-bindings.json', bindings)\n    receipt['freeDiskBytesBefore'] = free\n    raw = OUTPUT / 'response-body.bin'\n    request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)\n    hops = []\n    connection = None\n    request_host, request_path, request_url = 'github.com', HTTP_PATH, URL\n    receipt['redirectsFollowed'] = 0\n    receipt['maximumRedirects'] = MAX_REDIRECTS\n    signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))\n    try:\n        for hop_index in range(MAX_GET_ATTEMPTS):\n            require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n            hop_started = time.monotonic()\n            hop = {'index': hop_index, 'requestStartedUTC': utc(),\n                   'requestURLSHA256': sha(request_url.encode('ascii')),\n                   'decision': 'REQUEST_STARTED', 'responseReceived': False}\n            hops.append(hop)\n            receipt['requestCount'] = hop_index + 1\n            receipt['redirectsFollowed'] = hop_index\n            if hop_index == 0:\n                receipt['requestStartedUTC'] = hop['requestStartedUTC']\n            try:\n                connection = http.client.HTTPSConnection(\n                    request_host, timeout=max(0.001, request_deadline - time.monotonic()),\n                    context=ssl.create_default_context())\n                connection.request('GET', request_path, headers={\n                    'Accept': 'application/gzip, application/octet-stream',\n                    'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1',\n                    'Connection': 'close'})\n                response = connection.getresponse()\n                hop.update({'status': response.status, 'responseReceived': True,\n                            'responseReceivedUTC': utc(), 'decision': 'RESPONSE_RECEIVED'})\n                require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                headers = response.getheaders()\n                require(sum(len(k) + len(v) + 4 for k, v in headers) <= 65536,\n                        'HTTP header size exceeded')\n                hop['headersSHA256'] = sha(json.dumps(headers, ensure_ascii=True,\n                                                      separators=(',', ':')).encode())\n                locations = [v for k, v in headers if k.lower() == 'location']\n                hop['locationFieldCount'] = len(locations)\n                hop['locationFieldIdentities'] = [\n                    {'bytes': len(value.encode('utf-8')), 'sha256': sha(value.encode('utf-8'))}\n                    for value in locations]\n                if len(locations) == 1:\n                    location_bytes = locations[0].encode('utf-8')\n                    hop['locationBytes'] = len(location_bytes)\n                    hop['locationSHA256'] = sha(location_bytes)\n                    if len(location_bytes) <= LOCATION_CAP:\n                        hop['privateLocationValue'] = locations[0]\n                    else:\n                        hop['privateLocationValueOmittedAboveCap'] = True\n                receipt['http'] = {\n                    'status': response.status, 'reason': response.reason,\n                    'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],\n                    'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),\n                    'redirectsFollowed': receipt['redirectsFollowed'],\n                    'entityBytesOnlyNotHTTPFraming': True}\n                lengths = [v for k, v in headers if k.lower() == 'content-length']\n                require(len(lengths) <= 1, 'ambiguous HTTP content length')\n                length = int(lengths[0]) if lengths else None\n                if response.status == 302:\n                    hop['decision'] = 'REFUSE_REDIRECT_BUDGET'\n                    require(hop_index == 0 and receipt['redirectsFollowed'] < MAX_REDIRECTS,\n                            'second redirect refused')\n                    hop['decision'] = 'REFUSE_LOCATION_FIELD_COUNT'\n                    require(len(locations) == 1, 'redirect requires exactly one Location field')\n                    location = locations[0]\n                    hop['decision'] = 'REFUSE_LOCATION_VALUE'\n                    require(bool(location) and location.isascii(), 'Location must be nonempty ASCII')\n                    require(len(location.encode('ascii')) <= LOCATION_CAP, 'Location exceeds fixed cap')\n                    require(location in REDIRECT_TARGETS, 'Location is outside the exact fixed policy')\n                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                    request_host, request_path, request_url = (\n                        'codeload.github.com', REDIRECT_TARGETS[location], location)\n                    hop['decision'] = 'ALLOW_EXACT_LOCATION_FOR_NEXT_ATTEMPT'\n                    hop['redirectBodyDisposition'] = 'NOT_READ'\n                    continue\n                if response.status != 200:\n                    hop['decision'] = 'REFUSE_HTTP_STATUS'\n                    with raw.open('xb') as stream:\n                        stream.write(response.read(65536))\n                    receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length\n                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                    raise Refusal('HTTP status refused without retry: ' + str(response.status))\n                hop['decision'] = 'FINAL_HTTP200_STREAM'\n                require(length is None or 0 < length <= COMPRESSED_CAP, 'HTTP archive length outside cap')\n                encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']\n                require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')\n                count = 0\n                with raw.open('xb') as stream:\n                    while True:\n                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                        if count == COMPRESSED_CAP:\n                            require(length == count, 'compressed cap reached without exact declared completion')\n                            break\n                        block = response.read(min(65536, COMPRESSED_CAP - count))\n                        if block:\n                            stream.write(block)\n                            count += len(block)\n                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')\n                        if not block:\n                            break\n                        if count % MIB < 65536:\n                            storage_observation()\n                require(count > 0 and (length is None or count == length), 'incomplete HTTP archive body')\n                receipt['responseBodyComplete'] = True\n                receipt['requestFinishedUTC'] = utc()\n                hop['decision'] = 'FINAL_HTTP200_BODY_COMPLETE'\n                hop['retainedBodyBytes'] = count\n                break\n            except BaseException as exc:\n                hop['failureType'] = type(exc).__name__\n                raise\n            finally:\n                try:\n                    if connection is not None:\n                        connection.close()\n                finally:\n                    connection = None\n                    hop['finishedUTC'] = utc()\n                    hop['elapsedSeconds'] = time.monotonic() - hop_started\n        require(receipt.get('responseBodyComplete') is True, 'fixed GET attempt budget exhausted')\n    finally:\n        if connection is not None:\n            connection.close()\n        signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))\n        trace = {'schema': 1, 'privateOnly': True, 'initialRecipeURLUnchanged': True,\n                 'maximumGETAttempts': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,\n                 'sharedTransportSeconds': REQUEST_SECONDS, 'maximumLocationBytes': LOCATION_CAP,\n                 'requestCount': receipt['requestCount'],\n                 'redirectsFollowed': receipt['redirectsFollowed'],\n                 'locationValuesAreObservedOnlyInThisNewOperation': True,\n                 'priorLocationValueInferred': False, 'hops': hops}\n        receipt['httpHopTraceIdentity'] = dict(\n            write_json(OUTPUT / 'http-hop-trace.private.json', trace),\n            logicalName='http-hop-trace.private.json', privateOnly=True)\n        summary_keys = ('index', 'requestStartedUTC', 'responseReceivedUTC', 'finishedUTC',\n                        'elapsedSeconds', 'status', 'responseReceived', 'decision', 'failureType',\n                        'requestURLSHA256', 'headersSHA256', 'locationFieldCount',\n                        'locationBytes', 'locationSHA256', 'retainedBodyBytes')\n        receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}\n                                       for hop in hops]\n    identity = digest_file(raw)\n    receipt['receivedBodyIdentity'] = identity\n    require(identity['sha512'] == EXPECTED_SHA512, 'exact APKBUILD SHA512 mismatch; bytes retained')\n    archive = OUTPUT / ARCHIVE_NAME\n    raw.rename(archive)\n    receipt['qualifiedArchive'] = dict(identity, filename=ARCHIVE_NAME, privatePath=str(archive))\n    receipt['recipeArchiveSHA512Verified'] = True\n    inspect_archive(archive, receipt)\n    receipt['sourceCustodyQualified'] = True\n    receipt['status'] = 'ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'",
+      "oldIdentity": {
+        "bytes": 10500,
+        "gitBlobID": "d646c6933613ce33a838870cff91df6580ac0799",
+        "sha256": "20ede51f6559555f6025b8931fcafee466446422f64ffb0497d98ec8a38de7fe"
+      },
+      "role": "collect-one-success-status-identity"
+    },
+    {
+      "new": "def main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--execute-authorized-once', action='store_true', required=True)\n    parser.add_argument('--expected-commit', required=True)\n    parser.add_argument('--expected-plan-sha256', required=True)\n    args = parser.parse_args()\n    started = time.monotonic()\n    deadline = started + WORK_SECONDS\n    closeout_deadline = started + TOTAL_SECONDS\n    receipt = {'schema': 1, 'unit': 'UNIT7_XZ_ORIGINAL_RELEASE_ARCHIVE_GCP_R1', 'startedUTC': utc(),\n               'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,\n               'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,\n               'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,\n               'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,\n               'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,\n               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,\n               'redirectsFollowed': 0, 'retries': 0, 'substitutions': 0,\n               'requestCountSemantics': 'At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives'}\n    def interrupted(signum, frame):\n        raise Refusal('bounded deadline or cancellation signal: ' + str(signum))\n    signal.signal(signal.SIGALRM, interrupted)\n    signal.signal(signal.SIGTERM, interrupted)\n    signal.setitimer(signal.ITIMER_REAL, WORK_SECONDS)\n    os.umask(0o077)\n    ok = False\n    try:\n        require(len(args.expected_commit) == 40 and git('rev-parse', 'HEAD').decode().strip() == args.expected_commit,\n                'controller HEAD mismatch')\n        require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')\n        script = Path(__file__).resolve()\n        require(script == REPO / PREFIX / 'collect_xz_source.py', 'unexpected controller path')\n        for name in ('collect_xz_source.py', 'plan.json', 'reference-bindings.json'):\n            actual = (script.parent / name).read_bytes()\n            committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)\n            require(actual == committed, 'frozen controller input changed: ' + name)\n        plan_bytes = (script.parent / 'plan.json').read_bytes()\n        require(sha(plan_bytes) == args.expected_plan_sha256, 'plan SHA256 mismatch')\n        plan = json.loads(plan_bytes)\n        bindings_bytes = (script.parent / 'reference-bindings.json').read_bytes()\n        require(sha(bindings_bytes) == plan['referenceBindingsSHA256'], 'reference binding SHA256 mismatch')\n        bindings = json.loads(bindings_bytes)\n        require(plan['url'] == URL and plan['expectedSHA512'] == EXPECTED_SHA512\n                and plan['outputDirectory'] == str(OUTPUT), 'plan identity mismatch')\n        require(plan['redirectPolicy']['initialURL'] == URL\n                and plan['redirectPolicy']['allowedRedirectStatus'] == 302\n                and plan['redirectPolicy']['maximumGETAttempts'] == MAX_GET_ATTEMPTS\n                and plan['redirectPolicy']['maximumRedirects'] == MAX_REDIRECTS\n                and plan['redirectPolicy']['maximumLocationBytes'] == LOCATION_CAP\n                and plan['redirectPolicy']['sharedTransportSeconds'] == REQUEST_SECONDS\n                and plan['redirectPolicy']['allowedNextLocations'] == list(REDIRECT_TARGETS),\n                'fixed redirect plan mismatch')\n        receipt['controllerSHA256'] = sha(script.read_bytes())\n        receipt['planSHA256'] = sha(plan_bytes)\n        receipt['pythonVersion'] = sys.version\n        receipt['opensslVersion'] = ssl.OPENSSL_VERSION\n        collect(plan, bindings, receipt, deadline)\n        require(time.monotonic() <= deadline, 'campaign deadline exceeded')\n        ok = True\n    except BaseException as exc:\n        ok = False\n        receipt['status'] = 'FAILED'\n        receipt['failure'] = {'type': type(exc).__name__, 'message': str(exc)[:2048]}\n    finally:\n        # Reserve a distinct bounded closeout interval after work stops. The outer\n        # dispatch also has a600s ceiling; an interrupted closeout cannot yield PASS.\n        signal.setitimer(signal.ITIMER_REAL, max(0.001, closeout_deadline - time.monotonic()))\n        receipt['workFinishedUTC'] = utc()\n        receipt['workElapsedSeconds'] = time.monotonic() - started\n        if receipt.get('outputCreatedByThisInvocation'):\n            raw = OUTPUT / 'response-body.bin'\n            if raw.is_file():\n                receipt['retainedResponseBody'] = digest_file(raw)\n            receipt['finalStorageObservation'] = storage_observation()\n            receipt['finishedUTC'] = utc()\n            receipt['elapsedSeconds'] = time.monotonic() - started\n            receipt['receiptIdentity'] = write_json(OUTPUT / 'receipt.json', receipt)\n        else:\n            receipt['finishedUTC'] = utc()\n            receipt['elapsedSeconds'] = time.monotonic() - started\n        print(json.dumps(receipt, sort_keys=True, allow_nan=False))\n        signal.setitimer(signal.ITIMER_REAL, 0)\n    return 0 if ok else 1",
+      "newIdentity": {
+        "bytes": 5213,
+        "gitBlobID": "fc3cebcc186001ac1f6bcd7ab22550bf49ffcd69",
+        "sha256": "c1a760918a52492f5264ad1893af03220bd0e6be3d50c964d51b8750c9b139b6"
+      },
+      "old": "def main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--execute-authorized-once', action='store_true', required=True)\n    parser.add_argument('--expected-commit', required=True)\n    parser.add_argument('--expected-plan-sha256', required=True)\n    args = parser.parse_args()\n    started = time.monotonic()\n    deadline = started + WORK_SECONDS\n    closeout_deadline = started + TOTAL_SECONDS\n    receipt = {'schema': 1, 'unit': 'UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),\n               'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,\n               'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,\n               'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,\n               'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,\n               'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,\n               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,\n               'redirectsFollowed': 0, 'retries': 0, 'substitutions': 0,\n               'requestCountSemantics': 'At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives'}\n    def interrupted(signum, frame):\n        raise Refusal('bounded deadline or cancellation signal: ' + str(signum))\n    signal.signal(signal.SIGALRM, interrupted)\n    signal.signal(signal.SIGTERM, interrupted)\n    signal.setitimer(signal.ITIMER_REAL, WORK_SECONDS)\n    os.umask(0o077)\n    ok = False\n    try:\n        require(len(args.expected_commit) == 40 and git('rev-parse', 'HEAD').decode().strip() == args.expected_commit,\n                'controller HEAD mismatch')\n        require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')\n        script = Path(__file__).resolve()\n        require(script == REPO / PREFIX / 'collect_py3_pip_source.py', 'unexpected controller path')\n        for name in ('collect_py3_pip_source.py', 'plan.json', 'reference-bindings.json'):\n            actual = (script.parent / name).read_bytes()\n            committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)\n            require(actual == committed, 'frozen controller input changed: ' + name)\n        plan_bytes = (script.parent / 'plan.json').read_bytes()\n        require(sha(plan_bytes) == args.expected_plan_sha256, 'plan SHA256 mismatch')\n        plan = json.loads(plan_bytes)\n        bindings_bytes = (script.parent / 'reference-bindings.json').read_bytes()\n        require(sha(bindings_bytes) == plan['referenceBindingsSHA256'], 'reference binding SHA256 mismatch')\n        bindings = json.loads(bindings_bytes)\n        require(plan['url'] == URL and plan['expectedSHA512'] == EXPECTED_SHA512\n                and plan['outputDirectory'] == str(OUTPUT), 'plan identity mismatch')\n        require(plan['redirectPolicy']['initialURL'] == URL\n                and plan['redirectPolicy']['allowedRedirectStatus'] == 302\n                and plan['redirectPolicy']['maximumGETAttempts'] == MAX_GET_ATTEMPTS\n                and plan['redirectPolicy']['maximumRedirects'] == MAX_REDIRECTS\n                and plan['redirectPolicy']['maximumLocationBytes'] == LOCATION_CAP\n                and plan['redirectPolicy']['sharedTransportSeconds'] == REQUEST_SECONDS\n                and plan['redirectPolicy']['allowedNextLocations'] == list(REDIRECT_TARGETS),\n                'fixed redirect plan mismatch')\n        receipt['controllerSHA256'] = sha(script.read_bytes())\n        receipt['planSHA256'] = sha(plan_bytes)\n        receipt['pythonVersion'] = sys.version\n        receipt['opensslVersion'] = ssl.OPENSSL_VERSION\n        collect(plan, bindings, receipt, deadline)\n        require(time.monotonic() <= deadline, 'campaign deadline exceeded')\n        ok = True\n    except BaseException as exc:\n        ok = False\n        receipt['status'] = 'FAILED'\n        receipt['failure'] = {'type': type(exc).__name__, 'message': str(exc)[:2048]}\n    finally:\n        # Reserve a distinct bounded closeout interval after work stops. The outer\n        # dispatch also has a600s ceiling; an interrupted closeout cannot yield PASS.\n        signal.setitimer(signal.ITIMER_REAL, max(0.001, closeout_deadline - time.monotonic()))\n        receipt['workFinishedUTC'] = utc()\n        receipt['workElapsedSeconds'] = time.monotonic() - started\n        if receipt.get('outputCreatedByThisInvocation'):\n            raw = OUTPUT / 'response-body.bin'\n            if raw.is_file():\n                receipt['retainedResponseBody'] = digest_file(raw)\n            receipt['finalStorageObservation'] = storage_observation()\n            receipt['finishedUTC'] = utc()\n            receipt['elapsedSeconds'] = time.monotonic() - started\n            receipt['receiptIdentity'] = write_json(OUTPUT / 'receipt.json', receipt)\n        else:\n            receipt['finishedUTC'] = utc()\n            receipt['elapsedSeconds'] = time.monotonic() - started\n        print(json.dumps(receipt, sort_keys=True, allow_nan=False))\n        signal.setitimer(signal.ITIMER_REAL, 0)\n    return 0 if ok else 1",
+      "oldIdentity": {
+        "bytes": 5222,
+        "gitBlobID": "db76f3a40a20e4660e5be842c0fed55c8487b7b6",
+        "sha256": "3be91973b54c068dab8c884d6807250c783e9d2b6d4689628d327cbb61c1d102"
+      },
+      "role": "main-three-identity-string-sites"
+    }
+  ]
+}

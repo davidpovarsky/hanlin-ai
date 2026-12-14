@@ -1,0 +1,307 @@
+{
+  "input_count": 50,
+  "inputs": [
+    {
+      "bytes": 11895,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "6af3cf7078c0fa395c590ef5e91f8c7fb7deaaa67d12a2916697d9271db760b6"
+    },
+    {
+      "bytes": 602,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "dbdb5a9afc50607fdb4f6a0b346229048a35a67e4ebacebe54b447148c6341af"
+    },
+    {
+      "bytes": 1323,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "8101be24c3c14a4744da9f18f48c62b615b09a54dcc9c554e6bfc6c7387ba57c"
+    },
+    {
+      "bytes": 2443,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "3b7c52d31d673a356b8441c6443bf7c074da9122af3b4231a48fc80c166db5e5"
+    },
+    {
+      "bytes": 1807,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/source-identity.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "3c9ba048720dd77f150cb1275a19610d6412cc9172bc654c8546104013a6a71f"
+    },
+    {
+      "bytes": 2044,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/consumed-before-test.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "0cc654ef37d242fea7a2e76d86d4e5975fbb2c50105d50bf93d90de87afb24b9"
+    },
+    {
+      "bytes": 11805,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r3.json",
+      "revision": "ea6c895fca54ada0509859e9acfc695f1d0dde79",
+      "sha256": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7"
+    },
+    {
+      "bytes": 48084,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "revision": "ea6c895fca54ada0509859e9acfc695f1d0dde79",
+      "sha256": "7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128"
+    },
+    {
+      "bytes": 26170,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.stdout.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "9e9e44ceca8309fbbbc39e95360028436d665aae6169b2582650d766d1482cd3"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.stderr.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2298,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/owned-device-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "7dbc8ab0300548d28b9504a082a75198ca77d6690434f02c48b401c44f0ff48f"
+    },
+    {
+      "bytes": 125733,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-before.stdout.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "6f93f5c804251dc9908a93822889ccbbd9a70dd3c9432745956ddebdbbd474e2"
+    },
+    {
+      "bytes": 4403,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "78b9b12b95a996a47545c499467c51dc0941c0eaa53c4be16aadc2a76e49f2c4"
+    },
+    {
+      "bytes": 2316,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver-resource-summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "4b35dc37d73b4c4fa879a442841baac8fa9c8223fcf2c5826328d7ed48dc0fcb"
+    },
+    {
+      "bytes": 52932,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "08da2c84a7b2886e21e846a2421a7e49ee0ec21c68155f5d411217694e85ae78"
+    },
+    {
+      "bytes": 917,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness-resource-summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "69dfeb0ac5fa47c279082334e7244e3c204be14999474ffee8e666d72f345d6c"
+    },
+    {
+      "bytes": 12365,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "b6459c1f311ca8a4ffd27a4ab67d32a5ed5f70685fb51c0dabcf29ba7d423442"
+    },
+    {
+      "bytes": 602,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/simulator-readiness.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "fefb25eed7f582363a88a906bdf6e42f4062334aa15524cf198353891410a84f"
+    },
+    {
+      "bytes": 1330,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/original-resolver.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "cd3f467c3fd0f7d2374cec1c5ecb2e9460e4f512d39e8ab3e502726073cd51a8"
+    },
+    {
+      "bytes": 2890,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/cleanup.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "bcf15f0a4d897caab4f4dff97fce04bae4017a598424b465296dcefc6e64408d"
+    },
+    {
+      "bytes": 1807,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/source-identity.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "060e9c465a187cea508775df05b4fb3b82aa24af2f9a4554bc433a3fb2033c5a"
+    },
+    {
+      "bytes": 2044,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/consumed-before-test.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "c617a2eebd9df3cab4e66558dc107dcaad223e65bd15ffc51576686c1b07e74f"
+    },
+    {
+      "bytes": 13116,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r4.json",
+      "revision": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+      "sha256": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9"
+    },
+    {
+      "bytes": 48084,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "revision": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+      "sha256": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8"
+    },
+    {
+      "bytes": 4042,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/simulator-readiness.stdout.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "50c1f718fd9953874477b7c3713a6258f4428047de8fbefdf203941386b3318e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/simulator-readiness.stderr.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 240,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/owned-device-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "25091c53a664d703be17306df13d84395bdfc14922290aff0de498a1ecc1f43c"
+    },
+    {
+      "bytes": 126907,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/cleanup-owned-device-before.stdout.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "c679cbe010c5ccac7fb8946f55345649841848f1a2b2711797b3beb88bba741b"
+    },
+    {
+      "bytes": 4803,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/original-resolver-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "2f9ff5d33d998005c583956e40fcb22a631723dd4f3627159aece2bae752ef2c"
+    },
+    {
+      "bytes": 2772,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/original-resolver-resource-summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "398e4e3b1a39f47ac3ba592545e5ecdaa34696374fd98fec9a62f8ee9ef94d48"
+    },
+    {
+      "bytes": 4682,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/simulator-readiness-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "859883196718b4dc9ce9c665437f1f6b2c177d4e11395c6c1fcfa71d185728cb"
+    },
+    {
+      "bytes": 2058,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/simulator-readiness-resource-summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "65b94c3cc9d1d772b6500331325e891386831ca5e3dd60d51dd5ff09e7d1385d"
+    },
+    {
+      "bytes": 12369,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "f1c7f44dc387f5adb3af8352bfdeb3fea18b9278b5bc3182b6b94f65300785c3"
+    },
+    {
+      "bytes": 602,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "67f2df92ace9843a3a52214f458fff6f0d765cf37aad66003fff9b59e17bf6bb"
+    },
+    {
+      "bytes": 1323,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/original-resolver.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "5b4ce836128a7a7f24d15cefd5599d44b40e4f75de2f692d33b55506dff88389"
+    },
+    {
+      "bytes": 2901,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/cleanup.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "79c89762801ce1d19a71d2e6b8550940bccdeb7e4e360a8ff88ce39426077710"
+    },
+    {
+      "bytes": 1807,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/source-identity.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "8270a998fee1a08a199f47ebfd8e31bc1e972002e82637875a08854d68b1cc69"
+    },
+    {
+      "bytes": 2044,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/consumed-before-test.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "ba63de65b261b66663f9d9e6bf33d2de362fa75cc184555fc4e03c58a37b7a5f"
+    },
+    {
+      "bytes": 14969,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r5.json",
+      "revision": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+      "sha256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6"
+    },
+    {
+      "bytes": 48500,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "revision": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+      "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc"
+    },
+    {
+      "bytes": 51576,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.stdout.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "cbc802e1839ee31c1d7ee1b66bb427cb519863bc8ea8ed1107fa3561e0600b3c"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.stderr.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4718,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/owned-device-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "7e2d7307b832e7466df9fdaa526a21cce1dbd4e5987a5b61f92f3af51f26f4d5"
+    },
+    {
+      "bytes": 127605,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/cleanup-owned-device-before.stdout.log",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "619915a6a1010f9508ac9142f2bf22d1063ac7d5d6d657bdf3cefb5ebfb9e79b"
+    },
+    {
+      "bytes": 4819,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/original-resolver-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "12a4cd054e730394b717b6dbdbf420302bcb01f472879223929e9c6d072da0a1"
+    },
+    {
+      "bytes": 2783,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/original-resolver-resource-summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "28bda751783154f4e59bfc38f1f9636383d5ddbe332fdbc38b71b2f4a594b86e"
+    },
+    {
+      "bytes": 111449,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness-resources.jsonl",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "e9bd1158e06d706f20b7869574943b1efd97eb29722d34b3d3d78a8baa8eca8f"
+    },
+    {
+      "bytes": 918,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness-resource-summary.json",
+      "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+      "sha256": "fc5e804050e50cac30ddb0443dbb1a0edaef4c604a89b29ddad836749f1f88c7"
+    },
+    {
+      "bytes": 25105,
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "revision": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    {
+      "bytes": 35819,
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "revision": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    }
+  ],
+  "schema": 1,
+  "total_text_bytes": 971821
+}

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "Scripts/Runtime/inventory-upstream-dependencies.mjs",
+    "/Users/m1/builds/hanlin-linux-r4-cohort-inventory-ff770f81/execution/inventory-report.json"
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "head": "7af662dcaf9eda324141db783be57fc29fee8f90",
+  "inventoryInvocations": 1,
+  "nodeVersionPreviouslyQualified": "v24.22.1",
+  "qualifiedToolingReceiptSHA256": "6738142ef67eddaf9a66dcefe57e81207e790af1a470b66d3e3088543dd699bf",
+  "schema": 1,
+  "separateMonitorLoaderInvocations": 0,
+  "source": {
+    "Scripts/Runtime/inventory-upstream-dependencies.mjs": {
+      "bytes": 11759,
+      "sha256": "c7ec33ace17d5628f80c25e51081085a083a8a029a9ff8a07ace5b456bbc03f6"
+    },
+    "Scripts/Runtime/upstream-source-monitor.mjs": {
+      "bytes": 15825,
+      "sha256": "f330efd4acd61e8544f85dd63c26d369e64fd728b222114fb74f008051c37c9e"
+    }
+  },
+  "startedAtUTC": "2026-12-08T23:46:32.570065+00:00",
+  "status": "STARTED",
+  "timeoutSeconds": 90
+}

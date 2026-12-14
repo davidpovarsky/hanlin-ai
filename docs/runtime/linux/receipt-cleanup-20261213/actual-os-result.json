@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "scope": "two real local Linux Python children; controlled injected filesystem failure; no guest/engine/native-product acceptance",
+  "started_at": "2026-12-13T03:50:35.223122+00:00",
+  "finished_at": "2026-12-13T03:50:35.228708+00:00",
+  "elapsed_seconds": 0.005577183001150843,
+  "tests_run": 2,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "observations": [
+    {
+      "case": "invoke",
+      "filesystem_failure_injected": true,
+      "events": [
+        "spawn",
+        "first_receipt_failure",
+        "production_signal",
+        "production_returncode_observed"
+      ],
+      "signals": [
+        {
+          "pid": 7,
+          "signal": 9
+        }
+      ],
+      "test_fallback_cleanup": [],
+      "production_returncode": -9,
+      "production_reaped_confirmed": true,
+      "engine_guest_network_executed": false,
+      "pid": 7,
+      "parent_pid": 6,
+      "initial_pgid": 7,
+      "original_error_propagated": true,
+      "direct_waitpid_error": "ChildProcessError",
+      "elapsed_seconds": 0.0023878959982539527,
+      "terminal_returncode_after_test_cleanup": -9
+    },
+    {
+      "case": "soak",
+      "filesystem_failure_injected": true,
+      "events": [
+        "spawn",
+        "first_receipt_failure",
+        "production_signal",
+        "failed_summary",
+        "production_returncode_observed"
+      ],
+      "signals": [
+        {
+          "pid": 8,
+          "signal": 15
+        }
+      ],
+      "test_fallback_cleanup": [],
+      "production_returncode": -15,
+      "production_reaped_confirmed": true,
+      "engine_guest_network_executed": false,
+      "pid": 8,
+      "parent_pid": 6,
+      "initial_pgid": 8,
+      "returned_acceptance": false,
+      "watchdog_reason": "watchdog_exception: OSError: controlled first soak receipt failure",
+      "direct_waitpid_error": "ChildProcessError",
+      "elapsed_seconds": 0.0025908710013027303,
+      "terminal_returncode_after_test_cleanup": -15
+    }
+  ],
+  "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "max_rss_bytes": 20946944,
+  "production_source_sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935",
+  "tracebacks": []
+}

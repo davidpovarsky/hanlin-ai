@@ -1,0 +1,4 @@
+File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_aa21b4748dd144a3b3db3ec7ce48d2f7/script.py", line 37
+    trace=f.get('trace',[]);level=3 if any(t.get('function') for t in trace) else(2 if any(t.get('package') for t in trace) else1)
+                                                                                                                            ^
+SyntaxError: invalid syntax

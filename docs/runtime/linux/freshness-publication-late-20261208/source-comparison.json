@@ -1,0 +1,423 @@
+{
+  "allEightEqualBetweenMaintainedRefs": true,
+  "assessedRootSnapshot": "161a15ff1a0c79f20b92ad1ae14003efaea0f5a7",
+  "closedUTC": "2026-12-08T23:12:28.262069+00:00",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "coordination": {
+    "bytes": 10931,
+    "fullHeartbeatAndInboxRemainPrivate": true,
+    "path": "coordination-public.json",
+    "sha256": "33ab66ec1b00f18cce8f5f5c7a3af942ba6949474645b9e0e2e78f0391dec7e3"
+  },
+  "distributionAllowed": false,
+  "initialRootSnapshot": "48996e7eca0428153b5dfec254779d0147750912",
+  "knownFourNodeHostPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs"
+  ],
+  "knownNodeHostDeltaSinceCheckpoint": false,
+  "knownNodeHostObjectsBefore": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "3f0df731c8f03fc382dca778bd948f851cb4bc52",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs": "162c65946158f602d6319a1b76aa2c4246fde609"
+  },
+  "knownNodeHostObjectsNow": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs": "3f0df731c8f03fc382dca778bd948f851cb4bc52",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs": "162c65946158f602d6319a1b76aa2c4246fde609"
+  },
+  "limitations": [
+    "These are exact retained published refs and scoped contracts, not whole-repository or whole-host equivalence.",
+    "The later root commit only extends the recorded owned source path set; source refs were not fetched again.",
+    "Unpublished owner work is represented only by attributed Heartbeat/inbox statements.",
+    "No build, test, inventory, loader, device probe, signing, release, checkout, push or owner-head change occurred.",
+    "No captured freshness status is an assertion that another chat is active at publication time."
+  ],
+  "maintainedHeads": {
+    "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "miniapps": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+    "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+  },
+  "maintainedOriginalEightContracts": {
+    "app160": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    },
+    "apple_leaf": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    },
+    "miniapps": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    },
+    "reviewed_integration": {
+      "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+      "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+      "Scripts/CI/Tests/test_analyze_performance_results.py": "31f615e6efa927b86816ab20a18df4c24b882f25",
+      "Scripts/CI/analyze_performance_results.py": "d4e6fe22c8480d650b722b2fa51f6f5de1b96130",
+      "Scripts/Runtime": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+    }
+  },
+  "miniAppsIncremental": {
+    "after": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+    "before": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+    "changedScope": "Share/OpenUI form validation, native presentation/localization, localization resources, related audits, SDK generation and affected-validation mapping.",
+    "exactOverlapWithAllOwnedChanges": [],
+    "onlyEvidence": false,
+    "pathCount": 171,
+    "pathSet": {
+      "bytes": 12546,
+      "path": "miniapps-incremental-paths.txt",
+      "sha256": "9234fb3132971e7bd51d4449802909451173584056f955c587e8ab7c090b991a"
+    },
+    "sourceBindings": [
+      {
+        "bytes": 11073,
+        "gitBlobID": "f5819ba25a41637f1427b00ba723179ef7ef0834",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift"
+      },
+      {
+        "bytes": 21782,
+        "gitBlobID": "8ec59ba8adddb408840f11011771ab63aaea5ce5",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift"
+      },
+      {
+        "bytes": 42465,
+        "gitBlobID": "780c934cac9fecb604dd5aedd5e4944203cd8e50",
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift"
+      },
+      {
+        "bytes": 40848,
+        "gitBlobID": "2698b167b6b404ca8042baed66dbac782274c1e7",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift"
+      },
+      {
+        "bytes": 756714,
+        "gitBlobID": "9eabc9697ce390b6f0199dd87aed4aa614b21a2a",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      },
+      {
+        "bytes": 5035,
+        "gitBlobID": "b33612fd6ef59ec3abbdb03325273907d5492009",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings"
+      },
+      {
+        "bytes": 44620,
+        "gitBlobID": "340037cbbcbacfa9ccde50a06ca07bfe95f9b9a0",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift"
+      },
+      {
+        "bytes": 13824,
+        "gitBlobID": "17754de0fb00194f7a9bb0aa9c8f3d81184dc64c",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift"
+      },
+      {
+        "bytes": 18172,
+        "gitBlobID": "35378a3d0e8a84b0953a6a1a5756b1cc13379c48",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift"
+      },
+      {
+        "bytes": 3590188,
+        "gitBlobID": "c432d85d52f01480ba177fc23a3ecb44d696a2ba",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js"
+      },
+      {
+        "bytes": 7006,
+        "gitBlobID": "488fa0502a90bd44e2a219deea7ce3b9365f8cb2",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json"
+      },
+      {
+        "bytes": 19719,
+        "gitBlobID": "7d0bc43085268c39d583b4afd2be0ce00dc2f12e",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift"
+      },
+      {
+        "bytes": 12747,
+        "gitBlobID": "31acc0ba2e37606a8e83b1697a5364f805e993c5",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+      },
+      {
+        "bytes": 60414,
+        "gitBlobID": "8d32a9fb4d8d90aab54fa38b7958cf8dad93aee0",
+        "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings"
+      },
+      {
+        "bytes": 11201,
+        "gitBlobID": "17acd4b20e1b17d78f8e6c24f27baa34d7c61dc3",
+        "path": "Scripts/Audit/Tests/test_native_presentation_reachability.py"
+      },
+      {
+        "bytes": 78914,
+        "gitBlobID": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+        "path": "Scripts/Audit/audit_miniapp_reachability.py"
+      },
+      {
+        "bytes": 146533,
+        "gitBlobID": "5b769ee3296c1908884eec76bef8b0f3057d8e17",
+        "path": "Scripts/CI/affected-validation-map.json"
+      },
+      {
+        "bytes": 11360,
+        "gitBlobID": "0f1ce351b3396e72175947fa140ea9f8ef822ed4",
+        "path": "Scripts/OpenUI/bridge.jsx"
+      },
+      {
+        "bytes": 21550,
+        "gitBlobID": "59c0e7bc1e8e5e9d5751a5fac19e99ca90095b93",
+        "path": "Scripts/OpenUI/native-input-order.test.mjs"
+      },
+      {
+        "bytes": 15375,
+        "gitBlobID": "2175cb4d5162bcc3770e08d7e580fd24556173a2",
+        "path": "Scripts/OpenUI/native-runtime.mjs"
+      },
+      {
+        "bytes": 6638,
+        "gitBlobID": "57f90f271e5f5e0fb5973bba33b7b66592696a2c",
+        "path": "Scripts/SDK/generate_app_intents_resources.py"
+      }
+    ],
+    "sourcePathCountOutsideDocsEvidence": 21
+  },
+  "newBlockingSourceOverlapObserved": false,
+  "nodeHostTreeBefore": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+  },
+  "nodeHostTreeNow": {
+    "AI_HLY/Downstream/RuntimeCore/Node/Host": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+  },
+  "officialUpstream": {
+    "changedSincePriorCheckpoint": false,
+    "mainAndProducerCommit": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "packageCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "packageRepository": "swipt-automation/SwiptermKit",
+    "release": "0.2.2026120804",
+    "releaseID": 473751750,
+    "releasePublishedAt": "2026-12-08T13:08:39Z",
+    "separateApplicationIsNotKitProducer": true,
+    "separateApplicationMain": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13",
+    "separateApplicationRepository": "swipt-automation/Swipterm"
+  },
+  "originalUpdaterWorkflowObjects": {
+    "maintained": {
+      "app160": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      },
+      "apple_leaf": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      },
+      "miniapps": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      },
+      "reviewed_integration": {
+        ".github/workflows/check-runtime-dependency-updates.yml": "eddb821de8ea50c18f594f2e89738093de65db7c"
+      }
+    },
+    "root": {
+      ".github/workflows/check-runtime-dependency-updates.yml": "ae68606b9f7de2172281195c5a9da0ed3f386f53"
+    },
+    "rootDifferenceIsOwnedCIUpdate": true
+  },
+  "otherOwnerAcceptanceTransferred": false,
+  "otherOwnerWorkIntegrated": false,
+  "ownedIncremental": {
+    "allChangedPathsBeforeSuccessorPrivate": {
+      "bytes": 543322,
+      "path": "/Users/m1/builds/hanlin-linux-freshness-late-ff770f81/owned-all-changed-paths.txt",
+      "sha256": "29af524dbbf472dd3fbbadce64283e9fd9e3a53786723f0a109581d907c4be84"
+    },
+    "overlapMethod": "Conservative union of all task changes relative to App160 at 48996e7 and the exact root successor delta to 161a15ff.",
+    "pathCount": 982,
+    "pathSet": {
+      "bytes": 93937,
+      "path": "owned-successor-incremental-paths.txt",
+      "sha256": "452a582c2fc9e6bcce38c0156fd50c45ecb966dfc512f850c09b7f8e304b8248"
+    },
+    "sourceBindings": [
+      {
+        "bytes": 5404,
+        "gitBlobID": "dfd2237de859752ac76dc5ad0a4465960092c864",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R2.md",
+        "sha256": "d38ddb24627b4ba1a19f296b0a004d853733d10ba6932681e46952eb9e8cf554"
+      },
+      {
+        "bytes": 3048,
+        "gitBlobID": "05eabac62c1f97aa32da13451075dbbda13e2273",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R3.md",
+        "sha256": "fd871693223c5cc80a305bd10ad42d06906825953bef5627ebf0d810b40c6088"
+      },
+      {
+        "bytes": 5780,
+        "gitBlobID": "ada504d0200ff1610b6ffd174a901b5d7cf3893f",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH.md",
+        "sha256": "86096d8339e08299a870fe8767c628eeb212106503148ffb019d6a83d0b9e990"
+      },
+      {
+        "bytes": 736,
+        "gitBlobID": "624e4fc5ee09411c397a2be72b22bc180f71f1f4",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+        "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+      },
+      {
+        "bytes": 2898,
+        "gitBlobID": "ca2765db5b41b88d7d30927b3dbb557f372c8cef",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/README.md",
+        "sha256": "9052ce7ff5948ab9b5149e85bb157e20b0ce6e2057419f7f3dc17cf9fc982748"
+      },
+      {
+        "bytes": 10478,
+        "gitBlobID": "9162585d53e9c68e8154b2a95e6a8b3432d4055a",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r2.json",
+        "sha256": "9506b96bf8c6ff3f15b06e5fb50cdc59a4b162eb6bd147096c85f09f7902fdf6"
+      },
+      {
+        "bytes": 11805,
+        "gitBlobID": "e7505bab20d41344cd6a9e1fac42bd0746f6620b",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r3.json",
+        "sha256": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7"
+      },
+      {
+        "bytes": 6180,
+        "gitBlobID": "a9d308562512dd67a26fd46e7398b020edeada38",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification.json",
+        "sha256": "6d8eeca65095d90092dde7413367dd1801f10ba1e12fbb5ea753bce42700a3cd"
+      },
+      {
+        "bytes": 48084,
+        "gitBlobID": "253080d892bb82b28ab002ee37bb2edfa21903f2",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+        "sha256": "7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128"
+      },
+      {
+        "bytes": 299,
+        "gitBlobID": "2e1b67a551eeb551cfd340c6b9829c773c2596c6",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb",
+        "sha256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65"
+      },
+      {
+        "bytes": 9737,
+        "gitBlobID": "09ad9ca20c9e7d700d81f13be5f4feee2c148c0d",
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/specification.json",
+        "sha256": "05042f64ba82fd0377efce9acaee3fe1a7563de812fe83126176248ace1eb56e"
+      }
+    ],
+    "sourceScope": "Only standalone candidate-0804 Simulator POC/dispatcher source and its adjacent specifications/docs since prior checkpoint."
+  },
+  "physicalDeviceAcceptance": false,
+  "previousCheckpoint": {
+    "bytes": 16479,
+    "rootHead": "02812eef824d07d8def3fe8bf6d38008638d6e59",
+    "sha256": "df232b9d3f6561d397b7be538c13a7f2fea5b5174754a837989bb4c6a6278b81",
+    "sourceReportPath": "docs/runtime/linux/freshness-publication-20261208/source-comparison.json"
+  },
+  "previousMaintainedHeads": {
+    "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "miniapps": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+    "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+  },
+  "protectedProductObjects": {
+    "allEqual": true,
+    "base": {
+      "AI_HLY.xcodeproj": "f96b299189b1214f2ad2bd23eec5af1d31e7b24c",
+      "AI_HLY/Downstream/HostServices/Runtime": "f117cba626cd0770a9480bb7822a7487ed829ef0",
+      "AI_HLY/Downstream/RuntimeCore": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "Package.swift": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    },
+    "root": {
+      "AI_HLY.xcodeproj": "f96b299189b1214f2ad2bd23eec5af1d31e7b24c",
+      "AI_HLY/Downstream/HostServices/Runtime": "f117cba626cd0770a9480bb7822a7487ed829ef0",
+      "AI_HLY/Downstream/RuntimeCore": "60d9e18044abf0f0d4950b24ea676dcdff1fccf4",
+      "Package.swift": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+      "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    }
+  },
+  "readOnlyAcquisition": "The single missing MiniApps exact commit was fetched only into an owned observation ref with --no-tags and --no-write-fetch-head; retained before/after evidence reports existing heads and FETCH_HEAD unchanged.",
+  "releaseOwner": {
+    "exactOverlapWithAllOwnedChanges": [],
+    "head": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+    "incrementalPaths": [],
+    "previouslyReviewedPaths": [
+      "AI_HLY.xcodeproj/project.pbxproj",
+      "AI_HLY/Downstream/Agents/HanlinAgentCreationReviewProjection.swift",
+      "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift",
+      "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinSidebarReveal.swift",
+      "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift",
+      "AI_HLY/ListView.swift",
+      "AI_HLY/Views/Components/ListViewComponents.swift",
+      "AI_HLYTests/HanlinAgentCreationSummaryPrivacyTests.swift",
+      "AI_HLYTests/HanlinRichMediaImageLeaseTests.swift",
+      "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests.swift",
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+      "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleResourceAccess.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCompactProviderErrorTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinGeminiCompletionBoundaryTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinGeminiStreamErrorTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinOpenAIStreamErrorTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceDataSnapshotFailureTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceSnapshotCopyFailureTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceSnapshotLifetimeTests.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityCore/Diagnostics/AgentDiagnosticsRedactor.swift",
+      "Packages/HanlinPresentationSDK/Tests/HanlinAgentActivityCoreTests/AgentDiagnosticsEscapedCredentialTests.swift",
+      "Packages/HanlinSkillFormat/Sources/HanlinSkillFormat/SkillDocumentEditing.swift",
+      "Packages/HanlinSkillFormat/Tests/HanlinSkillFormatTests/SkillUnicodeBodyBoundaryEditingTests.swift"
+    ]
+  },
+  "reviewer": "/root/mac2_inventory",
+  "rootContractsEqualApp160": [
+    "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+    "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift",
+    "RuntimeDependencies.lock.json"
+  ],
+  "rootIntentionallyChangedToolingContracts": [
+    "Scripts/CI/Tests/test_analyze_performance_results.py",
+    "Scripts/CI/analyze_performance_results.py",
+    "Scripts/Runtime"
+  ],
+  "rootMergeBaseWithApp160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "rootOriginalContractObjects": {
+    "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift": "961ee060bb02d10835e5631b7009ee06e98caa85",
+    "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift": "9644650c5ce596a4728e9f58cd9d92a9aacd7e06",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift": "f4ec0ae01bf46e3f9d9ec2fcc7ea6c676ce818d3",
+    "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift": "80a0b6bd1fe2aeb0991ff86c6e76fefdcd703443",
+    "RuntimeDependencies.lock.json": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+    "Scripts/CI/Tests/test_analyze_performance_results.py": "fe6d44befbe12a7a7c34e2b49705b5d47cd3a8bd",
+    "Scripts/CI/analyze_performance_results.py": "db705ac2d5ae82edc26010b6bb95e8b62690f54f",
+    "Scripts/Runtime": "8281f73a58499dfb4e8f70b3feba841619fb7ab8"
+  },
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "sourceRefObservationUTC": "2026-12-08T22:56:16.798--22:56:17.385Z",
+  "wholeHostEquivalenceToApp160Claimed": false
+}

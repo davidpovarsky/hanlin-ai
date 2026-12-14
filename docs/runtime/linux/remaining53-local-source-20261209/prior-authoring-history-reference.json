@@ -1,0 +1,38 @@
+{
+  "collectorReplayed": false,
+  "currentAttemptRelabeledAsOriginalFailure": false,
+  "firstOriginalAttemptStoppedBeforeWrites": true,
+  "originalCorrection": "Filter raw_source AST comparison by ast.Eq, excluding the original membership check.",
+  "originalFailureOrCorrectionFilesChanged": false,
+  "originalHistory": [
+    {
+      "bytes": 42051,
+      "gitBlobID": "9d4a8f93fcdb8914202b4a4757163143fc5a3143",
+      "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/authoring-history/author-attempt-r1.py",
+      "sha256": "a85543e037d7166af6a74e6cc5bd6f9fd98c290c9d58ad5a88c0cdc4ba8706ee"
+    },
+    {
+      "bytes": 602,
+      "gitBlobID": "27f06738b3d1662e4ea69e2bbe5aef7467c63fae",
+      "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/authoring-history/author-attempt-r1-result.json",
+      "sha256": "584a6cf8f1b42b35ca9fbc948c711d6bb6fb0d8a31e118d1698086f28cca01c9"
+    },
+    {
+      "bytes": 611,
+      "gitBlobID": "642200f1287473b76907e127d30c7affe7baf279",
+      "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/authoring-history/author-correction.json",
+      "sha256": "295740bc3ea7da5f91a7b1b8061c9ebec5892937dfb7e6494cde8f2cdbf48b02"
+    }
+  ],
+  "preparation": {
+    "bytes": 3868,
+    "gitBlobID": "54441f8eb1309058262cd2fdc65db7fa4210a55b",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/preparation.json",
+    "sha256": "7175b3df8d4bc18add0acd84726c90f73ce563652d5e6623c5281957fa56f465"
+  },
+  "schema": 1
+}

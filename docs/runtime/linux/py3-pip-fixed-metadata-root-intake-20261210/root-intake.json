@@ -1,0 +1,270 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "acceptanceScope": "Exactly one original literal py3-pip archive/checksum identity is accepted as limited source custody under the existing root-owned intake mechanism. This does not accept all Pip inputs or legal, build, runtime, product, security or distribution gates.",
+  "acceptedIdentity": [
+    "py3-pip",
+    "pip-26.2.1.tar.gz",
+    "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+  ],
+  "archiveGitRevisionAsserted": false,
+  "archiveIdentity": {
+    "bytes": 9301563,
+    "sha256": "65cac79de403d368cc8333f3d9981f293248dc336662338749693ff99659d5e3",
+    "sha512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+  },
+  "baseCommit": "a549bb3d5eac2e019c4c81d94255e8d7799e5c9f",
+  "buildInputCompletenessAccepted": false,
+  "certifiPatchExcludedFromThisIntake": [
+    {
+      "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+      "filename": "certifi-cacert-2026.10.23.patch"
+    }
+  ],
+  "completeCorrespondingSource": false,
+  "composedInspectionDecision": {
+    "allDiagnosticSourceCustodyQualifiedFalseFlagsPreserved": true,
+    "archiveInventoryNoticePayloadReopenedByThisIntake": false,
+    "decision": "ACCEPT_FOR_EXISTING_LIMITED_ARCHIVE_ROW_CUSTODY_SCOPE",
+    "fixtureMetadataIsNotALicenseGrantForPipOrItsVendors": true,
+    "newSourceDownloadOrOperationRepeated": false,
+    "noNewUniversalAcceptanceRule": true,
+    "notASingleAcceptingCollectorReceipt": true,
+    "noticeInventoryComplete": false,
+    "originalAcquisitionFailedStatusPreserved": true,
+    "originalReceiptBytesAndNumericLexemesUnchanged": true,
+    "reasoning": "The original whole archive was retained and matched the exact recipe SHA512 before the acquisition stopped on interpreting a selected opaque fixture as UTF-8. The subsequent complete bounded census and closed independent review establish the retained member and notice-selection evidence. Exact retained ZIP/empty-member/METADATA supplements address the two opaque wheel-name test fixtures without another acquisition or installation. Root accepts this composed evidence for the original archive-row custody scope only, using the existing HDR/Ada/Node limited-custody precedent."
+  },
+  "currentAcceptedCustody": 240,
+  "custodyAfter": 240,
+  "custodyBefore": 239,
+  "distributionAllowed": false,
+  "engineBenchmarkAcceptance": false,
+  "evidence": {
+    "completedCensusPeer": {
+      "bytes": 16496,
+      "sha256": "6a01dbc0418885acdcadd98b627f67ae8ba5f5620a1897366d73772a3f9f648e"
+    },
+    "completedCensusReceipt": {
+      "bytes": 17373,
+      "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+    },
+    "fieldAndCustodyAssessment": {
+      "bytes": 11135,
+      "sha256": "3083a8b3ccbda696163c420ece575bcc2dcd0689542604876e8033bb034c9881"
+    },
+    "localFixedMetadataDifferentAuthorPeer": {
+      "bytes": 18656,
+      "sha256": "2bc36b4dce3cb7647cf08814c5e8ebb03a6b78ab6b6853ff6d10ccdecc6d116e"
+    },
+    "localFixedMetadataReceipt": {
+      "bytes": 23010,
+      "sha256": "156788b59093f50558d86a63d14fc260f100170b5f6edae49520f21bb70edb8e"
+    },
+    "originalFailedAcquisitionReceipt": {
+      "bytes": 7335,
+      "sha256": "e76c9eb2bbe91b09180d5a40bf51917b16f2e2dce020585e9b21d934b484170e"
+    },
+    "scope": "Whole recipe-checksummed archive observation plus completed bounded census and exact supplements for its two opaque wheel-name test fixtures. Saved evidence is reused by identity; no operation or payload validation is repeated."
+  },
+  "existingEnginesAnd1935Selector39CIInputsFiveProductScopesUnchanged": true,
+  "files": [
+    {
+      "bytes": 221,
+      "path": "docs/runtime/linux/py3-pip-fixed-metadata-local-results-peer-20261210/manifest.json",
+      "sha256": "a9058ebc2ae289931179f350ae1d7b76ed8e128a24657f9abd99be8d976e968c"
+    },
+    {
+      "bytes": 18656,
+      "path": "docs/runtime/linux/py3-pip-fixed-metadata-local-results-peer-20261210/pip-fixed-metadata-local-result-review.json",
+      "sha256": "2bc36b4dce3cb7647cf08814c5e8ebb03a6b78ab6b6853ff6d10ccdecc6d116e"
+    },
+    {
+      "bytes": 2742,
+      "path": "docs/runtime/linux/py3-pip-fixed-metadata-field-assessment-20261210/README.md",
+      "sha256": "fdbdf80dccdb278e0a23013cdc580e9a4120ee3f6ca2bd46d0783e59071ac4f2"
+    },
+    {
+      "bytes": 367,
+      "path": "docs/runtime/linux/py3-pip-fixed-metadata-field-assessment-20261210/manifest.json",
+      "sha256": "7a4f7dbbf740dba06058a6974116dd9fe1da3e2e1004dbf357384a9d4a8077dc"
+    },
+    {
+      "bytes": 11135,
+      "path": "docs/runtime/linux/py3-pip-fixed-metadata-field-assessment-20261210/pip-fixed-metadata-field-and-custody-assessment.json",
+      "sha256": "3083a8b3ccbda696163c420ece575bcc2dcd0689542604876e8033bb034c9881"
+    },
+    {
+      "bytes": 10247,
+      "path": "docs/runtime/linux/py3-pip-original-intake-source-peer-20261210/pip-node239-intake-source-review.json",
+      "sha256": "2dffd9f2017fdb4c5a4d7998d377df14ec3361e239dddca42453e627277ed0ae"
+    },
+    {
+      "bytes": 6735,
+      "path": "docs/runtime/linux/py3-pip-original-intake-source-peer-20261210/pip-single-row-root-decision-proposal.json",
+      "sha256": "2faf44e3a35e9e6f4f5fb77550eeba3fc9eaace6078e7e07dd85b04c0502793a"
+    },
+    {
+      "bytes": 392,
+      "path": "docs/runtime/linux/py3-pip-original-intake-source-peer-20261210/manifest.json",
+      "sha256": "f9ea826906623d2b410b5e6c352b81cc09f2a0e506b52d95205f6322b183476a"
+    },
+    {
+      "bytes": 4877,
+      "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/remaining26-identities.json",
+      "sha256": "55cd6232e769c144676f979b787b31cc9d13fae215cf2f68932b9e93a331782f"
+    }
+  ],
+  "fixedMetadataActual": {
+    "GETs": 0,
+    "closure": {
+      "bytes": 605,
+      "sha256": "cf8ca0fa6b73ebae44001a7ef95d1142582302b45752def975a586403aee5548"
+    },
+    "declaredMembersMatched": 10,
+    "elapsedSecondsOriginalToken": "0.037818418990354985",
+    "emptyMemberEOFChecks": 2,
+    "exitCode": 0,
+    "finishedUTC": "2026-12-10T08:58:31.702423+00:00",
+    "inputsBeforeAfterEqual": true,
+    "nativeExecutions": 0,
+    "observedHost": "Isolated local Linux; historical GCP_R1 source/path/unit labels remain unchanged.",
+    "outer": {
+      "bytes": 2193,
+      "sha256": "b400cdbca301aaac082af735dd35c46feca37a2f6470a20fb2027883f8217e07"
+    },
+    "outerElapsedSecondsOriginalToken": "0.11420403599913698",
+    "packageInstallations": 0,
+    "receipt": {
+      "bytes": 23010,
+      "sha256": "156788b59093f50558d86a63d14fc260f100170b5f6edae49520f21bb70edb8e"
+    },
+    "redirects": 0,
+    "retries": 0,
+    "selectedMetadataBytes": 622,
+    "selectedMetadataFiles": 2,
+    "selectedMetadataIdentities": [
+      {
+        "bytes": 328,
+        "sha256": "e384c581c59c5fa2c03a3889016d9fe4d1570a74bc718b715eed55bae6ca9194"
+      },
+      {
+        "bytes": 294,
+        "sha256": "70fcee765edfb6b480e9853ca2cb0e612c002657b73d6758e80b43f383bcb8e9"
+      }
+    ],
+    "signalsSent": 0,
+    "startedUTC": "2026-12-10T08:58:31.664611+00:00",
+    "timedOut": false,
+    "timingsAreNotEngineBenchmarks": true
+  },
+  "installedPackageNamesShareOneArchiveRow": true,
+  "legalClearance": false,
+  "newDistinctCustodyRows": 1,
+  "noticeInventoryComplete": false,
+  "noveltyProof": {
+    "acceptedNodeAndAllPrior239Preserved": true,
+    "allOtherOrderedTuplesPreserved": true,
+    "currentRemainingVector": {
+      "bytes": 5061,
+      "candidateOccurrences": 1,
+      "candidateZeroBasedIndex": 20,
+      "length": 27,
+      "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/remaining27-identities.json",
+      "sha256": "38cfdff9ee6b39047310456b61403b1f47739a11c35197bc6eed3ed76adb4050",
+      "uniqueTuples": 27
+    },
+    "exactTupleOccurrence": 1,
+    "fullAccepted239SetReconstructed": false,
+    "olderMissingCustodyLabelNotUsedAsCurrentAbsenceProof": true,
+    "pointer": "/20"
+  },
+  "originalIntakeMechanism": {
+    "boundWriter": {
+      "bytes": 5915,
+      "sha256": "520528c32c761ca1aeb3a749d721cc2f90b89a464719d966fac751af83d5e919"
+    },
+    "closedSourcePeer": {
+      "bytes": 10247,
+      "sha256": "2dffd9f2017fdb4c5a4d7998d377df14ec3361e239dddca42453e627277ed0ae"
+    },
+    "newMechanismCreated": false,
+    "nineExactBindingsAndFullInverse": true,
+    "originalControlFunctionsAndNativeGitChecksUnchanged": true,
+    "originalWriter": {
+      "bytes": 5969,
+      "sha256": "6179fdd66463303c1e92c349c7577fe1e92a4f67fd33a4189b470328adecc604"
+    }
+  },
+  "originalRecipeBinding": {
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "architecture": "aarch64",
+    "installedPackageNames": [
+      "py3-pip",
+      "py3-pip-pyc"
+    ],
+    "installedPackageVersion": "26.2.1-r1",
+    "origin": "py3-pip",
+    "recipeGitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+    "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "referenceBodiesNotRereadHere": true
+  },
+  "packaging": {
+    "originalFailedAndNonacceptingLabelsCopiedUnchanged": true,
+    "rawEvidenceEmptyDirectories": 3,
+    "rawEvidenceFiles": 106,
+    "rawEvidenceManifest": {
+      "bytes": 180820,
+      "sha256": "87588cd0432d9b1a568fa6c6eab811712f61e5009974dbe41a349d9532082844"
+    },
+    "rawEvidenceZip": {
+      "bytes": 2105257,
+      "sha256": "2b9bba7c1d06ae7deecf4365e4b5460be7a4c5835ef1683ea9089c6217f6bde3"
+    },
+    "rawOperationalRecordsExcluded": true,
+    "safeMetadataBytes": 50495,
+    "safeMetadataFiles": 8
+  },
+  "previousCustodyAuthority": {
+    "bytes": 13058,
+    "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/root-intake.json",
+    "sha256": "a8f973a50821971f4d550bf054ae1442c0dd9eab62adfd31ffddc9434441b70e"
+  },
+  "productAcceptance": false,
+  "remainingVector": {
+    "bytes": 4877,
+    "derivation": "Remove exactly the accepted Pip tuple from the unchanged root-accepted remaining27 vector; preserve all other ordered tuples.",
+    "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/remaining26-identities.json",
+    "sha256": "55cd6232e769c144676f979b787b31cc9d13fae215cf2f68932b9e93a331782f"
+  },
+  "reviewedAtUTC": "2026-12-10T09:53:33.591433+00:00",
+  "rootReview": {
+    "archiveInventoryOrNoticePayloadReopenedByIntake": false,
+    "blockingFindings": [],
+    "currentNodeAuthorityAndRemaining27Read": true,
+    "differentAuthorActualResultPeerRead": true,
+    "fieldAndCustodyAssessmentRead": true,
+    "originalJSONOrNumericLexemesReserialized": false,
+    "originalOperationRepeated": false,
+    "originalWriterAndBoundWriterAndIndependentSourcePeerRead": true,
+    "rootDecisionAppliedOnlyThroughOriginalWriter": true,
+    "safeCopiedMetadataRead": true
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "signedBuildOrTestFlight": false,
+  "sourceBindings": {
+    "closedSourcePeerSHA256": "70819d1f45aaf0fd133a92560188a6e919dd425bee6e621173e039b263b0602e",
+    "collectorSHA256": "6d398aaadcc68779511fcd07432a9b15034b1e2a1c49ba10f047a2d3302ecf82",
+    "commit": "7a95a2575b7827632bf24d327fc1288559a03a36",
+    "planSHA256": "5c004885fcd7bf207810607fc05016a399cb03dce2207bc8802cadd9b1a1798a"
+  },
+  "sourceToInstalledBuildCorrespondence": false,
+  "state": "ORIGINAL_PIP_COMPOSED_EVIDENCE_SINGLE_ADDITIVE_CUSTODY_ACCEPTED",
+  "totalLiteralRows": 266,
+  "unresolved": 26,
+  "unresolvedBefore": 27
+}

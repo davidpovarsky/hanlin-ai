@@ -1,0 +1,359 @@
+{
+  "append_loop": "_i=1\n_pad=00\nwhile [ $_i -le $_patchlevel ]; do\n\t[ $_i -ge 10 ] && _pad=\"0\"\n\t[ $_i -ge 100 ] && _pad=\n\tsource=\"$source https://ftp.gnu.org/gnu/bash/bash-$_myver-patches/bash$_patchbase-$_pad$_i\"\n\t_i=$(( _i + 1))\ndone",
+  "checksum_universe": [
+    {
+      "filename": "bash-5.3-1.tar.gz",
+      "sha512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+    },
+    {
+      "filename": "bashrc",
+      "sha512": "a9ff38b7a11c7a4935726dddcdde320a0d9616f50bae390f149e23d47bdf07a4c6e09ade2eea2dd9fa8dc449f3d1992a327e19cd57af1b8aad77b39d681c7dff"
+    },
+    {
+      "filename": "bash-noinfo.patch",
+      "sha512": "9d8845491d0fe335bdd8e9a2bd98bda54bfed2ae3c35b2196c6d5a38bdf96c4d97572ba7d6b19ab605ef4e8f001f64cf3312f87dedebb9e37a95ad2c44e33cdb"
+    },
+    {
+      "filename": "profile-bashrc.sh",
+      "sha512": "9b44e2fc4a37fb97bdd75f1563a7b472c3f1260f2da5542f8f063b7647cf751006e70c683c573d0eea4c4bd64863b90997472f5fbc3f9c1ee775cd662b6eab31"
+    },
+    {
+      "filename": "bash53-001",
+      "sha512": "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6"
+    },
+    {
+      "filename": "bash53-002",
+      "sha512": "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158"
+    },
+    {
+      "filename": "bash53-003",
+      "sha512": "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb"
+    },
+    {
+      "filename": "bash53-004",
+      "sha512": "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb"
+    },
+    {
+      "filename": "bash53-005",
+      "sha512": "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea"
+    },
+    {
+      "filename": "bash53-006",
+      "sha512": "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391"
+    },
+    {
+      "filename": "bash53-007",
+      "sha512": "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b"
+    },
+    {
+      "filename": "bash53-008",
+      "sha512": "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1"
+    },
+    {
+      "filename": "bash53-009",
+      "sha512": "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be"
+    }
+  ],
+  "collector_sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7",
+  "excluded_checksum_names": [
+    "bash-5.3-1.tar.gz",
+    "bashrc",
+    "bash-noinfo.patch",
+    "profile-bashrc.sh"
+  ],
+  "execution_envelope": {
+    "outer_process_seconds": 600,
+    "sentinel_seconds": 660
+  },
+  "historical_ledger_scope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "acceptedSourceTimeBaseline": {
+      "acceptedCount": 201,
+      "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+      "currentCustodyDelta": 0,
+      "ledger": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "newResultVerificationPerformed": false,
+      "nodeTemplateNotCounted": true,
+      "schema": 1,
+      "total": 266
+    },
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "newDistinctRows": 2,
+    "priorSnapshotModified": false,
+    "rootAcceptance": "PENDING",
+    "schema": 1,
+    "type": "two_additive_original_netbase_raw_text_custody_rows"
+  },
+  "initial_source_declaration": "source=\"$pkgname-$_myver-1.tar.gz::https://ftp.gnu.org/gnu/bash/bash-$_myver.tar.gz\n\tbashrc\n\tbash-noinfo.patch\n\tprofile-bashrc.sh\n\t\"",
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6",
+      "filename": "bash53-001",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-001",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-001"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158",
+      "filename": "bash53-002",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-002",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-002"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb",
+      "filename": "bash53-003",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-003",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-003"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb",
+      "filename": "bash53-004",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-004",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-004"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea",
+      "filename": "bash53-005",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-005",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-005"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391",
+      "filename": "bash53-006",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-006",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-006"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b",
+      "filename": "bash53-007",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-007",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-007"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1",
+      "filename": "bash53-008",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-008",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-008"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be",
+      "filename": "bash53-009",
+      "path": "/gnu/bash/bash-5.3-patches/bash53-009",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-009"
+    }
+  ],
+  "installed_component": {
+    "apkControlChecksum": "Q1qSqGTv5237WXCuw+tr0GAdBIYl0=",
+    "aportsCommitDeclared": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+    "architecture": "aarch64",
+    "authenticatedIndexRecordSHA256Inherited": "e0c6068ffe0077e9474f948982a10ad5a4d7f837c9af0f143e08a95b05b993c5",
+    "binaryReadOrRehashByThisTask": false,
+    "componentID": "apk:aarch64/bash@5.3.9-r2",
+    "controlChecksumIsWholeAPKHash": false,
+    "declaredLicenseExpression": "GPL-3.0-or-later",
+    "historicalSBOMSourceCoverage": {
+      "completeCorrespondingSource": "NOT_ESTABLISHED",
+      "declaredOriginAndCommitAreNotSourceRetrievalProof": true,
+      "exactRecipeEvidence": "NOT_ESTABLISHED_IN_REFERENCED_EVIDENCE",
+      "originCoverageKey": null
+    },
+    "historicalSourceCoverageRewritten": false,
+    "installedSBOM": {
+      "bytes": 321447,
+      "gitBlobID": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    "installedStatus": [
+      "installed"
+    ],
+    "name": "bash",
+    "originPackage": "bash",
+    "version": "5.3.9-r2",
+    "wholeAPKIdentityInherited": {
+      "authenticatedPayloadReceipt": {
+        "bytes": 8723,
+        "gitBlob": "8d026378bf9907af32721a084806021e1ab82a6f",
+        "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/authenticated-package-payloads.json",
+        "sha256": "49ea442001c4762644620c4572b32776baa28c6c6f25ab07b28a5af6e0717aa3"
+      },
+      "bytes": 542094,
+      "filename": "bash-5.3.9-r2.apk",
+      "sha256": "f66ab988732e7c6bcf2c109515be8ea88b36fa78b496a1b84aa014a2da774569"
+    }
+  },
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "expected_requests": 9,
+    "maximum_aggregate_response_bytes": 8388608,
+    "maximum_error_prefix_bytes": 65536,
+    "maximum_header_bytes": 65536,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 14,
+    "maximum_response_bytes": 1048576,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "output_root": "/Users/m1/builds/hanlin-linux-gnu-bash9-raw-text-ff770f81-r1",
+  "profile": "bash9",
+  "purpose": "exact-gnu-remote12-raw-text-custody",
+  "recipe": {
+    "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+    "bytes": 4832,
+    "gitBlobID": "c4ddab566d6429d00afa2a10a8c9204e3b8977a4",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/APKBUILD",
+    "sha256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+    "upstreamRecipePath": "main/bash/APKBUILD"
+  },
+  "references": [
+    {
+      "bytes": 4832,
+      "gitBlobID": "c4ddab566d6429d00afa2a10a8c9204e3b8977a4",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 4832,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/APKBUILD",
+      "role": "recipe",
+      "sha256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1"
+    },
+    {
+      "bytes": 6872,
+      "gitBlobID": "ade6c84cc56ce820579731f5cffaad7d157dd5ac",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 6872,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/response.body",
+      "role": "recipeAPI",
+      "sha256": "e58ad2f751c151f7cb3192370c77df9c02660dae2ff7a2421a16cf45580c8524"
+    },
+    {
+      "bytes": 1913,
+      "gitBlobID": "4338196825556f35b0cc6627ba58955af1f0b105",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 1913,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/response-receipt.json",
+      "role": "recipeResponse",
+      "sha256": "6e7171f6fcfad8c8a749d91393cd769446d5cb4598bee3ec02b4fabe8ef5fc66"
+    },
+    {
+      "bytes": 694,
+      "gitBlobID": "2b66c147ef382bbcbc3f9a9cdc5de03a683a5fb8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 694,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/request.json",
+      "role": "recipeRequest",
+      "sha256": "6ce2f8acc405e3093c044056291beb9cba5dad854c98483d04f3fee87307ebcc"
+    },
+    {
+      "bytes": 1332,
+      "gitBlobID": "688835aa74d43360e6de8783c6cd067348111c28",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 1332,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/authenticated-source.json",
+      "role": "recipeAuthentication",
+      "sha256": "f522ad96d2eea990f1fa62a1ee8b7a7ad62aa54e83ed914aa8c810190067c40f"
+    },
+    {
+      "bytes": 9325,
+      "gitBlobID": "4ea0f4107a789ed17568c866e32d85c1ffb0e260",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 9325,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/lexical-declarations.json",
+      "role": "recipeLexical",
+      "sha256": "e927a6e79737536c9adedd866e5a505ad000a6e0170f6a2a117f0d2c97c00508"
+    },
+    {
+      "bytes": 321447,
+      "gitBlobID": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "maximumBytes": 321447,
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "role": "installedSBOM",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    {
+      "bytes": 16546,
+      "gitBlobID": "799f183d30f68d7f28b9b1ad7e0a542efb50f3f5",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 16546,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/ledger-delta.json",
+      "role": "currentLedger",
+      "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+    },
+    {
+      "bytes": 11724,
+      "gitBlobID": "e9f0ed9d9297033de4f0ff526682487da4f76bf3",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 11724,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+      "role": "currentIntake",
+      "sha256": "0836fd661e5831d57036638f114eade6d552a3643c935f1ec220f65a52c6dc5d"
+    }
+  ],
+  "schema": 1,
+  "source_qualification": {
+    "historicalAcceptedCustodyAtQualification": 202,
+    "manifestBytes": 1446,
+    "manifestPath": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-qualification-ff770f81/public/manifest.json",
+    "manifestSHA256": "09df1219e51abe8bef48b57201d80684b996bfcc4b6ae63ee47a9c17c83e20e2",
+    "reportBytes": 11165,
+    "reportPath": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-qualification-ff770f81/public/qualification.json",
+    "reportSHA256": "fd47d33851e09d1ad9c40eaa3931d71695b9f7ee1a4b5a7f2ee5a18a43f09aad"
+  },
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "version_assignments": [
+    "pkgname=bash",
+    "pkgver=5.3.9",
+    "_patchlevel=${pkgver##*.}",
+    "_myver=${pkgver%.*}",
+    "_patchbase=${_myver/./}",
+    "pkgrel=2"
+  ]
+}

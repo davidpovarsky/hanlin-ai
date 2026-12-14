@@ -1,0 +1,19 @@
+{
+  "actualR3PathProbedOrCreated": false,
+  "afterSentence": "The original pip and HDR attempts recorded 234 accepted rows. OpenSSL source-time 234 remains separate from its actual-attempt baseline of 235. Their later failure intakes retained the independently accepted SQLite baseline of 235; llhttp and Bash source-time 235 also includes that SQLite addition.",
+  "auditDigestReplacementCount": 1,
+  "beforeSentence": "Source-time 234 for pip/HDR/OpenSSL remains separate from operational 235; llhttp and Bash source-time 235 includes the already accepted SQLite addition.",
+  "bodyReplacementCount": 1,
+  "headCountAuthorityAndLinksUnchanged": true,
+  "newAuditSHA256": "ce5b6ffeb9810f9913114ad7c123505ffc83fbb3b6dda0dde2637def82ff9acd",
+  "newBodySHA256": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c",
+  "newExecutionAuthorization": false,
+  "originalCompletedReviewChecksOrAuditsReplayed": false,
+  "previousAuditSHA256": "81e8eca44141d79bb71ff6c59a2b22681cce6dc41a764bbacbabb343449a488b",
+  "previousBodySHA256": "2b4d595d60c145a2dbe1eecc27241d3eda19b12ea65ec5d789a039fa6f44eb38",
+  "previousFrozenBindingManifestSHA256": "2c4f046a718519b6bc3e39d60ecf3985b24f97897aa6c55c770ac719aad23928",
+  "previousFrozenFilesPreserved": true,
+  "publisherBytesUnchanged": true,
+  "reason": "Independent final-binding reviewer found ambiguous attribution of the later235 intake count to historical pip/HDR attempts.",
+  "schema": 1
+}

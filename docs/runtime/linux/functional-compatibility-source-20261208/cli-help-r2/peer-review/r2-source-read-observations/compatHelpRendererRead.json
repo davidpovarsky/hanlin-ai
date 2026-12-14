@@ -1,0 +1,21 @@
+{
+  "storeKey": "compatHelpRendererRead",
+  "observation": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_a75bca4738164693ad1679a68f47836a/script.py"
+    ],
+    "output": "FILES [\"src-applet.c.receipt.json\", \"src-genhelp.lua.receipt.json\", \"src-applet.c.api.json\", \"src-genhelp.lua.api.json\", \"src-tree.receipt.json\", \"help-tree.json\", \"src-tree.json\", \"src/genhelp.lua\", \"src/applet.c\"]\n{\"path\": \"docs/runtime/linux/functional-compatibility-source-20261208/cli-help-r2/src/applet.c\", \"bytes\": 2322, \"sha256\": \"d8509c12a07c2344837539dc5e8a1aeebcf74d7abafa13e75600313910d93011\"}\n1: /* help.c - Alpine Package Keeper (APK)\n2:  *\n3:  * Copyright (C) 2020 Timo Teräs <timo.teras@iki.fi>\n4:  * All rights reserved.\n5:  *\n6:  * SPDX-License-Identifier: GPL-2.0-only\n7:  */\n8: \n9: #include <zlib.h>\n10: #include \"apk_applet.h\"\n11: #include \"apk_print.h\"\n12: #include \"help.h\"\n13: \n14: static LIST_HEAD(apk_applet_list);\n15: \n16: #define apk_applet_foreach(iter) list_for_each_entry(iter, &apk_applet_list, node)\n17: \n18: void apk_applet_register(struct apk_applet *applet)\n19: {\n20: \tlist_init(&applet->node);\n21: \tlist_add_tail(&applet->node, &apk_applet_list);\n22: }\n23: \n24: struct apk_applet *apk_applet_find(const char *name)\n25: {\n26: \tstruct apk_applet *a;\n27: \n28: \tapk_applet_foreach(a) {\n29: \t\tif (strcmp(name, a->name) == 0)\n30: \t\t\treturn a;\n31: \t}\n32: \treturn NULL;\n33: }\n34: \n35: #ifndef NO_HELP\n36: static inline int is_group(struct apk_applet *applet, const char *topic)\n37: {\n38: \tif (!applet) return strcmp(topic, \"APK\") == 0;\n39: \tif (strcmp(topic, applet->name) == 0) return 1;\n40: \tif (strcmp(topic, \"GLOBAL\") == 0) return 1;\n41: \tif (applet->optgroup_generation && strcmp(topic, \"GENERATION\") == 0) return 1;\n42: \tif (applet->optgroup_commit && strcmp(topic, \"COMMIT\") == 0) return 1;\n43: \tif (applet->optgroup_query && strcmp(topic, \"QUERY\") == 0) return 1;\n44: \treturn 0;\n45: }\n46: \n47: static bool decompress_help(char *buf, size_t bufsz)\n48: {\n49: \tz_stream strm = {\n50: \t\t.avail_in = sizeof compressed_help,\n51: \t\t.next_in = (unsigned char *) compressed_help,\n52: \t\t.avail_out = bufsz,\n53: \t\t.next_out = (unsigned char *) buf,\n54: \t};\n55: \t/* Use inflateInit2 with windowBits=47 (15+32) to auto-detect gzip or zlib format */\n56: \tint ret = inflateInit2(&strm, 15 + 32);\n57: \tif (ret != Z_OK) return false;\n58: \tret = inflate(&strm, Z_FINISH);\n59: \tinflateEnd(&strm);\n60: \treturn ret == Z_STREAM_END && strm.total_out == bufsz;\n61: }\n62: \n63: void apk_applet_help(struct apk_applet *applet, struct apk_out *out)\n64: {\n65: \tchar buf[uncompressed_help_size];\n66: \tint num = 0;\n67: \n68: \tif (!decompress_help(buf, sizeof buf)) {\n69: \t\tapk_err(out, \"Help decompression failed\");\n70: \t\treturn;\n71: \t}\n72: \n73: \tfor (const char *ptr = buf, *msg; *ptr && ptr < &buf[sizeof buf]; ptr = msg + strlen(msg) + 1) {\n74: \t\tmsg = ptr + strlen(ptr) + 1;\n75: \t\tif (is_group(applet, ptr)) {\n76: \t\t\tfputc('\\n', stdout);\n77: \t\t\tfwrite(msg, strlen(msg), 1, stdout);\n78: \t\t\tnum++;\n79: \t\t}\n80: \t}\n81: \tif (num == 0) apk_err(out, \"Help not found\");\n82: }\n83: #else\n84: void apk_applet_help(struct apk_applet *applet, struct apk_out *out)\n85: {\n86: \tfputc('\\n', stdout);\n87: \tapk_err(out, \"This apk-tools has been built without help\");\n88: }\n89: #endif",
+    "duration": 0.04,
+    "returncode": 0,
+    "_notice": "You have 9 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  }
+}
+

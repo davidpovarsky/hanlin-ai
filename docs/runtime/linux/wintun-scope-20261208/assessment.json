@@ -1,0 +1,339 @@
+{
+  "actual_binary_metadata_scope": {
+    "all_slice_binary_absence": "NOT_INDEPENDENTLY_PROVEN",
+    "buildmode": "c-archive",
+    "go_version": "go1.26.8",
+    "per_file_selection_map": "NOT_CAPTURED",
+    "sing_tun_module_is_present": true,
+    "tags": [
+      "macos"
+    ],
+    "target": "darwin/arm64"
+  },
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "cross_platform_wildcard_embed_observed": false,
+  "declared_dll_version": "0.14.1",
+  "declared_version_independently_verified_against_official_dll_distribution": false,
+  "distribution_accepted": false,
+  "distribution_source_bundle": {
+    "complete_module_zip_contains_four_wintun_dlls": true,
+    "dll_license_signature_and_source_provenance": "NOT_CLEARED_BY_THIS_ASSESSMENT",
+    "wrapper_mit_header_covers_dll": "NOT_ASSERTED"
+  },
+  "embed_files": [
+    "internal/wintun/dll_windows_386.go",
+    "internal/wintun/dll_windows_amd64.go",
+    "internal/wintun/dll_windows_arm.go",
+    "internal/wintun/dll_windows_arm64.go"
+  ],
+  "explicit_windows_boolean_constraints": 4,
+  "implicit_windows_filename_constraints": 13,
+  "method": "Retain the already completed read-only source inspection; no compiler, file-selector, native runtime, or repeated license audit executed for this commit.",
+  "module_archive_identities": [
+    {
+      "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+      "goModSum": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "goSum": "h1:gp2zvFJkmiBdlcehqwodm1yg3WnCyT/MwEEa2UdVbOQ=",
+      "path": "github.com/sagernet/sing-tun",
+      "sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+      "sizeBytes": 1370913,
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8"
+    },
+    {
+      "archive": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+      "goModSum": "h1:A8l3FlHi2D/+mfcd4HHvk5DGFPW/ShFb9jHP5VmSiDY=",
+      "goSum": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+      "path": "github.com/sagernet/gomobile",
+      "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+      "sizeBytes": 295211,
+      "version": "v0.1.13"
+    }
+  ],
+  "module_embed_directives_count": 4,
+  "official_go_references": [
+    "https://pkg.go.dev/cmd/go#hdr-Build_constraints",
+    "https://pkg.go.dev/embed"
+  ],
+  "reference_scope": "Go official filename/tag selection and embedding semantics; consulted public documentation displayed go1.27.4. The actual R5 metadata reports go1.26.8. No toolchain version substitution was performed.",
+  "reviewed_sing_tun_go_files": 239,
+  "root24_audit_commit": "2fd54ff72c0ceaa7d16f6497416f0f3a7a76c374",
+  "root24_audit_manifest_sha256": "d3f753e15b8bada0f54eef28135f5d9cbd313c3a120b68364f591e7265e10548",
+  "security_accepted": false,
+  "sole_observed_direct_importer": "tun_windows.go",
+  "source_authentication_reference": "../go-license-review-20261208.md",
+  "source_files": [
+    {
+      "bytes": 1891,
+      "path": "sing-tun/internal/wintun/dll_windows.go",
+      "sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/dll_windows.go"
+      }
+    },
+    {
+      "bytes": 190,
+      "path": "sing-tun/internal/wintun/dll_windows_386.go",
+      "sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/dll_windows_386.go"
+      }
+    },
+    {
+      "bytes": 192,
+      "path": "sing-tun/internal/wintun/dll_windows_amd64.go",
+      "sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/dll_windows_amd64.go"
+      }
+    },
+    {
+      "bytes": 190,
+      "path": "sing-tun/internal/wintun/dll_windows_arm.go",
+      "sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/dll_windows_arm.go"
+      }
+    },
+    {
+      "bytes": 192,
+      "path": "sing-tun/internal/wintun/dll_windows_arm64.go",
+      "sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/dll_windows_arm64.go"
+      }
+    },
+    {
+      "bytes": 26417,
+      "path": "sing-tun/internal/wintun/memmod/memmod_windows.go",
+      "sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/memmod_windows.go"
+      }
+    },
+    {
+      "bytes": 333,
+      "path": "sing-tun/internal/wintun/memmod/memmod_windows_32.go",
+      "sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/memmod_windows_32.go"
+      }
+    },
+    {
+      "bytes": 168,
+      "path": "sing-tun/internal/wintun/memmod/memmod_windows_386.go",
+      "sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/memmod_windows_386.go"
+      }
+    },
+    {
+      "bytes": 857,
+      "path": "sing-tun/internal/wintun/memmod/memmod_windows_64.go",
+      "sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/memmod_windows_64.go"
+      }
+    },
+    {
+      "bytes": 169,
+      "path": "sing-tun/internal/wintun/memmod/memmod_windows_amd64.go",
+      "sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/memmod_windows_amd64.go"
+      }
+    },
+    {
+      "bytes": 169,
+      "path": "sing-tun/internal/wintun/memmod/memmod_windows_arm.go",
+      "sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/memmod_windows_arm.go"
+      }
+    },
+    {
+      "bytes": 169,
+      "path": "sing-tun/internal/wintun/memmod/memmod_windows_arm64.go",
+      "sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/memmod_windows_arm64.go"
+      }
+    },
+    {
+      "bytes": 15387,
+      "path": "sing-tun/internal/wintun/memmod/syscall_windows.go",
+      "sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/syscall_windows.go"
+      }
+    },
+    {
+      "bytes": 3869,
+      "path": "sing-tun/internal/wintun/memmod/syscall_windows_32.go",
+      "sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/syscall_windows_32.go"
+      }
+    },
+    {
+      "bytes": 3845,
+      "path": "sing-tun/internal/wintun/memmod/syscall_windows_64.go",
+      "sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/memmod/syscall_windows_64.go"
+      }
+    },
+    {
+      "bytes": 2726,
+      "path": "sing-tun/internal/wintun/session_windows.go",
+      "sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/session_windows.go"
+      }
+    },
+    {
+      "bytes": 3319,
+      "path": "sing-tun/internal/wintun/wintun_windows.go",
+      "sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/wintun_windows.go"
+      }
+    },
+    {
+      "bytes": 29,
+      "path": "sing-tun/internal/wintun/README.md",
+      "sha256": "733fe39f0a936289c6641b43f5fec8a315ed61fea8e73fd5f7c38b34ecb5e175",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/internal/wintun/README.md"
+      }
+    },
+    {
+      "bytes": 24387,
+      "path": "sing-tun/tun_windows.go",
+      "sha256": "cafca8fa9183ec4cbfce271555721ca2649348cce1eca78829aee191caeeb301",
+      "source": {
+        "archive": "source/go-modules/3-feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced.zip",
+        "archive_sha256": "feea87266a66f16ca177d95760113dc8b272dfd72be87953824ae30707944ced",
+        "member": "github.com/sagernet/sing-tun@v0.9.7-0.20261204115249-8b7d7d5de8e8/tun_windows.go"
+      }
+    },
+    {
+      "bytes": 18253,
+      "path": "gomobile/cmd/gomobile/env.go",
+      "sha256": "ab67b7034f5a63036a653e9e07a2132a49a54c216b434a54853c62dcfefd14f7",
+      "source": {
+        "archive": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+        "archive_sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+        "member": "github.com/sagernet/gomobile@v0.1.13/cmd/gomobile/env.go"
+      }
+    },
+    {
+      "bytes": 13129,
+      "path": "gomobile/cmd/gomobile/build.go",
+      "sha256": "e7f2fde256c0890dc9005c489628a9666d1eb0330c73f7a53b6cc0827288cc4f",
+      "source": {
+        "archive": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+        "archive_sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+        "member": "github.com/sagernet/gomobile@v0.1.13/cmd/gomobile/build.go"
+      }
+    },
+    {
+      "bytes": 10614,
+      "path": "gomobile/cmd/gomobile/bind.go",
+      "sha256": "f0c1bfd9074989552c0f70e0642b6a2d9d0b7c3894bb7be1751ea8203ba79d42",
+      "source": {
+        "archive": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+        "archive_sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+        "member": "github.com/sagernet/gomobile@v0.1.13/cmd/gomobile/bind.go"
+      }
+    },
+    {
+      "bytes": 13097,
+      "path": "gomobile/cmd/gomobile/bind_iosapp.go",
+      "sha256": "c393ede386548befd82488bc184fe3a661d874c69a3521dfc0a3b3f4abed1a87",
+      "source": {
+        "archive": "source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+        "archive_sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+        "member": "github.com/sagernet/gomobile@v0.1.13/cmd/gomobile/bind_iosapp.go"
+      }
+    },
+    {
+      "bytes": 17271,
+      "path": "producer/main.go",
+      "sha256": "afd68996621dba1ac11a09b74a2a88194ad83e66297fb8f9e50c631856f95d9d",
+      "source": {
+        "archive": "source/SwiptermKit-05619decd1b7af167232d589cbd9081931d2ad51.tar.gz",
+        "archive_sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c",
+        "commit": "05619decd1b7af167232d589cbd9081931d2ad51",
+        "member": "internal/cmd/build_libswipterm/main.go"
+      }
+    }
+  ],
+  "status": "WINDOWS_ONLY_SOURCE_SELECTION_SUPPORTED_FOR_ORIGINAL_APPLE_BUILD",
+  "targets": [
+    {
+      "GOARCH": "arm64",
+      "GOOS": "ios",
+      "gomobile_target": "ios/arm64",
+      "tags": [
+        "ios"
+      ],
+      "wintun_selection": "EXCLUDED_BY_SOURCE_CONSTRAINT_INFERENCE"
+    },
+    {
+      "GOARCH": "arm64",
+      "GOOS": "ios",
+      "gomobile_target": "iossimulator/arm64",
+      "tags": [
+        "ios",
+        "iossimulator"
+      ],
+      "wintun_selection": "EXCLUDED_BY_SOURCE_CONSTRAINT_INFERENCE"
+    },
+    {
+      "GOARCH": "arm64",
+      "GOOS": "darwin",
+      "gomobile_target": "macos/arm64",
+      "tags": [
+        "macos"
+      ],
+      "wintun_selection": "EXCLUDED_BY_SOURCE_CONSTRAINT_INFERENCE"
+    }
+  ],
+  "wintun_go_files": 17
+}

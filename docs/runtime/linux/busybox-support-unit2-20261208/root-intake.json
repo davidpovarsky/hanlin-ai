@@ -1,0 +1,65 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "actualUnit2Requests": 30,
+  "allCapturedSourceBlobsIndependentlyCheckedAtRoot": true,
+  "atUTC": "2026-12-08T21:34:29.431292+00:00",
+  "distributionAllowed": false,
+  "manifestsVerified": [
+    {
+      "entries": 8,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/manifest.json",
+      "sha256": "b6b7ff3f574b7066034d59642ad8a1c46748c37007feb3b104aa1bb12cf81ad4"
+    },
+    {
+      "entries": 8,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/review/retention-manifest.json",
+      "sha256": "d9a6a490b9ad1d0cd7d63670db8a22de6de2ccdca725627ebe73de1ea9fd35bf"
+    },
+    {
+      "entries": 167,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/manifest.json",
+      "sha256": "57ebca44681e02df2a24f59aaef077c9e603dd99e9d8bc49b6ec48613165433b"
+    },
+    {
+      "entries": 154,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/execution/capture/manifest.json",
+      "sha256": "13542d8b1f6c3234a38bef67376ff258acefe0069c34053a1ec121714cf8c176"
+    },
+    {
+      "entries": 13,
+      "path": "docs/runtime/linux/busybox-support-unit2-20261208/result-review/retention-manifest.json",
+      "sha256": "bbc18deb9c6175f6e6d2ed174cb57b02468d4c8c0cc5c67012ded13449e1e2cb"
+    },
+    {
+      "entries": 9,
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/manifest.json",
+      "sha256": "c92b407386ebaa93b80e864c8c5f4b1d1da5b11fe69b9adedc691fd3847ec406"
+    }
+  ],
+  "newFilesBeforeThisReceipt": 224,
+  "newTextBytesBeforeThisReceipt": 1749888,
+  "originalProjectionUnchanged": true,
+  "peerBytesRetained": 280446,
+  "peerFilesRetained": 13,
+  "peerReviewSHA256": "09436d03c1931f2c1e9fa76c00c784b30a9dce870f13ca1528862993184680c7",
+  "productAcceptance": false,
+  "rootBefore": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "schema": 1,
+  "scope": "Exact text/Git-blob intake and record consistency; no collector, API, archive, signature, build or test replay",
+  "sourceCorrespondenceComplete": false,
+  "sourceTrees": [
+    {
+      "bytes": 707679,
+      "commit": "f5d14b95f455c9ce60b30e404dafee34d3447e6c",
+      "files": 186,
+      "prefix": "docs/runtime/linux/busybox-support-unit2-20261208"
+    },
+    {
+      "bytes": 701124,
+      "commit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "files": 10,
+      "prefix": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger"
+    }
+  ]
+}

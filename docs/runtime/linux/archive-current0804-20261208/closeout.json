@@ -1,0 +1,41 @@
+{
+  "observedAtUTC": "2026-12-08T15:11:52.268619+00:00",
+  "status": "FAILED_FIRST_COPY_403_WITH_ALL_SOURCES_INTACT",
+  "originalOuterExitZeroIsNotTransferSuccess": true,
+  "attemptedObjects": 1,
+  "unattemptedObjects": 3,
+  "verifiedUploads": 0,
+  "verifiedRestores": 0,
+  "sameSharedProjectQuota": "202264815644/defaultPerMinutePerProject",
+  "storageCapacityEstablished": false,
+  "allSources": [
+    {
+      "name": "source0804local",
+      "source": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closed-source-0804-1b12fd54.zip",
+      "sizeBytes": 551542117,
+      "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869"
+    },
+    {
+      "name": "updateRollback0804",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/closed-update-rollback-7d3fe2d80.zip",
+      "sizeBytes": 157302379,
+      "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a"
+    },
+    {
+      "name": "inspector0804",
+      "source": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/closed-original0804-inspector-20261208T142925Z.zip",
+      "sizeBytes": 15243289,
+      "sha256": "be15df8a78dc6ca1e64d7c9536d67c17e91caf72d94c461cd1a269af8dcde526"
+    },
+    {
+      "name": "sourceReachability0804",
+      "source": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/closed-source-reachability-0804-20261208T144512Z.zip",
+      "sizeBytes": 15789315,
+      "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31"
+    }
+  ],
+  "remainingOwnedArchiveProcesses": [],
+  "retryLoop": false,
+  "credentialsOrConfigurationChanged": false,
+  "freeDiskBytes": 10815696896
+}

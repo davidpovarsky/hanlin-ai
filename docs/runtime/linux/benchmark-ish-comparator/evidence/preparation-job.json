@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_2e01b2b38254",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796726101.522089,
+    "started_at": null,
+    "finished_at": "2026-12-08T10:35:38.939728+00:00",
+    "duration_s": 82.3,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 105,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "VERIFIED zig-aarch64-macos-0.15.2.tar.xz 50635984 3cc2bab367e185cdfb27501c4b30b1b0653c28d9f73df8dc91488e66ece5fa6b\nVERIFIED meson-1.7.2-py3-none-any.whl 991596 82c6818dc81743c96de3a458f06175776ebfde4081195ea31ea6971838f25e38\nVERIFIED ninja-1.11.1.4-py3-none-macosx_10_9_universal2.whl 279071 b33923c8da88e8da20b6053e38deb433f53656441614207e01d283ad02c5e8e7\nVERIFIED pkgconf-3.0.11.tar.xz 429908 d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4\nVERIFIED libarchive-3.8.11.tar.xz 6754236 a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2\nVERIFIED alpine-minirootfs-3.25.0-aarch64.tar.gz 4043683 d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_33a47f9511fb4054aba9adcce95041d9/script.py\", line 32, in <module>\n    ninja=p/'tools/python/ninja/data/bin/ninja';ninja.chmod(0o755);(p/'tools/bin/ninja').symlink_to(ninja)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1329, in chmod\n    self._accessor.chmod(self, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/python/ninja/data/bin/ninja'"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "scope": "Static byte and call-path binding only; no original code imported or executed",
+  "all_fetched_git_blobs_exact": true,
+  "files": [
+    {
+      "local": "guy_r5_readiness/recovered/S10/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "ref": "97173cf51d35d1e5f417b59659f0cb4e812590db",
+      "blob": "4365ae0c7342799904d41810f26379733f6f8b51",
+      "bytes": 48500,
+      "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S10/Scripts/Runtime/linux-poc/vmm_driver.py",
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "ref": "97173cf51d35d1e5f417b59659f0cb4e812590db",
+      "blob": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+      "bytes": 35819,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S10/Scripts/Runtime/linux-poc/run_poc.py",
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "ref": "97173cf51d35d1e5f417b59659f0cb4e812590db",
+      "blob": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+      "bytes": 25105,
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/README.md",
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/README.md",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "c9088e153430573b4ad451a89197b9665086db93",
+      "bytes": 4494,
+      "sha256": "d802a75cb48d18844fd5e8da1ef6a5de477ccb08047732d15d0719fc40965290",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/REVIEW-CLOSED.md",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/REVIEW-CLOSED.md",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "123c1fc03b86ed226976ea678d5ba010ce56b543",
+      "bytes": 911,
+      "sha256": "432436f4b988db9546012920ffa7a3997760e8cce7a6cf92c8794d453bece9ec",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/README.md",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/README.md",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "d38bd3036ed9568e2c34c60c18be71804a5b5312",
+      "bytes": 3821,
+      "sha256": "4f4bb1edaa1f8c4a35881bcf0d3741fb6195b5111c485c78be5318f56b30891b",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-owner-saved-assessment-20261209/README.md",
+      "path": "docs/runtime/linux/simulator-owner-saved-assessment-20261209/README.md",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "9817da5fb46b3135a35032af05c53e0f6da2c507",
+      "bytes": 1781,
+      "sha256": "04914061335fd015f7f591f347bf20ff24f43fc45b92505b6fad9b8276fa09aa",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/manifest.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/manifest.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "6369e3b39f995dd921fdc87387443ac4d777e5a2",
+      "bytes": 17630,
+      "sha256": "58d70b0ac4b7e40cc65e9aa2466a3b6069d2ab520eda203d01a687047d359056",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "69d8bfcd40688820d0d97e56b01485ceea44f759",
+      "bytes": 602,
+      "sha256": "67f2df92ace9843a3a52214f458fff6f0d765cf37aad66003fff9b59e17bf6bb",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness-resource-summary.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness-resource-summary.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "96f2ff30f9a9c4e43e8a4a8462433209478e82ee",
+      "bytes": 918,
+      "sha256": "fc5e804050e50cac30ddb0443dbb1a0edaef4c604a89b29ddad836749f1f88c7",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/summary.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/summary.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "e84347619f92f84477d870257744cea5e4b9624b",
+      "bytes": 12369,
+      "sha256": "f1c7f44dc387f5adb3af8352bfdeb3fea18b9278b5bc3182b6b94f65300785c3",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/dispatch-plan.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/dispatch-plan.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "a172b16d84ab17dfcfc119dd0a2a0906ca9392e6",
+      "bytes": 14969,
+      "sha256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/cleanup.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/cleanup.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "47ba556aa0d54fcbc17c08e3c22de7852dd3de6c",
+      "bytes": 2901,
+      "sha256": "79c89762801ce1d19a71d2e6b8550940bccdeb7e4e360a8ff88ce39426077710",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/outer/root-authorization.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/outer/root-authorization.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "1778709ad1fc79ef29a740819e58ea86bda30710",
+      "bytes": 2460,
+      "sha256": "5b2480b3b2bbfd2147d27a4d6d12f69a841ff32845f0472cfce9a92256c35226",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/source-identity.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/source-identity.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "ff5e247d85d91c6f543285445abcbd0513770b50",
+      "bytes": 1807,
+      "sha256": "8270a998fee1a08a199f47ebfd8e31bc1e972002e82637875a08854d68b1cc69",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.stdout.log",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/receipts/simulator-readiness.stdout.log",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "2a79f4fd6d6c16760f575076673edfa668eb5e7c",
+      "bytes": 51576,
+      "sha256": "cbc802e1839ee31c1d7ee1b66bb427cb519863bc8ea8ed1107fa3561e0600b3c",
+      "gitblob_exact": true
+    },
+    {
+      "local": "guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/closed/simulator-0804-r5-result-review.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/closed/simulator-0804-r5-result-review.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "989211d86e6a2bc89ba501da2f90fe7320475306",
+      "bytes": 38145,
+      "sha256": "ef71d63c7b428f53f60f52cc9f0850a14b7296669260f28cbf6442b9cbfac96a",
+      "gitblob_exact": true
+    },
+    {
+      "local": "/workspace/scratch/aacc42e7b21c/guy_r5_readiness/recovered/S11/docs/runtime/linux/simulator-0804-attempt-r5-20261209/outer/sentinel-job.json",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/outer/sentinel-job.json",
+      "ref": "da79fd090ddc5a953e1e7c75d55318635ead6a58",
+      "blob": "1a1fd2501cb6091f711731ea8b21050f1d7c4d2c",
+      "bytes": 4586,
+      "sha256": "c3bc9651616fe8f1aa7e28622796c906ed4580c299a1ee4a3ef3cbe1dad989cc",
+      "gitblob_exact": true,
+      "retained_manifest_exact": true
+    }
+  ],
+  "original_joins": [
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "source_receipt_sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+      "same_bytes_as_executed_R5": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "source_receipt_sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "same_bytes_as_executed_R5": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "source_receipt_sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "same_bytes_as_executed_R5": true
+    },
+    {
+      "path": "README.md",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "inner/receipts/simulator-readiness.json",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "inner/receipts/simulator-readiness-resource-summary.json",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "inner/receipts/summary.json",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "inner/receipts/dispatch-plan.json",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "inner/receipts/cleanup.json",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "outer/root-authorization.json",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "inner/receipts/source-identity.json",
+      "retained_manifest_exact": true
+    },
+    {
+      "path": "inner/receipts/simulator-readiness.stdout.log",
+      "retained_manifest_exact": true
+    }
+  ],
+  "S11_readiness_functions_text_identical_to_R5": {
+    "guarded": true,
+    "create_and_boot": true,
+    "cancellation": true
+  },
+  "no_native_or_test_execution": true
+}

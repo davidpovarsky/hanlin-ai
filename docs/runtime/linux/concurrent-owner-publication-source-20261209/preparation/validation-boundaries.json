@@ -1,0 +1,48 @@
+{
+  "addedSourceBounds": {
+    "fetchTimeoutSeconds": 120,
+    "freshOwnerRefCaptures": 1,
+    "maxConditionalExactFetches": 1,
+    "maxSourceCommands": 13,
+    "otherSourceCommandTimeoutSeconds": 15,
+    "retainedOutputLimitSemantics": "Original helper checks output size after communicate and saving, not a live streaming hard cap.",
+    "sourceComparisonWindowSeconds": 240,
+    "timeoutDrainSeconds": 5
+  },
+  "comparisonScope": "One source snapshot captured during a future audit; no continuous or post-publication owner-freshness guarantee.",
+  "currentSixSelectedFilesRequalified": false,
+  "fullPRZeroOverlapClaim": false,
+  "historicalSixSelectedEqualityScope": "The retained1f05 observation only.",
+  "inheritedFailureLimit": "The original helper's bounded kill/drain sequence can itself raise; this preparation does not promise that every transport/OS failure can produce a complete command receipt.",
+  "originalGatesPreserved": {
+    "bodyFileAndExactReadback": true,
+    "changedFilesUTF8NULFreeGitBoundAndSecretPatternChecked": true,
+    "changedPayloadCapBytes": 67108864,
+    "ciSourceFiles": 39,
+    "explicitInventoryInputs": 5,
+    "historicalCIAttempt": 1,
+    "historicalCIRun": 48150539677,
+    "inventorySelectedPaths": 1935,
+    "monitorPayloadUnchanged": true,
+    "newCICoverage": false,
+    "normalFastForwardNoForce": true,
+    "priorPRHeadBodyBaseDraftOpen": true,
+    "privateAncestorsAbsent": true,
+    "protectedProductScopes": 5,
+    "rootBranchOriginHeadAndCleanWorktree": true
+  },
+  "originalGeneralGitTimeoutSeconds": 45,
+  "originalOwnerCaptureTimeoutSeconds": 30,
+  "originalPublisherTimeoutsSeconds": {
+    "bodyEdit": 25,
+    "prReadback": 20,
+    "push": 45,
+    "remoteReadback": 20
+  },
+  "outputMemoryLimit": "The reused Git helper retains its original post-communicate/post-save size check. It does not impose a streaming memory cap.",
+  "privateSourceRecordsStayPrivate": true,
+  "schema": 1,
+  "sourceQualificationNotProductMerge": true,
+  "stoppedComparisonSemantics": "Any object, fetch, ancestry, tree, path, deadline, output-size, or candidate-state mismatch stops before the PR query. Partial source-command records and the comparison failure record are retained when the original helper returns control.",
+  "wholeAuditToolTimeout": "Root must bind a finite outer operation limit separately; no new whole-audit time guarantee is claimed."
+}

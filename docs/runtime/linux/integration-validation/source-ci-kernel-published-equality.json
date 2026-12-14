@@ -1,0 +1,26 @@
+{
+  "runID": 48045992874,
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+  "checks": {
+    "build/asm/host.h": {
+      "actualSHA256": "b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+      "sizeBytes": 5085,
+      "matchesSourceBuildReceipt": true,
+      "matchesPublishedStageArtifact": true
+    },
+    "build/modules.cpio": {
+      "actualSHA256": "35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+      "sizeBytes": 241204,
+      "matchesSourceBuildReceipt": true,
+      "matchesPublishedStageArtifact": true
+    },
+    "build/vmlinux": {
+      "actualSHA256": "055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+      "sizeBytes": 33462464,
+      "matchesSourceBuildReceipt": true,
+      "matchesPublishedStageArtifact": true
+    }
+  },
+  "claim": "Byte equality of three rebuilt kernel-stage outputs only; not complete native framework/rootfs/product acceptance"
+}

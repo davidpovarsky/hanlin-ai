@@ -1,0 +1,206 @@
+{
+  "bytesExcludingManifest": 397239,
+  "fileCountExcludingManifest": 25,
+  "files": [
+    {
+      "bytes": 4053,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "881f9e0733aeb779a859af65a234dcd5fbf939e4"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/README.md",
+      "sha256": "096e5bf40e4128959e73529e2085e08256fba7626e123a76991a483d2620a7e6"
+    },
+    {
+      "bytes": 12096,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "5c81dd17e8947ca4751e070e1ffebb9d6f3c4244"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/authentication-template-delta.patch",
+      "sha256": "5160317eda7a6535d711b73e42dd929b4086fb1f795d0ab125b08943d8613924"
+    },
+    {
+      "bytes": 34653,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "118e147eb18ebf5254aaedf67f534fcc8e7b7320"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/collect_bash_source.py",
+      "sha256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e"
+    },
+    {
+      "bytes": 16831,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "e3cbcce9b60eac61feea876cf01d044950716059"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/collector-delta.patch",
+      "sha256": "d8a86a28c7eaba626875f660dea23124ac626d4ac29fd569502a14e10e1107e7"
+    },
+    {
+      "bytes": 1806,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "d2eba7a64f58f2a824440e7063c8b6b2def42fdc"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/manifest.json",
+      "sha256": "157221eacc84615e467e6103ce94ad5aa12ff0629be38a9501ba3aa6d2fdc258"
+    },
+    {
+      "bytes": 11786,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "6f3307ff0f08b7e70e00b1dfe032c3008008a34a"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/plan.json",
+      "sha256": "4a925dc6e928015a82cd1c0212aeeec18b180db353552a2cce28d5e9ec5a213f"
+    },
+    {
+      "bytes": 807,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "939943e0b345230dd3d1b7f422370bfa73e318df"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/preparation.json",
+      "sha256": "c55ca42e9cb02a7a729af07f202266f3845a1b02b87faf51bf6b6350fae58d12"
+    },
+    {
+      "bytes": 13235,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "4180e8a9339ded96bd5702d33439436703a78694"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/qualification-bindings.json",
+      "sha256": "e0320a6f1dbbcb80f8c0599f6d705a6e72bd5f3ab5dfddd47c81a36f5a0d5394"
+    },
+    {
+      "bytes": 2684,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "bd591e29c509e9da5c2d5ea36f14105cd828b4e8"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/reference-bindings.json",
+      "sha256": "8a5bd07ce190c7d82163e81f20caccb3c28d08cec1ad3f17148f1e651889fa1f"
+    },
+    {
+      "bytes": 5145,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "3fc3ee638952dcfaa9ec9c51f14b2836dbb6ac4a"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/reuse-analysis.json",
+      "sha256": "e06e8f959a4623f59989ac7f6038a22e470e74f81d0672a06b1ccf410f693249"
+    },
+    {
+      "bytes": 18282,
+      "origin": {
+        "commit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+        "gitBlobID": "ccf28dafb7c42b4a590ed435e308fcb32abadca5"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/source-scope.json",
+      "sha256": "51672398d69c791e1e85703c92c4e5ed5a629502c8bde4710e66e2134687c70d"
+    },
+    {
+      "bytes": 29223,
+      "origin": {
+        "safeBundleFile": "source-review/closed/bash-archive-source-review.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/source-review/closed/bash-archive-source-review.json",
+      "sha256": "a3d67065c4ae713edea6965786d2fec7ff88eddde3fd4d7d2fb5f6fbd0546efd"
+    },
+    {
+      "bytes": 342,
+      "origin": {
+        "safeBundleManifest": "source-review/closed/manifest.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/source-review/closed/manifest.json",
+      "sha256": "eb70e89dd82b7942455565e7aa50a73a159c22a40875934fc445f56b03535216"
+    },
+    {
+      "bytes": 2411,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/README.md"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/README.md",
+      "sha256": "132d921e6d5b7d121ac24c090276987eca57f85e7dbf5691a072289f82273134"
+    },
+    {
+      "bytes": 5241,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/literal-delta.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/literal-delta.json",
+      "sha256": "14b452bc0d185315bd13dccc5ba6f809818a567b0841482d3353ca6792827f42"
+    },
+    {
+      "bytes": 812,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/no-run-qualification.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/no-run-qualification.json",
+      "sha256": "a9595c8d6710cd11efa2c6461a82a1e2a85cae086263a874c86d2702d4a66be3"
+    },
+    {
+      "bytes": 4272,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/outer-preparation.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/outer-preparation.json",
+      "sha256": "1c5289007331ae03a229e187ff2400368fcc1a9db20680626bb597d5e834b234"
+    },
+    {
+      "bytes": 684,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/preparation-history.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/preparation-history.json",
+      "sha256": "26699c71bcd13f31b5e3b8c55da8bdda475d6d789765386cebdd0d9ee2a86528"
+    },
+    {
+      "bytes": 583,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/private-source-identities.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/private-source-identities.json",
+      "sha256": "0d38a48aad0c57539c41a7df4866dd98abaa2237d9a516eeac6fec4d8bdc71ce"
+    },
+    {
+      "bytes": 1044,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/reuse-proof.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/reuse-proof.json",
+      "sha256": "cc47df543fe278e9c8d41bbdb2cd9d323a61ee9a3d5117cf2ba6d6e6cb7ec6ea"
+    },
+    {
+      "bytes": 1239,
+      "origin": {
+        "safeBundleManifest": "bound-outer-preparation/manifest.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-source-20261209/bound-outer-preparation/manifest.json",
+      "sha256": "3e6a7fe47d72768d0cfedbead5fae155bc906273e442d5274691d9909de1d618"
+    },
+    {
+      "bytes": 69557,
+      "path": "docs/runtime/linux/README.md",
+      "sha256": "13a616351c4c612438c4b45664d2574359f370eac220f35b6f76a201fc130579"
+    },
+    {
+      "bytes": 150193,
+      "path": "docs/runtime/linux/admission-status.json",
+      "sha256": "2397af7188416001f62274a00f39c983c3287fd660eed37afc00e27173ed1798"
+    },
+    {
+      "bytes": 8715,
+      "path": "docs/runtime/linux/bash-archive-source-20261209/root-intake.json",
+      "sha256": "286bb22337cc68b7b1d892b1d13f492ac7802636150b17b33107ba8609d9b0d0"
+    },
+    {
+      "bytes": 1545,
+      "path": "docs/runtime/linux/bash-archive-source-20261209/root-review-closure.md",
+      "sha256": "4fa892663736c517909ba690013cc79f64acc8d85823eee23f9a1e6013798730"
+    }
+  ],
+  "schema": 1
+}

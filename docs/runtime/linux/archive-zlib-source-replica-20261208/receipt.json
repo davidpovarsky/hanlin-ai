@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/zlib-1.4-source.tar.gz",
+  "destinationAfter": {
+    "bytes": 1507140,
+    "inode": 42045391,
+    "mtime_ns": 1796766311556723108,
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+  },
+  "destinationPreflight": {
+    "freeBefore": 34253737984,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/zlib-1.4-source.tar.gz"
+  },
+  "expected": {
+    "bytes": 1507140,
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+  },
+  "finishedAtUTC": "2026-12-08T21:45:14.951126+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/zlib-1.4.tar.gz",
+  "sourceAfter": {
+    "bytes": 1507140,
+    "inode": 133111937,
+    "mtime_ns": 1796765901959375436,
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+  },
+  "sourceBefore": {
+    "bytes": 1507140,
+    "inode": 133111937,
+    "mtime_ns": 1796765901959375436,
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+  },
+  "startedAtUTC": "2026-12-08T21:45:03.448703+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3217065
+}

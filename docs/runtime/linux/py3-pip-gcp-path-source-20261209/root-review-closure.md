@@ -1,0 +1,7 @@
+# Original pip GCP path source retained
+
+Root retains the ten-file source and its two-file independent review. The four repository, prefix, output and unit strings are the entire collector change. Full reversal restores all 37,792 original capacity-collector bytes. Sixteen definitions, eighteen imports, all numeric guards and the non-string AST remain unchanged.
+
+The current plan preserves the twelve literal runtime accesses and all values except its assigned output directory. The complete original capacity plan, exact reference bindings and original redirect policy remain separate retained inputs. The source keeps two GET attempts, one exact redirect, zero retries, the shared 120-second transport budget and 32/256/384 MiB compressed/expanded/owned ceilings plus 64 MiB free margin. These are finite limits, not measured sizes or a resource-fit claim. Certifi and historical source-custody labels are not recounted.
+
+Actual execution still requires the original Git authority and all fixed blobs locally, no missing-object automatic fetching, Linux/TLS qualification, current owner/resource admission and a bound original outer. No target path was probed and no test or actual request was added by this source-only intake. Historical Mac failures and NOT_ADMITTED records remain unchanged. Current custody remains 237/266 with 29 unresolved; G0/G1/G6, licensing, security, product and distribution gates remain open. Existing engines, 1935 selectors, 39 CI inputs and five product scopes are unchanged.

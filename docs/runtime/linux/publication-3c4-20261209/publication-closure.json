@@ -1,0 +1,80 @@
+{
+  "auditedPublicationIncrement": {
+    "bytes": 4894795,
+    "textFiles": 514
+  },
+  "blockingFindings": [],
+  "bodyBytes": 7911,
+  "bodySHA256": "300a2e55bc9fa2d9a807be497c3f1754d5bd18897cc37e54507fc3f7613250f7",
+  "closureReaderHistory": {
+    "bindingReaderPassedOnce": true,
+    "preliminaryDisplayOnlyCorrection": "An optional body-token display used literal backslashes rather than word-boundary syntax. The final check used correct boundaries on the same saved body; no original record or operation changed.",
+    "priorClosureAuthoringHistoryRemainsHistorical": true,
+    "rawPrivateReaderHistoryPreserved": true
+  },
+  "currentSchemaAdaptation": {
+    "currentBindingFieldsUsed": [
+      "rootHead",
+      "templateSHA256",
+      "sourceOnlyAtPreparation",
+      "publicationPerformed",
+      "sourceSHA256",
+      "auditSHA256",
+      "bodySHA256",
+      "fixedDigestSubstitutions"
+    ],
+    "oldHeadAndForceFlagsFromActualIntentPreparedAudit": true,
+    "priorClosureNotExecutedAgain": true,
+    "priorMethodSHA256": "a817aba7672c853273747cef42f27b5709fbff08ec0404ae39d1f92f17358907"
+  },
+  "disposition": "SAVED_PUBLICATION_AND_READBACK_RECORDS_CONSISTENT",
+  "draft": true,
+  "evidence": [
+    "publication-events.json",
+    "publication-audit-scope.json",
+    "publication-readback.json",
+    "private-record-identities.json"
+  ],
+  "finishedUTC": "2026-12-09T04:34:23.495126+00:00",
+  "freshnessOrSourceReconciliationRepeated": false,
+  "head": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+  "historicalScope": "The audit remains published=false, and source preparation retains sourceOnlyAtPreparation=true/publicationPerformed=false. The later terminal establishes publication only. Existing acceptance findings retain their original scope.",
+  "previousPublishedHead": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "publicPrivacyBoundary": {
+    "argumentsOrEnvironmentIncluded": false,
+    "binariesOrPrivateAppleManualIncluded": false,
+    "physicalHostProcessOrJobIDsIncluded": false,
+    "rawHeartbeatOrInboxIncluded": false,
+    "rawPRAndAPIBodiesIncluded": false,
+    "rawPrivateSourceRecordsCopiedIntoPublicBundle": false
+  },
+  "publicationOperationRepeated": false,
+  "publishedCohort": {
+    "desktopCases": 17,
+    "laterIntakesOrResultsRetroactivelyIncluded": false,
+    "laterNode1ActualIncluded": false,
+    "laterWorkspaceIO2ActualIncluded": false,
+    "scopeAtThisPublicationOnly": true,
+    "sourceCustodyRows": 201
+  },
+  "pullRequestURL": "https://github.com/davidpovarsky/hanlin-ai/pull/48",
+  "recordedUTC": "2026-12-09T04:55:04.308409+00:00",
+  "reviewMethod": "Hash-bound comparison and whitelisted projection of already saved records. No ref, API, job, repository, device, process, archive, collector, test, native or publication operation was repeated.",
+  "reviewer": "/root/quality_upstream",
+  "rootOwnsCanonicalIntake": true,
+  "schema": 1,
+  "scopePreserved": {
+    "explicitInventoryInputs": 5,
+    "historicalCIExplicitConsumedFiles": 39,
+    "inventoryPaths": 1935,
+    "monitorPayloadUnchanged": true,
+    "newCIOrDesktopTestExecution": false,
+    "newGateAcceptance": false,
+    "protectedProductScopes": 5,
+    "wholeRuntimeTreeEqualityClaimed": false
+  },
+  "startedUTC": "2026-12-09T04:34:15.898509+00:00",
+  "state": "open",
+  "summary": "The saved records agree that one normal fast-forward and draft PR body update completed with matching remote and PR readbacks. The initial owner-freshness stop, source reconciliation and accepted audit remain separate immutable events.",
+  "type": "SAFE_SAVED_RECORD_PUBLICATION_CLOSURE"
+}

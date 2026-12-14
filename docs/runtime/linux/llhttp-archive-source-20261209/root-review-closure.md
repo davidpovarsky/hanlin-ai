@@ -1,0 +1,7 @@
+# Original llhttp archive source and outer accepted
+
+Root read the complete frozen collector, plan, independent source review and bound original UNIT7 outer. Eleven exact source files, two peer files and seven safe outer-preparation files are retained by exact Git bytes and manifests. Fourteen original definitions and all parser, transport and numeric limits remain unchanged. The raw quoted Node commit, two fixed alias/URL token substitutions and separate Node root/deps/llhttp subtree are bound without evaluating shell expressions. The complete one-row checksum universe and installed llhttp 9.4.4-r0 identity are verified. The historical lexer omission is preserved explicitly.
+
+The declared full commit literal is not authenticated remote Git or archive PAX identity. Whole Node archive size, expected root, llhttp subtree contents and LICENSE presence remain unobserved. No additional license-presence guard or complete-notice claim is introduced. Current 235 of 266 / 31 unresolved is bound to closed historical234 plus the separately accepted SQLite addition; no full235 identity set is reconstructed. Source preparation adds zero custody and fetches no other input.
+
+Fresh exact source/output ownership and 160 MiB admission remain prerequisites for one separately authorized original request. Raw operational outer/delta and reader history stay private. First-failure refusal, no retry, no redirect and original caps remain intact for this profile. No product, security, legal or distribution acceptance is granted.

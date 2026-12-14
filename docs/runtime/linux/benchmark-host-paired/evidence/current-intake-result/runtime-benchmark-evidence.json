@@ -1,0 +1,1381 @@
+{
+  "schemaVersion": 1,
+  "campaignID": "conv-ff770f81be75451e8b0afb40f1d7e7da-Mac2-host-paired-shell-sum10000",
+  "sourceSHA": "2e713a7de72b546387ac2c0e670503f910eca225",
+  "manifestSHA256": "93e4cc04c2a5d9834dae4e818ef0523fdc658887f46b39bb6624e82e29a5b7ad",
+  "status": "MEASUREMENTS_COMPLETE",
+  "rows": [
+    {
+      "id": "ish-host-shell-sum10000",
+      "status": "MEASURED",
+      "warmupCount": 5,
+      "timedCount": 30,
+      "requiredTimedCount": 30,
+      "failureCount": 0,
+      "errorRate": 0.0,
+      "failedSampleIDs": [],
+      "wallMs": {
+        "count": 30,
+        "mean": 766.7111833333331,
+        "median": 748.7466039999999,
+        "min": 705.376958,
+        "max": 950.783125,
+        "std_dev": 59.79949026279879,
+        "cv_percent": 7.799480634000422,
+        "p95": 944.039917,
+        "variance": 3575.979035690568
+      },
+      "metrics": {
+        "cpuMs": {
+          "status": "MEASURED",
+          "measuredCount": 30,
+          "statistics": {
+            "count": 30,
+            "mean": 707.6666666666666,
+            "median": 700.0,
+            "min": 680.0,
+            "max": 770.0,
+            "std_dev": 23.734644158557195,
+            "cv_percent": 3.353929932909637,
+            "p95": 750.0,
+            "variance": 563.3333333333331
+          }
+        },
+        "peakRSSBytes": {
+          "status": "MEASURED",
+          "measuredCount": 30,
+          "statistics": {
+            "count": 30,
+            "mean": 7106286.933333334,
+            "median": 7127040.0,
+            "min": 6553600,
+            "max": 7192576,
+            "std_dev": 113343.02855428505,
+            "cv_percent": 1.5949683655838456,
+            "p95": 7176192,
+            "variance": 12846642121.857475
+          }
+        },
+        "physicalFootprintBytes": {
+          "status": "MEASURED",
+          "measuredCount": 30,
+          "statistics": {
+            "count": 30,
+            "mean": 5604267.733333333,
+            "median": 5603712.0,
+            "min": 5554560,
+            "max": 5669272,
+            "std_dev": 33189.52148612812,
+            "cv_percent": 0.592218699487212,
+            "p95": 5669272,
+            "variance": 1101544336.4781604
+          }
+        },
+        "energyJoules": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "storageBytes": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "ipaBytes": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "rootfsBytes": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "bootMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "installMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "cancelMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "networkMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "uiHitchMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        }
+      },
+      "environment": {
+        "kind": "host",
+        "platform": "macOS",
+        "osVersion": "27.0 (26A428)",
+        "hardwareModel": "Mac14,12",
+        "architecture": "arm64",
+        "toolchain": "Xcode27.0(27A266a); AppleSwift6.4(swiftlang-6.4.0.34.1); Appleclang21.0.0(clang-2100.3.34.2)",
+        "deviceIdentitySHA256": "b5f52032a94d3566e06b2e3f1b2831baa1e5e39c18b7fd7ddfa5d512273026af"
+      },
+      "build": {
+        "product": "ish",
+        "configuration": "Release",
+        "buildID": "Mac2-20261208-ish",
+        "sourceSHA": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+        "artifactSHA256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+        "variant": "reference"
+      },
+      "engine": {
+        "id": "ish",
+        "version": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+        "sourceURL": "https://github.com/OpenMinis/ish-arm64",
+        "provenanceKind": "upstream-git",
+        "sourceSHA": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+        "binarySHA256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+        "kernelSHA256": "9065ae04409532b02eceef63d7ab9dd0c0839844675fde9b2f36489a5d59de07",
+        "kernelVersion": "4.20.69-ish (emulated syscall kernel; libish.a hash)",
+        "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "rootfsVersion": "Alpine3.25.0 AArch64 minirootfs archive (same source archive; original prepared formats differ)"
+      },
+      "workload": {
+        "id": "alpine-shell-sum10000",
+        "version": "canonical fc1681f5; two run segments with recorded telemetry interruption",
+        "inputSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+        "argumentsSHA256": "714dd7696288a4c1768f8a09e559d27ee78920026fe7726fef961932a4b83aeb",
+        "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+      },
+      "physicalDeviceEvidence": false,
+      "rawSamples": {
+        "path": "evidence/ish-samples.jsonl",
+        "bytes": 110997,
+        "sha256": "0f359fea3a9b3ecc3bd2930f8b9e5ba4a4329e622c75e7360765a759d7d00f23"
+      },
+      "receiptPaths": [],
+      "timedSequence": [
+        {
+          "roundID": "round-05",
+          "sequence": 11,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-05.json",
+              "bytes": 1421,
+              "sha256": "2cc7a072aaba2d941bc2a7a8307d143ca1bbd02ea462dda05dd8fc9d05fb284b"
+            }
+          }
+        },
+        {
+          "roundID": "round-06",
+          "sequence": 12,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-06.json",
+              "bytes": 1421,
+              "sha256": "bfc523281987c4cf935b87eb5042efd386165059119f5ec4385986229e4089bb"
+            }
+          }
+        },
+        {
+          "roundID": "round-07",
+          "sequence": 15,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-07.json",
+              "bytes": 1421,
+              "sha256": "a3f5c60b58235400429a4ffbaaa197a924be55dcc2b9d6b75ee71b5ac55ac6ed"
+            }
+          }
+        },
+        {
+          "roundID": "round-08",
+          "sequence": 16,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-08.json",
+              "bytes": 1421,
+              "sha256": "8e2978623ed098b74124e0820862f4bef900159f34b78b10febc0aee4a9b3f2a"
+            }
+          }
+        },
+        {
+          "roundID": "round-09",
+          "sequence": 19,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-09.json",
+              "bytes": 1421,
+              "sha256": "e7216c222e6610b39479550f88c7db03172e13dd8bf82003178d082462bf1053"
+            }
+          }
+        },
+        {
+          "roundID": "round-10",
+          "sequence": 20,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-10.json",
+              "bytes": 1421,
+              "sha256": "e73375685c76a2af9d363bf807622c6e8aa352ca7ad0e37c0eba393ff358796d"
+            }
+          }
+        },
+        {
+          "roundID": "round-11",
+          "sequence": 23,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-11.json",
+              "bytes": 1421,
+              "sha256": "6c6fa8d322f89d65596c839ad9d9a6d01e299c0ea20309bdd20bb9b935483c3e"
+            }
+          }
+        },
+        {
+          "roundID": "round-12",
+          "sequence": 24,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-12.json",
+              "bytes": 1421,
+              "sha256": "d9b5ac256f3f57be09ffe1dd46d178f0d9dfa96e8dcecbdb1ac48be4adc55aa1"
+            }
+          }
+        },
+        {
+          "roundID": "round-13",
+          "sequence": 27,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-13.json",
+              "bytes": 1421,
+              "sha256": "abd5daabd76dbea8c944ae153d7b89c99994d8c029e420949b412e428840f89e"
+            }
+          }
+        },
+        {
+          "roundID": "round-14",
+          "sequence": 28,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-14.json",
+              "bytes": 1421,
+              "sha256": "456e9d462bd765da9583f826a3f59e01fbf3241245003de271ab51f1102de77f"
+            }
+          }
+        },
+        {
+          "roundID": "round-15",
+          "sequence": 31,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-15.json",
+              "bytes": 1460,
+              "sha256": "5f8b5b584c8d2198da4199e07697f688ffa394e18bb78fb2e0cd5b188dc0a20e"
+            }
+          }
+        },
+        {
+          "roundID": "round-16",
+          "sequence": 32,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-16.json",
+              "bytes": 1460,
+              "sha256": "30378ff1bb3b2bd201f90e77a8259443a9461212b41d7a40b2c6d62f5a7ce374"
+            }
+          }
+        },
+        {
+          "roundID": "round-17",
+          "sequence": 35,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-17.json",
+              "bytes": 1460,
+              "sha256": "f9b0d28b5d1750066a8c42fbb7faa39d7b128fbd20f8a7ef3eb2dfb4088c5a2a"
+            }
+          }
+        },
+        {
+          "roundID": "round-18",
+          "sequence": 36,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-18.json",
+              "bytes": 1460,
+              "sha256": "82e2b6f87f5c1ee3aa542aa40be7a022d8af50863db494a1f150423695e66b88"
+            }
+          }
+        },
+        {
+          "roundID": "round-19",
+          "sequence": 39,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-19.json",
+              "bytes": 1460,
+              "sha256": "852f384d7ebb6c1a9229416df230e615e10d059d26b210406a525070cf2642b2"
+            }
+          }
+        },
+        {
+          "roundID": "round-20",
+          "sequence": 40,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-20.json",
+              "bytes": 1460,
+              "sha256": "a8a09d7576b0ca974fbc1b32fcb6ba06c6d6cff52efec814554ee2bceb58b09e"
+            }
+          }
+        },
+        {
+          "roundID": "round-21",
+          "sequence": 43,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-21.json",
+              "bytes": 1460,
+              "sha256": "ee6dc904c386435615a1d0c633be4ac0daea49e2e7ac45a95974ad86117112d7"
+            }
+          }
+        },
+        {
+          "roundID": "round-22",
+          "sequence": 44,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-22.json",
+              "bytes": 1460,
+              "sha256": "d9843139857b36e8ad906f5a83f2cb21642254d896ac5b4cd82a0f5da430574b"
+            }
+          }
+        },
+        {
+          "roundID": "round-23",
+          "sequence": 47,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-23.json",
+              "bytes": 1460,
+              "sha256": "904c78755ac41da7d9a390ad99ed978112c90c68167b3886ef29b113a055476d"
+            }
+          }
+        },
+        {
+          "roundID": "round-24",
+          "sequence": 48,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-24.json",
+              "bytes": 1460,
+              "sha256": "85e6b8219cb7af4989571da43790d78a53b190a8598a2808b9184d56ae274d26"
+            }
+          }
+        },
+        {
+          "roundID": "round-25",
+          "sequence": 51,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-25.json",
+              "bytes": 1460,
+              "sha256": "8ac45bfee0383504b76cdafa390cae7bbe9839ad6201448d61fd6f69125ab105"
+            }
+          }
+        },
+        {
+          "roundID": "round-26",
+          "sequence": 52,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-26.json",
+              "bytes": 1460,
+              "sha256": "000ee5d58a88e548106fbc732e69df6d46727a0a564dc604688628c4ceb36329"
+            }
+          }
+        },
+        {
+          "roundID": "round-27",
+          "sequence": 55,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-27.json",
+              "bytes": 1460,
+              "sha256": "a93c65e9adbae66a7749b1438999f73994c574e0301d4b8eea19384303c6c296"
+            }
+          }
+        },
+        {
+          "roundID": "round-28",
+          "sequence": 56,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-28.json",
+              "bytes": 1460,
+              "sha256": "85de9222dd1929c190490d416438408b24bb5b222a335285b15ae44b3006de7b"
+            }
+          }
+        },
+        {
+          "roundID": "round-29",
+          "sequence": 59,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-29.json",
+              "bytes": 1460,
+              "sha256": "60dbc57be806b570ed7651cd5d00d5c2528e387e4666e71624b2aac27bebb78d"
+            }
+          }
+        },
+        {
+          "roundID": "round-30",
+          "sequence": 60,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-30.json",
+              "bytes": 1460,
+              "sha256": "328585cc7642c9cedb6adc9c471b80ecb1fac8b518716dc592bbcb7d272dc2a1"
+            }
+          }
+        },
+        {
+          "roundID": "round-31",
+          "sequence": 63,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-31.json",
+              "bytes": 1460,
+              "sha256": "567c5f4fe1501ff0f831dccfb1fe0836e49c79b9aae19f8cb63c26738f32e091"
+            }
+          }
+        },
+        {
+          "roundID": "round-32",
+          "sequence": 64,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-32.json",
+              "bytes": 1460,
+              "sha256": "f2faf3bec36bad9edd7962e07f2bf73fbfdf26df530c4a3b597d66bc3c5ab12b"
+            }
+          }
+        },
+        {
+          "roundID": "round-33",
+          "sequence": 67,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-33.json",
+              "bytes": 1460,
+              "sha256": "5bd517f08568e62f6b29ae7346ef5b211df848c8f24d05d5165b7a4595c1979f"
+            }
+          }
+        },
+        {
+          "roundID": "round-34",
+          "sequence": 68,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-34.json",
+              "bytes": 1460,
+              "sha256": "0b78e8154c0835b23cef273c0f0d17e82d357b88af41bc57d03854d935b673fd"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "swipterm-host-shell-sum10000",
+      "status": "MEASURED",
+      "warmupCount": 5,
+      "timedCount": 30,
+      "requiredTimedCount": 30,
+      "failureCount": 0,
+      "errorRate": 0.0,
+      "failedSampleIDs": [],
+      "wallMs": {
+        "count": 30,
+        "mean": 1341.4693806333335,
+        "median": 1004.474854,
+        "min": 823.17025,
+        "max": 11154.579583,
+        "std_dev": 1854.641158088048,
+        "cv_percent": 138.25445327812375,
+        "p95": 1188.845625,
+        "variance": 3439693.825274176
+      },
+      "metrics": {
+        "cpuMs": {
+          "status": "MEASURED",
+          "measuredCount": 30,
+          "statistics": {
+            "count": 30,
+            "mean": 812.6666666666666,
+            "median": 795.0,
+            "min": 750.0,
+            "max": 1170.0000000000002,
+            "std_dev": 79.43478493375098,
+            "cv_percent": 9.774583872077642,
+            "p95": 980.0,
+            "variance": 6309.8850574712715
+          }
+        },
+        "peakRSSBytes": {
+          "status": "MEASURED",
+          "measuredCount": 30,
+          "statistics": {
+            "count": 30,
+            "mean": 181329920.0,
+            "median": 180961280.0,
+            "min": 173735936,
+            "max": 192315392,
+            "std_dev": 4191530.6693249736,
+            "cv_percent": 2.3115493953369493,
+            "p95": 189579264,
+            "variance": 17568929351891.861
+          }
+        },
+        "physicalFootprintBytes": {
+          "status": "MEASURED",
+          "measuredCount": 30,
+          "statistics": {
+            "count": 30,
+            "mean": 155464438.93333334,
+            "median": 155198484.0,
+            "min": 147932168,
+            "max": 166577232,
+            "std_dev": 4301856.315394496,
+            "cv_percent": 2.7670998878651787,
+            "p95": 163808264,
+            "variance": 18505967758299.508
+          }
+        },
+        "energyJoules": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "storageBytes": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "ipaBytes": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "rootfsBytes": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "bootMs": {
+          "status": "MEASURED",
+          "measuredCount": 30,
+          "statistics": {
+            "count": 30,
+            "mean": 234.10404026666666,
+            "median": 240.26208350000002,
+            "min": 123.987041,
+            "max": 353.937417,
+            "std_dev": 52.06249296075129,
+            "cv_percent": 22.239040770696306,
+            "p95": 305.512875,
+            "variance": 2710.5031732882776
+          }
+        },
+        "installMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "cancelMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "networkMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        },
+        "uiHitchMs": {
+          "status": "UNAVAILABLE",
+          "measuredCount": 0,
+          "statistics": null
+        }
+      },
+      "environment": {
+        "kind": "host",
+        "platform": "macOS",
+        "osVersion": "27.0 (26A428)",
+        "hardwareModel": "Mac14,12",
+        "architecture": "arm64",
+        "toolchain": "Xcode27.0(27A266a); AppleSwift6.4(swiftlang-6.4.0.34.1); Appleclang21.0.0(clang-2100.3.34.2)",
+        "deviceIdentitySHA256": "b5f52032a94d3566e06b2e3f1b2831baa1e5e39c18b7fd7ddfa5d512273026af"
+      },
+      "build": {
+        "product": "swipterm-upstream",
+        "configuration": "Release",
+        "buildID": "Mac2-20261208-swipterm",
+        "sourceSHA": "2da28038875fd4941ac37b0c1799ea5f0f57e8de",
+        "artifactSHA256": "39da532b58501c0c90a1ad6f64371eb359ac22b55ab01c91780dbce2a9f466af",
+        "variant": "upstream"
+      },
+      "engine": {
+        "id": "swipterm-upstream",
+        "version": "0.2.2026120801",
+        "sourceURL": "https://github.com/swipt-automation/SwiptermKit",
+        "provenanceKind": "upstream-git",
+        "sourceSHA": "3ddefa0506f162e45c7191497f959726c9530334",
+        "binarySHA256": "f40c702902892497bf8d524b2efabfb29e0a75514290155afd69643312071c47",
+        "kernelSHA256": "548b59868ea201abe724080a54271b5ff4a116c1522930104bd5711d4f3b2fbc",
+        "kernelVersion": "6.12.120-swipterm (matched original native kernel framework)",
+        "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "rootfsVersion": "Alpine3.25.0 AArch64 minirootfs archive (same source archive; original prepared formats differ)"
+      },
+      "workload": {
+        "id": "alpine-shell-sum10000",
+        "version": "canonical fc1681f5; two run segments with recorded telemetry interruption",
+        "inputSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+        "argumentsSHA256": "714dd7696288a4c1768f8a09e559d27ee78920026fe7726fef961932a4b83aeb",
+        "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+      },
+      "physicalDeviceEvidence": false,
+      "rawSamples": {
+        "path": "evidence/swipterm-samples.jsonl",
+        "bytes": 171773,
+        "sha256": "7fddd97ecc7f1183a62fa4368ae470d9083a3a606f681b0b016ed82cc0e930e2"
+      },
+      "receiptPaths": [],
+      "timedSequence": [
+        {
+          "roundID": "round-05",
+          "sequence": 10,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-05.json",
+              "bytes": 1421,
+              "sha256": "2cc7a072aaba2d941bc2a7a8307d143ca1bbd02ea462dda05dd8fc9d05fb284b"
+            }
+          }
+        },
+        {
+          "roundID": "round-06",
+          "sequence": 13,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-06.json",
+              "bytes": 1421,
+              "sha256": "bfc523281987c4cf935b87eb5042efd386165059119f5ec4385986229e4089bb"
+            }
+          }
+        },
+        {
+          "roundID": "round-07",
+          "sequence": 14,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-07.json",
+              "bytes": 1421,
+              "sha256": "a3f5c60b58235400429a4ffbaaa197a924be55dcc2b9d6b75ee71b5ac55ac6ed"
+            }
+          }
+        },
+        {
+          "roundID": "round-08",
+          "sequence": 17,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-08.json",
+              "bytes": 1421,
+              "sha256": "8e2978623ed098b74124e0820862f4bef900159f34b78b10febc0aee4a9b3f2a"
+            }
+          }
+        },
+        {
+          "roundID": "round-09",
+          "sequence": 18,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-09.json",
+              "bytes": 1421,
+              "sha256": "e7216c222e6610b39479550f88c7db03172e13dd8bf82003178d082462bf1053"
+            }
+          }
+        },
+        {
+          "roundID": "round-10",
+          "sequence": 21,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-10.json",
+              "bytes": 1421,
+              "sha256": "e73375685c76a2af9d363bf807622c6e8aa352ca7ad0e37c0eba393ff358796d"
+            }
+          }
+        },
+        {
+          "roundID": "round-11",
+          "sequence": 22,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-11.json",
+              "bytes": 1421,
+              "sha256": "6c6fa8d322f89d65596c839ad9d9a6d01e299c0ea20309bdd20bb9b935483c3e"
+            }
+          }
+        },
+        {
+          "roundID": "round-12",
+          "sequence": 25,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-12.json",
+              "bytes": 1421,
+              "sha256": "d9b5ac256f3f57be09ffe1dd46d178f0d9dfa96e8dcecbdb1ac48be4adc55aa1"
+            }
+          }
+        },
+        {
+          "roundID": "round-13",
+          "sequence": 26,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-13.json",
+              "bytes": 1421,
+              "sha256": "abd5daabd76dbea8c944ae153d7b89c99994d8c029e420949b412e428840f89e"
+            }
+          }
+        },
+        {
+          "roundID": "round-14",
+          "sequence": 29,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-14.json",
+              "bytes": 1421,
+              "sha256": "456e9d462bd765da9583f826a3f59e01fbf3241245003de271ab51f1102de77f"
+            }
+          }
+        },
+        {
+          "roundID": "round-15",
+          "sequence": 30,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-15.json",
+              "bytes": 1460,
+              "sha256": "5f8b5b584c8d2198da4199e07697f688ffa394e18bb78fb2e0cd5b188dc0a20e"
+            }
+          }
+        },
+        {
+          "roundID": "round-16",
+          "sequence": 33,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-16.json",
+              "bytes": 1460,
+              "sha256": "30378ff1bb3b2bd201f90e77a8259443a9461212b41d7a40b2c6d62f5a7ce374"
+            }
+          }
+        },
+        {
+          "roundID": "round-17",
+          "sequence": 34,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-17.json",
+              "bytes": 1460,
+              "sha256": "f9b0d28b5d1750066a8c42fbb7faa39d7b128fbd20f8a7ef3eb2dfb4088c5a2a"
+            }
+          }
+        },
+        {
+          "roundID": "round-18",
+          "sequence": 37,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-18.json",
+              "bytes": 1460,
+              "sha256": "82e2b6f87f5c1ee3aa542aa40be7a022d8af50863db494a1f150423695e66b88"
+            }
+          }
+        },
+        {
+          "roundID": "round-19",
+          "sequence": 38,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-19.json",
+              "bytes": 1460,
+              "sha256": "852f384d7ebb6c1a9229416df230e615e10d059d26b210406a525070cf2642b2"
+            }
+          }
+        },
+        {
+          "roundID": "round-20",
+          "sequence": 41,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-20.json",
+              "bytes": 1460,
+              "sha256": "a8a09d7576b0ca974fbc1b32fcb6ba06c6d6cff52efec814554ee2bceb58b09e"
+            }
+          }
+        },
+        {
+          "roundID": "round-21",
+          "sequence": 42,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-21.json",
+              "bytes": 1460,
+              "sha256": "ee6dc904c386435615a1d0c633be4ac0daea49e2e7ac45a95974ad86117112d7"
+            }
+          }
+        },
+        {
+          "roundID": "round-22",
+          "sequence": 45,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-22.json",
+              "bytes": 1460,
+              "sha256": "d9843139857b36e8ad906f5a83f2cb21642254d896ac5b4cd82a0f5da430574b"
+            }
+          }
+        },
+        {
+          "roundID": "round-23",
+          "sequence": 46,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-23.json",
+              "bytes": 1460,
+              "sha256": "904c78755ac41da7d9a390ad99ed978112c90c68167b3886ef29b113a055476d"
+            }
+          }
+        },
+        {
+          "roundID": "round-24",
+          "sequence": 49,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-24.json",
+              "bytes": 1460,
+              "sha256": "85e6b8219cb7af4989571da43790d78a53b190a8598a2808b9184d56ae274d26"
+            }
+          }
+        },
+        {
+          "roundID": "round-25",
+          "sequence": 50,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-25.json",
+              "bytes": 1460,
+              "sha256": "8ac45bfee0383504b76cdafa390cae7bbe9839ad6201448d61fd6f69125ab105"
+            }
+          }
+        },
+        {
+          "roundID": "round-26",
+          "sequence": 53,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-26.json",
+              "bytes": 1460,
+              "sha256": "000ee5d58a88e548106fbc732e69df6d46727a0a564dc604688628c4ceb36329"
+            }
+          }
+        },
+        {
+          "roundID": "round-27",
+          "sequence": 54,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-27.json",
+              "bytes": 1460,
+              "sha256": "a93c65e9adbae66a7749b1438999f73994c574e0301d4b8eea19384303c6c296"
+            }
+          }
+        },
+        {
+          "roundID": "round-28",
+          "sequence": 57,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-28.json",
+              "bytes": 1460,
+              "sha256": "85de9222dd1929c190490d416438408b24bb5b222a335285b15ae44b3006de7b"
+            }
+          }
+        },
+        {
+          "roundID": "round-29",
+          "sequence": 58,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-29.json",
+              "bytes": 1460,
+              "sha256": "60dbc57be806b570ed7651cd5d00d5c2528e387e4666e71624b2aac27bebb78d"
+            }
+          }
+        },
+        {
+          "roundID": "round-30",
+          "sequence": 61,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-30.json",
+              "bytes": 1460,
+              "sha256": "328585cc7642c9cedb6adc9c471b80ecb1fac8b518716dc592bbcb7d272dc2a1"
+            }
+          }
+        },
+        {
+          "roundID": "round-31",
+          "sequence": 62,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-31.json",
+              "bytes": 1460,
+              "sha256": "567c5f4fe1501ff0f831dccfb1fe0836e49c79b9aae19f8cb63c26738f32e091"
+            }
+          }
+        },
+        {
+          "roundID": "round-32",
+          "sequence": 65,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-32.json",
+              "bytes": 1460,
+              "sha256": "f2faf3bec36bad9edd7962e07f2bf73fbfdf26df530c4a3b597d66bc3c5ab12b"
+            }
+          }
+        },
+        {
+          "roundID": "round-33",
+          "sequence": 66,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-33.json",
+              "bytes": 1460,
+              "sha256": "5bd517f08568e62f6b29ae7346ef5b211df848c8f24d05d5165b7a4595c1979f"
+            }
+          }
+        },
+        {
+          "roundID": "round-34",
+          "sequence": 69,
+          "conditions": {
+            "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+            "powerState": "Now drawing from 'AC Power'",
+            "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+            "cacheState": "warm",
+            "lowPowerMode": false,
+            "batteryPercent": null,
+            "hostSnapshot": {
+              "path": "evidence/conditions-34.json",
+              "bytes": 1460,
+              "sha256": "0b78e8154c0835b23cef273c0f0d17e82d357b88af41bc57d03854d935b673fd"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "id": "ish-host-shell-sum10000",
+      "engineID": "ish",
+      "consumer": "ish",
+      "workloadID": "alpine-shell-sum10000",
+      "variant": "reference",
+      "cacheState": "warm",
+      "concurrency": 1,
+      "measurementClass": "short"
+    },
+    {
+      "id": "swipterm-host-shell-sum10000",
+      "engineID": "swipterm-upstream",
+      "consumer": "swipterm-upstream",
+      "workloadID": "alpine-shell-sum10000",
+      "variant": "upstream",
+      "cacheState": "warm",
+      "concurrency": 1,
+      "measurementClass": "short"
+    }
+  ],
+  "comparisons": [],
+  "physicalAcceptance": "NOT_ESTABLISHED_BY_INTAKE",
+  "eligibleToChangeRouting": false,
+  "authentication": "Artifact hashes verify consistency; existing release/device owners must authenticate original receipts"
+}

@@ -1,0 +1,40 @@
+{
+  "execution": {
+    "controllerHelperSHA256": "3d579fd6f0d1b08356af45d8ee81871509504eb1e8c58c538e2efa291a71a879",
+    "controllerRevision": "3bea92bb8144bb08c603c5c5d6186ec94e2b2cc9",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-ci3-ff770f81-20261208-r2"
+  },
+  "inputs": {
+    "build/asm/host.h": {
+      "sha256": "b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+      "sizeBytes": 5085
+    },
+    "build/initramfs.cpio.gz": {
+      "sha256": "a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc",
+      "sizeBytes": 2536836
+    },
+    "build/modules.cpio": {
+      "sha256": "35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+      "sizeBytes": 241204
+    },
+    "build/vmlinux": {
+      "sha256": "055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+      "sizeBytes": 33462464
+    }
+  },
+  "originAuthentication": {
+    "sha256": "90b36dd49f0f907351f3c4dfd30e1318a97c169507d1af8c0d139edc0a2088fc",
+    "sizeBytes": 3518
+  },
+  "originExecution": {
+    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48054994062",
+    "GITHUB_SHA": "8b216ed048007724a4cb7e9acf5a9ac0a92b2c70"
+  },
+  "publishedReleaseFallbackAllowed": false,
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51"
+}

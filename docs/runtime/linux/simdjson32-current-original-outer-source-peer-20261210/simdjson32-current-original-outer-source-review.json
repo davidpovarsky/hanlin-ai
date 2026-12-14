@@ -1,0 +1,144 @@
+{
+  "blockingFindings": [],
+  "change": {
+    "allOtherSourceBytesUnchanged": true,
+    "assignment": "expectedHead",
+    "forwardAndInverseByteEquality": true,
+    "newCommit": "d2b9d1a1c3e9ef476eebedfbad7c98a2c0538a45",
+    "normalizedASTEqual": true,
+    "oldCommit": "975338f629abc432ee8f0e1677c0e9d7f881e4c4",
+    "sites": 1,
+    "unchangedLifecycleSuffix": {
+      "byteEqual": true,
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "unchangedNonStringConstants": 24
+  },
+  "controls": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "afterSourceAndPlanGuardsUnchanged": true,
+    "exclusiveOutputGuardsUnchanged": true,
+    "externalDeadlineIsRootInvocationResponsibility": true,
+    "externalSeconds": 660,
+    "interpreterAndMinimalEnvironmentUnchanged": true,
+    "newDispatcher": false,
+    "niceLevel": 19,
+    "oneChildAndOwnedProcessGroupLifecycleUnchanged": true,
+    "originalOuterSeconds": 600,
+    "retryCount": 0,
+    "sourcePlanPeerDeltaHeadAndCleanGuardsUnchanged": true
+  },
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS",
+  "evidence": {
+    "literalDelta": {
+      "bytes": 656,
+      "sha256": "32c825e643260906cbeabf297d37cbc257132ffe31a6fe3864a7cce249331045"
+    },
+    "privateIndependentProof": {
+      "bytes": 10591,
+      "sha256": "7c3e9a4d9171433ff11b91e3fb7d10fb32a12d62797f29045a626e77933fa6db"
+    }
+  },
+  "fixedBindings": {
+    "closedCollectorPeer": {
+      "bytes": 14801,
+      "sha256": "85cb58cb6f3fc81c0728cd70dae57758188cb77d38e96b39d659bb946fdccc12"
+    },
+    "collector": {
+      "bytes": 38103,
+      "sha256": "8ce313fc696fa7a382dad7ce2c4368fd26b6a96af571bf7a9e43994387f05321"
+    },
+    "collectorDelta": {
+      "bytes": 1954,
+      "sha256": "9402d691943fb619780a50f84c2e0133eca47641f5c5a8b41a08357b45a92297"
+    },
+    "finalOriginalEntry": {
+      "bytes": 3360,
+      "sha256": "969a6a9c9e9896b333feaf192722583a0ba11614f6e093be04f9a288dbd7472e"
+    },
+    "frozenSourceCohort": {
+      "bytes": 4935,
+      "sha256": "5269512a2b84e3ebdb87e9f4422b054670435e98e686ed367fbe67632f875377"
+    },
+    "pathsUnitEnvironmentAndArgvUnchanged": true,
+    "plan": {
+      "bytes": 10818,
+      "sha256": "d2824594a70e09f04e76c27da3db35d1a96792b5bb5ffbb1dd17342bf151bff3"
+    },
+    "sourceBytes": 91743,
+    "sourceFiles": 14,
+    "sourcePrefix": "docs/runtime/linux/simdjson-archive32-source-20261210"
+  },
+  "history": {
+    "R1OriginFetchFailure": "Root reports it preserved before branch/merge; this peer does not replay it or claim to have independently read that separate failure record.",
+    "earlier8MiBActualFailureUnchanged": true,
+    "originalSourceFreezeAndPeerPendingNullAnd239LabelsUnchanged": true,
+    "rootBindingAndSavedJoinActualFlagsFalse": true,
+    "rootReportedCurrentCustody": {
+      "accepted": 240,
+      "remaining": 26,
+      "total": 266
+    }
+  },
+  "kind": "IndependentOneLiteralOuterSourceReview",
+  "limits": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "GitNetworkArchiveOrPayloadAccess": false,
+    "actualExecuted": false,
+    "admissionAuthorized": false,
+    "custodyAccepted": false,
+    "newCustodyRows": 0,
+    "resourceProcessOrFutureOutputProbes": false,
+    "rootSoleAdmissionDispatchAndIntake": true,
+    "sourceOnly": true,
+    "sourceOrCanonicalMutation": false,
+    "targetImportsTestsAuthenticatorsValidatorsExecuted": false
+  },
+  "originalOuter": {
+    "bytes": 4579,
+    "sha256": "7aab12007b68f44d81fc84b0533183bfe2439f889d5a325af2ebf75e36f83e45"
+  },
+  "reviewedOuter": {
+    "bytes": 4579,
+    "sha256": "be90bc6d93d665a336575f0a1061acbfc31f821001dd99aa99f2b0c9b12a3217"
+  },
+  "reviewer": "upstream_gate",
+  "rootBinding": {
+    "bytes": 1505,
+    "sha256": "8767f62ecf558caa1f5b4823cf2f1cd46cfc7d220e70d246a68727242a0eee98"
+  },
+  "savedJoinCorrespondence": {
+    "allOldAndJoinedSavedBlobBodiesMatchClosedFreeze": true,
+    "canonicalAtJoin": "53440f4292df057408a29022798ebc4f933bdcee",
+    "joinedHead": "d2b9d1a1c3e9ef476eebedfbad7c98a2c0538a45",
+    "orderedParents": [
+      "975338f629abc432ee8f0e1677c0e9d7f881e4c4",
+      "53440f4292df057408a29022798ebc4f933bdcee"
+    ],
+    "qualification": "These are comparisons of saved root command records; no live Git, working-tree, remote, bundle or target probe occurred. No new publication or runtime claim.",
+    "rootRecord": {
+      "bytes": 432650,
+      "sha256": "f47b6876fc864cdc196c8eea9a0544db282eb97661b3f210d73e6f8ac3d76fd1"
+    },
+    "savedBundleIdentity": {
+      "bytes": 202234,
+      "sha256": "a939acd296423b6dfddc578f6f51bf50f4cbf9ad6e01eec686b1dacfeee6b11a"
+    },
+    "savedBundleVerifyAndFetchFsckChecksSucceeded": true,
+    "savedChangedPathVectorExactlyMatchesFrozenPrefixFiles": true,
+    "savedFinalStatusEmpty": true,
+    "savedOldBranchStillPointsToOriginalSourceCommit": true,
+    "savedRemoteReadbackAtUTC": "2026-12-10T10:25:24.543723+00:00",
+    "sourceBytes": 91743,
+    "sourceFiles": 14
+  },
+  "schemaVersion": 1,
+  "scope": "Different-author review of the root one-literal simdjson32 original outer head binding, reusing the closed collector source peer. Saved metadata only; no original source audit or target operation repeated.",
+  "sourceAuthor": "root",
+  "sourceCorrectionRequested": false,
+  "state": "CLOSED_SOURCE_ONLY"
+}

@@ -1,0 +1,267 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G4Complete": false,
+    "G6Approved": false,
+    "SwiftBrokerAcceptance": false,
+    "bothAppsEndToEndAcceptance": false,
+    "distributionAllowed": false,
+    "embeddedNodeMobileAcceptance": false,
+    "performanceOrRoutingAcceptance": false,
+    "physicalMatrixAccepted": false,
+    "securityClearance": false
+  },
+  "actualOperationStatus": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+  "additionalOriginalProbeAssertions": {
+    "nativeWebAPIClassIdentityPreserved": true,
+    "noWebAssemblyAndOriginalNodeFetchTransportExpected": true,
+    "scope": "These are assertions in the bound original probe; no additional top-level test count or security acceptance is inferred.",
+    "unsupportedDispatcherOptionRejected": true
+  },
+  "assertionEvidence": "The exact original test awaits execFile of its --jitless probe and asserts parsed passed=true, webAssemblyAvailable=false and eleven contracts. Its TAP pass supports those bound assertions. The parent does not emit the successful child JSON or HTTP transcript.",
+  "bindings": {
+    "actualCommandEqualsApprovedFixedCommand": true,
+    "all12OriginalRawReceiptHashesMatch": true,
+    "all5AuthorizationFilesMatch": true,
+    "all8InvocationPreparationFilesMatch": true,
+    "all9QualificationFilesMatch": true,
+    "commandReceiptEqualsOperationExecution": true,
+    "executedInvocationEqualsPreparedSource": true,
+    "fiveOperationReferencedReceiptHashesMatch": true,
+    "invocationSHA256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f",
+    "originalSourceSHAAndGitBlobIDsMatch": true,
+    "profileEqualsRootAuthorizationIntentAndOutcome": true,
+    "profileSHA256": "74ade27ce8522893c298e1f2400737ad0278fd08f5f36826ad51b68351484174",
+    "rootAuthorizationSHA256": "3f947e9966b2c683e9aa8789bb59addd106f90acf7f4ff72b01b77aae1460f78",
+    "terminalOutputEqualsOriginalOperationExceptOmittedEnvironment": true
+  },
+  "blockingFindings": [],
+  "cleanupConclusion": "The command exited zero without timeout and the original guard returned with no reason and a closed observer. The exact original test awaits the child; the probe's finally closes its owned server. There is no separate successful child-JSON/server-closure transcript or independently saved final process-absence table. No host-wide clearance is inferred.",
+  "countSemantics": "Two top-level Node tests; the eleven named probe contracts are assertions within the second test, not eleven additional independently measured tests.",
+  "disposition": "RETAINED_ORIGINAL_FETCH_EXECUTION_EVIDENCE_CONSISTENT",
+  "exactTopLevelCaseNames": [
+    "Fetch transport follows actual WebAssembly availability",
+    "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort"
+  ],
+  "executedRootCommit": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "executor": "/root",
+  "fixtureNetworkScope": {
+    "OSNetworkIsolationClaim": false,
+    "externalServiceRequiredBySelectedSource": false,
+    "ordinaryBenignNonceAndUnicodeInputs": true,
+    "relativeRedirect": true,
+    "runtimeHTTPTranscriptRetained": false,
+    "sourceBoundOwnedLoopbackServer": "127.0.0.1 with an ephemeral port"
+  },
+  "guard": {
+    "knownDescendantCount": 2,
+    "limits": {
+      "build_deadline_seconds": 180,
+      "build_jobs": 2,
+      "maximum_owned_allocated_bytes": 2147483648,
+      "maximum_owned_group_rss_bytes": 4294967296,
+      "maximum_raw_log_bytes": 33554432,
+      "minimum_host_free_disk_bytes": 6442450944,
+      "minimum_memory_pressure_free_percent": 20,
+      "nice": 19,
+      "root_archive_reservation_bytes": 0,
+      "runtime_deadline_seconds": 180,
+      "sample_seconds": 1
+    },
+    "observedChain": [
+      "original test-runner leader",
+      "original Fetch test worker",
+      "original JITless Fetch probe child"
+    ],
+    "reason": null,
+    "retainedIdentityAndAncestryBindingPassed": true,
+    "samples": 1,
+    "samplesSHA256": "a062c80b1f2a4a06f4bdc021ec28cdd20058a40213fa432091959aff5620feae",
+    "threadClosed": true
+  },
+  "history": {
+    "authorizationNotYetRunLabelPreserved": true,
+    "earlierOperationsUnchanged": true,
+    "originalIntentStatusPreserved": "STARTED",
+    "resultReviewReaderErrors": [],
+    "rootAuthorizationReadHistory": "root-authorization/read-history.json",
+    "rootReadErrors": [],
+    "sourceQualificationAndPreparationNotRunLabelsPreserved": true
+  },
+  "job": {
+    "duration_s": 0.87,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T03:38:25.250765+00:00",
+    "id": "job_9566d17de646",
+    "output_truncated": false,
+    "started_at": "2026-12-09T03:38:24.381701+00:00",
+    "status": "succeeded",
+    "timeout_s": 240
+  },
+  "namedChildProbeContracts": [
+    "GET",
+    "Request POST Unicode",
+    "redirect",
+    "HTTP error",
+    "ReadableStream",
+    "clone",
+    "gzip",
+    "multipart File",
+    "abort",
+    "HEAD",
+    "204"
+  ],
+  "newOperationsDuringReview": {
+    "binaryRehash": 0,
+    "helperImport": 0,
+    "jobQuery": 0,
+    "native": 0,
+    "network": 0,
+    "processOrDeviceProbe": 0,
+    "rootMutation": 0,
+    "test": 0
+  },
+  "originalCommandResult": {
+    "duration_seconds": 0.498877959,
+    "exit": 0,
+    "finished_at": "2026-12-09T03:38:25.144316+00:00",
+    "started_at": "2026-12-09T03:38:24.645560+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1b1d6a0ca328abb8da99fe8f87339c4f7e9149513c02cac191df511f400f7d04",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "priorCoverage": {
+    "derivedScopedDesktopTotal": 17,
+    "elevenChildContractsAreNotAdditionalTests": true,
+    "newTopLevelDesktopPasses": 2,
+    "originalPhysicalMatrixRowsPromoted": 0,
+    "previousDesktopPasses": 15,
+    "priorGroupsReplayed": false,
+    "rootCanonicalIntakePending": true
+  },
+  "privacy": {
+    "actualRawReceiptHashesPublished": true,
+    "all12ActualRawReceiptPathsRemainPrivate": true,
+    "capturedEnvironmentOrProcessRecordsPublished": false,
+    "explicitProjectionsPublished": true,
+    "historicalStartedAndNotRunLabelsUnchanged": true,
+    "invocationPreparationFilesCopiedExactly": 8,
+    "knownDescendantsActuallyInspected": true,
+    "knownDescendantsCount": 2,
+    "newRuntimeOrTrafficCaptureAdded": false,
+    "noLiveOperationsDuringReview": true,
+    "projectionDescription": "Public projections retain exact test names/results, timings, guard limits, one sampled resource observation and role-only ancestry. Captured command lines, environment values, PID/PPID/PGID/start identities and raw terminal/TAP output remain private. No original raw receipt is rewritten.",
+    "rawTAPPublished": false,
+    "rawTerminalOutputPublished": false,
+    "rootAuthorizationFilesCopiedExactly": 5,
+    "schema": 1,
+    "sourceQualificationFilesCopiedExactly": 9,
+    "sourceVersusCapturedArgv": "Reviewed source and preparation contain fixed approved command construction and paths. They are retained as source, not as disclosure of captured process command lines or environment values.",
+    "successfulChildProbeJSONPublished": false,
+    "successfulChildProbeJSONSeparatelyRetained": false
+  },
+  "publicationPrerequisite": {
+    "basis": "Exact retained authorization source and emitted authorization; not a new publication observation.",
+    "originalAuthorizationChecksBeforeWritingReceipt": true,
+    "publicationTerminalRereadByReviewer": false,
+    "sourceBoundExpectedStatus": "PUBLISHED_AND_READBACK_VERIFIED",
+    "sourceBoundExpectedTerminalSHA256": "d54ea8ff96a17bb39a4bbd951a35e70b0db5929a4466e47b45b39797845b6a62"
+  },
+  "resourceSampleCoverage": "One recorded sample observes the leader, test worker and JITless probe in the same owned group. The sample is not a peak measurement or a full process-lifetime census. Exact PID/start/command records remain private.",
+  "reviewEvidence": {
+    "originalSnapshotManifest": {
+      "bytes": 15823,
+      "sha256": "c65fbe8cc3c064cf400f747b450630947d534b0fe16d0fea39136c0f9a2e50f1"
+    },
+    "retainedResultReader": {
+      "bytes": 18956,
+      "sha256": "2fb53a133391c632bd2b1935d673d05d35928a8b79ea24b39f5d8a01535e3a77"
+    },
+    "validatedPrivateObservation": {
+      "bytes": 6420,
+      "sha256": "e994d97a60378a0aaa5ee488c26529bcbf98febe06390f0228299d06abb348b3"
+    }
+  },
+  "reviewer": "/root/upstream_gate",
+  "reviewerDidNotDispatchOrExecuteOperation": true,
+  "reviewerPreparedInvocationSource": true,
+  "sampledResources": [
+    {
+      "at": "2026-12-09T03:38:24.877566+00:00",
+      "groupRSSBytes": 174227456,
+      "hostFreeDiskBytes": 11371778048,
+      "memoryPressureFreePercent": 72,
+      "observedProcessCount": 3,
+      "ownedAllocatedBytes": 32768,
+      "rawLogBytes": 195,
+      "roles": [
+        {
+          "identityMatchedRetainedGuard": true,
+          "role": "original test-runner leader",
+          "rssBytes": 53248000,
+          "sameOwnedGroup": true
+        },
+        {
+          "identityMatchedRetainedGuard": true,
+          "role": "original Fetch test worker",
+          "rssBytes": 54083584,
+          "sameOwnedGroup": true
+        },
+        {
+          "identityMatchedRetainedGuard": true,
+          "role": "original JITless Fetch probe child",
+          "rssBytes": 66895872,
+          "sameOwnedGroup": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "scope": "Independent retained-result review of one root-dispatched original two-case desktop Fetch group, using an immutable text snapshot. No test, native action, helper import, network request, job query or process/device probe occurred.",
+  "sourceAndLockCustody": {
+    "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+    "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "liveBinaryOrStagingRehashByReviewer": false,
+    "lockAfterEvidence": "The exact executed controller asserts the same lock SHA after bind_source and before PASS. There is no separately emitted after-lock hash receipt.",
+    "nodeBinarySHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+    "sourceCountAfterRecorded": 162,
+    "sourceCountBeforeVerifiedByOriginalCodeAndRootAuthorization": 162,
+    "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+  },
+  "sourceBoundAssertions": [
+    {
+      "meaning": "Checks original module transport-selection exports against actual WebAssembly availability in this desktop test-runner process. It does not force or assume a particular parent-process branch.",
+      "name": "Fetch transport follows actual WebAssembly availability"
+    },
+    {
+      "meaning": "Uses original execFile(process.execPath, ['--jitless', original probe]) with 15000ms timeout. Successful probe JSON must report passed=true, webAssemblyAvailable=false and exactly11 listed contracts. The probe preserves the original Request/Response/Headers/FormData/File/Blob identities and uses the existing node-fetch transport through the original compatibility module.",
+      "name": "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort"
+    }
+  ],
+  "sourceSnapshots": {
+    "fixtureQualificationHistorical": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+    "freshRefQueryByReviewer": false,
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "latestClosedReconciliation": "3717cb0f5717e52983e36635a51e740339785aa1",
+    "materialized": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "reconciliationSHA256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+  },
+  "tapSummary": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 2,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 2,
+    "todo": 0
+  },
+  "versionScope": {
+    "actualDesktopNode": "24.22.1",
+    "declaredHostNode": "24.5.0",
+    "exactDeclaredVersionAcceptance": false,
+    "explicitAlternateVersion": true
+  }
+}

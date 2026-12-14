@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "closedAt": "2026-12-08T14:39:18.287958+00:00",
+  "status": "LINUX_STAGES_AUTHENTICATED_HOSTED_NATIVE_CAPACITY_FAILURE",
+  "origin": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "headSHA": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+    "runID": 48077466209,
+    "attempt": 1,
+    "workflowID": 423297153
+  },
+  "sourceProfile": {
+    "name": "original-0804",
+    "release": "0.2.2026120804",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "binaryTag": "binary.b5c4478e10b3",
+    "publishedArchives": {
+      "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "goVersion": "go1.26.8",
+    "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b"
+  },
+  "run": {
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48077466209"
+  },
+  "nativeJob": {
+    "id": 147525048601,
+    "run_id": 48077466209,
+    "workflow_name": "Upstream linux-source-poc PRnone linux-0804-ff770f81-72d13260d4ad",
+    "head_branch": "hanlin/linux-admission-20261208-ff770f81",
+    "run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48077466209",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTTRem88AAAAiWS2ZGQ",
+    "head_sha": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/147525048601",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48077466209/job/147525048601",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-08T14:19:06Z",
+    "started_at": "2026-12-08T14:19:06Z",
+    "completed_at": "2026-12-08T14:34:06Z",
+    "name": "Original SwiptermKit hosted Apple source producer",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/147525048601",
+    "labels": [
+      "macos-26"
+    ],
+    "runner_id": 0,
+    "runner_name": "",
+    "runner_group_id": 0,
+    "runner_group_name": ""
+  },
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/hanlin-ai/blob/08eb5e7c245fa31dfc2050c16def565f97a31599/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/hanlin-ai/blob/08eb5e7c245fa31dfc2050c16def565f97a31599/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ],
+  "originalOriginValidator": "PASS",
+  "linuxAuthentication": {
+    "path": "raw/artifacts/linux-stage-authentication.json",
+    "sizeBytes": 3639,
+    "sha256": "214188837b9a74f3647a4ef7d79705e75355cda62f28057b7c515f9739dcbd6c"
+  },
+  "linuxContainers": {
+    "guest": {
+      "id": 16175291350,
+      "sizeBytes": 23399716,
+      "sha256": "525cf5cc543b2c718741ae5a5148ea083bd3739ccb199b717c1b453cb9912c33"
+    },
+    "kernel": {
+      "id": 16177276171,
+      "sizeBytes": 293750145,
+      "sha256": "708aec8f419f611abfb251028a19323a949a4a1940791fc4bd7735b2183cce33"
+    }
+  },
+  "nativeArtifactsPresent": false,
+  "nativeExecutionStarted": false,
+  "nativeFunctionalExecuted": false,
+  "fullSourceBuildAccepted": false,
+  "distributionAllowed": false,
+  "localNativeExecutionPerformed": false,
+  "noCI3ReceiptsBorrowed": true,
+  "cancelOrRedispatchPerformed": false,
+  "archiveUploadPerformed": false,
+  "nativeLogAcquisition": "HTTP404: no hosted runner log available",
+  "rawArtifactRoot": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts"
+}

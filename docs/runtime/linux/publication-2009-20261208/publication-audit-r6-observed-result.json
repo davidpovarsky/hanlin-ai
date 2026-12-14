@@ -1,0 +1,2897 @@
+{
+  "allNewChangedFilesUTF8AndNULFree": true,
+  "atUTC": "2026-12-08T20:04:36.308082+00:00",
+  "bodySHA256": "26b0ddf226946c72a1da6a44c325d8dc28b1280b12af14e513a9352345fe4a81",
+  "bytes": 4194487,
+  "count": 480,
+  "deletedPaths": [],
+  "files": [
+    {
+      "bytes": 53797,
+      "gitBlobID": "ae68606b9f7de2172281195c5a9da0ed3f386f53",
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b"
+    },
+    {
+      "bytes": 1010,
+      "gitBlobID": "92b63e91ff94f6f01807fab4e07e67d86f29e0d2",
+      "path": "Docs/runtime/linux/archive-compatibility-r5-replica-20261208/README.md",
+      "sha256": "4393f842189b357c122dacf78f626b8cd307d7c91dd62ed3b7ce6ece107cea87"
+    },
+    {
+      "bytes": 756,
+      "gitBlobID": "19b315693c64ab4e8c22c111b0bd89e425ad9412",
+      "path": "Docs/runtime/linux/archive-compatibility-r5-replica-20261208/manifest.json",
+      "sha256": "285fcec5ec4222df224bc7215cf466215465c8bb556e41d112ec7a7ebdc4807f"
+    },
+    {
+      "bytes": 1394,
+      "gitBlobID": "2f0743b5913d0e350d21c53f567754db6991d31c",
+      "path": "Docs/runtime/linux/archive-compatibility-r5-replica-20261208/receipt.json",
+      "sha256": "5dad222b062a331869803d1989a56a338ed4ed8d0a95254ed3ffc319a48991d8"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "Docs/runtime/linux/archive-compatibility-r5-replica-20261208/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "Docs/runtime/linux/archive-compatibility-r5-replica-20261208/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3452,
+      "gitBlobID": "e4d63eec1cd8d0939551fb31688b6f906bcb3a35",
+      "path": "Docs/runtime/linux/archive-compatibility-r5-replica-20261208/transfer.py",
+      "sha256": "3897e5c314185bc7c03c7f79ccbd781203260cf204ceed89eda9d3c1b48d52fd"
+    },
+    {
+      "bytes": 23276,
+      "gitBlobID": "30445a66ea302d52fe68c6ae37a0345bfa475e74",
+      "path": "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+      "sha256": "2b424e5fd697726ec346cdd30269653f13e4babdfcb1472ee2cb1fc39f6e39c7"
+    },
+    {
+      "bytes": 80140,
+      "gitBlobID": "d2a734b0b6a62a7dc1d1404b81fe425ea19c19e1",
+      "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "sha256": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0"
+    },
+    {
+      "bytes": 28884,
+      "gitBlobID": "eed40c5c2b085b8f4de70d676a5adde16be4bef5",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+      "sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6"
+    },
+    {
+      "bytes": 27399,
+      "gitBlobID": "cc40c41e08a7498e789c91f870825fd9e6e90272",
+      "path": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "sha256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9"
+    },
+    {
+      "bytes": 22550,
+      "gitBlobID": "f43056bcd44332ecadba0895f166cfdb39654253",
+      "path": "Scripts/Runtime/linux-poc/compatibility_driver.py",
+      "sha256": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2"
+    },
+    {
+      "bytes": 40352,
+      "gitBlobID": "ae9fabee125f6dde905f86ff4a7efec6d394b700",
+      "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+      "sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+    },
+    {
+      "bytes": 36453,
+      "gitBlobID": "348ad4a476741660d28eb41fc8871e9eb58df0c5",
+      "path": "docs/runtime/linux/README.md",
+      "sha256": "4e9fcad92d92c4a5c2cfa08cb018b98df7b977c7f24dc63e98ac8bbfac0a9ac7"
+    },
+    {
+      "bytes": 57672,
+      "gitBlobID": "53ed94dd5d21323d178b6055471c8aa671bf0e52",
+      "path": "docs/runtime/linux/admission-status.json",
+      "sha256": "7cb3847ac9f9c0afaf4e09536ce8459ad24b6751d5b08f8844b17fca2881a500"
+    },
+    {
+      "bytes": 834,
+      "gitBlobID": "a2c6f645c289206c52e2793fa337858299c4c355",
+      "path": "docs/runtime/linux/archive-compatibility-r2-replica-20261208/README.md",
+      "sha256": "8d981bdfbd5ae1920dab9ff1f94be42040683494e71d43ac6e36ec0a8a8f4f21"
+    },
+    {
+      "bytes": 332,
+      "gitBlobID": "3397b39a458b6d303b387ab574088cf0bd09b561",
+      "path": "docs/runtime/linux/archive-compatibility-r2-replica-20261208/manifest.json",
+      "sha256": "7491ce455cfeb1dd345308014443835d9a744d1e98dd9793b95f727efe4f564d"
+    },
+    {
+      "bytes": 1264,
+      "gitBlobID": "489b31e2269e9f134f54e1899dc398568e2656b7",
+      "path": "docs/runtime/linux/archive-compatibility-r2-replica-20261208/receipt.json",
+      "sha256": "75f3b9f4736534281dbc53d9f03a4ae92a9a045558fac1c7b104c5a6eda509da"
+    },
+    {
+      "bytes": 332,
+      "gitBlobID": "7e94906d874e00c5ee298923d3c3d2aa0e178ed2",
+      "path": "docs/runtime/linux/archive-compatibility-r3-replica-20261208/MANIFEST.json",
+      "sha256": "f61c00e12ac7eb47138c772fc1e9e26ff84ef121b81cb551a49012343345d343"
+    },
+    {
+      "bytes": 840,
+      "gitBlobID": "efef2dd87e7e7fbac8ccc72291fa20ded705a25c",
+      "path": "docs/runtime/linux/archive-compatibility-r3-replica-20261208/README.md",
+      "sha256": "5d8178f8922ca1528ad59a47d2d054e78e84fc6e646d2cfa26dea8fadc7fd875"
+    },
+    {
+      "bytes": 1264,
+      "gitBlobID": "b36fbb2092a65b5cd1c7567fff17e1b95fc5bb11",
+      "path": "docs/runtime/linux/archive-compatibility-r3-replica-20261208/receipt.json",
+      "sha256": "2b03f9a60adb0d6a316e25e5509e95520af251133831f251573dbb4dcb6c2c53"
+    },
+    {
+      "bytes": 854,
+      "gitBlobID": "f1318835ab19d6c347505a46aa096fc60759c8c5",
+      "path": "docs/runtime/linux/archive-compatibility-r4-replica-20261208/README.md",
+      "sha256": "8d7a52c136e6bc5a44318d4682dcc8fd816981a925bdb284f77859bda283b6af"
+    },
+    {
+      "bytes": 332,
+      "gitBlobID": "1565fd750d76e6cd9d27336d45cf61969c4043bd",
+      "path": "docs/runtime/linux/archive-compatibility-r4-replica-20261208/manifest.json",
+      "sha256": "8f6e5970b8480bfe7714ca0aa0268d74eb2eb4ead2e079034487a636594cee2b"
+    },
+    {
+      "bytes": 1264,
+      "gitBlobID": "d8d830cbbde7d1421770df7f7df574cd5895cea7",
+      "path": "docs/runtime/linux/archive-compatibility-r4-replica-20261208/receipt.json",
+      "sha256": "733583782b8aecdba2a2318bd63a62bc37c3459b26b11acd607fcbe32569c6ba"
+    },
+    {
+      "bytes": 1823,
+      "gitBlobID": "e082e11f0594f0a8f5e183932c427319f11d5261",
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/README.md",
+      "sha256": "da106f22a64faa3a7f6789898a7f0f5ae96367b9742d63516020816859d63e27"
+    },
+    {
+      "bytes": 5226,
+      "gitBlobID": "39235a013277f7f3fdf969b04044accecec0dc2e",
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac1-capture.py",
+      "sha256": "f6b8e8b0a9b8b606c382e9ac295314f4b4f3eb1e773adec1e1b15d05b7e2145a"
+    },
+    {
+      "bytes": 1483,
+      "gitBlobID": "dde5a2c2ac8b0d197cc35164621d45f028abba97",
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac1-private-manifest.json",
+      "sha256": "0bbb67414acc5ee4465cfec526f9339c845084476de0cc5fa6806e807382d2af"
+    },
+    {
+      "bytes": 5226,
+      "gitBlobID": "bacd17bec550a418a63917d6de03278d3428afce",
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac2-capture.py",
+      "sha256": "169e5ad5542a1b7e2c71ec05268abc9391e0af39bbd8932eceeecdb4a8c384e7"
+    },
+    {
+      "bytes": 1484,
+      "gitBlobID": "aaae842ac7a4a8952fe12454bd98de060e5112eb",
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac2-private-manifest.json",
+      "sha256": "1e9e7928820458b98e6e45ded6aa37f0a48e0b49462268db1e8138f67e91e8ca"
+    },
+    {
+      "bytes": 1510,
+      "gitBlobID": "b81e2a02db540fa499932f569614b71c33e0db27",
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/manifest.json",
+      "sha256": "ed96a225b8e13b27ebb5d60d824c2e3b0711ae0606be648c353c6e9b63bf4b57"
+    },
+    {
+      "bytes": 11864,
+      "gitBlobID": "ab45eeef5e56ae990c6b37412cf787a9b43acb7b",
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/observation-summary.json",
+      "sha256": "7c9d92769201f62385412178cb515a646eea996c5a185cecc2fffd279b4d0c87"
+    },
+    {
+      "bytes": 1144,
+      "gitBlobID": "cc1111c8761c2aa478302a9856d4d7528da561d5",
+      "path": "docs/runtime/linux/freshness-1851-20261208/README.md",
+      "sha256": "2eb45aa95dc45a3fdab72ebeaa18c9d3836369a3932ca4b70a4b52ab801baca3"
+    },
+    {
+      "bytes": 2963,
+      "gitBlobID": "cf56a405f7f40a4db42a1156c7f72072256d431e",
+      "path": "docs/runtime/linux/freshness-1851-20261208/manifest.json",
+      "sha256": "b603e72aeea41ff5ac7d25a9401f4206cbe0cdaafd6d7a7aea77d408ba2feaa9"
+    },
+    {
+      "bytes": 424,
+      "gitBlobID": "1685eb6216e4be55277ec2bbb84dfae826233fcb",
+      "path": "docs/runtime/linux/freshness-1851-20261208/miniapps-fetch.command.json",
+      "sha256": "a31b2bbdee4e655e39a7a02b4b5a83c7e42da574009c33e0115d69dd951f104f"
+    },
+    {
+      "bytes": 304,
+      "gitBlobID": "ddc30e8dc3f16297796acdc1d51d437c4c8669ce",
+      "path": "docs/runtime/linux/freshness-1851-20261208/miniapps-fetch.stderr",
+      "sha256": "3a47acbd88e8a15cab39a41f93037e7fb5852925784e0765fa9fdd8b4b6af1b0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-1851-20261208/miniapps-fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 386,
+      "gitBlobID": "9289c6f4ca2370a2db59b9b1a144486326184079",
+      "path": "docs/runtime/linux/freshness-1851-20261208/official-application-latest.command.json",
+      "sha256": "bb2f45fad648424dcb068c2e734eb06d71f16a039d791770f5f426ef44951435"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-1851-20261208/official-application-latest.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 16996,
+      "gitBlobID": "bc8775594b6df5dca7b1ec28468ddaa80a253952",
+      "path": "docs/runtime/linux/freshness-1851-20261208/official-application-latest.stdout",
+      "sha256": "ae2847ded8f77e476a2aa64fb359a2b1be7b3586c1147f9c770146253d20e329"
+    },
+    {
+      "bytes": 388,
+      "gitBlobID": "9773ed164a8af011fde489fe46231d7d75f2abf7",
+      "path": "docs/runtime/linux/freshness-1851-20261208/official-kit-latest.command.json",
+      "sha256": "a04e30a7482b2cf74b229e329601231718f4d94e7a6189d2517707e61969970f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-1851-20261208/official-kit-latest.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2052,
+      "gitBlobID": "21e02dab3d5bfd7713517d1466af27e92c848007",
+      "path": "docs/runtime/linux/freshness-1851-20261208/official-kit-latest.stdout",
+      "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+    },
+    {
+      "bytes": 377,
+      "gitBlobID": "d6d6133cc4afc3a5d395eca71ec4b81910a3bab7",
+      "path": "docs/runtime/linux/freshness-1851-20261208/pr48.command.json",
+      "sha256": "f5faed04ca5fced601caee1819f49b42a19dc936836dcf6a919113ead29f6aba"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-1851-20261208/pr48.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 21218,
+      "gitBlobID": "8246a298f87d129e550bd5b910cef446b5536a53",
+      "path": "docs/runtime/linux/freshness-1851-20261208/pr48.stdout",
+      "sha256": "da0381ffb24f4be774c25f482334e0ab6f1c8fff91299e1799213bdfaf2949c9"
+    },
+    {
+      "bytes": 5261,
+      "gitBlobID": "7e3c45841f94961104e3e6fc8d818744d3d926da",
+      "path": "docs/runtime/linux/freshness-1851-20261208/read-observation.json",
+      "sha256": "44a2da816864228143176e8df515e985a46c681869993ef6946791fc9fa5e151"
+    },
+    {
+      "bytes": 14672,
+      "gitBlobID": "04c5d9bc5ffe48c8afe6f7be5a49ded3009ba8c9",
+      "path": "docs/runtime/linux/freshness-1851-20261208/source-ref-comparison.json",
+      "sha256": "3cc4aff87eae1a42165ccc2bd9d11bafeff10c6acdf15ab3d0d919db19bc9bd7"
+    },
+    {
+      "bytes": 602,
+      "gitBlobID": "a1e06e380b257c25c1cf079261985353bda04b2c",
+      "path": "docs/runtime/linux/freshness-1851-20261208/source-refs.command.json",
+      "sha256": "e328236263b238ea1a489673917a1960dbe1cc9aab8b8a924950fe0bbe3b85f4"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-1851-20261208/source-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 406,
+      "gitBlobID": "20d470e5ddf1bd3bc85ca7ac40ca1bd5d13afc51",
+      "path": "docs/runtime/linux/freshness-1851-20261208/source-refs.stdout",
+      "sha256": "c8f33119a679b63bac4b9ddd7094df76f62d2463886e82a9458897c9ec18df79"
+    },
+    {
+      "bytes": 855,
+      "gitBlobID": "0847f1272ba464855f388413a7fec9b45d9039ca",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/README.md",
+      "sha256": "dee27b6651ff95d3a098f14fe45fb9bbabc67a762181f0ea53f93e0a6098b15f"
+    },
+    {
+      "bytes": 1909,
+      "gitBlobID": "03754de7b46228eaa52108710589d26b4764e2a4",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/manifest.json",
+      "sha256": "511f857b8bfe47c6b8c5696a51374aff28dd6a59e4e5c4b3d172d45dcff0234b"
+    },
+    {
+      "bytes": 431,
+      "gitBlobID": "1f38d20488a94194045e99bb914b58a4ab61120d",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/miniapps-fetch.command.json",
+      "sha256": "c8b4c31751ce117a9955fca0b1d79d57f75ed9825a5a3685f25e2acd51b73ddc"
+    },
+    {
+      "bytes": 304,
+      "gitBlobID": "3a142ff36456d8a79c7b5b1b6c5716b63a9c8cd3",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/miniapps-fetch.stderr",
+      "sha256": "e2c0dc8289fbfe82008d9e27e8259e82d0f44c01986494501a3244dd3d90a76f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/miniapps-fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 419,
+      "gitBlobID": "15c0615e3752a0af68b7dcc798dde8157c06230f",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/official-kit-latest.command.json",
+      "sha256": "dfa75dd10ba9426f42b68a48677ec01475f7d558cae5c3ae338b1c1a1bafe7d1"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/official-kit-latest.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2052,
+      "gitBlobID": "21e02dab3d5bfd7713517d1466af27e92c848007",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/official-kit-latest.stdout",
+      "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+    },
+    {
+      "bytes": 2116,
+      "gitBlobID": "8798cfdf0a0a6ef2acfd15f35684b6636df99efd",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/read-observation.json",
+      "sha256": "ba9d582635139fbd0de79f39fb1314a3d2364955713e5532b5ae31db9605c39f"
+    },
+    {
+      "bytes": 8610,
+      "gitBlobID": "30d7d30b0d1683d3ec988b90362195610f7aee91",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/source-ref-comparison.json",
+      "sha256": "a2819518f821e7ec3d5dac8e735c8516c42934be7789b154307e4d9181fdfb1c"
+    },
+    {
+      "bytes": 693,
+      "gitBlobID": "3e6aac1e9a42d63553fbdd91bad28dd79c93c65d",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/source-refs.command.json",
+      "sha256": "e224855f70c9d8a0634fdb7a345d7c2b6dbe364c47334cd53ca027bba3180fd0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/source-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 499,
+      "gitBlobID": "87fe1e017efbc591d37b21695fcb7adc9f83bdb3",
+      "path": "docs/runtime/linux/freshness-before-r6-20261208/source-refs.stdout",
+      "sha256": "675cdebda2e4ef2aaa63c5924f4f7e2f1cc2c90477baa6581d1c1181d61a8a16"
+    },
+    {
+      "bytes": 529,
+      "gitBlobID": "48e9853a73ee6d3ce3d3fcd34850a56ad9572c13",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/Package.swift",
+      "sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6"
+    },
+    {
+      "bytes": 2066,
+      "gitBlobID": "d130e62ec66c4258607ef088eeef3415c5c222d3",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/README.md",
+      "sha256": "909bdbefff07e25d1e680180e793b8bc3ab61eb6462e1dc46dfefcacb83d4c83"
+    },
+    {
+      "bytes": 2921,
+      "gitBlobID": "965c358555e3bc730bc80e7fe86286be7592f6f0",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/attempt-summary.json",
+      "sha256": "3a6e3f69fe16b30f1f520e34e80eea9452eb8ddda82bcf56f38f9f45a1e0c696"
+    },
+    {
+      "bytes": 7108,
+      "gitBlobID": "525d14e452219d8c7e6445e9807b68dc900567d4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/compatibility-phase.json",
+      "sha256": "5b2875e691e1e8de67b08c66e665a2c6e26d77bf065b1c6d77825d26661e6008"
+    },
+    {
+      "bytes": 14755,
+      "gitBlobID": "e60a25b8b1b9277d3ba81872cf152e4379a3677e",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/closeout-original-inputs.json",
+      "sha256": "b0e6acdf5e5cd4d7b51a0302c8ddedeab99c74afd81de489ef414afe9f9586fe"
+    },
+    {
+      "bytes": 141,
+      "gitBlobID": "058b6638c3cbd4f79198259e8a703b3c9428e246",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/controller.stderr",
+      "sha256": "8558c00534566678cdc8f6e57b9fdc299bd8db72de673d1a40899ce2024f9f45"
+    },
+    {
+      "bytes": 135,
+      "gitBlobID": "a05b9c20a65cbfbad79449c007250abdd5182bda",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/controller.stdout",
+      "sha256": "771d1c1eec15fdb26fb540104f189a886e47bcb0bdf84e24c25ce35e1d26e044"
+    },
+    {
+      "bytes": 4649,
+      "gitBlobID": "94d176f4ba6b1d64df3294abdcaa9fbd9e128813",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/dispatch-wrapper.py",
+      "sha256": "8a2a38805364f3b80d2855ce65e657ac92519a475df616b67565a63f15145ca3"
+    },
+    {
+      "bytes": 1363,
+      "gitBlobID": "f2bb4bc9c97fc1899e4ebc75025ad139e7f39d3c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/launch.json",
+      "sha256": "cf0786a4fef8ddfb0d8ffd81f9cad28166c5a75cde20afe6597c4d2e187c5033"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobID": "6ee87c20b7c8dc2f148e3d7ef54a8165c79ab2a8",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/memory-pressure.stdout",
+      "sha256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/metadata-proof.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 551,
+      "gitBlobID": "70564751abf3643f5800d47525f94da596dcf9dd",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/owned-controller.json",
+      "sha256": "eed74504c0ab3408f47812b455270795aeb31925497e264506b4f9d291624d0b"
+    },
+    {
+      "bytes": 466,
+      "gitBlobID": "e20f640922620f6dd4fb761017768b18655cbf19",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/process-absence.json",
+      "sha256": "89780532bd94ab0d29571b64990f2b9537edb808027631d624aeac0d5e6bdab5"
+    },
+    {
+      "bytes": 456,
+      "gitBlobID": "40b9b9aa4acbb9999385971a3ed2c40962c66a05",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/dispatch/terminal.json",
+      "sha256": "f39b488fdca35a1683d69d365ae9217bd299cc5fc82033fa0aa10788d41529dd"
+    },
+    {
+      "bytes": 161,
+      "gitBlobID": "cc004bf59490df29c8e5d34a899e960097ecd2b0",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/gates/boot.phase.json",
+      "sha256": "969d629005d32d306506249994ec8995021bb6b0de9d3a6dfe73cfabf9a22d07"
+    },
+    {
+      "bytes": 303,
+      "gitBlobID": "60bf88505683d83ba57f848ca7c0af422282e6ce",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/gates/cli.admission.json",
+      "sha256": "deaa0c62f3b5b5b60eb24f6cd934135feef62e435d8ef7372c02da4ab6217639"
+    },
+    {
+      "bytes": 1974,
+      "gitBlobID": "1dd698c3e22de919e05e9c45847b461285cbefc8",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/gates/cli.request.json",
+      "sha256": "f376375e7fa03771e8ca065c13029ad56566bd14ba23a1d531fff5df1e3efb18"
+    },
+    {
+      "bytes": 307,
+      "gitBlobID": "58b5fad58a738513c038966e0a8fb4f8a1b1c34a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/gates/indexes.admission.json",
+      "sha256": "01c8be424076e084b7a8f98c72f95a7abf994dae4bdee9f4431e6afb5ee72cf5"
+    },
+    {
+      "bytes": 685,
+      "gitBlobID": "1dcad1088ee99f7fafbee24f7fbb822134d9b780",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/gates/indexes.request.json",
+      "sha256": "7caaad1943431535e551e5650401bf1c5e76c9c2cf7f884f04667918d5b50a0a"
+    },
+    {
+      "bytes": 164,
+      "gitBlobID": "5b644ec5a84372af2a0d7c8be62aca72772fd28c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/gates/package.phase.json",
+      "sha256": "7e9a8b64edae9cfb023d08f6f951e739f16f4d74fdc511364686f75d3fa5ef0c"
+    },
+    {
+      "bytes": 110498,
+      "gitBlobID": "6fe13862482d2a75db6f12335d907143bd7db946",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/manifest.json",
+      "sha256": "e8b50895976571724d21d2a710c1b7e2bc3a444c20a7f427dab7e3fdf3a68e42"
+    },
+    {
+      "bytes": 6596,
+      "gitBlobID": "7b5762e3f5dfcf99856af586c819c54fa557af90",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/apk_query.api.json",
+      "sha256": "97a08edcc497de8f07d410876c83bef92a5659aaced71beb3d49bdd82118fced"
+    },
+    {
+      "bytes": 4624,
+      "gitBlobID": "968b2642c029d37de15f7478e01c68fbd4293165",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/apk_query.h",
+      "sha256": "fe5227a3b368c6805ed85a12411162573c2e06966c4f865395f086b9329ee6fb"
+    },
+    {
+      "bytes": 1865,
+      "gitBlobID": "7d8e14eaa7d4bdf03d2b3a5b0e386f91b8815461",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/apk_query.receipt.json",
+      "sha256": "7b67f11d7eaeb4bfabaa8a2a23a6826abf0aa61afa7866a7fff1e398b96251f1"
+    },
+    {
+      "bytes": 581,
+      "gitBlobID": "080802026aea86ae22520311942138f90ad3411a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/app_query.c",
+      "sha256": "06113d15a8613c82b3b46ed76ee01eea7ed3d0365db2b1d3c6c61130155a4df6"
+    },
+    {
+      "bytes": 32079,
+      "gitBlobID": "ff450c6bf22b37ea2f85c0f0f3cb3e01d451e96b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/query.c",
+      "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    },
+    {
+      "bytes": 368,
+      "gitBlobID": "31911878148698940364223e07391010f8d9e578",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/private-archive.json",
+      "sha256": "b4029aa43bc327fd8d75b071a47c90d60ad29b90a380f4ae7c846c65f79313ce"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-config",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1382,
+      "gitBlobID": "52595b438692a9b97ca5299d008daa269fc9d762",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-add.command.json",
+      "sha256": "9bc72de1668f00e9e57a3874b0dfadbb667d338fc3944036e22ab77c812f9fc9"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-add.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5461,
+      "gitBlobID": "3275edc1e4f3ecd793db3114282b0a0fc48b8d94",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-add.stdout",
+      "sha256": "88d8f0132ee7a17ddc5459adc7b2c5fdb89629a2329559168bc9253c7571bb72"
+    },
+    {
+      "bytes": 1394,
+      "gitBlobID": "12f6f314e83fb881de6a5dd5611d3e206b715fba",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-fetch.command.json",
+      "sha256": "4ec95e21aa791593fdb752ef296dc29403d2a0ada1f058d510678d99af597384"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-fetch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6278,
+      "gitBlobID": "f52f55d5d5191aec08cf20225b19f94867465e57",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-fetch.stdout",
+      "sha256": "79b7330d0612e9c03e7a80fddfa5fcedfd6e2fcf61640cf7547fab8a6f323a18"
+    },
+    {
+      "bytes": 1385,
+      "gitBlobID": "724a3e95053fb68a8b6a8cb5a9127fd90ac7eca7",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-query.command.json",
+      "sha256": "9a6c3de359a5d9f5f6ed40c9cc1119cc9202110fbea97547426e68fcdf5d8f83"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-query.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5486,
+      "gitBlobID": "e5756dbe335f88da431f577461cef96cabc1c7d1",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-query.stdout",
+      "sha256": "cd60c83ebd76bb17ca8bdf2d2dc703946ba4114f3c6ff17c46580736f99953a3"
+    },
+    {
+      "bytes": 1391,
+      "gitBlobID": "10d99b59b2f20130e143471b85a1d98f33d8a455",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-verify.command.json",
+      "sha256": "c02f3c1e8c6ee004f9c778bc32b8ccb23789a23304d5ca540d6e9b696901a4c8"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-verify.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4248,
+      "gitBlobID": "aa4bdee25f802d4d8b466c68c9158f47d279d1ae",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help-verify.stdout",
+      "sha256": "c006cdd4dd5224ace70784925c7d6b7356ea477b74b94dcf3dd55e210080e37d"
+    },
+    {
+      "bytes": 1349,
+      "gitBlobID": "066898694eed64fb6f8abf040f64de7d1364410a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help.command.json",
+      "sha256": "234e87109b2c7f319c2d558fe57daf549d995790b6e33566b239237a362f60ca"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1847,
+      "gitBlobID": "319b782cec84a6f65d8a06fa40c4a8cfac8fd97c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-help.stdout",
+      "sha256": "cb79b11f5b2f486b5f5b6b6d0e5afdab8a0345b25b1e156525daaa04a4dd196a"
+    },
+    {
+      "bytes": 2000,
+      "gitBlobID": "fd8430a4465a37eb8d5e6c4c26622250636a81fd",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-query.command.json",
+      "sha256": "3648d2cffafdb87fbc17cab3e854c379bc1acd515af184c4e1890e8711242e3e"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-query.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 20559,
+      "gitBlobID": "e04f8a8f9526d702a6cd4407dc1d651edbc313a0",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-query.stdout",
+      "sha256": "e13d367b41bef5145484140c6e42b80f2f1bb297eccd901b66ce39c9f4b64cb8"
+    },
+    {
+      "bytes": 1657,
+      "gitBlobID": "564fa5c8aa1fef4b240649f603c8722fae81e5da",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-update.command.json",
+      "sha256": "6f6a183c300b98ca337bc445fe44ba024c8d84b7cb2743997e0edb34110c323f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-update.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 193,
+      "gitBlobID": "a2dc102bbccc6984fc4d76a403b07b462b3f196b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-update.stdout",
+      "sha256": "f8e9f0efda26ba0929adf4e8ed1622a669cf06e598d723a0b60962fe21a53899"
+    },
+    {
+      "bytes": 1353,
+      "gitBlobID": "e80842d007df7c95d03f6f2eff7163806a332dc7",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-version.command.json",
+      "sha256": "748c65c696cc33874ff98957b5341735c3bca937317b065062d8847ed3301058"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 43,
+      "gitBlobID": "9f245c75b416fb87d46b8e8bfae2f89b46436d26",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/apk-version.stdout",
+      "sha256": "0189b0c7bfbfb49413075ebd098d945e698505f776db7bb3ffa82f22911c1de1"
+    },
+    {
+      "bytes": 15104,
+      "gitBlobID": "843130d3093ab6044beeb9c1329c6234d48f25d5",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/initial-db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 74,
+      "gitBlobID": "e5176c708b2604f2e0b964e9035f24d0e605d2db",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/initial-world",
+      "sha256": "bf2e4562deee401d11a98d9873fc6823e963b2fc5833df25302682701feb8869"
+    },
+    {
+      "bytes": 451,
+      "gitBlobID": "2b99a0d195116f2c7ba081747da873f9b74b07d4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/key-alpine-devel-lists.alpinelinux.org-58199dcc.rsa.pub",
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041"
+    },
+    {
+      "bytes": 800,
+      "gitBlobID": "0ecbccc2e4aea1d7394ace8f9a896b061a821453",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/key-alpine-devel-lists.alpinelinux.org-616ae350.rsa.pub",
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    },
+    {
+      "bytes": 109,
+      "gitBlobID": "9c039671ec619541353785014659958a3f2d2331",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/raw/repositories",
+      "sha256": "3897f083b3eb170e25083c833baf5e7764431579c98131084f4eb8ae7439db2c"
+    },
+    {
+      "bytes": 530,
+      "gitBlobID": "a88a76a6be170fa58faa23850d5280ccccb34965",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/allowed-environment.json",
+      "sha256": "cfa857f7e8d7ce28fcbf789ddd6e55048379b16732bf299b333174a87eaf8753"
+    },
+    {
+      "bytes": 43274,
+      "gitBlobID": "42d1defd584245f0b8aff8060aa3bd31fa59b729",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-build-resource-summary.json",
+      "sha256": "34d24dfa6bd400effa127f399d2136efdcc5f75ff426a55c1aecdeeeccf0ad80"
+    },
+    {
+      "bytes": 144405,
+      "gitBlobID": "41d81255dc926ec9adbf52773ed32a84779d6051",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-build-resources.jsonl",
+      "sha256": "77b24c698f2a11e1d012c59ac49dbd2feb27375d03a8b4ddaf6a31b061879ef1"
+    },
+    {
+      "bytes": 764,
+      "gitBlobID": "5eceea24d4fd27c98208350b76f88fe17df9c2dd",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-build-running.json",
+      "sha256": "27b140a84159d1bd55dca94e83eaaacc573c089c75633f1d4b7c24fb637467bb"
+    },
+    {
+      "bytes": 1062,
+      "gitBlobID": "5cc749b3d1abd21d7596e0e482aa6e8786586a38",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-build.json",
+      "sha256": "7bf2a675a74a4c596a1f3d5d15654a881c5f3af626e751f0afbd2809b44ee713"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-build.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 646,
+      "gitBlobID": "cedbed371c6bb79be7cf1dd6f41ce10da3edc446",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-build.stdout.log",
+      "sha256": "98ccf0d8dfce32622aa7e8b7ad567f6fcc2ae8daad844b0b7fb070226dfcbf59"
+    },
+    {
+      "bytes": 978,
+      "gitBlobID": "0892d84d2eb898f09a94c97ddd12043635d2c4fb",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-runtime-resource-summary.json",
+      "sha256": "c2d69c5907fdc0cd725e9fde17dbcc5ae7fb7e98fa6d854240644bab31f5a641"
+    },
+    {
+      "bytes": 6315,
+      "gitBlobID": "bd7462addc1dc3b3948c3ae853ce98e51d543e72",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-runtime-resources.jsonl",
+      "sha256": "a73ab0d128474eefd8bea4ce14458749523981028f5d9b915191578c9db32dc8"
+    },
+    {
+      "bytes": 425,
+      "gitBlobID": "fbcd53926ca961b5dd87db5ca15e0803fff67f69",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-runtime-running.json",
+      "sha256": "f86d40ceac6f08975609e6f78fb9623d8bfe797f0a58241a16f729c9c305feb3"
+    },
+    {
+      "bytes": 729,
+      "gitBlobID": "13ffbd64a56d1c514e57cbd33a7bb7aa294db232",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-runtime.json",
+      "sha256": "e3d2a03a21be00be755ecbb7873169d10a615dc19c5dc4e44771d931600d675c"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3100,
+      "gitBlobID": "474603cb58e94d3cd877dd5222e343e5892eee00",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-runtime.stdout.log",
+      "sha256": "d9e3cb12e1b06079338f86af15d3e609c5f928b5b13e1521efdf995d29fe6a69"
+    },
+    {
+      "bytes": 1973,
+      "gitBlobID": "55c6fdd290d9a2bc1d1817ccd3dc0b6924faf5fe",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/compatibility-summary.json",
+      "sha256": "f12044f1067582f4d1170d17b63bbb0602b5907fc1c6efb9d1fdc267f2a7565a"
+    },
+    {
+      "bytes": 303,
+      "gitBlobID": "60bf88505683d83ba57f848ca7c0af422282e6ce",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/gate-cli.json",
+      "sha256": "deaa0c62f3b5b5b60eb24f6cd934135feef62e435d8ef7372c02da4ab6217639"
+    },
+    {
+      "bytes": 307,
+      "gitBlobID": "58b5fad58a738513c038966e0a8fb4f8a1b1c34a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/gate-indexes.json",
+      "sha256": "01c8be424076e084b7a8f98c72f95a7abf994dae4bdee9f4431e6afb5ee72cf5"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/inputs-before.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/metadata-before.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 255,
+      "gitBlobID": "77c21ba0737d6d28bd162fae9b230fa30a95d94d",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/phase-clock-boot.json",
+      "sha256": "6f20635487da9bafac237e5da7a58cbf93303394027ce0438dfa9942a5a5435c"
+    },
+    {
+      "bytes": 258,
+      "gitBlobID": "068ac7a55dae6e57bd45f3a35c311041d72c3b17",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/phase-clock-package.json",
+      "sha256": "399eefd031578903782839c5ab2cba7f631d189a4d93d990e7c2e4624e7efd18"
+    },
+    {
+      "bytes": 3755,
+      "gitBlobID": "de35f69dc441fcf8eb45f3307420bc6c90638dc2",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/receipts/plan.json",
+      "sha256": "732c73ce51686037880ef5af8c538c32fe9e0bf7269bff9227ba4f599fc01e0d"
+    },
+    {
+      "bytes": 19664,
+      "gitBlobID": "1c6cfd6ba9ffbac6d955f79cc262a782f9a234a4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/review/attempt-r3-read-observations/actual-custody.json",
+      "sha256": "08a4b13001b5e7ba9bbc141f3c1ead39a9cd645942c2052374cb8bcf007c33cd"
+    },
+    {
+      "bytes": 7257,
+      "gitBlobID": "e6c6d162465166875e5c3280f07012b3ed7441a9",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/review/attempt-r3-read-observations/final-cleanup-and-source.json",
+      "sha256": "777996b983db88f6d74111f64d158e39a90def7bd9b8724f5109c07f4ed39bc9"
+    },
+    {
+      "bytes": 35528,
+      "gitBlobID": "dcb1bdd7a3b3538d1939e674697c58cdb919d443",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/review/attempt-r3-read-observations/first-result.json",
+      "sha256": "044d656c0e9b15cf991f84b20601290d1b8794fa0d35399e3342e21845eff559"
+    },
+    {
+      "bytes": 3179,
+      "gitBlobID": "ab9b6e9d43a640e0b408fdee9a1d348abd6838e4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/review/attempt-r3-read-observations/query-semantics.json",
+      "sha256": "a07428234bc134f7739fc4255ca86655b59c909102d4932c9d255c05d41dd98a"
+    },
+    {
+      "bytes": 9121,
+      "gitBlobID": "990f3cb599f7e7ffb5ed875482b5b7138450de48",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/review/attempt-r3-read-observations/resources.json",
+      "sha256": "10455ee2a117d47101340217a50681e39b1a725f52c50bcdff34828ac196dc50"
+    },
+    {
+      "bytes": 38716,
+      "gitBlobID": "423e899f6df27a744a8a9a5f95488bf33c8b9e1b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/review/closed/attempt-r3-result-review.json",
+      "sha256": "f54de6848aaca859f57a80f350d7be54a47450c5f1260c7ed5d446a4a41e44b4"
+    },
+    {
+      "bytes": 1214,
+      "gitBlobID": "7dac48db824b1681d05350883046b6b51245c75f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/review/closed/attempt-r3-review-manifest.json",
+      "sha256": "02b2eca1695d1c31fcba3b9d995883fb91d54d26a43527d1bbc0ea605e0add4a"
+    },
+    {
+      "bytes": 3214,
+      "gitBlobID": "71ac8bd6b6a3c1a0d88793ccf2885aa7aef96dce",
+      "path": "docs/runtime/linux/functional-compatibility-run-r3-20261208/source-spec.json",
+      "sha256": "8f30f00d2da6d83d6295d803eac4b2b515d42fc648b1f66fb6ee6a5a5724bb8d"
+    },
+    {
+      "bytes": 529,
+      "gitBlobID": "48e9853a73ee6d3ce3d3fcd34850a56ad9572c13",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/Package.swift",
+      "sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6"
+    },
+    {
+      "bytes": 2104,
+      "gitBlobID": "3a8f1c061b58867c1c89b679a12ad309275422f6",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/README.md",
+      "sha256": "bd1aaf502bfb402cf4fb1a5e669ee927ca5da5f20b00667ea267cd75d084a75f"
+    },
+    {
+      "bytes": 3595,
+      "gitBlobID": "14e879760f9f4688cd0bb4b0e05bb4aceaad331f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/attempt-summary.json",
+      "sha256": "1391e8d703724932e5ef819597d96a86c816484138aedde8607fc013d43e31c6"
+    },
+    {
+      "bytes": 8135,
+      "gitBlobID": "faa93edeb15e65cea759b6e8662fa30755211186",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/compatibility-phase.json",
+      "sha256": "2b74b6f8ff174c45321f2d45c21a203c8c8c8568d6824315c3a5da536a065f60"
+    },
+    {
+      "bytes": 14946,
+      "gitBlobID": "32c1531eb158975e641273c752d5c32b03faf1e1",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/closeout-original-inputs.json",
+      "sha256": "67d865045873c0e501116efb7d48e492b6725f93a98c1237694f59096797c4b0"
+    },
+    {
+      "bytes": 418,
+      "gitBlobID": "8bd188caadd597d3bb5c88d6ca8edbd3706b5f5f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/closeout-reader-r1-failure.json",
+      "sha256": "d7afbcb456bcf6180085bf9025b26b003f1af6843544e5f980ef79592b59e620"
+    },
+    {
+      "bytes": 141,
+      "gitBlobID": "766a582b69b779cac28418421446d647f65cce6c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/controller.stderr",
+      "sha256": "39fa57a05c95e2eff0f4fd13faed04ec62c105a0a6ff0572d1a4e7373f3abcec"
+    },
+    {
+      "bytes": 135,
+      "gitBlobID": "0ef18d1d14b8f8ce1827e307abf33f5131eb0622",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/controller.stdout",
+      "sha256": "2b8048d74e13bae5f77eb148957a9a58401cb0bb48e0ce3f666438f9c6ef9f01"
+    },
+    {
+      "bytes": 4649,
+      "gitBlobID": "ee6e937fe7ab1d3a3f4eebdce0ccaee0da763b49",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/dispatch-wrapper.py",
+      "sha256": "bff5fe639f114038a71cf6b02248bf4b22ee4b798bd43975bc53186cda9e7733"
+    },
+    {
+      "bytes": 1363,
+      "gitBlobID": "a225d8047308e9e7b9c539d5013bed3849322488",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/launch.json",
+      "sha256": "cab9012ec4dd95cdf204c28ce220c9e2a7d168300ed7945bd5947e4394de0ba5"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobID": "6ee87c20b7c8dc2f148e3d7ef54a8165c79ab2a8",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/memory-pressure.stdout",
+      "sha256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/metadata-proof.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 553,
+      "gitBlobID": "f81c3d8ce5dd6ef4e69acc274b13fd0ec1a2fc37",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/owned-controller.json",
+      "sha256": "dddc1dafa65729f0e9b5ab420aeb1a566c93d08ea85e21c9aa069db18b379bf2"
+    },
+    {
+      "bytes": 1412,
+      "gitBlobID": "106ef4f0509ea7f703c9e8671935ba37a8dbf22b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/preboot-diagnosis.json",
+      "sha256": "38a0ed8581bdfa986f8bf90a2e30c0f0642b76f33b4ad7788f7008f087b32740"
+    },
+    {
+      "bytes": 190686,
+      "gitBlobID": "8cc11c3806da29fde36554d047d6d202b3b5f09c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/process-absence.json",
+      "sha256": "9c605bbf7b583e6216c65333fd4879560c77cdbe32bb4454e82b7de7d14a6457"
+    },
+    {
+      "bytes": 1105,
+      "gitBlobID": "74451614137b7a3b4571ec3582675f4076f9ffdf",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/sentinel-job-result.json",
+      "sha256": "ccd9dfb5df387ff3e046550c366ea19bb204f92daee6fe69d6e3604fd9671052"
+    },
+    {
+      "bytes": 456,
+      "gitBlobID": "695ad3877da73c31535eef40d02b474df5fffb5e",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/dispatch/terminal.json",
+      "sha256": "e923ab664b2b157e3894d3b720c46b766589d23500a74577b0f0ce380edfe497"
+    },
+    {
+      "bytes": 96776,
+      "gitBlobID": "1a8af9d2be2058aac8e0bd3b83928a8ee7c32240",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/manifest.json",
+      "sha256": "a78eb57b78f362c553a7bcae53b387438b90a201e7f6620d0ca803d7eef2fbe4"
+    },
+    {
+      "bytes": 368,
+      "gitBlobID": "78a82e36df47bada07af22aeccca4d213f28ee3f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/private-archive.json",
+      "sha256": "d7d247c83589e4d1e64d8251f19f7435b5b5c2788326f8138e66cd9928cf480e"
+    },
+    {
+      "bytes": 530,
+      "gitBlobID": "8921671f2cd7f69ea9eb56fa7e581d1882a24667",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/allowed-environment.json",
+      "sha256": "751bfc9c630d6d01562602d277d9d5366061b22fa8102f160fc0119a97e341ab"
+    },
+    {
+      "bytes": 35652,
+      "gitBlobID": "f3a3b1e3cf139ecb338010ff905ebb9c0542596a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-build-resource-summary.json",
+      "sha256": "3473316ebefbcf989e969539d3aaeea255c9cb2672d5594aa3f47abb0b911182"
+    },
+    {
+      "bytes": 152612,
+      "gitBlobID": "848c5ad3e82d402bb81521d37c2c3b046115f3a4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-build-resources.jsonl",
+      "sha256": "49de8a2e3acfddf76e080097c3070fa91e3553e2f60a0aab99afd389122350bf"
+    },
+    {
+      "bytes": 766,
+      "gitBlobID": "237c1dbe3b661cdb619c81088fa623889c73467f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-build-running.json",
+      "sha256": "5be37d841308867cc28961eadbf21f7c5ab58b245c676dae1a1f45bc99a3c359"
+    },
+    {
+      "bytes": 1064,
+      "gitBlobID": "54b9ef4ae5014532b92ad17dc916f95d59904020",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-build.json",
+      "sha256": "9214d7a77a354b9d1a39990dbefcedcae25b73bafbfd1dc5b92402494c638a25"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-build.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 670,
+      "gitBlobID": "5b4178f1fcc1b8efbc6e5265af05780cdaa91d49",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-build.stdout.log",
+      "sha256": "dfd2389266e43a91521dfbddca49c59ba0533e18d9164db71918af2984a6b283"
+    },
+    {
+      "bytes": 980,
+      "gitBlobID": "9fc6b5c038c19d44020ac5d0b0d3cd44f24692a6",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-runtime-resource-summary.json",
+      "sha256": "d2e462744a2f2b579c033f5be9bd4b11784c0a8541cd39e40d25e370bce00412"
+    },
+    {
+      "bytes": 1194,
+      "gitBlobID": "970e07d6cb252252e48a85f260526ca9d5a1a421",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-runtime-resources.jsonl",
+      "sha256": "4830f034d557772e47602e19aaaef7775d16f2a8d4f77c8a241b64abfd624a03"
+    },
+    {
+      "bytes": 427,
+      "gitBlobID": "4a294af59a575eeec7b7127d73c9daab97461ae2",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-runtime-running.json",
+      "sha256": "26ac729e65525780dadceea94c01e5edc4692dfa2aa1a88b13420120fc06f35b"
+    },
+    {
+      "bytes": 724,
+      "gitBlobID": "03a5fdfbf7d32c732984b5b666cb149d1d448847",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-runtime.json",
+      "sha256": "2ed35e8c82a6a0319971c89b41efb79824d4199572997e32f1057cd6021fef1d"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 122,
+      "gitBlobID": "e5b80caceb954e28ba279c555a9378d5c953ed61",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-runtime.stdout.log",
+      "sha256": "f012bbecf17b2c6c9457b52d5d43ed3b0c2acc04b43e2f984585869c182c6676"
+    },
+    {
+      "bytes": 1970,
+      "gitBlobID": "681c6fee2f554f5e728da090699fa7fa3ae84a8f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/compatibility-summary.json",
+      "sha256": "fc806833aeb91a091e1ff3da4d4bc00fca43304f78eb0e3dff73f64ebee37bb5"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/inputs-before.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/metadata-before.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 4847,
+      "gitBlobID": "5ff2ec2664a6a0e946b6673537b5323e40f5c395",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/receipts/plan.json",
+      "sha256": "77b72e45173cb1e0c71ddf9fd595f3cd68be85d42e948c1ac885a748f1cae9ce"
+    },
+    {
+      "bytes": 124772,
+      "gitBlobID": "a8df87cb9214e0d7585e04fac07a3f4f239e5077",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/closed-result-binding.json",
+      "sha256": "3c48de6f9e1288b9d128814293557627fbe6b6e0142f67373f8b7f40d86beb3d"
+    },
+    {
+      "bytes": 13724,
+      "gitBlobID": "0c33b8cb655304dd8651b741a7e8227dd4a38422",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/final-frozen-custody.json",
+      "sha256": "da33f5c541e3f431d11beab65b94b451a9163e6622f08a69f2f4daaf1e846131"
+    },
+    {
+      "bytes": 25153,
+      "gitBlobID": "f0b084df9a07da7e9b71a47885683e6830b2094b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/first-result.json",
+      "sha256": "654df89df17f0ddf5c7c3dcee6121bdde8681b210ac3e934308dda09729b3788"
+    },
+    {
+      "bytes": 20611,
+      "gitBlobID": "33fb3c4453703e7589ba2ab2302a73938f623a52",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/attempt-r4-read-observations/retained-cleanup-projection.json",
+      "sha256": "b051b201328b1489ed364aaff7eccecbb9b8b5508ca812d28ce35be29bc7cc3a"
+    },
+    {
+      "bytes": 1808,
+      "gitBlobID": "ea7b24a334ee2e249dc97cc3411a14e94047bdfc",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/closed/attempt-r4-result-review-manifest.json",
+      "sha256": "6166436235b52b5d16c359cea84df8c11357dead5a78d6dfa627d8a0c6090eab"
+    },
+    {
+      "bytes": 51346,
+      "gitBlobID": "58511984a0aa08814a3430abbdcd0446b09fe593",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/review/closed/attempt-r4-result-review.json",
+      "sha256": "f36a7c57fef704485f9d15a8f440103f0b99c3af18d0ea53e6cc3b5d2962dcd1"
+    },
+    {
+      "bytes": 4278,
+      "gitBlobID": "bd33dd3f8e2a1c6fb80d5d4e9ec0c2ea299f5c8f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r4-20261208/source-spec.json",
+      "sha256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea"
+    },
+    {
+      "bytes": 529,
+      "gitBlobID": "48e9853a73ee6d3ce3d3fcd34850a56ad9572c13",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/Package.swift",
+      "sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6"
+    },
+    {
+      "bytes": 2825,
+      "gitBlobID": "d278d189de8a69063db4ee515be942287df2ac42",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/README.md",
+      "sha256": "e5b1bc27efe2fc3187aa634eb90df0957952919145c1f582c4e65806b94caa1f"
+    },
+    {
+      "bytes": 4687,
+      "gitBlobID": "0ea00a89d79f23a1493c20cdc880d844124e9004",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/attempt-summary.json",
+      "sha256": "bc971fe476634267c601d6b1ec2787c1549960c680a3c357ccc9019a7f28113b"
+    },
+    {
+      "bytes": 8135,
+      "gitBlobID": "25442223d1c23f71df385589ab6020627e4b3d38",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/compatibility-phase.json",
+      "sha256": "a09529d43fd2fefd76a35b209b1d9395aab871e20916a31e3abcb9d3f4bb428c"
+    },
+    {
+      "bytes": 14918,
+      "gitBlobID": "251a1c176d3102c4907ed23a6420e4808aa18d1d",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/closeout-original-inputs.json",
+      "sha256": "040ff051c9e07e1f5e53f54fd9a894bcbdc765306da99f266dcfb9e722763612"
+    },
+    {
+      "bytes": 141,
+      "gitBlobID": "2e2fdf7dabb66038c9c52d5c2252019b6503742d",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/controller.stderr",
+      "sha256": "eaed3d6ec89427e11922fb8886794656e9d79982b4133997d68e6aefebce44e2"
+    },
+    {
+      "bytes": 135,
+      "gitBlobID": "c328cdf5a2f45611f5e37d92e46d156974733059",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/controller.stdout",
+      "sha256": "4a1efb451f1e3bd1d7557c201c1e828baaad558934e9ea6ef9789afd58d504e9"
+    },
+    {
+      "bytes": 4662,
+      "gitBlobID": "a52febf3b5257116b5bc7450e035c9711c0fa557",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/dispatch-wrapper.py",
+      "sha256": "66504e0db889328b47a55223b6c81bdb2b72a13b75fd279206f29bf7db845d32"
+    },
+    {
+      "bytes": 480,
+      "gitBlobID": "e7380a08a2a28d0fe482b1cad82557f1ce3b2ffd",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/fetch-name-identity-precondition-scope.json",
+      "sha256": "ed02a0f2636a282086fb62de6d227cb85cb424ba5b4332b6003d61bb95af737d"
+    },
+    {
+      "bytes": 19248,
+      "gitBlobID": "6374529dfffb8e07e6caecabcb0f871311508f55",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/fetch-name-identity-precondition.json",
+      "sha256": "3dc0fba4a46a84e29967e24fa8b076fa60b2b44c0afe5af253cf07ca6d9d9af1"
+    },
+    {
+      "bytes": 2279,
+      "gitBlobID": "f3b5ac3c46f64f54cce7c3a513f4f5e42c288b2a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/fetch-selection-diagnosis.json",
+      "sha256": "b8a54277746256b63c039faa8c94350c924aef7d28c464c0368249a599c789bc"
+    },
+    {
+      "bytes": 1363,
+      "gitBlobID": "473be5053da79a7d15a94b8cee7642cae63b8c57",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/launch.json",
+      "sha256": "b7ae13e8b617af6f35b97af151249a3ca6ee1a96180f4890c1d60fc7f67e21d3"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobID": "6ee87c20b7c8dc2f148e3d7ef54a8165c79ab2a8",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/memory-pressure.stdout",
+      "sha256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/metadata-proof.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 553,
+      "gitBlobID": "a0c7db7c44a1342435e593ee33374c8f08d74e9b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/owned-controller.json",
+      "sha256": "6fc4143ce39ca7cfc8dccf0e824e5cd0ad8f62fde068982425018acf219cfa55"
+    },
+    {
+      "bytes": 155849,
+      "gitBlobID": "141859bd07810536a4b40fe0a4dc4e8fc7e92642",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/process-absence.json",
+      "sha256": "d3ff3d0c4964401dbdf69f8fbd469bae6a36cd7d12734b890a243f54ab425f4e"
+    },
+    {
+      "bytes": 1109,
+      "gitBlobID": "4812e6cfcadba772fd132b2b40e5b499c11626af",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/sentinel-job-result.json",
+      "sha256": "d29faa94ebb161d2c15dfefcf06045eb17dbcca618d80986854294e0b395d31d"
+    },
+    {
+      "bytes": 456,
+      "gitBlobID": "9e2a658d595405b5c47f834b7793dd8a18c93cbd",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/dispatch/terminal.json",
+      "sha256": "cbff3bd866b1d8adc6a702afd62e4e2f2ed6d5f24121b267acb2dfd78ef0df3e"
+    },
+    {
+      "bytes": 161,
+      "gitBlobID": "5e4ed90f311d39461ca6ec8086e3e33ced544557",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/boot.phase.json",
+      "sha256": "da3e715438583756d62561da90ee83013f87d4e7e9b20db6bf84194337cdc9cc"
+    },
+    {
+      "bytes": 303,
+      "gitBlobID": "97d55b3bf1995bb070bb4eb59a9c67011c57fcaa",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/cli.admission.json",
+      "sha256": "22553a0599e105e90c28eec923b97c21be0499b59865d1b2e9239d276f4db0a0"
+    },
+    {
+      "bytes": 1974,
+      "gitBlobID": "89cbcb20b4a9fe3eef0bd710c6f35bd66f69980b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/cli.request.json",
+      "sha256": "03eee82345549494bccfd77a29f7ad22d792917cbca807d15f164669903a0bae"
+    },
+    {
+      "bytes": 11820,
+      "gitBlobID": "e467ce7f4047f438f1d29c95b2dbfa84253969bb",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/fetch.admission.json",
+      "sha256": "98f1a358581e096a55288b8cd000a2335b61946fe5f03b54d1e95e784f83f85d"
+    },
+    {
+      "bytes": 1195,
+      "gitBlobID": "9d252b35b9ca6bcf18730992f4786e4625fbe83e",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/fetch.request.json",
+      "sha256": "1a85c43a0f72f3833f0fa7bde4e2ed3ac2b1399676609a788c06117bbc3694ab"
+    },
+    {
+      "bytes": 307,
+      "gitBlobID": "6765878e93cac2eb96e460485ca3067e449bb229",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/indexes.admission.json",
+      "sha256": "50b4592c7bd5fa26edb4ce6afcb056159d0601b8950fcb52ecc74fa8c6f06c45"
+    },
+    {
+      "bytes": 685,
+      "gitBlobID": "7c97dc5ae8c09f274d52db9cb2970825017059e4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/indexes.request.json",
+      "sha256": "451da88900a912b739e853136423e651b12fdbd2076e47e863642487d3569633"
+    },
+    {
+      "bytes": 164,
+      "gitBlobID": "4bbfd95ac04bb2a87ec51d4c6e7bf28226188945",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/gates/package.phase.json",
+      "sha256": "4008d0058e503e458e0a0c9d00d992ce4805af5c8848d617bd540fe5056a86fa"
+    },
+    {
+      "bytes": 116003,
+      "gitBlobID": "c9d2bfdccbffced67750aba852eb072641f0d619",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/manifest.json",
+      "sha256": "bfa83fe5d0885320efa97aa71bc6d40f36983035c7abc2f5dfbcaac1636ae33f"
+    },
+    {
+      "bytes": 9162,
+      "gitBlobID": "bd2796c5aaa946ef9dd8f07e0ca7d9001dcd22e2",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/original-fetch-source/app_fetch.c",
+      "sha256": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1"
+    },
+    {
+      "bytes": 32079,
+      "gitBlobID": "ff450c6bf22b37ea2f85c0f0f3cb3e01d451e96b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/original-fetch-source/query.c",
+      "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    },
+    {
+      "bytes": 368,
+      "gitBlobID": "307019f9d2477a170eb751a8d452a1426bc5ca3d",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/private-archive.json",
+      "sha256": "0dc86cf8dcf7e803ba020280bf6e274ced09af357a3c146afabe41c00b15f47d"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-config",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2883,
+      "gitBlobID": "c3f52da6302ffe86f2a403c796ace73c26fdd6d4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-fetch.command.json",
+      "sha256": "65599fe1704846f65f1a1d818aa756ea409b594ba0eb2bc36d574006ddb6e0b0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-fetch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2317,
+      "gitBlobID": "06b08aebe12ef9193e4d6dec109d7cb2e25fafff",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-fetch.stdout",
+      "sha256": "4039230ce86906bf93844b3e585fd1169dde739327ff71c47c3fe4baa1e64ea5"
+    },
+    {
+      "bytes": 1373,
+      "gitBlobID": "6515507142738e47d0b032fec4efed5c6d454e8d",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-add.command.json",
+      "sha256": "ed3686486750aa1fdc4e924026388a8cfadb3a4434a13b3446a0b286496ee5e8"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-add.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5461,
+      "gitBlobID": "3275edc1e4f3ecd793db3114282b0a0fc48b8d94",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-add.stdout",
+      "sha256": "88d8f0132ee7a17ddc5459adc7b2c5fdb89629a2329559168bc9253c7571bb72"
+    },
+    {
+      "bytes": 1384,
+      "gitBlobID": "fc7b6dc36dcaf3d7517a3e3774ea34b60906092b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-fetch.command.json",
+      "sha256": "18779bff7b8fae89d361056ee06dc9fb15c2280e804e3cf83ebb60fc9c18bdad"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-fetch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6278,
+      "gitBlobID": "f52f55d5d5191aec08cf20225b19f94867465e57",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-fetch.stdout",
+      "sha256": "79b7330d0612e9c03e7a80fddfa5fcedfd6e2fcf61640cf7547fab8a6f323a18"
+    },
+    {
+      "bytes": 1394,
+      "gitBlobID": "dbcbdbe8b042b7c1024eac0fdf60c92f6d424c9c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-query.command.json",
+      "sha256": "1b6173920f49bf97e0ccf94f912a585fecc25606172fa7176537779532954970"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-query.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5486,
+      "gitBlobID": "e5756dbe335f88da431f577461cef96cabc1c7d1",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-query.stdout",
+      "sha256": "cd60c83ebd76bb17ca8bdf2d2dc703946ba4114f3c6ff17c46580736f99953a3"
+    },
+    {
+      "bytes": 1400,
+      "gitBlobID": "374140eef572fee38b92aeac268aa332df2d17a7",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-verify.command.json",
+      "sha256": "1c484fa6651cc6ea21db40e0864d2fa21a18ed6a9e263856e24667331560fc06"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-verify.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4248,
+      "gitBlobID": "aa4bdee25f802d4d8b466c68c9158f47d279d1ae",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help-verify.stdout",
+      "sha256": "c006cdd4dd5224ace70784925c7d6b7356ea477b74b94dcf3dd55e210080e37d"
+    },
+    {
+      "bytes": 1348,
+      "gitBlobID": "3329d11a2a6e4ffe760745b26f21a7e8e849ce3e",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help.command.json",
+      "sha256": "cfbd606422e0a7840519ebb27ae4f578d276d7eef98470ce8dcd3a484ab92891"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1847,
+      "gitBlobID": "319b782cec84a6f65d8a06fa40c4a8cfac8fd97c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-help.stdout",
+      "sha256": "cb79b11f5b2f486b5f5b6b6d0e5afdab8a0345b25b1e156525daaa04a4dd196a"
+    },
+    {
+      "bytes": 2241,
+      "gitBlobID": "5069981f49b7ab8a94712f4037ec334fb3e52e33",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-installed-before.command.json",
+      "sha256": "f069230a1e2ed9ff84a9439a9ea857c28b7006f6ab9b2f1f87a7816b2de0de88"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-installed-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4698,
+      "gitBlobID": "b5496e2dd435aa7c8b36b9a6da393a811eb5c783",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-installed-before.stdout",
+      "sha256": "73509fb3eab139d47f94b3a3319e2931d92dac556e96116154cb628c0604ea34"
+    },
+    {
+      "bytes": 1994,
+      "gitBlobID": "ecdcb58ac24dfe9e75daa8575a2ad9b68e0dbabe",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-query.command.json",
+      "sha256": "ca0c6216b984dddec4cdc2dd860fb1746130b653a560a7b08f9e8ab4552b46da"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-query.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19903,
+      "gitBlobID": "7c1fa2527745208725714cf0c4428fae45420dcb",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-query.stdout",
+      "sha256": "146b61bcb9ea7d57e4f562f68df389b41ee123bb791865b3ffe33c798b2f0f06"
+    },
+    {
+      "bytes": 1869,
+      "gitBlobID": "5276a2b02f299bce719dc80cbf5ad20a7fe14720",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-simulate.command.json",
+      "sha256": "633536ced089c8a023377408f2727d27979f2722388ea0e7e8f11095ea133900"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-simulate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1675,
+      "gitBlobID": "9cbb4fe6980cd1440c51831e2f0148e2dca30eef",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-simulate.stdout",
+      "sha256": "67b52664e763a8f822d13f0b58a944acb35630c8847ac405a0756bea29d93ca9"
+    },
+    {
+      "bytes": 1664,
+      "gitBlobID": "baff15d954bc629483686715bb308ebff0fb4a4f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-update.command.json",
+      "sha256": "f818ed59c172eb24d2aafc7cf8871ac3465b505b798c564d5b0694a541fcd640"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-update.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 193,
+      "gitBlobID": "a2dc102bbccc6984fc4d76a403b07b462b3f196b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-update.stdout",
+      "sha256": "f8e9f0efda26ba0929adf4e8ed1622a669cf06e598d723a0b60962fe21a53899"
+    },
+    {
+      "bytes": 1356,
+      "gitBlobID": "2f66ed38a6d18d63ee99e02ca74cad04f697a53c",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-version.command.json",
+      "sha256": "90801b41113715798618142c2c7f9a05c4088b5030efa27da71f235b215678ce"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 43,
+      "gitBlobID": "9f245c75b416fb87d46b8e8bfae2f89b46436d26",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/apk-version.stdout",
+      "sha256": "0189b0c7bfbfb49413075ebd098d945e698505f776db7bb3ffa82f22911c1de1"
+    },
+    {
+      "bytes": 15104,
+      "gitBlobID": "843130d3093ab6044beeb9c1329c6234d48f25d5",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/initial-db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 74,
+      "gitBlobID": "e5176c708b2604f2e0b964e9035f24d0e605d2db",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/initial-world",
+      "sha256": "bf2e4562deee401d11a98d9873fc6823e963b2fc5833df25302682701feb8869"
+    },
+    {
+      "bytes": 451,
+      "gitBlobID": "2b99a0d195116f2c7ba081747da873f9b74b07d4",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/key-alpine-devel-lists.alpinelinux.org-58199dcc.rsa.pub",
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041"
+    },
+    {
+      "bytes": 800,
+      "gitBlobID": "0ecbccc2e4aea1d7394ace8f9a896b061a821453",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/key-alpine-devel-lists.alpinelinux.org-616ae350.rsa.pub",
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    },
+    {
+      "bytes": 109,
+      "gitBlobID": "9c039671ec619541353785014659958a3f2d2331",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/repositories",
+      "sha256": "3897f083b3eb170e25083c833baf5e7764431579c98131084f4eb8ae7439db2c"
+    },
+    {
+      "bytes": 15104,
+      "gitBlobID": "843130d3093ab6044beeb9c1329c6234d48f25d5",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/simulated-db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 74,
+      "gitBlobID": "e5176c708b2604f2e0b964e9035f24d0e605d2db",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/raw/simulated-world",
+      "sha256": "bf2e4562deee401d11a98d9873fc6823e963b2fc5833df25302682701feb8869"
+    },
+    {
+      "bytes": 530,
+      "gitBlobID": "e4ffb3ce835cac2aba19331b82bbf43fe35b4719",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/allowed-environment.json",
+      "sha256": "5c8a66809ec8cac4abbdc7b2e8e427a159eca3d33f6154b4de94dff3db7a3d03"
+    },
+    {
+      "bytes": 23872,
+      "gitBlobID": "1cb87b6a2b5255ac974fee02ad860e76d594dede",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-build-resource-summary.json",
+      "sha256": "586707fac2702f6725d8a640517c96fef7dd104d6563ee5ef9be5365bed61fbd"
+    },
+    {
+      "bytes": 123791,
+      "gitBlobID": "0a6359108976db65744049dae0ec5aff902d5992",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-build-resources.jsonl",
+      "sha256": "be15ef25ad869c8467a974c8b53b5d637094f8bd697a4abfed1d299f87fabacf"
+    },
+    {
+      "bytes": 766,
+      "gitBlobID": "130d633aecdb382e95f04bfe98e2f83c9f5729eb",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-build-running.json",
+      "sha256": "5dfaa288eb2eb3d8aba3e462384a122eef97932be25b584a7deed7f71546bb89"
+    },
+    {
+      "bytes": 1061,
+      "gitBlobID": "a0c9c227ba256a10065b5a7a18fa375a0125eca3",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-build.json",
+      "sha256": "97f347c8acd1cc6c2bc81348bd7feadf7ea2539b92d7ff16fbe9434f691e9c7d"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-build.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 683,
+      "gitBlobID": "6ec3ffe918ba9f8f3d6c10bba5e9c65ba5f4d2b6",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-build.stdout.log",
+      "sha256": "4d623d8f75d6706bd6ec4cb5ec50b344249b62758e70e4531dc6a3b3ddb21153"
+    },
+    {
+      "bytes": 981,
+      "gitBlobID": "8f6b75c5754d06ae5d9be9349f240c9c78d8a70a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-runtime-resource-summary.json",
+      "sha256": "bad15704401dd6f8852f75ac3a328f6c7ea70bf4c5a6b122858e0c0e86ebdb82"
+    },
+    {
+      "bytes": 9304,
+      "gitBlobID": "1eb2944cf8f8467e641af36cde3ddfb9fcf6398e",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-runtime-resources.jsonl",
+      "sha256": "c066bbe83f52d9efbc4c30dc077ece859266228528d37fd35337c045e553cc16"
+    },
+    {
+      "bytes": 427,
+      "gitBlobID": "9f2b7a247a0c958cc40502ece491f14faf454841",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-runtime-running.json",
+      "sha256": "671ae2a0dc6da55479d8b122961a015c9624cbb35548f80087234cd08c5aae96"
+    },
+    {
+      "bytes": 724,
+      "gitBlobID": "e466069bc614676d138a79ccbc5f86eabb2d0507",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-runtime.json",
+      "sha256": "dad6f9f4db4ecbde5d195c51674b86554e2dddafc88665ce2351bce6d9958e2f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4087,
+      "gitBlobID": "e0d591e5ee334d06dcd329169915365e45162835",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-runtime.stdout.log",
+      "sha256": "2e52da6d6a10bb13f2fe37c0410362a8947407a09626c2679596494cc4b280ec"
+    },
+    {
+      "bytes": 1973,
+      "gitBlobID": "d93541a987c5c05549dcd64b620ec338e958e349",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/compatibility-summary.json",
+      "sha256": "9ff74eb8d51cffc24e121809352db8aed4ef481a28442aeb26050f6be57c2f00"
+    },
+    {
+      "bytes": 303,
+      "gitBlobID": "97d55b3bf1995bb070bb4eb59a9c67011c57fcaa",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/gate-cli.json",
+      "sha256": "22553a0599e105e90c28eec923b97c21be0499b59865d1b2e9239d276f4db0a0"
+    },
+    {
+      "bytes": 11820,
+      "gitBlobID": "e467ce7f4047f438f1d29c95b2dbfa84253969bb",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/gate-fetch.json",
+      "sha256": "98f1a358581e096a55288b8cd000a2335b61946fe5f03b54d1e95e784f83f85d"
+    },
+    {
+      "bytes": 307,
+      "gitBlobID": "6765878e93cac2eb96e460485ca3067e449bb229",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/gate-indexes.json",
+      "sha256": "50b4592c7bd5fa26edb4ce6afcb056159d0601b8950fcb52ecc74fa8c6f06c45"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/inputs-before.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/metadata-before.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 32871,
+      "gitBlobID": "6e9715843148408e218eb8488ae96326903446ed",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/original-solver-admission.json",
+      "sha256": "9c5879de5d5be37b288fb9975443f515cf1428730ee65f52027a9f0cb407ec2a"
+    },
+    {
+      "bytes": 255,
+      "gitBlobID": "55e602163f3c5577aa4bee4d716f14647f716df9",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/phase-clock-boot.json",
+      "sha256": "066545d86c78bc604a1ca7c0b2d81fdc66544a26f1871732a3102399d05889f6"
+    },
+    {
+      "bytes": 258,
+      "gitBlobID": "3d79c5555d9309c8e267310398916e40254b5757",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/phase-clock-package.json",
+      "sha256": "4b4a3b616cf995184c5cc1888b6c174c8c843ae5906953310a6c3dac027e2a5f"
+    },
+    {
+      "bytes": 5459,
+      "gitBlobID": "429248205597eab7747d49ebc5eaf9a4223f410d",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/receipts/plan.json",
+      "sha256": "14d22c68dc435c68c9c3dac4e4ca48ad3919a20ee59176e4eee0b2a87a175fc5"
+    },
+    {
+      "bytes": 22994,
+      "gitBlobID": "4d0937c73bd47cc7c7133c5eeb5f0b98545c48b2",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/review/attempt-r5-read-observations/actual-command-and-gate-binding.json",
+      "sha256": "57052daef0574f6bae992816830eb37480522db7dd4636ea54669828b099b3c8"
+    },
+    {
+      "bytes": 65256,
+      "gitBlobID": "a2b729d91264b5d4306fcb36b571df67e6d23685",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/review/attempt-r5-read-observations/first-result.json",
+      "sha256": "5f2c94df1fe310c38e0a6a782dc15e017c95cb17a64b4855d33c5a3f8e15b8a4"
+    },
+    {
+      "bytes": 2489,
+      "gitBlobID": "55ad7bd0436ef3fe0c019cf09b1a2f393ab1031a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/review/attempt-r5-read-observations/original-fetch-selector-entry.json",
+      "sha256": "1c67c667963d6ab7358851deb3802e06b8fa47b342e801f845e86a2823246896"
+    },
+    {
+      "bytes": 20852,
+      "gitBlobID": "e3e7f4a3847d1532862f490aafefd5be7b47781b",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/review/attempt-r5-read-observations/original-fetch-source-read.json",
+      "sha256": "7f69014e454d026d6a2599e325351bd1a9515512f18f569701aad52f268a3f6d"
+    },
+    {
+      "bytes": 14930,
+      "gitBlobID": "9440cd0323fb96d0c0302fdcc32c7e4b88450c28",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/review/attempt-r5-read-observations/source-binary-resource-custody.json",
+      "sha256": "f83a13be4227ce9ffe4dccf85be7f1aec2a47fc3ecaa70c06bce06c49d942d89"
+    },
+    {
+      "bytes": 1539,
+      "gitBlobID": "750c24b2a6e07f82ae9696ed7ba58f5961e1e8e5",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/review/closed/attempt-r5-result-review-manifest.json",
+      "sha256": "171dd028205d4608605377979470b8776bc0c35b7e58ca2ef30c823cf6c3491b"
+    },
+    {
+      "bytes": 76188,
+      "gitBlobID": "a272674ff7852f11567f9f891e1c6cf42a0db266",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/review/closed/attempt-r5-result-review.json",
+      "sha256": "243365c9fab0d49ce14666376c7f925f42fc533fccfcd5804301c4b64d53657c"
+    },
+    {
+      "bytes": 4874,
+      "gitBlobID": "d151f503e7b5320c3a36443e92db263ed0d17225",
+      "path": "docs/runtime/linux/functional-compatibility-run-r5-20261208/source-spec.json",
+      "sha256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe"
+    },
+    {
+      "bytes": 2162,
+      "gitBlobID": "91809de896c638559d4f9a87df8311e1a4c237d6",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/MANIFEST.json",
+      "sha256": "96d7c6229a85b93c804f7d141b2db12016cdbd30d5cc99cca29673380ab01482"
+    },
+    {
+      "bytes": 3540,
+      "gitBlobID": "c68b443ca19c0b471406dc3626036e5dce6c273c",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/README.md",
+      "sha256": "fbdbb64fb7a8ba06de11612cbb52ac82d9e4cf049041ed84732fbe822d1033ec"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/host-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 67,
+      "gitBlobID": "b6f9caa836c96a8d257791148c7b942cead80950",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/host-cpu.stdout",
+      "sha256": "3f40cc323b5f2a9349ba85e211c79d1742d1a4e1f7e4434a77840761e0aefb6b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobID": "6ee87c20b7c8dc2f148e3d7ef54a8165c79ab2a8",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/memory-pressure.stdout",
+      "sha256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/metadata-proof.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 125,
+      "gitBlobID": "18829ac1fb96bb3b15f81dfb994749a46762d768",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/owned-process-observation.json",
+      "sha256": "4991e60b69105adf39e4b7837a16e28a646c369b11d2c5526d9810bf830bd736"
+    },
+    {
+      "bytes": 3773,
+      "gitBlobID": "6b48ded9647b679c4be5003d43d1184c1327016b",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/preflight.json",
+      "sha256": "d3456cacdaa316bbe8156de16a9c0a8fc617863d8702cc946f66383016a36afd"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/swap-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "gitBlobID": "6c8608ef93b826abe2ba1e62e7320ae8bd843fc0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/swap-after.stdout",
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/swap-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "gitBlobID": "6c8608ef93b826abe2ba1e62e7320ae8bd843fc0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/swap-before.stdout",
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/vm-stat.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1247,
+      "gitBlobID": "a5baca7a1bb4089f359ff150b932d7f748b19fb2",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/vm-stat.stdout",
+      "sha256": "397f6d1e95ad4cafd3b719fe705699812884506e24ea9428ff32d4f09af8dfad"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/xcode.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "gitBlobID": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/preflight/xcode.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 2378,
+      "gitBlobID": "b99988bbd691835a147e49f65c5b43287784a3cc",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.json",
+      "sha256": "0483f6395793b899387334eb8beed90c05e79cbea596ade20f465b4b99ca0d30"
+    },
+    {
+      "bytes": 430,
+      "gitBlobID": "f88466680268fab146af777c500bc3ad75dcec79",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.stderr",
+      "sha256": "de60ef0fbaaf66ed027fd16c6afa9b5d121f96ae8b81ae744f1e02737e6d0d4c"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/pure-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 436,
+      "gitBlobID": "1aecbcd6618eaf78beb314fec9185cc2787f8bfa",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/retention-transfer-note.json",
+      "sha256": "29adcb3b74272877b617603c97c151d6aeb486171c377807aecd8e5f7917c6e5"
+    },
+    {
+      "bytes": 6209,
+      "gitBlobID": "97e2d91b668c956ac3db01876c237a3d5bbe93b7",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/review-preflight-manifest.json",
+      "sha256": "18a999158184ee3943112225373b948337388e1ca9a2ede8268b11706bf461d4"
+    },
+    {
+      "bytes": 5918,
+      "gitBlobID": "13706ca6135d120887b3e84f9e1c16550809e45b",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-delta.json",
+      "sha256": "b3bbdb153ae367bde4a57132a49a87a474e587528cb16a5b90566038e144be31"
+    },
+    {
+      "bytes": 2110,
+      "gitBlobID": "4c0bf43d7b2b0b24db4f01a8cd9b75d039f1f87f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-freeze.json",
+      "sha256": "4dc192915ff1c8a4b79d927f10837536d33bca16f10a8d68a885a994b127861f"
+    },
+    {
+      "bytes": 1382,
+      "gitBlobID": "e5f0194da1b2a0ee376f0143272687d4601fc209",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-qualification.json",
+      "sha256": "a346d62708d7e42e1c716c2d83af15703494e3795e510961f4ddc8e8a0779608"
+    },
+    {
+      "bytes": 1539,
+      "gitBlobID": "99b78d6e8897f142c422174720918f2d6664d995",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-review/closed/r5-command-contract-review-manifest.json",
+      "sha256": "49f0aa647db09abab6d826c3a274943bc0bc0dbd984be1343470098a92b88123"
+    },
+    {
+      "bytes": 38987,
+      "gitBlobID": "daa0ca4256505efa9464c3494cab7003e4dfdf5f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-review/closed/r5-command-contract-source-review.json",
+      "sha256": "a0e8efcf734e0de34b30fd26bcbf9c57406c9a21bd0362bdf9e3dececb8a4fbf"
+    },
+    {
+      "bytes": 49379,
+      "gitBlobID": "3aeffec3dd41c47703bb7533d06e579c5a448302",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-review/r5-source-read-observations/baseline-contract-read.json",
+      "sha256": "c25f69fd1d11c185f2033dbce2340645ee160a47f575099ce4ffe8d45a44fe8b"
+    },
+    {
+      "bytes": 54546,
+      "gitBlobID": "b6c9aedc9a9c36d9c632870eb10d96cfabfbfa2d",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-review/r5-source-read-observations/baseline-full-admission.json",
+      "sha256": "3bace15db29801fb01aa359b925c97fdc4e28a566edbc459c20a88407c96668c"
+    },
+    {
+      "bytes": 10818,
+      "gitBlobID": "a10388712a2da6df6aa3c8952cd162cff76929db",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-review/r5-source-read-observations/final-parity-and-owner-preflight.json",
+      "sha256": "354922cd51ac2d07c5f4e97599547ff31506abb8851c03d0800e7767b2df0993"
+    },
+    {
+      "bytes": 25804,
+      "gitBlobID": "bb4a5c053cccc7641a9b469e45f3f212bd22e679",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-review/r5-source-read-observations/frozen-successor-read.json",
+      "sha256": "da3f1e680c34398960cc5b25c396d2ddfd651dc55e53988dbcb312f305f72cf7"
+    },
+    {
+      "bytes": 25516,
+      "gitBlobID": "dd348f131f227f1afd35022c15b676c149b99b0e",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/command-count-r5/source-review/r5-source-read-observations/owner-controls-and-parity.json",
+      "sha256": "d39acfc5474b32c3c814a89a33946b88bb3a7fe185b8ff12529260611cfe62df"
+    },
+    {
+      "bytes": 3214,
+      "gitBlobID": "71ac8bd6b6a3c1a0d88793ccf2885aa7aef96dce",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r3.json",
+      "sha256": "8f30f00d2da6d83d6295d803eac4b2b515d42fc648b1f66fb6ee6a5a5724bb8d"
+    },
+    {
+      "bytes": 4278,
+      "gitBlobID": "bd33dd3f8e2a1c6fb80d5d4e9ec0c2ea299f5c8f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r4.json",
+      "sha256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea"
+    },
+    {
+      "bytes": 4874,
+      "gitBlobID": "d151f503e7b5320c3a36443e92db263ed0d17225",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r5.json",
+      "sha256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe"
+    },
+    {
+      "bytes": 2546,
+      "gitBlobID": "e1a48a15da07eb1eb1d279c62c570f93dc585c99",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/MANIFEST.json",
+      "sha256": "9d67d5419a72f285edde898253e7eeeecfd663f3e77cdc108affcd41979bec1a"
+    },
+    {
+      "bytes": 5696,
+      "gitBlobID": "9c8847436e380e52d9c94ad15d7fe20bc74119cb",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/README.md",
+      "sha256": "68ee9e1ce905e06b43ea507c99497c154790c04cdbf008cf845df201be01648b"
+    },
+    {
+      "bytes": 6181,
+      "gitBlobID": "23905cb2fdcbdadacedacbb8fed9320da7a7f8c1",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/compatibility-spec-r6.json",
+      "sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc"
+    },
+    {
+      "bytes": 2452,
+      "gitBlobID": "e6901a19947caef2fadf55efcf7024585e301c42",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/controls-r1/pure-controls.json",
+      "sha256": "cd6e55df5c868aba122d5d8b2a5f51ba976ed385a5d619a7ad7702b6f73c681d"
+    },
+    {
+      "bytes": 1923,
+      "gitBlobID": "c22671c6875d0a40773af1df00c48db57f8a397f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/controls-r1/pure-controls.stderr",
+      "sha256": "a7f285c6643cebe78d7cb7438b9b2ae2abd3d28cf20c06482f307625d6b74506"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/controls-r1/pure-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4450,
+      "gitBlobID": "eac20d9622a6163eda51ee074c8f01b27085fd96",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/derive_fetch_binding.py",
+      "sha256": "64ef81fcd78e04afd706a2fdd5b8a35d9abb1337c394818071635c912baad6cb"
+    },
+    {
+      "bytes": 1085,
+      "gitBlobID": "1aac95023ef76d288696b1efbcda1ecf449b9f49",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/freeze-diff-check.json",
+      "sha256": "7f2ba40f188403fa68e1e28b617c45446ef0d58cdb722de8ce8de3c65a752109"
+    },
+    {
+      "bytes": 352,
+      "gitBlobID": "4facea0132af1928c0b188f2d60a313355e35ff8",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/manifest.json",
+      "sha256": "0bb0c7054fb3a18f5044eee373669eb36f88f0e67e87d0cae4455e433f10726c"
+    },
+    {
+      "bytes": 127081,
+      "gitBlobID": "a4115af7ff37a0ae8224fab5af297ffe044be3ef",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/observation.json",
+      "sha256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264"
+    },
+    {
+      "bytes": 13652,
+      "gitBlobID": "da9ba71c59e2dc598fbce7715e4c87cf080f6a4d",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/observe_uniqueness.py",
+      "sha256": "d26ec47ebf73480e339201644bd2b24943e25d96c3e3014bd444ff186fba7024"
+    },
+    {
+      "bytes": 10216,
+      "gitBlobID": "1e2e2ad9bc58f8d2eb5fd01338dc6beef8c4f75e",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/zero-disposition/dispose_zero_omission.py",
+      "sha256": "d0d460bbbef873cdca869288740bde02a5fe14484f16d2d4a5851503f8ac44d5"
+    },
+    {
+      "bytes": 34624,
+      "gitBlobID": "64d49b333149d6b974f2947076b75513f262d04f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/zero-disposition/disposition.json",
+      "sha256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9"
+    },
+    {
+      "bytes": 552,
+      "gitBlobID": "e81005fb59090bbc52653e42270534928ffc364a",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/metadata-review/zero-disposition/manifest.json",
+      "sha256": "b22b7f95f267529516a2974f3f51068b2c172b3f70d771fbf5124a8da6a8181b"
+    },
+    {
+      "bytes": 6181,
+      "gitBlobID": "23905cb2fdcbdadacedacbb8fed9320da7a7f8c1",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/compatibility-spec-r6.json",
+      "sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc"
+    },
+    {
+      "bytes": 2374,
+      "gitBlobID": "00859bdbaa8c48ca4a8201ac3136e1a610fd88d3",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/consumed-source-identity.json",
+      "sha256": "dbdc2740e8c006f91fb5f24956d760198c671c86a0dde6fdc95487488ae9ce2a"
+    },
+    {
+      "bytes": 3110,
+      "gitBlobID": "0e03ced91701d10d485c47b252819b995d57a64a",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/fixtures.json",
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+    },
+    {
+      "bytes": 3434,
+      "gitBlobID": "8d11e721dfb09c079016f3fa3dc8ccaef44bc0e7",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/manifest.json",
+      "sha256": "852d937ab257ff3a970fe0b80d92bc150e679010f0b14df148eaac8a2120d499"
+    },
+    {
+      "bytes": 5973,
+      "gitBlobID": "c3bffd8d3604a7bf41e59e62a12afbd14548ad10",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/metadata-custody.json",
+      "sha256": "286dfef2fe76676daae689a2069fd0da4bcf60f416b5e7ceb21634b9aeffe403"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 295,
+      "gitBlobID": "b0f7f5ad770780fa21cb0533a097087810258880",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/owned-process-observation.json",
+      "sha256": "2cdec34aa20c081570d78616c0f2f15e7748b803df3d6f8f3c855b439ad4747c"
+    },
+    {
+      "bytes": 9926,
+      "gitBlobID": "7c8cce0b8f23b1734641de4483bb4e47225cd463",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/preflight-script.py",
+      "sha256": "a0463ee3f9e29dc1b04ff3ba04d64f1175f7ad7c2a7bbb08e72bff6ae6058f3a"
+    },
+    {
+      "bytes": 8301,
+      "gitBlobID": "3c52c43355c9a925e5303aaf153f3be4fe66c6cf",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/preflight.json",
+      "sha256": "14e2ce47b0cdf471c4cfa1c58e73ccf511fc321d2604d351d73ceb21033d1a14"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/host-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 67,
+      "gitBlobID": "5b733ca37929c2d974cf7cc5015037ad3309fedc",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/host-cpu.stdout",
+      "sha256": "29d75f6f2e5992970aaa7ca8491cc05e6c3cdb2dc12d4cd311768599d7417878"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobID": "4c408da8a372a2097b379c43c68053115647d088",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/memory-pressure.stdout",
+      "sha256": "c10484ed720a021ab1725206ac74d7e4b3cb5d565eb491cac9df310d535d6e05"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/swap-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "gitBlobID": "964df9cf9470566efad9dc9c90013dce4eba86fa",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/swap-after.stdout",
+      "sha256": "17751c5a9600ffd22aba4d9852b952337a231e3d9d70ff27c394f96319d697af"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/swap-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "gitBlobID": "964df9cf9470566efad9dc9c90013dce4eba86fa",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/swap-before.stdout",
+      "sha256": "17751c5a9600ffd22aba4d9852b952337a231e3d9d70ff27c394f96319d697af"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/vm-stat.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1247,
+      "gitBlobID": "5b29d1ed39516b5bc2e6073fb5479907f1915398",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/vm-stat.stdout",
+      "sha256": "337a54ea414d3a4b0bb92349111cf9b7ba61d55c8a88b3ef850aac70fe0f667f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/xcode.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "gitBlobID": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/raw/xcode.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 16,
+      "gitBlobID": "15bcaf0cada087bb7fbb4ba18c90be355aea7d68",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/preflight/source-status.txt",
+      "sha256": "486d71421a7dc9fbb6539510c36e93e9ad3492c2796e0eaf90ce59040b740115"
+    },
+    {
+      "bytes": 5996,
+      "gitBlobID": "07d6fa3d5c53b46205f331950a50b062085d6f31",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/review-preflight-manifest.json",
+      "sha256": "b8b77d627c8f26742078e67fb83c6e727627937e775654742a99cfc6d5bdc4cb"
+    },
+    {
+      "bytes": 2007,
+      "gitBlobID": "6c217d9086ac18dcb46654d9f21f6fddd88dd938",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-freeze.json",
+      "sha256": "7c0e2cf62e0de0d163f10fc73761d58ede16ce1be6b6cc4ad82ffcca2924e930"
+    },
+    {
+      "bytes": 1268,
+      "gitBlobID": "b0fe9926608a7e3aadabcf7beeb20ffabbd13610",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-qualification.json",
+      "sha256": "7b4967187bfa5b18f7fb74de150565f0492f5ae61d28c62e79e45ab328b1063f"
+    },
+    {
+      "bytes": 2120,
+      "gitBlobID": "f58563fe9fa2821becbfdeb65517414ebb083dff",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/closed/r6-fetch-binding-source-review-manifest.json",
+      "sha256": "8352e3def8c777e950c745552b73027d257999856f5cfb08088d0962e4433cea"
+    },
+    {
+      "bytes": 35445,
+      "gitBlobID": "d59ede1261c872700de3d0171e86d2be694eb27c",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/closed/r6-fetch-binding-source-review.json",
+      "sha256": "9e2628f2d128b2cd79c1e13a7510f9c97d5882c894c1489c6510bd53373657ae"
+    },
+    {
+      "bytes": 9927,
+      "gitBlobID": "a73995ffbf98dd014350e7068d918eb288e948ac",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-preflight.py",
+      "sha256": "edcacf9b4737e2eaf831c129556ba907e6253cb978da1c38aa9725972ac3ba2d"
+    },
+    {
+      "bytes": 18202,
+      "gitBlobID": "93c8c123b088733c87b122a25eb4583b8ffb8052",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/attributed-special-cases-corrected.json",
+      "sha256": "bac8dddd42c1a8232141b40e43a67a119bf02d06ae50b22c6e5ecceb1e9dd336"
+    },
+    {
+      "bytes": 1284,
+      "gitBlobID": "fb97bbaf253e441283c7ccf8619e8965acaf6766",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/attributed-special-cases.json",
+      "sha256": "517f7e2b92c87270c0b2d4932e1779c2bf275efe8e89e81dfc6d7376fef45877"
+    },
+    {
+      "bytes": 42255,
+      "gitBlobID": "54ec549218db9d82d7e1a0c5fefcea1e1375a66f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/attributed-uniqueness-and-disposition.json",
+      "sha256": "a960b9011744340053607057cbdcd3db0d816f8d2fa9210fa01956f8321c2e0c"
+    },
+    {
+      "bytes": 8783,
+      "gitBlobID": "8ab7fb26c30520c4841b8e1f6830c8bcb8051416",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/attributed-uniqueness-schema-read.json",
+      "sha256": "af1be6536925f12a5184f65b4d835d3020dabc9fbd2ac5bcfa68d2a3dc43c1a9"
+    },
+    {
+      "bytes": 15410,
+      "gitBlobID": "1a232ecb2cad37ae517c2cb8667d33f343899a65",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/closed-preflight-readback.json",
+      "sha256": "4e1be25dc12b41d3f7df3ebf26f57a23c18dee9ffbb7d979790d9873824aacf9"
+    },
+    {
+      "bytes": 39122,
+      "gitBlobID": "172f7d187651276ed28e59540c85f0f90f16236b",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/controls-proof-and-git-parity.json",
+      "sha256": "ff331032311517028ca5977964abaed3db18bc4e63251591fbe84c9ba0f67b27"
+    },
+    {
+      "bytes": 68673,
+      "gitBlobID": "64ebda81e48ac7001130f3d26ef31c64917faa82",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/frozen-r6-source-and-proof.json",
+      "sha256": "1356e0cb6a37006f126ef846618cb517bddd580ef7a57794feb8a201aff4ac5e"
+    },
+    {
+      "bytes": 1638,
+      "gitBlobID": "1ea8c818c317ba1fff38586551b7e51ffda4c2ff",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source-review/r6-source-read-observations/single-preflight-execution.json",
+      "sha256": "7243806ffdf95b82ad825c3ec8ad6f8b3809bf214aaa8113d003ffc1e6f79ded"
+    },
+    {
+      "bytes": 29185,
+      "gitBlobID": "4ab68416b2e5435fd307e2300a161e14a7be0ac0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source.diff",
+      "sha256": "839339f87db7d0c57272f25e752a9542c583d6a4c88c99a564bfce2b1aeceef6"
+    },
+    {
+      "bytes": 2883,
+      "gitBlobID": "3bc5ac6a2a7a1d163ac3efeb1db7da9819eb2f2d",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/MANIFEST.json",
+      "sha256": "fefb15d4da7ed97442238d04d830bb11722d8d839446ad69d7dfff8b869aa5ab"
+    },
+    {
+      "bytes": 4539,
+      "gitBlobID": "9c7a1564d40c47965e707a0f3c3070cf70ee804e",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/README.md",
+      "sha256": "c7845cd38ef95c61f599ad2f1cb70c6a9b4d87905679fa48020988e99dac44f5"
+    },
+    {
+      "bytes": 1868,
+      "gitBlobID": "3366b7b50182713d0d2663b68cb7234d056a5322",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/original-query-binding.json",
+      "sha256": "9d2c9880ae4c9380f1303ff37b93a48a37b658ab06caf322dd799994612889b5"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/host-cpu.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 67,
+      "gitBlobID": "036861aa9590e9172cfadca70992ea9638193db5",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/host-cpu.stdout",
+      "sha256": "61b1c0745df5d67461ae081737a608c94a5620d499c4dfca0dd2bd071f618232"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/memory-pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobID": "6ee87c20b7c8dc2f148e3d7ef54a8165c79ab2a8",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/memory-pressure.stdout",
+      "sha256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    {
+      "bytes": 561,
+      "gitBlobID": "7a7e9311c8bad45694aba3669fed0921da598003",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/metadata-proof.json",
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    {
+      "bytes": 13884,
+      "gitBlobID": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/original-input-proof.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 225,
+      "gitBlobID": "1901f589db9b34b754e940faa8bf864192be6179",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/owned-process-observation.json",
+      "sha256": "93e911eda93fc315c864b2ce601a4d9d74c2db7d46775b769dd0c73f6e92d119"
+    },
+    {
+      "bytes": 3797,
+      "gitBlobID": "d4d5d611a2a385a6e02cb09d8886674bf7d5f3a4",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/preflight.json",
+      "sha256": "6c32a365f0d3a46280fe16fb87d87c342f5fa0929b20585e8243359ab6a53beb"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "gitBlobID": "6c8608ef93b826abe2ba1e62e7320ae8bd843fc0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-after.stdout",
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 77,
+      "gitBlobID": "6c8608ef93b826abe2ba1e62e7320ae8bd843fc0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-before.stdout",
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/vm-stat.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1247,
+      "gitBlobID": "bd18da0cbe5ddc46920bc45db2973143f6857417",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/vm-stat.stdout",
+      "sha256": "5ac08bc9dede1c1d48474696178346214373fe8879fe96d76e795e918c0c2523"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/xcode.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "gitBlobID": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/xcode.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 3377,
+      "gitBlobID": "5e6b458149f380d1665812942f6d7d1f51dac5dd",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/pure-controls.json",
+      "sha256": "b35c6ba7668880d598f6d72d8c0df359c2dc330b16b9a7a9066e03adf29a7ff8"
+    },
+    {
+      "bytes": 1736,
+      "gitBlobID": "90b8da639c4110a03e5f12098c0cb6792cedfecd",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/pure-controls.stderr",
+      "sha256": "a3f78eb67ff3337c186f9326ae4ef27d0074eb5d55781a6422d4fd762e1d590f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/pure-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4734,
+      "gitBlobID": "7a8c8206800cf025cba08593aa96a84974406a19",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/review-preflight-manifest.json",
+      "sha256": "17a23e4d6f4c879e9c77a0d57c1501c358e74d4dc1d08d201325e90befce98da"
+    },
+    {
+      "bytes": 12135,
+      "gitBlobID": "0dad070ca2ab90d6b7e5102334feb9bb08e1cfc7",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-delta.patch",
+      "sha256": "9ff44ecfb4471a0ddb4da6600efb0d10ce51b7bb97bfc81df2470ed0b8f029ce"
+    },
+    {
+      "bytes": 3052,
+      "gitBlobID": "dc840f7da080e9a7203fe1eb65ba412647b62ad3",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-freeze.json",
+      "sha256": "be3f9ecb00d32fb036e0fc9557388f1b7d0dacef751af7981945191cab0b2e5b"
+    },
+    {
+      "bytes": 3165,
+      "gitBlobID": "3a61a247b954c95eb022dc2ae4529c8a0c69aada",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-qualification.json",
+      "sha256": "fa91c68d0315a36dbc3c3a9ab90f2db4e0da82b8a7283352328f58709d303641"
+    },
+    {
+      "bytes": 493,
+      "gitBlobID": "45a9329b3f9ce68cd5cadb402f455ee600e804d8",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-review/closed/r4-query-scope-review-manifest.json",
+      "sha256": "62c962b00439447a2f17e3d1ea72246057267f9d28017af35316c8a36172a061"
+    },
+    {
+      "bytes": 14942,
+      "gitBlobID": "428ef9fdfda9f4233eb9de49181103f875187923",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-review/closed/r4-query-scope-source-review.json",
+      "sha256": "7b9830d857e2cd0eb1cabff1179f48609577434d407ca0491eaea6d7456af965"
+    },
+    {
+      "bytes": 55902,
+      "gitBlobID": "c3c7f4358c32ed36da5fd42e0e6b177a8a14c5ec",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-review/r4-source-read-observations/final-frozen-binding.json",
+      "sha256": "6bb74c8277d57e888b3091df204c7c39ad46c4c56f26573490a9ce342de2b349"
+    },
+    {
+      "bytes": 1130,
+      "gitBlobID": "85f91e6461048937abf4ea89881eed20d7b1ae39",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/staging-check.json",
+      "sha256": "7dcebdcdc8a45dd9212be8daa40eed50ac3c03935831ab534846dea29b063f57"
+    },
+    {
+      "bytes": 2531,
+      "gitBlobID": "638bc6aee65f5984221f1f930a861ae507f6d2c0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/README.md",
+      "sha256": "d10d67d7f9f59b50d52a434a89f41895b7fe8c96469472e07ae57772ed61a726"
+    },
+    {
+      "bytes": 4181,
+      "gitBlobID": "53763bd631ba5f872f73bc30381d5a4801f7c19f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/input-closure-manifest.json",
+      "sha256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d"
+    },
+    {
+      "bytes": 3910,
+      "gitBlobID": "59cffd16a4adc023b19938f7efff4f82ef0419d0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/launch-preflight-r3.json",
+      "sha256": "24988a2107fc197b41502e74cbf42a6f4bec03368050ec26a4eb08b3d9db9a0c"
+    },
+    {
+      "bytes": 1540,
+      "gitBlobID": "da86b7b2efe9e1957bb4c4d1b0856a848b23e07c",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/manifest.json",
+      "sha256": "2920965584c4139b3a9d0dcb389db2cd04e4288a6cbf353dd4e5e5a1b80ab1b2"
+    },
+    {
+      "bytes": 1264,
+      "gitBlobID": "07d399a7b1ab197c98db89bbc2a777a05467e7d0",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/analysis-reader-failures.json",
+      "sha256": "142d75e111377455819516bdbd54276a7df8e2039a747405ea877262e66be20e"
+    },
+    {
+      "bytes": 14090,
+      "gitBlobID": "a4882ad0d713161f9e0df7ab20efdf9cca52cc03",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/analysis-reader-r1.py",
+      "sha256": "103047d8cfacf211ffdc1f4f8816eb232395f67d46462edcfe8999702505c010"
+    },
+    {
+      "bytes": 14210,
+      "gitBlobID": "3881c9b11584a7b3b3b136c298c320b30d235e22",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/analysis-reader-r2.py",
+      "sha256": "2077852ca7e2cd77f8d1aaee0085ee2693a198fc4c29dafaf11dba05fb44511e"
+    },
+    {
+      "bytes": 3630,
+      "gitBlobID": "67b14914f5fa28c6c8a6bb3807af1fed6ebfd5e2",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/bind_candidate_closure.py",
+      "sha256": "690b697f71238b9a819ecd30dee1d0ffbcac9b7dafb0e882811fa7fde33e5272"
+    },
+    {
+      "bytes": 7201,
+      "gitBlobID": "93ee3204cdc4ac867d081e2ab8347b565ff85a7c",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/candidate-closure-binding.json",
+      "sha256": "9b687dbcb0c3a43524ef7659afeabc7c4166c9ff7fb1721c24ecb09a41a46428"
+    },
+    {
+      "bytes": 63064,
+      "gitBlobID": "851f113c5bb206f80a8c5c71a32c8f4e3eb12303",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/independent-review.json",
+      "sha256": "2e6b4c2a2bd591d6ad5c793ca91d5080c676e70bdc26739111c64947a4666787"
+    },
+    {
+      "bytes": 14218,
+      "gitBlobID": "49ad7cf59d7fb0018b9d7312609516403c8317f5",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/review.py",
+      "sha256": "fc1d368d57cfe12ff321336238adfeac0c9a7f560c4d72be2c94b6dfc4a07d8b"
+    },
+    {
+      "bytes": 316,
+      "gitBlobID": "2322db2ea118c7532038a67ceea3496ea16353ce",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/metadata-review/selected-relations.json",
+      "sha256": "509ce5d721b5c30d0bb0ce71b646a06cd736d61db115e9570d986867b94704ad"
+    },
+    {
+      "bytes": 3704,
+      "gitBlobID": "04f2930342f772ac0ab7070363caaf3dd3eef2ce",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/review-preflight-addendum.json",
+      "sha256": "5c1b41b70b58a853da9437c03ffc7a7e59cd5c63e6db656607a57b6e779c00e0"
+    },
+    {
+      "bytes": 7582,
+      "gitBlobID": "0f139d20dfef1712560bc31d4760278e82088784",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/snapshot-origin.json",
+      "sha256": "3cf27cfb09417c69a82e8514389c5dbd94917fcf7651d0256fc16b1a7f8c0335"
+    },
+    {
+      "bytes": 2358,
+      "gitBlobID": "fc0e4018a84e55492d30d2e40541e132f01b4a61",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-qualification.json",
+      "sha256": "ff7fc1977973278aeb059c0e7d008bb7e7a041bc10675d319abeaadaf32725c6"
+    },
+    {
+      "bytes": 1602,
+      "gitBlobID": "85bc286560617fa62bd6d3f5a1e66c2db807fc42",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/closed/r3-snapshot-review-manifest.json",
+      "sha256": "d1e76053139664a2efb1185227686425fd47446da8ac8f7e67777c98bb065b68"
+    },
+    {
+      "bytes": 19268,
+      "gitBlobID": "d20ee815ba8e9530ea9193719b0d724f237819ff",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/closed/r3-snapshot-source-review.json",
+      "sha256": "5d06c8a9c8bff4585dc9dec41b613c8dbb85a0ae0d7be938bd17a0e26bbff156"
+    },
+    {
+      "bytes": 2978,
+      "gitBlobID": "4a6a17c37b774102205efb65645384fe02a74176",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/r3-source-read-observations/declared-binding-comparison.json",
+      "sha256": "fdf2c79f039340fa4c919f225715da2f0ccf7dcc1d90d7db7385d3b712c55066"
+    },
+    {
+      "bytes": 20081,
+      "gitBlobID": "bfd34e5e2aca35828074eaa4241e39bcbcbb5d45",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/r3-source-read-observations/frozen-delta.json",
+      "sha256": "815502477325b537b90a6c2176467d34e0a6bef877e53f5f4e72e95b45686332"
+    },
+    {
+      "bytes": 7395,
+      "gitBlobID": "495a1c26f2a6e47d25e7caf37600419f0d61ba9f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/r3-source-read-observations/gate-functions.json",
+      "sha256": "7bd3387f5877e00d8bfde51c9fd42005ef78eb8e4d598e785f9477c1ca273017"
+    },
+    {
+      "bytes": 2555,
+      "gitBlobID": "78eef2a865c189735b3c37074d1b4d734ee44f7e",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/r3-source-read-observations/metadata-peer-summary.json",
+      "sha256": "b24e42f49616ea2df7c4b532e1cc67f1b7f12da8552194c54925e75d533564ba"
+    },
+    {
+      "bytes": 7179,
+      "gitBlobID": "bbc5ddf540f45f6e72d31e13583504eeff01c985",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/r3-source-read-observations/peer-closure.json",
+      "sha256": "fe8faa8938e845284f0b18d808ce58e02258a2a34d735ec63bc9b9b91b6cb396"
+    },
+    {
+      "bytes": 4819,
+      "gitBlobID": "6a5d0edd4fe127e793b1ff6f31931bf85845be2d",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/r3-source-read-observations/prior-summary-binding.json",
+      "sha256": "06be060ebc013ee8a66b13eb1e867e309d770587ea6a05c80712e62f99474f15"
+    },
+    {
+      "bytes": 23292,
+      "gitBlobID": "debc003ea3119e0135b13151a48fef77436b3176",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/snapshot-r3/source-review/r3-source-read-observations/snapshot-binding.json",
+      "sha256": "279bdddaada8b8b9f246449122f4a1ddd8081e1fba5ac5f946d06eef5d5efc10"
+    },
+    {
+      "bytes": 981,
+      "gitBlobID": "d704aa2b6c47d2c834d29cabeb4c96d1ffc751db",
+      "path": "docs/runtime/linux/publication-1818-20261208/README.md",
+      "sha256": "a45b7ca6fea2cc73b16091c56b59e331c184ce13863bd50770fb1a2f791dadcd"
+    },
+    {
+      "bytes": 815,
+      "gitBlobID": "af1f86d4996bfdcc0ab104bda354cfe7b5962a44",
+      "path": "docs/runtime/linux/publication-1818-20261208/first-wrapper-notification.json",
+      "sha256": "98520bc9aa5593b6c1ff9e172e964f31809fb49696fa3e47763fc7e150d2ec74"
+    },
+    {
+      "bytes": 1684,
+      "gitBlobID": "d8a39c1a51787361878f2b08e9e819595af40923",
+      "path": "docs/runtime/linux/publication-1818-20261208/manifest.json",
+      "sha256": "2f0c41a0bd8ceb1ba24a72e9d365bbfc0010baa7c42c7c07990a5bfee94dd49e"
+    },
+    {
+      "bytes": 21217,
+      "gitBlobID": "e8a37d692227a921b08af35d25c4e9b5849735eb",
+      "path": "docs/runtime/linux/publication-1818-20261208/pr-after.json",
+      "sha256": "04fb7aaf0ad907eaa61a4e30ba43dbfaafe453e1da91cd6e0f643aa31acd0eff"
+    },
+    {
+      "bytes": 4676,
+      "gitBlobID": "d8e2b7a0be7f36ba8d95e2ea90302b1153ecb593",
+      "path": "docs/runtime/linux/publication-1818-20261208/pr-body.md",
+      "sha256": "c920d9145ce7f7131a7de7a4330d8a48fd457e248754b4884dd6e4eb507e7608"
+    },
+    {
+      "bytes": 21218,
+      "gitBlobID": "748ee89233c1d5d234cd8d88013fa0c2fd4dda3c",
+      "path": "docs/runtime/linux/publication-1818-20261208/pr-readback.json",
+      "sha256": "6f4fbc0cccfa021dde928232f97f217240105b4b7b20ad546ae6a00d8603865a"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/publication-1818-20261208/pr-readback.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/publication-1818-20261208/pr-update.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 160,
+      "gitBlobID": "cb31b245c2700dd9785cd3034b857826300132e8",
+      "path": "docs/runtime/linux/publication-1818-20261208/push.stderr",
+      "sha256": "8bcd2fdda7093cfcce3dd859bce60e19ef8a53592f0f5475fff2daa2bfcd00ea"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/publication-1818-20261208/push.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 93,
+      "gitBlobID": "fa0164b488bb066564fa4327f090789982bd0dca",
+      "path": "docs/runtime/linux/publication-1818-20261208/remote-before.txt",
+      "sha256": "7fc5d99f04c9f9bcae988818cf453d981e3dbe3b825449c89e89f3db45b7dbe3"
+    },
+    {
+      "bytes": 93,
+      "gitBlobID": "7658f02cbd3bcdff7acb864e6aa597f040288442",
+      "path": "docs/runtime/linux/publication-1818-20261208/remote-readback.txt",
+      "sha256": "da7796016256c5e891de8a5b620bcf7c5421ea2e17a918ed884aeb3353e35462"
+    },
+    {
+      "bytes": 775,
+      "gitBlobID": "cb536c4c69c4d0c6061da824b38bf44e615b1245",
+      "path": "docs/runtime/linux/upstream-activation-readiness-current-20261208/README.md",
+      "sha256": "2867f6c6ba2e5e3ed89729d87ef3b0f915b17da4f623332fdfeec1c09359b1e5"
+    },
+    {
+      "bytes": 326,
+      "gitBlobID": "df66855f16f6329c2ab6951d27c287abef437afb",
+      "path": "docs/runtime/linux/upstream-activation-readiness-current-20261208/manifest.json",
+      "sha256": "a2a0e9e012cb6635c8e8d44bdb123626328f8c6b4a238b9ffa7bb47e547c2f59"
+    },
+    {
+      "bytes": 814,
+      "gitBlobID": "58a73f941348a87fa9d4bff11842ea884d2c0af5",
+      "path": "docs/runtime/linux/upstream-activation-readiness-current-20261208/readiness.json",
+      "sha256": "88c8e4c2dc6a2f2cb5b17ebf4e0c457ad3fab67b44edd2dfb92e2cc9e01b8e54"
+    },
+    {
+      "bytes": 1978,
+      "gitBlobID": "85f3d33fb01ff4992b376c2c0e43b451acda63a7",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/README.md",
+      "sha256": "dd0c1fa4ec7ea0f5264100ce86d752a5fb530dc28c9e019aee1544f44818bc8e"
+    },
+    {
+      "bytes": 2291,
+      "gitBlobID": "4d43ba864711d19c6a91de4c349285c74335f3cd",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/controls.json",
+      "sha256": "0b54a181f05f2d8b98a21610781295a0c398a3242a0e30f9b005ae85527206cd"
+    },
+    {
+      "bytes": 303,
+      "gitBlobID": "7803730f90ba5dd0e5dceda5a1d45e011ed4c604",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/controls.stderr",
+      "sha256": "9c580b25460008571b6603b32015f6a05b991775563851c132521d93919dd3d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1931,
+      "gitBlobID": "5ec0046f711d870c63fc85a70e5e93f07fa1fde3",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/delta.patch",
+      "sha256": "ab0f31f7477edeed9fff39e22978e185ff464f628e31ea04ab622cb57be80736"
+    },
+    {
+      "bytes": 2189,
+      "gitBlobID": "2457924dc8f379b514bc666de0cb8578429eb497",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/manifest.json",
+      "sha256": "dd31cc648c1f95effc62ba0383eb50220ac0a49a90ef2660b011c41910908dd3"
+    },
+    {
+      "bytes": 12230,
+      "gitBlobID": "ff372368a9f3b33f358aaff6502738fb2bd7e5aa",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/source-binding.json",
+      "sha256": "8b8f61e0dc963cf71f7a160456fd6d8ae6fccbb8d707dea1cff3c5c93beee8e3"
+    },
+    {
+      "bytes": 5140,
+      "gitBlobID": "ff756d6a0b8a3434e5171d8f5b2b9afa4790435f",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/staging-observation.json",
+      "sha256": "7e6b7b25e9fec0a13236191209ac50d4f1ee6960763591a29fd1e7bb79738a39"
+    },
+    {
+      "bytes": 1826,
+      "gitBlobID": "b117ac10e9a940d3d972cf1ce64d6afa3c8a7ab4",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/README.md",
+      "sha256": "e2c6eac74ac3bd65fff5e6615f7db33bbdc8ab5a5ab7b8464c31eb1a9db4d6fb"
+    },
+    {
+      "bytes": 2531,
+      "gitBlobID": "9a676b6e2152b9f199c7b75b344f4af1d78f8218",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/controls.json",
+      "sha256": "0d05c921cb074c136c3177c3fd68588ffc0fdae4e99a7e0de6675085f6b3817e"
+    },
+    {
+      "bytes": 303,
+      "gitBlobID": "0735e87df6bea9d47d39ede00f2a0f772265d825",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/controls.stderr",
+      "sha256": "8b80c4fc127911b23e2b00146a3047f016ae79caa88d449acb354428bb4d3fc8"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1931,
+      "gitBlobID": "ef20400a6061611928d0df03603e8cafc07c9a1e",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/delta.patch",
+      "sha256": "24ba94009f8f42945826f9c35212afb402b90e9c91c491ba33a30f9e7fd79527"
+    },
+    {
+      "bytes": 1955,
+      "gitBlobID": "67e484646d6af118ea2be37cb7dd88c700b3909d",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/manifest.json",
+      "sha256": "9cd876f3d4702c40ac8d8c3e24237974153cc0945ab1f3b92bd0436272872656"
+    },
+    {
+      "bytes": 7403,
+      "gitBlobID": "44ceddf319dedeaa3d88075948a516ccca161458",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/source-binding.json",
+      "sha256": "f11361e0ef30ef89abc8cc57ba8c0e64a623ea9873eb7509e93156d753190604"
+    },
+    {
+      "bytes": 3455,
+      "gitBlobID": "5a10a1dfa3f81a0f97e97b3efc380adc4518cd87",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/README.md",
+      "sha256": "04faa6da37994f0c9ee6423400e4e18445c155763a0d7887f022b7152a24f894"
+    },
+    {
+      "bytes": 3599,
+      "gitBlobID": "65d770cd7de3fc799266c440aaf9e1da6a825e1c",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/controls.json",
+      "sha256": "c6aede9f83b18c13b8b4a6847e2c16edfb02de21f1c2b21b37b3b4a776b8f84c"
+    },
+    {
+      "bytes": 407,
+      "gitBlobID": "04c876e66c5195aa96f24eb0033c0e898fec8ff5",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/controls.stderr",
+      "sha256": "6cd65969cbaf2258e891dbab74c20a0e3ed4e7bb27539f6015810ecf2de0e136"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5601,
+      "gitBlobID": "7bff40840ddcd9d0463aa52af6620e9e50c0385f",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/delta.patch",
+      "sha256": "fffec7be795f96fe1fa67ba014808e943ce0be6a01baebe599bb0c633286c7c1"
+    },
+    {
+      "bytes": 1242,
+      "gitBlobID": "44607c679cd8a855d666f145705cd40e2f041f0a",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/format-observation.json",
+      "sha256": "32b9c8abe78956837666605e28219c11512a6000e726b6b462c50ec76205586e"
+    },
+    {
+      "bytes": 2396,
+      "gitBlobID": "e74444d4761bf57ef6baf2881106e85301dd2f43",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/manifest.json",
+      "sha256": "efe757afcc8282415ec0744720dc215d10589f9e1af70aedbc1ad8ba6bc3630a"
+    },
+    {
+      "bytes": 23097,
+      "gitBlobID": "e63b86b60233b46f5db9c468893fd4fde3791efd",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/source-binding.json",
+      "sha256": "34e6ad8bc76d282d087ab3c4bba919e43ac553e3b2be6e2fdaa7c7d421f48f45"
+    },
+    {
+      "bytes": 12516,
+      "gitBlobID": "6bf074ecfb479509685acbbb0a70fbdefaf12ec7",
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility44/validate_and_run_once.py",
+      "sha256": "15a673328e2a1ff17c81bfbb3767311eae6910d5b14c8230dbee60e537264cfc"
+    }
+  ],
+  "head": "d5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8",
+  "oldBodySHA256": "c920d9145ce7f7131a7de7a4330d8a48fd457e248754b4884dd6e4eb507e7608",
+  "oldPublishedHead": "78c02c977cd34a7534c4a750001648684dc178f5",
+  "privateAncestorAbsent": true,
+  "published": false,
+  "schema": 1,
+  "subsequentObservedRuntimeSummarySHA256": "f56957342c9747aec6ec4d28dbeb5fa7621873baf4d08115fa1ef1d05a768716"
+}

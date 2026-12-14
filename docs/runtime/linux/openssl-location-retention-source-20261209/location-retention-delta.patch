@@ -1,0 +1,42 @@
+--- original/collect
++++ location-retention/collect
+@@ -28,6 +28,39 @@
+                            'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
+                            'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
+                            'redirectsFollowed': 0, 'entityBytesOnlyNotHTTPFraming': True}
++        # Retain Location evidence privately; it never selects a request target.
++        location_values = [v for k, v in headers if k.lower() == 'location']
++        location_bytes = [value.encode('utf-8') for value in location_values]
++        location_identities = [
++            {'index': index, 'bytes': len(value), 'sha256': sha(value)}
++            for index, value in enumerate(location_bytes)]
++        location_trace = {
++            'schema': 1, 'privateOnly': True, 'responseStatus': response.status,
++            'locationFieldCount': len(location_values),
++            'maximumLocationValueBytes': LOCATION_CAP,
++            'valueEncoding': 'UTF-8 of each unchanged HTTPResponse.getheaders() value; not HTTP wire bytes',
++            'fieldIdentities': location_identities, 'completeValueRetained': False,
++            'destinationParsedNormalizedOrContacted': False,
++            'redirectsFollowed': 0, 'priorLocationValueInferred': False}
++        if not location_values:
++            location_trace['outcome'] = 'NO_LOCATION_FIELD'
++        elif len(location_values) != 1:
++            location_trace['outcome'] = 'MULTIPLE_LOCATION_FIELDS_VALUES_NOT_RETAINED'
++        elif len(location_bytes[0]) > LOCATION_CAP:
++            location_trace['outcome'] = 'SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED'
++        else:
++            location_trace['outcome'] = 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'
++            location_trace['completeValueRetained'] = True
++            location_trace['privateLocationValue'] = location_values[0]
++        receipt['locationEvidenceIdentity'] = dict(
++            write_json(OUTPUT / 'location-evidence.private.json', location_trace),
++            logicalName='location-evidence.private.json', privateOnly=True)
++        receipt['locationEvidenceSummary'] = {
++            key: location_trace[key]
++            for key in ('responseStatus', 'locationFieldCount', 'maximumLocationValueBytes',
++                        'outcome', 'completeValueRetained')}
++        if len(location_identities) == 1:
++            receipt['locationEvidenceSummary']['singleFieldIdentity'] = location_identities[0]
+         lengths = [v for k, v in headers if k.lower() == 'content-length']
+         require(len(lengths) <= 1, 'ambiguous HTTP content length')
+         length = int(lengths[0]) if lengths else None

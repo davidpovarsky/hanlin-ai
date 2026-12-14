@@ -1,0 +1,101 @@
+{
+  "correctedSourceManifest": {
+    "bytes": 5827,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-ff770f81/docs/runtime/linux/gnu-remote12-source-20261209/manifest.json",
+    "sha256": "bc2c6b175e3cf6f6eb0a2988cc43c3ad45792c70835b3f6757fe3c648f80130d"
+  },
+  "predecessor": {
+    "originalLineage": [
+      {
+        "label": "UNIT6",
+        "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+      },
+      {
+        "label": "Node1",
+        "sha256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe"
+      },
+      {
+        "label": "KEY18",
+        "sha256": "c3af8730f85103d9ccba49c2d010a53e113805567a0ae4ae5c701b469f337ac6"
+      }
+    ],
+    "originalReviewBinding": "INDEPENDENT_REVIEW_PENDING_NOT_AUTHORIZATION",
+    "preservedUnmodified": true,
+    "publicManifest": {
+      "bytes": 902,
+      "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/public/manifest.json",
+      "sha256": "6c3a28b7f4d853c46f3321942db2acd58f7f973dd24698f04b179dac07a44ec5"
+    },
+    "publicPayloads": [
+      {
+        "bytes": 1555,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/public/README.md",
+        "sha256": "0f71739be5b2451471eb8e4b88acccecb0c0bf0034b74a7c7eb4e23679d55ffb"
+      },
+      {
+        "bytes": 8354,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/public/identity-substitutions.json",
+        "sha256": "e40cf9955d460dc5dd8aebc28269ee27c514c9128dd2d01ed8cdec24f6e83dea"
+      },
+      {
+        "bytes": 2017,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/public/plan.json",
+        "sha256": "f32f4602e0d0062e376d1bf6e519ce9b5225f07040be4f511ec7b481bfb96d96"
+      },
+      {
+        "bytes": 3208,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/public/preparation.json",
+        "sha256": "a7dd81d7766eaaac7fb99b13e20bc07b568076d4182946c6479642e39ccd741f"
+      },
+      {
+        "bytes": 1031,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/public/reuse-proof.json",
+        "sha256": "f2ae1f11d060e88fb4be42b4618c23a0f56d636c6a830300a903f45fa59e4788"
+      }
+    ],
+    "root": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81",
+    "sourceCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe"
+  },
+  "schema": 1,
+  "sourceAuditRepeated": false,
+  "sourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+  "sourceInputs": [
+    {
+      "collector": {
+        "bytes": 46798,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-ff770f81/docs/runtime/linux/gnu-remote12-source-20261209/bash9/collect_raw_text.py",
+        "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+      },
+      "profile": "bash9",
+      "specification": {
+        "bytes": 16072,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-ff770f81/docs/runtime/linux/gnu-remote12-source-20261209/bash9/specification.json",
+        "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+      }
+    },
+    {
+      "collector": {
+        "bytes": 43462,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-ff770f81/docs/runtime/linux/gnu-remote12-source-20261209/readline3/collect_raw_text.py",
+        "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
+      },
+      "profile": "readline3",
+      "specification": {
+        "bytes": 12230,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-ff770f81/docs/runtime/linux/gnu-remote12-source-20261209/readline3/specification.json",
+        "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+      }
+    }
+  ],
+  "sourceReview": {
+    "bytes": 9029,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-review-ff770f81/closed/gnu-remote12-source-review.json",
+    "sha256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6"
+  },
+  "sourceReviewManifest": {
+    "bytes": 1682,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-review-ff770f81/closed/manifest.json",
+    "sha256": "b4eb251bd4b30458bfe6ebccff9abd2e25ee3317bee12d5edb86f7a6d9bcfb51"
+  },
+  "sourceReviewReadAsFrozenBytes": true
+}

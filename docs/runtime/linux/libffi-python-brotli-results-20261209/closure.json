@@ -1,0 +1,277 @@
+{
+  "G0Approved": false,
+  "allThreeSavedRootCloseoutsBound": true,
+  "archiveOperations": 0,
+  "attempts": [
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 3,
+      "collectorSeconds": 0.6669277499999999,
+      "collectorStatus": "ALL_3_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "decodedBytes": 5693,
+      "dispatch": {
+        "bytes": 1967,
+        "sha256": "b168d7acf41fcd2421f0c842dc4e15dbe9bffe02e45e6f04a4a9c68894d1513b"
+      },
+      "httpRequests": 3,
+      "jobID": "job_6d54c53c2735",
+      "normalLeaderReaped": true,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originalCaptureManifest": {
+        "bytes": 3824,
+        "sha256": "2fc23c9b261d529ec9808514a284c0ea5df2578c7308c3522a7335704686f1e6"
+      },
+      "originalCapturePayloadCount": 19,
+      "outerFinishedUTC": "2026-12-09T01:36:49.297533+00:00",
+      "outerSeconds": 0.938994792,
+      "outerStartedUTC": "2026-12-09T01:36:48.358399+00:00",
+      "pid": 10443,
+      "profile": "libffi",
+      "profileQualified": true,
+      "rawResponseBytes": 9065,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "savedLaterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "savedRootCloseout": {
+        "bytes": 996,
+        "sha256": "f5b85fbd7de6751f3de4fd1230ca569becbbc3c877243e1ad0218859869553f4"
+      },
+      "savedRootCloseoutUTC": "2026-12-09T01:38:16.011884+00:00",
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 1.23,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collect_support.py",
+        "sha256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04"
+      },
+      "sourceScope": {
+        "bytes": 5104,
+        "gitBlobID": "bdc52a65f0523951aec68e0345eca7158185fe95",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/source-scope.json",
+        "sha256": "ee2c030d97acd26cd7e58271b5a47ce716ee754de832be48b8ea6e0b0d842250"
+      },
+      "specification": {
+        "bytes": 2478,
+        "gitBlobID": "a505f85d69cfc4b3ad9a5609c1bc3270168d8153",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/specification.json",
+        "sha256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+      },
+      "summary": {
+        "bytes": 4134,
+        "sha256": "157749622e779ebe29cdf89b45e6d756ede1188ebff2fdb0766939294ae28f78"
+      },
+      "terminal": {
+        "bytes": 2585,
+        "sha256": "36e9b85107ab68697e0170ba9d6919c29db5eae68ea5dd0478f1ff2a98ce9e44"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 3,
+      "collectorSeconds": 1.192650916,
+      "collectorStatus": "ALL_3_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "decodedBytes": 2812,
+      "dispatch": {
+        "bytes": 1970,
+        "sha256": "226fc914cde01ff3478be10fd03ebfeff2e756dafeb43a3e6412fc22e5766030"
+      },
+      "httpRequests": 3,
+      "jobID": "job_02f877da366d",
+      "normalLeaderReaped": true,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originalCaptureManifest": {
+        "bytes": 3517,
+        "sha256": "850d83ed42a96ee13646f0dd1332baecf7266afd0449057fc68392f03301f319"
+      },
+      "originalCapturePayloadCount": 19,
+      "outerFinishedUTC": "2026-12-09T01:38:22.355140+00:00",
+      "outerSeconds": 1.495202875,
+      "outerStartedUTC": "2026-12-09T01:38:20.859886+00:00",
+      "pid": 11443,
+      "profile": "python3",
+      "profileQualified": true,
+      "rawResponseBytes": 5101,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "savedLaterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "savedRootCloseout": {
+        "bytes": 990,
+        "sha256": "cb0c72a3c16f91c21cc83d5559c15681bf8d1b08f9cdad2ac734bf3c7ef5a82d"
+      },
+      "savedRootCloseoutUTC": "2026-12-09T01:39:30.083904+00:00",
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 1.73,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collect_support.py",
+        "sha256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311"
+      },
+      "sourceScope": {
+        "bytes": 5452,
+        "gitBlobID": "284e963ac2dff727b46905f25568a838c55a3a1b",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/source-scope.json",
+        "sha256": "45b7eecf288047e17d981f67379e7feaadb17257a6bbf1b04fe9d427346b0ead"
+      },
+      "specification": {
+        "bytes": 2303,
+        "gitBlobID": "87a3dff417b0fa01dce0e2eee50ebe6c1ea523a8",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/specification.json",
+        "sha256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+      },
+      "summary": {
+        "bytes": 3888,
+        "sha256": "d431a06d7e5c49fe1a516c3541d8a57d741c7feb1d5fd1749b741c820a85051a"
+      },
+      "terminal": {
+        "bytes": 2588,
+        "sha256": "6020c4151ddc9f54947350b63b818a06a450e8da2bf1396947aeb5fe060b1d56"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 2,
+      "collectorSeconds": 0.564467417,
+      "collectorStatus": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "decodedBytes": 3104,
+      "dispatch": {
+        "bytes": 1967,
+        "sha256": "14bdb9860c592542ef65ff77458f5ec544243e9c5119617a782cb5d3e102a863"
+      },
+      "httpRequests": 2,
+      "jobID": "job_47d863a029da",
+      "normalLeaderReaped": true,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originalCaptureManifest": {
+        "bytes": 2592,
+        "sha256": "a09d2ada7ab8625c3177254bd502e2264ff168bfb434ba60820954b1fb1e7664"
+      },
+      "originalCapturePayloadCount": 14,
+      "outerFinishedUTC": "2026-12-09T01:39:35.695361+00:00",
+      "outerSeconds": 0.950807208,
+      "outerStartedUTC": "2026-12-09T01:39:34.744580+00:00",
+      "pid": 11607,
+      "profile": "brotli",
+      "profileQualified": true,
+      "rawResponseBytes": 5038,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "savedLaterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "savedRootCloseout": {
+        "bytes": 989,
+        "sha256": "e91529c21326ed5d3a58b13728c09ce8b75a11eeea462dc20b2bf04bb0db43be"
+      },
+      "savedRootCloseoutUTC": "2026-12-09T01:40:26.148098+00:00",
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 1.12,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py",
+        "sha256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5"
+      },
+      "sourceScope": {
+        "bytes": 4282,
+        "gitBlobID": "a2830af1480febe62faaf43d7f40185417310615",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/source-scope.json",
+        "sha256": "81a03c54bd55b3e9b187b9e440cdb7d41fd66d95ab3f72c63e42475307fa9acd"
+      },
+      "specification": {
+        "bytes": 1750,
+        "gitBlobID": "57f24994ae0f9bd801b230e47e67993df97bbec5",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/specification.json",
+        "sha256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+      },
+      "summary": {
+        "bytes": 2918,
+        "sha256": "b9db0c7693dfbef13d29bd55a2449c6ec240cc20fe53a919e5d3786ab78edf59"
+      },
+      "terminal": {
+        "bytes": 2585,
+        "sha256": "d5276cdd3688b4edcdbcb3d8425cf39e6f885d3d2de992032ee3ec9c06c67975"
+      }
+    }
+  ],
+  "canonicalPayloadReferences": 12,
+  "canonicalRootCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+  "cleanupScope": "Original normal leader reap and root saved later numeric PID absence/tmp-empty records only; no live query or arbitrary descendant/host clearance.",
+  "closedAtUTC": "2026-12-09T01:46:40.532573+00:00",
+  "collectorOrJobReplays": 0,
+  "completeCorrespondingSource": false,
+  "decodedOriginalSourceTextBytes": 11609,
+  "distributionAllowed": false,
+  "legalClearance": false,
+  "newDistinctLiteralRows": 8,
+  "originalCaptureManifestPayloadsVerified": 52,
+  "packageOrNativeExecutions": 0,
+  "privateCustody": {
+    "bytes": 24495,
+    "path": "/Users/m1/builds/hanlin-linux-runtime-local-results-ff770f81/private-custody.json",
+    "sha256": "caaea84b87a27c836c56280af65230dc7b80bffcfd978bd94d0a654da48fe56d"
+  },
+  "productAcceptance": false,
+  "publicRawTextCopies": 67,
+  "rawAPIResponseBytes": 19204,
+  "rootAuthorization": {
+    "bytes": 1015,
+    "gitBlobID": "c536ab02e1c486d2e918504bcb7098b7e39b387e",
+    "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation/root-authorization.json",
+    "sha256": "04e9dd3a6726af6625159872b324276d6b833eb833315eba732f51d83ac7a941"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "savedSerialOrderVerified": true,
+  "schema": 1,
+  "securityBehaviorOrReproducerExecuted": false,
+  "securityClearance": false,
+  "signatureVerifications": 0,
+  "sourceBatch": {
+    "bytes": 6521,
+    "gitBlobID": "29677c9a11a7437cf9904d23a31b79d785e9906d",
+    "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/batch-plan.json",
+    "sha256": "6333a58e17bfd39939f5d5b8fb39ab9cb5b66d0bc1c825c11621b53e177bd9fd"
+  },
+  "sourceCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "sourceHeadersNoticesAndAttribution": "All eight original decoded text files are retained byte-for-byte, together with original API bodies and authentication records; no semantic or security behavior analysis.",
+  "sourcePatchesApplied": false,
+  "sourceReview": {
+    "bytes": 45629,
+    "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+    "gitBlobID": "d4e943bafa2b35d7e1fd717b40628f7a83692f14",
+    "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/source-review/source-review.json",
+    "sha256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e"
+  },
+  "sourceShellEvaluated": false,
+  "status": "ALL_EIGHT_EXACT_ORIGINAL_LOCAL_INPUT_RECORDS_BOUND",
+  "testsExecuted": 0
+}

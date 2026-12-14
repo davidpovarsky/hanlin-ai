@@ -1,0 +1,41 @@
+{
+  "kind": "EXPLICIT_PUBLIC_PROJECTION_NOT_ORIGINAL_RAW_BYTES",
+  "projection": {
+    "knownDescendantCount": 0,
+    "limits": {
+      "build_deadline_seconds": 180,
+      "build_jobs": 2,
+      "maximum_owned_allocated_bytes": 2147483648,
+      "maximum_owned_group_rss_bytes": 4294967296,
+      "maximum_raw_log_bytes": 33554432,
+      "minimum_host_free_disk_bytes": 6442450944,
+      "minimum_memory_pressure_free_percent": 20,
+      "nice": 19,
+      "root_archive_reservation_bytes": 0,
+      "runtime_deadline_seconds": 180,
+      "sample_seconds": 1
+    },
+    "maximumObservedOwnedAllocatedBytes": 36864,
+    "maximumObservedSampledGroupRSSBytes": 32768,
+    "memorySamples": [
+      {
+        "at": "2026-12-09T03:13:46.472082+00:00",
+        "freePercent": 71
+      }
+    ],
+    "minimumObservedFreeDiskBytes": 12919189504,
+    "reason": null,
+    "sampledLeaderIdentitySHA256": "4c560af7435ad77de47d47a7c716ecdd1647b78271794b5c6fe3f44717714228",
+    "sampledProcessIdentity": "One test-runner leader; exact PID/PPID/PGID/start/command retained privately.",
+    "samples": 2,
+    "samples_sha256": "544d05756d8f5e3cb27c9a98da09e6e5800ad258aad6520bf5b259433b2e0490",
+    "thread_closed": true
+  },
+  "rawSource": {
+    "bytes": 1025,
+    "originalPath": "/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1/receipts/g4-node-mcp-event-stream-lifetime-resource-summary.json",
+    "privateSnapshotPath": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/private/snapshot/receipts/g4-node-mcp-event-stream-lifetime-resource-summary.json",
+    "sha256": "4fd82cbd67c212ebf2abd58462e510cb17f5640a4e754fd4a23e63cd4bc8257c"
+  },
+  "schema": 1
+}

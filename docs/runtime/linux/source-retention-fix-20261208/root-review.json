@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "observedAtUTC": "2026-12-08T15:10:29.128160+00:00",
+  "reviewedCommit": "bda7c6f40cf144b187f02affd580de48e4b2096e",
+  "status": "PASS_SCOPED_FUTURE_RETENTION_REVIEW",
+  "helperSHA256": "c29a615b301bf7a0be78ff183f58e936f435664ab3cbc15ab4de56fd5ffba83c",
+  "testSourceSHA256": "e1d147bc85a6d8c6a919a9f939c7c399fd129a62794cbbacc275f6563a96d03c",
+  "reviewScope": [
+    "all proposed helper/test changes",
+    "existing digest/safe_file/copy_file semantics",
+    "native-stage retention call and failure propagation",
+    "8 focused controls and exact6actual-table byte validation receipt"
+  ],
+  "findings": [],
+  "limits": [
+    "Owned single-writer evidence output; no hostile concurrent-filesystem race guarantee",
+    "Future helper not claimed as executed by current0804 source producer",
+    "No repeated focused suite, compiler, guest or hosted job"
+  ],
+  "duplicateTestsExecuted": false,
+  "historicalExecutedHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc"
+}

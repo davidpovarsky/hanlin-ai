@@ -1,0 +1,123 @@
+{
+  "absoluteDeltaOperand": {
+    "duplicateReviewOrDeltaBundleNotRequired": true,
+    "expressionShapeUnchanged": true,
+    "fixedAbsoluteOperandSelected": true,
+    "pointsToFrozenSourceDeltaIdentity": "42f1688db2c25605d3896cec7f3a6896a66d52be3d2c4663aed4a4c46f0108fa",
+    "standardPurePathSemanticsVerifiedWithoutFilesystemProbe": true
+  },
+  "allOriginalNonStringLiteralsUnchanged": true,
+  "argvExpressionByteEqual": true,
+  "argvExpressionSHA256": "23c3b93bce990ddcc7901d9e390b30a8b06a123b5a3a4cbd533826710a603dd8",
+  "boundOuterSHA256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf",
+  "changedLiteralLocations": [
+    {
+      "afterSHA256": "f9f99438b5883175e7fa023875a95d6c0dd292c36094884a17cb3209bea6cc28",
+      "beforeSHA256": "ef0611efb01c557791c30d2686212afeb034797407be7a2be46f02c671425ffe",
+      "originalLine": 5,
+      "successorLine": 5
+    },
+    {
+      "afterSHA256": "105c0692a60ebf3f4800b45bd2cc1855084d29c652cc36b1ffb5f3b29ddd3132",
+      "beforeSHA256": "8006de19d7c6acfa59d20025e114afca1e7128578469b224a7af7ffd3a34cf32",
+      "originalLine": 6,
+      "successorLine": 6
+    },
+    {
+      "afterSHA256": "51bb99d593a8882dd1abc7625b8cd6151b8116830622fba54171af624b3b1294",
+      "beforeSHA256": "ebc8dbd49527bea66425afb3c249e06e7c5588beb22aad6b800e3b1434ae5022",
+      "originalLine": 7,
+      "successorLine": 7
+    },
+    {
+      "afterSHA256": "4a6bc69a8694d727f22f34e994d5e9e4392831b8dfb58974823a880ab01313dc",
+      "beforeSHA256": "6e587bf76cb746856e382c503dfbcc88fb3cb2245ca96e28b7d8fecd9fd5e520",
+      "originalLine": 2,
+      "successorLine": 2
+    },
+    {
+      "afterSHA256": "1a45665e0e69eb1d0d257a026f4bebf43e0527eb43ab994e5c1bb2825635cb55",
+      "beforeSHA256": "a3f2a9762e11dd452f1f351f70545c3e165dfff32de853155f710666c016e9b4",
+      "originalLine": 3,
+      "successorLine": 3
+    },
+    {
+      "afterSHA256": "4f58a6adb4fef1aeba91b78cd36bd39fe2680925f6e9502187e4743af407789b",
+      "beforeSHA256": "b5a54b52fe9f6c8deff5062a8e6a28e205c22ba88c23bea3c769c39395543097",
+      "originalLine": 8,
+      "successorLine": 8
+    },
+    {
+      "afterSHA256": "98b8988c3b0e4c9446c80f53c383385cf02731eafe60a20c8d130bdcb18ac3bb",
+      "beforeSHA256": "d56febb3686c3d347db7df32c9927e27dd1225224f53ee498c2adb6b0db0132f",
+      "originalLine": 9,
+      "successorLine": 9
+    },
+    {
+      "afterSHA256": "cb99391b81514c55156b0e846fcbea36e60339fcac51a0ab7d655460a29666b2",
+      "beforeSHA256": "d0c097640732ce42cebe2c4336a9f9e1eabf13c15d2c27b2c39a49e3b8fbcbf2",
+      "originalLine": 10,
+      "successorLine": 10
+    },
+    {
+      "afterSHA256": "bf007ab87f6e432c733b6da321348ad1fc5ee53e6276db0ffac03060593effda",
+      "beforeSHA256": "b30d2d9bbd7d76d94d2cefe711c92f0b27b71a70ac039e3039c2b921fcdf760e",
+      "originalLine": 11,
+      "successorLine": 11
+    },
+    {
+      "afterSHA256": "d82b00690c8fb9f387785b33940bbf98546d2a8e1f211d51c36f2bae25f4c7aa",
+      "beforeSHA256": "95dfdc4e2c1c583086f19a2f8a59362485e6221bcde2de6909ac4e4da226653e",
+      "originalLine": 14,
+      "successorLine": 14
+    },
+    {
+      "afterSHA256": "1ed45cd828e2947ed89aea28727f062042fa78a8e1f0717fd14fe6e688832b38",
+      "beforeSHA256": "7fabb1a89d5f202559001966df24b4389ebd9e346efb0a10c7e8d33be6cbf505",
+      "originalLine": 15,
+      "successorLine": 15
+    },
+    {
+      "afterSHA256": "bef6f00208086ffb38568a9bfd46268c45360cdd1b608907598cdcd75d22db46",
+      "beforeSHA256": "d4815da99c3367010bc8a6cdf117cf0330d18f8a99aba1602283ab0529a5863e",
+      "originalLine": 31,
+      "successorLine": 31
+    },
+    {
+      "afterSHA256": "d82b00690c8fb9f387785b33940bbf98546d2a8e1f211d51c36f2bae25f4c7aa",
+      "beforeSHA256": "95dfdc4e2c1c583086f19a2f8a59362485e6221bcde2de6909ac4e4da226653e",
+      "originalLine": 31,
+      "successorLine": 31
+    }
+  ],
+  "changedStringLiteralSites": 13,
+  "completeExecutionCleanupSuffixByteEqual": true,
+  "completeInverseRestoresOriginalBytes": true,
+  "controlFlowPreserved": [
+    "owned new session and process group",
+    "600-second child wait",
+    "TERM 10 then KILL 5 grace on that owned group",
+    "original result and stream identity retention",
+    "original leader-exit and timeout-based return decision",
+    "zero retry"
+  ],
+  "environmentExpressionByteEqual": true,
+  "environmentExpressionSHA256": "c5dc3feeb6d05416cb40d8a512c0c4a9bb696e2d10bde6f652c60169708ade4f",
+  "fixedBindings": 12,
+  "formattingAndOriginalEscapesPreserved": true,
+  "importsASTEqual": true,
+  "newFunctionsClassesImports": 0,
+  "noClaimOfCompleteDescendantClearanceOrHard600SecondsIncludingGrace": true,
+  "noTargetImportsTestsOrExecution": true,
+  "nonStringModuleASTEqualOriginalAndPriorPip": true,
+  "normalizedModuleASTSHA256": "4512e6526fa24a17aa804525a07e786e14376977c6cff8cedd10bfac3b882fb1",
+  "originalFutureLiveChecksPreserved": [
+    "source, plan, review and delta exact SHA256",
+    "exact source HEAD and clean worktree",
+    "fresh output and outer paths",
+    "post-operation source and plan byte identities"
+  ],
+  "originalOuterSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+  "rawOperationalEnvironmentArgvAndIdentifiersPublic": false,
+  "schema": 1
+}

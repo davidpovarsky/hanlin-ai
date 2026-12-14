@@ -1,0 +1,299 @@
+{
+  "blockingFindings": [],
+  "bodyAndEvidenceClaims": {
+    "allSixStoppedAuditsRemainFailed": true,
+    "fifthMissingArgumentAndSixthHostMismatchRemainSeparate": true,
+    "finalStdoutRemainsFixedScalarProjection": true,
+    "fragmentDoesNotClaimExecutionsAtNewHostTree": true,
+    "fullAuditStillRetainedPrivatelyWithPathArrays": true,
+    "newRuntimeNativeDeviceProductOrDistributionAcceptance": false,
+    "onlyScopeFragmentReviewedNotFinalPRBody": true
+  },
+  "closedUTC": "2026-12-09T10:40:37.688986+00:00",
+  "executionAuthorizedByThisReview": false,
+  "futureOwnerGate": {
+    "AppleAndReleaseExactPinsPreserved": true,
+    "atMostOneConditionalExactObjectFetch": true,
+    "capturedAndQualifiedWholeHostTreesMustEqualExactA044": true,
+    "capturedMiniMustBeExactLowercase40Hex": true,
+    "capturedMiniMustEqualOrDescendFromQualifiedC456": true,
+    "checkoutOrOtherOwnerSourceMergePermitted": false,
+    "fetchSeconds": 120,
+    "original7bBaselineHostTreeMustRemain68c": true,
+    "otherComparisonCommandSeconds": 15,
+    "outputSizeBoundScope": "Inherited output-size checks occur after communicate and raw-save; this is not a streaming output limit. The finite command and timeout controls are unchanged.",
+    "ownedObservationRefMustBeAbsentBeforeFetch": true,
+    "retryCount": 0,
+    "singleFreshOriginalThreeRefCapture": true,
+    "sourceComparisonWindowSeconds": 240,
+    "successfulComparisonCommandCeiling": 13,
+    "successfulComparisonMustRecheckRootHeadAndCleanWorktree": true,
+    "timeoutDrainSeconds": 5
+  },
+  "independentMechanicalVerification": {
+    "all18FrozenPreparationPayloadsMatchedTheirManifests": true,
+    "exactAuditForwardAndReverseBytes": true,
+    "exactAuditSubstitutions": 20,
+    "fiveInheritedGuardSegmentsIndependentlyLocatedAndByteEqual": [
+      {
+        "bytes": 3600,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "git-inventory-ci-five-product-guards",
+        "sha256": "6324e12fc91dc49ac628aa558fd73eb5e33008bc39536953b46528c815020e5a"
+      },
+      {
+        "bytes": 1300,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "bounded-command-helper",
+        "sha256": "346b5a94c0cd45510bddede9147944f4c87d4f07ac70f3b705d9cdb35d46bd3a"
+      },
+      {
+        "bytes": 1652,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "whole-path-overlap-and-race-guards",
+        "sha256": "6bc7a336fafa51fa773e1714f7a6a049a45e94f216173521a0cc283bc44984b8"
+      },
+      {
+        "bytes": 2791,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "historical-custody-and-workflow-guards",
+        "sha256": "6e6c342b3b338f08918f118f44bb2b3cdaf7b4b85ad3564d0bafdba4580931ed"
+      },
+      {
+        "bytes": 1919,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "admission-utf8-secret-pr-body-and-remote-guards",
+        "sha256": "72c62a4b399b984d15a4001e42b235f7a8e5ea1c62fc41846d32bc66cc74463f"
+      }
+    ],
+    "fullRawDeltasIndependentlyReconstructed": true,
+    "importsASTUnchanged": true,
+    "privateFullAuditDeltaSHA256": "eb4c8a09601c878d33b52c5ba50c27d9963a64af7e11c845a67e4ead5a347d0e",
+    "privatePublisherDeltaSHA256": "fa6f32b1615ff089c50f126569216242d1d974f3e10e6c289aa2eaf0d7e1d2dd",
+    "publisherNonStringASTUnchanged": true,
+    "publisherOnlyTwoIdentityStringsChanged": true,
+    "unchangedFunctions": [
+      {
+        "bytes": 1299,
+        "exactBytesAndASTEqual": true,
+        "name": "command",
+        "sha256": "4420b0aa837e1d93afc12c14a5294123329910dba71d2798ee3a54d666b7916b"
+      },
+      {
+        "bytes": 56,
+        "exactBytesAndASTEqual": true,
+        "name": "digest",
+        "sha256": "5ad57d31673808040a8fc96717e685ddcb175dfb774a3a6d61a30ae1182fa7d3"
+      },
+      {
+        "bytes": 100,
+        "exactBytesAndASTEqual": true,
+        "name": "git",
+        "sha256": "18b1b94c3823a447919a7a88fb4629aa80a27ffa393119fbaaf93e3f6ad9ff82"
+      },
+      {
+        "bytes": 114,
+        "exactBytesAndASTEqual": true,
+        "name": "jsave",
+        "sha256": "e496c595ae717f61a59fa53a52b7e9abb91eab915cb48a6d22dd0ea24765e018"
+      },
+      {
+        "bytes": 73,
+        "exactBytesAndASTEqual": true,
+        "name": "now",
+        "sha256": "d4c9401fe48508973b09b76508527136e24c7d1f6eff9a2293f9c7a869817213"
+      },
+      {
+        "bytes": 101,
+        "exactBytesAndASTEqual": true,
+        "name": "re_hex",
+        "sha256": "8c60d3c70701baba236066582edd32f003d95303749d83cff9f8c05fb1588062"
+      },
+      {
+        "bytes": 175,
+        "exactBytesAndASTEqual": true,
+        "name": "save",
+        "sha256": "227f9b419cbaaf1be2994ec1515e0eea2baf2b5fce973bd791ac9dc908229977"
+      },
+      {
+        "bytes": 47,
+        "exactBytesAndASTEqual": true,
+        "name": "sha",
+        "sha256": "1d2eb6c3aabeb16f2dede34362d38938f2783292bd9bc956c01c3524eccc3b66"
+      }
+    ]
+  },
+  "overlapAndInheritedGuards": {
+    "allProductFlagsRemainFalse": true,
+    "documentationOnlyAddedOrModifiedPathsAndNoDeletions": true,
+    "fiveExplicitInventoryInputsAndMonitorPayloadUnchanged": true,
+    "fiveProductScopesUnchanged": true,
+    "fullPROverlapMustRemainOnlyTheHistoricalSharedWorkflow": true,
+    "fullPRZeroOverlapConditionRemainsFalse": true,
+    "futureOwnerIntegrationStillUnresolved": true,
+    "newCICoverageClaimed": false,
+    "newDocumentationMustHaveZeroCumulativeAndSinceQualifiedOverlap": true,
+    "original1935ManifestSelectorAndBlobsUnchanged": true,
+    "original39CIConsumedInputsUnchanged": true,
+    "originalOldPRHeadBaseDraftOpenBodyHashAndRemoteChecksPreserved": true,
+    "originalUTF8NULBlobSHAAndCredentialPatternChecksPreserved": true,
+    "sharedWorkflowAndRootFixtureMustMatchOldPublishedObjects": true,
+    "sinceQualifiedFullPROverlapMayContainOnlyThatSharedWorkflow": true,
+    "twoPrivateAncestorsAndTwoExplicitAppleManualPathsRemainExcluded": true,
+    "wholeRuntimeTreeEqualityClaimed": false
+  },
+  "priorSources": {
+    "audit": {
+      "bytes": 27769,
+      "sha256": "ca5dc559656431f32e1370c85c12714fc686e0073ea26a26678d35d705cf482e"
+    },
+    "publisher": {
+      "bytes": 3252,
+      "sha256": "0ce7de0c01b9f2661a2515bd344c7b42784b7b91470f67ff8c88e3ba22c8ab62"
+    }
+  },
+  "privateEvidenceIdentities": [
+    {
+      "bytes": 14657,
+      "name": "00-frozen-manifests.json",
+      "sha256": "d10778ebcbd34005da573d85db09ccc0d3598eaefb92581647d747707fffd2db"
+    },
+    {
+      "bytes": 425365,
+      "name": "01-frozen-source-records.json",
+      "sha256": "8314a1449cf0b14908ed2c11a6c98bf9c11ef98325550cdecc1fb630cbb396d6"
+    },
+    {
+      "bytes": 1749,
+      "name": "02-independent-functions-and-journal-shape.json",
+      "sha256": "a3c4ebb6adb6ac7dd945752d44f885906f85baa396b0ffa210249fa7184a2fb4"
+    },
+    {
+      "bytes": 9426,
+      "name": "03-independent-exact-reverse-and-guards.json",
+      "sha256": "ec941a58e9ccb66758dda706cf14ebc26f3f6eead8dfb71f63ffad61f7b066f5"
+    },
+    {
+      "bytes": 903,
+      "name": "04-qualification-consumption-bindings.json",
+      "sha256": "4845e479c7501fbd2d2cb1549d4463a855b92dfc3b73d405c00747d9074f83c6"
+    }
+  ],
+  "publicationAuthorizedByThisReview": false,
+  "publisher": {
+    "auditAndBodyDigestsMustMatchBeforePublish": true,
+    "finalHeadAndR3BaseRemainUnbound": true,
+    "forceMergeReleaseOperations": false,
+    "normalFastForwardPushOnly": true,
+    "ownedRemoteHeadPRHeadBaseDraftOpenAndBodyReadbackRequired": true,
+    "partialPushOrEditFailureRetainedAsFailure": true,
+    "postAuditSHA256AndBodySHA256RemainUnbound": true,
+    "rootHeadAndCleanWorktreeRechecked": true,
+    "sameOriginalControlFlowAndNumericLimits": true
+  },
+  "remainingRequirements": [
+    "Root must freeze the final exact candidate, documentation path count, complete PR body, custody authority path/hash and accepted/unresolved counts.",
+    "Root must bind the exact r3 destination and complete reuse disposition, including this closed source peer and final audit digest; the three content arguments must be supplied in their original order.",
+    "The complete final bindings/body require the already reserved focused final-binding review. The fragment and source-only result are not publication authorization.",
+    "One actual audit must establish its fresh owner/ref/object/path/PR guards. After success, root must bind that exact audit digest and body digest before the original publisher can run."
+  ],
+  "reviewOperations": {
+    "auditOrPublisherExecutions": 0,
+    "closedC456ComparisonReplays": 0,
+    "deviceProcessOrJobQueries": 0,
+    "freshRefsOrFetchesOrAPICalls": 0,
+    "inventoryOrSourceFixtureReaudits": 0,
+    "rootOrOwnerMutations": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewer": "quality_upstream",
+  "schema": 1,
+  "scope": "Independent static review of the frozen unbound c456 publication successor and exact prior-source delta. Existing closed c456 reconciliation and prior inventory, CI and runtime evidence were reused by identity; they were not rerun.",
+  "sourceIdentitySeparation": {
+    "allSixSelectedSourcesRequalifiedForAFutureCapture": false,
+    "arbitraryTreeOrCommentNormalizedEqualityPermitted": false,
+    "exactSavedSourceQualification": {
+      "comparisonOrGeneratorReexecuted": false,
+      "decisionSHA256": "cb76c1790fc5c91000ce17f3be68542928a9ca66aa4fc5ec602bdf829ea66e62",
+      "historicalAcceptanceExtended": false,
+      "historicalHost": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+      "historicalInputs": 162,
+      "historicalMini": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+      "historicalPassedCases": 19,
+      "manifest": {
+        "bytes": 261,
+        "sha256": "eb41c2402fb6073e8cbd4996ab9ba996774e5860e00b74a44701b7e2e02ae406"
+      },
+      "originalSourceOrFixtureReaudited": false,
+      "pinnedSelectedSixByteEqual": true,
+      "qualifiedHost": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+      "qualifiedMini": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+      "report": {
+        "bytes": 28167,
+        "sha256": "692d577ab561347729a5d2b4d71d2b82ac5afba987b4fb34b3a1d49245263181"
+      },
+      "schema": 1,
+      "status": "EXACT_SAVED_QUALIFICATION_FIELDS_MATCH_NEW_SOURCE_CONSUMPTION"
+    },
+    "historical1f05DecisionAndReconciliationRemainBoundTo1f05": true,
+    "historicalConsumedInputCount": 162,
+    "historicalConsumedManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+    "historicalExecutedCaseCount": 19,
+    "historicalExecutedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "historicalQualifiedMiniCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "newAcceptanceScope": "One separately pinned source identity. The changed generated file retains its entire post-header body; original report establishes the provenance-comment explanation. This review checked only the saved report fields consumed by the new source.",
+    "newQualifiedHostTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+    "newQualifiedMiniCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "runtimeAcceptanceTransferred": false
+  },
+  "sourceOnly": true,
+  "status": "SOURCE_CONDITIONALLY_CLEAR_NO_BLOCKING_FINDING_FINAL_ROOT_BINDINGS_AND_ACTUAL_AUDIT_PENDING",
+  "subject": {
+    "audit": {
+      "bytes": 32606,
+      "sha256": "49f6391b74a10e4c23a4d91110400f6c2405cc253e5f9e0582a04430d17d8af0"
+    },
+    "preparationFreezeSHA256": "ace35c4fccd616fba83e13477d05f152fec728d7afa8815e47e0f19043907204",
+    "privatePreparationManifest": {
+      "bytes": 1840,
+      "sha256": "23546a7e27bc0fec0edd1a489d9abe7b769a252989de929a5c035bbd2efd5d02"
+    },
+    "publicPreparationManifest": {
+      "bytes": 1371,
+      "sha256": "b27d593518aadc43eb8982aca6001a717edc2c16199403fa78de23c62a6b40fe"
+    },
+    "publisher": {
+      "bytes": 3191,
+      "sha256": "aa8e035c4df75304a07d3699ce35f1a901957715a4496e94c8896caea2af6f1d"
+    }
+  },
+  "unboundInputsAndFirstWrite": {
+    "acceptedPlusUnresolvedMustEqual266": true,
+    "allBindingsAndPinnedQualificationEvidenceValidatedBeforeDirectoryCreation": true,
+    "auditDistinctSlotCount": 8,
+    "auditSlots": [
+      "__ROOT_BIND_BODY_SHA256__",
+      "__ROOT_BIND_CANDIDATE_HEAD__",
+      "__ROOT_BIND_CUSTODY_ACCEPTED__",
+      "__ROOT_BIND_CUSTODY_AUTHORITY_PATH__",
+      "__ROOT_BIND_CUSTODY_AUTHORITY_SHA256__",
+      "__ROOT_BIND_CUSTODY_UNRESOLVED__",
+      "__ROOT_BIND_DOCUMENTATION_PATH_COUNT__",
+      "__ROOT_BIND_R3_PREPARATION_BASE__"
+    ],
+    "currentCustodyMustMatchExactBoundCanonicalReceipt": true,
+    "finalIndependentReviewAndRootExecutionDecisionRemainSeparate": true,
+    "finalRootMustBindCandidateDocsCountBodyCustodyAuthorityAndCounts": true,
+    "historical235And31AuthorityRemainsSeparate": true,
+    "noUnboundTemplateExecutionIsApproved": true,
+    "r3DestinationMustMatchExactFixedPreparationPath": true,
+    "reuseDispositionMustBindAuditAndBodyHashes": true,
+    "sourceArgumentMustEqualExecutingFileBytes": true,
+    "threeExactContentArgumentsRequired": [
+      "final body text",
+      "final audit source text",
+      "final reuse-disposition JSON text"
+    ]
+  }
+}

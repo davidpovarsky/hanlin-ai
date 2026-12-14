@@ -1,0 +1,209 @@
+{
+  "files": [
+    {
+      "bytes": 4060,
+      "path": "g4-node-workspace-io-intent.json",
+      "payloadPublished": false,
+      "sha256": "ede13b4ee8fc691d8e352044cf14aec037a49ce2888ee3876b8156845623f391"
+    },
+    {
+      "bytes": 7006,
+      "path": "g4-node-workspace-io-invocation.py",
+      "payloadPublished": false,
+      "sha256": "45f04d599bc7897e608d241c6b050364dc71ded3c588012db5286373bedfb875"
+    },
+    {
+      "bytes": 0,
+      "path": "g4-node-workspace-io-memory.stderr",
+      "payloadPublished": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "path": "g4-node-workspace-io-memory.stdout",
+      "payloadPublished": false,
+      "sha256": "4585ab9bab68bf96d33159b6d82d395cf0020b52dbb61845630e37c79928015f"
+    },
+    {
+      "bytes": 5899,
+      "path": "g4-node-workspace-io-operation.json",
+      "payloadPublished": false,
+      "sha256": "9b505580490591c27231809af193254c04df745b586eeecf159f13baf7583659"
+    },
+    {
+      "bytes": 2443,
+      "path": "g4-node-workspace-io-resource-summary.json",
+      "payloadPublished": false,
+      "sha256": "8fdaf4cf34e622256cf46a64e3b4e166e46ebf5abf7e7d4efaab856b0ff59c05"
+    },
+    {
+      "bytes": 2601,
+      "path": "g4-node-workspace-io-resources.jsonl",
+      "payloadPublished": false,
+      "sha256": "57092b28eeeb10df4f272bdfaf103ff7dce04f37e1166ba3cbd22b162ed09fa0"
+    },
+    {
+      "bytes": 473,
+      "path": "g4-node-workspace-io-running.json",
+      "payloadPublished": false,
+      "sha256": "50e579d467b3c7997a4b706ab292f1e65f036d97531ac3d1d27579ff64bbe047"
+    },
+    {
+      "bytes": 770,
+      "path": "g4-node-workspace-io.json",
+      "payloadPublished": false,
+      "sha256": "7564d11aec850e570419d41b25de38df5724334edfab41d5026526e10747695b"
+    },
+    {
+      "bytes": 0,
+      "path": "g4-node-workspace-io.stderr.log",
+      "payloadPublished": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 562,
+      "path": "g4-node-workspace-io.stdout.log",
+      "payloadPublished": false,
+      "sha256": "4300bb2fefc47c12e3cbe292e9f623c6603acc3a3bb42e8d2cdece86223b69bd"
+    },
+    {
+      "bytes": 5349,
+      "path": "sentinel-job.json",
+      "payloadPublished": false,
+      "sha256": "8b1a3273e6ba8bb9cc8432b2775717da31106979beac78d2a0aa7019e9701cd6"
+    }
+  ],
+  "originalPrivateReceiptsRoot": "/Users/m1/builds/hanlin-linux-g4-node-workspace-io-ff770f81-r1/receipts",
+  "privateObservationDigests": [
+    {
+      "bytes": 55943,
+      "logicalName": "observations/00-closed-receipts.json",
+      "payloadPublished": false,
+      "sha256": "2d7e8254cf5339fcee9f331789ee1cea0578227954ca111a5793eb67b5f41271"
+    },
+    {
+      "bytes": 11820,
+      "logicalName": "observations/01-saved-record-schemas.json",
+      "payloadPublished": false,
+      "sha256": "2886d93ec6c514b3f8ad908cdc3102dc740a8a87c4ae37031c0743b48fb08373"
+    },
+    {
+      "bytes": 221157,
+      "logicalName": "observations/02-authorization-and-reference-bindings.json",
+      "payloadPublished": false,
+      "sha256": "86fc9c03df5920b526bf18f7f0894edcd42017ce316532a51ae29148c23aab1b"
+    },
+    {
+      "bytes": 2663,
+      "logicalName": "observations/03-exact-sampling-and-source-scope.json",
+      "payloadPublished": false,
+      "sha256": "20bd12044807b6dc088c07ffbc51307721af80c97a8ca58ba5a1dc85815dc952"
+    },
+    {
+      "bytes": 4285,
+      "logicalName": "observations/04-exact-result-binding.json",
+      "payloadPublished": false,
+      "sha256": "16fdcbfd226e781a8c77bcd02b8ee82c5fec456d05f251695ea49895c48fef5f"
+    },
+    {
+      "bytes": 1128,
+      "logicalName": "observations/05-reviewer-history.json",
+      "payloadPublished": false,
+      "sha256": "f48201b6dfdcab2e77e2aaa0d4932ec31234ea2e47ccd2f39be001e465474307"
+    }
+  ],
+  "privateReviewManifest": {
+    "bytes": 4820,
+    "payloadPublished": false,
+    "sha256": "d69693ff15ef7b5434287d63b1e64f0c62a4f274892731f4e1054ce98140140f"
+  },
+  "receiptCount": 12,
+  "rootAuthorization": {
+    "bytes": 5495,
+    "path": "authorization.json",
+    "payloadPublished": false,
+    "sha256": "7d3c46b322cdbce2312ffc3ba279ad8d884f85f0d4ae41f3bc45884be73589f6"
+  },
+  "savedInputReferences": [
+    {
+      "bytes": 7006,
+      "logicalRole": "invocation.py",
+      "method": "Reuse exact captured invocation bytes.",
+      "sha256": "45f04d599bc7897e608d241c6b050364dc71ded3c588012db5286373bedfb875"
+    },
+    {
+      "bytes": 1223,
+      "logicalRole": "profile.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "3f90eb2cafdf07b919b7f65d52aa0c39ca324bb203c04b4b0ab09449afd806f4"
+    },
+    {
+      "bytes": 1241,
+      "logicalRole": "manifest.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "7d101bae5323dadbbc85d9c601a9e7595a0b38b3b87debfc67876cd81609e20a"
+    },
+    {
+      "bytes": 13058,
+      "logicalRole": "qualification.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "b35d47dc7b8f1120eda095d175152faa713cdca32420bd314af439db37a553a3"
+    },
+    {
+      "bytes": 2490,
+      "logicalRole": "manifest.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "01dc8930e6e1ae65e9b3ac837eef5aaace416cda54515140b47c5b9e61ebc8f5"
+    },
+    {
+      "bytes": 71780,
+      "logicalRole": "source-manifest.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+    },
+    {
+      "bytes": 5832,
+      "logicalRole": "g4-npm-install-r2-operation.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+    },
+    {
+      "bytes": 74364,
+      "logicalRole": ".package-lock.json",
+      "method": "Reuse exact saved authorization/input binding; no binary, installed dependency or original guard source reread.",
+      "sha256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2"
+    },
+    {
+      "bytes": 35819,
+      "logicalRole": "vmm_driver.py",
+      "method": "Reuse exact saved authorization/input binding; no binary, installed dependency or original guard source reread.",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    },
+    {
+      "bytes": 25105,
+      "logicalRole": "run_poc.py",
+      "method": "Reuse exact saved authorization/input binding; no binary, installed dependency or original guard source reread.",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    {
+      "bytes": 23383,
+      "logicalRole": "reconciliation.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+    },
+    {
+      "bytes": 122545856,
+      "logicalRole": "node",
+      "method": "Reuse exact saved authorization/input binding; no binary, installed dependency or original guard source reread.",
+      "sha256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329"
+    },
+    {
+      "bytes": 26806,
+      "logicalRole": "reconciliation.json",
+      "method": "One bounded closed text-reference read.",
+      "sha256": "6478d661dcddf365ee77c1c62029d62c9545fed3623180fce68438655037cec0"
+    }
+  ],
+  "schema": 1,
+  "scope": "Digest references only. Original captured PID/argv/environment/terminal and raw output payloads remain private."
+}

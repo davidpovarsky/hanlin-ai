@@ -1,0 +1,22 @@
+{
+  "classification": "READ_ONLY_REVIEW_READER_SCHEMA_ASSERTION_BEFORE_OUTPUT_WRITE",
+  "collectorInvoked": false,
+  "result": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ed04f86b998a402aa6dd6788b9059f67/script.py"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "duration": 0.08,
+    "hub_request_id": "hreq_a8b5e6b66fdb44fe",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ed04f86b998a402aa6dd6788b9059f67/script.py\", line 33, in <module>\n    assert latest['rows']==actualRows and latest['accounting']==actualLedger['declaredRecipeRowCoverageAfterThisLocalInputCustody']\nAssertionError",
+    "returncode": 1,
+    "sudo": false
+  },
+  "sourceOrEvidenceMutated": false
+}

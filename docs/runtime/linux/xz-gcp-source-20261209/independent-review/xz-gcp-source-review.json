@@ -1,0 +1,501 @@
+{
+  "accounting": {
+    "authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "closedFixed32SelectedRowIndex": 30,
+    "closedFixed32SelectedRowMatchesHistoricalCopy": true,
+    "full237LedgerReconstructionRepeated": false,
+    "limits": "The exact authority record and original selected declaration are bound. This source peer adds no row; a future original result and independent result/root acceptance are separate.",
+    "newAcceptedRows": 0,
+    "originalSelectedRowCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "priorLocalInputRecount": 0,
+    "selectedRowKey": {
+      "declaredSHA512": "7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481",
+      "filename": "xz-5.8.5.tar.gz",
+      "originPackage": "xz"
+    },
+    "sourceTimeAccepted": 237,
+    "totalRows": 266,
+    "unresolved": 29
+  },
+  "bounds": {
+    "aggregateNoticeBytes": 4194304,
+    "closeoutSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "freeMarginBytes": 67108864,
+    "inventoryBytes": 8388608,
+    "limits": "All are inherited finite refusal boundaries, not observed archive sizes, fit guarantees, fresh capacity grants or instantaneous filesystem quotas. The reused sample/accounting semantics are not expanded by this review.",
+    "maxGETAttempts": 2,
+    "maxMembers": 10000,
+    "maxNotices": 32,
+    "maxOwnedPaths": 100,
+    "maxRedirects": 1,
+    "maxRetries": 0,
+    "outerWaitSeconds": 600,
+    "ownedBytes": 100663296,
+    "perNoticeBytes": 262144,
+    "proposedSentinelSeconds": 660,
+    "requestSeconds": 120,
+    "storageArithmetic": "8 + 64 + 8 + 4 = 84 MiB, leaving 12 MiB inside the 96 MiB owned cap; the existing 64 MiB free-space margin makes a 160 MiB planning envelope.",
+    "workSeconds": 570
+  },
+  "closedAtUTC": "2026-12-09T15:09:48.749246+00:00",
+  "disposition": "NO_BLOCKING_COLLECTOR_FINDINGS_WITH_EXPLICIT_METADATA_ATTRIBUTION_ERRATUM",
+  "evidenceObservations": [
+    {
+      "bytes": 257504,
+      "path": "observations/00-frozen-source-and-reuse.json",
+      "sha256": "30b8e1c1595d269b678fbe34b630640ebf21a45d5437f9b2bb40beed71a03ba1"
+    },
+    {
+      "bytes": 39001,
+      "path": "observations/01-metadata-read.json",
+      "sha256": "d6ed54679bfce9e437d2dd30b49fab16f9d8c1084de6c8b3d3c14daded040b05"
+    },
+    {
+      "bytes": 691128,
+      "path": "observations/02-reference-and-policy-bindings.json",
+      "sha256": "2477321b15e2be48a8db922441166b23e0ad2ed91b3a353375651327a4bd3c43"
+    }
+  ],
+  "execution": {
+    "actualOutputPathProbes": 0,
+    "admission": "Root must separately retain the exact source and peer, qualify any original outer and required Git/reference hydration, and make fresh platform/resource/owner and actual-dispatch decisions.",
+    "archiveBodyReads": 0,
+    "archiveParses": 0,
+    "collectorCalls": 0,
+    "collectorImports": 0,
+    "fixtureRuns": 0,
+    "futureGitTransferOperations": 0,
+    "networkRequests": 0,
+    "ownerOrCanonicalRootMutations": 0,
+    "processOrDeviceQueries": 0,
+    "resourceObservations": 0,
+    "status": "NOT_RUN"
+  },
+  "findingsSummary": {
+    "descriptiveAttributionFindings": 1,
+    "remainingBlockingCollectorFindings": 0,
+    "remainingBlockingFindings": 0
+  },
+  "fixedMapProvenance": {
+    "correctCommitAndBlobFieldsFromInitialFreeze": true,
+    "qualifiedReference": {
+      "bytes": 201015,
+      "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+      "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+      "gitObjectType": "blob",
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+      "runtimeGitDependency": false,
+      "selectedJSONPath": [
+        "rows",
+        30
+      ],
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+      "sourceBaseCommitPathQualifiedAgainstSavedBytes": true
+    }
+  },
+  "limitations": [
+    "Source review does not execute or prove the authenticator, parser, cleanup or HTTP behavior on the target host.",
+    "The unobserved proposed root and redirect may cause a future bounded operation to fail, without fallback.",
+    "Full corresponding-source, source-to-binary, build/runtime, license/distribution, signature/security and product gates remain unestablished.",
+    "G0, G1 and G6 remain open; this peer establishes no native, Simulator, device or product acceptance."
+  ],
+  "metadataAttributionFinding": {
+    "erratum": "For this frozen xz profile, the eight listed descriptive keys refer to xz. Their original Simdjson spellings remain unchanged in the source. The contained identities, the actual runtime source selection and the absence of new xz execution are independently established in this report; none of these keys supplies an operative check or approval.",
+    "exactPointers": [
+      "controlled-fixture-reuse.json/independentSourceReviewRequiredForSimdjsonDeclarationRootAndRedirectBindings",
+      "controlled-fixture-reuse.json/newSimdjsonMethodsAuthored",
+      "controlled-fixture-reuse.json/newSimdjsonMethodsExecuted",
+      "historical-metadata.json/newSimdjsonFirstActualOperationPerformed",
+      "historical-metadata.json/originalLedgerSimdjsonCustodyLabelsRemainHistorical",
+      "historical-metadata.json/originalSimdjsonFixed32RowUnchanged",
+      "plan.json/newSimdjsonTransferNeedsDistinctRootBinding",
+      "source-bindings.json/futureSimdjsonTransferIsDistinctIncremental"
+    ],
+    "finding": "Eight current-profile descriptive JSON keys still use the inherited Simdjson name. Their values and selected row bodies describe xz; all runtime inputs, authenticator, unit and success-status identities are xz.",
+    "id": "XZ-METADATA-001",
+    "meaning": "This is a source-metadata attribution defect. It does not alter a collector predicate, request, checksum, byte limit or source selection.",
+    "rootDecision": "Root may retain this explicit source-attribution erratum or request a distinct metadata-only successor. This review neither rewrites the source nor treats the inherited keys as evidence of simdjson execution or authorization.",
+    "runtimeRead": false,
+    "severity": "NON_RUNTIME_ATTRIBUTION",
+    "status": "EXPLICIT_NON_RUNTIME_PEER_ERRATUM"
+  },
+  "newSourceHydration": "The fixed existing eight-tip Git stream is unchanged and does not automatically authorize or hydrate this distinct source tip. Root must separately bind any incremental source/reference transfer and original outer.",
+  "privateProofIndex": {
+    "bytes": 1609,
+    "fileCount": 8,
+    "path": "private/proof-index.json",
+    "rawFilesRemainPrivate": true,
+    "sha256": "42129c06a6c3667df3e706ec16d8da4d87fe1b84578c380ffa9dcb2b5cbc8f17"
+  },
+  "publicBoundary": {
+    "rawOperationalValuesPublished": false,
+    "rawReaderAndSnapshotLocation": "Separate private reviewer evidence; not copied into the public peer bundle.",
+    "safeReportContains": "Source identities, logical Git paths, fixed public recipe URL/checksum facts, bounded review conclusions and observation digests.",
+    "scope": "No original runtime environment, PID, argv, job, signed target or private source body is promoted by this review."
+  },
+  "readerHistory": [],
+  "recipeAndAuthority": {
+    "apiChain": "The saved request, HTTP200 response receipt, response-body content, decoded APKBUILD, authenticated-source record and lexical declarations agree with the original ledger on the same fixed aports revision and exact recipe identity. The collector's new structural authenticator matches these saved facts.",
+    "aportsRevision": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+    "builddir": "Neither the exact recipe nor the retained lexical record contains an explicit builddir assignment. The proposed archive root remains an unobserved fixed policy.",
+    "fullSevenDocumentSetChecked": true,
+    "installedSelection": {
+      "architecture": "aarch64",
+      "declaredLicense": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+      "package": "xz-libs",
+      "version": "5.8.5-r0"
+    },
+    "literalDeclarationBoundary": "The exact one-line original source assignment is retained in full. Its AST literal value, pinned recipe, lexical/ledger declaration and plan text match. Exactly two fixed pkgver substitutions produce the declared GitHub tag-archive URL.",
+    "literalSubstitution": "Exactly two occurrences of the one fixed pkgver=5.8.5 are replaced in the complete original URL token. No general variable evaluator, recipe execution or branch evaluation is introduced.",
+    "noticeScope": {
+      "archiveMembersObserved": false,
+      "declaredLicense": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+      "meaning": "Only the unchanged original notice inspector and finite bounds are proposed. The declaration is not legal clearance or an observed notice inventory.",
+      "newNoticeGuardAdded": false,
+      "noticeInventoryComplete": false
+    },
+    "originalLedgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "otherDeclaredChecksumInputs": 0,
+    "previouslyAcceptedLocalInputsToRecount": 0,
+    "recipe": {
+      "bytes": 1571,
+      "gitBlobID": "82d7e3aa0632d1bc205f0990dde1f073d55fdb61",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/APKBUILD",
+      "sha256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147"
+    },
+    "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "runtimeReferences": [
+      {
+        "bytes": 613061,
+        "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+        "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+        "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+        "verificationBasis": "EXACT_ALREADY_VERIFIED_SAVED_ORIGINAL_LEDGER_TEXT"
+      },
+      {
+        "bytes": 1571,
+        "gitBlobID": "82d7e3aa0632d1bc205f0990dde1f073d55fdb61",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/APKBUILD",
+        "sha256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 2522,
+        "gitBlobID": "cfa1c15161d2bcae5ac745a44fbb078c83fd83d8",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/response.body",
+        "sha256": "60ca3c12c23b735b5e78df9af78b183957109e719b1a89577422e5141c10527a",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 1912,
+        "gitBlobID": "386eb64e0dcc56688598d8776180e5719eb183bd",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/response-receipt.json",
+        "sha256": "deab940e65c2144d811300aafce61869c75dd3f294a73de9904d5ff434007226",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 690,
+        "gitBlobID": "6a3f8fc878f8196a7e7f8a785141693aac331d59",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/request.json",
+        "sha256": "734b11e525a5fbbe32d31b2750ae239fd8b50e278eb768c83a81965424a2d73e",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 1328,
+        "gitBlobID": "f1cfa26f61a2262c4fcee7d90dd49a944f1b3c0a",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/authenticated-source.json",
+        "sha256": "dc0a89703006e64c23eff22114896e1fc8b0b2f3e1f7f5fc19abe5ebabc81b9d",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 5547,
+        "gitBlobID": "7db51dda09bc0eb4c7bb3bb49ff6a49b7ae50ff6",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/lexical-declarations.json",
+        "sha256": "7e1d3813f63dec06cc1b2d404c7e2f7e280632e95e1b60ad10a48a314649e1c5",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      }
+    ],
+    "sourceDeclaration": "source=\"https://github.com/tukaani-project/xz/archive/refs/tags/v$pkgver/xz-$pkgver.tar.gz\"",
+    "toolchainAndBranchScope": "The original prepare, build, check and package functions and calculated dependency/subpackage assignments remain inert recipe evidence. No autoreconf, configure, make, package installation, test or general shell evaluation occurred.",
+    "verification": "Each reference's exact bytes, SHA256, Git blob identity, fixed commit and path agree. Six profile-specific recipe/API texts were read from pinned local Git objects; the original ledger body was reused from its already verified saved text and its Git descriptor was also bound in this source repository.",
+    "wholeChecksumUniverse": [
+      {
+        "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+        "declarationStartLine": 63,
+        "declaredSHA512": "7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481",
+        "filename": "xz-5.8.5.tar.gz",
+        "filenameHintOnly": "archive_filename_hint"
+      }
+    ],
+    "wholeChecksumUniverseCount": 1
+  },
+  "reuse": {
+    "allOtherGlobalAssignmentsAndNumericCapsUnchanged": true,
+    "authenticator": "Structural fixed xz specialization, reviewed in full against its seven saved reference documents and one-row source/checksum universe.",
+    "baselineCollectorBytes": 37764,
+    "baselineCollectorPath": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "baselineCollectorSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+    "baselineCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "baselineSourcePeerSHA256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db",
+    "collect": "Only the success-status string differs from the original strict collect function. Reversing it reproduces every original collect byte; the transport, archive inspector calls, checksum, accounting, partial-evidence and failure logic are unchanged.",
+    "fixedGlobalsChanged": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512",
+      "REDIRECT_TARGETS"
+    ],
+    "fixtureEvidence": "The existing 17-method closed strict transport evidence is referenced only for unchanged logic. No new test was authored or run, and no xz authenticator, response, root, body, checksum, notice, cleanup-platform or custody acceptance transfers from those fixtures.",
+    "fullReverseExact": true,
+    "fullReverseTransformationCount": 15,
+    "importStatementsUnchanged": 18,
+    "inheritedPlan": "The complete original strict plan is retained byte-exact as inherited-strict-plan.json; current runtime reads use the xz plan.",
+    "main": "The two collector-filename string sites and one unit literal are the only main changes. Exact reverse to the saved original main passed.",
+    "ordinaryHelperDefinitionsUnchanged": 14,
+    "ordinaryHelperNames": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive"
+    ],
+    "originalSourceOrControlsAuditReplayed": false,
+    "successStatus": "ORIGINAL_XZ_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  },
+  "reviewMode": "FROZEN_SOURCE_AND_SAVED_METADATA_ONLY",
+  "reviewedSource": {
+    "allFrozenGitAndWorktreeBytesMatched": true,
+    "cleanSourceStatusObserved": true,
+    "collector": {
+      "bytes": 38004,
+      "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+    },
+    "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+    "fileCount": 14,
+    "files": [
+      {
+        "bytes": 4412,
+        "gitBlobID": "7e7d6fdf848f0132b44c5eac46c5e3920d39ba5c",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/README.md",
+        "sha256": "f77ba1301764144c413db660fbaa9125f9f11709e990c19ca4a87c6f28064926"
+      },
+      {
+        "bytes": 9486,
+        "gitBlobID": "8244b9237d3d6f052319554b97e0a89f98042854",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/authenticator-delta.patch",
+        "sha256": "cfd3e017966434c20a585399c7b6cf127bb9dbe15eb1268fd7c3febcdb1c48e0"
+      },
+      {
+        "bytes": 38004,
+        "gitBlobID": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+        "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+      },
+      {
+        "bytes": 13616,
+        "gitBlobID": "eb0f7d0dd52c199e94ff9c49a420ea29160d0883",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/collector-delta.patch",
+        "sha256": "9b25506257772906c2129c77dab71561794747b6935c0b8de6353c7260cbce6d"
+      },
+      {
+        "bytes": 2722,
+        "gitBlobID": "332583dbec9cbba21d17b7749fde7504c8f3db90",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/controlled-fixture-reuse.json",
+        "sha256": "cca4704ea147540d64f61a20d219300860b9e0d5d4453b13f99539eccf25fa85"
+      },
+      {
+        "bytes": 2530,
+        "gitBlobID": "530d43984384fbf0eb1823012895e1bba39e5c4c",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/fixed-source-policy.json",
+        "sha256": "ac9399310c5f0c55f567cd1a4209096bdf08d496647eac6fcef3569ed0ef88ba"
+      },
+      {
+        "bytes": 5266,
+        "gitBlobID": "3f4f34151afaf0001ed35b1e3cd50a95ddbde035",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/historical-metadata.json",
+        "sha256": "8a801ed8b115579409fe360e45a0d6f9db45e50a4e1d0a90d7ae1c9084bb8009"
+      },
+      {
+        "bytes": 15426,
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/inherited-strict-plan.json",
+        "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+      },
+      {
+        "bytes": 2206,
+        "gitBlobID": "52e2f241d7b9119823f8ad6cafe1dd89ecbbed17",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/manifest.json",
+        "sha256": "a82f86b8e2113ad67566cebd4c1de9c1a06d4109c654a97d93d0afb86476c1a1"
+      },
+      {
+        "bytes": 8088,
+        "gitBlobID": "19fa05cbb15fe96969338b6561e7dce245007af6",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+        "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+      },
+      {
+        "bytes": 2690,
+        "gitBlobID": "bf6362300f85a20eda2519814944dfa35e22779f",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/reference-bindings.json",
+        "sha256": "ad674bfd2710152629e4c0ff99deeeff9247002ede1799b7ead29cba9a847a61"
+      },
+      {
+        "bytes": 5441,
+        "gitBlobID": "a3f8bf77789809bc2969b8e49019564c924e8cb6",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/source-bindings.json",
+        "sha256": "7f4df53a7761af90ecd83171bfa04470063caa27c93e9b416341447291d7635b"
+      },
+      {
+        "bytes": 68720,
+        "gitBlobID": "92a51a906381f3d2bf2e9009a400144ea1fe6784",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/source-reuse-analysis.json",
+        "sha256": "7d12965e683678a61e6c7388035bd35401564ad44afcf48e509a717da9dbd0ed"
+      },
+      {
+        "bytes": 4311,
+        "gitBlobID": "e61fe650c4a7a2eeedbd6d4fbb20068d85401e56",
+        "mode": "100644",
+        "path": "docs/runtime/linux/xz-gcp-source-20261209/source-scope.json",
+        "sha256": "c95ea8a5e71632b5d6dbf43f6adafb2ac9665d92b133716b9911d987a5ae771c"
+      }
+    ],
+    "manifest": {
+      "bytes": 2206,
+      "sha256": "a82f86b8e2113ad67566cebd4c1de9c1a06d4109c654a97d93d0afb86476c1a1"
+    },
+    "originalBase": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "parent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "plan": {
+      "bytes": 8088,
+      "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+    },
+    "prefix": "docs/runtime/linux/xz-gcp-source-20261209",
+    "totalBytes": 182918
+  },
+  "reviewer": "upstream_gate",
+  "runtimeInputBindings": {
+    "actualNestedPlanPaths": [
+      [
+        "referenceBindingsSHA256"
+      ],
+      [
+        "url"
+      ],
+      [
+        "expectedSHA512"
+      ],
+      [
+        "outputDirectory"
+      ],
+      [
+        "redirectPolicy",
+        "initialURL"
+      ],
+      [
+        "redirectPolicy",
+        "allowedRedirectStatus"
+      ],
+      [
+        "redirectPolicy",
+        "maximumGETAttempts"
+      ],
+      [
+        "redirectPolicy",
+        "maximumRedirects"
+      ],
+      [
+        "redirectPolicy",
+        "maximumLocationBytes"
+      ],
+      [
+        "redirectPolicy",
+        "sharedTransportSeconds"
+      ],
+      [
+        "redirectPolicy",
+        "allowedNextLocations"
+      ],
+      [
+        "redirectPolicy"
+      ]
+    ],
+    "actualTopLevelPlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "redirectPolicy",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "collectorPlanAndReferenceDigestBindingsPass": true,
+    "currentPlanRequiredFieldsAllPresent": true,
+    "files": [
+      "collect_xz_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ],
+    "supportingPolicy": "fixed-source-policy.json exactly equals the embedded redirectPolicy. All operative policy fields checked by main match the collector's fixed constants. This support file is not a separate fourth runtime read."
+  },
+  "schema": "XZ_GCP_SOURCE_INDEPENDENT_REVIEW_V1",
+  "sourcePolicy": {
+    "archiveFormatObserved": false,
+    "archiveParser": "The selected recipe filename is xz-5.8.5.tar.gz. The original gzip/tar parser remains unchanged, and the actual response format is unobserved.",
+    "archiveRootObserved": false,
+    "compressedSizeObserved": false,
+    "exactProposedRedirect": "https://codeload.github.com/tukaani-project/xz/tar.gz/refs/tags/v5.8.5",
+    "expandedSizeObserved": false,
+    "expectedRecipeSHA512": "7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481",
+    "identityGate": "The exact original recipe SHA512 must match before the unchanged archive inspector runs. A different root or any other inspection bound fails without alternate-artifact, root-discovery or parser fallback.",
+    "noticesObserved": false,
+    "originalMappingPreserved": "The historical fixed32 single-request/no-follow descriptor remains historical. This distinct source proposal explicitly describes its strict two-attempt transport policy and grants no operation.",
+    "originalURL": "https://github.com/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+    "policyMeaning": "The same-tag redirect and root are explicit fail-closed source policy candidates. Neither a filename convention nor this source review establishes an observed Location, remote immutable commit, archive layout or body identity.",
+    "proposedArchiveRoot": "xz-5.8.5",
+    "redirectObserved": false,
+    "transport": "The original declared URL is requested first. Only one newly returned exact HTTP302 Location matching the fixed same-repository/tag target can authorize the second GET. The inherited transport rejects other targets and a second redirect, uses one shared 120-second budget and has zero retries."
+  }
+}

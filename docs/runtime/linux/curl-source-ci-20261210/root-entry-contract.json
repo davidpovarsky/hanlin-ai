@@ -1,0 +1,140 @@
+{
+  "GCP16CaseControls": "NOT_RUN",
+  "GCPInterpreterCapability": {
+    "bytes": 822,
+    "sha256": "4c007c127b4e8e0c0fbf0b989f3d8e257f57213a028e68079eb11b58eb97ca1a"
+  },
+  "actualAuthorized": false,
+  "admissionBinding": "PENDING_ROOT_HOSTED_RESOURCE_AND_WORKFLOW_QUALIFICATION",
+  "argvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/curl-source-ci-20261210/collect_curl_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "a7111a869241665310608cd90d0240fa9af07c67c4618ee2e8f79626bf9f9d6b"
+  ],
+  "collector": {
+    "bytes": 34645,
+    "sha256": "a6e621d1d8055240db1892633cb2ca5da1b20b30209ddd675e205d8eb2def3e1"
+  },
+  "collectorFilename": "collect_curl_source.py",
+  "commitBinding": "UNBOUND_PENDING_ROOT_GENUINE_HOSTED_SOURCE_COMMIT",
+  "committedRuntimeFileGuard": "All three runtime inputs must equal genuine Git blobs at the supplied source commit. The original collector also requires a clean checkout and the exact fixed script path.",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "existingClosedXZResultPeer": {
+    "bytes": 25977,
+    "sha256": "9960f5c70ec7ecf481688093a861fe57b69bbc8f5cb1bc10f132ee2f52d21216"
+  },
+  "externalBoundOwnership": "Root/workflow owns the existing GNU timeout655s TERM plus5s KILL external bound and read-only recorded owned leader/group closure. Source preparation grants no admission.",
+  "fixedTMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-dispatch-ff770f81-r1/tmp",
+  "forecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "frozenGCPEntry": {
+    "bytes": 3817,
+    "sha256": "f2a1829c81a7f267c702c23a5bc544513ccb4cacf43f4c26d7c46fd0af06ebe3"
+  },
+  "futureOuter": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-dispatch-ff770f81-r1",
+  "futureOutput": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-execution-ff770f81-r1",
+  "futurePathsProbed": false,
+  "genuineReferenceProtocol": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "PENDING_ROOT_CURL_PACK_QUALIFICATION",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "syntheticAuthenticationAllowed": false
+  },
+  "hostedPeer": "PENDING_DIFFERENT_AUTHOR_SOURCE_REVIEW",
+  "inheritedGCPFieldsQualification": "GCP16CaseControls, GCPInterpreter, its version and capability record are unchanged historical GCP annotations. They are not the selected hosted runtime or current capability evidence.",
+  "newCodecControls": "No repeated controls. Closed original XZ lineage is retained; no target import, codec, control or hosted capability observation occurs in this preparation.",
+  "newCustodyRows": 0,
+  "newDependency": "No new dependency. The unchanged standard-library lzma helper is reused with the selected existing primary interpreter; no install or alternate runtime.",
+  "noAlternateInterpreterOrPackageInstall": true,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalMacEntryLineage": {
+    "bytes": 4493,
+    "path": "private/inputs/original-libpsl-mac-dispatch.py",
+    "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+  },
+  "outerBinding": "The external original UNIT7 template retains a fixed source commit and peer identity. Root must bind both after genuine S publication and closed hosted source review, then obtain focused binding review.",
+  "outerStatus": "ORIGINAL_UNIT7_TEMPLATE_PENDING_GENUINE_COMMIT_AND_PEER_BINDING",
+  "plan": {
+    "bytes": 10982,
+    "sha256": "a7111a869241665310608cd90d0240fa9af07c67c4618ee2e8f79626bf9f9d6b"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "referenceBindings": {
+    "bytes": 2772,
+    "sha256": "7e8d61b60c00a6a082b78e2472f43167cfbcb0350c3cf7d9e4822d5686ab0aa6"
+  },
+  "runtimeFiles": [
+    "collect_curl_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "schemaVersion": 1,
+  "selectedSourceParentContext": {
+    "commit": "9a291c687ec2ab77c787378fe2cff554b49fb6cc",
+    "qualification": "Root supplied current workflow W at assignment. This is preparation context only; root must refresh the canonical parent after the pending Pax intake before publishing Curl S."
+  },
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourcePrefix": "docs/runtime/linux/curl-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "DATA_ONLY_INITIAL_HOSTED_CURL_ENTRY_NOT_RUN",
+  "unit": "UNIT7_CURL_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1"
+}

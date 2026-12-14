@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+  "expectedPath": "main/python3/musl-find_library.patch",
+  "expectedRecipeSHA512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+  "method": "GET",
+  "number": 3,
+  "origin": "python3",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T01:38:21.720201+00:00",
+  "startedMonotonic": 0.84722,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fmusl-find_library.patch?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+}

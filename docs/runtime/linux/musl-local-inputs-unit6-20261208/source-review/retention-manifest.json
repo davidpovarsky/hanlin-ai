@@ -1,0 +1,77 @@
+{
+  "HTTPRequests": 0,
+  "collectorImportsOrInvocations": 0,
+  "files": [
+    {
+      "bytes": 28770,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/closed/musl-unit6-source-review.json",
+      "path": "closed/musl-unit6-source-review.json",
+      "sha256": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+    },
+    {
+      "bytes": 10936,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit6-source-observations/derive-source-scope-and-reuse-bindings.py",
+      "path": "musl-unit6-source-observations/derive-source-scope-and-reuse-bindings.py",
+      "sha256": "081cecb7bd7925ac43a997ed949cecc144c9397634053f963a52815c83c70ab7"
+    },
+    {
+      "bytes": 447,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit6-source-observations/derived-reader-result.json",
+      "path": "musl-unit6-source-observations/derived-reader-result.json",
+      "sha256": "52ba1dbe8423ee4d75c1bb525270219b08e14f08d3d295e21161a464498a8fe0"
+    },
+    {
+      "bytes": 14611,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit6-source-observations/derived-source-scope-and-reuse-bindings.json",
+      "path": "musl-unit6-source-observations/derived-source-scope-and-reuse-bindings.json",
+      "sha256": "5a09c97de8235c7d2339c62cc5a1af55412321a74e2ae80d37e93b64b6211b50"
+    },
+    {
+      "bytes": 4448,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit6-source-observations/frozen-reference-git-object-bindings.json",
+      "path": "musl-unit6-source-observations/frozen-reference-git-object-bindings.json",
+      "sha256": "d8f2fc88d3adc841b71f1cd67db24702d1cab3bdb0ddaad32fef3945f032b5fd"
+    },
+    {
+      "bytes": 5090,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit6-source-observations/frozen-source-inventory.json",
+      "path": "musl-unit6-source-observations/frozen-source-inventory.json",
+      "sha256": "388a62fe30f521c67d173e9f6c55627001da5d63bd3ed6b3c6e116911e05bf13"
+    },
+    {
+      "bytes": 46327,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit6-source-observations/frozen-source-slice-1.json",
+      "path": "musl-unit6-source-observations/frozen-source-slice-1.json",
+      "sha256": "b6d038bb571accd5d8c4d6eabc0df9759e739ff2fc3b3b333497f66a455a3db6"
+    },
+    {
+      "bytes": 44791,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit6-source-observations/frozen-source-slice-2.json",
+      "path": "musl-unit6-source-observations/frozen-source-slice-2.json",
+      "sha256": "a96c25fafe4b23ada6a3e4dcaf40f5c8b34142dfd9f62098a10bb8cc1455dcb3"
+    },
+    {
+      "bytes": 1806,
+      "originalPrivatePath": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/closed/musl-unit6-source-review-manifest.json",
+      "path": "closed/musl-unit6-source-review-manifest.json",
+      "sha256": "776bf8d59d90ddc56002483cd6b69d04077b04af1b49360864cc10a8d84ca34e"
+    }
+  ],
+  "originalReviewAndRelativeLayoutUnchanged": true,
+  "processActions": 0,
+  "retainedAtUTC": "2026-12-08T22:54:55.369857+00:00",
+  "retentionOwner": "/root/mac2_inventory",
+  "reviewOwner": "/root/quality_upstream",
+  "reviewedSourceCommit": "ddd6dfb96decb3b269483d4ade591c63ae7186dd",
+  "schema": 1,
+  "scope": "One exact attributed peer source-review bundle; custody only, no repeated analysis or execution.",
+  "sourceAndSpecUnchanged": {
+    "collect_support.py": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+    "collector-delta.patch": "43e96191c25e5fdcb69cad7bbfe53690f04136cebb2483564686f21079c1e13f",
+    "plan.json": "c366fc9b7d72ac88b8a496b6190a13ffed9c9241553066d99e7e36a660ebb3d1",
+    "reference-bindings.json": "54c25e29df66375287104545827d71b3ed0420755208ac35d9e68bbfa13ae697",
+    "specification.json": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+  },
+  "tests": 0,
+  "unit": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+}

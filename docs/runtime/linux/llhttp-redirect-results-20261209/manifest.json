@@ -1,0 +1,81 @@
+{
+  "fileCountExcludingManifest": 14,
+  "files": [
+    {
+      "bytes": 2544,
+      "path": "README.md",
+      "sha256": "21185fd500b5f88b8b1aa9f0449f96c81ab69f699a4833e577d8495d5bdca306"
+    },
+    {
+      "bytes": 4599,
+      "path": "canonical-references.json",
+      "sha256": "7295f5c04dd297b5a99d9a5e998adb73109b9a8ef6c88143eb0693855df68a1b"
+    },
+    {
+      "bytes": 2748,
+      "path": "closure.json",
+      "sha256": "693afed62f7eacbe636fa568f4b7fff0f7a9202c03c661b70109c09e28a83374"
+    },
+    {
+      "bytes": 1312,
+      "path": "ledger-delta.json",
+      "sha256": "191f6b4f1317d3bd378232e49aa05d9180a393caab5b13b85660c0b5b62f9fbf"
+    },
+    {
+      "bytes": 2102,
+      "path": "privacy-and-history.json",
+      "sha256": "0935618d74eb9918d74437045383936d775ad5aa08db1e60483f42ce191ce7ad"
+    },
+    {
+      "bytes": 4924,
+      "path": "private-record-identities.json",
+      "sha256": "6eda8cfa703db7d4c17a55928370e458e597bdaff172c129c7dd2fd927c9e849"
+    },
+    {
+      "bytes": 91969,
+      "path": "projection-bindings.json",
+      "sha256": "00d321e062b8524b96e0dc9cad36d12d4a785263f6f8d74c2e08794fe604e4a0"
+    },
+    {
+      "bytes": 1589,
+      "path": "projections/authorization.json",
+      "sha256": "1037cb958505975895071f159a459a8a6b3cb443ff467ae4bd975068ba17fd58"
+    },
+    {
+      "bytes": 1850,
+      "path": "projections/cleanup.json",
+      "sha256": "78e361b0d4dba290893e0667b4f0f27c798a762d1015196f5f17d84bb86abbcc"
+    },
+    {
+      "bytes": 1105,
+      "path": "projections/collector.json",
+      "sha256": "f1ed4b35cec5218003f36c686ab8bb2b681b02bdb2e1d0741fb6b8f11c40af33"
+    },
+    {
+      "bytes": 796,
+      "path": "projections/outer.json",
+      "sha256": "23dfb4662a987103b89aaa05c562ba1d0a6f9af9c2226ca547a78b9d379612f4"
+    },
+    {
+      "bytes": 3059,
+      "path": "projections/source-scope.json",
+      "sha256": "a5d505cc666822c3f8dcf73f0e3354b5ec0be2e5ed35219f4f520d1b18fd1784"
+    },
+    {
+      "bytes": 236,
+      "path": "projections/terminal.json",
+      "sha256": "c573e8adcccf5d6fa273ccd294e2870d764351d46cca9b5beb82fc7b2cbbb996"
+    },
+    {
+      "bytes": 1473,
+      "path": "projections/transport.json",
+      "sha256": "754c31938d2ecede0cb754f2df693fd09f87d54283d14fbb5218da1eb3385597"
+    }
+  ],
+  "originalReplay": false,
+  "privateRawRecordsExcluded": true,
+  "resultBaseCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+  "schema": 1,
+  "scope": "SAFE_LLHTTP_STRICT_REDIRECT_DECLARED_SIZE_FAILURE_RESULT",
+  "totalBytesExcludingManifest": 120306
+}

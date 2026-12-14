@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "name": "Avner / אבנר",
+    "agentID": "agent-35b497261945413ab48233150a1388a6",
+    "runID": "chat-9e0ef1a2eade496a9e39858c987c8811",
+    "conversationID": "conv-37f1ec2403794b598be924905c5d7982",
+    "mailboxID": "1221443158459613"
+  },
+  "reviewedAtUTC": "2026-12-13T04:20:23Z",
+  "decision": "SOURCE_CLEAR_METADATA_SYNCHRONIZATION_ONLY",
+  "scope": "Read-only independent review of the exact admission-status.json metadata candidate. Matan remains its sole writer and publication owner. No source archive, collector, decoder, engine, application or acceptance test was executed or reopened by the reviewer.",
+  "baseCommit": "2715c29f5d0d21c178cfe910719d5a7a40bf2d5e",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidate": {
+    "path": "docs/runtime/linux/admission-status.json",
+    "bytes": 182052,
+    "sha256": "1549119fd1aa3979e54b425ec2eaa677d9ae2327ea72ef967b4486dd9daaedcc",
+    "gitBlobID": "05ea2c03c265b445390786d94ec822b6a02967fe"
+  },
+  "original": {
+    "bytes": 178735,
+    "sha256": "f05c0655bcbaf73c11f9657d6162caae5d209a3492138cdc65750ec520487179",
+    "gitBlobID": "157b81101a855a7cbc6b0d4696a378420b3e9def"
+  },
+  "publishedAuthority": {
+    "path": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/root-intake.json",
+    "bytes": 15401,
+    "sha256": "208b1620959efaa70f08b91e1a150f1714043b2fc7bea808e5dd6e628a229e83",
+    "gitBlobID": "5310fa9a9f0c5282ffc74e35bfd6a0d4c7a98ba9",
+    "reviewedAtUTC": "2026-12-10T23:20:00.897840+00:00",
+    "accepted": 243,
+    "totalLiteralRows": 266,
+    "unresolved": 23,
+    "acceptedIdentity": [
+      "libunistring",
+      "libunistring-1.4.2.tar.xz",
+      "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f"
+    ],
+    "remainingVectorPath": "docs/runtime/linux/libunistring-source-ci-root-intake-20261210/remaining23-identities.json",
+    "remainingVectorBytes": 4306,
+    "remainingVectorSHA256": "d002dd80da8cc8c05e40386edfdf6c85ed7a5fdfb63d18e0e86e03d2598e7901",
+    "remainingVectorGitBlobID": "0c9053f3ec2ea330ffd889a432b61a3b4053e9e1",
+    "independentlyReadAtExactBaseCommitThroughGitHub": true,
+    "allThreeLocalBodiesMatchReturnedGitBlobIdentities": true,
+    "acceptedCustodySetRecounted": false,
+    "newCustodyRowsAcceptedByThisChangeOrReview": 0
+  },
+  "verification": {
+    "patchSHA256": "d4d158bbdfca66ca08c07ee075b9e871bb7d082524b8a761de7e3fd9115f2fa4",
+    "savedPatchMatchesActualDiff": true,
+    "authorityTupleCountsTimestampAndPreviousAuthorityMatch": true,
+    "remainingVectorPathBytesAndHashMatchAuthority": true,
+    "priorCurrentCustodyObjectRetainedExactly": true,
+    "priorG0ReasonRetainedExactly": true,
+    "allOtherOriginalSemanticValuesUnchanged": true,
+    "inverseOfOnlyDeclaredRegionsRestoresOriginalExactBytes": true,
+    "inverseSHA256": "f05c0655bcbaf73c11f9657d6162caae5d209a3492138cdc65750ec520487179",
+    "declaredRegions": [
+      "top-level conversationID",
+      "top-level observedAtUTC",
+      "currentAcceptedSourceCustody object",
+      "new recoveryV2SourceContinuation key/value",
+      "G0 reason string"
+    ],
+    "originalNumericAndStringLexemesOutsideThoseRegionsPreserved": true,
+    "allExistingGateStatusesUnchanged": true,
+    "allExistingAcceptanceFlagsUnchanged": true,
+    "allOtherHistoricalObservationsPreserved": true
+  },
+  "publishedEvidenceReadAtBaseCommit": [
+    {
+      "path": "docs/runtime/linux/receipt-cleanup-20261213/README.md",
+      "gitBlobID": "b076b08556caae0e681792523556739308ef4764"
+    },
+    {
+      "path": "docs/runtime/linux/cleanup-exit-race-20261213/README.md",
+      "gitBlobID": "54fbf3613bc3df4a0e92a48932b45b131bd74301"
+    },
+    {
+      "path": "docs/runtime/linux/timeout-deadline-20261213/README.md",
+      "gitBlobID": "cee316b8323b2bb2647da9b171b51d37d7e57781"
+    }
+  ],
+  "preservedGateStatuses": {
+    "G0": "BLOCKED",
+    "G1": "IN_PROGRESS",
+    "G2": "BLOCKED",
+    "G3": "BLOCKED",
+    "G4": "IN_PROGRESS",
+    "G5": "IN_PROGRESS",
+    "G6": "BLOCKED"
+  },
+  "limits": {
+    "fullCorrespondingSourceAccepted": false,
+    "licenseOrCombinedWorkDistributionAccepted": false,
+    "noticeInventoryCompleteClaimed": false,
+    "sourceToInstalledBuildCorrespondenceAccepted": false,
+    "GitArchiveAcquisition": "NOT_DISPATCHED_AT_REVIEW_CUTOFF",
+    "DarwinObserver7": "NOT_ENTERED_AT_REVIEW_CUTOFF",
+    "SOURCE": "METADATA_SOURCE_REVIEW_CLEAR_ONLY",
+    "BUILD": "NO_NEW_APP_PASS",
+    "NATIVE": "NO_NEW_PRODUCT_PASS",
+    "PHYSICAL": "NO_NEW_PASS",
+    "TestFlight": "NO_NEW_UPLOAD",
+    "publicationExecutedByReviewer": false,
+    "rootPublicationLeaseAndFinalReadbackStillRequired": true
+  },
+  "blockingFindings": []
+}

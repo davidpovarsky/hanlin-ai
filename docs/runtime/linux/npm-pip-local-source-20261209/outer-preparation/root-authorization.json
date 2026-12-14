@@ -1,0 +1,27 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "authorizedBy": "/root under explicit execution-owner authorization",
+  "authorizedUTC": "2026-12-09T02:07:41.182194+00:00",
+  "automaticRetry": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "eachOriginalOuterSeconds": 600,
+  "freeDiskBytes": 14382977024,
+  "maximumTotalRequests": 3,
+  "noArchiveOrPatchExecution": true,
+  "order": [
+    "npm",
+    "py3-pip"
+  ],
+  "outerManifestSHA256": "fafaa07466efb253522551cbab2153132a36ce65d5dc7a058fadbf736ca56eaf",
+  "ownedEnvelopeBytes": 201326592,
+  "rootAloneDispatchesIndividually": true,
+  "rootRequiredFreeBytesIncludingEnvelope": 6643777536,
+  "schema": 1,
+  "signalHandlingUnchanged": true,
+  "sourceCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+  "sourceReviewSHA256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da",
+  "status": "AUTHORIZED_ONCE_NOT_YET_EXECUTED",
+  "stopAfterFirstNonAcceptingOrUnknown": true
+}

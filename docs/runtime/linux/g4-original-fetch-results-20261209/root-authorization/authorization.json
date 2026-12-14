@@ -1,0 +1,144 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "actualNodeVersion": "24.22.1",
+  "atUTC": "2026-12-09T03:38:16.081263+00:00",
+  "automaticRetry": false,
+  "callerSeconds": 200,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "declaredNodeVersion": "24.5.0",
+  "distributionAllowed": false,
+  "exactDeclaredVersionAcceptance": false,
+  "freeDiskBytes": 11371724800,
+  "freshWorkDirectory": "/Users/m1/builds/hanlin-linux-g4-node-fetch-compatibility-ff770f81-r1",
+  "guardSeconds": 180,
+  "inputBindings": [
+    {
+      "bytes": 7033,
+      "path": "/Users/m1/builds/hanlin-linux-g4-fetch-source-preparation-ff770f81/invocation.py",
+      "sha256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f"
+    },
+    {
+      "bytes": 1905,
+      "path": "/Users/m1/builds/hanlin-linux-g4-fetch-source-preparation-ff770f81/profile.json",
+      "sha256": "74ade27ce8522893c298e1f2400737ad0278fd08f5f36826ad51b68351484174"
+    },
+    {
+      "bytes": 1241,
+      "path": "/Users/m1/builds/hanlin-linux-g4-fetch-source-preparation-ff770f81/manifest.json",
+      "sha256": "841e39f435f5822500a2a3c4a26a05c86680bee848c141d200f972c18d79a966"
+    },
+    {
+      "bytes": 15587,
+      "path": "/Users/m1/builds/hanlin-linux-g4-next-host-functional-source-review-ff770f81/closed/qualification.json",
+      "sha256": "952faa4192e5ecd23ee7d0875fd62608e132fe1896cb623181fbf98887531cd2"
+    },
+    {
+      "bytes": 1464,
+      "path": "/Users/m1/builds/hanlin-linux-g4-next-host-functional-source-review-ff770f81/closed/manifest.json",
+      "sha256": "63d911d954a5f72f1470292cb0db58755bf1499417f16f3f44cfd1e95720a68b"
+    },
+    {
+      "bytes": 71780,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/source-manifest.json",
+      "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+    },
+    {
+      "bytes": 5832,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-npm-install-r2-operation.json",
+      "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+    },
+    {
+      "bytes": 74364,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/node_modules/.package-lock.json",
+      "sha256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2"
+    },
+    {
+      "bytes": 35819,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc/vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    },
+    {
+      "bytes": 25105,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc/run_poc.py",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    {
+      "bytes": 23383,
+      "path": "/Users/m1/builds/hanlin-linux-custody148-owner-drift-reconciliation-ff770f81-3717/reconciliation.json",
+      "sha256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+    },
+    {
+      "bytes": 122545856,
+      "path": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "sha256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329"
+    }
+  ],
+  "memoryFreePercent": 72,
+  "minimumFreeDiskBytes": 8589934592,
+  "minimumMemoryFreePercent": 40,
+  "physicalMatrixRowsExecuted": false,
+  "prior31CollectorsAllClosed": true,
+  "productAcceptance": false,
+  "profile": {
+    "childContracts": [
+      "GET",
+      "Request POST Unicode",
+      "redirect",
+      "HTTP error",
+      "ReadableStream",
+      "clone",
+      "gzip",
+      "multipart File",
+      "abort",
+      "HEAD",
+      "204"
+    ],
+    "currentQualifiedHostRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+    "declaredNode2450Acceptance": false,
+    "expectedPass": 2,
+    "files": [
+      {
+        "path": "Tests/fetch-compatibility.test.mjs",
+        "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+      }
+    ],
+    "fixtureQualifiedSnapshot": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "latestSourceReconciliationSHA256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0",
+    "mcpEvidence": false,
+    "names": [
+      "Fetch transport follows actual WebAssembly availability",
+      "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort"
+    ],
+    "noNewEngineTestOrGuard": true,
+    "originalChildProbe": {
+      "arguments": [
+        "--jitless"
+      ],
+      "path": "Tests/Fixtures/fetch-compatibility-probe.mjs",
+      "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3",
+      "timeoutMilliseconds": 15000
+    },
+    "originalCompatibilityImplementation": {
+      "path": "fetch-compatibility.mjs",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483"
+    },
+    "pattern": null,
+    "probeContractCount": 11,
+    "probeCountIsNotAdditionalTopLevelTests": true,
+    "sourceReviewBytes": 15587,
+    "sourceReviewKind": "RETAINED_SOURCE_QUALIFICATION_NOT_EXECUTION_AUTHORIZATION",
+    "sourceReviewPath": "/Users/m1/builds/hanlin-linux-g4-next-host-functional-source-review-ff770f81/closed/qualification.json",
+    "sourceReviewSHA256": "952faa4192e5ecd23ee7d0875fd62608e132fe1896cb623181fbf98887531cd2",
+    "stem": "g4-node-fetch-compatibility",
+    "topLevelTestCount": 2
+  },
+  "rootAloneDispatches": true,
+  "rootCommit": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "schema": 1,
+  "sentinelSeconds": 240,
+  "sourceInputCountVerified": 162,
+  "status": "ROOT_AUTHORIZED_ORIGINAL_ALTERNATE_VERSION_FIXTURE_NOT_YET_RUN",
+  "testAndEngineSourcesUnchanged": true
+}

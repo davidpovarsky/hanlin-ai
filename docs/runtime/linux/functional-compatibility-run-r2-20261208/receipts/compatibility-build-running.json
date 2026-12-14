@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "xcrun",
+    "swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/build",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/spm-cache",
+    "--config-path",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/spm-config",
+    "--security-path",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/spm-security",
+    "-c",
+    "release",
+    "-j",
+    "2"
+  ],
+  "owned_pid": 48717,
+  "owned_process_group": 48717,
+  "started_at": "2026-12-08T18:04:38.671323+00:00",
+  "timeout_seconds": 180
+}

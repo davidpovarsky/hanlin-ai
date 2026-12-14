@@ -1,0 +1,15 @@
+{
+  "command": [
+    "xcrun",
+    "xcresulttool",
+    "export",
+    "attachments",
+    "--path",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SimulatorPOCAttempt3.xcresult",
+    "--output-path",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/receipts/attachments"
+  ],
+  "exit": 0,
+  "stdout": "Exported 1 attachment for: NativeRuntimeSimulatorTests/testOriginalJITlessNativeRuntime():\nFile: 9E628CE4-9785-4DC8-9393-CB70948E60A3.json, suggested name: \"hanlin-linux-simulator-functional-receipt_0_72210C78-57CD-4331-9A48-8FBC4D498177.json\"\n\nGenerated manifest file with attachment details: /Users/m1/builds/hanlin-linux-sim-poc-ff770f81/receipts/attachments/manifest.json\n",
+  "stderr": ""
+}

@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-12-08T15:43:33.934349+00:00",
+  "refs": {
+    "command": [
+      "git",
+      "ls-remote",
+      "https://github.com/swipt-automation/SwiptermKit.git",
+      "refs/tags/0.2.2026120804",
+      "refs/tags/binary.b5c4478e10b3"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": "12384d711b95fce50da5ec43acba78e3be45c0b6\trefs/tags/0.2.2026120804\n3e36254af48c34214e739f5b5a0c09ae220a49ca\trefs/tags/binary.b5c4478e10b3\n"
+  },
+  "release_metadata": {
+    "bytes": 5464,
+    "sha256": "ee1f39ee8762417c907d7569087105dbd4632d717893abb703d895ac9ead91b5",
+    "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/tags/binary.b5c4478e10b3"
+  },
+  "verified": true
+}

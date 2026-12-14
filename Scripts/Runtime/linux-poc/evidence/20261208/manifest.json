@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "files": {
+    "native/consumer-source-identity.json": {
+      "sha256": "d330d219266c5a08702f13dd97ba030435985d4112281dbd319540a557501fdc",
+      "bytes": 636
+    },
+    "native/framework-signatures.json": {
+      "sha256": "6ae53c16ee4e674732d22fdb9a1dd7e806c3d975ceb7a213926b92f89e7373e1",
+      "bytes": 12827
+    },
+    "native/harness-r1.swift": {
+      "sha256": "438b9e0973e7a462b79baec6e30b1b6748ba93edbf94e60e39595e37dd358915",
+      "bytes": 7533
+    },
+    "native/harness-r3.swift": {
+      "sha256": "bfb9b772d2eddb1173b6a060ea3bfa260230338bd1bcbd20e93ad11d0efbeb4d",
+      "bytes": 7730
+    },
+    "native/harness-r4.swift": {
+      "sha256": "501544b36b5adb926e16e1a0c0b93028125ebb6b20f40c92544e3c16b7027114",
+      "bytes": 10200
+    },
+    "native/host-toolchain.json": {
+      "sha256": "e7567a7966666476b7bfdc2e9015f245dcde810ba171f0954ac9b7aceec64f7f",
+      "bytes": 709
+    },
+    "native/native-poc-summary.json": {
+      "sha256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e",
+      "bytes": 14362
+    },
+    "native/physical-device-availability.json": {
+      "sha256": "6da65b0cedba8b349cabf8aa166358b810557903c5129df64898403077d659c1",
+      "bytes": 322
+    },
+    "native/rootfs.json": {
+      "sha256": "a717abc63f507bdc416b6f7abb990f04e625c27b589d6beed93d2aa82c3297b7",
+      "bytes": 316
+    },
+    "native/runner-dry-run.json": {
+      "sha256": "c1c03ea960b31a82c8b0289914ad4261d78acb016962a57e272039e765b7ac14",
+      "bytes": 967
+    },
+    "native/runtime-dispatch-correction.json": {
+      "sha256": "93c2a77de2ebd86a4baa48013ce8df5e77e3914f14ed9d7406e9515155ff0f89",
+      "bytes": 210
+    },
+    "native/runtime-r1-result.json": {
+      "sha256": "f9ded065a913992acb7ac0fc623dfe744f28ef1470eab7563d134bd2d5ecb592",
+      "bytes": 2648
+    },
+    "native/runtime-r1-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native/runtime-r1-time.log": {
+      "sha256": "b0a6827910cf0e47565ea24cf209126de8ed6015657ee3388879cca5b8a2f7b0",
+      "bytes": 777
+    },
+    "native/runtime-r1.jsonl": {
+      "sha256": "46e92799ccb3993a229b9c48c03e0e616b9856f9d7eb59bf19bcbe068a6e7314",
+      "bytes": 1010
+    },
+    "native/runtime-r2-result.json": {
+      "sha256": "a92fe7ad6b4b9aee744faf47f7bdfde25cd63f4d7425783d700bfa92d60b186a",
+      "bytes": 2860
+    },
+    "native/runtime-r2-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native/runtime-r2-time.log": {
+      "sha256": "8185fd17deabdf8681e528c996758339983262d82a58e9049ede35d0fa9f35d3",
+      "bytes": 777
+    },
+    "native/runtime-r2.jsonl": {
+      "sha256": "58a321eb6aa4b2b3fb4cf4984b62f00eaf0a50053cb4dccf6a2d1c1bc802db98",
+      "bytes": 1153
+    },
+    "native/runtime-r3-result.json": {
+      "sha256": "27e3030e92c3c4829b6ab706e1c84dabdc9eae2b1be72bacdf336bbc2433d03d",
+      "bytes": 2590
+    },
+    "native/runtime-r3-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native/runtime-r3-time.log": {
+      "sha256": "c752aabb40dfe45c2aaeb8f0247dfbdd971ae593fc5727247e2d9fec43d26af5",
+      "bytes": 777
+    },
+    "native/runtime-r3.jsonl": {
+      "sha256": "ded84c2df08299c326b66f92836c323525e77cbcec78653f2731acdffcdced3c",
+      "bytes": 927
+    },
+    "native/runtime-r4-result.json": {
+      "sha256": "c5a7ac52610b0d747b8d6933db1f122a95f3284f921bc4dbc20ce13fa20fc32e",
+      "bytes": 2911
+    },
+    "native/runtime-r4-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native/runtime-r4-time.log": {
+      "sha256": "ec40ed79febb528d3484f228076c50bf6f7eee7382d722f6a460664d71025085",
+      "bytes": 777
+    },
+    "native/runtime-r4.jsonl": {
+      "sha256": "21760a1b94395f090f6e8a4dfe6aae9e9c844f40cedf54b1b90908cae62626c0",
+      "bytes": 1156
+    },
+    "native/runtime-r5-canonical-result.json": {
+      "sha256": "90dbc847dd3e435d1e074c53ca2cb5a66485517240ef11dfe0ba0e27741e0f35",
+      "bytes": 4210
+    },
+    "native/runtime-r5-canonical-stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native/runtime-r5-canonical-time.log": {
+      "sha256": "3bde6d3052a3a5993b8d54911a1e4a3d2c4514d3a2d30acf18ef87b3bbe3196f",
+      "bytes": 777
+    },
+    "native/runtime-r5-canonical.jsonl": {
+      "sha256": "32a5485e51fa1563c2d32038181489afdb1788cfd652aac8b76de86b8746c4c7",
+      "bytes": 2181
+    },
+    "native/swift-build-r2.log": {
+      "sha256": "a3c092226660ff4c827f05db8db19b3f795c684bd1fc580d0dfc1c732b6ab1e8",
+      "bytes": 240
+    },
+    "native/swift-build-r3.log": {
+      "sha256": "6b8ca4ba0110a3f02e984d682c220367a4ae3be6d54aab2763e0fbc6f57ccdba",
+      "bytes": 239
+    },
+    "native/swift-build-r4.log": {
+      "sha256": "ab9af0ce056f556e1703ca95d2d5a52b53fb5c749333dd75ff261def081efb34",
+      "bytes": 227
+    },
+    "native/swift-build.json": {
+      "sha256": "5bf1ea9849c53b196a64844b0d6038a85ccebee7e5c9c917cd8e64c4b0e70434",
+      "bytes": 10888
+    },
+    "native/swift-build.log": {
+      "sha256": "493f46abc7582c09149412556f56d6615cb14a012f86b06669ec8360e62bbc85",
+      "bytes": 59010
+    },
+    "upstream/alpine-minirootfs-3.25.0-aarch64.tar.gz.asc": {
+      "sha256": "3a6c1a31f1b777956737f9fae085510d59df2038e807ee56038f08b05c9d02bb",
+      "bytes": 870
+    },
+    "upstream/alpine-minirootfs-3.25.0-aarch64.tar.gz.sha256": {
+      "sha256": "869084c46ad3e86cc3f838452bb9815a47036104be45cf660d136e72a6d14a0b",
+      "bytes": 106
+    },
+    "upstream/alpine-rootfs-sbom.json": {
+      "sha256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b",
+      "bytes": 4365
+    },
+    "upstream/alpine-signature-verification.json": {
+      "sha256": "7d3c1502ec17813e2d030c3aac76d214d7f83094f8f08a9ed36860964cfeba68",
+      "bytes": 1561
+    },
+    "upstream/e2fsprogs-1.47.4.tar.sign": {
+      "sha256": "ff826cf86828bf3ed8a7fcbe3e5c0c171f8ebfc5f46c43b27adc1ffc2c6a7b9c",
+      "bytes": 310
+    },
+    "upstream/e2fsprogs-signature-verification.json": {
+      "sha256": "1e00c73219195d8fbb3e0e6fd621a356bd492aa12ac6461c12df90a7f0bede35",
+      "bytes": 2356
+    },
+    "upstream/ncopa.asc": {
+      "sha256": "75a9a7e0cc35bfa946ce40c26133b3ed29a204fbd98a3b33331b659d927b3027",
+      "bytes": 3092
+    },
+    "upstream/producer-source-identity.json": {
+      "sha256": "1bd474e963e26734d2f27ca45f61a26cd32a7594074d309372f2ffcaf2f575fd",
+      "bytes": 3044
+    },
+    "upstream/sha256sums.asc": {
+      "sha256": "0259700d11fce6ef72001e131f1efd714815fef53559555f069539eee9a91cb7",
+      "bytes": 1062
+    },
+    "upstream/swipterm-kernel-commit.json": {
+      "sha256": "2c5ff209dc800012702b2982e71ab9b96607fd01343e460d68106caa767ae1c7",
+      "bytes": 2161
+    },
+    "upstream/swiptermkit-binary-release.json": {
+      "sha256": "0b201c627875a9ce364091f6b174196a64997ffd22524c8a5f5b3c0bb8c185b5",
+      "bytes": 1546
+    },
+    "upstream/swiptermkit-main-commit.json": {
+      "sha256": "8f6289f3fea3d7fcb02eb6ca8557a21c84bdec9226a577a67678ad02cd0c4d47",
+      "bytes": 2125
+    },
+    "upstream/swiptermkit-release-commit.json": {
+      "sha256": "33880776fb6b8a9b571f27f5c736370287b35cdd12278f3e351dc88a0bee1903",
+      "bytes": 1648
+    },
+    "upstream/swiptermkit-release-tag.json": {
+      "sha256": "0972a1073daee95d1bb150885c0df8f0b44b73582f8beab4f6af090a530f7b6f",
+      "bytes": 609
+    },
+    "upstream/swiptermkit-release.json": {
+      "sha256": "4dd31c389cb7f3263ea2b01aaae6fe90963107840986d6419cc89338f37a39cb",
+      "bytes": 629
+    },
+    "upstream/tytso-key-source.json": {
+      "sha256": "5fc4a9bcffb5725b54a5863d2e23c9b607e817b7976440e15cd473f49366878b",
+      "bytes": 202
+    }
+  }
+}

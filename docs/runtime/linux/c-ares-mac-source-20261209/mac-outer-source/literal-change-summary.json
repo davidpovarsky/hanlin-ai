@@ -1,0 +1,72 @@
+{
+  "changedStringSites": 13,
+  "changes": [
+    {
+      "field": "source_worktree",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "collector_relative_path",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "expected_source_head",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "expected_collector_sha256",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "expected_plan_sha256",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "owned_output_identity",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "owned_outer_identity",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "closed_profile_peer_path",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "absolute_frozen_collector_delta_operand",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "closed_profile_peer_sha256",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 2
+    },
+    {
+      "field": "expected_collector_delta_sha256",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    },
+    {
+      "field": "correct_profile_unit",
+      "kind": "FIXED_SOURCE_PROFILE_IDENTITY",
+      "sites": 1
+    }
+  ],
+  "fullReverseToBothClosedAncestors": true,
+  "literalClasses": 12,
+  "noNumericOrControlFlowChange": true,
+  "onlyRepeatedBinding": "closed_profile_peer_sha256",
+  "onlyRepeatedSites": 2,
+  "rawLiteralJournalKeptPrivate": true,
+  "schema": 1
+}

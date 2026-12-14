@@ -1,0 +1,259 @@
+{
+  "exactHistoricalScope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "acceptedSourceTimeBaseline": {
+      "acceptedCount": 201,
+      "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+      "currentCustodyDelta": 0,
+      "ledger": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "newResultVerificationPerformed": false,
+      "nodeTemplateNotCounted": true,
+      "schema": 1,
+      "total": 266
+    },
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "newDistinctRows": 2,
+    "priorSnapshotModified": false,
+    "rootAcceptance": "PENDING",
+    "schema": 1,
+    "type": "two_additive_original_netbase_raw_text_custody_rows"
+  },
+  "fileCount": 26,
+  "findingID": "GNU12-SOURCE-001",
+  "manifestSHA256": "bc2c6b175e3cf6f6eb0a2988cc43c3ad45792c70835b3f6757fe3c648f80130d",
+  "newSourceIdentities": [
+    {
+      "bytes": 4239,
+      "gitBlobID": "2621a2712581303a710f9872fad1d414fff50c52",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/README.md",
+      "sha256": "7d2896123c93af25d746902aa3199b19dd9f36bbcdf0627781c837f37497739b"
+    },
+    {
+      "bytes": 46798,
+      "gitBlobID": "86c04df9609044ebba7cbc801778927d9b500dad",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/collect_raw_text.py",
+      "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+    },
+    {
+      "bytes": 61921,
+      "gitBlobID": "8fca2f32fd7ca84e2b16f48f79df238d80048be9",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/collector-delta.patch",
+      "sha256": "dd507b5e7786cce4f7493863f7561c6b35e8c5b31de8698d4784dcd478fd7a91"
+    },
+    {
+      "bytes": 8369,
+      "gitBlobID": "e86e17876375e4b1b0442f87fb782b6763c3a742",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/ledger-schema-correction.patch",
+      "sha256": "eedaa9e28b923a133f1ddac37d4f9c4c3db63a5b37ae3c342c769bcdef0e2de6"
+    },
+    {
+      "bytes": 14966,
+      "gitBlobID": "2b5d6ab2579efa84a314abfa129e2ef268ccec32",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/plan.json",
+      "sha256": "e52bf6a937a8be029bc34edbb26e49edc9e5a6dcfc09bf1948ec0b7139511db1"
+    },
+    {
+      "bytes": 14547,
+      "gitBlobID": "f357ab11be80581efc5ca834bdc96c1fd7980903",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/raw-transport-delta.patch",
+      "sha256": "fa7f737a0d919171ac3832f7c8c18ebd6417ffef2c331a68c4ccf951fffa1ea8"
+    },
+    {
+      "bytes": 4264,
+      "gitBlobID": "78f5ade46303c4cbadc8bb217ff3f40e84068e8f",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/reference-bindings.json",
+      "sha256": "0d14ac89ceac96bfd3e8c23a70001901c8a783e03725ea316e1614226994395a"
+    },
+    {
+      "bytes": 5731,
+      "gitBlobID": "18492ec9107212c8f12a938a72cdb4f3aa9b23ba",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/reuse-analysis.json",
+      "sha256": "9af554be4e53f9e733c43e2564d9b6be477a9b67645f6f7449190ce5be4c55b6"
+    },
+    {
+      "bytes": 16072,
+      "gitBlobID": "b08c0fb164e7438fd79e703406b8bd60e9c62cde",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/specification.json",
+      "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+    },
+    {
+      "bytes": 2830,
+      "gitBlobID": "f0fbff0cf09bc388a1577661598cfbcf0d1aaa46",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/batch-plan.json",
+      "sha256": "83f7e3742bde1f4f92d30f8bee39b0cf635b6b2ad5f339469c5b5e6251a48ea0"
+    },
+    {
+      "bytes": 2658,
+      "gitBlobID": "3dfc93677384e173a13c30427820214e1cff3775",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/current-accepted-custody-reference.json",
+      "sha256": "63d61c42e7837627e1791cea4a2fc690a16735056f6059d5075dc3bb09c5a55f"
+    },
+    {
+      "bytes": 5845,
+      "gitBlobID": "595e1b8f411f9ae0b6c13e75f88ff9bda0e3273b",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/ledger-schema-correction.json",
+      "sha256": "56e3d96e6ab82b9029e277a8556f58949a1f44ec7a873a0fd3c3d215d1d1ef4e"
+    },
+    {
+      "bytes": 5827,
+      "gitBlobID": "0c23041df3851e6d5e74fb01a92f2f0e3ca802b3",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/manifest.json",
+      "sha256": "bc2c6b175e3cf6f6eb0a2988cc43c3ad45792c70835b3f6757fe3c648f80130d"
+    },
+    {
+      "bytes": 510,
+      "gitBlobID": "2147c4d09ff28ab1a2e505686b62ea61ca0b57e3",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification-reference.json",
+      "sha256": "f08c75d0b21d325c9b5e1e03fc2f05e24ffc951dc7b3b8e8f64098a7c8c8ec80"
+    },
+    {
+      "bytes": 43462,
+      "gitBlobID": "0eeaae8e598b0e80da8a1ca128f53588e31aadef",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/collect_raw_text.py",
+      "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
+    },
+    {
+      "bytes": 58589,
+      "gitBlobID": "79771547cc833cda7c944475db5a5e15d835f79e",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/collector-delta.patch",
+      "sha256": "cdf581fbed12f8b3f1a716c8014edd4e7eb5459a8d9a6156b9f22a0069eb97e0"
+    },
+    {
+      "bytes": 8421,
+      "gitBlobID": "47e5a08e14a52557f899c5ab658a101b121d433e",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/ledger-schema-correction.patch",
+      "sha256": "548e41d126ab8a46408fc0eca655b2262927b283b1f5527ea5a82c2ead934355"
+    },
+    {
+      "bytes": 11184,
+      "gitBlobID": "f5a6a5d0f63d5979bbf1e67f1420fe4f3ff9f3b0",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/plan.json",
+      "sha256": "dd97c6ba7abd47eb1dc3175c16f23d3c680b05cfda0a0dca888cb503c441cb28"
+    },
+    {
+      "bytes": 14551,
+      "gitBlobID": "59dc450c69530e6fa2dd5e771a9291d65ec55019",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/raw-transport-delta.patch",
+      "sha256": "36b30a83ed995ac91462e192a27d2e5f21944620640451166d9cd18dc4572b1f"
+    },
+    {
+      "bytes": 4288,
+      "gitBlobID": "2ef0f1e2768b82a60046daf65ed05af4b9c1e423",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/reference-bindings.json",
+      "sha256": "7fb2cbe59c5907072e0bf8f5af1fa2e32e88029103e29e6c8efb68d1a92844c2"
+    },
+    {
+      "bytes": 5731,
+      "gitBlobID": "bd8e621c709fa0f2395b4df31594f47d1faf2f5b",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/reuse-analysis.json",
+      "sha256": "598ad5760f815c90ca473d3137b1a19f811b6410b2f907b3c78ea82d5d24cad9"
+    },
+    {
+      "bytes": 12230,
+      "gitBlobID": "4a024a2bedd487b75b589d7d4c93cbc3ae9db7a4",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/specification.json",
+      "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+    },
+    {
+      "bytes": 4465,
+      "gitBlobID": "d55c8864c008141550c1e4c49a32884583f2a1e5",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/run-control-adaptation.json",
+      "sha256": "b8385741c8592e072ed0642e26d15f7eb32b5b7d722e97def8a946255e54c490"
+    },
+    {
+      "bytes": 785,
+      "gitBlobID": "1c9e2a6220600c9b0c8f0ba77377a910875c8fe8",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-preparation.json",
+      "sha256": "ace72b74bd5dd601b640bb1efa020a070c9ae3c63543d9eda62479c23ce6104d"
+    },
+    {
+      "bytes": 1641,
+      "gitBlobID": "c09f6bf0cf0c8554898da8dc06e9635bfb36125b",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/static-source-correspondence.json",
+      "sha256": "e482e9dcc13e7c5b90cb7e4856b2a3bfe18f238c2fab6bef93fef4342a3c961f"
+    },
+    {
+      "bytes": 2202,
+      "gitBlobID": "413449bb817ff7e57902a41237752f11a463e2dc",
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/transport-lineage.json",
+      "sha256": "720781958d9394417e282385ea0f94d8df1ab9600d25f8b8ed2279e3bd71a137"
+    }
+  ],
+  "noCollectorImportExecutionOrSourceQualificationReplay": true,
+  "payloadBytesIncludingManifest": 362126,
+  "pinnedHistoricalLedgerSHA256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f",
+  "predecessor": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+  "predecessorRemainsBlockedAndUnchanged": true,
+  "profiles": [
+    {
+      "actualRequestOrExecution": false,
+      "allPriorSpecFieldsExceptCollectorDigestUnchanged": true,
+      "collector": {
+        "bytes": 46798,
+        "path": "bash9/collect_raw_text.py",
+        "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+      },
+      "completeUNIT6DeltaExact": true,
+      "exactHistoricalScopeAndJSONTypesMatchPinnedLedger": true,
+      "fixedRequests": 9,
+      "narrowCorrectionPatchExact": true,
+      "onlyNewConstantAndGuardBlock": true,
+      "profile": "bash9",
+      "remaining17DefinitionsByteASTUnchanged": true,
+      "removingExactCorrectionRecoversOriginalSource": true,
+      "sourceAndSpecScopeMatch": true,
+      "specification": {
+        "bytes": 16072,
+        "path": "bash9/specification.json",
+        "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+      },
+      "transportRunAndCurrent204IntakePredicatesUnchanged": true
+    },
+    {
+      "actualRequestOrExecution": false,
+      "allPriorSpecFieldsExceptCollectorDigestUnchanged": true,
+      "collector": {
+        "bytes": 43462,
+        "path": "readline3/collect_raw_text.py",
+        "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
+      },
+      "completeUNIT6DeltaExact": true,
+      "exactHistoricalScopeAndJSONTypesMatchPinnedLedger": true,
+      "fixedRequests": 3,
+      "narrowCorrectionPatchExact": true,
+      "onlyNewConstantAndGuardBlock": true,
+      "profile": "readline3",
+      "remaining17DefinitionsByteASTUnchanged": true,
+      "removingExactCorrectionRecoversOriginalSource": true,
+      "sourceAndSpecScopeMatch": true,
+      "specification": {
+        "bytes": 12230,
+        "path": "readline3/specification.json",
+        "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+      },
+      "transportRunAndCurrent204IntakePredicatesUnchanged": true
+    }
+  ],
+  "schema": 1,
+  "status": "CLOSED_IN_DISTINCT_CORRECTED_SOURCE",
+  "successor": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1"
+}

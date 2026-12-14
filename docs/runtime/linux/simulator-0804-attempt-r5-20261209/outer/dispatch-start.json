@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+    "--spec",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r5.json",
+    "--controller-revision",
+    "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5",
+    "--execute"
+  ],
+  "automaticRetry": false,
+  "environment": {
+    "HOME": "/Users/m1",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r5/tmp"
+  },
+  "ownedPGID": 62453,
+  "ownedPID": 62453,
+  "preflightSHA256": "d4d290cc822ef6f7f364a43280b9208e628b9201e06bd60399752422fd7fce34",
+  "productionOrDistributionAuthorized": false,
+  "reviewSHA256": "1f014f500922db2de64d4eb119ace02f50e63c98aeaf627b7f84f9c5557addca",
+  "rootAuthorizedOneOperation": true,
+  "schema": 1,
+  "sourceController": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+  "sourceHead": "6f90ae7ffeea94661a6d019f4cfef69b34b6ff5e",
+  "startedUTC": "2026-12-09T00:11:03.006683+00:00",
+  "timeoutGraceIsCleanupOnly": true,
+  "timeoutKillGraceSeconds": 5,
+  "timeoutTerminationGraceSeconds": 10,
+  "waitSeconds": 650
+}

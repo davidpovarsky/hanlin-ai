@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "bytes": 1555,
+      "path": "README.md",
+      "sha256": "0f71739be5b2451471eb8e4b88acccecb0c0bf0034b74a7c7eb4e23679d55ffb"
+    },
+    {
+      "bytes": 8354,
+      "path": "identity-substitutions.json",
+      "sha256": "e40cf9955d460dc5dd8aebc28269ee27c514c9128dd2d01ed8cdec24f6e83dea"
+    },
+    {
+      "bytes": 2017,
+      "path": "plan.json",
+      "sha256": "f32f4602e0d0062e376d1bf6e519ce9b5225f07040be4f511ec7b481bfb96d96"
+    },
+    {
+      "bytes": 3208,
+      "path": "preparation.json",
+      "sha256": "a7dd81d7766eaaac7fb99b13e20bc07b568076d4182946c6479642e39ccd741f"
+    },
+    {
+      "bytes": 1031,
+      "path": "reuse-proof.json",
+      "sha256": "f2ae1f11d060e88fb4be42b4618c23a0f56d636c6a830300a903f45fa59e4788"
+    }
+  ],
+  "schema": 1,
+  "scope": "Safe source-only outer preparation, excluding manifest itself; no operational template/source copied"
+}

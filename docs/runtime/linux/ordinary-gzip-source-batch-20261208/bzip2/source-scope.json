@@ -1,0 +1,106 @@
+{
+  "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+  "archiveDeclaration": {
+    "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "declarationStartLine": 67,
+    "declaredSHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+    "filename": "bzip2-1.0.8.tar.gz",
+    "filenameHintOnly": "archive_filename_hint"
+  },
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "exactRecipe": {
+    "bytes": 2540,
+    "gitBlobID": "6e5ba04a7413a8b300d0c40d3528496181c219b6",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/APKBUILD",
+    "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2"
+  },
+  "expectedRootDirectoryIsAdmissionConstraintNotObservation": "bzip2-1.0.8",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "bzip2-1.0.6",
+      "name": "libbz2",
+      "version": "1.0.8-r6"
+    }
+  ],
+  "limits": [
+    "Literal checksum-row coverage does not prove selected build inputs or complete corresponding source.",
+    "All other declared local inputs, build/toolchain/transitive dependencies and complete notice obligations remain open.",
+    "Recipe, shell, source, patches and control flow are not evaluated or executed."
+  ],
+  "networkRequests": 0,
+  "noticeSelection": "Original bounded LICENSE/COPYING/NOTICE/COPYRIGHT basename and exact root README rules, at least one candidate; actual names/contents/hashes unknown before collection.",
+  "originPackage": "bzip2",
+  "rawControlFlowHints": [],
+  "rawInitialSourceDeclaration": "source=\"https://sourceware.org/pub/bzip2/bzip2-$pkgver.tar.gz\n\tbzip2-1.0.4-makefile-CFLAGS.patch\n\tbzip2-1.0.4-man-links.patch\n\tbzip2-1.0.2-progress.patch\n\tbzip2-1.0.3-no-test.patch\n\tsaneso.patch\n\tbzip2.pc.in\n\t\"",
+  "remainingRecipeInputCount": 6,
+  "remainingRecipeInputsNotFetched": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+      "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+      "filename": "bzip2-1.0.4-man-links.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+      "filename": "bzip2-1.0.2-progress.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+      "filename": "bzip2-1.0.3-no-test.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+      "filename": "saneso.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+      "filename": "bzip2.pc.in",
+      "filenameHintOnly": "other_support_filename_hint"
+    }
+  ],
+  "retainedDependencyDeclarationsNotEvaluated": [],
+  "schema": 1,
+  "sourceExecuted": false,
+  "sourceVersionExpansion": {
+    "alternateURL": false,
+    "archiveVersion": "1.0.8",
+    "conditionalRecipeScopeEvaluated": false,
+    "operation": "Substitute the one retained literal pkgver into the exact original archive URL.",
+    "pkgverLiteral": "1.0.8",
+    "resultURL": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+    "shellEvaluated": false,
+    "sourceToken": "$pkgver",
+    "sourceURLTemplate": "https://sourceware.org/pub/bzip2/bzip2-$pkgver.tar.gz"
+  },
+  "staticLocalInputsNotFetched": [
+    "bzip2-1.0.4-makefile-CFLAGS.patch",
+    "bzip2-1.0.4-man-links.patch",
+    "bzip2-1.0.2-progress.patch",
+    "bzip2-1.0.3-no-test.patch",
+    "saneso.patch",
+    "bzip2.pc.in"
+  ],
+  "testsExecuted": 0
+}

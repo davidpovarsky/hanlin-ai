@@ -1,0 +1,24 @@
+test_corrupted_hash_and_cross_case_receipt_fail (test_pairing.CaseAdmissionTests.test_corrupted_hash_and_cross_case_receipt_fail) ... ok
+test_empty_or_partial_forward_greeting_and_missing_barrier_fail (test_pairing.CaseAdmissionTests.test_empty_or_partial_forward_greeting_and_missing_barrier_fail) ... ok
+test_exact_controls_and_nonzero_partial_prefixes_are_admissible (test_pairing.CaseAdmissionTests.test_exact_controls_and_nonzero_partial_prefixes_are_admissible) ... ok
+test_exact_reset_is_qualified_but_nonzero_transport_exit_is_not (test_pairing.CaseAdmissionTests.test_exact_reset_is_qualified_but_nonzero_transport_exit_is_not) ... ok
+test_full_forward_signature_is_rejected_even_without_completion_marker (test_pairing.CaseAdmissionTests.test_full_forward_signature_is_rejected_even_without_completion_marker) ... ok
+test_full_reverse_signature_is_rejected_even_without_completion_marker (test_pairing.CaseAdmissionTests.test_full_reverse_signature_is_rejected_even_without_completion_marker) ... ok
+test_missing_connection_cannot_satisfy_block (test_pairing.CaseAdmissionTests.test_missing_connection_cannot_satisfy_block) ... ok
+test_missing_verbose_unknown_error_and_bad_counts_cannot_satisfy_block (test_pairing.CaseAdmissionTests.test_missing_verbose_unknown_error_and_bad_counts_cannot_satisfy_block) ... ok
+test_nonfinite_elapsed_and_unrelated_prefix_fail (test_pairing.CaseAdmissionTests.test_nonfinite_elapsed_and_unrelated_prefix_fail) ... ok
+test_timeout_alone_cannot_satisfy_forward_block (test_pairing.CaseAdmissionTests.test_timeout_alone_cannot_satisfy_forward_block) ... ok
+test_truncated_positive_control_fails (test_pairing.CaseAdmissionTests.test_truncated_positive_control_fails) ... ok
+test_wrong_option_and_failed_feeder_fail (test_pairing.CaseAdmissionTests.test_wrong_option_and_failed_feeder_fail) ... ok
+test_wrong_reverse_request_or_unsent_reply_fails (test_pairing.CaseAdmissionTests.test_wrong_reverse_request_or_unsent_reply_fails) ... ok
+test_zero_exit_guest_timeout_cannot_satisfy_either_block (test_pairing.CaseAdmissionTests.test_zero_exit_guest_timeout_cannot_satisfy_either_block) ... ok
+test_failed_raw_receipt_save_never_publishes_a_passing_record (test_pairing.CleanupAndPersistenceTests.test_failed_raw_receipt_save_never_publishes_a_passing_record) ... ok
+test_sigterm_handler_unwinds_and_restores_original_handler (test_pairing.CleanupAndPersistenceTests.test_sigterm_handler_unwinds_and_restores_original_handler) ... ok
+test_canonical_workload_bytes_remain_exact (test_pairing.SpecificationTests.test_canonical_workload_bytes_remain_exact) ... ok
+test_pairing_cannot_select_an_existing_execution_mode (test_pairing.SpecificationTests.test_pairing_cannot_select_an_existing_execution_mode) ... ok
+test_public_address_wrong_port_wrong_profile_and_missing_file_binding_fail (test_pairing.SpecificationTests.test_public_address_wrong_port_wrong_profile_and_missing_file_binding_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.008s
+
+OK

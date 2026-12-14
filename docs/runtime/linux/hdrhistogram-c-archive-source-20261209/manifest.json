@@ -1,0 +1,60 @@
+{
+  "baseCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+  "files": [
+    {
+      "bytes": 2911,
+      "path": "README.md",
+      "sha256": "31ff734e9d28606a77a938b05c670f904fbfc7d15dec9c6ffa29c8ec0967f501"
+    },
+    {
+      "bytes": 8221,
+      "path": "authentication-template-delta.patch",
+      "sha256": "1998d2cd9a7dad122370d986678b490db3e304bc3c550872a837e0c11ae14758"
+    },
+    {
+      "bytes": 31077,
+      "path": "collect_hdrhistogram_c_source.py",
+      "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+    },
+    {
+      "bytes": 13844,
+      "path": "collector-delta.patch",
+      "sha256": "c9b7e07ef3ec4eaa4e9c4113c982671d042b236fbda86f083955c1ed1f3536b7"
+    },
+    {
+      "bytes": 7528,
+      "path": "plan.json",
+      "sha256": "e0e2f5d97b2e2fb080f973de7d500033bad6593722d7ae489c3c71c9426c9ceb"
+    },
+    {
+      "bytes": 1863,
+      "path": "preparation.json",
+      "sha256": "08c1c998d0af146fcf43c94409667e5a8cbbfdb474b4ac451138ec91c4107880"
+    },
+    {
+      "bytes": 6459,
+      "path": "qualification-bindings.json",
+      "sha256": "be3a51ea456796369f1f7f75c594f2e0341cf9be291462b59d739530dbbcc20b"
+    },
+    {
+      "bytes": 2722,
+      "path": "reference-bindings.json",
+      "sha256": "b535e05c26ac385952c0841999ddc56079492cdecff235bf101f9ad30469b41e"
+    },
+    {
+      "bytes": 5538,
+      "path": "reuse-analysis.json",
+      "sha256": "3074e8892150bf003ea35cf1b5ae2c6c9f9d54e39833dcc4547b66e6a245a9ba"
+    },
+    {
+      "bytes": 3738,
+      "path": "source-scope.json",
+      "sha256": "799d292e94811b93a6924447d8a65af8d3efa0a694999d9d7c8bd4cae3e5b1b9"
+    }
+  ],
+  "newCustodyRows": 0,
+  "payloadBytes": 83901,
+  "payloadFiles": 10,
+  "schema": 1,
+  "scope": "Fixed HdrHistogram C source profile only; no collection/custody"
+}

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+    "--",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.010757000000000017,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.725685+00:00",
+  "startedUTC": "2026-12-09T01:42:17.714944+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/executed-worker-fixture-old-tree.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 123,
+    "path": "commands/executed-worker-fixture-old-tree.stdout",
+    "sha256": "2c0435ac07b78b8ce5725639c37e78c6d5f46dc4c937b558a3e9c8e6c2a71910"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

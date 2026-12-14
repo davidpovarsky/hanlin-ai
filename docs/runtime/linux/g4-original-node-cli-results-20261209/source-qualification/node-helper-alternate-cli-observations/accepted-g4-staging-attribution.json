@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "source": "/root/upstream_gate",
+  "channel": "collaboration message",
+  "role": "Accepted independent G4 actual-result reviewer",
+  "contentBasis": "Existing closed receipts supplied by the peer; no new probe requested or performed for this qualification.",
+  "independentlyRereadByThisReviewer": false,
+  "transportByteAttestation": false,
+  "sourceHostRoot": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+  "privateGuardRoot": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc",
+  "executable": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+  "executableRecordedSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+  "recordedNodeVersion": "24.22.1",
+  "recordedNpmVersion": "11.19.1",
+  "publicRoot": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public",
+  "receipts": [
+    {
+      "path": "receipts/g4-npm-install-r2-operation.json",
+      "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+    },
+    {
+      "path": "receipts/source-manifest.json",
+      "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+    },
+    {
+      "path": "dependency-staging/installed-lock.snapshot.json",
+      "sha256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2"
+    }
+  ],
+  "originalHostLockSHA256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+  "installedPackageRowsBoundByAcceptedPeer": 166,
+  "originalGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+  "originalInvokeSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+  "peerReport": {
+    "path": "/Users/m1/builds/hanlin-linux-g4-retained-review-ff770f81/closed/g4-node-host-result-review.json",
+    "sha256": "79be7ab89edea5e0ad84923994df225e492341a5d07b2aee209540a94c575070",
+    "rootIntakeCommitAbbreviation": "d92bef0c"
+  },
+  "maintainedTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "laterFreshness": "Peer reports current 82b6 entire Host tree equals the prior maintained tree, with reconciliation f43b0c49 under hanlin-linux-g4-host-reconciliation-ff770f81-82b6. This qualification does not repeat that source-parity or reference query.",
+  "recordedAbsoluteTestPath": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs",
+  "recordedOriginalCommandShape": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "<exact Node>",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "<exact pattern if selected>",
+    "<absolute original test>"
+  ]
+}

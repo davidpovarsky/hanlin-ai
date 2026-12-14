@@ -1,0 +1,7 @@
+(version 1)
+;; Task-local resolver restriction. Children inherit this sandbox. This is not
+;; a claim about pre-existing XPC services, the later XCTest, or guest networking.
+(allow default)
+(deny network*)
+(deny file-write* (subpath (param "DONOR")))
+(deny file-write* (subpath (param "BASELINE")))

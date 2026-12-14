@@ -1,0 +1,83 @@
+{
+  "completePrivateOriginalBundleBytes": 218206,
+  "completePrivateOriginalBundleFiles": 12,
+  "files": [
+    {
+      "bytes": 25915,
+      "path": "closed/nine-local-inputs-source-review.json",
+      "publicMirror": true,
+      "sha256": "b78b0180ca31b460d77cb30278de2d9478aeb16a8cc88307591af2c55be38291"
+    },
+    {
+      "bytes": 59049,
+      "path": "source-read.json.gz",
+      "publicMirror": false,
+      "sha256": "8a5ff0353cd47dd7e2aa7abe6a439bd6f92bba28594009cf43966f87b5171e6a"
+    },
+    {
+      "bytes": 27007,
+      "path": "references-read.json.gz",
+      "publicMirror": false,
+      "sha256": "4068700d0ef2f468a5b8a65b93f4d1cc81e17eefa559c0ae69633391e0f9e709"
+    },
+    {
+      "bytes": 279,
+      "path": "observations/source-read-identity.json",
+      "publicMirror": true,
+      "sha256": "d6120fa437a637dd9780767f99302da40057a6de21137af6f3052aa2c272d5eb"
+    },
+    {
+      "bytes": 388,
+      "path": "observations/reader-history.json",
+      "publicMirror": true,
+      "sha256": "71ddb8721399b0c5eb48590ac0b8cd2452efca12721ca480051e734fd244b4fb"
+    },
+    {
+      "bytes": 15189,
+      "path": "observations/review_static_bindings.py",
+      "publicMirror": true,
+      "sha256": "a4cb2de19b5894bfd6a77f7dcdabca9f7a2a4691bafcdb857f13f5e6cde4ffcb"
+    },
+    {
+      "bytes": 54043,
+      "path": "observations/static-bindings.json",
+      "publicMirror": true,
+      "sha256": "be062d19d6f91763b7acf3c8103af7461048ed4e54d2538bc60bdad7cd2d433c"
+    },
+    {
+      "bytes": 2973,
+      "path": "observations/dispose_relative_path_check.py",
+      "publicMirror": true,
+      "sha256": "0856c65dc7f47a869c1e265332c314e696fdb49b18152672bc2e8a7458edcd06"
+    },
+    {
+      "bytes": 14120,
+      "path": "observations/relative-path-disposition.json",
+      "publicMirror": true,
+      "sha256": "be4c0279b40abb1a6be8f1007bff3c9975cb35969f8beb5436fe635c3fbdf92c"
+    },
+    {
+      "bytes": 2577,
+      "path": "observations/review-scope-and-read-history.json",
+      "publicMirror": true,
+      "sha256": "e098babeb65d388eb73f8a8eb8c780ece7eafc6be5b124bace62ed99b755220a"
+    },
+    {
+      "bytes": 14440,
+      "path": "observations/close_source_review.py",
+      "publicMirror": true,
+      "sha256": "4e711f9741e83659997ad807de723eeade1cf7d6e595a64fab9b897dec7fcb62"
+    },
+    {
+      "bytes": 2226,
+      "path": "closed/nine-local-inputs-source-review-manifest.json",
+      "publicMirror": true,
+      "sha256": "00697282f57ba31b30db2557b94803c671c31f5c41eb1a0b32f5b7976369e59d"
+    }
+  ],
+  "privateCompressedTextObservationFiles": 2,
+  "privateDirectory": "/Users/m1/builds/hanlin-linux-nine-local-source-review-ff770f81",
+  "publicTextMirrorFiles": 10,
+  "schema": 1,
+  "scope": "The exact complete review bundle and relative paths are retained privately. Public mirror omits only two compressed text-observation containers; original report and original manifest bytes are unchanged. This is not a complete public copy of the original relative bundle."
+}

@@ -1,0 +1,2437 @@
+{
+  "commit": "872973f39cd81e480f87a6a770c5476479fd3a4f",
+  "fileCount": 43,
+  "gitBlobParity": true,
+  "manifestPayloadBytes": 154383,
+  "manifestPayloadCount": 42,
+  "observedAtUTC": "2026-12-09T02:17:16.422102+00:00",
+  "parity": [
+    {
+      "bytes": 2921,
+      "gitBlobID": "1a586512052274dcc7c7f85c65da4736a8c8a2c0",
+      "path": "README.md",
+      "sha256": "38fa38ba2f43cda0b48c6842fa006cf7f713f7f70ea96aba674bf07e7e8c7f4d"
+    },
+    {
+      "bytes": 36094,
+      "gitBlobID": "a5544acc93ced9f0ed718935744148742b10e8b8",
+      "path": "analysis/retain-result-text.py",
+      "sha256": "7d326859cadf961feeca1bea874236b54c63dc55dec9b0d523c36e4ab71d40e0"
+    },
+    {
+      "bytes": 1503,
+      "gitBlobID": "119d8f36f9360da6c104cbcf314d745883e082d8",
+      "path": "analysis/retention-method.json",
+      "sha256": "3d4b27893545bbef6c96067fec66b4a069267623c0d7fb6f65606b363d858561"
+    },
+    {
+      "bytes": 1525,
+      "gitBlobID": "ceb506a542952eb433131e6f02ce53c37fbc78ee",
+      "path": "analysis/root-terminal-handoff.json",
+      "sha256": "94232d594c6ff9e8d8168530454a64e7998685f1b7095060929485db1f040f3d"
+    },
+    {
+      "bytes": 1399,
+      "gitBlobID": "859bc0180a3a0c0a60d8200e5f8f3cf72ff9b9bd",
+      "path": "analysis/schema-reading-observation.json",
+      "sha256": "25c8add8aac7d099b02e3171cb7f3453dda05332354b2247a7322074086eb74f"
+    },
+    {
+      "bytes": 6964,
+      "gitBlobID": "7f13e88aa6f8a413d06f261ec5bde6a14ed52590",
+      "path": "canonical-input-references.json",
+      "sha256": "8c930f7a27e706cb11d062a54102b5314f64ff5560fe2745a0ad8504a092c9bc"
+    },
+    {
+      "bytes": 8630,
+      "gitBlobID": "4a5ecb07eae07bee1d96f20ba72ce3fd6f4d3195",
+      "path": "closure.json",
+      "sha256": "55798c50c223cdf805b4221a58816e408c1f8706c9807113d9332fb5b539d638"
+    },
+    {
+      "bytes": 10301,
+      "gitBlobID": "07d2edd50a841c0354730eeed65b514a5dd9e6e4",
+      "path": "copy-map.json",
+      "sha256": "0363b854ef4eaf3f69fe615b8d723a29a653cf52a45d066235b234b1b1714617"
+    },
+    {
+      "bytes": 6661,
+      "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+      "path": "ledger-delta.json",
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    {
+      "bytes": 7746,
+      "gitBlobID": "612dba7e91a8d3eb563fd0afabcd7a45dc49fd3e",
+      "path": "manifest.json",
+      "sha256": "4a98a19b3260a526a2bc936f396469092bbb12c3690b6695c1198ce3e3e41769"
+    },
+    {
+      "bytes": 2613,
+      "gitBlobID": "41b1c6f0e43f17bab786a3bd84a0721451808709",
+      "path": "npm/capture/manifest.json",
+      "sha256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa"
+    },
+    {
+      "bytes": 1529,
+      "gitBlobID": "ee9f8d13aca8f620970af605e9b3f62a15f0ef8e",
+      "path": "npm/capture/one-campaign-marker.json",
+      "sha256": "bd994a071992218ca5c52e1e33becc8e5cc8e58f569725c187c37e0f34161886"
+    },
+    {
+      "bytes": 1628,
+      "gitBlobID": "1bc052b3c35d8515ab4972420705aec7cab2b231",
+      "path": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+      "sha256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f"
+    },
+    {
+      "bytes": 564,
+      "gitBlobID": "69a9121013131b6e1b1508097165383ea88ccbaa",
+      "path": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+      "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a"
+    },
+    {
+      "bytes": 886,
+      "gitBlobID": "74601c719476c1327beebbedcc75f4fefd401cdb",
+      "path": "npm/capture/requests/01-dont-check-for-last-version.patch/request.json",
+      "sha256": "1deee43c888dbfa4f6d80ce944216f558ecf2276bb35adc20148cd9f7609073b"
+    },
+    {
+      "bytes": 2153,
+      "gitBlobID": "a50427ad1763c4edc7e61c3f7f457ba8c626dd90",
+      "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response-receipt.json",
+      "sha256": "1a8e667b98cae99bfc514b6dcf5572e6b8687edf1f07b54bd72c7f5e19bf5df0"
+    },
+    {
+      "bytes": 1233,
+      "gitBlobID": "8d5426dceebcf996bbcd63bcaee008720cc132cc",
+      "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response.body",
+      "sha256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223"
+    },
+    {
+      "bytes": 1513,
+      "gitBlobID": "9de1f1a0bb73b9ffe7de85751478abc793eb8314",
+      "path": "npm/capture/requests/02-npmrc/authenticated-source.json",
+      "sha256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c"
+    },
+    {
+      "bytes": 95,
+      "gitBlobID": "31d30af64a31937eecdf62edcb8594ee73864189",
+      "path": "npm/capture/requests/02-npmrc/decoded-source.txt",
+      "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433"
+    },
+    {
+      "bytes": 831,
+      "gitBlobID": "33a70ad1a5ff2a6004a608008681e04692ee398d",
+      "path": "npm/capture/requests/02-npmrc/request.json",
+      "sha256": "b82ee1c614f8c91e2e5e7637dac08ee1f4646f01a8100f35d72c48cd9f20fca0"
+    },
+    {
+      "bytes": 2060,
+      "gitBlobID": "01d5eb827cad55378e844e785fa8efe44d6fbb18",
+      "path": "npm/capture/requests/02-npmrc/response-receipt.json",
+      "sha256": "14f6c27d65eb247fdba485e8bf7d652091b630f7fac95a8e818ef054faa73d66"
+    },
+    {
+      "bytes": 552,
+      "gitBlobID": "c28a88573575d9a2a3311336bb50437e88227795",
+      "path": "npm/capture/requests/02-npmrc/response.body",
+      "sha256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8"
+    },
+    {
+      "bytes": 2931,
+      "gitBlobID": "23f4e62d56ba347ad92d5d16dddb59362b89a626",
+      "path": "npm/capture/summary.json",
+      "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "npm/dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 724,
+      "gitBlobID": "93e5aa36f768e1349993cabb97e6493c3d88e7ee",
+      "path": "npm/dispatch/collector.stdout",
+      "sha256": "e9016e07ca854abe493ea741be2c1a67a236ad01a593a80d482dfd731d57db00"
+    },
+    {
+      "bytes": 1951,
+      "gitBlobID": "e57e4ff5c5e7ed2aba261cec4025c9f1bae1042c",
+      "path": "npm/dispatch/dispatch-result.json",
+      "sha256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4"
+    },
+    {
+      "bytes": 1470,
+      "gitBlobID": "d97021735e88dbf9dc70e96a3521e50aeb22b778",
+      "path": "npm/dispatch/dispatch-start.json",
+      "sha256": "a2845ddbb727dc387eca4f8e666a8db2535303557b7d9aec66f44923f430ad2d"
+    },
+    {
+      "bytes": 984,
+      "gitBlobID": "bd1f4795adf3bfbb78cc85078b7fc9d4d61020c1",
+      "path": "npm/dispatch/root-closeout.json",
+      "sha256": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be"
+    },
+    {
+      "bytes": 2569,
+      "gitBlobID": "1bac047d16efc2c1d7fa83dc88cf73d3f0610407",
+      "path": "npm/dispatch/sentinel-job.json",
+      "sha256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+    },
+    {
+      "bytes": 1756,
+      "gitBlobID": "f6628acde309f3509a31d57264106aac82ff06a2",
+      "path": "py3-pip/capture/manifest.json",
+      "sha256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0"
+    },
+    {
+      "bytes": 1533,
+      "gitBlobID": "6eeb2b0decaaf4a1264a211d0cdee9c3bffce17b",
+      "path": "py3-pip/capture/one-campaign-marker.json",
+      "sha256": "7f43af4a8b0fe1b639c7ab30725cc3ad7b3adb0b09585db93526b6f5d4e1b67b"
+    },
+    {
+      "bytes": 1624,
+      "gitBlobID": "d0be0ae3b6f2aead93c613246a0842c1c60ad1e6",
+      "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+      "sha256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8"
+    },
+    {
+      "bytes": 14603,
+      "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+      "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+    },
+    {
+      "bytes": 885,
+      "gitBlobID": "928f0932ad0a2953f74f6b08bfa63437517cab2e",
+      "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/request.json",
+      "sha256": "b438366e2dc6717295ceaec37111480ccf9adb1a5dc10c97c936a095aeb967b6"
+    },
+    {
+      "bytes": 2154,
+      "gitBlobID": "c181e180818cb9b8fdc2061cc9b8dac440260a9c",
+      "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json",
+      "sha256": "3bec313b4b9c56bd8e72e0029a25dcf6e424e32918102d3c913783c57fb0173d"
+    },
+    {
+      "bytes": 19950,
+      "gitBlobID": "b0f9578250072090b1ea25b6d541e27d88e47a52",
+      "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response.body",
+      "sha256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3"
+    },
+    {
+      "bytes": 2037,
+      "gitBlobID": "56ae0adb6d177f20295fa759924e99205aab25d0",
+      "path": "py3-pip/capture/summary.json",
+      "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "py3-pip/dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 532,
+      "gitBlobID": "204f38ded0cafb43004d2551ed466e701cec6686",
+      "path": "py3-pip/dispatch/collector.stdout",
+      "sha256": "41c63c5630797b45cc363f7fcac4fd124896c2361a0abb36fa86e80ef91ba393"
+    },
+    {
+      "bytes": 1963,
+      "gitBlobID": "9973657ee3f92344e3f1d3986b0866cdff783dc2",
+      "path": "py3-pip/dispatch/dispatch-result.json",
+      "sha256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51"
+    },
+    {
+      "bytes": 1482,
+      "gitBlobID": "951e25cb7a23b8d864b2ec1f3f8851612e678d80",
+      "path": "py3-pip/dispatch/dispatch-start.json",
+      "sha256": "d3dff409013b1ac878bb71f3cd44436bbaac54d2c988a5a9761fc5e3f143e5b8"
+    },
+    {
+      "bytes": 999,
+      "gitBlobID": "3363c3b38c342c216dc9650203ed183b87ee89dc",
+      "path": "py3-pip/dispatch/root-closeout.json",
+      "sha256": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb"
+    },
+    {
+      "bytes": 2581,
+      "gitBlobID": "c72b798a4c0856282dc3bc60c9db5d6ded77e95e",
+      "path": "py3-pip/dispatch/sentinel-job.json",
+      "sha256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+    }
+  ],
+  "prefix": "docs/runtime/linux/npm-pip-local-results-20261209",
+  "records": {
+    "README.md": {
+      "bytes": 2921,
+      "gitBlobID": "1a586512052274dcc7c7f85c65da4736a8c8a2c0",
+      "sha256": "38fa38ba2f43cda0b48c6842fa006cf7f713f7f70ea96aba674bf07e7e8c7f4d",
+      "text": "# Three original npm and pip local inputs \u2014 retained actual results\n\nThe two root-dispatched original collectors completed successfully on 2026-12-09 UTC: npm two inputs and py3-pip one. There were three HTTP 200 responses, no retries or alternate requests, and 15,262 decoded original-source bytes bound to 21,735 raw API-response bytes. This closure uses already saved text only. It repeats no request, collector, job retrieval, process observation, archive operation, source execution or test.\n\nThe executed clean controller was a69f2a2c34c51d64daaf2e19266d7e105434c39c. All 23 original capture-manifest payloads are matched. The result retains 33 exact original raw text files; eight byte-identical captured collector/specification/dispatcher/review files reference existing canonical Git identities. The 21 prepared source files, 29-file source-review bundle, 11 outer-preparation files and root authorization remain in canonical root commit 2805c5277d8e67909792d12e0dda357e745e6e9f and are not duplicated.\n\nEach original stdout is JSONL with one progress row per input and a final row bound to its summary. npm collector duration was 1.08469175 seconds and py3-pip was 0.28876012500000003 seconds. These measure source custody, not runtime performance. The original 600-second outer and 570-plus-30-second collector bounds are unchanged; the saved Sentinel timeout is 660 seconds. The historical eight-input reader's first 640-second assumption failure remains at its original immutable location; it is not reattributed to either current operation.\n\nEach saved root-closeout is checked explicitly: saved PID matches the original dispatcher, normal leader reap and empty temporary directory are true, and the later numeric PID probe records exit 1 with empty stdout/stderr. Cleanup evidence remains limited to those saved observations; no arbitrary descendant or host-clearance claim is made. acceptedForSerialNextDecision controls only the root's serial decision and grants no product acceptance. The saved npm closeout precedes the pip dispatch.\n\nThe three exact original checksum rows reconcile against the complete 114-row prior custody set. The additive ledger advances to 117 of 266, leaving 149 unresolved. Its historical original ledger remains unchanged at 76. The archive-hint gap remains 32. npm-12.2.3.tgz and pip-26.2.1.tar.gz remain uncollected. Neither a checksum-row count nor source custody proves complete corresponding source, target-selected build inputs, full notices, source-to-binary correspondence, legal or security clearance, product acceptance or redistribution permission.\n\nAll three decoded source texts retain their original headers/notices and attribution byte-for-byte. No patch, shell, package, certificate trust, security behavior or vulnerability reproducer is applied, changed or executed. All product, legal, security, corresponding-source and distribution gates remain false.\n"
+    },
+    "analysis/retain-result-text.py": {
+      "bytes": 36094,
+      "gitBlobID": "a5544acc93ced9f0ed718935744148742b10e8b8",
+      "interpretation": "Hash/identity only; no source behavior or retained authoring script execution.",
+      "sha256": "7d326859cadf961feeca1bea874236b54c63dc55dec9b0d523c36e4ab71d40e0"
+    },
+    "analysis/retention-method.json": {
+      "bytes": 1503,
+      "gitBlobID": "119d8f36f9360da6c104cbcf314d745883e082d8",
+      "record": {
+        "adaptation": "Existing saved manifest/JSONL/source/dispatch/terminal/closeout checks applied to two fixed completed API profiles and three original unresolved ledger rows against the full prior 114-row set. Current source, specification, copied peer and dispatcher payloads remain canonical references. Prior reader history remains at its original immutable location.",
+        "archiveReadsOrParses": 0,
+        "capturedTextIdentityRecomputedForCustody": true,
+        "liveProcessOrJobQueries": 0,
+        "originalCollectorImportedOrExecuted": false,
+        "originalFourSourceClosureHelpers": {
+          "sha256": "6782c045f2602c88efc3acca626a52769af9508e15329d7cd16fa381f078ff71",
+          "unchangedDefinitions": [
+            "sha",
+            "git",
+            "text_bytes",
+            "identity",
+            "write_json",
+            "copy_text"
+          ]
+        },
+        "originalUnit6Closeout": {
+          "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+          "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/closeout-reader.py",
+          "sha256": "26915ae8f4b6affdbce9caef615740bf095c5dd275111ffc482eb304049ffcbd"
+        },
+        "previousExecutedCloseout": {
+          "bytes": 37635,
+          "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+          "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/retain-result-text.py",
+          "sha256": "d16f3fc5a29d6be1344f20d3ccc8ffb141d6b7780fe4d059ae63193c5dbe0b43"
+        },
+        "rawAPIBase64DecodeReplayed": false,
+        "requests": 0,
+        "schema": 1,
+        "sourceBodyEvaluation": false,
+        "tests": 0
+      },
+      "sha256": "3d4b27893545bbef6c96067fec66b4a069267623c0d7fb6f65606b363d858561"
+    },
+    "analysis/root-terminal-handoff.json": {
+      "bytes": 1525,
+      "gitBlobID": "ceb506a542952eb433131e6f02ce53c37fbc78ee",
+      "record": {
+        "attempts": [
+          {
+            "captureFiles": 14,
+            "captureManifestSHA": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa",
+            "closeoutSHA": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be",
+            "count": 2,
+            "dispatchSHA": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4",
+            "job": "job_55e209c59a23",
+            "outerSHA": "b77c68a97b044bbe6ff7d47b088ac553b7b3197aa03fa68ff083451e391f1f5a",
+            "profile": "npm",
+            "summarySHA": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18",
+            "terminalSHA": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+          },
+          {
+            "captureFiles": 9,
+            "captureManifestSHA": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0",
+            "closeoutSHA": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb",
+            "count": 1,
+            "dispatchSHA": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51",
+            "job": "job_1b3b7d99797f",
+            "outerSHA": "f16d215816cc36a2c467249d5e7a3319c83a0242642698d3c83b097ed14fabfa",
+            "profile": "py3-pip",
+            "summarySHA": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c",
+            "terminalSHA": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+          }
+        ],
+        "executedControllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "rootFinalState": "ALL_DONE",
+        "schema": 1,
+        "scope": "Root-provided terminal identities and existing saved text only."
+      },
+      "sha256": "94232d594c6ff9e8d8168530454a64e7998685f1b7095060929485db1f040f3d"
+    },
+    "analysis/schema-reading-observation.json": {
+      "bytes": 1399,
+      "gitBlobID": "859bc0180a3a0c0a60d8200e5f8f3cf72ff9b9bd",
+      "record": {
+        "collectorOrOperationReplayed": false,
+        "currentReaderOnlyFailure": null,
+        "currentSentinelMarginSeconds": 660,
+        "firstClosureReaderAttemptPassed": true,
+        "historicalReaderFailureReattributedToCurrentOperation": false,
+        "initialSavedRecordSchemaReadPassed": true,
+        "laterNumericPIDProbeRequired": {
+          "exit": 1,
+          "stderr": "",
+          "stdout": ""
+        },
+        "legacyCloseoutBooleanFieldsAssumed": false,
+        "liveProcessQueryPerformed": false,
+        "newRootCloseoutFieldsBound": [
+          "acceptedForSerialNextDecision",
+          "arbitraryDescendantClearanceClaimed",
+          "authenticatedInputs",
+          "captureManifestSHA256",
+          "capturePayloadsVerified",
+          "closedUTC",
+          "collectorSeconds",
+          "decodedBytes",
+          "dispatchSHA256",
+          "jobID",
+          "laterNumericPIDProbe",
+          "normalLeaderReaped",
+          "profile",
+          "responseBytes",
+          "savedPID",
+          "sourceAndSpecUnchanged",
+          "summarySHA256",
+          "terminalSHA256",
+          "tmpEmpty"
+        ],
+        "priorEightReaderHistoryPreservedByReference": {
+          "bytes": 2154,
+          "gitBlobID": "6de877fcd512d66da7f8b4ffe8cb92529a9e4d50",
+          "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+          "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/schema-reading-observation.json",
+          "sha256": "947d0517139d7f7cc46e91a7e4a02ba28ccfc372913bade9edbcdf534d98f7b0"
+        },
+        "schema": 1,
+        "serialAdmissionIsProductAcceptance": false
+      },
+      "sha256": "25c8add8aac7d099b02e3171cb7f3453dda05332354b2247a7322074086eb74f"
+    },
+    "canonical-input-references.json": {
+      "bytes": 6964,
+      "gitBlobID": "7f13e88aa6f8a413d06f261ec5bde6a14ed52590",
+      "record": {
+        "previousFullCustodyBinding": {
+          "bytes": 16931,
+          "gitBlobID": "8d99ac14c1d00243836e546047003b9a05c6275a",
+          "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/cumulative-custody-binding.json",
+          "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+        },
+        "references": [
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 30263,
+              "gitBlobID": "4de5089da0610c7675dc2d74d1db98f02367e355",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py",
+              "sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79"
+            },
+            "kind": "actual captured collector equals reviewed source",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/collector.py"
+          },
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 1767,
+              "gitBlobID": "91a4129efec35185de71d308788d43285bf22400",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/specification.json",
+              "sha256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+            },
+            "kind": "actual captured specification equals reviewed source",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/specification.json"
+          },
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 4160,
+              "gitBlobID": "28e9f59dc442d9ca115a9394f55f2ab799af0b4a",
+              "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/npm-dispatch.py",
+              "sha256": "b77c68a97b044bbe6ff7d47b088ac553b7b3197aa03fa68ff083451e391f1f5a"
+            },
+            "kind": "actual dispatcher equals canonical original outer identity adaptation",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/dispatch.py"
+          },
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 17015,
+              "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+              "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+              "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+              "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+            },
+            "kind": "actual copied attributed source review",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/independent-source-review.json"
+          },
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 30282,
+              "gitBlobID": "37015b6454ebc3d2db540d615edabb1a112c5b91",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py",
+              "sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb"
+            },
+            "kind": "actual captured collector equals reviewed source",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/collector.py"
+          },
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 1263,
+              "gitBlobID": "7029fa44305f41de8a1370ec4a94e165d44185ce",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/specification.json",
+              "sha256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+            },
+            "kind": "actual captured specification equals reviewed source",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/specification.json"
+          },
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 4180,
+              "gitBlobID": "bebc9b87a005a05e5c761602e5ea4bafc98f3150",
+              "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/py3-pip-dispatch.py",
+              "sha256": "f16d215816cc36a2c467249d5e7a3319c83a0242642698d3c83b097ed14fabfa"
+            },
+            "kind": "actual dispatcher equals canonical original outer identity adaptation",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/dispatch.py"
+          },
+          {
+            "byteIdentityVerifiedAtClosure": true,
+            "canonical": {
+              "bytes": 17015,
+              "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+              "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+              "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+              "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+            },
+            "kind": "actual copied attributed source review",
+            "payloadRecopiedToPublicResult": false,
+            "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/independent-source-review.json"
+          }
+        ],
+        "rootAuthorization": {
+          "bytes": 998,
+          "gitBlobID": "cb9bad70594396baf1581fecd79e320325b27b86",
+          "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/root-authorization.json",
+          "sha256": "18354a9aa4bd9502006acbe16aee55084418213f5374945d581c69c0f27397bb"
+        },
+        "rootCanonicalSourcePeerOuterPayloadsRecopied": false,
+        "schema": 1,
+        "sourceBatch": {
+          "bytes": 5341,
+          "gitBlobID": "6320737686da27a4669df7d375863ada31e73252",
+          "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/batch-plan.json",
+          "sha256": "20045109fca21f5f5f15c6a7afc10307e0d4d697c5cb6abe48538e00cb9035a4"
+        },
+        "sourceReview": {
+          "bytes": 17015,
+          "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+          "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+          "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+          "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+        }
+      },
+      "sha256": "8c930f7a27e706cb11d062a54102b5314f64ff5560fe2745a0ad8504a092c9bc"
+    },
+    "closure.json": {
+      "bytes": 8630,
+      "gitBlobID": "4a5ecb07eae07bee1d96f20ba72ce3fd6f4d3195",
+      "record": {
+        "G0Approved": false,
+        "archiveOperations": 0,
+        "attempts": [
+          {
+            "alternateRequests": 0,
+            "arbitraryDescendantOrHostClearanceClaimed": false,
+            "authenticatedInputs": 2,
+            "collectorSeconds": 1.08469175,
+            "collectorStatus": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+            "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+            "decodedBytes": 659,
+            "dispatch": {
+              "bytes": 1951,
+              "sha256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4"
+            },
+            "httpRequests": 2,
+            "jobID": "job_55e209c59a23",
+            "normalLeaderReaped": true,
+            "oneSavedLaterNumericPIDProbeAbsent": true,
+            "originalCaptureManifest": {
+              "bytes": 2613,
+              "sha256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa"
+            },
+            "originalCapturePayloadCount": 14,
+            "outerFinishedUTC": "2026-12-09T02:08:01.356619+00:00",
+            "outerSeconds": 1.300914125,
+            "outerStartedUTC": "2026-12-09T02:08:00.055550+00:00",
+            "pid": 23000,
+            "profile": "npm",
+            "profileQualified": true,
+            "rawResponseBytes": 1785,
+            "requestRetries": 0,
+            "rootAcceptedOnlyForSerialNextDecision": true,
+            "savedLaterNumericPIDProbe": {
+              "exit": 1,
+              "stderr": "",
+              "stdout": ""
+            },
+            "savedRootCloseout": {
+              "bytes": 984,
+              "sha256": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be"
+            },
+            "savedRootCloseoutUTC": "2026-12-09T02:08:32.147696+00:00",
+            "savedTmpEmpty": true,
+            "sentinelSeconds": 1.45,
+            "sentinelTimeoutSeconds": 660,
+            "signalsSentByOriginalOuter": 0,
+            "source": {
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py",
+              "sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79"
+            },
+            "sourceScope": {
+              "bytes": 4085,
+              "gitBlobID": "16e08d7a2444e9d9cfa37ccfc1a41f2e05397307",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/source-scope.json",
+              "sha256": "d1a69dddbc035ac3656a9fa1fc0946611328272a67e305752d5f5bad8805336b"
+            },
+            "specification": {
+              "bytes": 1767,
+              "gitBlobID": "91a4129efec35185de71d308788d43285bf22400",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/specification.json",
+              "sha256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+            },
+            "summary": {
+              "bytes": 2931,
+              "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+            },
+            "terminal": {
+              "bytes": 2569,
+              "sha256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+            }
+          },
+          {
+            "alternateRequests": 0,
+            "arbitraryDescendantOrHostClearanceClaimed": false,
+            "authenticatedInputs": 1,
+            "collectorSeconds": 0.28876012500000003,
+            "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+            "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+            "decodedBytes": 14603,
+            "dispatch": {
+              "bytes": 1963,
+              "sha256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51"
+            },
+            "httpRequests": 1,
+            "jobID": "job_1b3b7d99797f",
+            "normalLeaderReaped": true,
+            "oneSavedLaterNumericPIDProbeAbsent": true,
+            "originalCaptureManifest": {
+              "bytes": 1756,
+              "sha256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0"
+            },
+            "originalCapturePayloadCount": 9,
+            "outerFinishedUTC": "2026-12-09T02:08:38.900647+00:00",
+            "outerSeconds": 0.596401167,
+            "outerStartedUTC": "2026-12-09T02:08:38.304299+00:00",
+            "pid": 23134,
+            "profile": "py3-pip",
+            "profileQualified": true,
+            "rawResponseBytes": 19950,
+            "requestRetries": 0,
+            "rootAcceptedOnlyForSerialNextDecision": true,
+            "savedLaterNumericPIDProbe": {
+              "exit": 1,
+              "stderr": "",
+              "stdout": ""
+            },
+            "savedRootCloseout": {
+              "bytes": 999,
+              "sha256": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb"
+            },
+            "savedRootCloseoutUTC": "2026-12-09T02:08:52.751415+00:00",
+            "savedTmpEmpty": true,
+            "sentinelSeconds": 0.76,
+            "sentinelTimeoutSeconds": 660,
+            "signalsSentByOriginalOuter": 0,
+            "source": {
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py",
+              "sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb"
+            },
+            "sourceScope": {
+              "bytes": 3441,
+              "gitBlobID": "9dec70b0713387ddf6ebc5872d62d589cf97069a",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/source-scope.json",
+              "sha256": "2209437df7d80095ac9a30d93b200af15fabf867d0b3c2ffe48c45bc1a6dec7d"
+            },
+            "specification": {
+              "bytes": 1263,
+              "gitBlobID": "7029fa44305f41de8a1370ec4a94e165d44185ce",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/specification.json",
+              "sha256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+            },
+            "summary": {
+              "bytes": 2037,
+              "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+            },
+            "terminal": {
+              "bytes": 2581,
+              "sha256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+            }
+          }
+        ],
+        "bothSavedRootCloseoutsBound": true,
+        "canonicalPayloadReferences": 8,
+        "canonicalRootCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+        "cleanupScope": "Original normal leader reap and root saved later numeric PID absence/tmp-empty records only; no live query or arbitrary descendant/host clearance.",
+        "closedAtUTC": "2026-12-09T02:14:31.352245+00:00",
+        "collectorOrJobReplays": 0,
+        "completeCorrespondingSource": false,
+        "decodedOriginalSourceTextBytes": 15262,
+        "distributionAllowed": false,
+        "legalClearance": false,
+        "newDistinctLiteralRows": 3,
+        "originalCaptureManifestPayloadsVerified": 23,
+        "packageOrNativeExecutions": 0,
+        "privateCustody": {
+          "bytes": 12618,
+          "path": "/Users/m1/builds/hanlin-linux-npm-pip-local-results-ff770f81/private-custody.json",
+          "sha256": "32a72463c6428a8c1dd142807fab0e9a8d5698ccd3332050e192ecf97b70cff5"
+        },
+        "productAcceptance": false,
+        "publicRawTextCopies": 33,
+        "rawAPIResponseBytes": 21735,
+        "rootAuthorization": {
+          "bytes": 998,
+          "gitBlobID": "cb9bad70594396baf1581fecd79e320325b27b86",
+          "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/root-authorization.json",
+          "sha256": "18354a9aa4bd9502006acbe16aee55084418213f5374945d581c69c0f27397bb"
+        },
+        "rootOwnsReplicationAndPublication": true,
+        "savedSerialOrderVerified": true,
+        "schema": 1,
+        "securityBehaviorOrReproducerExecuted": false,
+        "securityClearance": false,
+        "signatureVerifications": 0,
+        "sourceBatch": {
+          "bytes": 5341,
+          "gitBlobID": "6320737686da27a4669df7d375863ada31e73252",
+          "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/batch-plan.json",
+          "sha256": "20045109fca21f5f5f15c6a7afc10307e0d4d697c5cb6abe48538e00cb9035a4"
+        },
+        "sourceCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "sourceHeadersNoticesAndAttribution": "All three original decoded text files are retained byte-for-byte, together with original API bodies and authentication records; no semantic or security behavior analysis.",
+        "sourcePatchesApplied": false,
+        "sourceReview": {
+          "bytes": 17015,
+          "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+          "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+          "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+          "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+        },
+        "sourceShellEvaluated": false,
+        "sourceToBinaryCorrespondenceEstablished": false,
+        "status": "ALL_THREE_EXACT_ORIGINAL_LOCAL_INPUT_RECORDS_BOUND",
+        "testsExecuted": 0
+      },
+      "sha256": "55798c50c223cdf805b4221a58816e408c1f8706c9807113d9332fb5b539d638"
+    },
+    "copy-map.json": {
+      "bytes": 10301,
+      "gitBlobID": "07d2edd50a841c0354730eeed65b514a5dd9e6e4",
+      "record": {
+        "copies": [
+          {
+            "bytes": 36094,
+            "origin": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9adf6633401e459a973408676c6b22a0/script.py",
+            "path": "analysis/retain-result-text.py",
+            "sha256": "7d326859cadf961feeca1bea874236b54c63dc55dec9b0d523c36e4ab71d40e0"
+          },
+          {
+            "bytes": 2613,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/manifest.json",
+            "path": "npm/capture/manifest.json",
+            "sha256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa"
+          },
+          {
+            "bytes": 1529,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/one-campaign-marker.json",
+            "path": "npm/capture/one-campaign-marker.json",
+            "sha256": "bd994a071992218ca5c52e1e33becc8e5cc8e58f569725c187c37e0f34161886"
+          },
+          {
+            "bytes": 1628,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+            "sha256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f"
+          },
+          {
+            "bytes": 564,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a"
+          },
+          {
+            "bytes": 886,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/01-dont-check-for-last-version.patch/request.json",
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/request.json",
+            "sha256": "1deee43c888dbfa4f6d80ce944216f558ecf2276bb35adc20148cd9f7609073b"
+          },
+          {
+            "bytes": 2153,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/01-dont-check-for-last-version.patch/response-receipt.json",
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response-receipt.json",
+            "sha256": "1a8e667b98cae99bfc514b6dcf5572e6b8687edf1f07b54bd72c7f5e19bf5df0"
+          },
+          {
+            "bytes": 1233,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/01-dont-check-for-last-version.patch/response.body",
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response.body",
+            "sha256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223"
+          },
+          {
+            "bytes": 1513,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/02-npmrc/authenticated-source.json",
+            "path": "npm/capture/requests/02-npmrc/authenticated-source.json",
+            "sha256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c"
+          },
+          {
+            "bytes": 95,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/02-npmrc/decoded-source.txt",
+            "path": "npm/capture/requests/02-npmrc/decoded-source.txt",
+            "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433"
+          },
+          {
+            "bytes": 831,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/02-npmrc/request.json",
+            "path": "npm/capture/requests/02-npmrc/request.json",
+            "sha256": "b82ee1c614f8c91e2e5e7637dac08ee1f4646f01a8100f35d72c48cd9f20fca0"
+          },
+          {
+            "bytes": 2060,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/02-npmrc/response-receipt.json",
+            "path": "npm/capture/requests/02-npmrc/response-receipt.json",
+            "sha256": "14f6c27d65eb247fdba485e8bf7d652091b630f7fac95a8e818ef054faa73d66"
+          },
+          {
+            "bytes": 552,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/requests/02-npmrc/response.body",
+            "path": "npm/capture/requests/02-npmrc/response.body",
+            "sha256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8"
+          },
+          {
+            "bytes": 2931,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/summary.json",
+            "path": "npm/capture/summary.json",
+            "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+          },
+          {
+            "bytes": 0,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/collector.stderr",
+            "path": "npm/dispatch/collector.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 724,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/collector.stdout",
+            "path": "npm/dispatch/collector.stdout",
+            "sha256": "e9016e07ca854abe493ea741be2c1a67a236ad01a593a80d482dfd731d57db00"
+          },
+          {
+            "bytes": 1951,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/dispatch-result.json",
+            "path": "npm/dispatch/dispatch-result.json",
+            "sha256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4"
+          },
+          {
+            "bytes": 1470,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/dispatch-start.json",
+            "path": "npm/dispatch/dispatch-start.json",
+            "sha256": "a2845ddbb727dc387eca4f8e666a8db2535303557b7d9aec66f44923f430ad2d"
+          },
+          {
+            "bytes": 984,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/root-closeout.json",
+            "path": "npm/dispatch/root-closeout.json",
+            "sha256": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be"
+          },
+          {
+            "bytes": 2569,
+            "origin": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/sentinel-job.json",
+            "path": "npm/dispatch/sentinel-job.json",
+            "sha256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+          },
+          {
+            "bytes": 1756,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/manifest.json",
+            "path": "py3-pip/capture/manifest.json",
+            "sha256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0"
+          },
+          {
+            "bytes": 1533,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/one-campaign-marker.json",
+            "path": "py3-pip/capture/one-campaign-marker.json",
+            "sha256": "7f43af4a8b0fe1b639c7ab30725cc3ad7b3adb0b09585db93526b6f5d4e1b67b"
+          },
+          {
+            "bytes": 1624,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+            "sha256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8"
+          },
+          {
+            "bytes": 14603,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+          },
+          {
+            "bytes": 885,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/requests/01-certifi-cacert-2026.10.23.patch/request.json",
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/request.json",
+            "sha256": "b438366e2dc6717295ceaec37111480ccf9adb1a5dc10c97c936a095aeb967b6"
+          },
+          {
+            "bytes": 2154,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json",
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json",
+            "sha256": "3bec313b4b9c56bd8e72e0029a25dcf6e424e32918102d3c913783c57fb0173d"
+          },
+          {
+            "bytes": 19950,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/requests/01-certifi-cacert-2026.10.23.patch/response.body",
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response.body",
+            "sha256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3"
+          },
+          {
+            "bytes": 2037,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/summary.json",
+            "path": "py3-pip/capture/summary.json",
+            "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+          },
+          {
+            "bytes": 0,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/collector.stderr",
+            "path": "py3-pip/dispatch/collector.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 532,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/collector.stdout",
+            "path": "py3-pip/dispatch/collector.stdout",
+            "sha256": "41c63c5630797b45cc363f7fcac4fd124896c2361a0abb36fa86e80ef91ba393"
+          },
+          {
+            "bytes": 1963,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/dispatch-result.json",
+            "path": "py3-pip/dispatch/dispatch-result.json",
+            "sha256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51"
+          },
+          {
+            "bytes": 1482,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/dispatch-start.json",
+            "path": "py3-pip/dispatch/dispatch-start.json",
+            "sha256": "d3dff409013b1ac878bb71f3cd44436bbaac54d2c988a5a9761fc5e3f143e5b8"
+          },
+          {
+            "bytes": 999,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/root-closeout.json",
+            "path": "py3-pip/dispatch/root-closeout.json",
+            "sha256": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb"
+          },
+          {
+            "bytes": 2581,
+            "origin": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/sentinel-job.json",
+            "path": "py3-pip/dispatch/sentinel-job.json",
+            "sha256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+          }
+        ],
+        "schema": 1,
+        "scope": "Exact saved text copies only; the canonical source/spec/outer/peer references are separate."
+      },
+      "sha256": "0363b854ef4eaf3f69fe615b8d723a29a653cf52a45d066235b234b1b1714617"
+    },
+    "ledger-delta.json": {
+      "bytes": 6661,
+      "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+      "record": {
+        "buildInputCompletenessEstablished": false,
+        "completeCorrespondingSource": false,
+        "declaredRecipeRowCoverageAfterThisLocalInputCustody": {
+          "npm": {
+            "missingArchiveRows": 1,
+            "total": 3,
+            "withReferencedCustody": 2
+          },
+          "py3-pip": {
+            "missingArchiveRows": 1,
+            "total": 2,
+            "withReferencedCustody": 1
+          }
+        },
+        "distributionAllowed": false,
+        "excludedUncollectedArchiveCount": 2,
+        "excludedUncollectedArchives": [
+          {
+            "archivePayloadOpened": false,
+            "archiveRequestPrepared": false,
+            "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+            "filename": "npm-12.2.3.tgz",
+            "originPackage": "npm",
+            "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+            "referencedCustodyEstablished": false
+          },
+          {
+            "archivePayloadOpened": false,
+            "archiveRequestPrepared": false,
+            "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+            "filename": "pip-26.2.1.tar.gz",
+            "originPackage": "py3-pip",
+            "originalSourceFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+            "referencedCustodyEstablished": false
+          }
+        ],
+        "literalChecksumRowAccountingOnly": {
+          "archiveFilenameHintsWithoutCustodyAfter": 32,
+          "archiveFilenameHintsWithoutCustodyBefore": 32,
+          "originalFrozenWithReferencedCustody": 76,
+          "total": 266,
+          "withReferencedCustodyAfter": 117,
+          "withReferencedCustodyBefore": 114,
+          "withoutReferencedCustodyAfter": 149,
+          "withoutReferencedCustodyBefore": 152
+        },
+        "newDistinctRows": 3,
+        "noticeInventoryComplete": false,
+        "originalSourceLedger": {
+          "bytes": 613061,
+          "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+          "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+          "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+          "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+        },
+        "originalUnresolvedRowsMatchedExactly": true,
+        "precedingAdditiveDelta": {
+          "bytes": 13194,
+          "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+          "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+          "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+          "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+        },
+        "previousFullCustodyBinding": {
+          "bytes": 16931,
+          "gitBlobID": "8d99ac14c1d00243836e546047003b9a05c6275a",
+          "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/cumulative-custody-binding.json",
+          "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+        },
+        "priorSnapshotModified": false,
+        "productAcceptance": false,
+        "rows": [
+          {
+            "actualHTTPStatus": 200,
+            "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+            "bytes": 564,
+            "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+            "declaredFilename": "dont-check-for-last-version.patch",
+            "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+            "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+            "originPackage": "npm",
+            "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+            "retainedAuthentication": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+            "retainedDecodedText": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+            "summary": {
+              "bytes": 2931,
+              "path": "npm/capture/summary.json",
+              "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+            }
+          },
+          {
+            "actualHTTPStatus": 200,
+            "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+            "bytes": 95,
+            "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+            "declaredFilename": "npmrc",
+            "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+            "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+            "originPackage": "npm",
+            "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+            "retainedAuthentication": "npm/capture/requests/02-npmrc/authenticated-source.json",
+            "retainedDecodedText": "npm/capture/requests/02-npmrc/decoded-source.txt",
+            "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+            "summary": {
+              "bytes": 2931,
+              "path": "npm/capture/summary.json",
+              "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+            }
+          },
+          {
+            "actualHTTPStatus": 200,
+            "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+            "bytes": 14603,
+            "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+            "declaredFilename": "certifi-cacert-2026.10.23.patch",
+            "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+            "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+            "originPackage": "py3-pip",
+            "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+            "retainedAuthentication": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+            "retainedDecodedText": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+            "summary": {
+              "bytes": 2037,
+              "path": "py3-pip/capture/summary.json",
+              "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+            }
+          }
+        ],
+        "schema": 1,
+        "sourceCodeBehaviorAnalyzed": false,
+        "sourceDeclarationsReparsedOrEvaluated": false,
+        "type": "three_additive_original_npm_pip_local_source_custody_rows"
+      },
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "manifest.json": {
+      "bytes": 7746,
+      "gitBlobID": "612dba7e91a8d3eb563fd0afabcd7a45dc49fd3e",
+      "record": {
+        "distributionAllowed": false,
+        "fileCount": 42,
+        "files": [
+          {
+            "bytes": 2921,
+            "path": "README.md",
+            "sha256": "38fa38ba2f43cda0b48c6842fa006cf7f713f7f70ea96aba674bf07e7e8c7f4d"
+          },
+          {
+            "bytes": 36094,
+            "path": "analysis/retain-result-text.py",
+            "sha256": "7d326859cadf961feeca1bea874236b54c63dc55dec9b0d523c36e4ab71d40e0"
+          },
+          {
+            "bytes": 1503,
+            "path": "analysis/retention-method.json",
+            "sha256": "3d4b27893545bbef6c96067fec66b4a069267623c0d7fb6f65606b363d858561"
+          },
+          {
+            "bytes": 1525,
+            "path": "analysis/root-terminal-handoff.json",
+            "sha256": "94232d594c6ff9e8d8168530454a64e7998685f1b7095060929485db1f040f3d"
+          },
+          {
+            "bytes": 1399,
+            "path": "analysis/schema-reading-observation.json",
+            "sha256": "25c8add8aac7d099b02e3171cb7f3453dda05332354b2247a7322074086eb74f"
+          },
+          {
+            "bytes": 6964,
+            "path": "canonical-input-references.json",
+            "sha256": "8c930f7a27e706cb11d062a54102b5314f64ff5560fe2745a0ad8504a092c9bc"
+          },
+          {
+            "bytes": 8630,
+            "path": "closure.json",
+            "sha256": "55798c50c223cdf805b4221a58816e408c1f8706c9807113d9332fb5b539d638"
+          },
+          {
+            "bytes": 10301,
+            "path": "copy-map.json",
+            "sha256": "0363b854ef4eaf3f69fe615b8d723a29a653cf52a45d066235b234b1b1714617"
+          },
+          {
+            "bytes": 6661,
+            "path": "ledger-delta.json",
+            "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+          },
+          {
+            "bytes": 2613,
+            "path": "npm/capture/manifest.json",
+            "sha256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa"
+          },
+          {
+            "bytes": 1529,
+            "path": "npm/capture/one-campaign-marker.json",
+            "sha256": "bd994a071992218ca5c52e1e33becc8e5cc8e58f569725c187c37e0f34161886"
+          },
+          {
+            "bytes": 1628,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+            "sha256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f"
+          },
+          {
+            "bytes": 564,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a"
+          },
+          {
+            "bytes": 886,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/request.json",
+            "sha256": "1deee43c888dbfa4f6d80ce944216f558ecf2276bb35adc20148cd9f7609073b"
+          },
+          {
+            "bytes": 2153,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response-receipt.json",
+            "sha256": "1a8e667b98cae99bfc514b6dcf5572e6b8687edf1f07b54bd72c7f5e19bf5df0"
+          },
+          {
+            "bytes": 1233,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response.body",
+            "sha256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223"
+          },
+          {
+            "bytes": 1513,
+            "path": "npm/capture/requests/02-npmrc/authenticated-source.json",
+            "sha256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c"
+          },
+          {
+            "bytes": 95,
+            "path": "npm/capture/requests/02-npmrc/decoded-source.txt",
+            "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433"
+          },
+          {
+            "bytes": 831,
+            "path": "npm/capture/requests/02-npmrc/request.json",
+            "sha256": "b82ee1c614f8c91e2e5e7637dac08ee1f4646f01a8100f35d72c48cd9f20fca0"
+          },
+          {
+            "bytes": 2060,
+            "path": "npm/capture/requests/02-npmrc/response-receipt.json",
+            "sha256": "14f6c27d65eb247fdba485e8bf7d652091b630f7fac95a8e818ef054faa73d66"
+          },
+          {
+            "bytes": 552,
+            "path": "npm/capture/requests/02-npmrc/response.body",
+            "sha256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8"
+          },
+          {
+            "bytes": 2931,
+            "path": "npm/capture/summary.json",
+            "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+          },
+          {
+            "bytes": 0,
+            "path": "npm/dispatch/collector.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 724,
+            "path": "npm/dispatch/collector.stdout",
+            "sha256": "e9016e07ca854abe493ea741be2c1a67a236ad01a593a80d482dfd731d57db00"
+          },
+          {
+            "bytes": 1951,
+            "path": "npm/dispatch/dispatch-result.json",
+            "sha256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4"
+          },
+          {
+            "bytes": 1470,
+            "path": "npm/dispatch/dispatch-start.json",
+            "sha256": "a2845ddbb727dc387eca4f8e666a8db2535303557b7d9aec66f44923f430ad2d"
+          },
+          {
+            "bytes": 984,
+            "path": "npm/dispatch/root-closeout.json",
+            "sha256": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be"
+          },
+          {
+            "bytes": 2569,
+            "path": "npm/dispatch/sentinel-job.json",
+            "sha256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+          },
+          {
+            "bytes": 1756,
+            "path": "py3-pip/capture/manifest.json",
+            "sha256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0"
+          },
+          {
+            "bytes": 1533,
+            "path": "py3-pip/capture/one-campaign-marker.json",
+            "sha256": "7f43af4a8b0fe1b639c7ab30725cc3ad7b3adb0b09585db93526b6f5d4e1b67b"
+          },
+          {
+            "bytes": 1624,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+            "sha256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8"
+          },
+          {
+            "bytes": 14603,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+          },
+          {
+            "bytes": 885,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/request.json",
+            "sha256": "b438366e2dc6717295ceaec37111480ccf9adb1a5dc10c97c936a095aeb967b6"
+          },
+          {
+            "bytes": 2154,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json",
+            "sha256": "3bec313b4b9c56bd8e72e0029a25dcf6e424e32918102d3c913783c57fb0173d"
+          },
+          {
+            "bytes": 19950,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response.body",
+            "sha256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3"
+          },
+          {
+            "bytes": 2037,
+            "path": "py3-pip/capture/summary.json",
+            "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+          },
+          {
+            "bytes": 0,
+            "path": "py3-pip/dispatch/collector.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 532,
+            "path": "py3-pip/dispatch/collector.stdout",
+            "sha256": "41c63c5630797b45cc363f7fcac4fd124896c2361a0abb36fa86e80ef91ba393"
+          },
+          {
+            "bytes": 1963,
+            "path": "py3-pip/dispatch/dispatch-result.json",
+            "sha256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51"
+          },
+          {
+            "bytes": 1482,
+            "path": "py3-pip/dispatch/dispatch-start.json",
+            "sha256": "d3dff409013b1ac878bb71f3cd44436bbaac54d2c988a5a9761fc5e3f143e5b8"
+          },
+          {
+            "bytes": 999,
+            "path": "py3-pip/dispatch/root-closeout.json",
+            "sha256": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb"
+          },
+          {
+            "bytes": 2581,
+            "path": "py3-pip/dispatch/sentinel-job.json",
+            "sha256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+          }
+        ],
+        "productAcceptance": false,
+        "schema": 1,
+        "scope": "Every additive result text file except this manifest; original canonical references remain separate.",
+        "sourceTextBytesPreserved": true,
+        "totalBytes": 154383
+      },
+      "sha256": "4a98a19b3260a526a2bc936f396469092bbb12c3690b6695c1198ce3e3e41769"
+    },
+    "npm/capture/manifest.json": {
+      "bytes": 2613,
+      "gitBlobID": "41b1c6f0e43f17bab786a3bd84a0721451808709",
+      "record": {
+        "files": [
+          {
+            "bytes": 30263,
+            "path": "collector.py",
+            "sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79"
+          },
+          {
+            "bytes": 1529,
+            "path": "one-campaign-marker.json",
+            "sha256": "bd994a071992218ca5c52e1e33becc8e5cc8e58f569725c187c37e0f34161886"
+          },
+          {
+            "bytes": 1628,
+            "path": "requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+            "sha256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f"
+          },
+          {
+            "bytes": 564,
+            "path": "requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a"
+          },
+          {
+            "bytes": 886,
+            "path": "requests/01-dont-check-for-last-version.patch/request.json",
+            "sha256": "1deee43c888dbfa4f6d80ce944216f558ecf2276bb35adc20148cd9f7609073b"
+          },
+          {
+            "bytes": 2153,
+            "path": "requests/01-dont-check-for-last-version.patch/response-receipt.json",
+            "sha256": "1a8e667b98cae99bfc514b6dcf5572e6b8687edf1f07b54bd72c7f5e19bf5df0"
+          },
+          {
+            "bytes": 1233,
+            "path": "requests/01-dont-check-for-last-version.patch/response.body",
+            "sha256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223"
+          },
+          {
+            "bytes": 1513,
+            "path": "requests/02-npmrc/authenticated-source.json",
+            "sha256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c"
+          },
+          {
+            "bytes": 95,
+            "path": "requests/02-npmrc/decoded-source.txt",
+            "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433"
+          },
+          {
+            "bytes": 831,
+            "path": "requests/02-npmrc/request.json",
+            "sha256": "b82ee1c614f8c91e2e5e7637dac08ee1f4646f01a8100f35d72c48cd9f20fca0"
+          },
+          {
+            "bytes": 2060,
+            "path": "requests/02-npmrc/response-receipt.json",
+            "sha256": "14f6c27d65eb247fdba485e8bf7d652091b630f7fac95a8e818ef054faa73d66"
+          },
+          {
+            "bytes": 552,
+            "path": "requests/02-npmrc/response.body",
+            "sha256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8"
+          },
+          {
+            "bytes": 1767,
+            "path": "specification.json",
+            "sha256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+          },
+          {
+            "bytes": 2931,
+            "path": "summary.json",
+            "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+          }
+        ],
+        "schema": 1,
+        "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+      },
+      "sha256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa"
+    },
+    "npm/capture/one-campaign-marker.json": {
+      "bytes": 1529,
+      "gitBlobID": "ee9f8d13aca8f620970af605e9b3f62a15f0ef8e",
+      "record": {
+        "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+        "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "externalCredentialsUsed": false,
+        "hostFreeBytesAtStart": 14377259008,
+        "lexicalDeclarationsSHA256": "5aafa78487b25f2fda4b635babb48c7523e084cc293132fe6c01d4344d98bea2",
+        "limits": {
+          "campaign_seconds": 600,
+          "closeout_reserve_seconds": 30,
+          "maximum_aggregate_decoded_bytes": 8388608,
+          "maximum_aggregate_response_bytes": 16777216,
+          "maximum_decoded_bytes": 1048576,
+          "maximum_owned_bytes": 67108864,
+          "maximum_requests": 2,
+          "maximum_response_bytes": 2097152,
+          "minimum_host_free_bytes": 134217728,
+          "request_seconds": 20,
+          "work_seconds": 570
+        },
+        "proxyEnvironmentIgnored": true,
+        "purpose": "exact-npm-local-input-custody-profile",
+        "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+        "recipeAuthenticationSHA256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9",
+        "recipeGitBlob": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+        "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+        "runtimeOrTestOrArchiveOrSignatureOrIndexExecution": false,
+        "schema": 1,
+        "sourceShellEvaluation": false,
+        "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7",
+        "startedAtUTC": "2026-12-09T02:08:00.246081+00:00",
+        "tlsLibrary": "LibreSSL 2.8.3"
+      },
+      "sha256": "bd994a071992218ca5c52e1e33becc8e5cc8e58f569725c187c37e0f34161886"
+    },
+    "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json": {
+      "bytes": 1628,
+      "gitBlobID": "1bc052b3c35d8515ab4972420705aec7cab2b231",
+      "record": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "computedGitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "content_sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "decodedBytes": 564,
+        "decodedSHA256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "decodedSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "dont-check-for-last-version.patch",
+        "file_path": "community/npm/dont-check-for-last-version.patch",
+        "last_commit_id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+          "x-gitlab-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-content-sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "dont-check-for-last-version.patch",
+          "x-gitlab-file-path": "community/npm/dont-check-for-last-version.patch",
+          "x-gitlab-last-commit-id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+          "x-gitlab-ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-size": "564"
+        },
+        "originalRecipeSHA512Verified": true,
+        "ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "size": 564
+      },
+      "sha256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f"
+    },
+    "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt": {
+      "bytes": 564,
+      "gitBlobID": "69a9121013131b6e1b1508097165383ea88ccbaa",
+      "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+      "sha512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3"
+    },
+    "npm/capture/requests/01-dont-check-for-last-version.patch/request.json": {
+      "bytes": 886,
+      "gitBlobID": "74601c719476c1327beebbedcc75f4fefd401cdb",
+      "record": {
+        "authorizationOrCookiesSent": false,
+        "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "expectedPath": "community/npm/dont-check-for-last-version.patch",
+        "expectedRecipeSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "method": "GET",
+        "number": 1,
+        "origin": "npm",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T02:08:00.385222+00:00",
+        "startedMonotonic": 0.31662325,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+      },
+      "sha256": "1deee43c888dbfa4f6d80ce944216f558ecf2276bb35adc20148cd9f7609073b"
+    },
+    "npm/capture/requests/01-dont-check-for-last-version.patch/response-receipt.json": {
+      "bytes": 2153,
+      "gitBlobID": "a50427ad1763c4edc7e61c3f7f457ba8c626dd90",
+      "record": {
+        "aggregateResponseBytesAfter": 1233,
+        "aggregateResponseBytesBefore": 0,
+        "decodedSourceBytes": 564,
+        "decodedSourceSHA256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "decodedSourceSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "durationSeconds": 0.6262123749999999,
+        "error": null,
+        "finishedAtUTC": "2026-12-09T02:08:01.011435+00:00",
+        "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "httpStatus": 200,
+        "responseBodyBytes": 1233,
+        "responseBodyComplete": true,
+        "responseBodyPath": "response.body",
+        "responseBodySHA256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223",
+        "responseBytesObserved": 1233,
+        "responseURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "safeHeaders": {
+          "cache-control": "max-age=0, private, must-revalidate",
+          "content-length": "1233",
+          "content-type": "application/json",
+          "date": "Wed, 09 Dec 2026 02:08:01 GMT",
+          "etag": "W/\"c1471b049a5f4ff166b58f571e528c8c\"",
+          "ratelimit-limit": "40",
+          "ratelimit-name": "throttle_unauthenticated_api",
+          "ratelimit-observed": "1",
+          "ratelimit-remaining": "2399",
+          "ratelimit-reset": "1796785200",
+          "x-gitlab-blob-id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+          "x-gitlab-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-content-sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-execute-filemode": "false",
+          "x-gitlab-file-name": "dont-check-for-last-version.patch",
+          "x-gitlab-file-path": "community/npm/dont-check-for-last-version.patch",
+          "x-gitlab-last-commit-id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+          "x-gitlab-ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-size": "564",
+          "x-request-id": "01M9C8XGDQSMHRK02KSXS22QP6"
+        },
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+      },
+      "sha256": "1a8e667b98cae99bfc514b6dcf5572e6b8687edf1f07b54bd72c7f5e19bf5df0"
+    },
+    "npm/capture/requests/01-dont-check-for-last-version.patch/response.body": {
+      "bytes": 1233,
+      "gitBlobID": "8d5426dceebcf996bbcd63bcaee008720cc132cc",
+      "record": {
+        "blob_id": "69a9121013131b6e1b1508097165383ea88ccbaa",
+        "commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "content": "RG9uJ3QgY2hlY2sgZm9yIGxhc3QgdmVyc2lvbgoKUGF0Y2ggYmFzZWQgb24gaHR0cHM6Ly9zb3VyY2VzLmRlYmlhbi5vcmcvc3JjL25wbS83LjUuMitkcy0yL2RlYmlhbi9wYXRjaGVzL2RvbnQtY2hlY2stZm9yLWxhc3QtdmVyc2lvbi5wYXRjaAoKLS0tIGEvbGliL2NsaS91cGRhdGUtbm90aWZpZXIuanMKKysrIGIvbGliL2NsaS91cGRhdGUtbm90aWZpZXIuanMKQEAgLTY3LDYgKzY3LDggQEAgY29uc3QgdXBkYXRlQ2hlY2sgPSBhc3luYyAobnBtLCBzcGVjLCB2ZXJzaW9uLCBjdXJyZW50KSA9PiB7CiB9CiAKIGNvbnN0IHVwZGF0ZU5vdGlmaWVyID0gYXN5bmMgKG5wbSwgc3BlYyA9ICcqJykgPT4geworICAvLyBYWFgtUGF0Y2hlZDogTWFpbnRhaW5lZCBieSBBbHBpbmUncyBwYWNrYWdlIG1hbmFnZXIKKyAgcmV0dXJuIG51bGw7CiAgIC8vIGlmIHdlJ3JlIG9uIGEgcHJlcmVsZWFzZSB0cmFpbiwgdGhlbiB1cGRhdGVzIGFyZSBjb21pbmcgZmFzdCBjaGVjayBmb3IgYSBuZXcgb25lIGRhaWx5LgogICAvLyBvdGhlcndpc2UsIHdlZWtseS4KICAgY29uc3QgeyB2ZXJzaW9uIH0gPSBucG0K",
+        "content_sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "dont-check-for-last-version.patch",
+        "file_path": "community/npm/dont-check-for-last-version.patch",
+        "last_commit_id": "c331ddc80f97bde2e3ab83edb2cd645e6836e66f",
+        "ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "size": 564
+      },
+      "sha256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223"
+    },
+    "npm/capture/requests/02-npmrc/authenticated-source.json": {
+      "bytes": 1513,
+      "gitBlobID": "9de1f1a0bb73b9ffe7de85751478abc793eb8314",
+      "record": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "31d30af64a31937eecdf62edcb8594ee73864189",
+        "commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "computedGitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+        "content_sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+        "decodedBytes": 95,
+        "decodedSHA256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+        "decodedSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "npmrc",
+        "file_path": "community/npm/npmrc",
+        "last_commit_id": "dfca40b08fb083b129ab9a46e497b0702e28e33e",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "31d30af64a31937eecdf62edcb8594ee73864189",
+          "x-gitlab-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-content-sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "npmrc",
+          "x-gitlab-file-path": "community/npm/npmrc",
+          "x-gitlab-last-commit-id": "dfca40b08fb083b129ab9a46e497b0702e28e33e",
+          "x-gitlab-ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-size": "95"
+        },
+        "originalRecipeSHA512Verified": true,
+        "ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "size": 95
+      },
+      "sha256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c"
+    },
+    "npm/capture/requests/02-npmrc/decoded-source.txt": {
+      "bytes": 95,
+      "gitBlobID": "31d30af64a31937eecdf62edcb8594ee73864189",
+      "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+      "sha512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4"
+    },
+    "npm/capture/requests/02-npmrc/request.json": {
+      "bytes": 831,
+      "gitBlobID": "33a70ad1a5ff2a6004a608008681e04692ee398d",
+      "record": {
+        "authorizationOrCookiesSent": false,
+        "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "expectedPath": "community/npm/npmrc",
+        "expectedRecipeSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+        "method": "GET",
+        "number": 2,
+        "origin": "npm",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T02:08:01.011704+00:00",
+        "startedMonotonic": 0.943098875,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+      },
+      "sha256": "b82ee1c614f8c91e2e5e7637dac08ee1f4646f01a8100f35d72c48cd9f20fca0"
+    },
+    "npm/capture/requests/02-npmrc/response-receipt.json": {
+      "bytes": 2060,
+      "gitBlobID": "01d5eb827cad55378e844e785fa8efe44d6fbb18",
+      "record": {
+        "aggregateResponseBytesAfter": 1785,
+        "aggregateResponseBytesBefore": 1233,
+        "decodedSourceBytes": 95,
+        "decodedSourceSHA256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+        "decodedSourceSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+        "durationSeconds": 0.318825833,
+        "error": null,
+        "finishedAtUTC": "2026-12-09T02:08:01.330524+00:00",
+        "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+        "httpStatus": 200,
+        "responseBodyBytes": 552,
+        "responseBodyComplete": true,
+        "responseBodyPath": "response.body",
+        "responseBodySHA256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8",
+        "responseBytesObserved": 552,
+        "responseURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "safeHeaders": {
+          "cache-control": "max-age=0, private, must-revalidate",
+          "content-length": "552",
+          "content-type": "application/json",
+          "date": "Wed, 09 Dec 2026 02:08:01 GMT",
+          "etag": "W/\"d71aa48f16cd06eef8280cbeb03bdf1b\"",
+          "ratelimit-limit": "40",
+          "ratelimit-name": "throttle_unauthenticated_api",
+          "ratelimit-observed": "2",
+          "ratelimit-remaining": "2398",
+          "ratelimit-reset": "1796785200",
+          "x-gitlab-blob-id": "31d30af64a31937eecdf62edcb8594ee73864189",
+          "x-gitlab-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-content-sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-execute-filemode": "false",
+          "x-gitlab-file-name": "npmrc",
+          "x-gitlab-file-path": "community/npm/npmrc",
+          "x-gitlab-last-commit-id": "dfca40b08fb083b129ab9a46e497b0702e28e33e",
+          "x-gitlab-ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "x-gitlab-size": "95",
+          "x-request-id": "01M9C8XH1BCSG36FC7R2T7CN2D"
+        },
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+      },
+      "sha256": "14f6c27d65eb247fdba485e8bf7d652091b630f7fac95a8e818ef054faa73d66"
+    },
+    "npm/capture/requests/02-npmrc/response.body": {
+      "bytes": 552,
+      "gitBlobID": "c28a88573575d9a2a3311336bb50437e88227795",
+      "record": {
+        "blob_id": "31d30af64a31937eecdf62edcb8594ee73864189",
+        "commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "content": "IyBEbyBub3QgbW9kaWZ5IHRoaXMgZmlsZSAtIHVzZSAvZXRjL25wbXJjIGluc3RlYWQhCgpnbG9iYWxjb25maWc9L2V0Yy9ucG1yYwpwcmVmaXg9L3Vzci9sb2NhbAo=",
+        "content_sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "npmrc",
+        "file_path": "community/npm/npmrc",
+        "last_commit_id": "dfca40b08fb083b129ab9a46e497b0702e28e33e",
+        "ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "size": 95
+      },
+      "sha256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8"
+    },
+    "npm/capture/summary.json": {
+      "bytes": 2931,
+      "gitBlobID": "23f4e62d56ba347ad92d5d16dddb59362b89a626",
+      "record": {
+        "G0Approved": false,
+        "aggregateDecodedBytes": 659,
+        "aggregateResponseBytes": 1785,
+        "alternateRequests": 0,
+        "authenticatedInputs": 2,
+        "automaticRetries": 0,
+        "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+        "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "distributionAllowed": false,
+        "durationSeconds": 1.08469175,
+        "failure": null,
+        "finishedAtUTC": "2026-12-09T02:08:01.330764+00:00",
+        "inputs": [
+          {
+            "decodedBytes": 564,
+            "decodedSHA256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+            "decodedSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+            "decodedSourcePath": "requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+            "expectedPath": "community/npm/dont-check-for-last-version.patch",
+            "expectedRecipeSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+            "filename": "dont-check-for-last-version.patch",
+            "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+            "httpStatus": 200,
+            "origin": "npm",
+            "requestDirectory": "requests/01-dont-check-for-last-version.patch",
+            "requestNumber": 1,
+            "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+          },
+          {
+            "decodedBytes": 95,
+            "decodedSHA256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+            "decodedSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+            "decodedSourcePath": "requests/02-npmrc/decoded-source.txt",
+            "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+            "expectedPath": "community/npm/npmrc",
+            "expectedRecipeSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+            "filename": "npmrc",
+            "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+            "httpStatus": 200,
+            "origin": "npm",
+            "requestDirectory": "requests/02-npmrc",
+            "requestNumber": 2,
+            "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+          }
+        ],
+        "inputsNotStarted": [],
+        "legalClearance": false,
+        "productAcceptance": false,
+        "redirectsAllowed": false,
+        "requestsStarted": 2,
+        "schema": 1,
+        "securityBehaviorOrReproducerExecuted": false,
+        "securityClearance": false,
+        "sourceArchivesFetched": 0,
+        "sourcePatchesApplied": false,
+        "sourceShellEvaluated": false,
+        "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7",
+        "startedAtUTC": "2026-12-09T02:08:00.246081+00:00",
+        "status": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+      },
+      "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+    },
+    "npm/dispatch/collector.stderr": {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "npm/dispatch/collector.stdout": {
+      "bytes": 724,
+      "gitBlobID": "93e5aa36f768e1349993cabb97e6493c3d88e7ee",
+      "sha256": "e9016e07ca854abe493ea741be2c1a67a236ad01a593a80d482dfd731d57db00",
+      "text": "{\"event\": \"support_file_closed\", \"filename\": \"dont-check-for-last-version.patch\", \"status\": \"AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT\", \"requestsCompleted\": 1, \"aggregateResponseBytes\": 1233, \"aggregateDecodedBytes\": 564}\n{\"event\": \"support_file_closed\", \"filename\": \"npmrc\", \"status\": \"AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT\", \"requestsCompleted\": 2, \"aggregateResponseBytes\": 1785, \"aggregateDecodedBytes\": 659}\n{\"aggregateDecodedBytes\": 659, \"aggregateResponseBytes\": 1785, \"authenticatedInputs\": 2, \"event\": \"campaign_closed\", \"failure\": null, \"requestsStarted\": 2, \"status\": \"ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED\", \"summarySHA256\": \"1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18\"}\n"
+    },
+    "npm/dispatch/dispatch-result.json": {
+      "bytes": 1951,
+      "gitBlobID": "e57e4ff5c5e7ed2aba261cec4025c9f1bae1042c",
+      "record": {
+        "actions": [],
+        "argv": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py",
+          "--execute-authorized-once",
+          "--expected-commit",
+          "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "--expected-spec-sha256",
+          "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+        ],
+        "collector.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collector.stdout": {
+          "bytes": 724,
+          "sha256": "e9016e07ca854abe493ea741be2c1a67a236ad01a593a80d482dfd731d57db00"
+        },
+        "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+        "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+        "elapsedSeconds": 1.300914125,
+        "environment": {
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_TERMINAL_PROMPT": "0",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TMPDIR": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/tmp"
+        },
+        "exitCode": 0,
+        "expectedCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "finishedUTC": "2026-12-09T02:08:01.356619+00:00",
+        "independentSourceReviewSHA256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da",
+        "killGraceSeconds": 5,
+        "outerProcessDeadlineSeconds": 600,
+        "ownedLeaderExited": true,
+        "pgid": 23000,
+        "pid": 23000,
+        "retryCount": 0,
+        "schema": 1,
+        "sourceUnchangedAfter": true,
+        "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7",
+        "specUnchangedAfter": true,
+        "startedUTC": "2026-12-09T02:08:00.055550+00:00",
+        "terminationGraceSeconds": 10,
+        "unit": "ORIGINAL_NPM_LOCAL_INPUTS_PROFILE"
+      },
+      "sha256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4"
+    },
+    "npm/dispatch/dispatch-start.json": {
+      "bytes": 1470,
+      "gitBlobID": "d97021735e88dbf9dc70e96a3521e50aeb22b778",
+      "record": {
+        "actions": [],
+        "argv": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py",
+          "--execute-authorized-once",
+          "--expected-commit",
+          "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "--expected-spec-sha256",
+          "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+        ],
+        "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+        "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+        "environment": {
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_TERMINAL_PROMPT": "0",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TMPDIR": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/tmp"
+        },
+        "expectedCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "independentSourceReviewSHA256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da",
+        "killGraceSeconds": 5,
+        "outerProcessDeadlineSeconds": 600,
+        "retryCount": 0,
+        "schema": 1,
+        "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7",
+        "startedUTC": "2026-12-09T02:08:00.055550+00:00",
+        "terminationGraceSeconds": 10,
+        "unit": "ORIGINAL_NPM_LOCAL_INPUTS_PROFILE"
+      },
+      "sha256": "a2845ddbb727dc387eca4f8e666a8db2535303557b7d9aec66f44923f430ad2d"
+    },
+    "npm/dispatch/root-closeout.json": {
+      "bytes": 984,
+      "gitBlobID": "bd1f4795adf3bfbb78cc85078b7fc9d4d61020c1",
+      "record": {
+        "acceptedForSerialNextDecision": true,
+        "arbitraryDescendantClearanceClaimed": false,
+        "authenticatedInputs": 2,
+        "captureManifestSHA256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa",
+        "capturePayloadsVerified": 14,
+        "closedUTC": "2026-12-09T02:08:32.147696+00:00",
+        "collectorSeconds": 1.08469175,
+        "decodedBytes": 659,
+        "dispatchSHA256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4",
+        "freeDiskBytesForNextDecision": 14067458048,
+        "jobID": "job_55e209c59a23",
+        "laterNumericPIDProbe": {
+          "exit": 1,
+          "stderr": "",
+          "stdout": ""
+        },
+        "normalLeaderReaped": true,
+        "profile": "npm",
+        "responseBytes": 1785,
+        "rootRequiredFreeBytes": 6643777536,
+        "savedPID": 23000,
+        "schema": 1,
+        "sourceAndSpecUnchanged": true,
+        "summarySHA256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18",
+        "terminalSHA256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac",
+        "tmpEmpty": true
+      },
+      "sha256": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be"
+    },
+    "npm/dispatch/sentinel-job.json": {
+      "bytes": 2569,
+      "gitBlobID": "1bac047d16efc2c1d7fa83dc88cf73d3f0610407",
+      "record": {
+        "job": {
+          "created_at": 1796782079.8637412,
+          "duration_s": 1.45,
+          "error": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-09T02:08:01.363194+00:00",
+          "host": "host_4b47bdb65d00e49d",
+          "id": "job_55e209c59a23",
+          "notified": {
+            "resend": null,
+            "telegram": null
+          },
+          "notify_spec": {},
+          "output": "{\"actions\": [], \"argv\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py\", \"--execute-authorized-once\", \"--expected-commit\", \"a69f2a2c34c51d64daaf2e19266d7e105434c39c\", \"--expected-spec-sha256\", \"6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7\"], \"collector.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"collector.stdout\": {\"bytes\": 724, \"sha256\": \"e9016e07ca854abe493ea741be2c1a67a236ad01a593a80d482dfd731d57db00\"}, \"collectorSHA256\": \"6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79\", \"cwd\": \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81\", \"elapsedSeconds\": 1.300914125, \"environment\": {\"GIT_CONFIG_GLOBAL\": \"/dev/null\", \"GIT_CONFIG_NOSYSTEM\": \"1\", \"GIT_TERMINAL_PROMPT\": \"0\", \"LANG\": \"C\", \"LC_ALL\": \"C\", \"PATH\": \"/usr/bin:/bin:/usr/sbin:/sbin\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONNOUSERSITE\": \"1\", \"TMPDIR\": \"/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/tmp\"}, \"exitCode\": 0, \"expectedCommit\": \"a69f2a2c34c51d64daaf2e19266d7e105434c39c\", \"finishedUTC\": \"2026-12-09T02:08:01.356619+00:00\", \"independentSourceReviewSHA256\": \"616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da\", \"killGraceSeconds\": 5, \"outerProcessDeadlineSeconds\": 600, \"ownedLeaderExited\": true, \"pgid\": 23000, \"pid\": 23000, \"retryCount\": 0, \"schema\": 1, \"sourceUnchangedAfter\": true, \"specSHA256\": \"6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7\", \"specUnchangedAfter\": true, \"startedUTC\": \"2026-12-09T02:08:00.055550+00:00\", \"terminationGraceSeconds\": 10, \"unit\": \"ORIGINAL_NPM_LOCAL_INPUTS_PROFILE\"}",
+          "output_truncated": false,
+          "read": false,
+          "severity": "info",
+          "source": "script_run@host_4b47bdb65d00e49d",
+          "started_at": "2026-12-09T02:07:59.908814+00:00",
+          "status": "succeeded",
+          "timeout_s": 660,
+          "tool": "script_run",
+          "type": "job_result"
+        },
+        "ok": true
+      },
+      "sha256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+    },
+    "py3-pip/capture/manifest.json": {
+      "bytes": 1756,
+      "gitBlobID": "f6628acde309f3509a31d57264106aac82ff06a2",
+      "record": {
+        "files": [
+          {
+            "bytes": 30282,
+            "path": "collector.py",
+            "sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb"
+          },
+          {
+            "bytes": 1533,
+            "path": "one-campaign-marker.json",
+            "sha256": "7f43af4a8b0fe1b639c7ab30725cc3ad7b3adb0b09585db93526b6f5d4e1b67b"
+          },
+          {
+            "bytes": 1624,
+            "path": "requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+            "sha256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8"
+          },
+          {
+            "bytes": 14603,
+            "path": "requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+          },
+          {
+            "bytes": 885,
+            "path": "requests/01-certifi-cacert-2026.10.23.patch/request.json",
+            "sha256": "b438366e2dc6717295ceaec37111480ccf9adb1a5dc10c97c936a095aeb967b6"
+          },
+          {
+            "bytes": 2154,
+            "path": "requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json",
+            "sha256": "3bec313b4b9c56bd8e72e0029a25dcf6e424e32918102d3c913783c57fb0173d"
+          },
+          {
+            "bytes": 19950,
+            "path": "requests/01-certifi-cacert-2026.10.23.patch/response.body",
+            "sha256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3"
+          },
+          {
+            "bytes": 1263,
+            "path": "specification.json",
+            "sha256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+          },
+          {
+            "bytes": 2037,
+            "path": "summary.json",
+            "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+          }
+        ],
+        "schema": 1,
+        "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+      },
+      "sha256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0"
+    },
+    "py3-pip/capture/one-campaign-marker.json": {
+      "bytes": 1533,
+      "gitBlobID": "6eeb2b0decaaf4a1264a211d0cdee9c3bffce17b",
+      "record": {
+        "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+        "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "externalCredentialsUsed": false,
+        "hostFreeBytesAtStart": 14067240960,
+        "lexicalDeclarationsSHA256": "4797bd3679c65ff62b626c03e02069cb5f43901557b7796fcbe995c73aa451d5",
+        "limits": {
+          "campaign_seconds": 600,
+          "closeout_reserve_seconds": 30,
+          "maximum_aggregate_decoded_bytes": 8388608,
+          "maximum_aggregate_response_bytes": 16777216,
+          "maximum_decoded_bytes": 1048576,
+          "maximum_owned_bytes": 67108864,
+          "maximum_requests": 1,
+          "maximum_response_bytes": 2097152,
+          "minimum_host_free_bytes": 134217728,
+          "request_seconds": 20,
+          "work_seconds": 570
+        },
+        "proxyEnvironmentIgnored": true,
+        "purpose": "exact-py3-pip-local-input-custody-profile",
+        "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+        "recipeAuthenticationSHA256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71",
+        "recipeGitBlob": "613537515239e15dcebcee5236c864f4b19da1f8",
+        "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+        "runtimeOrTestOrArchiveOrSignatureOrIndexExecution": false,
+        "schema": 1,
+        "sourceShellEvaluation": false,
+        "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9",
+        "startedAtUTC": "2026-12-09T02:08:38.463290+00:00",
+        "tlsLibrary": "LibreSSL 2.8.3"
+      },
+      "sha256": "7f43af4a8b0fe1b639c7ab30725cc3ad7b3adb0b09585db93526b6f5d4e1b67b"
+    },
+    "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json": {
+      "bytes": 1624,
+      "gitBlobID": "d0be0ae3b6f2aead93c613246a0842c1c60ad1e6",
+      "record": {
+        "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+        "blob_id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "computedGitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "content_sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "decodedBytes": 14603,
+        "decodedSHA256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "decodedSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "certifi-cacert-2026.10.23.patch",
+        "file_path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+        "last_commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "matchedSafeIdentityHeaders": {
+          "x-gitlab-blob-id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+          "x-gitlab-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-content-sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-file-name": "certifi-cacert-2026.10.23.patch",
+          "x-gitlab-file-path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+          "x-gitlab-last-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-size": "14603"
+        },
+        "originalRecipeSHA512Verified": true,
+        "ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "size": 14603
+      },
+      "sha256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8"
+    },
+    "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt": {
+      "bytes": 14603,
+      "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+      "sha512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+    },
+    "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/request.json": {
+      "bytes": 885,
+      "gitBlobID": "928f0932ad0a2953f74f6b08bfa63437517cab2e",
+      "record": {
+        "authorizationOrCookiesSent": false,
+        "expectedAportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "expectedPath": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+        "expectedRecipeSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "method": "GET",
+        "number": 1,
+        "origin": "py3-pip",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 20,
+        "requestHeaders": {
+          "Accept": "application/json",
+          "Accept-Encoding": "identity",
+          "User-Agent": "Hanlin-source-custody/1"
+        },
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T02:08:38.596690+00:00",
+        "startedMonotonic": 0.281005541,
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+      },
+      "sha256": "b438366e2dc6717295ceaec37111480ccf9adb1a5dc10c97c936a095aeb967b6"
+    },
+    "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json": {
+      "bytes": 2154,
+      "gitBlobID": "c181e180818cb9b8fdc2061cc9b8dac440260a9c",
+      "record": {
+        "aggregateResponseBytesAfter": 19950,
+        "aggregateResponseBytesBefore": 0,
+        "decodedSourceBytes": 14603,
+        "decodedSourceSHA256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "decodedSourceSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "durationSeconds": 0.15492174999999997,
+        "error": null,
+        "finishedAtUTC": "2026-12-09T02:08:38.751608+00:00",
+        "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "httpStatus": 200,
+        "responseBodyBytes": 19950,
+        "responseBodyComplete": true,
+        "responseBodyPath": "response.body",
+        "responseBodySHA256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3",
+        "responseBytesObserved": 19950,
+        "responseURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "safeHeaders": {
+          "cache-control": "max-age=0, private, must-revalidate",
+          "content-length": "19950",
+          "content-type": "application/json",
+          "date": "Wed, 09 Dec 2026 02:08:38 GMT",
+          "etag": "W/\"dc6decb088fa78c0f0aaf6c6a383d185\"",
+          "ratelimit-limit": "40",
+          "ratelimit-name": "throttle_unauthenticated_api",
+          "ratelimit-observed": "3",
+          "ratelimit-remaining": "2397",
+          "ratelimit-reset": "1796785200",
+          "x-gitlab-blob-id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+          "x-gitlab-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-content-sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+          "x-gitlab-encoding": "base64",
+          "x-gitlab-execute-filemode": "false",
+          "x-gitlab-file-name": "certifi-cacert-2026.10.23.patch",
+          "x-gitlab-file-path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+          "x-gitlab-last-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "x-gitlab-size": "14603",
+          "x-request-id": "01M9C8YNQXQP5VJDFE9E3J22VN"
+        },
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+      },
+      "sha256": "3bec313b4b9c56bd8e72e0029a25dcf6e424e32918102d3c913783c57fb0173d"
+    },
+    "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response.body": {
+      "bytes": 19950,
+      "gitBlobID": "b0f9578250072090b1ea25b6d541e27d88e47a52",
+      "record": {
+        "blob_id": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+        "commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "content": "LS0tIGEvc3JjL3BpcC9fdmVuZG9yL2NlcnRpZmkvY2FjZXJ0LnBlbQorKysgYi9odHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vY2VydGlmaS9weXRob24tY2VydGlmaS9yZWZzL3RhZ3MvMjAyNi4xMC4yMy9jZXJ0aWZpL2NhY2VydC5wZW0KQEAgLTcxNywzNSArNzE3LDYgQEAgZzFYcWZNSXBpUnZwYjdQTzRnV0V5UzgrZUlWaWJzbGZ3WGhqZEZqQQogQlNlT0U2RnV3Zz09CiAtLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiAKLSMgSXNzdWVyOiBDTj1BdG9zIFRydXN0ZWRSb290IDIwMTEgTz1BdG9zCi0jIFN1YmplY3Q6IENOPUF0b3MgVHJ1c3RlZFJvb3QgMjAxMSBPPUF0b3MKLSMgTGFiZWw6ICJBdG9zIFRydXN0ZWRSb290IDIwMTEiCi0jIFNlcmlhbDogNjY0Mzg3NzQ5NzgxMzMxNjQwMgotIyBNRDUgRmluZ2VycHJpbnQ6IGFlOmI5OmM0OjMyOjRiOmFjOjdmOjVkOjY2OmNjOjc3Ojk0OmJiOjJhOjc3OjU2Ci0jIFNIQTEgRmluZ2VycHJpbnQ6IDJiOmIxOmY1OjNlOjU1OjBjOjFkOmM1OmYxOmQ0OmU2OmI3OjZhOjQ2OjRiOjU1OjA2OjAyOmFjOjIxCi0jIFNIQTI1NiBGaW5nZXJwcmludDogZjM6NTY6YmU6YTI6NDQ6Yjc6YTk6MWU6YjM6NWQ6NTM6Y2E6OWE6ZDc6ODY6NGE6Y2U6MDE6OGU6MmQ6MzU6ZDU6Zjg6Zjk6NmQ6ZGY6Njg6YTY6ZjQ6MWE6YTQ6NzQKLS0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQotTUlJRGR6Q0NBbCtnQXdJQkFnSUlYRFBMWWl4ZnN6SXdEUVlKS29aSWh2Y05BUUVMQlFBd1BERWVNQndHQTFVRQotQXd3VlFYUnZjeUJVY25WemRHVmtVbTl2ZENBeU1ERXhNUTB3Q3dZRFZRUUtEQVJCZEc5ek1Rc3dDUVlEVlFRRwotRXdKRVJUQWVGdzB4TVRBM01EY3hORFU0TXpCYUZ3MHpNREV5TXpFeU16VTVOVGxhTUR3eEhqQWNCZ05WQkFNTQotRlVGMGIzTWdWSEoxYzNSbFpGSnZiM1FnTWpBeE1URU5NQXNHQTFVRUNnd0VRWFJ2Y3pFTE1Ba0dBMVVFQmhNQwotUkVVd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUNWaFR1WGJ5bzdManZQcHZNcAotTmI3UEdLdytxdG40VGFBK0drZTV2SnJmOHY3TVBrZm9lcGJDSkk0MTlLa00vSUw5YmNGeVlpZTk2bXZyNTRyTQotVkQ2UVVNK0ExSlg3NkxXQzFCVEZ0cWxWSlZmYnNWRDJzR0JrV1hwcHp3TzNidzIreWo1dmRITHFxakFxYzJLKwotU1pGaHlCSCtEZ01xOTJvZzNBSVZEVjRWYXZ6amdzRzF4WjFrQ1d5aldaZ0hKOGNibGl0aGRIRnNRL0gzTllrUQotNEo3c1ZhRTNJcUtIQkFVc1IzMjBITGxpS1dZb3lyZmhrL1drbEFPWnVYQ0Z0ZVpJNm8xUS9ObmV6RzhIRHQwTAotY3AyQU1CWUhsVDhvRHYzRmRVOVQxblNhdENRdWpnS1J6M2JGbXg1VmRKeDRJYkh3TGZFTG44TFZsaGdmOEZRaQotZW93SEFnTUJBQUdqZlRCN01CMEdBMVVkRGdRV0JCU25wUWF4TEtZSllPN1JsK2x3cnJ3N0dXemJJVEFQQmdOVgotSFJNQkFmOEVCVEFEQVFIL01COEdBMVVkSXdRWU1CYUFGS2VsQnJFc3BnbGc3dEdYNlhDdXZEc1piTnNoTUJnRwotQTFVZElBUVJNQTh3RFFZTEt3WUJCQUd3TFFNRUFRRXdEZ1lEVlIwUEFRSC9CQVFEQWdHR01BMEdDU3FHU0liMwotRFFFQkN3VUFBNElCQVFBbWR6VGJsRWlHS2tHZExENEdrR0RFakt3TFZMZ2Z1WHZUQnpuaytqNTdzajFPN1o4agotdlpmemExenY3djFBcHQraGs2RUtocXp2SU5CNUFiMTQ5eG5ZSkRFMEJBR211aFdhd3lmYzJFOFB6QmhqLzVrUAotRHBGcmRSYmhJZnpZSnNkSHQ2YlBXSEp4ZnJyaFRaVkhPOG12YmFHMHdleUo5clFQT0xYaVpOd2x6NmJiNjVwYwotbWFIRkNONzk1dHJWMWxwRkRNUzN3clVVNzdRUi93NFZ0ZlgxMjhhOTYxcW44RllpcVR4bFZNWVZxTDJHbnMyRAotbG1oNmNZR0o0UXZoNmhFYmFBak1hWjdzbmtHZVJESW1ldUtIQ25FOTYrUmFwTkxieGMzRzNtQi91Zk5QUkpMdgotS3JjWVBxY1oyUXQ5c1RkQlFyQzZZQjN5L2drUnNQQ0hlNmVkCi0tLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCi0KICMgSXNzdWVyOiBDTj1RdW9WYWRpcyBSb290IENBIDEgRzMgTz1RdW9WYWRpcyBMaW1pdGVkCiAjIFN1YmplY3Q6IENOPVF1b1ZhZGlzIFJvb3QgQ0EgMSBHMyBPPVF1b1ZhZGlzIExpbWl0ZWQKICMgTGFiZWw6ICJRdW9WYWRpcyBSb290IENBIDEgRzMiCkBAIC0yMDM0LDgwICsyMDA1LDYgQEAgUlF1UStxN2h2NTN5cmxjOHBhNnlWdlNMWlVEcC9UR0JMUFE1Q2RqdQogaU42NnpCK0Fma289CiAtLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCiAKLSMgSXNzdWVyOiBDTj1lbVNpZ24gRUNDIFJvb3QgQ0EgLSBHMyBPPWVNdWRocmEgVGVjaG5vbG9naWVzIExpbWl0ZWQgT1U9ZW1TaWduIFBLSQotIyBTdWJqZWN0OiBDTj1lbVNpZ24gRUNDIFJvb3QgQ0EgLSBHMyBPPWVNdWRocmEgVGVjaG5vbG9naWVzIExpbWl0ZWQgT1U9ZW1TaWduIFBLSQotIyBMYWJlbDogImVtU2lnbiBFQ0MgUm9vdCBDQSAtIEczIgotIyBTZXJpYWw6IDI4Nzg4MDQ0MDEwMTU3MTA4Njk0NTE1NgotIyBNRDUgRmluZ2VycHJpbnQ6IGNlOjBiOjcyOmQxOjlmOjg4OjhlOmQwOjUwOjAzOmU4OmUzOmI4OjhiOjY3OjQwCi0jIFNIQTEgRmluZ2VycHJpbnQ6IDMwOjQzOmZhOjRmOmYyOjU3OmRjOmEwOmMzOjgwOmVlOjJlOjU4OmVhOjc4OmIyOjNmOmU2OmJiOmMxCi0jIFNIQTI1NiBGaW5nZXJwcmludDogODY6YTE6ZWM6YmE6MDg6OWM6NGE6OGQ6M2I6YmU6Mjc6MzQ6YzY6MTI6YmE6MzQ6MWQ6ODE6M2U6MDQ6M2M6Zjk6ZTg6YTg6NjI6Y2Q6NWM6NTc6YTM6NmI6YmU6NmIKLS0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQotTUlJQ1RqQ0NBZE9nQXdJQkFnSUtQUFlIcVdod0R0cUxoREFLQmdncWhrak9QUVFEQXpCck1Rc3dDUVlEVlFRRwotRXdKSlRqRVRNQkVHQTFVRUN4TUtaVzFUYVdkdUlGQkxTVEVsTUNNR0ExVUVDaE1jWlUxMVpHaHlZU0JVWldObwotYm05c2IyZHBaWE1nVEdsdGFYUmxaREVnTUI0R0ExVUVBeE1YWlcxVGFXZHVJRVZEUXlCU2IyOTBJRU5CSUMwZwotUnpNd0hoY05NVGd3TWpFNE1UZ3pNREF3V2hjTk5ETXdNakU0TVRnek1EQXdXakJyTVFzd0NRWURWUVFHRXdKSgotVGpFVE1CRUdBMVVFQ3hNS1pXMVRhV2R1SUZCTFNURWxNQ01HQTFVRUNoTWNaVTExWkdoeVlTQlVaV05vYm05cwotYjJkcFpYTWdUR2x0YVhSbFpERWdNQjRHQTFVRUF4TVhaVzFUYVdkdUlFVkRReUJTYjI5MElFTkJJQzBnUnpNdwotZGpBUUJnY3Foa2pPUFFJQkJnVXJnUVFBSWdOaUFBUWpwUXk0TFJMMUtQT3hzdDNpQWhLQW5qbGZTVTJmeVNVMAotV1hUc3V3WWM1OEJ5citpdUwrRkJWSWNVcUVxeTZIeUM1bHRxdGR5emRjNkxCdENHSTc5RzFZNFBQd1QwMXh5UwotZnZhbFk4TDFYNDR1VDZFWUdRSXJNZ3FDWkgwV2s5R2pRakJBTUIwR0ExVWREZ1FXQkJSOFhRS0VFOVRNaXB1QgotemhjY0xpa2VuRWhqUWpBT0JnTlZIUThCQWY4RUJBTUNBUVl3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFLQmdncQotaGtqT1BRUURBd05wQURCbUFqRUF2dk5oendJUUhXU1ZCN2dZYm9pRkJTK0RDQmVReWgrS1RPZ05HM3F4cmRXQgotQ1Vmdk82d0lCSHhjbWJIdFJ3ZlNBakVBbmJwVi9LbEs2TzN0NW5ZQlFudkkrR0RaalZHTFZUdjdqSHZyWlFuRAotK0piTlI2aUM4aFpWZHlSK0VoQ1ZCQ3lqCi0tLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCi0KLSMgSXNzdWVyOiBDTj1lbVNpZ24gUm9vdCBDQSAtIEMxIE89ZU11ZGhyYSBJbmMgT1U9ZW1TaWduIFBLSQotIyBTdWJqZWN0OiBDTj1lbVNpZ24gUm9vdCBDQSAtIEMxIE89ZU11ZGhyYSBJbmMgT1U9ZW1TaWduIFBLSQotIyBMYWJlbDogImVtU2lnbiBSb290IENBIC0gQzEiCi0jIFNlcmlhbDogODI1NTEwMjk2NjEzMzE2MDA0OTU1MDU4Ci0jIE1ENSBGaW5nZXJwcmludDogZDg6ZTM6NWQ6MDE6MjE6ZmE6Nzg6NWE6YjA6ZGY6YmE6ZDI6ZWU6MmE6NWY6NjgKLSMgU0hBMSBGaW5nZXJwcmludDogZTc6MmU6ZjE6ZGY6ZmM6YjI6MDk6Mjg6Y2Y6NWQ6ZDQ6ZDU6Njc6Mzc6YjE6NTE6Y2I6ODY6NGY6MDEKLSMgU0hBMjU2IEZpbmdlcnByaW50OiAxMjo1NjowOTphYTozMDoxZDphMDphMjo0OTpiOTo3YTo4MjozOTpjYjo2YTozNDoyMTo2Zjo0NDpkYzphYzo5ZjozOTo1NDpiMTo0Mjo5MjpmMjplODpjODo2MDo4ZgotLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCi1NSUlEY3pDQ0FsdWdBd0lCQWdJTEFLN1BBTHJFenpMNFE3SXdEUVlKS29aSWh2Y05BUUVMQlFBd1ZqRUxNQWtHCi1BMVVFQmhNQ1ZWTXhFekFSQmdOVkJBc1RDbVZ0VTJsbmJpQlFTMGt4RkRBU0JnTlZCQW9UQzJWTmRXUm9jbUVnCi1TVzVqTVJ3d0dnWURWUVFERXhObGJWTnBaMjRnVW05dmRDQkRRU0F0SUVNeE1CNFhEVEU0TURJeE9ERTRNekF3Ci1NRm9YRFRRek1ESXhPREU0TXpBd01Gb3dWakVMTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFzVENtVnRVMmxuCi1iaUJRUzBreEZEQVNCZ05WQkFvVEMyVk5kV1JvY21FZ1NXNWpNUnd3R2dZRFZRUURFeE5sYlZOcFoyNGdVbTl2Ci1kQ0JEUVNBdElFTXhNSUlCSWpBTkJna3Foa2lHOXcwQkFRRUZBQU9DQVE4QU1JSUJDZ0tDQVFFQXordXB1ZkdaCi1CY3pZS0NGSzgzTTBVWVJXRVBXZ1R5d1M0L29UbWlmUXovbDVHblJmSFhrNS9GdjRjSTdna2xMMzVDWDVWSVBaCi1IZFBJV29VL1hzZTJCKzQrd002YXI2eFdRaW81SlhEV3Y3VjdOcTJzOW5QY3pkY2Rpb09sK3l1UUZUZHJIQ1pICi0zRHNwVnBOcXM4RnFPcDA5OWNHWE9GZ0ZpeHdSNCtTMHVGMkZIWVArZUY4TFJXZ1lTS1ZHY3pRNy9nL0lkcnZICi1HUE1GMFliemhlM251ZGt5clZXSXpxYTJrYkJQckg0Vkk1YjJQL0FnTkJiZUNzYkVCRVY1ZjZmOXZ0S3BwYStjCi14U01xOXp3aGJMMnZqMDdGT3JMek5CTDgzNEFhU2FUVXFaWDNub2xlb29tc2xNdW9hSnV2aW1VbnpZbnUzWXkxCi1heWx3UTZCcEMrUzVEd0lEQVFBQm8wSXdRREFkQmdOVkhRNEVGZ1FVL3FIZ2NCNHFBemxTV2tLK1hKR0ZlaGlxCi1UYlV3RGdZRFZSMFBBUUgvQkFRREFnRUdNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdEUVlKS29aSWh2Y05BUUVMCi1CUUFEZ2dFQkFNSktWdm9WSVhzb291bmxIZnY0TGNRNWxrRk1PeWNzeEd3WUZZREdySzlIV1M4bUMrTTJzTzg3Ci0va09YU1RLWkVoVmIzeEVwLzZ0VCtMdkJlQStzbkZPdlY3MW9qRDFwTS9Dam9DTmpPMlJuSWtTdDFYSExWaXA0Ci1rcU5QRWpFMk51TGUvZ0RFbzJBUEo2MmdzSXExTm5wU29iMG45Q0FuWXVoTmxDUVQ1QW9FNlR5ckxzaERDVXJHCi1ZUVRsU1RSKzA4VEk5US9BcXVtNlZGN3pZeXRQVDFEVS9ybDdtWXc5d0M2OEFpdlR4RURraWdjeEhwdk9KcGtUCi0reEhxbWlJTUVSbkhYaHVCVURESWxoSnU1OHRCZjVFN29rZTNWSUFiM0FETW1wRHF3OE5RQm1JTU1NQVZTS2VvCi1XWHpocmlLaTRncDZEL3BpcTFKTTRmSGZ5cjZERFVJPQotLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQotCi0jIElzc3VlcjogQ049ZW1TaWduIEVDQyBSb290IENBIC0gQzMgTz1lTXVkaHJhIEluYyBPVT1lbVNpZ24gUEtJCi0jIFN1YmplY3Q6IENOPWVtU2lnbiBFQ0MgUm9vdCBDQSAtIEMzIE89ZU11ZGhyYSBJbmMgT1U9ZW1TaWduIFBLSQotIyBMYWJlbDogImVtU2lnbiBFQ0MgUm9vdCBDQSAtIEMzIgotIyBTZXJpYWw6IDU4Mjk0ODcxMDY0MjUwNjAwMDAxNDUwNAotIyBNRDUgRmluZ2VycHJpbnQ6IDNlOjUzOmIzOmEzOjgxOmVlOmQ3OjEwOmY4OmQzOmIwOjFkOjE3OjkyOmY1OmQ1Ci0jIFNIQTEgRmluZ2VycHJpbnQ6IGI2OmFmOjQzOmMyOjliOjgxOjUzOjdkOmY2OmVmOjZiOmMzOjFmOjFmOjYwOjE1OjBjOmVlOjQ4OjY2Ci0jIFNIQTI1NiBGaW5nZXJwcmludDogYmM6NGQ6ODA6OWI6MTU6MTg6OWQ6Nzg6ZGI6M2U6MWQ6OGM6ZjQ6Zjk6NzI6NmE6Nzk6NWQ6YTE6NjQ6M2M6YTU6ZjE6MzU6OGU6MWQ6ZGI6MGU6ZGM6MGQ6N2U6YjMKLS0tLS0tQkVHSU4gQ0VSVElGSUNBVEUtLS0tLQotTUlJQ0t6Q0NBYkdnQXdJQkFnSUtlM0cyZ2xhNEVueWNxREFLQmdncWhrak9QUVFEQXpCYU1Rc3dDUVlEVlFRRwotRXdKVlV6RVRNQkVHQTFVRUN4TUtaVzFUYVdkdUlGQkxTVEVVTUJJR0ExVUVDaE1MWlUxMVpHaHlZU0JKYm1NeAotSURBZUJnTlZCQU1URjJWdFUybG5iaUJGUTBNZ1VtOXZkQ0JEUVNBdElFTXpNQjRYRFRFNE1ESXhPREU0TXpBdwotTUZvWERUUXpNREl4T0RFNE16QXdNRm93V2pFTE1Ba0dBMVVFQmhNQ1ZWTXhFekFSQmdOVkJBc1RDbVZ0VTJsbgotYmlCUVMwa3hGREFTQmdOVkJBb1RDMlZOZFdSb2NtRWdTVzVqTVNBd0hnWURWUVFERXhkbGJWTnBaMjRnUlVORAotSUZKdmIzUWdRMEVnTFNCRE16QjJNQkFHQnlxR1NNNDlBZ0VHQlN1QkJBQWlBMklBQlAybFlhNTdKaEFkNmJjaQotTUs0RzlJR3pzVUp4bFRtODAxTGpyNi81OHBjMWtqWkdEb2VWamJrNVd1bTczOUQreUFkQlBMdFZiNE9qYXZ0aQotc0lHSkFuQjlTTVZLNCtraVZDSk5rN3RDREs5M25DT21mZGRoRWM1bHgvaC8vdlh5cWFOQ01FQXdIUVlEVlIwTwotQkJZRUZQdGFTTkNBSUVEeXFPa0FCMmtaZDZmbXcvVFBNQTRHQTFVZER3RUIvd1FFQXdJQkJqQVBCZ05WSFJNQgotQWY4RUJUQURBUUgvTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTVFDMDJDOENpZjIyVEdLNlEwNFRoSEsxcnQwYwotM3RhMTNGYVBXRUJhTGQ0Z1RDS0R5cE9vZnU0U1FNZldoMC80MzRVQ01Cd1VaT1I4bG9NUm5MRFJXbUZMcGc5SgotMHdEOG9memtwZjkvcmRjdzBNZDNmNzZCQjFVd1VDQVU5VmM0Q3FneFVRPT0KLS0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KLQogIyBJc3N1ZXI6IENOPUhvbmdrb25nIFBvc3QgUm9vdCBDQSAzIE89SG9uZ2tvbmcgUG9zdAogIyBTdWJqZWN0OiBDTj1Ib25na29uZyBQb3N0IFJvb3QgQ0EgMyBPPUhvbmdrb25nIFBvc3QKICMgTGFiZWw6ICJIb25na29uZyBQb3N0IFJvb3QgQ0EgMyIKQEAgLTM4NjEsMyArMzc1OCwxMjggQEAgeTdWZTdoZWttOXNFZHU0cEtlaXYrNjJzVXZUWEs5WjNoQkM5eGRJbwogQzlwMngxTC9DeDZBY0NJd3d6UGJHTzJFMTR2czdkT29ZNEcxVm54SHgxWXdsR2h6YTlJdXFiblpMQndwdlF5NgogdVdXTAogLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQorCisjIElzc3VlcjogQ049U0VDT00gVExTIFJTQSBSb290IENBIDIwMjQgTz1TRUNPTSBUcnVzdCBTeXN0ZW1zIENvLiwgTHRkLgorIyBTdWJqZWN0OiBDTj1TRUNPTSBUTFMgUlNBIFJvb3QgQ0EgMjAyNCBPPVNFQ09NIFRydXN0IFN5c3RlbXMgQ28uLCBMdGQuCisjIExhYmVsOiAiU0VDT00gVExTIFJTQSBSb290IENBIDIwMjQiCisjIFNlcmlhbDogMTcxODgzMjc1MjQyMDgyNzE1MzgKKyMgTUQ1IEZpbmdlcnByaW50OiBkMDphNDpkYjozMjplYjo0NDo5ODpkMjo2MjowYjozZTpiYzo0ZDo3Yzo1YzplOQorIyBTSEExIEZpbmdlcnByaW50OiBmYjo5Nzo5Njo3YzplZjo4ZDo5ODo2MzowNjpjMDozYjpiNjoxMTpmODplMDoxMzo5NzphMjo5ODpkMworIyBTSEEyNTYgRmluZ2VycHJpbnQ6IDE0OjM1OmYyOjI1OmM1OmQyOjUyOmQ3OmEyOjE5OjQ4OmNjOjNjOmU2OjJhOmVjOmZhOjg4OjAwOjFlOjNkOmQ3OjJkOjFjOmMzOjU1OjUxOjAwOmViOjM3OjJmOjkzCistLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KK01JSUZtakNDQTRLZ0F3SUJBZ0lKQU82Sk5ORExnT0N5TUEwR0NTcUdTSWIzRFFFQkRBVUFNRm94Q3pBSkJnTlYKK0JBWVRBa3BRTVNZd0pBWURWUVFLRXgxVFJVTlBUU0JVY25WemRDQlRlWE4wWlcxeklFTnZMaXdnVEhSa0xqRWoKK01DRUdBMVVFQXhNYVUwVkRUMDBnVkV4VElGSlRRU0JTYjI5MElFTkJJREl3TWpRd0hoY05NalF3TVRNeE1EVXgKK01UVTFXaGNOTkRrd01URTBNRFV4TVRVMVdqQmFNUXN3Q1FZRFZRUUdFd0pLVURFbU1DUUdBMVVFQ2hNZFUwVkQKK1QwMGdWSEoxYzNRZ1UzbHpkR1Z0Y3lCRGJ5NHNJRXgwWkM0eEl6QWhCZ05WQkFNVEdsTkZRMDlOSUZSTVV5QlMKK1UwRWdVbTl2ZENCRFFTQXlNREkwTUlJQ0lqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FnOEFNSUlDQ2dLQ0FnRUEKKzRUaml6VXd6eGJJbnE4VHgxMWdhRllOazVmTyszNHk3VHlNNG5laDBVZ0w1SklaYkpOTFR6MngvL0wvQjcxKzUKK202WDZuR0lyN2Q0bEZKQkd0ak82NzdoWE96OTN6a2NXYVVUbTNWYk9BakJsdDRZV3hsY2NjQkhYdVo3bzNRKzQKK1Irb3JtckJkSGVKMUNUVUVHOHR0UWJLSWwzRzdPWllibkg4L3BQOGNqUHViLzBrRFZOdU16cDd4c1ZSUk9PaXMKK1F0NTNmTW9KTGxZZ29lYmJ1TXBoT3FNQ3Rqa0o3UjZlZkVNZkxwOFVBVmk5WmFMUm43NkVUL0NKa2s5MjVuZHUKK3V1ZkM0QmF0UzRtblhGbXhOMHZVWGIwaWo5QjhPL0Q4Z2l4UUVzVlNENEdLOEZXUlBoM2JWZC82Ynpka0hHSmoKK3kyMVhJMHllalZvbVpVYlJyT2ZOdXowYm9QR1YxcHQxOGZGQzM5SUhRRXRoM09GcWI1TkRPM0wrQTliTnFUZ0EKK3lVZ1JtSW40dWNnRGMvUmkvS20zVjUxdWVaankxL3lrMHF3SlZhZEFWVnJDdDU2aU5lWE95RXZ6SkFER2dEUTgKK0UxUGRhcWN0OEN5bnovNDdSZVFNNjJ2RllPMDh3Y1FrcmptWC90ZXNpa28xVjF5eWFmNkVmUHpVRnptYUd5OXgKK3ZrQ3dkYm0xNUVkVG9sT2pFMEgyVmI1L0FQRE95Q0ZFb2tpWUdtWFRMZEFVbDB3S1o0SXlqa0hHenkwamhwYVgKK0VYRS9HSmNFdkk2VnpFY2hqYUJMMDNFSjBoOXBHNE9xZUlPeWNLdkFvM0ErVGJldHlmc3JnWXlIelUwYTcvcVUKK2pHYXQxQUFxMW5WbGpNcEtxcGluUFRzZi9kOUgzOUZUVWVKTDdUcHp6alVDQXdFQUFhTmpNR0V3SFFZRFZSME8KK0JCWUVGQ3pyY2hLT1dIZGtOUlZXTlFGWEI2bDlEVGJtTUI4R0ExVWRJd1FZTUJhQUZDenJjaEtPV0hka05SVlcKK05RRlhCNmw5RFRibU1BNEdBMVVkRHdFQi93UUVBd0lCQmpBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUEwR0NTcUcKK1NJYjNEUUVCREFVQUE0SUNBUUFWd3N2bHVTYWZhZXo1dEZQUi9oUlRCelJ4RXlNTVFGM1hKWENWaTN5ZWdaeUsKK29lYzdobUU2angyWk04S2dNMWtuMnlKUndGWEhYOHpVVzluQkxFRFdjNHd1RThMcmxacWhHWk05cEpRWEdtR3oKK1Jlc0RKVjZKZ1JCbmErajRzQTFNN3lJZGx2TDBzQWZGWEZDVFJhV1RENEUxVjk5UkxyRnpXZlRjQytlMTgwaEQKK3VOTXBxT0VvNDYrbE1lVy9Xdmg3aWZPUXMra2lLME8yZ0h4UUROeHNsU2F2bkNzNFY3bDhIUkRKMkxhMTBvNzAKK0JvN1ZMemYxVzhNQnZ2MFZUbnhCK05qVDVxVEFiaEdGaDlHdnA0QmFKcG1kVWYwQzVDRVA2ZGJRbGZneFdmelkKK3I2OXlWVDZkUFFCK0dGRWFZMDNJTVkrQWNCQ3Mrb20xZk54clFYdDl6b29mTUJORmJMaHZwTkgvSnNYV2RHVXoKK2ZOYk8xMnVzd1RhNXdhaDhMQjE4RlRRTjIvelBIWW12QkVvTHV5VWdaMDlWTkxKbzVZQTBrWEl0VllrTGpNZTIKK1NpeHpLNHNjVUh2ODFJSzk5STkxRFd4N0Z3TVZLdzJ4Z0ZwK1pMWUIyZG5wUVFycXdsVzY0Z2xIVWNLMk45QkQKK3NuakxTeGVaK1VQRUNoOVJ4SDRXQWNLaVpXK2NxYUtNbWhQMldCZlI0SWNSN05PTDMybWwxMWRzODdoaFYxQ1oKK1dXRkNKQWNDaWRZWno2Q1phOGV4ekhvalA5U0I1UkgwL3YxS2RIQWlzcWhTanRKbC9VSUFISVE0OGVsT244d3IKK1RkRmFwNFliNWFIZ2xtTWVOeCtmQUloRGx1V1ZmeFRPN0g0ZFRQVStTRlZSTUxBaCt3d0taZnFiOTRuTWVRPT0KKy0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KKworIyBJc3N1ZXI6IENOPVNFQ09NIFRMUyBFQ0MgUm9vdCBDQSAyMDI0IE89U0VDT00gVHJ1c3QgU3lzdGVtcyBDby4sIEx0ZC4KKyMgU3ViamVjdDogQ049U0VDT00gVExTIEVDQyBSb290IENBIDIwMjQgTz1TRUNPTSBUcnVzdCBTeXN0ZW1zIENvLiwgTHRkLgorIyBMYWJlbDogIlNFQ09NIFRMUyBFQ0MgUm9vdCBDQSAyMDI0IgorIyBTZXJpYWw6IDkzMjk4MTg5ODU0NjE2NzY2MTIKKyMgTUQ1IEZpbmdlcnByaW50OiA5OTpkMzo5ZDplNDpkMjpiMToyZDpmMDoyYTowNDo2Nzo4NTpmMzpkZjo0NjpkNgorIyBTSEExIEZpbmdlcnByaW50OiA3YToxZjoyMjoyZDo3MjpiMjpjMzoxOTo4Nzo0NDpkYjo2MTo2OTplODphNjo0YjpkNzowZDo0NDowZQorIyBTSEEyNTYgRmluZ2VycHJpbnQ6IDZhOmIyOmFiOjc1OmY1OjFjOmI0OmY0OmYwOjE1OjYyOjAzOmZiOmY2OmY2OjQ2OjIzOjJmOjUxOjRiOmUwOjU5OmY2OjI4OjMzOjMwOjhiOjgyOmI0OmQ3OjJkOmIxCistLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KK01JSUNURENDQWRHZ0F3SUJBZ0lKQUlGNkxPK1BJM3BFTUFvR0NDcUdTTTQ5QkFNRE1Gb3hDekFKQmdOVkJBWVQKK0FrcFFNU1l3SkFZRFZRUUtFeDFUUlVOUFRTQlVjblZ6ZENCVGVYTjBaVzF6SUVOdkxpd2dUSFJrTGpFak1DRUcKK0ExVUVBeE1hVTBWRFQwMGdWRXhUSUVWRFF5QlNiMjkwSUVOQklESXdNalF3SGhjTk1qUXdNVE14TURVMU1qTTAKK1doY05ORGt3TVRFME1EVTFNak0wV2pCYU1Rc3dDUVlEVlFRR0V3SktVREVtTUNRR0ExVUVDaE1kVTBWRFQwMGcKK1ZISjFjM1FnVTNsemRHVnRjeUJEYnk0c0lFeDBaQzR4SXpBaEJnTlZCQU1UR2xORlEwOU5JRlJNVXlCRlEwTWcKK1VtOXZkQ0JEUVNBeU1ESTBNSFl3RUFZSEtvWkl6ajBDQVFZRks0RUVBQ0lEWWdBRTdOekZNdHU5ZHpRWFNOQzEKKzJmYWJrMCtHbEM1ZmluQjNSN1hhWm9uUlVkMjBhRmlXT2J0dU5CQ0xVWlNmazZRWEFFNTVCakVYc1hRL05HOHkKK1VxaWNYanN1OWtzREszSlpCZ0N3TE9WaDYrbndKWFR2c28vZEVqL0dVWUg1bUJkb28yTXdZVEFkQmdOVkhRNEUKK0ZnUVVPM1lSZXlsMDRrNEdURmFDUU5BaEwzcXp5ZFV3SHdZRFZSMGpCQmd3Rm9BVU8zWVJleWwwNGs0R1RGYUMKK1FOQWhMM3F6eWRVd0RnWURWUjBQQVFIL0JBUURBZ0VHTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3Q2dZSUtvWkkKK3pqMEVBd01EYVFBd1pnSXhBTjNpYjhmaTFwTVl0QVBqTWlsQjVlNS9IK3Q1Q0wweFBMK2NaNW9UVFp1U0NqcEEKK24xdjdGL1ZBcjhiRnhRWEFvd0l4QUtzQlZPMUFDRnA3c2t3elB2ZHYxRVVZNWE4OTdXR0xUNGxiK2JqeEZBV3kKK2w4d0RjWkpkd0daL3BBSHh0MUFKMWc9PQorLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQorCisjIElzc3VlcjogQ049VGVsaWEgRUMgVExTIFJvb3QgQ0EgdjMgTz1UZWxpYSBDb21wYW55IEFCCisjIFN1YmplY3Q6IENOPVRlbGlhIEVDIFRMUyBSb290IENBIHYzIE89VGVsaWEgQ29tcGFueSBBQgorIyBMYWJlbDogIlRlbGlhIEVDIFRMUyBSb290IENBIHYzIgorIyBTZXJpYWw6IDgwMjgyMDAzMzIwNzk0NDMxMTAyODc4OTYyMjgxMjMzMTcKKyMgTUQ1IEZpbmdlcnByaW50OiBiNjpmYTo2YTo1Yzo0MjpmYjpjNTo2Nzo3MjpjMDplMDoyZjo3MjpmYjo1YTo0NAorIyBTSEExIEZpbmdlcnByaW50OiBiNDpkNjowNzpjMjphNTo5NTpiYzo1YjpmNDo2Nzo0ZDpjOTpkYzo2Zjo2ZjowYTowMDo3YTphNTozNQorIyBTSEEyNTYgRmluZ2VycHJpbnQ6IDA5OjhlOjA4OmE5OjFkOmJiOmY3Ojc0Ojc4OmI5OjZjOmNlOmI4OjliOjE0OjEzOmE1OmRhOjM3OmI3OmM4OjYyOjYwOjZhOjk1OjVkOmViOjA3OjE3OjlmOjQzOjI2CistLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KK01JSUNNakNDQWJlZ0F3SUJBZ0lQQVl2U0lsUmpUUVNMYk9WSEg5SzFNQW9HQ0NxR1NNNDlCQU1ETUVveEN6QUoKK0JnTlZCQVlUQWxORk1Sa3dGd1lEVlFRS0RCQlVaV3hwWVNCRGIyMXdZVzU1SUVGQ01TQXdIZ1lEVlFRRERCZFUKK1pXeHBZU0JGUXlCVVRGTWdVbTl2ZENCRFFTQjJNekFlRncweU16RXhNVFV3T0RVMU1qWmFGdzAwT0RBMU1qTXgKK01UQXdNREJhTUVveEN6QUpCZ05WQkFZVEFsTkZNUmt3RndZRFZRUUtEQkJVWld4cFlTQkRiMjF3WVc1NUlFRkMKK01TQXdIZ1lEVlFRRERCZFVaV3hwWVNCRlF5QlVURk1nVW05dmRDQkRRU0IyTXpCMk1CQUdCeXFHU000OUFnRUcKK0JTdUJCQUFpQTJJQUJNSElsaFZETGJtRktVcFcwaUs0ZHByeVQ2ZW1ZT2VTMzFKUHdXbldQbWtXUnJBa1RiUFgKKzQwc1FmSEk5bXBSN1Jia3R1M25nZzZXK0JCU1hTZWNodE1DbkJtV1hqL0VhVmxtVjVjWTFqRDJIb1RmaEJRM0EKK2FjcENOTUxKSzROcFphTmpNR0V3SHdZRFZSMGpCQmd3Rm9BVTFHVG9RNGc2Y3kvUUduR0NOZ3RlaGQ3SDNrTXcKK0hRWURWUjBPQkJZRUZOUms2RU9JT25NdjBCcHhnallMWG9YZXg5NURNQTRHQTFVZER3RUIvd1FFQXdJQkJqQVAKK0JnTlZIUk1CQWY4RUJUQURBUUgvTUFvR0NDcUdTTTQ5QkFNREEya0FNR1lDTVFDWEFVZFMvOWJiSjhBMUpZYUcKK2YvYld0L3M3VGEwb3Q1VWxubzhPalNOWVJXUUlsUzR0VldsZHZUQVZBN2hlT0ZnQ01RQ3ZLcjgrWjJSbitPQnIKKzVVSHpsZ0JPYnBhZDFMdXdOVFJjZE5nVUp4SVdhZGNraStVQkxFaTEvQVVSS1Y1bWQyTT0KKy0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0KKworIyBJc3N1ZXI6IENOPVRlbGlhIFJTQSBUTFMgUm9vdCBDQSB2MyBPPVRlbGlhIENvbXBhbnkgQUIKKyMgU3ViamVjdDogQ049VGVsaWEgUlNBIFRMUyBSb290IENBIHYzIE89VGVsaWEgQ29tcGFueSBBQgorIyBMYWJlbDogIlRlbGlhIFJTQSBUTFMgUm9vdCBDQSB2MyIKKyMgU2VyaWFsOiA4MDI4MjE0NjczNDEwNzUzNTQxNzk1MTg4NzY2OTM5ODQ1CisjIE1ENSBGaW5nZXJwcmludDogZjQ6OGI6OWM6ZjM6Zjg6NjM6Y2Y6ZGM6MjU6OGY6YjQ6YmI6YTI6ZTk6OWQ6ZTIKKyMgU0hBMSBGaW5nZXJwcmludDogYjU6MmU6ODg6NGU6NDA6YzE6MTE6ZmI6NTA6Yzc6ZTI6NGY6YWM6MTg6MmI6YmQ6Njg6MTU6ZDI6MzQKKyMgU0hBMjU2IEZpbmdlcnByaW50OiBkMTozZDpiMToyOTo0Yzo0NTplYjpjNjpmYzo4NjpjNjpiYjpmNjo5ZjphMjo5YjpkZjplNjo5MjpkZjpmNzpjNzoxMzpjMjo0MzpjNzphOTo1NjpjNjphMjoyODo0YworLS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCitNSUlGZ2pDQ0EycWdBd0lCQWdJUEFZdlNVS3RDVlN4SFdyMmgzQnJGTUEwR0NTcUdTSWIzRFFFQkRBVUFNRXN4CitDekFKQmdOVkJBWVRBbE5GTVJrd0Z3WURWUVFLREJCVVpXeHBZU0JEYjIxd1lXNTVJRUZDTVNFd0h3WURWUVFECitEQmhVWld4cFlTQlNVMEVnVkV4VElGSnZiM1FnUTBFZ2RqTXdIaGNOTWpNeE1URTFNRGswTnpReVdoY05ORGd3CitOVEl6TVRFd01EQXdXakJMTVFzd0NRWURWUVFHRXdKVFJURVpNQmNHQTFVRUNnd1FWR1ZzYVdFZ1EyOXRjR0Z1CitlU0JCUWpFaE1COEdBMVVFQXd3WVZHVnNhV0VnVWxOQklGUk1VeUJTYjI5MElFTkJJSFl6TUlJQ0lqQU5CZ2txCitoa2lHOXcwQkFRRUZBQU9DQWc4QU1JSUNDZ0tDQWdFQXNWODlLRzE5aENmNFMxRnZrOEQzVHlERVJobWN2eDhGCis3S21iNFdBVHgzaWplMWlkM0tIeFJFMFRLbWNOQ2JBUTU3YnZIRkVZYTRoUjJsMjBWalZhZEV4cU9XKzJsZDk5CitNYkVpTytqUlZPeitCYnhMeEpubUd3Q3FJK0JmdVRqalZSZUR4c3hqUXZqZ0JzQ2xhTy9zbTVpNzBubFpjV0dSCit0SWt2V0RLM05Oa1Q1UnR3WGMvTzhOVEZWcGJVcVQ2Y1JqSWozb2xBYmxSK2xSZjRGZnk1bytROWZhYmpZbjlaCis5UzRpdHJ1RWxjRUZmOUxqazdmd2RUeWNUL3J2Slc5dy9CM0cyYTNyMGYvelhOT1ZydUlCY3FFNnBrU29zcEFDCitVMmJHNDJmWUtyYk0vR1ducDd1K3A5RnJ6NGphTndwYjRZSHVFZVM4QnJhdE5jUDhYNjJqWEl2dktIeGxzTURKCitDbmI0VThKekZPTHNVNm1vaFZZNThCZFpydmkwR2s5VU91cW1nb0c2ZHNrSG9rc2paVGxLNjFEL0luem1Fb0ExCit5QVlKRkRWeXNqUnhEVU91OWNBd0FOYnFtcTc3V0lGTDZCcG5aZ1ZxUHRNZkc2d044QnJUS2RhcHZpbFZzWVI1Cis5QkZnSXNBVkJNeHJHaCtXK1Fjdm1KYWZVcEFTdmxBckt2VkcyRkk0aTZQaUxqU0JUMCs2RjZFUUxyWXFlZk9RCitGL2ZCTkVYYitualVRMFNVVnJBcXRINFkrT2pDSS9hNC9KSlFwcHhlZW1aY1EwU1VTaGdpSTVBTTV4SE81aXlhCitVclRqWUg0enhVejlqKzFGRWJESC94cHN0cjFnWEJ5a3NwdXAraFJUYUpjYkErVWJwSnF0V1puZEFQZGRKbXQ2CitZSlErZFUzcER1OENBd0VBQWFOak1HRXdId1lEVlIwakJCZ3dGb0FVc01lcDB0MnlLRlp6QkpTTUZGeEliemRTCitrcWd3SFFZRFZSME9CQllFRkxESHFkTGRzaWhXY3dTVWpCUmNTRzgzVXBLb01BNEdBMVVkRHdFQi93UUVBd0lCCitCakFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQTBHQ1NxR1NJYjNEUUVCREFVQUE0SUNBUUJkWXpGc05HRFJrN2JSCisvQWdSS3ErNTYzN1l1T1crdzZ1aHBvUzBWbktNVXB5SEN3a3U4NmhFdnFpdmFrUHRmbWxtNGJGd3QrK3NiLzhPCitYc1dCcXRmYlhNYUJORFRabDhYUk1KdUxXT1cySnJiS2tSemdHMGVCVWN2c2FkRzFycmhibVpxWXZGWGFBWk83CitvNFRkT1p6eGhCQjVHT0FXV1hCM0llcmFOUDRKNjN6eW85bjhHcXczc0pCRzQ0ZW01aG9ZakJmZlArbnBpYnlzCitsbnNsUmk0TDZ4SHNDWWovUGFiK09scWJNQ0I2ditzVENMZUVJdWtSVnpvUjlhUTQ1cEVLN1oxUUJuU3NiQUtRCit0c3MwSktEOWQvbVgxNDNIMXhlUGpQaFRYbHY1SkNraHJjaitTU2h6MFA5K0VIb1dlNm05bHlVRU9JVm4wcnArCit5VkpXTmJteUR2M1Zrd0Z4SEMxQXBTUXNnU2ltakdRNHd0cjZjU21vcmRZeGtWK1JvOGxPSUloUmtzWFB5RGsyCis3Z1c2SWpVWENrWktweEZqa0wzamlCU2M4U2t4bndDV3RYZzh4d053ZEZWTkJHTENDdUpuc25lWVhqSk5xelJxCitVY29Hd3pzdkYzUWkvWm5IVU52SVNkZXZsZ0lBWEw0V3ZyeGFxdm9hMDF3QitHQ2ZzNTdSVEdFNFR2QUdoS05LCit1czhLM2hSVDFCU3BpZ3pNSVJ6U3h0QU9ycVBONmovL1FTbVc5ZjhKY25jcmk0ajJpaFNwVnJGVTBOZE5rTWhaCitlQUtpZFRGUHN4Q1ZGdVc0QW5pejdqcWl3NXNXdGpiUXJsVzAzNWl6SUVVNHNZd1FvQzFOeDBTdnkrbU1UUmFpCis1MExxRlErQTEvSHE2eEhIRE54N0NJODNkMjNFcnc9PQorLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+        "content_sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+        "encoding": "base64",
+        "execute_filemode": false,
+        "file_name": "certifi-cacert-2026.10.23.patch",
+        "file_path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+        "last_commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "size": 14603
+      },
+      "sha256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3"
+    },
+    "py3-pip/capture/summary.json": {
+      "bytes": 2037,
+      "gitBlobID": "56ae0adb6d177f20295fa759924e99205aab25d0",
+      "record": {
+        "G0Approved": false,
+        "aggregateDecodedBytes": 14603,
+        "aggregateResponseBytes": 19950,
+        "alternateRequests": 0,
+        "authenticatedInputs": 1,
+        "automaticRetries": 0,
+        "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+        "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "distributionAllowed": false,
+        "durationSeconds": 0.28876012500000003,
+        "failure": null,
+        "finishedAtUTC": "2026-12-09T02:08:38.752037+00:00",
+        "inputs": [
+          {
+            "decodedBytes": 14603,
+            "decodedSHA256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+            "decodedSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+            "decodedSourcePath": "requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "expectedAportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+            "expectedPath": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+            "expectedRecipeSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+            "filename": "certifi-cacert-2026.10.23.patch",
+            "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+            "httpStatus": 200,
+            "origin": "py3-pip",
+            "requestDirectory": "requests/01-certifi-cacert-2026.10.23.patch",
+            "requestNumber": 1,
+            "status": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+          }
+        ],
+        "inputsNotStarted": [],
+        "legalClearance": false,
+        "productAcceptance": false,
+        "redirectsAllowed": false,
+        "requestsStarted": 1,
+        "schema": 1,
+        "securityBehaviorOrReproducerExecuted": false,
+        "securityClearance": false,
+        "sourceArchivesFetched": 0,
+        "sourcePatchesApplied": false,
+        "sourceShellEvaluated": false,
+        "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9",
+        "startedAtUTC": "2026-12-09T02:08:38.463290+00:00",
+        "status": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+      },
+      "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+    },
+    "py3-pip/dispatch/collector.stderr": {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "py3-pip/dispatch/collector.stdout": {
+      "bytes": 532,
+      "gitBlobID": "204f38ded0cafb43004d2551ed466e701cec6686",
+      "sha256": "41c63c5630797b45cc363f7fcac4fd124896c2361a0abb36fa86e80ef91ba393",
+      "text": "{\"event\": \"support_file_closed\", \"filename\": \"certifi-cacert-2026.10.23.patch\", \"status\": \"AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT\", \"requestsCompleted\": 1, \"aggregateResponseBytes\": 19950, \"aggregateDecodedBytes\": 14603}\n{\"aggregateDecodedBytes\": 14603, \"aggregateResponseBytes\": 19950, \"authenticatedInputs\": 1, \"event\": \"campaign_closed\", \"failure\": null, \"requestsStarted\": 1, \"status\": \"ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED\", \"summarySHA256\": \"a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c\"}\n"
+    },
+    "py3-pip/dispatch/dispatch-result.json": {
+      "bytes": 1963,
+      "gitBlobID": "9973657ee3f92344e3f1d3986b0866cdff783dc2",
+      "record": {
+        "actions": [],
+        "argv": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py",
+          "--execute-authorized-once",
+          "--expected-commit",
+          "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "--expected-spec-sha256",
+          "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+        ],
+        "collector.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "collector.stdout": {
+          "bytes": 532,
+          "sha256": "41c63c5630797b45cc363f7fcac4fd124896c2361a0abb36fa86e80ef91ba393"
+        },
+        "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+        "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+        "elapsedSeconds": 0.596401167,
+        "environment": {
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_TERMINAL_PROMPT": "0",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TMPDIR": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/tmp"
+        },
+        "exitCode": 0,
+        "expectedCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "finishedUTC": "2026-12-09T02:08:38.900647+00:00",
+        "independentSourceReviewSHA256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da",
+        "killGraceSeconds": 5,
+        "outerProcessDeadlineSeconds": 600,
+        "ownedLeaderExited": true,
+        "pgid": 23134,
+        "pid": 23134,
+        "retryCount": 0,
+        "schema": 1,
+        "sourceUnchangedAfter": true,
+        "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9",
+        "specUnchangedAfter": true,
+        "startedUTC": "2026-12-09T02:08:38.304299+00:00",
+        "terminationGraceSeconds": 10,
+        "unit": "ORIGINAL_PY3-PIP_LOCAL_INPUTS_PROFILE"
+      },
+      "sha256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51"
+    },
+    "py3-pip/dispatch/dispatch-start.json": {
+      "bytes": 1482,
+      "gitBlobID": "951e25cb7a23b8d864b2ec1f3f8851612e678d80",
+      "record": {
+        "actions": [],
+        "argv": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+          "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py",
+          "--execute-authorized-once",
+          "--expected-commit",
+          "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "--expected-spec-sha256",
+          "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+        ],
+        "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+        "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+        "environment": {
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_TERMINAL_PROMPT": "0",
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TMPDIR": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/tmp"
+        },
+        "expectedCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "independentSourceReviewSHA256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da",
+        "killGraceSeconds": 5,
+        "outerProcessDeadlineSeconds": 600,
+        "retryCount": 0,
+        "schema": 1,
+        "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9",
+        "startedUTC": "2026-12-09T02:08:38.304299+00:00",
+        "terminationGraceSeconds": 10,
+        "unit": "ORIGINAL_PY3-PIP_LOCAL_INPUTS_PROFILE"
+      },
+      "sha256": "d3dff409013b1ac878bb71f3cd44436bbaac54d2c988a5a9761fc5e3f143e5b8"
+    },
+    "py3-pip/dispatch/root-closeout.json": {
+      "bytes": 999,
+      "gitBlobID": "3363c3b38c342c216dc9650203ed183b87ee89dc",
+      "record": {
+        "acceptedForSerialNextDecision": true,
+        "arbitraryDescendantClearanceClaimed": false,
+        "authenticatedInputs": 1,
+        "captureManifestSHA256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0",
+        "capturePayloadsVerified": 9,
+        "closedUTC": "2026-12-09T02:08:52.751415+00:00",
+        "collectorSeconds": 0.28876012500000003,
+        "decodedBytes": 14603,
+        "dispatchSHA256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51",
+        "freeDiskBytesForNextDecision": 14067216384,
+        "jobID": "job_1b3b7d99797f",
+        "laterNumericPIDProbe": {
+          "exit": 1,
+          "stderr": "",
+          "stdout": ""
+        },
+        "normalLeaderReaped": true,
+        "profile": "py3-pip",
+        "responseBytes": 19950,
+        "rootRequiredFreeBytes": 6643777536,
+        "savedPID": 23134,
+        "schema": 1,
+        "sourceAndSpecUnchanged": true,
+        "summarySHA256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c",
+        "terminalSHA256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2",
+        "tmpEmpty": true
+      },
+      "sha256": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb"
+    },
+    "py3-pip/dispatch/sentinel-job.json": {
+      "bytes": 2581,
+      "gitBlobID": "c72b798a4c0856282dc3bc60c9db5d6ded77e95e",
+      "record": {
+        "job": {
+          "created_at": 1796782118.1132047,
+          "duration_s": 0.76,
+          "error": null,
+          "exit_code": 0,
+          "finished_at": "2026-12-09T02:08:38.921085+00:00",
+          "host": "host_4b47bdb65d00e49d",
+          "id": "job_1b3b7d99797f",
+          "notified": {
+            "resend": null,
+            "telegram": null
+          },
+          "notify_spec": {},
+          "output": "{\"actions\": [], \"argv\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py\", \"--execute-authorized-once\", \"--expected-commit\", \"a69f2a2c34c51d64daaf2e19266d7e105434c39c\", \"--expected-spec-sha256\", \"bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9\"], \"collector.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"collector.stdout\": {\"bytes\": 532, \"sha256\": \"41c63c5630797b45cc363f7fcac4fd124896c2361a0abb36fa86e80ef91ba393\"}, \"collectorSHA256\": \"b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb\", \"cwd\": \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81\", \"elapsedSeconds\": 0.596401167, \"environment\": {\"GIT_CONFIG_GLOBAL\": \"/dev/null\", \"GIT_CONFIG_NOSYSTEM\": \"1\", \"GIT_TERMINAL_PROMPT\": \"0\", \"LANG\": \"C\", \"LC_ALL\": \"C\", \"PATH\": \"/usr/bin:/bin:/usr/sbin:/sbin\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONNOUSERSITE\": \"1\", \"TMPDIR\": \"/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/tmp\"}, \"exitCode\": 0, \"expectedCommit\": \"a69f2a2c34c51d64daaf2e19266d7e105434c39c\", \"finishedUTC\": \"2026-12-09T02:08:38.900647+00:00\", \"independentSourceReviewSHA256\": \"616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da\", \"killGraceSeconds\": 5, \"outerProcessDeadlineSeconds\": 600, \"ownedLeaderExited\": true, \"pgid\": 23134, \"pid\": 23134, \"retryCount\": 0, \"schema\": 1, \"sourceUnchangedAfter\": true, \"specSHA256\": \"bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9\", \"specUnchangedAfter\": true, \"startedUTC\": \"2026-12-09T02:08:38.304299+00:00\", \"terminationGraceSeconds\": 10, \"unit\": \"ORIGINAL_PY3-PIP_LOCAL_INPUTS_PROFILE\"}",
+          "output_truncated": false,
+          "read": false,
+          "severity": "info",
+          "source": "script_run@host_4b47bdb65d00e49d",
+          "started_at": "2026-12-09T02:08:38.158951+00:00",
+          "status": "succeeded",
+          "timeout_s": 660,
+          "tool": "script_run",
+          "type": "job_result"
+        },
+        "ok": true
+      },
+      "sha256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+    }
+  },
+  "schema": 1,
+  "scope": "Fixed retained text blobs and exact manifest/Git identity only; no archive, original collector/source behavior, live request, process or test operation.",
+  "totalBytes": 162129
+}

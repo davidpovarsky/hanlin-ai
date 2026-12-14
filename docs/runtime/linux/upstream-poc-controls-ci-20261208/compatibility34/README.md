@@ -1,0 +1,5 @@
+# Compatibility minimum correction after the real help-only failure
+
+The original frozen170-control configuration remains retained in its original commit and evidence. Compatibility owner correction 6b4e6f3d34be115c8b59de741a201a50711451b0 adds three meaningful help-status/scope controls, for34 total. This successor changes only the existing compatibility minimum from31 to34, so the first hosted job must report at least173 controls across the four unchanged explicit commands. The38 required source paths and all original producer/default routing remain unchanged.
+
+The dispatcher suite stays24 methods. Two affected receipt-controller methods were actually run with synthetic endpoints:34 compatibility tests are accepted; an exit-zero unqualified OK reporting33 is rejected; skipped controls remain rejected. The91 POC,24 comparator and34 compatibility suites were not executed by this lane. No CI, native producer, guest or binary upload was dispatched. Raw outputs and exact source hashes are retained in controls.json.

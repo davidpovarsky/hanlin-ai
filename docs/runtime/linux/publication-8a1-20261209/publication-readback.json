@@ -1,0 +1,134 @@
+{
+  "bodyBytesEqualPreparedBody": true,
+  "bodyEditCompleted": true,
+  "commands": [
+    {
+      "argvAndEnvironmentIncluded": false,
+      "atUTC": "2026-12-09T03:36:07.677372+00:00",
+      "durationSeconds": 3.155722375,
+      "exitCode": 0,
+      "operation": "push",
+      "receiptSHA256": "8d81c178b0f72430f3599cc1730a78bb63f03dc6c9868b5152213d929595262e",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "savedBytesRebound": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 171,
+          "savedBytesRebound": true,
+          "sha256": "3b73ea955821237202ca375b63124b11c59a7f6636c42d51a32f4e2deb506b84"
+        }
+      }
+    },
+    {
+      "argvAndEnvironmentIncluded": false,
+      "atUTC": "2026-12-09T03:36:09.230358+00:00",
+      "durationSeconds": 1.552309583,
+      "exitCode": 0,
+      "operation": "PR body edit",
+      "receiptSHA256": "4d0c9ebfee9cd2c483f0f79b3445867cbea595574f03d0ca18f2355fca2d672a",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "savedBytesRebound": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 51,
+          "savedBytesRebound": false,
+          "scope": "Original command receipt only; final effects independently bind to retained readback.",
+          "sha256": "0c988ec9283177cfab956dba3b86dae61ddb5c03a76d8edba548959dfffd5a58"
+        }
+      }
+    },
+    {
+      "argvAndEnvironmentIncluded": false,
+      "atUTC": "2026-12-09T03:36:10.772734+00:00",
+      "durationSeconds": 0.5064990830000005,
+      "exitCode": 0,
+      "operation": "remote readback",
+      "receiptSHA256": "91e157d5025e3b9541b97b63bb4fa936f5456f86320fd3fa0c608d2b01fb1c19",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "savedBytesRebound": false,
+          "scope": "Original command receipt only; final effects independently bind to retained readback.",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 93,
+          "savedBytesRebound": true,
+          "sha256": "5c69453b76270cac2d33d299daaa9979dc79c91ffcf92ef581ba6f5218384568"
+        }
+      }
+    },
+    {
+      "argvAndEnvironmentIncluded": false,
+      "atUTC": "2026-12-09T03:36:10.265101+00:00",
+      "durationSeconds": 1.033821917,
+      "exitCode": 0,
+      "operation": "PR readback",
+      "receiptSHA256": "1a8d370a41757427a3d1372a87c4947d79d22a76a9dfaf89384443b93a601c52",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "savedBytesRebound": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 23471,
+          "savedBytesRebound": true,
+          "sha256": "360f09fcbd76f4bc5b6a05069d5d11a8a89559bc988c10fca604a8e9b113ed95"
+        }
+      }
+    }
+  ],
+  "finishedUTC": "2026-12-09T03:36:10.773016+00:00",
+  "force": false,
+  "head": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "merge": false,
+  "newAcceptance": false,
+  "normalFastForwardOnly": true,
+  "preExecutionBindingStatusPreserved": "BOUND_FOR_SINGLE_ROOT_PUBLICATION_NOT_EXECUTED",
+  "previousPublishedHead": "db97a082004248672ec99e5380e43da5590c5527",
+  "publicationJob": {
+    "bytes": 1043,
+    "rawContentIncluded": false,
+    "record": "publication-job",
+    "sha256": "6a24b9b673dbab47235bcc211f047204e7285f2ed33f739e718ed4e8068843e8"
+  },
+  "pullRequest": {
+    "bodyBytes": 6919,
+    "bodySHA256": "09ea76be2d6bbd167875b592f74b7957a1b7b6ce23fb4323683a0d463409858e",
+    "draft": true,
+    "head": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+    "merged": false,
+    "number": 48,
+    "rawBodyIncluded": false,
+    "state": "open",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/pull/48"
+  },
+  "pushCompleted": true,
+  "readbackVerified": true,
+  "release": false,
+  "remoteHead": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "savedPublicationOutputEqualsTerminal": true,
+  "schema": 1,
+  "sourceIdentity": {
+    "bytes": 3355,
+    "rawContentIncluded": false,
+    "record": "publication-source",
+    "sha256": "a327dbcd89e8696203e32bc28688f3c07bc03a7f90df629e53ffaf143c741d89"
+  },
+  "sourceTemplateSHA256": "ce1e9bc26708ac6e205c2fe5b3721d51bdefe14fa178ed99cd1b84c229f50e3d",
+  "startedUTC": "2026-12-09T03:36:04.521694+00:00",
+  "status": "PUBLISHED_AND_READBACK_VERIFIED",
+  "terminal": {
+    "bytes": 534,
+    "rawContentIncluded": false,
+    "record": "publication-terminal",
+    "sha256": "d54ea8ff96a17bb39a4bbd951a35e70b0db5929a4466e47b45b39797845b6a62"
+  }
+}

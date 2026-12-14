@@ -1,0 +1,135 @@
+{
+  "actualOutcome": {
+    "collectorDurationSeconds": 5.5995371249999994,
+    "decodedRecipeBytes": 164195,
+    "failedResponses": 0,
+    "fallbackRequests": 0,
+    "finishedAtUTC": "2026-12-08T20:52:04.174704+00:00",
+    "firstCandidateHTTP200": 38,
+    "firstTerminalExitCode": 0,
+    "maximumDecodedRecipeBytes": 32262,
+    "maximumRequestSeconds": 0.18263745799999986,
+    "maximumResponseBytes": 43444,
+    "noProcessTerminationPerformed": true,
+    "outerReportedDurationSeconds": 5.78,
+    "outerTimeoutSeconds": 650,
+    "ownedCollectorPID": 31104,
+    "ownedEvidenceFilesIncludingManifest": 233,
+    "ownedEvidenceLogicalBytesIncludingManifest": 998241,
+    "ownedPIDAbsenceObservedAtUTC": "2026-12-08T20:56:05.691419+00:00",
+    "ownedPIDAbsent": true,
+    "rawResponseBytes": 235345,
+    "requests": 38,
+    "retries": 0,
+    "startedAtUTC": "2026-12-08T20:51:58.397530+00:00",
+    "status": "ALL_38_EXACT_RECIPE_CONTENTS_AUTHENTICATED",
+    "timeoutsObserved": 0
+  },
+  "blockingFindings": [],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "RETAINED_UNIT1_EXECUTION_EVIDENCE_CONSISTENT",
+  "identity": {
+    "actualManifest": {
+      "bytes": 41103,
+      "sha256": "48f176e47d6e87fe4c9efedfc1f52fb1ba0ad4e9af76b38aba0db93fb3a48230"
+    },
+    "actualRoot": "/Users/m1/builds/hanlin-linux-apk-recipes-ff770f81",
+    "frozenCoverageAddendumSHA256": "039046573d8cb5ac045bbbb859869eb9c933c68cec66cdd1cb27cbdd39acc230",
+    "frozenOutcomeSHA256": "28546915c5fc122bde5036f29d420255f35cdae7b80b5f8b37ba995a17e1fa29",
+    "frozenResultClosureManifest": {
+      "bytes": 43208,
+      "sha256": "a5a0080030213868718be4a1defbd969a60945e91886bb951db39151d6fb5180"
+    },
+    "jobID": "job_5308c2a4e176",
+    "preExecutionDocsCommit": "7b2af3687dbf76a7d50e46bdd67d95164bc41ec3",
+    "preExecutionReviewSHA256": "4d21b144ac6ef638a5ebd8857e808cd0071b3377e94034d29784ff592c885ca0",
+    "resultCommit": "6b0f598ec8b8a2b5ba7d99acd9c844e605f91d48",
+    "retainedProcessAbsenceSHA256": "12879489e0f12726e67fa734f846b2106ad64ed0c4f80c1e856d34636dd2185d",
+    "retainedStructuredTerminalSHA256": "a2e55fff9c7c1c66413b1c16eb37b3bb5ded73021f8283bda3855e094d4f4970",
+    "sourceCommit": "dfd99be7194045e9860fd141df7d7475a39597da",
+    "sourceSHA256": "e6fe318eed7f86d8aacb52ae70175fa0d2184ccb30b605505e6939d770c04406",
+    "specSHA256": "ce799b2f248404b1609cde8771d5c9fe0871d96e8f3365410b0fd416e12d31b8",
+    "summary": {
+      "bytes": 37039,
+      "sha256": "1d5eccbb129e66fb9a420310eeee79f0b6c6cef0219a1540344c2050186a8474"
+    }
+  },
+  "independentChecks": [
+    {
+      "area": "Approved controller and input custody",
+      "result": "Actual retained collector and specification equal the approved dfd99 Git blobs and hashes. Launch rechecked the source, spec and attributed source review, used a fresh exact output and a minimal seven-name environment with no credential variables. Subsequent read-only observation verifies proposal, projection, collector and spec still equal the reviewed Git blobs."
+    },
+    {
+      "area": "All 38 response/source bindings",
+      "result": "Every actual request matches the corresponding frozen first candidate and exact immutable ref/path. Every retained HTTP 200 entity body is complete and matches its receipt size/SHA. Independent duplicate-key-aware JSON/base64 parsing confirms exact returned commit/ref/path/size/content SHA256 and calculated Git blob SHA1 against the complete stored APKBUILD. Optional returned identity headers agree. All per-origin summary/source/response identities are consistent."
+    },
+    {
+      "area": "Actual count/time/size bounds",
+      "result": "All 38 timestamps are sequential. No alternate request, retry, missing origin or error appears in actual records. Aggregate body accounting is exact at each response. All observed requests and payloads are below approved bounds, and terminal output events agree with the current-run summary hash and count."
+    },
+    {
+      "area": "Raw and additive manifests",
+      "result": "All 232 actual manifest payloads were independently read and hash-checked; the only additional actual file is the manifest itself. The 240 declared additive closure entries match independently observed actual-run/dispatch/top-level hashes. The four additive top-level files equal frozen 6b0f598e Git blobs. A full second Git-blob read of all result copies was not performed."
+    },
+    {
+      "area": "Execution termination",
+      "result": "The retained actual structured Sentinel notification is succeeded/exit 0 with no error or truncation. Its 40 JSON output events bind the dispatch, 38 results and final summary. The post-terminal retained ps observation identifies the same owned PID, returns 1 with no rows and records no termination. Frozen collector source creates no subprocess. No new live process probe was performed by the reviewer."
+    },
+    {
+      "area": "Coverage and acceptance wording",
+      "result": "The additive 38 recipe rows match actual raw hashes, refs, paths and 51 package identities. Together with the previously retained 2 exact recipe origins, coverage is 40 origins/56 installed APK identities. The historical projection is unchanged, each corresponding-source-completeness field remains NOT_ESTABLISHED, and archives/support/build/notice obligations and all legal/G0/security/product/distribution gates remain open."
+    }
+  ],
+  "observations": [
+    {
+      "bytes": 72138,
+      "path": "apk-recipe-unit1-result-observations/summary-and-manifest.json",
+      "sha256": "7cf2e587580f224ab841fcd65a47df05e01b313bad6999a167b5855490847b83"
+    },
+    {
+      "bytes": 47898,
+      "path": "apk-recipe-unit1-result-observations/all-38-raw-identities-and-custody.json",
+      "sha256": "5e0e3438cb53fb2237d2643a4834b69fc2f466e428f522315002fbb71361d9a7"
+    },
+    {
+      "bytes": 18179,
+      "path": "apk-recipe-unit1-result-observations/terminal-and-after-inputs.json",
+      "sha256": "eb1bb1e26e5789513afe60f55bdfcc81ea0d3bdc00cffd1698e1706823fef485"
+    },
+    {
+      "bytes": 83984,
+      "path": "apk-recipe-unit1-result-observations/additive-result-claims.json",
+      "sha256": "899099a2ead9a8887a92b558941cfc007c2219b5d4909f93ca6d6fa98b89aca0"
+    },
+    {
+      "bytes": 759,
+      "path": "apk-recipe-unit1-result-observations/derived-closure-claims.json",
+      "sha256": "f14abf4002cf425fa2b6d4044a44c70ce8cb0d6e15e5a042643ff5b64f1704af"
+    }
+  ],
+  "owner": "/root/upstream_gate",
+  "reviewScope": "Independent read-only review of the first and only authorized exact-revision APKBUILD custody operation. No request, test, source evaluation, archive, signature, full-index or runtime operation was repeated.",
+  "reviewedAtUTC": "2026-12-08T20:58:56.906225+00:00",
+  "reviewer": "/root/quality_upstream",
+  "reviewerActions": {
+    "collectorOrRuntimeExecuted": false,
+    "gitlabOrOtherSourceRequests": 0,
+    "newLiveProcessProbes": 0,
+    "newRetainedRecipeTextHashChecks": true,
+    "priorBinaryPayloadsRehashed": false,
+    "readerFailures": [],
+    "remoteReadOnlyObservations": 4,
+    "signatureOrFullIndexAnalysisRepeated": false,
+    "testsExecuted": false
+  },
+  "schema": "hanlin.independent-executed-result-review/1",
+  "scopeLimits": [
+    "This establishes the retained official HTTPS API recipe bytes and self-consistent ref/path/content/Git-blob identities. It does not independently reconstruct an authenticated Git commit tree or prove source signatures.",
+    "The saved Sentinel notification is a JSON serialization of the actual structured result with its original output string preserved; no transport-byte claim is made.",
+    "Logical bytes are file sizes, not physical allocated-storage measurements.",
+    "Raw recipes are authoritative. Lexical declaration observations do not evaluate shell, resolve computed source URLs, determine dependency selection or establish complete corresponding source.",
+    "The 7 unused alternative candidates were not requested. Future archive/support recovery is a separate assigned operation.",
+    "Frozen outcome.json correctly said review PENDING when created; this attributed additive review closes that review later without rewriting the earlier receipt.",
+    "No prior APK/runtime/framework binaries, signatures, indexes or tests were repeated. The stopped vulnerability-reproduction lane is excluded."
+  ]
+}

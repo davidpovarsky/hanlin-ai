@@ -1,0 +1,73 @@
+{
+  "byteReproducibility": "NOT_ESTABLISHED",
+  "distributionAllowed": false,
+  "e2fsprogs": {
+    "sha256": "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b",
+    "signerPrimaryFingerprint": "3AB057B7E78D945C8C5591FBD36F769BC11804F0",
+    "sizeBytes": 7337236,
+    "url": "https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz",
+    "verification": "SHA256 matched independently signature-verified archive pin; CI does not claim a new GPG verification"
+  },
+  "execution": {
+    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48077466209",
+    "GITHUB_SHA": "08eb5e7c245fa31dfc2050c16def565f97a31599"
+  },
+  "goMod": {
+    "sha256": "82142f9c9378e53732a25b79eefcaa018ad89e7c9492536bf1588312e2166b4e",
+    "sizeBytes": 1282
+  },
+  "goSum": {
+    "sha256": "3f3e8b58fe7439e05b5e9ae3d6f9f012262733fd952aeae3a3dbb1be2ddae980",
+    "sizeBytes": 5328
+  },
+  "goVersion": "go1.26.8",
+  "hostedImage": {
+    "ImageOS": "ubuntu24-arm64",
+    "ImageVersion": "20261129.199.1",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "Linux"
+  },
+  "nativeHandoff": {
+    "localReceiptRequiredForLocalExecution": true,
+    "requestedExecutor": "hosted",
+    "sameRunInputsRequired": true,
+    "status": "NOT_RUN"
+  },
+  "physicalDeviceAcceptance": false,
+  "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "productAcceptance": false,
+  "profileSelection": {
+    "sha256": "d547c177790b4f4d0d4993fcc80c1a2e22bda3f5818a4b99ca18b0304b8df7ac",
+    "sizeBytes": 1316
+  },
+  "rootfsAdmission": "NOT_RUN",
+  "schemaVersion": 1,
+  "sourceArchive": {
+    "sha256": "a05b8312f4f85d3725dcc82b99a89759ad48b2ae6ba206dc39655c54bfe29258",
+    "sizeBytes": 883677
+  },
+  "sourceProfile": {
+    "binaryTag": "binary.b5c4478e10b3",
+    "goVersion": "go1.26.8",
+    "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+    "name": "original-0804",
+    "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "publishedArchives": {
+      "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "release": "0.2.2026120804",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f"
+  },
+  "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "stage": "guest",
+  "toolchainLimitation": "Hosted image, apt repositories, compiler and SDK selection are mutable. Actual versions are retained; no hermetic or byte-reproducible build is claimed.",
+  "toolchainReceipt": {
+    "sha256": "c3f7f781cf61dcd675f89626dca570c79f3fb7558b8b8cb0bc35dd266608dfb0",
+    "sizeBytes": 41561
+  }
+}

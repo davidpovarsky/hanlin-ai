@@ -1,0 +1,61 @@
+{
+  "exactOriginalSafeFiles": [
+    "actual/current-gates.json",
+    "actual/activation-readiness.json",
+    "actual/request-records.json"
+  ],
+  "files": [
+    {
+      "bytes": 3327,
+      "path": "README.md",
+      "sha256": "da9b6a510435b552dd062783edae3252abc821a71ed327878305a40f197bb308"
+    },
+    {
+      "bytes": 722,
+      "path": "actual/activation-readiness.json",
+      "sha256": "83c50360ffe8f6c2e3893302a3eb6cbb6eb34b922a85d3f1d5a520e946f7fe8b"
+    },
+    {
+      "bytes": 1941,
+      "path": "actual/current-gates.json",
+      "sha256": "4b569ee2145ca1823e710c3cd2d25e41d51eebe081e7da16094f0fbf62bd7b1d"
+    },
+    {
+      "bytes": 2763,
+      "path": "actual/request-records.json",
+      "sha256": "4348ae29b67d0125d29f0a89141b92495eef8831c54775ead24f7e6a09a822bc"
+    },
+    {
+      "bytes": 6235,
+      "path": "observations/response-bindings.json",
+      "sha256": "c3ab651742294ce767ed73f20801be86fc97136b32a9a94d1b2bbe4cb0ba0c1b"
+    },
+    {
+      "bytes": 10889,
+      "path": "observations/verification.json",
+      "sha256": "37fcedf28452785c387c2b7fcbebd9453767807d1e83d7f3d6e96e3bd1cd89c5"
+    },
+    {
+      "bytes": 4742,
+      "path": "private-record-identities.json",
+      "sha256": "024b3ae5c30f9e4f4873bab62b503e79cbc0c6f1247fc1225c06869b93c0e680"
+    },
+    {
+      "bytes": 8088,
+      "path": "review.json",
+      "sha256": "c779f27409994aa62da1d7c113b9cc7bd5869a8e9c162ca9a802c2e36c0fbc9f"
+    },
+    {
+      "bytes": 2079,
+      "path": "source-preparation.json",
+      "sha256": "7c3bca0dc1667f659a69c3661ba723724b5e2624c638c84d290c11a34a33a548"
+    }
+  ],
+  "newRequestsOrTests": 0,
+  "payloadBytes": 40786,
+  "payloadFiles": 9,
+  "rawAPINameJobRecordsAndReadersExcluded": true,
+  "rootOnlyCanonicalIntake": true,
+  "schema": "hanlin.frozen-safe-current-candidate-manifest.v1",
+  "status": "SAFE_REVIEW_CLOSED_ROOT_INTAKE_PENDING"
+}

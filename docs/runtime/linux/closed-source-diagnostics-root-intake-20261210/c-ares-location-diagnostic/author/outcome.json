@@ -1,0 +1,193 @@
+{
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied current custody context; no accepted-set reconstruction or canonical query.",
+    "denominator": 266,
+    "legalNativeProductDistributionAcceptance": false,
+    "newRows": 0,
+    "qualifiedRows": 239,
+    "remainingRows": 27,
+    "rootIntake": "PENDING"
+  },
+  "interpretation": {
+    "applicationBodyReadMeaning": "Zero application-level response-body read calls is not a claim of zero framing or underlying transport bytes.",
+    "earlierOriginalFAILED302": "UNCHANGED",
+    "earlierUnretainedLocation": "UNKNOWN",
+    "historicalStorageCounters": "Recorded for the original completed operation only; not current admission or a free-space credit.",
+    "knownProcessScope": "Only the saved known leader and process group were observed absent. No complete-descendant or host-wide absence, cleanup, reclaimed-space or future-capacity claim is made.",
+    "laterLocationDoesNotPopulateEarlierFailure": true,
+    "nextActual": "Root alone may select policy, perform fresh admission and dispatch a distinct operation.",
+    "privateHeaderAnatomy": "A separately authorized saved-header syntax and saved-clock comparison remains private. It does not verify signatures, clock trust, validity, target suitability or a future follow policy.",
+    "referenceAuthentication": "Saved receipt fields only; no reference authenticator was replayed and no archive root was observed.",
+    "sourceCustody": "The diagnostic does not establish archive, notice, license, native, product or distribution acceptance."
+  },
+  "kind": "C_ARES_LOCATION_DIAGNOSTIC_SAVED_EXECUTION_SAFE_PROJECTION",
+  "recorded": {
+    "closure": {
+      "G0": "OPEN",
+      "G1": "OPEN",
+      "G6": "OPEN",
+      "knownProcessScopeSamples": [
+        {
+          "atUTC": "2026-12-10T05:56:29.136064+00:00",
+          "knownLeaderPresent": false,
+          "knownProcessGroupPresent": false
+        },
+        {
+          "atUTC": "2026-12-10T05:56:30.136374+00:00",
+          "knownLeaderPresent": false,
+          "knownProcessGroupPresent": false
+        }
+      ],
+      "newCustodyRows": 0,
+      "nextActualRequiresFreshAdmission": true,
+      "originalFailurePreserved": true,
+      "originalOuterActions": [],
+      "originalProviderDurationSecondsLexemePreservedInPrivateProvider": true,
+      "providerExitCode": 0,
+      "providerStatus": "succeeded",
+      "signalsDeliveredByRoot": 0,
+      "sourceAndPlanUnchanged": true,
+      "sourceCommit": "61653a8a79e4accf910b8de4224bcee1c5a27bd5",
+      "status": "CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT"
+    },
+    "outer": {
+      "actions": [],
+      "collector.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collector.stdout": {
+        "bytes": 4391,
+        "sha256": "6b5bb2cd4d29a57b43287712448d2b2e31c3548306352cc898b57a646fa97494"
+      },
+      "collectorSHA256": "8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e",
+      "elapsedSeconds": 0.5176483399700373,
+      "exitCode": 0,
+      "expectedCommit": "61653a8a79e4accf910b8de4224bcee1c5a27bd5",
+      "finishedUTC": "2026-12-10T05:54:14.547358+00:00",
+      "killGraceSeconds": 5,
+      "outerProcessDeadlineSeconds": 600,
+      "ownedLeaderExited": true,
+      "planSHA256": "9fed0cb47303bd120e84d7e314abdb25154e79cbb85e15f45babf76dc7ef15da",
+      "planUnchangedAfter": true,
+      "retryCount": 0,
+      "rootReviewSHA256": "13a80511c937beb7f4db62f72f9a72895a723f9ad99b89af5374134517952f77",
+      "sourceUnchangedAfter": true,
+      "startedUTC": "2026-12-10T05:54:14.029713+00:00",
+      "terminationGraceSeconds": 10,
+      "unit": "UNIT7_C_ARES_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1"
+    },
+    "provider": {
+      "created_at": 1796882053.8907142,
+      "duration_s": 0.65,
+      "error": null,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T05:54:14.561953+00:00",
+      "output_truncated": false,
+      "started_at": "2026-12-10T05:54:13.914519+00:00",
+      "status": "succeeded",
+      "timeout_s": 660
+    },
+    "providerEmbeddedOuter": {
+      "elapsedSeconds": 0.5176483399700373,
+      "exitCode": 0
+    },
+    "receipt": {
+      "archiveCollectionAttempted": false,
+      "archiveGitRevisionAsserted": false,
+      "archiveMembersExtracted": 0,
+      "controllerCommit": "61653a8a79e4accf910b8de4224bcee1c5a27bd5",
+      "controllerSHA256": "8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e",
+      "diagnosticScope": "ORIGINAL_C_ARES_PRIMARY_RESPONSE_HEADERS_ONLY",
+      "distributionAllowed": false,
+      "elapsedSeconds": 0.38581999903544784,
+      "finalStorageObservation": {
+        "allocatedBytes": 28672,
+        "logicalBytes": 18649
+      },
+      "finishedUTC": "2026-12-10T05:54:14.507647+00:00",
+      "http": {
+        "entityBytesOnlyNotHTTPFraming": true,
+        "reason": "Found",
+        "redirectsFollowed": 0,
+        "status": 302
+      },
+      "locationDiagnosticComplete": true,
+      "locationEvidenceIdentity": {
+        "bytes": 1544,
+        "privateOnly": true,
+        "sha256": "983b31f1ebbf5a392ead2f713ea9940684a25b60f8e62b1cd501fb9161b743a6"
+      },
+      "locationEvidenceSummary": {
+        "completeValueRetained": true,
+        "locationFieldCount": 1,
+        "maximumLocationValueBytes": 8192,
+        "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+        "responseStatus": 302,
+        "singleFieldIdentity": {
+          "bytes": 919,
+          "index": 0,
+          "sha256": "5cb8f19ebec9f634fb51a9f0d3b853f8f9384afe2202e413ac3665180d59a64d"
+        }
+      },
+      "maximumRequests": 1,
+      "nativeExecutions": 0,
+      "outputCreatedByThisInvocation": true,
+      "packageInstallations": 0,
+      "planSHA256": "9fed0cb47303bd120e84d7e314abdb25154e79cbb85e15f45babf76dc7ef15da",
+      "productAcceptance": false,
+      "referenceAuthentication": {
+        "aportsRevision": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+        "archiveRootObserved": false,
+        "buildInputCompletenessEstablished": false,
+        "conditionalRecipeScopeEvaluated": false,
+        "exactRecipeSHA256": "c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40",
+        "expectedArchiveRoot": "c-ares-1.34.9",
+        "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+        "fixedBuilddirDeclaration": null,
+        "installedPackagesInClosedLedger": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "c-ares",
+            "version": "1.34.9-r0"
+          }
+        ],
+        "officialRecipeResponseSHA256": "02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050",
+        "otherDeclaredInputCount": 0,
+        "otherDeclaredInputsNotCollected": [],
+        "recipeBuilddirDeclared": false,
+        "recipeGitBlobID": "f3effc25ea65407d517e69bcf6fd835722691425",
+        "referenceDocuments": 7,
+        "shellEvaluated": false,
+        "signatureVerificationPerformed": false,
+        "sourceGitRevisionAsserted": false,
+        "sourceVersion": "1.34.9",
+        "staticLocalInputCount": 0,
+        "vendorPatchesApplied": false
+      },
+      "requestCount": 1,
+      "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+      "requestFinishedUTC": "2026-12-10T05:54:14.505796+00:00",
+      "requestStartedUTC": "2026-12-10T05:54:14.281938+00:00",
+      "responseBodyReadCalls": 0,
+      "retries": 0,
+      "signatureVerified": false,
+      "sourceCustodyQualified": false,
+      "sourceGitRevision": null,
+      "sourceVersion": "1.34.9",
+      "startedUTC": "2026-12-10T05:54:14.121856+00:00",
+      "status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "substitutions": 0,
+      "unit": "UNIT7_C_ARES_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1",
+      "workElapsedSeconds": 0.3849755810806528,
+      "workFinishedUTC": "2026-12-10T05:54:14.506800+00:00"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "Saved metadata for the closed header-only primary-response diagnostic. This is a derived projection; all original serializations remain private and unchanged.",
+  "state": "FROZEN_PENDING_DIFFERENT_AUTHOR_REVIEW"
+}

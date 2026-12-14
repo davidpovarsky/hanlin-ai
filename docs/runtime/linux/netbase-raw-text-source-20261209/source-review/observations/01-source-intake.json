@@ -1,0 +1,162 @@
+{
+  "manifest": {
+    "files": [
+      {
+        "bytes": 2621,
+        "path": "README.md",
+        "sha256": "2c603a0f517bf45a0409bc864f1cf6f819dc236c1d06a12bcf1041bb99880293"
+      },
+      {
+        "bytes": 645,
+        "path": "accepted201-baseline.json",
+        "sha256": "58f03734fb1c6f0e09103b13c99c112f632be95b0546fc103ea96b7c2b20b191"
+      },
+      {
+        "bytes": 344,
+        "path": "analysis/authoring-history.json",
+        "sha256": "2698a56cc4811507671ba3a549e5b78e84da78440c49e5e26e7ee5299905c20c"
+      },
+      {
+        "bytes": 5246,
+        "path": "analysis/freeze-source.py.txt",
+        "sha256": "dcdae9caac3c8d5a3d0ffa3d7945174170c52cb1ee8399e90172083e91f7f8e3"
+      },
+      {
+        "bytes": 36171,
+        "path": "analysis/prepare-source.py.txt",
+        "sha256": "a9f268884f3cf546b6eab8217ce69bcf02efdcbd667c8ee5d67b1b499cecba53"
+      },
+      {
+        "bytes": 3740,
+        "path": "analysis/profile-pair-parity.json",
+        "sha256": "3c606e65ce5bdb27366b5c5f3150b634e278e1ea3a6c5719895a002ba75bbfc8"
+      },
+      {
+        "bytes": 4480,
+        "path": "batch-plan.json",
+        "sha256": "9a97f3853f8b786d2877a2b0e80bbdc128fc618878f21818abfdd9a81e0ab83b"
+      },
+      {
+        "bytes": 8809,
+        "path": "netbase-protocols/authentication-delta.patch",
+        "sha256": "497c2b002202def6d4d568c266b567397eddb7b402da3b1ec9ecd76a2dfdf874"
+      },
+      {
+        "bytes": 23804,
+        "path": "netbase-protocols/collect_raw_text.py",
+        "sha256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f"
+      },
+      {
+        "bytes": 30510,
+        "path": "netbase-protocols/collector-delta.patch",
+        "sha256": "ff7df95f6df37480e8304998410f959ba16d0497b3f3519c732c706f13b4efa0"
+      },
+      {
+        "bytes": 3534,
+        "path": "netbase-protocols/original-reuse.json",
+        "sha256": "69dfef1d347cce50a67fc0a0a4173349553f0edb0f2c5b22215ebfa160cfd995"
+      },
+      {
+        "bytes": 6659,
+        "path": "netbase-protocols/plan.json",
+        "sha256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2"
+      },
+      {
+        "bytes": 2794,
+        "path": "netbase-protocols/reference-bindings.json",
+        "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb"
+      },
+      {
+        "bytes": 7354,
+        "path": "netbase-protocols/source-scope.json",
+        "sha256": "14715d5efb82e102bc92f8bb9dcfa70762d8906ce477b6a0c418c518a0d66d45"
+      },
+      {
+        "bytes": 8803,
+        "path": "netbase-services/authentication-delta.patch",
+        "sha256": "d9e7b8e6eb6e74d8fb7596625f961ac9975c63e1aa336155dd0b569727cff246"
+      },
+      {
+        "bytes": 23785,
+        "path": "netbase-services/collect_raw_text.py",
+        "sha256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef"
+      },
+      {
+        "bytes": 30490,
+        "path": "netbase-services/collector-delta.patch",
+        "sha256": "250dd72ae21c2e6c94defc856666cc3b86a2a8d6a9b3f6e5113ecb60e7a86e39"
+      },
+      {
+        "bytes": 3534,
+        "path": "netbase-services/original-reuse.json",
+        "sha256": "445149b7516f951c4af349f0a98d36dab5c7cd673cd4b16304033b5c9ad6b543"
+      },
+      {
+        "bytes": 6648,
+        "path": "netbase-services/plan.json",
+        "sha256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a"
+      },
+      {
+        "bytes": 2794,
+        "path": "netbase-services/reference-bindings.json",
+        "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb"
+      },
+      {
+        "bytes": 7349,
+        "path": "netbase-services/source-scope.json",
+        "sha256": "5d1251b24b2337af190cf7edeaa5b15ba3bd199c1a6464b9d8e1eec83637dc77"
+      },
+      {
+        "bytes": 1145,
+        "path": "qualification-binding.json",
+        "sha256": "b287677c1ce932a9daf992184425809aa0704387fa9ca6c1e22cce85d25fc8f8"
+      }
+    ],
+    "payloadBytes": 221259,
+    "payloadFiles": 22,
+    "profileAlgorithmsEqualExceptFixedStrings": true,
+    "schema": 1,
+    "sourceBase": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+    "state": "SOURCE_ONLY_NO_EXECUTION"
+  },
+  "parent": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+  "paths": [
+    "docs/runtime/linux/netbase-raw-text-source-20261209/README.md",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/accepted201-baseline.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/authoring-history.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/freeze-source.py.txt",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/prepare-source.py.txt",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/profile-pair-parity.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/batch-plan.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/manifest.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/authentication-delta.patch",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collect_raw_text.py",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collector-delta.patch",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/original-reuse.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/plan.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/reference-bindings.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/source-scope.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/authentication-delta.patch",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collect_raw_text.py",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collector-delta.patch",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/original-reuse.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/plan.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/reference-bindings.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/source-scope.json",
+    "docs/runtime/linux/netbase-raw-text-source-20261209/qualification-binding.json"
+  ],
+  "schema": 1,
+  "selectedBindings": {
+    "README.md": {
+      "bytes": 2621,
+      "sha256": "2c603a0f517bf45a0409bc864f1cf6f819dc236c1d06a12bcf1041bb99880293"
+    },
+    "batch-plan.json": {
+      "bytes": 4480,
+      "sha256": "9a97f3853f8b786d2877a2b0e80bbdc128fc618878f21818abfdd9a81e0ab83b"
+    }
+  },
+  "sourceCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81",
+  "status": ""
+}

@@ -1,0 +1,330 @@
+{
+  "assessmentIdentity": {
+    "bytes": 13926,
+    "label": "authorAssessment",
+    "sha256": "70124154812fbda755eb33b753bc94ee5b202f3293ef53b4ff1a68053afa5840"
+  },
+  "author": "mac2_inventory",
+  "credentialObservation": {
+    "alternateCredentialAttempted": false,
+    "interpretation": "ABSENT OR INACCESSIBLE to the recorded route. Neither definitive secret absence nor an effective permission/rights diagnosis follows.",
+    "laterObservationsOutsideCutoffExcluded": true,
+    "name": "HANLIN_UPSTREAM_PROTECTION_READ_TOKEN",
+    "rootReportedHTTPStatus": 404,
+    "savedMessage": "Not Found",
+    "savedReturncode": 1,
+    "scope": "Saved request for this one repository-secret metadata name; no secret value",
+    "statusAttribution": "HTTP404 is root-reported in the retained assessment/disposition; this review checked the saved return code, selected message and stream identities without making a request.",
+    "stderr": {
+      "bytes": 25,
+      "sha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6"
+    },
+    "stdout": {
+      "bytes": 129,
+      "sha256": "3bf889b82ec04eeb00e5b1fa56e0c650891cabd339e29e640a9d40d04f434ccf"
+    },
+    "stillUnresolved": [
+      "Secure availability to the intended job",
+      "Effective repository Administration:read permission for the intended protected base",
+      "Applicable repository/organization policy and actual Actions availability"
+    ],
+    "valueRequested": false
+  },
+  "cutoff": {
+    "mainWorkflowReadAtUTC": "2026-12-10T03:32:49.833170+00:00",
+    "metadataObservedAtUTC": "2026-12-10T03:31:59.981901+00:00",
+    "notLiveFreshness": true
+  },
+  "decision": {
+    "activationAuthorized": false,
+    "assessmentSupportedWithinItsSavedScope": true,
+    "blockingFindings": [],
+    "boundedOriginalSourceTarget": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+    "credentialReadiness": "UNRESOLVED_ABSENT_OR_INACCESSIBLE",
+    "deploymentPerformed": false,
+    "liveConsumerAcceptanceEstablished": false,
+    "sourceCorrectionRequested": false,
+    "summary": "The existing original implementation is identified by exact saved source correspondence. The saved main workflow already supplies the relevant attempt and credential-name mappings. Secure credential readiness and any actual trusted-source activation remain root-owned and unresolved."
+  },
+  "evidenceMethod": {
+    "importedOriginalModules": "Reused by retained source and historical acceptance; not loaded or executed.",
+    "method": "Byte/hash identity joins plus full inert source reads and saved JSON correspondence.",
+    "privateProof": {
+      "bytes": 25091,
+      "sha256": "664bed2d1650bfa3daf0ca7748d3b82c3b9bbd3526e025f37549c7a87140634d"
+    },
+    "sourceOrAssessmentEdits": 0,
+    "staticPassageIDs": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28"
+    ]
+  },
+  "historicalAcceptanceReuse": {
+    "appliedAt": "2026-11-19T05:38:30.159312+00:00",
+    "countsAddedTogether": false,
+    "currentCredentialValidationInferred": false,
+    "historicalPortableCounts": [
+      71,
+      93
+    ],
+    "historicalStatesPreserved": [
+      "NOT_ACTIVATED",
+      "NOT_CONFIGURED at historical acceptance date",
+      "actualAutomaticHandoff NOT_RUN"
+    ],
+    "packetIdentities": [
+      {
+        "authenticatedPortableTests": 71,
+        "directory": "upstream-protection-credential-proposal",
+        "patchSHA256": "bcd786db1184d63759dca537f136001f399621d311822fb7c0cc6d7b1ca839dd",
+        "proposalSHA256": "1283042db98a5373710d986c388939e8e6f4aa337dab4f2b6bad867adf9e3bea",
+        "resultingFilesVerified": true,
+        "testLogSHA256": "f8a31b8415252e48c7a115ea78538c83e139139e55d0f268efac6cce5b1199a0"
+      },
+      {
+        "authenticatedPortableTests": 93,
+        "directory": "upstream-automatic-handoff-proposal",
+        "patchSHA256": "8ac84dcaf96ae78a7efb482f8877bd041569f25ca4e8757fbc721d259736f6e2",
+        "proposalSHA256": "162bf845d6583edf6b84fa96b1b9eff52b9fcac61062b8cfe9a16f7ca0b05c29",
+        "resultingFilesVerified": true,
+        "testLogSHA256": "96b6a690c1f2b9d2e8fe131cb8ccd41d30412a54489ef8b53954e6c16cfdb95b"
+      }
+    ],
+    "producerAutomaticHandoff": "Other producer/dispatch/handoff identities remain in the original accepted packet. Selecting consumer source alone does not alter those files or prove current automatic delivery.",
+    "reviewedArchive": {
+      "bodyOpened": false,
+      "bytes": 35856,
+      "hashRecomputed": false,
+      "savedIdentityOnly": true,
+      "sha256": "ce94b2fdb4a618ad38cdc959573b91b283d58a120848a6fb6cef7163c26be8fd"
+    },
+    "testsRerun": false
+  },
+  "history": {
+    "author": "One metadata summary reader stopped on stdout/stderr identity-object shape; original stop preserved and no target replay.",
+    "reviewer": [
+      "One manifest-key assumption stopped before peer payload writes; recovery used the actual files list and frozen count/bytes.",
+      "One JavaScript template-construction syntax error occurred before remote dispatch; exact marker data then passed as inert JSON. No target or source action resulted."
+    ]
+  },
+  "implementationQualification": {
+    "checkerChildQualification": "The canonical checker child intentionally inherits the dedicated value so its confined protection access works. This review does not claim that every child process removes it.",
+    "credentialSeparation": "Ordinary API, artifact download, proof parser and protected-merge subprocesses use the environment with the dedicated read value removed. The protection access object strips the other named credential keys and assigns the dedicated value for its confined reads.",
+    "failureBehavior": "Actions missing the dedicated value and malformed defined values fail closed. The access wrapper sanitizes error message/stdout/stderr/status without retaining the original cause/output/environment object. No alternate credential is selected by that wrapper after failure.",
+    "graphqlScope": "The request must equal the original imported protectionQuery with exact owner/name/ref variable shape. Imported query/reader internals reuse the closed original acceptance.",
+    "localMode": "Existing non-Actions local authentication is visible in source but was neither invoked nor authorized as a fallback.",
+    "ownedScope": "The original helper restricts the repository, imported protected-base predicate and exact base SHA before constructing credential access.",
+    "proofBoundary": "The original caller guards still require successful current-head producer identity, exact receipt head/base/diff, unique bounded unexpired artifact and digest, accounting bound to run/attempt, and check lineage. Imported original modules are reused, not re-audited or executed.",
+    "restScope": "Only the exact branch-protection and effective-rule GET paths are admitted, with fixed github.com host.",
+    "unknownRules": "Unavailable effective rules remain unknown; the source does not turn them into merge eligibility.",
+    "writeIdentity": "Normal Actions identity remains responsible for proof-check writes and the separately enabled protected-merge path."
+  },
+  "inputs": [
+    {
+      "bytes": 13926,
+      "label": "authorAssessment",
+      "sha256": "70124154812fbda755eb33b753bc94ee5b202f3293ef53b4ff1a68053afa5840"
+    },
+    {
+      "bytes": 226,
+      "label": "authorPublicManifest",
+      "sha256": "bcde1d3c440fe5f9b3434efba4780fbb51e3e608227aed2cbe85c85f1b422ef3"
+    },
+    {
+      "bytes": 1516,
+      "label": "authorFreeze",
+      "sha256": "1613230f1ebdc975f3960e578e701da8d8c786c9345de1e061bb13efe12bbe14"
+    },
+    {
+      "bytes": 4023,
+      "label": "authorPrivateManifest",
+      "sha256": "ff74ebd4ddb9d09d4370afc9bb5a6892784b5605e3f119b6bd7323d35dbd846f"
+    },
+    {
+      "bytes": 1391,
+      "label": "materializedSourceManifest",
+      "sha256": "0b368b1c4c7b4224d020c9a345c645961fd6f83704cab9a63d7b6f86fc83a142"
+    },
+    {
+      "bytes": 1015,
+      "label": "originalAcceptanceManifest",
+      "sha256": "7b9a13a48ce183fbc53cfbd5970392ec4f9b462cc637f60f8c4087d169778808"
+    },
+    {
+      "bytes": 3245,
+      "label": "historicalAPPLIED",
+      "sha256": "1f3e8f4261540554a48fd0bfd87f0c1b876b036ccb65c33c4775fefffdb14de6"
+    },
+    {
+      "bytes": 986,
+      "label": "historicalREADME",
+      "sha256": "66b827a9468c66a0d422cab820ae304148e6ed49a0e92461ab786a2e557d79c0"
+    },
+    {
+      "bytes": 40378,
+      "label": "savedActivationMetadata",
+      "sha256": "49ff4634f9334602ba412f9e601f7e15ddcdadac21aabeba621f5552fd459c9d"
+    },
+    {
+      "bytes": 2556,
+      "label": "savedMainWorkflow",
+      "sha256": "a428742fa4ac70c6f395e6231cc0d72697b5c4207767aeeb83c6ca8c2db0c592"
+    },
+    {
+      "bytes": 2929,
+      "label": "savedMainWorkflowReadback",
+      "sha256": "368d9c72942ee7f69616e481acb93d62fdf304def554325f85aa943e648888f0"
+    },
+    {
+      "bytes": 829,
+      "label": "rootAttributedDisposition",
+      "sha256": "e84b2e3db42480db7ff07934e2dee471c19a51b1955a4038b0d3bee5c28e3ef2"
+    }
+  ],
+  "limits": {
+    "authorityUnchanged": "238 of 266; 28 unresolved",
+    "legalProductNativeAndDistributionAcceptance": false,
+    "noArchiveAccess": true,
+    "noGitCalls": true,
+    "noNetworkOrAPIRequests": true,
+    "noResourceOrProcessProbes": true,
+    "noSecretAccess": true,
+    "noSourceOrCanonicalMutation": true,
+    "noTargetImportsValidatorsTests": true,
+    "rootOwnsIntakeActivationAndAnyActual": true,
+    "sourceCustodyRowsAdded": 0
+  },
+  "privacy": {
+    "actualCredentialValuesRead": false,
+    "archivedEvidenceBodiesUntouched": true,
+    "publicContainsSecretNamesOnly": true,
+    "publicPayloadScreenedForOperationalPaths": true,
+    "rawAPIReadbackAndOperationalPathsRemainPrivate": true
+  },
+  "recordType": "INDEPENDENT_SOURCE_AND_SAVED_EVIDENCE_REVIEW",
+  "remainingRootOwnedPrerequisites": [
+    "Securely establish the dedicated credential's availability and narrow intended scope without exposing its value.",
+    "Explicitly select and read back the reviewed immutable trusted source only if root authorizes activation; retain the prior pin.",
+    "Qualify original producer run/attempt/current-head/base/lineage/artifact state before any original consumer invocation.",
+    "Preserve the existing Actions write identity and reported false automerge state; no bypass or broader credential is prescribed."
+  ],
+  "reviewScope": "Different-author review of the exact frozen original upstream activation-gap assessment. Source and saved metadata only.",
+  "reviewer": "quality_upstream",
+  "rootAttributedDistinctions": {
+    "activeTrustedSourceReportedByRoot": "884c41d039dfbf276af4c12299d84ac4c981e082",
+    "autoMergeReportedByRoot": false,
+    "basis": "These deployment/disposition statements are explicitly root-attributed. The duplicate proposal payload was not independently re-audited in this peer.",
+    "duplicate884cHelperProposal": "UNUSED",
+    "duplicatePlannedTests": 44,
+    "duplicatePlannedTestsState": "NOT_RUN",
+    "laterDocumentationHead": "efd7dc9a00fd88c836d8e9f8e8f180705898bc11",
+    "noNewerHeadSubstitution": true
+  },
+  "savedMainWorkflow": {
+    "bytes": 2556,
+    "eventOrManualAttemptMappingPresent": true,
+    "historicalMainMappingGapIsNotAssertedAsCurrent": true,
+    "jobEnvironmentKeyPresent": false,
+    "mainOnlyJobGuardPresent": true,
+    "manualInputNames": [
+      "proof_run",
+      "proof_attempt"
+    ],
+    "ordinaryActionsTokenAndDedicatedSecretNameMappingPresent": true,
+    "originalConsumerEntryArgumentsPresent": true,
+    "readbackTextByteEqual": true,
+    "sha256": "a428742fa4ac70c6f395e6231cc0d72697b5c4207767aeeb83c6ca8c2db0c592",
+    "sourceCommit": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "sourcePath": ".github/workflows/upstream-candidate-proof.yml",
+    "trustedSHASelectionAndCheckoutEqualityPresent": true,
+    "workflowID": 423297155,
+    "workflowSourceReadWasNotAWorkflowRun": true,
+    "workflowStateAtSavedObservation": "active"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": null,
+  "sourceIdentityQualification": {
+    "currentGitObjectPresenceEstablished": false,
+    "files": [
+      {
+        "assessmentMatched": true,
+        "authorCorrespondenceMatched": true,
+        "bytes": 6458,
+        "historicalAPPLIEDMatched": true,
+        "materializedManifestMatched": true,
+        "sha256": "cfceff552f54a9f665d042a99a5d36a777ca2407a5d86484e4c921881a2cb468",
+        "sourcePath": "Scripts/Runtime/check-upstream-merge-gate.mjs"
+      },
+      {
+        "assessmentMatched": true,
+        "authorCorrespondenceMatched": true,
+        "bytes": 10453,
+        "historicalAPPLIEDMatched": true,
+        "materializedManifestMatched": true,
+        "sha256": "c366cb43d6ba20a1d654662fc38e61f7622c5c501f3efabd28085140f4dcb294",
+        "sourcePath": "Scripts/Runtime/consume-upstream-run.mjs"
+      },
+      {
+        "assessmentMatched": true,
+        "authorCorrespondenceMatched": true,
+        "bytes": 3693,
+        "historicalAPPLIEDMatched": true,
+        "materializedManifestMatched": true,
+        "sha256": "9b72e48be3b43610d9d8d06e1aaf550e939870f2032363da8df01bffc32a224e",
+        "sourcePath": "Scripts/Runtime/upstream-protection-access.mjs"
+      },
+      {
+        "assessmentMatched": true,
+        "authorCorrespondenceMatched": true,
+        "bytes": 7831,
+        "historicalAPPLIEDMatched": true,
+        "materializedManifestMatched": true,
+        "sha256": "481b3c6de2253997b526b185cc67eb49e69ec4fa8242feebd55c1a7959086ba8",
+        "sourcePath": "Scripts/Runtime/Tests/upstream-protection-access.test.mjs"
+      }
+    ],
+    "laterDocumentationHeadIsNotActivation": true,
+    "manifestTarget": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+    "materializedHead": "1ecccf490e4ba644207bd91057c861e7910c519a",
+    "newCommitAncestryCheckPerformed": false,
+    "relationship": "Each exact materialized file matches its saved source manifest, historical APPLIED hash, author source-correspondence record and assessment table. The saved acceptance manifest supplies the original ab581 target."
+  },
+  "status": "CLOSED_NO_BLOCKING_FINDINGS",
+  "verificationTotals": {
+    "authorPrivatePayloadBytes": 90329,
+    "authorPrivatePayloads": 15,
+    "authorPublicBytes": 14152,
+    "authorPublicFiles": 2,
+    "exactAuthorFileBytes": 110020,
+    "exactAuthorFiles": 19,
+    "runtimeSourceIdentityJoins": 4,
+    "staticSourcePassages": 28,
+    "targetOperationsPerformed": 0
+  }
+}

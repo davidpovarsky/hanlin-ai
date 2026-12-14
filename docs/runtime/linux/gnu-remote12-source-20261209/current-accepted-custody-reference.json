@@ -1,0 +1,69 @@
+{
+  "accepted": 204,
+  "historicalLedgerScope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "acceptedSourceTimeBaseline": {
+      "acceptedCount": 201,
+      "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+      "currentCustodyDelta": 0,
+      "ledger": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "newResultVerificationPerformed": false,
+      "nodeTemplateNotCounted": true,
+      "schema": 1,
+      "total": 266
+    },
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "newDistinctRows": 2,
+    "priorSnapshotModified": false,
+    "rootAcceptance": "PENDING",
+    "schema": 1,
+    "type": "two_additive_original_netbase_raw_text_custody_rows"
+  },
+  "historicalQualificationAccepted202Unchanged": true,
+  "historicalScopeIsNotCurrentAcceptanceAuthority": true,
+  "intakeCommit": "d5e462b6270624fa45eb3962137817e54c9cd76d",
+  "key18PendingExcluded": true,
+  "references": [
+    {
+      "bytes": 16546,
+      "gitBlobID": "799f183d30f68d7f28b9b1ad7e0a542efb50f3f5",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 131072,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/ledger-delta.json",
+      "role": "currentLedger",
+      "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+    },
+    {
+      "bytes": 11724,
+      "gitBlobID": "e9f0ed9d9297033de4f0ff526682487da4f76bf3",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 131072,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+      "role": "currentIntake",
+      "sha256": "0836fd661e5831d57036638f114eade6d552a3643c935f1ec220f65a52c6dc5d"
+    }
+  ],
+  "schema": 1,
+  "sourceBase": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "total": 266,
+  "unresolved": 62
+}

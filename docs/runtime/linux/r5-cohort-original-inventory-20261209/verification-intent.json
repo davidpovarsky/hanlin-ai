@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-r5-cohort-inventory-ff770f81/verify_final_inventory.py",
+    "--root",
+    "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+    "--expected-head",
+    "82b485c3a96feb708811d2b9c670e8979455ff87",
+    "--report",
+    "/Users/m1/builds/hanlin-linux-r5-cohort-inventory-ff770f81/execution/inventory-report.json",
+    "--report-sha256",
+    "3288620aca061a7ab613576aed232abf5a430bddcfa6bea7430b8a2b40d42925",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-r5-cohort-inventory-ff770f81/verification.json"
+  ],
+  "head": "82b485c3a96feb708811d2b9c670e8979455ff87",
+  "nativeOrTestExecutions": 0,
+  "originalInventoryInvocationsByThisVerification": 0,
+  "originalVerifierSHA256": "fb32400fa871acaf1f1615ff754d10e890d20998b1edad953a1557676c676b5c",
+  "schema": 1,
+  "startedUTC": "2026-12-09T00:31:08.724835+00:00",
+  "terminal": {
+    "bytes": 2789,
+    "sha256": "f1a444d1c2c6eb1b7d992d53fbb2ccc63047de4f4620c321a10d2e808385aca3"
+  },
+  "timeoutSeconds": 120
+}

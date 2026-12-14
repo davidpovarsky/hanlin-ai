@@ -1,0 +1,7 @@
+{
+  "chunk_id": "c456c2",
+  "wall_time_seconds": 0.000041453,
+  "exit_code": 0,
+  "original_token_count": 254,
+  "output": "{\"result\": \"FOUR_SINGLE_ATTEMPT_SOURCE_CUSTODY_RESULTS_AND_ADDITIVE_LEDGER_CONSISTENT\", \"summary\": {\"qualifiedSingleAttempts\": 4, \"requestCount\": 4, \"HTTP200\": 4, \"retries\": 0, \"redirects\": 0, \"archiveBytesFromOriginalReceipts\": 7190247, \"logicalMembers\": 3189, \"physicalHeadersIncludingExtensions\": 3191, \"regularFileRecords\": 3099, \"directoryRecords\": 90, \"noticeCandidates\": 17, \"noticeBytes\": 110374, \"savedCleanupLeaders\": 4, \"savedCleanupAbsentPIDs\": [59189, 59528, 60575, 60780], \"cleanupScope\": \"Normal leader reap plus one saved later numeric-PID absence and empty tmp per attempt; not a new process sweep or proof of every arbitrary descendant\", \"savedOuterIntervalsSerialAndOrdered\": true, \"coverageBefore\": 93, \"coverageAfter\": 97, \"coverageDenominator\": 266, \"unrepresentedAfter\": 169, \"batchExcludedInputs\": 7, \"rawArchivesReopenedByReviewer\": false, \"completeCorrespondingSource\": false, \"legalClearance\": false, \"securityClearance\": false, \"productAcceptance\": false, \"distributionAllowed\": false}}\n"
+}

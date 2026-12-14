@@ -1,0 +1,408 @@
+{
+  "accounting": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "rootSuppliedContextOnly": {
+      "acceptedRows": 239,
+      "remainingRows": 27,
+      "totalRows": 266
+    },
+    "sourceCustodyAccepted": false
+  },
+  "actualControlExecution": "NOT_RUN",
+  "author": "mac2_inventory",
+  "composition": {
+    "editCount": 32,
+    "forwardExact": true,
+    "inverseExact": true,
+    "lineDeltaExact": {
+      "bytes": 50188,
+      "sha256": "84035ecf56c3a1619841a47f67cf1c893e5bcbe50bf1ce8f3045aed57c05561b"
+    },
+    "newDriverNotOldAuthBehavior": true,
+    "untouchedSpanCount": 33
+  },
+  "conclusion": "FROZEN_MAC_XZ_CONTROL_SOURCE_AND_BINDINGS_CONSISTENT_WITH_EXPLICIT_LIMITS",
+  "coverageLimitations": [
+    "All sixteen codec controls and module capabilities remain NOT_RUN.",
+    "Python3.9 grammar acceptance is not Mac Xcode or _lzma runtime compatibility.",
+    "A later Linux-only result cannot establish Mac Python3.9/_lzma compatibility.",
+    "This exact Mac entry is not a portable Linux binding; any Linux path/interpreter successor needs its own narrow source binding review.",
+    "Unknown/unsupported integrity IDs and impossible no-progress states are not injected.",
+    "The compressed8MiB crossing is not exercised by the bounded small fixtures.",
+    "One footer truncation and one footer corruption are selected; this is not exhaustive corruption testing.",
+    "No real source authentication, archive, HTTP, tar/member/notice inspection, custody or production application/native behavior is established.",
+    "The normal dictionary-limit encoder RAM forecast is not a hard C allocator/process quota."
+  ],
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [],
+  "finiteResourceReview": {
+    "admissionGranted": false,
+    "deadline": "SIGALRM90s work and120s total closeout logic is source-bound. Responsiveness of codec calls, the outer and host performance is unobserved.",
+    "decoderMemlimitBytes": 67108864,
+    "encoder": "Normal streaming stdlib generation is bounded by a fixed dictionary/filter choice and fixed logical input, but its C allocation and RSS are not a source-proven1GiB maximum. The memory case is not executed by this review.",
+    "filesystem": "64MiB expanded temporary plus at most4MiB retained outputs fits the96MiB owned forecast logically. Allocated blocks are checked by the unchanged original observer; filesystem/outer overhead and fresh admission are separate.",
+    "forecastRAMBytes": 1073741824,
+    "hardSourceDataBounds": {
+      "maximumAllSyntheticFixtureBytes": 2097152,
+      "maximumCodecCalls": 16,
+      "maximumFixtureInputReadsPerCase": 16,
+      "maximumGeneratedLogicalFixtureBytes": 67108865,
+      "maximumInputOrOutputChunkBytes": 65536,
+      "maximumInputReadBytes": 1048576,
+      "maximumOneEventBytes": 16384,
+      "maximumOneJSONResultBytes": 262144,
+      "maximumOneSyntheticCompressedFixtureBytes": 262144,
+      "maximumOriginalExpandedTemporaryBytes": 67108864,
+      "maximumPlanOrCaseFileBytes": 262144,
+      "maximumRetainedPrivateOutputBytesIncludingFixturesAndEvents": 4194304,
+      "maximumSimultaneousExpandedTemporaryFiles": 1,
+      "originalCompressedCapBytes": 8388608,
+      "originalDecoderMemoryCapBytes": 67108864,
+      "originalExpandedCapBytes": 67108864,
+      "originalStorageCapBytes": 100663296
+    },
+    "logicalDisk": {
+      "CAllocatorAndFSAllocationNotHardBound": true,
+      "logicalComponentsBytes": 71303168,
+      "marginBytes": 67108864,
+      "nominalMaxNamedEntriesIncludingTemporary": 37,
+      "oneExpandedTemporaryBytes": 67108864,
+      "originalPathCeiling": 100,
+      "ownedForecastBytes": 100663296,
+      "retainedOutputCeilingBytes": 4194304,
+      "totalForecastBytes": 167772160
+    }
+  },
+  "fixedCaseReview": {
+    "caseCount": 16,
+    "cases": [
+      {
+        "actual": "NOT_RUN",
+        "expected": "PASS",
+        "group": "supported-crc32",
+        "id": "crc32"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "PASS_IF_SUPPORTED_ELSE_UNSUPPORTED_NOT_RUN",
+        "group": "supported-crc64",
+        "id": "crc64"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "PASS_IF_SUPPORTED_ELSE_UNSUPPORTED_NOT_RUN",
+        "group": "supported-sha256",
+        "id": "sha256"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "ORIGINAL_REFUSAL",
+        "group": "check-none-or-unsupported",
+        "id": "check-none"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "ORIGINAL_INCOMPLETE_EOF_REFUSAL",
+        "group": "truncation-and-corruption",
+        "id": "truncated-footer"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "LZMA_ERROR",
+        "group": "truncation-and-corruption",
+        "id": "corrupt-footer"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "ORIGINAL_UNUSED_DATA_REFUSAL",
+        "group": "concatenated-or-trailing",
+        "id": "concatenated"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "ORIGINAL_UNUSED_DATA_REFUSAL",
+        "group": "concatenated-or-trailing",
+        "id": "trailing-buffered"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "ORIGINAL_UNREAD_BYTE_REFUSAL",
+        "group": "concatenated-or-trailing",
+        "id": "trailing-unread"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "ORIGINAL_LZMA_MEMORY_LIMIT_ERROR",
+        "group": "memory-limit",
+        "id": "decoder-memory-limit"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "PASS",
+        "group": "expanded-cap",
+        "id": "expanded-exact-cap"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "ORIGINAL_PREWRITE_CAP_REFUSAL",
+        "group": "expanded-cap",
+        "id": "expanded-one-over"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "PASS",
+        "group": "bounded-drain",
+        "id": "bounded-drain"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "LZMA_ERROR",
+        "group": "wrong-format",
+        "id": "wrong-lzma-alone"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "LZMA_ERROR",
+        "group": "wrong-format",
+        "id": "wrong-gzip"
+      },
+      {
+        "actual": "NOT_RUN",
+        "expected": "LZMA_ERROR",
+        "group": "wrong-format",
+        "id": "wrong-raw"
+      }
+    ],
+    "codecGroups": 10,
+    "drainEvidence": "The fixed drain case requires one compressed read, at least three bounded output writes and exact expected decoded content. This uses unchanged decoder flow; it does not inject needs_input state.",
+    "firstFailure": "The real codec exception is journaled before comparison. A failed case stops subsequent cases and marks them NOT_RUN_AFTER_FIRST_FAILURE. A validation failure following a recorded original exception is retained separately; the original exception can remain the top failure attribution until classification has completed.",
+    "negativeAssertions": "Selected source refusals require the actual original Refusal type and exact message. Corrupt/wrong-format cases require real LZMAError; the memory case additionally requires the actual memory-limit message. Every refusal must leave singleStreamVerified false.",
+    "noPriorRuntimePassTransfer": true,
+    "noRetries": true,
+    "optionalChecks": "Unavailable CRC64 or SHA256 yields UNSUPPORTED_OPTIONAL_CHECK_NOT_RUN with no original decoder call. The aggregate result explicitly indicates optional capability gaps; those cases are never counted as passed.",
+    "positiveAssertions": "Original call returns exact expected count; saved expanded output is re-read and must have the exact generated logical size/SHA256. Original receipt must show complete supported single-stream EOF and trailing-data closure.",
+    "prewriteChecks": "CHECK_NONE must have zero retained expanded bytes; one-over-expanded case must retain exactly the allowed64MiB prefix and refuse before the extra byte.",
+    "proposalGroups": 11,
+    "sharedScopeGroup": 1,
+    "unreadTailAdapter": "Only the unread-tail case imposes one legal first-read boundary at the end of a normal generated stream; the second real file read observes the trailing byte."
+  },
+  "frozenReviewTarget": {
+    "authorCompositionJournal": {
+      "bytes": 52262,
+      "sha256": "2834f8c162d0f2fe688030bc1801357f974cd0b15399bc5ba159e8c4a4d0b21d"
+    },
+    "authorFreeze": {
+      "bytes": 6388,
+      "sha256": "8b57fc2e34db6ccef941b7f0bc637c1e5bee8e26b44c030ce12019a5c39c1454"
+    },
+    "authorProof": {
+      "bytes": 6151,
+      "sha256": "14f060ce348f5c39e0f65cd867413b0aadba344383b1eb6f078f56c73786ecd6"
+    },
+    "candidateBytes": 162881,
+    "candidateFileCount": 13,
+    "candidateManifest": {
+      "bytes": 1838,
+      "sha256": "e03e078b9c30f4729ea6052e547e581074184149e3a103723664e1d9ba263d52"
+    },
+    "caseSpecifications": {
+      "bytes": 6676,
+      "sha256": "a74877d00f4c5c3bf04addfc6878f7b7cf92ceb21ae3afce0a8dd8d98652c821"
+    },
+    "collector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "driver": {
+      "bytes": 35938,
+      "sha256": "18d7f6a0e7c1b33b4ef5059ac8c30ec9b8611a17e4306f69cbab0b00ac4a1e01"
+    },
+    "exactInvocation": {
+      "bytes": 4079,
+      "sha256": "bf93d048751697809ac27dfdf3b33f0c0e5e009df749d58326cd61a2a412b6b9"
+    },
+    "originalSourcePeer": {
+      "bytes": 25425,
+      "scope": "Previously closed collector SOURCE peer reused by exact identity; no runtime result.",
+      "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+    },
+    "plan": {
+      "bytes": 8361,
+      "sha256": "eb54d6c9e3d2057557fcb7fd55bc76c9ecaad55fce917e4542bc892357b0b16e"
+    }
+  },
+  "functionAndModuleIsolation": {
+    "REPOOverride": false,
+    "authenticationCalls": 0,
+    "boundaries": {
+      "identitiesAreNotEqual": true,
+      "originalAuthorSlice": {
+        "boundary": "Selected line-bounded definition plus exactly two additional LF bytes",
+        "bytes": 3210,
+        "endByte": 11539,
+        "sha256": "b56cf6b9964095414058dd96e5e9005169f8bd1dde58c67e416ad9353ed02bd2",
+        "startByte": 8329
+      },
+      "pureASTSegment": {
+        "boundary": "ast.get_source_segment; no terminal LF",
+        "bytes": 3207,
+        "endByte": 11536,
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d",
+        "startByte": 8329
+      },
+      "relationship": "3208-byte selected peer span ==3207-byte pure AST span+one LF;3210-byte author span == selected peer span+two more LF bytes",
+      "selectedPeerLineBoundedDefinition": {
+        "boundary": "FunctionDef source lines including exactly one terminal LF, matching the closed peer line-bounded span",
+        "bytes": 3208,
+        "endByte": 11537,
+        "name": "expand_fixed_xz",
+        "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771",
+        "startByte": 8329
+      }
+    },
+    "boundariesNotEquated": true,
+    "collectorHTTPCalls": 0,
+    "collectorMainCalls": 0,
+    "collectorWholeFileByteExact": true,
+    "directModuleCallSites": {
+      "expand_fixed_xz": 1,
+      "storage_observation": 2
+    },
+    "functionObjectIdentityCheckedAfterCases": true,
+    "moduleLoad": "Future actual compiles the exact checked collector bytes in a fixed non-main module after tripwires and source checkpoints. Its guarded main branch is not entered.",
+    "moduleTopLevel": "Saved source contains standard-library imports, fixed constants and definitions; no top-level target read, request, authentication, archive inspection or main call occurs for the non-main name.",
+    "onlyModuleAssignments": [
+      "OUTPUT to the fresh owned controls output",
+      "OUTPUT restored to the original value in finally"
+    ],
+    "productionCapsOrPolicyReplaced": false,
+    "sameOriginalDependencies": "The codec calls its unchanged original require and storage_observation; real liblzma is used. The control adapters observe ordinary binary reads and writes without replacing decoder state.",
+    "syntheticTar": "A small deterministic USTAR fixture is written through the standard library for codec input; its decoded bytes are checked but never sent to the original tar inspector.",
+    "tarInspectorCalls": 0
+  },
+  "histories": {
+    "author": "Original prewrite span-framing assumption and character-diff timeout/recovery are retained in the author cohort; no source/target execution was claimed by those events.",
+    "reviewer": "One reviewer script had a missing indentation before proof serialization. Python rejected it before any statement. Its original source/error were retained; the corrected static proof used the same frozen inputs and changed no author artifact.",
+    "sourceCorrectionsRequested": false
+  },
+  "independentProof": {
+    "bytes": 10232,
+    "sha256": "0c931ec1c4dc0f9a91056fd9f588317de7f0990066779cbb7411f948bf395178"
+  },
+  "methods": {
+    "actualOperations": "No target import, decoder or encoder call, fixture generation, original tests, original authentication, Git, network, archive/payload, process/resource query or target-path probe.",
+    "composition": "Independently reconstructed forward and reverse text from all32 journal spans; unchanged regions checked, and complete line delta regenerated exactly.",
+    "helpers": "Thirteen original08594 authentication-harness helper definitions compared byte-for-byte. The new case loop, fixtures, observer adapters and codec success predicate are acknowledged as new code.",
+    "inputs": "Exact regular-file byte copies checked against frozen lengths and SHA256; all review inputs remain private.",
+    "runtimeInputBindings": "All four collector inputs, control driver, control plan and case specification join exactly across source constants, frozen manifest, plan and prospective invocation.",
+    "syntax": "AST parsing only, with the Python3.9 grammar target; no compile, import or execution of the driver or collector."
+  },
+  "nextBoundary": "Root selects and reviews the exact host binding, admits resources, binds the original outer if needed, and owns the one future actual. This source review is not execution permission or a control PASS.",
+  "originalHelperReuse": {
+    "count": 13,
+    "helpers": [
+      {
+        "bytes": 92,
+        "name": "require",
+        "sha256": "74f781367447aa8f7c0b2f849c69c548477ae802e9d6da2e7c51ba5a77e0fd46"
+      },
+      {
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "bytes": 101,
+        "name": "identity",
+        "sha256": "be74471bfbcdddf19f43417ae8719b4a40b016cb768d99a16d8fd8f7303da52a"
+      },
+      {
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "bytes": 154,
+        "name": "json_bytes",
+        "sha256": "6f5d5c156d54cde9953d28a28c8ae6ab55e6f17764a7c936da6f2b219ffb49cd"
+      },
+      {
+        "bytes": 201,
+        "name": "read_bounded",
+        "sha256": "939b8eb0ae2208b69a3e6c815de37e68513cf34e35af3658f0a23b3cf9e8aa67"
+      },
+      {
+        "bytes": 606,
+        "name": "write_new",
+        "sha256": "6b8023528e1465128ce8f6f7e83fd8c45f2893eb5ef47b458f0744b6e00f0913"
+      },
+      {
+        "bytes": 442,
+        "name": "journal",
+        "sha256": "2534d5b1d4aa8691511bcf2063f2e881d89757d20174687978966ad2ddfa33c3"
+      },
+      {
+        "bytes": 151,
+        "name": "deny_network",
+        "sha256": "ee4684fbc34c8df7f7111c51b574e1f55aad35125a9d9005e42024fc19a00283"
+      },
+      {
+        "bytes": 626,
+        "name": "install_tripwires",
+        "sha256": "afc28723580e4c3cdddb394002fbc05a0b76948b9ce1f9951e2712fbcbaf9448"
+      },
+      {
+        "bytes": 234,
+        "name": "first_failure",
+        "sha256": "e88fc2a327821db732f51630c5a3014561e8bd235df734fec94fa69b8c7f437e"
+      },
+      {
+        "bytes": 120,
+        "name": "interrupted",
+        "sha256": "f2ec66d32d23294d7cab3dbb3826cc03f8d4a29626ec67dc0aeadb155251e287"
+      }
+    ],
+    "limits": "Reuse establishes source provenance only. The four original Git-authentication cases and their prior results do not qualify these new codec controls.",
+    "originalHarness": {
+      "bytes": 22209,
+      "sha256": "08594cfbe47696b73cf50b9f07aa749ca7159e1a48898747d7121e8368725616"
+    }
+  },
+  "reviewer": "upstream_gate",
+  "schemaVersion": 1,
+  "scope": "Independent inert-source review of one fixed sixteen-case synthetic codec driver and its exact source, case, plan and Mac invocation bindings. This does not replay the closed Libunistring collector-source audit or the original four authentication controls.",
+  "sourceAndLifecycleChecks": {
+    "after": "All four source records are compared to the before set; driver, plan and case bytes must also remain identical.",
+    "before": "Four fixed source inputs are regular non-symlink files, bounded and hashed, with device/inode/mode/size/mtime/ctime stable across each read.",
+    "entry": "Fixed Mac preparation/output namespace and exact Xcode Python, nice19, isolated/no-bytecode flags, fixed plan digest and minimal environment. Arbitrary copied paths, source arguments and alternate interpreters are refused.",
+    "envelope": {
+      "closeoutReserveSeconds": 30,
+      "proposedExternal": 210,
+      "proposedKILL": 2,
+      "proposedOuterWait": 120,
+      "proposedTERM": 5,
+      "totalSeconds": 120,
+      "workSeconds": 90
+    },
+    "fixtures": "Generated fixture bytes/identity are retained before the original call and rechecked afterward. An expanded temporary is context-closed after every attempted original call.",
+    "outer": "No outer is authored or bound. The separate root outer and its admission/closure remain necessary for any actual; the source contains only the prospective existing120+5+2/external210 convention.",
+    "processAndNetwork": "Python socket/DNS/HTTP tripwires and audited child-process refusal are installed before target module load; success requires zero attempts. These source guards are not represented as an OS network sandbox.",
+    "productionLifecycle": "Collector570/600/10/5/660 remains unchanged in saved source, but direct codec cases do not execute or validate that lifecycle.",
+    "resultEmission": "Private event, fixture and result writes are exclusive/bounded; no successful status can be returned if the first-failure or after-check record is set."
+  },
+  "sourceBaseCommit": "64be999747d2c9cf547f97235b06fdbf7316c040",
+  "sourceCommit": null,
+  "sourceOnly": true,
+  "state": "CLOSED_INDEPENDENT_SOURCE_REVIEW"
+}

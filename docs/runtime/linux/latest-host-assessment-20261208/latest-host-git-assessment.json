@@ -1,0 +1,240 @@
+{
+  "engine_build_stage_or_run_performed": false,
+  "finished_at": "2026-12-08T13:25:57.554278+00:00",
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "read_only": true,
+  "result": {
+    "host_freshness": {
+      "changed_paths_since_659": [],
+      "changed_paths_since_coexistence_base": [
+        {
+          "bytes": 23929,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+          "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6",
+          "status": "A"
+        },
+        {
+          "bytes": 96704,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+          "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+          "status": "M"
+        },
+        {
+          "bytes": 14657,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+          "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+          "status": "A"
+        },
+        {
+          "bytes": 20761,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+          "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+          "status": "M"
+        }
+      ],
+      "coexistence_base": "aa2ad17349f7b7ba1b2c302f5049a3d1e83077ab",
+      "interpretation": "Four authoring/native-value changes predate the latest659-to39e update; recorded original Host execution is not a wholesale qualification of current39e Host sources.",
+      "whole_current_host_receipt_transfer_allowed": false
+    },
+    "installer_delta": {
+      "added_functions": [
+        "verify_pristine_tracked_libffi"
+      ],
+      "changed_functions": [
+        "install"
+      ],
+      "current_sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "path": "Scripts/SDK/native_artifacts.py",
+      "previous_sha256": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+      "removed_functions": [],
+      "reviewed_branch": "New unmanaged-target exception requires item target Libffi, kind xcframework and exact original Libffi destination. Other targets retain previous refusal.",
+      "scope": "source-level impact comparison; no installer execution",
+      "unchanged_function_count": 31
+    },
+    "latest_commit": "39e7a491c3fa61fd0325cbb96fef0669b52cb5a0",
+    "mode": "immutable-git-source",
+    "node_staging": {
+      "catalog_sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+      "catalog_unchanged_since_coexistence_base": true,
+      "current_node_catalog_record": {
+        "archive": "NodeMobile.xcframework.zip",
+        "bytes": 62632862,
+        "checksum": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+        "installPath": "Vendor/NodeMobile/NodeMobile.xcframework",
+        "kind": "xcframework",
+        "libraries": [
+          {
+            "architectures": [
+              "arm64"
+            ],
+            "binary": "ios-arm64-simulator/NodeMobile.framework/NodeMobile",
+            "binarySHA256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0",
+            "identifier": "ios-arm64-simulator",
+            "platform": "ios",
+            "variant": "simulator"
+          },
+          {
+            "architectures": [
+              "arm64"
+            ],
+            "binary": "ios-arm64/NodeMobile.framework/NodeMobile",
+            "binarySHA256": "ef6d5474b4cabeb359a1a3167a2eadc2218601ea0615e5f77856c28b784a0235",
+            "identifier": "ios-arm64",
+            "platform": "ios",
+            "variant": null
+          }
+        ],
+        "root": "NodeMobile.xcframework",
+        "target": "NodeMobile",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d/NodeMobile.xcframework.zip"
+      },
+      "interpretation": "Existing coexistence staging reads the original catalog/archives directly; the Libffi install branch is outside this executed staging path.",
+      "native_inputs": [
+        {
+          "bytes": 882,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+          "sha256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+          "unchanged_since_659": true
+        },
+        {
+          "bytes": 3160,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.mm",
+          "sha256": "6cedab2e09c86ced071553b171baf5ae916c2bc9a3820b3c77ce2b1a5625ed06",
+          "unchanged_since_659": true
+        },
+        {
+          "bytes": 209,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.h",
+          "sha256": "f6ae805d989dbd8f633360efc4482c936a0ebc4e0a14180934540c1ab23fa876",
+          "unchanged_since_659": true
+        },
+        {
+          "bytes": 949,
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift",
+          "sha256": "8f272880dd25ba961714b8520b8bfa979e5863745063f06a7aa034d2b0dea397",
+          "unchanged_since_659": true
+        },
+        {
+          "bytes": 342,
+          "path": "Vendor/NodeMobile/Package.swift",
+          "sha256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+          "unchanged_since_659": true
+        },
+        {
+          "bytes": 1269,
+          "path": "Vendor/NodeMobile/LICENSE.md",
+          "sha256": "2c4a8f4065fc2925786e7791d945336f2d4bdb070cb5f20f9f9abedf844db879",
+          "unchanged_since_659": true
+        },
+        {
+          "bytes": 727,
+          "path": "Vendor/NodeMobile/THIRD_PARTY_NOTICES.md",
+          "sha256": "c222a36d32d95011ba206960400bf1d66ba4326c25866cb54cef2d7bf4e93cf2",
+          "unchanged_since_659": true
+        }
+      ],
+      "staging_installer_reference": false,
+      "staging_source_commit": "e04bcdbb86575e451cc60a1c544fa6bbaa7b40a4",
+      "staging_source_path": "Scripts/Runtime/linux-poc/coexistence/run_coexistence.py",
+      "staging_source_sha256": "26e2fa66949a07d2c78cabdc94416fe782c9ed82e8ab8af39b57ba3cd6ded5b7"
+    },
+    "original_cpython_dependencies": [
+      {
+        "bytes": 10172,
+        "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonRuntimeBridge.mm",
+        "sha256": "738d179e665803340e18cde63ce3b1f8878e20cc4d886e55882f6eb4196cc902",
+        "unchanged_since_659": true
+      },
+      {
+        "bytes": 901,
+        "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonRuntimeBridge.h",
+        "sha256": "4675f42ad062c3a2e745dd138e8021dd51c5ae1e9a9b7164e15925d648ce9e68",
+        "unchanged_since_659": true
+      },
+      {
+        "bytes": 2490,
+        "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonAppleContext.hpp",
+        "sha256": "75dacb990c25c2aa23a0926cc13cdae4a756d1ae320ac291a96cd2b0b7649974",
+        "unchanged_since_659": true
+      },
+      {
+        "bytes": 5182,
+        "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonRuntimeBridge.swift",
+        "sha256": "1f96b461ec8c1fa5e664249ceb00a3cbb2af211fbc79ae7bc6f43778773728ca",
+        "unchanged_since_659": true
+      },
+      {
+        "bytes": 7113,
+        "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinRuntimeAppleBinding.swift",
+        "sha256": "29b93fceeb6a0fad3f7dace346bc294e8defbf206d5a391bde5cadac26af522f",
+        "unchanged_since_659": true
+      },
+      {
+        "bytes": 10393,
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/RuntimeCommandDispatcher.swift",
+        "sha256": "46461d9e92da674804e35e0ccce89cc49aa2f0fcc7e6c35803e0eb256e84ced9",
+        "unchanged_since_659": true
+      }
+    ],
+    "previous_commit": "65901ab12e170d140b6317a71a238f6a464bf895",
+    "published_receipts": [
+      {
+        "bytes": 3282,
+        "path": "Evidence/Share11ConsumerBuild02-20261208/README.md",
+        "sha256": "8f8cca24a136ac3f68ae0fa40976516ca2cc66f3530aaa62c2d821da0cc0c2fe"
+      },
+      {
+        "bytes": 25442,
+        "path": "Evidence/Share11ConsumerBuild02-20261208/Native/build02-product-review/SOURCE-COMPILE-LINK-REVIEW.json",
+        "sha256": "1cbf2320ef2e1e31bb135634aab3539025ef8223256ca5f70cdf3944a9155714"
+      },
+      {
+        "bytes": 159884,
+        "path": "Evidence/Share11ConsumerBuild02-20261208/Native/build02-product-review/LOADER-LINK-RESOURCE-REVIEW.json",
+        "sha256": "957bbc79c0e299a599e6d107871f08b76676b98f4bbb428d4c243584273b4310"
+      },
+      {
+        "bytes": 14360,
+        "path": "Evidence/Share11ConsumerBuild02-20261208/Native/build02-product-review/RUNTIME-APP-MANIFEST.json",
+        "sha256": "67eacf3b0c2ad4863b4cddb16f6431cdd1e0d1d47ad71a946df324f5dc9fcded"
+      },
+      {
+        "bytes": 11845,
+        "path": "Evidence/Share11ConsumerBuild02-20261208/Native/controller-consumer03/RUN_CONFIG.json",
+        "sha256": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7"
+      }
+    ],
+    "request_file_consumer": {
+      "app_file_count": 65,
+      "fresh_host_and_test_sources": [
+        "host/Sources/HanlinRequestFileHost.swift",
+        "host/Sources/NativeLinkIdentity.swift",
+        "tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+        "tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift"
+      ],
+      "fresh_production_swift_count": 0,
+      "producer_fixture_manifest_sha256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+      "producer_framework": {
+        "binarySHA256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48",
+        "frameworkPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework",
+        "freshProductionSourceCompilePlanned": 0,
+        "producerResultSHA256": "3a79027c320e1f351f65dd70a87a41d9db1be939ecf85dfdc4835153b5808eca",
+        "productRoots": [
+          "PackageFrameworks/HanlinRequestFileNativeHost.framework",
+          "HanlinScriptExtensions.swiftmodule",
+          "HanlinRequestFileNativeHost.swiftmodule",
+          "HanlinPlatform_HanlinScriptExtensions.bundle"
+        ],
+        "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c"
+      },
+      "producer_source_manifest_sha256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+      "runtime_admitted": false,
+      "runtime_single_image_proof": "NOT_RUN; original app-written type/dladdr record remains required",
+      "runtime_tests": 0,
+      "source_commit": "af437518b474f38bacec7325d0fc888d1b79483c"
+    }
+  },
+  "schema_version": 1,
+  "started_at": "2026-12-08T13:25:56.918204+00:00"
+}

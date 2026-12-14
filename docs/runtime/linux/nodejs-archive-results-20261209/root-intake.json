@@ -1,0 +1,200 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 1665,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "b52483cb9cf152f032f7987f89578cb0235c221f"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/README.md",
+      "sha256": "ca12a954b95c4ac7ff956f30d8c64ba09e023f6406f5697463e0960318617aa7"
+    },
+    {
+      "bytes": 5297,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "2f139780f3e7da215d64f02bf92b08a8a928d67a"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/canonical-references.json",
+      "sha256": "bc8c3b1901bc3be81e30c0f4f834894b2964873a460bbbc07fde2304e2773767"
+    },
+    {
+      "bytes": 2432,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "5078ac3eda4cefbd21e0d1d290a4b7a19d927092"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/closure.json",
+      "sha256": "d67ec7dc4ca0a7086e2c8d60be15a0b4e661504922c396c3776221c454aa2256"
+    },
+    {
+      "bytes": 2021,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "7dace04f4dc2a57e53141ce0276798035d948fd5"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/ledger-delta.json",
+      "sha256": "4f8b2d62456c5c374056cdbd961c7f1d2ecc6557ebb07acd63caaffa5d11571f"
+    },
+    {
+      "bytes": 2132,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "e1bb7aeb74290b52911a1c764c8179225f8b5768"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/manifest.json",
+      "sha256": "4350848b3b9e9a4eeb4b5f3b3e3c9521bcf6f06f4aa35f5da7f50f0b06fa4bbd"
+    },
+    {
+      "bytes": 5939,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "c487820f7630d5f6aa8640b38f15a293e8aa0f2d"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/private-record-identities.json",
+      "sha256": "55b6acaf3e63fb77a4ecb9a21f1749d2cfe36f7ddd8fb5357413bcbfeb437c37"
+    },
+    {
+      "bytes": 66221,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "48bd7f5023b84d9ffbc110eb376629c008f16956"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/projection-correspondence.json",
+      "sha256": "777b5072f45fcd5d037d4b227d67699609ce55f0006a68c46e0be610d30cf443"
+    },
+    {
+      "bytes": 1529,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "b70dbee29e6f84e57810abf0974a687efbf762a1"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/projections/authorization.json",
+      "sha256": "bfa9da59eaa2ff155f13325303807eb284149da0e4ad6d3aab3413f92755f9de"
+    },
+    {
+      "bytes": 812,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "2b65334734feca38a1c32d1db01fb21c3298f38f"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/projections/outer.json",
+      "sha256": "9f36c6c8e31a1b17d4a4d16f03d180caa4e45a7d2d97a54b2ba58b4a2721436c"
+    },
+    {
+      "bytes": 6288,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "627edff80a3a7a7766b8b586c6be810b52aa0c50"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/projections/receipt.json",
+      "sha256": "2f6f10c13d121a69eba169747cfaf1472f785f6539ca4965d01660281d1a39f2"
+    },
+    {
+      "bytes": 2444,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "259b53270676d45dffaf3c271059279526ed662c"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/projections/root-closeout.json",
+      "sha256": "160aa6cc72af32481d65d0be9dbc68b071fa742b7a323e86be07f872fbb93907"
+    },
+    {
+      "bytes": 236,
+      "origin": {
+        "commit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+        "gitBlobID": "872b5b51315590bfa738a4c7d5a537569e2fbf1b"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/projections/terminal.json",
+      "sha256": "2fa3c7ffe10511d7b4c2e5cd1e7f23df5e4ca11af178696dbfd55c107434f597"
+    },
+    {
+      "bytes": 379,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/independent-review/manifest.json",
+      "sha256": "3111bfbbca9f1012bbf91a65416c0e36f03279131ae18b5703a88f6d91c8de45"
+    },
+    {
+      "bytes": 13198,
+      "origin": {
+        "safeIndependentResultReview": "nodejs-archive-result-review.json"
+      },
+      "path": "docs/runtime/linux/nodejs-archive-results-20261209/independent-review/nodejs-archive-result-review.json",
+      "sha256": "f76f28d9f9c4ff222d8ba9700a1ce8f259bdcf0f3b3c975a38022cc5a0211546"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "f76f28d9f9c4ff222d8ba9700a1ce8f259bdcf0f3b3c975a38022cc5a0211546",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+  "payloadBytes": 110593,
+  "payloadFiles": 14,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T12:04:02.950608+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadSafeResultAndIndependentPeerComplete": true,
+  "savedOutcome": {
+    "anyNewExecutionOrAutomaticExpansionAuthorized": false,
+    "archiveInspection": false,
+    "asciiContentLengthDecimalToSavedIntegerVerified": true,
+    "compressedCapBytes": 8388608,
+    "declaredContentLengthBytes": 128969415,
+    "declaredLengthIsNotMeasuredArtifactSize": true,
+    "derivedFields": 2,
+    "exactNumericTokenMappings": 4,
+    "failure": "HTTP archive length outside cap",
+    "fullDescendantClearance": false,
+    "httpStatuses": [
+      200
+    ],
+    "memberInventory": false,
+    "noticeOutput": false,
+    "originalCaptureBytes": 81635,
+    "originalCaptureFiles": 15,
+    "originalChildExitCode": 1,
+    "originalLeaderExited": true,
+    "originalOperationStatus": "FAILED",
+    "priorSupportRowsNotRecounted": 16,
+    "rawOperationalCopiesPublished": 0,
+    "recipeChecksumQualified": false,
+    "redirectsFollowed": 0,
+    "requestAttempts": 1,
+    "responseBodyBytesRead": 0,
+    "responseBodyFileCreated": false,
+    "responseBodyIdentityIssued": false,
+    "retries": 0,
+    "rootRecordedOneLeaderAbsence": true,
+    "rootSignals": 0,
+    "savedTextBytes": 81635,
+    "savedTextFiles": 15,
+    "sourceAndActualCustody": 237,
+    "sourceAndAuthorizationAndResultPendingLabelsPreserved": true,
+    "sourceAndPlanUnchangedBySavedOriginalOuter": true,
+    "typedMappings": 250
+  },
+  "schema": 1,
+  "sourceCommit": "51d9754065c4e8ecf74d810bcc52d36e72c8b5eb",
+  "sourceDirectParent": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+  "sourceFiles": 12,
+  "status": "NODEJS_R1_FAILED_DECLARED_SIZE_RESULT_AND_INDEPENDENT_PEER_RETAINED",
+  "unresolved": 29
+}

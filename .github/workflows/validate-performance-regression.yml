@@ -90,15 +90,22 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
-      - name: Prepare simulator logs and select stable Xcode 26
+      - name: Validate performance evidence tooling
+        run: |
+          set -euo pipefail
+          mkdir -p "$LOG_DIR"
+          python3 -m unittest -v \
+            Scripts.CI.Tests.test_analyze_performance_results \
+            Scripts.Runtime.Tests.test_runtime_benchmark_evidence \
+            Scripts.Runtime.Tests.test_runtime_tooling_acceptance \
+            2>&1 | tee "$LOG_DIR/00-evidence-tooling-tests.log"
+
+      - name: Prepare simulator logs and select stable Xcode
         id: toolchain
         run: |
           set -euxo pipefail
           mkdir -p "$LOG_DIR" build
-          selected_xcode="$(find /Applications -maxdepth 1 -type d -name 'Xcode_26*.app' -print \
-            | grep -E '/Xcode_26([._][0-9]+)*\.app$' \
-            | sort -V \
-            | tail -1)"
+          selected_xcode="$(python3 Scripts/CI/select_stable_xcode.py)"
           test -n "$selected_xcode"
           sudo xcode-select -s "$selected_xcode/Contents/Developer"
           {
@@ -107,7 +114,7 @@ jobs:
             xcodebuild -version
             xcodebuild -showsdks
           } 2>&1 | tee "$LOG_DIR/01-environment.log"
-          xcodebuild -showsdks | grep -E 'iphonesimulator26|iOS Simulator 26'
+          xcodebuild -showsdks | grep -E 'iphonesimulator|iOS Simulator'
           echo "xcode-version=$(xcodebuild -version | sed -n '1s/^Xcode //p')" >> "$GITHUB_OUTPUT"
           echo "xcode-build=$(xcodebuild -version | sed -n '2s/^Build version //p')" >> "$GITHUB_OUTPUT"
           echo "runner-arch=$(uname -m)" >> "$GITHUB_OUTPUT"
@@ -464,7 +471,9 @@ jobs:
             --output-markdown "$LOG_DIR/performance-summary.md" \
             --github-step-summary "$GITHUB_STEP_SUMMARY" \
             --xcode-version "${{ steps.toolchain.outputs.xcode-version }}" \
-            --runner-arch "${{ steps.toolchain.outputs.runner-arch }}"
+            --runner-arch "${{ steps.toolchain.outputs.runner-arch }}" \
+            --platform "iOS Simulator SDK ${{ steps.toolchain.outputs.simulator-sdk }}" \
+            --configuration "$CONFIGURATION"
 
       - name: Live Activity · refresh
         if: always()

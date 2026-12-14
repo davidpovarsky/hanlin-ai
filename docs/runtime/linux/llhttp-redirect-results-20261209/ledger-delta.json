@@ -1,0 +1,41 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "afterThisResult": {
+    "accepted": 237,
+    "total": 266,
+    "unresolved": 29
+  },
+  "automaticCapExpansionOrSubtreeSubstitutionAuthorized": false,
+  "completeArchiveAuthenticated": false,
+  "distributionAllowed": false,
+  "fullIdentitySetRecomputed": false,
+  "newDistinctRows": 0,
+  "operationalAuthority": {
+    "accepted": 237,
+    "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+    "total": 266,
+    "unresolved": 29
+  },
+  "otherAcceptedRowsRecounted": false,
+  "productAcceptance": false,
+  "schema": 1,
+  "selectedArchiveRemainsUnresolved": true,
+  "selectedOriginalKey": [
+    "llhttp",
+    "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172"
+  ],
+  "sourceTime": {
+    "accepted": 235,
+    "historicalLabelsPreserved": true,
+    "originalFirstAttemptBaseline": 235,
+    "total": 266,
+    "unresolved": 31
+  },
+  "status": "FAILED_ATTEMPT_ADDS_NO_CUSTODY",
+  "wholeOriginalNodeArchiveRequired": true
+}

@@ -1,0 +1,223 @@
+{
+  "actionBoundary": {
+    "GitCommands": 0,
+    "actualDispatches": 0,
+    "archiveBodyReadsHashesOrParses": 0,
+    "authenticatorCalls": 0,
+    "authorMetadataStops": 0,
+    "networkRequests": 0,
+    "originalSourcesAndResultsMutated": false,
+    "resourceProcessDeviceOrFutureOutputProbes": 0,
+    "rootSoleCanonicalIntakeAndActualAuthority": true,
+    "savedJSONAndTextReadsOnly": true,
+    "targetImports": 0,
+    "testsOrTargetValidators": 0
+  },
+  "checks": {
+    "allSixSavedRecordIdentitiesVerified": true,
+    "archiveBodiesOrReferenceBodiesRead": 0,
+    "diagnosisIsAttributedNotRecomputedFromSignedTokens": true,
+    "originalExitStatusAndNoSignalsAgree": true,
+    "originalNumericFieldsPreservedWithoutJSOrFloatReserialization": true,
+    "outerAndCloseoutBindExactStreams": true,
+    "providerTerminalIndependentlyRead": false,
+    "rawReceiptAndStdoutAreDistinctSerializations": true,
+    "savedKnownClosureRowsEmptyTwice": true,
+    "sourceCommitCollectorAndPlanAgreeAcrossReceiptOuterAndDiagnosis": true,
+    "stdoutAllReceiptFieldsAndOriginalNumberTokensEqual": true,
+    "stdoutOnlyExtraField": "receiptIdentity",
+    "stdoutReceiptIdentityMatchesExactSavedBytes": true
+  },
+  "custodyAndHistory": {
+    "acceptedSetReconstructed": false,
+    "basis": "Direct fields of the exact original root closeout, mapped into outcome.json.",
+    "canonicalFilesWritten": false,
+    "legalProductNativeDistributionOrMergePromotion": false,
+    "newRowsAccepted": 0,
+    "newSAS3612SourceActualIncluded": false,
+    "oldFAILEDAndNOT_RUNSourceRecordsUnchanged": true,
+    "recordedAccepted": 238,
+    "recordedRemaining": 28,
+    "recordedTotal": 266,
+    "rootIntakeStillPendingForThisSafeCohort": true
+  },
+  "disposition": "NO_BLOCKING_SAVED_RECORD_OR_PROJECTION_INCONSISTENCY",
+  "exactElapsedLexemes": [
+    {
+      "lexeme": "0.86",
+      "pointer": "/providerDurationSeconds",
+      "scope": "Original provider duration recorded by root",
+      "source": "root-closeout"
+    },
+    {
+      "lexeme": "0.6192940960172564",
+      "pointer": "/elapsedSeconds",
+      "scope": "Original outer elapsed time",
+      "source": "outer"
+    },
+    {
+      "lexeme": "0.4367559590609744",
+      "pointer": "/elapsedSeconds",
+      "scope": "Original collector elapsed time",
+      "source": "receipt"
+    },
+    {
+      "lexeme": "0.435759105021134",
+      "pointer": "/workElapsedSeconds",
+      "scope": "Original collector work elapsed time",
+      "source": "receipt"
+    },
+    {
+      "lexeme": "0.26415633293800056",
+      "pointer": "/httpHopSummaries/0/elapsedSeconds",
+      "scope": "Original first-hop elapsed time",
+      "source": "receipt"
+    }
+  ],
+  "exactSavedRecords": [
+    {
+      "bytes": 6972,
+      "kind": "original actual saved JSON text",
+      "label": "receipt",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "db12e52813c6cbf4b9b59e6c14f4ea4ca58b554377691776346ec9cd7fe18002"
+    },
+    {
+      "bytes": 1937,
+      "kind": "original actual saved JSON text",
+      "label": "root-closeout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "6eacc4bb6173c8c103d5c5bda8b4acee640b65f550e0f816bff8dcbf32f8b3ba"
+    },
+    {
+      "bytes": 9423,
+      "kind": "closed saved diagnosis JSON",
+      "label": "diagnosis",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "51656bc437a544b67adba48bab4d55e1ae5d7d7abd230a61eedbfe4913197b4d"
+    },
+    {
+      "bytes": 2014,
+      "kind": "original actual saved JSON text",
+      "label": "outer",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e8e7775609ed0571bb8511f58dc65607d21e57a4b52aa88cb652914373cc9feb"
+    },
+    {
+      "bytes": 6148,
+      "kind": "original actual saved JSON text",
+      "label": "stdout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "ecc0891da74f2f32284d63ad94b162dd2a469a8cd349bfd73ef9da52ca75d740"
+    },
+    {
+      "bytes": 0,
+      "kind": "empty stderr text",
+      "label": "stderr",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "findings": [],
+  "losslessCorrespondence": {
+    "allOriginalScalarTypesAndMappedNumberSpellingsChecked": true,
+    "derivedCounts": "One saved hop entry and two saved closure observations; fixed array-length derivations are explicitly recorded.",
+    "derivedMappings": 2,
+    "directTypedMappings": 162,
+    "originalReceiptStdoutRelationship": "All receipt fields and numeric spellings agree with stdout; stdout has only the additional receiptIdentity field. Their raw serializations remain distinct and separately hashed.",
+    "outcome": {
+      "bytes": 10740,
+      "path": "outcome.json",
+      "sha256": "8aad8352742ff35a078356f67d81ac68f310b0957ea24ef9fe5d0b71ef2b96f6"
+    },
+    "privateOriginalNumericTokens": 134,
+    "privateProof": {
+      "bytes": 18411,
+      "path": "private/03-projection-validation.private.json",
+      "sha256": "41c9b93d97afd514ff26f76719e7c076a5d598de33799644b00cdad22890a3d0"
+    },
+    "provenance": {
+      "bytes": 60522,
+      "path": "provenance.json",
+      "sha256": "122f59f7e01bcb0a708785dfe540ef2ebe8c884dc0dd250bb46a73ecc082af07"
+    },
+    "providerTerminal": "Identity and duration are attributed only to the saved root closeout; the terminal body was not independently read.",
+    "publicOriginalNumericTokens": 52,
+    "spanConvention": "UTF8 byte offsets with start inclusive and end exclusive, recorded for both source and public numeric tokens."
+  },
+  "originalProjectionMethod": {
+    "helperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "method": "Exact Num/token-span/typed equality/original-token serializer helper reuse, with one fixed explicit source-field projection.",
+    "reader": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "targetOrOldProjectionOperationReplayed": false,
+    "unchangedDefinitions": 13
+  },
+  "outcomeSummary": {
+    "archiveAndAcceptance": "No successful archive custody outcome follows. Saved sourceCustodyQualified, productAcceptance, distributionAllowed and signatureVerified are false; archive extractions, installations and native executions are recorded zero.",
+    "clockScope": "The later live-clock predicate was not reached. Saved chronology is not promoted to an executed clock pass.",
+    "closure": "The original owned leader exited naturally, the outer action list is empty, and root recorded no signals plus two empty known-leader/group observations. No fresh process read or host-wide descendant claim was made.",
+    "existingLocalInput": "The recorded reference authentication says the already-accepted local input was not recounted. No recipe/reference body was reread.",
+    "failure": "Refusal: declared time interval bounds refused.",
+    "intervalFinding": "The bound closed diagnosis identifies3612 seconds for the returned SAS interval against the active3604 ceiling, exceeding it by8. The JWT interval1800 and declared ordering passed their earlier predicates.",
+    "laterPolicyBoundary": "The separately reviewed live-SAS3612 source is not the source of this closed actual. No execution or acceptance of that successor is included.",
+    "privateSignedEvidence": "The retained Location identity is preserved by exact saved hashes. Its URL, query values, signature, JWT and header values are omitted from public files.",
+    "sourceAndPlan": "The outer and root closeout record unchanged source and plan after the operation. These saved endpoint checks are not an exclusive lease or proof of intermediate immutability.",
+    "stderr": "The saved stderr is exactly zero bytes. This says nothing about an archive/body identity.",
+    "transport": "The actual receipt records one GET, one302 response, zero follows and zero retries. Its maximum-two-request policy is a ceiling and is not an actual two-request claim."
+  },
+  "publicPrivacyBoundary": {
+    "artifactCohortCommit": null,
+    "excluded": [
+      "Raw signed Location, query, JWT and signature values",
+      "Raw response headers",
+      "Absolute operational paths",
+      "PIDs and process-group identifiers",
+      "argv and environment",
+      "provider/job identifiers and original streams",
+      "local resource observations and interpreter build strings",
+      "absolute token-time claims from the prior diagnosis"
+    ],
+    "included": "Explicit safe scalar facts, source identities, exact selected numeric tokens and their field correspondence.",
+    "rawActualOrDiagnosisSerializationPublished": false,
+    "rawArchiveBodyOrNoticePayloadIncluded": false,
+    "retainedInputPaths": "Only private input maps contain operational locations."
+  },
+  "reviewRole": "Review of already-closed actual records and authorship of their explicit safe projection. The prior time-bound diagnosis is attributed and reused; it was not rerun.",
+  "savedRecordTotals": {
+    "JSONDocuments": 5,
+    "byteIdenticalPrivateRetention": true,
+    "bytes": 26494,
+    "files": 6,
+    "originalRawJSONReserialized": false,
+    "sourceOfCopies": "Exact originals or already-retained exact diagnosis input copies, each checked against root-provided identities.",
+    "zeroByteStderrTexts": 1
+  },
+  "schema": 1,
+  "state": "CLOSED_SAVED_RESULT_AND_SAFE_PROJECTION_REVIEW_PENDING_ROOT_INTAKE",
+  "subject": {
+    "closedSourcePeer": {
+      "bytes": 5900,
+      "sha256": "0a4d6b7bfc3541a88caa46313215856b9715e6e850eb74e81bd3973a242bb318"
+    },
+    "collector": {
+      "bytes": 62114,
+      "sha256": "6230a70fee08e658816f6b57a630571060d188ab95f75066d9bcee2562f53f2e"
+    },
+    "exitCodeSource": "root-closeout /exitCode and outer /exitCode both carry exact JSON token1",
+    "operation": "Original OpenSSL live-disposition GCP attempt",
+    "plan": {
+      "bytes": 30074,
+      "sha256": "de1327e2c83bc8ce7aa47f3ff34d7c7f58bc4945b767192d2cf748e8d6eec33c"
+    },
+    "recordedOutcome": "FAILED",
+    "sourceCommit": "a8a1f2746bfd41417a178996255310c6350be9f2",
+    "sourceReviewReusedWithoutTargetAuditOrExecution": true
+  },
+  "timingQualification": "These are the exact original lexemes. They are different recorded scopes, not rounded replacements or a reconstructed timeline."
+}

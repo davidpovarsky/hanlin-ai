@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz",
+  "destinationAfter": {
+    "bytes": 3419642,
+    "inode": 42548414,
+    "mtime_ns": 1796772938536940813,
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+  },
+  "destinationPreflight": {
+    "freeBefore": 24008122368,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz"
+  },
+  "expected": {
+    "bytes": 3419642,
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+  },
+  "finishedAtUTC": "2026-12-08T23:35:41.866424+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz",
+  "sourceAfter": {
+    "bytes": 3419642,
+    "inode": 133523438,
+    "mtime_ns": 1796772368665581887,
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+  },
+  "sourceBefore": {
+    "bytes": 3419642,
+    "inode": 133523438,
+    "mtime_ns": 1796772368665581887,
+    "sha256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+  },
+  "startedAtUTC": "2026-12-08T23:35:30.641432+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3300915
+}

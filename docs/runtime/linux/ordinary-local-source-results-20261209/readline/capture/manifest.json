@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "bytes": 30419,
+      "path": "collector.py",
+      "sha256": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875"
+    },
+    {
+      "bytes": 1534,
+      "path": "one-campaign-marker.json",
+      "sha256": "aa6118b75bc52bca4acf883605c65f661b0d6d4c638f73cefb2709452d4b77cd"
+    },
+    {
+      "bytes": 1616,
+      "path": "requests/01-fix-ncurses-underlinking.patch/authenticated-source.json",
+      "sha256": "dbcc48b029d8de40297178e56d48f01c2467e13347405554d9db448e1a35fcf1"
+    },
+    {
+      "bytes": 300,
+      "path": "requests/01-fix-ncurses-underlinking.patch/decoded-source.txt",
+      "sha256": "4f004abcc9193aea80b4415918120e9dd830c2de99c91bc6a8fd829213df1af0"
+    },
+    {
+      "bytes": 886,
+      "path": "requests/01-fix-ncurses-underlinking.patch/request.json",
+      "sha256": "22293f8d626a773475ebac334abd2e894d57d671ce9606a883cc4b75b54c9dec"
+    },
+    {
+      "bytes": 2133,
+      "path": "requests/01-fix-ncurses-underlinking.patch/response-receipt.json",
+      "sha256": "ca33566e42ca51799f3e3fc0ff1f0ce0fdd49715f3284831b2f4a65dbcb60f59"
+    },
+    {
+      "bytes": 875,
+      "path": "requests/01-fix-ncurses-underlinking.patch/response.body",
+      "sha256": "6c49925a67d47ff6b828195211e3be5f3cbed44c272bc1858ce26e988bc6578d"
+    },
+    {
+      "bytes": 1527,
+      "path": "requests/02-inputrc/authenticated-source.json",
+      "sha256": "1222f2715b4222ed2133360741661672736e01e1bf278fd7313ffd57db6b6d54"
+    },
+    {
+      "bytes": 1748,
+      "path": "requests/02-inputrc/decoded-source.txt",
+      "sha256": "1372f6d69c3638d63724c6daecf339c82bb9520a77ead2d497cb66e7114e62bb"
+    },
+    {
+      "bytes": 840,
+      "path": "requests/02-inputrc/request.json",
+      "sha256": "5cfd5429769343b342401a45fe85f6fcacb36b9a4ebbac7fc7f9957c60038c51"
+    },
+    {
+      "bytes": 2072,
+      "path": "requests/02-inputrc/response-receipt.json",
+      "sha256": "f2f54a6ce0f014dfe2d37f964dfc9cbf9c4bfc9b6cee45914a34a5b57701c90f"
+    },
+    {
+      "bytes": 2762,
+      "path": "requests/02-inputrc/response.body",
+      "sha256": "eb2ee5c93e30d85c108235eab0b52ceb05e6bf957e74b42795ae1fd60314eb76"
+    },
+    {
+      "bytes": 1774,
+      "path": "specification.json",
+      "sha256": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939"
+    },
+    {
+      "bytes": 2948,
+      "path": "summary.json",
+      "sha256": "6a7379c0bf6578b8d443d72e9c7c73adebaa42624936a598b773d76df65ffd79"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

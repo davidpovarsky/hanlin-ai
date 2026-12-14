@@ -1,0 +1,73 @@
+{
+  "blockingFindings": [],
+  "collectorEventCount": 31,
+  "collectorEventsMatchEachOrderedRequestAndCumulativeByteCount": true,
+  "collectorSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+  "deadlines": {
+    "collectorCampaignSeconds": 600,
+    "collectorCloseoutReserveSeconds": 30,
+    "collectorWorkSeconds": 570,
+    "dispatcherWaitSeconds": 600,
+    "requestSeconds": 20,
+    "sentinelSupervisorSeconds": 640,
+    "unusedKillGraceSeconds": 5,
+    "unusedTerminationGraceSeconds": 10
+  },
+  "decodedBytes": 53429,
+  "documentationRetentionToolTimeoutClassification": "After successful actual collection, one per-file Git staging tool call timed out; same bytes were then staged in a batch. No request or collector retry; original raw capture unchanged.",
+  "durations": {
+    "collectorSeconds": 12.229373666,
+    "dispatcherSeconds": 12.631548375,
+    "sentinelSeconds": 13.39
+  },
+  "executedRetentionCommit": "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+  "laterOwnedPIDAbsent": true,
+  "observedAtUTC": "2026-12-08T21:29:45.550827+00:00",
+  "originalCaptureFilesIncludingManifest": 155,
+  "originalCapturePayloadsRehashedByPriorBoundedRead": 154,
+  "ownedLeaderReaped": true,
+  "ownedPID": 40554,
+  "privateAllocatedBytesBeforeCustodyManifest": {
+    "scope": "Owner-retained measurement, not remeasured by reviewer.",
+    "value": 868352
+  },
+  "privateCustodyCaptureBindings": 156,
+  "privateCustodyDispatchBindings": [
+    "cleanup.json",
+    "collector.stderr",
+    "collector.stdout",
+    "dispatch-result.json",
+    "dispatch-start.json",
+    "dispatch.py",
+    "independent-source-review.json",
+    "sentinel-job.json"
+  ],
+  "privateCustodyEntries": 165,
+  "privateCustodyInheritedOnly": [
+    {
+      "area": "dispatch",
+      "bytes": 88,
+      "path": ".storage-pin",
+      "privatePath": "/Users/m1/builds/hanlin-linux-busybox-support-unit2-dispatch-ff770f81/.storage-pin",
+      "reviewScope": "Owner-retained custody declaration; these private marker bytes were not independently read.",
+      "sha256": "1ef9a582ca4cee71fa24e10182ada1966e732bf2787ed5a5fee3b8c3efdd810f"
+    }
+  ],
+  "privateLogicalBytesBeforeCustodyManifest": 399642,
+  "publicGitBlobParityScope": "Frozen top-level records read directly from Git; all capture entries matched by exact size/SHA to independently read raw originals. This reader did not independently reopen every retained capture Git blob.",
+  "publicManifestEntriesMatchedToPriorReads": 167,
+  "publicResultBytesIncludingManifest": 500507,
+  "publicResultFilesIncludingManifest": 168,
+  "rawResponseBytes": 84409,
+  "requestsIndependentlyBound": 30,
+  "resultCommit": "f5d14b95f455c9ce60b30e404dafee34d3447e6c",
+  "reviewedSourceCommit": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+  "schema": 1,
+  "scope": "Derived solely from six already retained read-only observations. No remote requests, collector, test, runtime, signature or source execution.",
+  "sentinelOutputStructurallyEqualsRetainedDispatcherResult": true,
+  "signalsSent": [],
+  "sourceAndSpecBindingsUnchanged": true,
+  "sourceReviewSHA256": "f0bbf5821006beb1d1d75dcb1ea212c9355c358b6c88acf89cd9ea6e19b612fe",
+  "specSHA256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee",
+  "status": "ALL_RETAINED_CROSS_BINDINGS_MATCH"
+}

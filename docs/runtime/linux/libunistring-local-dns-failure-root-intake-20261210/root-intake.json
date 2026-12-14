@@ -1,0 +1,171 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "MacInterpreterCompatibility": false,
+  "acceptanceScope": "Retain the independently reviewed source and actual failure evidence. No original source archive row is accepted by this intake.",
+  "actual": {
+    "HTTPResponse": "NOT_OBSERVED",
+    "archiveChecksumAndInspection": "NOT_REACHED",
+    "collectorElapsedOriginalToken": "0.06573642400326207",
+    "exitCode": 1,
+    "failureMessage": "[Errno -3] Temporary failure in name resolution",
+    "failureType": "gaierror",
+    "finishedUTC": "2026-12-10T09:46:38.215779+00:00",
+    "hostScope": "Isolated local Linux",
+    "nativeExecutions": 0,
+    "outerElapsedOriginalToken": "0.16463546399609186",
+    "outerTimeoutObserved": false,
+    "ownedLeaderAndGroupAbsentInTwoSavedObservations": true,
+    "packageInstallations": 0,
+    "referenceAuthenticationDocuments": 7,
+    "requestAttempts": 1,
+    "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives.",
+    "retries": 0,
+    "serverGETReceipt": "NOT_ESTABLISHED",
+    "signalsSent": 0,
+    "sourceAndPlanUnchanged": true,
+    "startedUTC": "2026-12-10T09:46:38.150049+00:00",
+    "status": "FAILED",
+    "stderrBytes": 0,
+    "timingsAreNotEngineBenchmarks": true,
+    "workElapsedOriginalToken": "0.0655469090124825"
+  },
+  "closedResultPeer": {
+    "bytes": 6298,
+    "decision": "NO_BLOCKING_SAVED_RESULT_FINDINGS",
+    "sha256": "f59ce8450724a68f5643b48056ff471af3d03bbbad7545f9fe5612b1d8be601c"
+  },
+  "completeCorrespondingSource": false,
+  "currentAcceptedCustody": 240,
+  "currentCustodyAuthority": {
+    "bytes": 11660,
+    "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/root-intake.json",
+    "sha256": "6b8c8919f9c265b441813037f78fc5b66aabe881a5548271448d3e148ebb1752"
+  },
+  "currentRemainingVector": {
+    "bytes": 4877,
+    "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/remaining26-identities.json",
+    "sha256": "55cd6232e769c144676f979b787b31cc9d13fae215cf2f68932b9e93a331782f"
+  },
+  "distributionAllowed": false,
+  "engineBenchmarkAcceptance": false,
+  "existingRuntimeCoreBrokerRegistrySDKAndAllEnginesPreserved": true,
+  "historicalLabels": {
+    "current240ComesOnlyFromSeparatePipIntake": true,
+    "previousGitPreparationAndPreadmissionFailuresRetained": true,
+    "savedResultPeer239SnapshotPreserved": true,
+    "sourceNullCommitAndNOT_RUNFieldsPreserved": true
+  },
+  "legalClearance": false,
+  "limitations": [
+    "The name-resolution error applies to this invocation; permanent service failure, network-policy causation and future reachability are not established.",
+    "The saved closure covers only the owned leader and group.",
+    "The native reference operation did not hydrate all historical blobs.",
+    "No automatic retry, alternate route or product-engine fallback is selected by this evidence intake."
+  ],
+  "nativeReferencePreparation": {
+    "immediateExternalLinksVerified": 358,
+    "nativeOriginalCommonBlobsHydrated": 195,
+    "sevenExactDocumentBytes": 625161,
+    "strictValidationUnchanged": true,
+    "wholeHistoricalBlobAvailabilityAsserted": false
+  },
+  "newCustodyRows": 0,
+  "noProductChange": true,
+  "noticeInventoryComplete": false,
+  "numericPreservation": {
+    "originalJSONBytesUnchanged": true,
+    "originalNumericTokenInventory": 256,
+    "projectedNumericTokens": 28,
+    "projectedScalarMappings": 98,
+    "publicNumericFieldsUseOriginalTokenStrings": true
+  },
+  "originalClosure": {
+    "bytes": 605,
+    "sha256": "fb4fc71ee55a197f64d5ef415065533b18e1a635c81304e66ddb5213ac2761d9"
+  },
+  "originalOuter": {
+    "bytes": 2205,
+    "sha256": "674bf3254e7610b0dfbeac40d3d2d00d17c630669a8b0e0b2d27ccf152d22352"
+  },
+  "originalResult": {
+    "bytes": 3341,
+    "sha256": "50ac4bf8dd08b3ad3f6cab58b9d5289689c066128ac2e84d47edf8e7eba6433b"
+  },
+  "originalSource": {
+    "bytes": 46410,
+    "collectorSHA256": "a9e4cb411edc9d41dedbec75b85e96b20a62a09f851d9702ae04d2aeace61304",
+    "commit": "77d865029d7942cb648a92ab961a378f63974862",
+    "files": 3,
+    "genuineNativeSourceBundle": {
+      "bytes": 28930,
+      "sha256": "7534bdfbe14cd46e262409dcf65618fa6b58ee82071637e1794e2a771d7b5b46"
+    },
+    "nativeSourceBundleRetained": true,
+    "parent": "a549bb3d5eac2e019c4c81d94255e8d7799e5c9f",
+    "planSHA256": "6db0c1aff32424e81dbf6124037f5e6db84cc3ced2c00e2c75bea927bb3526b4",
+    "referenceBindingsSHA256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07",
+    "sourceCommitScope": "Original isolated native source commit; three runtime files are retained separately from this canonical evidence increment."
+  },
+  "originalSourcePeer": {
+    "bytes": 12392,
+    "decision": "NO_BLOCKING_SOURCE_FINDINGS",
+    "sha256": "6f25dcef26abaa474c04963b6aa006de4915eaf6b0f645e24a94f49015ce7bb1"
+  },
+  "productAcceptance": false,
+  "retainedSafeFiles": [
+    {
+      "bytes": 6298,
+      "path": "docs/runtime/linux/libunistring-local-dns-failure-results-20261210/libunistring-local-dns-failure-result-review.json",
+      "sha256": "f59ce8450724a68f5643b48056ff471af3d03bbbad7545f9fe5612b1d8be601c"
+    },
+    {
+      "bytes": 570,
+      "path": "docs/runtime/linux/libunistring-local-dns-failure-results-20261210/manifest.json",
+      "sha256": "42093855363c2893e3689849bc62fe55e904091798e1fa6d1c3cecff9f2a1291"
+    },
+    {
+      "bytes": 9366,
+      "path": "docs/runtime/linux/libunistring-local-dns-failure-results-20261210/outcome.json",
+      "sha256": "f9a21fcf42e0fe3e0f48f7d40ec659fc251c2ef785deaead3f0efe3a96ab5648"
+    },
+    {
+      "bytes": 42093,
+      "path": "docs/runtime/linux/libunistring-local-dns-failure-results-20261210/provenance.json",
+      "sha256": "4ca7f546fa533645383a18b87d116fad77dae80a8132ef33308b779a11ce3dfe"
+    },
+    {
+      "bytes": 12392,
+      "path": "docs/runtime/linux/libunistring-local-linux-source-peer-20261210/libunistring-local-linux-source-review.json",
+      "sha256": "6f25dcef26abaa474c04963b6aa006de4915eaf6b0f645e24a94f49015ce7bb1"
+    },
+    {
+      "bytes": 221,
+      "path": "docs/runtime/linux/libunistring-local-linux-source-peer-20261210/manifest.json",
+      "sha256": "4c8c1d131e033bede42a84102d698b3dfd31caf0630a7db4f0f28806a2179240"
+    }
+  ],
+  "reviewedAtUTC": "2026-12-10T10:03:31.480568+00:00",
+  "rootReview": {
+    "archiveOrNoticePayloadReopened": false,
+    "blockingFindings": [],
+    "currentPipAuthorityAndRemaining26Preserved": true,
+    "existingMetadataGitPublicationProcedureReused": true,
+    "originalOperationRepeated": false,
+    "originalReceiptAndOuterRead": true,
+    "resultPeerAndPublicOutcomeRead": true,
+    "sourcePeerAndEntryRead": true
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "signedBuildOrTestFlight": false,
+  "sourceBase": "4ad3275dfb76d7708053bd96d1b80b4165ae5d5c",
+  "sourceCustodyQualified": false,
+  "sourceToInstalledBuildCorrespondence": false,
+  "state": "RETAINED_ORIGINAL_LOCAL_LIBUNISTRING_DNS_FAILURE_NO_CUSTODY_CHANGE",
+  "totalLiteralRows": 266,
+  "unresolved": 26
+}

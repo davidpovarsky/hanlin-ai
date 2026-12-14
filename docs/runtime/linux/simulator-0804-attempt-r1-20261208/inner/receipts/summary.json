@@ -1,0 +1,127 @@
+{
+  "G0_accepted": false,
+  "G1_accepted": false,
+  "attempt": 1,
+  "automatic_retry": false,
+  "cleanup": {
+    "complete": true,
+    "delete_erase_or_restart_requested": false,
+    "device_creation_attempted": false,
+    "errors": [],
+    "finished_at": "2026-12-08T21:41:21.341823+00:00",
+    "observed_owned_identities": [
+      {
+        "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme HanlinLinuxSimulatorPOC-Package -clonedSourcePackagesDirPath /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/SourcePackages -packageCachePath /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/PackageCache -skipPackageUpdates -derivedDataPath /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/DerivedData",
+        "pgid": 67080,
+        "pid": 67080,
+        "ppid": 67056,
+        "rss_bytes": 9355264,
+        "started": "Tue Dec 8 22:41:16 2026"
+      },
+      {
+        "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/tmp/TemporaryDirectory.pqSJBu/vfs.yaml -L /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -target arm64-apple-macos14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -swift-version 6 -I /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.2.0 -module-cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/swift-cache -Xfrontend -serialize-diagnostics-path -Xfrontend /Users/m1/Library/Caches/org.swift.swiftpm/manifests/ManifestLoading/hanlin-linux-sim-0804-ff770f81.dia /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/Package.swift -o /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/tmp/TemporaryDirectory.oyKm21/hanlin-linux-sim-0804-ff770f81-manifest",
+        "pgid": 67084,
+        "pid": 67084,
+        "ppid": 67080,
+        "rss_bytes": 7323648,
+        "started": "Tue Dec 8 22:41:17 2026"
+      },
+      {
+        "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/Package.swift -target arm64-apple-macos14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -vfsoverlay /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/tmp/TemporaryDirectory.pqSJBu/vfs.yaml -module-cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/swift-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -serialize-diagnostics-path /Users/m1/Library/Caches/org.swift.swiftpm/manifests/ManifestLoading/hanlin-linux-sim-0804-ff770f81.dia -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.tXf2fG/Package-1.o",
+        "pgid": 67088,
+        "pid": 67088,
+        "ppid": 67084,
+        "rss_bytes": 248889344,
+        "started": "Tue Dec 8 22:41:17 2026"
+      }
+    ],
+    "other_devices_targeted": false,
+    "owned_udid": null,
+    "remaining_matching_identities": [],
+    "started_at": "2026-12-08T21:41:21.303266+00:00"
+  },
+  "controller_pid": 67056,
+  "distribution_allowed": false,
+  "duration_seconds": 5.520982624999999,
+  "error": "RuntimeError: original-resolver failed: exit=74, timed_out=False; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/receipts",
+  "failed_phase": "network-denied-original-resolver",
+  "finished_at": "2026-12-08T21:41:21.342176+00:00",
+  "free_disk_bytes": 41856442368,
+  "network_scope": {
+    "failurePolicy": "An unavailable, refused or nested-incompatible sandbox/resolve stage is terminal. No unsandboxed retry, repin, new download route or fallback.",
+    "narrowerFetchScopeIfRootLaterReviewsAnAlternative": {
+      "artifactURLs": [
+        "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+        "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+      ],
+      "authorization": "NOT_AUTHORIZED_BY_THIS_PLAN",
+      "exactCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "limit": "Only original exact source/declared artifacts with the already bound identities; no automatic alternative operation is implemented.",
+      "sourceRepository": "https://github.com/swipt-automation/SwiptermKit.git"
+    },
+    "notClaimed": [
+      "Restrictions on pre-existing XPC/system services",
+      "Product or later XCTest/guest network confinement",
+      "Successful nested SwiftPM sandbox application before the actual operation"
+    ],
+    "profileStatus": "SOURCE_PREPARED_NOT_APPLIED",
+    "resolver": "OS Seatbelt deny network* applies to sandbox-exec target and its inherited descendants. No proxies or global Git/network configuration are altered."
+  },
+  "package_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "purpose": "root-owned-original-simulator-0804-dispatch",
+  "schema": 1,
+  "security_clearance": false,
+  "source": {
+    "allowed_untracked_ownership_marker": ".storage-pin",
+    "controller_revision": "24d4708717a3a6f716d652be77e4e032f4b646ca",
+    "full_status_lines": [
+      "?? .storage-pin"
+    ],
+    "observed_head": "4b01c077339bf528c58e54cda75847e4d8c79f97",
+    "source_files": {
+      "Scripts/Runtime/linux-poc/candidate_identity.py": {
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+      },
+      "Scripts/Runtime/linux-poc/rehearsal_driver.py": {
+        "bytes": 18624,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+      },
+      "Scripts/Runtime/linux-poc/run_poc.py": {
+        "bytes": 25105,
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+      },
+      "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": {
+        "bytes": 8721,
+        "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+      },
+      "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": {
+        "bytes": 101,
+        "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+      },
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": {
+        "bytes": 736,
+        "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+      },
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": {
+        "bytes": 41966,
+        "sha256": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07"
+      },
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb": {
+        "bytes": 299,
+        "sha256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65"
+      },
+      "Scripts/Runtime/linux-poc/vmm_driver.py": {
+        "bytes": 35819,
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+      }
+    },
+    "specification_sha256": "6d8eeca65095d90092dde7413367dd1801f10ba1e12fbb5ea753bce42700a3cd"
+  },
+  "started_at": "2026-12-08T21:41:15.821213+00:00",
+  "status": "FAILED",
+  "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81",
+  "workspace_allocated_bytes": 123678720
+}

@@ -1,0 +1,155 @@
+{
+  "archiveGlobalPAXCommitComment": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
+  "controllerSHA256": "6e817f9b30604416f945ec2343fb94cc6a4d883e5054e7ad59b976f7cb7f5815",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.930789,
+  "expandedBytesIncludingHeadersAndPadding": 1832960,
+  "finalStorageObservation": {
+    "allocatedBytes": 557056,
+    "logicalBytes": 540113
+  },
+  "finishedUTC": "2026-12-08T20:56:54.233251+00:00",
+  "freeDiskBytesBefore": 12929339392,
+  "gzipStreamCRCAndLengthChecked": true,
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "omittedHeaderNames": [
+      "Accept-Ranges",
+      "Connection",
+      "Content-Security-Policy",
+      "Content-Transfer-Encoding",
+      "Nel",
+      "Permissions-Policy",
+      "Ratelimit-Name",
+      "Referrer-Policy",
+      "Server",
+      "Via",
+      "X-Content-Type-Options",
+      "X-Frame-Options",
+      "X-Gitlab-Meta",
+      "X-Permitted-Cross-Domain-Policies",
+      "X-Runtime",
+      "X-Ua-Compatible",
+      "X-Xss-Protection"
+    ],
+    "reason": "OK",
+    "redirectsFollowed": 0,
+    "safeHeaders": [
+      [
+        "Cache-Control",
+        "max-age=60, public, must-revalidate, stale-while-revalidate=60, stale-if-error=300, s-maxage=60"
+      ],
+      [
+        "Content-Disposition",
+        "attachment; filename=\"apk-tools-v3.0.11.tar.gz\""
+      ],
+      [
+        "Content-Length",
+        "406958"
+      ],
+      [
+        "Content-Type",
+        "application/octet-stream"
+      ],
+      [
+        "Date",
+        "Tue, 08 Dec 2026 20:56:54 GMT"
+      ],
+      [
+        "Etag",
+        "\"532b88031c7c3889838499be1c0ce938\""
+      ],
+      [
+        "Ratelimit-Limit",
+        "30"
+      ],
+      [
+        "Ratelimit-Observed",
+        "1"
+      ],
+      [
+        "Ratelimit-Remaining",
+        "1799"
+      ],
+      [
+        "Ratelimit-Reset",
+        "1796763600"
+      ],
+      [
+        "X-Request-Id",
+        "01M9BQ3VFGE4RX5PN56YN5843K"
+      ]
+    ],
+    "status": 200
+  },
+  "inventoryBytes": 100111,
+  "linksRecordedWithoutFollowing": 1,
+  "logicalMemberCount": 472,
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "noticeBytes": 17622,
+  "noticeFiles": [
+    {
+      "archivePath": "apk-tools-v3.0.11/LICENSE",
+      "bytes": 17622,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "b3c87315aae4c9f276c37168f2655dd8bd990544d7a0bbfb929664155c7ab257"
+    }
+  ],
+  "opensslVersion": "LibreSSL 2.8.3",
+  "outputCreatedByThisInvocation": true,
+  "packageInstallations": 0,
+  "peakStageStorageObservation": {
+    "allocatedBytes": 2392064,
+    "logicalBytes": 2373073
+  },
+  "physicalTar": {
+    "extensionHeaderCount": 1,
+    "physicalHeaderCountIncludingExtensions": 473
+  },
+  "planSHA256": "294a0f217421c5e392e75a993574b68b0116fcbb301c042c9a4f0e49bac97d60",
+  "productAcceptance": false,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "qualifiedArchive": {
+    "bytes": 406958,
+    "filename": "apk-tools-v3.0.11.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-apk-tools-source-ff770f81-r1/apk-tools-v3.0.11.tar.gz",
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f",
+    "sha512": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b"
+  },
+  "receivedBodyIdentity": {
+    "bytes": 406958,
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f",
+    "sha512": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b"
+  },
+  "recipeArchiveSHA512Verified": true,
+  "referenceAuthentication": {
+    "aportsRevision": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+    "exactRecipeSHA256": "eff4d1ad46df74b6a87d7c89b597535f01141b41801ebd1487dcfc526b439054",
+    "originalRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+    "recipeGitBlobID": "49dd0107064b3a68c01f425a54f304aaec75e172",
+    "referenceMembers": 21,
+    "retainedTagBodySHA256": "b766afee3d411df83b8b79df5e7aae9422323bddd0dbb7bd027f11f29b73186a",
+    "signatureVerificationPerformed": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestFinishedUTC": "2026-12-08T20:56:54.158797+00:00",
+  "requestStartedUTC": "2026-12-08T20:56:53.930666+00:00",
+  "responseBodyComplete": true,
+  "retainedOriginalMembersMatched": 21,
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": true,
+  "sourceRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+  "startedUTC": "2026-12-08T20:56:53.302472+00:00",
+  "status": "ORIGINAL_ARCHIVE_RECIPE_SHA512_AND_RETAINED_SOURCE_VERIFIED",
+  "substitutions": 0,
+  "unit": "UNIT3_APK_TOOLS_ORIGINAL_SOURCE",
+  "url": "https://gitlab.alpinelinux.org/alpine/apk-tools/-/archive/v3.0.11/apk-tools-v3.0.11.tar.gz",
+  "workElapsedSeconds": 0.930607334,
+  "workFinishedUTC": "2026-12-08T20:56:54.233067+00:00"
+}

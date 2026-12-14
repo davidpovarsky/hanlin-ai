@@ -1,0 +1,84 @@
+{
+  "rowID": "ish-host-shell-sum10000",
+  "sampleID": "mac2-timed-14-ish",
+  "invocationID": "mac2-timed-14-ish",
+  "sequence": 28,
+  "phase": "timed",
+  "roundID": "round-14",
+  "engine": "ish",
+  "orderInPair": 0,
+  "concurrency": 1,
+  "startedAt": "2026-12-08T11:02:29.253371+00:00",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+    "-f",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/active-roots/mac2-timed-14-ish",
+    "/bin/sh",
+    "-c",
+    "set -eu\nsum=0\nindex=1\nwhile [ \"$index\" -le 10000 ]; do\n    sum=$((sum + index))\n    index=$((index + 1))\ndone\nprintf 'HANLIN_SHARED_SHELL_SUM=%s\\n' \"$sum\"\n"
+  ],
+  "wallMs": 950.783125,
+  "externalDurationNs": 950783125,
+  "clock": "monotonic",
+  "clockImplementation": "Python perf_counter_ns around Popen+communicate",
+  "status": "passed",
+  "assertions": {
+    "hostExitedZero": true,
+    "completedBeforeTimeout": true,
+    "exactCompleteGuestOutput": true
+  },
+  "hostExitCode": 0,
+  "conditions": {
+    "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry",
+    "powerState": "Now drawing from 'AC Power'",
+    "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+    "cacheState": "warm",
+    "lowPowerMode": false,
+    "batteryPercent": null,
+    "hostSnapshot": {
+      "path": "evidence/conditions-14.json",
+      "bytes": 1421,
+      "sha256": "456e9d462bd765da9583f826a3f59e01fbf3241245003de271ab51f1102de77f"
+    }
+  },
+  "outputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+  "rawOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+  "stdout": {
+    "path": "evidence/invocations/mac2-timed-14-ish.stdout.log",
+    "bytes": 33,
+    "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+  },
+  "stderr": {
+    "path": "evidence/invocations/mac2-timed-14-ish.stderr.log",
+    "bytes": 777,
+    "sha256": "29248a7db8bec6047b95f8510296c5cc16a545707803c159ca2cdd8225a070d2"
+  },
+  "guestOutput": {
+    "path": "evidence/invocations/mac2-timed-14-ish.guest-output.bin",
+    "bytes": 33,
+    "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+  },
+  "outputNormalization": "CRLF to LF only",
+  "cloneMsExcludedFromTiming": 63.936625,
+  "knownCapabilityFailure": "Initial guest nonzero exit is lost by original standalone CLI",
+  "nativeReceipt": null,
+  "cpuMs": 770.0,
+  "peakRSSBytes": 7176192,
+  "physicalFootprintBytes": 5636480,
+  "timeRealSeconds": 0.94,
+  "timeUserSeconds": 0.75,
+  "timeSystemSeconds": 0.02,
+  "unavailableMetrics": {
+    "energyJoules": "Not measured; host energy cannot establish device energy",
+    "storageBytes": "Template, binary, and workspace storage recorded separately, not sampled per invocation",
+    "ipaBytes": "No iOS application artifact in this host experiment",
+    "rootfsBytes": "Same verified archive input; prepared formats differ; storage recorded separately",
+    "bootMs": "Original iSH standalone CLI does not expose a separable boot interval",
+    "installMs": "Preparation and clones are outside the common timed region",
+    "cancelMs": "This success workload does not cancel execution",
+    "networkMs": "Offline arithmetic workload performs no network request",
+    "uiHitchMs": "No product UI or physical device in this experiment"
+  }
+}

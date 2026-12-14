@@ -1,0 +1,42 @@
+{
+  "authenticated_patch_count": 42,
+  "target_affecting_patch_count": 6,
+  "source_files": [
+    {
+      "path": "editors/awk.c",
+      "upstream_bytes": 100564,
+      "upstream_sha256": "ec4dae0966161db0134ff7ec686e75dbc002a698f64d5116177be6eb19b6c17b",
+      "packaged_bytes": 100839,
+      "packaged_sha256": "ca0065fb2beffc0936aa33c7a7d16bad75174ebfc5271481fd43314b119f3ba5"
+    },
+    {
+      "path": "shell/ash.c",
+      "upstream_bytes": 352918,
+      "upstream_sha256": "b057b9aff24e393c411672bb5c8338ffc83cefad221260d69f6aaf01b7083106",
+      "packaged_bytes": 353524,
+      "packaged_sha256": "fe4abd14526a85956abd8320fad8dd2104d07f12070eb4f563b93d2ab29245d4"
+    }
+  ],
+  "advisory_dry_runs": [
+    {
+      "id": "CVE-2026-38753",
+      "direction": "forward",
+      "exit_code": 0
+    },
+    {
+      "id": "CVE-2026-38753",
+      "direction": "reverse",
+      "exit_code": 0
+    },
+    {
+      "id": "CVE-2026-38755",
+      "direction": "forward",
+      "exit_code": 0
+    },
+    {
+      "id": "CVE-2026-38755",
+      "direction": "reverse",
+      "exit_code": 0
+    }
+  ]
+}

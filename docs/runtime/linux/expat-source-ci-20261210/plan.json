@@ -1,0 +1,317 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualCollectionAuthorized": false,
+  "aportsRecipeSHA256": "639f1221c09ac2f3598cd8b4497c78be21a9e20ce671b298becf8531473ddf57",
+  "aportsRevision": "17a850105cb64f89503b8f0735b3330a65830387",
+  "archiveFilename": "expat-2.11.0.tar.xz",
+  "archiveReadsOrParses": 0,
+  "archiveRootObserved": false,
+  "authenticatorCalls": 0,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreCapsNotObservedSizes": true,
+  "buildInputCompletenessEstablished": false,
+  "closedOriginalExpatSource": {
+    "collector": {
+      "bytes": 35193,
+      "sha256": "a110bb0d10cf9ecd54079e34a51eb775f527c51bfd1d8fb240da262e36fe6c98"
+    },
+    "entry": {
+      "bytes": 3904,
+      "sha256": "408db2dc859cfe71d68a137093fef8b4f30e6145ecd18a14e7d84d407f3ff755"
+    },
+    "freeze": {
+      "bytes": 3054,
+      "sha256": "85cf49715e442ff829f166ab4e7206c63066c598f1f4065c2f08226e4a7b3a68"
+    },
+    "plan": {
+      "bytes": 8286,
+      "sha256": "585121f468e8b7da1a719792c64241717972d2906ebc3519091e6c85a58475cb"
+    },
+    "referenceBindings": {
+      "bytes": 2773,
+      "sha256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7"
+    },
+    "sourcePeer": {
+      "bytes": 26597,
+      "sha256": "b58b96006e01ce0b74a239c584b18b7c84e8e5206481f2bfab95974190d734fd"
+    }
+  },
+  "collectorSHA256": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228",
+  "completeCorrespondingSource": false,
+  "currentAuthority": {
+    "accepted": 240,
+    "basis": "Root-supplied current source/custody context; no current Git or accepted-set query.",
+    "fullCurrentCommitNotBoundHere": true,
+    "newRows": 0,
+    "sourceCommitPrefixAsSupplied": "71b3c8b",
+    "total": 266,
+    "unresolved": 26
+  },
+  "declaredLicenseExpression": "MIT",
+  "declaredLicenseIsClearance": false,
+  "distributionAllowed": false,
+  "exactReferenceRecovery": {
+    "bytes": 629198,
+    "completeBodiesAvailableLocally": true,
+    "currentPreparationDoesNotReexecuteAuthenticator": true,
+    "documents": 7,
+    "freeze": {
+      "bytes": 1035,
+      "sha256": "6490830c8062e7b624a4aebc2dd03dafa82a3f25da071946af38056cbce009bb"
+    },
+    "report": {
+      "bytes": 17810,
+      "sha256": "362155225edee908f56aa4f825d435e9b68c7c5c6dd1749b550df7f7bdca4380"
+    }
+  },
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedGCPRepository": "/mnt/development/projects/hanlin-linux-expat-xz-source-ff770f81",
+  "expectedRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "expectedRootDirectory": "expat-2.11.0",
+  "expectedRootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+  "expectedSHA512": "9a820eba2d2fc966d891e60e38c832a1477e16aa2f35c2f0e9cec36b10a70cccbf6b94dd2750b74925b74210543c57acb22b344ce522b7d03bfdadeeacbcca03",
+  "fixedLiteralSubstitutionCounts": {
+    "exactTagAssignmentOccurrences": 1,
+    "pkgverInSelectedURL": 1,
+    "tagverInSelectedURL": 1
+  },
+  "fixedRecipeTagAssignment": "_tagver=R_${pkgver//./_}",
+  "fixedReleaseTag": "R_2_11_0",
+  "fixedSourcePolicySHA256": "37cbebdb4c3721a6340b418fbad48b5cd93061021edb093b31cf99c367fa3ba2",
+  "fixedTagAuthentication": "New explicitly authorized fixed span only; no shell evaluation, fabricated lexer row or generic variable resolution.",
+  "futurePaths": "NOT_PROBED_OR_CREATED",
+  "genuineReferenceObjectAvailability": "UNBOUND. Exact saved metadata copies do not replace the native Git objects required by the original fourteen reference reads.",
+  "genuineReferencePackIdentity": null,
+  "historicalPortableXZControlsReusedByIdentity": {
+    "reportBytes": 25977,
+    "reportSHA256": "9960f5c70ec7ecf481688093a861fe57b69bbc8f5cb1bc10f132ee2f52d21216",
+    "scope": "Root-reported closed 16/16 portable controls under the separate primary Linux Python. No replay or GCP interpreter/Expat archive acceptance is claimed."
+  },
+  "historicalProfilesAndAttemptsQualification": "Original GCP profile, fixed-tag blocker, r3 offline controls and all source/NOT_RUN labels remain immutable. This is a separately selected hosted source binding. Wider historical live archive attempts remain UNKNOWN; no first-ever attempt, automatic retry or fallback is asserted.",
+  "historicalSavedAuthenticationControls": {
+    "acceptedScope": "ACCEPTED_EXACT_LOCAL_R3_SAVED_AUTHENTICATION_AND_NINE_GUARD_CONTROL_RESULT_ONLY",
+    "actualGitProcesses": 0,
+    "archivePayloadsRead": false,
+    "codecInvoked": false,
+    "collectorMainInvoked": false,
+    "collectorTransportInvoked": false,
+    "controlReplayAuthorized": false,
+    "controlsReplayedHere": false,
+    "driverResult": {
+      "bytes": 15985,
+      "sha256": "d0b1eef0209ea2b853b89ff4aa3cf270391fffa35269fbeccd391ece258b5212"
+    },
+    "historicalCollector": {
+      "bytes": 35193,
+      "sha256": "a110bb0d10cf9ecd54079e34a51eb775f527c51bfd1d8fb240da262e36fe6c98"
+    },
+    "isolatedGuardCases": 9,
+    "networkAttempts": 0,
+    "newCustodyRows": 0,
+    "originalGroups": 6,
+    "outerResult": {
+      "bytes": 13537,
+      "sha256": "8fa8d46bb48e127dd8f9b5a108b8dc5ee7107783586f1ab619486d46b0a2668e"
+    },
+    "qualification": "Historical exact saved-reference and isolated-guard result only. It does not establish any live archive response, present native Git objects, hosted execution or source custody.",
+    "rootIntake": {
+      "bytes": 4440,
+      "sha256": "e0101016610390d824364a7a62cb49cc7da49ce2f8439f8bef245b5eb153d3be"
+    },
+    "savedAuthenticationCalls": 1,
+    "tarInspectorInvoked": false,
+    "unchangedAuthenticatorInThisCandidate": true
+  },
+  "hostedBindingMechanismLineage": {
+    "fourLiteralJournal": {
+      "bytes": 2381,
+      "sha256": "5df1f4b9354a9bdf340bb47fd717ca60eec6659d4c30e400f420a54e6363ee4d"
+    },
+    "freeze": {
+      "bytes": 5023,
+      "sha256": "42f49d2f37a7fbe4f783890ba02ca8f17bca61bc80e469e40dee9bf34fd8e05e"
+    },
+    "scope": "Closed fixed hosted namespace/interpreter/entry adaptation only; no runtime or archive result is transferred.",
+    "sourcePeer": {
+      "bytes": 16968,
+      "sha256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37"
+    }
+  },
+  "hostedInterpreterAndCodecQualification": "UNKNOWN for the future selected Expat hosted execution. Historical offline controls and other package executions are not this profile actual.",
+  "immediateOriginalTemplate": {
+    "closedPeer": {
+      "bytes": 25425,
+      "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+    },
+    "collector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "plan": {
+      "bytes": 6661,
+      "sha256": "3d366ffc22fa55c65b003f10726ed4b5bb3e88954f6ba424aa0a55b1ab9317af"
+    },
+    "referenceBindings": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    }
+  },
+  "inheritedCurrentAuthorityQualification": "The unchanged currentAuthority object is historical original Expat source context at240/266/26. The separate rootAssignmentContext242/266/24 is only an attributed preparation snapshot, may become historical during root work and accepts0 rows.",
+  "inheritedGCPAndMacFieldsQualification": "expectedGCPRepository, initialInterpreterCapability, originalMacTemplate and original GCP/Mac lineage are historical donor annotations. expectedRepository, sourceRepository and runtimeHostSelection govern this separate hosted profile. The Sentinel-named external660 field retains the original finite envelope, not an asserted current Sentinel route.",
+  "inheritedPolicyQualification": "The unchanged fixed-source-policy.json retains its original initial GCP rootPolicyAuthority. The same expat-2.11.0 filename-derived UNOBSERVED policy, fixed tag R_2_11_0, exact source expression, complete checksum universe, HTTP200-only oneGET/zero-follow/zero-retry, XZ and archive guards govern this hosted binding without alteration.",
+  "initialInterpreter": "/usr/bin/python3",
+  "initialInterpreterCapability": "UNOBSERVED; source-only no import, codec call, TLS or runtime probe.",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "libexpat",
+      "version": "2.11.0-r0"
+    }
+  ],
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "legalClearance": false,
+  "nativeExporterPrepared": false,
+  "networkRequestsExecuted": 0,
+  "newCustodyRows": 0,
+  "noticeInventoryComplete": false,
+  "originalBuildDirectoryDeclarations": [],
+  "originalMacTemplate": {
+    "closedPeer": {
+      "bytes": 18520,
+      "sha256": "ce9f986e9bda81a3b204782923d37993d871ba05d47205e31f4977a396a4b3a7"
+    },
+    "collector": {
+      "bytes": 31938,
+      "sha256": "dcb268ed9bbcf6d5db62c332126c403a90e4a1e6b1dc8f47c55f3e9c8a5c6955"
+    },
+    "plan": {
+      "bytes": 7285,
+      "sha256": "2da79273eae140f59a795d6287b4adb662ad9dc9af4561af97102849e874e632"
+    }
+  },
+  "originalRecordNumericalLexemesPreserved": "Exact six copied reference bodies and original GCP ledger/export records remain byte-for-byte; plan is new derived data.",
+  "outerPrepared": false,
+  "outerSourcePreparationState": "NOT_AUTHORED_IN_THIS_PROFILE; root must separately reuse and bind the existing original UNIT7 hosted supervisor.",
+  "outputDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-execution-ff770f81-r1",
+  "plannedOwnedStorageAndMarginBytes": 167772160,
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "positiveReferenceAuthenticationQualification": "The retained original NOT_RUN value describes the original source-time field and this new hosted profile. The separate exact r3 historical offline result is retained without relabeling it as a hosted or live archive run.",
+  "priorBlockerPreserved": {
+    "freezeBytes": 1231,
+    "freezeSHA256": "6ab1f8ad272791b5fc270379ee0843a56c73acfac024ddd062dc2ea4d756515c",
+    "reportBytes": 7553,
+    "reportSHA256": "04572b1a1c7603aa58504b5bfca6a7efa1331907ba88b3cd3e34e2f641249f1e"
+  },
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1",
+  "prospectiveExternalSentinelSeconds": 660,
+  "rawBuilddirDeclaration": null,
+  "rawRecipeSourceDeclaration": "source=\"https://github.com/libexpat/libexpat/releases/download/$_tagver/expat-$pkgver.tar.xz\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "referenceBindingsSHA256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7",
+  "releaseURLRouteCompatibility": "UNOBSERVED by this preparation; exact original GitHub release URL remains singleGET HTTP200-only with zero follow/retry/alternate. A future non200 must retain its original refusal.",
+  "remainingRecipeInputsNotCollected": 0,
+  "resourceAdmission": "NOT_GRANTED_BY_SOURCE. Original fixed96MiB owned+64MiB margin/1GiB forecast and root admission policy unchanged.",
+  "rootAssignmentContext": {
+    "accepted": 242,
+    "basis": "Root-supplied S5 assignment snapshot only; no accepted-set query or new custody decision.",
+    "newRows": 0,
+    "qualification": "Root-supplied S5/custody assignment snapshot only. Root must freshly verify the actual publication parent and current custody authority. This source-only preparation adds zero rows; the snapshot may become historical.",
+    "total": 266,
+    "unresolved": 24
+  },
+  "rootRAMForecastBytes": 1073741824,
+  "rootSelectionDoesNotAuthorizeActual": true,
+  "routeSelection": "Root explicitly selected this separate Expat hosted source binding after recovering the original source and exact r3 offline-control scope. Source preparation grants no live archive operation.",
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimeSourceCommitBinding": "UNBOUND_NEW_EXPAT_SOURCE_COMMIT",
+  "schema": 1,
+  "selectedSourceParentContext": {
+    "commit": "e07382232a75c55cbb11399795e4e63be7996b27",
+    "qualification": "Root-supplied S5/custody assignment snapshot only. Root must freshly verify the actual publication parent and current custody authority. This source-only preparation adds zero rows; the snapshot may become historical."
+  },
+  "sourceBaseAuthority": "The new hosted Expat runtime source commit and its actual publication parent remain unbound until root genuine publication. S5 is preparation context only.",
+  "sourceBaseCommit": null,
+  "sourceCodeExecuted": false,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourceFilename": "collect_expat_source.py",
+  "sourcePrefix": "docs/runtime/linux/expat-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "SOURCE_ONLY_EXPAT_INITIAL_HOSTED_PROFILE_NOT_RUN",
+  "staticLocalInputsNotCollected": 0,
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "unit": "UNIT7_EXPAT_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
+  "wholeChecksumUniverseRows": 1,
+  "workflowCommit": null,
+  "xzCodecPolicy": {
+    "allowedIntegrityChecks": [
+      "CRC32",
+      "CRC64",
+      "SHA256"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "anyTrailingBytesAllowed": false,
+    "checkNoneAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "concatenatedStreamsAllowed": false,
+    "decoder": "lzma.LZMADecompressor",
+    "decoderMemoryLimitBytes": 67108864,
+    "decoderMemoryLimitIsProcessRSSQuota": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "FORMAT_XZ",
+    "inputChunkBytes": 65536,
+    "integrityCheckMustBeSupportedByRuntime": true,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOutputChunkBytes": 65536,
+    "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+    "rawXZHeaderParser": false,
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unknownOrUnsupportedChecksAllowed": false
+  },
+  "xzControlsExecuted": false,
+  "xzControlsExecutedMeaning": "No XZ control or fixed-tag authentication control is rerun or newly authored here."
+}

@@ -1,0 +1,98 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "actualEvidence": {
+    "HTTP200Responses": 18,
+    "alternateRequests": 0,
+    "authenticatedInputs": 18,
+    "canonicalSourceAndSpecReferences": 2,
+    "collectorSecondsExactJSONToken": "8.393995583",
+    "decodedBytes": 11259,
+    "exactPublicSourceAndAPITextCopies": 92,
+    "maximumDecodedInputBytes": 800,
+    "originalCaptureManifest": {
+      "bytes": 20249,
+      "path": "capture/manifest.json",
+      "sha256": "9abc8c286f0522c62d00976da67d4ac4f8832c33a594beaab0f3fed61d9aa9fe"
+    },
+    "originalCapturePayloads": 94,
+    "privateCampaignMarker": 1,
+    "privateRawOuterRecords": 6,
+    "redirectsAllowed": false,
+    "requests": 18,
+    "responseBytes": 24408,
+    "retries": 0,
+    "status": "ALL_18_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "summary": {
+      "bytes": 20810,
+      "path": "capture/summary.json",
+      "sha256": "c5022c77da1c4987e4ac24222c11c97c1828e1a9f856ba777fa78133f3a8211a"
+    }
+  },
+  "authenticationScope": "Original HTTPS API content/ref/path/Git-blob checks and exact recipe SHA512 byte custody; no signed attestation, key trust, signature verification or source-to-binary claim.",
+  "baselineAccounting": "The current 204 baseline is the distinct prior201 + accepted Node1 + accepted Netbase2 union; historical source-time201 labels remain unchanged.",
+  "cleanupScope": {
+    "arbitraryDescendantClearanceClaimed": false,
+    "currentHostProcessClearanceClaimed": false,
+    "laterNumericPIDProbeRecordedAbsent": true,
+    "newProcessOrDeviceProbe": false,
+    "normalLeaderReaped": true,
+    "originalCapturePayloadsVerified": 94,
+    "ownedTemporaryDirectoryRecordedEmpty": true,
+    "scope": "Normal leader reap plus a later numeric-PID observation and empty owned tmp. No start-time-bound or arbitrary-descendant clearance is inferred.",
+    "sourceAndSpecUnchanged": true
+  },
+  "distributionAllowed": false,
+  "independentResultReview": "PENDING",
+  "keyTrustImportOrSignatureAcceptance": false,
+  "legalClearance": false,
+  "limitations": [
+    "Independent result review and root acceptance are pending.",
+    "This is source-byte custody only; public PEM text is not a trust, import or signature-verification decision.",
+    "Saved cleanup proves the recorded leader and numeric-PID observation only; no arbitrary descendant or current host clearance.",
+    "No build recipe was evaluated, no source archive was opened, no package was installed, and no native/test workload was repeated.",
+    "Corresponding-source completeness, complete notices, source-to-binary correspondence and product/distribution gates remain open."
+  ],
+  "literalRowAccounting": {
+    "newDistinctRows": 18,
+    "totalLiteralRows": 266,
+    "unresolvedAfterIndependentAcceptance": 44,
+    "unresolvedBefore": 62,
+    "withReferencedCustodyAfterIndependentAcceptance": 222,
+    "withReferencedCustodyBefore": 204
+  },
+  "orderedLedgerErratum": {
+    "frozenLedgerOrderEqualsRecipeOrder": true,
+    "metadataHistoryPreserved": true,
+    "originalGuard": "ordered list equality",
+    "reference": {
+      "bytes": 1554,
+      "gitBlobID": "b792a906bae3b58de2436172aec72006cd74a2ea",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "path": "docs/runtime/linux/alpine-key18-source-20261209/source-review/observations/05-metadata-ordering-erratum.json",
+      "sha256": "fa341435be84da62eb1d7628c0d3fca5e6d7a43d11337ffacce06e68b4084d31"
+    }
+  },
+  "privateCorrespondence": {
+    "privateCustody": {
+      "bytes": 89252,
+      "sha256": "c2d12f822fff98fa847822b9a001b0c137c5171f0ff783ab3d2d46d975dc9e34"
+    },
+    "privateRawGitCommitCreated": false,
+    "privateRecordsModified": false,
+    "privateValidation": {
+      "bytes": 172520,
+      "sha256": "fd65d70749b141df05d63380fd7da8b102168b2ae4d4b9947f7f696e08f5d5da"
+    },
+    "rawJobEnvironmentPIDArgvOrMarkerPublished": false,
+    "rawPrivateAncestor": false
+  },
+  "productAcceptance": false,
+  "publicKeySourceScope": "All 18 recipe declarations are retained regardless of architecture. The installed package record is alpine-keys 2.6-r0/aarch64; no selection loop or key installation was performed.",
+  "safeBaseCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "safeProjectionOnly": true,
+  "schema": 1,
+  "securityClearance": false,
+  "sourceControllerCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+  "status": "ACTUAL_SOURCE_CUSTODY_COMPLETE_PENDING_INDEPENDENT_RESULT_REVIEW_AND_ROOT_ACCEPTANCE"
+}

@@ -1,0 +1,136 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+  "controllerSHA256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.11634997499999855,
+  "failure": {
+    "message": "HTTP archive length outside cap",
+    "type": "Refusal"
+  },
+  "finalStorageObservation": {
+    "allocatedBytes": 24576,
+    "logicalBytes": 16580
+  },
+  "finishedUTC": "2026-12-13T04:49:37.602731+00:00",
+  "freeDiskBytesBefore": 90993184768,
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "omittedHeaderNames": [
+      "Accept-Ranges",
+      "Age",
+      "Connection",
+      "Content-Security-Policy",
+      "Referrer-Policy",
+      "Server",
+      "Strict-Transport-Security",
+      "Via",
+      "X-Cache",
+      "X-Cache-Hits",
+      "X-Content-Type-Options",
+      "X-Frame-Options",
+      "X-Served-By",
+      "X-Timer",
+      "alt-svc"
+    ],
+    "reason": "OK",
+    "redirectsFollowed": 0,
+    "safeHeaders": [
+      [
+        "Content-Length",
+        "8494608"
+      ],
+      [
+        "Content-Type",
+        "application/x-xz"
+      ],
+      [
+        "Last-Modified",
+        "Tue, 10 Nov 2026 17:49:21 GMT"
+      ],
+      [
+        "Date",
+        "Sun, 13 Dec 2026 04:49:37 GMT"
+      ]
+    ],
+    "status": 200
+  },
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "opensslVersion": "OpenSSL 3.0.13 30 Jan 2024",
+  "outputCreatedByThisInvocation": true,
+  "packageInstallations": 0,
+  "planSHA256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8",
+  "productAcceptance": false,
+  "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "referenceAuthentication": {
+    "aportsRevision": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02",
+    "expectedArchiveRoot": "git-2.56.1",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-2.0-only",
+        "name": "git",
+        "version": "2.56.1-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-2.0-only",
+        "name": "git-init-template",
+        "version": "2.56.1-r0"
+      }
+    ],
+    "literalSubstitution": {
+      "archiveVersion": "2.56.1",
+      "operation": "Exactly one fixed pkgver substitution in the selected original Git archive URL token; the complete original source declaration and its two local support tokens are bound separately; no generic resolver or shell evaluation.",
+      "pkgver": "2.56.1",
+      "resultURL": "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz",
+      "shellEvaluated": false,
+      "sourceURLTemplate": "https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz"
+    },
+    "officialRecipeResponseSHA256": "c8e2358cb25be56d5153aa55a23f2f730a0f4fa56008fc0708f2f8d4c65b1720",
+    "otherDeclaredInputCount": 2,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a",
+        "filename": "git-daemon.initd"
+      },
+      {
+        "declaredSHA512": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+        "filename": "git-daemon.confd"
+      }
+    ],
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "4c92b895f1d5facd4cbc4d87328ce56158ca8234",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "2.56.1",
+    "staticLocalInputCount": 2,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestStartedUTC": "2026-12-13T04:49:37.564097+00:00",
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceVersion": "2.56.1",
+  "startedUTC": "2026-12-13T04:49:37.486394+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "url": "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz",
+  "workElapsedSeconds": 0.11592992099999933,
+  "workFinishedUTC": "2026-12-13T04:49:37.602305+00:00"
+}

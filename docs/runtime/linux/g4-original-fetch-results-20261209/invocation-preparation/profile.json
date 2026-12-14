@@ -1,0 +1,54 @@
+{
+  "childContracts": [
+    "GET",
+    "Request POST Unicode",
+    "redirect",
+    "HTTP error",
+    "ReadableStream",
+    "clone",
+    "gzip",
+    "multipart File",
+    "abort",
+    "HEAD",
+    "204"
+  ],
+  "currentQualifiedHostRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "declaredNode2450Acceptance": false,
+  "expectedPass": 2,
+  "files": [
+    {
+      "path": "Tests/fetch-compatibility.test.mjs",
+      "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+    }
+  ],
+  "fixtureQualifiedSnapshot": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "latestSourceReconciliationSHA256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0",
+  "mcpEvidence": false,
+  "names": [
+    "Fetch transport follows actual WebAssembly availability",
+    "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort"
+  ],
+  "noNewEngineTestOrGuard": true,
+  "originalChildProbe": {
+    "arguments": [
+      "--jitless"
+    ],
+    "path": "Tests/Fixtures/fetch-compatibility-probe.mjs",
+    "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3",
+    "timeoutMilliseconds": 15000
+  },
+  "originalCompatibilityImplementation": {
+    "path": "fetch-compatibility.mjs",
+    "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483"
+  },
+  "pattern": null,
+  "probeContractCount": 11,
+  "probeCountIsNotAdditionalTopLevelTests": true,
+  "sourceReviewBytes": 15587,
+  "sourceReviewKind": "RETAINED_SOURCE_QUALIFICATION_NOT_EXECUTION_AUTHORIZATION",
+  "sourceReviewPath": "/Users/m1/builds/hanlin-linux-g4-next-host-functional-source-review-ff770f81/closed/qualification.json",
+  "sourceReviewSHA256": "952faa4192e5ecd23ee7d0875fd62608e132fe1896cb623181fbf98887531cd2",
+  "stem": "g4-node-fetch-compatibility",
+  "topLevelTestCount": 2
+}

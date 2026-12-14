@@ -1,0 +1,71 @@
+{
+  "initialFailureBeforeOutputWrite": true,
+  "profileScopeValues": {
+    "ada": {
+      "exactPkgnameDeclarations": null,
+      "installedPackagesInClosedLedger": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+          "name": "ada-libs",
+          "version": "4.1.1-r0"
+        }
+      ],
+      "rawInitialSourceDeclaration": "source=\"https://github.com/ada-url/ada/archive/v$pkgver/ada-$pkgver.tar.gz\n\tuse-any-simdjson-version.patch\n\t\"",
+      "sourceDeclarationLines": {
+        "end": 26,
+        "start": 24
+      }
+    },
+    "gcc-01": {
+      "exactPkgnameDeclarations": [
+        {
+          "endLine": 3,
+          "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+          "literalValueIfUnambiguous": "gcc",
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=gcc",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 3
+        },
+        {
+          "endLine": 13,
+          "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+          "literalValueIfUnambiguous": null,
+          "name": "pkgname",
+          "rawAssignmentOrFirstLine": "pkgname=\"$pkgname$_target\"",
+          "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+          "simpleLexicalCaptureComplete": true,
+          "startLine": 13
+        }
+      ],
+      "installedPackagesInClosedLedger": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "version": "15.2.0-r9"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "rawInitialSourceDeclaration": "source=\"https://gcc.gnu.org/pub/gcc/releases/gcc-$_pkgbase/gcc-$_pkgbase.tar.xz\n\t0001-posix_memalign.patch\n\t0002-gcc-poison-system-directories.patch\n\t0003-specs-turn-on-Wl-z-now-by-default.patch\n\t0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch\n\t0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch\n\t0006-Enable-Wformat-and-Wformat-security-by-default.patch\n\t0007-Enable-Wtrampolines-by-default.patch\n\t0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch\n\t0009-gcc-params-set-default-ssp-buffer-size-to-4.patch\n\t0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch\n\t0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch\n\t0012-libiberty-copy-PIC-objects-during-build-process.patch\n\t0013-libgcc_s.patch\n\t0014-nopie.patch\n\t0015-ada-fix-shared-linking.patch\n\t0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch\n\t0017-add-fortify-headers-paths.patch\n\t0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch\n\t0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch\n\t0020-aarch64-disable-multilib-support.patch\n\t0021-s390x-disable-multilib-support.patch\n\t0022-ppc64-le-disable-multilib-support.patch\n\t0023-x86_64-disable-multilib-support.patch\n\t0024-riscv-disable-multilib-support.patch\n\t0025-always-build-libgcc_eh.a.patch\n\t0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch\n\t0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch\n\t0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch\n\t0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch\n\t0030-configure-fix-detection-of-atomic-builtins-in-libato.patch\n\t0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch\n\t0032-gdc-unconditionally-link-libgphobos-against-libucont.patch\n\t0033-druntime-link-against-libucontext-on-all-platforms.patch\n\t0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch\n\t0035-libphobos-do-not-use-LFS64-symbols.patch\n\t0036-libgo-fix-lfs64-use.patch\n\t0037-loongarch-disable-multilib-support.patch\n\t0038-static-PIE-ensure-static-reaches-the-linker.patch\n\t0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch\n\t0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch\n\t0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch\n\t0042-libsanitizer-struct_sock_fprog_sz.patch\n\t0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch\n\n\t0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch\n\t0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch\n\t\"",
+      "sourceDeclarationLines": {
+        "end": 268,
+        "start": 221
+      }
+    }
+  },
+  "selectedCumulativeFirst": {
+    "alreadyReferenced": false,
+    "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+    "filename": "use-any-simdjson-version.patch",
+    "origin": "ada",
+    "profile": "ada"
+  }
+}

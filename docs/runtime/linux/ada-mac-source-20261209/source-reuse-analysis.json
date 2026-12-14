@@ -1,0 +1,291 @@
+{
+  "allNonStringASTEqual": true,
+  "archiveReadsOrParses": 0,
+  "authenticatorCalled": false,
+  "byteAndASTUnchangedDefinitions": [
+    {
+      "bytes": 35,
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "bytes": 86,
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "bytes": 79,
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "bytes": 107,
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "bytes": 284,
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "bytes": 480,
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "bytes": 444,
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "bytes": 306,
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "bytes": 810,
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "bytes": 521,
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "bytes": 457,
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "bytes": 1719,
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "bytes": 6061,
+      "name": "inspect_archive",
+      "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+    },
+    {
+      "bytes": 8780,
+      "name": "authenticate_references",
+      "sha256": "6352dad8321ce450013398ba966add6dd050dfa8f2a3dff5dcbe77c59ec0f470"
+    },
+    {
+      "bytes": 10497,
+      "name": "collect",
+      "sha256": "6a8353ba306641416dcd56e18c14e62771897030b8254f2dda574b7cf848a7c7"
+    }
+  ],
+  "changedDefinitions": [
+    "main"
+  ],
+  "changedRuntimePlanKey": "outputDirectory equals the new literal OUTPUT; all checks are preserved.",
+  "definitionCount": 17,
+  "fullReverseBytesEqual": true,
+  "fullReverseIdentity": {
+    "bytes": 38240,
+    "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0",
+    "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+  },
+  "futureOutputOrOuterProbes": 0,
+  "importsEqual": true,
+  "mainChange": "One receipt unit string only; all argument parsing, expected commit/plan/hash/file checks and cleanup remain exact.",
+  "newCollector": {
+    "bytes": 38224,
+    "gitBlobID": "a5110dae102d63a9cd8db02467ea26981913f0f3",
+    "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+  },
+  "numericConstantsEqual": true,
+  "originalCollector": {
+    "bytes": 38240,
+    "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0",
+    "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+  },
+  "originalCommit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+  "originalPrefix": "docs/runtime/linux/ada-gcp-source-20261209",
+  "planChanges": [
+    {
+      "kind": "changed",
+      "new": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc",
+      "old": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211",
+      "path": "/collectorSHA256"
+    },
+    {
+      "kind": "removed",
+      "old": "/mnt/development/projects/hanlin-linux-ada-gcp-source-ff770f81",
+      "path": "/expectedGCPRepository"
+    },
+    {
+      "kind": "added",
+      "new": "/Users/m1/builds/hanlin-linux-ada-mac-source-ff770f81",
+      "path": "/expectedMacRepository"
+    },
+    {
+      "kind": "added",
+      "new": false,
+      "path": "/futureMacOutputAndOuterProbed"
+    },
+    {
+      "kind": "added",
+      "new": "Only repository, source prefix, future owned output and receipt unit change in the collector. Every authenticator, transport, archive, storage, time and main identity predicate remains exact.",
+      "path": "/hostBindingScope"
+    },
+    {
+      "kind": "added",
+      "new": true,
+      "path": "/hostRoutingIsNotRetryOrFallback"
+    },
+    {
+      "kind": "added",
+      "new": true,
+      "path": "/noNewRuntimeOrHarness"
+    },
+    {
+      "kind": "added",
+      "new": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+      "path": "/originalCorrectedGCPSourceCommit"
+    },
+    {
+      "kind": "added",
+      "new": "historical-gcp-plan.json",
+      "path": "/originalGCPPlanPath"
+    },
+    {
+      "kind": "added",
+      "new": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697",
+      "path": "/originalGCPPlanSHA256"
+    },
+    {
+      "kind": "added",
+      "new": "3cc5fde358351ab79a02917844553c1bd749d739c46c3b6d0e94615fc0d97633",
+      "path": "/originalGCPSourceManifestSHA256"
+    },
+    {
+      "kind": "added",
+      "new": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+      "path": "/originalMacInterpreter"
+    },
+    {
+      "kind": "changed",
+      "new": "/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1",
+      "old": "/mnt/development/projects/hanlin-linux-ada-archive-ff770f81-gcp-r1",
+      "path": "/outputDirectory"
+    },
+    {
+      "kind": "changed",
+      "new": "/root/quality_upstream",
+      "old": "/root/mac2_inventory",
+      "path": "/owner"
+    },
+    {
+      "kind": "added",
+      "new": false,
+      "path": "/platformExecutionEquivalenceClaimed"
+    },
+    {
+      "kind": "added",
+      "new": 0,
+      "path": "/priorGCPActualAdaAttempts"
+    },
+    {
+      "kind": "changed",
+      "new": "/Users/m1/builds/hanlin-linux-ada-mac-dispatch-ff770f81-r1",
+      "old": "/mnt/development/projects/hanlin-linux-ada-archive-dispatch-ff770f81-gcp-r1",
+      "path": "/proposedOuterDirectory"
+    },
+    {
+      "kind": "changed",
+      "new": "Root separately controls Mac owner/resource admission, the original fixed Xcode Python interpreter and one future operation. The GCP preparations remain NOT_RUN; no target allocation or observation is granted by this source.",
+      "old": "Root separately controls target Git hydration, original runtime/platform and owner/resource admission. No new allocation or target observation is granted by this source.",
+      "path": "/resourceAdmission"
+    },
+    {
+      "kind": "changed",
+      "new": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+      "old": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+      "path": "/sourceBaseCommit"
+    },
+    {
+      "kind": "removed",
+      "old": "f6b6d1ef6fbee3762b780b9c0b18a399c5f66055",
+      "path": "/sourceCorrectionParent"
+    },
+    {
+      "kind": "added",
+      "new": true,
+      "path": "/sourceOnlyMacHostBinding"
+    },
+    {
+      "kind": "changed",
+      "new": "docs/runtime/linux/ada-mac-source-20261209",
+      "old": "docs/runtime/linux/ada-gcp-source-20261209",
+      "path": "/sourcePrefix"
+    },
+    {
+      "kind": "changed",
+      "new": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+      "old": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW_ROOT_ACCEPTANCE_AND_DISTINCT_TRANSFER",
+      "path": "/state"
+    },
+    {
+      "kind": "changed",
+      "new": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
+      "old": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_GCP_R1",
+      "path": "/unit"
+    }
+  ],
+  "replacementCount": 4,
+  "requestsExecuted": 0,
+  "runtimeEquivalenceEstablished": false,
+  "runtimePlanDirectKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "redirectPolicy",
+    "referenceBindingsSHA256",
+    "url"
+  ],
+  "schema": 1,
+  "scope": "FOUR_LITERAL_MAC_HOST_BINDING_SOURCE_ONLY",
+  "substitutions": [
+    {
+      "label": "repository",
+      "new": "/Users/m1/builds/hanlin-linux-ada-mac-source-ff770f81",
+      "old": "/mnt/development/projects/hanlin-linux-ada-gcp-source-ff770f81",
+      "sites": 1
+    },
+    {
+      "label": "source-prefix",
+      "new": "docs/runtime/linux/ada-mac-source-20261209",
+      "old": "docs/runtime/linux/ada-gcp-source-20261209",
+      "sites": 1
+    },
+    {
+      "label": "owned-output",
+      "new": "/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1",
+      "old": "/mnt/development/projects/hanlin-linux-ada-archive-ff770f81-gcp-r1",
+      "sites": 1
+    },
+    {
+      "label": "receipt-unit",
+      "new": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
+      "old": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_GCP_R1",
+      "sites": 1
+    }
+  ],
+  "targetImported": false,
+  "testsExecuted": 0,
+  "unchangedRuntimePlanKeys": [
+    "url",
+    "expectedSHA512",
+    "referenceBindingsSHA256",
+    "redirectPolicy"
+  ]
+}

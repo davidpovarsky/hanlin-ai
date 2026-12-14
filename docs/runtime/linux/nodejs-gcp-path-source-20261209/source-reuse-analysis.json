@@ -1,0 +1,104 @@
+{
+  "actualAuthorization": false,
+  "allDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "allNumericConstantsUnchanged": true,
+  "authenticationBytes": 12783,
+  "authenticationSHA256": "fb9fe71d846b9822dd6187d3bb60db841b757c18a549703f55c5a9a5b8423ca3",
+  "canonicalRetainedAt": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+  "changes": [
+    {
+      "new": "/mnt/development/projects/hanlin-linux-nodejs-gcp-path-source-ff770f81",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81",
+      "role": "repository"
+    },
+    {
+      "new": "docs/runtime/linux/nodejs-gcp-path-source-20261209",
+      "occurrences": 1,
+      "old": "docs/runtime/linux/nodejs-archive-capacity-source-20261209",
+      "role": "prefix"
+    },
+    {
+      "new": "/mnt/development/projects/hanlin-linux-nodejs-archive-ff770f81-gcp-r1",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-nodejs-archive-ff770f81-r2",
+      "role": "output"
+    },
+    {
+      "new": "UNIT7_NODEJS_ORIGINAL_RELEASE_ARCHIVE_GCP_R1",
+      "occurrences": 1,
+      "old": "UNIT7_NODEJS_ORIGINAL_CAPACITY_SOURCE_R2",
+      "role": "unit"
+    }
+  ],
+  "fullReverseExact": true,
+  "importsByteASTUnchanged": true,
+  "mainPlanReadContractPreserved": true,
+  "mainUnitOnly": true,
+  "networkRequests": 0,
+  "newTargetPathsNotProbed": true,
+  "oldPlanRetainedExactSeparately": true,
+  "oneGETZeroFollowZeroRetryUnchanged": true,
+  "originalSevenReferenceRecordsUnchanged": true,
+  "originalSource": {
+    "bytes": 35296,
+    "commit": "6eebac080d0b3cb4121200bb76d979feca687bf5",
+    "gitBlobID": "6d45ffb25eaa7891119638bf403ade13e3776294",
+    "sha256": "a7911bba39e342d6a898ad445c407ae52cfb0ba1d280ab8bde95c1f1765c9ed8"
+  },
+  "readBlobSHA256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79",
+  "requestParserArchiveNoticeStorageAndCleanupUnchanged": true,
+  "runtimePlanRequiredPaths": [
+    [
+      "expectedSHA512"
+    ],
+    [
+      "outputDirectory"
+    ],
+    [
+      "referenceBindingsSHA256"
+    ],
+    [
+      "url"
+    ]
+  ],
+  "schema": 1,
+  "sourceImports": 0,
+  "tests": 0,
+  "unchangedDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references",
+    "collect"
+  ]
+}

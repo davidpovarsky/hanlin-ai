@@ -1,0 +1,252 @@
+{
+  "allNonSpecializedGlobalAssignmentsASTEqual": true,
+  "allResourceAndTransportCapAssignmentsUnchanged": true,
+  "authenticatorIsExplicitStructuralSpecialization": true,
+  "collectByteIdenticalClaim": false,
+  "collectControlAndAllOtherBytesEqualAfterOneSuccessLabelInverse": true,
+  "importStatementCount": 18,
+  "importsASTEqual": true,
+  "mainControlAndAllOtherBytesEqualAfterUnitAndFilenameInverse": true,
+  "moduleNonStringASTEqualAfterRemovingExplicitAuthenticatorSpecialization": true,
+  "newAuthenticatorExecutedOrImported": false,
+  "newCollector": {
+    "bytes": 38785,
+    "gitBlobID": "0ec57a7b9c122152fad3418175d5065a3660095a",
+    "sha256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007"
+  },
+  "newHarnessOrTestsAuthored": false,
+  "oldControlsRepeated": false,
+  "originalCollector": {
+    "bytes": 37764,
+    "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+  },
+  "profile": "brotli",
+  "schema": 1,
+  "sourceOnly": true,
+  "transforms": [
+    {
+      "label": "fixed global REPO",
+      "new": "REPO = Path('/mnt/development/projects/hanlin-linux-brotli-gcp-source-ff770f81')",
+      "occurrences": 1,
+      "old": "REPO = Path('/Users/m1/builds/hanlin-linux-py3-pip-redirect-source-ff770f81')"
+    },
+    {
+      "label": "fixed global PREFIX",
+      "new": "PREFIX = 'docs/runtime/linux/brotli-gcp-source-20261209'",
+      "occurrences": 1,
+      "old": "PREFIX = 'docs/runtime/linux/py3-pip-redirect-source-20261209'"
+    },
+    {
+      "label": "fixed global OUTPUT",
+      "new": "OUTPUT = Path('/mnt/development/projects/hanlin-linux-brotli-archive-ff770f81-gcp-r1')",
+      "occurrences": 1,
+      "old": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r2')"
+    },
+    {
+      "label": "fixed global REF_PREFIX",
+      "new": "REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/06-brotli-main/'",
+      "occurrences": 1,
+      "old": "REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/'"
+    },
+    {
+      "label": "fixed global URL",
+      "new": "URL = 'https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz'",
+      "occurrences": 1,
+      "old": "URL = 'https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz'"
+    },
+    {
+      "label": "fixed global HTTP_PATH",
+      "new": "HTTP_PATH = '/google/brotli/archive/refs/tags/v1.2.1.tar.gz'",
+      "occurrences": 1,
+      "old": "HTTP_PATH = '/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz'"
+    },
+    {
+      "label": "fixed global ARCHIVE_NAME",
+      "new": "ARCHIVE_NAME = 'brotli-1.2.1.tar.gz'",
+      "occurrences": 1,
+      "old": "ARCHIVE_NAME = 'pip-26.2.1.tar.gz'"
+    },
+    {
+      "label": "fixed global ROOT_NAME",
+      "new": "ROOT_NAME = 'brotli-1.2.1'",
+      "occurrences": 1,
+      "old": "ROOT_NAME = 'pip-26.2.1'"
+    },
+    {
+      "label": "fixed global ORIGINAL_VERSION",
+      "new": "ORIGINAL_VERSION = '1.2.1'",
+      "occurrences": 1,
+      "old": "ORIGINAL_VERSION = '26.2.1'"
+    },
+    {
+      "label": "fixed global APORTS_REVISION",
+      "new": "APORTS_REVISION = 'e3aa9d35acbcb4c1f595629ed44299f586ccca59'",
+      "occurrences": 1,
+      "old": "APORTS_REVISION = 'f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0'"
+    },
+    {
+      "label": "fixed global EXPECTED_SHA512",
+      "new": "EXPECTED_SHA512 = '460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69'",
+      "occurrences": 1,
+      "old": "EXPECTED_SHA512 = '03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0'"
+    },
+    {
+      "label": "fixed global REDIRECT_TARGETS",
+      "new": "REDIRECT_TARGETS = {\n    'https://codeload.github.com/google/brotli/tar.gz/refs/tags/v1.2.1':\n        '/google/brotli/tar.gz/refs/tags/v1.2.1',\n}",
+      "occurrences": 1,
+      "old": "REDIRECT_TARGETS = {\n    'https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1':\n        '/pypa/pip/tar.gz/refs/tags/26.2.1',\n}"
+    },
+    {
+      "label": "structural fixed original-reference authenticator",
+      "new": "def authenticate_references(bindings):\n    expected_paths = {REF_PREFIX + name for name in\n                      ('APKBUILD', 'response.body', 'response-receipt.json',\n                       'request.json', 'authenticated-source.json', 'lexical-declarations.json')}\n    expected_paths.add(LEDGER_PATH)\n    require(len(bindings['documents']) == len(expected_paths) and\n            {row['path'] for row in bindings['documents']} == expected_paths,\n            'fixed original reference document set mismatch')\n    docs = {}\n    for row in bindings['documents']:\n        revision = LEDGER_REFERENCE if row['path'] == LEDGER_PATH else REFERENCE\n        require(row['gitCommit'] == revision, 'fixed reference commit mismatch')\n        docs[row['path']] = read_blob(revision, row['path'], row)\n    ledger = json.loads(docs[LEDGER_PATH])\n    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'brotli']\n    require(len(origin_rows) == 1, 'one fixed original origin required')\n    origin = origin_rows[0]\n    require(origin['aportsCommitDeclared'] == APORTS_REVISION,\n            'frozen original ledger identity mismatch')\n    package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}\n    require(len(origin['packages']) == 1 and package_identity ==\n            {('brotli-libs', '1.2.1-r0', 'aarch64')}, 'closed installed package identity mismatch')\n    recipe = docs[REF_PREFIX + 'APKBUILD']\n    api_bytes = docs[REF_PREFIX + 'response.body']\n    api = json.loads(api_bytes)\n    response = json.loads(docs[REF_PREFIX + 'response-receipt.json'])\n    request = json.loads(docs[REF_PREFIX + 'request.json'])\n    auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])\n    lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])\n    require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')\n    require(api['file_path'] == 'main/brotli/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')\n    require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')\n    require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)\n            and api['size'] == len(recipe), 'recipe API content identity mismatch')\n    require(response['httpStatus'] == 200 and response['responseBodyComplete'] is True\n            and response['status'] == 'AUTHENTICATED_EXACT_RECIPE_CONTENT'\n            and response['responseBodySHA256'] == sha(api_bytes)\n            and response['decodedRecipeSHA256'] == sha(recipe)\n            and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')\n    require(request['expectedAportsCommit'] == APORTS_REVISION\n            and request['expectedPath'] == 'main/brotli/APKBUILD'\n            and request['url'] == response['responseURL'], 'original request binding mismatch')\n    require(auth['ref'] == auth['commit_id'] == APORTS_REVISION\n            and auth['computedGitBlob'] == git_blob(recipe)\n            and auth['decodedSHA256'] == sha(recipe), 'original authenticated source receipt mismatch')\n    require(origin['exactRecipe']['sha256'] == sha(recipe)\n            and origin['exactRecipe']['gitBlob'] == git_blob(recipe)\n            and origin['exactRecipe']['bytes'] == len(recipe), 'ledger recipe identity mismatch')\n    text = recipe.decode('utf-8')\n    declarations = lexical['declarations']\n    require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')\n    for name, value in [('pkgname', 'brotli'), ('pkgver', '1.2.1'), ('pkgrel', '0')]:\n        require(text.splitlines().count(name + '=' + value) == 1 and\n                [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],\n                'ambiguous literal package identity declaration')\n    literal_pkgname = 'brotli'\n    literal_pkgver = '1.2.1'\n    require(literal_pkgver == ORIGINAL_VERSION == '1.2.1',\n            'fixed original source version mismatch')\n    builddir_rows = [d for d in declarations if d['name'] == 'builddir']\n    require(not builddir_rows and\n            not any(line.lstrip().startswith('builddir=') for line in text.splitlines()),\n            'unexpected explicit builddir; unobserved fixed root policy no longer applies')\n    require(ROOT_NAME == 'brotli-1.2.1' and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',\n            'fixed unobserved archive-root policy mismatch')\n    source_rows = [d for d in declarations if d['name'] == 'source']\n    require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,\n            'one complete retained initial source declaration required')\n    source_text = source_rows[0]['rawAssignmentOrFirstLine']\n    require(source_text == 'source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz\\n\\toptimize-mips.patch\\n\\tfix-lp64.patch\\n\\t\"' and text.count(source_text) == 1,\n            'complete original source declaration mismatch')\n    source_token = '$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz'\n    require(source_token.count('$pkgname') == 1\n            and source_token.count('$pkgver') == 2\n            and source_token.count('::') == 1,\n            'fixed original aliased source token mismatch')\n    fixed_token = source_token.replace('$pkgname', literal_pkgname).replace('$pkgver', literal_pkgver)\n    require(fixed_token == ARCHIVE_NAME + '::' + URL,\n            'fixed literal alias and original URL substitution mismatch')\n    expected_checksums = {'brotli-1.2.1.tar.gz': '460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69', 'optimize-mips.patch': '73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7', 'fix-lp64.patch': '6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d'}\n    sum_rows = [d for d in declarations if d['name'] == 'sha512sums']\n    require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)\n            and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,\n            'one literal original checksum statement required')\n    declared = {}\n    for line in sum_rows[0]['literalValueIfUnambiguous'].strip().splitlines():\n        fields = line.split()\n        require(len(fields) == 2 and len(fields[0]) == 128\n                and set(fields[0]) <= set('0123456789abcdef') and fields[1] not in declared,\n                'unexpected literal checksum row')\n        declared[fields[1]] = fields[0]\n    recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}\n    require(len(origin['literalChecksumRows']) == len(declared) == 3 and recorded == declared,\n            'complete retained declaration-table parity mismatch')\n    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and declared == expected_checksums,\n            'archive/other-input declaration boundary mismatch')\n    return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),\n            'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,\n            'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),\n            'installedPackagesInClosedLedger': origin['packages'],\n            'literalSubstitution': {'pkgname': literal_pkgname, 'pkgver': literal_pkgver,\n                                    'sourceToken': source_token, 'resultAliasedToken': fixed_token,\n                                    'downloadAlias': ARCHIVE_NAME, 'resultURL': URL,\n                                    'pkgnameOccurrences': 1, 'pkgverOccurrences': 2,\n                                    'operation': 'Only the fixed literal pkgname=brotli and pkgver=1.2.1 substitutions in the one exact pinned alias/URL token; no shell evaluation, generic source resolver, URL normalization or alternate artifact.',\n                                    'shellEvaluated': False},\n            'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}\n                                                for name in declared if name != ARCHIVE_NAME],\n            'otherDeclaredInputCount': 2, 'staticLocalInputCount': 2,\n            'fixedBuilddirDeclaration': None, 'explicitBuilddirAbsentInPinnedRecipe': True,\n            'expectedArchiveRoot': ROOT_NAME, 'archiveRootObserved': False,\n            'archiveRootPolicyKind': 'UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE',\n            'archiveRootPolicyMeaning': 'The pinned recipe has no explicit builddir. The fixed brotli-1.2.1 root is a separately authorized, unobserved root-policy hypothesis from the exact original repository/tag/version semantics; unchanged archive inspection must refuse any other root.',\n            'otherInputsNotCollectedMeansThisProfileOnly': True,\n            'vendorPatchesApplied': False, 'buildInputCompletenessEstablished': False,\n            'conditionalRecipeScopeEvaluated': False, 'shellEvaluated': False,\n            'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}",
+      "occurrences": 1,
+      "old": "def authenticate_references(bindings):\n    expected_paths = {REF_PREFIX + name for name in\n                      ('APKBUILD', 'response.body', 'response-receipt.json',\n                       'request.json', 'authenticated-source.json', 'lexical-declarations.json')}\n    expected_paths.add(LEDGER_PATH)\n    require(len(bindings['documents']) == len(expected_paths) and\n            {row['path'] for row in bindings['documents']} == expected_paths,\n            'fixed original reference document set mismatch')\n    docs = {}\n    for row in bindings['documents']:\n        revision = LEDGER_REFERENCE if row['path'] == LEDGER_PATH else REFERENCE\n        require(row['gitCommit'] == revision, 'fixed reference commit mismatch')\n        docs[row['path']] = read_blob(revision, row['path'], row)\n    ledger = json.loads(docs[LEDGER_PATH])\n    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'py3-pip']\n    require(len(origin_rows) == 1, 'one fixed original origin required')\n    origin = origin_rows[0]\n    require(origin['aportsCommitDeclared'] == APORTS_REVISION,\n            'frozen original ledger identity mismatch')\n    package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}\n    require(len(origin['packages']) == 2 and package_identity ==\n            {('py3-pip', '26.2.1-r1', 'aarch64'), ('py3-pip-pyc', '26.2.1-r1', 'aarch64')}, 'closed installed package identity mismatch')\n    recipe = docs[REF_PREFIX + 'APKBUILD']\n    api_bytes = docs[REF_PREFIX + 'response.body']\n    api = json.loads(api_bytes)\n    response = json.loads(docs[REF_PREFIX + 'response-receipt.json'])\n    request = json.loads(docs[REF_PREFIX + 'request.json'])\n    auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])\n    lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])\n    require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')\n    require(api['file_path'] == 'main/py3-pip/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')\n    require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')\n    require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)\n            and api['size'] == len(recipe), 'recipe API content identity mismatch')\n    require(response['httpStatus'] == 200 and response['responseBodyComplete'] is True\n            and response['status'] == 'AUTHENTICATED_EXACT_RECIPE_CONTENT'\n            and response['responseBodySHA256'] == sha(api_bytes)\n            and response['decodedRecipeSHA256'] == sha(recipe)\n            and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')\n    require(request['expectedAportsCommit'] == APORTS_REVISION\n            and request['expectedPath'] == 'main/py3-pip/APKBUILD'\n            and request['url'] == response['responseURL'], 'original request binding mismatch')\n    require(auth['ref'] == auth['commit_id'] == APORTS_REVISION\n            and auth['computedGitBlob'] == git_blob(recipe)\n            and auth['decodedSHA256'] == sha(recipe), 'original authenticated source receipt mismatch')\n    require(origin['exactRecipe']['sha256'] == sha(recipe)\n            and origin['exactRecipe']['gitBlob'] == git_blob(recipe)\n            and origin['exactRecipe']['bytes'] == len(recipe), 'ledger recipe identity mismatch')\n    text = recipe.decode('utf-8')\n    declarations = lexical['declarations']\n    require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')\n    for name, value in [('pkgname', 'py3-pip'), ('pkgver', '26.2.1'), ('pkgrel', '1')]:\n        require(text.splitlines().count(name + '=' + value) == 1 and\n                [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],\n                'ambiguous literal package identity declaration')\n    literal_pkgver = '26.2.1'\n    archive_version = literal_pkgver\n    require(literal_pkgver == ORIGINAL_VERSION == '26.2.1',\n            'fixed original source version mismatch')\n    raw_builddir = 'builddir=\"$srcdir/pip-$pkgver\"'\n    require(text.splitlines().count(raw_builddir) == 1 and\n            ROOT_NAME == 'pip-' + archive_version and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',\n            'fixed original builddir/root expectation mismatch')\n    source_rows = [d for d in declarations if d['name'] == 'source']\n    require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,\n            'one complete retained initial source declaration required')\n    source_text = source_rows[0]['rawAssignmentOrFirstLine']\n    require(source_text == 'source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\\n\\tcertifi-cacert-2026.10.23.patch\\n\\t\"' and text.count(source_text) == 1,\n            'exact original archive URL/source statement mismatch')\n    source_url_template = 'https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz'\n    require(source_url_template.count('$pkgver') == 2\n            and source_url_template.replace('$pkgver', archive_version) == URL,\n            'fixed literal URL substitution mismatch')\n    local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]\n    require(local_tokens == ['certifi-cacert-2026.10.23.patch'], 'static local-input declaration boundary mismatch')\n    expected_checksums = {'pip-26.2.1.tar.gz': '03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0', 'certifi-cacert-2026.10.23.patch': '4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4'}\n    sum_rows = [d for d in declarations if d['name'] == 'sha512sums']\n    require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)\n            and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,\n            'one literal original checksum statement required')\n    declared = {}\n    for line in sum_rows[0]['literalValueIfUnambiguous'].strip().splitlines():\n        fields = line.split()\n        require(len(fields) == 2 and len(fields[0]) == 128\n                and set(fields[0]) <= set('0123456789abcdef') and fields[1] not in declared,\n                'unexpected literal checksum row')\n        declared[fields[1]] = fields[0]\n    recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}\n    require(len(origin['literalChecksumRows']) == len(declared) == 2 and recorded == declared,\n            'complete retained declaration-table parity mismatch')\n    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and\n            declared == expected_checksums,\n            'archive/other-input declaration boundary mismatch')\n    return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),\n            'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,\n            'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),\n            'installedPackagesInClosedLedger': origin['packages'],\n            'literalSubstitution': {'pkgver': literal_pkgver, 'archiveVersion': archive_version,\n                                    'sourceURLTemplate': source_url_template, 'resultURL': URL,\n                                    'operation': 'Replace exactly two occurrences of the one fixed literal pkgver=26.2.1 in the complete pinned original URL token. No shell evaluation or dynamic source resolver.', 'shellEvaluated': False},\n            'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}\n                                                for name in declared if name != ARCHIVE_NAME],\n            'otherDeclaredInputCount': 1, 'staticLocalInputCount': 1,\n            'fixedBuilddirDeclaration': raw_builddir, 'expectedArchiveRoot': ROOT_NAME,\n            'archiveRootObserved': False, 'otherInputsNotCollectedMeansThisProfileOnly': True,\n            'vendorPatchesApplied': False, 'buildInputCompletenessEstablished': False,\n            'conditionalRecipeScopeEvaluated': False, 'shellEvaluated': False,\n            'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}"
+    },
+    {
+      "label": "profile success receipt label",
+      "new": "'ORIGINAL_BROTLI_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'",
+      "occurrences": 1,
+      "old": "'ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'"
+    },
+    {
+      "label": "main unit identity",
+      "new": "'UNIT7_BROTLI_ORIGINAL_RELEASE_ARCHIVE_GCP_R1'",
+      "occurrences": 1,
+      "old": "'UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2'"
+    },
+    {
+      "label": "main fixed collector filename",
+      "new": "'collect_brotli_source.py'",
+      "occurrences": 2,
+      "old": "'collect_py3_pip_source.py'"
+    }
+  ],
+  "unchangedDefinitionCount": 14,
+  "unchangedDefinitions": [
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 34,
+      "name": "Refusal",
+      "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 85,
+      "name": "require",
+      "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 78,
+      "name": "utc",
+      "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 58,
+      "name": "sha",
+      "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 106,
+      "name": "git_blob",
+      "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 283,
+      "name": "git",
+      "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 479,
+      "name": "read_blob",
+      "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 443,
+      "name": "digest_file",
+      "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 305,
+      "name": "write_json",
+      "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 809,
+      "name": "storage_observation",
+      "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 520,
+      "name": "safe_name",
+      "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 456,
+      "name": "safe_link",
+      "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 1718,
+      "name": "physical_tar_inventory",
+      "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 6060,
+      "name": "inspect_archive",
+      "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+    }
+  ],
+  "unchangedGlobalAssignmentNames": [
+    "REFERENCE",
+    "LEDGER_REFERENCE",
+    "LEDGER_PATH",
+    "MIB",
+    "COMPRESSED_CAP",
+    "EXPANDED_CAP",
+    "STORAGE_CAP",
+    "METADATA_CAP",
+    "NOTICE_CAP",
+    "NOTICE_FILE_CAP",
+    "MAX_MEMBERS",
+    "MAX_NOTICE_FILES",
+    "TOTAL_SECONDS",
+    "WORK_SECONDS",
+    "REQUEST_SECONDS",
+    "MAX_GET_ATTEMPTS",
+    "MAX_REDIRECTS",
+    "LOCATION_CAP",
+    "SAFE_HEADERS"
+  ],
+  "wholeByteInverseSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+  "wholeByteInverseToOriginal": true,
+  "wholeNumericLiteralEqualityNotClaimedForAuthenticatorCounts": true
+}

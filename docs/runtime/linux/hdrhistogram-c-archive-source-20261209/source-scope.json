@@ -1,0 +1,94 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualArchiveRootObserved": false,
+  "actualOutputOrCapacityProbes": 0,
+  "aportsRevision": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+  "archiveBodyReads": 0,
+  "author": "/root/mac2_inventory",
+  "baseline": {
+    "accepted": 234,
+    "closedAccepted234KeySetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "newCustodyRows": 0,
+    "rootCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "rootIntake": {
+      "bytes": 15483,
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "selectedKeyInClosedRemaining32": true,
+    "total": 266,
+    "unresolved": 32
+  },
+  "completeCorrespondingSource": false,
+  "completeRawSourceDeclaration": "source=\"https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz\"",
+  "declaredBuildRequirementsInert": "makedepends=\"cmake samurai zlib-dev\"",
+  "distributionAllowed": false,
+  "expectedRoot": "HdrHistogram_c-0.12.1",
+  "fixedURLBinding": {
+    "dynamicResolverAdded": false,
+    "fixedURL": "https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+    "pkgver": "0.12.1",
+    "pkgverOccurrences": 2,
+    "projectName": "HdrHistogram_c",
+    "projectNameOccurrences": 1,
+    "rawToken": "https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz",
+    "shellEvaluated": false
+  },
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "BSD-2-Clause",
+      "name": "hdrhistogram-c",
+      "version": "0.12.1-r0"
+    }
+  ],
+  "legalClearance": false,
+  "literalProjectAssignment": "_projname=HdrHistogram_c",
+  "literalVersionAssignment": "pkgver=0.12.1",
+  "newCustodyRows": 0,
+  "noticeScope": {
+    "completeSourceOrNoticeObligationsEstablished": false,
+    "contents": "UNOBSERVED",
+    "declaredLicenseExpression": "BSD-2-Clause",
+    "npmPackageLicenseGuardInherited": false,
+    "originalInspectorUnchanged": true
+  },
+  "otherDeclaredInputRows": 0,
+  "priorLocalRowsToRecount": 0,
+  "productAcceptance": false,
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/$_projname-$pkgver\"",
+  "requestsIncludingHTTPHEAD": 0,
+  "schema": 1,
+  "securityClearance": false,
+  "selectedRow": {
+    "declaredSHA512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8",
+    "filename": "HdrHistogram_c-0.12.1.tar.gz",
+    "originPackage": "hdrhistogram-c"
+  },
+  "selectionReason": "One installed package and one exact checksum row, with a fixed raw source declaration and builddir. Smallest declared input scope; archive size is unknown.",
+  "sourceBaseCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+  "staticLocalRecipeInputRows": 0,
+  "targetImportsOrRuns": 0,
+  "tests": 0,
+  "transportQualification": {
+    "HTTPStatusAndRedirectBehavior": "UNOBSERVED",
+    "alternateURLs": 0,
+    "firstNon200Stops": true,
+    "immutableRemoteCommitVerified": false,
+    "redirects": 0,
+    "remoteReferenceKind": "NAMED_TAG_ARCHIVE_URL_NOT_REMOTE_VERIFIED",
+    "retries": 0
+  },
+  "unit": "UNIT7_HDRHISTOGRAM_C_ORIGINAL_SOURCE",
+  "wholeLiteralChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 39,
+      "declaredSHA512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8",
+      "filename": "HdrHistogram_c-0.12.1.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    }
+  ]
+}

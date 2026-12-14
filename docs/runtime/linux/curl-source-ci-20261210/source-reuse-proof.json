@@ -1,0 +1,194 @@
+{
+  "collector": {
+    "candidate": {
+      "bytes": 34645,
+      "sha256": "a6e621d1d8055240db1892633cb2ca5da1b20b30209ddd675e205d8eb2def3e1"
+    },
+    "changedStringConstants": 4,
+    "fourLiteralClassesAndSites": 4,
+    "fullForwardAndInverse": true,
+    "imports": 18,
+    "importsExact": true,
+    "mainOnlyReceiptUnitStringChanged": true,
+    "nonStringASTExact": true,
+    "nonStringConstants": 236,
+    "nonStringConstantsExact": true,
+    "numericTokenSpellingsExact": true,
+    "numericTokens": 140,
+    "original": {
+      "bytes": 34664,
+      "sha256": "cc671796d29693f80154bd0035dd0e4bf0434086f4c9a84faa00b35d6cc31810"
+    },
+    "sourceAuthHTTPXZTarPathLinkNoticeStorageDeadlineLogicUnchanged": true,
+    "unchangedDefinitions": [
+      {
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "bytes": 3207,
+        "name": "expand_fixed_xz",
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      },
+      {
+        "bytes": 5597,
+        "name": "inspect_archive",
+        "sha256": "02ae683d4a18f37f84510ad88f7a1bc6ab68e517e96b081386d35222e3401d40"
+      },
+      {
+        "bytes": 8429,
+        "name": "authenticate_references",
+        "sha256": "ee8781716923b96aabd7403cb367f483dcb6f74c0fb53f2b9c7062718c7c3970"
+      },
+      {
+        "bytes": 4484,
+        "name": "collect",
+        "sha256": "57757f2cf4656c28c0c5ebfe63ca45a11d22d5521df228c2ff2cf6827da3a13f"
+      }
+    ],
+    "xzASTBody": {
+      "bytes": 3207,
+      "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+    },
+    "xzCompleteLinesPlusLF": {
+      "bytes": 3208,
+      "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+    }
+  },
+  "dependentDataFullInverses": [
+    "plan.json",
+    "root-entry-contract.json",
+    "hosted-binding-contract.json",
+    "outer/outer-plan.json"
+  ],
+  "entry": {
+    "commitAndCurrentHostAdmissionUnbound": true,
+    "nineEnvironmentFieldsExactExceptTMPDIR": true,
+    "originalArgvShapeAndExpectedCommitFlagPreserved": true,
+    "originalForecastAndDeadlinesExact": true,
+    "runtimeFileVectorExact": true
+  },
+  "inertASTAndTokenComparisonOnly": true,
+  "newCustodyRows": 0,
+  "outer": {
+    "bothFullInversesExact": true,
+    "candidate": {
+      "bytes": 4324,
+      "sha256": "3f7c5d3078b18c592f7205da4d2ba1350e1db8a201ee6574ffb807527a305ff4"
+    },
+    "directOriginalLiteralClasses": 12,
+    "directOriginalLiteralSites": 13,
+    "envAndArgvAssignmentBytesExact": true,
+    "immediateLiteralClasses": 9,
+    "immediateLiteralSites": 9,
+    "immediatePaxDonor": {
+      "bytes": 4359,
+      "sha256": "30c90235e7356b3e7a354e262d64697047d9282de7d29b3f4fa6d6f621933ff8"
+    },
+    "lateBindingClasses": 2,
+    "lateBindingSites": 3,
+    "lifecycleSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "lifecycleSuffixByteExact": true,
+    "nonStringASTExact": true,
+    "nonStringConstants": 24,
+    "nonStringConstantsExact": true,
+    "numericTokenSpellingsExact": true,
+    "numericTokens": 15,
+    "originalHEADCleanSourcePlanPeerDeltaPathChecksPreserved": true,
+    "originalUNIT7": {
+      "bytes": 4579,
+      "sha256": "7aab12007b68f44d81fc84b0533183bfe2439f889d5a325af2ebf75e36f83e45"
+    }
+  },
+  "references": {
+    "allOriginalCopiesAndGitBlobDigestsMatch": true,
+    "bindingFileByteExact": true,
+    "bytes": 642466,
+    "documents": 7,
+    "genuineCommitPathJoinsAttributedToOriginalCapture": true,
+    "rawNumericLexemesPreservedByExactByteCopies": true,
+    "runtimeOrNativeAuthenticationNotReplayed": true
+  },
+  "runtimePlan": {
+    "allOriginalBoundsExact": true,
+    "allOriginalFiveRuntimePredicatesPreserved": true,
+    "keys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url",
+      "xzCodecPolicy"
+    ],
+    "onlyChangedKey": "outputDirectory"
+  },
+  "schemaVersion": 1,
+  "scope": "INERT_SOURCE_AND_SAVED_METADATA_ONLY",
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "targetImportsExecutableCompilationTestsAuthenticationCodecGitHTTPAndHostProbes": 0,
+  "workflowCommit": null
+}

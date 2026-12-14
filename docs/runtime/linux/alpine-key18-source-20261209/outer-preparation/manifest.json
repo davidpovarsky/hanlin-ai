@@ -1,0 +1,55 @@
+{
+  "actualExecution": "NOT_RUN",
+  "fileCount": 9,
+  "files": [
+    {
+      "bytes": 4219,
+      "path": "original-node1-outer.py.txt",
+      "sha256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe"
+    },
+    {
+      "bytes": 4117,
+      "path": "original-unit6-outer.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 4195,
+      "path": "dispatch.py",
+      "sha256": "c3af8730f85103d9ccba49c2d010a53e113805567a0ae4ae5c701b469f337ac6"
+    },
+    {
+      "bytes": 4121,
+      "path": "source-delta.patch",
+      "sha256": "7100a0f6f5ddbe81eeff9383c2921c76c3af7ecfc8d2be6f146ab6a3dc580a16"
+    },
+    {
+      "bytes": 2540,
+      "path": "literal-changes.json",
+      "sha256": "bc9a3eeb6d37e7283b2549d2ba060c466a6aa3dd5c6905a482f371d5a2ebabc8"
+    },
+    {
+      "bytes": 2122,
+      "path": "reuse-analysis.json",
+      "sha256": "9ca0f568624425703ae45195d8c665acfcebbc97f25ffe05137390bff3cb592e"
+    },
+    {
+      "bytes": 3409,
+      "path": "plan.json",
+      "sha256": "cf36db05bd95999201977df0fb5db6c1c8023c8a392846cf7546c65535de5cc1"
+    },
+    {
+      "bytes": 1545,
+      "path": "README.md",
+      "sha256": "15a08dbd8f1fb2f7ccd5982d3153e4fd9ede6d23676ad2f09fe20845d750d87f"
+    },
+    {
+      "bytes": 19945,
+      "path": "prepare_outer.py",
+      "sha256": "4b5e54d4bce05a39fa08ec6a97748c2dd5e3cea1c661cf9fe8b1c9be564e7f98"
+    }
+  ],
+  "schema": 1,
+  "scope": "Private source-only outer preparation; all payloads except this manifest.",
+  "sourceOrRootMutation": false,
+  "totalBytes": 46213
+}

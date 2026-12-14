@@ -1,0 +1,58 @@
+{
+  "completeBuildInputs": false,
+  "completeCorrespondingSource": false,
+  "completeNoticeInventory": false,
+  "conditionalAfterRootNetbaseAcceptance": {
+    "accepted": 204,
+    "unresolved": 62
+  },
+  "historical201ToConditional203Preserved": true,
+  "historicalAcceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+  "historicalSourceTimeAccepted": 201,
+  "newNetbaseRows": [
+    {
+      "bytes": 3144,
+      "declaredFilename": "protocols-6.4",
+      "declaredSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "originPackage": "alpine-baselayout",
+      "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46"
+    },
+    {
+      "bytes": 12813,
+      "declaredFilename": "services-6.4",
+      "declaredSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+      "originPackage": "alpine-baselayout",
+      "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48"
+    }
+  ],
+  "newRowsDisjointFromHistorical201": true,
+  "originalTotal": 266,
+  "previousSnapshotAltered": false,
+  "priorTwelveBaselayoutRowsExactProjectedValues": true,
+  "priorTwelvePlusNewTwoEqualsWholeFourteenChecksumUniverse": true,
+  "rootPromotionPerformedByReviewer": false,
+  "schema": 1,
+  "separatelyAcceptedNodeCheckpoint": {
+    "acceptedRows": 202,
+    "authority": "Root acceptance handoff at 2026-12-09T05:10:07Z, separately hash-bound intake and ledger only; prior Node review not repeated.",
+    "nodeRowDistinctFromNetbaseAndHistorical201": true,
+    "references": [
+      {
+        "bytes": 12927,
+        "gitBlobID": "e5cbd34cb1d3ad0c656336948a28f6acdc8a765b",
+        "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+        "path": "docs/runtime/linux/nodejs-template-results-20261209/root-intake.json",
+        "sha256": "e61a3c2838621af53393faa828827243a1b6683e670228443e7b566e102f33cc"
+      },
+      {
+        "bytes": 6097,
+        "gitBlobID": "528d9802e073f8b6f8ae69c5296fc1d432b895d2",
+        "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+        "path": "docs/runtime/linux/nodejs-template-results-20261209/ledger-delta.json",
+        "sha256": "ca3ca21ed71f9b0bfba9dbe60e093c7938533a9c1243c74968d95b97805f209e"
+      }
+    ],
+    "rootCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+    "unresolvedRows": 64
+  }
+}

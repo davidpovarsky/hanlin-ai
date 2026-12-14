@@ -1,0 +1,33 @@
+{
+  "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+  "collectorSHA256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5",
+  "controllerCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "externalCredentialsUsed": false,
+  "hostFreeBytesAtStart": 13756014592,
+  "lexicalDeclarationsSHA256": "2ab58e3064997ae29735e16065242394218076d3cf70bc81acaaa689a277ab92",
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 2,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "proxyEnvironmentIgnored": true,
+  "purpose": "exact-brotli-local-input-custody-profile",
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "recipeAuthenticationSHA256": "312950231e3a64e9b2fc4578641868d68d1aa22293597795a4e1c4dce4c7218e",
+  "recipeGitBlob": "fc05f72e7cee892a5696413b25aae0604622e5bc",
+  "recipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+  "runtimeOrTestOrArchiveOrSignatureOrIndexExecution": false,
+  "schema": 1,
+  "sourceShellEvaluation": false,
+  "specSHA256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97",
+  "startedAtUTC": "2026-12-09T01:39:34.904480+00:00",
+  "tlsLibrary": "LibreSSL 2.8.3"
+}

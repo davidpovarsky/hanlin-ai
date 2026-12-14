@@ -1,0 +1,37 @@
+{
+  "actualCollectionExecuted": false,
+  "collector": {
+    "bytes": 38224,
+    "relativePath": "docs/runtime/linux/ada-mac-source-20261209/collect_ada_source.py",
+    "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+  },
+  "collectorDelta": {
+    "bytes": 1422,
+    "relativePath": "docs/runtime/linux/ada-mac-source-20261209/collector-delta.patch",
+    "sha256": "281d46b3e79e07e1b55814f01040bab294558e32358de131309532833b3d35d1"
+  },
+  "independentProfilePeer": {
+    "copiedIntoSafeBundle": false,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "manifestBytes": 311,
+    "manifestSHA256": "296a3d7ae4bb1e5b4a22a76583bdb45159ffaf4084a1f595f6f708efb9771784",
+    "reportBytes": 20327,
+    "reportSHA256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c",
+    "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1"
+  },
+  "plan": {
+    "bytes": 10078,
+    "relativePath": "docs/runtime/linux/ada-mac-source-20261209/plan.json",
+    "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+  },
+  "schema": 1,
+  "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+  "sourceFrozenStatePreserved": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+  "sourceManifest": {
+    "bytes": 3081,
+    "sha256": "42177e04a3cafff97d33a4b1b747e1be8c0c69e4b9fe950f2946a57427d5592f"
+  },
+  "sourceParent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+  "sourcePrefix": "docs/runtime/linux/ada-mac-source-20261209",
+  "sourceWorktreeMutated": false
+}

@@ -1,0 +1,100 @@
+{
+  "automaticExecutionAfterAdaOutcome": false,
+  "closedAdaMacBindingPattern": {
+    "authorMethodSHA256": "bca31dcaf0dfffbf00df756dde9b42aca6b7ef8d5dbd3f5907f1264e4206ee25",
+    "freezeMethodSHA256": "0b02e9d2f46b4d0da0530a570377ec0fb2850f8af2083ec5ce9e85e1cede9011",
+    "peerBytes": 20327,
+    "peerManifestSHA256": "296a3d7ae4bb1e5b4a22a76583bdb45159ffaf4084a1f595f6f708efb9771784",
+    "peerSHA256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c",
+    "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1"
+  },
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "fixedEightTipTransferChanged": false,
+  "fixedSourcePolicy": {
+    "bytes": 2723,
+    "gitBlobID": "d868080e354a464fc46ed24f608adc4b7b739115",
+    "sha256": "e47d267868218f8b6bc903acf3a8ce5fb56573b6311a8c5c6ae80c0f7832202c"
+  },
+  "inheritedStrictPlan": {
+    "bytes": 15426,
+    "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+    "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+  },
+  "originalCollector": {
+    "bytes": 38785,
+    "gitBlobID": "0ec57a7b9c122152fad3418175d5065a3660095a",
+    "sha256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007"
+  },
+  "originalControlledFixtureReuse": {
+    "bytes": 1023,
+    "gitBlobID": "a6b10659eb90f37a9ad6bd63b676a139bcaf05ea",
+    "gitCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+    "path": "docs/runtime/linux/brotli-gcp-source-20261209/controlled-fixture-reuse.json",
+    "sha256": "d58c3f051ee8e74fbc9831b9b81ccd33c03b641cf73f0315e402328777282615"
+  },
+  "originalGCPSourceCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+  "originalHistoricalMetadata": {
+    "bytes": 6108,
+    "gitBlobID": "87e752ab444832c6601b26fcfb7410be0714cb07",
+    "sha256": "4627bb2f3f3a42194d5dd6fc9017f3445ef8d16e23818b9d7a08f6abb81292d6"
+  },
+  "originalMacOuter": {
+    "bytes": 4355,
+    "preparedByThisSource": false,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "originalPlan": {
+    "bytes": 9332,
+    "gitBlobID": "c6f3be6f75024eb2840b3620b4e176b8fa1fef8d",
+    "sha256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356"
+  },
+  "originalPrefix": "docs/runtime/linux/brotli-gcp-source-20261209",
+  "originalSourceBindings": {
+    "bytes": 5590,
+    "gitBlobID": "bb03e660739cfe4173c04d14549d31c67c7a2352",
+    "gitCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+    "path": "docs/runtime/linux/brotli-gcp-source-20261209/source-bindings.json",
+    "sha256": "fe3db639d11475e76ecf10e6f9bd541151f2aaebb2d585eb75c94698b47748c4"
+  },
+  "originalSourceManifest": {
+    "bytes": 2936,
+    "gitBlobID": "ee9c789b6636b90a6d9b9143fc2cf85023dcf355",
+    "sha256": "018963373c8e47a478c5a6f93987ffe31de09fc3c93b2c86f35ca83ffeaf0057"
+  },
+  "positiveMacReferenceAuthenticationForThisProfile": {
+    "coveredByClosedFourProfileMacReferenceControls": false,
+    "newAuthenticatorCalls": 0,
+    "state": "NOT_RUN"
+  },
+  "priorGCPPreparationUnchanged": true,
+  "referenceBindings": {
+    "bytes": 2717,
+    "gitBlobID": "7889f42169ada717a91b3da8da87921755fddda5",
+    "sha256": "1f32b826256edeafd7cf2947d72d5cec888b75f324193a0b067d3d053e74668a"
+  },
+  "retainedOriginalSourcePeer": {
+    "bytes": 27450,
+    "manifestSHA256": "7d29190f48679af2da6c4d346dbf10df4469e87c3173e65166e638a76bd85b2a",
+    "replayed": false,
+    "sha256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8"
+  },
+  "schema": 1,
+  "sourceBaseCaptureUTC": "2026-12-09T17:27:37.163018+00:00",
+  "sourceBaseCommit": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+  "sourceOnlyRootAssignment": {
+    "actualAuthorization": false,
+    "collectorChanges": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "receipt unit"
+    ],
+    "rootSoleActualDispatcher": true
+  }
+}

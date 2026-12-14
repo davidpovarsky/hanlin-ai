@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-08T10:29:39.965459+00:00",
+  "source": "https://api.github.com/repos/swipt-automation/swipterm-kernel/commits/ace7923618bfcac92416d8a06b207040d9b4451b",
+  "data": {
+    "sha": "ace7923618bfcac92416d8a06b207040d9b4451b",
+    "html_url": "https://github.com/swipt-automation/swipterm-kernel/commit/ace7923618bfcac92416d8a06b207040d9b4451b",
+    "commit": {
+      "author": {
+        "name": "\u4e16\u754c",
+        "email": "i@sekai.icu",
+        "date": "2026-12-07T07:52:32Z"
+      },
+      "committer": {
+        "name": "\u4e16\u754c",
+        "email": "i@sekai.icu",
+        "date": "2026-12-07T07:52:32Z"
+      },
+      "message": "swipterm: add per-process 4K page size compatibility",
+      "tree": {
+        "sha": "13d444c3f61f0bf4ca9b50e664ce6dd0aa4a4d63",
+        "url": "https://api.github.com/repos/swipt-automation/swipterm-kernel/git/trees/13d444c3f61f0bf4ca9b50e664ce6dd0aa4a4d63"
+      },
+      "url": "https://api.github.com/repos/swipt-automation/swipterm-kernel/git/commits/ace7923618bfcac92416d8a06b207040d9b4451b",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQTaVay/3aQIU7/FSW7NEJknw0pjxAUCaxZlwRsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQzRCZJ8NKY8RNxQD+NPl096XN2SX9ABXGU+oA\ncoNyW7ehzUw6f47pt819TOMA/im1gwI7oJTZc3NRsJ3XRo0fyUhsoAoeH0IkvKhu\n3ugH\n=KxBs\n-----END PGP SIGNATURE-----",
+        "payload": "tree 13d444c3f61f0bf4ca9b50e664ce6dd0aa4a4d63\nparent 217ecfa85c7730195051a93d58754278c0726a55\nauthor \u4e16\u754c <i@sekai.icu> 1796629952 +0800\ncommitter \u4e16\u754c <i@sekai.icu> 1796629952 +0800\n\nswipterm: add per-process 4K page size compatibility\n",
+        "verified_at": "2026-12-07T08:04:22Z"
+      }
+    },
+    "parents": [
+      {
+        "sha": "217ecfa85c7730195051a93d58754278c0726a55",
+        "url": "https://api.github.com/repos/swipt-automation/swipterm-kernel/commits/217ecfa85c7730195051a93d58754278c0726a55",
+        "html_url": "https://github.com/swipt-automation/swipterm-kernel/commit/217ecfa85c7730195051a93d58754278c0726a55"
+      }
+    ]
+  }
+}

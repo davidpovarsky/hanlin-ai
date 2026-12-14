@@ -1,0 +1,303 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 4412,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "7e7d6fdf848f0132b44c5eac46c5e3920d39ba5c"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/README.md",
+      "sha256": "f77ba1301764144c413db660fbaa9125f9f11709e990c19ca4a87c6f28064926"
+    },
+    {
+      "bytes": 9486,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "8244b9237d3d6f052319554b97e0a89f98042854"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/authenticator-delta.patch",
+      "sha256": "cfd3e017966434c20a585399c7b6cf127bb9dbe15eb1268fd7c3febcdb1c48e0"
+    },
+    {
+      "bytes": 38004,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py",
+      "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+    },
+    {
+      "bytes": 13616,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "eb0f7d0dd52c199e94ff9c49a420ea29160d0883"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/collector-delta.patch",
+      "sha256": "9b25506257772906c2129c77dab71561794747b6935c0b8de6353c7260cbce6d"
+    },
+    {
+      "bytes": 2722,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "332583dbec9cbba21d17b7749fde7504c8f3db90"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/controlled-fixture-reuse.json",
+      "sha256": "cca4704ea147540d64f61a20d219300860b9e0d5d4453b13f99539eccf25fa85"
+    },
+    {
+      "bytes": 2530,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "530d43984384fbf0eb1823012895e1bba39e5c4c"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/fixed-source-policy.json",
+      "sha256": "ac9399310c5f0c55f567cd1a4209096bdf08d496647eac6fcef3569ed0ef88ba"
+    },
+    {
+      "bytes": 5266,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "3f4f34151afaf0001ed35b1e3cd50a95ddbde035"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/historical-metadata.json",
+      "sha256": "8a801ed8b115579409fe360e45a0d6f9db45e50a4e1d0a90d7ae1c9084bb8009"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 2206,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "52e2f241d7b9119823f8ad6cafe1dd89ecbbed17"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/manifest.json",
+      "sha256": "a82f86b8e2113ad67566cebd4c1de9c1a06d4109c654a97d93d0afb86476c1a1"
+    },
+    {
+      "bytes": 8088,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "19fa05cbb15fe96969338b6561e7dce245007af6"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+    },
+    {
+      "bytes": 2690,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "bf6362300f85a20eda2519814944dfa35e22779f"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/reference-bindings.json",
+      "sha256": "ad674bfd2710152629e4c0ff99deeeff9247002ede1799b7ead29cba9a847a61"
+    },
+    {
+      "bytes": 5441,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "a3f8bf77789809bc2969b8e49019564c924e8cb6"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/source-bindings.json",
+      "sha256": "7f4df53a7761af90ecd83171bfa04470063caa27c93e9b416341447291d7635b"
+    },
+    {
+      "bytes": 68720,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "92a51a906381f3d2bf2e9009a400144ea1fe6784"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/source-reuse-analysis.json",
+      "sha256": "7d12965e683678a61e6c7388035bd35401564ad44afcf48e509a717da9dbd0ed"
+    },
+    {
+      "bytes": 4311,
+      "origin": {
+        "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+        "gitBlobID": "e61fe650c4a7a2eeedbd6d4fbb20068d85401e56"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/source-scope.json",
+      "sha256": "c95ea8a5e71632b5d6dbf43f6adafb2ac9665d92b133716b9911d987a5ae771c"
+    },
+    {
+      "bytes": 411,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/independent-review/manifest.json",
+      "sha256": "81c960b6cd6268ac9caa76dfc4010760598a17b002ddf47eb9616fba9e2a6a2f"
+    },
+    {
+      "bytes": 24859,
+      "origin": {
+        "safeIndependentResultReview": "xz-gcp-source-review.json"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/independent-review/xz-gcp-source-review.json",
+      "sha256": "b82ef2268b082fd7935c149e8a0baacc0a795000d018183e94306fd6020a36ab"
+    },
+    {
+      "bytes": 2875,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/gcp-outer-source/bindings.json",
+      "sha256": "faa16ee91e8c386e75bec463a0837f8c01c3fa1e62459aedeab047236f48f0e2"
+    },
+    {
+      "bytes": 1330,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/gcp-outer-source/lineage.json",
+      "sha256": "3d58d33ed49ae2f72dea328ebacabbb6470dcf74b880487358a6cce4eef61892"
+    },
+    {
+      "bytes": 1337,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/gcp-outer-source/manifest.json",
+      "sha256": "55d3c6f1dccdc68960c66ea3b433ed142c10052a9a801ed891ae8cb54c220430"
+    },
+    {
+      "bytes": 437,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/gcp-outer-source/no-run-qualification.json",
+      "sha256": "ab68e3bf36f6b31c991e28152910c9a4735256a4aa36e97ae1685f2847da1559"
+    },
+    {
+      "bytes": 2479,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/gcp-outer-source/plan.json",
+      "sha256": "81882351a9f881cdddd34c3c52179f18217308ab4bcbbdbac6944ec5eec88a13"
+    },
+    {
+      "bytes": 429,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/gcp-outer-source/preparation.json",
+      "sha256": "5c096a1ae97bf8223110a6be3bdb6bb9841f610c4702dafb0363f4ec118b5bb8"
+    },
+    {
+      "bytes": 2087,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/xz-gcp-source-20261209/gcp-outer-source/reuse-analysis.json",
+      "sha256": "1c5afe860940bcd330dc6f6755bcc4fc92a6dc8ee933a6f24fb37f5a6e9f4f1c"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "b82ef2268b082fd7935c149e8a0baacc0a795000d018183e94306fd6020a36ab",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "12c3c9dfeaadb1b3d08e916de2ade784529ce953",
+  "payloadBytes": 219162,
+  "payloadFiles": 23,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T17:02:52.768245+00:00",
+  "reviewFindings": [
+    {
+      "disposition": "Retained exact independent peer erratum; no collector defect or runtime correction claimed",
+      "finding": {
+        "erratum": "For this frozen xz profile, the eight listed descriptive keys refer to xz. Their original Simdjson spellings remain unchanged in the source. The contained identities, the actual runtime source selection and the absence of new xz execution are independently established in this report; none of these keys supplies an operative check or approval.",
+        "exactPointers": [
+          "controlled-fixture-reuse.json/independentSourceReviewRequiredForSimdjsonDeclarationRootAndRedirectBindings",
+          "controlled-fixture-reuse.json/newSimdjsonMethodsAuthored",
+          "controlled-fixture-reuse.json/newSimdjsonMethodsExecuted",
+          "historical-metadata.json/newSimdjsonFirstActualOperationPerformed",
+          "historical-metadata.json/originalLedgerSimdjsonCustodyLabelsRemainHistorical",
+          "historical-metadata.json/originalSimdjsonFixed32RowUnchanged",
+          "plan.json/newSimdjsonTransferNeedsDistinctRootBinding",
+          "source-bindings.json/futureSimdjsonTransferIsDistinctIncremental"
+        ],
+        "finding": "Eight current-profile descriptive JSON keys still use the inherited Simdjson name. Their values and selected row bodies describe xz; all runtime inputs, authenticator, unit and success-status identities are xz.",
+        "id": "XZ-METADATA-001",
+        "meaning": "This is a source-metadata attribution defect. It does not alter a collector predicate, request, checksum, byte limit or source selection.",
+        "rootDecision": "Root may retain this explicit source-attribution erratum or request a distinct metadata-only successor. This review neither rewrites the source nor treats the inherited keys as evidence of simdjson execution or authorization.",
+        "runtimeRead": false,
+        "severity": "NON_RUNTIME_ATTRIBUTION",
+        "status": "EXPLICIT_NON_RUNTIME_PEER_ERRATUM"
+      },
+      "scope": "Non-runtime descriptive metadata only"
+    }
+  ],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualArchiveCollection": "NOT_RUN",
+    "collectorSHA256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+    "combinedOuterSourceReviewCanonicalPath": "docs/runtime/linux/ada-gcp-source-20261209/four-profile-outer-review/four-new-gcp-outers-source-review.json",
+    "combinedOuterSourceReviewSHA256": "fca442ede44912019440b39ea9f5565398ac7ca0a757bd5dfaf962568382278b",
+    "fixedEightTipTransferUnchanged": true,
+    "futureGCPAuthorityAndExactPeerStagingStillRequired": true,
+    "metadataAttributionErratum": {
+      "erratum": "For this frozen xz profile, the eight listed descriptive keys refer to xz. Their original Simdjson spellings remain unchanged in the source. The contained identities, the actual runtime source selection and the absence of new xz execution are independently established in this report; none of these keys supplies an operative check or approval.",
+      "exactPointers": [
+        "controlled-fixture-reuse.json/independentSourceReviewRequiredForSimdjsonDeclarationRootAndRedirectBindings",
+        "controlled-fixture-reuse.json/newSimdjsonMethodsAuthored",
+        "controlled-fixture-reuse.json/newSimdjsonMethodsExecuted",
+        "historical-metadata.json/newSimdjsonFirstActualOperationPerformed",
+        "historical-metadata.json/originalLedgerSimdjsonCustodyLabelsRemainHistorical",
+        "historical-metadata.json/originalSimdjsonFixed32RowUnchanged",
+        "plan.json/newSimdjsonTransferNeedsDistinctRootBinding",
+        "source-bindings.json/futureSimdjsonTransferIsDistinctIncremental"
+      ],
+      "finding": "Eight current-profile descriptive JSON keys still use the inherited Simdjson name. Their values and selected row bodies describe xz; all runtime inputs, authenticator, unit and success-status identities are xz.",
+      "id": "XZ-METADATA-001",
+      "meaning": "This is a source-metadata attribution defect. It does not alter a collector predicate, request, checksum, byte limit or source selection.",
+      "rootDecision": "Root may retain this explicit source-attribution erratum or request a distinct metadata-only successor. This review neither rewrites the source nor treats the inherited keys as evidence of simdjson execution or authorization.",
+      "runtimeRead": false,
+      "severity": "NON_RUNTIME_ATTRIBUTION",
+      "status": "EXPLICIT_NON_RUNTIME_PEER_ERRATUM"
+    },
+    "newCustodyRows": 0,
+    "newOuterSHA256": "c4aafff7354589eac6284cb34eae5efe5e5417b0d478860d722bc89285510bbc",
+    "offlineReferenceControlsResult": "SEPARATE_RECORD; no execution acceptance conferred by source intake",
+    "originalFailedAndNotRunOperationsUnchanged": true,
+    "originalGCPOuterSHA256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2",
+    "originalOuterBehaviorUnchanged": true,
+    "originalUNIT7OuterSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "physicalOrDistributionAcceptance": false,
+    "planSHA256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+    "redirectTargetObserved": false,
+    "rootArchiveHypothesisObserved": false,
+    "scope": "Frozen original-source adaptation and safe independent source review; no collector/archive/transfer execution or new source-custody row",
+    "sourceHead": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+    "sourceOrigin": "Original strict Pip collector ed43d62b, unchanged transport/inspector helpers with fixed profile authentication and literals",
+    "sourcePeerDisposition": "NO_BLOCKING_COLLECTOR_FINDINGS_WITH_EXPLICIT_METADATA_ATTRIBUTION_ERRATUM"
+  },
+  "schema": 1,
+  "sourceCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+  "sourceDirectParent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+  "sourceFiles": 14,
+  "status": "ROOT_RETAINED_FROZEN_XZ_SOURCE_AND_ORIGINAL_GCP_OUTER_NOT_EXECUTED",
+  "unresolved": 29
+}

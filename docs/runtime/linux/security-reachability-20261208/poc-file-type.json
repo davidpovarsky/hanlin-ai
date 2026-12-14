@@ -1,0 +1,27 @@
+{
+  "artifacts": {
+    "poc-file-type.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sizeBytes": 0
+    },
+    "poc-file-type.stdout": {
+      "sha256": "17ee9cc0bac731f7cc14d87760e5f99ebac81b8961ede79456c1fb69b95b7235",
+      "sizeBytes": 112
+    },
+    "poc-file-type.time": {
+      "sha256": "b303435a9be1a4884acb378af2162cdd99464c31c5cb8d4cc2b548e2956cc9ae",
+      "sizeBytes": 777
+    }
+  },
+  "command": [
+    "file",
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/HanlinLinuxUpstreamPOC"
+  ],
+  "compilerParallelism": 2,
+  "durationSeconds": 0.011444917000000387,
+  "finishedAtUTC": "2026-12-08T11:58:40.124625+00:00",
+  "nice": 10,
+  "returnCode": 0,
+  "startedAtUTC": "2026-12-08T11:58:40.113198+00:00",
+  "timedOut": false
+}

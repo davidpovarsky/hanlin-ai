@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "agent": "/root/quality_upstream",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "base": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "scope": "upstream metadata admission and original bot preflight; no native execution",
+  "testsToRun": [
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs"
+  ],
+  "reason": "Added binary-tag/repository binding invalidates metadata admission cases; complete focused suite is 28 short cases. Prior25 retained at original source hashes.",
+  "unaffectedNotRerun": [
+    "Host runtime engines",
+    "SwiftPM",
+    "original native producer",
+    "iOS consumers",
+    "protected live CI sequence"
+  ],
+  "runtime": "v22.23.5",
+  "time": "2026-12-08T10:25:20.582495+00:00",
+  "inputs": {
+    "Scripts/Runtime/upstream-source-monitor.mjs": "70f5487c7c1b1ed4be9bd867fddd6bcfdaea93f470e936cf8f93e060a28761d9",
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs": "0ec19e62b867bda8e8a5be3fdfd1d6ea3cb4bc0c89fbf1e70987532736739163",
+    "Scripts/Runtime/UpstreamCandidates/swiptermkit.json": "7b65c0a5fbc6970f201825828a9581d581fc984e37e0beb429d7c7e9dd1681db",
+    "Scripts/Runtime/run-upstream-bot.mjs": "c2d1127fb8664d53e43dbf7a7741a61756c11ba185765317e94455fb1bdb035e",
+    "Scripts/Runtime/inventory-upstream-dependencies.mjs": "98b5dad765cafb49995648025183c11a0926b6a94093d469b009794622d925c6",
+    "Scripts/Runtime/upstream-sources.json": "1da828b4bbd015d826d1c842bb90daf061fa5f777353f4b63614036716c85cb3"
+  }
+}

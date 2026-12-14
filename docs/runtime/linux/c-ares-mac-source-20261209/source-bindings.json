@@ -1,0 +1,74 @@
+{
+  "baseCaptureUTC": "2026-12-09T18:08:31.770535+00:00",
+  "correctedHDRSource": {
+    "bytes": 31077,
+    "gitBlobID": "850b9926b78bb9860a6103cc5ac5a919d6dee4d3",
+    "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/collect_hdrhistogram_c_source.py",
+    "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+  },
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "futureOriginalOuter": {
+    "bytes": 4355,
+    "prepared": false,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "immediateTemplate": {
+    "bytes": 30884,
+    "gitBlobID": "d12038fe633b008a9338f36f1866743e4ec43bdd",
+    "gitCommit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+    "path": "docs/runtime/linux/libpsl-mac-source-20261209/collect_libpsl_source.py",
+    "sha256": "ad2b56857beb26dc9fe35f0531c021874e18ddcd790d90a1b4b9dd64d4286146"
+  },
+  "immediateTemplatePeer": {
+    "bytes": 19456,
+    "gitBlobID": "e468fd23d45a279c46e670b87924dbcada7b924b",
+    "path": "/Users/m1/builds/hanlin-linux-libpsl-mac-source-peer-ff770f81/public/libpsl-mac-source-review.json",
+    "sha256": "c17831e61da27ca7be3ba476ce34c0b28a6aa3ca140d9f81dfde008f7cd8c7f8"
+  },
+  "noPrivateSourceAncestorImported": true,
+  "originalFixed32Map": {
+    "bytes": 201015,
+    "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+    "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+  },
+  "originalLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "originalMapBuilddirAndRootPreserved": {
+    "builddir": [],
+    "rootCandidate": null
+  },
+  "originalUNIT7Source": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "rootOwnsIndependentPeerAdmissionAndDispatch": true,
+  "runtimeReferenceBindings": {
+    "bytes": 2692,
+    "gitBlobID": "b48117319582ecfbc21f957b697b7457f16903ba",
+    "sha256": "fabc4c0c2585e20ff13dab6d6f40928e1842b4bef69ffef891d4cefc28164706"
+  },
+  "schema": 1,
+  "selectedMapRow": {
+    "declaredSHA512": "f4be5818d14cec48e96cc66d3f7dea3de60e3ae3d990972cf2e055140ad995a3bbf38f2a6ffd5c671f04b5f105f28ef022af721477a2d126be0803355c7c297a",
+    "filename": "c-ares-1.34.9.tar.gz",
+    "originPackage": "c-ares"
+  },
+  "sourceBaseCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c"
+}

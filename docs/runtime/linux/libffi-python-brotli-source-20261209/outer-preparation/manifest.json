@@ -1,0 +1,73 @@
+{
+  "expectedCleanSourceCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "files": [
+    {
+      "bytes": 2164,
+      "path": "README.md",
+      "sha256": "3b49761aeb525db6ada54e593a09dff1e78f3514c0bb5b69ccd71eaed9e546d0"
+    },
+    {
+      "bytes": 4008,
+      "path": "brotli-dispatch-delta.patch",
+      "sha256": "876a354542a9b858fa86fb9604db1985382b20cd74e97e2a58367023c9d0f595"
+    },
+    {
+      "bytes": 4166,
+      "path": "brotli-dispatch.py",
+      "sha256": "e27983ffa4b85962ecd055a95c878b321e987b64835de171bd76c441760f7e28"
+    },
+    {
+      "bytes": 4323,
+      "path": "brotli-identity-proof.json",
+      "sha256": "5f675f716b25d32c4c5fb2d37f2849af96eb9b452fc72d6b35b17a9fe3c61db8"
+    },
+    {
+      "bytes": 4008,
+      "path": "libffi-dispatch-delta.patch",
+      "sha256": "047199ba12306260b97e3da85c7b8387a6cd5870f87fe10d48d3d5df38e2a22b"
+    },
+    {
+      "bytes": 4166,
+      "path": "libffi-dispatch.py",
+      "sha256": "2eed7bb934ce5ee34eec10720d2d28dce0c8b014bc4cd0e54f6c729219a103b4"
+    },
+    {
+      "bytes": 4323,
+      "path": "libffi-identity-proof.json",
+      "sha256": "5f8e9125a6c46870b34823409e10e3e6b11c646777d624e788bb696539dc6899"
+    },
+    {
+      "bytes": 4117,
+      "path": "original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 5537,
+      "path": "preparation.json",
+      "sha256": "0350520755f2e7f51bf1620b64f006034f9f1e0638a69251eaf5ac35283a8f98"
+    },
+    {
+      "bytes": 12405,
+      "path": "prepare_outers.py",
+      "sha256": "8ea24f9a57ac329148b2c24271174b9d3a5d71ee6ea65cbae48bbbebbe540e57"
+    },
+    {
+      "bytes": 4014,
+      "path": "python3-dispatch-delta.patch",
+      "sha256": "1adc8cce43ca0666c3d3292d2713b2a7e6b9ae43d079a3bf1540129b0d2ee4f8"
+    },
+    {
+      "bytes": 4171,
+      "path": "python3-dispatch.py",
+      "sha256": "8cfcafe0ed02d310893bcd30d65a2d822ba1765d2d12d294230a71a94345cc02"
+    },
+    {
+      "bytes": 4334,
+      "path": "python3-identity-proof.json",
+      "sha256": "6894f1534cb8454eb9817e82f4413cc74c06d0276b746841cf7ec495bcac7e39"
+    }
+  ],
+  "purpose": "Three prepared exact original outers, identity-only changes, actual NOT_RUN",
+  "reviewFileIsAnExternalRootPrerequisite": "/Users/m1/builds/hanlin-linux-runtime-local-root-source-review-ff770f81/source-review.json",
+  "schema": 1
+}

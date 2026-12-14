@@ -1,0 +1,16 @@
+{
+  "observedAtUTC": "2026-12-08T11:11:45.508926+00:00",
+  "run": 48045992874,
+  "job": 147407201394,
+  "producerOutcome": "success",
+  "stageAcceptance": "FAILED",
+  "cause": "Pinned e2fsprogs1.47.4 uses NOTICE and lib/uuid/COPYING, not a top-level COPYING file",
+  "verifiedArchiveSHA256": "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b",
+  "actualNoticeMembers": [
+    "e2fsprogs-1.47.4/NOTICE",
+    "e2fsprogs-1.47.4/lib/uuid/COPYING"
+  ],
+  "fix": "Retain both actual notices; keep generated outputs in failed receipts without accepting the stage",
+  "upstreamSourceModified": false,
+  "productionAcceptance": false
+}

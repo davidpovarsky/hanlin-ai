@@ -1,0 +1,54 @@
+{
+  "collectorAndPlanUnchanged": true,
+  "correctedReference": {
+    "bytes": 201015,
+    "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "gitObjectType": "blob",
+    "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+    "runtimeGitDependency": false,
+    "sameByteQualifiedMapRetainedSeparately": true,
+    "selectedJSONPath": [
+      "rows",
+      26
+    ],
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+    "sourceBaseCommitPathQualifiedAgainstSavedBytes": true
+  },
+  "finding": "The originalFixed32Map.gitCommit value was actually the map blob ID, not an unavailable historical commit.",
+  "immutableParent": "03aa8b886f4fa83816e0b6dbd0a3e6c423b20daf",
+  "newCustodyRows": 0,
+  "noOriginalMapReconstruction": true,
+  "noTargetImportsTestsRequestsOrArchiveOperations": true,
+  "originalMisclassifiedReference": {
+    "bytes": 201015,
+    "gitCommit": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+    "historicalAuthorCommitPresenceInCurrentDonorNotAssumed": true,
+    "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+    "runtimeGitDependency": false,
+    "sameByteQualifiedMapRetainedSeparately": true,
+    "selectedJSONPath": [
+      "rows",
+      26
+    ],
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+  },
+  "qualification": {
+    "bytes": 201015,
+    "commitPathResolvedLocally": true,
+    "commitTypeQualifiedLocally": true,
+    "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "gitObjectType": "blob",
+    "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+    "profile": "simdjson",
+    "runtimeGitDependency": false,
+    "savedMapBytesMatchGitBlobIdentity": true,
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+  },
+  "rootInitialHandoffMisclassificationPreserved": true,
+  "runtimeAuthorityBindingsUnchanged": true,
+  "sameOriginalMapBytesAndSHA256": true,
+  "schema": 1,
+  "status": "SOURCE_METADATA_ONLY_PROVENANCE_CORRECTION_PENDING_INDEPENDENT_PEER"
+}

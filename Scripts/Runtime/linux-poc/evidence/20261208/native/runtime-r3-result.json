@@ -1,0 +1,22 @@
+{
+  "phase": "network_only",
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/receipts/runtime-time.log",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/guest-root",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/host-fixture",
+    "network_only"
+  ],
+  "exit": 0,
+  "timed_out": false,
+  "duration_seconds": 1.9273228645324707,
+  "free_after": 9304866816,
+  "binary_sha256": "8cfdacb7fb5af1c34eeb256646153c9bed1128de0e5ee38b5123e53106ca3460",
+  "stdout": "{\"at\":\"2026-12-08T10:23:59Z\",\"check\":\"jitless\",\"enabled\":false,\"prepared\":false,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:23:59Z\",\"check\":\"rootfs\",\"seconds\":0.00022566700000000001,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:23:59Z\",\"check\":\"native_boot\",\"device_kind\":\"macOS_host_not_iOS\",\"kernel_mode\":\"native\",\"seconds\":0.21360145899999999,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:24:00Z\",\"check\":\"guest_loopback\",\"host_forwarding_enabled\":false,\"output\":\"LOOPBACK_OK\\r\\n\",\"status\":\"passed\",\"termination\":\"exited(0)\"}\n{\"at\":\"2026-12-08T10:24:00Z\",\"check\":\"shutdown\",\"seconds\":0.013641500000000001,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:24:00Z\",\"check\":\"poc\",\"g0\":\"blocked_external_license_model\",\"g1\":\"incomplete_physical_device_and_rebuild\",\"not_claimed\":[\"Hanlin integration\",\"iOS device acceptance\",\"source rebuild reproducibility\",\"performance comparison\",\"separate stdout stderr\",\"outbound network policy\"],\"status\":\"passed\"}\n",
+  "stderr": "",
+  "time": "        1.84 real         0.07 user         0.04 sys\n           189530112  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               11520  page reclaims\n                 479  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  25  messages sent\n                  31  messages received\n                  22  signals received\n                  43  voluntary context switches\n                1283  involuntary context switches\n           703523423  instructions retired\n           362748174  cycles elapsed\n           161367048  peak memory footprint\n"
+}

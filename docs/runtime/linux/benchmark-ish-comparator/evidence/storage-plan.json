@@ -1,0 +1,15 @@
+{
+  "args": [
+    "/Users/m1/.local/bin/mac-storage",
+    "plan",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+    "--project",
+    "Hanlin AI",
+    "--profile",
+    "incremental"
+  ],
+  "code": 0,
+  "stdout": "{\n  \"workspace\": \"/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81\",\n  \"workspace_lock_key\": \"13274d6edee3275766ec9ad1.workspace.lock\",\n  \"project\": \"Hanlin AI\",\n  \"profile\": \"incremental\",\n  \"job_key\": \"7477e8298907badd7e228d94\",\n  \"package_key\": \"36f2aff5280573588997e232\",\n  \"derived\": \"/Users/m1/caches/managed/derived/7477e8298907badd7e228d94\",\n  \"sources\": \"/Users/m1/caches/managed/sources/7477e8298907badd7e228d94\",\n  \"packages\": \"/Users/m1/caches/managed/packages/36f2aff5280573588997e232\"\n}\n",
+  "stderr": ""
+}

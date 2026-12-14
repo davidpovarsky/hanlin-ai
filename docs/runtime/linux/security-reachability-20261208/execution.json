@@ -1,0 +1,122 @@
+{
+  "analysisGoArchive": {
+    "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+    "sizeBytes": 68231011
+  },
+  "analysisGoExecutable": {
+    "sha256": "d4f87582b3289f95d5913feeda16a0682e6ec9ac37b48a600b32b00fb58b1b81",
+    "sizeBytes": 16190880
+  },
+  "analysisGoVersion": "go1.27.4",
+  "concurrentWork": "Mac1 soak PID3342 owned by /root/upstream_gate; analysis command windows retained separately",
+  "distributionAllowed": false,
+  "finishedAtUTC": "2026-12-08T11:58:40.700739+00:00",
+  "goBuildInfoResult": {
+    "artifacts": {
+      "poc-go-build-info.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sizeBytes": 0
+      },
+      "poc-go-build-info.stdout": {
+        "sha256": "fa8743dee305808bc0cc45a70349442613d25f4414c386bf78250ebf91792509",
+        "sizeBytes": 1133
+      },
+      "poc-go-build-info.time": {
+        "sha256": "8cdcb1267835dc65f12d05ba5e484416a328524adad0964e0cc7e1c348f35771",
+        "sizeBytes": 777
+      }
+    },
+    "command": [
+      "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/toolchain/go/bin/go",
+      "version",
+      "-m",
+      "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/HanlinLinuxUpstreamPOC"
+    ],
+    "compilerParallelism": 2,
+    "durationSeconds": 0.0515987090000003,
+    "finishedAtUTC": "2026-12-08T11:58:40.176673+00:00",
+    "nice": 10,
+    "returnCode": 0,
+    "startedAtUTC": "2026-12-08T11:58:40.125109+00:00",
+    "timedOut": false
+  },
+  "limitation": "JSON exit zero is not vulnerability clearance. Binary mode cannot prove call reachability; any module-only fallback must remain explicit. This audit does not assess the guest kernel/rootfs, C/C++, Apple SDK, product permission boundaries or physical devices.",
+  "originalAdvisoryCount": 32,
+  "originalAdvisoryInputs": {
+    "sha256": "a1c37c9f44149b29754f41fa3bdb70fd8df8ae8d4e70d4ba7092f525fbc72bb5",
+    "sizeBytes": 9845
+  },
+  "originalAdvisorySummary": {
+    "sha256": "1bb3afc31f96e90b0167b826d34b0bb4787d2730c2719f50a6043266cff9445f",
+    "sizeBytes": 39297
+  },
+  "originalProducerGoVersion": "go1.26.8",
+  "pocArchive": {
+    "member": "closed-canonical-poc-414127e4b/bin/HanlinLinuxUpstreamPOC",
+    "path": "/Users/m1/builds/hanlin-linux-poc-ff770f81/restored-canonical-poc-414127e4b.zip",
+    "sha256": "22569f11eedce5ecd607a69763d99e2871c847d6b8ede364b6685e989fe8cb22"
+  },
+  "pocExecutable": {
+    "sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+    "sizeBytes": 34875528
+  },
+  "pocExecuted": false,
+  "producerPinsChanged": false,
+  "reusedVerifiedAnalysisDownload": true,
+  "scanResult": {
+    "artifacts": {
+      "govulncheck-binary.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sizeBytes": 0
+      },
+      "govulncheck-binary.stdout": {
+        "sha256": "ef1a6b7b125ec82e2aeda800e46e9c3a8da5e54512a6451f84ad62abf509d5d2",
+        "sizeBytes": 991163
+      },
+      "govulncheck-binary.time": {
+        "sha256": "2ef1664dc79fe380e75a0facb4ca61221604a6a61f3a4faec96899901116570e",
+        "sizeBytes": 777
+      }
+    },
+    "command": [
+      "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/bin/govulncheck",
+      "-mode=binary",
+      "-format=json",
+      "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/HanlinLinuxUpstreamPOC"
+    ],
+    "compilerParallelism": 2,
+    "durationSeconds": 0.5053958750000014,
+    "finishedAtUTC": "2026-12-08T11:58:40.682564+00:00",
+    "nice": 10,
+    "returnCode": 0,
+    "startedAtUTC": "2026-12-08T11:58:40.177204+00:00",
+    "timedOut": false
+  },
+  "scannerCommit": "ef4cb2f7cae47fe3e21fc596455f694951867b29",
+  "scannerExecutable": {
+    "sha256": "b121fa7427827d022ae17df1968891a3afb165096fab99992c979ecea2a5cc15",
+    "sizeBytes": 15205426
+  },
+  "scannerModule": {
+    "goModSum": "h1:kNpckBWtSQiR+USd0ZgdhJCCWf/ZXOl1+n3Wybcj8eE=",
+    "goSum": "h1:W/Im35AGknunDiqBysVe9VoMfaeTJE7lptrD+1s//aE=",
+    "origin": {
+      "Hash": "ef4cb2f7cae47fe3e21fc596455f694951867b29",
+      "Ref": "refs/tags/v1.10.0",
+      "URL": "https://go.googlesource.com/vuln",
+      "VCS": "git"
+    },
+    "path": "golang.org/x/vuln",
+    "version": "v1.10.0",
+    "zip": {
+      "sha256": "827b93b9881eb0d66dd9e77433edeec6cde026bf25a58e30046b3afcb4058298",
+      "sizeBytes": 872023
+    }
+  },
+  "scannerVersion": "v1.10.0",
+  "schemaVersion": 1,
+  "scope": "Pinned official govulncheck binary symbol inspection of the exact closed R5 POC executable; no source call graph or exploit claim",
+  "securityAcceptance": false,
+  "startedAtUTC": "2026-12-08T11:58:24.916279+00:00",
+  "status": "SCAN_COMPLETED_REQUIRES_FINDING_REVIEW"
+}

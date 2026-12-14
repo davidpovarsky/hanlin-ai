@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-08T14:45:12.491318+00:00",
+  "capacityPlanSHA256": "cf91ae39cfae115c58b14c265ad12bcea9a155a4f9192c4d4836f1523466249d",
+  "sixGiBReserveInterpretation": {
+    "operatingSystemCushionBytes": 2147483648,
+    "otherOwnersUnreservedGrowthCushionBytes": 4294967296
+  },
+  "knownPeerAdditionalReservationBytes": 2147483648,
+  "knownPeer": "upstream_gate source-mode govulncheck <=360s; actual current start window supplied separately",
+  "otherOwners": "No claim that Lorvex/GSD have zero remaining growth. Their caches and processes are not touched. SixGiB reserve is conservative residual headroom, not a reservation imposed on those owners; falling below it causes only this owned run to stop safely.",
+  "policy": "No process-count or load-average admission gate. Final live disk/memory/swap snapshot required before the single dispatch; preserve prior estimates as estimates, not measurements of0804."
+}

@@ -1,0 +1,187 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "PAXCommentAuthenticatesRevision": false,
+  "acceptedIdentity": [
+    "ada",
+    "ada-4.1.1.tar.gz",
+    "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+  ],
+  "actualGETAttempts": 0,
+  "archiveBodyOpenedOrHashedOrReparsedDuringIntake": false,
+  "archiveIdentity": {
+    "bytes": 624569,
+    "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+    "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+  },
+  "buildInputCompletenessAccepted": false,
+  "closedOuterPeerSHA256": "63821f57bd8b237ba3c55e25e792754892dabe3529de9d107f5fb7ce24628af2",
+  "closedSourcePeerSHA256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2",
+  "completeCorrespondingSource": false,
+  "completeNoticeInventory": false,
+  "currentAcceptedCustody": 238,
+  "custodyAfter": 238,
+  "custodyBefore": 237,
+  "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+  "derivedMappingsVerifiedByIndependentPeer": 14,
+  "distributionAllowed": false,
+  "exactPublicTextCopies": 3,
+  "exactPublicTextCopyBytes": 61382,
+  "files": [
+    {
+      "bytes": 14366,
+      "origin": {
+        "peerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+        "safeIndependentResultPeerFile": "ada-retained-notice-result-review.json"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/ada-retained-notice-result-review.json",
+      "sha256": "b1f71f4280ff40f045f0338f6aab3b4fa0f786ba6c8732ba101105862e907e37"
+    },
+    {
+      "bytes": 48969,
+      "origin": {
+        "peerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+        "safeIndependentResultPeerFile": "capture/members.jsonl"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/capture/members.jsonl",
+      "sha256": "e8e3883fec0ea57d8782043669a0a285d375f1314b89c0e05ef297b5b514d1f1"
+    },
+    {
+      "bytes": 11342,
+      "origin": {
+        "peerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+        "safeIndependentResultPeerFile": "capture/notice-text/0000.txt"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/capture/notice-text/0000.txt",
+      "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f"
+    },
+    {
+      "bytes": 1071,
+      "origin": {
+        "peerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+        "safeIndependentResultPeerFile": "capture/notice-text/0001.txt"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/capture/notice-text/0001.txt",
+      "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160"
+    },
+    {
+      "bytes": 1167,
+      "origin": {
+        "peerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+        "safeIndependentResultPeerFile": "manifest.json"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/manifest.json",
+      "sha256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5"
+    },
+    {
+      "bytes": 16205,
+      "origin": {
+        "peerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+        "safeIndependentResultPeerFile": "outcome.json"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/outcome.json",
+      "sha256": "2102199115cd9bd5381839116b6645da401486d9ab1b7cf3f282c1feca5106bc"
+    },
+    {
+      "bytes": 58421,
+      "origin": {
+        "peerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+        "safeIndependentResultPeerFile": "provenance-mapping.json"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-results-20261209/provenance-mapping.json",
+      "sha256": "d02927d14be020b922dcfb239f81f8052c37ef550e8d99740112bda1955f7f8a"
+    }
+  ],
+  "full237Or238IdentitySetReconstructed": false,
+  "full238IdentityDigestRecomputed": false,
+  "fullAncestorIntake": false,
+  "historical237BaselinePendingAndNotRunLabelsPreserved": true,
+  "independentResultReviewManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+  "independentResultReviewSHA256": "b1f71f4280ff40f045f0338f6aab3b4fa0f786ba6c8732ba101105862e907e37",
+  "legalClearance": false,
+  "networkCollectorInvoked": false,
+  "newDistinctCustodyRows": 1,
+  "noticeInventoryComplete": false,
+  "original1935SelectorAnd39CIInputsAndFiveProductScopesUnchanged": true,
+  "originalElapsedTokens": [
+    {
+      "numberKind": "number",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceRecord": "outerResult",
+      "sourceSHA256": "b531556b209c0cd3a413465c928d8c6546515e01c0780b72e4ebe72e225ca327",
+      "token": "0.640835709",
+      "utf8ByteEndExclusive": 953,
+      "utf8ByteStartInclusive": 942
+    },
+    {
+      "numberKind": "number",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceRecord": "receipt",
+      "sourceSHA256": "0aeb678834868fdf345b860b86e945e75506e4c5fa411dc5251c6b6b58bffb36",
+      "token": "0.267346083",
+      "utf8ByteEndExclusive": 373,
+      "utf8ByteStartInclusive": 362
+    },
+    {
+      "numberKind": "number",
+      "sourceJSONPointer": "/workElapsedSeconds",
+      "sourceRecord": "receipt",
+      "sourceSHA256": "0aeb678834868fdf345b860b86e945e75506e4c5fa411dc5251c6b6b58bffb36",
+      "token": "0.267143708",
+      "utf8ByteEndExclusive": 7592,
+      "utf8ByteStartInclusive": 7581
+    }
+  ],
+  "originalFirstFailedReceiptSHA256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7",
+  "originalFirstFailureCustodyAddition": 0,
+  "originalJSONNumberTokensPrivatelyVerifiedByIndependentPeer": 264,
+  "originalOperationOrSourceAuditRepeated": false,
+  "originalPhysicalClosureBytes": 709,
+  "originalPhysicalClosureSHA256": "71f5224dffeca98024fcc9fb7e836ac7f6d6300904c5b116491d43c23b792eb1",
+  "originalR1NoDispatchPreserved": true,
+  "originalReceiptBytes": 7652,
+  "originalReceiptSHA256": "0aeb678834868fdf345b860b86e945e75506e4c5fa411dc5251c6b6b58bffb36",
+  "parentRootCommit": "a6e8dcc9c3fad9b6b97448a0389a64cdce7056c7",
+  "payloadBytes": 151541,
+  "payloadFiles": 7,
+  "previousCurrentCustodyObservationSHA256": "57051f5ca9a20c7d33b700e6831551dc86753ebe04942b1a3906eb476113e166",
+  "previousCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "previousCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "previousG0ReasonSHA256": "7e2c81fe48370b950695b14559ef1417d49cc33ebb5232ef46d945dc5b6674fe",
+  "priorAcceptedLocalPatchAdditionalCount": 0,
+  "priorAcceptedLocalPatchExcluded": [
+    "ada",
+    "use-any-simdjson-version.patch",
+    "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0"
+  ],
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "publicExactElapsedNumberTokens": 3,
+  "rawOperationalRecordsAndArchiveExcluded": true,
+  "redirectsFollowed": 0,
+  "resultContainer": "STANDALONE_CLOSED_SAFE_RESULT_PEER_BUNDLE_NO_DONOR_GIT_COMMIT",
+  "retainedInputBeforeAfterEqualityScope": "Two saved observations; no exclusive lease or absence-of-intermediate-write claim.",
+  "retainedMemberRows": 244,
+  "retainedNoticeBytes": 12413,
+  "retainedNoticeFiles": 2,
+  "retainedUTC": "2026-12-09T19:49:36.528920+00:00",
+  "retries": 0,
+  "rootReadSafeMetadataAndIndependentPeer": true,
+  "runtimeAcceptance": false,
+  "safeResultAndPeerFiles": 7,
+  "safeResultAndPeerFreezeSHA256": "6bb3ee36a2071f7207477a041375cf8c040e16795dde7469fd64e5dc64b81f35",
+  "safeResultAndPeerManifestSHA256": "285120bf599bdd1b7af54fdc425b2a93259d64c38d2283ad59e503d12d8321f5",
+  "schema": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "sourceCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+  "sourceOwnerWorktreeModified": false,
+  "sourceProfileAndClosedSourcePeerSingleRowScopeReused": true,
+  "sourceToInstalledBuildCorrespondence": false,
+  "status": "ORIGINAL_ADA_RETAINED_ARCHIVE_SINGLE_ADDITIVE_CUSTODY_ACCEPTED",
+  "totalLiteralRows": 266,
+  "typedMappingsVerifiedByIndependentPeer": 201,
+  "unresolved": 28,
+  "unresolvedBefore": 29
+}

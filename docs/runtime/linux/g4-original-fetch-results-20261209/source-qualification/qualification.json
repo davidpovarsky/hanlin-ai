@@ -1,0 +1,335 @@
+{
+  "acceptance": {
+    "G4Complete": false,
+    "SwiftBrokerAccepted": false,
+    "bothAppsAccepted": false,
+    "embeddedNodeMobileAccepted": false,
+    "exactNode2450Accepted": false,
+    "performanceOrRoutingAccepted": false,
+    "physicalMatrixRowsExecuted": false,
+    "runtimePassed": false,
+    "securityOrG0Approved": false
+  },
+  "availability": {
+    "basis": "Closed 162-file staging manifest and accepted original166-dependency installation; no live staging or package import probe.",
+    "currentFilesystemAvailabilityNotRechecked": true,
+    "declaredDirectDependencyRows": {
+      "data-uri-to-buffer": {
+        "engines": {
+          "node": ">= 12"
+        },
+        "integrity": "sha512-0R9ikRb668HB7QDxT1vkpuUBtqc53YyAwMwGeUFKRojY/NWKvdZ+9UYtRfGmhqNbRkTSVpMbmyhXipFFv2cb/A==",
+        "license": "MIT",
+        "resolved": "https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-4.0.1.tgz",
+        "version": "4.0.1"
+      },
+      "fetch-blob": {
+        "dependencies": {
+          "node-domexception": "^1.0.0",
+          "web-streams-polyfill": "^3.0.3"
+        },
+        "engines": {
+          "node": "^12.20 || >= 14.13"
+        },
+        "funding": [
+          {
+            "type": "github",
+            "url": "https://github.com/sponsors/jimmywarting"
+          },
+          {
+            "type": "paypal",
+            "url": "https://paypal.me/jimmywarting"
+          }
+        ],
+        "integrity": "sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==",
+        "license": "MIT",
+        "resolved": "https://registry.npmjs.org/fetch-blob/-/fetch-blob-3.2.0.tgz",
+        "version": "3.2.0"
+      },
+      "formdata-polyfill": {
+        "dependencies": {
+          "fetch-blob": "^3.1.2"
+        },
+        "engines": {
+          "node": ">=12.20.0"
+        },
+        "integrity": "sha512-buewHzMvYL29jdeQTVILecSaZKnt/RJWjoZCF5OW60Z67/GmSLBkOFM7qh1PI3zFNtJbaZL5eQu1vLfazOwj4g==",
+        "license": "MIT",
+        "resolved": "https://registry.npmjs.org/formdata-polyfill/-/formdata-polyfill-4.0.10.tgz",
+        "version": "4.0.10"
+      }
+    },
+    "declaredNodeFetch": {
+      "dependencies": {
+        "data-uri-to-buffer": "^4.0.0",
+        "fetch-blob": "^3.1.4",
+        "formdata-polyfill": "^4.0.10"
+      },
+      "engines": {
+        "node": "^12.20.0 || ^14.13.1 || >=16.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/node-fetch"
+      },
+      "integrity": "sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==",
+      "license": "MIT",
+      "resolved": "https://registry.npmjs.org/node-fetch/-/node-fetch-3.3.2.tgz",
+      "version": "3.3.2"
+    },
+    "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+    "moduleBodiesNotFetchedOrImported": true,
+    "originalLockedInstallSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+    "selectedManifestRecords": [
+      {
+        "bytes": 4278,
+        "gitID": "0bf084f5572e0f6791c8262d403f7b69c2222a93",
+        "gitMode": "100644",
+        "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/Tests/Fixtures/fetch-compatibility-probe.mjs"
+      },
+      {
+        "bytes": 1048,
+        "gitID": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+        "gitMode": "100644",
+        "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/Tests/fetch-compatibility.test.mjs"
+      },
+      {
+        "bytes": 2341,
+        "gitID": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc",
+        "gitMode": "100644",
+        "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/fetch-compatibility.mjs"
+      },
+      {
+        "bytes": 74848,
+        "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+        "gitMode": "100644",
+        "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/package-lock.json"
+      },
+      {
+        "bytes": 816,
+        "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "gitMode": "100644",
+        "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/package.json"
+      }
+    ],
+    "sourceLock": {
+      "bytes": 74848,
+      "gitBlobID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+      "revision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4"
+    },
+    "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+    "stageManifest": {
+      "bytes": 71780,
+      "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+    }
+  },
+  "behavior": [
+    {
+      "meaning": "Checks original module transport-selection exports against actual WebAssembly availability in this desktop test-runner process. It does not force or assume a particular parent-process branch.",
+      "name": "Fetch transport follows actual WebAssembly availability"
+    },
+    {
+      "meaning": "Uses original execFile(process.execPath, ['--jitless', original probe]) with 15000ms timeout. Successful probe JSON must report passed=true, webAssemblyAvailable=false and exactly11 listed contracts. The probe preserves the original Request/Response/Headers/FormData/File/Blob identities and uses the existing node-fetch transport through the original compatibility module.",
+      "name": "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort"
+    }
+  ],
+  "countSemantics": "Two top-level Node tests; the eleven named probe contracts are assertions within the second test, not eleven additional independently measured tests.",
+  "disposition": "ONE_ORDINARY_ORIGINAL_FETCH_GROUP_SOURCE_QUALIFIED_FOR_ROOT_REVIEW",
+  "evidenceLimits": [
+    "Actual contract data are asserted inside the original probe; the parent test parses its result but does not print the complete successful probe JSON. A future TAP pass supports those exact bound assertions, not a separately retained HTTP packet trace.",
+    "Success and all cleanup outcomes remain NOT_RUN in this preparation.",
+    "The physical iPad matrix remains unchanged; no performance, device, embedded-engine or product result follows from this source qualification."
+  ],
+  "finiteOriginalRunDesign": {
+    "callerCancellationSeconds": 200,
+    "commandSeconds": 180,
+    "existingInvocationBaselineSHA256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62",
+    "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "maximumOwnedAllocatedBytes": 2147483648,
+    "maximumOwnedGroupRSSBytes": 4294967296,
+    "maximumRawLogBytes": 33554432,
+    "minimumRuntimeHostFreeDiskBytes": 6442450944,
+    "minimumRuntimeMemoryPressureFreePercent": 20,
+    "noIdleOrJobCountGate": true,
+    "observerJoinLimit": "No hard16-second filesystem accounting/observer-completion guarantee is asserted.",
+    "originalChildTimeoutMilliseconds": 15000,
+    "originalInitialFreeDiskBytes": 8589934592,
+    "originalInitialMemoryPressureFreePercent": 40,
+    "originalTestTimeoutMilliseconds": 20000,
+    "outerSeconds": 240,
+    "sourceAndLockBeforeAfterGuardUnchanged": true
+  },
+  "fixtureNetwork": {
+    "OSNetworkIsolationClaim": false,
+    "cleanup": "Original finally invokes server.closeAllConnections() then awaits server.close(). Original child execFile completion/timeout and shared owned-process guard remain; no new service or controller.",
+    "externalRequestNeededByInspectedFixture": false,
+    "ownedServer": "http.createServer; server.listen(0, '127.0.0.1')",
+    "registryOrArtifactDownload": false,
+    "relativeRedirectOnly": true,
+    "routes": [
+      "/echo",
+      "/redirect",
+      "/slow",
+      "/empty",
+      "/compressed",
+      "/missing",
+      "/stream"
+    ],
+    "slowRequestAbortMilliseconds": 100
+  },
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "namedProbeContracts": [
+    "GET",
+    "Request POST Unicode",
+    "redirect",
+    "HTTP error",
+    "ReadableStream",
+    "clone",
+    "gzip",
+    "multipart File",
+    "abort",
+    "HEAD",
+    "204"
+  ],
+  "nextRootDecision": {
+    "actualInvocationPrepared": false,
+    "automaticRetry": false,
+    "firstFailureTerminal": true,
+    "freshInputCapacityOwnershipChecksNeeded": true,
+    "newSourceOrTransportFallback": false,
+    "requiresSeparateAuthorization": true,
+    "smallOriginalInvocationAdaptationRequired": "Change only operation identity/fresh work/stem and selected source-qualification profile in the existing closed invocation. Keep its guard, source/lock/binary bindings and expected two exact names. No name filter and no MCP ordering evidence hook."
+  },
+  "ordinaryScope": "Benign local HTTP/Web API behavior with nonce and Unicode data. No vulnerability/exploit fixture or payload, fuzzing, security reproduction, external device or external service is selected.",
+  "originalHostRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "preparation": {
+    "helperImports": 0,
+    "nativeOrProcessOrDeviceProbes": 0,
+    "newNetworkQueries": 0,
+    "originalFixtureAlternativeRead": "portable-shell.test.mjs was inspected but not selected; no extra group is proposed.",
+    "rootMutation": false,
+    "sourceReadsOnly": true,
+    "tests": 0
+  },
+  "previousCoverage": {
+    "eventStreamResultReview": {
+      "bytes": 10349,
+      "path": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/review.json",
+      "sha256": "f0b9b7c9eb88d6a4a00ce5721a86723403f6dd81d27ee63d9229d5be8bb475ad"
+    },
+    "excludedReplay": [
+      "13 prior lifecycle/MCP/TypeScript/CLI tests",
+      "2 completed MCP event-stream lifetime tests",
+      "70 native/VMM invocations",
+      "ordinary seven guest tools",
+      "0801 soak"
+    ],
+    "originalCommandGroups": 5,
+    "originalDesktopCases": 15,
+    "scope": "Absent from the five retained desktop command selections. Shared Fetch code may have been used indirectly by prior cases; no claim is made that it has never been exercised anywhere.",
+    "selectedPriorTestPaths": [
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/cli-entry-resolution.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-event-stream-lifetime.test.mjs"
+    ],
+    "thisFilePreviouslySelected": false
+  },
+  "rootCheckpoint": {
+    "basis": "Parent's closed event-stream result intake handoff; no new root/ref query.",
+    "revision": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb"
+  },
+  "schema": 1,
+  "selectedGroup": {
+    "actualWorkDirectoryCreatedOrProbed": false,
+    "bytes": 1048,
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/fetch-compatibility.test.mjs"
+    ],
+    "expectedPass": 2,
+    "expectedTopLevelTests": 2,
+    "file": "Tests/fetch-compatibility.test.mjs",
+    "gitBlobID": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+    "names": [
+      "Fetch transport follows actual WebAssembly availability",
+      "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort"
+    ],
+    "pattern": null,
+    "proposedStem": "g4-node-fetch-compatibility",
+    "proposedWorkDirectory": "/Users/m1/builds/hanlin-linux-g4-node-fetch-compatibility-ff770f81-r1",
+    "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+  },
+  "sourceBehaviorUnchanged": {
+    "childArguments": true,
+    "engineModule": true,
+    "fixture": true,
+    "globalWebAPIClasses": true,
+    "sharedGuard": true,
+    "unsupportedDispatcherCheck": "The original probe expects a TypeError when its supplied unsupported Undici dispatcher option is present; this is an ordinary API contract, not a security clearance."
+  },
+  "sourceFiles": [
+    {
+      "bytes": 1048,
+      "gitBlobID": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+      "hostRelativePath": "Tests/fetch-compatibility.test.mjs",
+      "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+      "revision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+      "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+    },
+    {
+      "bytes": 4278,
+      "gitBlobID": "0bf084f5572e0f6791c8262d403f7b69c2222a93",
+      "hostRelativePath": "Tests/Fixtures/fetch-compatibility-probe.mjs",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+      "revision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+      "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3"
+    },
+    {
+      "bytes": 2341,
+      "gitBlobID": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc",
+      "hostRelativePath": "fetch-compatibility.mjs",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+      "revision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483"
+    }
+  ],
+  "status": "NOT_RUN_SOURCE_ONLY",
+  "toolchain": {
+    "JITlessOutcome": "Unexecuted. If this exact binary does not meet the original probe's no-WebAssembly expectation, retain its first failure; do not substitute flags, transport or engine.",
+    "actualAvailableDesktopVersionFromClosedRecords": "24.22.1",
+    "childUsesSameProcessExecPath": true,
+    "exactDeclaredVersionAcceptance": false,
+    "manifestDeclaredVersion": "24.5.0",
+    "newToolchainProposed": false,
+    "nodePath": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329"
+  }
+}

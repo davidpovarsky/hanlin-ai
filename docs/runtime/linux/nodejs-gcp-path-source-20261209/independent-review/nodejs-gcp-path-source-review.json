@@ -1,0 +1,513 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "operationAuthorization": false,
+    "productAcceptance": false,
+    "runtimeAcceptance": false,
+    "securityClearance": false,
+    "sourceToBinaryProof": false
+  },
+  "artifactBoundary": {
+    "architectureMeaning": "Installed APK provenance only; no Node binary or ARM64 execution environment is moved by this source.",
+    "archiveFilename": "node-v26.13.1.tar.gz",
+    "declaredLengthIsNotRetainedBodyIdentity": true,
+    "expectedRootDirectory": "node-v26.13.1",
+    "expectedSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+    "installedArchitecture": "aarch64",
+    "installedVersion": "26.13.1-r1",
+    "oldFirstFailureRemainsFailed": true,
+    "origin": "nodejs",
+    "originalDeclaredLengthBytes": 128969415,
+    "priorAcceptedLocalRowsNotRecounted": 16,
+    "subtreeOrCommitArchiveSubstitutionAllowed": false,
+    "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz",
+    "wholeNodeReleaseArtifactPreserved": true
+  },
+  "baseline": {
+    "canonicalComparisonCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "canonicalSourceIntake": {
+      "bytes": 11524,
+      "gitBlobID": "090939ea54b008c29127480aee77ff0838edba91",
+      "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+      "path": "docs/runtime/linux/nodejs-archive-capacity-source-20261209/root-intake.json",
+      "sha256": "ecc7f96edeec65146efb393732b55e15cc23e89453474d55c56413f3f722f68a"
+    },
+    "closedPriorSourcePeer": {
+      "bytes": 20699,
+      "gitBlobID": "dc50867fa11ddd4d448e30c8310dee49e9d874c4",
+      "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+      "path": "docs/runtime/linux/nodejs-archive-capacity-source-20261209/independent-review/nodejs-archive-capacity-source-review.json",
+      "sha256": "afd046dbfb1344a9ce248a8549fa42e4ac6f86f5d8ea74709e00d8d3e0fad0c1"
+    },
+    "originalCapacitySourceCommit": "6eebac080d0b3cb4121200bb76d979feca687bf5",
+    "originalCollector": {
+      "bytes": 35296,
+      "gitBlobID": "6d45ffb25eaa7891119638bf403ade13e3776294",
+      "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+      "gitPath": "docs/runtime/linux/nodejs-archive-capacity-source-20261209/collect_nodejs_source.py",
+      "sha256": "a7911bba39e342d6a898ad445c407ae52cfb0ba1d280ab8bde95c1f1765c9ed8"
+    },
+    "originalPlan": {
+      "bytes": 13741,
+      "gitBlobID": "a1e18e555a74a10c53059d2c6100b7509a5df15f",
+      "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+      "gitPath": "docs/runtime/linux/nodejs-archive-capacity-source-20261209/plan.json",
+      "sha256": "dce2d4a76a2e4c6ac0d3f15728775e3085ef401947d41349c1c647e3847e51e5"
+    },
+    "referenceBindings": {
+      "bytes": 2567,
+      "gitBlobID": "25ab5575d88ce046a75944c93bc6eae8fcb7107a",
+      "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+      "gitPath": "docs/runtime/linux/nodejs-archive-capacity-source-20261209/reference-bindings.json",
+      "sha256": "a7060bf9f117401840bc802796de41368cd9ff79226fbae1343ad18c45931b00"
+    }
+  },
+  "bounds": {
+    "aggregateNoticeMiB": 4,
+    "automaticCapacityExpansion": false,
+    "capacityAndRuntimeNotObserved": true,
+    "componentDesignMiB": 1708,
+    "compressedMiB": 160,
+    "expandedMiB": 1536,
+    "freeMarginMiB": 64,
+    "inventoryMiB": 8,
+    "maximumGETAttempts": 1,
+    "maximumHeadersAndLogicalMembersEach": 10000,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumRedirects": 0,
+    "ownPlusMarginMiB": 1856,
+    "ownedDesignHeadroomMiB": 84,
+    "ownedMiB": 1792,
+    "requestSeconds": 120,
+    "retries": 0,
+    "totalCollectorSeconds": 600,
+    "unknownLaterLimitFailureRemainsTerminal": true,
+    "workSeconds": 570
+  },
+  "conclusion": "No blocking source finding for exact05ad91b8. The four-literal GCP successor preserves the accepted original source and runtime plan contract. Source review is complete; transfer, capacity/owner admission, outer binding and any actual operation remain root-owned and unexecuted in this lane.",
+  "custody": {
+    "historicalAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+    "newRows": 0,
+    "noFreshAuthorityOrMembershipReconstruction": true,
+    "sourceCheckpointAccepted": 237,
+    "sourceCheckpointUnresolved": 29,
+    "totalRows": 266
+  },
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_GCP_PATH_SUCCESSOR",
+  "findings": [
+    {
+      "finding": "All nine UTF8 source blobs match the exact commit, worktree and declared byte identities. The manifest accounts for its eight payloads. The commit is a direct child of the declared canonical base and changes only the new prefix.",
+      "id": "FROZEN-NINE-FILE-BINDING",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "Forward application of four unique replacements reproduces all35,306 successor bytes. Their reverse reproduces all35,296 original bytes and original SHA256a7911bba. The retained1,501-byte unified delta exactly equals the independent diff.",
+      "id": "FOUR-LITERAL-INVERSE",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "Sixteen non-main definitions/classes and all imports are byte-identical. Main changes only the unit literal. The complete AST after four literal inverses is equal; string-normalized AST and every numeric/boolean constant are also equal.",
+      "id": "UNCHANGED-CONTROLS",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "All four literal lookup values were compared. URL, expectedSHA512 and referenceBindingsSHA256 remain exact; outputDirectory matches the fixed new output. The only other plan uses pass the object to unchanged collect() and retain it through the unchanged frozen-plan evidence write. That evidence becomes the new plan and is not mislabelled as byte-identical historical plan.",
+      "id": "RUNTIME-PLAN",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "The original13,741-byte capacity plan and2,567-byte reference-binding file are retained byte-identically. The unchanged authenticator preserves the original seven Git-bound inputs, installed aarch64 origin, complete17-row checksum universe and original release artifact. Sixteen accepted local inputs remain excluded from refetch and recount.",
+      "id": "INHERITED-INPUTS",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "The same fixed official nodejs.org release URL and exact recipe SHA512 remain. One GET, zero follows, zero retries, original120-second request and570/600-second collector bounds remain unchanged, as do archive/member/notice/path/storage guards. No new scheduler or collector framework was introduced.",
+      "id": "FINITE-BOUNDARIES",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "This path relocation grants no GCP resource allowance, operation or runtime acceptance. The source requires the full original Git authority locally and preserves fail-closed source/input checks. Source checkpoint237/266 and29 unresolved remains separate from any future mutable root state; new custody rows remain zero.",
+      "id": "SCOPE-AND-ADMISSION",
+      "status": "NO_PROMOTION"
+    }
+  ],
+  "fourLiteralChanges": [
+    {
+      "new": "/mnt/development/projects/hanlin-linux-nodejs-gcp-path-source-ff770f81",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81",
+      "role": "repository"
+    },
+    {
+      "new": "docs/runtime/linux/nodejs-gcp-path-source-20261209",
+      "occurrences": 1,
+      "old": "docs/runtime/linux/nodejs-archive-capacity-source-20261209",
+      "role": "prefix"
+    },
+    {
+      "new": "/mnt/development/projects/hanlin-linux-nodejs-archive-ff770f81-gcp-r1",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-nodejs-archive-ff770f81-r2",
+      "role": "output"
+    },
+    {
+      "new": "UNIT7_NODEJS_ORIGINAL_RELEASE_ARCHIVE_GCP_R1",
+      "occurrences": 1,
+      "old": "UNIT7_NODEJS_ORIGINAL_CAPACITY_SOURCE_R2",
+      "role": "unit"
+    }
+  ],
+  "futureConditions": [
+    "Root must separately retain and accept the exact successor source and bind an original outer.",
+    "Root must qualify the exact clean GCP Git repository and complete original authority readset before dispatch; no file-only replacement or missing-object fetch during collection.",
+    "Root must separately assess host-specific source/platform/TLS inputs, capacity floor and owner reservations. Mac refusals or historical allowances do not grant GCP admission.",
+    "Only a separately authorized original operation can supply real setup, transport, archive, notice and cleanup outcomes. First failure remains terminal; no automatic retry or cap escalation."
+  ],
+  "mechanicalEvidence": {
+    "ASTAfterOnlyFourInverseStringsEqual": true,
+    "allNumericConstantsUnchanged": true,
+    "definitionComparison": [
+      {
+        "byteIdentical": true,
+        "bytes": 34,
+        "name": "Refusal",
+        "newBytes": 34,
+        "newSHA256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec",
+        "originalSHA256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 85,
+        "name": "require",
+        "newBytes": 85,
+        "newSHA256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61",
+        "originalSHA256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 78,
+        "name": "utc",
+        "newBytes": 78,
+        "newSHA256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48",
+        "originalSHA256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 58,
+        "name": "sha",
+        "newBytes": 58,
+        "newSHA256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21",
+        "originalSHA256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 106,
+        "name": "git_blob",
+        "newBytes": 106,
+        "newSHA256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34",
+        "originalSHA256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 283,
+        "name": "git",
+        "newBytes": 283,
+        "newSHA256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d",
+        "originalSHA256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 479,
+        "name": "read_blob",
+        "newBytes": 479,
+        "newSHA256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f",
+        "originalSHA256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 443,
+        "name": "digest_file",
+        "newBytes": 443,
+        "newSHA256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41",
+        "originalSHA256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 305,
+        "name": "write_json",
+        "newBytes": 305,
+        "newSHA256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632",
+        "originalSHA256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 809,
+        "name": "storage_observation",
+        "newBytes": 809,
+        "newSHA256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74",
+        "originalSHA256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 520,
+        "name": "safe_name",
+        "newBytes": 520,
+        "newSHA256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480",
+        "originalSHA256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 456,
+        "name": "safe_link",
+        "newBytes": 456,
+        "newSHA256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281",
+        "originalSHA256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "newBytes": 1718,
+        "newSHA256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f",
+        "originalSHA256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 6060,
+        "name": "inspect_archive",
+        "newBytes": 6060,
+        "newSHA256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64",
+        "originalSHA256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 12782,
+        "name": "authenticate_references",
+        "newBytes": 12782,
+        "newSHA256": "71f90bd1f282cc6f51fde9feb341f1aadd73f7d317854fa143709e46e38da31e",
+        "originalSHA256": "71f90bd1f282cc6f51fde9feb341f1aadd73f7d317854fa143709e46e38da31e"
+      },
+      {
+        "byteIdentical": true,
+        "bytes": 4490,
+        "name": "collect",
+        "newBytes": 4490,
+        "newSHA256": "63ac41f712bb177781838c3299438acf7a237176925f601a73b51b41f27b3e16",
+        "originalSHA256": "63ac41f712bb177781838c3299438acf7a237176925f601a73b51b41f27b3e16"
+      },
+      {
+        "byteIdentical": false,
+        "bytes": 4462,
+        "name": "main",
+        "newBytes": 4466,
+        "newSHA256": "991ec20f4432a3e6aa5fbb480eaace71ea533e25994108877403b41b09ea8ab3",
+        "originalSHA256": "96ede3605fd6078b4de4a0c4fba29128f5ef6c08175a246af48ec2cc77f6b4ff"
+      }
+    ],
+    "definitionDigestEncodingNote": "The author metadata hashes whole source lines including the terminal LF. Its authenticator12783-byte/fb9fe71d and read_blob78499c7e identities independently match that encoding. The saved AST-segment comparison omits that LF and separately proves byte equality.",
+    "forwardAndReverseBytesExact": true,
+    "frozenFilesVerified": 9,
+    "fullInheritedPlanByteExact": true,
+    "importsByteExact": true,
+    "manifestPayloadsVerified": 8,
+    "nonStringASTEqual": true,
+    "originalBytes": 35296,
+    "originalSHA256": "a7911bba39e342d6a898ad445c407ae52cfb0ba1d280ab8bde95c1f1765c9ed8",
+    "referenceBindingsByteExact": true,
+    "retainedDeltaExact": true,
+    "runtimePlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "runtimePlanUseKinds": {
+      "literalLookups": 4,
+      "passToUnchangedCollect": 1,
+      "wholeNewPlanEvidenceWrite": 1
+    },
+    "runtimePlanValueComparison": [
+      {
+        "correctAssignedValue": true,
+        "exactValuePreserved": true,
+        "key": "expectedSHA512",
+        "newValueSHA256": "aa58ec190d59bb7c15cd45833b8ba878e6b18093124ed06dd5e7da65c4b9b32b",
+        "oldValueSHA256": "aa58ec190d59bb7c15cd45833b8ba878e6b18093124ed06dd5e7da65c4b9b32b"
+      },
+      {
+        "correctAssignedValue": true,
+        "exactValuePreserved": false,
+        "key": "outputDirectory",
+        "newValueSHA256": "27570eca9db5fb9f8d0f15823606d9aa04dffce6dbfbc83d6f11d50bad446b96",
+        "oldValueSHA256": "a105e436a118d7f259d4b9b49e18d9625cab1f585e88e7f8a992a19f728152e7"
+      },
+      {
+        "correctAssignedValue": true,
+        "exactValuePreserved": true,
+        "key": "referenceBindingsSHA256",
+        "newValueSHA256": "d97eec533259faa06251579ed0130353e399054ba2c10468c03e8f2a8e0247d5",
+        "oldValueSHA256": "d97eec533259faa06251579ed0130353e399054ba2c10468c03e8f2a8e0247d5"
+      },
+      {
+        "correctAssignedValue": true,
+        "exactValuePreserved": true,
+        "key": "url",
+        "newValueSHA256": "cfc9af6e5dac00313aa4feb79463dbfc01a24ef5644a20fde8f454098e6d5e84",
+        "oldValueSHA256": "cfc9af6e5dac00313aa4feb79463dbfc01a24ef5644a20fde8f454098e6d5e84"
+      }
+    ],
+    "successorBytes": 35306,
+    "successorSHA256": "e2f44b761fde004ed3d95884d13f166620982b97ed6926cf90eee3cb3628a64a"
+  },
+  "privacy": {
+    "actualOperationalValuesObserved": false,
+    "publishedFiles": "Only this report and its manifest. Private read scripts and complete source/canonical snapshots remain in the separate private review directory.",
+    "rawRuntimeOrEnvironmentRecordsPublished": false,
+    "secretOrSignedLocationValuesRead": false
+  },
+  "privateEvidenceReferences": {
+    "comparisonReader": {
+      "bytes": 10793,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-gcp-path-source-review-ff770f81/private/01-compare-source.py",
+      "sha256": "41816679a0a03cc83c71a168fa46f08bce55318eced2623ed4a5307c7475c82a"
+    },
+    "immutableSourceSnapshot": {
+      "bytes": 142430,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-gcp-path-source-review-ff770f81/private/00-frozen-source-snapshot.json",
+      "sha256": "cade15e1b91552cfecf34d6d7bd090597685beb2f5a7c4e62f4d6470f146e1fd"
+    },
+    "sourceReader": {
+      "bytes": 3012,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-gcp-path-source-review-ff770f81/private/00-read-frozen-source.py",
+      "sha256": "01c3edcf7c41894b95b25ebf0a8bd7827e164e7334389de3cc890652afc1d4d7"
+    },
+    "staticComparison": {
+      "bytes": 47285,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-gcp-path-source-review-ff770f81/private/01-independent-static-comparison.json",
+      "sha256": "5935c604c313b9d56dcddfee8b09d2d091fa0848d3d4deef39e644ca7fccc07e"
+    }
+  },
+  "reviewActions": {
+    "GCPProbes": 0,
+    "actualOutputOrOuterProbes": 0,
+    "archiveBodyHashes": 0,
+    "archiveBodyReads": 0,
+    "networkRequests": 0,
+    "newTestsAuthored": 0,
+    "originalSourceAuditReplays": 0,
+    "processOrDeviceQueries": 0,
+    "rootMutations": 0,
+    "sourceMutations": 0,
+    "targetImports": 0,
+    "testRuns": 0
+  },
+  "reviewKind": "INDEPENDENT_SOURCE_ONLY",
+  "reviewScope": {
+    "method": "Independent immutable Git/worktree/manifest comparisons, complete source inverse, AST comparisons and all plan-read uses. No target import or execution.",
+    "newDelta": "Exactly four existing string literals: REPO, PREFIX, OUTPUT, and the receipt unit.",
+    "notReviewedAsActual": [
+      "GCP source transfer or availability",
+      "Linux interpreter/Git/POSIX/TLS behavior",
+      "fresh capacity or owner coordination",
+      "a bound outer dispatcher",
+      "original reference authentication execution",
+      "HTTP response or archive body",
+      "archive inspection or source custody acceptance"
+    ],
+    "priorScopeReused": "The accepted original6eeb capacity/source/authentication review is referenced by its exact canonical report and intake identities; its recipe/API/ledger audit and original operation were not repeated."
+  },
+  "reviewer": {
+    "agent": "/root/upstream_gate",
+    "author": "/root/mac2_inventory",
+    "executionMode": "SUBAGENT",
+    "independentOfSuccessorAuthor": true
+  },
+  "reviewerHistory": {
+    "failedReaderOrWriterSteps": 0,
+    "notes": [
+      "The function-hash line-ending convention was resolved from the already-saved source; no target execution was used."
+    ]
+  },
+  "schema": 1,
+  "sourceIdentities": {
+    "README.md": {
+      "bytes": 2194,
+      "gitBlobID": "07459f57299f1594ca32cff2799fb5882e103c6a",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/README.md",
+      "sha256": "65344f8ed3ca3712d8896b49abc891f1091b8acbb9694fcc1e46c430265f420f"
+    },
+    "collect_nodejs_source.py": {
+      "bytes": 35306,
+      "gitBlobID": "c5c6b01b3e3cbb421f9b8649b79c9fa862fc9b8c",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/collect_nodejs_source.py",
+      "sha256": "e2f44b761fde004ed3d95884d13f166620982b97ed6926cf90eee3cb3628a64a"
+    },
+    "collector-delta.patch": {
+      "bytes": 1501,
+      "gitBlobID": "3aaf4cbdcfe08c52a14a6d42ac7bc0c151b805e7",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "7ebf4d96a8ae166c3adc4308d09ae563202c3acff7c08abc35c45ce4a3063932"
+    },
+    "inherited-capacity-plan.json": {
+      "bytes": 13741,
+      "gitBlobID": "a1e18e555a74a10c53059d2c6100b7509a5df15f",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/inherited-capacity-plan.json",
+      "sha256": "dce2d4a76a2e4c6ac0d3f15728775e3085ef401947d41349c1c647e3847e51e5"
+    },
+    "lineage.json": {
+      "bytes": 655,
+      "gitBlobID": "bfbefdab75341e0f51ed879056e8ea9b2905789e",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/lineage.json",
+      "sha256": "ee98f4e72f67bd347130b9b2f471478c0e9c72e080988d76fa20464deef13453"
+    },
+    "manifest.json": {
+      "bytes": 1314,
+      "gitBlobID": "59982d1a3437e3607333609bbc4c08a7833f45cf",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/manifest.json",
+      "sha256": "e02045ecec1885874343f2702514a89678f128d8cb8a647e4091eefa7605ce76"
+    },
+    "plan.json": {
+      "bytes": 9027,
+      "gitBlobID": "e9d43d1d4b8843f40163e3c558530b97c24b31ed",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/plan.json",
+      "sha256": "3b46041bb677871fd7ce12123c118e799ff91e92f3054f3b0e6461d45c230aa6"
+    },
+    "reference-bindings.json": {
+      "bytes": 2567,
+      "gitBlobID": "25ab5575d88ce046a75944c93bc6eae8fcb7107a",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/reference-bindings.json",
+      "sha256": "a7060bf9f117401840bc802796de41368cd9ff79226fbae1343ad18c45931b00"
+    },
+    "source-reuse-analysis.json": {
+      "bytes": 2733,
+      "gitBlobID": "06b436d426e5f82c838981f7e0f15a05d219b822",
+      "gitCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "gitPath": "docs/runtime/linux/nodejs-gcp-path-source-20261209/source-reuse-analysis.json",
+      "sha256": "c09bf44284682ab4a67dad57899ec2bfb3d2e9dd16e648946882b140475fbbf7"
+    }
+  },
+  "subject": {
+    "changesConfinedToExactPrefix": true,
+    "cleanAtSavedRead": true,
+    "commit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+    "fileCount": 9,
+    "parent": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "prefix": "docs/runtime/linux/nodejs-gcp-path-source-20261209",
+    "totalBytes": 69038,
+    "worktree": "/Users/m1/builds/hanlin-linux-nodejs-gcp-path-source-ff770f81"
+  }
+}

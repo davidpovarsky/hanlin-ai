@@ -1,0 +1,270 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "accepted234SetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+  "acceptedAdditiveIdentities": [
+    [
+      "sqlite",
+      "sqlite-autoconf-3540100.tar.gz",
+      "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+    ]
+  ],
+  "archiveBodyReadsHashesOrParsesDuringIntake": 0,
+  "currentAcceptedCustody": 235,
+  "currentOutcome": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "HTTPStatus": 200,
+    "acceptedAfter": 235,
+    "acceptedBefore": 234,
+    "archiveBodyReopenedOrReparsedDuringIntake": false,
+    "completeCorrespondingSource": false,
+    "completeNoticeInventory": false,
+    "distinctnessProvenByClosedBaselineAndSingleAdditiveIdentity": true,
+    "distributionAllowed": false,
+    "excludedSecondaryZIPAndInstalledLicenseMDUnresolved": true,
+    "full235IdentityDigestRecomputed": false,
+    "independentResultReviewManifestSHA256": "cbfa9605928ab0cb201ee3243e6c620d674a1fe4af9441f4ea6388e53d6db30a",
+    "independentResultReviewSHA256": "5c8c0213591cd39d2bc98a9cdcc08206e21600db9626f823a54d0bcf93ac6140",
+    "legalClearance": false,
+    "newDistinctRows": 1,
+    "observedAtUTC": "2026-12-09T07:58:39.239290+00:00",
+    "originalDurationTokens": {
+      "collectorElapsedSeconds": "1.386222125",
+      "collectorWorkElapsedSeconds": "1.386071292",
+      "outerElapsedSeconds": "1.668271459",
+      "terminalDurationSeconds": "1.79"
+    },
+    "originalOperationReplayed": false,
+    "receivedArchiveBytes": 3332984,
+    "receivedArchiveSHA256": "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e",
+    "recipeSHA512Matched": true,
+    "redirects": 0,
+    "requestCount": 1,
+    "resultCommit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+    "retainedMemberRows": 54,
+    "retainedNoticeBytes": 1994,
+    "retainedNoticeFiles": 2,
+    "retries": 0,
+    "rootIntake": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+    "runtimeAcceptance": false,
+    "securityClearance": false,
+    "signatureVerified": false,
+    "sourceTime222AndAuthorPending234LabelsPreserved": true,
+    "sourceToBinaryCorrespondence": false,
+    "totalLiteralRows": 266,
+    "unresolvedAfter": 31
+  },
+  "custodyAfter": 235,
+  "custodyBefore": 234,
+  "distributionAllowed": false,
+  "exactFloatTokenMappings": 5,
+  "exactSavedCaptureCopies": 3,
+  "excludedZIPStillUnresolved": true,
+  "files": [
+    {
+      "bytes": 2745,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "4210768bd647d48cb6b5f838101c5f3e9aa6d643"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/README.md",
+      "sha256": "5c4a2dd0e391f8269e23ded075a60e9c0c3dd49c4be4235c343e3d3e3b78a4df"
+    },
+    {
+      "bytes": 6742,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "afc040cb0416f0ae303a8ad61dddc8117c42f827"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/canonical-source-references.json",
+      "sha256": "a476fdd3d47612fada95faa6f589d7a099aa4ffaf5900e0f12e0ff8417f15026"
+    },
+    {
+      "bytes": 11432,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "ee1a93702e79842bc964deabe41eb32077222f98"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/capture/members.jsonl",
+      "sha256": "dbd536b791820c9004194b1ef652022ddc48a9c26ff23f3db767eaa255de67ef"
+    },
+    {
+      "bytes": 1737,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "4fe636c9d9126a307007629072f30e59e383f7b2"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/capture/notice-text/0000.txt",
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+    },
+    {
+      "bytes": 257,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "723c4cd3c6e91a9f86ee9fe667923a316ba17d03"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/capture/notice-text/0001.txt",
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
+    },
+    {
+      "bytes": 5439,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "a05ff28f6af2cc27c883dcc5accf600aa55d2fa4"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/capture/receipt-projection.json",
+      "sha256": "0977d0a3c1416bf5c2040cb3535e4aa59d89ef4456e19d0407821f3d38fd568b"
+    },
+    {
+      "bytes": 3231,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "bf66e5aab59e453c96feb1f12685590c789081f0"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/closure.json",
+      "sha256": "6aa26a52494584d8f36f952121d65772ee833e9b4dbe837d364397686edc9eaa"
+    },
+    {
+      "bytes": 2502,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "b0cb83e587e5579e1db8ebc37d2657b236ababc8"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/dispatch/authorization-projection.json",
+      "sha256": "52095bc5701056f251922f69da8eb8d7c7b42200d38215a5735ab7cd41e17f05"
+    },
+    {
+      "bytes": 869,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "ed96259ba686290a1a2ad6974ff220e403d05730"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/dispatch/outer-intent-projection.json",
+      "sha256": "a1e91ec44d1cdfa4c6cd398da7203d157b8e1ad13cef2d30fa6195f27e7267f7"
+    },
+    {
+      "bytes": 1371,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "9413e1d9106b163d62a1e4042b05c7462e4df47c"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/dispatch/outer-result-projection.json",
+      "sha256": "dfc5b74f00a8bb48df39f892c6fd0960fd499005d3ceed0c55e5acb14276ae14"
+    },
+    {
+      "bytes": 2243,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "5667f726eade4eb4300e9157853f014d83b5cff4"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/dispatch/root-closeout-projection.json",
+      "sha256": "74885a7b95d4ba8addedfea7d6f9912b87b38375259bd11146cc802d00311b82"
+    },
+    {
+      "bytes": 521,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "a967a0f7dab7fc1db34f5b4c3e16e05f4ff781e7"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/dispatch/terminal-projection.json",
+      "sha256": "1656b942cbd54778ed8a0f317dd76c3053d336d8bac07adc01656435f2886af7"
+    },
+    {
+      "bytes": 1433,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "ec1739cb583cb1173c9f2f0dd307176c9a488a85"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/inventory-and-notices.json",
+      "sha256": "0b9b6685a2b82af973c343bb48d582cb118219f440ce40be44ea018ac7bd0a5d"
+    },
+    {
+      "bytes": 4404,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "d4213563d321cee2bba346ff9a3b17dd730bca22"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/ledger-delta.json",
+      "sha256": "83b989ba3a6feeed8c9e9ed57dcfa51b57836dc92cdbf89b4931c69502602dae"
+    },
+    {
+      "bytes": 2958,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "dca872847d12870d60fb3e1a0e85a50b66d47c1e"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/manifest.json",
+      "sha256": "e81b844ace6ded376e899cff3ea17870574cb26e34b04bc890ebc798fdf00797"
+    },
+    {
+      "bytes": 5673,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "d5183543408267778b86ede2246cbac11615ea84"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/private-record-identities.json",
+      "sha256": "cfeb4149e057b3a91b005d89eed7364a35830918f9b7b69c8fdfff96f72fc89e"
+    },
+    {
+      "bytes": 94762,
+      "origin": {
+        "commit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+        "gitBlobID": "e0a14751d3a4aaac9271aed96a4affc5db5c2535"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/projection-correspondence.json",
+      "sha256": "ca85d7c452445a6606621c3e0ea023b9da2e2bc99d2c0f60e0f00ce74ac8c902"
+    },
+    {
+      "bytes": 15920,
+      "origin": {
+        "independentSafePeer": "sqlite-archive-result-review.json"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/result-review/sqlite-archive-result-review.json",
+      "sha256": "5c8c0213591cd39d2bc98a9cdcc08206e21600db9626f823a54d0bcf93ac6140"
+    },
+    {
+      "bytes": 374,
+      "origin": {
+        "independentSafePeer": "manifest.json"
+      },
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/result-review/manifest.json",
+      "sha256": "cbfa9605928ab0cb201ee3243e6c620d674a1fe4af9441f4ea6388e53d6db30a"
+    }
+  ],
+  "full235IdentityDigestRecomputed": false,
+  "fullAncestorIntake": false,
+  "independentPeerFiles": 2,
+  "independentResultPeerManifestSHA256": "cbfa9605928ab0cb201ee3243e6c620d674a1fe4af9441f4ea6388e53d6db30a",
+  "independentResultPeerSHA256": "5c8c0213591cd39d2bc98a9cdcc08206e21600db9626f823a54d0bcf93ac6140",
+  "installedLicenseMDSourceStillUnresolved": true,
+  "legalClearance": false,
+  "newDistinctCustodyRows": 1,
+  "newRequestsOrCollectorRuns": 0,
+  "newRowAbsentFromClosed234AndPresentOnceInRemaining32": true,
+  "parentRootCommit": "fd4725024b40007198201c657fb03d537f8fec17",
+  "payloadBytes": 164613,
+  "payloadFiles": 19,
+  "priorAuthoritySHA256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f",
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "rawArchiveExcluded": true,
+  "rawOperationalPrivateDataExcluded": true,
+  "resultManifestSHA256": "e81b844ace6ded376e899cff3ea17870574cb26e34b04bc890ebc798fdf00797",
+  "resultMappingCount": 209,
+  "retainedUTC": "2026-12-09T07:58:39.239290+00:00",
+  "safeResultCommit": "509389cd14a8c2e3ff6a7b2bc7295fec580186fd",
+  "safeResultFiles": 17,
+  "safeResultParent": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+  "schema": 1,
+  "securityClearance": false,
+  "sourceOwnerWorktreeModified": false,
+  "sourceResultClosureSHA256": "6aa26a52494584d8f36f952121d65772ee833e9b4dbe837d364397686edc9eaa",
+  "sourceResultLedgerSHA256": "83b989ba3a6feeed8c9e9ed57dcfa51b57836dc92cdbf89b4931c69502602dae",
+  "sourceTime222AndHistoricalPendingLabelsPreserved": true,
+  "status": "ORIGINAL_SQLITE_SINGLE_ARCHIVE_CUSTODY_ACCEPTED_AFTER_INDEPENDENT_RESULT_REVIEW",
+  "totalOriginalLiteralRows": 266,
+  "unresolved": 31
+}

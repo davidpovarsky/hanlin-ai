@@ -1,0 +1,1721 @@
+{
+  "basisCommit": "1b53c301e43987c110c260b2e9bf6f62df1d5130",
+  "basisProjection": {
+    "bytes": 321447,
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+    "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+  },
+  "firstBoundedUnit": {
+    "boundsProposedNotMeasuredSizes": {
+      "campaignDeadlineSeconds": 600,
+      "concurrentRequests": 1,
+      "maximumAPIResponseBytesEach": 524288,
+      "maximumDecodedRecipeBytesEach": 262144,
+      "maximumOwnedStorageBytes": 67108864,
+      "maximumTotalResponseBytes": 25165824,
+      "requestDeadlineSeconds": 20
+    },
+    "maximumHTTPRequests": 45,
+    "maximumSuccessfulRecipeFiles": 38,
+    "origins": [
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+            "name": "ada-libs",
+            "version": "4.1.1-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/ada/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fada%2FAPKBUILD?ref=77a44f3806414a82f5ade93b4541a61572c4dccb"
+          }
+        ],
+        "expectedAportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "ada",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "alpine-release",
+            "version": "3.25.0-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/alpine-base/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-base%2FAPKBUILD?ref=9ab452d70bdd82da9bb573e02c95d5ef0ba45892"
+          },
+          {
+            "candidatePath": "community/alpine-base/APKBUILD",
+            "condition": "only if first candidate returns an explicit authenticated-origin 404; otherwise stop",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 2,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Falpine-base%2FAPKBUILD?ref=9ab452d70bdd82da9bb573e02c95d5ef0ba45892"
+          }
+        ],
+        "expectedAportsCommit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "alpine-base",
+        "recipePathStatus": "APORTS_REPOSITORY_NOT_PRESENT_IN_EMBEDDED_ROOTFS_METADATA",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-only",
+            "name": "alpine-baselayout",
+            "version": "3.8.0-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-only",
+            "name": "alpine-baselayout-data",
+            "version": "3.8.0-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/alpine-baselayout/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2FAPKBUILD?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+          },
+          {
+            "candidatePath": "community/alpine-baselayout/APKBUILD",
+            "condition": "only if first candidate returns an explicit authenticated-origin 404; otherwise stop",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 2,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Falpine-baselayout%2FAPKBUILD?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+          }
+        ],
+        "expectedAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "alpine-baselayout",
+        "recipePathStatus": "APORTS_REPOSITORY_NOT_PRESENT_IN_EMBEDDED_ROOTFS_METADATA",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "alpine-keys",
+            "version": "2.6-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/alpine-keys/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-keys%2FAPKBUILD?ref=b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+          },
+          {
+            "candidatePath": "community/alpine-keys/APKBUILD",
+            "condition": "only if first candidate returns an explicit authenticated-origin 404; otherwise stop",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 2,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Falpine-keys%2FAPKBUILD?ref=b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+          }
+        ],
+        "expectedAportsCommit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "alpine-keys",
+        "recipePathStatus": "APORTS_REPOSITORY_NOT_PRESENT_IN_EMBEDDED_ROOTFS_METADATA",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-3.0-or-later",
+            "name": "bash",
+            "version": "5.3.9-r2"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/bash/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbash%2FAPKBUILD?ref=052899da729dfcd14a202ddd63e5d5cc5e2fb533"
+          }
+        ],
+        "expectedAportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "bash",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "brotli-libs",
+            "version": "1.2.1-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/brotli/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbrotli%2FAPKBUILD?ref=e3aa9d35acbcb4c1f595629ed44299f586ccca59"
+          }
+        ],
+        "expectedAportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "brotli",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "bzip2-1.0.6",
+            "name": "libbz2",
+            "version": "1.0.8-r6"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/bzip2/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2FAPKBUILD?ref=33283848034c9885d984c8e8697c645c57324938"
+          }
+        ],
+        "expectedAportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "bzip2",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "c-ares",
+            "version": "1.34.9-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/c-ares/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fc-ares%2FAPKBUILD?ref=863067b6a03960f8a8c52f4b8f668f71601ea706"
+          }
+        ],
+        "expectedAportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "c-ares",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MPL-2.0 AND MIT",
+            "name": "ca-certificates",
+            "version": "20261020-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MPL-2.0 AND MIT",
+            "name": "ca-certificates-bundle",
+            "version": "20261020-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs",
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/ca-certificates/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fca-certificates%2FAPKBUILD?ref=1c5642bff0a86736a8ae3a78f13977867add64ff"
+          }
+        ],
+        "expectedAportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "ca-certificates",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "curl",
+            "name": "libcurl",
+            "version": "8.23.0-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/curl/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fcurl%2FAPKBUILD?ref=b92ab102bb2a752ea3f69911889ebd462b801121"
+          }
+        ],
+        "expectedAportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "curl",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "libexpat",
+            "version": "2.11.0-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/expat/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fexpat%2FAPKBUILD?ref=17a850105cb64f89503b8f0735b3330a65830387"
+          }
+        ],
+        "expectedAportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "expat",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+            "name": "libgcc",
+            "version": "15.2.0-r9"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+            "name": "libstdc++",
+            "version": "15.2.0-r9"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/gcc/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2FAPKBUILD?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+          }
+        ],
+        "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "gcc",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-only",
+            "name": "git",
+            "version": "2.56.1-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-only",
+            "name": "git-init-template",
+            "version": "2.56.1-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/git/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgit%2FAPKBUILD?ref=f2a107417b574d025cbde2a6631fbc54017d6a85"
+          }
+        ],
+        "expectedAportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "git",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "BSD-2-Clause",
+            "name": "hdrhistogram-c",
+            "version": "0.12.1-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/hdrhistogram-c/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fhdrhistogram-c%2FAPKBUILD?ref=c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f"
+          }
+        ],
+        "expectedAportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "hdrhistogram-c",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "ICU",
+            "name": "icu-data-full",
+            "version": "78.3-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "ICU",
+            "name": "icu-libs",
+            "version": "78.3-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/icu/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2FAPKBUILD?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+          }
+        ],
+        "expectedAportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "icu",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "libffi",
+            "version": "3.8.2-r1"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/libffi/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2FAPKBUILD?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+          }
+        ],
+        "expectedAportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "libffi",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+            "name": "libidn2",
+            "version": "2.3.8-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/libidn2/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibidn2%2FAPKBUILD?ref=8240e09aa2fdd8f9979b2016be082273965aff0c"
+          }
+        ],
+        "expectedAportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "libidn2",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "libpsl",
+            "version": "0.21.5-r3"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/libpsl/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibpsl%2FAPKBUILD?ref=6bd45b53fb316dc01bda59f5feaf1e127eb64f22"
+          }
+        ],
+        "expectedAportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "libpsl",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+            "name": "libunistring",
+            "version": "1.4.2-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/libunistring/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibunistring%2FAPKBUILD?ref=30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c"
+          }
+        ],
+        "expectedAportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "libunistring",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "llhttp",
+            "version": "9.4.4-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/llhttp/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fllhttp%2FAPKBUILD?ref=f8ea0625b480eb7768758762207fdd658f902bb2"
+          }
+        ],
+        "expectedAportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "llhttp",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "BSD-2-Clause",
+            "name": "mpdecimal",
+            "version": "4.0.1-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/mpdecimal/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmpdecimal%2FAPKBUILD?ref=c0519b85456e9b838e3142e1d233aab0b433b476"
+          }
+        ],
+        "expectedAportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "mpdecimal",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "musl",
+            "version": "1.2.6-r7"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+            "name": "musl-utils",
+            "version": "1.2.6-r7"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/musl/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2FAPKBUILD?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+          },
+          {
+            "candidatePath": "community/musl/APKBUILD",
+            "condition": "only if first candidate returns an explicit authenticated-origin 404; otherwise stop",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 2,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fmusl%2FAPKBUILD?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+          }
+        ],
+        "expectedAportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "musl",
+        "recipePathStatus": "APORTS_REPOSITORY_NOT_PRESENT_IN_EMBEDDED_ROOTFS_METADATA",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "X11",
+            "name": "libncursesw",
+            "version": "6.6_p20261114-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "X11",
+            "name": "libpanelw",
+            "version": "6.6_p20261114-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "X11",
+            "name": "ncurses-terminfo-base",
+            "version": "6.6_p20261114-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/ncurses/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fncurses%2FAPKBUILD?ref=ab3642382454a22a21319ef99ee271d18233b069"
+          }
+        ],
+        "expectedAportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "ncurses",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "nghttp2-libs",
+            "version": "1.71.0-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/nghttp2/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnghttp2%2FAPKBUILD?ref=f1de02360edd4c640f0661262a930f4cad6c2c2f"
+          }
+        ],
+        "expectedAportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "nghttp2",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "nodejs",
+            "version": "26.13.1-r1"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/nodejs/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2FAPKBUILD?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+          }
+        ],
+        "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "nodejs",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "Artistic-2.0",
+            "name": "npm",
+            "version": "12.2.3-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "community"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "community/npm/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2FAPKBUILD?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+          }
+        ],
+        "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "npm",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "Apache-2.0",
+            "name": "libcrypto3",
+            "version": "3.5.10-r0"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "Apache-2.0",
+            "name": "libssl3",
+            "version": "3.5.10-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/openssl/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fopenssl%2FAPKBUILD?ref=50ad5d792191f346db948d0ca6614c561e3d3b4b"
+          },
+          {
+            "candidatePath": "community/openssl/APKBUILD",
+            "condition": "only if first candidate returns an explicit authenticated-origin 404; otherwise stop",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 2,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fopenssl%2FAPKBUILD?ref=50ad5d792191f346db948d0ca6614c561e3d3b4b"
+          }
+        ],
+        "expectedAportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "openssl",
+        "recipePathStatus": "APORTS_REPOSITORY_NOT_PRESENT_IN_EMBEDDED_ROOTFS_METADATA",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-only",
+            "name": "scanelf",
+            "version": "1.3.11-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/pax-utils/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpax-utils%2FAPKBUILD?ref=b52be3442ea62ff9338745ccac4792fd4c57ab46"
+          },
+          {
+            "candidatePath": "community/pax-utils/APKBUILD",
+            "condition": "only if first candidate returns an explicit authenticated-origin 404; otherwise stop",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 2,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fpax-utils%2FAPKBUILD?ref=b52be3442ea62ff9338745ccac4792fd4c57ab46"
+          }
+        ],
+        "expectedAportsCommit": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "pax-utils",
+        "recipePathStatus": "APORTS_REPOSITORY_NOT_PRESENT_IN_EMBEDDED_ROOTFS_METADATA",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "BSD-3-Clause",
+            "name": "pcre2",
+            "version": "10.49-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/pcre2/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpcre2%2FAPKBUILD?ref=da48785f59e5dda94cfe8e5017f13499dbde6e8d"
+          }
+        ],
+        "expectedAportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "pcre2",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "py3-pip",
+            "version": "26.2.1-r1"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "py3-pip-pyc",
+            "version": "26.2.1-r1"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/py3-pip/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2FAPKBUILD?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+          }
+        ],
+        "expectedAportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "py3-pip",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "PSF-2.0",
+            "name": "pyc",
+            "version": "3.14.10-r1"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "PSF-2.0",
+            "name": "python3",
+            "version": "3.14.10-r1"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "PSF-2.0",
+            "name": "python3-pyc",
+            "version": "3.14.10-r1"
+          },
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "PSF-2.0",
+            "name": "python3-pycache-pyc0",
+            "version": "3.14.10-r1"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/python3/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2FAPKBUILD?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+          }
+        ],
+        "expectedAportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "python3",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-3.0-or-later",
+            "name": "readline",
+            "version": "8.3.3-r1"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/readline/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Freadline%2FAPKBUILD?ref=a854c03acdac188901fb012f7acbee70a36e8041"
+          }
+        ],
+        "expectedAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "readline",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "Apache-2.0 OR MIT",
+            "name": "simdjson",
+            "version": "5.2.0-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/simdjson/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fsimdjson%2FAPKBUILD?ref=b7fade88b70c4cc7f5df2803455a4e8a077b8a90"
+          }
+        ],
+        "expectedAportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "simdjson",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "Apache-2.0 OR MIT",
+            "name": "simdutf",
+            "version": "9.4.0-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/simdutf/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fsimdutf%2FAPKBUILD?ref=0d437aedc7bf648482e2e693e5e93a4c280bd537"
+          }
+        ],
+        "expectedAportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "simdutf",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "blessing",
+            "name": "sqlite-libs",
+            "version": "3.54.1-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/sqlite/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fsqlite%2FAPKBUILD?ref=f8081b25590214e2695a4faa77c7892bd902a4e8"
+          }
+        ],
+        "expectedAportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "sqlite",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+            "name": "xz-libs",
+            "version": "5.8.5-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/xz/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fxz%2FAPKBUILD?ref=9d880e4d52b41141cc81ecd3e4ad39d7eb607923"
+          }
+        ],
+        "expectedAportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "xz",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "Zlib",
+            "name": "zlib",
+            "version": "1.4-r0"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "installed-rootfs"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/zlib/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fzlib%2FAPKBUILD?ref=b2950bb0ed4be3c96c018350a4d1848316bf211c"
+          },
+          {
+            "candidatePath": "community/zlib/APKBUILD",
+            "condition": "only if first candidate returns an explicit authenticated-origin 404; otherwise stop",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 2,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fzlib%2FAPKBUILD?ref=b2950bb0ed4be3c96c018350a4d1848316bf211c"
+          }
+        ],
+        "expectedAportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "zlib",
+        "recipePathStatus": "APORTS_REPOSITORY_NOT_PRESENT_IN_EMBEDDED_ROOTFS_METADATA",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      },
+      {
+        "actualInstalledPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "BSD-3-Clause OR GPL-2.0-or-later",
+            "name": "zstd-libs",
+            "version": "1.6.0-r1"
+          }
+        ],
+        "binaryRepositoriesInEvidence": [
+          "main"
+        ],
+        "candidateRecipeRequests": [
+          {
+            "candidatePath": "main/zstd/APKBUILD",
+            "condition": "first candidate only",
+            "expectedDecodedSHA256": null,
+            "expectedGitBlob": null,
+            "requestOrder": 1,
+            "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fzstd%2FAPKBUILD?ref=feb6f46f38c5a25cb9b9cebb594733e9edea6be1"
+          }
+        ],
+        "expectedAportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+        "expectedRecipeHashBasis": "No recipe hash has been captured. Authenticate official API content SHA256 and Git blob against returned bytes at the exact declared commit; this is not a signed source attestation.",
+        "origin": "zstd",
+        "recipePathStatus": "CANDIDATE_DERIVED_FROM_BINARY_REPOSITORY_AND_ORIGIN_NOT_YET_AUTHENTICATED",
+        "sourceArchiveByteSize": null,
+        "sourceArchiveURLsAndChecksums": "UNKNOWN_UNTIL_EXACT_RECIPE_IS_AUTHENTICATED",
+        "status": "NOT_REQUESTED",
+        "supportInputByteSizes": null
+      }
+    ],
+    "purpose": "Authenticate exact APKBUILD metadata for the38 unresolved origin groups, then return a concrete archive/support/notice inventory.",
+    "qualification": [
+      "Use only the fixed official GitLab Alpine aports API URLs and exact40-hex commit arguments in this proposal.",
+      "Require the returned ref/file path/content encoding, decoded content SHA256 and Git blob to match the response and expected fixed revision/path.",
+      "Retain original HTTP status/headers/timestamp/body and decoded recipe. No success claim on redirects to a different origin, permission denial, rate limit or missing file.",
+      "Binary repository names provide candidate source paths, not proof of APKBUILD location. Seven embedded-only origins have two explicitly bounded candidates; an ambiguity or unavailable candidate remains an evidence gap.",
+      "Do not execute or source APKBUILD shell. Retain literal declarations and flag computed/conditional values for bounded source review.",
+      "Preserve raw license/source/sha512sums/subpackage/makedepends/options declarations; do not normalize legal expressions or resolve dependencies.",
+      "Do not download upstream source archives or support payloads during this first unit.",
+      "Do not retry rate-limited/unavailable requests or change revisions. Complete independent remaining fixed requests only within the campaign cap."
+    ],
+    "unknownEmbeddedRepositoryOrigins": 7
+  },
+  "goal": "Close exact recipe and source-retention evidence gaps without changing the runtime, package manager, lockfiles or upstream maintenance workflow.",
+  "networkRequestsMade": 0,
+  "newSourcePayloadsDownloaded": 0,
+  "ownershipAndLimits": [
+    "Root assigns one evidence-recovery owner; this proposal launches no work and changes no runtime or shipping dependency.",
+    "Do not repeat any previous signature, native or full-index uniqueness analysis.",
+    "Private archives stay private and root owns copying/archive/publication.",
+    "Do not resume the terminated vulnerability-reproduction lane.",
+    "Recipe/source retention is not legal, security, G0 or distribution clearance."
+  ],
+  "remainingSourcePayloads": {
+    "currentStatus": "UNQUALIFIED_UNTIL_RECIPE_UNIT",
+    "nextOutputAfterRecipeUnit": [
+      "Exact declared source URLs and checksum algorithms/values",
+      "Repository-local support/patch files at the exact aports commit",
+      "Conditional or computed declaration uncertainties",
+      "Known sizes or explicit size-unknown status, with a bounded per-archive proposal",
+      "License/notice source locations and bundled component coverage gaps"
+    ],
+    "reason": "The retained binary metadata supplies origin/revision, not source URL lists, complete source checksums, support-input lists or compressed archive sizes for38 origins."
+  },
+  "runtimeOrTestsExecuted": false,
+  "schema": "hanlin.apk-source-recovery-proposal/1",
+  "secondIndependentKnownInputUnit": {
+    "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "boundsProposedNotMeasuredSizes": {
+      "campaignDeadlineSeconds": 600,
+      "concurrentRequests": 1,
+      "maximumAPIResponseBytesEach": 2097152,
+      "maximumDecodedBytesEach": 1048576,
+      "maximumTotalDecodedBytes": 8388608,
+      "maximumTotalResponseBytes": 16777216,
+      "requestDeadlineSeconds": 20
+    },
+    "inputs": [
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "95187d7f4f91a1be353d9c5922238da6ff1f688a1a7366678c10163c683ba7fd82b3fecc71e86e04197aa322322e0152a3cf86b4ceca19dd04e9a9c763fede2f",
+        "filename": "acpid-poweroff.sh",
+        "path": "main/busybox/acpid-poweroff.sh",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Facpid-poweroff.sh?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "fcb532233fd7ba8cad302d037b88cff00ee8b96b37c90b34fc823479208cf7cdda48818c972ce2c4703b7283fd58e99ba8a724818f884f3b09eaa7e2d6ffad21",
+        "filename": "acpid.initd",
+        "path": "main/busybox/acpid.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Facpid.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "aa93095e20de88730f526c6f463cef711b290b9582cdbd8c1ba2bd290019150cbeaa7007c2e15f0362d5b9315dd63f60511878f0ea05e893f4fdfb4a54af3fb1",
+        "filename": "acpid.logrotate",
+        "path": "main/busybox/acpid.logrotate",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Facpid.logrotate?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "0becc2186d6c32fb0c401cf7bc0e46268b38ce8892db33be1daf40273024c1c02d518283f44086a313a2ccef34230a1d945ec148cc173f26e6aa9d88a7426e54",
+        "filename": "bbsuid.c",
+        "path": "main/busybox/bbsuid.c",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fbbsuid.c?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "33dbba1a23ae4f15a1c778f7cdbe2edb1d8ac39d6617ce4d2421237fe87ec2facba7ad45716ffb6ebaf12c99bd6ee216d2ea1be101aa7a973a92dd140baecfa6",
+        "filename": "busyboxconfig-extras",
+        "path": "main/busybox/busyboxconfig-extras",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fbusyboxconfig-extras?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "34c6f3197064bb91619b899b28a201bd4d920b18bded3845440b2cb36dc6f16cabf447c96878349b16e46c30184cbe48bac00a01c5f7cf1be038c0b7136064c5",
+        "filename": "crond.confd",
+        "path": "main/busybox/crond.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fcrond.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "0e8266b1bf1d533de7531f32b27c815db00378df6e9ee98232ba3b9cb4f3e1770db65290d338ac0745aca52dd99c3c128dde3fa81ed110dd02c4a298a2f62b1b",
+        "filename": "crond.initd",
+        "path": "main/busybox/crond.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fcrond.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "afc27da5f95bec3e3ccb5b1fcb5bd80a8317d8753e6c70cc0750d0875313e44bf2e487472c8499d7bbe5afba3e583c75548ccdcff4dcadc94bb791f53fb77ba3",
+        "filename": "dad.if-up",
+        "path": "main/busybox/dad.if-up",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fdad.if-up?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "6a34185447d48537317379181abc703f47f93f6a5399d8dcb33fcb0d9247c8659ef739b011ec9e16052505d9a5e4950d557d7f5a8236f5744be0b206390e9a10",
+        "filename": "default.script",
+        "path": "main/busybox/default.script",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fdefault.script?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "8af4a5652c418274c3f9ea2698d5026ebea78cd6cbd78e7779125d039aa5807fe92a44e70062b53fe6b830c3fe479f0e6d6ee4a61f37cf4814e895cf1b6ea215",
+        "filename": "dnsd.initd",
+        "path": "main/busybox/dnsd.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fdnsd.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "814f7fd5bae85881f28c928c68d508abea863689c12b9a003ccd4b7e9994f0bea7744ae3bf84b5932e6d8bc8e9ad1325a56a484ce80e2ac451faf79a960228e1",
+        "filename": "httpd.confd",
+        "path": "main/busybox/httpd.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fhttpd.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "e1f7a53923858ff4ce0c2ef2cee7b2f48362c03cc4afb99f546d002ff92509c8dc61cb38a1a307394fdb8f4263ace6e0dc6d2a2acf11860301965d0c5f1b3b0d",
+        "filename": "httpd.initd",
+        "path": "main/busybox/httpd.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fhttpd.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "7b286eaba66a4c86366eec38cd94d8547a15bff72923456edf8c683d4e02bf55d85628adbdb7c1c44f3b16b545ea0ca238afa14a73fc1ade0c33ed7e9fcf2b49",
+        "filename": "inetd.initd",
+        "path": "main/busybox/inetd.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Finetd.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "f9bf43b72142bbb4c0665c1268a3d91586ef8a057dfe64c53b6923815d2db1f669b8080a38311ad89cda0b783a8628700fc5414d834a21d8e48515760bb910f7",
+        "filename": "klogd.confd",
+        "path": "main/busybox/klogd.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fklogd.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "50b975ac94722e8584249a73b7f36134cb954ad19716b7f3437a6e2cde2a81465ef153b04a0b8e734fc7971320df71cd8c75e669bb4da86233c1991bc516260f",
+        "filename": "klogd.initd",
+        "path": "main/busybox/klogd.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fklogd.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "acbba3385fb2c416362eb9176f24146b617a2e394ee0e00b9eff89350f82468a5ab8396f4f52b0aaf03d341ac6150c73182e808fa3f29a2dc71c69271cdfb811",
+        "filename": "loadkmap.confd",
+        "path": "main/busybox/loadkmap.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Floadkmap.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "d01dcfcf721cd6cd7ec13c53108745f55c9d3427a6d5b394dd047d2327f48fd145c8364deaff24005723b168b5a33b6528abbcd5d1d8d2e61b37de78133ee4d7",
+        "filename": "loadkmap.initd",
+        "path": "main/busybox/loadkmap.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Floadkmap.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "6ce0b2a8fe69cc7ea657c5b9076aba51c8f0beeaafa4a887d8673bcc9f9cf8ee40f4b07d2d901ec7a1a1e4f29c150c496559559e803595d0bd487dec56b530a2",
+        "filename": "mdev.initd",
+        "path": "main/busybox/mdev.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fmdev.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "b0ba67585f39d83320ed6de183d7463a0e163807b9f3dc6f0baa212236056f22aeb2c5399dfdcd54929eb5ae06a15714c2fed133b5888869ed9d9cf589cef843",
+        "filename": "ntpd.confd",
+        "path": "main/busybox/ntpd.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fntpd.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "49d3b84e7f3fde1fe4f8d38e74fa175c55e6edd1c82e3e41c5ea368abdeea359207c984c644550bc6f96949e09cd4a8da6a473c495287a163a0248a9bb452411",
+        "filename": "ntpd.initd",
+        "path": "main/busybox/ntpd.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fntpd.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "11b2a71c38c87d95cd19307481b5f05d9aa980f1ee8348a90b14d698a78b5d0109974fef782ae6538177bcf8bb9fc9cd6f8e4a368ff6b6266276745f1394c2e0",
+        "filename": "rdate.confd",
+        "path": "main/busybox/rdate.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Frdate.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "a95d03564712803fc58c48534f2fbbf23dd8418ffd3a6a06f840e969627892eea518b4fe17f059850665fc056cedf972c26aee52c309805987fb5c59a710bd30",
+        "filename": "rdate.initd",
+        "path": "main/busybox/rdate.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Frdate.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "38d6ce0dfff65ce7ec644f5d7aca70de943f4d5fb8820c772f5d945926b678de280f19831d3f3d0dc0dcda16812841748b57eaa745b784a5e216a59657afbd71",
+        "filename": "securetty",
+        "path": "main/busybox/securetty",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fsecuretty?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "1c7c78afb274d1316725b22585452efd7de9a80ad326f099f25e34d0877c5d81ced579e2dc795314221e316f58071374f61ee22c6ffd34072266525f65d3614c",
+        "filename": "ssl_client.c",
+        "path": "main/busybox/ssl_client.c",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fssl_client.c?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "bf8173ee33a5d2b61cbdbc1b070e599a17a21e5433a0d8aa9beef71e4ac831304076af8e7e58dc594cdee61562329793afdc57af91e5496bf5fffb9b734a3d9c",
+        "filename": "syslog.confd",
+        "path": "main/busybox/syslog.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fsyslog.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "a13a6add6f7fb10a3a2563391b6f8b68161249147e9f50e6d857c5689123f6d974368ce4f13b8d93312fa38d05f604d67c4c976d8a7eef301af50a3a6ad50c23",
+        "filename": "syslog.initd",
+        "path": "main/busybox/syslog.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fsyslog.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "5f9ff70f99a970e88460c0de81a6637d8a82252fba6715e259833f16ed8cbfc3440972b1fa454eb77dbbcd1e244774c96b4eef96f71a2b67a9039a0dd5e6fc1e",
+        "filename": "udhcpc.conf",
+        "path": "main/busybox/udhcpc.conf",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fudhcpc.conf?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "4a8d1e924284fca730a262fedc3cb76b4f4689a6c650b0c5544b65eeab6cfd9e8eb91f448d9ebbba6efbb056695428c1b26e5eaeb7233bae090676d1789954cc",
+        "filename": "udhcpd.initd",
+        "path": "main/busybox/udhcpd.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fudhcpd.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "359af0a4a1841dd6557eaf3e71d39f0d7a2687bad6a8fc6ef436eccf72a40f85c6400a3b7880c7f64d8e460b6af8a0ff3dd5ffc3a4b1aa8eb0d8f7eaf99ee3e4",
+        "filename": "watchdog.confd",
+        "path": "main/busybox/watchdog.confd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fwatchdog.confd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "53d19009e571dcd3920890c88da815709bfadfffc6946e2dec347d80291622475381a61e9b5cccc15f69f15c0778c192c0112a9f70f379205490b1924ad44a20",
+        "filename": "watchdog.initd",
+        "path": "main/busybox/watchdog.initd",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbusybox%2Fwatchdog.initd?ref=670c4c332e98ff2e88db95867c088c82161d1cf5"
+      }
+    ],
+    "maximumHTTPRequests": 30,
+    "origin": "busybox",
+    "purpose": "Recover30 already-enumerated BusyBox support/config files, if assigned separately after the recipe unit or independently by the root.",
+    "qualification": [
+      "Verify decoded source bytes against the already-retained exact APKBUILD SHA512 declarations as well as official API byte/Git-blob identities.",
+      "No patch/advisory/reproducer retrieval is part of this unit. It covers only the30 explicitly enumerated ordinary support/config files.",
+      "The existing2,695,723-byte BusyBox source archive and its authenticated SHA identities are reused; do not redownload or rehash it.",
+      "Per-subpackage applicability and complete build-toolchain/notice closure remain separate questions."
+    ],
+    "recipeEvidence": {
+      "bytes": 24336,
+      "gitBlob": "3f293eaee4a0dd8af2c30242f17fd08c6985d2a1",
+      "path": "docs/runtime/linux/busybox-disposition-20261208/inputs/APKBUILD",
+      "sha256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff"
+    }
+  },
+  "status": "PROPOSAL_ONLY_NO_NETWORK_OR_RUNTIME_EXECUTION",
+  "thirdKnownArchiveCandidate": {
+    "alreadyRetainedOriginalSourceRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+    "archiveFilename": "apk-tools-v3.0.11.tar.gz",
+    "boundsProposedNotMeasuredSizes": {
+      "campaignDeadlineSeconds": 180,
+      "maximumCompressedBytes": 33554432,
+      "maximumExpandedBytesIncludingHeaders": 134217728,
+      "maximumMembers": 20000,
+      "maximumOwnedStorageBytes": 201326592,
+      "requestDeadlineSeconds": 120
+    },
+    "expectedArchiveBytes": null,
+    "expectedArchiveSHA256": null,
+    "expectedSHA512FromExactRecipe": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b",
+    "purpose": "Retain the complete original apk-tools source archive already named by its exact authenticated recipe, after separate size/resource approval.",
+    "qualification": [
+      "Use exact recipe URL and expected SHA512. A tag move or mismatching archive is retained as failure, not repaired by choosing new bytes.",
+      "Capture the resulting whole SHA256 as a new observation only after exact declared SHA512 passes.",
+      "Bind the existing tag/source revision receipt; do not label gzip archive equality as a deterministic build.",
+      "Bound decompression including tar/PAX headers before optional manifest inspection; reject unsafe/duplicate paths.",
+      "No compilation, package install or runtime execution. Existing vendor patch and selected LICENSE/source references are reused."
+    ],
+    "sizeStatus": "NOT_CAPTURED; no source-size estimate is substituted from APK binary sizes",
+    "status": "NOT_REQUESTED",
+    "url": "https://gitlab.alpinelinux.org/alpine/apk-tools/-/archive/v3.0.11/apk-tools-v3.0.11.tar.gz"
+  },
+  "tooling": {
+    "existingCycloneDXGenerator": {
+      "fit": "Yams/CYaml-specific emitted components; not an Alpine recipe collector",
+      "path": "Scripts/Runtime/verify-swiftpm-update.py"
+    },
+    "existingDatabaseDecoder": "Scripts/Runtime/linux-poc/compatibility_contract.py:parse_database",
+    "existingEvidenceProjection": "docs/runtime/linux/apk-runtime-sbom-20261208/projection.py",
+    "existingGitHubProofReader": {
+      "fit": "Bounded authenticated GitHub artifact members, not Alpine source retrieval",
+      "path": "Scripts/Runtime/verify-upstream-proof.py",
+      "sha256": "7ca5d74b148a8aaff20238724b46cfed978ebf8f236281068e89bba51100685f"
+    },
+    "existingOriginalProducerHelper": {
+      "fit": "Exact original Swipterm producer/source/Go-stage closure; no generic aports operation",
+      "path": "Scripts/Runtime/swipterm-source-poc.py",
+      "sha256": "c29a615b301bf7a0be78ff183f58e936f435664ab3cbc15ab4de56fd5ffba83c"
+    },
+    "existingRuntimeBundleHelper": {
+      "fit": "Digest-authenticated same-repository GitHub runtime bundles, not upstream aports files",
+      "path": "Scripts/Runtime/runtime_bundle_source.py",
+      "sha256": "059f37520387b3cf49d7d08fd22c81e5c9bd4050ca90cd76f2b5989aafcb7038"
+    },
+    "recommendedImplementationIfAuthorized": "Reuse established exact-ref API/body/hash/Git-blob receipt format from apk-tools-aports-reference.json in one bounded docs evidence collector. Do not add a runtime manager, resolver, updater service or workflow."
+  }
+}

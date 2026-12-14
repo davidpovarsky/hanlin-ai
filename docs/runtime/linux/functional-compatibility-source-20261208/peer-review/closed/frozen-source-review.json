@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "reviewedAtUTC": "2026-12-08T17:41:34Z",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS",
+  "scope": "Independent read-only source/specification/oracle review for one bounded internal ordinary package and seven-tool fixture. This is not execution authorization or an execution result.",
+  "controller": {
+    "commit": "181dd383930693f38ac7d0f995324f30c1f72f63",
+    "workspace": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "sourcePath": "Scripts/Runtime/linux-poc",
+    "specificationPath": "docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec.json",
+    "specificationSHA256": "0431e8ef9db0f83b86f6180f27f52eb1444b7810f7b910d195d0d85edbc64921",
+    "sourceRows": [
+      {
+        "file": "Sources/HanlinLinuxUpstreamPOC/main.swift",
+        "bytes": 78783,
+        "sha256": "ee754bc5b4fcca5c032569d0231daf548200fb7199d6a8f28c3d36f7bf98c3e7",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "candidate_identity.py",
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "compatibility/catalog.json",
+        "bytes": 46074,
+        "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "compatibility/fixtures.json",
+        "bytes": 3110,
+        "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "compatibility/installed-rootfs.db",
+        "bytes": 15104,
+        "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "compatibility_contract.py",
+        "bytes": 17932,
+        "sha256": "09f4dfb085706b272c3045ced00980ec1f7663d041c5f5d9ed97873937512b96",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "compatibility_driver.py",
+        "bytes": 20248,
+        "sha256": "bd3dbcbdbd2899c9c8762d991c5b19ea68219bc8970a6acb9bea3108ce706cf4",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "pairing_driver.py",
+        "bytes": 30532,
+        "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "rehearsal_driver.py",
+        "bytes": 18624,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "run_poc.py",
+        "bytes": 25105,
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "specMatch": true,
+        "gitBlobMatch": true
+      },
+      {
+        "file": "vmm_driver.py",
+        "bytes": 35819,
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "specMatch": true,
+        "gitBlobMatch": true
+      }
+    ],
+    "trackedSourceAtReview": "All eleven consumed source/specification dependencies matched exact181dd383 Git blob bytes and declared SHA256. Observed untracked storage marker and newly retrieved docs-only extraction references do not alter reviewed controller bytes."
+  },
+  "preservation": {
+    "originalCanonicalAndPairingPrefixSHA256": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+    "unchangedSharedGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "existingLauncherChange": "One explicit mutually exclusive --compatibility-spec dispatch; other phase bodies preserved.",
+    "fixtureRows": [
+      {
+        "bytes": 304,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/bash.sh",
+        "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+      },
+      {
+        "bytes": 590,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/git.sh",
+        "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+      },
+      {
+        "bytes": 1207,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+        "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+      },
+      {
+        "bytes": 16,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/hello.txt",
+        "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+      },
+      {
+        "bytes": 818,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/node.js",
+        "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+      },
+      {
+        "bytes": 27,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/npm-package/index.js",
+        "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+      },
+      {
+        "bytes": 175,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/npm-package/package.json",
+        "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+      },
+      {
+        "bytes": 734,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/npm.sh",
+        "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+      },
+      {
+        "bytes": 557,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/pip.sh",
+        "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+      },
+      {
+        "bytes": 649,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/python.py",
+        "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+      },
+      {
+        "bytes": 222,
+        "gitBlobMatch": true,
+        "path": "compatibility/fixtures/sh.sh",
+        "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+      }
+    ],
+    "ownedWheel": "Four retained entries; no declared dependency or hook. Contents and hashes inspected without importing/installing the wheel.",
+    "registryFixtures": "npm offline and ignore-scripts with no dependency/scripts package; pip no-index/no-deps/no-compile/no-cache into owned --target. No registry download or global installation requested."
+  },
+  "originalInputBinding": {
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "sourceProfile": "original-0804",
+    "localProducerRunID": "hanlin-local-0804-ff770f81-20261208-02",
+    "sourcePackageSHA256": "9214cf93b5e9bde0f5892f4b31dee52020ce89af06db87846a824b35751cfcbc",
+    "consumerPackageSHA256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6",
+    "localFrameworkArchives": [
+      {
+        "name": "LibSwipterm",
+        "bytes": 24432993,
+        "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757"
+      },
+      {
+        "name": "LibSwiptermKernel",
+        "bytes": 30842556,
+        "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b"
+      }
+    ],
+    "controls": "Reviewed existing verify_original_inputs: exact producer HEAD, source package and consumer manifest, tracked source blob inventory including ignored-extra rejection, authenticated ZIP bytes, all consumed framework member bytes/types/complete inventory, and pinned rootfs; checks run before and after operation. This review did not independently rerun that function.",
+    "metadataClosureSHA256": "e6bc35e50054bae9320ead11d1d723bd2957576d2f454c5975021950db86d5bf",
+    "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "catalogSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "catalogScope": "Frozen metadata allowlist validates original solver choices against exact signed index plaintext and original rootfs DB. It implements no dependency/version choice."
+  },
+  "originalApkOracle": {
+    "priorAttributedOracleSHA256": "2684e04ed4799e5d011eb15d218fae4cc2469752f91a656a4d5c6fcd3143c7de",
+    "upstreamRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+    "installedVendorRevision": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+    "version": "3.0.11-r0",
+    "queryWorld": [
+      "query.c215-219 sets recursive and world and clears NO_WORLD.",
+      "query.c534-564 copies actual world, adds requested constraints and invokes original solver with IGNORE_CONFLICT.",
+      "solver.c856-873 records unchanged and changed selected packages in the changeset; only adjustment counters exclude identical entries.",
+      "Query JSON is metadata discovery only; separate successful original add --simulate is required before fetch."
+    ],
+    "prePayloadSimulation": [
+      "Query and strict simulation retain ordinary repository availability and explicit --no-cache-predownload; no-network would hide uncached remote packages.",
+      "The exact existing zero-byte APK_CONFIG, exact repository override, fixed guest environment, initial DB and initial world are captured and checked.",
+      "After strict simulation, both cached signed index hashes and original DB/world hashes are checked; no payload is admitted before successful stage evidence.",
+      "Original source paths for simulation suppress package installation, commit hooks/scripts, DB/world writes and automatic index update under the qualified existing-cache premise."
+    ],
+    "actualPayloadIdentityChain": [
+      {
+        "source": "src/package.c",
+        "lines": "489-490",
+        "fact": "Authenticated index C is parsed into package-template identity."
+      },
+      {
+        "source": "src/database.c",
+        "lines": "594-599",
+        "fact": "Package identity bytes and algorithm are copied into selected pkg."
+      },
+      {
+        "source": "src/app_fetch.c",
+        "lines": "162-165",
+        "fact": "Existing same-size target is a shortcut; fresh output has a pre-fetch empty-directory guard."
+      },
+      {
+        "source": "src/app_fetch.c",
+        "lines": "201-207,288",
+        "fact": "Real fetch passes selected identity into extraction; failure increments errors and fails the command."
+      },
+      {
+        "source": "src/apk_extract.h",
+        "lines": "56-58",
+        "fact": "Verification algorithm and expected digest are retained in extraction context."
+      },
+      {
+        "source": "src/extract_v2.c",
+        "lines": "254-260",
+        "fact": "Calculated control digest is compared against expected algorithm/digest; mismatch returns integrity error."
+      },
+      {
+        "source": "src/extract_v2.c",
+        "lines": "216-224,337-353,368-372",
+        "fact": "Payload datahash and complete stream verification are required; supplied identity selects identity verification; datahash uses SHA256."
+      }
+    ],
+    "checksumDistinctions": "Original fetch authenticates actual control identity against the signed index. Independent original apk verify then checks package signatures before local-file simulation/install. Whole-APK SHA256 is captured separately and is not mislabeled as C:Q1. This review did not independently calculate payload control checksums, because no third-party package payload had yet been downloaded by this campaign.",
+    "extractionReferences": [
+      {
+        "path": "src/apk_extract.h",
+        "bytes": 2401,
+        "sha256": "2c1a940dfc5333e46f3b77601076b72c6d28fa876705b8e96d943f29ad9fa242",
+        "apiContentParity": true,
+        "apiSHA256Parity": true,
+        "apiGitBlobParity": true
+      },
+      {
+        "path": "src/extract_v2.c",
+        "bytes": 11980,
+        "sha256": "52e2bf1306cf45d55632742f5a6da96e8d2ede47cb92bee50aecb54df5625e90",
+        "apiContentParity": true,
+        "apiSHA256Parity": true,
+        "apiGitBlobParity": true
+      }
+    ],
+    "extractionRetrievalReceiptSHA256": "40da40ae589335862ea7111ca7522a1598f4e7b5f17063e62788fc57754de0d8",
+    "vendor": {
+      "apkbuildSHA256": "eff4d1ad46df74b6a87d7c89b597535f01141b41801ebd1487dcfc526b439054",
+      "patchSHA256": "0ef3ecc88a5c627ee9486632bbc26e66dd0073e6a9be0c143b25c6e366162df0",
+      "patchSHA512": "6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd",
+      "declaredPatchHashMatched": true,
+      "apiContentSHAAndGitBlobParity": true,
+      "observedChanges": "Only app_upgrade preupgrade token and database repository-index cache-name hash SHA256-to-SHA1. No reviewed solver, simulation or signature verification semantic change. Actual cache filenames are enumerated."
+    }
+  },
+  "stageAndOutcomeControls": [
+    "Exactly six ordered, single-use private-file admissions: cli,indexes,fetch,install,tools,complete; each binds run ID, exact phase hash and request hash.",
+    "Commands are fixed or generated only from admitted package names/versions; raw argv/environment/status/duration/stdout/stderr and raw file bytes/hashes are validated.",
+    "No failed command, timeout, changed index, extra/partial package set, unexpected original solver choice, altered installed DB or wrong seven-tool output can produce success.",
+    "Original local-file simulation and installation use no-network, follow complete original fetch and signature verification, and final installed query must have no broken status.",
+    "One fresh root and one long-lived original native JIT-off runtime; no automatic retry, alternate language settings or canonical-suite replay."
+  ],
+  "boundedExecution": {
+    "specLimits": {
+      "build_seconds": 180,
+      "maximum_archive_bytes": 104857600,
+      "maximum_installed_bytes": 314572800,
+      "maximum_new_packages": 64,
+      "outer_seconds": 540,
+      "package_seconds": 180,
+      "root_and_boot_seconds": 45,
+      "stream_bytes": 4194304,
+      "tools_seconds": 90
+    },
+    "watchdogLimits": {
+      "maximum_owned_allocated_bytes": 1073741824,
+      "maximum_owned_group_rss_bytes": 2147483648,
+      "minimum_host_free_disk_bytes": 6442450944
+    },
+    "build": "One original consumer build only, nice19, two jobs,180seconds. No upstream native-library rebuild.",
+    "binaryDiscovery": "Existing original15-second subprocess-based --show-bin-path discovery retained.",
+    "runtime": "Shared guarded_invoke330-second limit plus phase45/180/90 checks; existing callback checks cancellation and stage admission.",
+    "operationCancellation": "Event-only SIGTERM/SIGINT handlers; callback delegates termination/descendant reconciliation to unchanged69c32 shared guard.520-second internal deadline reserves20seconds within proposed540seconds. No asynchronous telemetry/signalling in handler.",
+    "isolation": "New owned workspace, private Swift caches and minimal host environment; no GH/SSH/token environment propagation. Inputs in other owners' closed source/framework trees are read-only.",
+    "capacity": "Static code requires8GiB initial disk and live6GiB floor, own1GiB allocation/2GiB RSS. Fresh actual capacity remains owner pre-dispatch responsibility."
+  },
+  "retainedControlEvidence": {
+    "executedByOwnerOnly": true,
+    "reviewerReran": false,
+    "controls": 32,
+    "compatibilityControls": 31,
+    "affectedExistingPairingControl": 1,
+    "receiptSHA256": "26f4fccd34a265cd27fa258aeb0c4daa81d9e06cc0c9b2b44183d28b63459097",
+    "stderrSHA256": "57f0b257a7115558ff5f7b926a1f63c06a3becbe425d3a89a163cb32e78d17b5",
+    "actualOwnerWindowUTC": [
+      "2026-12-08T17:33:48.982822Z",
+      "2026-12-08T17:33:49.326781Z"
+    ],
+    "scope": "Pure source/admission controls; not actual Swift compile, original package-manager execution or runtime."
+  },
+  "reviewReadCorrection": "An initial read-only fixture inventory attempted UTF-8 decoding of the owned wheel and stopped with UnicodeDecodeError. Subsequent bounded read inspected its four ZIP members as data and completed all fixture blob checks. No package/code execution or test run occurred and no product failure is implied.",
+  "prerequisitesForOwnerDispatch": [
+    "Parent root must authorize the single actual operation after retaining this attributed review.",
+    "Recheck exact reviewed source/spec bytes against the frozen commit, private workspace absence, closed original inputs and live capacity.",
+    "Retain any first failure, timeout, package/index drift or unsupported ordinary language behavior; no automatic retry or replacement.",
+    "Retain docs-only extraction reference supplement without relabeling controller181dd383 or its observed code hashes."
+  ],
+  "reviewerActions": {
+    "sourceEdits": 0,
+    "tests": 0,
+    "compilerInvocations": 0,
+    "packageDownloads": 0,
+    "packageInstalls": 0,
+    "guestInvocations": 0,
+    "networkProbes": 0,
+    "archiveUploads": 0
+  },
+  "acceptance": {
+    "executionVerified": false,
+    "product": false,
+    "physicalDevice": false,
+    "securityClearance": false,
+    "legalClearance": false,
+    "distribution": false
+  },
+  "actionableFindings": []
+}
+

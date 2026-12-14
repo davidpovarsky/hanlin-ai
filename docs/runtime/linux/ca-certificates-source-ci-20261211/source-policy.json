@@ -1,0 +1,108 @@
+{
+  "additionalRecipeScopeQualification": {
+    "GPLScriptComment": "# There is a GPL-2.0-or-later script inside the source but it is not shipped",
+    "GPLScriptCommentQualification": "Original recipe statement only. No member inspection, binary composition proof, exemption, exclusion or notice suppression follows.",
+    "ancillaryDeclarations": {
+      "install": {
+        "endLine": 17,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "install",
+        "rawAssignmentOrFirstLine": "install=\"$pkgname.post-deinstall\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 17
+      },
+      "subpackages": {
+        "endLine": 13,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "subpackages",
+        "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-doc $pkgname-bundle::noarch\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 13
+      },
+      "triggers": {
+        "endLine": 16,
+        "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+        "literalValueIfUnambiguous": "ca-certificates.trigger=/usr/share/ca-certificates:/usr/local/share/ca-certificates:/etc/ssl/certs:/etc/ca-certificates/update.d",
+        "name": "triggers",
+        "rawAssignmentOrFirstLine": "triggers=\"ca-certificates.trigger=/usr/share/ca-certificates:/usr/local/share/ca-certificates:/etc/ssl/certs:/etc/ca-certificates/update.d\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 16
+      }
+    },
+    "archiveCustodyQualification": "One shared archive/origin. Two installed tuples confer no automatic two-row custody credit.",
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "installedTupleQualification": "Use the two exact aarch64 ledger tuples. Do not recompute their architecture from the unevaluated ::noarch subpackage declaration.",
+    "legalClearance": false,
+    "noticeInventoryComplete": false,
+    "sourceAndChecksumBoundary": "The original zero local-source and other-checksum counts apply only to the complete source= token list and checksum universe. They do not establish all recipe inputs, ancillary file custody or complete corresponding source.",
+    "sourceGitRevisionAsserted": false
+  },
+  "alternateURLs": 0,
+  "archiveFilename": "ca-certificates-20261020.tar.bz2",
+  "archiveRootObservation": "UNOBSERVED",
+  "archiveSizeAndNoticeFit": "UNKNOWN",
+  "closingSourceLineIsTABThenQuote": true,
+  "codec": "BZIP2",
+  "codecFunction": {
+    "bytes": 3214,
+    "sha256": "bf258456b0091d033dd17bdfcf1bdd58caa4fe1159554c216f2b4bdb7d2ee305"
+  },
+  "codecPolicy": {
+    "bytes": 2442,
+    "sha256": "592a9b31bcaacb43b31f05182cd16e54e1c5a5567e74395435e68401f760643b"
+  },
+  "completeOriginalSourceStatement": "source=\"https://gitlab.alpinelinux.org/alpine/ca-certificates/-/archive/$pkgver/ca-certificates-$pkgver.tar.bz2\n\t\"",
+  "completeSourceStatementLineCount": 2,
+  "declaredLicenseExpression": "MPL-2.0 AND MIT",
+  "declaredSHA512": "d28eb01751b1a914ffb5d8cb99e662f0a35a95148c21dcf98de1ab3108b54db9714a99472d07715023867f4f76a21f2a79a2bc1c7e9876ce5167fdd865ad2dd7",
+  "executionAuthorization": false,
+  "fixedPkgverOccurrences": 2,
+  "genericExpressionEvaluation": false,
+  "installedPackageIdentityCount": 2,
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MPL-2.0 AND MIT",
+      "name": "ca-certificates",
+      "version": "20261020-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MPL-2.0 AND MIT",
+      "name": "ca-certificates-bundle",
+      "version": "20261020-r0"
+    }
+  ],
+  "licenseIsClearance": false,
+  "maximumRequests": 1,
+  "newCustodyRows": 0,
+  "originalVersion": "20261020",
+  "otherInputRows": 0,
+  "pack": null,
+  "packageOrigin": "ca-certificates",
+  "recipeBuilddirDeclared": false,
+  "redirects": 0,
+  "requiredHTTPStatus": 200,
+  "retries": 0,
+  "rootExpectation": "ca-certificates-20261020",
+  "rootPolicy": "EXACT_FILENAME_DERIVED_EXPECTATION",
+  "rootQualification": "Prospective exact rejection predicate selected by root from the declared filename; not a recipe builddir or observed archive root.",
+  "runtimeCommit": null,
+  "runtimeHost": null,
+  "runtimeInterpreter": null,
+  "schema": 1,
+  "shellEvaluated": false,
+  "sourceCustodyAccepted": false,
+  "sourceURLTemplate": "https://gitlab.alpinelinux.org/alpine/ca-certificates/-/archive/$pkgver/ca-certificates-$pkgver.tar.bz2",
+  "transportObservation": "UNOBSERVED",
+  "url": "https://gitlab.alpinelinux.org/alpine/ca-certificates/-/archive/20261020/ca-certificates-20261020.tar.bz2",
+  "wholeChecksumUniverseRows": 1,
+  "workflowCommit": null
+}

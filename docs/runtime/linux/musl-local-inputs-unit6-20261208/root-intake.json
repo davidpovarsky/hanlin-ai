@@ -1,0 +1,991 @@
+{
+  "additiveCustodyRows": 92,
+  "atUTC": "2026-12-08T23:15:46.686360+00:00",
+  "completeCorrespondingSource": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "executedCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+  "files": [
+    {
+      "bytes": 3098,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/README.md",
+      "sha256": "938685928010b2c24bbce2fe9be6e462a3bdb2ec4890f41ed5db81bf67ffa4e0",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 21769,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/adapt_unit2.py",
+      "sha256": "ec2442deff43d8a804755b0146af2a8fdcb0102fd98847f0c2586e81eb64462b",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 30650,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 13499,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collector-delta.patch",
+      "sha256": "43e96191c25e5fdcb69cad7bbfe53690f04136cebb2483564686f21079c1e13f",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2929,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/README.md",
+      "sha256": "df0c1645476cf6488a3cda9d48afb1358d4b4f15d44bf9997ca952f15820a78b",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 30650,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/collector.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 30965,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/custody-manifest.json",
+      "sha256": "89a13da79cd88834444cfdd1a118ed139011ff24dc8d3759ae097e1513115212",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 14042,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/manifest.json",
+      "sha256": "d060ec82afa71c60220f39a4e0829a13872c51832551809de754df1dcfe644f2",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1529,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/one-campaign-marker.json",
+      "sha256": "2f256e609ac40915656d747ec1b743ebf5cbfb87432a5a3b3b28073c199f8eb9",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1587,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/01-handle-aux-at_base.patch/authenticated-source.json",
+      "sha256": "d0af75a18ac370d1b2846e693609727bb291aaa30ce5c7029fc15d068e9a1618",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1214,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/01-handle-aux-at_base.patch/decoded-source.txt",
+      "sha256": "2a65e03b94217063d72fe998e5fb2e25cd01716078a3ba1b0ab574ab205111e6",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 862,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/01-handle-aux-at_base.patch/request.json",
+      "sha256": "44233ec77df8dad87fb95a2594a18d1e89230ffb069f7aefe09a484c327e4901",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2120,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/01-handle-aux-at_base.patch/response-receipt.json",
+      "sha256": "c3b10f3475e47bb6eecf38c3f0841bb43da1ba8c20e70bd8d498c2cc848d9060",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2080,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/01-handle-aux-at_base.patch/response.body",
+      "sha256": "c37ef4af12c919d0fb145bdab4e97b5d88940bc66e94ddcf17ce47ac16796fd5",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1712,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/02-0001-add-stub-for-pthread_mutexattr_setprioceiling.patch/authenticated-source.json",
+      "sha256": "84d33d54586af53edc4e16e9250747432d95b462edf6f27c19fb0d595458ddc1",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 896,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/02-0001-add-stub-for-pthread_mutexattr_setprioceiling.patch/decoded-source.txt",
+      "sha256": "b2067680c66af9eb9f4fdc1fa5d9337a9fd62bdab2c437b416aa97d79eb884ee",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 926,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/02-0001-add-stub-for-pthread_mutexattr_setprioceiling.patch/request.json",
+      "sha256": "0a5c40be6845a4282d5a638c1e9352f4a41f9be0870212f068bab1e8ccf8e728",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2217,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/02-0001-add-stub-for-pthread_mutexattr_setprioceiling.patch/response-receipt.json",
+      "sha256": "227b377da630cbfd27e53e54e951ef27edfaa791d492c813580263907cf32fa7",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1719,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/02-0001-add-stub-for-pthread_mutexattr_setprioceiling.patch/response.body",
+      "sha256": "17113664894c77ec93df2952f69c045c9558f9dec1d8ff5bb57f05ad7e8ef406",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1743,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/03-0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch/authenticated-source.json",
+      "sha256": "5039baabbe71724b1a3fc82528d57ed5e05c266d2dd4aa567ce5ffd71ebb3650",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2819,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/03-0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch/decoded-source.txt",
+      "sha256": "f93dacf1044877a7d1a50dd34df00ce982e3599bc37b89c3753111cd9d5a4284",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 940,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/03-0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch/request.json",
+      "sha256": "06771198a522f874425489640ed086512a4f5eb0989f69ddf7fd85a63ebbf15a",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2240,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/03-0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch/response-receipt.json",
+      "sha256": "79fa1aae271a93059eb6a8cf38d49600ce0710f1ccb1f93713552a888c2a7541",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 4298,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/03-0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch/response.body",
+      "sha256": "c837e09ff2f519ef16c26694a93f5c68244f3c3e6d98fbbb78976c1a3f512da0",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1652,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/04-fix-loongarch64-zero-len-extcontext.patch/authenticated-source.json",
+      "sha256": "a2ea9e116e741ccf8a3ec0f151abb07170e209c6fe2e30959ee7c3dc717d300f",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 738,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/04-fix-loongarch64-zero-len-extcontext.patch/decoded-source.txt",
+      "sha256": "92c8e965798ed516c15cb2a4e7c4ac45ec1eb68b6abff16c73adff2a3bae1b14",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 895,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/04-fix-loongarch64-zero-len-extcontext.patch/request.json",
+      "sha256": "cbb1bb0988b71ab81ae42d92c2164f23f01f8d11eaf57f6b8b1236a69b04a9bc",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2173,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/04-fix-loongarch64-zero-len-extcontext.patch/response-receipt.json",
+      "sha256": "c5e72dc50ce417fd3facb7077adafe5c3b63b106ffb5ad474fc11b21fe5c3054",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1477,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/04-fix-loongarch64-zero-len-extcontext.patch/response.body",
+      "sha256": "1c5848fbd5c82cd23c753a5b6d9130ba60d439b212c794c730cdcdb8dce3a125",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1567,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/05-CVE-2026-6042.patch/authenticated-source.json",
+      "sha256": "ad4358d3794a0cba4f3d26ed93b8b82be29677d3c540de605703cbcce95d0b97",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 7506,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/05-CVE-2026-6042.patch/decoded-source.txt",
+      "sha256": "1d0be2e72b9d5bd16546b923aa8af861d271322f01644716a81823bec4065c99",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 852,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/05-CVE-2026-6042.patch/request.json",
+      "sha256": "316924d589ea9178e0cbcce7c4cc8d50c3583ad34b4556ca0c7333cd85fda890",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2112,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/05-CVE-2026-6042.patch/response-receipt.json",
+      "sha256": "9e80e6bec5b8464472704c03846a2e1f0ffa8f670b3dc971a0cfc0b9d174c008",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 10458,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/05-CVE-2026-6042.patch/response.body",
+      "sha256": "6418aca9a78dd689413403f5fc07b4c135094f2bd1748e2249845c3e87325533",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1571,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/06-CVE-2026-40200.patch/authenticated-source.json",
+      "sha256": "5dfb5632e61b0d1ce9b4ed272b58d1f211ec55190b0bf9c01be30518b39d06a7",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 5594,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/06-CVE-2026-40200.patch/decoded-source.txt",
+      "sha256": "1ee29f64f9ca8e8ad7c349779d661ff6b52126a27575d3586981357a52c406fb",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 854,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/06-CVE-2026-40200.patch/request.json",
+      "sha256": "087040a3adb8b0f859016589423359a6cb6fb9d7cada6e21b96e7dbf16e5ecdd",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2114,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/06-CVE-2026-40200.patch/response-receipt.json",
+      "sha256": "edaae3aec392a18be367fcde02beaa40ce40a5d739235c9d60ae12cdf7c9507c",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 7912,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/06-CVE-2026-40200.patch/response.body",
+      "sha256": "073deb21339c2af205f90ac989116b0205fa96f4404706759b3839b7f2cf0b68",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1560,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/07-fstatat-null.patch/authenticated-source.json",
+      "sha256": "778146c96212f03cb65216c9b69934a007a632caa8154536757afbef584a131d",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 451,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/07-fstatat-null.patch/decoded-source.txt",
+      "sha256": "1a3407b311b0b65f50330496986124c987c31ce25254b271a3c7b2bffea1f626",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 847,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/07-fstatat-null.patch/request.json",
+      "sha256": "c75158fdc699ea9aac0061c9ef19b782846bc7fd328ca1d15626d716325f3572",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2106,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/07-fstatat-null.patch/response-receipt.json",
+      "sha256": "0e172a62b830629be8ee1ae944d1272160ee6b3a81a143684cec3e4d12a2ffb9",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1051,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/07-fstatat-null.patch/response.body",
+      "sha256": "7aacda91d0eaa1df64192ebeb494583f36dbea6229572ad2580bd712a6fb4af6",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1563,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/08-adjust-paths.patch/authenticated-source.json",
+      "sha256": "9006b834e0bf2baa30600951ba74584120f3f6a897c0f53475ffe0baa242929e",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1578,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/08-adjust-paths.patch/decoded-source.txt",
+      "sha256": "a918356c67939dfbe3cc2888a18cdff2bf74915f547ee3f35089a5d5c5321285",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 850,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/08-adjust-paths.patch/request.json",
+      "sha256": "55f553d579ab902183306b164cdb4e268e24e83fb6093ae4f1272c1e34c9738c",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2100,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/08-adjust-paths.patch/response-receipt.json",
+      "sha256": "50d6743b64821853ac09d8a0f1f386e8cb31716d350d9946256f82a8983a1b8a",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2552,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/08-adjust-paths.patch/response.body",
+      "sha256": "9b43bd152e24a2ef1332cb81830933fd67bb97e10ea2bf832ed54ef381a20e21",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1575,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/09-CVE-2026-107891.patch/authenticated-source.json",
+      "sha256": "48d4394f9281b51555f8cec8b604b11ba0663065fad5b471bf93f4db81c57773",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 5943,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/09-CVE-2026-107891.patch/decoded-source.txt",
+      "sha256": "0cf0090ab433e8f9ed08ae03a0c93aff557c1d3e347260f62a61a10281f5333b",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 856,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/09-CVE-2026-107891.patch/request.json",
+      "sha256": "7aeaf55aaedd2406e3684830db9d4493ef8314080e65a008e60f4c65af1f4188",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2117,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/09-CVE-2026-107891.patch/response-receipt.json",
+      "sha256": "b57e199f1322e173c93f73a6b6b46730f8a094e9282c2c3419438c744a4cc3ac",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 8378,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/09-CVE-2026-107891.patch/response.body",
+      "sha256": "42bf1c93497b5eaaba3a90d20c1710ceb569a59abecf4ba989e602170ff7ccc8",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1520,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/10-ldconfig/authenticated-source.json",
+      "sha256": "1a1baf47f4022e0ff337a53e5ff7c802e23ac7f8ba9fd5a90422b02353ed479d",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 393,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/10-ldconfig/decoded-source.txt",
+      "sha256": "7065021e04a5060957b5c6907af671a7028230d91927fb0c25892cadd9312b7c",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 831,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/10-ldconfig/request.json",
+      "sha256": "4baadd9cba61007197e4d808033d10856b5b15bd5a04accbc9459c1557fee0ed",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2074,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/10-ldconfig/response-receipt.json",
+      "sha256": "598fb0d7a167c4ba60981f61b0f71dc564c2979e49eb987bcca57af0f83bdeaa",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 951,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/10-ldconfig/response.body",
+      "sha256": "2d16cc2f1053b55704b3f90f941e58a375c1688b5ac304c3c4de83506255fe84",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1584,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/11-__stack_chk_fail_local.c/authenticated-source.json",
+      "sha256": "2e124df1346c54660b9311ecf944b8f5ee7d57371ca7c4950e25685033d9929e",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 133,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/11-__stack_chk_fail_local.c/decoded-source.txt",
+      "sha256": "299a7d75a09de3e2e11e7fb4acc3182e4a14e868093d2f30938fce9bfcff13da",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 863,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/11-__stack_chk_fail_local.c/request.json",
+      "sha256": "a3663b8f8fe49b1638bc6c311175eacdd440a0134bc327a4753f19167b278951",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2114,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/11-__stack_chk_fail_local.c/response-receipt.json",
+      "sha256": "4ceabafe9932bc5ec7f97414597a44b10a897ebd8800a9181105fb7c631a8dd2",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 639,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/11-__stack_chk_fail_local.c/response.body",
+      "sha256": "617c1d096f43b0ed2c8179060b2734eb4710832ad34858b58895cf3f6da1d827",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1530,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/12-getconf.c/authenticated-source.json",
+      "sha256": "f9677ef642f47feaff780d2359f2b30043818c539d61ec3cd6bd09a753b97cd8",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 11614,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/12-getconf.c/decoded-source.txt",
+      "sha256": "d87d0cbb3690ae2c5d8cc218349fd8278b93855dd625deaf7ae50e320aad247c",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 833,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/12-getconf.c/request.json",
+      "sha256": "c3bbfe31082c2b3465f8ff8002e07b6a842819f8f77bf078ebf9515a09736e2e",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2086,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/12-getconf.c/response-receipt.json",
+      "sha256": "3e53de3668e8c4e3a2f12645d0581ed8c5a8a4bfc9881e51a919eb9e0ea0a88a",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 15919,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/12-getconf.c/response.body",
+      "sha256": "fabc8b9313ee5c4655daf2fa59381698e89aaefc8607272c6470f30a897d2e73",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1526,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/13-getent.c/authenticated-source.json",
+      "sha256": "88fe11f6d9f4722aaa33ef218314efb1d13ece9fb0441f9f1fd3a222c9a5d77d",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 12947,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/13-getent.c/decoded-source.txt",
+      "sha256": "d3e8e0c6e40a4f905757b607ed3d7476d46bb49ff9a8e641eb5233ac4208e8c5",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 831,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/13-getent.c/request.json",
+      "sha256": "3b54c712d5ccaffacf87e0439d104e1b92b5d9bc5188d3a8e552dd17838def6d",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2083,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/13-getent.c/response-receipt.json",
+      "sha256": "14668f65f6dfd974ee86a2625cf462dbd75d80e148de0426d3785041cf4d8770",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 17693,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/13-getent.c/response.body",
+      "sha256": "292b598cb952533ada911b36a1ea606da422620f8bc6bc84b58a22b4397b115d",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1519,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/14-iconv.c/authenticated-source.json",
+      "sha256": "dd10655389f2044503eaeeab7735751bd073c38deecf142990231044e2150dfb",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2577,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/14-iconv.c/decoded-source.txt",
+      "sha256": "f79a2930a2e5bb0624321589edf8b889d1e9b603e01e6b7ae214616605b3fdd7",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 829,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/14-iconv.c/request.json",
+      "sha256": "49801a161ac8e35abf5ede696c6ce0f881ce70b68e1a1ddaa0cc99b694710584",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2075,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/14-iconv.c/response-receipt.json",
+      "sha256": "ecf83a85f796587370835435a6c167a5ecf37c45d15a9ca2a105c5f5bc3afec9",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 3862,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/requests/14-iconv.c/response.body",
+      "sha256": "907301ff16096d6792d14d5cc0f06da5cd45f6923ec0e4c641a6acdb0b1058fe",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 8418,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/specification.json",
+      "sha256": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 14713,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/capture/summary.json",
+      "sha256": "d7b4f081e87123a3f8d23815a8dfd1bb90b84f94bdf2e803f718a822a58c7068",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 31257,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/closure.json",
+      "sha256": "1c852a3a21f45b6630ff5ee4f320d8c8090bdc0123aac9a651f39b6d88c7f58f",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 739,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/cleanup.json",
+      "sha256": "9c15fccbb80ef7308356eaea3e1fd896dbf04c020b73b07cb4afa00e2934cf18",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 21870,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/closeout-reader.py",
+      "sha256": "26915ae8f4b6affdbce9caef615740bf095c5dd275111ffc482eb304049ffcbd",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 3359,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/collector.stdout",
+      "sha256": "d675feac3b98f74188daaaafcd8891117bb5ad59cad790595310c831a653437f",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1957,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch-result.json",
+      "sha256": "68bff316a03648f735ffd811f75ac6d5708892f15c05c5ac2a973c60adbc7de5",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1475,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch-start.json",
+      "sha256": "1b0721813d6a767231608df5141bb92f36169c2d38042d68cc55cb09a56cb663",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 4117,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1878,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/root-authorization.json",
+      "sha256": "74e28593cb5910400cb075eec4c22c0e173100c3c01a959fb24cf7e68be9f818",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2574,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/sentinel-job.json",
+      "sha256": "5a3daafd5182363ad9e058c5f93c9a8b8be916083502c9096accabfca0d0a711",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 9468,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+      "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 16970,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/manifest.json",
+      "sha256": "8ad03e8bdce448d18dceb24544bf7740bc3e0d5108491613c4245d5994ec37a2",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2252,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/local-transfer-correction.json",
+      "sha256": "cd916ce5af0268aafe5d9508c177c709a6d0b3cc725638362cf51552e2038bc9",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1895,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/manifest.json",
+      "sha256": "92280c597c7497a3d2a9f7ccca3d5ab8d97d0854493d04871ae9743d7657bc2f",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 11895,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/plan.json",
+      "sha256": "c366fc9b7d72ac88b8a496b6190a13ffed9c9241553066d99e7e36a660ebb3d1",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 882,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/preparation.json",
+      "sha256": "52adbc927d2f0676d968fe2941b7cc17f9c72d50c678dbebd6a06d077f0aa6f0",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 2113,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/reference-bindings.json",
+      "sha256": "54c25e29df66375287104545827d71b3ed0420755208ac35d9e68bbfa13ae697",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1441,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/reuse-analysis.json",
+      "sha256": "9eedf8bd069fed05a3eb3e3c181e1b0fb59e323d8a29a9c7d8be9b5c988a08f6",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 1806,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/closed/musl-unit6-source-review-manifest.json",
+      "sha256": "776bf8d59d90ddc56002483cd6b69d04077b04af1b49360864cc10a8d84ca34e",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 28770,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/closed/musl-unit6-source-review.json",
+      "sha256": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 10936,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/musl-unit6-source-observations/derive-source-scope-and-reuse-bindings.py",
+      "sha256": "081cecb7bd7925ac43a997ed949cecc144c9397634053f963a52815c83c70ab7",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 447,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/musl-unit6-source-observations/derived-reader-result.json",
+      "sha256": "52ba1dbe8423ee4d75c1bb525270219b08e14f08d3d295e21161a464498a8fe0",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 14611,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/musl-unit6-source-observations/derived-source-scope-and-reuse-bindings.json",
+      "sha256": "5a09c97de8235c7d2339c62cc5a1af55412321a74e2ae80d37e93b64b6211b50",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 4448,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/musl-unit6-source-observations/frozen-reference-git-object-bindings.json",
+      "sha256": "d8f2fc88d3adc841b71f1cd67db24702d1cab3bdb0ddaad32fef3945f032b5fd",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 5090,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/musl-unit6-source-observations/frozen-source-inventory.json",
+      "sha256": "388a62fe30f521c67d173e9f6c55627001da5d63bd3ed6b3c6e116911e05bf13",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 46327,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/musl-unit6-source-observations/frozen-source-slice-1.json",
+      "sha256": "b6d038bb571accd5d8c4d6eabc0df9759e739ff2fc3b3b333497f66a455a3db6",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 44791,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/musl-unit6-source-observations/frozen-source-slice-2.json",
+      "sha256": "a96c25fafe4b23ada6a3e4dcaf40f5c8b34142dfd9f62098a10bb8cc1455dcb3",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 4153,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/source-review/retention-manifest.json",
+      "sha256": "ad3e12dd93b1785f5db5235f5d48bc18da83d9d2b5b0bfe499d27f3557067e49",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 8418,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/specification.json",
+      "sha256": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6",
+      "sourceCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52"
+    },
+    {
+      "bytes": 3370,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/README.md",
+      "sha256": "57fa67f10aa149b0d8839441f2f205f7066e9a280ccc1bae863f35fe07fc8177",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 2598,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/capture_coordination_r2.py",
+      "sha256": "1bb62aa88ab27afb5e53c4305645556f128086c7b6c2b57502c97e9d6e703874",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 3947,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/capture_refs.py",
+      "sha256": "95d2ae6bda747ca504952e840d8bec7cb45e5d2785585de6019ee698c80fbb44",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 3699,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/compare_incremental_sources.py",
+      "sha256": "6ea30e06c1181685282f1cd981efbdd2c41da2c62ee12acb2ecddbf5ee7a95bb",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 2819,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/compare_root_successor.py",
+      "sha256": "46f1fc99964cf140c1a8c97c09ecf0cd782b4d1ffdabe3541faa4fbf1341662b",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 24999,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/comparison-inputs.json",
+      "sha256": "1cfad640f736ddbdbcc00ca5098e0693ba493f0d26cf98e2ea944baa58b31b7a",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 678,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/coordination-access-failure.txt",
+      "sha256": "d50237e7b2394f127c2e970869dea12f3cc3a6ae4dbf22aecdd244d328555fd0",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 10931,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/coordination-public.json",
+      "sha256": "33ab66ec1b00f18cce8f5f5c7a3af942ba6949474645b9e0e2e78f0391dec7e3",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 207,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/gcp-private-custody.json",
+      "sha256": "e63a05ad83f7820262b457f7973a49533b500e07b5e0f092f7ec2498e3cbfad1",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 9367,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/manifest.json",
+      "sha256": "2cf3fb9ed7323b3d70b918c5e20260df526cd44c9f973d108735c83761031b66",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 1039,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/miniapps-fetch.command.json",
+      "sha256": "efaa346cc81553ff8daccdbaeabef6fb5dfab5c8bc234b2100f3ebffca797849",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 174,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/miniapps-fetch.stderr",
+      "sha256": "81ed77483c4b844e12623315d1cc3f1b8c0e57d94a80b885689487a70c573ff0",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/miniapps-fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 12546,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/miniapps-incremental-paths.txt",
+      "sha256": "9234fb3132971e7bd51d4449802909451173584056f955c587e8ab7c090b991a",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 352,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/miniapps-object-presence.json",
+      "sha256": "fa5cf02d14d47471a24fc92d5ac757e5d1c02324774be8083c8a7adca0ca9ceb",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 4045,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/observations.json",
+      "sha256": "8cc1f2cec373b73ac954b2a696e0a06a7ec60bab1914a591b2bd9ab383f1a7af",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 706,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-application-ref.command.json",
+      "sha256": "137c880c981f402ca611ee431a47f37170d2cbb158d453e50aaa5196647edc04",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-application-ref.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 348,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-application-ref.stdout",
+      "sha256": "f5153e4623a52362c806c570dcbe46e18da9133a5aa6adbd298332e692c0eff1",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 714,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-kit-latest.command.json",
+      "sha256": "0c6a7641ecc7a6b790c756c37f549c555275614eb2bb52883208a679f992d6d7",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-kit-latest.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 2052,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-kit-latest.stdout",
+      "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 786,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-kit-refs.command.json",
+      "sha256": "0aa85c4a4e1fd2dfdd6309f53df1cf05aa64f6e8d049f0765db9f32d27d1ed81",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-kit-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 123,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/official-kit-refs.stdout",
+      "sha256": "12cb6429ba15cac7c8cf3b4832b965f099c47d3d3ac9bf7ed35b463a104fdc4c",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 91884,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/owned-incremental-paths.txt",
+      "sha256": "aaac6cbbe5b47a614be959be96671b4000c8a9aa6cc0115007a7d0ec7731ea3e",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 93937,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/owned-successor-incremental-paths.txt",
+      "sha256": "452a582c2fc9e6bcce38c0156fd50c45ecb966dfc512f850c09b7f8e304b8248",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/release-incremental-paths.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 405,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/retention-observation.json",
+      "sha256": "026d65c22dfa5193040cd1da6fe818fa75a2539f13affefc2eafb807e82708c0",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 11040,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/root-successor-comparison.json",
+      "sha256": "77c8dcc79525e5de993278dee9d1325b664fd1dd2cda7ef98a93720f9c328a21",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 4804,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/select_coordination.py",
+      "sha256": "b2c758aec147d32a2d98d84bcba19fb1bdd8975457136ce467f52b6a50baf855",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 22394,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/source-comparison.json",
+      "sha256": "046545823bf18672697ed8343a3eb9be5a84616a8b6511fd8ff34190b7a858cc",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 980,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/source-refs.command.json",
+      "sha256": "a2e622e446c11bdab006070877837eac0e742b77acdacb1ed43ca7698ca769c0",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/source-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 499,
+      "path": "docs/runtime/linux/freshness-publication-late-20261208/source-refs.stdout",
+      "sha256": "9be182c6eea5d9bfdf2d83d448eae258f5c09d638493c1b4feb14c280a9f0b72",
+      "sourceCommit": "b15114104b981f10e1e06caee8edd7adfdbebd0e"
+    },
+    {
+      "bytes": 33280,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/closed/musl-unit6-result-review.json",
+      "sha256": "4be2cfa82863ad22c0ad39274c153a9d7785dc46a25eb2822fe701ecf14689dd",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 18754,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/derive-unit6-result-bindings.py",
+      "sha256": "f9e50dc00cdfa1b1a7f233c828a35f3e29342f79e118049a19e0c8e39e12469f",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 435,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/derived-reader-result.json",
+      "sha256": "6642c226431974ab3b130de1f03cca2f3c93583bb5724dd8f42e522bd0d64b83",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 14718,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/derived-unit6-result-bindings.json",
+      "sha256": "8419ee6f1a24d90b8cf3c5e486312cfd22e12d6e6cdb400241ec1a48fbccbb9f",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 21921,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/dispatch-terminal-and-marker.json",
+      "sha256": "b91126173e6a5805316d009bd4ad9912e874037961e686e14007aec169155a2a",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 126231,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/frozen-result-inventory-and-core-text.json",
+      "sha256": "54d18bb9652ec317ffe63c820355787e461874b6b9480dcb20e4c38793ee14a3",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 377,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/initial-local-reader-failure.json",
+      "sha256": "2bdeb9abe0362cfc7b293ed97d425b5e26ff813e12c6338f9c8a658b9a2d1a8c",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 37872,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/private-custody-manifest.json",
+      "sha256": "62028f2df294acb62b0898b7f596d449a26d1744ac5bb765bf77c17bf315f775",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 39138,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/public-and-original-manifests.json",
+      "sha256": "f344235f7df04946914fcb23f39d314eba85bc9e21ddd5e63150db4f38bfec21",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 38252,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/recovered-closure.json",
+      "sha256": "070868b80c730b9480d71003387f04b7dc8b80ac4d60e0630f04838e11d3942b",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 22811,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/recovered-frozen-inventory.json",
+      "sha256": "9683b005d2e6c8da3717d8bf4430591a83fe509d20bd9d38e95fe1ab7c6baa0b",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 31693,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/recovered-summary-cleanup.json",
+      "sha256": "9b031a0c8715f573cbf41fc249efb8ffce6e0704a1289a82fd107f02d4ec2760",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 39231,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/request-records-1-5.json",
+      "sha256": "257f99e72749753c637a12c3aa708c4df32140158c859930d2dbe586c8a09230",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 30095,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/request-records-11-14.json",
+      "sha256": "211dc1487dd4f6c37ebc75442a155c89cb9c00e26150c9b4a69180894cb982a5",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 37461,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/musl-unit6-result-observations/request-records-6-10.json",
+      "sha256": "e4602a0ea03f30841282caccd99cea1cde241f671f67312d3b5f7d5a2ccbd152",
+      "source": "independent immutable actual-result review"
+    },
+    {
+      "bytes": 3241,
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/result-review/closed/musl-unit6-result-review-manifest.json",
+      "sha256": "2226a1f1ff7dafb99348bde176d48c7b92d2719181a8c34f8497460021e4518d",
+      "source": "independent immutable actual-result review"
+    }
+  ],
+  "freshnessFiles": 35,
+  "intakeOnly": true,
+  "legalAcceptance": false,
+  "literalRows": 266,
+  "originalSourceLedgerUnchanged": true,
+  "peerFiles": 16,
+  "productAcceptance": false,
+  "remainingRowsWithoutReferencedCustody": 174,
+  "requestsOrNativeTestsReplayed": false,
+  "resultReviewSHA256": "4be2cfa82863ad22c0ad39274c153a9d7785dc46a25eb2822fe701ecf14689dd",
+  "schema": 1,
+  "securityAcceptance": false,
+  "sourceResultCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+  "sourceReviewSHA256": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e",
+  "unitSourceResultFiles": 110
+}

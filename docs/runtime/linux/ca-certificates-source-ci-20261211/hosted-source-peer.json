@@ -1,0 +1,213 @@
+{
+  "authorCorrectionRequested": false,
+  "blockingFindings": [],
+  "caSpecificScopePreservation": {
+    "GPLScriptCommentIsNotAnExemption": true,
+    "ancillaryDeclarationsUnresolved": true,
+    "fullMultilineDeclarationIncludingContinuationExact": true,
+    "installedTuples": 2,
+    "noAutomaticTwoRowCustodyCredit": true,
+    "originalPlanEntryAndContractQualificationExact": true,
+    "sharedArchiveOrigins": 1,
+    "zeroSourceTokenCountsDoNotEstablishAllRecipeInputs": true
+  },
+  "closedPriorEvidence": {
+    "CA_CERTIFICATESSourcePeer": {
+      "bytes": 28488,
+      "sha256": "854db084ab93199e23dd57326a66eb0ecf1398f48eff83a0c6470eb8d43001a3"
+    },
+    "CA_CERTIFICATESSourcePeerFreeze": {
+      "bytes": 1654,
+      "sha256": "fa6c9659bb3919f9eff7459ba8bc4806cfb3bfafb1e58584c65555e316c5068e"
+    },
+    "codecSourcePeer": {
+      "bytes": 20035,
+      "sha256": "ecb5b12837eb57e511bc219b66cbf2c19b99a82ec795dd6b5bf98064e32f7664"
+    },
+    "hostedMechanismPeer": {
+      "bytes": 8387,
+      "sha256": "0c4bea6af5dd866c500d09f8f4341828a6839766fa803310b1405498c1fefa05"
+    }
+  },
+  "custody": {
+    "accepted": 243,
+    "basis": "Root-attributed preparation context, not a fresh authority read.",
+    "newRows": 0,
+    "remaining": 23,
+    "total": 266
+  },
+  "distributionAllowed": false,
+  "explicitUnboundRequirements": [
+    "genuine runtime source commit and current publication parent",
+    "closed hosted peer binding to a separately prepared original outer",
+    "native reference leaf, object count and actual pack",
+    "fixed existing-workflow binding at a distinct workflow commit",
+    "declared interpreter lzma and bz2 capability",
+    "fresh resource admission, one actual operation and owned closure"
+  ],
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN"
+  },
+  "metadataFindings": {
+    "BZIP2PolicyByteExact": {
+      "bytes": 2442,
+      "sha256": "592a9b31bcaacb43b31f05182cd16e54e1c5a5567e74395435e68401f760643b"
+    },
+    "completeSerializedInverses": {
+      "entry": 34,
+      "hostedContract": 16,
+      "plan": 32
+    },
+    "declaredCollectorPlanEntryDeltaAndReferenceHashJoinsExact": true,
+    "metadataHelpersUnchanged": 14,
+    "onlyEnvironmentValueRebound": "TMPDIR",
+    "onlyRuntimePlanFieldChanged": "outputDirectory",
+    "originalExpectedCommitFlagPresent": true,
+    "originalNineEnvironmentFieldsPreserved": true,
+    "referenceMapByteExact": {
+      "bytes": 2789,
+      "sha256": "acab042b678230f769dcc7867d72d608368f9451898d71fd9709e87ce0364b91"
+    },
+    "regularReadHelpersUnchanged": 2,
+    "runtimePlanFields": [
+      "bzip2CodecPolicy",
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "sourcePolicyByteExact": {
+      "bytes": 5206,
+      "sha256": "54f5b457902a575e259b3414fa7ae5c56052670b31cba0f0855e1b595d5bc001"
+    },
+    "threeCommittedRuntimeFilesPreserved": true
+  },
+  "privateProofIdentity": {
+    "bytes": 69678,
+    "sha256": "83c16bef0099d3ad3bb5c37a8248f43464ad578baa5e0b771740f4fae1be48f7"
+  },
+  "productAcceptance": false,
+  "qualifications": [
+    "The original full multiline source declaration, both installed aarch64 tuples, GPL-script comment and ancillary install/trigger/subpackage qualifications remain exact. They confer no exemption, notice suppression, complete build-input claim, architecture recomputation or automatic two-row custody credit.",
+    "This is a different-author review of four hosted identity literals and their dependent metadata. The earlier CA_CERTIFICATES package specialization and BZIP2 codec/control review are reused as closed evidence; neither is re-executed or re-approved here.",
+    "The BZIP2 policy retains its original historical NOT_RUN annotation. Later root-reported 16-case local synthetic controls are separate evidence and confer no CA_CERTIFICATES archive, hosted runtime, or distribution acceptance.",
+    "BZIP2 has no caller decoder memory-limit parameter or hard process-RSS quota in this source. The preserved XZ memory assertion is an inactive inherited invariant, not a BZIP2 memory guard.",
+    "The declared hosted interpreter must provide both the unchanged top-level lzma import and function-local bz2 import. Capability, host resources, archive fit, live HTTP response, archive root, inventory and notices are unobserved.",
+    "The source/base/runtime/workflow commits, peer-to-outer binding, actual outer, native reference leaf/object count/pack, admission and actual invocation remain unbound. The entry is a declaration, not runnable authorization.",
+    "Seven exact saved reference bodies match the source binding, including computed saved Git-blob identities. This does not establish native object availability and does not replace the original fourteen Git reads.",
+    "Original Node239 authority, old Mac lineage, source-policy unbound annotations and the source preparation counters remain unchanged historical text. The separately declared hosted fields govern this prospective source binding; no prior refusal or permission stop is cleared.",
+    "Prior package archive use remains UNKNOWN. This distinct hosted profile remains NOT_RUN; no first-ever execution claim is made.",
+    "Current 243/266 and remaining23 are root-attributed preparation context. No source custody, product, licensing, distribution, signature, G0, G1 or G6 acceptance is granted by this review."
+  ],
+  "reviewBoundary": "This is a different-author review of four hosted identity literals and their dependent metadata. The earlier CA_CERTIFICATES package specialization and BZIP2 codec/control review are reused as closed evidence; neither is re-executed or re-approved here.",
+  "reviewExecution": {
+    "APIOrNetworkCalls": 0,
+    "all69AuthorFilesBeforeAfterBytesAndStatsExact": true,
+    "archivesOrPacksOpened": 0,
+    "authorMutations": 0,
+    "codecOrAuthenticatorCalls": 0,
+    "hostCalls": 0,
+    "localSourceAndMetadataOnly": true,
+    "nativeGitCommands": 0,
+    "priorCorrectedImportCountFramingReused": true,
+    "reviewerAssertionStops": 0,
+    "reviewerDisplayTruncations": 0,
+    "targetCompileOrEvaluation": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "rootOwnsAllAcceptancePublicationAdmissionAndActual": true,
+  "savedReferenceFindings": {
+    "allSavedSHA256SizeAndGitBlobIdentityJoinsExact": true,
+    "bytes": 630378,
+    "documents": 7,
+    "nativeObjectAvailabilityEstablished": false,
+    "originalAuthenticationExecuted": false
+  },
+  "schema": 1,
+  "sourceFindings": {
+    "ASTPreservedAfterOnlyFourStringInverse": true,
+    "BZIP2XZHTTPtarNoticeAndFinallySourcePreserved": true,
+    "allImportsIncludingLocalBZ2Exact": 19,
+    "allOtherSourceBytesExact": true,
+    "authenticationTwoTokenPredicatePreserved": true,
+    "fourQuotedClasses": [
+      "repository",
+      "sourcePrefix",
+      "outputDirectory",
+      "receiptUnit"
+    ],
+    "fullForwardAndInverseExact": true,
+    "mainDifference": "one receipt-unit string only",
+    "moduleLevelImportsExact": 18,
+    "noNewCollectorAlgorithmOrRuntimeMechanism": true,
+    "nonStringConstantsExact": 300,
+    "originalDefinitionsIncludingClass": 19,
+    "originalNumericSpellingsExact": 167,
+    "sites": 4,
+    "unchangedDefinitions": 18
+  },
+  "status": "CLOSED_NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_CA_CERTIFICATES_HOSTED_SPECIALIZATION",
+  "subject": {
+    "authorFreeze": {
+      "bytes": 5039,
+      "sha256": "4c4d783d7108832f838d26226d8e8b1a9fac875095cef5045e6cda823574e4bc"
+    },
+    "authorManifest": {
+      "bytes": 12885,
+      "sha256": "b1e46b615d2b10beda65413382e17ed4c77187f595775c9cb5c5eb4635755738"
+    },
+    "candidateBytes": 114430,
+    "candidateFiles": 11,
+    "candidateManifest": {
+      "bytes": 1824,
+      "sha256": "78ab6f1beabbece6f2c89694a3651f762b9a5d818273ff127b222826e3a698f3"
+    },
+    "collector": {
+      "bytes": 41740,
+      "sha256": "a75ad4bcf1362b5dee0b067639a92698a5e79bbb5ef46840ec32ddb4000afdea"
+    },
+    "delta": {
+      "bytes": 1515,
+      "sha256": "2e24f56de553db26b440eb4faf37824b23a438953c494b970189851128071d4c"
+    },
+    "entry": {
+      "bytes": 10355,
+      "sha256": "b659a75049ba87cfca80c0e46faa579015ce36d198ed5748a9b8a1961737d98f"
+    },
+    "hostedContract": {
+      "bytes": 11390,
+      "sha256": "998cd9e2a83d37f5dec6cdf7ee199763197ad731dbe54ee38da4cf8c0ffc8c6c"
+    },
+    "plan": {
+      "bytes": 20077,
+      "sha256": "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053"
+    },
+    "profile": "CA_CERTIFICATES fixed initial hosted source",
+    "sourcePrefix": "docs/runtime/linux/ca-certificates-source-ci-20261211"
+  },
+  "unchangedLimits": {
+    "BZIP2DecoderMemoryLimitBytes": null,
+    "KILLSeconds": 5,
+    "RAMForecastBytes": 1073741824,
+    "TERMSeconds": 10,
+    "acceptedStatus": 200,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "externalScheduleSeconds": 660,
+    "forecastIsQuota": false,
+    "marginBytes": 67108864,
+    "noticeFileBytes": 262144,
+    "noticeFiles": 32,
+    "noticeTotalBytes": 4194304,
+    "outerSeconds": 600,
+    "ownedStorageBytes": 100663296,
+    "redirects": 0,
+    "requestSeconds": 120,
+    "requests": 1,
+    "retries": 0,
+    "workSeconds": 570
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "closedMap": {
+    "bytes": 201015,
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+  },
+  "closedMapPeerSHA256": "9636486a7a0dc95472385c27afb2bce070329d971effe5ccb01f6bf3719add5f",
+  "currentAcceptedBaseline": {
+    "accepted": 234,
+    "closedAccepted234KeySetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "newCustodyRows": 0,
+    "rootCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "rootIntake": {
+      "bytes": 15483,
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "selectedKeyInClosedRemaining32": true,
+    "total": 266,
+    "unresolved": 32
+  },
+  "newCustodyRows": 0,
+  "newOperation": "NOT_RUN",
+  "newSourcePeer": "PENDING",
+  "saved17GzipTriage": {
+    "bytes": 45477,
+    "sha256": "3c719f143c2267786aa59b9d95a8020d02521f7228e24d6bb5a565cf95860346"
+  },
+  "schema": 1,
+  "selectedRow": {
+    "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+    "URLFinalPathName": "HdrHistogram_c-0.12.1.tar.gz",
+    "actualContentFormat": "UNOBSERVED",
+    "aportsRevision": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+    "blockers": [
+      "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+      "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+      "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+      "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+      "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW"
+    ],
+    "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+    "collection": "NOT_RUN",
+    "contentsAndNotices": "UNOBSERVED",
+    "custodyAdded": 0,
+    "declaredSHA512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8",
+    "exactRawTokenOccurrences": [
+      {
+        "line": 13,
+        "literalComment": false,
+        "raw": "source=\"https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz\""
+      }
+    ],
+    "expectedCompressedBytes": null,
+    "expectedExpandedBytes": null,
+    "expectedSHA256": null,
+    "explicitDownloadAlias": null,
+    "filename": "HdrHistogram_c-0.12.1.tar.gz",
+    "filenameFormatHint": "gzip_tar_filename_hint",
+    "fixedLiteralBindings": [
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 4,
+            "raw": "_projname=HdrHistogram_c"
+          }
+        ],
+        "fixedValue": "HdrHistogram_c",
+        "name": "_projname",
+        "shellEvaluated": false
+      },
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 5,
+            "raw": "pkgver=0.12.1"
+          }
+        ],
+        "fixedValue": "0.12.1",
+        "name": "pkgver",
+        "shellEvaluated": false
+      }
+    ],
+    "fixedURL": "https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "BSD-2-Clause",
+        "name": "hdrhistogram-c",
+        "version": "0.12.1-r0"
+      }
+    ],
+    "origin": "hdrhistogram-c",
+    "originalBuildDirectoryDeclarations": [
+      {
+        "line": 14,
+        "raw": "builddir=\"$srcdir/$_projname-$pkgver\""
+      }
+    ],
+    "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": true,
+    "originalRecipe": {
+      "bytes": 1107,
+      "gitBlob": "35f34e70f78d20d49b1f3ff72d3d830c69c9cf99",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/APKBUILD",
+      "sha256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0"
+    },
+    "originalRecipeAuthentication": {
+      "bytes": 1352,
+      "gitBlob": "8e74e8a31b8375081d2fb92c9c87eb230ecbb058",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/authenticated-source.json",
+      "sha256": "d8d7c30905f9f435a5e1e26079e4347939e008b70abfcc40653e0b6292c11273"
+    },
+    "originalTransportPolicy": {
+      "HTTPS": true,
+      "alternateURLs": 0,
+      "firstNon200Stops": true,
+      "maximumRequests": 1,
+      "redirects": 0,
+      "retries": 0
+    },
+    "rawSourceToken": "https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz",
+    "redirectBehavior": "UNOBSERVED",
+    "remoteImmutableCommitVerified": false,
+    "remoteReferenceKind": "NAMED_TAG_ARCHIVE_URL_NOT_REMOTE_VERIFIED",
+    "rowKey": {
+      "declaredSHA512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8",
+      "filename": "HdrHistogram_c-0.12.1.tar.gz",
+      "originPackage": "hdrhistogram-c"
+    },
+    "sourceCorrespondence": "UNOBSERVED",
+    "specialFixedMappingExplanation": {
+      "basis": "Exact literal auxiliary assignment at line4, plus literal pkgver=0.12.1.",
+      "binding": "_projname=HdrHistogram_c",
+      "sourceLineNumbers": [
+        3,
+        4,
+        5
+      ]
+    },
+    "topLevelRootCandidate": {
+      "actualArchiveRootObserved": false,
+      "basis": "Fixed raw builddir, literal _projname and pkgver; not an observed archive root.",
+      "candidate": "HdrHistogram_c-0.12.1"
+    },
+    "unselectedChecksumRows": [],
+    "wholeChecksumUniverseIdentity": {
+      "count": 1,
+      "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "recipeSHA256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0"
+    },
+    "wholeInitialSourceDeclarations": [
+      {
+        "endLine": 13,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "source",
+        "rawAssignmentOrFirstLine": "source=\"https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 13
+      }
+    ]
+  }
+}

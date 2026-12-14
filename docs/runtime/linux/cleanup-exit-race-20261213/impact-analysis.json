@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T04:02:17.768594+00:00",
+  "published_baseline": "d17de02eb04eca31a0170629ddc1d964f1317d31",
+  "changed_production_definitions": [
+    "invoke"
+  ],
+  "added_methods": [
+    [
+      "OwnershipControls",
+      "test_start_hook_error_survives_child_exit_before_owned_signal"
+    ]
+  ],
+  "all_preexisting_test_method_semantics_unchanged": true,
+  "other_production_function_semantics_unchanged": true,
+  "green_selection_reason": "New deterministic signal-race branch plus two existing methods that directly enter invoke BaseException cleanup; unchanged invoke_soak, SharedCancellation and observer scopes not replayed.",
+  "retained_previous_evidence": "d17 real Linux cleanup result3cb81f89 is retained for normal owned kill/wait behavior; no new physical-race proof is claimed.",
+  "limitations": [
+    "Mocks deterministically model exit between poll and signal. No real race scheduling claim.",
+    "Only ProcessLookupError is handled. Other signal/wait failures retain their preexisting propagation and bounds.",
+    "No descendant-group completeness or reused-PID guarantee is added.",
+    "Unchanged TimeoutExpired cleanup branch remains outside this fix."
+  ]
+}

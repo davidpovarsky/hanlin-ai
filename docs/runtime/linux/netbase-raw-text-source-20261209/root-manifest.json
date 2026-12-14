@@ -1,0 +1,402 @@
+{
+  "bytesExcludingManifest": 568300,
+  "fileCountExcludingManifest": 48,
+  "files": [
+    {
+      "bytes": 2621,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "4106decd20066c3b3d29f929b59b4e7bdb708ead"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/README.md",
+      "sha256": "2c603a0f517bf45a0409bc864f1cf6f819dc236c1d06a12bcf1041bb99880293"
+    },
+    {
+      "bytes": 645,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "6d4c87263b0d5c37d4dea015ba101a77efe2f4d8"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/accepted201-baseline.json",
+      "sha256": "58f03734fb1c6f0e09103b13c99c112f632be95b0546fc103ea96b7c2b20b191"
+    },
+    {
+      "bytes": 344,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "3a226ee1191f2b36b2a69ff2c9ac48be099dc2fe"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/authoring-history.json",
+      "sha256": "2698a56cc4811507671ba3a549e5b78e84da78440c49e5e26e7ee5299905c20c"
+    },
+    {
+      "bytes": 5246,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "af4642b06fb0245c3d34cab34c40080ef6285194"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/freeze-source.py.txt",
+      "sha256": "dcdae9caac3c8d5a3d0ffa3d7945174170c52cb1ee8399e90172083e91f7f8e3"
+    },
+    {
+      "bytes": 36171,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "b6eec4cbd1a4d6dad3af1d0e6319ab9c80315d80"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/prepare-source.py.txt",
+      "sha256": "a9f268884f3cf546b6eab8217ce69bcf02efdcbd667c8ee5d67b1b499cecba53"
+    },
+    {
+      "bytes": 3740,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "90c752dc312eabe08660551839dbc71b6cfb4302"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/profile-pair-parity.json",
+      "sha256": "3c606e65ce5bdb27366b5c5f3150b634e278e1ea3a6c5719895a002ba75bbfc8"
+    },
+    {
+      "bytes": 4480,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "9fdf51db7bc15d8d15082ddf747b6c814aacf159"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/batch-plan.json",
+      "sha256": "9a97f3853f8b786d2877a2b0e80bbdc128fc618878f21818abfdd9a81e0ab83b"
+    },
+    {
+      "bytes": 3918,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "1ece8e3feb15450ab544592f76ea109e07d3369a"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/manifest.json",
+      "sha256": "8567ed8f40a91b71f9cf95526e82dfeb4172f4b99dc5810c6706dc03a4c71871"
+    },
+    {
+      "bytes": 8809,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "b3a09c9005dce869f0ef3b5318d5b81738093d66"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/authentication-delta.patch",
+      "sha256": "497c2b002202def6d4d568c266b567397eddb7b402da3b1ec9ecd76a2dfdf874"
+    },
+    {
+      "bytes": 23804,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "ffd16f6bf4c704d01849950a44fc276f79fbe5c5"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collect_raw_text.py",
+      "sha256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f"
+    },
+    {
+      "bytes": 30510,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "f684a28d88968916460a9de6ff4ea15fdf229e32"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collector-delta.patch",
+      "sha256": "ff7df95f6df37480e8304998410f959ba16d0497b3f3519c732c706f13b4efa0"
+    },
+    {
+      "bytes": 3534,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "dd955291e6bc3067d3a3cadc0cc1a902778785e3"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/original-reuse.json",
+      "sha256": "69dfef1d347cce50a67fc0a0a4173349553f0edb0f2c5b22215ebfa160cfd995"
+    },
+    {
+      "bytes": 6659,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "ba13ec861a5f005bf2d73dfc1219e1f30b116b79"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/plan.json",
+      "sha256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2"
+    },
+    {
+      "bytes": 2794,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "86e7da47e692600a59d14773a32e6ee8bcaee42a"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb"
+    },
+    {
+      "bytes": 7354,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "d6b6871cca4d37ee3f73f8e010aecd2afa74294f"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/source-scope.json",
+      "sha256": "14715d5efb82e102bc92f8bb9dcfa70762d8906ce477b6a0c418c518a0d66d45"
+    },
+    {
+      "bytes": 8803,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "87847b98e8a7fea939a144e98685980579735c26"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/authentication-delta.patch",
+      "sha256": "d9e7b8e6eb6e74d8fb7596625f961ac9975c63e1aa336155dd0b569727cff246"
+    },
+    {
+      "bytes": 23785,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "21ec4bfbd7d9c76e76bfa53f0b09fec938e09f98"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collect_raw_text.py",
+      "sha256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef"
+    },
+    {
+      "bytes": 30490,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "5f5b45c8de8611abe29cf199ea45eaf42abf3734"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collector-delta.patch",
+      "sha256": "250dd72ae21c2e6c94defc856666cc3b86a2a8d6a9b3f6e5113ecb60e7a86e39"
+    },
+    {
+      "bytes": 3534,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "d6dcd21df927d54047a906da24eae126a71bfc6a"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/original-reuse.json",
+      "sha256": "445149b7516f951c4af349f0a98d36dab5c7cd673cd4b16304033b5c9ad6b543"
+    },
+    {
+      "bytes": 6648,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "7964f3484e6fb371dfbac86fe1e8c6f4adb3c970"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/plan.json",
+      "sha256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a"
+    },
+    {
+      "bytes": 2794,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "86e7da47e692600a59d14773a32e6ee8bcaee42a"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb"
+    },
+    {
+      "bytes": 7349,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "a14c71dfab6f26a4acbdbc2164548d46b4a99908"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/source-scope.json",
+      "sha256": "5d1251b24b2337af190cf7edeaa5b15ba3bd199c1a6464b9d8e1eec83637dc77"
+    },
+    {
+      "bytes": 1145,
+      "origin": {
+        "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+        "gitBlobID": "7c077609cdbe818cf6a6675ca915f376a4af90a9"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/qualification-binding.json",
+      "sha256": "b287677c1ce932a9daf992184425809aa0704387fa9ca6c1e22cce85d25fc8f8"
+    },
+    {
+      "bytes": 30045,
+      "origin": {
+        "reviewFile": "closed/netbase-raw-source-review.json"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/closed/netbase-raw-source-review.json",
+      "sha256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4"
+    },
+    {
+      "bytes": 6819,
+      "origin": {
+        "reviewFile": "observations/01-source-intake.json"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/observations/01-source-intake.json",
+      "sha256": "f27c79e0a99102d651e5ad85acaa2f2d9819ffd7bc4bbf69f6d847a34644b7ca"
+    },
+    {
+      "bytes": 26568,
+      "origin": {
+        "reviewFile": "observations/02-structural-and-recipe-bindings.json"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/observations/02-structural-and-recipe-bindings.json",
+      "sha256": "a49ce7a4528681345d54012e6656f117702f274c6221d96b34ea1ec77b0e449c"
+    },
+    {
+      "bytes": 13134,
+      "origin": {
+        "reviewFile": "observations/03-qualification-references.json"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/observations/03-qualification-references.json",
+      "sha256": "340d36827360a537fdc0fa89800da02c19dddf6304d6671421db7b4f3d6e6fda"
+    },
+    {
+      "bytes": 2181,
+      "origin": {
+        "reviewFile": "readers/01-source-intake.py.txt"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/readers/01-source-intake.py.txt",
+      "sha256": "9924ac478c009f086446f49dd3601e28098664dcc4931fe10744b6e3e22959f5"
+    },
+    {
+      "bytes": 1217,
+      "origin": {
+        "reviewFile": "readers/02-read-collector-source.py.txt"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/readers/02-read-collector-source.py.txt",
+      "sha256": "c13415af829ae05afa1495fe444a64e32fe8b4b88e5908defd7e7417079cca69"
+    },
+    {
+      "bytes": 940,
+      "origin": {
+        "reviewFile": "readers/03-read-profile-metadata.py.txt"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/readers/03-read-profile-metadata.py.txt",
+      "sha256": "7087d3cc01b5147b1100716fbcd33a959ac7f6d6ff8debc3e32868523694c285"
+    },
+    {
+      "bytes": 10935,
+      "origin": {
+        "reviewFile": "readers/04-static-source-and-recipe-binding.py.txt"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/readers/04-static-source-and-recipe-binding.py.txt",
+      "sha256": "c7596502d9859a62898d8b65d3d3f8683612f483fe19c7e610aa3c7383ab7d16"
+    },
+    {
+      "bytes": 1553,
+      "origin": {
+        "reviewFile": "readers/05-read-qualification.py.txt"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/readers/05-read-qualification.py.txt",
+      "sha256": "14e6d2922f27b23858f2454f3abeed8ab7dd54a5418cefc9de54cc5ae3eafd34"
+    },
+    {
+      "bytes": 1792,
+      "origin": {
+        "reviewManifest": true
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/source-review/closed/netbase-raw-source-review-manifest.json",
+      "sha256": "53b60cda9f5b4188a24da7d99081eab80da1733acdca3a24dfa828469b3d6c1f"
+    },
+    {
+      "bytes": 1752,
+      "origin": {
+        "outerSourceFile": "README.md"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/README.md",
+      "sha256": "ffb27f26edd96ccccd511ba3e1a714c1e101eafc27239578fd80431edf2c169b"
+    },
+    {
+      "bytes": 4582,
+      "origin": {
+        "outerSourceFile": "netbase-protocols/dispatch.py"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/netbase-protocols/dispatch.py",
+      "sha256": "d7d33a5d06e92394dd9c2d2600e3203ece2c120627af9394bbf7814e6de4c658"
+    },
+    {
+      "bytes": 4540,
+      "origin": {
+        "outerSourceFile": "netbase-protocols/outer-delta.patch"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/netbase-protocols/outer-delta.patch",
+      "sha256": "39d9b8b42c41eb352b021c06cd07d4cb84cee27fe2a2ed6688b48d203c71406a"
+    },
+    {
+      "bytes": 4438,
+      "origin": {
+        "outerSourceFile": "netbase-protocols/reuse.json"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/netbase-protocols/reuse.json",
+      "sha256": "fcb968cc2bf312e55065eb6c140d5d35588616965e040e3b5ffd4cd2c2bd1e53"
+    },
+    {
+      "bytes": 4576,
+      "origin": {
+        "outerSourceFile": "netbase-services/dispatch.py"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/netbase-services/dispatch.py",
+      "sha256": "8ad215a93fdc53d964be3517462772b510a43fe73888722c3634f496ff97357b"
+    },
+    {
+      "bytes": 4533,
+      "origin": {
+        "outerSourceFile": "netbase-services/outer-delta.patch"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/netbase-services/outer-delta.patch",
+      "sha256": "c76334d015b43fe205928b102bad280cff86ed54db773f5f4877490adddfffca"
+    },
+    {
+      "bytes": 4430,
+      "origin": {
+        "outerSourceFile": "netbase-services/reuse.json"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/netbase-services/reuse.json",
+      "sha256": "1965be4baf8b33ed81502dd77c57089c81fa517e92a7578f661523be7d8026cc"
+    },
+    {
+      "bytes": 4355,
+      "origin": {
+        "outerSourceFile": "original-unit7-dispatch.py.txt"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/original-unit7-dispatch.py.txt",
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    {
+      "bytes": 5703,
+      "origin": {
+        "outerSourceFile": "plan.json"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/plan.json",
+      "sha256": "55477a5364e1612cc37d47a87f3d203946b16724fcc21cb6068d49d06e6cc1d1"
+    },
+    {
+      "bytes": 17032,
+      "origin": {
+        "outerSourceFile": "prepare_outers.py.txt"
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/prepare_outers.py.txt",
+      "sha256": "7af14c49a17c106605b259d4f516ab3555ebdc90841adc8326f0e1e71f9db308"
+    },
+    {
+      "bytes": 1756,
+      "origin": {
+        "outerManifest": true
+      },
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/outer-preparation/manifest.json",
+      "sha256": "c2309fe2919e793e7a0346da0e69ea83f584fad730c34d02c489e5239f3eac3e"
+    },
+    {
+      "bytes": 54776,
+      "path": "docs/runtime/linux/README.md",
+      "sha256": "f683d5335a781ea34a33328d46565bbb7378525158a8ce636c0f1846d892164b"
+    },
+    {
+      "bytes": 117902,
+      "path": "docs/runtime/linux/admission-status.json",
+      "sha256": "c5f94df6c4c3608192fd26d70e7aa5b6e7f745778978783616b1b5cdab26020c"
+    },
+    {
+      "bytes": 16258,
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/root-intake.json",
+      "sha256": "df25cc754ae9ce19a4876a1bb93fd539183d99ef873d252779b9bd67d7f55d93"
+    },
+    {
+      "bytes": 1306,
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/root-review-closure.md",
+      "sha256": "f3ab6ff9041b9e75268eade1061850e5bbc7972edae88ab836a490b849be085c"
+    }
+  ],
+  "schema": 1
+}

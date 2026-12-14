@@ -1,0 +1,44 @@
+--- a/docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py
++++ b/docs/runtime/linux/xz-gcp-source-20261209/collect_xz_source.py
+@@ -462,7 +462,7 @@
+                     hop['locationBytes'] = len(location_bytes)
+                     hop['locationSHA256'] = sha(location_bytes)
+                     if len(location_bytes) <= LOCATION_CAP:
+-                        hop['privateLocationValue'] = locations[0]
++                        hop['privateLocationValueOmittedForPrivacy'] = True
+                     else:
+                         hop['privateLocationValueOmittedAboveCap'] = True
+                 receipt['http'] = {
+--- a/docs/runtime/linux/xz-gcp-source-20261209/plan.json
++++ b/docs/runtime/linux/xz-gcp-source-20261209/plan.json
+@@ -33,7 +33,7 @@
+     "workDeadlineSeconds": 570
+   },
+   "boundsAreFiniteCapsNotObservedSizes": true,
+-  "collectorSHA256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
++  "collectorSHA256": "f06930f595e529f35f0978f62f76bb701cff9c490f6ead127530344dcd996647",
+   "completeCorrespondingSource": false,
+   "current237Authority": {
+     "bytes": 10890,
+--- a/docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py
++++ b/docs/runtime/linux/xz-mac-source-20261209/collect_xz_source.py
+@@ -462,7 +462,7 @@
+                     hop['locationBytes'] = len(location_bytes)
+                     hop['locationSHA256'] = sha(location_bytes)
+                     if len(location_bytes) <= LOCATION_CAP:
+-                        hop['privateLocationValue'] = locations[0]
++                        hop['privateLocationValueOmittedForPrivacy'] = True
+                     else:
+                         hop['privateLocationValueOmittedAboveCap'] = True
+                 receipt['http'] = {
+--- a/docs/runtime/linux/xz-mac-source-20261209/plan.json
++++ b/docs/runtime/linux/xz-mac-source-20261209/plan.json
+@@ -34,7 +34,7 @@
+     "workDeadlineSeconds": 570
+   },
+   "boundsAreFiniteCapsNotObservedSizes": true,
+-  "collectorSHA256": "956a230e5059f81e5b7cdb46f706bb0bfd5e64071610907292607f9d1a179c5d",
++  "collectorSHA256": "5ff53b67db3c40a09f7b69966e954b3a28541f3c256a68604040036f0aff2d25",
+   "completeCorrespondingSource": false,
+   "current237Authority": {
+     "bytes": 10890,

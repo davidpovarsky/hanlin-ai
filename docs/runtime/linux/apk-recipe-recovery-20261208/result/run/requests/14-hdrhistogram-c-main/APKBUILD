@@ -1,0 +1,41 @@
+# Contributor: Jakub Jirutka <jakub@jirutka.cz>
+# Maintainer: Jakub Jirutka <jakub@jirutka.cz>
+pkgname=hdrhistogram-c
+_projname=HdrHistogram_c
+pkgver=0.12.1
+pkgrel=0
+pkgdesc="High Dynamic Range (HDR) Histogram in C"
+url="https://github.com/HdrHistogram/HdrHistogram_c"
+arch="all"
+license="BSD-2-Clause"
+makedepends="cmake samurai zlib-dev"
+subpackages="$pkgname-static $pkgname-dev"
+source="https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz"
+builddir="$srcdir/$_projname-$pkgver"
+
+build() {
+	cmake -G Ninja -B build \
+		-DCMAKE_BUILD_TYPE=MinSizeRel \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DCMAKE_VERBOSE_MAKEFILE=ON \
+		-DBUILD_SHARED_LIBS=ON \
+		-DHDR_HISTOGRAM_BUILD_PROGRAMS=True
+	cmake --build build
+}
+
+check() {
+	cd build
+	ctest
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+
+	# Don't package tests and example programs.
+	rm -rf "$pkgdir"/usr/bin
+}
+
+sha512sums="
+742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8  HdrHistogram_c-0.12.1.tar.gz
+"

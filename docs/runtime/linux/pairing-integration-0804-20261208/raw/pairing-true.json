@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "pairing-network",
+    "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/pairing-true.json"
+  ],
+  "duration_seconds": 1.2792565409999987,
+  "exit": 0,
+  "finished_at": "2026-12-08T16:06:59.688346+00:00",
+  "owned_pid": 23151,
+  "owned_process_group": 23151,
+  "started_at": "2026-12-08T16:06:58.409108+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "c06850ddfeea17b7abbb16420d9e58f499ed457b03385b3f7ca69c62095d45a7",
+  "timed_out": false,
+  "timeout_seconds": 60
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.00875779100000007,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.982919+00:00",
+  "startedUTC": "2026-12-09T01:42:17.974172+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/head-after.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 41,
+    "path": "commands/head-after.stdout",
+    "sha256": "de0d2bfe05e748784b444fdbf0aa535d90fc09c39a22c5baab8247909e68bdfa"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

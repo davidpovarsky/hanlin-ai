@@ -1,0 +1,1491 @@
+{
+  "derivedMappingCount": 17,
+  "derivedMappings": [
+    {
+      "publicJSONPointer": "/accounting/checkpointGitReads",
+      "rule": "harness.gitCalls - harness.originalReferenceGitCalls = 48 - 28 = 20; equals the frozen harness-plan checkpoint expectation."
+    },
+    {
+      "publicJSONPointer": "/accounting/totalRows",
+      "rule": "saved authorization accepted 237 + unresolved 29 = 266."
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/allNineAfterIdentitiesEqualBeforeAndPlan",
+      "rule": "Exact nine-row equality of outer before/after and frozen plan; separately bound saved input identity record."
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/bothCaseInputCheckpointsUnchanged",
+      "rule": "Both complete before/after objects equal and bind their frozen source inputs."
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/bothRecordedSamplesMeetSavedThresholds",
+      "rule": "Each saved sample meets saved disk/RAM/pressure thresholds, correct reported-memory calculation and recorded age; no new resource observation."
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointAfterEqualsBefore",
+      "rule": "Exact equality of the case before/after objects."
+    },
+    {
+      "publicJSONPointer": "/cases/0/repositoryAssignmentPreservesSameValue",
+      "rule": "Private from/to values both equal the frozen Mac worktree; those path strings are not published."
+    },
+    {
+      "publicJSONPointer": "/cases/0/requiredSummaryFieldsMatchFrozenPlan",
+      "rule": "Recursive required-field typed agreement, equal list lengths/order and equal scalar values against the frozen expected summary; additional actual dictionary fields are permitted."
+    },
+    {
+      "publicJSONPointer": "/cases/0/additionalSummaryFieldPaths",
+      "rule": "Enumerated actual dictionary keys absent from the expected summary at every recursive dictionary level; both saved cases have an empty list."
+    },
+    {
+      "publicJSONPointer": "/cases/0/originalComparatorAllowsAdditionalDictionaryFields",
+      "rule": "The original comparator acceptance scope is required-key subset agreement, not exact dictionary key-set equality; this is preserved in this saved-result review."
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointAfterEqualsBefore",
+      "rule": "Exact equality of the case before/after objects."
+    },
+    {
+      "publicJSONPointer": "/cases/1/repositoryAssignmentPreservesSameValue",
+      "rule": "Private from/to values both equal the frozen Mac worktree; those path strings are not published."
+    },
+    {
+      "publicJSONPointer": "/cases/1/requiredSummaryFieldsMatchFrozenPlan",
+      "rule": "Recursive required-field typed agreement, equal list lengths/order and equal scalar values against the frozen expected summary; additional actual dictionary fields are permitted."
+    },
+    {
+      "publicJSONPointer": "/cases/1/additionalSummaryFieldPaths",
+      "rule": "Enumerated actual dictionary keys absent from the expected summary at every recursive dictionary level; both saved cases have an empty list."
+    },
+    {
+      "publicJSONPointer": "/cases/1/originalComparatorAllowsAdditionalDictionaryFields",
+      "rule": "The original comparator acceptance scope is required-key subset agreement, not exact dictionary key-set equality; this is preserved in this saved-result review."
+    },
+    {
+      "publicJSONPointer": "/accounting/sourceCustodyAfterThisOperationOnly",
+      "rule": "Historical accepted-before 237 plus this operation newCustodyRows 0 = 237; no latest-root assertion."
+    },
+    {
+      "publicJSONPointer": "/accounting/unresolvedAfterThisOperationOnly",
+      "rule": "Historical unresolved-before 29 minus this operation newCustodyRows 0 = 29; no latest-root assertion."
+    }
+  ],
+  "directMappingCount": 216,
+  "directMappings": [
+    {
+      "publicJSONPointer": "/outer/schema",
+      "sourceJSONPointer": "/schema",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/outer/operation",
+      "sourceJSONPointer": "/operation",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/outer/status",
+      "sourceJSONPointer": "/status",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/outer/startedUTC",
+      "sourceJSONPointer": "/startedUTC",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/outer/finishedUTC",
+      "sourceJSONPointer": "/finishedUTC",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/outer/elapsedSeconds",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceRecord": "outerResult",
+      "token": "3.105344625",
+      "utf8ByteEndExclusive": 404,
+      "utf8ByteStartInclusive": 393,
+      "valueType": "number"
+    },
+    {
+      "publicJSONPointer": "/outer/childWaitAndCleanupElapsedSeconds",
+      "sourceJSONPointer": "/childWaitAndCleanupElapsedSeconds",
+      "sourceRecord": "outerResult",
+      "token": "0.98321975",
+      "utf8ByteEndExclusive": 284,
+      "utf8ByteStartInclusive": 274,
+      "valueType": "number"
+    },
+    {
+      "publicJSONPointer": "/outer/returncode",
+      "sourceJSONPointer": "/returncode",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/outer/timedOut",
+      "sourceJSONPointer": "/timedOut",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/outer/normalLeaderReaped",
+      "sourceJSONPointer": "/normalLeaderReaped",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/outer/signalsSent",
+      "sourceJSONPointer": "/signalsSent",
+      "sourceRecord": "outerResult",
+      "valueType": "array"
+    },
+    {
+      "publicJSONPointer": "/outer/firstOuterFailure",
+      "sourceJSONPointer": "/firstOuterFailure",
+      "sourceRecord": "outerResult",
+      "valueType": "null"
+    },
+    {
+      "publicJSONPointer": "/outer/outerWaitSeconds",
+      "sourceJSONPointer": "/outerWaitSeconds",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/outer/TERMGraceSeconds",
+      "sourceJSONPointer": "/TERMGraceSeconds",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/outer/KILLGraceSeconds",
+      "sourceJSONPointer": "/KILLGraceSeconds",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/outer/childWaitAndCleanupBudgetSeconds",
+      "sourceJSONPointer": "/childWaitAndCleanupBudgetSeconds",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/outer/metadataSamplingAndPhysicalClosureAreOutsideChildWaitBudget",
+      "sourceJSONPointer": "/metadataSamplingAndPhysicalClosureAreOutsideChildWaitBudget",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/outer/sourceTips/c-ares",
+      "sourceJSONPointer": "/sourceTips/c-ares",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/outer/sourceTips/libpsl",
+      "sourceJSONPointer": "/sourceTips/libpsl",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/outer/sourcePeerSHA256",
+      "sourceJSONPointer": "/sourcePeerSHA256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/harness/schema",
+      "sourceJSONPointer": "/schema",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/scope",
+      "sourceJSONPointer": "/scope",
+      "sourceRecord": "harnessResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/harness/status",
+      "sourceJSONPointer": "/status",
+      "sourceRecord": "harnessResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/harness/startedUTC",
+      "sourceJSONPointer": "/startedUTC",
+      "sourceRecord": "harnessResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/harness/finishedUTC",
+      "sourceJSONPointer": "/finishedUTC",
+      "sourceRecord": "harnessResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/harness/elapsedSeconds",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceRecord": "harnessResult",
+      "token": "0.651681",
+      "utf8ByteEndExclusive": 1275,
+      "utf8ByteStartInclusive": 1267,
+      "valueType": "number"
+    },
+    {
+      "publicJSONPointer": "/harness/requestedPositiveChecks",
+      "sourceJSONPointer": "/requestedPositiveChecks",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/passedPositiveChecks",
+      "sourceJSONPointer": "/passedPositiveChecks",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/authenticatorCalls",
+      "sourceJSONPointer": "/authenticatorCalls",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/originalReferenceGitCalls",
+      "sourceJSONPointer": "/originalReferenceGitCalls",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/gitCalls",
+      "sourceJSONPointer": "/gitCalls",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/networkAttempts",
+      "sourceJSONPointer": "/networkAttempts",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/actualHTTPRequests",
+      "sourceJSONPointer": "/actualHTTPRequests",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/deniedProcessAttempts",
+      "sourceJSONPointer": "/deniedProcessAttempts",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/mainCalls",
+      "sourceJSONPointer": "/mainCalls",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/collectCalls",
+      "sourceJSONPointer": "/collectCalls",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/archiveInspectorCalls",
+      "sourceJSONPointer": "/archiveInspectorCalls",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/archiveBodiesRead",
+      "sourceJSONPointer": "/archiveBodiesRead",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/harness/sourceRecipeAuthenticationMocked",
+      "sourceJSONPointer": "/sourceRecipeAuthenticationMocked",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/harness/originalReferenceBytesModified",
+      "sourceJSONPointer": "/originalReferenceBytesModified",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/harness/onlyCollectorGlobalOverridden",
+      "sourceJSONPointer": "/onlyCollectorGlobalOverridden",
+      "sourceRecord": "harnessResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/harness/firstFailure",
+      "sourceJSONPointer": "/firstFailure",
+      "sourceRecord": "harnessResult",
+      "valueType": "null"
+    },
+    {
+      "publicJSONPointer": "/harness/transportOrParserAcceptanceAdded",
+      "sourceJSONPointer": "/transportOrParserAcceptanceAdded",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/harness/actualCollectorAcceptance",
+      "sourceJSONPointer": "/actualCollectorAcceptance",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/harness/futureGCPAcceptance",
+      "sourceJSONPointer": "/futureGCPAcceptance",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/harness/productAcceptance",
+      "sourceJSONPointer": "/productAcceptance",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/harness/distributionAllowed",
+      "sourceJSONPointer": "/distributionAllowed",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/profile",
+      "sourceJSONPointer": "/profile",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/commit",
+      "sourceJSONPointer": "/commit",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/status",
+      "sourceJSONPointer": "/status",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/startedUTC",
+      "sourceJSONPointer": "/startedUTC",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/finishedUTC",
+      "sourceJSONPointer": "/finishedUTC",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/elapsedSeconds",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceRecord": "libpslCase",
+      "token": "0.343510542",
+      "utf8ByteEndExclusive": 3468,
+      "utf8ByteStartInclusive": 3457,
+      "valueType": "number"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatorCalled",
+      "sourceJSONPointer": "/authenticatorCalled",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/originalReferenceGitCalls",
+      "sourceJSONPointer": "/originalReferenceGitCalls",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/selectedChecksum/declaredSHA512",
+      "sourceJSONPointer": "/selectedChecksum/declaredSHA512",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/selectedChecksum/filename",
+      "sourceJSONPointer": "/selectedChecksum/filename",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/wholeChecksumUniverseCount",
+      "sourceJSONPointer": "/wholeChecksumUniverseCount",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/afterCheckFailure",
+      "sourceJSONPointer": "/afterCheckFailure",
+      "sourceRecord": "libpslCase",
+      "valueType": "null"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/head",
+      "sourceJSONPointer": "/before/head",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/0/bytes",
+      "sourceJSONPointer": "/before/inputs/0/bytes",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/0/gitBlobID",
+      "sourceJSONPointer": "/before/inputs/0/gitBlobID",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/0/name",
+      "sourceJSONPointer": "/before/inputs/0/name",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/0/sha256",
+      "sourceJSONPointer": "/before/inputs/0/sha256",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/1/bytes",
+      "sourceJSONPointer": "/before/inputs/1/bytes",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/1/gitBlobID",
+      "sourceJSONPointer": "/before/inputs/1/gitBlobID",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/1/name",
+      "sourceJSONPointer": "/before/inputs/1/name",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/1/sha256",
+      "sourceJSONPointer": "/before/inputs/1/sha256",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/2/bytes",
+      "sourceJSONPointer": "/before/inputs/2/bytes",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/2/gitBlobID",
+      "sourceJSONPointer": "/before/inputs/2/gitBlobID",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/2/name",
+      "sourceJSONPointer": "/before/inputs/2/name",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/inputs/2/sha256",
+      "sourceJSONPointer": "/before/inputs/2/sha256",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/inputCheckpointBefore/worktreeClean",
+      "sourceJSONPointer": "/before/worktreeClean",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/sourceVersion",
+      "sourceJSONPointer": "/authenticatedSummary/sourceVersion",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/aportsRevision",
+      "sourceJSONPointer": "/authenticatedSummary/aportsRevision",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/recipeGitBlobID",
+      "sourceJSONPointer": "/authenticatedSummary/recipeGitBlobID",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/exactRecipeSHA256",
+      "sourceJSONPointer": "/authenticatedSummary/exactRecipeSHA256",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/officialRecipeResponseSHA256",
+      "sourceJSONPointer": "/authenticatedSummary/officialRecipeResponseSHA256",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/referenceDocuments",
+      "sourceJSONPointer": "/authenticatedSummary/referenceDocuments",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/archiveRootObserved",
+      "sourceJSONPointer": "/authenticatedSummary/archiveRootObserved",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/expectedRootPolicyBasis",
+      "sourceJSONPointer": "/authenticatedSummary/expectedRootPolicyBasis",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/expectedArchiveRoot",
+      "sourceJSONPointer": "/authenticatedSummary/expectedArchiveRoot",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/recipeBuilddirDeclared",
+      "sourceJSONPointer": "/authenticatedSummary/recipeBuilddirDeclared",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/fixedBuilddirDeclaration",
+      "sourceJSONPointer": "/authenticatedSummary/fixedBuilddirDeclaration",
+      "sourceRecord": "libpslCase",
+      "valueType": "null"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/installedPackagesInClosedLedger/0/architecture",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/architecture",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/installedPackagesInClosedLedger/0/name",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/name",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/installedPackagesInClosedLedger/0/version",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/version",
+      "sourceRecord": "libpslCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/buildInputCompletenessEstablished",
+      "sourceJSONPointer": "/authenticatedSummary/buildInputCompletenessEstablished",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/conditionalRecipeScopeEvaluated",
+      "sourceJSONPointer": "/authenticatedSummary/conditionalRecipeScopeEvaluated",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/signatureVerificationPerformed",
+      "sourceJSONPointer": "/authenticatedSummary/signatureVerificationPerformed",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/sourceGitRevisionAsserted",
+      "sourceJSONPointer": "/authenticatedSummary/sourceGitRevisionAsserted",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/shellEvaluated",
+      "sourceJSONPointer": "/authenticatedSummary/shellEvaluated",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/vendorPatchesApplied",
+      "sourceJSONPointer": "/authenticatedSummary/vendorPatchesApplied",
+      "sourceRecord": "libpslCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/otherDeclaredInputCount",
+      "sourceJSONPointer": "/authenticatedSummary/otherDeclaredInputCount",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/staticLocalInputCount",
+      "sourceJSONPointer": "/authenticatedSummary/staticLocalInputCount",
+      "sourceRecord": "libpslCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/0/authenticatedMetadata/otherDeclaredInputsNotCollected",
+      "sourceJSONPointer": "/authenticatedSummary/otherDeclaredInputsNotCollected",
+      "sourceRecord": "libpslCase",
+      "valueType": "array"
+    },
+    {
+      "publicJSONPointer": "/cases/1/profile",
+      "sourceJSONPointer": "/profile",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/commit",
+      "sourceJSONPointer": "/commit",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/status",
+      "sourceJSONPointer": "/status",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/startedUTC",
+      "sourceJSONPointer": "/startedUTC",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/finishedUTC",
+      "sourceJSONPointer": "/finishedUTC",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/elapsedSeconds",
+      "sourceJSONPointer": "/elapsedSeconds",
+      "sourceRecord": "caresCase",
+      "token": "0.30584783300000007",
+      "utf8ByteEndExclusive": 3470,
+      "utf8ByteStartInclusive": 3451,
+      "valueType": "number"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatorCalled",
+      "sourceJSONPointer": "/authenticatorCalled",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/originalReferenceGitCalls",
+      "sourceJSONPointer": "/originalReferenceGitCalls",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/selectedChecksum/declaredSHA512",
+      "sourceJSONPointer": "/selectedChecksum/declaredSHA512",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/selectedChecksum/filename",
+      "sourceJSONPointer": "/selectedChecksum/filename",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/wholeChecksumUniverseCount",
+      "sourceJSONPointer": "/wholeChecksumUniverseCount",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/afterCheckFailure",
+      "sourceJSONPointer": "/afterCheckFailure",
+      "sourceRecord": "caresCase",
+      "valueType": "null"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/head",
+      "sourceJSONPointer": "/before/head",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/0/bytes",
+      "sourceJSONPointer": "/before/inputs/0/bytes",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/0/gitBlobID",
+      "sourceJSONPointer": "/before/inputs/0/gitBlobID",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/0/name",
+      "sourceJSONPointer": "/before/inputs/0/name",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/0/sha256",
+      "sourceJSONPointer": "/before/inputs/0/sha256",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/1/bytes",
+      "sourceJSONPointer": "/before/inputs/1/bytes",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/1/gitBlobID",
+      "sourceJSONPointer": "/before/inputs/1/gitBlobID",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/1/name",
+      "sourceJSONPointer": "/before/inputs/1/name",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/1/sha256",
+      "sourceJSONPointer": "/before/inputs/1/sha256",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/2/bytes",
+      "sourceJSONPointer": "/before/inputs/2/bytes",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/2/gitBlobID",
+      "sourceJSONPointer": "/before/inputs/2/gitBlobID",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/2/name",
+      "sourceJSONPointer": "/before/inputs/2/name",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/inputs/2/sha256",
+      "sourceJSONPointer": "/before/inputs/2/sha256",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/inputCheckpointBefore/worktreeClean",
+      "sourceJSONPointer": "/before/worktreeClean",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/sourceVersion",
+      "sourceJSONPointer": "/authenticatedSummary/sourceVersion",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/aportsRevision",
+      "sourceJSONPointer": "/authenticatedSummary/aportsRevision",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/recipeGitBlobID",
+      "sourceJSONPointer": "/authenticatedSummary/recipeGitBlobID",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/exactRecipeSHA256",
+      "sourceJSONPointer": "/authenticatedSummary/exactRecipeSHA256",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/officialRecipeResponseSHA256",
+      "sourceJSONPointer": "/authenticatedSummary/officialRecipeResponseSHA256",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/referenceDocuments",
+      "sourceJSONPointer": "/authenticatedSummary/referenceDocuments",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/archiveRootObserved",
+      "sourceJSONPointer": "/authenticatedSummary/archiveRootObserved",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/expectedRootPolicyBasis",
+      "sourceJSONPointer": "/authenticatedSummary/expectedRootPolicyBasis",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/expectedArchiveRoot",
+      "sourceJSONPointer": "/authenticatedSummary/expectedArchiveRoot",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/recipeBuilddirDeclared",
+      "sourceJSONPointer": "/authenticatedSummary/recipeBuilddirDeclared",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/fixedBuilddirDeclaration",
+      "sourceJSONPointer": "/authenticatedSummary/fixedBuilddirDeclaration",
+      "sourceRecord": "caresCase",
+      "valueType": "null"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/installedPackagesInClosedLedger/0/architecture",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/architecture",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/installedPackagesInClosedLedger/0/name",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/name",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/installedPackagesInClosedLedger/0/version",
+      "sourceJSONPointer": "/authenticatedSummary/installedPackagesInClosedLedger/0/version",
+      "sourceRecord": "caresCase",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/buildInputCompletenessEstablished",
+      "sourceJSONPointer": "/authenticatedSummary/buildInputCompletenessEstablished",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/conditionalRecipeScopeEvaluated",
+      "sourceJSONPointer": "/authenticatedSummary/conditionalRecipeScopeEvaluated",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/signatureVerificationPerformed",
+      "sourceJSONPointer": "/authenticatedSummary/signatureVerificationPerformed",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/sourceGitRevisionAsserted",
+      "sourceJSONPointer": "/authenticatedSummary/sourceGitRevisionAsserted",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/shellEvaluated",
+      "sourceJSONPointer": "/authenticatedSummary/shellEvaluated",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/vendorPatchesApplied",
+      "sourceJSONPointer": "/authenticatedSummary/vendorPatchesApplied",
+      "sourceRecord": "caresCase",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/otherDeclaredInputCount",
+      "sourceJSONPointer": "/authenticatedSummary/otherDeclaredInputCount",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/staticLocalInputCount",
+      "sourceJSONPointer": "/authenticatedSummary/staticLocalInputCount",
+      "sourceRecord": "caresCase",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/cases/1/authenticatedMetadata/otherDeclaredInputsNotCollected",
+      "sourceJSONPointer": "/authenticatedSummary/otherDeclaredInputsNotCollected",
+      "sourceRecord": "caresCase",
+      "valueType": "array"
+    },
+    {
+      "publicJSONPointer": "/closure/normalLeaderReaped",
+      "sourceJSONPointer": "/normalLeaderReaped",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/closure/ownedProcessScopeClosed",
+      "sourceJSONPointer": "/ownedProcessScopeClosed",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/closure/temporaryRootEmpty",
+      "sourceJSONPointer": "/temporaryRootEmpty",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/closure/physicalClosureScope",
+      "sourceJSONPointer": "/physicalClosureScope",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/closure/processObservations/0/leaderAbsent",
+      "sourceJSONPointer": "/processObservations/0/leaderAbsent",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/closure/processObservations/0/observedUTC",
+      "sourceJSONPointer": "/processObservations/0/observedUTC",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/closure/processObservations/0/ownedProcessGroupAbsent",
+      "sourceJSONPointer": "/processObservations/0/ownedProcessGroupAbsent",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/closure/processObservations/1/leaderAbsent",
+      "sourceJSONPointer": "/processObservations/1/leaderAbsent",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/closure/processObservations/1/observedUTC",
+      "sourceJSONPointer": "/processObservations/1/observedUTC",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/closure/processObservations/1/ownedProcessGroupAbsent",
+      "sourceJSONPointer": "/processObservations/1/ownedProcessGroupAbsent",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/closure/temporaryRootWasNotAddedToFrozenChildEnvironment",
+      "sourceJSONPointer": "/temporaryRootWasNotAddedToFrozenChildEnvironment",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/0/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/0/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/0/role",
+      "sourceJSONPointer": "/frozenInputsBefore/0/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/0/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/0/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/1/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/1/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/1/role",
+      "sourceJSONPointer": "/frozenInputsBefore/1/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/1/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/1/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/2/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/2/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/2/role",
+      "sourceJSONPointer": "/frozenInputsBefore/2/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/2/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/2/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/3/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/3/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/3/role",
+      "sourceJSONPointer": "/frozenInputsBefore/3/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/3/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/3/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/4/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/4/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/4/role",
+      "sourceJSONPointer": "/frozenInputsBefore/4/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/4/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/4/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/5/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/5/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/5/role",
+      "sourceJSONPointer": "/frozenInputsBefore/5/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/5/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/5/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/6/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/6/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/6/role",
+      "sourceJSONPointer": "/frozenInputsBefore/6/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/6/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/6/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/7/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/7/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/7/role",
+      "sourceJSONPointer": "/frozenInputsBefore/7/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/7/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/7/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/8/bytes",
+      "sourceJSONPointer": "/frozenInputsBefore/8/bytes",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/8/role",
+      "sourceJSONPointer": "/frozenInputsBefore/8/role",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/sourceAndPreparationCustody/nineFrozenInputs/8/sha256",
+      "sourceJSONPointer": "/frozenInputsBefore/8/sha256",
+      "sourceRecord": "outerResult",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/schema",
+      "sourceJSONPointer": "/schema",
+      "sourceRecord": "rootAdmission",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/status",
+      "sourceJSONPointer": "/status",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/operation",
+      "sourceJSONPointer": "/operation",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/authorizedOnce",
+      "sourceJSONPointer": "/authorizedOnce",
+      "sourceRecord": "rootAdmission",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/issuedUTC",
+      "sourceJSONPointer": "/issuedUTC",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/expiresUTC",
+      "sourceJSONPointer": "/expiresUTC",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/externalSeconds",
+      "sourceJSONPointer": "/externalSeconds",
+      "sourceRecord": "rootAdmission",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/runnerSHA256",
+      "sourceJSONPointer": "/runnerSHA256",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/outerPlanSHA256",
+      "sourceJSONPointer": "/outerPlanSHA256",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/harnessSHA256",
+      "sourceJSONPointer": "/harnessSHA256",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/harnessPlanSHA256",
+      "sourceJSONPointer": "/harnessPlanSHA256",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/exactInvocationSHA256",
+      "sourceJSONPointer": "/exactInvocationSHA256",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/sourcePeerSHA256",
+      "sourceJSONPointer": "/sourcePeerSHA256",
+      "sourceRecord": "rootAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/automaticRetryOrFallback",
+      "sourceJSONPointer": "/automaticRetryOrFallback",
+      "sourceRecord": "rootAdmission",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/networkOperationsAuthorized",
+      "sourceJSONPointer": "/networkOperationsAuthorized",
+      "sourceRecord": "rootAdmission",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/actualCollectorOperationAuthorized",
+      "sourceJSONPointer": "/actualCollectorOperationAuthorized",
+      "sourceRecord": "rootAdmission",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/pairedDispatchStatus",
+      "sourceJSONPointer": "/status",
+      "sourceRecord": "dispatchAdmission",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/sampleTimes/0",
+      "sourceJSONPointer": "/observedUTC",
+      "sourceRecord": "dispatchSample1",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/savedAdmission/sampleTimes/1",
+      "sourceJSONPointer": "/observedUTC",
+      "sourceRecord": "dispatchSample2",
+      "valueType": "string"
+    },
+    {
+      "publicJSONPointer": "/failureInterpretation/firstOriginalFailurePreserved",
+      "sourceJSONPointer": "/harnessResultValidation/firstOriginalFailurePreserved",
+      "sourceRecord": "outerResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/accounting/acceptedBefore",
+      "sourceJSONPointer": "/sourceCustodyAcceptedBefore",
+      "sourceRecord": "rootAdmission",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/accounting/unresolvedBefore",
+      "sourceJSONPointer": "/unresolvedBefore",
+      "sourceRecord": "rootAdmission",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/accounting/newCustodyRows",
+      "sourceJSONPointer": "/newCustodyRows",
+      "sourceRecord": "harnessResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/accounting/outerCustodyAdded",
+      "sourceJSONPointer": "/custodyAdded",
+      "sourceRecord": "outerResult",
+      "valueType": "integer"
+    },
+    {
+      "publicJSONPointer": "/gates/G0Approved",
+      "sourceJSONPointer": "/G0Approved",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/gates/G1Approved",
+      "sourceJSONPointer": "/G1Approved",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/gates/G6Approved",
+      "sourceJSONPointer": "/G6Approved",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/gates/actualCollectorAcceptance",
+      "sourceJSONPointer": "/actualCollectorAcceptance",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/gates/futureGCPAcceptance",
+      "sourceJSONPointer": "/futureGCPAcceptance",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/gates/productAcceptance",
+      "sourceJSONPointer": "/productAcceptance",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    },
+    {
+      "publicJSONPointer": "/gates/distributionAllowed",
+      "sourceJSONPointer": "/distributionAllowed",
+      "sourceRecord": "harnessResult",
+      "valueType": "boolean"
+    }
+  ],
+  "exactNumericTokenCount": 5,
+  "independentValidationIdentity": {
+    "bytes": 7601,
+    "sha256": "233cd4c45ec6d4df9e2ecdebdadcb8ae7b58be21c9a6428c58dccb6397f0efeb"
+  },
+  "kind": "SAFE_RESULT_TYPED_FIELD_AND_EXACT_NUMBER_CORRESPONDENCE",
+  "noTargetOrLiveReplay": true,
+  "numericTokenByteSpansAreUTF8AndHalfOpen": true,
+  "originalRecordsUnchanged": true,
+  "privateRecords": [
+    {
+      "bytes": 6685,
+      "label": "outerResult",
+      "sha256": "617bd086323ed3dd7322d34926a63ffe0c1d79fd63fb37c7db4461b92b4d0009"
+    },
+    {
+      "bytes": 2021,
+      "label": "harnessResult",
+      "sha256": "e1ba8fe2011fe2572ba8ef2aecdd8968d2baf0e87761e6ea35d4bc8c7263fe2b"
+    },
+    {
+      "bytes": 4134,
+      "label": "libpslCase",
+      "sha256": "9f43974183bb008d88df61bed7db45024f61041042792624b10ccf9d04445b91"
+    },
+    {
+      "bytes": 4136,
+      "label": "caresCase",
+      "sha256": "5e5cd66616813623aa5b3b62bb9058c4f90564aca969d089c69bda9b6f559b37"
+    },
+    {
+      "bytes": 12226,
+      "label": "rootAdmission",
+      "sha256": "a7a327d5237e1624d8cef366719bf78196631b576ca1a1f99675122328ab57fb"
+    },
+    {
+      "bytes": 8752,
+      "label": "rootResourceObservation",
+      "sha256": "570a95929d472156ca0a5ff2713065810bda5c45cbb7be1ab72c908deeef44e8"
+    },
+    {
+      "bytes": 9872,
+      "label": "outerPlan",
+      "sha256": "5146af052e96c88dabf03fdf470e9de7f4d4e6599011d50dd259084f1f0ac4a7"
+    },
+    {
+      "bytes": 1955,
+      "label": "exactInvocation",
+      "sha256": "9ff45fdbb8f8c839be6e8b2f7fa5d84243c08b25018c1fc5c7ca0c80a9c24dd0"
+    },
+    {
+      "bytes": 12226,
+      "label": "admissionCopy",
+      "sha256": "a7a327d5237e1624d8cef366719bf78196631b576ca1a1f99675122328ab57fb"
+    },
+    {
+      "bytes": 26122,
+      "label": "harnessPlan",
+      "sha256": "c9246a1df1cc5cf85d575360774c5a14b179d4b30ff734ca672773103b5a01d7"
+    },
+    {
+      "bytes": 1137,
+      "label": "actualInvocation",
+      "sha256": "895749c0554ce11e2ec96c1455d6982c10cf995f1a18a4f5fe1b3d3154b2e29c"
+    },
+    {
+      "bytes": 6313,
+      "label": "dispatchAdmission",
+      "sha256": "25c28ad0cacf484bcd101c8bd2404f9961707fd939e776b3503c859ba7cca583"
+    },
+    {
+      "bytes": 2461,
+      "label": "dispatchSample1",
+      "sha256": "512310043b5adf72c3b4e2289d6c86836356914f08fdf9d2245712553e8ed8bb"
+    },
+    {
+      "bytes": 2461,
+      "label": "dispatchSample2",
+      "sha256": "a1e05d9b87e4f4a126594f55204f79ff37c9dd2f11d73e7d4851aefd50381987"
+    },
+    {
+      "bytes": 4212,
+      "label": "frozenInputIdentities",
+      "sha256": "8d1d83282105af2caba8bf752765cb9e133cac3489c8eef96373091e5da6a620"
+    },
+    {
+      "bytes": 236,
+      "label": "harnessStdout",
+      "sha256": "cd89dbdda1a2078630714640d5312e1ea7fe02e8d98f9c6781028c8e23caab4c"
+    },
+    {
+      "bytes": 0,
+      "label": "harnessStderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "publicOutcomeFilename": "outcome.json",
+  "publicOutcomeIdentity": {
+    "bytes": 14369,
+    "sha256": "97eed69bb67bf4eb946499d3fe6f6fcd70536d82a19f647950f0258f7abf05fe"
+  },
+  "rawArgumentsEnvironmentProviderIdentifiersProcessNumbersResourceCommandsAndSamplesExcluded": true,
+  "schema": 1,
+  "unmappedOutcomeStringsAreExplicitScopeOrLimitAnnotations": true
+}

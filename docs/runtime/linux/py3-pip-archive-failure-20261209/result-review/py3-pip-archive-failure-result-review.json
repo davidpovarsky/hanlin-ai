@@ -1,0 +1,362 @@
+{
+  "schema": "hanlin-independent-py3-pip-first-failure-result-review-v1",
+  "reviewer": "quality_upstream",
+  "disposition": "PY3_PIP_FIRST_HTTP302_FAILURE_AND_SAFE_PROJECTION_CONSISTENT",
+  "blockingFindings": [],
+  "scope": "Independent review of immutable saved text and canonical metadata only. The original collector, source review and earlier accepted-set investigation were not repeated.",
+  "result": {
+    "commit": "7f4253bbfcaac1b454d61365729563fcdf67b3fa",
+    "parent": "d2931e2d14ab2446a9477756f7f26e09947b3d9d",
+    "prefix": "docs/runtime/linux/py3-pip-archive-failure-20261209",
+    "files": 15,
+    "bytes": 84021,
+    "manifest": {
+      "bytes": 2547,
+      "sha256": "c74fa0852c9a4f24d132c2b3fe5b6f7fb455e8a09023842634ae3c406c13d7e4"
+    },
+    "closure": {
+      "bytes": 2182,
+      "sha256": "e9a472cbba91db5a3bb4cf378e1ba5704ec3081a9aae496b04bbab43167bff5f"
+    },
+    "ledger": {
+      "bytes": 3535,
+      "sha256": "4c339f76203f0f448b0317c27dbf62062900928fbb98d256d2c0047b68cca0a1"
+    },
+    "correspondence": {
+      "bytes": 47757,
+      "sha256": "1db4b5b195ae5ca427f5d18b5dff38a9c0fabe3b22f3285c1c0d9f24626c30b7"
+    },
+    "safePrefixOnly": true,
+    "exactParentVerified": true,
+    "worktreeAndGitBlobParity": true,
+    "historicalPendingFieldsUnchanged": true
+  },
+  "source": {
+    "executedCommit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+    "collectorSHA256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb",
+    "planSHA256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457",
+    "originalSourcePeerSHA256": "3aa68dc84af103094f6cdbf08cdd95ef345bdf77225d21322dec5378e0c44e2e",
+    "originalOuterSHA256": "28193e660b3f0fe0c1d1612733b683310f67e12f8aaff400f612369a8a86277d",
+    "authorizationSHA256": "065d309811aaacb04621d027cee4997bc88c709fa61e660ebbd5c8ae3aa36cab",
+    "rootSourceIntakeSHA256": "8e8c18afb0c1933a8ca4c7385cc599fa83d04f41f5ec6eef1f5a7c5fb9a04b2d",
+    "sourceAndPlanUnchangedAfter": true,
+    "canonicalMetadataRecordsVerified": 12,
+    "approvedHistoricalReferenceBindings": 7,
+    "collectorBodyReadOrReaudited": false,
+    "capturedPlanAndReferencesByteIdentical": true
+  },
+  "actualOutcome": {
+    "status": "FAILED",
+    "firstOutcomePreserved": true,
+    "httpStatus": 302,
+    "requests": 1,
+    "redirectsFollowed": 0,
+    "retries": 0,
+    "responseBodyBytes": 0,
+    "zeroBodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "zeroBodyIdentityBasis": "Original saved receipt and root-verified failed-capture manifest; zero-length artifact was not reopened.",
+    "failure": {
+      "type": "Refusal",
+      "message": "HTTP status refused without retry: 302"
+    },
+    "outerExitCode": 1,
+    "terminalExitCode": 1,
+    "terminalOutputTruncated": false,
+    "archiveReceived": false,
+    "archiveParsed": false,
+    "archiveMembersExtracted": 0,
+    "recipeArchiveSHA512Verified": false,
+    "sourceCustodyQualified": false,
+    "redirectLocation": "Not retained, requested, discovered or inferred.",
+    "exactTimesUTC": [
+      "2026-12-09T07:29:17.770042+00:00",
+      "2026-12-09T07:29:30.129309+00:00",
+      "2026-12-09T07:29:30.238202+00:00",
+      "2026-12-09T07:29:30.435572+00:00",
+      "2026-12-09T07:29:30.631278+00:00",
+      "2026-12-09T07:29:30.925445+00:00",
+      "2026-12-09T07:29:30.926289+00:00",
+      "2026-12-09T07:29:30.948415+00:00",
+      "2026-12-09T07:29:30.957375+00:00",
+      "2026-12-09T07:32:16.267084+00:00"
+    ],
+    "exactDurationTokensSeconds": {
+      "work": "0.489974792",
+      "collector": "0.490737209",
+      "outer": "0.710116541",
+      "terminal": "0.83"
+    }
+  },
+  "correspondence": {
+    "safeFieldMappings": 174,
+    "directExactJSONMappings": 173,
+    "derivedMappings": 1,
+    "derivedMappingScope": "True only for the saved later numeric-PID probe with exit 1 and empty stdout/stderr.",
+    "originalFloatTokenMappings": 8,
+    "allFloatTokensByteEqual": true,
+    "originalIdentityRows": 12,
+    "originalSavedTextRecordsHashed": 11,
+    "inheritedZeroBodyIdentityRows": 1,
+    "captureManifestFiles": 5,
+    "captureManifestBytes": 16900,
+    "savedCapturedTextFilesHashed": 4,
+    "publicFullRawRecordCopies": 0,
+    "publicBodyNoticeOrInventoryCopies": 0,
+    "stdoutEqualsReceiptPlusReceiptIdentity": true,
+    "terminalOutputEqualsSavedOuterResult": true,
+    "publicManifestPayloadsVerified": 14
+  },
+  "cleanup": {
+    "acceptedForSerialNextDecision": true,
+    "operationalCloseoutIsNotSourceAcceptance": true,
+    "normalLeaderReaped": true,
+    "laterNumericPIDProbeAbsent": true,
+    "ownedTemporaryDirectoryEmpty": true,
+    "outerSignalActions": 0,
+    "arbitraryDescendantClearanceClaimed": false,
+    "liveCleanupOrProbeByReviewer": false,
+    "scope": "Only the original normal leader reap, one later numeric-PID absence observation and empty owned temporary directory are established by the saved records."
+  },
+  "bounds": {
+    "maximumRequests": 1,
+    "requestSeconds": 120,
+    "workSeconds": 570,
+    "closeoutReserveSeconds": 30,
+    "outerSeconds": 600,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10,
+    "killGraceSeconds": 5,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOwnedBytes": 100663296,
+    "maximumNoticeFiles": 32,
+    "noRedirectRetryOrAlternateAllowed": true,
+    "actualRecordedDurationsWithinBounds": true,
+    "recordedOwnedLogicalAndAllocatedBytesWithinCap": true,
+    "originalNice19ArgvAndNineEnvironmentKeysBound": true,
+    "rawArgvEnvironmentAndCapacityPrivate": true
+  },
+  "accounting": {
+    "historicalSourceAndAttemptAccepted": 234,
+    "historicalUnresolved": 32,
+    "totalLiteralRows": 266,
+    "acceptedRowsAdded": 0,
+    "selectedUnresolvedArchive": {
+      "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+      "filename": "pip-26.2.1.tar.gz",
+      "originPackage": "py3-pip"
+    },
+    "alreadyAcceptedLocalInput": {
+      "identity": [
+        "py3-pip",
+        "certifi-cacert-2026.10.23.patch",
+        "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+      ],
+      "bytes": 14603,
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+      "historicalAcceptedTranche": "114 to 117",
+      "fetchedAgain": false,
+      "recounted": false
+    },
+    "closedSetEvidence": {
+      "acceptedRows": 234,
+      "acceptedSetEncoding": "Sorted arrays [origin, filename, declared SHA512], compact ASCII JSON plus one LF.",
+      "acceptedSetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+      "bytes": 654854,
+      "localPatchAcceptedExactlyOnce": true,
+      "logicalLabel": "Closed independent GNU12 accepted-set observation",
+      "membershipOnlyNoOldResultReplay": true,
+      "originalRows": 266,
+      "remainingRows": 32,
+      "rootIntake": {
+        "bytes": 15483,
+        "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+        "role": "current234Intake",
+        "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+      },
+      "selectedArchiveUnresolvedExactlyOnce": true,
+      "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+    },
+    "fullAcceptedSetReconstructed": false,
+    "otherProspectiveResultsPromoted": false,
+    "currentRootTotalRecomputed": false,
+    "scope": "This failed attempt adds zero. Historical 234 labels are preserved; later root intake decisions remain separate."
+  },
+  "privacy": {
+    "safePayloadScanPassed": true,
+    "rawPrivateAncestorCreatedOrIntaken": false,
+    "publicFieldsExplicitlyMapped": true,
+    "privateOperationalRecordsCopiedIntoPublic": false,
+    "omitted": "Observed headers and runtime/capacity details; raw commands, environments, process/job/host/conversation identifiers; markers, stdout/stderr, terminal bodies and review readers.",
+    "exactOriginalRawIdentities": [
+      {
+        "bytes": 2433,
+        "logicalLabel": "authorization.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "065d309811aaacb04621d027cee4997bc88c709fa61e660ebbd5c8ae3aa36cab"
+      },
+      {
+        "bytes": 0,
+        "logicalLabel": "collector.stderr",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 4234,
+        "logicalLabel": "collector.stdout",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "1bd15fd2dbb07870b24732953631fed59037d71001f05665bac595327a1f1404"
+      },
+      {
+        "bytes": 1959,
+        "logicalLabel": "dispatch-result.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "4ade0fcc885de1e2184f0fe12bdf334cf3a9b336adcec6ec8985dd7a76e9e459"
+      },
+      {
+        "bytes": 1177,
+        "logicalLabel": "failed-capture-manifest.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "848c53894328b4fa335990ad9ce74df521e3eb9ab94c105a2b477efbc0cbf73e"
+      },
+      {
+        "bytes": 9223,
+        "logicalLabel": "frozen-plan.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+      },
+      {
+        "bytes": 218,
+        "logicalLabel": "one-request-marker.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "b7350d5489b51c3d427c3c078bd21390885b73dc8e17d5c11e7d75980971add8"
+      },
+      {
+        "bytes": 4734,
+        "logicalLabel": "receipt.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "aad3c6bc7e6398e7a4b3a31fe25038313a933ea0d776abf5361eb82ef37da034"
+      },
+      {
+        "bytes": 2725,
+        "logicalLabel": "reference-bindings.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+      },
+      {
+        "bytes": 1636,
+        "logicalLabel": "root-closeout.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "c4c7c00a29c612da6b58fb3966e203a1f655272452e3c523aed0b6063453e38d"
+      },
+      {
+        "bytes": 2429,
+        "logicalLabel": "sentinel-job.json",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+        "sha256": "55c4d615bba75a467c073a85080be1d03a7452c66951351974618ab5160a0bad"
+      },
+      {
+        "authorReopened": false,
+        "bytes": 0,
+        "logicalLabel": "response-body.bin",
+        "publicFullCopy": false,
+        "retention": "PRIVATE_ZERO_LENGTH_ARTIFACT_IDENTITY_FROM_ORIGINAL_RECEIPT_AND_ROOT_MANIFEST",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "history": {
+    "sourcePreparationHistoryPreserved": true,
+    "originalSourceCompositionAndPlanCountCorrectionsNotReplayed": true,
+    "resultAuthorReportsFinalDisplayTruncationAfterSuccessfulCommit": true,
+    "verifiedFrozenResultWasNotRecommittedOrReplayed": true,
+    "reviewerOnlyStops": [
+      {
+        "sequence": 1,
+        "classification": "SAVED_RECORD_NAMESPACE_ASSUMPTION",
+        "detail": "Initial reader omitted explicit canonical: references from its local lookup and stopped before closing the proof. Added the already saved canonical metadata namespace."
+      },
+      {
+        "sequence": 2,
+        "classification": "SAVED_HEADER_REPRESENTATION_ASSUMPTION",
+        "detail": "The continuation completed all 174 mappings and eight numeric-token checks, then treated safeHeaders as a dictionary. The original value is a list of name/value pairs. Remaining checks resumed from the saved snapshots."
+      }
+    ],
+    "readerFailuresAreNotOriginalOperationFailures": true
+  },
+  "limits": {
+    "namedArchiveURLDoesNotEstablishImmutableSourceRevision": true,
+    "archiveRootUnobserved": true,
+    "noticeInventoryNotEstablished": true,
+    "completeCorrespondingSourceNotEstablished": true,
+    "legalClearance": false,
+    "securityClearance": false,
+    "productAcceptance": false,
+    "distributionAllowed": false,
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "rootOwnsCanonicalIntakeAndPublication": true
+  },
+  "actions": {
+    "originalRequests": 0,
+    "redirectDiscovery": 0,
+    "targetImports": 0,
+    "targetExecutions": 0,
+    "sourceAuditReplays": 0,
+    "tests": 0,
+    "archiveBodyReads": 0,
+    "archiveBodyHashes": 0,
+    "archiveParsing": 0,
+    "jobQueries": 0,
+    "processQueries": 0,
+    "deviceQueries": 0,
+    "sourceEdits": 0,
+    "canonicalRootMutations": 0
+  },
+  "observations": [
+    {
+      "logicalLabel": "00-safe-result-snapshot.json",
+      "bytes": 99036,
+      "sha256": "84b2645a7ad01df3ba75204aea2c446d815cfa35bb460457f29a41c524bcd982"
+    },
+    {
+      "logicalLabel": "01-closed-private-snapshots.json",
+      "bytes": 156165,
+      "sha256": "f591069e0cdcdb046d7d24b9587938e0725c98ff4664035ebc74351ea8e398ce"
+    },
+    {
+      "logicalLabel": "02-schema-and-manifest-proof.json",
+      "bytes": 28063,
+      "sha256": "5c953aa00aba4d7bda4a4a635475841996adc4087d61fb033b54ad66120b0e6b"
+    },
+    {
+      "logicalLabel": "03b-outcome-continuation-proof.json",
+      "bytes": 1835,
+      "sha256": "88956dd89e38a7692fc22e10dd8b1bfe0820e230861da2633851e42be07f2eec"
+    },
+    {
+      "logicalLabel": "04-canonical-bindings-ledger-and-privacy.json",
+      "bytes": 4804,
+      "sha256": "6e89e8bbf2b1dc2862c3468cdd25171c969be763bcb367617f084c4fb4ced515"
+    }
+  ],
+  "closedAtUTC": "2026-12-09T08:03:43.957597+00:00",
+  "privateReviewManifest": {
+    "bytes": 3695,
+    "sha256": "b4b8473703ac3bc0db30c138afebbcfa282fe0df6de2f81e70c295c1b9e0d424"
+  }
+}

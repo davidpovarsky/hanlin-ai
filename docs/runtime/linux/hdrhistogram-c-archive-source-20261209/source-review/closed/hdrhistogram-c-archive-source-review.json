@@ -1,0 +1,474 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "completeCorrespondingSource": false,
+    "legalClearance": false,
+    "newAcceptedRows": 0,
+    "noticeCompleteness": false,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceCustodyQualified": false,
+    "sourceReviewComplete": true
+  },
+  "actions": {
+    "archiveBodyReadsHashesOrParses": 0,
+    "canonicalRootMutations": 0,
+    "hostProcessDeviceCapacityOrOutputProbes": 0,
+    "networkRequests": 0,
+    "signatureOperations": 0,
+    "sourceEdits": 0,
+    "targetImports": 0,
+    "targetInvocations": 0,
+    "tests": 0
+  },
+  "blockingFindings": [],
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "minimumFreeMarginBytes": 67108864,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "requiredOwnStoragePlusMarginBytes": 167772160,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "checks": [
+    {
+      "evidence": "Both immutable source snapshots match their exact clean HEADs, manifests and committed blobs. The original snapshot changes only eleven paths in its declared prefix; the successor changes eight of those paths and introduces no new source scope.",
+      "id": "FROZEN_SOURCE_CUSTODY",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Seven exact consumed Git objects bind the original recipe/API response/request/authentication/lexical evidence and installed ledger. Ref/commit/path, base64 bytes, API SHA-256/Git blob/size, receipt identities, one installed aarch64 package, and ledger recipe identity all agree.",
+      "id": "PINNED_REFERENCE_AUTHENTICATION",
+      "result": "PASS"
+    },
+    {
+      "evidence": "The entire original source declaration, sole raw project assignment, literal version and builddir bind the fixed URL/root. The one-row checksum dictionary matches the whole recipe and ledger checksum universe. No recipe statement or shell expression was evaluated.",
+      "id": "WHOLE_FIXED_DECLARATION",
+      "result": "PASS_AFTER_CORRECTION"
+    },
+    {
+      "evidence": "Fourteen original definitions, imports and numeric controls are preserved. Exact reverse-byte and AST proofs constrain changes to the declared identities and authentication specialization. The correction preserves every byte outside authenticate_references.",
+      "id": "ORIGINAL_IMPLEMENTATION_REUSE",
+      "result": "PASS"
+    },
+    {
+      "evidence": "Original single HTTPS request, non-200 refusal, no redirects/retries/alternate URLs, signal deadlines, bounded response prefix and partial-evidence behavior remain unchanged. Actual response behavior is unobserved.",
+      "id": "FINITE_TRANSPORT_AND_FAILURE",
+      "result": "PASS_SOURCE_ONLY"
+    },
+    {
+      "evidence": "Corrected plan binds the exact collector and unchanged references/source scope. Every numeric plan cap matches the original profile. Both updated full deltas match the corrected source.",
+      "id": "PLAN_AND_DELTA_BINDING",
+      "result": "PASS"
+    },
+    {
+      "evidence": "The selected archive occurs once in the saved remaining32 set and is absent from the saved accepted234 set. It is the sole checksum row for this origin; no local-input row is refetched or recounted.",
+      "id": "PRIOR_CUSTODY_SEPARATION",
+      "result": "PASS"
+    }
+  ],
+  "closedAtUTC": "2026-12-09T07:27:25.184659+00:00",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "fixedScope": {
+    "actualArchiveRootObserved": false,
+    "aportsRevision": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+    "archiveFilename": "HdrHistogram_c-0.12.1.tar.gz",
+    "declaredSHA512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8",
+    "expectedRoot": "HdrHistogram_c-0.12.1",
+    "fixedHTTPPath": "/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+    "fixedURL": "https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "BSD-2-Clause",
+        "name": "hdrhistogram-c",
+        "version": "0.12.1-r0"
+      }
+    ],
+    "literalProjectAssignment": "_projname=HdrHistogram_c",
+    "literalSubstitutions": {
+      "_projname": 1,
+      "generalResolverAdded": false,
+      "pkgver": 2,
+      "shellEvaluated": false
+    },
+    "literalVersionAssignment": "pkgver=0.12.1",
+    "localInputsRetrievedOrRecounted": 0,
+    "origin": "hdrhistogram-c",
+    "otherRecipeInputRows": 0,
+    "rawBuilddirDeclaration": "builddir=\"$srcdir/$_projname-$pkgver\"",
+    "rawSourceDeclaration": "source=\"https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz\"",
+    "receivedArchiveBytes": null,
+    "receivedArchiveSHA256": null,
+    "recipe": {
+      "bytes": 1107,
+      "gitBlobID": "35f34e70f78d20d49b1f3ff72d3d830c69c9cf99",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/APKBUILD",
+      "sha256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0"
+    },
+    "wholeChecksumRows": 1
+  },
+  "futureAdmission": {
+    "actualOperationAuthorizedByThisReview": false,
+    "originalOuterBindingAndFreshAdmission": "Separate root-owned steps; not performed by this source review.",
+    "requiredCollectorSHA256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18",
+    "requiredPlanSHA256": "e0e2f5d97b2e2fb080f973de7d500033bad6593722d7ae489c3c71c9426c9ceb",
+    "requiredSourceCommit": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+    "rootSoleDispatcher": true
+  },
+  "limitations": [
+    "The GitHub archive URL uses a named tag. This source review does not establish an immutable remote source revision.",
+    "Availability, status and redirect behavior remain unobserved. The unchanged original implementation refuses a first non-200 response without retry or substitution.",
+    "Compressed/expanded size, actual format/root, member inventory and notice content remain unobserved; the original finite parser and notice caps can refuse the first authorized attempt.",
+    "The BSD-2-Clause expression is declared recipe metadata. It is not a finding of complete corresponding source, complete notices, legal permission, security clearance or product acceptance.",
+    "No npm-specific package/LICENSE requirement is inherited. Only the original UNIT7 notice inspection remains in this profile.",
+    "The accepted234/remaining32 figures describe the pinned source-time checkpoint. Future root intake is separate, and this review adds zero custody."
+  ],
+  "observationDigests": [
+    {
+      "bytes": 116726,
+      "name": "00-frozen-source.json",
+      "sha256": "1c99e1a7334c35cb57ffb44fc164c9350aff8d038097876aeaaea334019b0bce"
+    },
+    {
+      "bytes": 958030,
+      "name": "01-pinned-reference-text.json",
+      "sha256": "a5204ed49f4e5eb39b694c02705558eb4238a105d14c5907d7b0f6991d50d7b2"
+    },
+    {
+      "bytes": 2631,
+      "name": "02a-lexical-project-mismatch.json",
+      "sha256": "cad4e50674930d11f7ee842e4f614e775197499dff011d9072b0f24368fb6e95"
+    },
+    {
+      "bytes": 2022,
+      "name": "02b-remaining-static-proof.json",
+      "sha256": "8698f751efa47e56fbe36fe648c9b73847bc20a61b16dd4db40e335b863c8d45"
+    },
+    {
+      "bytes": 809,
+      "name": "03-saved-set-membership.json",
+      "sha256": "afacbc53eb19f67c4f6a17d90fa5e66ef1a8533da1811237bda651652240fabb"
+    },
+    {
+      "bytes": 1040,
+      "name": "04-original-blocking-disposition.json",
+      "sha256": "3db4ee964cec5d489d2c1c4dea8d209c65e10ae121bae4d215365bd6c7bb774a"
+    },
+    {
+      "bytes": 119066,
+      "name": "05-corrected-frozen-source.json",
+      "sha256": "4bc3ff6f98277498fba66d976473335b50b33cb9f6c59a55e86735bb6d36de2a"
+    },
+    {
+      "bytes": 6220,
+      "name": "06-correction-proof.json",
+      "sha256": "ff9dd4de386dad35bb11290043bb8e88a976e6c344bea2bb285cce8c49171e2d"
+    }
+  ],
+  "originalLineage": {
+    "authTemplate": {
+      "bytes": 42312,
+      "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+      "literalBytes": 7034,
+      "literalSHA256": "a815cfa7400ac51f09e1f8d2386582399309f62371ca6b67e44e4d059892dd75",
+      "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/prepare_profiles.py",
+      "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+    },
+    "collectChanges": [
+      {
+        "from": "ftp.gnu.org",
+        "kind": "Fixed endpoint identity",
+        "to": "github.com"
+      },
+      {
+        "from": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+        "kind": "Receipt status identity",
+        "to": "ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+      }
+    ],
+    "identityGlobalNames": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512"
+    ],
+    "importsUnchanged": true,
+    "mainChanges": "Only the fixed unit label and the two collector filename literals change.",
+    "numericLimitsUnchanged": true,
+    "originalUnchangedParserBehaviorNotReexecuted": true,
+    "originalWholeSourceReverseProof": "The first profile independently reconstructed the exact UNIT7 source bytes after reversing its eleven identity assignments and three specialized functions. The correction reverses exactly to that first profile. Updated full UNIT7 and authentication-template deltas independently match the corrected source.",
+    "reviewedUNIT7": {
+      "bytes": 30028,
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "structuralValidatorSpecialization": "Explicit fixed project/version/source/builddir/checksum binding; this is a structural validator specialization, not a claim that the whole validator is a literal-only substitution.",
+    "templateReadAsInertASTLiteralOnly": true,
+    "unchangedClass": "Refusal",
+    "unchangedDefinitionCount": 14,
+    "unchangedDefinitions": [
+      {
+        "bytes": 35,
+        "kind": "ClassDef",
+        "name": "Refusal",
+        "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+      },
+      {
+        "bytes": 86,
+        "kind": "FunctionDef",
+        "name": "require",
+        "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+      },
+      {
+        "bytes": 79,
+        "kind": "FunctionDef",
+        "name": "utc",
+        "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+      },
+      {
+        "bytes": 59,
+        "kind": "FunctionDef",
+        "name": "sha",
+        "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+      },
+      {
+        "bytes": 107,
+        "kind": "FunctionDef",
+        "name": "git_blob",
+        "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+      },
+      {
+        "bytes": 284,
+        "kind": "FunctionDef",
+        "name": "git",
+        "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+      },
+      {
+        "bytes": 480,
+        "kind": "FunctionDef",
+        "name": "read_blob",
+        "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+      },
+      {
+        "bytes": 444,
+        "kind": "FunctionDef",
+        "name": "digest_file",
+        "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+      },
+      {
+        "bytes": 306,
+        "kind": "FunctionDef",
+        "name": "write_json",
+        "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+      },
+      {
+        "bytes": 810,
+        "kind": "FunctionDef",
+        "name": "storage_observation",
+        "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+      },
+      {
+        "bytes": 521,
+        "kind": "FunctionDef",
+        "name": "safe_name",
+        "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+      },
+      {
+        "bytes": 457,
+        "kind": "FunctionDef",
+        "name": "safe_link",
+        "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+      },
+      {
+        "bytes": 1719,
+        "kind": "FunctionDef",
+        "name": "physical_tar_inventory",
+        "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+      },
+      {
+        "bytes": 6061,
+        "kind": "FunctionDef",
+        "name": "inspect_archive",
+        "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+      }
+    ],
+    "unchangedHelperFunctionCount": 13
+  },
+  "privateEvidenceManifest": {
+    "bytes": 5100,
+    "payloadBytes": 1542698,
+    "payloadFiles": 28,
+    "scope": "Digest reference only; private operational and raw reader records are not included in the safe public bundle.",
+    "sha256": "e837d56d142238261ddc617c32cc4c7693cd5080fd01875baea8938782927e06"
+  },
+  "referenceDocuments": [
+    {
+      "bytes": 1107,
+      "gitBlobID": "35f34e70f78d20d49b1f3ff72d3d830c69c9cf99",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/APKBUILD",
+      "sha256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0"
+    },
+    {
+      "bytes": 1914,
+      "gitBlobID": "cec6eda6982e94106c2af9e3f8f0ef79ffa8b7c3",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/response.body",
+      "sha256": "116393c707bc984fc50201a03e678d14306cd9309e6341fd1d6a1dd9e7952248"
+    },
+    {
+      "bytes": 1935,
+      "gitBlobID": "321f998dbe84ce96e5755713b9210188a13cb72a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/response-receipt.json",
+      "sha256": "832c8a292094aa1acce1402bff36ea295911fdc1ffb1786328003867743fe988"
+    },
+    {
+      "bytes": 726,
+      "gitBlobID": "ba329c0d4bfd21b41481baba1988ec1e98000ba6",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/request.json",
+      "sha256": "5998c984151c61b32836741207d479be29b46c3471f76d120468ccc55d21ac79"
+    },
+    {
+      "bytes": 1352,
+      "gitBlobID": "8e74e8a31b8375081d2fb92c9c87eb230ecbb058",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/authenticated-source.json",
+      "sha256": "d8d7c30905f9f435a5e1e26079e4347939e008b70abfcc40653e0b6292c11273"
+    },
+    {
+      "bytes": 5867,
+      "gitBlobID": "a25236d54895bc9ed019971136c8596be2992c48",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/14-hdrhistogram-c-main/lexical-declarations.json",
+      "sha256": "fa428f5f7a54f79767fe7254fbdc912a5c904db83af87ca4d557ebe3d5c2652b"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "correction": "Remove only the impossible lexical conjunct, preserve the exact raw assignment-count predicate, and describe the historical omission. The corresponding error text now says raw rather than original.",
+      "correctionCommit": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+      "evidencePreserved": "Original source, historical recipe/API/lexical records and original blocking review evidence remain unchanged.",
+      "foundInCommit": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+      "id": "HDR-SOURCE-001",
+      "observedOriginalEvidence": "The exact historical lexical snapshot contains no _projname declaration. The API/Git/SHA-bound recipe contains exactly one raw _projname=HdrHistogram_c assignment.",
+      "originalConsequence": "The incompatible predicate would refuse before output creation or any HTTP request; this was established by source/data inspection, not a target invocation.",
+      "originalPredicate": "The target required the historical lexical declarations to contain one _projname literal equal to HdrHistogram_c.",
+      "resolution": "CLOSED_BY_EXACT_NARROW_SOURCE_DELTA",
+      "severity": "BLOCKING_FOR_ORIGINAL_FREEZE"
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "reviewerAndAuthorHistory": {
+    "authorOriginalMetadataReaderStop": "Owner retained a private wrong-definition-name metadata-reader stop before target import/request/test.",
+    "historicalSourceAndEvidenceNotRewritten": true,
+    "originalBlockingSourcePredicatePreserved": true,
+    "privateRawReadersAndToolEnvelopesRetained": true,
+    "reviewerOriginalStaticStop": "The initial static data check exposed HDR-SOURCE-001. All earlier original-helper/reverse/API assertions passed; only remaining checks continued after diagnosis.",
+    "reviewerSuccessorLookupStop": "The first narrow successor reader expected the original require-call error message. The successor also changed that text to raw. The reader stopped after its exact source/Git/parity checks and before saving the source snapshot; no target operation occurred.",
+    "reviewerSuccessorRecovery": "Saved the exact source snapshot with no repeated Git calls, then bound both the removed lexical conjunct and the changed error text. The corrected target passed the remaining source-only checks."
+  },
+  "savedSetEvidence": {
+    "accepted": 234,
+    "acceptedSetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "closedIndependentObservation": {
+      "bytes": 654854,
+      "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+    },
+    "method": "Read the already closed sets for one selected identity; no original ledger/result reconstruction or collection replay.",
+    "newCustodyRows": 0,
+    "rootIntake": {
+      "bytes": 15483,
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "selectedKey": [
+      "hdrhistogram-c",
+      "HdrHistogram_c-0.12.1.tar.gz",
+      "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+    ],
+    "selectedKeyPresentOnceInRemainingAndAbsentFromAccepted": true,
+    "sourceTimeLabelsPreserved": true,
+    "sourceTimeRoot": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "total": 266,
+    "unresolved": 32
+  },
+  "schema": 1,
+  "scope": "Independent source-only review of the fixed HdrHistogram C archive profile, including the narrow successor closing HDR-SOURCE-001. No target import, collection, request or archive operation was performed or authorized by this review.",
+  "source": {
+    "authenticationTemplateDelta": {
+      "bytes": 8221,
+      "path": "authentication-template-delta.patch",
+      "sha256": "1998d2cd9a7dad122370d986678b490db3e304bc3c550872a837e0c11ae14758"
+    },
+    "collector": {
+      "bytes": 31077,
+      "path": "collect_hdrhistogram_c_source.py",
+      "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+    },
+    "commit": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+    "fullCollectorDelta": {
+      "bytes": 13844,
+      "path": "collector-delta.patch",
+      "sha256": "c9b7e07ef3ec4eaa4e9c4113c982671d042b236fbda86f083955c1ed1f3536b7"
+    },
+    "manifest": {
+      "bytes": 1803,
+      "path": "manifest.json",
+      "sha256": "43fe1f93ad7a8e4700142b523ab4312542008a5b51a122f55162266fdb04c55e"
+    },
+    "originalFreeze": {
+      "collectorSHA256": "f282ee99f4ee197399f51fe5102780aeba83563e5121b447566dddfa3a632d50",
+      "commit": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+      "disposition": "BLOCKED_BEFORE_ANY_OPERATION",
+      "manifestSHA256": "dcac1bf5f7e28ad0e554102b8376e4ea94bb92f0a4a4e94dfb74f83ebd6c3727",
+      "planSHA256": "5434c179f2a6d061e082e9d1cc03a059b40b7c759c41da4a47e5324d68cb6d3e",
+      "preserved": true
+    },
+    "originalSourceBase": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "parent": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+    "payloadBytesIncludingManifest": 85704,
+    "payloadFilesIncludingManifest": 11,
+    "plan": {
+      "bytes": 7528,
+      "path": "plan.json",
+      "sha256": "e0e2f5d97b2e2fb080f973de7d500033bad6593722d7ae489c3c71c9426c9ceb"
+    },
+    "prefix": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209",
+    "trackedAndUntrackedStatusAtReview": "CLEAN"
+  }
+}

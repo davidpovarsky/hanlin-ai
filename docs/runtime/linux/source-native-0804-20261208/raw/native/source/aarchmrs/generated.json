@@ -1,0 +1,43 @@
+{
+  "distributionAllowed": false,
+  "execution": {
+    "controllerHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02"
+  },
+  "generated": {
+    "a64_decode.inc": {
+      "sha256": "6b771cabda9d4f98310c61f145b4bac809ef8dddc44bd6fad36fadf11dff5036",
+      "sizeBytes": 472141
+    },
+    "a64_leaves.inc": {
+      "sha256": "346c7c89afcc30eb096219e65757c94a3873d8f4f3be9d5a18f814b4b69c56c2",
+      "sizeBytes": 381658
+    },
+    "a64_passthrough.inc": {
+      "sha256": "57f4f90f2772b57c58d4615a8202e0b71122fe789ab867bd1630414bfb554acf",
+      "sizeBytes": 338037
+    },
+    "a64_passthrough_code.inc": {
+      "sha256": "4ccc703cb846b0df1608a522cafffaa41d5497068d88e1b6d7dba72ff07bfe91",
+      "sizeBytes": 1051596
+    },
+    "a64_passthrough_offsets.inc": {
+      "sha256": "c079e008863d03c661a22aeeb994a9b2ec70fdd9536e94bfd5d1e7101f397949",
+      "sizeBytes": 614560
+    },
+    "a64_sysreg_gen.inc": {
+      "sha256": "2be15addd8a54c7cba3378216dbd2bf3f7abc09e6d4ebe4cf3342363b3c9c47f",
+      "sizeBytes": 12398
+    }
+  },
+  "preseed": {
+    "sha256": "244f40c761e5035e3a3220ae4b037790637b97a82fc61c1d979ac88e7c910282",
+    "sizeBytes": 1644
+  },
+  "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "status": "RECORDED"
+}

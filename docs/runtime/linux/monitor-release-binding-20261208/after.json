@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "phase": "AFTER_FIX",
+  "startedAt": "2026-12-08T12:18:37.398931+00:00",
+  "endedAt": "2026-12-08T12:18:37.739011+00:00",
+  "command": [
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs"
+  ],
+  "exitCode": 0,
+  "baseCommit": "d46f03c37d839caa37f93183f702d457ea774a0e",
+  "nodeVersion": "v24.22.1",
+  "loaderSHA256": "a5548054dd206491003cfa6aec4df19ee8037132a76b035081597cfcd5c54348",
+  "testSHA256": "2bee55b08fed2b8ab59e247742963e43fcdcf2f1bf78521af085f0e4fe4bbd14",
+  "historicalFixtureSHA256": "ac71f7ed09454181755bf05e1729dc99126999b9a3d06952872df669d31e99d8",
+  "historicalReceiptSHA256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e",
+  "stdoutSHA256": "337be24f5f460a66e2c1471a732b6a6a9d0e492bc48281ca67abbcf0de60872d",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Focused metadata loader controls; no native execution or acceptance."
+}

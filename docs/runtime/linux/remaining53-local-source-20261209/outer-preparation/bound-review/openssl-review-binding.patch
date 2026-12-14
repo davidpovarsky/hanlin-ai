@@ -1,0 +1,11 @@
+--- pending-review/openssl-dispatch.template.py
++++ bound-review/openssl-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='5773ba9be29a93161c055f54b399319abdff7986'
+ expectedSource='6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688'
+ expectedSpec='cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-openssl-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

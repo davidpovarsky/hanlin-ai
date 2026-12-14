@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "77543",
+    "-o",
+    "pid=",
+    "-o",
+    "ppid=",
+    "-o",
+    "pgid=",
+    "-o",
+    "lstart=",
+    "-o",
+    "command="
+  ],
+  "dispatcherActions": [],
+  "dispatcherReportedNormalReap": true,
+  "exitCode": 1,
+  "expectedOwnedPID": 77543,
+  "finishedUTC": "2026-12-08T22:24:44.898423+00:00",
+  "identityDisposition": "ABSENT_AT_OBSERVATION",
+  "pidPresentAtObservation": false,
+  "schema": 1,
+  "scope": "One targeted post-terminal PID/start observation; no signals, no descendant scan and no replay.",
+  "signalsSent": 0,
+  "startedUTC": "2026-12-08T22:24:44.895373+00:00",
+  "stderr": "",
+  "stdout": "",
+  "temporaryDirectoryEntries": [],
+  "unit": "UNIT5_MUSL_ORIGINAL_SOURCE"
+}

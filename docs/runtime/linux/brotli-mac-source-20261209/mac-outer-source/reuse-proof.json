@@ -1,0 +1,66 @@
+{
+  "actualOutputOrOuterProbed": false,
+  "all24NonStringConstantsEqual": true,
+  "ancestralBaseline": {
+    "bytes": 4355,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "ancestralChangedStringSites": 13,
+  "argvExpressionIdentity": {
+    "bytes": 204,
+    "sha256": "a50b44f97b2bd39e05eca89f048cadbffb390c87cd86abd558925417da5d454d"
+  },
+  "environmentExpressionIdentity": {
+    "bytes": 231,
+    "sha256": "c4d2d237f9bcce3eae1e6aabc14d55ca7e5574afacf2ef9abd416b15d269c219"
+  },
+  "externalSentinelBoundIsRootInvocationNotImplementedByOuter": true,
+  "externalSentinelSeconds": 660,
+  "fullInverseToImmediateByteEqual": true,
+  "fullInverseToUNIT7ByteEqual": true,
+  "immediateBaseline": {
+    "bytes": 4463,
+    "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+  },
+  "immediateChangedStringSites": 13,
+  "immediateInverse": {
+    "bytes": 4463,
+    "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+  },
+  "immediateLiteralClasses": 12,
+  "importsByteEqual": true,
+  "killGraceSeconds": 5,
+  "noAdditionalExecutionOrAdmissionLogic": true,
+  "noNewNoticeOrArchivePredicate": true,
+  "nonStringASTEqual": true,
+  "nonStringConstantCount": 24,
+  "normalization": "Replace every string Constant with __STRING__; ast.dump(include_attributes=False).",
+  "normalizedASTSHA256": "6c8c159f324a9e835cb40e8b410a68cd8bc2fa414353279059305c4a2dd04947",
+  "originalArgvExpressionByteEqual": true,
+  "originalEnvironmentExpressionByteEqual": true,
+  "originalHelperDefinitions": 0,
+  "originalProcessSuffixByteEqual": true,
+  "outerProcessWaitSeconds": 600,
+  "pNoneInitializationUnchanged": true,
+  "processSuffix": {
+    "bytes": 1530,
+    "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+  },
+  "purePathAbsoluteDeltaSelectionEqualsFrozenSourceDelta": true,
+  "retryCount": 0,
+  "schema": 1,
+  "sourceAndPlanBeforeAfterChecksUnchanged": true,
+  "state": "SOURCE_ONLY_NOT_RUN",
+  "successor": {
+    "bytes": 4493,
+    "sha256": "719ae4e3ade3385a2bab472a43f2ae80b620854b0ba9af043702041f67ef7181"
+  },
+  "targetCompiled": false,
+  "targetExecuted": false,
+  "targetImported": false,
+  "terminationGraceSeconds": 10,
+  "unit7Inverse": {
+    "bytes": 4355,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  }
+}

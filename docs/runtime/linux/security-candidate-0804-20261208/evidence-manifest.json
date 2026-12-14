@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-08T14:08:03.976070+00:00",
+  "actualScanExecutions": 1,
+  "nativeExecutionsByScan": 0,
+  "rawDecompressionDigestVerified": true,
+  "securityAcceptance": false,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "path": "README.md",
+      "sizeBytes": 2932,
+      "sha256": "e00dfd9babfc5e63df1508513fbeca1cde7c8e83b1aea90e9450704414da6f10"
+    },
+    {
+      "path": "assessment.json",
+      "sizeBytes": 2940,
+      "sha256": "e6c64a02dc4a059ed1faae1da7152eba8b15b39630caa9684e77462cbc903356"
+    },
+    {
+      "path": "executed-scan-driver.py",
+      "sizeBytes": 4937,
+      "sha256": "91ad6aaf7507341265201f3f4dbbfd8e6cd92588c4d028c655cf3acad97e58bb"
+    },
+    {
+      "path": "go-build-info.json",
+      "sizeBytes": 577,
+      "sha256": "a46392bedcec66011f61b492be3a74180622d04bb5f84b5b99996d34942666d1"
+    },
+    {
+      "path": "go-build-info.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "go-build-info.stdout",
+      "sizeBytes": 1129,
+      "sha256": "30b233f394156d5ce4a240b19b8175aea88d1165c33d53df966ae03ba719d7a4"
+    },
+    {
+      "path": "govulncheck-binary.json",
+      "sizeBytes": 591,
+      "sha256": "ac5cf9afbde86a8d5e447ee21d4b20ef5c88f70ee867edff468e7c698d5668ea"
+    },
+    {
+      "path": "govulncheck-binary.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "govulncheck-binary.stdout.gz",
+      "sizeBytes": 82041,
+      "sha256": "71ec0cf7ad7ea36a867d104096e182abe75e89b9d3a8c4270060f16e57787dd6"
+    },
+    {
+      "path": "transport-preparation-error.txt",
+      "sizeBytes": 401,
+      "sha256": "cf15392402cc9b463f51b1de7fa48d6e790fd4627007d700889408ae497b94e5"
+    }
+  ]
+}

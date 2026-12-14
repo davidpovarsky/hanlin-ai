@@ -1,0 +1,144 @@
+{
+  "allFrozenGitBlobIdentitiesMatched": true,
+  "atUTC": "2026-12-08T21:56:37.856601+00:00",
+  "cleanupReceiptSaysComplete": true,
+  "cleanupRemainingMatchingIdentities": [],
+  "closureCommit": "1428f74c6525793ab65ca218bd8bb8bb7ce7c1b5",
+  "copiedInputRecordsEqual": 31,
+  "directlyObservedAbsentLaterPaths": [
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "Package.resolved"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "Simulator0804.xcresult"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/consumed-before-test.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/owned-device-intent.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/owned-device.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/simulator-create.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/simulator-readiness.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/original-xctest.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/xcresult-summary.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/consumed-after-test.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/inputs-after.json"
+    },
+    {
+      "exists": false,
+      "isSymlink": false,
+      "relative": "receipts/fixed-staged-after.json"
+    }
+  ],
+  "exitLayers": {
+    "controller": 1,
+    "resolver": 74,
+    "sentinelTool": 0
+  },
+  "finalHostFreeBytes": 41856442368,
+  "finalWorkspaceAllocatedBytes": 123678720,
+  "frozenTextBytes": 183392,
+  "frozenTextFiles": 52,
+  "inputSnapshotTimestampChangeOnly": true,
+  "jobID": "job_68c1578666be",
+  "kind": "Read-only derivation from saved closed text observations",
+  "limitations": [
+    "This reader compares retained records and text hashes only; it does not re-execute any command, probe process, or read/hash original archives, libraries, caches or binaries.",
+    "Sampled RSS is not an absolute peak; whole-host/system-service resource attribution is not established.",
+    "Package resolution failed, so current simulator dependency consumption and execution are not qualified.",
+    "Exact nested sandbox callsite is not traced. No engine/kernel incompatibility or comprehensive network-isolation result is inferred.",
+    "Raw host-local process start strings are retained as opaque PID identity values.",
+    "The owner's additional absence list is distinguished from the reviewer's 12 previously observed named paths.",
+    "Retained Sentinel JSON is serialization of the already received terminal tool response, not a new job read or a claim about transport bytes."
+  ],
+  "manifestPayloadBindings": 51,
+  "maxSampledOwnedRSSBytes": 467042304,
+  "maxSampledWorkspaceAllocatedBytes": 112500736,
+  "memoryPressureObservationCount": 1,
+  "minSampledHostFreeBytes": 41867837440,
+  "observedOwnedIdentities": [
+    {
+      "pid": 67080,
+      "rawHostStartIdentity": "Tue Dec 8 22:41:16 2026"
+    },
+    {
+      "pid": 67084,
+      "rawHostStartIdentity": "Tue Dec 8 22:41:17 2026"
+    },
+    {
+      "pid": 67088,
+      "rawHostStartIdentity": "Tue Dec 8 22:41:17 2026"
+    }
+  ],
+  "originalManifestCompilation": "ATTEMPTED_driver_and_frontend_observed",
+  "originalTargetBuildAndXCTest": "NOT_RUN",
+  "outerControllerReaped": true,
+  "outerSignals": [],
+  "ownerOutcomeAdditionalAbsentPaths": [
+    "Package.resolved",
+    "SourcePackages/workspace-state.json",
+    "receipts/consumed-before-test.json",
+    "receipts/owned-device-intent.json",
+    "receipts/owned-device.json",
+    "receipts/simulator-readiness.json",
+    "receipts/original-xctest.json",
+    "receipts/xcresult-summary.json",
+    "receipts/attachments/manifest.json",
+    "receipts/consumed-after-test.json",
+    "receipts/fixed-staged-after.json",
+    "receipts/inputs-after.json",
+    "Simulator0804.xcresult"
+  ],
+  "rawPreviouslyObservedRecordsMatchingClosure": 21,
+  "sampledResourceRows": 4,
+  "schema": 1,
+  "sourceController": "24d4708717a3a6f716d652be77e4e032f4b646ca",
+  "sourceFiles": 9,
+  "sourceHeadAtDispatch": "4b01c077339bf528c58e54cda75847e4d8c79f97",
+  "status": "ALL_RECORD_BINDINGS_CONSISTENT",
+  "timings": {
+    "controllerFinishedUTC": "2026-12-08T21:41:21.342176+00:00",
+    "controllerSeconds": 5.520982624999999,
+    "controllerStartedUTC": "2026-12-08T21:41:15.821213+00:00",
+    "outerSeconds": 5.595564875,
+    "resolverSeconds": 4.757511292,
+    "sentinelSeconds": 5.74
+  }
+}

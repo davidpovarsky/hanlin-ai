@@ -1,0 +1,12 @@
+{
+  "correction": "Check the retained isError flag, exact MCP -32603 message and notifications_check tool name. No underlying receipt or other record predicate changes.",
+  "error": "AssertionError at expected InternalError literal",
+  "exactDelta": "--- derive-r3-result-bindings.py\n+++ derive-r3-result-bindings-r2.py\n@@ -285,7 +285,8 @@\n assert outer['elapsedSeconds']<start['waitSeconds']==650\n assert terminal['job']['timeout_s']==700\n notification=doc('outer/notification-check-error.json')\n-assert 'InternalError' in json.dumps(notification)\n+assert notification['toolResult']['isError'] is True\n+assert any('-32603: Internal error' in item.get('text', '') and 'sentinelx.notifications_check' in item.get('text', '') for item in notification['toolResult']['content'])\n assert outcome['notificationTransportFailure']['record']['sha256']==files['outer/notification-check-error.json']['sha256']\n assert outcome['currentCandidateSimulatorAccepted'] is False\n for key in ['G0Accepted','G1Accepted','distributionAllowed','physicalDeviceAccepted','productAccepted','securityClearance']:\n",
+  "initialReader": "derive-r3-result-bindings.py",
+  "initialResult": "derived-reader-result.json",
+  "retainedActualMessage": "Mcp error: -32603: Internal error",
+  "schema": 1,
+  "scope": "Saved text analysis only; no original command or operation replay.",
+  "successorReader": "derive-r3-result-bindings-r2.py",
+  "successorSHA256": "7485ce0e079ab3bff0ebfd0ef833ac98ad739f323f1fb0f165177932c200e43a"
+}

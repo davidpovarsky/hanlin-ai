@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import importlib.util
 import json
 import pathlib
 import re
@@ -195,24 +196,26 @@ GROUPS = (
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--project", required=True)
-    parser.add_argument("--scheme", required=True)
-    parser.add_argument("--configuration", required=True)
-    parser.add_argument("--destination", required=True)
-    parser.add_argument("--derived-data", required=True)
-    parser.add_argument("--source-packages", required=True)
+    native_fields = ("project", "scheme", "configuration", "destination", "derived-data", "source-packages",
+                     "commit", "branch", "xcode-version", "simulator-device", "simulator-os")
+    for field in native_fields:
+        parser.add_argument("--" + field)
     parser.add_argument("--output-dir", required=True)
-    parser.add_argument("--commit", required=True)
-    parser.add_argument("--branch", required=True)
-    parser.add_argument("--xcode-version", required=True)
-    parser.add_argument("--simulator-device", required=True)
-    parser.add_argument("--simulator-os", required=True)
+    parser.add_argument("--benchmark-evidence", help="Validate an existing raw benchmark manifest only; executes no native tests")
     parser.add_argument("--group", help="Filter execution to a single acceptance group by name")
     parser.add_argument("--case", help="Filter execution to a single acceptance case by case_id")
     parser.add_argument("--phase-timeout", type=int, default=900, help="Subprocess timeout in seconds per phase (default: 900)")
     parser.add_argument("--max-test-time", type=int, default=300, help="Maximum execution time allowance per test in seconds (default: 300)")
     parser.add_argument("--reuse-report", help="Deprecated: an unverified prior JSON report cannot supply test acceptance")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.benchmark_evidence:
+        if args.group or args.case or args.reuse_report:
+            parser.error("--benchmark-evidence cannot be combined with native group/case/reuse selection")
+    else:
+        missing = ["--" + field for field in native_fields if not getattr(args, field.replace("-", "_"))]
+        if missing:
+            parser.error("Native acceptance requires " + ", ".join(missing))
+    return args
 
 
 def iso_now() -> str:
@@ -562,6 +565,24 @@ def main(runner=run_xcodebuild_phase) -> int:
         sys.stderr.write("Error: --reuse-report cannot verify source, dependency, toolchain or executed-case identity. "
                          "Use fresh acceptance execution; retain prior reports as historical evidence only.\n")
         return 2
+    if getattr(args, "benchmark_evidence", None):
+        spec = importlib.util.spec_from_file_location(
+            "runtime_benchmark_evidence", pathlib.Path(__file__).with_name("runtime_benchmark_evidence.py"))
+        assert spec is not None and spec.loader is not None
+        collector = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(collector)
+        try:
+            report = collector.collect(pathlib.Path(args.benchmark_evidence))
+            if getattr(args, "commit", None) and report["sourceSHA"] != args.commit:
+                raise collector.EvidenceError("Requested commit does not match benchmark campaign")
+        except (collector.EvidenceError, OSError, UnicodeError) as exc:
+            sys.stderr.write(f"Benchmark evidence rejected: {exc}\n")
+            return 2
+        (output / "runtime-benchmark-evidence.json").write_text(
+            json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+        (output / "runtime-benchmark-evidence.md").write_text(collector.markdown(report), encoding="utf-8")
+        print(collector.markdown(report))
+        return 0 if report["status"] == "MEASUREMENTS_COMPLETE" else 1
     started_at = iso_now()
 
     active_groups: list[AcceptanceGroup] = list(GROUPS)

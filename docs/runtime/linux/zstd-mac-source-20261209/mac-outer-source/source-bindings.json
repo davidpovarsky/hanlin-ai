@@ -1,0 +1,47 @@
+{
+  "actualCollectionExecuted": false,
+  "collector": {
+    "bytes": 38541,
+    "relativePath": "docs/runtime/linux/zstd-mac-source-20261209/collect_zstd_source.py",
+    "sha256": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db"
+  },
+  "collectorDelta": {
+    "bytes": 1435,
+    "relativePath": "docs/runtime/linux/zstd-mac-source-20261209/collector-delta.patch",
+    "sha256": "96a4acf2e898838ba1d531242ab000ac4732eeefc3323900d187f6c3f754dee6"
+  },
+  "independentProfilePeer": {
+    "copiedIntoSafeBundle": false,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "manifestBytes": 314,
+    "manifestSHA256": "502cf01fed79c170fc0bedc32f936a7670930bac644f37648b8dc47214b6b87a",
+    "reportBytes": 17603,
+    "reportSHA256": "e8309d135852fb14d90fa4986e943fa85aeb9c7923ad031580958fa44cea8544",
+    "sourceCommit": "cddc851f4ead9f43a48f3e1101f2efd71110cbf9"
+  },
+  "noticeGuardsPreservedByExactCollectorIdentity": true,
+  "originalProfileHistoryPreserved": true,
+  "plan": {
+    "bytes": 10086,
+    "relativePath": "docs/runtime/linux/zstd-mac-source-20261209/plan.json",
+    "sha256": "87e60dc2e69d8f9093b618ad82e1f1878e460da06ad1f601db83da92591ab4d1"
+  },
+  "positiveReferenceAuthentication": {
+    "authenticatorCalls": 0,
+    "closedFourProfileControlsCoverThisProfile": false,
+    "resultInferred": false,
+    "state": "NOT_RUN",
+    "twoCaseHarnessIsSeparateSourceWork": true
+  },
+  "schema": 1,
+  "sourceCommit": "cddc851f4ead9f43a48f3e1101f2efd71110cbf9",
+  "sourceFrozenStatePreserved": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+  "sourceManifest": {
+    "bytes": 3084,
+    "sha256": "44e2de0c34cf662a1df8fe239be4aad6689e0c09c6aed4c4f0f65e6c891ec918"
+  },
+  "sourceParent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+  "sourcePrefix": "docs/runtime/linux/zstd-mac-source-20261209",
+  "sourceReferenceAuthenticationRepeated": false,
+  "sourceWorktreeMutated": false
+}

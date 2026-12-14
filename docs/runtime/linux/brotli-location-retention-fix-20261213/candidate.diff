@@ -1,0 +1,22 @@
+--- a/collect_brotli_source.py
++++ b/collect_brotli_source.py
+@@ -466,7 +466,7 @@
+                     hop['locationBytes'] = len(location_bytes)
+                     hop['locationSHA256'] = sha(location_bytes)
+                     if len(location_bytes) <= LOCATION_CAP:
+-                        hop['privateLocationValue'] = locations[0]
++                        hop['privateLocationValueOmittedForPrivacy'] = True
+                     else:
+                         hop['privateLocationValueOmittedAboveCap'] = True
+                 receipt['http'] = {
+--- a/plan.json
++++ b/plan.json
+@@ -35,7 +35,7 @@
+     "workDeadlineSeconds": 570
+   },
+   "boundsAreFiniteCapsNotObservedSizes": true,
+-  "collectorSHA256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007",
++  "collectorSHA256": "07f12c2123f23d068b7453d68caf4ef1ed0d66c6a98aa267676bebcbc90d3778",
+   "completeCorrespondingSource": false,
+   "current237Authority": {
+     "bytes": 10890,

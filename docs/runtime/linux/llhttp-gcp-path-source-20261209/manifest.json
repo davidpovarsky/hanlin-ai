@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "bytes": 3112,
+      "path": "README.md",
+      "sha256": "91bb65d98d57ae37997cc20f8a29e3be42bdfcfda80ebb796326af64fdc5f98c"
+    },
+    {
+      "bytes": 38688,
+      "path": "collect_llhttp_source.py",
+      "sha256": "ace4515f3f5e3f661ba934ea90420883bf9548f317861a2adf4f0c7f5b614c43"
+    },
+    {
+      "bytes": 1499,
+      "path": "collector-delta.patch",
+      "sha256": "824df2867b383f190412dda870bd232de01a2535d2cb8ea3fdcd8230908b59b4"
+    },
+    {
+      "bytes": 15920,
+      "path": "inherited-capacity-plan.json",
+      "sha256": "de7a40faa678f0627c4cd32ba6effa7bb20ff22cbc86b3298ec55d2bedae4c7a"
+    },
+    {
+      "bytes": 3147,
+      "path": "lineage.json",
+      "sha256": "f77ec9576fe886d8b9b560b5218e7cf3accdbd64b6dfdb164c5de15f0f188e5a"
+    },
+    {
+      "bytes": 10870,
+      "path": "plan.json",
+      "sha256": "677270905b401ecdd9a8a4d83b55d4a2edbf2049844429d002f14f129bd6a206"
+    },
+    {
+      "bytes": 2698,
+      "path": "reference-bindings.json",
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+    },
+    {
+      "bytes": 3642,
+      "path": "root-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    },
+    {
+      "bytes": 11416,
+      "path": "source-reuse-analysis.json",
+      "sha256": "4a705e950a00aa00ed2a3f5b0fc3188b8abf09a6f5a3681c2dac79b265cc6e18"
+    }
+  ],
+  "schema": 1,
+  "scope": "LLHTTP_GCP_PATH_ONLY_SOURCE",
+  "selfExcluded": true,
+  "sourceBaseCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1"
+}

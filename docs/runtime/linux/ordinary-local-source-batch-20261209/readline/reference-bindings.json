@@ -1,0 +1,58 @@
+{
+  "collectorRechecks": [
+    "APKBUILD",
+    "lexical-declarations.json",
+    "authenticated-source.json"
+  ],
+  "documents": [
+    {
+      "bytes": 2415,
+      "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+      "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9"
+    },
+    {
+      "bytes": 7367,
+      "gitBlobID": "e29a177c0352105c8c913cc81501d2a993dc80ec",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/lexical-declarations.json",
+      "sha256": "cfd0bee9047697e392204607316484cbd226db627d60dcfd7401a895b4a85f90"
+    },
+    {
+      "bytes": 1340,
+      "gitBlobID": "2467a19d7c31ebd9fc5726013a970b0f46aa0a01",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/authenticated-source.json",
+      "sha256": "8df6f150be82e3bb577cee7150403e71a53239f22bebfc80bfaf68af4968d2cc"
+    },
+    {
+      "bytes": 707,
+      "gitBlobID": "96cadcd6dc7b5233b0f94fbc7b510faabf2864c8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/request.json",
+      "sha256": "df97f686b5d97d3906b14d83652e54994d996fac1f656d195f63f0c40e087a04"
+    },
+    {
+      "bytes": 4500,
+      "gitBlobID": "57568a061262eab138a42f2aac55f2cf4ff15b9b",
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/source-scope.json",
+      "sha256": "c17566abfcbce51078f3903a133dbf4779c8591f1172b3765cc246b397957481"
+    },
+    {
+      "bytes": 6714,
+      "gitBlobID": "d96c7e40491bb78bd47ac34360eaee5ded8ae8c5",
+      "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/capture/receipt.json",
+      "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+    }
+  ],
+  "preparationAlsoCompared": [
+    "request.json",
+    "prior source-scope.json",
+    "closed archive receipt text"
+  ],
+  "schema": 1,
+  "scope": "Immutable retained Git text only; no source download, archive payload read or recipe evaluation."
+}

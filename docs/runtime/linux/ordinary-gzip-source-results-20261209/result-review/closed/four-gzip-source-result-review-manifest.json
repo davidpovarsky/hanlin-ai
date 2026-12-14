@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "scope": "Attributed retained-record four-source result review; excludes this manifest",
+  "files": [
+    {
+      "path": "four-gzip-source-result-review.json",
+      "bytes": 41614,
+      "sha256": "04da99f4f55bdb5d1f67e4622aaa1ea46262949b0f921add575e29561d67c824"
+    },
+    {
+      "path": "../four-gzip-result-observations/bzip2-ncurses-raw-records.json",
+      "bytes": 48663,
+      "sha256": "778fc01af6f8b0a75b7fe63a6763a195eade9218141f856c661eeefaaf44cad0"
+    },
+    {
+      "path": "../four-gzip-result-observations/custody-and-source-attribution.json",
+      "bytes": 44200,
+      "sha256": "67485b86ee9b72b3b81ca9f5531cd804a654e83b0f0de9e97fb9c3f324634e13"
+    },
+    {
+      "path": "../four-gzip-result-observations/derivation-execution-r2.json",
+      "bytes": 1206,
+      "sha256": "4656589029c9e9421fc271edce9881c96bb36b24f719192376903fa39c9cd7ee"
+    },
+    {
+      "path": "../four-gzip-result-observations/derivation-execution.json",
+      "bytes": 498,
+      "sha256": "61a0a5c4d0038c08d733100cdf0c53c1a9d34c884c678c15014235e3ca2ddc96"
+    },
+    {
+      "path": "../four-gzip-result-observations/derive-four-result-bindings-r2.py",
+      "bytes": 15550,
+      "sha256": "89eb5cd92f8b2ad59fc76cb30f212791692a710011e7f7631ac57caacb1b4b71"
+    },
+    {
+      "path": "../four-gzip-result-observations/derive-four-result-bindings.py",
+      "bytes": 14819,
+      "sha256": "e94f7c86b9e30e6474e2887cf8f74ce49efdc0a2fd4c7e4f34c098f7c185303b"
+    },
+    {
+      "path": "../four-gzip-result-observations/derived-four-result-bindings.json",
+      "bytes": 21693,
+      "sha256": "5ede0c8d1dc412dcd5234589f4d0ec7d4c637b7488fd266f50fe691521dc6e16"
+    },
+    {
+      "path": "../four-gzip-result-observations/frozen-manifest-and-ledger.json",
+      "bytes": 53385,
+      "sha256": "57fd1453920ec0a0b18ff442791462fde7ce10378a92cadc20bd93c306955098"
+    },
+    {
+      "path": "../four-gzip-result-observations/libidn2-mpdecimal-raw-records.json",
+      "bytes": 42416,
+      "sha256": "6b4001415100adad615a2a3e6e51a693a2b0a0169320502c0bd97f462f941b02"
+    },
+    {
+      "path": "../four-gzip-result-observations/member-and-notice-text-binding.json",
+      "bytes": 14380,
+      "sha256": "d79e9d9c56b7a0c41b67fce984872a6ba0031f2e1f5d6e8851d0f8562a38d6c5"
+    },
+    {
+      "path": "../four-gzip-result-observations/review-reader-disposition.json",
+      "bytes": 932,
+      "sha256": "44cf8db1404f53fab34ae7c930e508298416c5e99d1180d84e15157f612164d0"
+    }
+  ],
+  "fileCount": 12,
+  "totalBytes": 299356
+}

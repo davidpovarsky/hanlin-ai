@@ -1,0 +1,66 @@
+{
+  "entries": [
+    {
+      "bytes": 13786,
+      "path": "busybox-unit2-result-review.json",
+      "sha256": "09436d03c1931f2c1e9fa76c00c784b30a9dce870f13ca1528862993184680c7"
+    },
+    {
+      "bytes": 35826,
+      "path": "../busybox-unit2-result-observations/all-30-raw-identities-and-custody-corrected.json",
+      "sha256": "93eb9327ae2abe7c35c8d1b944a00df7d7f3eca52636a48f54d186533e505d2e"
+    },
+    {
+      "bytes": 9442,
+      "path": "../busybox-unit2-result-observations/all-30-raw-identities-and-custody.json",
+      "sha256": "5e0ab0b139b26c28bff8b102a10941ffd50a13ab3ecc2c140c2e641652312dee"
+    },
+    {
+      "bytes": 12239,
+      "path": "../busybox-unit2-result-observations/derive-result-bindings-r2.py",
+      "sha256": "db6d33f677c5d07ab3e79eceaf05a94e715f6aa55365d8e3443be1e8d3252b15"
+    },
+    {
+      "bytes": 12169,
+      "path": "../busybox-unit2-result-observations/derive-result-bindings.py",
+      "sha256": "4b96af6772153b65a2c9f4bb94fe90f465972b197411ba328e21c2742a6e47b1"
+    },
+    {
+      "bytes": 916,
+      "path": "../busybox-unit2-result-observations/derived-terminal-bindings-reader-r1-failure.json",
+      "sha256": "8f0813722154c3f4ff7e1020d3a16760201dd12398c7cf82ef5badee70a92e87"
+    },
+    {
+      "bytes": 426,
+      "path": "../busybox-unit2-result-observations/derived-terminal-bindings-reader-r2-result.json",
+      "sha256": "0ab6cab780fa77acac5b0bfd65d341b26e0d79e352fc2e88a7ca2caa7e3b8d81"
+    },
+    {
+      "bytes": 3296,
+      "path": "../busybox-unit2-result-observations/derived-terminal-manifest-bindings.json",
+      "sha256": "7c53655cf3a844d0efd9646398f5d1bfd12654997c492808a1655b357e460cd5"
+    },
+    {
+      "bytes": 60639,
+      "path": "../busybox-unit2-result-observations/frozen-custody-and-source-review.json",
+      "sha256": "5335d031735930580a038f8d91069f3622434cefde3be8f58770fa2e1b1b7a04"
+    },
+    {
+      "bytes": 5205,
+      "path": "../busybox-unit2-result-observations/frozen-result-inventory.json",
+      "sha256": "a8eaf21f4d8b4d9509696b8ccffb4aafe6066cef282ca3f57dd86129f127eec4"
+    },
+    {
+      "bytes": 67428,
+      "path": "../busybox-unit2-result-observations/frozen-terminal-and-result.json",
+      "sha256": "3ad85c2d77d8906e318276071bd02f25068807fd66098b587d4b7cbdcd21445d"
+    },
+    {
+      "bytes": 56438,
+      "path": "../busybox-unit2-result-observations/raw-summary-manifest.json",
+      "sha256": "6d6b46df39fa788c5a29bacb33a776efe30553171ded6185b01412ec9e28ece6"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact attributed independent result review and all retained read-only observations; no actual collector evidence is rewritten."
+}

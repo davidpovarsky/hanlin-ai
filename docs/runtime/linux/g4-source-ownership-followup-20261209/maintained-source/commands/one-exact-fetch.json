@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "git",
+    "fetch",
+    "--no-tags",
+    "--no-write-fetch-head",
+    "origin",
+    "82b6bdcf6409d5d0fe02392e15fc3fe54c810959:refs/hanlin-observations/g4-82b6-ff770f81"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.796017334,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.653388+00:00",
+  "startedUTC": "2026-12-09T01:42:16.857401+00:00",
+  "stderr": {
+    "bytes": 159,
+    "path": "commands/one-exact-fetch.stderr",
+    "sha256": "8e246eb3fd5b8ba6b14576189df259f4d4400ba4a1b4988f583897999e9613bb"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "commands/one-exact-fetch.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 120
+}

@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796740137.1824267,
+    "duration_s": 27.94,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-08T14:29:25.185990+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_99d713745b48",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"FAILED\", \"topLevelTests\": null, \"subtests\": null, \"testBinary\": {\"sha256\": \"e5e4540ca3c700ee81b9af6a80d2c3487064d63508ed4aad65a6429a575bc0eb\", \"bytes\": 7104338}, \"error\": \"RuntimeError: RuntimeError: module-verify exited 1\", \"elapsedSeconds\": 27.742409667}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T14:28:57.241351+00:00",
+    "status": "failed",
+    "timeout_s": 300,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

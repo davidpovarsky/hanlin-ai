@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 1571,
+      "gitBlobID": "82d7e3aa0632d1bc205f0990dde1f073d55fdb61",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/APKBUILD",
+      "sha256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147"
+    },
+    {
+      "bytes": 2522,
+      "gitBlobID": "cfa1c15161d2bcae5ac745a44fbb078c83fd83d8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/response.body",
+      "sha256": "60ca3c12c23b735b5e78df9af78b183957109e719b1a89577422e5141c10527a"
+    },
+    {
+      "bytes": 1912,
+      "gitBlobID": "386eb64e0dcc56688598d8776180e5719eb183bd",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/response-receipt.json",
+      "sha256": "deab940e65c2144d811300aafce61869c75dd3f294a73de9904d5ff434007226"
+    },
+    {
+      "bytes": 690,
+      "gitBlobID": "6a3f8fc878f8196a7e7f8a785141693aac331d59",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/request.json",
+      "sha256": "734b11e525a5fbbe32d31b2750ae239fd8b50e278eb768c83a81965424a2d73e"
+    },
+    {
+      "bytes": 1328,
+      "gitBlobID": "f1cfa26f61a2262c4fcee7d90dd49a944f1b3c0a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/authenticated-source.json",
+      "sha256": "dc0a89703006e64c23eff22114896e1fc8b0b2f3e1f7f5fc19abe5ebabc81b9d"
+    },
+    {
+      "bytes": 5547,
+      "gitBlobID": "7db51dda09bc0eb4c7bb3bb49ff6a49b7ae50ff6",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/lexical-declarations.json",
+      "sha256": "7e1d3813f63dec06cc1b2d404c7e2f7e280632e95e1b60ad10a48a314649e1c5"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact retained xz recipe/API and original installed-ledger Git blobs. Unchanged original read_blob contract; no recipe execution."
+}

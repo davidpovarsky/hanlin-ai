@@ -1,0 +1,362 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 2831,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "7da1a6e700504d114676325d1b587e6e6b8253d8"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/README.md",
+      "sha256": "20de01d50fe44a77cfa186e56e988762a5371ac4c1c8914e826c1b8e84162a65"
+    },
+    {
+      "bytes": 46452,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "b462be86448984032a2f18a54874ca767bfdeee7"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/collect_ada_source.py",
+      "sha256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25"
+    },
+    {
+      "bytes": 13503,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "d4db85c15bcba1434007fb4ce23ebf962cce9090"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/collector-delta.patch",
+      "sha256": "e6f37b3f31d32e50475c9709f6fc975a313fa81feddfd4c0ab8dcb77a00e3a5c"
+    },
+    {
+      "bytes": 1537,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "9ec6b3d26607b57131015811d4d65dcb32b7b6c2"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/coverage-assessment.json",
+      "sha256": "daf788f4e759db0c8130326ce256e5278991676fff52014f18c7c038ff670b13"
+    },
+    {
+      "bytes": 2524,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "f2e83e49194bdcf640131dfe5252425bab9e94d5"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/fixed-source-policy.json",
+      "sha256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3"
+    },
+    {
+      "bytes": 9254,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/historical-gcp-plan.json",
+      "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+    },
+    {
+      "bytes": 10078,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "734372e56f2ab836f7c36f809e5059486f5706a6"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/historical-mac-plan.json",
+      "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+    },
+    {
+      "bytes": 6857,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "c4841664b7e07fd05fe68bb56f9ddfbec7ed56f2"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/historical-metadata.json",
+      "sha256": "168cc743a7df1e3a4b17d5d7e6b8f1560f4f337ee40dda3c625d13024ddd5f51"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 1754,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "51278e1ad288706d455d24980c9e352da52030fd"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/inspector-delta.patch",
+      "sha256": "76843d56bf2eb0db9aee1821f507833dcdef09b8927edbfed692090fbd25d0a9"
+    },
+    {
+      "bytes": 2662,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "c67361c9d9489eeffcda55a87d80cd0137659323"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/main-delta.patch",
+      "sha256": "181a210400544cae5b8175aa6a96280d94316a4117bb37830703366925ddf724"
+    },
+    {
+      "bytes": 4434,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "b9c0ebd036b31aaff7e3c676a8e0c9f4b7539d55"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/manifest.json",
+      "sha256": "6a2f3709a58c178f312dfca050ac84ee042d0a43749336edec986b122a70dfce"
+    },
+    {
+      "bytes": 1846,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "dd30e6ff9dce4ac93fec1c7e5663f20db39ad310"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/original-failure-provenance.json",
+      "sha256": "874b734223c5e103689ac0bf992ee74896c69b6babebdd0555ea21e68a20d7a1"
+    },
+    {
+      "bytes": 10484,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "92f7ba4af419dd111c900f49f15c91c2928f34c2"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/plan-delta.patch",
+      "sha256": "e4b722f572239a6174c7c72c6a7b3ed65d8cd1b508eb3561fa815207b2455d34"
+    },
+    {
+      "bytes": 14156,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "249359c6820ebc923617aabe1ff940057b650a61"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/plan.json",
+      "sha256": "85e550835a53ff2d9f348a570602a64290f553e506cbf3a1a997dd971aad21e5"
+    },
+    {
+      "bytes": 2697,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/reference-bindings.json",
+      "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+    },
+    {
+      "bytes": 1702,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "a9a3f87278143dee7e02c62aa23646397b12ffa8"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/retained-inspection-policy.json",
+      "sha256": "bd9b3f15490067be89bd720d65ab1fe768de41a6351ab55930f06a43469dabbe"
+    },
+    {
+      "bytes": 1921,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "4503848d735a3fba7120c86928e49803b6c4ad87"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/source-bindings.json",
+      "sha256": "6e6ab6ce98844855194b4a2efd4a81dbc845e09c28e658242a1f1990e9734fe1"
+    },
+    {
+      "bytes": 5853,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "f5eda4f6b73e6a3579411ee1b39ace632c9c1161"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/source-reuse-analysis.json",
+      "sha256": "a5ea6513a4a877df13fa5adc63f9e7ac1d5a65fb96dfd623988a851ddd65ea46"
+    },
+    {
+      "bytes": 1223,
+      "origin": {
+        "commit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+        "gitBlobID": "64ae93af68a83d86be9e25cc95912a032a6b144a"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/source-scope.json",
+      "sha256": "beaa3192ae00025c8366503f3f6fe0b421a5197230c3d74674b2f346a4b01527"
+    },
+    {
+      "bytes": 13495,
+      "origin": {
+        "safeIndependentResultReview": "ada-retained-notice-source-review.json"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/independent-review/ada-retained-notice-source-review.json",
+      "sha256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2"
+    },
+    {
+      "bytes": 293,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/independent-review/manifest.json",
+      "sha256": "0b0b9a817ad0ab6a4d4af14069a6c0d969812ef285fae2f47c9dce206e421905"
+    },
+    {
+      "bytes": 795,
+      "origin": {
+        "safeRetainedEvidence": "Additive original plan-owner annotation; source bytes unchanged"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/independent-owner-annotation/plan-owner-annotation.json",
+      "sha256": "29ed60d75533bae5a9fb1cf0f3375ae3ac1fc4419d90e1bfcb7dea4a83ab00fe"
+    },
+    {
+      "bytes": 239,
+      "origin": {
+        "safeRetainedEvidence": "Additive original plan-owner annotation; source bytes unchanged"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/independent-owner-annotation/manifest.json",
+      "sha256": "5a6e3a552643a94143c11052de29cde0a7a91233978ac07f91176385cd1aac40"
+    },
+    {
+      "bytes": 1779,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/README.md",
+      "sha256": "33e9a2a380b84c50224a24c8f8f1f003af82963a72a1f96cc97c18eb13b25f9c"
+    },
+    {
+      "bytes": 2324,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/execution-boundary.json",
+      "sha256": "b615b652d2b071a3e4880e8d86b382b42c2d1bf5aca08d7dc3bb4969a3f733ce"
+    },
+    {
+      "bytes": 4521,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/literal-change-summary.json",
+      "sha256": "970019c6dfb305bf5930af1176fb4801a26f9e2820daa7356c48a3acfd5733e2"
+    },
+    {
+      "bytes": 1215,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/manifest.json",
+      "sha256": "44ec79b0409513b1b9b2233134f70826c5e7eeef027a4c6f03e26fdec3cf680f"
+    },
+    {
+      "bytes": 1084,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/preparation.json",
+      "sha256": "551e010a2b285bcf5ceede9db8e9041194d7287dc7bcdc8f9e37c9806a4de49b"
+    },
+    {
+      "bytes": 1562,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/private-file-identities.json",
+      "sha256": "026af1aedfdb233bc40369ef2eea1b024765ba9273f9404f45cfd72b7daa05fc"
+    },
+    {
+      "bytes": 2354,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/reuse-proof.json",
+      "sha256": "871e55949722b4b287e9cf839a3c54a9bad5fe4bf5bc41bb5c2f6f05a965dfe5"
+    },
+    {
+      "bytes": 1987,
+      "origin": {
+        "safeRetainedEvidence": "Safe original Mac outer source preparation only"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-source/source-bindings.json",
+      "sha256": "7524a20f7f86fbf1d30d9af6daffbb17f3ca9fd6756f9f34dfd57dfb929cf21f"
+    },
+    {
+      "bytes": 9166,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-independent-review/ada-retained-notice-mac-outer-source-review.json",
+      "sha256": "63821f57bd8b237ba3c55e25e792754892dabe3529de9d107f5fb7ce24628af2"
+    },
+    {
+      "bytes": 301,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/ada-retained-notice-source-20261209/mac-outer-independent-review/manifest.json",
+      "sha256": "6677b60cf70592ced1bab60796bfa9753ed811dc02fd64a3e9ed6153503ea6c1"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "f0846c7e5ac497e18222b797d157f92c186c7525",
+  "payloadBytes": 198309,
+  "payloadFiles": 34,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T18:35:53.180841+00:00",
+  "reviewFindings": [
+    {
+      "classification": "NONRUNTIME_OWNER_ATTRIBUTION",
+      "finding": "The frozen inherited plan owner describes the prior author; the separately retained annotation identifies Gate as this source author and Quality as independent reviewer without rewriting source."
+    },
+    {
+      "classification": "INFORMATIONAL_PRIVATE_METADATA_LOCATOR",
+      "finding": "The private shared-input manifest basename differs from the authoritative saved handoff basename. Independent full-hash input and inverse checks agree; neither basename is used by dispatch. Original files preserved."
+    }
+  ],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualAuthorizationIssued": false,
+    "actualStatus": "NOT_RUN",
+    "archiveBodyReadByThisIntake": false,
+    "newCustodyRows": 0,
+    "newEntryPointNetworkCalls": 0,
+    "originalFailedReceiptSHA256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7",
+    "originalFirstMacActualRemains": "FAILED",
+    "originalParserAndFiniteCapsPreserved": true,
+    "originalRetainedArchiveBytes": 624569,
+    "originalRetainedArchiveSHA256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+    "outerPeerSHA256": "63821f57bd8b237ba3c55e25e792754892dabe3529de9d107f5fb7ce24628af2",
+    "privateOuterSHA256": "6496e06ecf89f227a7d9fb56b72e2a57226464350c95fd3d9fb9422b0c621071",
+    "readOnlyBeforeAfterBindingIsNotExclusiveLease": true,
+    "resourceR1Outcome": "NO_DISPATCH",
+    "rootArchiveFloorGiB": 18,
+    "scope": "Distinct local retained-archive notice-inspection source and reviews only",
+    "selectedNoticeExceptions": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ],
+    "sourceCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+    "sourcePeerSHA256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2"
+  },
+  "schema": 1,
+  "sourceCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+  "sourceDirectParent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+  "sourceFiles": 20,
+  "status": "ROOT_RETAINED_ADA_RETAINED_ARCHIVE_NOTICE_SOURCE_AND_REVIEWS_ACTUAL_NOT_RUN",
+  "unresolved": 29
+}

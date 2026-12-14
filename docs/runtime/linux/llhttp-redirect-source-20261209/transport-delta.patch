@@ -1,0 +1,31 @@
+--- closed-HDR/collect-and-main
++++ llhttp-r2/collect-and-main
+@@ -161,7 +161,7 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_LLHTTP_NODE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -173,7 +173,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_HDRHISTOGRAM_C_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_LLHTTP_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -194,8 +194,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_hdrhistogram_c_source.py', 'unexpected controller path')
+-        for name in ('collect_hdrhistogram_c_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_llhttp_source.py', 'unexpected controller path')
++        for name in ('collect_llhttp_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)

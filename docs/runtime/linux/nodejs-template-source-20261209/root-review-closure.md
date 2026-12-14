@@ -1,0 +1,5 @@
+# Original single-template source accepted for a separate operation
+
+The13 frozen source files, eight-file independent source review and eight-file original outer preparation are retained byte-for-byte. The selected nodejs.pc.in remains NOT_REQUESTED at this source intake. The complete17-row original checksum universe, sole literal pkgname declaration and fixed raw token association are retained without evaluation. All18 original helpers/imports remain equal; the validator specialization and three run status-string changes are explicit. The original transport, bounds, first-failure and no-retry mechanisms remain.
+
+Root must separately authorize current capacity and dispatch the original outer once from held50e3. No payload custody, runtime, legal, security or distribution acceptance is created here. Referenced custody remains201 of266, with65 unresolved. The separate reviewed04:26 physical availability refresh is retained only as metadata; no physical row or execution readiness was observed. Raw private records and historical failures remain unchanged.

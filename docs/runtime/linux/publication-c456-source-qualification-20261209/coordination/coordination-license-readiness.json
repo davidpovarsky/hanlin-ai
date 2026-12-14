@@ -1,0 +1,185 @@
+{
+  "author": "quality_upstream",
+  "closedAtUTC": "2026-12-09T10:13:12.591799+00:00",
+  "decision": "NO_NEW_EXACT_HANLIN_LINUX_HANDOFF_OR_EXTERNAL_DISTRIBUTION_APPROVAL_ESTABLISHED",
+  "externalDecisionCheck": {
+    "accountAuthorNameDoesNotEstablishExternalRightsholderAuthority": true,
+    "commentScopeLimit": "One comment was returned for each task under a requested limit of 50. No follow-up history pagination, unrelated task read, new question or message was performed. The conclusion is limited to the returned task records.",
+    "requestedCommentLimitEach": 50,
+    "returnedCommentsAfterPrior0829Read": 0,
+    "subtasksRequested": false,
+    "taskModificationIsNotExternalApproval": true,
+    "taskReadCount": 2,
+    "tasks": [
+      {
+        "commentAssessment": "The returned comment is an older owner-reported standalone benchmark observation, expressly limited to that scope and keeping acceptance gates open.",
+        "completed": false,
+        "externalLicenseOrDistributionApprovalObserved": false,
+        "latestNotesCheckpointUTC": "2026-12-09T09:17:00+00:00",
+        "modifiedAtUTC": "2026-12-09T09:18:00.104Z",
+        "notesAssessment": "Internal execution checkpoint explicitly keeps G0/G1/G6 open, preserves source-custody limitations and says physical/distribution questions remain unanswered.",
+        "returnedCommentCreatedUTC": [
+          "2026-12-08T13:41:18.638Z"
+        ],
+        "returnedComments": 1,
+        "role": "MASTER",
+        "taskID": "1221274717260888",
+        "url": "https://app.asana.com/0/0/1221274717260888"
+      },
+      {
+        "commentAssessment": "The returned comment is an older standalone physical observation and explicitly does not transfer acceptance to the integrated product or alter G0/G1.",
+        "completed": false,
+        "externalLicenseOrDistributionApprovalObserved": false,
+        "latestNotesCheckpointUTC": "2026-12-09T09:17:00+00:00",
+        "modifiedAtUTC": "2026-12-09T09:18:00.051Z",
+        "notesAssessment": "Internal checkpoint retains the requirement for explicit permission or an approved compliant distribution model and keeps G0/G1/G6 open.",
+        "returnedCommentCreatedUTC": [
+          "2026-12-08T13:41:21.011Z"
+        ],
+        "returnedComments": 1,
+        "role": "G0/G1",
+        "taskID": "1221274730156742",
+        "url": "https://app.asana.com/0/0/1221274730156742"
+      }
+    ]
+  },
+  "heartbeat": {
+    "collectorFreshnessDoesNotMakeOwnerSelfReportsCurrent": true,
+    "freshnessThresholdSeconds": 600,
+    "latestLinuxLaneSelfReport": {
+      "ageSecondsAtRead": 1746.989,
+      "fresh": false,
+      "lastReportUTC": "2026-12-09T09:39:42+00:00",
+      "scope": "Historical self-report only; parent separately supplied current activity. This observation does not infer inactivity or release."
+    },
+    "latestReleaseOwnerSelfReport": {
+      "ageSecondsAtRead": 2350.989,
+      "fresh": false,
+      "lastReportUTC": "2026-12-09T09:29:38+00:00",
+      "reportedScope": "Mini whole-Products custody returned success with closure work ongoing; Main integration and Archive/ACL source preparation were reported without new native acceptance.",
+      "reportedState": "working",
+      "resourceReleaseOrLinuxHandoffEstablished": false
+    },
+    "maximumAgentSessions": 32,
+    "maximumRelevantConversations": 12,
+    "noCurrentProcessOrDeviceStateInferred": true,
+    "omittedAgentSessions": 0,
+    "omittedRelevantConversations": 0,
+    "project": "Hanlin AI",
+    "selectedAgentSessions": 30,
+    "selectedRelevantConversations": 2
+  },
+  "inbox": {
+    "distinctSelectedRows": 104,
+    "exactHanlinRowsSince0844": 0,
+    "exactMatchingRows": 121,
+    "latestExactSelectedRowRecordedAcknowledgements": 0,
+    "latestExactSelectedRowScope": "An older Notebook request for production consumer direction and original shared-chat/authoring handoff; not a Linux resource allocation.",
+    "latestExactSelectedRowUTC": "2026-12-09T03:39:14+00:00",
+    "maximumDisjointComplementRows": 24,
+    "maximumSQLSeconds": 8,
+    "maximumSharedRows": 80,
+    "noNewMessageOrAcknowledgementSent": true,
+    "olderExactRowsOmitted": 97,
+    "olderMac2OwnershipRequest": {
+      "createdUTC": "2026-12-09T00:07:58+00:00",
+      "recordedAcknowledgements": 0,
+      "scope": "Existing request to identify the owner and current window for a Hanlin Plugins Lab simulator; no new owner release or device admission inferred."
+    },
+    "olderSharedRowsOmitted": 1158,
+    "oldestSelectedSharedRowUTC": "2026-12-09T07:20:50+00:00",
+    "oneConsistentTransaction": true,
+    "queryOnly": true,
+    "readOnlyURI": true,
+    "rowsSince0844": 48,
+    "selectedComplementRows": 24,
+    "selectedSharedRows": 80,
+    "selectors": "Exact Hanlin project name/ID and known conversation/agent recipients, plus existing all/Mac1/Mac2 shared targets; exact owner/project complement excludes the already captured shared rows.",
+    "separateMailboxNotRead": "No additional mailbox source beyond the documented existing inbox database was located or expanded in this bounded task.",
+    "sharedMatchingRows": 1238,
+    "sourceKind": "Existing read-only coordination inbox"
+  },
+  "kind": "BOUNDED_READ_ONLY_COORDINATION_AND_EXTERNAL_DECISION_OBSERVATION",
+  "observationTimes": {
+    "asanaReadTiming": "The two completed task responses were retained during this review; the connector did not provide an exact request-start timestamp. Task modification and comment creation timestamps below are original response fields.",
+    "asanaResponsesRetainedUTC": "2026-12-09T10:08:48.966461+00:00",
+    "heartbeatCollectedUTC": "2026-12-09T10:07:38+00:00",
+    "heartbeatReadUTC": "2026-12-09T10:08:48.988780+00:00",
+    "inboxComparisonCutoffProvidedByRootUTC": "2026-12-09T08:44:00+00:00",
+    "inboxReadFinishedUTC": "2026-12-09T10:08:49.060614+00:00",
+    "priorTaskCommentReadCutoffProvidedByRootUTC": "2026-12-09T08:29:00+00:00"
+  },
+  "parentSuppliedRootAtAssignment": "92485b640febebe27817afc65f80af9f311cddae",
+  "preservationAndLimits": [
+    "All raw inbox, owner, task and operational records remain private; public text is an attributed scope-limited projection.",
+    "Earlier 08:38/08:44 coordination evidence and 08:29 task-comment observations are not rewritten.",
+    "Older omitted rows, unselected channels and later updates remain outside this snapshot.",
+    "Fresh owner references already captured by root were neither queried again nor promoted from incidental cached text.",
+    "No owner worktree command, process/device/job query, native/runtime/test operation, task/root/lease mutation, heartbeat report, acknowledgement or outbound message occurred."
+  ],
+  "readinessConclusion": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "distributionAllowed": false,
+    "exactHanlinOwnerReleaseEstablished": false,
+    "externalDistributionDecisionObserved": false,
+    "newExactLinuxResourceHandoff": false,
+    "newLinuxSimulatorWindowEstablished": false,
+    "newPhysicalDeviceOpportunityEstablished": false,
+    "newSharedMac1ReleaseClaimObserved": true,
+    "nextActionScope": "Root may consume the new shared release claim in its own later fresh ownership/resource admission. This observation alone grants no allocation, native/test execution or distribution permission.",
+    "permissionInferredFromSilence": false,
+    "resourceAvailabilityOrCapacityAdmission": false
+  },
+  "relevantSharedOwnerClaims": [
+    {
+      "atUTC": "2026-12-09T10:08:24+00:00",
+      "classification": "NEW_SHARED_OWNER_RELEASE_CLAIM",
+      "linuxAllocationOrCapacityProof": false,
+      "originalOwnerOperationIndependentlyRevalidated": false,
+      "ownerProject": "Lorvex",
+      "reportedScope": "Cloud Mac1 Core workload released after its own terminal and independent closure; current heavy allocation reported as zero for that role."
+    },
+    {
+      "atUTC": "2026-12-09T10:08:19+00:00",
+      "classification": "NEW_SHARED_NATIVE_COMMITMENT_CLAIM",
+      "linuxAllocationOrCapacityProof": false,
+      "originalOwnerOperationIndependentlyRevalidated": false,
+      "ownerProject": "VReader",
+      "reportedScope": "New original native regression commitment reported; earlier selected messages place its transfer and READY phase on Mac2. The owner retains its allocation through terminal and closure."
+    },
+    {
+      "atUTC": "2026-12-09T09:58:47+00:00",
+      "classification": "SHARED_MAC2_ALLOCATION_CLAIM",
+      "linuxAllocationOrCapacityProof": false,
+      "originalOwnerOperationIndependentlyRevalidated": false,
+      "ownerProject": "GSD",
+      "reportedScope": "Mac2 combined portable transfer/restore allocation retained through independent closures; Mac1 reported as metadata/transport only."
+    },
+    {
+      "atUTC": "2026-12-09T10:07:21+00:00",
+      "classification": "SEPARATE_OWNER_SCOPE_CLAIM",
+      "linuxAllocationOrCapacityProof": false,
+      "originalOwnerOperationIndependentlyRevalidated": false,
+      "ownerProject": "Lorvex",
+      "reportedScope": "Separate Native SDK qualification on the development server; no current heavy allocation on either Mac was claimed for that role."
+    }
+  ],
+  "safeEvidenceReferences": {
+    "privateHeartbeatBytes": 1095581,
+    "privateHeartbeatSHA256": "7c61d0b39f384de2bf38e6a537df25cdef675e965120ac691a068b45a5926270",
+    "savedAnalysisBytes": 60836,
+    "savedAnalysisSHA256": "73c0da8a96e0515a727c48a54260e1eeeb2d69fbb4831408e74c323d511ff583",
+    "savedHeaderAnalysisBytes": 15683,
+    "savedHeaderAnalysisSHA256": "e50c4292b2a3b535017aea5adb18926e30655803639d82bdbe7dc9864bf64d80",
+    "selectedHeartbeatBytes": 34520,
+    "selectedHeartbeatSHA256": "55d6bef2617df63d314277f6fc630c4c2e125f29d6a069b861b6ca2d614f148c",
+    "selectedInboxBytes": 153817,
+    "selectedInboxSHA256": "fa1106054c97acaa1d0525dd56cf16808a135fa506e6e1d8f6e92f3b4c75fb21",
+    "structuredAsanaResponseBytes": 38595,
+    "structuredAsanaResponseSHA256": "4e566fd40c9ee80274317e6c6d9e38ca00079106fc6c69d9556366f12ad5bb6c"
+  },
+  "schema": 1,
+  "scope": "One fresh read of the existing Heartbeat snapshot, one read-only transaction against the existing documented inbox database, and two task reads with comments. No separate monitoring system or new questions."
+}

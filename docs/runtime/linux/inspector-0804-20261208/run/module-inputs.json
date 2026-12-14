@@ -1,0 +1,632 @@
+{
+  "h1Proof": "Previously authenticated h1 proofs reused only after exact ZIP/manifest byte equality; fresh Go cache uses original readonly go.sum with proxy disabled.",
+  "helperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+  "inventorySHA256": "d2bde7c86e4acc245cf90406c4f372e9d50038bfb73b35f64cfaadc5f67afe95",
+  "modules": [
+    {
+      "files": {
+        "info": {
+          "bytes": 187,
+          "sha256": "47a0acc7c2cfaff08eb76c48ef19b732ba9fa04dee66b38ec01e36c8ee1f6f82",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/miekg/dns/@v/v1.1.72.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/miekg/dns/@v/v1.1.72.info"
+        },
+        "mod": {
+          "bytes": 225,
+          "sha256": "226bacb99b8c5b372b58fa660895755cfc0997b45f9e71e7a144b4a68bdc963a",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/miekg/dns/@v/v1.1.72.mod"
+        },
+        "zip": {
+          "bytes": 260654,
+          "sha256": "092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/0-092608d919335ff22154862c59abe8b4d651be3ef0b75d22001a07c03106a3b6.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/miekg/dns/@v/v1.1.72.zip"
+        }
+      },
+      "goModSum": "h1:+EuEPhdHOsfk6Wk5TT2CzssZdqkmFhf8r+aVyDEToIs=",
+      "goSum": "h1:vhmr+TF2A3tuoGNkLDFK9zi36F2LS+hKTRW0Uf8kbzI=",
+      "module": "github.com/miekg/dns",
+      "version": "v1.1.72"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 195,
+          "sha256": "aca28b8fda719ae4529237dd95c9499de52f4dcc460122e9e6b9cf4f01fb0aa8",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/sagernet/gomobile/@v/v0.1.13.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/gomobile/@v/v0.1.13.info"
+        },
+        "mod": {
+          "bytes": 141,
+          "sha256": "4f6ff6e44b2a3886f0c7d11aa3c3715c3c35e1b5d4bcdc595c56cab9bc2e3e35",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/gomobile/@v/v0.1.13.mod"
+        },
+        "zip": {
+          "bytes": 295211,
+          "sha256": "7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/1-7f188ea14db951a0fb68db1d727248cc7bf9e705689cedebaa916a4880029b6e.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/gomobile/@v/v0.1.13.zip"
+        }
+      },
+      "goModSum": "h1:A8l3FlHi2D/+mfcd4HHvk5DGFPW/ShFb9jHP5VmSiDY=",
+      "goSum": "h1:foTOGKJetah9VwaJl1XJx5TswIAVg8NfYmHOhrOc95I=",
+      "module": "github.com/sagernet/gomobile",
+      "version": "v0.1.13"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 194,
+          "sha256": "a51040ad1ebe156fb24b4836f44cb5d70b213c79f7e690e1e08566f69ffd0a78",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/sagernet/sing/@v/v0.9.7-0.20261110095940-27b73774b240.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/sing/@v/v0.9.7-0.20261110095940-27b73774b240.info"
+        },
+        "mod": {
+          "bytes": 266,
+          "sha256": "33f9b3c2b1125a5d252e66b06a51393a107194fceb181577aac5452c71b160d3",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/sing/@v/v0.9.7-0.20261110095940-27b73774b240.mod"
+        },
+        "zip": {
+          "bytes": 374264,
+          "sha256": "872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/2-872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/sing/@v/v0.9.7-0.20261110095940-27b73774b240.zip"
+        }
+      },
+      "goModSum": "h1:K3Owt3xPhHugvlnlPPxZJ/exXdaJfEPOTNorGk4AXjo=",
+      "goSum": "h1:VtsWVLrPqf1brgvW4pwNxmROSitei/2OrFNsOHQ3/o8=",
+      "module": "github.com/sagernet/sing",
+      "version": "v0.9.7-0.20261110095940-27b73774b240"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 198,
+          "sha256": "5a340412d049a77efaa48ea8f6dbef4e1f86de8da5897c317599d9d4581f7d5a",
+          "source": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-additional-license-review-20261208/downloads/0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/sing-tun/@v/v0.9.7-0.20261208115507-8bea429fe24d.info"
+        },
+        "mod": {
+          "bytes": 1121,
+          "sha256": "89300830457522375df3f4326c69d60da5746c5553625d368334e7e1b2951979",
+          "source": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-additional-license-review-20261208/downloads/0.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/sing-tun/@v/v0.9.7-0.20261208115507-8bea429fe24d.mod"
+        },
+        "zip": {
+          "bytes": 1375431,
+          "sha256": "cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a",
+          "source": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-additional-license-review-20261208/downloads/0.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/sing-tun/@v/v0.9.7-0.20261208115507-8bea429fe24d.zip"
+        }
+      },
+      "goModSum": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "goSum": "h1:xIIlfic1gHirce0P8e0/G+k6H5dijMopTF+hf8apN+c=",
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 191,
+          "sha256": "cc52347f3e24512e66c533bfbf5eb6f6b7e4efe54865e5e786c094dfab82417c",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/sync/@v/v0.20.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/sync/@v/v0.20.0.info"
+        },
+        "mod": {
+          "bytes": 36,
+          "sha256": "a3e29e76060bd561060454b1fa2bdcd66674f60c9ca93833b8106355e34c603c",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/sync/@v/v0.20.0.mod"
+        },
+        "zip": {
+          "bytes": 25681,
+          "sha256": "7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/4-7179d4d68800f6fdcadb9d4bbf11cbb5df9b40360c89305c203fe20723cbd375.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/sync/@v/v0.20.0.zip"
+        }
+      },
+      "goModSum": "h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=",
+      "goSum": "h1:e0PTpb7pjO8GAtTs2dQ6jYa5BWYlMuX047Dco/pItO4=",
+      "module": "golang.org/x/sync",
+      "version": "v0.20.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 190,
+          "sha256": "2f567627966f180616deee8874e9547fe34b2271f17ce14901979890510fc959",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/sys/@v/v0.47.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/sys/@v/v0.47.0.info"
+        },
+        "mod": {
+          "bytes": 35,
+          "sha256": "57f4393ea18d5446a12363b35c23a616d843fa1669c7121a70a2bc3a9677d665",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/sys/@v/v0.47.0.mod"
+        },
+        "zip": {
+          "bytes": 2022425,
+          "sha256": "cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/5-cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/sys/@v/v0.47.0.zip"
+        }
+      },
+      "goModSum": "h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=",
+      "goSum": "h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=",
+      "module": "golang.org/x/sys",
+      "version": "v0.47.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 195,
+          "sha256": "a17d30b52a5e57d58ccfa519e9905d3e3cc4c384838cf4b4ee797061a8dd0101",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/florianl/go-nfqueue/v2/@v/v2.1.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/florianl/go-nfqueue/v2/@v/v2.1.0.info"
+        },
+        "mod": {
+          "bytes": 711,
+          "sha256": "fd8c1d520ba6bc2a185b6dc63325f2f7a83e922677e4b4ef7c73c9db8c218240",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/florianl/go-nfqueue/v2/@v/v2.1.0.mod"
+        },
+        "zip": {
+          "bytes": 19151,
+          "sha256": "899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/6-899df093b356670468db3cc9ec01581643511980c8f10b06613d6a1c8033bc2c.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/florianl/go-nfqueue/v2/@v/v2.1.0.zip"
+        }
+      },
+      "goModSum": "h1:8PKUM5rYoVFO5IZV1bifx4/b0jHAglKkHXr9PRwzi4Y=",
+      "goSum": "h1:Fywt30TY/evxyDySpXjxQ1jsRW7nQbLpOhELqpr4068=",
+      "module": "github.com/florianl/go-nfqueue/v2",
+      "version": "v2.1.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 193,
+          "sha256": "5c1c5e0814ee40dfdca882a0e6314b88ff0e1902261e118d2178710b23e52466",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/fsnotify/fsnotify/@v/v1.9.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/fsnotify/fsnotify/@v/v1.9.0.info"
+        },
+        "mod": {
+          "bytes": 279,
+          "sha256": "da3713c5c57d252d25520de0e6b397b033858b3aff5dddf21164abe3297c9ff9",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/fsnotify/fsnotify/@v/v1.9.0.mod"
+        },
+        "zip": {
+          "bytes": 116946,
+          "sha256": "94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/7-94e64824b23591b7aa504e3321d5ec3f57de88f4d49882eaefbbf6820dab746e.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/fsnotify/fsnotify/@v/v1.9.0.zip"
+        }
+      },
+      "goModSum": "h1:8jBTzvmWwFyi3Pb8djgCCO5IBqzKJ/Jwo8TRcHyHii0=",
+      "goSum": "h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=",
+      "module": "github.com/fsnotify/fsnotify",
+      "version": "v1.9.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 189,
+          "sha256": "d945990c97a1a9df249221da5d410bf756f2eb8d827a321e3a3f2752068abc8b",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/go-ole/go-ole/@v/v1.3.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/go-ole/go-ole/@v/v1.3.0.info"
+        },
+        "mod": {
+          "bytes": 74,
+          "sha256": "fcf0840f2ff50fbc3b5a54b9d4cb240c64d47003ab03e420aeff0057015a8953",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/go-ole/go-ole/@v/v1.3.0.mod"
+        },
+        "zip": {
+          "bytes": 83920,
+          "sha256": "bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/8-bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/go-ole/go-ole/@v/v1.3.0.zip"
+        }
+      },
+      "goModSum": "h1:5LS6F96DhAwUc7C+1HLexzMXY1xGRSryjyPPKW6zv78=",
+      "goSum": "h1:Dt6ye7+vXGIKZ7Xtk4s6/xVdGDQynvom7xCFEdWr6uE=",
+      "module": "github.com/go-ole/go-ole",
+      "version": "v1.3.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 188,
+          "sha256": "c4706d9dd1f2b284f94c4a6ad1a1ff2f50a5a78f3765948e6d1477e3375fccec",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/google/btree/@v/v1.1.3.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/google/btree/@v/v1.1.3.info"
+        },
+        "mod": {
+          "bytes": 629,
+          "sha256": "671a2227c5628cbb94ce027ab4232858c4f0dd0cbb98aaa83d7a265d7ec194d7",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/google/btree/@v/v1.1.3.mod"
+        },
+        "zip": {
+          "bytes": 31297,
+          "sha256": "11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/9-11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/google/btree/@v/v1.1.3.zip"
+        }
+      },
+      "goModSum": "h1:qOPhT0dTNdNzV6Z/lhRX0YXUafgPLFUh+gZMl761Gm4=",
+      "goSum": "h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=",
+      "module": "github.com/google/btree",
+      "version": "v1.1.3"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 189,
+          "sha256": "635bbe64cceaad0e5bbd897a78cac24ca184ea8c91394443cc30ee35be33f649",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/google/go-cmp/@v/v0.7.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/google/go-cmp/@v/v0.7.0.info"
+        },
+        "mod": {
+          "bytes": 41,
+          "sha256": "31c874a1d2a18e62b0550f823ce7a575c8dec7f8fd9d4fa1959bb12d7f7c0f14",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/google/go-cmp/@v/v0.7.0.mod"
+        },
+        "zip": {
+          "bytes": 130179,
+          "sha256": "64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/10-64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/google/go-cmp/@v/v0.7.0.zip"
+        }
+      },
+      "goModSum": "h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=",
+      "goSum": "h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=",
+      "module": "github.com/google/go-cmp",
+      "version": "v0.7.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 194,
+          "sha256": "a3b59752fd75f27f319ecff435224aab10eef86a7c85d2240a83549a054e9edd",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/mdlayher/netlink/@v/v1.11.2.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/mdlayher/netlink/@v/v1.11.2.info"
+        },
+        "mod": {
+          "bytes": 685,
+          "sha256": "03043d103416a189dedb5a884419baa70de9af754238056f1d8fab7e58da7064",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/mdlayher/netlink/@v/v1.11.2.mod"
+        },
+        "zip": {
+          "bytes": 75541,
+          "sha256": "2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/11-2fbb8a5962c22dfdeaecd18bc2a1215e863bfcfa2ba1a28a3703ce0ae014ba4a.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/mdlayher/netlink/@v/v1.11.2.zip"
+        }
+      },
+      "goModSum": "h1:uT2Yc/QLaZubzDpZIBi9d4GoeLwtp3x1AMeqSRrK2sA=",
+      "goSum": "h1:HKh2jqe+omdSWcQ88nrT7INE61B0NXfiSPFdgL4YbNI=",
+      "module": "github.com/mdlayher/netlink",
+      "version": "v1.11.2"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 191,
+          "sha256": "4a1ae6b56f0db42e5d962be71f302c646a0950f01ec5b76fe6100f65cb433be7",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/mdlayher/socket/@v/v0.6.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/mdlayher/socket/@v/v0.6.0.info"
+        },
+        "mod": {
+          "bytes": 170,
+          "sha256": "7b2e411d7e8c51d3d06545aabc5eaf336b3801b51b5c3492a6d6490eea513799",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/mdlayher/socket/@v/v0.6.0.mod"
+        },
+        "zip": {
+          "bytes": 29741,
+          "sha256": "0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/12-0b6d1f9f64462bcf94a8dc7dc9fc0084f35af3434ab67a724464a95d47bc87af.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/mdlayher/socket/@v/v0.6.0.zip"
+        }
+      },
+      "goModSum": "h1:q7vozUAnxSqnjHc12Fik5yUKIzfZ8ITCfMkhOtE9z18=",
+      "goSum": "h1:ScZPaAGyO1icQnbFrhPM8mnXyMu9qukC1K4ZoM2IQKU=",
+      "module": "github.com/mdlayher/socket",
+      "version": "v0.6.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 167,
+          "sha256": "f707f769e6d4f1340660a53ddaa66f3a0d8cf456df071fd83cf5292acb1fd2e8",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/sagernet/fswatch/@v/v0.1.2.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/fswatch/@v/v0.1.2.info"
+        },
+        "mod": {
+          "bytes": 349,
+          "sha256": "c32fed68937f07d01ffccfcec7c6741363f6737d32858fe2c5911baddd549bd7",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/fswatch/@v/v0.1.2.mod"
+        },
+        "zip": {
+          "bytes": 7921,
+          "sha256": "657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/13-657ff3190c4c9583c855c0c1d9cd73ea56eb3933b29b2ce1a549cab1af065aac.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/fswatch/@v/v0.1.2.zip"
+        }
+      },
+      "goModSum": "h1:5BpGmpUQVd3Mc5r313HRpvADHRg3/rKn5QbwFteB880=",
+      "goSum": "h1:/TT7k4mkce1qFPxamLO842WjqBgbTBiXP2mlUjp9PFk=",
+      "module": "github.com/sagernet/fswatch",
+      "version": "v0.1.2"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 243,
+          "sha256": "6dbebe5af1d346b255035df54a39f1e85219c10c993c66106f804da359f4ec09",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/sagernet/gvisor/@v/v0.0.0-20260727.0-sing-box-mod.1.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/gvisor/@v/v0.0.0-20260727.0-sing-box-mod.1.info"
+        },
+        "mod": {
+          "bytes": 280,
+          "sha256": "304fdcb314d1f04c31b24ae960eb1d3a25d63900585feae33a9a423304a49647",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/gvisor/@v/v0.0.0-20260727.0-sing-box-mod.1.mod"
+        },
+        "zip": {
+          "bytes": 1646945,
+          "sha256": "4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/14-4948bbbcd3d1f409e3a7c6c6a9a7ff3a872e54a852239bc9d18f25894d072329.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/gvisor/@v/v0.0.0-20260727.0-sing-box-mod.1.zip"
+        }
+      },
+      "goModSum": "h1:9O3SQskYuCfdHNvHEsWuEAgoyKEF74PiWp4NsNUia8g=",
+      "goSum": "h1:IdQ7yTKkB2wv8txwshxUroPlO4npOYAV71xb7xQ7Lys=",
+      "module": "github.com/sagernet/gvisor",
+      "version": "v0.0.0-20260727.0-sing-box-mod.1"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 195,
+          "sha256": "fbdef564b5bb2fd76e69c1265557a58d3eda55565104d7ac626d8c7897a7f5ad",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/sagernet/netlink/@v/v0.0.0-20261125120807-b006b90aa077.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/netlink/@v/v0.0.0-20261125120807-b006b90aa077.info"
+        },
+        "mod": {
+          "bytes": 175,
+          "sha256": "43e97dc4045dd409cea4b36c8de8f02e0bf6fe1e3eddfdc1a3a4585f747c2d2e",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/netlink/@v/v0.0.0-20261125120807-b006b90aa077.mod"
+        },
+        "zip": {
+          "bytes": 253905,
+          "sha256": "fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/15-fc50372f1d832866a88d50e971976f78d96d0760a995179e5305f98793e160d2.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/netlink/@v/v0.0.0-20261125120807-b006b90aa077.zip"
+        }
+      },
+      "goModSum": "h1:xLnfdiJbSp8rNqYEdIW/6eDO4mVoogml14Bh2hSiFpM=",
+      "goSum": "h1:L1pxwVWz02wU/ojtL/TpR9jfT/LUsDlP7AoXrc2SX+0=",
+      "module": "github.com/sagernet/netlink",
+      "version": "v0.0.0-20261125120807-b006b90aa077"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 204,
+          "sha256": "f974b91dec0d5e67021268deed51674e1b38934c9062098e5e6f0797a08ef348",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/sagernet/nftables/@v/v0.3.0-mod.4.0.20261114074246-0b310c3e010b.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/nftables/@v/v0.3.0-mod.4.0.20261114074246-0b310c3e010b.info"
+        },
+        "mod": {
+          "bytes": 368,
+          "sha256": "d98884c49915c4e873b5ea67c88b72946c4fd580e0af7e0feee6d81443f934fe",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/nftables/@v/v0.3.0-mod.4.0.20261114074246-0b310c3e010b.mod"
+        },
+        "zip": {
+          "bytes": 118172,
+          "sha256": "b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/16-b0f07fc3fff654a066a58192bde1bc98b1373b2d5b84d23b0fe368e896c4d11d.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/sagernet/nftables/@v/v0.3.0-mod.4.0.20261114074246-0b310c3e010b.zip"
+        }
+      },
+      "goModSum": "h1:8kslHG4VvYNihcco+i6uxIX7qbT8A56T0y5q7U44ZaQ=",
+      "goSum": "h1:dgnXJAbP71bzUrl31YvQNO3DGqQq20tz7h8MaroD4fY=",
+      "module": "github.com/sagernet/nftables",
+      "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 193,
+          "sha256": "bf138909ea286593d85e61772cfa5ea6bb8fbf7d9840c9d262e02c95e1fda708",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/github.com/vishvananda/netns/@v/v0.0.4.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/vishvananda/netns/@v/v0.0.4.info"
+        },
+        "mod": {
+          "bytes": 78,
+          "sha256": "de8a0c0518c7841b4f04762ee7367c4ff1953381082e066793fa1c93e93883c2",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/vishvananda/netns/@v/v0.0.4.mod"
+        },
+        "zip": {
+          "bytes": 13298,
+          "sha256": "cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/17-cdaebcd80614800a74537e59855730d42393ffc109ebd47e5b8437dcc4d7f429.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/github.com/vishvananda/netns/@v/v0.0.4.zip"
+        }
+      },
+      "goModSum": "h1:SpkAiCQRtJ6TvvxPnOSyH3BMl6unz3xZlaprSwhNNJM=",
+      "goSum": "h1:Oeaw1EM2JMxD51g9uhtC0D7erkIjgmj8+JZc26m1YX8=",
+      "module": "github.com/vishvananda/netns",
+      "version": "v0.0.4"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 192,
+          "sha256": "b2df55e564ad2d96f0216bc6722b7fdcd4d053325174662defe1367287a571ff",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/go4.org/netipx/@v/v0.0.0-20231129151722-fdeea329fbba.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/go4.org/netipx/@v/v0.0.0-20231129151722-fdeea329fbba.info"
+        },
+        "mod": {
+          "bytes": 414,
+          "sha256": "567ffe55c30a5346e382d4e54ef8a82a80704c9a3979e30bb66309a9a244a70b",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/go4.org/netipx/@v/v0.0.0-20231129151722-fdeea329fbba.mod"
+        },
+        "zip": {
+          "bytes": 29600,
+          "sha256": "e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/18-e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/go4.org/netipx/@v/v0.0.0-20231129151722-fdeea329fbba.zip"
+        }
+      },
+      "goModSum": "h1:PLyyIXexvUFg3Owu6p/WfdlivPbZJsZdgWZlrGope/Y=",
+      "goSum": "h1:0b9z3AuHCjxk0x/opv64kcgZLBseWJUpBw5I82+2U4M=",
+      "module": "go4.org/netipx",
+      "version": "v0.0.0-20231129151722-fdeea329fbba"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 191,
+          "sha256": "648c4fb62d1ad8002d0ceb6bc7a0f9333320b96c2c62412083900e98c9a65e1c",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/exp/@v/v0.0.0-20250711185948-6ae5c78190dc.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/exp/@v/v0.0.0-20250711185948-6ae5c78190dc.info"
+        },
+        "mod": {
+          "bytes": 310,
+          "sha256": "6c744305a5aaff56b64f371454dd10b5f3c8987cddc7d1df162af8e95ff90f3d",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/exp/@v/v0.0.0-20250711185948-6ae5c78190dc.mod"
+        },
+        "zip": {
+          "bytes": 622649,
+          "sha256": "01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/19-01d8fecd44e904b86e66c78cf6b403b27312513c0534455ee7b9c86600d9b7aa.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/exp/@v/v0.0.0-20250711185948-6ae5c78190dc.zip"
+        }
+      },
+      "goModSum": "h1:A+z0yzpGtvnG90cToK5n2tu8UJVP2XUATh+r+sfOOOc=",
+      "goSum": "h1:TS73t7x3KarrNd5qAipmspBDS1rkMcgVG/fS1aRb4Rc=",
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 190,
+          "sha256": "b33ea217b8dfc653663b7c19e7633404762e0f8cf9687f161037beebdae6e848",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/mod/@v/v0.31.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/mod/@v/v0.31.0.info"
+        },
+        "mod": {
+          "bytes": 86,
+          "sha256": "1ec2b9183f0adf8dc4d6d5dffb6eaece5457f5fb88fa3e8843941389e72f2977",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/mod/@v/v0.31.0.mod"
+        },
+        "zip": {
+          "bytes": 172422,
+          "sha256": "9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/20-9b43daca51525bd50289c742999fe66336a653c90a23d2c55561b6fffd656e46.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/mod/@v/v0.31.0.zip"
+        }
+      },
+      "goModSum": "h1:43JraMp9cGx1Rx3AqioxrbrhNsLl2l/iNAvuBkrezpg=",
+      "goSum": "h1:HaW9xtz0+kOcWKwli0ZXy79Ix+UW/vOfmWI5QVd2tgI=",
+      "module": "golang.org/x/mod",
+      "version": "v0.31.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 190,
+          "sha256": "ae325f3eb85c75802b692f8f83ae358e93f19a7671215b6f8d5845db86f5acef",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/net/@v/v0.57.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/net/@v/v0.57.0.info"
+        },
+        "mod": {
+          "bytes": 157,
+          "sha256": "bfc4c34b9fa5d70e4837542577560e92f743e24f584a39877850650c19a444a1",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/net/@v/v0.57.0.mod"
+        },
+        "zip": {
+          "bytes": 1870963,
+          "sha256": "f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/21-f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/net/@v/v0.57.0.zip"
+        }
+      },
+      "goModSum": "h1:KpXc8iv+r3XplLAG/f7Jsf9RPszJzdR0f58q9vGOuEU=",
+      "goSum": "h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=",
+      "module": "golang.org/x/net",
+      "version": "v0.57.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 191,
+          "sha256": "89fe02bf3456a353438b3d1c84f7b2d3cb8aaadf5bd7ab81ddd530b52c8838b2",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/time/@v/v0.15.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/time/@v/v0.15.0.info"
+        },
+        "mod": {
+          "bytes": 36,
+          "sha256": "6149b2491c92f67545fc5da0083a791e369b3f99670d30f52bde0604c48c9e69",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/time/@v/v0.15.0.mod"
+        },
+        "zip": {
+          "bytes": 15014,
+          "sha256": "8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/22-8cfb20e915fa5d6c3fd264304233f8d71a3385e48a37819239c532ad9da27f84.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/time/@v/v0.15.0.zip"
+        }
+      },
+      "goModSum": "h1:Y4YMaQmXwGQZoFaVFk4YpCt4FLQMYKZe9oeV/f4MSno=",
+      "goSum": "h1:bbrp8t3bGUeFOx08pvsMYRTCVSMk89u4tKbNOZbp88U=",
+      "module": "golang.org/x/time",
+      "version": "v0.15.0"
+    },
+    {
+      "files": {
+        "info": {
+          "bytes": 192,
+          "sha256": "6c37afe6e80c6d2240735194fc0cbe9aa90b6e5722d8b01b45c54521fcc8b808",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/modules/cache/download/golang.org/x/tools/@v/v0.40.0.info",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/tools/@v/v0.40.0.info"
+        },
+        "mod": {
+          "bytes": 301,
+          "sha256": "c75122d17c58778ae79480a393bbe3281820a0fb9cca327fee767108f43e2de2",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.mod",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/tools/@v/v0.40.0.mod"
+        },
+        "zip": {
+          "bytes": 2873030,
+          "sha256": "5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780",
+          "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/source/go-modules/23-5b8ea096f9184a9df7a4852818ea35d9f9a8f50b68a5558f5078f23a39459780.zip",
+          "target": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/cache/download/golang.org/x/tools/@v/v0.40.0.zip"
+        }
+      },
+      "goModSum": "h1:Ik/tzLRlbscWpqqMRjyWYDisX8bG13FrdXp3o4Sr9lc=",
+      "goSum": "h1:yLkxfA+Qnul4cs9QA3KnlFu0lVmd8JJfoq+E41uSutA=",
+      "module": "golang.org/x/tools",
+      "version": "v0.40.0"
+    }
+  ],
+  "status": "VERIFIED_BYTE_IDENTITIES"
+}

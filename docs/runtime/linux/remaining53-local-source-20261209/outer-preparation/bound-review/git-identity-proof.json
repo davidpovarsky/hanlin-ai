@@ -1,0 +1,91 @@
+{
+  "actualDirectoriesCreatedOrInspected": false,
+  "allNonStringLiteralsUnchanged": true,
+  "baselineSHA256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+  "capacityObserved": false,
+  "changedStringLiteralCount": 10,
+  "changedStringLiterals": [
+    {
+      "after": "5773ba9be29a93161c055f54b399319abdff7986",
+      "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "line": 6
+    },
+    {
+      "after": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32",
+      "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+      "line": 7
+    },
+    {
+      "after": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093",
+      "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6",
+      "line": 8
+    },
+    {
+      "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+      "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e",
+      "line": 9
+    },
+    {
+      "after": "docs/runtime/linux/remaining53-local-source-20261209/git/collect_support.py",
+      "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "line": 3
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+      "before": "source-review/closed/musl-unit6-source-review.json",
+      "line": 5
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-git-local-inputs-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1",
+      "line": 10
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-git-local-inputs-dispatch-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81",
+      "line": 11
+    },
+    {
+      "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original git local-input source custody; root owns archival\n",
+      "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n",
+      "line": 21
+    },
+    {
+      "after": "ORIGINAL_GIT_LOCAL_INPUTS_PROFILE",
+      "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS",
+      "line": 27
+    }
+  ],
+  "collectorArgvLineByteEqual": true,
+  "collectorOrOuterExecuted": false,
+  "controlASTUnchangedAfterStringNormalization": true,
+  "executionSuffixSHA256": "858f3c39c4ac9fc620608a79f0b85ce36a27ae6d525f2d335655207ee24dc1bc",
+  "importASTUnchanged": true,
+  "minimalEnvironmentLineByteEqual": true,
+  "outerFunctionOrClassCount": 0,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-git-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-git-local-inputs-ff770f81-r1",
+  "pendingTemplateSHA256": "cda6e8db130bff919a21b4f9589c9b5a79c09b1c9a5d1b609036b99f12826e30",
+  "pendingToBoundChangedStringLiterals": [
+    {
+      "after": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+      "before": "PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256",
+      "line": 9
+    }
+  ],
+  "planSHA256": "f0f83cbc447637938be1fd247861e6828cf015c010f1e1bc69641b92967f607e",
+  "profile": "git",
+  "reviewBytes": 36702,
+  "reviewFileReadOrCopied": {
+    "copied": false,
+    "readForExactHashOnly": true
+  },
+  "reviewPath": "/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json",
+  "reviewSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+  "schema": 1,
+  "sourceCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "sourceSHA256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32",
+  "specSHA256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093",
+  "status": "SOURCE_PREPARED_NEW_REVIEW_BOUND_NOT_DISPATCHED",
+  "subprocessWaitSignalCleanupAndCloseoutSuffixByteEqual": true
+}

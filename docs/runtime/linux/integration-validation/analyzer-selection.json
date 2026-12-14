@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.CI.Tests.test_analyze_performance_results"
+  ],
+  "exitCode": 0,
+  "uniqueTestCount": 20,
+  "atUTC": "2026-12-08T10:37:28.992950+00:00",
+  "reason": "Actual existing unsigned-app workflow analyzes focused non-performance jobs; explicit non-selection must not block them or claim a pass. Required or malformed performance evidence still fails.",
+  "sourceSHA256": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91",
+  "testsSHA256": "4492140cab5edaaddae8bf2867dd5c169aeaec5355e170e1d20f4e18dccec94c"
+}

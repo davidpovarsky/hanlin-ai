@@ -1,0 +1,44 @@
+{
+  "historicalOriginalReferencesReaudited": false,
+  "inheritedPlanAndPolicyRoles": "historical-mac-plan and fixed-source-policy preserve original network provenance; retained-inspection-policy is the exact proposed local mode embedded in the current plan and collector.",
+  "newActualAuthorization": false,
+  "newModeIndependentPeerPending": true,
+  "originalCollector": {
+    "bytes": 38224,
+    "gitBlobID": "a5110dae102d63a9cd8db02467ea26981913f0f3",
+    "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+  },
+  "originalFixedPolicy": {
+    "bytes": 2524,
+    "gitBlobID": "f2e83e49194bdcf640131dfe5252425bab9e94d5",
+    "sha256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3"
+  },
+  "originalMacCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+  "originalMacSourcePeer": {
+    "bytes": 20327,
+    "scope": "Original Mac path-only source review; not review of the new mode.",
+    "sha256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c"
+  },
+  "originalOuterMechanismPeer": {
+    "bytes": 11416,
+    "scope": "Unchanged original process mechanism only; new actual binding remains unprepared.",
+    "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+  },
+  "originalPlan": {
+    "bytes": 10078,
+    "gitBlobID": "734372e56f2ab836f7c36f809e5059486f5706a6",
+    "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+  },
+  "originalReferenceBindings": {
+    "bytes": 2697,
+    "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091",
+    "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+  },
+  "originalSourceManifest": {
+    "bytes": 3081,
+    "gitBlobID": "e6f65b301a33cf0a30ea0ec140d344b846ffc409",
+    "sha256": "42177e04a3cafff97d33a4b1b747e1be8c0c69e4b9fe950f2946a57427d5592f"
+  },
+  "schema": 1,
+  "sourceBaseCommit": "e9b97420db1a6a073ab0ad654fc8a5635f86251e"
+}

@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-axww",
+    "-o",
+    "pid=,ppid=,lstart=,comm="
+  ],
+  "cwdObservations": [
+    {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-a",
+        "-p",
+        "12754",
+        "-d",
+        "cwd",
+        "-Fn"
+      ],
+      "exitCode": 0,
+      "pid": 12754,
+      "stderr": "",
+      "stdout": "p12754\nfcwd\nn/Users/m1/builds/vreader-preservation-fixes-20261207\n"
+    }
+  ],
+  "exitCode": 0,
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "matchingCounts": {
+    "swift-frontend": 2,
+    "xcodebuild": 1
+  },
+  "observedUTC": "2026-12-08T20:33:27.016681+00:00",
+  "omittedPrimaryCount": 0,
+  "previousReportedReleasePIDsPresent": {
+    "92631": false,
+    "92633": false
+  },
+  "rawTableBytes": 145895,
+  "rawTableSHA256": "57a7f591ddb2a0bd5c65d88269ea1fe7a078cfc2f9224a4377d93339f8cd2b5d",
+  "scope": "Point-in-time process-name/cwd observation only; no signal, device probe, build/test, lease change or global inactivity assertion",
+  "selectedPrimaryRows": [
+    {
+      "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+      "pid": 12754,
+      "ppid": 12688,
+      "rawRow": "12754 12688 Tue Dec  8 21:32:35 2026     /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+      "start": "Tue Dec 8 21:32:35 2026"
+    }
+  ],
+  "selection": "Exact executable basename allowlist plus previously reported92631/92633; command arguments and environment not collected"
+}

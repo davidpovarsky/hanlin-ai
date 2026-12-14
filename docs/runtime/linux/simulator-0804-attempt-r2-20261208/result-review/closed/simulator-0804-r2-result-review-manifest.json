@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "bytes": 28466,
+      "path": "simulator-0804-r2-result-review.json",
+      "sha256": "674f28ed63c8386270d0a248d60d883a9f0ecec9638215a36c9d2ed489901737"
+    },
+    {
+      "bytes": 15160,
+      "path": "../simulator-0804-r2-result-observations/derive-result-record-bindings.py",
+      "sha256": "8e8e92988cb5053f13e40c8a402af008b54eb7a20324074851ec69450827b22e"
+    },
+    {
+      "bytes": 439,
+      "path": "../simulator-0804-r2-result-observations/derived-reader-result.json",
+      "sha256": "2e2c39439814c013daa40baebfa60849d3fdf4de334daa7fa8602214ee28177a"
+    },
+    {
+      "bytes": 20187,
+      "path": "../simulator-0804-r2-result-observations/derived-result-record-bindings.json",
+      "sha256": "cdc2fc0e5ab9be36ce024083720109572b523658b91390f21afa8255a819b4bb"
+    },
+    {
+      "bytes": 126410,
+      "path": "../simulator-0804-r2-result-observations/frozen-result-text-and-git-custody.json",
+      "sha256": "b076f781735bd1f3f490c95ea86aa99ce1bad080dbfa894bef4555b88dfb4f93"
+    },
+    {
+      "bytes": 15480,
+      "path": "../simulator-0804-r2-result-observations/frozen-text-inventory.json",
+      "sha256": "577a680fa72943096bc6437f124dc01af6796a3d18c04a2eb81afbcd3af709ef"
+    },
+    {
+      "bytes": 42529,
+      "path": "../simulator-0804-r2-result-observations/frozen-text-slice-1.json",
+      "sha256": "acb2cb6cb58b19b38f12be0d56e6898c8cfebb769fa4831ed09e1d67f4c3c5a8"
+    },
+    {
+      "bytes": 58044,
+      "path": "../simulator-0804-r2-result-observations/frozen-text-slice-2.json",
+      "sha256": "f42ea8bb4979a9e583b950d7435de0fced4b93d477bbccae44c055a2450775d4"
+    },
+    {
+      "bytes": 63885,
+      "path": "../simulator-0804-r2-result-observations/frozen-text-slice-3.json",
+      "sha256": "6153b943c8cac46628133300e1cf665fffc4cd91015e9d59de946ddc7d20ff52"
+    },
+    {
+      "bytes": 28215,
+      "path": "../simulator-0804-r2-result-observations/frozen-text-slice-4.json",
+      "sha256": "860e1db24ed4f4e2995d5adea6e6c36cc77fee61ee033e009679a548911c7792"
+    },
+    {
+      "bytes": 646,
+      "path": "../simulator-0804-r2-result-observations/reader-transport-truncation.json",
+      "sha256": "b1c32c8063bf970212d57d299eac544764deac23499bf9afde97f0606426de73"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact attributed independent Simulator0804 R2 first-failure result review, saved frozen text observations, transport truncation history and metadata reader; preserve original relative layout and all bytes."
+}

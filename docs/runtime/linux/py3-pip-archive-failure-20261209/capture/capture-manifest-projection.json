@@ -1,0 +1,60 @@
+{
+  "acceptedRowsAdded": 0,
+  "archiveReceivedOrParsed": false,
+  "authorIndependentlyRehashedTextFiles": 4,
+  "authorReopenedZeroLengthArtifact": false,
+  "capturePayloadDisposition": {
+    "canonicalReferenceOnly": [
+      "frozen-plan.json",
+      "reference-bindings.json"
+    ],
+    "privateRecords": [
+      "one-request-marker.json",
+      "receipt.json"
+    ],
+    "privateZeroLengthArtifactIdentityOnly": [
+      "response-body.bin"
+    ]
+  },
+  "files": [
+    {
+      "bytes": 9223,
+      "path": "frozen-plan.json",
+      "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+    },
+    {
+      "bytes": 218,
+      "path": "one-request-marker.json",
+      "sha256": "b7350d5489b51c3d427c3c078bd21390885b73dc8e17d5c11e7d75980971add8"
+    },
+    {
+      "bytes": 4734,
+      "path": "receipt.json",
+      "sha256": "aad3c6bc7e6398e7a4b3a31fe25038313a933ea0d776abf5361eb82ef37da034"
+    },
+    {
+      "bytes": 2725,
+      "path": "reference-bindings.json",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    {
+      "bytes": 0,
+      "path": "response-body.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "originalHTTPStatus": 302,
+  "payloadBytes": 16900,
+  "payloadFiles": 5,
+  "redirectLocationValueRetainedOrInferred": false,
+  "responseBodyBytes": 0,
+  "rootOriginalCaptureFilesVerified": 5,
+  "schema": 1,
+  "scope": "Exact retained first failed py3-pip response and original metadata. No follow-up, body replay or archive operation.",
+  "sourceCustodyQualified": false,
+  "sourceRecord": {
+    "bytes": 1177,
+    "logicalLabel": "failed-capture-manifest.json",
+    "sha256": "848c53894328b4fa335990ad9ce74df521e3eb9ab94c105a2b477efbc0cbf73e"
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "G0Approved": false,
+  "ancillaryRequests": 0,
+  "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "archiveParsing": false,
+  "archiveRequests": 0,
+  "cleanupScope": "Original HTTP context and owned evidence closure; unchanged outer manages only its own child on timeout.",
+  "collectorDeltaSHA256": "2e19052cdff4d5ade69d721bc855c056047d33e18b4a381e04147f8605c96d3b",
+  "collectorSHA256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+  "completeCorrespondingSource": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "declaredLimitsAreCapsNotPredictedMeasurements": true,
+  "deferredFixedInputsInOtherProfile": [
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "fd5cebc5deb1d588583424acbc1b5a6d8d6f5b1bfa9f4bdbc082cfd406723f423d87011ee30e04ed18128a7ed8021cbfc9262becff5419125dc1afb6f407defa",
+      "filename": "0001-posix_memalign.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "6634004cb9feea9ee0d063d6b6984d7db3b10c692b6139bb99169a4f2d74f0e10b5ca0ab31ce346ffef34b8eb9c3f536aa4d94bce1b27f8e0b8a9fc5cc4b7057",
+      "filename": "0002-gcc-poison-system-directories.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "37e089791dbcbad73af866b662cda611dc0970d93e28251c7a9aa898db3b96446654e8b778d7866eb8550ba7f4a57cf22e8514d562bfed0c66613e65550d9c85",
+      "filename": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "d4d5bfeb20a9fac968f37497d86d7eff4a9ac863e015dadbffae24c08236f5efde69b615d95191e2546672ce2d4b30d3627528c64a83fc64b715e8fa6fd4c372",
+      "filename": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "4806687c806154dd3d5423ea9ef1203db344dfb8fd21f3eb3543d9f05f4dc01aacc4f012f45db8e890eeddc7b1c75ec06a6b29e29a1ef7b9ec6f853d1854cfd0",
+      "filename": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "6b225df0dd76339b06d5efbe07edd6648391a7b9415a219041189c35c084ceffe8fb96b2660d60d62099e7afdfeb8e053622a2b6660d2e8a13adb924f4bc8c8a",
+      "filename": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "e419b7f20a74384bfb1ac792e3625f9bfe69f8031c2c0beb23f4015df9d48a6c6f107d89bea3c20fa56309b022637863c13e90c1565d027eb47c08154389b7a0",
+      "filename": "0007-Enable-Wtrampolines-by-default.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "e6307eec09196900bcd2c0154a62d6694576b4da48a1cf901750b97b4603cd694c4daee2476c33bce09f10bee92a72749face835eb18fbf2c2a50aa1dd251572",
+      "filename": "0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "969797f99602c119e1632f0c5be02a566be5fb4c7e59affefb5eb6084a06b97120d99d5ee63fef0dab6c0278c7cecf1d8caa53521cc5b6622de2aaa7deabf86e",
+      "filename": "0009-gcc-params-set-default-ssp-buffer-size-to-4.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "c15f062790367c9e786a4933deec33931438680176ec752b172c2a0504463a23d588ead4350d32e474603750ceb130ba0ccadfcde601bcf8e2eabca5af8322d0",
+      "filename": "0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "03a1012f1022cd68cf08440428e7d6cbf65ea2184e4a088a55976f34af627d80f42f15f713841ec9cbfc4afa39117d4fc384c3f27a4f9ad0ff3947bd45b71c4a",
+      "filename": "0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "8f098de9fcf4bbece0923dc4a2acfc67cf751c1d5c007535c5d88b8637a4482c1a42d5721a2760127498e327f6983bbc865a592a8e0db9ef7efc0e36b6d4102f",
+      "filename": "0012-libiberty-copy-PIC-objects-during-build-process.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "bbe2b561b5288ca724af37353e17b413df8bf247bce724391e75373aee5cdcdb85e6489d51622c11f4041ed8f317278cf687aee14dfc8756398f03f1a796feb9",
+      "filename": "0013-libgcc_s.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "ae34ca2bc5a53ed1c832651e3f6425ca29b5873f1e112b45613277fb9611693be41986d5879593f09149777e3e57d04ba17b142c43eaa990375d31e4e0b4adde",
+      "filename": "0014-nopie.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "2c91a1eadf7236efff42eb53037862a342807596e37c6cc3c270d25c2d89078bf8db68bb2e93e57a8ad39b3af825e33db72e2f48a6311951fff53776933bc48c",
+      "filename": "0015-ada-fix-shared-linking.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "1366d696a952ed35e5e56ab5bd1eba67e58a8ce752c0ef7e7fe4ad3eef44f25ce6016342d11add9548f9e719dc9ee0772064dda68784257a1a3234ae5957f3fb",
+      "filename": "0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "af739373285e89a4ab0000042b537ff7197b0b366019b56991008c43f3d2b76709d472841cda40e9fb61e6f0dacc0fe8c6b888abb31f393ec1a87acc1c0585b3",
+      "filename": "0017-add-fortify-headers-paths.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "c18f3eef4d7d6fcbfa64570edb71157a62dad1f3d7276f10fe3424e49caa33f57a0a5952f03189199472802a2dd966e4832789685a94911fe9a86bb1fd6c1d50",
+      "filename": "0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "341d39a40ffd896db152863c717798c6885bdde44c9ac645c5d099c2364cbd8f6f526f97cc98302c420682cb5d6d88bbe28d838c7141456f2ba5581f3edfd64f",
+      "filename": "0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "e603652f341909820789a2cec173b8e547ee607b040863f1745b998b8a69d51cb412a4ac55d2c9e3c5192cc298f6288f9dd48fa06fe53ba8f6b1cabbe61c997a",
+      "filename": "0020-aarch64-disable-multilib-support.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "26819f3c3a5844c96cee89fc9766a4f8153e7bb22f6296c6c9fd6a13d45648e3f6c7059397ad7e5be66f55addc21054614b38f480b52a7c9a967cf389735644a",
+      "filename": "0021-s390x-disable-multilib-support.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "8e6e6ed84c8cb39ecc35ad0986a91168fedbae2426c8ec1c83dec85a293777e0ec29eac13130193b1bdc2d98b6ffa180abf574dad70740d4720b4bfdab992ab8",
+      "filename": "0022-ppc64-le-disable-multilib-support.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "264eaa54a76ec5a12294d91ad2f995eddac9210a569ba85aef27176cb015354aa427840bb22f1e3ba2f7761f6f85cc98ddb3b00584b295c6a10a9770c59a2607",
+      "filename": "0023-x86_64-disable-multilib-support.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "47a1a407298b6c259d7faff774f26e4843c9d3764362d74230e7d3f77c46ea8bb51211e09a66bb51c04a9f276ea5b07570fb52312fdb1d354c72a0343bc40c57",
+      "filename": "0024-riscv-disable-multilib-support.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "b86fcf40e75861bdffb00069d3a0c9cec3fe8042d49d6ce2beae48ffeadccc576b8ab36e5a85421db5cffeb080a75f3a66dbcbb825d7f4462d40ec621964efe3",
+      "filename": "0025-always-build-libgcc_eh.a.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "1425543ce064bfd8e33d7e6e07f45cc16d94f156adcfe190c842722652d5ea0c9ba60f6a3e1b444bb0e5bc906ec4f9ca54720b306f274b441600b79bff47dc57",
+      "filename": "0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "b8851d0e7fc66201e323007f7c1d702ea8a0d0405aa5945621128ebfb93afd967ec8b3ab6fd4ea779ec10dca2a32e1797f7a2622124ccf8ace2a7596f66ff0bf",
+      "filename": "0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "12b09a171d61406a2bfa10bb25398cee8c92676b12506afe7aace7028e94cbf8d7df25f62ff7af07e8ed471c6edd3ab7811fa51dfaf3a221a6b367858b1f032c",
+      "filename": "0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "15bed06ee74a36e9f21f4b29d7bce9c4188769abb6391560e13ea6b165da51f5ae908e141de7510d3d7eec6b998d0fc53de1042fdb7bd056efa703d230a683b4",
+      "filename": "0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    },
+    {
+      "classification": "DEFERRED_TO_OTHER_FIXED_PROFILE",
+      "declaredSHA512": "4c5501256669fd33527a5394eaa4b84451ee341a943dd24a179b661d3c53ef70e87ed5d5f3e76c6c3f9cb79cb5d120ea40101278a7b9d04a55d9405e4cbf9796",
+      "filename": "0030-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+      "originPackage": "gcc",
+      "requestedByThisProfile": false
+    }
+  ],
+  "dispatch": "Root binds a clean reviewed HEAD/spec/review into the original UNIT6 outer by identity/path strings only; nice19, credential-free allowlist,600s child,570s work plus30s closure.",
+  "distributionAllowed": false,
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+      "filename": "gcc-15.2.0.tar.xz",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "expectedDownloadedByteSizes": null,
+  "failureDisposition": "Stop first access/rate/hash/path/size/format/deadline failure; no retry, remaining row or subsequent profile.",
+  "inputCount": 15,
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "eecc77e2a9cf956fd752693ad7f8ff8253a7bb557e00564bb488bbc1deac895e63104cc1182a0bdd700e440763f4a72e29876f560e13e4f5e6de2a1d9438c2f6",
+      "filename": "0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+      "path": "main/gcc/0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "2b09f90d9cb417170060c8ce198bd4aa2e4ef163286c8f24f6e6c5a673ae80f5a883b078b1a5dd5fa71bc1502e08c886687072694da039eb82baa1ea1948ac2c",
+      "filename": "0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+      "path": "main/gcc/0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0032-gdc-unconditionally-link-libgphobos-against-libucont.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "99c74242b6d79e6a814f1199b9fb0b56c6a43eb93e5d1a79b674cea750bb025363cdd1505d05cd2195a43c918831fa586c427556ee5bc826aa79cd82e7ee1c24",
+      "filename": "0033-druntime-link-against-libucontext-on-all-platforms.patch",
+      "path": "main/gcc/0033-druntime-link-against-libucontext-on-all-platforms.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0033-druntime-link-against-libucontext-on-all-platforms.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "4f8f7876bf8647cda47cbd2b145ff31efe2a7ac21c012c4134174f93482aad1fbab2592c66aacc3b05fccd1a694ff97511b794139db4aac719e243c114373240",
+      "filename": "0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+      "path": "main/gcc/0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "0069da1d8cb9adb9bab081a34fec680a9ebb1236e606a2497e4565e99bef434518a0f06474a9a1fdfa70811ed3da5d35ca95d267268328f2764bf41c50e924de",
+      "filename": "0035-libphobos-do-not-use-LFS64-symbols.patch",
+      "path": "main/gcc/0035-libphobos-do-not-use-LFS64-symbols.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0035-libphobos-do-not-use-LFS64-symbols.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "1cbe85b63ef13bdf2804bfd3173998a6e86752d8ffc09d4cc75a9ba80b98aec5a04efa732bce97a2f50a90c84b92c442ca8f6639841fe7d6618f928ea65916a6",
+      "filename": "0036-libgo-fix-lfs64-use.patch",
+      "path": "main/gcc/0036-libgo-fix-lfs64-use.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0036-libgo-fix-lfs64-use.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "98fcd5b893a1646edab961a5d00246151c47b449f8eca99c51f4026ffdb53f60b5b9f6426437c0a6411342da10db8983e20337a29cd46ed22b70e0478573ea30",
+      "filename": "0037-loongarch-disable-multilib-support.patch",
+      "path": "main/gcc/0037-loongarch-disable-multilib-support.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0037-loongarch-disable-multilib-support.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "1ad48e39dab351b7bb3e17d9b4b8b78e7de7c736e212638c9d6874b1dde0360dcfc85586c39f515fbd2a6d9910fedc4f0c6ad7ff652b10a5c288c47173671ec7",
+      "filename": "0038-static-PIE-ensure-static-reaches-the-linker.patch",
+      "path": "main/gcc/0038-static-PIE-ensure-static-reaches-the-linker.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0038-static-PIE-ensure-static-reaches-the-linker.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "9f4c3fa0d17cfcd72626bdbaf51992ff3018f878d673ab19b9056047ee2630b581e5a5a4d4857444f08ba9bcdb0fc94f90dcda6180816e39690d1652843f0d8a",
+      "filename": "0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+      "path": "main/gcc/0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "d166475e340c91bbb24cf257240aab37129b04f2609e5ce323b530ab83853a4c34c525e0072c15732717f1681db07e6b3b0a4d268720c31f460435ccf4c99b7f",
+      "filename": "0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+      "path": "main/gcc/0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c717764ef52c0226a23cbf434654cdefa6cbf38ec625648575d9143c5513b16d8914c25015db743033b8a46ac5b2c33ab75e1b67076128d67bb1319e5a83dd85",
+      "filename": "0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+      "path": "main/gcc/0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "5dd452a80c496a587a8826b04a4917045e4028631606e85cabd8e87e0460642d188a2156c4e0cf37a5d88e66ebd08a08393d48a6065045178c69eaba2edd063e",
+      "filename": "0042-libsanitizer-struct_sock_fprog_sz.patch",
+      "path": "main/gcc/0042-libsanitizer-struct_sock_fprog_sz.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0042-libsanitizer-struct_sock_fprog_sz.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "aff3b00b6244b361a5936ca37823cfde3aa6824ab1845a9c5c8b69bbd93d4bffc9b581802d1f365dcf834d042688068551fa27a181bcf85fe3aeea92afd306af",
+      "filename": "0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+      "path": "main/gcc/0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c3b64b05332bd4dd7fad3fff3cacd4f9de0512943f1548c6f1205fab1a74c83622024f30471805f57d625198cc32f647b32172914528fd5605d0bf61cb0c3ff1",
+      "filename": "0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+      "path": "main/gcc/0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "e91873055550eba051d9297bec5c6acd27abb9ee6ce8911cdd04b5faf37d77b6b2a7607ec588d2863f13f14b48af9398cb4ac42443d8567bfa5037dc6bd50404",
+      "filename": "0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+      "path": "main/gcc/0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    }
+  ],
+  "legalClearance": false,
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 15,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "maximumOriginalRequestCeiling": 30,
+  "minimumHostFreeBytes": 134217728,
+  "nativeBuildsOrGuestExecutions": 0,
+  "noLoadIdleOrOtherJobGate": true,
+  "originPackage": "gcc",
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "originalOuterConcreteBinding": "PENDING_NEW_SOURCE_FREEZE_AND_NEW_ATTRIBUTED_PEER_REVIEW",
+  "originalSourceAndResultFreezesChanged": false,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1",
+  "ownedStorageBytes": 67108864,
+  "owner": "/root/mac2_inventory",
+  "patchApplication": false,
+  "priorActualResultPeer": {
+    "bundleRecopied": false,
+    "disposition": "ALL_31_ORIGINAL_LOCAL_INPUT_RECORDS_CONSISTENT",
+    "manifest": {
+      "bytes": 2361,
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-result-review-ff770f81/closed/manifest.json",
+      "sha256": "57141ebe4baa05e31d8246bf4803e217f027d78477ca891143f2a304ecbb7798"
+    },
+    "newProfileApprovalClaimed": false,
+    "report": {
+      "bytes": 17259,
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-result-review-ff770f81/closed/baselayout-icu-node-result-review.json",
+      "sha256": "71b484789a314f28b67129b3a8414104d96e991712232e5cfdaa984eb415aa2f"
+    },
+    "reviewedResultCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+    "reviewer": "/root/quality_upstream"
+  },
+  "productAcceptance": false,
+  "profile": "gcc-02",
+  "qualification": "Require API ref/commit/path/base64/content SHA256/Git-blob and exact original recipe SHA512 before each row qualifies.",
+  "recipeReferenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+  "requestsMadeDuringPreparation": 0,
+  "reuseBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "schema": 1,
+  "securityBehaviorTests": false,
+  "securityClearance": false,
+  "signatureOperations": 0,
+  "sourceBase": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+  "sourceOrPatchEvaluation": false,
+  "sourceShellEvaluation": false,
+  "specificationSHA256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2",
+  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_AND_ROOT_DISPATCH",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0,
+  "transport": "Original sequential HTTPS GitLab file API at the exact immutable revision; no redirects, proxies, credentials, retries or alternates.",
+  "unresolvedAfterPotentialCustody": [
+    "Target-selected source/build/toolchain obligations and complete notices remain unproven.",
+    "Corresponding-source distribution and legal/product acceptance remain open."
+  ],
+  "vulnerabilityReproduction": false
+}

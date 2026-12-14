@@ -1,0 +1,77 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 5727,
+      "origin": {
+        "commit": "d6a2c16dba9d211e635344ec8a2045fffbfd54a5",
+        "gitBlobID": "fb15ebce9d2f444ba3198cbd870bad39ccf953c5"
+      },
+      "path": "docs/runtime/linux/four-profile-reference-controls-result-peer-20261209/four-profile-reference-controls-result-review.json",
+      "sha256": "d350d4b938146e8b736ff0ee4124ba78d4464627bd24465491d27e4b852e46d6"
+    },
+    {
+      "bytes": 420,
+      "origin": {
+        "commit": "d6a2c16dba9d211e635344ec8a2045fffbfd54a5",
+        "gitBlobID": "ed35bcd72c3a0aae9d72e3956bff440dd6feec0c"
+      },
+      "path": "docs/runtime/linux/four-profile-reference-controls-result-peer-20261209/manifest.json",
+      "sha256": "8e4cb9e4b1641aab8ea187e12846e731313bbefe61a71e40bef63487520f4f2b"
+    },
+    {
+      "bytes": 12220,
+      "origin": {
+        "commit": "d6a2c16dba9d211e635344ec8a2045fffbfd54a5",
+        "gitBlobID": "84727f8374c46dd9c2ef793d47444c59000db657"
+      },
+      "path": "docs/runtime/linux/four-profile-reference-controls-result-peer-20261209/outcome.json",
+      "sha256": "dbd5ae54e1511b767f01ee256cfcb655f1d0b1e737bddb197de5dd2739c3cea3"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "d350d4b938146e8b736ff0ee4124ba78d4464627bd24465491d27e4b852e46d6",
+  "independentReviewFiles": 1,
+  "independentReviewIncludedInSourceFiles": true,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+  "payloadBytes": 18367,
+  "payloadFiles": 3,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T17:18:34.767534+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadSafeResultAndIndependentPeerComplete": true,
+  "savedOutcome": {
+    "archiveReads": 0,
+    "cases": 4,
+    "checkpointGitCalls": 40,
+    "collectorMainCalls": 0,
+    "outcome": "PASS_ORIGINAL_REFERENCE_CONTROLS_ONLY",
+    "outerElapsedOriginalLexeme": "3.5149966249999998",
+    "referenceGitCalls": 56,
+    "requests": 0,
+    "runtimeOrGCPAcceptance": false,
+    "totalGitCalls": 96
+  },
+  "schema": 1,
+  "sourceCommit": "d6a2c16dba9d211e635344ec8a2045fffbfd54a5",
+  "sourceDirectParent": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+  "sourceFiles": 3,
+  "status": "FOUR_ORIGINAL_REFERENCE_CONTROLS_RESULT_PEER_RETAINED_NO_NEW_CUSTODY",
+  "unresolved": 29
+}

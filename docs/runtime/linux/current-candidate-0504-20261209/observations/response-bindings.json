@@ -1,0 +1,175 @@
+{
+  "responses": [
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/releases/latest",
+      "finishedUTC": "2026-12-09T05:04:40.030255+00:00",
+      "ghExit": 0,
+      "name": "kit-latest",
+      "rawResponse": {
+        "bytes": 2052,
+        "logicalRecord": "actual/kit-latest.stdout.json",
+        "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+      },
+      "rawResponsePublic": false,
+      "startedUTC": "2026-12-09T05:04:39.496209+00:00",
+      "stderr": {
+        "bytes": 0,
+        "logicalRecord": "actual/kit-latest.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/git/ref/tags/0.2.2026120804",
+      "finishedUTC": "2026-12-09T05:04:40.463546+00:00",
+      "ghExit": 0,
+      "name": "kit-0804-tag",
+      "rawResponse": {
+        "bytes": 384,
+        "logicalRecord": "actual/kit-0804-tag.stdout.json",
+        "sha256": "462d19bfcace7a9e9da8dfd1d52c7f8c28585fdc7170463262baa5d12597cc5b"
+      },
+      "rawResponsePublic": false,
+      "startedUTC": "2026-12-09T05:04:40.031654+00:00",
+      "stderr": {
+        "bytes": 0,
+        "logicalRecord": "actual/kit-0804-tag.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/git/ref/heads/main",
+      "finishedUTC": "2026-12-09T05:04:40.868620+00:00",
+      "ghExit": 0,
+      "name": "kit-main",
+      "rawResponse": {
+        "bytes": 354,
+        "logicalRecord": "actual/kit-main.stdout.json",
+        "sha256": "ba3b0eef89cf922aceed6a62e748dc21a432506dd2c70f2cf81a4b0eb8302fa1"
+      },
+      "rawResponsePublic": false,
+      "startedUTC": "2026-12-09T05:04:40.464846+00:00",
+      "stderr": {
+        "bytes": 0,
+        "logicalRecord": "actual/kit-main.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "endpoint": "repos/swipt-automation/SwiptermKit/releases/tags/binary.b5c4478e10b3",
+      "finishedUTC": "2026-12-09T05:04:41.274789+00:00",
+      "ghExit": 0,
+      "name": "kit-binary",
+      "rawResponse": {
+        "bytes": 5464,
+        "logicalRecord": "actual/kit-binary.stdout.json",
+        "sha256": "93d08fe326b632aa38fc2f6051cf376395eced01cdf1dcbb8dc462337520d36b"
+      },
+      "rawResponsePublic": false,
+      "startedUTC": "2026-12-09T05:04:40.869608+00:00",
+      "stderr": {
+        "bytes": 0,
+        "logicalRecord": "actual/kit-binary.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "endpoint": "repos/davidpovarsky/hanlin-ai/pulls/48",
+      "finishedUTC": "2026-12-09T05:04:41.785873+00:00",
+      "ghExit": 0,
+      "name": "own-pr48",
+      "rawResponse": {
+        "bytes": 24467,
+        "logicalRecord": "actual/own-pr48.stdout.json",
+        "sha256": "a60dc469279cc0c1a8f409756ba2d72d258bda7244d9e267bc2a7ade61104ec1"
+      },
+      "rawResponsePublic": false,
+      "startedUTC": "2026-12-09T05:04:41.276640+00:00",
+      "stderr": {
+        "bytes": 0,
+        "logicalRecord": "actual/own-pr48.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "endpoint": "repos/davidpovarsky/hanlin-ai/git/ref/heads/codex/hanlin-app160-original-host-20261208",
+      "finishedUTC": "2026-12-09T05:04:42.167985+00:00",
+      "ghExit": 0,
+      "name": "app160-base",
+      "rawResponse": {
+        "bytes": 473,
+        "logicalRecord": "actual/app160-base.stdout.json",
+        "sha256": "0f13f034f2c005cf24530e78dadfd861c9d7405b71a15615112fc980d88d146a"
+      },
+      "rawResponsePublic": false,
+      "startedUTC": "2026-12-09T05:04:41.787974+00:00",
+      "stderr": {
+        "bytes": 0,
+        "logicalRecord": "actual/app160-base.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "safeIdentityProjection": {
+    "binaryRelease": {
+      "artifactBodiesDownloadedOrRehashed": false,
+      "assets": [
+        {
+          "digest": "sha256:696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+          "id": 850511066,
+          "name": "LibSwipterm.xcframework.zip",
+          "size": 24422555
+        },
+        {
+          "digest": "sha256:b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+          "id": 850511068,
+          "name": "LibSwiptermKernel.xcframework.zip",
+          "size": 30842714
+        }
+      ],
+      "combinedAdvertisedAssetBytes": 55265269,
+      "id": 473751631,
+      "tag": "binary.b5c4478e10b3",
+      "targetCommitish": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+    },
+    "latestRelease": {
+      "id": 473751750,
+      "publishedAt": "2026-12-08T13:08:39Z",
+      "tag": "0.2.2026120804",
+      "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/473751750"
+    },
+    "ownPR": {
+      "baseSHA": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "bodyBytes": 7911,
+      "bodySHA256": "300a2e55bc9fa2d9a807be497c3f1754d5bd18897cc37e54507fc3f7613250f7",
+      "draft": true,
+      "fullRawBodyPublic": false,
+      "headSHA": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "merged": false,
+      "number": 48,
+      "state": "open"
+    },
+    "packageTag": {
+      "objectSHA": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "objectType": "commit",
+      "peeledLookupPerformed": false,
+      "ref": "refs/tags/0.2.2026120804"
+    },
+    "producerMain": {
+      "objectSHA": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "objectType": "commit",
+      "ref": "refs/heads/main"
+    },
+    "repositorySecretNames": {
+      "credentialMutation": false,
+      "distinctReturned": 14,
+      "organizationEnvironmentInheritanceOrEffectivePermissions": "NOT_ESTABLISHED",
+      "protectionReadNamePresent": false,
+      "rawNamesPublic": false,
+      "renovateNamePresent": false,
+      "reportedTotal": 14,
+      "secretValuesRead": false
+    }
+  },
+  "schema": 1,
+  "scope": "Raw responses remain private; exact body hashes and selected fields bind this new safe projection."
+}

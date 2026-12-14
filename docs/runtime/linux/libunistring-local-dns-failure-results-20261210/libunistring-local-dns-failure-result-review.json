@@ -1,0 +1,168 @@
+{
+  "accounting": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "acceptedRows": "239",
+    "newCustodyRows": "0",
+    "remainingRows": "27",
+    "rootOwnsAcceptancePersistenceAndPublication": true,
+    "totalRows": "266"
+  },
+  "actualOutcome": "FAILED_DNS_NAME_RESOLUTION",
+  "completedChecks": {
+    "actualEntryArgumentEnvironmentAndCWDMatch": true,
+    "allSelectedPrivateFieldsOmittedFromPublicProjection": true,
+    "collectorPlanReferencesPeerBoundOuterCommitAndAuthorizationJoins": true,
+    "exactOriginalNumberTokenStringMappings": 28,
+    "fixedOriginalHashesAndLengthsMatched": true,
+    "originalJSONNumericTokens": 256,
+    "originalNumericHelperRegionByteExact": {
+      "bytes": 1822,
+      "sha256": "80866091e967744f7f2e1b43aada5dbc648edbe9f222d9a91db6157ee316f393"
+    },
+    "publicTypedScalarMappings": 98,
+    "receiptIdentityMatchesExactOriginal": true,
+    "receiptStdoutNumericPairs": 16,
+    "receiptStdoutScalarPairs": 65,
+    "receiptStdoutSharedTypedEquality": true,
+    "sourceAuthenticationAttemptResponseOrderingConfirmedFromInertSource": true,
+    "twoSavedOwnedScopeAbsences": true
+  },
+  "conclusion": "The original local operation failed during its one connection/request attempt after completing the original seven-document reference authentication. No HTTP response or server-received GET is established, and no archive checksum, XZ/tar inspection, notice acceptance or custody addition resulted.",
+  "correctionRequested": false,
+  "decision": "NO_BLOCKING_SAVED_RESULT_FINDINGS",
+  "differentAuthor": true,
+  "findings": [],
+  "history": {
+    "noOriginalFileWritten": true,
+    "priorOperationAndPreparationFailuresPreserved": true,
+    "reviewerMetadataStops": 0
+  },
+  "kind": "IndependentLibunistringLocalSavedResultReview",
+  "limits": [
+    "The source peer and original plan contain historical NOT_RUN/null fields; their bytes are unchanged and they are not rewritten as current actual status.",
+    "The native import receipt establishes a finite prior object/reference operation, not a complete historical object store; this peer did not repeat it.",
+    "The DNS exception does not establish permanent service unavailability, network policy causation or future access.",
+    "The closure establishes two observations of only the owned leader and group.",
+    "The R2 authorization is a saved policy/admission record, not a fresh capacity or continuous quota claim. The earlier helper failure is preserved by its authorization flag and root attribution, not newly replayed.",
+    "No source custody, legal, product, TestFlight, native performance or Mac interpreter acceptance follows from this failed archive operation."
+  ],
+  "originalIdentities": [
+    {
+      "bytes": "3341",
+      "role": "receipt",
+      "sha256": "50ac4bf8dd08b3ad3f6cab58b9d5289689c066128ac2e84d47edf8e7eba6433b"
+    },
+    {
+      "bytes": "2205",
+      "role": "outer",
+      "sha256": "674bf3254e7610b0dfbeac40d3d2d00d17c630669a8b0e0b2d27ccf152d22352"
+    },
+    {
+      "bytes": "3173",
+      "role": "stdout",
+      "sha256": "7bde24ca29e149f2c2232239d56970681d9466d43bf4df6cd475456745653719"
+    },
+    {
+      "bytes": "0",
+      "role": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": "605",
+      "role": "closure",
+      "sha256": "fb4fc71ee55a197f64d5ef415065533b18e1a635c81304e66ddb5213ac2761d9"
+    },
+    {
+      "bytes": "2136",
+      "role": "authorization",
+      "sha256": "12f01adb2e62e16baa79ea957d3f442141a222acd9f2b7cfe779bcc7a5f43546"
+    },
+    {
+      "bytes": "1153",
+      "role": "root-dispatch",
+      "sha256": "b707ae3f0228e4ef947555d04eb9bf7038981ba8f1aad8d185012fa155101735"
+    },
+    {
+      "bytes": "3472",
+      "role": "native-import",
+      "sha256": "94ea0c87e1ac377c43c025d9e49c4487e79f799b2342d998f62a0f8af24c400f"
+    },
+    {
+      "bytes": "1249",
+      "role": "outer-binding",
+      "sha256": "bf6b9041c3c29ba500802e8b7b6f8ee14318e0e5390387680cbcbd8699d9a3c1"
+    },
+    {
+      "bytes": "12392",
+      "role": "source-peer",
+      "sha256": "6f25dcef26abaa474c04963b6aa006de4915eaf6b0f645e24a94f49015ce7bb1"
+    },
+    {
+      "bytes": "8737",
+      "role": "plan",
+      "sha256": "6db0c1aff32424e81dbf6124037f5e6db84cc3ced2c00e2c75bea927bb3526b4"
+    },
+    {
+      "bytes": "2780",
+      "role": "references",
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    {
+      "bytes": "9392",
+      "role": "entry",
+      "sha256": "5aba2884859d4f97191d4206fdd97755dacdd8f2e2af198df21d7ff29a40bcb1"
+    },
+    {
+      "bytes": "34893",
+      "role": "collector-source",
+      "sha256": "a9e4cb411edc9d41dedbec75b85e96b20a62a09f851d9702ae04d2aeace61304"
+    },
+    {
+      "bytes": "4699",
+      "role": "bound-outer-source",
+      "sha256": "76737eb13bd04527bd79af37de1fd034e842650d0dcc05a3c4649589397bcf17"
+    }
+  ],
+  "primaryFacts": {
+    "HTTPResponse": "NOT_OBSERVED",
+    "attemptCountToken": "1",
+    "collectorElapsedSecondsToken": "0.06573642400326207",
+    "naturalExitCodeToken": "1",
+    "newCustodyRowsToken": "0",
+    "outerElapsedSecondsToken": "0.16463546399609186",
+    "referenceDocumentsToken": "7",
+    "serverReceiptOfGET": "NOT_ESTABLISHED",
+    "sourceCommit": "77d865029d7942cb648a92ab961a378f63974862",
+    "sourceCustodyQualified": false,
+    "sourcePeerSHA256": "6f25dcef26abaa474c04963b6aa006de4915eaf6b0f645e24a94f49015ce7bb1",
+    "workElapsedSecondsToken": "0.0655469090124825"
+  },
+  "proof": {
+    "bytes": 17261,
+    "sha256": "2b2a4afa5aa799b6e9d103167915f44d75f2b9772088f781640a3002e287894a"
+  },
+  "publicOutcome": {
+    "bytes": 9366,
+    "sha256": "f9a21fcf42e0fe3e0f48f7d40ec659fc251c2ef785deaead3f0efe3a96ab5648"
+  },
+  "publicProvenance": {
+    "bytes": 42093,
+    "sha256": "4ca7f546fa533645383a18b87d116fad77dae80a8132ef33308b779a11ce3dfe"
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "GitCalls": 0,
+    "HTTPCalls": 0,
+    "actualHost": "Isolated local Linux, not shared GCP or Mac",
+    "archiveOrPayloadReads": 0,
+    "canonicalMutations": 0,
+    "liveResourceOrProcessQueries": 0,
+    "originalActualReplayed": false,
+    "originalSavedRecordsOnly": true,
+    "targetImports": 0,
+    "targetTests": 0
+  },
+  "state": "CLOSED_SAVED_DATA_ONLY_PEER"
+}

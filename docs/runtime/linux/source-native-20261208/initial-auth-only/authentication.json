@@ -1,0 +1,102 @@
+{
+  "apiEvidence": {
+    "guest": {
+      "sha256": "e776178d0d90dafe751f4fceb260b130d3e0dfd29d940fdfa8ca4ad8e1218584",
+      "sizeBytes": 744
+    },
+    "jobs": {
+      "sha256": "61e8b62184cebb7d2de97f5bad5cae0a7a83c83e4aa1bb4d36683867c7d7b40a",
+      "sizeBytes": 12723
+    },
+    "kernel": {
+      "sha256": "dd4db739471760c59e05216ca88a93e1662625511d2831ecaf887163b15fc39d",
+      "sizeBytes": 746
+    },
+    "run": {
+      "sha256": "fa39190b9696e8b2cb192211d75a2d991c47434f819575b231236e07adb61001",
+      "sizeBytes": 13301
+    },
+    "source": {
+      "sha256": "fab041a99b3e0cd9cc35b2ed37e98921ce1e30d3c79d9a0957227a8227055333",
+      "sizeBytes": 2455
+    }
+  },
+  "authenticatedAt": "2026-12-08T13:03:58.896706+00:00",
+  "containers": {
+    "guest": {
+      "container": {
+        "sha256": "168962815c862e750a184c9cc1027afea77dfa037f8f6303f3ab109ab1e55aa1",
+        "sizeBytes": 23389794
+      },
+      "outputs": {
+        "build/initramfs.cpio.gz": {
+          "sha256": "a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc",
+          "sizeBytes": 2536836
+        }
+      },
+      "receipt": {
+        "sha256": "d210521e365550562b7d5e1b424b836b7dd7632b2e6e658a860f8993fa48c1b4",
+        "sizeBytes": 2598
+      },
+      "sourceArchive": {
+        "sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c",
+        "sizeBytes": 882737
+      }
+    },
+    "kernel": {
+      "container": {
+        "sha256": "8b9253289a70966e56dc20856ddcde92c5a7b7a02d62911c70919ee703cd9b3c",
+        "sizeBytes": 293740302
+      },
+      "outputs": {
+        "build/asm/host.h": {
+          "sha256": "b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+          "sizeBytes": 5085
+        },
+        "build/modules.cpio": {
+          "sha256": "35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+          "sizeBytes": 241204
+        },
+        "build/vmlinux": {
+          "sha256": "055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+          "sizeBytes": 33462464
+        }
+      },
+      "receipt": {
+        "sha256": "69d0f74ec1f7b97f75b56d2ec973409e5d0a1385870ac49eac4f157bd55150e3",
+        "sizeBytes": 2331
+      },
+      "sourceArchive": {
+        "sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c",
+        "sizeBytes": 882737
+      }
+    }
+  },
+  "distributionAllowed": false,
+  "execution": {
+    "controllerHelperSHA256": "7caeb09514e4577e89778f81529446cdb2d12221d27ddb07074ae74989c4c8f3",
+    "controllerRevision": "ffd421220e7f14631ad9a37c6d1ab3852cd03143",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-ci3-ff770f81-20261208"
+  },
+  "origin": {
+    "attempt": 1,
+    "headSHA": "8b216ed048007724a4cb7e9acf5a9ac0a92b2c70",
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": 48054994062,
+    "workflowID": 423297153,
+    "workflowPath": ".github/workflows/check-runtime-dependency-updates.yml"
+  },
+  "originalGitHubWorkflowPassed": false,
+  "originalWorkflowConclusion": "failure",
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "sourceTree": "2e8e60d143ae66a0cd255762d8d5aa9190b41cca",
+  "specification": {
+    "sha256": "4411cecabb0e8dacd2f43b09aa3ea72e0f96975e43e77088d42b1d385783e41d",
+    "sizeBytes": 1191
+  },
+  "status": "AUTHENTICATED",
+  "trust": "GitHub HTTPS API digests and exact Git source; no independent signed provenance attestation is claimed"
+}

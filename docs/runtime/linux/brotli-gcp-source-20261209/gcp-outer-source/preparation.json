@@ -1,0 +1,33 @@
+{
+  "actualOperationAuthorized": false,
+  "assignedFinalLiteralReview": "PENDING",
+  "historicalPendingPreparationUnchanged": true,
+  "outer": {
+    "bytes": 4504,
+    "gitBlobID": "56322a57db888c346cae1f1b96976b68e385b9b8",
+    "sha256": "0a79bdb2d04838165be15c35c9ffd857a73853202bce050fffd94669d52a9d01"
+  },
+  "profile": "brotli",
+  "profileSourcePeer": {
+    "bytes": 27450,
+    "copiedHere": false,
+    "filename": "brotli-gcp-source-review.json",
+    "futureGCPTargetUnchangedAndNotStaged": true,
+    "manifestSHA256": "7d29190f48679af2da6c4d346dbf10df4469e87c3173e65166e638a76bd85b2a",
+    "reviewIsSourceOnlyNotExecutionAuthorization": true,
+    "sha256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8",
+    "state": "CLOSED_INDEPENDENT_SOURCE_PEER"
+  },
+  "rootSoleDispatcher": true,
+  "sameAuthorAsProfileNoSelfReviewClaim": true,
+  "schema": 1,
+  "sourceCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+  "state": "FROZEN_SOURCE_ONLY_PROFILE_PEER_BOUND_FINAL_LITERAL_PEER_PENDING",
+  "structuralPeer": {
+    "bytes": 16550,
+    "copiedHere": false,
+    "manifestSHA256": "e488ca58f623d89a6d779183147a9a27d4274c769d83c2ad9fb49f46e9de268f",
+    "scope": "Independent structural review of exact preserved pending outers. This new successor still needs the assigned final two-site binding review.",
+    "sha256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+  }
+}

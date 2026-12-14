@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "scope": "Review reader transport truncation only; original result unchanged.",
+  "originalObservation": "frozen-result-text-and-git-custody.json",
+  "remoteExecutionReturnCode": 0,
+  "remoteExecutionCompleted": true,
+  "truncation": {
+    "response_truncated": true,
+    "original_bytes": 222212,
+    "delivered_bytes": 124306,
+    "continuation_available": false
+  },
+  "localJSONParseError": "Invalid control character at line 1 column 68215 (char 68214)",
+  "correction": "Retain original truncated response and read bounded frozen text metadata/slices only; no native, resolver, process, cache, archive or job replay."
+}
+

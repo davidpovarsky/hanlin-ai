@@ -1,0 +1,111 @@
+{
+  "actualRequests": 0,
+  "archivePayloadOperations": 0,
+  "collectorExecuted": false,
+  "files": [
+    {
+      "bytes": 3410,
+      "path": "README.md",
+      "sha256": "05fcc022f2cf7fb33ce2887059d5680eca2f4d083525f2091961362e796b1801"
+    },
+    {
+      "bytes": 5341,
+      "path": "batch-plan.json",
+      "sha256": "20045109fca21f5f5f15c6a7afc10307e0d4d697c5cb6abe48538e00cb9035a4"
+    },
+    {
+      "bytes": 16931,
+      "path": "cumulative-custody-binding.json",
+      "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+    },
+    {
+      "bytes": 30263,
+      "path": "npm/collect_support.py",
+      "sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79"
+    },
+    {
+      "bytes": 11142,
+      "path": "npm/collector-delta.patch",
+      "sha256": "c2134cc61fe846dd29e7050fc119995b6c59402dbe8336fd148e89460d3a0e18"
+    },
+    {
+      "bytes": 5094,
+      "path": "npm/plan.json",
+      "sha256": "3dacbc286df83fc8bcedca9df598bae9d8be9a6f7aa92257c4737be20937af1d"
+    },
+    {
+      "bytes": 2222,
+      "path": "npm/reference-bindings.json",
+      "sha256": "a076d343c3d2ab1e457baffd208562eef70c45011c3cdaea0a8d337d1d29dcde"
+    },
+    {
+      "bytes": 1238,
+      "path": "npm/reuse-analysis.json",
+      "sha256": "0938424741a16a0e90e644f0496d8f68316258a4abc0aa0a5048390be70bd637"
+    },
+    {
+      "bytes": 4085,
+      "path": "npm/source-scope.json",
+      "sha256": "d1a69dddbc035ac3656a9fa1fc0946611328272a67e305752d5f5bad8805336b"
+    },
+    {
+      "bytes": 1767,
+      "path": "npm/specification.json",
+      "sha256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+    },
+    {
+      "bytes": 2456,
+      "path": "outer-preparation.json",
+      "sha256": "2fe681748eb886508ce074cea0f1660c0b3261560c355e096084255e82d80071"
+    },
+    {
+      "bytes": 1978,
+      "path": "preparation.json",
+      "sha256": "fcc2416b785a04621e06c2e286c9e1844b8305ccddf781a507b4d21dca3b8b8e"
+    },
+    {
+      "bytes": 31141,
+      "path": "prepare_profiles.py",
+      "sha256": "86fe99f7afcc61e8e57a272bcecb588493d439478ae16dd8e77a5f443b82c813"
+    },
+    {
+      "bytes": 30282,
+      "path": "py3-pip/collect_support.py",
+      "sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb"
+    },
+    {
+      "bytes": 11164,
+      "path": "py3-pip/collector-delta.patch",
+      "sha256": "42946002bc0b9a8080da524c76c85f4f64bccc4a9efb018ad30adc0784eaad85"
+    },
+    {
+      "bytes": 4594,
+      "path": "py3-pip/plan.json",
+      "sha256": "7d19858d2b561fc16a6216978e6c1cb9f0e4c83799f9c664ae914e34e2923602"
+    },
+    {
+      "bytes": 2218,
+      "path": "py3-pip/reference-bindings.json",
+      "sha256": "09d5b7f6aa011a9a8fae5dac32a5cbe4e40c9b88c34879b1438e4c9f35fd6374"
+    },
+    {
+      "bytes": 1238,
+      "path": "py3-pip/reuse-analysis.json",
+      "sha256": "9c701f8791709f103be6532f42f482990cf7e88f1b4b50804cc1b230736b6537"
+    },
+    {
+      "bytes": 3441,
+      "path": "py3-pip/source-scope.json",
+      "sha256": "2209437df7d80095ac9a30d93b200af15fabf867d0b3c2ffe48c45bc1a6dec7d"
+    },
+    {
+      "bytes": 1263,
+      "path": "py3-pip/specification.json",
+      "sha256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+    }
+  ],
+  "purpose": "Source-only exact three unresolved npm/pip local inputs",
+  "schema": 1,
+  "sourceBase": "964d79ac701676fb11605236c7fb8b24806e3b09",
+  "testsExecuted": 0
+}

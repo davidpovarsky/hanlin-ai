@@ -1,0 +1,122 @@
+[
+  {
+    "path": ".github/dependabot.yml",
+    "bytes": 209,
+    "sha256": "e2a4f00ce143f9b79140d89ac6c7b2cdd77e8c19fe03cdaee312a4527ade9bfe"
+  },
+  {
+    "path": ".github/workflows/static-analysis.yml",
+    "bytes": 754,
+    "sha256": "1bc1f5db328a012788459cc27192f54ac6411ea7c7b420ee63e62f0204266506"
+  },
+  {
+    "path": ".github/workflows/test.yml",
+    "bytes": 688,
+    "sha256": "73946984154a6a5f08901e2878a8eabadba299bb58b6809965088ca181118dd5"
+  },
+  {
+    "path": ".golangci.yml",
+    "bytes": 257,
+    "sha256": "dae5738a6fcbe14611d26b89935b444044436506ca4511d6a6bfdbef2b76adcb"
+  },
+  {
+    "path": "CHANGELOG.md",
+    "bytes": 3868,
+    "sha256": "0e2e511e23f6d6e76814a8f338801d83b3c3e1a063ff645d333890272f0fffe7"
+  },
+  {
+    "path": "LICENSE.md",
+    "bytes": 1070,
+    "sha256": "7ac20f598f63dfd35c7c6c3844073af0bebfa436cfe58b91af9ac17cd727ea42"
+  },
+  {
+    "path": "README.md",
+    "bytes": 1390,
+    "sha256": "13e9dd6f40e11052371ac17da21279c9f8b1eac969223dd1f1181c1b7650ddb8"
+  },
+  {
+    "path": "accept.go",
+    "bytes": 496,
+    "sha256": "d07e21a3a1faa598a0d9976b79b015c5daae48b91ea227e8821bc2b518bde160"
+  },
+  {
+    "path": "accept4.go",
+    "bytes": 254,
+    "sha256": "f536f6228c36911ae5c6d2a2041fa578d2dd5c4968ffd381233ac4efacf11523"
+  },
+  {
+    "path": "conn.go",
+    "bytes": 28735,
+    "sha256": "590a56fb7b6bbfe7b3f29299f1db5998c74acccbd2e956541bb4f00e937e750b"
+  },
+  {
+    "path": "conn_linux.go",
+    "bytes": 3713,
+    "sha256": "cd98d99f26b8838209db10b0a692fe41cabd75678d468f120c986e2d971e6079"
+  },
+  {
+    "path": "conn_linux_test.go",
+    "bytes": 5638,
+    "sha256": "816f0a69925a4b18d9c700694fd6cfa4a29a46224e24636f56062fe88b485618"
+  },
+  {
+    "path": "conn_test.go",
+    "bytes": 13537,
+    "sha256": "197d8f54922cd611aebefbbe2af87b2034535df1e464dd42af2930a37176ea3e"
+  },
+  {
+    "path": "doc.go",
+    "bytes": 690,
+    "sha256": "d6e89ffc9039741b3ac49099b3aa8bcd96b2e146dcd67fb0593bb7bd501aa443"
+  },
+  {
+    "path": "export_linux_test.go",
+    "bytes": 311,
+    "sha256": "7c4c3cd80edd5aba6b523be2a9576cf22b0be2ed2d62cfb3eab2a5ed59d797f9"
+  },
+  {
+    "path": "go.mod",
+    "bytes": 170,
+    "sha256": "7b2e411d7e8c51d3d06545aabc5eaf336b3801b51b5c3492a6d6490eea513799"
+  },
+  {
+    "path": "go.sum",
+    "bytes": 628,
+    "sha256": "0c5105d100de0eaa5a1b65f67383f44631c605594121a724b21d5e1811609849"
+  },
+  {
+    "path": "internal/sockettest/sockettest.go",
+    "bytes": 5784,
+    "sha256": "53e0ffc6fbddf4b5d0d0e0723ae219f9b3e400dba5cefe4ac57d28f860c1fa27"
+  },
+  {
+    "path": "netns_linux.go",
+    "bytes": 4013,
+    "sha256": "78932fc63dfbe53fd6a5da5fe716835cc31b38b763bfaa323f1ce8fe7ae5d81f"
+  },
+  {
+    "path": "netns_others.go",
+    "bytes": 304,
+    "sha256": "a969f755a1abbd44e418c01251f888524bae5b0a7e7292338d907148dd7b7606"
+  },
+  {
+    "path": "setbuffer_linux.go",
+    "bytes": 635,
+    "sha256": "1b030a08b4c7cbbfca67d796f80ba3ba49fdee0e437903b4e883f068a308b351"
+  },
+  {
+    "path": "setbuffer_others.go",
+    "bytes": 433,
+    "sha256": "eacf2132eb6f8cca8371713ce884f73230a8377260a91386bff87017ff8ed905"
+  },
+  {
+    "path": "typ_cloexec_nonblock.go",
+    "bytes": 225,
+    "sha256": "da1bcb37e30b530014812bd63cb370b1b17e6eb2f82e61780d082ffaf00962b6"
+  },
+  {
+    "path": "typ_none.go",
+    "bytes": 184,
+    "sha256": "384886bb28e87b57d4ce384cddc3fd5b436163d09222baffdb726937361e97a2"
+  }
+]

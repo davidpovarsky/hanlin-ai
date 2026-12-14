@@ -1,0 +1,95 @@
+{
+  "behavioralExecutions": 1,
+  "compilerExecutions": 1,
+  "consumedModules": [
+    {
+      "extractedPath": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/github.com/sagernet/sing@v0.9.7-0.20261110095940-27b73774b240",
+      "filesCompared": 349,
+      "h1": "h1:VtsWVLrPqf1brgvW4pwNxmROSitei/2OrFNsOHQ3/o8=",
+      "memberHashListingSHA256": "56db1654bacfa9fd5bae0bd6e29c0dc6644e4a2b5e8bfd8eac536c387437fe8f",
+      "module": "github.com/sagernet/sing",
+      "version": "v0.9.7-0.20261110095940-27b73774b240",
+      "zipSHA256": "872f8634f37893d4a5e79925a559fa627e606bf4b54cd5c70b710dcaceb5e524"
+    },
+    {
+      "extractedPath": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/github.com/sagernet/sing-tun@v0.9.7-0.20261208115507-8bea429fe24d",
+      "filesCompared": 260,
+      "h1": "h1:xIIlfic1gHirce0P8e0/G+k6H5dijMopTF+hf8apN+c=",
+      "memberHashListingSHA256": "c482257e27358078ab71ed0ff1ed3f1be93a1f97628cca294c5fa17fc6a937e7",
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d",
+      "zipSHA256": "cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a"
+    },
+    {
+      "extractedPath": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/golang.org/x/sys@v0.47.0",
+      "filesCompared": 549,
+      "h1": "h1:o7XGOvZQCADBQQ4Y7VNq2dRWQR7JmOUW8Kxx4ZsNgWs=",
+      "memberHashListingSHA256": "a3b5c63af6500800c1410e18ed536ad9d456411ec998e516f0ac71e19b0d816b",
+      "module": "golang.org/x/sys",
+      "version": "v0.47.0",
+      "zipSHA256": "cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b"
+    },
+    {
+      "extractedPath": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/github.com/google/btree@v1.1.3",
+      "filesCompared": 9,
+      "h1": "h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=",
+      "memberHashListingSHA256": "095a502636200b855bcf17865477ef66bbf572da1808023cbdb974ec57319728",
+      "module": "github.com/google/btree",
+      "version": "v1.1.3",
+      "zipSHA256": "11b736bc8252b52fecdf346d3707ccf3a2b6d458ba21b4f843616fc12eeb30b2"
+    },
+    {
+      "extractedPath": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/go4.org/netipx@v0.0.0-20231129151722-fdeea329fbba",
+      "filesCompared": 18,
+      "h1": "h1:0b9z3AuHCjxk0x/opv64kcgZLBseWJUpBw5I82+2U4M=",
+      "memberHashListingSHA256": "d1bf73dc0b870a3c64d31fe8a6feb891c8192c1b1e589529070e48f36fb65383",
+      "module": "go4.org/netipx",
+      "version": "v0.0.0-20231129151722-fdeea329fbba",
+      "zipSHA256": "e15f57de368c92b826010181906f26112ba3a0d7fde7d94c8a8c60c525dc4044"
+    },
+    {
+      "extractedPath": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules/golang.org/x/net@v0.57.0",
+      "filesCompared": 864,
+      "h1": "h1:K5+3DljvIuDG9/Jv9rvyMywYNFCQ9RSUY6OOTTkT+tE=",
+      "memberHashListingSHA256": "2b9fb70e58ef22e0c6f7f26ff6bbf2332c18345090f5149463a38e4d3913fad1",
+      "module": "golang.org/x/net",
+      "version": "v0.57.0",
+      "zipSHA256": "f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80"
+    }
+  ],
+  "controllerRevision": "cc9fa3d4fd4ac0d88b0cd639fe3f0299a8daae58",
+  "distributionAllowed": false,
+  "expandedSourceBytesCompared": 21961197,
+  "handlerPortWiringVerified": false,
+  "moduleVerifyLimitation": "First attempt lacked authenticated old transitive metadata; the metadata-only retry reached 18 unused seeded ZIPs without Go-generated ziphash cache markers. This closeout directly verified all six extracted module trees and their current original go.sum h1 values; it does not relabel either go mod verify command as passed.",
+  "moduleVerifyStatus": "FAILED_RETAINED",
+  "moduleZIPsRehashed": 24,
+  "networkDeviceOperationsRequested": 0,
+  "networkFetchesEnabled": false,
+  "networkSyscallsInstrumented": false,
+  "originalSummarySHA256": "0dd4329e0a40ad59fefb9e023bfda0e14918438cf1c802f6dd62f9f745d6ad89",
+  "originalSummaryStatus": "FAILED",
+  "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "physicalDeviceAcceptance": false,
+  "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "productAcceptance": false,
+  "rawTestSHA256": "aacd9520edc4fd11bed1baafd3dc598bec085443dca78b912bc5e29b9fd37567",
+  "recordedAt": "2026-12-08T14:36:34.388970+00:00",
+  "runnerSHA256": "39790a6a239e8c50421ba34ab8c62176b1264e33159974c55b44f3e78b585906",
+  "sampledFreeDiskMinBytes": 15522729984,
+  "sampledOwnedRSSMaxBytes": 264552448,
+  "sampledOwnedStorageMaxBytes": 358350848,
+  "schema": 1,
+  "status": "BEHAVIOR_AND_CONSUMED_SOURCE_VERIFIED",
+  "subtests": 82,
+  "swiftOptionPropagationVerified": false,
+  "testBinary": {
+    "bytes": 7104338,
+    "sha256": "e5e4540ca3c700ee81b9af6a80d2c3487064d63508ed4aad65a6429a575bc0eb"
+  },
+  "testReplaysDuringCloseout": 0,
+  "testRunEvents": 94,
+  "topLevelGroups": 12,
+  "verifierSHA256": "abffc4fe04a11707006b10d8802eb42a8c1b56951e03d88fc993bec7a02fc667",
+  "vmmBuilds": 0
+}

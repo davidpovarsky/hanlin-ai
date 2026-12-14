@@ -1,0 +1,67 @@
+{
+  "acceptedRowsAdded": 0,
+  "candidateRowsPendingReview": 0,
+  "files": [
+    {
+      "bytes": 1665,
+      "path": "README.md",
+      "sha256": "ca12a954b95c4ac7ff956f30d8c64ba09e023f6406f5697463e0960318617aa7"
+    },
+    {
+      "bytes": 5297,
+      "path": "canonical-references.json",
+      "sha256": "bc8c3b1901bc3be81e30c0f4f834894b2964873a460bbbc07fde2304e2773767"
+    },
+    {
+      "bytes": 2432,
+      "path": "closure.json",
+      "sha256": "d67ec7dc4ca0a7086e2c8d60be15a0b4e661504922c396c3776221c454aa2256"
+    },
+    {
+      "bytes": 2021,
+      "path": "ledger-delta.json",
+      "sha256": "4f8b2d62456c5c374056cdbd961c7f1d2ecc6557ebb07acd63caaffa5d11571f"
+    },
+    {
+      "bytes": 5939,
+      "path": "private-record-identities.json",
+      "sha256": "55b6acaf3e63fb77a4ecb9a21f1749d2cfe36f7ddd8fb5357413bcbfeb437c37"
+    },
+    {
+      "bytes": 66221,
+      "path": "projection-correspondence.json",
+      "sha256": "777b5072f45fcd5d037d4b227d67699609ce55f0006a68c46e0be610d30cf443"
+    },
+    {
+      "bytes": 1529,
+      "path": "projections/authorization.json",
+      "sha256": "bfa9da59eaa2ff155f13325303807eb284149da0e4ad6d3aab3413f92755f9de"
+    },
+    {
+      "bytes": 812,
+      "path": "projections/outer.json",
+      "sha256": "9f36c6c8e31a1b17d4a4d16f03d180caa4e45a7d2d97a54b2ba58b4a2721436c"
+    },
+    {
+      "bytes": 6288,
+      "path": "projections/receipt.json",
+      "sha256": "2f6f10c13d121a69eba169747cfaf1472f785f6539ca4965d01660281d1a39f2"
+    },
+    {
+      "bytes": 2444,
+      "path": "projections/root-closeout.json",
+      "sha256": "160aa6cc72af32481d65d0be9dbc68b071fa742b7a323e86be07f872fbb93907"
+    },
+    {
+      "bytes": 236,
+      "path": "projections/terminal.json",
+      "sha256": "2fa3c7ffe10511d7b4c2e5cd1e7f23df5e4ca11af178696dbfd55c107434f597"
+    }
+  ],
+  "frozenResultBaseCommit": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+  "payloadBytes": 94884,
+  "payloadFiles": 11,
+  "schema": 1,
+  "scope": "Safe original Node.js archive declared-size refusal result only; all raw operational records excluded.",
+  "sourceCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa"
+}

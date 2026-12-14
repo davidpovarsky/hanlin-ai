@@ -1,0 +1,2895 @@
+{
+  "stage": "red",
+  "tests_run": 9,
+  "scenarios_run": 32,
+  "failures": 5,
+  "errors": 0,
+  "skips": 0,
+  "failure_tests": [
+    "__main__.PrivacyControls.test_nghttp2_diagnostic_raw_value_omitted",
+    "__main__.PrivacyControls.test_xz_gcp_raw_value_omitted",
+    "__main__.PrivacyControls.test_xz_mac_raw_value_omitted",
+    "__main__.PrivacyControls.test_zstd_gcp_raw_value_omitted",
+    "__main__.PrivacyControls.test_zstd_mac_raw_value_omitted"
+  ],
+  "error_tests": [],
+  "elapsed_seconds": 0.2796891730031348,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_manifest_sha256": "cc1996d841ba27854e2cc0f81464bd1cd2b22c48d01dc305c5c7099bb43fb554",
+  "runner_sha256": "5245ccb926e5853fa00b9333106c50b708a0d67272f0e66f6584d0e8e8977263",
+  "actual_network_attempts": [],
+  "actual_process_attempts": [],
+  "collect_invoked": true,
+  "main_invoked": false,
+  "reference_authentication": "CONTROLLED_STUB_NOT_ACCEPTED",
+  "actual_HTTP_transport": "NOT_RUN",
+  "source_custody": "NOT_CLAIMED",
+  "native_physical_testflight": "NOT_RUN",
+  "scenarios": [
+    {
+      "profile": "nghttp2",
+      "scenario": "private-location",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": null,
+      "receipt_status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/01-nghttp2-private-location/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/01-nghttp2-private-location/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/01-nghttp2-private-location/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/01-nghttp2-private-location/output/location-evidence.private.json",
+          "bytes": 705,
+          "sha256": "d6dd38481e4ceb99e06ba781729ac01430b61a41e766c439c7ecca30857cf732",
+          "contains_synthetic_location_marker": true
+        },
+        {
+          "path": "evidence/red/cases/01-nghttp2-private-location/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/01-nghttp2-private-location/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/01-nghttp2-private-location/receipt-object.synthetic.json",
+          "bytes": 1623,
+          "sha256": "2d274f3138626ddfa1e7944395b0820dcf6ea7fb74cde0e661678bd5a0ebabc4",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "private-location",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location is outside the exact fixed policy"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/02-xz_gcp-private-location/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/02-xz_gcp-private-location/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/02-xz_gcp-private-location/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/02-xz_gcp-private-location/output/http-hop-trace.private.json",
+          "bytes": 1352,
+          "sha256": "7f34dc941e7cfcc61b332f602ae5b892f7744da189d2d408e46d472af54f99c8",
+          "contains_synthetic_location_marker": true
+        },
+        {
+          "path": "evidence/red/cases/02-xz_gcp-private-location/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/02-xz_gcp-private-location/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/02-xz_gcp-private-location/receipt-object.synthetic.json",
+          "bytes": 1828,
+          "sha256": "f1c07e98b45254cdbe68f9e4508030e4d442cf82479e0fc37cc89d4fae397d66",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_mac",
+      "scenario": "private-location",
+      "source_sha256": "956a230e5059f81e5b7cdb46f706bb0bfd5e64071610907292607f9d1a179c5d",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location is outside the exact fixed policy"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/03-xz_mac-private-location/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/03-xz_mac-private-location/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/03-xz_mac-private-location/output/frozen-plan.json",
+          "bytes": 9138,
+          "sha256": "f674e2fc210d920c19414ccc3a41e1fce9ab27a955a0f960acec8714c309b54b",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/03-xz_mac-private-location/output/http-hop-trace.private.json",
+          "bytes": 1352,
+          "sha256": "cc181f4677dcde4ad2b5fa37f0f4861eade540914042e9c213683615899ca9e9",
+          "contains_synthetic_location_marker": true
+        },
+        {
+          "path": "evidence/red/cases/03-xz_mac-private-location/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/03-xz_mac-private-location/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/03-xz_mac-private-location/receipt-object.synthetic.json",
+          "bytes": 1828,
+          "sha256": "ab611f017219eca564ef6a776d02b6d712fff6572eda44674860e2e1341fb4e2",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "private-location",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location is outside the exact fixed policy"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/04-zstd_gcp-private-location/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/04-zstd_gcp-private-location/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/04-zstd_gcp-private-location/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/04-zstd_gcp-private-location/output/http-hop-trace.private.json",
+          "bytes": 1352,
+          "sha256": "72b319fb18751a00be45baed523e8e1a4e5413263365c4843f12d735cd9c071c",
+          "contains_synthetic_location_marker": true
+        },
+        {
+          "path": "evidence/red/cases/04-zstd_gcp-private-location/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/04-zstd_gcp-private-location/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/04-zstd_gcp-private-location/receipt-object.synthetic.json",
+          "bytes": 1828,
+          "sha256": "fd9ab60ed00a13f8999c502e5f35ad6a8ee1d0969896191cff1d036baf5004cc",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_mac",
+      "scenario": "private-location",
+      "source_sha256": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location is outside the exact fixed policy"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/05-zstd_mac-private-location/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/05-zstd_mac-private-location/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/05-zstd_mac-private-location/output/frozen-plan.json",
+          "bytes": 10086,
+          "sha256": "87e60dc2e69d8f9093b618ad82e1f1878e460da06ad1f601db83da92591ab4d1",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/05-zstd_mac-private-location/output/http-hop-trace.private.json",
+          "bytes": 1352,
+          "sha256": "8da0ca9cdeb3168b41d5befd4606dd17cce6fd162ac54dcfefcd6aa9c16a01c8",
+          "contains_synthetic_location_marker": true
+        },
+        {
+          "path": "evidence/red/cases/05-zstd_mac-private-location/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/05-zstd_mac-private-location/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/05-zstd_mac-private-location/receipt-object.synthetic.json",
+          "bytes": 1828,
+          "sha256": "06fdf72b1811e88e21c526538bb2af3280c8a81812e3128d12613473d8870fa2",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "header-cap",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "HTTP header size exceeded"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/06-zstd_gcp-header-cap/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/06-zstd_gcp-header-cap/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/06-zstd_gcp-header-cap/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/06-zstd_gcp-header-cap/output/http-hop-trace.private.json",
+          "bytes": 818,
+          "sha256": "4a87b02de0bcc34c9915b67537219245982eee04f82eac4f671f57caf0e0e845",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/06-zstd_gcp-header-cap/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/06-zstd_gcp-header-cap/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/06-zstd_gcp-header-cap/receipt-object.synthetic.json",
+          "bytes": 1348,
+          "sha256": "25fd191e1c9aadb23daa51141523c853308a8b7c30f41911ca3dbb20d99914eb",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "header-cap",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "HTTP header size exceeded"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/07-xz_gcp-header-cap/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/07-xz_gcp-header-cap/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/07-xz_gcp-header-cap/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/07-xz_gcp-header-cap/output/http-hop-trace.private.json",
+          "bytes": 818,
+          "sha256": "35834fbd701c3d63abd49865f9e8529ff67193ed35ae499ec0f9fe25274b9191",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/07-xz_gcp-header-cap/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/07-xz_gcp-header-cap/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/07-xz_gcp-header-cap/receipt-object.synthetic.json",
+          "bytes": 1348,
+          "sha256": "552a27ba9850485384497ca507e5ca780f17d6889bacf6a05695f18d0215cc95",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "header-cap",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": {
+        "type": "Refusal",
+        "message": "HTTP header size exceeded"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/08-nghttp2-header-cap/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/08-nghttp2-header-cap/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/08-nghttp2-header-cap/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/08-nghttp2-header-cap/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/08-nghttp2-header-cap/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/08-nghttp2-header-cap/receipt-object.synthetic.json",
+          "bytes": 600,
+          "sha256": "c9afa46ce976c0ef08746745316f20d709ad6392eb56a4511f6e5c7cadbd66b2",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": false,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "archive-cap",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "HTTP archive length outside cap"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/09-zstd_gcp-archive-cap/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/09-zstd_gcp-archive-cap/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/09-zstd_gcp-archive-cap/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/09-zstd_gcp-archive-cap/output/http-hop-trace.private.json",
+          "bytes": 980,
+          "sha256": "a166a7e886d0f20d8d1f3c7b9329e2fa0445947b00448ea18fc172134439d3e1",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/09-zstd_gcp-archive-cap/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/09-zstd_gcp-archive-cap/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/09-zstd_gcp-archive-cap/receipt-object.synthetic.json",
+          "bytes": 1739,
+          "sha256": "0a01f15859bf29204a220c781271c40a36d1773ad48c5eae6822de9caf977eda",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "deadline",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "shared transport deadline exceeded"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          449.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/10-zstd_gcp-deadline/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/10-zstd_gcp-deadline/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/10-zstd_gcp-deadline/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/10-zstd_gcp-deadline/output/http-hop-trace.private.json",
+          "bytes": 820,
+          "sha256": "ff7e5a76f6eaa0e1fc973bbfccea0fe2e81d3de90d19c4230f3f10fa7cae4f42",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/10-zstd_gcp-deadline/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/10-zstd_gcp-deadline/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/10-zstd_gcp-deadline/receipt-object.synthetic.json",
+          "bytes": 1359,
+          "sha256": "98a9e12608349e0e8f21432f857f39f7ef904e50600c4eaceee8f66d30b327bc",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "archive-cap",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "HTTP archive length outside cap"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/11-xz_gcp-archive-cap/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/11-xz_gcp-archive-cap/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/11-xz_gcp-archive-cap/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/11-xz_gcp-archive-cap/output/http-hop-trace.private.json",
+          "bytes": 980,
+          "sha256": "24b7f18000e95abb8a6d32373bf9f45c0df849ef8b79ad847dd466d3a5422ec0",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/11-xz_gcp-archive-cap/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/11-xz_gcp-archive-cap/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/11-xz_gcp-archive-cap/receipt-object.synthetic.json",
+          "bytes": 1739,
+          "sha256": "1b43822f1138dce5fdb917fe0f34f76a39131716db9ebf2e1d942163bafa9a3d",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "deadline",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "shared transport deadline exceeded"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          449.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/12-xz_gcp-deadline/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/12-xz_gcp-deadline/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/12-xz_gcp-deadline/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/12-xz_gcp-deadline/output/http-hop-trace.private.json",
+          "bytes": 820,
+          "sha256": "0e606ad8c600905bacc96b354ab1891a183a7834b97f0347c9d4102e1a2e658a",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/12-xz_gcp-deadline/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/12-xz_gcp-deadline/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/12-xz_gcp-deadline/receipt-object.synthetic.json",
+          "bytes": 1359,
+          "sha256": "59df2c1cfad8db518212481a50a8727d3aba505dfbb2f3b8ee9c351e6cd7aebf",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "no-location",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": null,
+      "receipt_status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/13-nghttp2-no-location/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/13-nghttp2-no-location/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/13-nghttp2-no-location/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/13-nghttp2-no-location/output/location-evidence.private.json",
+          "bytes": 438,
+          "sha256": "59d4d91a631debdadd3c460386102fc3b79b5587b648449cb3c27e0fd338fb5c",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/13-nghttp2-no-location/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/13-nghttp2-no-location/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/13-nghttp2-no-location/receipt-object.synthetic.json",
+          "bytes": 1424,
+          "sha256": "29d54fd4b2d8d93a5ab9cb256862a154edc2b105e10e63ba1102deaea14113b0",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "multiple",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": null,
+      "receipt_status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/14-nghttp2-multiple/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/14-nghttp2-multiple/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/14-nghttp2-multiple/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/14-nghttp2-multiple/output/location-evidence.private.json",
+          "bytes": 733,
+          "sha256": "4a15446c15d6a3cb8ba5c9f9d9082e36266767658473158688a4e5a91f96f3c1",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/14-nghttp2-multiple/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/14-nghttp2-multiple/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/14-nghttp2-multiple/receipt-object.synthetic.json",
+          "bytes": 1473,
+          "sha256": "aca5aacab945b7ab426912064576db11b66aea69637248f4e8674b79f37ece33",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "oversize",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": null,
+      "receipt_status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/15-nghttp2-oversize/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/15-nghttp2-oversize/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/15-nghttp2-oversize/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/15-nghttp2-oversize/output/location-evidence.private.json",
+          "bytes": 604,
+          "sha256": "4d743da875dedeb6db79f7f08024c8fef65daa1216933ad301d00c5cf1c4852d",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/15-nghttp2-oversize/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/15-nghttp2-oversize/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/15-nghttp2-oversize/receipt-object.synthetic.json",
+          "bytes": 1633,
+          "sha256": "95d2c084cc186a90954b0152a04b66ec35555ab8626b8e68811a24974099d700",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "http200",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": null,
+      "receipt_status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/16-nghttp2-http200/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/16-nghttp2-http200/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/16-nghttp2-http200/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/16-nghttp2-http200/output/location-evidence.private.json",
+          "bytes": 438,
+          "sha256": "dc11b1cd651285a82c8a59b75278339a12cc6932ecb5d9f4c99020410c75d7b9",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/16-nghttp2-http200/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/16-nghttp2-http200/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/16-nghttp2-http200/receipt-object.synthetic.json",
+          "bytes": 1424,
+          "sha256": "9ef2b3d299ee870553cb28a94bf2521d24d69f5fd683687928dae583856aeeb6",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "duplicate-length",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": {
+        "type": "Refusal",
+        "message": "ambiguous HTTP content length"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/17-nghttp2-duplicate-length/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/17-nghttp2-duplicate-length/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/17-nghttp2-duplicate-length/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/17-nghttp2-duplicate-length/output/location-evidence.private.json",
+          "bytes": 438,
+          "sha256": "59d4d91a631debdadd3c460386102fc3b79b5587b648449cb3c27e0fd338fb5c",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/17-nghttp2-duplicate-length/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/17-nghttp2-duplicate-length/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/17-nghttp2-duplicate-length/receipt-object.synthetic.json",
+          "bytes": 1329,
+          "sha256": "a8a40cbe2625b7c80ebb8bde621198f876a4c47548644ddfd58d2a16a60d2c29",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "nghttp2",
+      "scenario": "invalid-length",
+      "source_sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+      "failure": {
+        "type": "ValueError",
+        "message": "invalid literal for int() with base 10: 'not-an-integer'"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+          "headers": {
+            "Accept": "application/x-xz, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/18-nghttp2-invalid-length/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/18-nghttp2-invalid-length/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/18-nghttp2-invalid-length/output/frozen-plan.json",
+          "bytes": 18427,
+          "sha256": "128d5540e098da741f63870eae91d107e20f1df636229d2a7dcd62ce8527b013",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/18-nghttp2-invalid-length/output/location-evidence.private.json",
+          "bytes": 438,
+          "sha256": "59d4d91a631debdadd3c460386102fc3b79b5587b648449cb3c27e0fd338fb5c",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/18-nghttp2-invalid-length/output/one-request-marker.json",
+          "bytes": 221,
+          "sha256": "cec69861214b01ea07d946dad82aabc7be4f520ff52ecad32098bb00433e0820",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/18-nghttp2-invalid-length/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/18-nghttp2-invalid-length/receipt-object.synthetic.json",
+          "bytes": 1317,
+          "sha256": "9f368da1bd313cdc226738092474d97c0f80c9d17200e88eede791f5af02bced",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "missing",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "redirect requires exactly one Location field"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/19-xz_gcp-missing/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/19-xz_gcp-missing/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/19-xz_gcp-missing/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/19-xz_gcp-missing/output/http-hop-trace.private.json",
+          "bytes": 987,
+          "sha256": "4dacefdf8ed3d840fb019362015051a24c29c98e290e9d163b1a6528330c4237",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/19-xz_gcp-missing/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/19-xz_gcp-missing/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/19-xz_gcp-missing/receipt-object.synthetic.json",
+          "bytes": 1694,
+          "sha256": "1bdbcbfda847dfb299e8d4a0d2ce60b22644ab55229907029e849c8b413013c8",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "multiple",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "redirect requires exactly one Location field"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/20-xz_gcp-multiple/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/20-xz_gcp-multiple/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/20-xz_gcp-multiple/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/20-xz_gcp-multiple/output/http-hop-trace.private.json",
+          "bytes": 1255,
+          "sha256": "67134fd1eaeaa96967af3c2dd290cfc5741d192b402f6373bbe25f311a7e7f00",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/20-xz_gcp-multiple/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/20-xz_gcp-multiple/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/20-xz_gcp-multiple/receipt-object.synthetic.json",
+          "bytes": 1735,
+          "sha256": "2fc948a5a5c8fd3f72713ccd67b055e9fa06a2f7514187644c90688bebedcb83",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "empty",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location must be nonempty ASCII"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/21-xz_gcp-empty/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/21-xz_gcp-empty/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/21-xz_gcp-empty/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/21-xz_gcp-empty/output/http-hop-trace.private.json",
+          "bytes": 1269,
+          "sha256": "7f0185f95cebb68dd6ae8fc773d18d8cba7de6abaff5ef7acd62b6be94120979",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/21-xz_gcp-empty/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/21-xz_gcp-empty/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/21-xz_gcp-empty/receipt-object.synthetic.json",
+          "bytes": 1816,
+          "sha256": "265b5fbb36f52089dc102217c7b1b2736aa8a7f6ab4c6ebe7f76ec394e5fa749",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "nonascii",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location must be nonempty ASCII"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/22-xz_gcp-nonascii/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/22-xz_gcp-nonascii/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/22-xz_gcp-nonascii/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/22-xz_gcp-nonascii/output/http-hop-trace.private.json",
+          "bytes": 1301,
+          "sha256": "ff27a210b1409192b1d6f0b9f04a524da4bbd78146e894948ed96b7b378f08ac",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/22-xz_gcp-nonascii/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/22-xz_gcp-nonascii/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/22-xz_gcp-nonascii/receipt-object.synthetic.json",
+          "bytes": 1817,
+          "sha256": "7148ed4c27766c52b413296d0f39fc664727f3146b7b17f8be8e5a36ffee970b",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "oversize",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location exceeds fixed cap"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/23-xz_gcp-oversize/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/23-xz_gcp-oversize/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/23-xz_gcp-oversize/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/23-xz_gcp-oversize/output/http-hop-trace.private.json",
+          "bytes": 1292,
+          "sha256": "db0b29cac0b63d54cb62a9f8f57dd73e2030dbdc3152822998863a47388d26e1",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/23-xz_gcp-oversize/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/23-xz_gcp-oversize/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/23-xz_gcp-oversize/receipt-object.synthetic.json",
+          "bytes": 1814,
+          "sha256": "162c2ea9db3c64b45f31942b7ac009434683c9c1e1e88821f3b4aff581075b9d",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "second302",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "second redirect refused"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        },
+        {
+          "method": "GET",
+          "host": "codeload.github.com",
+          "path": "/tukaani-project/xz/tar.gz/refs/tags/v5.8.5",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true,
+        true
+      ],
+      "response_read_calls": [
+        0,
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/24-xz_gcp-second302/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/24-xz_gcp-second302/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/24-xz_gcp-second302/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/24-xz_gcp-second302/output/http-hop-trace.private.json",
+          "bytes": 2356,
+          "sha256": "2077cea37a71589e9e7722bd69f0e72dcd6329902291e7daa94689fa5e5361fd",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/24-xz_gcp-second302/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/24-xz_gcp-second302/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/24-xz_gcp-second302/receipt-object.synthetic.json",
+          "bytes": 2501,
+          "sha256": "f5ddcb76223e7e16af04fde4db4a089eca84606e89f125f94aded427f89da836",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "xz_gcp",
+      "scenario": "allowed-then-checksum",
+      "source_sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb",
+      "failure": {
+        "type": "Refusal",
+        "message": "exact APKBUILD SHA512 mismatch; bytes retained"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        },
+        {
+          "method": "GET",
+          "host": "codeload.github.com",
+          "path": "/tukaani-project/xz/tar.gz/refs/tags/v5.8.5",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true,
+        true
+      ],
+      "response_read_calls": [
+        0,
+        2
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/output/frozen-plan.json",
+          "bytes": 8088,
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/output/http-hop-trace.private.json",
+          "bytes": 1999,
+          "sha256": "451e08438cdeb5fbd75dbb042f1267911cb903a1c9a96926d625a96a85dba061",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/output/one-request-marker.json",
+          "bytes": 217,
+          "sha256": "ae812339da72186a6c50cad69b784f5d9c20943f21ae18ed3ff3057778ac3318",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/output/response-body.bin",
+          "bytes": 1,
+          "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/25-xz_gcp-allowed-then-checksum/receipt-object.synthetic.json",
+          "bytes": 2813,
+          "sha256": "e2e3c01f65238dc556d601f4f4013e15155b2c1dd6c1950f644063ab16287465",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "missing",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "redirect requires exactly one Location field"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/26-zstd_gcp-missing/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/26-zstd_gcp-missing/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/26-zstd_gcp-missing/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/26-zstd_gcp-missing/output/http-hop-trace.private.json",
+          "bytes": 987,
+          "sha256": "b9bfdf5a6b5eda34bf379395d44052985b84da2e271092d5b94a856c7018abe0",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/26-zstd_gcp-missing/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/26-zstd_gcp-missing/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/26-zstd_gcp-missing/receipt-object.synthetic.json",
+          "bytes": 1694,
+          "sha256": "9ea849622d8812fe4420d791c1e186061de5f2a3edd27d70b36d309e5cabc4d4",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "multiple",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "redirect requires exactly one Location field"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/27-zstd_gcp-multiple/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/27-zstd_gcp-multiple/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/27-zstd_gcp-multiple/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/27-zstd_gcp-multiple/output/http-hop-trace.private.json",
+          "bytes": 1255,
+          "sha256": "b00fc9a05efa3a79b29aec0d0ffaa02eb7fc618ebfd59c672d143fc7c01bffee",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/27-zstd_gcp-multiple/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/27-zstd_gcp-multiple/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/27-zstd_gcp-multiple/receipt-object.synthetic.json",
+          "bytes": 1735,
+          "sha256": "d5852aa0bbe64b1160da6c84def043586cdb4dad5de0da022d342ce65fca48d9",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "empty",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location must be nonempty ASCII"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/28-zstd_gcp-empty/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/28-zstd_gcp-empty/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/28-zstd_gcp-empty/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/28-zstd_gcp-empty/output/http-hop-trace.private.json",
+          "bytes": 1269,
+          "sha256": "cb73a2e5ed15ee0972950ad0702545f82c028944154c23679d008261e6e43b74",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/28-zstd_gcp-empty/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/28-zstd_gcp-empty/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/28-zstd_gcp-empty/receipt-object.synthetic.json",
+          "bytes": 1816,
+          "sha256": "a7d2fc70faa799bb8006044a40495e8c8c46d2c520ac94424fa5aa72c2037f80",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "nonascii",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location must be nonempty ASCII"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/29-zstd_gcp-nonascii/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/29-zstd_gcp-nonascii/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/29-zstd_gcp-nonascii/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/29-zstd_gcp-nonascii/output/http-hop-trace.private.json",
+          "bytes": 1301,
+          "sha256": "a5c6fd5f3835743e6b5d7bc00165a2b0462de6a0688be9bd64aaa47939337dd1",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/29-zstd_gcp-nonascii/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/29-zstd_gcp-nonascii/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/29-zstd_gcp-nonascii/receipt-object.synthetic.json",
+          "bytes": 1817,
+          "sha256": "27917eb5e849b557ee8fa5cbddd1584cf7fdcbdc1cf1a1318c780ceb54f45c26",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "oversize",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "Location exceeds fixed cap"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true
+      ],
+      "response_read_calls": [
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/30-zstd_gcp-oversize/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/30-zstd_gcp-oversize/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/30-zstd_gcp-oversize/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/30-zstd_gcp-oversize/output/http-hop-trace.private.json",
+          "bytes": 1292,
+          "sha256": "90937acdc4ece7d48d32f6a6f4221fd3fe690236d61ec672177c1005a95c4f54",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/30-zstd_gcp-oversize/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/30-zstd_gcp-oversize/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/30-zstd_gcp-oversize/receipt-object.synthetic.json",
+          "bytes": 1814,
+          "sha256": "c773b7e805a2277a75b8c526c09c2ab03d2210644ec31915b7dd9089aeb2b541",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "second302",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "second redirect refused"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        },
+        {
+          "method": "GET",
+          "host": "codeload.github.com",
+          "path": "/facebook/zstd/tar.gz/refs/tags/v1.6.0",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true,
+        true
+      ],
+      "response_read_calls": [
+        0,
+        0
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/31-zstd_gcp-second302/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/31-zstd_gcp-second302/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/31-zstd_gcp-second302/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/31-zstd_gcp-second302/output/http-hop-trace.private.json",
+          "bytes": 2346,
+          "sha256": "d06ad907d71b2507b4b33f9ad101715fc5c393f971139cf725ea2ca8fcca8777",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/31-zstd_gcp-second302/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/31-zstd_gcp-second302/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/31-zstd_gcp-second302/receipt-object.synthetic.json",
+          "bytes": 2501,
+          "sha256": "e50e0a39f9f191fa6530abce6114d91961308d309546ddffba586fd9d5e3bfa8",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    },
+    {
+      "profile": "zstd_gcp",
+      "scenario": "allowed-then-checksum",
+      "source_sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "failure": {
+        "type": "Refusal",
+        "message": "exact APKBUILD SHA512 mismatch; bytes retained"
+      },
+      "receipt_status": "FAILED",
+      "request_events": [
+        {
+          "method": "GET",
+          "host": "github.com",
+          "path": "/facebook/zstd/archive/v1.6.0.tar.gz",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        },
+        {
+          "method": "GET",
+          "host": "codeload.github.com",
+          "path": "/facebook/zstd/tar.gz/refs/tags/v1.6.0",
+          "headers": {
+            "Accept": "application/gzip, application/octet-stream",
+            "Accept-Encoding": "identity",
+            "User-Agent": "Hanlin-Source-Custody/1",
+            "Connection": "close"
+          },
+          "timeout": 120.0
+        }
+      ],
+      "connections_closed": [
+        true,
+        true
+      ],
+      "response_read_calls": [
+        0,
+        2
+      ],
+      "timer_calls": [
+        [
+          0,
+          120.0
+        ],
+        [
+          0,
+          570.0
+        ]
+      ],
+      "authentication_stub_calls": 1,
+      "files": [
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/collect.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/collect.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/output/frozen-plan.json",
+          "bytes": 9085,
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/output/http-hop-trace.private.json",
+          "bytes": 1994,
+          "sha256": "d500b357c5adb72362ca773a10fb9668030771bb0f31ed76a0f0b31ba0cfcc68",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/output/one-request-marker.json",
+          "bytes": 193,
+          "sha256": "2632fdc320a4c9b81c1fe5f2d6a71daa09322c29e9382d73ec4e269f22d36bf5",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/output/reference-bindings.json",
+          "bytes": 45,
+          "sha256": "3b94140cf3e2d11f8e9eecfa0c08e559948f3144692bc27924c61cd3cd15a6f6",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/output/response-body.bin",
+          "bytes": 1,
+          "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+          "contains_synthetic_location_marker": false
+        },
+        {
+          "path": "evidence/red/cases/32-zstd_gcp-allowed-then-checksum/receipt-object.synthetic.json",
+          "bytes": 2813,
+          "sha256": "9305a02fb4c3f4a13f74dec54efdcf5741945eeb5d6ea4bb65ff58b1e0cd4b09",
+          "contains_synthetic_location_marker": false
+        }
+      ],
+      "trace_present": true,
+      "real_network_attempts": 0,
+      "process_launch_attempts": 0
+    }
+  ]
+}

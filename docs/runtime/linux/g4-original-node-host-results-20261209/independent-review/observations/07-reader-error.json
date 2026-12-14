@@ -1,0 +1,6 @@
+{
+  "scope": "Reviewer-only saved-text reader failure; no original operation executed",
+  "error": "KeyError: 'id'",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9c35a7e1cebe43a89ac9a48cf5826541/script.py\", line 7, in <module>\n    exec(compile(s,str(p),\"exec\"),{\"__name__\":\"__main__\"})\n  File \"/Users/m1/builds/hanlin-linux-g4-retained-review-ff770f81/readers/07-mechanical-and-functional-binding.py\", line 37, in <module>\n    check(stem+\":saved terminal identity/status/exit\",terminal[\"id\"]==claim[\"jobID\"] and terminal[\"exit_code\"]==inv[\"exit\"] and terminal[\"status\"]==(\"failed\" if inv[\"exit\"] else \"succeeded\") and terminal[\"output_truncated\"] is False and terminal[\"timeout_s\"]==240)\nKeyError: 'id'\n",
+  "time": "2026-12-09T01:35:12.946130+00:00"
+}

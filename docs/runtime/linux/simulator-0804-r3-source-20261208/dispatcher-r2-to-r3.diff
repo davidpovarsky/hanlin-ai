@@ -1,0 +1,122 @@
+--- accepted-R2-c56ced0b/dispatch.py
++++ proposed-R3/dispatch.py
+@@ -29,7 +29,7 @@
+ REVISION = "12384d711b95fce50da5ec43acba78e3be45c0b6"
+ UPSTREAM = "https://github.com/swipt-automation/SwiptermKit.git"
+ UPSTREAM_MANIFEST = "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
+-WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2"
++WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3"
+ CHECKS = ["rootfs_hash", "jitless", "rootfs_install", "native_boot", "process_pty_exit", "file_roundtrip",
+           "host_mount_boundary", "cancel_process", "suspend_resume", "shutdown", "simulator_poc"]
+ UUID_RE = re.compile(r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}")
+@@ -113,9 +113,9 @@
+ def validate_source(spec_path, controller, work):
+     require(re.fullmatch(r"[0-9a-f]{40}", controller), "full frozen controller commit required")
+     spec = read_json(spec_path, 128 * 1024)
+-    require(spec.get("schema") == 2 and spec.get("purpose") == "root-owned-original-simulator-0804-r2-dispatch" and
++    require(spec.get("schema") == 3 and spec.get("purpose") == "root-owned-original-simulator-0804-r3-dispatch" and
+             spec.get("workspace") == WORKSPACE and str(work) == WORKSPACE and
+-            spec.get("packageRevision") == REVISION and spec.get("attempt") == 2,
++            spec.get("packageRevision") == REVISION and spec.get("attempt") == 3,
+             "explicit frozen source/workspace/pin/attempt required")
+     require(spec.get("limits") == {"campaign_seconds": 650, "active_seconds": 600, "cleanup_seconds": 45,
+             "resolver_seconds": 120, "readiness_seconds": 120, "test_seconds": 300,
+@@ -148,9 +148,9 @@
+             base["candidate"]["originalManifestSHA256"] == UPSTREAM_MANIFEST, "original preparation identity changed")
+     require(digest(HERE.parent / "Package.swift") == base["baselinePackageManifestSHA256"] and
+             digest(HERE.parent / "Package.resolved") == base["baselineResolvedSHA256"], "historical0801 manifest/lock changed")
+-    # The original preparation and R1 receipts stay historical. Both R2 argv
++    # The original preparation and prior receipts stay historical. Both R3 argv
+     # lists are explicit and bound to the new workspace, never inherited with
+-    # stale R1 output paths. No alternate resolver or fallback is selected.
++    # prior output paths. No alternate resolver or fallback is selected.
+     resolver = ["/usr/bin/xcrun", "swift", "package", "--package-path", WORKSPACE,
+                 "--scratch-path", str(work / "SourcePackages"),
+                 "--cache-path", str(work / "PackageCache"),
+@@ -161,7 +161,7 @@
+                 "--resolver-fingerprint-checking", "strict", "--enable-signature-validation",
+                 "--verbose", "-j", "2", "resolve"]
+     test = [value.replace(base["workspace"], WORKSPACE) for value in base["commandsNotExecuted"]["test"]]
+-    require(spec.get("commands") == {"resolve": resolver, "test": test}, "exact R2 resolver/test argv differs")
++    require(spec.get("commands") == {"resolve": resolver, "test": test}, "exact R3 resolver/test argv differs")
+     require("--disable-sandbox" not in resolver and "/usr/bin/sandbox-exec" not in resolver,
+             "original SwiftPM sandbox must remain enabled without an extra outer profile")
+     network = spec.get("networkScope", {})
+@@ -191,7 +191,7 @@
+         self.device_observation_at = 0.0
+         self.state = {"schema": 1, "status": "FAILED", "purpose": spec["purpose"], "started_at": started_at,
+                       "source": source_proof, "workspace": str(work), "controller_pid": os.getpid(),
+-                      "package_revision": REVISION, "attempt": 2, "automatic_retry": False,
++                      "package_revision": REVISION, "attempt": 3, "automatic_retry": False,
+                       "physical_device_acceptance": False, "product_acceptance": False,
+                       "G0_accepted": False, "G1_accepted": False, "security_clearance": False,
+                       "distribution_allowed": False, "network_scope": spec["networkScope"]}
+@@ -336,8 +336,16 @@
+                 git_read(source_repo, ["config", "--get", "remote.origin.url"], self.env).decode().strip() == UPSTREAM,
+                 "original bare cache identity differs")
+         require(not (source_repo / "objects/info/alternates").exists(), "bare cache has external object alternates")
+-        files = []; total = 0
++        files = []; directory_paths = []; total = 0
+         for directory, directories, names in os.walk(source_repo, followlinks=False):
++            self.check_time()
++            current = Path(directory)
++            relative = current.relative_to(source_repo)
++            require(stat.S_ISDIR(current.lstat().st_mode) and not current.is_symlink() and
++                    within(current, source_repo) and len(relative.parts) <= 8,
++                    "bare cache directory topology escaped or exceeded its depth bound")
++            directory_paths.append(current)
++            require(len(directory_paths) <= 1024, "bare cache directory count exceeded")
+             for name in directories + names:
+                 path = Path(directory) / name
+                 require(not path.is_symlink(), "bare cache symlink is not admitted")
+@@ -346,10 +354,49 @@
+                 require(not name.endswith(".lock"), "bare donor cache has a live lock")
+                 files.append(path); total += info.st_size
+                 require(len(files) <= 1024 and total <= 32 * 1024 ** 2, "bare cache copy budget exceeded")
++        copied_repo = self.work / "PackageCache/repositories/SwiptermKit-6a01125a"
++        require(not copied_repo.exists(), "owned bare cache destination already exists")
++        # Preserve validated directories even when they contain no files.
++        # Packed bare repositories still carry an empty refs hierarchy.
++        for path in sorted(directory_paths, key=lambda value: (len(value.relative_to(source_repo).parts), str(value))):
++            self.check_time()
++            require(stat.S_ISDIR(path.lstat().st_mode) and not path.is_symlink() and within(path, source_repo),
++                    "original bare-cache directory changed before copying")
++            target = copied_repo / path.relative_to(source_repo)
++            require(within(target, self.work) and not target.exists(), "private directory target escaped or exists")
++            target.mkdir(parents=True, exist_ok=False)
+         for path in sorted(files):
+-            self.copy(path, self.work / "PackageCache/repositories/SwiptermKit-6a01125a" / path.relative_to(source_repo),
++            self.copy(path, copied_repo / path.relative_to(source_repo),
+                       digest(path), 32 * 1024 ** 2)
++        expected_directories = sorted(str(path.relative_to(source_repo)) for path in directory_paths)
++        actual_directories = []
++        for directory, directories, names in os.walk(copied_repo, followlinks=False):
++            self.check_time()
++            require(all(not (Path(directory) / name).is_symlink() for name in directories + names),
++                    "private bare cache unexpectedly contains a symlink")
++            actual_directories.append(str(Path(directory).relative_to(copied_repo)))
++            require(len(actual_directories) <= 1024, "copied bare cache directory count exceeded")
++        require(sorted(actual_directories) == expected_directories, "copied bare-cache directory topology differs")
++        save(self.work / "receipts/copied-cache-layout.json", {
++            "at": utc(), "source": str(source_repo), "target": str(copied_repo),
++            "validated_source_directories": expected_directories,
++            "actual_copied_directories": sorted(actual_directories),
++            "regular_files_copied": len(files), "regular_file_bytes": total,
++            "empty_directories_preserved": True, "file_metadata_equivalence_claimed": False})
+         self.snapshot_inputs("inputs-before")
++        self.phase = "copied-cache-original-git-admission"
++        git = ["/usr/bin/git", "--git-dir=" + str(copied_repo)]
++        _, bare, _ = self.command(git + ["rev-parse", "--is-bare-repository"], "copied-cache-bare", 10)
++        require(bare.strip() == b"true", "original Git did not accept the copied bare repository")
++        _, commit, _ = self.command(git + ["rev-parse", "--verify", REVISION + "^{commit}"], "copied-cache-commit", 10)
++        require(commit.decode().strip() == REVISION, "copied repository does not contain the exact original commit")
++        _, manifest, _ = self.command(git + ["show", REVISION + ":Package.swift"], "copied-cache-manifest", 10)
++        require(hashlib.sha256(manifest).hexdigest() == UPSTREAM_MANIFEST, "copied original package manifest differs")
++        save(self.work / "receipts/copied-cache-admission.json", {
++            "at": utc(), "repository": str(copied_repo), "bare": True, "commit": REVISION,
++            "original_manifest_sha256": UPSTREAM_MANIFEST,
++            "original_git_admission_completed_before_resolver": True,
++            "source_repository_or_prior_failed_workspaces_modified": False})
+ 
+     def consumed(self, label):
+         lock = self.work / "Package.resolved"

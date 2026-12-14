@@ -1,0 +1,36 @@
+{
+  "automaticRetries": 0,
+  "codeFreezeCommit": "181dd383930693f38ac7d0f995324f30c1f72f63",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/run_poc.py",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81",
+    "--compatibility-spec",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec.json"
+  ],
+  "documentationHead": "cd8833bff8eef2555156cb79d5f36fba0763ce31",
+  "durationSeconds": 25.801618208,
+  "environment": {
+    "HOME": "/Users/m1",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit": 1,
+  "finishedUTC": "2026-12-08T17:47:22.854647+00:00",
+  "freeDiskBytesAtLaunch": 56517017600,
+  "memoryPressureFreePercentAtLaunch": 66,
+  "operationBoundSeconds": 540,
+  "originalLibraryRebuilds": 0,
+  "preflightSha256": "367185d0aa983777b0343b3ce0cc5523893d0bce77b9694234d8b2c75025c30e",
+  "productAcceptance": false,
+  "reviewSha256": "c5ca8221f202339432db97d606542b548b3eb8f18f1a6fa8e8e116ae9511af3c",
+  "scope": "one reviewed original0804 ordinary package/tool compatibility operation",
+  "sentinelTransportCleanupGraceSeconds": 60,
+  "specSha256": "0431e8ef9db0f83b86f6180f27f52eb1444b7810f7b910d195d0d85edbc64921",
+  "startedUTC": "2026-12-08T17:46:57.041113+00:00",
+  "stderrSha256": "6cd8d0be26db966025fa960d055e45bcb4789e2e73fa888e9531b74be45f4558",
+  "stdoutSha256": "c466d705b581c59e983b61629c9648e6ff1cdf2941cb6a69bd2db0a2837e5d22"
+}

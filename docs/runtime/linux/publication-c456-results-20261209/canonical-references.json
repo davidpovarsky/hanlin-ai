@@ -1,0 +1,144 @@
+{
+  "PRBaseCommit": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "actualAudit": {
+    "bytes": 432130,
+    "sha256": "ba3235fb0b73120117b5818ba275d5bcdb1afdb6735bee721dde6db23a7a4e01"
+  },
+  "actualBoundPublisher": {
+    "bytes": 3359,
+    "sha256": "64e03beaed60cf28f34101f9b1e9e152c42d50d8dacdd546a18769528a3bd970"
+  },
+  "approvedBody": {
+    "bytes": 17779,
+    "sha256": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c"
+  },
+  "bodyLinkVerificationScope": "Reused exact already closed final-binding proof and independent review; not reread or queried during result authoring.",
+  "bodyLinksAtFrozenHead": [
+    {
+      "bytes": 15483,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    {
+      "bytes": 21323,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/npm-archive-failure-20261209/root-intake.json",
+      "sha256": "d17a94f6bdceb96d5eb304f82c329c1fe538fa2e704a9e379a1775ba35bead03"
+    },
+    {
+      "bytes": 11089,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    {
+      "bytes": 9635,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/root-intake.json",
+      "sha256": "a29605b7ae069cb3a6f5366909286a8a934aca8e676a852f95705300b05d783f"
+    },
+    {
+      "bytes": 9806,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/hdrhistogram-c-archive-failure-20261209/root-intake.json",
+      "sha256": "5f5869c6ee2e531a10de261dc927a1b5d7aa981515a5fb2bdcf9faca8ed67ed3"
+    },
+    {
+      "bytes": 9695,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/root-intake.json",
+      "sha256": "de46d0369418244290c188d7dffc0fc4db56397d64e116795587af95f5afdd95"
+    },
+    {
+      "bytes": 11918,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/llhttp-archive-failure-20261209/root-intake.json",
+      "sha256": "ce5664aa240a5de03c8dc1fe09c1fdf4e2cfdf2afb21ed40bbc678715fff34e4"
+    },
+    {
+      "bytes": 12202,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/root-intake.json",
+      "sha256": "df3e609dd3822516284fe029e094a81091b1f9446f3442c1ee7d3d172afffb20"
+    },
+    {
+      "bytes": 11744,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json",
+      "sha256": "e79e40b12f2a76bada71d40b6bad3a75128368fd94251e17b13583751dcb58f1"
+    },
+    {
+      "bytes": 10890,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    {
+      "bytes": 10255,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/coordination/coordination-license-readiness.json",
+      "sha256": "00042971e7546b5814254ebc8fec58b567d3ae76c9d779b99836c4e0779c6baf"
+    },
+    {
+      "bytes": 49377,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/publication-owner-1f05-qualification-20261209/root-scope-decision.json",
+      "sha256": "8cd6abdd5fc7f6753ed98ca020fd2030293b3a7920f4bbf83f245687e80d3086"
+    },
+    {
+      "bytes": 6176,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/root-intake.json",
+      "sha256": "dd4b3d9babfbc3690891a4f2dabbc418e163297fce98fe241960d040feab1436"
+    },
+    {
+      "bytes": 73719,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/README.md",
+      "sha256": "ce225ea275aad297eb15b6cfec2cc40b372db6065cb582c9f99dca691b6ca4bb"
+    },
+    {
+      "bytes": 167882,
+      "commit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/admission-status.json",
+      "sha256": "6c8ec3da00568d0b361b0dddfb9c51dac64be516517de8b1df26bbb66587a000"
+    }
+  ],
+  "correctedAuditSource": {
+    "bytes": 32680,
+    "sha256": "ce5b6ffeb9810f9913114ad7c123505ffc83fbb3b6dda0dde2637def82ff9acd"
+  },
+  "correctedDisposition": {
+    "bytes": 2849,
+    "sha256": "dd2b15ca9da8c26c4d793676b4cadc897665aa28b7b33b74bfc72eb3b1d75a42"
+  },
+  "finalBindingManifest": {
+    "bytes": 1795,
+    "sha256": "e18dc49127c2e9086e132c9420dc436741106eae6600c1c3aa61f9c6795b836a"
+  },
+  "finalBindingPeer": {
+    "bytes": 17167,
+    "sha256": "5b225e995fe76717324a7b1ff23cfacd4bddcfd721cfb15da1aee3877560f278"
+  },
+  "finalBindingPeerManifest": {
+    "bytes": 347,
+    "sha256": "36565892735525c2ad9aaab6797e92a8f7d918201815a1339a9ab0fe8bd73345"
+  },
+  "finalBindingProof": {
+    "bytes": 7233,
+    "sha256": "c26b0b70f40354f0780e340bd67c4eedd8ca69d43a8e7aea80c72e5ae15b1922"
+  },
+  "previousPublishedCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "publishedCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+  "publisherBindingProof": {
+    "bytes": 1495,
+    "sha256": "4ab7706fb044928af4ca34325f7580b47d373e394a6b1ab57ead09e8e0b96500"
+  },
+  "publisherTemplate": {
+    "bytes": 3252,
+    "sha256": "9543df5d949d1f50105e375ae8f4ae961fafbf1fd517ff3eecfcdfaab8fd1d33"
+  },
+  "schema": 1,
+  "sourceAndFinalBindingReviewsReperformed": false
+}

@@ -1,0 +1,10 @@
+{
+  "args": [
+    "/bin/bash",
+    "check-cc-arm64.sh",
+    "/usr/bin/clang"
+  ],
+  "code": 0,
+  "stdout": "ARM64 cross-compiler check passed\n",
+  "stderr": ""
+}

@@ -1,0 +1,266 @@
+--- original-llhttp/collect_llhttp_source.py
++++ llhttp-r2/collect_llhttp_source.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One explicitly authorized original source-custody request; never extracts files."""
++"""One authorized custody operation; at most two fixed GETs, no extracted members."""
+ import argparse
+ import base64
+ import datetime
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-llhttp-archive-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/llhttp-archive-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-llhttp-redirect-source-ff770f81')
++PREFIX = 'docs/runtime/linux/llhttp-redirect-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r2')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/'
+@@ -46,6 +46,14 @@
+ TOTAL_SECONDS = 600
+ WORK_SECONDS = 570
+ REQUEST_SECONDS = 120
++MAX_GET_ATTEMPTS = 2
++MAX_REDIRECTS = 1
++LOCATION_CAP = 8192
++REDIRECT_TARGETS = {
++    'https://codeload.github.com/nodejs/node/tar.gz/e9c277643b0249c50f6e6de5413be8a88ea11b6a':
++        '/nodejs/node/tar.gz/e9c277643b0249c50f6e6de5413be8a88ea11b6a',
++}
++
+ SAFE_HEADERS = frozenset(['date', 'content-type', 'content-length', 'content-encoding',
+                          'transfer-encoding', 'content-disposition', 'etag',
+                          'last-modified', 'cache-control', 'retry-after',
+@@ -406,58 +414,151 @@
+     OUTPUT.mkdir(mode=0o700)
+     receipt['outputCreatedByThisInvocation'] = True
+     write_json(OUTPUT / 'one-request-marker.json', {'startedUTC': receipt['startedUTC'],
+-               'url': URL, 'maximumRequests': 1, 'controllerCommit': receipt['controllerCommit']})
++               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'controllerCommit': receipt['controllerCommit']})
+     write_json(OUTPUT / 'frozen-plan.json', plan)
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+     raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('github.com', timeout=REQUEST_SECONDS,
+-                                            context=ssl.create_default_context())
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
++    hops = []
++    connection = None
++    request_host, request_path, request_url = 'github.com', HTTP_PATH, URL
++    receipt['redirectsFollowed'] = 0
++    receipt['maximumRedirects'] = MAX_REDIRECTS
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
+     try:
+-        receipt['requestCount'] = 1
+-        receipt['requestStartedUTC'] = utc()
+-        connection.request('GET', HTTP_PATH, headers={'Accept': 'application/gzip, application/octet-stream',
+-                           'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1', 'Connection': 'close'})
+-        response = connection.getresponse()
+-        headers = response.getheaders()
+-        require(sum(len(k) + len(v) + 4 for k, v in headers) <= 65536, 'HTTP header size exceeded')
+-        receipt['http'] = {'status': response.status, 'reason': response.reason,
+-                           'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
+-                           'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
+-                           'redirectsFollowed': 0, 'entityBytesOnlyNotHTTPFraming': True}
+-        lengths = [v for k, v in headers if k.lower() == 'content-length']
+-        require(len(lengths) <= 1, 'ambiguous HTTP content length')
+-        length = int(lengths[0]) if lengths else None
+-        if response.status != 200:
+-            with raw.open('xb') as stream:
+-                stream.write(response.read(65536))
+-            receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length
+-            raise Refusal('HTTP status refused without retry: ' + str(response.status))
+-        require(length is None or 0 < length <= COMPRESSED_CAP, 'HTTP archive length outside cap')
+-        encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']
+-        require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')
+-        count = 0
+-        with raw.open('xb') as stream:
+-            while True:
+-                require(time.monotonic() < request_deadline, 'single request deadline exceeded')
+-                if count == COMPRESSED_CAP:
+-                    require(length == count, 'compressed cap reached without exact declared completion')
+-                    break
+-                block = response.read(min(65536, COMPRESSED_CAP - count))
+-                if not block:
+-                    break
+-                stream.write(block)
+-                count += len(block)
+-                if count % MIB < 65536:
+-                    storage_observation()
+-        require(count > 0 and (length is None or count == length), 'incomplete HTTP archive body')
+-        receipt['responseBodyComplete'] = True
+-        receipt['requestFinishedUTC'] = utc()
++        for hop_index in range(MAX_GET_ATTEMPTS):
++            require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++            hop_started = time.monotonic()
++            hop = {'index': hop_index, 'requestStartedUTC': utc(),
++                   'requestURLSHA256': sha(request_url.encode('ascii')),
++                   'decision': 'REQUEST_STARTED', 'responseReceived': False}
++            hops.append(hop)
++            receipt['requestCount'] = hop_index + 1
++            receipt['redirectsFollowed'] = hop_index
++            if hop_index == 0:
++                receipt['requestStartedUTC'] = hop['requestStartedUTC']
++            try:
++                connection = http.client.HTTPSConnection(
++                    request_host, timeout=max(0.001, request_deadline - time.monotonic()),
++                    context=ssl.create_default_context())
++                connection.request('GET', request_path, headers={
++                    'Accept': 'application/gzip, application/octet-stream',
++                    'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1',
++                    'Connection': 'close'})
++                response = connection.getresponse()
++                hop.update({'status': response.status, 'responseReceived': True,
++                            'responseReceivedUTC': utc(), 'decision': 'RESPONSE_RECEIVED'})
++                require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                headers = response.getheaders()
++                require(sum(len(k) + len(v) + 4 for k, v in headers) <= 65536,
++                        'HTTP header size exceeded')
++                hop['headersSHA256'] = sha(json.dumps(headers, ensure_ascii=True,
++                                                      separators=(',', ':')).encode())
++                locations = [v for k, v in headers if k.lower() == 'location']
++                hop['locationFieldCount'] = len(locations)
++                hop['locationFieldIdentities'] = [
++                    {'bytes': len(value.encode('utf-8')), 'sha256': sha(value.encode('utf-8'))}
++                    for value in locations]
++                if len(locations) == 1:
++                    location_bytes = locations[0].encode('utf-8')
++                    hop['locationBytes'] = len(location_bytes)
++                    hop['locationSHA256'] = sha(location_bytes)
++                    if len(location_bytes) <= LOCATION_CAP:
++                        hop['privateLocationValue'] = locations[0]
++                    else:
++                        hop['privateLocationValueOmittedAboveCap'] = True
++                receipt['http'] = {
++                    'status': response.status, 'reason': response.reason,
++                    'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
++                    'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
++                    'redirectsFollowed': receipt['redirectsFollowed'],
++                    'entityBytesOnlyNotHTTPFraming': True}
++                lengths = [v for k, v in headers if k.lower() == 'content-length']
++                require(len(lengths) <= 1, 'ambiguous HTTP content length')
++                length = int(lengths[0]) if lengths else None
++                if response.status == 302:
++                    hop['decision'] = 'REFUSE_REDIRECT_BUDGET'
++                    require(hop_index == 0 and receipt['redirectsFollowed'] < MAX_REDIRECTS,
++                            'second redirect refused')
++                    hop['decision'] = 'REFUSE_LOCATION_FIELD_COUNT'
++                    require(len(locations) == 1, 'redirect requires exactly one Location field')
++                    location = locations[0]
++                    hop['decision'] = 'REFUSE_LOCATION_VALUE'
++                    require(bool(location) and location.isascii(), 'Location must be nonempty ASCII')
++                    require(len(location.encode('ascii')) <= LOCATION_CAP, 'Location exceeds fixed cap')
++                    require(location in REDIRECT_TARGETS, 'Location is outside the exact fixed policy')
++                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                    request_host, request_path, request_url = (
++                        'codeload.github.com', REDIRECT_TARGETS[location], location)
++                    hop['decision'] = 'ALLOW_EXACT_LOCATION_FOR_NEXT_ATTEMPT'
++                    hop['redirectBodyDisposition'] = 'NOT_READ'
++                    continue
++                if response.status != 200:
++                    hop['decision'] = 'REFUSE_HTTP_STATUS'
++                    with raw.open('xb') as stream:
++                        stream.write(response.read(65536))
++                    receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length
++                    require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                    raise Refusal('HTTP status refused without retry: ' + str(response.status))
++                hop['decision'] = 'FINAL_HTTP200_STREAM'
++                require(length is None or 0 < length <= COMPRESSED_CAP, 'HTTP archive length outside cap')
++                encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']
++                require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')
++                count = 0
++                with raw.open('xb') as stream:
++                    while True:
++                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                        if count == COMPRESSED_CAP:
++                            require(length == count, 'compressed cap reached without exact declared completion')
++                            break
++                        block = response.read(min(65536, COMPRESSED_CAP - count))
++                        if block:
++                            stream.write(block)
++                            count += len(block)
++                        require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
++                        if not block:
++                            break
++                        if count % MIB < 65536:
++                            storage_observation()
++                require(count > 0 and (length is None or count == length), 'incomplete HTTP archive body')
++                receipt['responseBodyComplete'] = True
++                receipt['requestFinishedUTC'] = utc()
++                hop['decision'] = 'FINAL_HTTP200_BODY_COMPLETE'
++                hop['retainedBodyBytes'] = count
++                break
++            except BaseException as exc:
++                hop['failureType'] = type(exc).__name__
++                raise
++            finally:
++                try:
++                    if connection is not None:
++                        connection.close()
++                finally:
++                    connection = None
++                    hop['finishedUTC'] = utc()
++                    hop['elapsedSeconds'] = time.monotonic() - hop_started
++        require(receipt.get('responseBodyComplete') is True, 'fixed GET attempt budget exhausted')
+     finally:
+-        connection.close()
++        if connection is not None:
++            connection.close()
+         signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))
++        trace = {'schema': 1, 'privateOnly': True, 'initialRecipeURLUnchanged': True,
++                 'maximumGETAttempts': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++                 'sharedTransportSeconds': REQUEST_SECONDS, 'maximumLocationBytes': LOCATION_CAP,
++                 'requestCount': receipt['requestCount'],
++                 'redirectsFollowed': receipt['redirectsFollowed'],
++                 'locationValuesAreObservedOnlyInThisNewOperation': True,
++                 'priorLocationValueInferred': False, 'hops': hops}
++        receipt['httpHopTraceIdentity'] = dict(
++            write_json(OUTPUT / 'http-hop-trace.private.json', trace),
++            logicalName='http-hop-trace.private.json', privateOnly=True)
++        summary_keys = ('index', 'requestStartedUTC', 'responseReceivedUTC', 'finishedUTC',
++                        'elapsedSeconds', 'status', 'responseReceived', 'decision', 'failureType',
++                        'requestURLSHA256', 'headersSHA256', 'locationFieldCount',
++                        'locationBytes', 'locationSHA256', 'retainedBodyBytes')
++        receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}
++                                       for hop in hops]
+     identity = digest_file(raw)
+     receipt['receivedBodyIdentity'] = identity
+     require(identity['sha512'] == EXPECTED_SHA512, 'exact APKBUILD SHA512 mismatch; bytes retained')
+@@ -479,14 +580,15 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_LLHTTP_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_LLHTTP_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+                'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,
+                'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,
+-               'url': URL, 'maximumRequests': 1, 'retries': 0, 'substitutions': 0,
+-               'requestCountSemantics': 'One connection/request attempt; server receipt is known only if a response arrives'}
++               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++               'redirectsFollowed': 0, 'retries': 0, 'substitutions': 0,
++               'requestCountSemantics': 'At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives'}
+     def interrupted(signum, frame):
+         raise Refusal('bounded deadline or cancellation signal: ' + str(signum))
+     signal.signal(signal.SIGALRM, interrupted)
+@@ -512,6 +614,14 @@
+         bindings = json.loads(bindings_bytes)
+         require(plan['url'] == URL and plan['expectedSHA512'] == EXPECTED_SHA512
+                 and plan['outputDirectory'] == str(OUTPUT), 'plan identity mismatch')
++        require(plan['redirectPolicy']['initialURL'] == URL
++                and plan['redirectPolicy']['allowedRedirectStatus'] == 302
++                and plan['redirectPolicy']['maximumGETAttempts'] == MAX_GET_ATTEMPTS
++                and plan['redirectPolicy']['maximumRedirects'] == MAX_REDIRECTS
++                and plan['redirectPolicy']['maximumLocationBytes'] == LOCATION_CAP
++                and plan['redirectPolicy']['sharedTransportSeconds'] == REQUEST_SECONDS
++                and plan['redirectPolicy']['allowedNextLocations'] == list(REDIRECT_TARGETS),
++                'fixed redirect plan mismatch')
+         receipt['controllerSHA256'] = sha(script.read_bytes())
+         receipt['planSHA256'] = sha(plan_bytes)
+         receipt['pythonVersion'] = sys.version

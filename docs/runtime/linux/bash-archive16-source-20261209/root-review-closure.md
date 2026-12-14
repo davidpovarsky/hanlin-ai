@@ -1,0 +1,7 @@
+# Bash16 source and original outer retained
+
+Root retains twelve exact successor source files, two independent source-peer files and seven safe original-outer preparation files. The sole numeric change is compressed8 MiB to16 MiB. Sixteen definitions including authentication and collection, imports, parser/checksum/notice behavior and every other cap are unchanged. Four strings identify the distinct r2 source/output. The original outer retains600/TERM10/KILL5 seconds with a separate660-second caller bound.
+
+The previous declared-length refusal remains immutable. Its11,355,854-byte header declaration is not measured archive size or a future guarantee. Main maxima total92 MiB before ancillary metadata under the unchanged96 MiB storage cap. A future first failure stops; no automatic cap expansion or fallback is permitted. Installed5.3.9-r2 remains distinct from base5.3, and12 already accepted local/patch rows are not recollected, recounted or applied. Additional install-script and corresponding-source obligations remain unresolved.
+
+This intake adds zero to235/266 with31 unresolved, bound to the existing SQLite authority. Root read the complete changed-source delta, metadata, independent peer and bound outer; closed original reference/ledger audits were reused. Actual r2 execution is still pending fresh160 MiB admission. No archive, legal, security, product or distribution acceptance is granted.

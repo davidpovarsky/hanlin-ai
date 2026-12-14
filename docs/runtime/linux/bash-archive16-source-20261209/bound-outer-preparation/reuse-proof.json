@@ -1,0 +1,38 @@
+{
+  "ancestralBaseline": {
+    "bytes": 4355,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "argumentConstructionExactASTEqual": true,
+  "boundOuter": {
+    "bytes": 4495,
+    "sha256": "eb094cb5cd93d68c69f21744d18d42144a3b752ed9d8962124bb25e8d0a45732"
+  },
+  "changedStringConstantSites": 13,
+  "environmentConstructionExactASTEqual": true,
+  "fixedBindingClasses": 12,
+  "fullPrivateDelta": {
+    "bytes": 4083,
+    "sha256": "9bdac5b9845299db8278eeb79904d4085e3222f1101b66f16c8f804043c42aec"
+  },
+  "immediateBaseline": {
+    "bytes": 4478,
+    "sha256": "eb1b8f92d69b526ad7b8bd05b691dceaed375a1c08381eb28a2cdf92cc5dadc9"
+  },
+  "importsExactASTEqual": true,
+  "nonStringConstantsAndTypesUnchanged": true,
+  "normalizedASTSHA256": "7095d547dc59a0831a1075a88c3b8bb0fb111c7772d1065dc5b91bdc21da2f9c",
+  "restoredAncestralSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+  "restoredImmediateSHA256": "eb1b8f92d69b526ad7b8bd05b691dceaed375a1c08381eb28a2cdf92cc5dadc9",
+  "reusedOriginalReverseProof": {
+    "bytes": 1044,
+    "sha256": "cc47df543fe278e9c8d41bbdb2cd9d323a61ee9a3d5117cf2ba6d6e6cb7ec6ea"
+  },
+  "reverseImmediateBytesEqual": true,
+  "schema": 1,
+  "stringNeutralASTEqualThroughBothBaselines": true,
+  "targetImportsOrExecution": 0,
+  "topLevelControlOrderUnchanged": true,
+  "transitiveReverseAncestralBytesEqual": true,
+  "waitAndSignalBlockExactASTEqual": true
+}

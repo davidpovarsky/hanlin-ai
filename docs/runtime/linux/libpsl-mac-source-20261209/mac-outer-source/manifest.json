@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 1820,
+      "path": "README.md",
+      "sha256": "6534a0cdc2b0b177ef133c8a67b66bc0226489bef14e0e59ef1cfe7456660f14"
+    },
+    {
+      "bytes": 1459,
+      "path": "execution-boundaries.json",
+      "sha256": "2a9f992c402ff0ce3d4691150e8d26a96328d6c8a36c5dcbbb9313f7411e2be8"
+    },
+    {
+      "bytes": 1730,
+      "path": "literal-change-summary.json",
+      "sha256": "19f0e59b04dbeac959236e8e41e0a80adc8bf3fac4240c8be3fdf0ff7bcf881c"
+    },
+    {
+      "bytes": 3108,
+      "path": "original-reuse.json",
+      "sha256": "ef3b1d8b7c311097ce713632903efe02ecab2ff189c6bc8f8053030716f96578"
+    },
+    {
+      "bytes": 1194,
+      "path": "preparation.json",
+      "sha256": "231c358d24a550acb1e1dd501343606125239e3ce087a5e4fec0d3c4b74b15f4"
+    },
+    {
+      "bytes": 705,
+      "path": "privacy-boundary.json",
+      "sha256": "b5da1cafb31ff7c3db21b3a9b2e01c0bb1798fc78108afe812af25b174bbffd0"
+    },
+    {
+      "bytes": 2000,
+      "path": "source-bindings.json",
+      "sha256": "60592c565b928efa158ea2e33071c58da14fbce821b249e8b2154f3c833c8397"
+    }
+  ],
+  "schema": 1,
+  "scope": "LIBPSL_MAC_ORIGINAL_OUTER_SOURCE_ONLY",
+  "selfExcluded": true
+}

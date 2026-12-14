@@ -1,0 +1,245 @@
+{
+  "allExistingNumericLimitsUnchangedClaimed": false,
+  "allOtherBoundsAndGatesUnchanged": true,
+  "authenticatorReferencesNoCapacityConstants": true,
+  "changedPlanTopLevelKeys": [
+    "automaticCapExpansion",
+    "bounds",
+    "capacityProposalPath",
+    "collectorSHA256",
+    "current237Authority",
+    "currentRootAcceptedRows",
+    "currentRootUnresolvedRows",
+    "excluded",
+    "failureDisposition",
+    "formatAndSizeQualification",
+    "futureDispatch",
+    "historicalOriginalPlanFlags",
+    "historicalRootFixedPolicyMeaning",
+    "originalCustodyLineage",
+    "originalStrictRedirectCollector",
+    "originalStrictRedirectPlan",
+    "outputDirectory",
+    "owner",
+    "pendingBashAndHDRResultsIncluded",
+    "priorFailureReferencePath",
+    "proposedOuterDirectory",
+    "resourceAdmission",
+    "sourceBaseCommit",
+    "sourceQualification",
+    "sourceScopeSHA256",
+    "sourceTimeFieldsMeaning",
+    "state",
+    "storageDesign",
+    "testsAuthored",
+    "unit"
+  ],
+  "definitionMeaning": "Fourteen original helper/class definitions plus authenticate_references and collect; main reverses one unit string.",
+  "exactCollectTransportUnchanged": true,
+  "fullInverse": {
+    "equalsEntireOriginalSource": true,
+    "restoredBytes": 38663,
+    "restoredSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+  },
+  "hard100GuardMeaning": "Owned output paths, separate from10000 archive entries and4096-byte archive paths.",
+  "identityLiteralChanges": [
+    {
+      "after": "/Users/m1/builds/hanlin-linux-llhttp-archive-capacity-source-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-llhttp-redirect-source-ff770f81",
+      "kind": "identity",
+      "occurrences": 1,
+      "role": "REPO"
+    },
+    {
+      "after": "docs/runtime/linux/llhttp-archive-capacity-source-20261209",
+      "before": "docs/runtime/linux/llhttp-redirect-source-20261209",
+      "kind": "identity",
+      "occurrences": 1,
+      "role": "PREFIX"
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r3",
+      "before": "/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r2",
+      "kind": "identity",
+      "occurrences": 1,
+      "role": "OUTPUT"
+    },
+    {
+      "after": "UNIT7_LLHTTP_STRICT_REDIRECT_CAPACITY_SOURCE_R3",
+      "before": "UNIT7_LLHTTP_STRICT_REDIRECT_SOURCE_R2",
+      "kind": "identity",
+      "occurrences": 1,
+      "role": "receipt unit"
+    }
+  ],
+  "importsByteAndASTEqual": true,
+  "mainAfterOneUnitReversalByteEqual": true,
+  "newPlanSHA256": "de7a40faa678f0627c4cd32ba6effa7bb20ff22cbc86b3298ec55d2bedae4c7a",
+  "noOtherNumericOrControlFlowChange": true,
+  "numericCapacityLiteralChanges": [
+    {
+      "after": "COMPRESSED_CAP = 160 * MIB",
+      "afterBytes": 167772160,
+      "afterMiB": 160,
+      "before": "COMPRESSED_CAP = 8 * MIB",
+      "beforeMiB": 8,
+      "kind": "capacity",
+      "occurrences": 1,
+      "role": "COMPRESSED_CAP"
+    },
+    {
+      "after": "EXPANDED_CAP = 1536 * MIB",
+      "afterBytes": 1610612736,
+      "afterMiB": 1536,
+      "before": "EXPANDED_CAP = 64 * MIB",
+      "beforeMiB": 64,
+      "kind": "capacity",
+      "occurrences": 1,
+      "role": "EXPANDED_CAP"
+    },
+    {
+      "after": "STORAGE_CAP = 1792 * MIB",
+      "afterBytes": 1879048192,
+      "afterMiB": 1792,
+      "before": "STORAGE_CAP = 96 * MIB",
+      "beforeMiB": 96,
+      "kind": "capacity",
+      "occurrences": 1,
+      "role": "STORAGE_CAP"
+    }
+  ],
+  "oldPlanSHA256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7",
+  "original": {
+    "bytes": 38663,
+    "gitBlobID": "d17bc134708d0852a930617e3120491958fb0d1a",
+    "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collect_llhttp_source.py",
+    "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+  },
+  "originalOperationsReplayed": false,
+  "referenceBindingsByteEqual": true,
+  "rootFixedRedirectPolicyByteEqual": true,
+  "schema": 1,
+  "successor": {
+    "bytes": 38694,
+    "sha256": "1481f2e6594da41bbd9460d2af78e7796b2265070b3687f230eef95cc78e5864"
+  },
+  "targetImports": 0,
+  "testsAuthoredOrExecuted": 0,
+  "totalFixedLiteralSites": 7,
+  "unchangedDefinitionCount": 16,
+  "unchangedDefinitions": [
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 34,
+      "name": "Refusal",
+      "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 85,
+      "name": "require",
+      "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 78,
+      "name": "utc",
+      "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 58,
+      "name": "sha",
+      "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 106,
+      "name": "git_blob",
+      "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 283,
+      "name": "git",
+      "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 479,
+      "name": "read_blob",
+      "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 443,
+      "name": "digest_file",
+      "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 305,
+      "name": "write_json",
+      "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 809,
+      "name": "storage_observation",
+      "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 520,
+      "name": "safe_name",
+      "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 456,
+      "name": "safe_link",
+      "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 1718,
+      "name": "physical_tar_inventory",
+      "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 6060,
+      "name": "inspect_archive",
+      "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 9029,
+      "name": "authenticate_references",
+      "sha256": "c726f3952b1751d87f4599d21224a89d281a341cb8b14d9f61ada5016626c793"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 10496,
+      "name": "collect",
+      "sha256": "2f9d5791d41a18f60624e8366d7859604f0ead825ed66d430941c5c45b9699e2"
+    }
+  ]
+}

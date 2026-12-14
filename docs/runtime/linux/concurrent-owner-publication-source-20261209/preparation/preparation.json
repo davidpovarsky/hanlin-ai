@@ -1,0 +1,68 @@
+{
+  "actualAudit": "NOT_RUN",
+  "actualOutputPathsProbedOrCreated": false,
+  "actualPublication": "NOT_RUN",
+  "allProductAcceptanceFlags": false,
+  "authorizationOwner": "root",
+  "currentCustodyBinding": {
+    "historicalAccepted": 235,
+    "historicalAuthorityPath": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+    "historicalAuthoritySHA256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+    "historicalUnresolved": 31,
+    "laterCountsNotInferred": true,
+    "requiredCurrentFields": [
+      "custodyAfter",
+      "currentAcceptedCustody",
+      "unresolved"
+    ],
+    "status": "UNBOUND_FOR_FUTURE_ROOT_DECISION"
+  },
+  "fourPriorFailedAuditsRemainFailed": true,
+  "independentReview": "PENDING",
+  "newNetworkObservations": 0,
+  "originalAudit": {
+    "bytes": 15802,
+    "sha256": "5e6aaefd1458df8eae029594fe22a4689b861651f409606880ed56a8fc8eca98"
+  },
+  "preparedAudit": {
+    "bytes": 26205,
+    "sha256": "3ef9b3c612be92d9e648a48a49a6405685a0afdd3a7b170440f19575a63780e7"
+  },
+  "preparedPublisher": {
+    "bytes": 3237,
+    "sha256": "f5eef3031787d1e26a4d036a894b67c16ac293bbe3934bd074f4265f2083e9e4"
+  },
+  "qualificationAnchor": {
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "mini": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "originalMini": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "priorPublishedRoot": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "root": "6329baa79cd040d59776f836ec4bdcdb6f64cc46"
+  },
+  "schema": 1,
+  "scope": "Narrow enhancement of the existing documentation-publication audit to validate one captured Mini revision during the same audit.",
+  "sourceGateSequence": [
+    "Reject incomplete root/head/body/count/custody bindings before creating a future audit directory.",
+    "Preserve all original root, inventory, CI, product, private-ancestor and publication-increment guards.",
+    "Capture the same three original owner refs once; Apple and release remain exact pinned values.",
+    "Validate the unique captured Mini lowercase 40-hex commit. Reuse a present commit or make at most one bounded exact object fetch into a new owned observation ref.",
+    "Require captured Mini to equal or descend from qualified1f05 and require the entire original/qualified/captured Host tree to match the pinned tree.",
+    "Compare original7b-to-captured and qualified1f05-to-captured exact path sets. New documentation overlaps neither; full-PR cumulative overlap remains exactly the one historical workflow, and since-qualified full-PR overlap is restricted to that same path.",
+    "Reassert candidate HEAD and worktree state, bind the historical decision without extending its peer scope, and retain all remaining original publication guards.",
+    "Only after all audit gates pass may root separately bind the original publisher to the exact successful audit and proposed body."
+  ],
+  "status": "FROZEN_SOURCE_ONLY_UNBOUND_NOT_AUTHORIZED",
+  "targetImports": 0,
+  "tests": 0,
+  "unboundSlots": [
+    "__ROOT_BIND_AUDIT_SHA256_AFTER_AUDIT__",
+    "__ROOT_BIND_BODY_SHA256_AFTER_AUDIT__",
+    "__ROOT_BIND_CANDIDATE_HEAD__",
+    "__ROOT_BIND_CUSTODY_ACCEPTED__",
+    "__ROOT_BIND_CUSTODY_AUTHORITY_PATH__",
+    "__ROOT_BIND_CUSTODY_AUTHORITY_SHA256__",
+    "__ROOT_BIND_CUSTODY_UNRESOLVED__",
+    "__ROOT_BIND_DOCUMENTATION_PATH_COUNT__",
+    "__ROOT_BIND_PROPOSED_BODY_SHA256__"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_743ae00d55634a5093dc695ea53a3eff/script.py\"],\"output\":\"{\\\"atUTC\\\": \\\"2026-12-13T04:09:43.686013+00:00\\\", \\\"argv\\\": [\\\"/usr/bin/git\\\", \\\"--no-pager\\\", \\\"--no-optional-locks\\\", \\\"-C\\\", \\\"/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source\\\", \\\"grep\\\", \\\"-n\\\", \\\"-e\\\", \\\"halt_system\\\", \\\"-e\\\", \\\"exit_hook\\\", \\\"0fd17a135e78b7a0cf08a4f5831217bbb76ed22f\\\", \\\"--\\\"], \\\"readOnly\\\": true, \\\"writesRequested\\\": false, \\\"timeoutSeconds\\\": 15, \\\"exitCode\\\": 0, \\\"stdoutBytes\\\": 1148, \\\"stderrBytes\\\": 0, \\\"stdout\\\": \\\"0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:app/AppDelegate.m:238:    exit_hook = ios_handle_exit;\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:20:static void halt_system(void);\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:46:void (*exit_hook)(struct task *task, int code) = NULL;\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:200:            halt_system();\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:218:        if (exit_hook != NULL)\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:219:            exit_hook(current, status);\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:441:static void halt_system(void) {\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:467:                printk(\\\\\\\"halt_system: timeout after 10 seconds, %d tasks remaining\\\\\\\\n\\\\\\\", tasks_found);\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/task.h:283:extern void (*exit_hook)(struct task *task, int code);\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:main.c:426:    // bypasses the normal halt_system path which doesn't trigger when\\\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:xX_main_Xx.h:269:    exit_hook = exit_handler;\\\\n\\\", \\\"stderr\\\": \\\"\\\"}\",\"duration\":0.18,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_743ae00d55634a5093dc695ea53a3eff/script.py"
+    ],
+    "output": "{\"atUTC\": \"2026-12-13T04:09:43.686013+00:00\", \"argv\": [\"/usr/bin/git\", \"--no-pager\", \"--no-optional-locks\", \"-C\", \"/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source\", \"grep\", \"-n\", \"-e\", \"halt_system\", \"-e\", \"exit_hook\", \"0fd17a135e78b7a0cf08a4f5831217bbb76ed22f\", \"--\"], \"readOnly\": true, \"writesRequested\": false, \"timeoutSeconds\": 15, \"exitCode\": 0, \"stdoutBytes\": 1148, \"stderrBytes\": 0, \"stdout\": \"0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:app/AppDelegate.m:238:    exit_hook = ios_handle_exit;\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:20:static void halt_system(void);\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:46:void (*exit_hook)(struct task *task, int code) = NULL;\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:200:            halt_system();\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:218:        if (exit_hook != NULL)\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:219:            exit_hook(current, status);\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:441:static void halt_system(void) {\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/exit.c:467:                printk(\\\"halt_system: timeout after 10 seconds, %d tasks remaining\\\\n\\\", tasks_found);\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:kernel/task.h:283:extern void (*exit_hook)(struct task *task, int code);\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:main.c:426:    // bypasses the normal halt_system path which doesn't trigger when\\n0fd17a135e78b7a0cf08a4f5831217bbb76ed22f:xX_main_Xx.h:269:    exit_hook = exit_handler;\\n\", \"stderr\": \"\"}",
+    "duration": 0.18,
+    "returncode": 0
+  },
+  "isError": false
+}

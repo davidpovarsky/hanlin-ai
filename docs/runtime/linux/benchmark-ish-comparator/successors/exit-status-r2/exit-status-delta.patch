@@ -1,0 +1,7 @@
+--- a/run-functional-checks.original.py
++++ b/run-functional-checks-r2.py
+@@ -166,3 +166,4 @@
+     }
+     (EVIDENCE / 'functional-summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+     print(json.dumps(summary), flush=True)
++    raise SystemExit(0 if summary['status'] == 'PASS' else 1)

@@ -1,0 +1,163 @@
+{
+  "assessedRoot": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+  "atUTC": "2026-12-09T00:40:16.791500+00:00",
+  "coordinationPublicSHA256": "7dcaa5624651ff1860596fcf63073c69a0cca4687836e961d35eba786dc19b5f",
+  "currentRootBeforeIntake": "7e2a0b5e586b07ab32374da1a2f552da0c43a998",
+  "files": [
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/apple-incremental-paths.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2976,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/capture_refs.py",
+      "sha256": "025ec4d359911a7e33c150cf47142d8bc8103fa7ca7b8b3e0f3a6fba0aeef9d1"
+    },
+    {
+      "bytes": 6226,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/compare_incremental_sources_r2.py",
+      "sha256": "1b3dc6d3dfba8467b051d1dbc6e51d847822c9cb55d3e7334a94ec5e41a41734"
+    },
+    {
+      "bytes": 2764,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/capture_coordination_r2.py",
+      "sha256": "c69fccceba05029a696246e16cc831d6efcfb1257585ed5055e3c9c0ce14ff58"
+    },
+    {
+      "bytes": 8002,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/coordination-public-r2.json",
+      "sha256": "7dcaa5624651ff1860596fcf63073c69a0cca4687836e961d35eba786dc19b5f"
+    },
+    {
+      "bytes": 7378,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/coordination-public.json",
+      "sha256": "f9d1df933bfa8be2362462fc07448202275bc2999ec597c4dbebf12daab3f683"
+    },
+    {
+      "bytes": 619,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/heartbeat-capture.json",
+      "sha256": "85d97ecef47067da08e4ac0f3340bd74abeff8b454cb61b6eb5469bc3dc14916"
+    },
+    {
+      "bytes": 752,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/inbox.command.json",
+      "sha256": "c7fb5cb09f8a4b9824cb8ac7865c0582734f767929d8907454a95a34915ab23d"
+    },
+    {
+      "bytes": 2377,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/private-custody-r2.json",
+      "sha256": "cbc268779f11e62e7ff61ed5eff0b266a2016a77c8efe292fecb530aa6f29431"
+    },
+    {
+      "bytes": 1727,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/private-custody.json",
+      "sha256": "36a359e376bdcba3e7e306f69b97f81530fbedf29c0105fa5a9d323428a8171c"
+    },
+    {
+      "bytes": 6378,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/select_coordination.py",
+      "sha256": "10a7620cc30a207c81dc476085ccbe59964297d47a2845b6d30dd929da614410"
+    },
+    {
+      "bytes": 6466,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/select_coordination_r2.py",
+      "sha256": "078c2a11abdb97dfab2212d6237e8a73b61baceef5af4d6b47a7e9f666ff9c5b"
+    },
+    {
+      "bytes": 2444,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/coordination/selection-correction-and-own-route.json",
+      "sha256": "4a7214e4c7bb1208db343a9a0e6f819df35c1dc5420be3b0ace0b0b03d44ab4c"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/miniapps-incremental-paths.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1679,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/observations.json",
+      "sha256": "e0ca04881b5c24a7ca4cded70dd01e44abff77143e77c298a99a98d9ba322075"
+    },
+    {
+      "bytes": 632172,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/owned-all-changed-paths.txt",
+      "sha256": "35e54656b8a85275b9fad6b8fbb2048568a23bb90eb16b7951b3f398cc52d3db"
+    },
+    {
+      "bytes": 38998,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/owned-incremental-paths.txt",
+      "sha256": "543696c1f0e2d491aa7aefc2cc89109ee942471004c7bba884efe292575c1fc9"
+    },
+    {
+      "bytes": 23154,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/previous-source-comparison.json",
+      "sha256": "175e8e256d6bde8c5158765ee8a5b45e11f307e4b871e6d30ae602c056d9cd4e"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/release-incremental-paths.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5135,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/reused-current-metadata.json",
+      "sha256": "6d1120853aec6275fc1b294ef9cebf1d34e5286847cd6e39228271268535b3fe"
+    },
+    {
+      "bytes": 13638,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/source-comparison.json",
+      "sha256": "d1c0737b755bb21cbde15c00f375d607213c2a187090987d23a7cc926a612629"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/source-comparison.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 948,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/source-comparison.stdout",
+      "sha256": "0f85a52e749ecc874fe42ea8b80437d4ecc9dc44202240d4dc2ac48efe39f16f"
+    },
+    {
+      "bytes": 776,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/source-refs.command.json",
+      "sha256": "156281748ce9aef0cc5a87ae182455ebf5350d55b646dc0c30c88df1828b4bbc"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/source-refs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 311,
+      "path": "docs/runtime/linux/freshness-publication-r5-20261209/source-refs.stdout",
+      "sha256": "bffcecd5f296062568c4f40a3ba01ce50c56bd65d8a6f71f0fbd098e4aa6818a"
+    }
+  ],
+  "freshPhysicalProbe": false,
+  "knownFourNodeHostDeltasUnchanged": true,
+  "maintainedHeads": {
+    "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "miniapps": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+  },
+  "maintainedOriginalContractsEqual": 8,
+  "maintainedRefsUnchangedSinceR4": true,
+  "officialMetadataMostRecentSeparateCapture": "2026-12-09T00:19:42.712420+00:00",
+  "olderMetadataReusedOnlyForStableBaseIdentity": "2026-12-08T23:42:19.821027+00:00",
+  "ownedIncrementalSourcePaths": [
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R5.md",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r5.json",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py"
+  ],
+  "payloadBytes": 764920,
+  "payloadFiles": 26,
+  "protectedRootProductScopesEqual": 5,
+  "runtimeOrProductAcceptance": false,
+  "schema": 1,
+  "sourceComparisonSHA256": "d1c0737b755bb21cbde15c00f375d607213c2a187090987d23a7cc926a612629",
+  "sourceExactOverlap": [],
+  "sourceObservedUTC": "2026-12-09T00:33:10.990908+00:00"
+}

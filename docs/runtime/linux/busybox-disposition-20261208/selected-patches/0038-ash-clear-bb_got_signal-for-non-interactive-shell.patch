@@ -1,0 +1,14 @@
+diff --git a/shell/ash.c b/shell/ash.c
+index fb887f31b..3eb73eaa4 100644
+--- a/shell/ash.c
++++ b/shell/ash.c
+@@ -9608,6 +9608,9 @@ dotrap(void)
+ 		savestatus = status;
+ 	}
+ 	pending_sig = 0;
++#if ENABLE_FEATURE_EDITING
++	bb_got_signal = 0;
++#endif
+ 	barrier();
+ 
+ 	TRACE(("dotrap entered\n"));

@@ -1,0 +1,447 @@
+{
+  "author": "/root/upstream_gate",
+  "authorIndex": {
+    "bytes": 4317,
+    "sha256": "a412387ab22bff75d075e3c290d864194933332c5d0d4f8ac65670fd22246eb4"
+  },
+  "baselines": {
+    "ancestralUNIT7": {
+      "bytes": 4355,
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    "closedAdaPattern": {
+      "bytes": 4474,
+      "sha256": "96ef4eaa2c987f04b66acf103960fd421c55081d0115eef0c772b45ad23578cf"
+    },
+    "immediateGCP": {
+      "bytes": 4535,
+      "sha256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2"
+    },
+    "unchangedProcessSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    }
+  },
+  "blockingStructuralFindings": [],
+  "closedAtUTC": "2026-12-09T16:37:06.734165+00:00",
+  "closedMechanismPeer": {
+    "bytes": 25948,
+    "manifest": {
+      "bytes": 302,
+      "sha256": "df2ff1f653bd9ceee01dfecd9f6837c820f3cb31aa3ce844248d587b4da8675b"
+    },
+    "scope": "Existing original outer mechanism only; not new profile approval.",
+    "sha256": "fca442ede44912019440b39ea9f5565398ac7ca0a757bd5dfaf962568382278b"
+  },
+  "conclusion": "Both frozen outers are exact profile-identity adaptations of the closed mechanism. Their pending review marker is explicitly non-runnable. No actual profile approval, staging, resource admission or execution authority is inferred.",
+  "disposition": "NO_BLOCKING_STRUCTURAL_FINDINGS_NOT_RUNNABLE",
+  "evidence": {
+    "independentStructuralProof": {
+      "bytes": 49268,
+      "sha256": "61cddb5a38063b542bdb7d4e8096bf008f5cc32a038fc4552658adcf7d4e4253"
+    },
+    "inputSnapshot": {
+      "bytes": 306861,
+      "sha256": "cea837b432e4b7ad8e88fc239393679a85a416b2b00c27e558e124768467372b"
+    }
+  },
+  "independentChecks": {
+    "GCPEnvironmentAndArgvExpressionsExact": true,
+    "absoluteDeltaOperand": "The original pathlib expression is preserved. Its fixed absolute right operand resolves to the exact profile delta, without probing that destination.",
+    "all50FrozenPreparationPayloadIdentitiesMatch": true,
+    "allNonStringASTEqual": true,
+    "allNumericASTValuesPreserved": true,
+    "completeReverseByteEqualityToAllThreeBaselines": true,
+    "frozenMetadataMeaning": "Source commit/path/hash bindings are qualified from the frozen source metadata. New collector/profile acceptance remains independently pending, and GCP staging is not observed.",
+    "importsExact": true,
+    "journalEqualsIndependentlyDerivedLiteralChanges": true,
+    "processSuffixExact": true,
+    "sizeSHA256AndGitBlobIDChecked": true,
+    "sourceMetadataManifestsAndCollectorPlanMatchOuterBindings": true
+  },
+  "inheritedControls": {
+    "SentinelDeadlineEmbeddedInOuter": false,
+    "SentinelSecondsRequiredByRootPlan": 660,
+    "cleanupScope": "Original owned leader/process-group behavior only; no unobserved whole-host or arbitrary-descendant clearance claim.",
+    "fourFileInputs": [
+      "collector",
+      "plan",
+      "profile source review",
+      "collector source delta"
+    ],
+    "killGraceSeconds": 5,
+    "minimalEnvironmentUnchanged": true,
+    "nice": 19,
+    "originalExitPredicateUnchanged": true,
+    "outerWaitSeconds": 600,
+    "ownedProcessGroupChecksUnchanged": true,
+    "postRunSourceAndPlanEquality": "Recorded by the original wrapper; this review does not relabel those fields as additional exit predicates.",
+    "retryCount": 0,
+    "terminationGraceSeconds": 10,
+    "twoOriginalGitPreflightChecks": [
+      "exact source HEAD",
+      "clean source status"
+    ]
+  },
+  "limits": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualOutputsCreated": 0,
+    "archiveBodyReads": 0,
+    "canonicalOrAuthorSourceWrites": 0,
+    "collectorProfileAuditRepeated": false,
+    "fixedEightTransferChanges": 0,
+    "futureGCPPathOrCapacityProbes": 0,
+    "networkOrRefQueries": 0,
+    "newCustodyRows": 0,
+    "processOrDeviceProbes": 0,
+    "requests": 0
+  },
+  "pendingAdmission": {
+    "actualInvocationAssumption": "Original normal Python invocation; no optimized/assertion-disabled invocation is introduced or authorized.",
+    "currentRunnable": false,
+    "nonDigestPlaceholderCannotEqualSHA256Hexdigest": true,
+    "requiredNextStep": "After the exact independent profile peer closes, the author must preserve these originals and freeze separate successors replacing only the two pending digest sites and dependent metadata. The reviewer then qualifies only those final exact bindings.",
+    "reviewAssertionAlsoPrecedesOriginalLocalGitPreflight": true,
+    "reviewAssertionBeforeOuterDirectoryCreationAndChildLaunch": true,
+    "rootStillOwns": "Source/profile acceptance, exact GCP staging and Git authority, fresh owner/resource admission, outer invocation and terminal retention.",
+    "twoSites": "Review-file hash assertion and the recorded rootReviewSHA256 value."
+  },
+  "privacy": {
+    "noPrivateOperationalCaptureCreatedOrPublished": true,
+    "privateOuterSourceAndLiteralPathsRetainedPrivately": true,
+    "publicReportContainsNoRawEnvironmentArgvOrHostIdentifiers": true,
+    "safeAuthorMetadataVerifiedByFrozenManifest": true
+  },
+  "profiles": [
+    {
+      "actualOperationAuthorized": false,
+      "actualPathsProbedOrCreated": false,
+      "bindingRoles": [
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source worktree"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "collector relative path"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source commit"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "collector digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "plan digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "output identity"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "outer identity"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "proposed peer target read path"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source delta target read path"
+        },
+        {
+          "literalOccurrences": 2,
+          "pending": true,
+          "role": "proposed peer digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source delta digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "unit identity"
+        }
+      ],
+      "exactPlanPathUnitAndSourceBindingsMatch": true,
+      "inverse": {
+        "ancestralUNIT7": {
+          "additionalInheritedDifference": "Fixed GCP Python executable literal",
+          "byteExact": true,
+          "literalSites": 14,
+          "stringClasses": 13
+        },
+        "closedAdaPattern": {
+          "byteExact": true,
+          "literalSites": 13,
+          "stringClasses": 12
+        },
+        "immediateGCP": {
+          "byteExact": true,
+          "literalSites": 13,
+          "stringClasses": 12
+        }
+      },
+      "outer": {
+        "bytes": 4494,
+        "sha256": "853f11b27d7cb34f1dbfc4adb1cdbe3c03e20dfd4df829241f039e07335bd19c"
+      },
+      "outerFreeze": {
+        "bytes": 7306,
+        "sha256": "d6db985987a962c2574da6cf40277d9b2748641911aa90d5133f521c70365cd9"
+      },
+      "outerImportedOrExecuted": false,
+      "outerPrivateManifest": {
+        "bytes": 3665,
+        "sha256": "f25c51f48c9eaa6e5b3b02216a6c9ba4c88bb9cb6db26543711a383febbf87f5"
+      },
+      "outerPublicManifest": {
+        "bytes": 1584,
+        "sha256": "64d1cc13ae9433e42e45356ce05227b2a5db37ba33cfa562463613b23643e5ff"
+      },
+      "profile": "brotli",
+      "profileReviewBinding": {
+        "actualDigest": null,
+        "independentProfileApprovalInferred": false,
+        "literal": "INDEPENDENT_PROFILE_SOURCE_REVIEW_PENDING_NOT_AUTHORIZATION",
+        "sites": 2,
+        "state": "PENDING_INDEPENDENT_PROFILE_REVIEW_NOT_AUTHORIZATION"
+      },
+      "sourceCheckpoint": {
+        "accepted": 237,
+        "newCustodyRows": 0,
+        "total": 266,
+        "unresolved": 29
+      },
+      "sourceCommit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+      "sourceFiles": {
+        "collect_brotli_source.py": {
+          "bytes": 38785,
+          "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+          "gitBlobID": "0ec57a7b9c122152fad3418175d5065a3660095a",
+          "path": "docs/runtime/linux/brotli-gcp-source-20261209/collect_brotli_source.py",
+          "sha256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007"
+        },
+        "collector-delta.patch": {
+          "bytes": 14944,
+          "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+          "gitBlobID": "f62064fca2024f50c78b13ef90fbf52ee32a1339",
+          "path": "docs/runtime/linux/brotli-gcp-source-20261209/collector-delta.patch",
+          "sha256": "3e38fad4bd2926102c83eec67e92548fdb65713f48d59e5dbdb5f6af6446c104"
+        },
+        "plan.json": {
+          "bytes": 9332,
+          "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+          "gitBlobID": "c6f3be6f75024eb2840b3620b4e176b8fa1fef8d",
+          "path": "docs/runtime/linux/brotli-gcp-source-20261209/plan.json",
+          "sha256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356"
+        },
+        "reference-bindings.json": {
+          "bytes": 2717,
+          "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+          "gitBlobID": "7889f42169ada717a91b3da8da87921755fddda5",
+          "path": "docs/runtime/linux/brotli-gcp-source-20261209/reference-bindings.json",
+          "sha256": "1f32b826256edeafd7cf2947d72d5cec888b75f324193a0b067d3d053e74668a"
+        }
+      },
+      "sourceFreeze": {
+        "bytes": 5760,
+        "sha256": "daaffabc9d66a637b33b03cb68b1bdb8f460fc370ceb885b764fca7192f0fd18"
+      },
+      "sourceManifest": {
+        "bytes": 2936,
+        "sha256": "018963373c8e47a478c5a6f93987ffe31de09fc3c93b2c86f35ca83ffeaf0057"
+      },
+      "sourcePrefix": "docs/runtime/linux/brotli-gcp-source-20261209",
+      "verifiedOuterPreparationBytes": 117668,
+      "verifiedOuterPreparationFiles": 25
+    },
+    {
+      "actualOperationAuthorized": false,
+      "actualPathsProbedOrCreated": false,
+      "bindingRoles": [
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source worktree"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "collector relative path"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source commit"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "collector digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "plan digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "output identity"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "outer identity"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "proposed peer target read path"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source delta target read path"
+        },
+        {
+          "literalOccurrences": 2,
+          "pending": true,
+          "role": "proposed peer digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "source delta digest"
+        },
+        {
+          "literalOccurrences": 1,
+          "pending": false,
+          "role": "unit identity"
+        }
+      ],
+      "exactPlanPathUnitAndSourceBindingsMatch": true,
+      "inverse": {
+        "ancestralUNIT7": {
+          "additionalInheritedDifference": "Fixed GCP Python executable literal",
+          "byteExact": true,
+          "literalSites": 14,
+          "stringClasses": 13
+        },
+        "closedAdaPattern": {
+          "byteExact": true,
+          "literalSites": 13,
+          "stringClasses": 12
+        },
+        "immediateGCP": {
+          "byteExact": true,
+          "literalSites": 13,
+          "stringClasses": 12
+        }
+      },
+      "outer": {
+        "bytes": 4474,
+        "sha256": "80e87d604b35df715b486a8ac9767b221a6b80f9bf4ce3971ca14d0e722197d7"
+      },
+      "outerFreeze": {
+        "bytes": 7298,
+        "sha256": "61ce7390009380197d831a862f4358fdf96cd854a9de4d09d5ec4770f751dc1d"
+      },
+      "outerImportedOrExecuted": false,
+      "outerPrivateManifest": {
+        "bytes": 3665,
+        "sha256": "7b195d3c7b7bc950ec549c3be77c196bdbb1f78e3f54103214e6d32a358fd684"
+      },
+      "outerPublicManifest": {
+        "bytes": 1584,
+        "sha256": "b5f2f300de9e702616fc24f20bb99858197ac175932294d4d215d7216ddd3186"
+      },
+      "profile": "zstd",
+      "profileReviewBinding": {
+        "actualDigest": null,
+        "independentProfileApprovalInferred": false,
+        "literal": "INDEPENDENT_PROFILE_SOURCE_REVIEW_PENDING_NOT_AUTHORIZATION",
+        "sites": 2,
+        "state": "PENDING_INDEPENDENT_PROFILE_REVIEW_NOT_AUTHORIZATION"
+      },
+      "sourceCheckpoint": {
+        "accepted": 237,
+        "newCustodyRows": 0,
+        "total": 266,
+        "unresolved": 29
+      },
+      "sourceCommit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+      "sourceFiles": {
+        "collect_zstd_source.py": {
+          "bytes": 38557,
+          "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+          "gitBlobID": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129",
+          "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+          "sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152"
+        },
+        "collector-delta.patch": {
+          "bytes": 14452,
+          "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+          "gitBlobID": "de22eb80e785cd68117e9cdf375bc771630e4f81",
+          "path": "docs/runtime/linux/zstd-gcp-source-20261209/collector-delta.patch",
+          "sha256": "e17062525c60b7f676b43c4c122ff332878ce032275d271d348e46394bbc299e"
+        },
+        "plan.json": {
+          "bytes": 9085,
+          "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+          "gitBlobID": "f1471a4112c27e10993c649353fa2f730adcc090",
+          "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+          "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf"
+        },
+        "reference-bindings.json": {
+          "bytes": 2703,
+          "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+          "gitBlobID": "1fb1aacee4e75669f7ae438f42db9f18ef878c20",
+          "path": "docs/runtime/linux/zstd-gcp-source-20261209/reference-bindings.json",
+          "sha256": "532b78a64035155c7a8c1a45e445512dae645b665398cf1775d4a16a93e08091"
+        }
+      },
+      "sourceFreeze": {
+        "bytes": 5724,
+        "sha256": "e269fabce61134aa031d809e5eadf260a74722b3da0f8591c202451fd5db1db7"
+      },
+      "sourceManifest": {
+        "bytes": 2932,
+        "sha256": "7d064aa01d01fad73343e78a38b341c50ff7e3fbb31d4ac7f514dcf8c60f95cb"
+      },
+      "sourcePrefix": "docs/runtime/linux/zstd-gcp-source-20261209",
+      "verifiedOuterPreparationBytes": 117081,
+      "verifiedOuterPreparationFiles": 25
+    }
+  ],
+  "readerHistory": {
+    "boundedCacheDisplayRecoveryWithoutOriginalReadReplay": true,
+    "initialDisplayTruncatedAfterCompleteParsedSnapshotSaved": true,
+    "noBehavioralTestsAuthoredOrRun": true,
+    "remoteReadsAndStaticASTAnalysisOnly": true,
+    "targetCompilationImportOrExecution": false
+  },
+  "review": "INDEPENDENT_BROTLI_ZSTD_GCP_OUTERS_STRUCTURAL_SOURCE_REVIEW",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scope": "Only the two frozen profile-specific outer preparations, their exact literal bindings, byte inverses and safe source metadata. The original mechanism review is reused. Collector authentication, recipe, transport and archive audits are assigned separately to the profile reviewer and are not repeated here.",
+  "status": "CLOSED_STRUCTURAL_REVIEW_PROFILE_APPROVAL_DIGEST_PENDING"
+}

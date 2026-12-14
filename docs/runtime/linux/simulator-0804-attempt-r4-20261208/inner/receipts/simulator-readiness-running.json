@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/xcrun",
+    "simctl",
+    "bootstatus",
+    "9796432D-E3C2-4C16-B93F-2924DC8F9C28",
+    "-b"
+  ],
+  "owned_pid": 42800,
+  "owned_process_group": 42800,
+  "started_at": "2026-12-08T23:33:46.991986+00:00",
+  "timeout_seconds": 240
+}

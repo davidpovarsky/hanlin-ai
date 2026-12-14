@@ -1,0 +1,319 @@
+{
+  "actualFixtureEvidence": {
+    "allMethodsPassed": true,
+    "cleanupScope": "Saved normal fixture completion and reported owned temporary-directory emptiness only; no new process or temporary-path observation.",
+    "exactMethods": [
+      {
+        "name": "test_body_read_crossing_shared_deadline_cannot_accept_even_at_eof",
+        "oneBasedLine": 1,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_declared_compressed_oversize_is_refused_before_body_read",
+        "oneBasedLine": 2,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_digest_matching_fixture_with_wrong_root_is_refused_by_original_inspector",
+        "oneBasedLine": 3,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_each_exact_allowed_location_reaches_final_digest_and_inspection",
+        "oneBasedLine": 4,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_incomplete_declared_body_is_not_checksummed_or_inspected",
+        "oneBasedLine": 5,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_location_over_cap_retains_only_bounded_identity",
+        "oneBasedLine": 6,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_missing_duplicate_empty_and_nonascii_location_fields_fail_closed",
+        "oneBasedLine": 7,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_nonexact_locations_are_refused_without_normalization_or_connection",
+        "oneBasedLine": 8,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_original_header_limit_precedes_location_follow",
+        "oneBasedLine": 9,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_original_url_direct_200_keeps_checksum_and_inspector",
+        "oneBasedLine": 10,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_other_statuses_do_not_follow_and_keep_original_error_prefix_bound",
+        "oneBasedLine": 11,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_recipe_digest_gate_precedes_rename_and_archive_inspection",
+        "oneBasedLine": 12,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_second_redirect_is_refused_without_a_third_attempt",
+        "oneBasedLine": 13,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_second_response_uses_remaining_budget_not_a_fresh_120_seconds",
+        "oneBasedLine": 14,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_shared_deadline_expiry_before_second_connection_stops",
+        "oneBasedLine": 15,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_transport_exception_is_retained_without_retry",
+        "oneBasedLine": 16,
+        "outcome": "ok"
+      },
+      {
+        "name": "test_unknown_length_never_reads_past_original_compressed_cap",
+        "oneBasedLine": 17,
+        "outcome": "ok"
+      }
+    ],
+    "expectedTestMethods": 17,
+    "jsonNumberTokens": [
+      {
+        "originalJSONNumber": "0.18445825",
+        "publicPath": "result-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourceAndPublicLexemeEqual": true,
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "result.json"
+      },
+      {
+        "originalJSONNumber": "0.33",
+        "publicPath": "terminal-projection.json",
+        "publicPointer": "/duration_s",
+        "sourceAndPublicLexemeEqual": true,
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      }
+    ],
+    "originalManifestSixEntriesMatchRootRetention": true,
+    "processExitCode": 0,
+    "recordBoundary": "Original records were decoded and verified from the author's already saved snapshots. Raw streams and terminal, authorization, runtime and custody details remain private. The original dispatch source, intent and empty stdout were matched by their saved manifest/root-retention identities and were not reopened.",
+    "recordIdentities": {
+      "actualResult": {
+        "bytes": 1976,
+        "sha256": "1b0a166d3281e37c9cbb11e61f81afc11b37fbe26a552eb0e52d6427e148700b"
+      },
+      "authorization": {
+        "bytes": 1456,
+        "sha256": "bf761902b713de15b2467626e6f409ba7b5ceb765af3d0ada43b2353d9f35687"
+      },
+      "originalManifest": {
+        "bytes": 919,
+        "sha256": "4d8d543bb7aa1bd3a932f918880f5a57c8f816342a80791ae917f48292290615"
+      },
+      "rootRetention": {
+        "bytes": 1410,
+        "sha256": "b1d8e4e0297fbb6c4d441e34263cbb2ff2862439963eb5d17638324b26d09418"
+      },
+      "savedStderr": {
+        "bytes": 1849,
+        "sha256": "968fb0a2a77feec46c5171a2d88cf5de00a09feed2a88d8065725914d3e5dc24"
+      },
+      "savedTerminal": {
+        "bytes": 954,
+        "sha256": "3012689f92f2a71e5d1dbc437ee1137b640bcad21ff21f20a0ccb9bc893e9326"
+      }
+    },
+    "rootAuthorizedFixtureLimitSeconds": 120,
+    "savedSentinelLimitSeconds": 150,
+    "savedTerminal": {
+      "error": null,
+      "exitCode": 0,
+      "outputTruncated": false,
+      "status": "succeeded"
+    },
+    "skips": 0,
+    "status": "PASS",
+    "terminalEmbeddedResultAndElapsedLexemeMatch": true,
+    "testMethodsRun": 17,
+    "timedOut": false,
+    "unexpectedMethods": 0,
+    "unittestSecondsToken": {
+      "kind": "string",
+      "source": "Saved unittest summary line",
+      "value": "0.099"
+    }
+  },
+  "blockingFindings": [],
+  "closedUTC": "2026-12-09T10:10:17.226356+00:00",
+  "decision": "RETAINED_CONTROLLED_FIXTURE_RESULT_CONSISTENT",
+  "projectionValidation": {
+    "correspondence": {
+      "bytes": 31422,
+      "sha256": "0c0a96ea34952fbf395fd866e97a20d6fef457df1f6f6caa148c787519049d6a"
+    },
+    "countsByPublicFile": {
+      "authorization-projection.json": 16,
+      "closure.json": 21,
+      "method-results.json": 19,
+      "result-projection.json": 37,
+      "terminal-projection.json": 8
+    },
+    "extractionScope": "Seventeen exact named ok lines, one test-count/timing summary and the final OK line.",
+    "jsonNumberTokensVerified": 2,
+    "numberTypesAndLexemesPreserved": true,
+    "scalarCoverageCompleteForAuthorizationResultAndTerminalProjections": true,
+    "stderrExtractionsVerified": 19,
+    "typedMappingsVerified": 101,
+    "wholeSafeManifestAndGitParityVerified": true
+  },
+  "publicBoundary": {
+    "independentValidationObservation": {
+      "bytes": 4611,
+      "sha256": "60c4b78c75df0446d85abb62c36adfe67cfdde11ee2369c6e9274100961f4a0d"
+    },
+    "observedPrivateValuesReproducedInThisReport": false,
+    "privateEvidenceManifest": {
+      "bytes": 5682,
+      "payloadBytes": 214742,
+      "payloadFiles": 32,
+      "sha256": "4e2f534099a7688a09966abad2760586cc9f1ee86f48cc4403d83fa417a094f5"
+    },
+    "privateEvidenceRetained": true,
+    "rawObservedEnvironmentArgumentsRuntimeCapacityIdentifiersStreamsAndReadersPublished": false,
+    "safeTargetContainsOnlyWhitelistedProjectionsAndIdentities": true
+  },
+  "review": "HDR redirect controlled-fixture retained-result independent review",
+  "reviewMode": "Saved immutable records and explicit safe projections only",
+  "reviewer": "mac2_inventory",
+  "reviewerHistory": {
+    "archiveBodyReads": 0,
+    "collectorRuns": 0,
+    "jobProcessDeviceCapacityOrActualOutputQueries": 0,
+    "networkRequests": 0,
+    "originalFixtureRunRepeated": false,
+    "retainedValidationStops": 0,
+    "scope": "Four saved-record reader steps followed by report closure; raw inputs and readers remain private.",
+    "sourceGuardOrHarnessAuditRepeated": false,
+    "targetImports": 0,
+    "testsExecuted": 0
+  },
+  "schema": 1,
+  "scopeAndLimits": {
+    "collectorMainOrOriginalOuterValidated": false,
+    "desktopOrHostedCITestCountPromoted": false,
+    "exercised": "The saved controlled-fixture run reports fake-transport cases, fixture digest gates and the original archive inspector on fixtures.",
+    "historicalPendingLabels": "The immutable author result and source-time labels were not rewritten. This report is additive evidence; root retains the separate intake and actual-operation decisions.",
+    "productOrDistributionAcceptance": false,
+    "realArchiveOrNetworkValidated": false,
+    "realRecipeArchiveSHA512Validated": false,
+    "realRecipeAuthenticationValidated": false,
+    "realSIGALRMTimingValidated": false,
+    "sourceCustody": {
+      "added": 0,
+      "after": 235,
+      "before": 235,
+      "total": 266,
+      "unresolved": 31
+    }
+  },
+  "sourceBindings": {
+    "acceptedSourcePeer": {
+      "bytes": 21577,
+      "sha256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5"
+    },
+    "collector": {
+      "bytes": 38221,
+      "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+    },
+    "commit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+    "fixtureMetadata": {
+      "bytes": 3194,
+      "path": "fixture-controls.json",
+      "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+    },
+    "harness": {
+      "bytes": 20537,
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    },
+    "historicalSourceAndOuterNotRunLabelsPreserved": true,
+    "method": "Saved authorization, actual result, frozen fixture metadata and source-manifest records agree. The completed source, authentication and harness audit was reused, not repeated.",
+    "plan": {
+      "bytes": 14489,
+      "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+    },
+    "prefix": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209",
+    "sourceManifest": {
+      "bytes": 2516,
+      "sha256": "68d41d72d1fdfe5900a8e605508f9038965653ccfb4622831677363e7eeee96f"
+    }
+  },
+  "target": {
+    "closure": {
+      "bytes": 5360,
+      "path": "closure.json",
+      "sha256": "41473279deeb0bcb84ee6f77d91d4268ae4519630f148579572932c69f2bf6ec"
+    },
+    "commit": "943c3b96032d4b4e3b53378768c018f3e3ff951f",
+    "directParent": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+    "fileCount": 7,
+    "files": [
+      {
+        "bytes": 635,
+        "path": "authorization-projection.json",
+        "sha256": "18b6abe58fae86931848c6693ae53b74b7c9f045abfaad00f4a9fd903840eaec"
+      },
+      {
+        "bytes": 5360,
+        "path": "closure.json",
+        "sha256": "41473279deeb0bcb84ee6f77d91d4268ae4519630f148579572932c69f2bf6ec"
+      },
+      {
+        "bytes": 1142,
+        "path": "manifest.json",
+        "sha256": "435028f26451788e9bca110c97e56806de26f2aebbfb65ab137abf5e6ba32858"
+      },
+      {
+        "bytes": 2199,
+        "path": "method-results.json",
+        "sha256": "ce7a3063056e6aedf2e17ad95b414f830c0aac242050a844a73089cbc61bbc2b"
+      },
+      {
+        "bytes": 31422,
+        "path": "projection-correspondence.json",
+        "sha256": "0c0a96ea34952fbf395fd866e97a20d6fef457df1f6f6caa148c787519049d6a"
+      },
+      {
+        "bytes": 1529,
+        "path": "result-projection.json",
+        "sha256": "a35d944bf776a182578e148176cb8b666b7ba4ceaa57c852ec1784c0e0bf4525"
+      },
+      {
+        "bytes": 239,
+        "path": "terminal-projection.json",
+        "sha256": "3f70d5420265c3ede8d566cfa48b4eccb29c0b15c794f4e8ec7c075543de927d"
+      }
+    ],
+    "manifest": {
+      "bytes": 1142,
+      "path": "manifest.json",
+      "sha256": "435028f26451788e9bca110c97e56806de26f2aebbfb65ab137abf5e6ba32858"
+    },
+    "prefix": "docs/runtime/linux/hdrhistogram-c-redirect-controls-20261209",
+    "savedInitialGitObservation": "All seven worktree files matched their exact Git blobs; only the declared prefix changed from the direct parent and the target worktree was clean. No second Git observation was required.",
+    "totalBytes": 42526
+  }
+}

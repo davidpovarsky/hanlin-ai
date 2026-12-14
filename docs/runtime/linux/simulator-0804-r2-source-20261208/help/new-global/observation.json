@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/xcrun",
+    "swift",
+    "package",
+    "--help"
+  ],
+  "cwd": "/",
+  "earlier_observed_stdout_sha256": "d9d81ead9f6f3e24f54ed4000393a69d75f101199d36d966dc5612f5e0ef3c3e",
+  "earlier_raw_stdout_custody": "NOT_DURABLY_RETAINED; reconstructed transcription was rejected, not admitted",
+  "environment": {
+    "HOME": "/Users/m1",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+  },
+  "exit": 0,
+  "finished_at": "2026-12-08T22:05:51.273599+00:00",
+  "owned_pid": 73788,
+  "purpose": "New bounded documentation observation authorized after earlier raw help response was not durably retained; not a reconstruction or resolver retry",
+  "resolver_build_boot_or_test_invoked": false,
+  "schema": 1,
+  "seconds": 0.11961275,
+  "started_at": "2026-12-08T22:05:51.154116+00:00",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 11572,
+  "stdout_sha256": "d9d81ead9f6f3e24f54ed4000393a69d75f101199d36d966dc5612f5e0ef3c3e",
+  "timed_out": false
+}

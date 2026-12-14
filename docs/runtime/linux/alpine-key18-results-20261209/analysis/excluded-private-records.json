@@ -1,0 +1,74 @@
+{
+  "additionalPrivateAuthoringArtifacts": {
+    "privateCustody": {
+      "bytes": 89252,
+      "sha256": "c2d12f822fff98fa847822b9a001b0c137c5171f0ff783ab3d2d46d975dc9e34"
+    },
+    "privateValidation": {
+      "bytes": 172520,
+      "sha256": "fd65d70749b141df05d63380fd7da8b102168b2ae4d4b9947f7f696e08f5d5da"
+    },
+    "safeResultAuthor": {
+      "bytes": 28296,
+      "sha256": "10b4acadadba50ccc3df720de69189fdd90df3c746a021ca6fe9e3bec67c6372"
+    },
+    "validationReader": {
+      "bytes": 20821,
+      "sha256": "ba2eb61cb21aa4d20f1d1ba8d21eb3882f348dcb8f41cdb4639f95dafea6e955"
+    }
+  },
+  "exclusionReason": "Observed job/PID/PGID/argv/environment/campaign and raw authoring records remain private. Public API requests contain no authorization/cookie data.",
+  "noPrivateRawGitCommit": true,
+  "originalRecordsUnchanged": true,
+  "records": [
+    {
+      "bytes": 1538,
+      "logicalRecord": "capture/one-campaign-marker.json",
+      "publicPayload": false,
+      "sha256": "7c60ea4d96ffefbdd2ff3d3715c223f21223338a5f1ff26816f78cb509bff1d5"
+    },
+    {
+      "bytes": 1497,
+      "logicalRecord": "outer/dispatch-start.json",
+      "publicPayload": false,
+      "sha256": "6bc513d4a0b698a882abb99aec8cd01c6ee96aa93c28d5512cb7527ae6a5f27b"
+    },
+    {
+      "bytes": 1979,
+      "logicalRecord": "outer/dispatch-result.json",
+      "publicPayload": false,
+      "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+    },
+    {
+      "bytes": 2449,
+      "logicalRecord": "outer/sentinel-job.json",
+      "publicPayload": false,
+      "sha256": "52a3275512c3e6d4d946c2a598d3643bb60ccfe3b03b5d427c47253703c3d416"
+    },
+    {
+      "bytes": 996,
+      "logicalRecord": "outer/root-closeout.json",
+      "publicPayload": false,
+      "sha256": "bad54396090e15935289ee6acb761e8f4f5abe88a56f6dd4a0e2b6a0cec13e82"
+    },
+    {
+      "bytes": 4705,
+      "logicalRecord": "outer/collector.stdout",
+      "publicPayload": false,
+      "sha256": "29bd98271e2f39ba1917059ecd49d03ef2bae310a0928f8f63962f698a212ba5"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "outer/collector.stderr",
+      "publicPayload": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2126,
+      "logicalRecord": "authorization.json",
+      "publicPayload": false,
+      "sha256": "efecc191d0e83cf8ecb2167be915bff6f5df3e90a3f6a54cd817979df7efea41"
+    }
+  ],
+  "schema": 1
+}

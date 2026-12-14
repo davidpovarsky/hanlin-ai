@@ -1,0 +1,669 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "actualExecutionAuthorizedByReviewer": false,
+    "actualPayloadCustody": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "licenseOrLegalClearance": false,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceScopeReviewed": true
+  },
+  "actions": {
+    "actualPathOrCapacityProbes": 0,
+    "archiveBodyReads": 0,
+    "collectorExecutions": 0,
+    "collectorImports": 0,
+    "network": 0,
+    "processOrDeviceOperations": 0,
+    "rootOrSourceWorktreeMutation": 0,
+    "signatures": 0,
+    "sourceOrRecipeExecution": 0,
+    "tests": 0
+  },
+  "baseline": {
+    "bytes": 30028,
+    "commit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "closedAtUTC": "2026-12-09T04:46:36.980460+00:00",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [
+    {
+      "id": "N1",
+      "reason": "All23 source manifest entries including the manifest match exact Git blobs and worktree bytes; source HEAD/parent and clean status match in the retained read. Changes are confined to the new prefix. No original source, Node profile or prior result was altered.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Exact frozen input and path scope"
+    },
+    {
+      "id": "N2",
+      "reason": "Nine non-archive helpers are byte- and AST-equal to original UNIT7. digest_file changes only the fixed cap identifier and error wording. The HTTPS stream prefix is exactly the original after the five declared fixed string substitutions and COMPRESSED_CAP\u2192BODY_CAP specialization. The original main exception/finally/return tail is byte-equal. The authentication, raw content contract and related main admission are explicitly structural changes, not labeled identity-only reuse.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Structural lineage is accurately described"
+    },
+    {
+      "id": "N3",
+      "reason": "safe_name, safe_link, physical_tar_inventory and inspect_archive are absent. gzip, tarfile, tempfile, posixpath and PurePosixPath imports are absent. No new archive parsing, expansion, member/notice discovery or archive revision acceptance is introduced.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Archive handling is absent from the new collectors"
+    },
+    {
+      "id": "N4",
+      "reason": "Each collector binds the same fixed seven-document set: six retained official aports recipe/API texts and the original source ledger. Independent saved-byte reads match exact revision/path/size/SHA256/Git blob identities. Original response/API/request/authentication/recipe and lexical/ledger mappings agree; the saved API base64 is accepted without repair. No request or signature operation was repeated.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Retained recipe/reference custody"
+    },
+    {
+      "id": "N5",
+      "reason": "The exact aports recipe revision is5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65. The two closed installed identities are alpine-baselayout and alpine-baselayout-data3.8.0-r0/aarch64. The validator binds the sole raw _nbver=6.4 line, whole initial source block, one raw aliased token and complete14 unique checksum names/values. The new alias/URL/path mapping is a fixed equality, with no recipe or general variable evaluation.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Fixed package, version, raw declaration and checksum universe"
+    },
+    {
+      "id": "N6",
+      "reason": "The full module ASTs are equal after replacing strings; exactly18 fixed string occurrences differ. Each profile admits one fixed alias, URL, HTTP path and SHA512 and excludes the other13 declarations. Operative plan.json is passed through original --expected-plan-sha256, with frozen code/plan/reference bytes and code digest checked before collection.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Two profiles remain narrowly separated"
+    },
+    {
+      "id": "N7",
+      "reason": "Each collector opens one HTTPSConnection to fixed salsa.debian.org with default TLS validation, sends one fixed GET and has no redirect or retry path. SIGALRM bounds the whole request to20seconds including reads, capped by the570second work deadline. Existing header, duplicate content-length, identity-encoding, body byte and completion checks remain. Non200 retains only a bounded error prefix then fails; no alternate URL or tag lookup occurs.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Original finite transport and first failure"
+    },
+    {
+      "id": "N8",
+      "reason": "Original entity bytes are hashed first. Only the exact original recipe SHA512 permits further qualification. The file must then fit the1MiB cap, decode strictly asUTF8 and contain noNUL; it is renamed without normalization. Receipt SHA256/size remain actual future observations. New code explicitly records archiveParsingPerformed=false and remoteCommitVerified=false.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Raw payload acceptance is distinct from archive acceptance"
+    },
+    {
+      "id": "N9",
+      "reason": "v6.4 is a named raw-URL ref; its immutable remote commit/blob or signature is not established. Recipe SHA512 pins future accepted content independently of remote ref movement. Live accessibility, redirects, response size, encoding and any actual payload are unobserved. No Alpine API identity proof is misapplied to the future Salsa text response.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Named-ref and provenance limits are retained"
+    },
+    {
+      "id": "N10",
+      "reason": "Each profile retains570seconds work plus30closeout, proposed600outer/660Sentinel, one20second request,1MiB body,64KiB headers/error prefix,8MiB metadata and64MiB owned storage. Two profiles plus64MiB margin propose192MiB total without a capacity claim. Root must dispatch original outers serially and stop after the first nonaccepting outcome; no batch runner is introduced.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Resource and dispatch scope"
+    },
+    {
+      "id": "N11",
+      "reason": "Root's separate acceptance of201/266 at3c4e2c73 is referenced. Earlier qualification pending labels remain historical. This source adds zero custody and excludes the separate Node template from its counts.203/63 is conditional on both future accepted results and no intervening additions. All source-completeness/legal/security/product/distribution gates remain false.",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Ledger and historical status"
+    }
+  ],
+  "mechanicalProfileBindings": [
+    {
+      "archiveOnlyDefinitionsAndImportsAbsent": true,
+      "bounds": {
+        "alternateURLs": 0,
+        "closeoutReserveSeconds": 30,
+        "errorResponsePrefixBytes": 65536,
+        "maximumHTTPHeaderBytes": 65536,
+        "maximumHTTPRequests": 1,
+        "maximumMetadataBytes": 8388608,
+        "maximumOwnedStorageBytes": 67108864,
+        "maximumRawBodyBytes": 1048576,
+        "outerTotalDeadlineSeconds": 600,
+        "redirects": 0,
+        "requestDeadlineSeconds": 20,
+        "retries": 0,
+        "workDeadlineSeconds": 570
+      },
+      "collectorSHA256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f",
+      "digestCapSpecializationOnly": true,
+      "fixedAlias": {
+        "alias": "protocols-6.4",
+        "expectedSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+        "genericExpansion": false,
+        "httpPath": "/md/netbase/-/raw/v6.4/etc/protocols",
+        "rawSourceToken": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+        "rawVersionAssignment": "_nbver=6.4",
+        "remoteCommitVerified": false,
+        "remoteNamedRef": "v6.4",
+        "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols"
+      },
+      "helpers": [
+        {
+          "byteAndASTEqual": true,
+          "bytes": 35,
+          "name": "Refusal",
+          "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 86,
+          "name": "require",
+          "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 79,
+          "name": "utc",
+          "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 59,
+          "name": "sha",
+          "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 107,
+          "name": "git_blob",
+          "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 284,
+          "name": "git",
+          "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 480,
+          "name": "read_blob",
+          "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 306,
+          "name": "write_json",
+          "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 810,
+          "name": "storage_observation",
+          "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import base64",
+        "import datetime",
+        "import hashlib",
+        "import http.client",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import signal",
+        "import ssl",
+        "import stat",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "mainFailureFinallyReturnTailByteEqual": true,
+      "operativePlanFlag": "--expected-plan-sha256",
+      "planSHA256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2",
+      "profile": "netbase-protocols",
+      "transportChanges": [
+        {
+          "new": "HTTPSConnection('salsa.debian.org'",
+          "old": "HTTPSConnection('ftp.gnu.org'"
+        },
+        {
+          "new": "'text/plain, application/octet-stream'",
+          "old": "'application/gzip, application/octet-stream'"
+        },
+        {
+          "new": "'HTTP raw-text length outside cap'",
+          "old": "'HTTP archive length outside cap'"
+        },
+        {
+          "new": "'raw-body cap reached without exact declared completion'",
+          "old": "'compressed cap reached without exact declared completion'"
+        },
+        {
+          "new": "'incomplete HTTP raw-text body'",
+          "old": "'incomplete HTTP archive body'"
+        }
+      ],
+      "transportStreamEqualAfterExactlyListedChanges": true
+    },
+    {
+      "archiveOnlyDefinitionsAndImportsAbsent": true,
+      "bounds": {
+        "alternateURLs": 0,
+        "closeoutReserveSeconds": 30,
+        "errorResponsePrefixBytes": 65536,
+        "maximumHTTPHeaderBytes": 65536,
+        "maximumHTTPRequests": 1,
+        "maximumMetadataBytes": 8388608,
+        "maximumOwnedStorageBytes": 67108864,
+        "maximumRawBodyBytes": 1048576,
+        "outerTotalDeadlineSeconds": 600,
+        "redirects": 0,
+        "requestDeadlineSeconds": 20,
+        "retries": 0,
+        "workDeadlineSeconds": 570
+      },
+      "collectorSHA256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+      "digestCapSpecializationOnly": true,
+      "fixedAlias": {
+        "alias": "services-6.4",
+        "expectedSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+        "genericExpansion": false,
+        "httpPath": "/md/netbase/-/raw/v6.4/etc/services",
+        "rawSourceToken": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services",
+        "rawVersionAssignment": "_nbver=6.4",
+        "remoteCommitVerified": false,
+        "remoteNamedRef": "v6.4",
+        "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+      },
+      "helpers": [
+        {
+          "byteAndASTEqual": true,
+          "bytes": 35,
+          "name": "Refusal",
+          "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 86,
+          "name": "require",
+          "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 79,
+          "name": "utc",
+          "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 59,
+          "name": "sha",
+          "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 107,
+          "name": "git_blob",
+          "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 284,
+          "name": "git",
+          "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 480,
+          "name": "read_blob",
+          "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 306,
+          "name": "write_json",
+          "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 810,
+          "name": "storage_observation",
+          "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import base64",
+        "import datetime",
+        "import hashlib",
+        "import http.client",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import signal",
+        "import ssl",
+        "import stat",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "mainFailureFinallyReturnTailByteEqual": true,
+      "operativePlanFlag": "--expected-plan-sha256",
+      "planSHA256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+      "profile": "netbase-services",
+      "transportChanges": [
+        {
+          "new": "HTTPSConnection('salsa.debian.org'",
+          "old": "HTTPSConnection('ftp.gnu.org'"
+        },
+        {
+          "new": "'text/plain, application/octet-stream'",
+          "old": "'application/gzip, application/octet-stream'"
+        },
+        {
+          "new": "'HTTP raw-text length outside cap'",
+          "old": "'HTTP archive length outside cap'"
+        },
+        {
+          "new": "'raw-body cap reached without exact declared completion'",
+          "old": "'compressed cap reached without exact declared completion'"
+        },
+        {
+          "new": "'incomplete HTTP raw-text body'",
+          "old": "'incomplete HTTP archive body'"
+        }
+      ],
+      "transportStreamEqualAfterExactlyListedChanges": true
+    }
+  ],
+  "profiles": [
+    {
+      "alias": "protocols-6.4",
+      "collectorBytes": 23804,
+      "collectorSHA256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f",
+      "expectedSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "planBytes": 6659,
+      "planSHA256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2",
+      "profile": "netbase-protocols",
+      "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols"
+    },
+    {
+      "alias": "services-6.4",
+      "collectorBytes": 23785,
+      "collectorSHA256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+      "expectedSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+      "planBytes": 6648,
+      "planSHA256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+      "profile": "netbase-services",
+      "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+    }
+  ],
+  "qualification": {
+    "fixedAliasMapSHA256": "094bf0ccd1eb609254b2869e5eed3267f7e001993ebb8c3b3c541661d4b9e290",
+    "historicalPendingLabelsPreserved": true,
+    "manifestSHA256": "6cb162a30d8179f35925ed97d596aa863f982dcdcb7a42e126d7696a444f60e2",
+    "reportSHA256": "b13a184d813fce181d51f9fcb2376c0780db3d4b12485b9b6a0c9d21cbf1d0b7",
+    "root": "/Users/m1/builds/hanlin-linux-netbase-source-qualification-ff770f81",
+    "transportAssessmentSHA256": "837a4a0ba137025f880c8c79e819030a4bab545ba7067d1c0ebb3dd1bb0b85b4"
+  },
+  "readerHistory": {
+    "duplicateRuntimeOrNetworkActions": 0,
+    "outputHandling": "Bounded source excerpts and compact static observations; no raw payload/terminal/process output involved.",
+    "reviewerFailures": []
+  },
+  "remainingGates": [
+    "Root binds each original plan-based outer to the exact reviewed collector/plan/peer and fresh owned paths.",
+    "Root separately observes resource capacity/reservations and authorizes once-only serial dispatch.",
+    "Each first nonaccepting result remains terminal; no redirect, retry, pin refresh or alternate request is approved.",
+    "Actual raw-byte custody and any ledger delta require independent retained-result review and root acceptance."
+  ],
+  "retainedObservations": [
+    {
+      "bytes": 6819,
+      "path": "../observations/01-source-intake.json",
+      "sha256": "f27c79e0a99102d651e5ad85acaa2f2d9819ffd7bc4bbf69f6d847a34644b7ca"
+    },
+    {
+      "bytes": 26568,
+      "path": "../observations/02-structural-and-recipe-bindings.json",
+      "sha256": "a49ce7a4528681345d54012e6656f117702f274c6221d96b34ea1ec77b0e449c"
+    },
+    {
+      "bytes": 13134,
+      "path": "../observations/03-qualification-references.json",
+      "sha256": "340d36827360a537fdc0fa89800da02c19dddf6304d6671421db7b4f3d6e6fda"
+    }
+  ],
+  "retainedReferenceDocumentBindings": [
+    {
+      "bytes": 8642,
+      "gitBlobID": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/APKBUILD",
+      "retainedGitObjectMatches": true,
+      "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f"
+    },
+    {
+      "bytes": 11965,
+      "gitBlobID": "9970f01ee89ff18f3a8f35a0a5923ee0890d687c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/response.body",
+      "retainedGitObjectMatches": true,
+      "sha256": "4d0728a54e68e8a9fc48ce5f6ebe91bd37cf18ddcccbab7369acf6d9b44155fe"
+    },
+    {
+      "bytes": 1941,
+      "gitBlobID": "e6ad2287525a0055d3bd8036793f5a3c84dd3724",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/response-receipt.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "d47b9b0b9d9d155956b2cbb18347d4424f7d84a62653826b98dd20e296d205a8"
+    },
+    {
+      "bytes": 733,
+      "gitBlobID": "3cf26550c157dc5f6b1928d24d7e3fd7fd470827",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/request.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "a2d24a94e6c959f67f818e931b2fcb020fa6ae728a97aa68caf51276b55445c8"
+    },
+    {
+      "bytes": 1358,
+      "gitBlobID": "80160b18e0b3b4a1efda323fbaac51de72e45e8c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/authenticated-source.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "301f54fd20ffd0272b205104bfa82ff06723750855cf50dde859b30685c100a4"
+    },
+    {
+      "bytes": 10758,
+      "gitBlobID": "067deee90e7b6297031d9e0fe4a297b29efebcf3",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/lexical-declarations.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "d7651052a283193a668ddcfea4f3190d6f487bfe1ab18a9d54b8eefee2b7257a"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "reviewMethods": {
+    "compareExistingQualification": true,
+    "compareSavedGitObjectsAndManifest": true,
+    "compileOrImportCollector": false,
+    "executeNegativeTests": false,
+    "invokeOriginalFunctions": false,
+    "parseOriginalAndSuccessorAsTextAndAST": true
+  },
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "Independent static review of two frozen one-input netbase raw-text collector profiles. This is a structural successor review, not inherited archive acceptance or an execution claim.",
+  "source": {
+    "batchPlan": {
+      "bytes": 4480,
+      "sha256": "9a97f3853f8b786d2877a2b0e80bbdc128fc618878f21818abfdd9a81e0ab83b"
+    },
+    "bytes": 225177,
+    "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+    "files": 23,
+    "manifest": {
+      "bytes": 3918,
+      "sha256": "8567ed8f40a91b71f9cf95526e82dfeb4172f4b99dc5810c6706dc03a4c71871"
+    },
+    "parent": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+    "prefix": "docs/runtime/linux/netbase-raw-text-source-20261209",
+    "worktree": "/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81"
+  },
+  "sourceFileBindings": [
+    {
+      "bytes": 2621,
+      "gitBlob": "4106decd20066c3b3d29f929b59b4e7bdb708ead",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/README.md",
+      "sha256": "2c603a0f517bf45a0409bc864f1cf6f819dc236c1d06a12bcf1041bb99880293",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 645,
+      "gitBlob": "6d4c87263b0d5c37d4dea015ba101a77efe2f4d8",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/accepted201-baseline.json",
+      "sha256": "58f03734fb1c6f0e09103b13c99c112f632be95b0546fc103ea96b7c2b20b191",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 344,
+      "gitBlob": "3a226ee1191f2b36b2a69ff2c9ac48be099dc2fe",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/authoring-history.json",
+      "sha256": "2698a56cc4811507671ba3a549e5b78e84da78440c49e5e26e7ee5299905c20c",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 5246,
+      "gitBlob": "af4642b06fb0245c3d34cab34c40080ef6285194",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/freeze-source.py.txt",
+      "sha256": "dcdae9caac3c8d5a3d0ffa3d7945174170c52cb1ee8399e90172083e91f7f8e3",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 36171,
+      "gitBlob": "b6eec4cbd1a4d6dad3af1d0e6319ab9c80315d80",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/prepare-source.py.txt",
+      "sha256": "a9f268884f3cf546b6eab8217ce69bcf02efdcbd667c8ee5d67b1b499cecba53",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3740,
+      "gitBlob": "90c752dc312eabe08660551839dbc71b6cfb4302",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/profile-pair-parity.json",
+      "sha256": "3c606e65ce5bdb27366b5c5f3150b634e278e1ea3a6c5719895a002ba75bbfc8",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 4480,
+      "gitBlob": "9fdf51db7bc15d8d15082ddf747b6c814aacf159",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/batch-plan.json",
+      "sha256": "9a97f3853f8b786d2877a2b0e80bbdc128fc618878f21818abfdd9a81e0ab83b",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 8809,
+      "gitBlob": "b3a09c9005dce869f0ef3b5318d5b81738093d66",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/authentication-delta.patch",
+      "sha256": "497c2b002202def6d4d568c266b567397eddb7b402da3b1ec9ecd76a2dfdf874",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 23804,
+      "gitBlob": "ffd16f6bf4c704d01849950a44fc276f79fbe5c5",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collect_raw_text.py",
+      "sha256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 30510,
+      "gitBlob": "f684a28d88968916460a9de6ff4ea15fdf229e32",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collector-delta.patch",
+      "sha256": "ff7df95f6df37480e8304998410f959ba16d0497b3f3519c732c706f13b4efa0",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3534,
+      "gitBlob": "dd955291e6bc3067d3a3cadc0cc1a902778785e3",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/original-reuse.json",
+      "sha256": "69dfef1d347cce50a67fc0a0a4173349553f0edb0f2c5b22215ebfa160cfd995",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 6659,
+      "gitBlob": "ba13ec861a5f005bf2d73dfc1219e1f30b116b79",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/plan.json",
+      "sha256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 2794,
+      "gitBlob": "86e7da47e692600a59d14773a32e6ee8bcaee42a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 7354,
+      "gitBlob": "d6b6871cca4d37ee3f73f8e010aecd2afa74294f",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/source-scope.json",
+      "sha256": "14715d5efb82e102bc92f8bb9dcfa70762d8906ce477b6a0c418c518a0d66d45",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 8803,
+      "gitBlob": "87847b98e8a7fea939a144e98685980579735c26",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/authentication-delta.patch",
+      "sha256": "d9e7b8e6eb6e74d8fb7596625f961ac9975c63e1aa336155dd0b569727cff246",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 23785,
+      "gitBlob": "21ec4bfbd7d9c76e76bfa53f0b09fec938e09f98",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collect_raw_text.py",
+      "sha256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 30490,
+      "gitBlob": "5f5b45c8de8611abe29cf199ea45eaf42abf3734",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collector-delta.patch",
+      "sha256": "250dd72ae21c2e6c94defc856666cc3b86a2a8d6a9b3f6e5113ecb60e7a86e39",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3534,
+      "gitBlob": "d6dcd21df927d54047a906da24eae126a71bfc6a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/original-reuse.json",
+      "sha256": "445149b7516f951c4af349f0a98d36dab5c7cd673cd4b16304033b5c9ad6b543",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 6648,
+      "gitBlob": "7964f3484e6fb371dfbac86fe1e8c6f4adb3c970",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/plan.json",
+      "sha256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 2794,
+      "gitBlob": "86e7da47e692600a59d14773a32e6ee8bcaee42a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 7349,
+      "gitBlob": "a14c71dfab6f26a4acbdbc2164548d46b4a99908",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/source-scope.json",
+      "sha256": "5d1251b24b2337af190cf7edeaa5b15ba3bd199c1a6464b9d8e1eec83637dc77",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 1145,
+      "gitBlob": "7c077609cdbe818cf6a6675ca915f376a4af90a9",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/qualification-binding.json",
+      "sha256": "b287677c1ce932a9daf992184425809aa0704387fa9ca6c1e22cce85d25fc8f8",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3918,
+      "gitBlob": "1ece8e3feb15450ab544592f76ea109e07d3369a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/manifest.json",
+      "sha256": "8567ed8f40a91b71f9cf95526e82dfeb4172f4b99dc5810c6706dc03a4c71871",
+      "worktreeEqualsGit": true
+    }
+  ]
+}

@@ -1,0 +1,685 @@
+{
+  "installedLockComparison": {
+    "exactPackageNameSet": true,
+    "fullRowDifferences": [],
+    "installedRows": 166,
+    "nodeTypesVersion": "24.5.2",
+    "originalPackageRowsIncludingRoot": 167,
+    "typescriptVersion": "6.0.3"
+  },
+  "mcpCases": {
+    "false-ack-terminal": {
+      "bytes": 25782,
+      "files": 16,
+      "jsonShapes": {
+        "frames.json": {
+          "firstRowKeys": [
+            "jsonrpc",
+            "method",
+            "params"
+          ],
+          "length": 6,
+          "type": "list"
+        },
+        "http.json": {
+          "firstRowKeys": [
+            "route",
+            "method",
+            "body",
+            "status",
+            "value"
+          ],
+          "length": 13,
+          "type": "list"
+        },
+        "ipc.json": {
+          "firstRowKeys": [
+            "type",
+            "value"
+          ],
+          "length": 5,
+          "type": "list"
+        },
+        "jobs/node/382cbfd8-a5f9-409b-b3d7-9bfca2a78c01/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/41e71975-e57e-49ad-9b40-4b084f27553e/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/923e8816-baf9-4f67-80ce-7477d4a35b20/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "ownership.json": {
+          "keys": [
+            "serverID",
+            "generation",
+            "node",
+            "host",
+            "jobs",
+            "childExit",
+            "cleanupErrors"
+          ],
+          "length": 7,
+          "type": "dict"
+        }
+      }
+    },
+    "header-is-not-submission": {
+      "bytes": 23948,
+      "files": 16,
+      "jsonShapes": {
+        "frames.json": {
+          "firstRowKeys": [
+            "jsonrpc",
+            "method",
+            "params"
+          ],
+          "length": 5,
+          "type": "list"
+        },
+        "http.json": {
+          "firstRowKeys": [
+            "route",
+            "method",
+            "body",
+            "status",
+            "value"
+          ],
+          "length": 11,
+          "type": "list"
+        },
+        "ipc.json": {
+          "firstRowKeys": [
+            "type",
+            "value"
+          ],
+          "length": 7,
+          "type": "list"
+        },
+        "jobs/node/6393d2d0-6863-4049-a09e-f997067e9029/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/821db45b-d9aa-4e0d-8c6e-a124c731e5a9/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/8fa7ce11-5837-4638-a025-ca71f09092b8/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "ownership.json": {
+          "keys": [
+            "serverID",
+            "generation",
+            "node",
+            "host",
+            "jobs",
+            "childExit",
+            "cleanupErrors"
+          ],
+          "length": 7,
+          "type": "dict"
+        }
+      }
+    },
+    "joined-cancel": {
+      "bytes": 39402,
+      "files": 22,
+      "jsonShapes": {
+        "frames.json": {
+          "firstRowKeys": [
+            "jsonrpc",
+            "method",
+            "params"
+          ],
+          "length": 7,
+          "type": "list"
+        },
+        "http.json": {
+          "firstRowKeys": [
+            "route",
+            "method",
+            "body",
+            "status",
+            "value"
+          ],
+          "length": 19,
+          "type": "list"
+        },
+        "ipc.json": {
+          "firstRowKeys": [
+            "type",
+            "value"
+          ],
+          "length": 9,
+          "type": "list"
+        },
+        "jobs/node/3b812393-dae9-4382-9510-793f88be49df/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/41c3f5e5-99ab-429e-a7a3-0b593bd271ce/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/469e543c-7ad9-4167-a39f-20b6b0e9ee23/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/893f4453-9ae8-4934-bb53-226cb044b2cd/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/95f65341-6e91-40ad-a569-7ae7d21d0cf8/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "ownership.json": {
+          "keys": [
+            "serverID",
+            "generation",
+            "node",
+            "host",
+            "jobs",
+            "childExit",
+            "cleanupErrors"
+          ],
+          "length": 7,
+          "type": "dict"
+        }
+      }
+    },
+    "joined-interrupt": {
+      "bytes": 39849,
+      "files": 22,
+      "jsonShapes": {
+        "frames.json": {
+          "firstRowKeys": [
+            "jsonrpc",
+            "method",
+            "params"
+          ],
+          "length": 7,
+          "type": "list"
+        },
+        "http.json": {
+          "firstRowKeys": [
+            "route",
+            "method",
+            "body",
+            "status",
+            "value"
+          ],
+          "length": 19,
+          "type": "list"
+        },
+        "ipc.json": {
+          "firstRowKeys": [
+            "type",
+            "value"
+          ],
+          "length": 9,
+          "type": "list"
+        },
+        "jobs/node/001efea7-e313-4f50-87cf-a0639b5c03ae/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "interruptionReason",
+            "error",
+            "completedAt"
+          ],
+          "length": 10,
+          "type": "dict"
+        },
+        "jobs/node/0bd63283-943f-4a80-80e2-0211ca00b16b/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/41461f2e-a3fc-4792-94fe-65a3d2b20a83/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/de56addc-8649-4f2c-b7df-de48464c3a21/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "ownership.json": {
+          "keys": [
+            "serverID",
+            "generation",
+            "node",
+            "host",
+            "jobs",
+            "childExit",
+            "cleanupErrors"
+          ],
+          "length": 7,
+          "type": "dict"
+        }
+      }
+    },
+    "missing-and-failed-ack": {
+      "bytes": 18973,
+      "files": 14,
+      "jsonShapes": {
+        "frames.json": {
+          "firstRowKeys": [
+            "jsonrpc",
+            "method",
+            "params"
+          ],
+          "length": 4,
+          "type": "list"
+        },
+        "http.json": {
+          "firstRowKeys": [
+            "route",
+            "method",
+            "body",
+            "status",
+            "value"
+          ],
+          "length": 11,
+          "type": "list"
+        },
+        "ipc.json": {
+          "firstRowKeys": [
+            "type",
+            "value"
+          ],
+          "length": 4,
+          "type": "list"
+        },
+        "jobs/node/528a05a2-81fa-4d26-b12f-b064633475fa/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "jobs/node/b717ef96-aee8-4860-9386-36566bd6f20a/job.json": {
+          "keys": [
+            "executionID",
+            "state",
+            "startedAt",
+            "cancellationRequested",
+            "stdoutBytes",
+            "stderrBytes",
+            "result",
+            "error",
+            "completedAt"
+          ],
+          "length": 9,
+          "type": "dict"
+        },
+        "ownership.json": {
+          "keys": [
+            "serverID",
+            "generation",
+            "node",
+            "host",
+            "jobs",
+            "childExit",
+            "cleanupErrors"
+          ],
+          "length": 7,
+          "type": "dict"
+        }
+      }
+    }
+  },
+  "privateHashesAllMatch": true,
+  "privateTextBytes": 154566,
+  "privateTextCount": 92,
+  "resourceShapes": {
+    "g4-node-lifecycle": {
+      "rowCount": 2,
+      "rowKeys": [
+        [
+          "at",
+          "free_disk_bytes",
+          "group_rss_bytes",
+          "memory_pressure",
+          "owned_allocated_bytes",
+          "owned_processes",
+          "raw_log_bytes"
+        ],
+        [
+          "at",
+          "free_disk_bytes",
+          "group_rss_bytes",
+          "owned_allocated_bytes",
+          "owned_processes",
+          "raw_log_bytes"
+        ]
+      ],
+      "summaryKeys": [
+        "known_descendants",
+        "limits",
+        "owned_identity",
+        "reason",
+        "samples",
+        "samples_sha256",
+        "thread_closed"
+      ],
+      "summaryWithoutProcessCommands": {
+        "reason": null,
+        "samples": 2,
+        "samples_sha256": "8021a4089232d28bf6a8fd6357dda458586a88315842b4da4ab51d29a1102e01",
+        "thread_closed": true
+      }
+    },
+    "g4-node-mcp-ordering": {
+      "rowCount": 1,
+      "rowKeys": [
+        [
+          "at",
+          "free_disk_bytes",
+          "group_rss_bytes",
+          "memory_pressure",
+          "owned_allocated_bytes",
+          "owned_processes",
+          "raw_log_bytes"
+        ]
+      ],
+      "summaryKeys": [
+        "known_descendants",
+        "limits",
+        "owned_identity",
+        "reason",
+        "samples",
+        "samples_sha256",
+        "thread_closed"
+      ],
+      "summaryWithoutProcessCommands": {
+        "reason": null,
+        "samples": 1,
+        "samples_sha256": "0e29060f5d8b3bcf2f452b75d9f84eac5400fe6d471add650eda495638608c46",
+        "thread_closed": true
+      }
+    },
+    "g4-node-typescript": {
+      "rowCount": 1,
+      "rowKeys": [
+        [
+          "at",
+          "free_disk_bytes",
+          "group_rss_bytes",
+          "memory_pressure",
+          "owned_allocated_bytes",
+          "owned_processes",
+          "raw_log_bytes"
+        ]
+      ],
+      "summaryKeys": [
+        "known_descendants",
+        "limits",
+        "owned_identity",
+        "reason",
+        "samples",
+        "samples_sha256",
+        "thread_closed"
+      ],
+      "summaryWithoutProcessCommands": {
+        "reason": null,
+        "samples": 1,
+        "samples_sha256": "b7520d6019026210572598c087a029e614718e712e1f5f2ae8f3b7d16c4d83ad",
+        "thread_closed": true
+      }
+    },
+    "g4-npm-install": {
+      "rowCount": 1,
+      "rowKeys": [
+        [
+          "at",
+          "free_disk_bytes",
+          "group_rss_bytes",
+          "memory_pressure",
+          "owned_allocated_bytes",
+          "owned_processes",
+          "raw_log_bytes"
+        ]
+      ],
+      "summaryKeys": [
+        "known_descendants",
+        "limits",
+        "owned_identity",
+        "reason",
+        "samples",
+        "samples_sha256",
+        "thread_closed"
+      ],
+      "summaryWithoutProcessCommands": {
+        "reason": null,
+        "samples": 1,
+        "samples_sha256": "3392e63793467ce0d8663cfad75ef8d48a31d7a02b1827f4ca4b67feb3625aea",
+        "thread_closed": true
+      }
+    },
+    "g4-npm-install-r2": {
+      "rowCount": 2,
+      "rowKeys": [
+        [
+          "at",
+          "free_disk_bytes",
+          "group_rss_bytes",
+          "memory_pressure",
+          "owned_allocated_bytes",
+          "owned_processes",
+          "raw_log_bytes"
+        ],
+        [
+          "at",
+          "free_disk_bytes",
+          "group_rss_bytes",
+          "owned_allocated_bytes",
+          "owned_processes",
+          "raw_log_bytes"
+        ]
+      ],
+      "summaryKeys": [
+        "known_descendants",
+        "limits",
+        "owned_identity",
+        "reason",
+        "samples",
+        "samples_sha256",
+        "thread_closed"
+      ],
+      "summaryWithoutProcessCommands": {
+        "reason": null,
+        "samples": 2,
+        "samples_sha256": "5a0711923227c593a02ab1fc4ce72fc7a79ae63ec0f6a8a52c63b5e30d411be7",
+        "thread_closed": true
+      }
+    }
+  },
+  "scope": "Exact custody-listed private text hash binding and shape only; no private authorization values or raw resource commands are emitted"
+}

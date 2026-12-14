@@ -1,0 +1,13 @@
+# Two fixed original netbase raw-text source profiles
+
+This source-only pair reuses the original UNIT7 finite HTTPS custody lineage for protocols-6.4 and services-6.4. The original UNIT7 collector and every held source/result worktree remain unchanged. No collector has been imported or run, and no output, capacity or network probe occurred.
+
+Each plan.json is the existing command's operative specification, supplied through --expected-plan-sha256. Each collector accepts only its fixed Salsa URL, alias and original recipe SHA512. The six retained official aports recipe/API texts plus the original source ledger are authenticated again by the future collector. The full source declaration, sole raw _nbver=6.4 assignment and all14 original checksum names/values remain bound; no general variable expansion or recipe evaluator exists.
+
+These are explicit structural raw-text successors. Nine non-archive helpers remain byte- and AST-equal to UNIT7. The original HTTP stream prefix preserves its non-string control AST after one cap identifier specialization; five fixed host/Accept/error strings change. The digest flow changes only the cap identifier and error text. The original main exception/finally/return tail remains byte-equal. Four archive-only helpers and their imports/constants are absent from these two copies. No gzip/tar parser is reachable or present.
+
+After exact original SHA512 verification, a bounded strict UTF-8 check and NUL exclusion qualify the fixed text input. Original raw bytes are renamed without normalization; SHA256/size and actual HTTP facts are retained. The remote v6.4 named ref is not asserted to be an immutable commit or signed source. Whole payload size/SHA256, live access and redirects are unknown before collection.
+
+Caps are unchanged or tighter: one request per profile,20s request,1MiB raw body,64MiB owned storage,570s work plus30s closeout,600s original outer and proposed660s Sentinel. Two profiles plus64MiB margin propose192MiB total; no actual capacity or dispatch authorization is claimed. Root dispatches original outers serially and stops at the first nonaccepting result. No new downloader framework, scheduler, package manager or runtime is introduced.
+
+The coordinator accepted201/266 source rows at root3c4e2c73. This preparation adds zero. Node's separately pending template is excluded. A future203 count is conditional on both actual captures, no intervening additions and result reconciliation. Historical pending labels in the original qualification stay unchanged. All full-source, notice, legal, security, product and distribution gates remain false.

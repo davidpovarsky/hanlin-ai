@@ -1,0 +1,154 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualAuthorization": false,
+  "actualOutputAndOuterPathsCreatedOrProbed": false,
+  "allExistingHelpersClassAndAuthenticatorUnchanged": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references"
+  ],
+  "alreadyAcceptedAuxvPatchNotRecounted": true,
+  "candidateRowsAdded": 0,
+  "closedOriginalBlocker": {
+    "bytes": 10698,
+    "logicalRecord": "closed-saved-Location-blocker",
+    "sha256": "c57fc1fbdf9373e2c20f580f8ef66b5fb87bc81070737a9b801542fc93b3d346"
+  },
+  "completeSourceUniverseChecksumRows": 2,
+  "currentRootSuppliedCounts": {
+    "accepted": 237,
+    "authority": {
+      "bytes": 10890,
+      "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+      "logicalRecord": "canonical-current-237-authority",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "total": 266,
+    "unresolved": 29
+  },
+  "distributionAllowed": false,
+  "fullOriginalAuthenticationUnchanged": true,
+  "historicCounts": {
+    "originalFailureAcceptedUnchanged": 235,
+    "originalFailureAdded": 0,
+    "originalSourceAccepted": 234,
+    "originalSourceUnresolved": 32
+  },
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "Apache-2.0",
+      "name": "libcrypto3",
+      "version": "3.5.10-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "Apache-2.0",
+      "name": "libssl3",
+      "version": "3.5.10-r0"
+    }
+  ],
+  "locationRetention": {
+    "destinationContacted": false,
+    "destinationNormalized": false,
+    "destinationParsed": false,
+    "existingStatusAndBodyDispositionUnchanged": true,
+    "headerValuesAddedToSafeHeaders": false,
+    "locationIdentityMetadata": "Each field index, UTF-8 byte count and SHA256. Header admission bounds the number and amount of input. The inherited8MiB write_json metadata cap and96MiB storage limit still apply.",
+    "maximumCompleteSingleLocationValueBytes": 8192,
+    "maximumHTTPRequests": 1,
+    "maximumRedirects": 0,
+    "maximumRetries": 0,
+    "multipleFields": "Retain all ordered field identities, count and explicit ambiguity; retain no complete values and choose no target.",
+    "noFollowPolicyQualified": true,
+    "oneFieldOverCap": "Retain byte length and SHA256 only; explicit omission, no prefix and no truncation.",
+    "oneFieldWithinCap": "Retain the complete returned value only in the private file. Empty is retained as an observed empty string, not a usable destination.",
+    "originalHTTPHeaderCapUnchanged": 65536,
+    "originalHeaderCapAccounting": "sum(len(name)+len(value)+4) over returned header strings; no new wire-byte equivalence claim",
+    "privateFileLogicalName": "location-evidence.private.json",
+    "privateOnly": true,
+    "rawValuesInReceiptOrStdout": false,
+    "safeReceiptFields": [
+      "responseStatus",
+      "locationFieldCount",
+      "maximumLocationValueBytes",
+      "outcome",
+      "completeValueRetained",
+      "singleFieldIdentity when exactly one",
+      "private file logical name/bytes/SHA256"
+    ],
+    "traceUnavailableBeforeHeaderAdmissionOrOnInterruptedWrite": "No trace guarantee or invented value; existing failure path applies.",
+    "valueEncoding": "UTF-8 of each unchanged HTTPResponse.getheaders() value; not HTTP wire bytes",
+    "zeroFields": "Explicit NO_LOCATION_FIELD; no value."
+  },
+  "originalBoundsUnchanged": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "originalCollector": {
+    "bytes": 30967,
+    "gitCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+    "logicalRecord": "original-collector",
+    "path": "docs/runtime/linux/openssl-archive-source-20261209/collect_openssl_source.py",
+    "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+  },
+  "originalPlan": {
+    "bytes": 7566,
+    "gitCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+    "logicalRecord": "original-plan",
+    "path": "docs/runtime/linux/openssl-archive-source-20261209/plan.json",
+    "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+  },
+  "owner": "/root/upstream_gate",
+  "productAcceptance": false,
+  "purpose": "Privately retain the evidence omitted by the original OpenSSL one-request collector; no redirect support.",
+  "requestsExecuted": 0,
+  "sameOriginalArtifact": {
+    "aportsRecipeSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+    "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "archiveFilename": "openssl-3.5.10.tar.gz",
+    "expectedRootDirectory": "openssl-3.5.10",
+    "expectedSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+    "rawBuilddirDeclaration": "builddir=\"$srcdir/openssl-$pkgver\"",
+    "rawRecipeSourceDeclaration": "source=\"https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz\n\tauxv.patch\n\t\"",
+    "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+  },
+  "schema": 1,
+  "securityClearance": false,
+  "sourceBaseCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "statusSuccessLabelUnchanged": "ORIGINAL_OPENSSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "targetImports": 0,
+  "testsExecuted": 0
+}

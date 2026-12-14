@@ -1,0 +1,284 @@
+{
+  "allOriginalCapsUnchanged": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "allOtherOriginalGlobalAssignmentsASTEqual": [
+    "COMPRESSED_CAP",
+    "EXPANDED_CAP",
+    "LEDGER_PATH",
+    "LEDGER_REFERENCE",
+    "MAX_MEMBERS",
+    "MAX_NOTICE_FILES",
+    "METADATA_CAP",
+    "MIB",
+    "NOTICE_CAP",
+    "NOTICE_FILE_CAP",
+    "REFERENCE",
+    "REQUEST_SECONDS",
+    "SAFE_HEADERS",
+    "STORAGE_CAP",
+    "TOTAL_SECONDS",
+    "WORK_SECONDS"
+  ],
+  "authenticationChange": "Fixed inert profile specialization; original reference/API/ledger checks and checksum parser retained, complete17-row ordered table and exact source/root/URL/support-token guards replace readline-specific derivation/patch-loop boundary.",
+  "authenticationIsNotClaimedByteEqual": true,
+  "baselineCollector": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "changes": [
+    {
+      "afterBytes": 75,
+      "afterSHA256": "0abdf82557c7bbc620b79706fec0153e6cdab8c1dfa05fc3efb3486259350457",
+      "beforeBytes": 65,
+      "beforeSHA256": "4f1b9980475ff07236288c165ebe86ab9524438ac9d8abe4372ea17a0940bd00",
+      "label": "fixed REPO"
+    },
+    {
+      "afterBytes": 60,
+      "afterSHA256": "c64122fb55b257661772e5fa9e18fb22efffbc4b8a5e68a8b3672d90e64fafc9",
+      "beforeBytes": 60,
+      "beforeSHA256": "23031a61f5648505858fdc19a69bb787d642f1dd59f6b2454f73a05a2cdb48b1",
+      "label": "fixed PREFIX"
+    },
+    {
+      "afterBytes": 73,
+      "afterSHA256": "d921eb14e26070190bd2b4133a0f2212c4db864868b194c51f54c953e1a1ee9e",
+      "beforeBytes": 74,
+      "beforeSHA256": "4e4f829f4203a2de1b591f52edd657afb622c80ff9017dd0db4a8399cbc96207",
+      "label": "fixed OUTPUT"
+    },
+    {
+      "afterBytes": 98,
+      "afterSHA256": "608c1d0abb8c1eb2eac24b39d3e06238e8bb346391ab675b73643be16737793c",
+      "beforeBytes": 100,
+      "beforeSHA256": "49bbdd8b60210a248dfadbc2bc4edde65daacb489f3114e7cf0e816c9a6afd91",
+      "label": "fixed REF_PREFIX"
+    },
+    {
+      "afterBytes": 61,
+      "afterSHA256": "a8766c8a69713fe245da2504ff95c7a2e5a96343111618d75d550b16794b3796",
+      "beforeBytes": 60,
+      "beforeSHA256": "9e25d63eceaef8cbecbd4be383cc7d9b2f4d824fcd1def5178ba546ad8e140ec",
+      "label": "fixed URL"
+    },
+    {
+      "afterBytes": 49,
+      "afterSHA256": "54bf3cca856dfe78685a544ecc8a450341b24fca4bde517edb9074c61892970c",
+      "beforeBytes": 47,
+      "beforeSHA256": "0b8d4289f04676980742a631f25f51b2cc371352ae4d9a82145e9e7da4bdd911",
+      "label": "fixed HTTP_PATH"
+    },
+    {
+      "afterBytes": 37,
+      "afterSHA256": "69623d37ab376f685562c3bace5327164c6f114e7c0b49d6a3414576db137c3d",
+      "beforeBytes": 36,
+      "beforeSHA256": "9412a5052caf79e4612e821385af8d88a5a9d80fb53d93addd2b3fb4a77a575d",
+      "label": "fixed ARCHIVE_NAME"
+    },
+    {
+      "afterBytes": 27,
+      "afterSHA256": "12a92756edb67711e2c43dfb42d2c0b6da108df15c4604225b84d901e1b05a07",
+      "beforeBytes": 26,
+      "beforeSHA256": "8fe5e5f3f4bedae443ad9cc76fc5167406b52f990c60044d1e70d6a437897015",
+      "label": "fixed ROOT_NAME"
+    },
+    {
+      "afterBytes": 28,
+      "afterSHA256": "6758ce5b57d91226dbe5a19755fdef9552b3c6f00f6457328e2978bb4769bfa7",
+      "beforeBytes": 24,
+      "beforeSHA256": "a1b6d634a1c772a2cdaccac03284df135923ce670b6870a50b1293da2aa660d6",
+      "label": "fixed ORIGINAL_VERSION"
+    },
+    {
+      "afterBytes": 60,
+      "afterSHA256": "6f1b8862ce64fd17346a7509742744f8b975f56379331707eaa335de13110851",
+      "beforeBytes": 60,
+      "beforeSHA256": "8322066e41df8fc220a4aa47888352832e3852492d8d3bc8251348748c7fe8f9",
+      "label": "fixed APORTS_REVISION"
+    },
+    {
+      "afterBytes": 148,
+      "afterSHA256": "fe5cea4275a1c829cfe1cf3f5b7107010c0efe3a9f823099c528a4a54ac06ba2",
+      "beforeBytes": 148,
+      "beforeSHA256": "f6024bc3f244c28a5ea020c1660e5ebba51df1a29d45558cfff9504c2b5f336c",
+      "label": "fixed EXPECTED_SHA512"
+    },
+    {
+      "afterBytes": 12785,
+      "afterSHA256": "12a173f855a3d4f92d0bb566b31f2b4cfb6fabd7c07ccf41c8cc4fd2b0ad8f87",
+      "beforeBytes": 7560,
+      "beforeSHA256": "1ee577e8a2320cc8d64ce4c4a0b458cf399946ed484dc5543b2e0abb634bd3f1",
+      "label": "fixed Node recipe/installed/source/checksum authentication"
+    },
+    {
+      "afterBytes": 4493,
+      "afterSHA256": "a9e1f5dc9cf74a85aa73487abe26ef045e943f490d11ec6f0a914e874d69b8ff",
+      "beforeBytes": 4496,
+      "beforeSHA256": "1bbc786c0569910559f5a7391fd1ea4b38ab05be0f5adc133accc1f0bc13a471",
+      "label": "original transport with fixed host and success label"
+    },
+    {
+      "afterBytes": 4501,
+      "afterSHA256": "7058a837bae007dad9c2b8950214854fcc35a255c8176a998e4f92147847fc6d",
+      "beforeBytes": 4507,
+      "beforeSHA256": "85957c82844bff4ce38221a8029992b6ef7df42102d6587fd283ebf4ae516e11",
+      "label": "original main with fixed filename and unit"
+    }
+  ],
+  "collectExactReverseStrings": [
+    {
+      "new": "nodejs.org",
+      "occurrences": 1,
+      "old": "ftp.gnu.org"
+    },
+    {
+      "new": "ORIGINAL_NODEJS_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "occurrences": 1,
+      "old": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+    }
+  ],
+  "collectNonStringASTEqual": true,
+  "collectorSHA256": "d1c0248f856f34798133d503a12e528a3d7ff2d4974ae5e74e4970e3d1c0cd1b",
+  "fullReverseByteEqual": true,
+  "importsASTEqual": true,
+  "mainExactReverseStrings": [
+    {
+      "new": "collect_nodejs_source.py",
+      "occurrences": 2,
+      "old": "collect_readline_source.py"
+    },
+    {
+      "new": "UNIT7_NODEJS_ORIGINAL_SOURCE",
+      "occurrences": 1,
+      "old": "UNIT7_READLINE_ORIGINAL_SOURCE"
+    }
+  ],
+  "mainNonStringASTEqual": true,
+  "newFunctionsClassesImports": 0,
+  "newTransportOrParser": false,
+  "requests": 0,
+  "schema": 1,
+  "targetImports": 0,
+  "testsRun": 0,
+  "unchanged14HelperClassDefinitions": [
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 35,
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 86,
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 79,
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 107,
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 284,
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 480,
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 444,
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 306,
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 810,
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 521,
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 457,
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 1719,
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 6061,
+      "name": "inspect_archive",
+      "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+    }
+  ]
+}

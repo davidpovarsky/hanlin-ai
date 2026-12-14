@@ -1,0 +1,190 @@
+--- docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py
++++ docs/runtime/linux/simdutf-gcp-source-20261209/collect_simdutf_source.py
+@@ -20,20 +20,20 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-py3-pip-redirect-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/py3-pip-redirect-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r2')
++REPO = Path('/mnt/development/projects/hanlin-linux-simdutf-gcp-source-ff770f81')
++PREFIX = 'docs/runtime/linux/simdutf-gcp-source-20261209'
++OUTPUT = Path('/mnt/development/projects/hanlin-linux-simdutf-archive-ff770f81-gcp-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+-REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/'
++REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/'
+ LEDGER_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json'
+-URL = 'https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz'
+-HTTP_PATH = '/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz'
+-ARCHIVE_NAME = 'pip-26.2.1.tar.gz'
+-ROOT_NAME = 'pip-26.2.1'
+-ORIGINAL_VERSION = '26.2.1'
+-APORTS_REVISION = 'f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0'
+-EXPECTED_SHA512 = '03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0'
++URL = 'https://github.com/simdutf/simdutf/archive/v9.4.0/simdutf-9.4.0.tar.gz'
++HTTP_PATH = '/simdutf/simdutf/archive/v9.4.0/simdutf-9.4.0.tar.gz'
++ARCHIVE_NAME = 'simdutf-9.4.0.tar.gz'
++ROOT_NAME = 'simdutf-9.4.0'
++ORIGINAL_VERSION = '9.4.0'
++APORTS_REVISION = '0d437aedc7bf648482e2e693e5e93a4c280bd537'
++EXPECTED_SHA512 = '5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254'
+ MIB = 1024 * 1024
+ COMPRESSED_CAP = 8 * MIB
+ EXPANDED_CAP = 64 * MIB
+@@ -50,8 +50,8 @@
+ MAX_REDIRECTS = 1
+ LOCATION_CAP = 8192
+ REDIRECT_TARGETS = {
+-    'https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1':
+-        '/pypa/pip/tar.gz/refs/tags/26.2.1',
++    'https://codeload.github.com/simdutf/simdutf/tar.gz/refs/tags/v9.4.0':
++        '/simdutf/simdutf/tar.gz/refs/tags/v9.4.0',
+ }
+ 
+ SAFE_HEADERS = frozenset(['date', 'content-type', 'content-length', 'content-encoding',
+@@ -301,14 +301,14 @@
+         require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
+         docs[row['path']] = read_blob(revision, row['path'], row)
+     ledger = json.loads(docs[LEDGER_PATH])
+-    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'py3-pip']
++    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'simdutf']
+     require(len(origin_rows) == 1, 'one fixed original origin required')
+     origin = origin_rows[0]
+     require(origin['aportsCommitDeclared'] == APORTS_REVISION,
+             'frozen original ledger identity mismatch')
+     package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}
+-    require(len(origin['packages']) == 2 and package_identity ==
+-            {('py3-pip', '26.2.1-r1', 'aarch64'), ('py3-pip-pyc', '26.2.1-r1', 'aarch64')}, 'closed installed package identity mismatch')
++    require(len(origin['packages']) == 1 and package_identity ==
++            {('simdutf', '9.4.0-r0', 'aarch64')}, 'closed installed package identity mismatch')
+     recipe = docs[REF_PREFIX + 'APKBUILD']
+     api_bytes = docs[REF_PREFIX + 'response.body']
+     api = json.loads(api_bytes)
+@@ -317,7 +317,7 @@
+     auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
+     lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/py3-pip/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/simdutf/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+@@ -327,7 +327,7 @@
+             and response['decodedRecipeSHA256'] == sha(recipe)
+             and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
+     require(request['expectedAportsCommit'] == APORTS_REVISION
+-            and request['expectedPath'] == 'main/py3-pip/APKBUILD'
++            and request['expectedPath'] == 'main/simdutf/APKBUILD'
+             and request['url'] == response['responseURL'], 'original request binding mismatch')
+     require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
+             and auth['computedGitBlob'] == git_blob(recipe)
+@@ -338,31 +338,33 @@
+     text = recipe.decode('utf-8')
+     declarations = lexical['declarations']
+     require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+-    for name, value in [('pkgname', 'py3-pip'), ('pkgver', '26.2.1'), ('pkgrel', '1')]:
++    for name, value in [('pkgname', 'simdutf'), ('pkgver', '9.4.0'), ('pkgrel', '0')]:
+         require(text.splitlines().count(name + '=' + value) == 1 and
+                 [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                 'ambiguous literal package identity declaration')
+-    literal_pkgver = '26.2.1'
++    literal_pkgver = '9.4.0'
+     archive_version = literal_pkgver
+-    require(literal_pkgver == ORIGINAL_VERSION == '26.2.1',
++    require(literal_pkgver == ORIGINAL_VERSION == '9.4.0',
+             'fixed original source version mismatch')
+-    raw_builddir = 'builddir="$srcdir/pip-$pkgver"'
+-    require(text.splitlines().count(raw_builddir) == 1 and
+-            ROOT_NAME == 'pip-' + archive_version and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',
+-            'fixed original builddir/root expectation mismatch')
++    builddir_rows = [d for d in declarations if d['name'] == 'builddir']
++    require(not builddir_rows and
++            not any(line.lstrip().startswith('builddir=') for line in text.splitlines()),
++            'unexpected explicit builddir; unobserved fixed root policy no longer applies')
++    require(ROOT_NAME == 'simdutf-9.4.0' and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',
++            'fixed unobserved archive-root policy mismatch')
+     source_rows = [d for d in declarations if d['name'] == 'source']
+     require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+             'one complete retained initial source declaration required')
+     source_text = source_rows[0]['rawAssignmentOrFirstLine']
+-    require(source_text == 'source="https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t"' and text.count(source_text) == 1,
++    require(source_text == 'source="https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz\n\t"' and text.count(source_text) == 1,
+             'exact original archive URL/source statement mismatch')
+-    source_url_template = 'https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz'
++    source_url_template = 'https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz'
+     require(source_url_template.count('$pkgver') == 2
+             and source_url_template.replace('$pkgver', archive_version) == URL,
+             'fixed literal URL substitution mismatch')
+-    local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]
+-    require(local_tokens == ['certifi-cacert-2026.10.23.patch'], 'static local-input declaration boundary mismatch')
+-    expected_checksums = {'pip-26.2.1.tar.gz': '03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0', 'certifi-cacert-2026.10.23.patch': '4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4'}
++    require(source_text == 'source="' + source_url_template + '\n\t"',
++            'exact one-archive initial declaration required')
++    expected_checksums = {'simdutf-9.4.0.tar.gz': '5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254'}
+     sum_rows = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)
+             and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,
+@@ -375,10 +377,9 @@
+                 'unexpected literal checksum row')
+         declared[fields[1]] = fields[0]
+     recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}
+-    require(len(origin['literalChecksumRows']) == len(declared) == 2 and recorded == declared,
++    require(len(origin['literalChecksumRows']) == len(declared) == 1 and recorded == declared,
+             'complete retained declaration-table parity mismatch')
+-    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and
+-            declared == expected_checksums,
++    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and declared == expected_checksums,
+             'archive/other-input declaration boundary mismatch')
+     return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),
+             'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,
+@@ -386,12 +387,16 @@
+             'installedPackagesInClosedLedger': origin['packages'],
+             'literalSubstitution': {'pkgver': literal_pkgver, 'archiveVersion': archive_version,
+                                     'sourceURLTemplate': source_url_template, 'resultURL': URL,
+-                                    'operation': 'Replace exactly two occurrences of the one fixed literal pkgver=26.2.1 in the complete pinned original URL token. No shell evaluation or dynamic source resolver.', 'shellEvaluated': False},
++                                    'operation': 'Replace exactly two occurrences of the one fixed literal pkgver=9.4.0 in the complete pinned original URL token. No shell evaluation or dynamic source resolver.',
++                                    'shellEvaluated': False},
+             'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}
+                                                 for name in declared if name != ARCHIVE_NAME],
+-            'otherDeclaredInputCount': 1, 'staticLocalInputCount': 1,
+-            'fixedBuilddirDeclaration': raw_builddir, 'expectedArchiveRoot': ROOT_NAME,
+-            'archiveRootObserved': False, 'otherInputsNotCollectedMeansThisProfileOnly': True,
++            'otherDeclaredInputCount': 0, 'staticLocalInputCount': 0,
++            'fixedBuilddirDeclaration': None, 'explicitBuilddirAbsentInPinnedRecipe': True,
++            'expectedArchiveRoot': ROOT_NAME, 'archiveRootObserved': False,
++            'archiveRootPolicyKind': 'UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE',
++            'archiveRootPolicyMeaning': 'The pinned recipe has no explicit builddir. The fixed simdutf-9.4.0 root is an unobserved source-policy hypothesis; unchanged archive inspection must refuse any other root.',
++            'otherInputsNotCollectedMeansThisProfileOnly': True,
+             'vendorPatchesApplied': False, 'buildInputCompletenessEstablished': False,
+             'conditionalRecipeScopeEvaluated': False, 'shellEvaluated': False,
+             'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}
+@@ -560,7 +565,7 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_SIMDUTF_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -572,7 +577,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_SIMDUTF_ORIGINAL_RELEASE_ARCHIVE_GCP_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -593,8 +598,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_py3_pip_source.py', 'unexpected controller path')
+-        for name in ('collect_py3_pip_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_simdutf_source.py', 'unexpected controller path')
++        for name in ('collect_simdutf_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)

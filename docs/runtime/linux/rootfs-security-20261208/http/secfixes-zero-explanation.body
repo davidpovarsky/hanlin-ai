@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    
+<title>
+  Question about secfixes in APKBUILD &mdash; alpinelinux lists
+</title>
+
+    
+    <link rel="icon" href="https://alpinelinux.org/alpine-logo.ico" />
+    
+    
+    <link rel="stylesheet" href="/static/main.min.c6a67196.css">
+    
+    
+<link rel="alternate" type="application/mbox" href="/~alpine/apk-tools/%3C20241116073528.75a751c2@gmacedo.com%3E/mbox">
+
+  </head>
+  <body>
+    
+    <nav class="container navbar navbar-light navbar-expand-sm">
+      <a class="navbar-brand" href="/">
+  <img src="https://alpinelinux.org/alpinelinux-logo.svg" height="30" />
+</a>
+<ul class="navbar-nav mr-auto d-none d-sm-flex">
+  
+  <li class="nav-item active">
+    <a
+      class="nav-link"
+      href="https://lists.alpinelinux.org"
+    >lists</a>
+  </li>
+  
+  <li class="nav-item ">
+    <a
+      class="nav-link"
+      href="https://meta.alpinelinux.org"
+    >meta</a>
+  </li>
+  
+</ul>
+<div class="login">
+  
+  <span class="navbar-text">
+    
+    <a href="https://meta.alpinelinux.org/oauth/authorize?client_id=e01433a6fb79949c&amp;scopes=profile&amp;state=%2F~alpine%2Fapk-tools%2F%3C20241116073528.75a751c2%40gmacedo.com%3E%3F">Log in</a>
+    &mdash;
+    <a href="https://meta.alpinelinux.org">Register</a>
+    
+  </span>
+  
+</div>
+    </nav>
+    
+    
+<div class="header-tabbed">
+  
+  <div class="container">
+  
+    <h2>
+      <a href="/~alpine">~alpine</a>/<wbr>apk-tools
+      
+    </h2>
+    
+    
+    <ul class="nav nav-tabs">
+      
+      <li class="nav-item">
+        
+    <a
+      class="nav-link active"
+      href="/~alpine/apk-tools">archives</a>
+    
+      </li>
+      <li class="nav-item">
+        
+    <a
+      class="nav-link "
+      href="/~alpine/apk-tools/patches">patches</a>
+    
+      </li>
+      
+      
+      
+      
+      <li class="nav-item">
+        <a
+          class="nav-link "
+          
+          href="mailto:~alpine/apk-tools@lists.alpinelinux.org"
+          
+        >new post</a>
+      </li>
+      
+      
+      
+      
+    </ul>
+    
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      
+      
+      
+
+      
+      
+      
+      <small class="text-muted pull-right" style="line-height: 2">
+        
+        <span><span class="icon icon-reply " aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M8.309 189.836L184.313 37.851C199.719 24.546 224 35.347 224 56.015v80.053c160.629 1.839 288 34.032 288 186.258 0 61.441-39.581 122.309-83.333 154.132-13.653 9.931-33.111-2.533-28.077-18.631 45.344-145.012-21.507-183.51-176.59-185.742V360c0 20.7-24.3 31.453-39.687 18.164l-176.004-152c-11.071-9.562-11.086-26.753 0-36.328z"/></svg>
+</span> 3</span>
+        
+        
+        <span><span class="icon icon-user " aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"/></svg>
+</span> 2</span>
+        
+      </small>
+      <h3>
+        Question about secfixes in APKBUILD
+      </h3>
+      
+      <div>
+        <div class="message-header">
+          <div class="from">
+            
+            
+            
+            Guilherme Macedo
+            
+            <a href="mailto:~alpine/apk-tools@lists.alpinelinux.org?cc=Guilherme%20Macedo%20%3Cguilherme%40gmacedo.com%3E&amp;in-reply-to=%3C20241116073528.75a751c2%40gmacedo.com%3E&amp;subject=Re%3A%20Question%20about%20secfixes%20in%20APKBUILD">&lt;guilherme@gmacedo.com&gt;</a>
+          </div>
+          
+          <details>
+            <summary>Details</summary>
+            <div>
+              <dl>
+                <div>
+                  <dt>Message ID</dt>
+                  <dd><code>&lt;20241116073528.75a751c2@gmacedo.com&gt;</code></dd>
+                </div>
+                
+                
+                <div>
+                  <dt>DKIM signature</dt>
+                  <dd>
+                    
+                    missing
+                    
+                  </dd>
+                </div>
+              </dl>
+              <a href="/~alpine/apk-tools/%3C20241116073528.75a751c2@gmacedo.com%3E/raw" target="_blank">Download raw message</a>
+              
+            </div>
+          </details>
+          <div class="date">
+            <a
+              id="&lt;20241116073528.75a751c2@gmacedo.com&gt;"
+              href="#&lt;20241116073528.75a751c2@gmacedo.com&gt;"
+              class="text-muted"
+            ><span title="2024-11-16 10:35:38 UTC">2 years ago</span></a>
+          </div>
+          <div class="msg-info">
+            
+            
+            
+          </div>
+        </div>
+        <pre class="message-body">Hey list.
+
+I&#39;ve a question about the secfixes comments in the APKBUILD spec. Do I
+understand right that all false-positives CVEs (the CVEs not
+affecting a package) in Alpine are listed with the version as &#34;0&#34;?
+
+Examples:
+- <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89</a>
+- <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118</a>
+
+I tried to look for this in the docs, but couldn&#39;t find a note about
+this. Apologies in case I missed it.
+
+Thanks in advance,
+Guilherme</pre>
+      </div>
+      
+      
+      
+      
+      
+      <div>
+        <div class="message-header">
+          <div class="from">
+            
+            
+            
+            fossdd
+            
+            <a href="mailto:~alpine/apk-tools@lists.alpinelinux.org?cc=fossdd%20%3Cfossdd%40pwned.life%3E&amp;in-reply-to=%3CD5NKU9M4QM1I.2IG6Z8D6S6EW4%40pwned.life%3E&amp;subject=Re%3A%20Question%20about%20secfixes%20in%20APKBUILD">&lt;fossdd@pwned.life&gt;</a>
+          </div>
+          
+          <details>
+            <summary>Details</summary>
+            <div>
+              <dl>
+                <div>
+                  <dt>Message ID</dt>
+                  <dd><code>&lt;D5NKU9M4QM1I.2IG6Z8D6S6EW4@pwned.life&gt;</code></dd>
+                </div>
+                
+                <div>
+                  <dt>In-Reply-To</dt>
+                  <dd>
+                    <code>
+                      &lt;20241116073528.75a751c2@gmacedo.com&gt;
+                    </code>
+                    <a href="#&lt;20241116073528.75a751c2@gmacedo.com&gt;">(view parent)</a>
+                  </dd>
+                </div>
+                
+                
+                <div>
+                  <dt>DKIM signature</dt>
+                  <dd>
+                    
+                    missing
+                    
+                  </dd>
+                </div>
+              </dl>
+              <a href="/~alpine/apk-tools/%3CD5NKU9M4QM1I.2IG6Z8D6S6EW4@pwned.life%3E/raw" target="_blank">Download raw message</a>
+              
+            </div>
+          </details>
+          <div class="date">
+            <a
+              id="&lt;D5NKU9M4QM1I.2IG6Z8D6S6EW4@pwned.life&gt;"
+              href="#&lt;D5NKU9M4QM1I.2IG6Z8D6S6EW4@pwned.life&gt;"
+              class="text-muted"
+            ><span title="2024-11-16 11:47:01 UTC">2 years ago</span></a>
+          </div>
+          <div class="msg-info">
+            
+            
+            
+          </div>
+        </div>
+        <pre class="message-body">On Sat Nov 16, 2024 at 11:35 AM CET, Guilherme Macedo wrote:
+<span class='text-muted'>&gt; Hey list.</span>
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; I&#39;ve a question about the secfixes comments in the APKBUILD spec. Do I</span>
+<span class='text-muted'>&gt; understand right that all false-positives CVEs (the CVEs not</span>
+<span class='text-muted'>&gt; affecting a package) in Alpine are listed with the version as &#34;0&#34;?</span>
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; Examples:</span>
+<span class='text-muted'>&gt; - <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89</a></span>
+<span class='text-muted'>&gt; - <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118</a></span>
+
+Yes, it has become somewhat a norm to mark them as 0. However the right place for
+such false-positives is at <a href="https://gitlab.alpinelinux.org/alpine/security/security-rejections" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/security/security-rejections</a>
+
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; I tried to look for this in the docs, but couldn&#39;t find a note about</span>
+<span class='text-muted'>&gt; this. Apologies in case I missed it.</span>
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; Thanks in advance,</span>
+<span class='text-muted'>&gt; Guilherme</span></pre>
+      </div>
+      
+      
+      
+      
+      
+      <div>
+        <div class="message-header">
+          <div class="from">
+            
+            
+            
+            Guilherme Macedo
+            
+            <a href="mailto:~alpine/apk-tools@lists.alpinelinux.org?cc=Guilherme%20Macedo%20%3Cguilherme%40gmacedo.com%3E&amp;in-reply-to=%3C20241116090137.5bde56ea%40gmacedo.com%3E&amp;subject=Re%3A%20Question%20about%20secfixes%20in%20APKBUILD">&lt;guilherme@gmacedo.com&gt;</a>
+          </div>
+          
+          <details>
+            <summary>Details</summary>
+            <div>
+              <dl>
+                <div>
+                  <dt>Message ID</dt>
+                  <dd><code>&lt;20241116090137.5bde56ea@gmacedo.com&gt;</code></dd>
+                </div>
+                
+                <div>
+                  <dt>In-Reply-To</dt>
+                  <dd>
+                    <code>
+                      &lt;D5NKU9M4QM1I.2IG6Z8D6S6EW4@pwned.life&gt;
+                    </code>
+                    <a href="#&lt;D5NKU9M4QM1I.2IG6Z8D6S6EW4@pwned.life&gt;">(view parent)</a>
+                  </dd>
+                </div>
+                
+                
+                <div>
+                  <dt>DKIM signature</dt>
+                  <dd>
+                    
+                    missing
+                    
+                  </dd>
+                </div>
+              </dl>
+              <a href="/~alpine/apk-tools/%3C20241116090137.5bde56ea@gmacedo.com%3E/raw" target="_blank">Download raw message</a>
+              
+            </div>
+          </details>
+          <div class="date">
+            <a
+              id="&lt;20241116090137.5bde56ea@gmacedo.com&gt;"
+              href="#&lt;20241116090137.5bde56ea@gmacedo.com&gt;"
+              class="text-muted"
+            ><span title="2024-11-16 12:01:49 UTC">2 years ago</span></a>
+          </div>
+          <div class="msg-info">
+            
+            
+            
+          </div>
+        </div>
+        <pre class="message-body">On Sat, 16 Nov 2024 12:46:55 +0100
+&#34;fossdd&#34; &lt;<a href="mailto:fossdd@pwned.life">fossdd@pwned.life</a>&gt; wrote:
+
+<span class='text-muted'>&gt; On Sat Nov 16, 2024 at 11:35 AM CET, Guilherme Macedo wrote:</span>
+<span class='text-muted'>&gt; &gt; Hey list.</span>
+<span class='text-muted'>&gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; I&#39;ve a question about the secfixes comments in the APKBUILD spec.</span>
+<span class='text-muted'>&gt; &gt; Do I understand right that all false-positives CVEs (the CVEs not</span>
+<span class='text-muted'>&gt; &gt; affecting a package) in Alpine are listed with the version as &#34;0&#34;?</span>
+<span class='text-muted'>&gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; Examples:</span>
+<span class='text-muted'>&gt; &gt; - <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89</a></span>
+<span class='text-muted'>&gt; &gt; - <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118</a>  </span>
+<span class='text-muted'>&gt; </span>
+<span class='text-muted'>&gt; Yes, it has become somewhat a norm to mark them as 0. However the</span>
+<span class='text-muted'>&gt; right place for such false-positives is</span>
+<span class='text-muted'>&gt; at <a href="https://gitlab.alpinelinux.org/alpine/security/security-rejections" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/security/security-rejections</a></span>
+<span class='text-muted'>&gt; </span>
+
+Thanks for the explanation and for pointing to the rejections repo. I
+wasn&#39;t aware of it. It seems, unfortunately, that it&#39;s not in sync with
+the ones marked in the individual APKBUILDs.
+
+Do you know if there is any effort or plans to build automation around
+this to keep them in sync?
+
+<span class='text-muted'>&gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; I tried to look for this in the docs, but couldn&#39;t find a note about</span>
+<span class='text-muted'>&gt; &gt; this. Apologies in case I missed it.</span>
+<span class='text-muted'>&gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; Thanks in advance,</span>
+<span class='text-muted'>&gt; &gt; Guilherme  </span>
+<span class='text-muted'>&gt; </span></pre>
+      </div>
+      
+      
+      
+      
+      
+      <div>
+        <div class="message-header">
+          <div class="from">
+            
+            
+            
+            fossdd
+            
+            <a href="mailto:~alpine/apk-tools@lists.alpinelinux.org?cc=fossdd%20%3Cfossdd%40pwned.life%3E&amp;in-reply-to=%3CD5NZF1KHEW81.3QWEZ3W9MZ4HC%40pwned.life%3E&amp;subject=Re%3A%20Question%20about%20secfixes%20in%20APKBUILD">&lt;fossdd@pwned.life&gt;</a>
+          </div>
+          
+          <details>
+            <summary>Details</summary>
+            <div>
+              <dl>
+                <div>
+                  <dt>Message ID</dt>
+                  <dd><code>&lt;D5NZF1KHEW81.3QWEZ3W9MZ4HC@pwned.life&gt;</code></dd>
+                </div>
+                
+                <div>
+                  <dt>In-Reply-To</dt>
+                  <dd>
+                    <code>
+                      &lt;20241116090137.5bde56ea@gmacedo.com&gt;
+                    </code>
+                    <a href="#&lt;20241116090137.5bde56ea@gmacedo.com&gt;">(view parent)</a>
+                  </dd>
+                </div>
+                
+                
+                <div>
+                  <dt>DKIM signature</dt>
+                  <dd>
+                    
+                    missing
+                    
+                  </dd>
+                </div>
+              </dl>
+              <a href="/~alpine/apk-tools/%3CD5NZF1KHEW81.3QWEZ3W9MZ4HC@pwned.life%3E/raw" target="_blank">Download raw message</a>
+              
+            </div>
+          </details>
+          <div class="date">
+            <a
+              id="&lt;D5NZF1KHEW81.3QWEZ3W9MZ4HC@pwned.life&gt;"
+              href="#&lt;D5NZF1KHEW81.3QWEZ3W9MZ4HC@pwned.life&gt;"
+              class="text-muted"
+            ><span title="2024-11-16 23:12:24 UTC">2 years ago</span></a>
+          </div>
+          <div class="msg-info">
+            
+            
+            
+          </div>
+        </div>
+        <pre class="message-body">On Sat Nov 16, 2024 at 1:01 PM CET, Guilherme Macedo wrote:
+<span class='text-muted'>&gt; On Sat, 16 Nov 2024 12:46:55 +0100</span>
+<span class='text-muted'>&gt; &#34;fossdd&#34; &lt;<a href="mailto:fossdd@pwned.life">fossdd@pwned.life</a>&gt; wrote:</span>
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; &gt; On Sat Nov 16, 2024 at 11:35 AM CET, Guilherme Macedo wrote:</span>
+<span class='text-muted'>&gt; &gt; &gt; Hey list.</span>
+<span class='text-muted'>&gt; &gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; &gt; I&#39;ve a question about the secfixes comments in the APKBUILD spec.</span>
+<span class='text-muted'>&gt; &gt; &gt; Do I understand right that all false-positives CVEs (the CVEs not</span>
+<span class='text-muted'>&gt; &gt; &gt; affecting a package) in Alpine are listed with the version as &#34;0&#34;?</span>
+<span class='text-muted'>&gt; &gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; &gt; Examples:</span>
+<span class='text-muted'>&gt; &gt; &gt; - <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssh/APKBUILD#L88-89</a></span>
+<span class='text-muted'>&gt; &gt; &gt; - <a href="https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/aports/-/blob/master/main/openssl/APKBUILD#L113-118</a>  </span>
+<span class='text-muted'>&gt; &gt; </span>
+<span class='text-muted'>&gt; &gt; Yes, it has become somewhat a norm to mark them as 0. However the</span>
+<span class='text-muted'>&gt; &gt; right place for such false-positives is</span>
+<span class='text-muted'>&gt; &gt; at <a href="https://gitlab.alpinelinux.org/alpine/security/security-rejections" rel="noopener nofollow">https://gitlab.alpinelinux.org/alpine/security/security-rejections</a></span>
+<span class='text-muted'>&gt; &gt; </span>
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; Thanks for the explanation and for pointing to the rejections repo. I</span>
+<span class='text-muted'>&gt; wasn&#39;t aware of it. It seems, unfortunately, that it&#39;s not in sync with</span>
+<span class='text-muted'>&gt; the ones marked in the individual APKBUILDs.</span>
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; Do you know if there is any effort or plans to build automation around</span>
+<span class='text-muted'>&gt; this to keep them in sync?</span>
+
+Yeah, i guess some developers prefer the 0-method more than the other,
+since it&#39;s easier to add. I don&#39;t think that someone plans to merge
+them anytime soon.
+
+<span class='text-muted'>&gt;</span>
+<span class='text-muted'>&gt; &gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; &gt; I tried to look for this in the docs, but couldn&#39;t find a note about</span>
+<span class='text-muted'>&gt; &gt; &gt; this. Apologies in case I missed it.</span>
+<span class='text-muted'>&gt; &gt; &gt;</span>
+<span class='text-muted'>&gt; &gt; &gt; Thanks in advance,</span>
+<span class='text-muted'>&gt; &gt; &gt; Guilherme  </span>
+<span class='text-muted'>&gt; &gt; </span></pre>
+      </div>
+      
+      
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 offset-md-6">
+      <div class="form-group">
+        <a class="btn btn-primary btn-block"
+          href="mailto:~alpine/apk-tools@lists.alpinelinux.org?cc=fossdd%20%3Cfossdd%40pwned.life%3E&amp;in-reply-to=%3CD5NKU9M4QM1I.2IG6Z8D6S6EW4%40pwned.life%3E&amp;subject=Re%3A%20Question%20about%20secfixes%20in%20APKBUILD"
+        >Reply to thread <span class="icon icon-caret-right " aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 512"><path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"/></svg>
+</span></a>
+        <a class="btn btn-default btn-block" href="/~alpine/apk-tools/%3C20241116073528.75a751c2@gmacedo.com%3E/mbox"
+        >Export thread (mbox) <span class="icon icon-caret-right " aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 512"><path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"/></svg>
+</span></a>
+        <form
+          style="margin-top: 0.5rem"
+          action="/~alpine/apk-tools/forward/%3C20241116073528.75a751c2@gmacedo.com%3E"
+          method="POST"
+        >
+          <input
+        type='hidden'
+        name='_csrf_token'
+        value='074bec6b27ac22a506d253eb32587b337320bb219d7a41d6c97d95f9d2a697a00b7b2654d711f339f35ac878b3f24ee12994430268a10eabfbcebce22f7841e1' />
+          <button
+            class="btn btn-default btn-block"
+          >Forward this thread to me <span class="icon icon-caret-right " aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 512"><path d="M0 384.662V127.338c0-17.818 21.543-26.741 34.142-14.142l128.662 128.662c7.81 7.81 7.81 20.474 0 28.284L34.142 398.804C21.543 411.404 0 402.48 0 384.662z"/></svg>
+</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    
+    
+  </body>
+</html>

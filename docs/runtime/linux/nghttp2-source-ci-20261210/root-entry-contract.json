@@ -1,0 +1,141 @@
+{
+  "actualAuthorized": false,
+  "admissionBinding": "PENDING_ROOT_HOSTED_RESOURCE_AND_WORKFLOW_QUALIFICATION",
+  "argvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/nghttp2-source-ci-20261210/collect_nghttp2_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "be99e3cc7a048980346c1381868b0fdec196233593857c9b07d4a2b1b255f629"
+  ],
+  "collector": {
+    "bytes": 34875,
+    "sha256": "4c07e0ecb67ab3aaa083cf6e44e8ea28f494bec2eb3868289b96c0164524ca5c"
+  },
+  "collectorFilename": "collect_nghttp2_source.py",
+  "commitBinding": "UNBOUND_PENDING_ROOT_GENUINE_HOSTED_SOURCE_COMMIT",
+  "committedRuntimeFileGuard": "All three runtime inputs must equal genuine Git blobs at the supplied fixed source commit. Original HEAD, clean-checkout and exact script-path guards remain unchanged.",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "externalBoundOwnership": "The existing workflow owns GNU timeout655s TERM plus5s KILL and read-only saved owned leader/group closure. This source grants no admission or actual authority.",
+  "fixedTMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-dispatch-ff770f81-r1/tmp",
+  "forecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "frozenGCPEntry": {
+    "bytes": 3841,
+    "sha256": "8478c7867fdda3cbe91b0b1579ff7fe4992fa2a769d28fcda9ddccfa53189257"
+  },
+  "futureOuter": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-dispatch-ff770f81-r1",
+  "futureOutput": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-execution-ff770f81-r1",
+  "futurePathsProbed": false,
+  "genuineReferenceProtocol": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "UNBOUND_PENDING_GENUINE_NGHTTP2_PACK",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "syntheticAuthenticationAllowed": false
+  },
+  "historicalPriorUseStatus": "UNKNOWN_NO_EXACT_ACTUAL_STATUS_RECORD_RECOVERED",
+  "hostedPeer": "PENDING_DIFFERENT_AUTHOR_SOURCE_REVIEW",
+  "initialRoute": "ROOT_SELECTED_DISTINCT_INITIAL_HOSTED_LINUX_NO_AUTOMATIC_FALLBACK",
+  "newCodecControls": "No repeated codec controls. The original unchanged helper and closed control/source lineage remain separate from future hosted capability.",
+  "newCustodyRows": 0,
+  "newDependency": "No new dependency or runtime. Selected /usr/bin/python3 uses the unchanged standard-library lzma boundary; no installation or alternate interpreter.",
+  "newProfileActualStatus": "NOT_RUN",
+  "noAlternateInterpreterOrPackageInstall": true,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalMacEntryLineage": {
+    "bytes": 4493,
+    "path": "private/inputs/original-libpsl-mac-dispatch.py",
+    "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+  },
+  "originalMacLineageQualification": "The retained original Mac entry identity is historical lineage only, not the selected hosted interpreter or a current callable path.",
+  "outerBinding": "Root binds the original external UNIT7 template to genuine source S and the closed hosted source peer, then obtains focused binding review. No dynamic HEAD-derived substitute.",
+  "outerStatus": "ORIGINAL_UNIT7_TEMPLATE_PENDING_GENUINE_COMMIT_AND_PEER_BINDING",
+  "plan": {
+    "bytes": 12124,
+    "sha256": "be99e3cc7a048980346c1381868b0fdec196233593857c9b07d4a2b1b255f629"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "referenceBindings": {
+    "bytes": 2848,
+    "sha256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94"
+  },
+  "rootMustBindBeforeActual": [
+    "Publish exact genuine new hosted source S above a freshly qualified current parent.",
+    "Obtain closed independent hosted source/outer-template review and root full read.",
+    "Late-bind the original external UNIT7 outer to fixed S and the exact peer hash, then receive focused binding review.",
+    "Qualify the original genuine seven-reference pack and same-workflow fixed W-to-S entry.",
+    "Observe selected hosted utility/interpreter readiness and fresh original160MiB/1GiB forecast admission; one attempt and original physical closure remain required."
+  ],
+  "runtimeFiles": [
+    "collect_nghttp2_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "schemaVersion": 1,
+  "selectedSourceParentContext": {
+    "commit": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "qualification": "Root supplied current Curl source S2 at this assignment. This is historical preparation context only; root must refresh the canonical parent before genuine nghttp2 source publication. The pending Curl workflow candidate is not nghttp2 runtime authority."
+  },
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourcePrefix": "docs/runtime/linux/nghttp2-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "DATA_ONLY_INITIAL_HOSTED_NGHTTP2_ENTRY_NOT_RUN",
+  "unit": "UNIT7_NGHTTP2_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1"
+}

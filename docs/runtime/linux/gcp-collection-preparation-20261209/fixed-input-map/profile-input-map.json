@@ -1,0 +1,237 @@
+{
+  "historical28MapPreserved": true,
+  "originalAuthorityAuditReplayed": false,
+  "platformAndOwnership": "Root owns the standard Git transfer, target hydration, independent runtime/owner/resource admission, bound outers and any actual operation. No new resource allocation was requested.",
+  "preservedReadContract": "main checks exact HEAD and clean worktree, compares each fixed source file to its expected-commit Git blob, then the unchanged authenticator reads exact original bindings. This map describes that contract without executing it.",
+  "privateOriginalOpenSSLRecordsRead": false,
+  "profiles": [
+    {
+      "authenticatedReferenceCount": 7,
+      "authenticatedReferencesInBindingOrder": [
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response.body",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/response-receipt.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/request.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/lexical-declarations.json",
+        "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5:docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json"
+      ],
+      "controllerCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "fixedAuthorityCommits": {
+        "installedLedger": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "recipe": "24aa7058009ff57c1d0363cb8846a91b1dff87ae"
+      },
+      "gitReadsetDerivation": {
+        "additionalGitChecks": [
+          "HEAD identity",
+          "clean worktree"
+        ],
+        "allGitCallsOnlyMainOrReadBlob": true,
+        "bindingLoop": "for row in bindings['documents']:",
+        "mainCommitPathPattern": "expected controller commit + ':' + fixed PREFIX + '/' + fixed main tuple member",
+        "readBlobOnlyAuthenticator": true,
+        "referenceCommitPathPattern": "exact frozen binding row gitCommit + ':' + path",
+        "sizeThenBlobRead": true
+      },
+      "mainFixedFileTuple": [
+        "collect_py3_pip_source.py",
+        "plan.json",
+        "reference-bindings.json"
+      ],
+      "nonGitPrivateInputBoundary": {
+        "separatePrivateOriginalRecordsAddedByThisTask": 0
+      },
+      "profile": "py3-pip",
+      "runtimeControllerInputCount": 3,
+      "runtimeControllerInputs": [
+        "457af2e21a8da622d61067ff8f6d0ac51af1195f:docs/runtime/linux/py3-pip-gcp-path-source-20261209/collect_py3_pip_source.py",
+        "457af2e21a8da622d61067ff8f6d0ac51af1195f:docs/runtime/linux/py3-pip-gcp-path-source-20261209/plan.json",
+        "457af2e21a8da622d61067ff8f6d0ac51af1195f:docs/runtime/linux/py3-pip-gcp-path-source-20261209/reference-bindings.json"
+      ],
+      "sourceCohortManifest": {
+        "bytes": 1481,
+        "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+        "gitBlobID": "e6a7f6477f5bb73598bc9e992cf5e2e70b81553b",
+        "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/manifest.json",
+        "sha256": "370c3a3d55373a2b8bf57e2705a1884c524dffb499d854d6a176c331112071ca"
+      },
+      "sourcePrefix": "docs/runtime/linux/py3-pip-gcp-path-source-20261209",
+      "supportingFixedPolicyFiles": [
+        "457af2e21a8da622d61067ff8f6d0ac51af1195f:docs/runtime/linux/py3-pip-gcp-path-source-20261209/root-fixed-redirect-policy.json"
+      ],
+      "supportingPoliciesAreNotAdditionalMainFileReads": true
+    },
+    {
+      "authenticatedReferenceCount": 7,
+      "authenticatedReferencesInBindingOrder": [
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/response.body",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/response-receipt.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/request.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json",
+        "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5:docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json"
+      ],
+      "controllerCommit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+      "fixedAuthorityCommits": {
+        "installedLedger": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "recipe": "24aa7058009ff57c1d0363cb8846a91b1dff87ae"
+      },
+      "gitReadsetDerivation": {
+        "additionalGitChecks": [
+          "HEAD identity",
+          "clean worktree"
+        ],
+        "allGitCallsOnlyMainOrReadBlob": true,
+        "bindingLoop": "for row in bindings['documents']:",
+        "mainCommitPathPattern": "expected controller commit + ':' + fixed PREFIX + '/' + fixed main tuple member",
+        "readBlobOnlyAuthenticator": true,
+        "referenceCommitPathPattern": "exact frozen binding row gitCommit + ':' + path",
+        "sizeThenBlobRead": true
+      },
+      "mainFixedFileTuple": [
+        "collect_nodejs_source.py",
+        "plan.json",
+        "reference-bindings.json"
+      ],
+      "nonGitPrivateInputBoundary": {
+        "separatePrivateOriginalRecordsAddedByThisTask": 0
+      },
+      "profile": "nodejs",
+      "runtimeControllerInputCount": 3,
+      "runtimeControllerInputs": [
+        "05ad91b8d270cbf3f03cb3fd86035161e5b22802:docs/runtime/linux/nodejs-gcp-path-source-20261209/collect_nodejs_source.py",
+        "05ad91b8d270cbf3f03cb3fd86035161e5b22802:docs/runtime/linux/nodejs-gcp-path-source-20261209/plan.json",
+        "05ad91b8d270cbf3f03cb3fd86035161e5b22802:docs/runtime/linux/nodejs-gcp-path-source-20261209/reference-bindings.json"
+      ],
+      "sourceCohortManifest": {
+        "bytes": 1314,
+        "commit": "05ad91b8d270cbf3f03cb3fd86035161e5b22802",
+        "gitBlobID": "59982d1a3437e3607333609bbc4c08a7833f45cf",
+        "path": "docs/runtime/linux/nodejs-gcp-path-source-20261209/manifest.json",
+        "sha256": "e02045ecec1885874343f2702514a89678f128d8cb8a647e4091eefa7605ce76"
+      },
+      "sourcePrefix": "docs/runtime/linux/nodejs-gcp-path-source-20261209",
+      "supportingFixedPolicyFiles": [],
+      "supportingPoliciesAreNotAdditionalMainFileReads": true
+    },
+    {
+      "authenticatedReferenceCount": 7,
+      "authenticatedReferencesInBindingOrder": [
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/APKBUILD",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/response.body",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/response-receipt.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/request.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/authenticated-source.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/lexical-declarations.json",
+        "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5:docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json"
+      ],
+      "controllerCommit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "fixedAuthorityCommits": {
+        "installedLedger": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "recipe": "24aa7058009ff57c1d0363cb8846a91b1dff87ae"
+      },
+      "gitReadsetDerivation": {
+        "additionalGitChecks": [
+          "HEAD identity",
+          "clean worktree"
+        ],
+        "allGitCallsOnlyMainOrReadBlob": true,
+        "bindingLoop": "for row in bindings['documents']:",
+        "mainCommitPathPattern": "expected controller commit + ':' + fixed PREFIX + '/' + fixed main tuple member",
+        "readBlobOnlyAuthenticator": true,
+        "referenceCommitPathPattern": "exact frozen binding row gitCommit + ':' + path",
+        "sizeThenBlobRead": true
+      },
+      "mainFixedFileTuple": [
+        "collect_llhttp_source.py",
+        "plan.json",
+        "reference-bindings.json"
+      ],
+      "nonGitPrivateInputBoundary": {
+        "separatePrivateOriginalRecordsAddedByThisTask": 0
+      },
+      "profile": "llhttp",
+      "runtimeControllerInputCount": 3,
+      "runtimeControllerInputs": [
+        "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e:docs/runtime/linux/llhttp-gcp-path-source-20261209/collect_llhttp_source.py",
+        "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e:docs/runtime/linux/llhttp-gcp-path-source-20261209/plan.json",
+        "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e:docs/runtime/linux/llhttp-gcp-path-source-20261209/reference-bindings.json"
+      ],
+      "sourceCohortManifest": {
+        "bytes": 1569,
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "b1b6613d7077794efd888482c4d46fd75bb716fd",
+        "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/manifest.json",
+        "sha256": "2b6986da34c96c6fde645bf3cd0400e3ff0723cacf52d265f5ab5d6e6c67ee2b"
+      },
+      "sourcePrefix": "docs/runtime/linux/llhttp-gcp-path-source-20261209",
+      "supportingFixedPolicyFiles": [
+        "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e:docs/runtime/linux/llhttp-gcp-path-source-20261209/root-fixed-redirect-policy.json"
+      ],
+      "supportingPoliciesAreNotAdditionalMainFileReads": true
+    },
+    {
+      "authenticatedReferenceCount": 7,
+      "authenticatedReferencesInBindingOrder": [
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/APKBUILD",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response.body",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response-receipt.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/request.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/authenticated-source.json",
+        "24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/lexical-declarations.json",
+        "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5:docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json"
+      ],
+      "controllerCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "fixedAuthorityCommits": {
+        "installedLedger": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "recipe": "24aa7058009ff57c1d0363cb8846a91b1dff87ae"
+      },
+      "gitReadsetDerivation": {
+        "additionalGitChecks": [
+          "HEAD identity",
+          "clean worktree"
+        ],
+        "allGitCallsOnlyMainOrReadBlob": true,
+        "bindingLoop": "for row in bindings['documents']:",
+        "mainCommitPathPattern": "expected controller commit + ':' + fixed PREFIX + '/' + fixed main tuple member",
+        "readBlobOnlyAuthenticator": true,
+        "referenceCommitPathPattern": "exact frozen binding row gitCommit + ':' + path",
+        "sizeThenBlobRead": true
+      },
+      "mainFixedFileTuple": [
+        "collect_openssl_source.py",
+        "plan.json",
+        "reference-bindings.json",
+        "live-location-policy.json"
+      ],
+      "nonGitPrivateInputBoundary": {
+        "bytes": 12610,
+        "count": 4,
+        "identitySource": "Parent handoff only; neither bodies nor private record mapping read for this task.",
+        "includedInGitBlobMap": false,
+        "separateRootPrivateCopyAndOriginalValidationRequired": true
+      },
+      "profile": "openssl",
+      "runtimeControllerInputCount": 4,
+      "runtimeControllerInputs": [
+        "544e738153a77288ced30adbf0043ff142fe9059:docs/runtime/linux/openssl-live-gcp-path-source-20261209/collect_openssl_source.py",
+        "544e738153a77288ced30adbf0043ff142fe9059:docs/runtime/linux/openssl-live-gcp-path-source-20261209/plan.json",
+        "544e738153a77288ced30adbf0043ff142fe9059:docs/runtime/linux/openssl-live-gcp-path-source-20261209/reference-bindings.json",
+        "544e738153a77288ced30adbf0043ff142fe9059:docs/runtime/linux/openssl-live-gcp-path-source-20261209/live-location-policy.json"
+      ],
+      "sourceCohortManifest": {
+        "bytes": 2596,
+        "commit": "544e738153a77288ced30adbf0043ff142fe9059",
+        "gitBlobID": "7be842477dd6bc26c54397e7c037f19e2cc9ac68",
+        "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/manifest.json",
+        "sha256": "fcb9142823f7436b3059d06d9e5bcf90a980fbab85deb0a8315012d335f57f5a"
+      },
+      "sourcePrefix": "docs/runtime/linux/openssl-live-gcp-path-source-20261209",
+      "supportingFixedPolicyFiles": [],
+      "supportingPoliciesAreNotAdditionalMainFileReads": true
+    }
+  ],
+  "schema": 1,
+  "status": "FROZEN_STATIC_RUNTIME_SELECTOR_MAP"
+}

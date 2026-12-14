@@ -1,0 +1,259 @@
+{
+  "collector": {
+    "candidate": {
+      "bytes": 34875,
+      "sha256": "4c07e0ecb67ab3aaa083cf6e44e8ea28f494bec2eb3868289b96c0164524ca5c"
+    },
+    "changedStringConstants": 4,
+    "exactTwoPkgverAuthenticatorBodyUnchanged": true,
+    "fullForwardAndInverseExact": true,
+    "imports": 18,
+    "importsExact": true,
+    "literalClasses": 4,
+    "literalSites": 4,
+    "mainOnlyReceiptUnitStringChanged": true,
+    "nonStringASTExact": true,
+    "nonStringConstants": 236,
+    "nonStringConstantsExact": true,
+    "numericTokenSpellingsExact": true,
+    "numericTokens": 140,
+    "oneHTTP200NoFollowNoRetryAndAllGuardsUnchanged": true,
+    "original": {
+      "bytes": 34897,
+      "sha256": "ea16415f60f5723cbdfe5ad868f49985e3751b92b143ae2a98672be65820453d"
+    },
+    "unchangedDefinitions": [
+      {
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "bytes": 3207,
+        "name": "expand_fixed_xz",
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      },
+      {
+        "bytes": 5597,
+        "name": "inspect_archive",
+        "sha256": "02ae683d4a18f37f84510ad88f7a1bc6ab68e517e96b081386d35222e3401d40"
+      },
+      {
+        "bytes": 8554,
+        "name": "authenticate_references",
+        "sha256": "e292822c48cbff73e6670104872ef9b66e6f36eedea1d41784a241b3c72f9630"
+      },
+      {
+        "bytes": 4490,
+        "name": "collect",
+        "sha256": "26a976d64741e49d2b00328ff07f3cf21651369c2e9a6c2a6fd1704fcd9e6782"
+      }
+    ],
+    "xzASTBody": {
+      "bytes": 3207,
+      "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+    },
+    "xzCompleteLinesPlusLF": {
+      "bytes": 3208,
+      "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+    }
+  },
+  "compositionMechanism": {
+    "exactUnchangedHelperRegion": {
+      "bytes": 4696,
+      "sha256": "9fb8f2f629561384cc8a7a17c30952f814c8cdf6c1bb8875e44b36abbd75b55c"
+    },
+    "helperDefinitions": 14,
+    "noNewTargetRunnerOrCollectorMechanism": true,
+    "originalCurlMetadataCompositionReused": true,
+    "source": {
+      "bytes": 38078,
+      "sha256": "ffbea1ff75782d256c04612c25ff6743d544ec1c4a756a6c2cf12913510d400d"
+    }
+  },
+  "dependentDataFullInverses": [
+    "plan.json",
+    "root-entry-contract.json",
+    "hosted-binding-contract.json",
+    "outer/outer-plan.json"
+  ],
+  "entry": {
+    "forecastDeadlinesAndRuntimeFileVectorExact": true,
+    "nineEnvironmentFieldsExactExceptTMPDIR": true,
+    "originalArgvShapeAndExpectedCommitFlagPreserved": true,
+    "runtimeCommitPeerPackAndCurrentHostAdmissionUnbound": true
+  },
+  "inertASTAndTokenComparisonOnly": true,
+  "newCustodyRows": 0,
+  "outer": {
+    "allThreeFullInversesExact": true,
+    "candidate": {
+      "bytes": 4345,
+      "sha256": "7347589598c65400b8bd86135ad978996530002d109636ce021e133993434288"
+    },
+    "directNghttp2LiteralClasses": 12,
+    "directNghttp2LiteralSites": 13,
+    "directOriginalLiteralClasses": 12,
+    "directOriginalLiteralSites": 13,
+    "envAndArgvAssignmentBytesExact": true,
+    "immediateCurlDonor": {
+      "bytes": 4324,
+      "sha256": "3f7c5d3078b18c592f7205da4d2ba1350e1db8a201ee6574ffb807527a305ff4"
+    },
+    "immediateLiteralClasses": 9,
+    "immediateLiteralSites": 9,
+    "lateBindingClasses": 2,
+    "lateBindingSites": 3,
+    "lifecycleSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "lifecycleSuffixByteExact": true,
+    "nonStringASTExact": true,
+    "nonStringConstants": 24,
+    "nonStringConstantsExact": true,
+    "numericTokenSpellingsExact": true,
+    "numericTokens": 15,
+    "originalNghttp2GCP": {
+      "bytes": 4528,
+      "sha256": "e7d7550a698a08d918fea77cdfeee5eae4614d1569c3db97f537bf3e50d43a0e"
+    },
+    "originalUNIT7": {
+      "bytes": 4579,
+      "sha256": "7aab12007b68f44d81fc84b0533183bfe2439f889d5a325af2ebf75e36f83e45"
+    }
+  },
+  "references": {
+    "bindingFileByteExact": true,
+    "declaredBytes": 627256,
+    "documents": 7,
+    "noRuntimeOrNativeReferenceAuthentication": true,
+    "rawNumericLexemesPreservedByExactByteCopies": true,
+    "sixRawOriginalBytes": 14195,
+    "sixRawOriginalCopiesVerified": [
+      {
+        "bytes": 1909,
+        "gitBlobID": "4854a8dd12e88a6e6672f663b55b9f31d015a9ac",
+        "name": "APKBUILD",
+        "sha256": "4211a7593ef71e0f1461a79e0289856d724174013e1d92c875bb29a2687ab1eb"
+      },
+      {
+        "bytes": 2979,
+        "gitBlobID": "623ca56952757fba77bab304da873bf0fc67063a",
+        "name": "response.body",
+        "sha256": "cbb1a360bfce92f4f72087dfc9bba8e5f8cbd15faef4c4d91450df930be199b9"
+      },
+      {
+        "bytes": 1922,
+        "gitBlobID": "33854894a22ad51c345b199d1523bc88b40f4b7a",
+        "name": "response-receipt.json",
+        "sha256": "c20461b8fbeb5ce3c5af581d7424337d108f0ed3b1d247e5bb3ba629666fbb70"
+      },
+      {
+        "bytes": 705,
+        "gitBlobID": "6590082edbf7049c9a91ce0bc26a404d9fb79254",
+        "name": "request.json",
+        "sha256": "3cce1b26e3648decf6949efc28d0ffbe23868419f23d247f173987ce7467ceb8"
+      },
+      {
+        "bytes": 1338,
+        "gitBlobID": "436c589762e1b6051060f6ffbbbf3a1e82ca813b",
+        "name": "authenticated-source.json",
+        "sha256": "c2c7c247bb8a22552c54765196a9e47b2a9002754df2e35589afb7f93efa71c9"
+      },
+      {
+        "bytes": 5342,
+        "gitBlobID": "60b392a8d32bad54dd1e7a49fab28955fbc31d92",
+        "name": "lexical-declarations.json",
+        "sha256": "492980ab3b656cbe699be51a3457c9f6cb8b7c858f50eeb261d5845a5ef1fcef"
+      }
+    ],
+    "wholeLedgerBodyReadOrCopied": false,
+    "wholeLedgerIdentity": {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    "wholeLedgerQualification": "Original full identity preserved, not a new complete-body verification."
+  },
+  "runtimePlan": {
+    "allOriginalBoundsExact": true,
+    "allOtherRuntimePredicatesPreserved": true,
+    "keys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url",
+      "xzCodecPolicy"
+    ],
+    "onlyChangedKey": "outputDirectory"
+  },
+  "schemaVersion": 1,
+  "scope": "INERT_SOURCE_AND_SAVED_METADATA_COMPOSITION_ONLY",
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "targetImportsExecutableCompilationTestsAuthenticationCodecGitHTTPAndHostProbes": 0,
+  "workflowCommit": null
+}

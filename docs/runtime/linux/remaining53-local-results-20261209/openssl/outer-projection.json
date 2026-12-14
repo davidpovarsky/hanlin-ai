@@ -1,0 +1,136 @@
+{
+  "authenticatedInputs": 1,
+  "bounds": {
+    "killGraceSeconds": 5,
+    "outerWaitSeconds": 600,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "custodyDurationsOnly": {
+    "collectorSeconds": 0.34808466600000004,
+    "outerSeconds": 0.625599416,
+    "sentinelSeconds": 0.86
+  },
+  "decodedBytes": 2013,
+  "derivedProjectionNotOriginalRawJSON": true,
+  "distributionAllowed": false,
+  "executedControllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "httpRequests": 1,
+  "observedOutcome": {
+    "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "jobExitCode": 0,
+    "jobSucceeded": true,
+    "originalRetries": 0,
+    "originalSignalActionCount": 0,
+    "outerExitCode": 0,
+    "outerTimedOut": false,
+    "savedTerminalOutputTruncated": false,
+    "sourceAndSpecificationUnchanged": true
+  },
+  "omittedObservedFields": [
+    "PID",
+    "PGID",
+    "argv",
+    "environment",
+    "captured start/finish identities",
+    "raw terminal/stdout/stderr"
+  ],
+  "originPackage": "openssl",
+  "originalCaptureManifest": {
+    "bytes": 1649,
+    "sha256": "6b02c911052ec9ce4a3734e7d2cbf2bb9d915d4fe7096791c832ea84247514be"
+  },
+  "originalRawBytesRewritten": false,
+  "privateOriginalValidationReplayed": false,
+  "privateRawEvidence": [
+    {
+      "bytes": 1967,
+      "gitBlobID": "1d7617d824d7f15d5ee0bb54cac5d7750ee0495d",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/openssl/dispatch/dispatch-result.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/dispatch-result.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "34bdc77e28225eef1f4017179cadf3df295fb7daa530a36e80aeaee385f7f1aa"
+    },
+    {
+      "bytes": 2437,
+      "gitBlobID": "5540f27aeca275b0299744b848d4310086556c95",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/openssl/dispatch/sentinel-job.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "17624ae8265d451c15ab6e43554276a246225e948eeca478893e8af10ad9abd0"
+    },
+    {
+      "bytes": 997,
+      "gitBlobID": "2d1dd512a56aa18944a0af01452fc4454550cf15",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/openssl/dispatch/root-closeout.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/root-closeout.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "795881373dd6cbd138cf8591ec098fbb18539acb7fd0299dac3078279be4ff25"
+    },
+    {
+      "bytes": 1486,
+      "gitBlobID": "209393aec478d78ca767e94039b3003136a3db74",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/openssl/dispatch/dispatch-start.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/dispatch-start.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "c2941eec64b4f6bce2da7eeb9e4d8932d55a07be26834e96702aab900b3f8f34"
+    },
+    {
+      "bytes": 507,
+      "gitBlobID": "ea0ae2d6a27b3c761b60d564c08e1ed5d5d9ce15",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/openssl/dispatch/collector.stdout",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/collector.stdout",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "2e56ca95c74108666984be20eb452d5fa19c044ee2c6770b052221fc16818332"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/openssl/dispatch/collector.stderr",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/collector.stderr",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "processOrJobQueried": false,
+  "productAcceptance": false,
+  "profile": "openssl",
+  "rawResponseBytes": 3119,
+  "rootSerialNextDecisionAccepted": true,
+  "savedCleanup": {
+    "arbitraryDescendantOrHostClearanceClaimed": false,
+    "normalLeaderReaped": true,
+    "oneLaterNumericPIDObservedAbsent": true,
+    "ownedTemporaryDirectoryEmpty": true
+  },
+  "schema": 1,
+  "source": {
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collect_support.py",
+    "sha256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688"
+  },
+  "specification": {
+    "bytes": 1200,
+    "gitBlobID": "bb850c9d9b6aac4525ff9776ea2115fec7275cf2",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/specification.json",
+    "sha256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+  },
+  "summary": {
+    "bytes": 1950,
+    "sha256": "8a8dc609b14ba3c2fa1593070ffc13f48d198d1d41ab25097423975ab468eea9"
+  },
+  "type": "SAFE_PROJECTION_OF_PRIVATE_SAVED_OUTER_RECORDS"
+}

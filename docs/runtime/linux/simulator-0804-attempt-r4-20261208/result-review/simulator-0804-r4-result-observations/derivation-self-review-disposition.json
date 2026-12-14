@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "scope": "Self-review of the saved-record derivation only",
+  "finding": "An unused always-true assertion immediately preceding the strict cleanup timeline assertion was identified after the completed derivation.",
+  "expression": "assert cleanup['started_at']==outcome['cleanupCustody']['record']['path'] or True",
+  "disposition": "NO_EVIDENCE_CREDIT. This expression contributes no binding. The next executed assertion separately requires readiness finish <= cleanup start <= final storage measurement start <= cleanup finish <= summary finish. No report claim relies on the unused expression.",
+  "historicalReaderPreserved": true,
+  "derivationReplayed": false,
+  "originalOperationReplayed": false
+}

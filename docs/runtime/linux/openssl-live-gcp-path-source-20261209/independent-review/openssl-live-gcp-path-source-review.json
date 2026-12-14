@@ -1,0 +1,673 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "executionAuthorized": false,
+    "legalClearance": false,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceCustodyQualified": false,
+    "sourceToBinaryProof": false
+  },
+  "approvedDeltaScope": {
+    "additionalFixedMap": "Four literal local read paths, keyed only by proposal, trace, receipt and closeout.",
+    "identityStrings": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "receipt unit"
+    ],
+    "preservedHistoricalIdentity": "SAVED_BINDING_RECORDS remains byte-identical, including original Mac provenance path strings. The unchanged load_live_policy_baseline still compares proposal.savedTrace with the exact historical trace identity.",
+    "scopeAuthority": "Direct root task explicitly authorized this narrow separation of local storage paths from immutable record provenance. Source metadata alone is not treated as execution permission.",
+    "singleChangedHelper": "read_saved_binding_record: exact key-set equality before path use, followed by fixed role-to-local-path selection.",
+    "wholeModuleNotLiteralOnly": true
+  },
+  "baseline": {
+    "closedSourcePeerBytes": 31247,
+    "closedSourcePeerManifestSHA256": "f317e01c6d53c015fdc80aaa1330c05bb0326f9ac6d8bdb0c965e579d7218171",
+    "closedSourcePeerSHA256": "86961dba9f9488e02ed9713af6237594eb6d6d04df627116912ab90bb654c9a2",
+    "collectorBytes": 61366,
+    "collectorSHA256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
+    "comparisonSource": "Exact bytes in the already-retained final source snapshot from that closed independent review. No original source/authentication/controlled-result audit was repeated.",
+    "retainedSnapshot": {
+      "bytes": 338322,
+      "originalSourceCommit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
+      "path": "/Users/m1/builds/hanlin-linux-openssl-live-redirect-source-peer-ff770f81/private/10-final-source-snapshot.json",
+      "sha256": "a808d1962bf9a52cf501fa536f86881148b9ae5a1749ca2b5abc117f6fa23b04"
+    },
+    "sourceCommit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac"
+  },
+  "conclusion": "No blocking source finding for exact544e7381. The approved fixed storage-path exception preserves all original record identities and admitted behavior while selecting the four future local copies. Actual transfer, controls, admission and execution remain separate.",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_GCP_PATH_SPECIALIZATION",
+  "findings": [
+    {
+      "finding": "All17 committed/worktree UTF8 source files and16 manifest payloads match their exact identities. The direct canonical parent and sole changed prefix agree.",
+      "id": "FROZEN-INPUTS",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "Independent forward application and reverse of the six declared transformations reproduce both complete source files. Reversal restores all61,366 original bytes/SHA0c46cbce. The2,824-byte source patch exactly equals the independent diff; the7,885-byte plan patch also matches.",
+      "id": "FULL-INVERSE",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "The original SAVED_BINDING_RECORDS assignment is byte-identical. Its historical paths are not replaced with GCP paths. The whole internal chain predicate function is unchanged, including exact proposal.savedTrace equality, original receipt/closeout identities, saved target correspondence and expired-target non-authorization.",
+      "id": "HISTORICAL-PROVENANCE",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "The new mapping is a literal four-entry dictionary with the exact historical role set. The helper adds only the key-set guard and local path selection. The old admission tail remains byte/AST-identical: nonsymlink regular-file checks, bounded size-plus-one read, exact length/SHA before JSON and dictionary type check. No dynamic destination, map from untrusted input, path fallback, refresh or historical-body rewriting is introduced.",
+      "id": "FIXED-LOCAL-STORAGE",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "Twenty-five other definitions and all imports are byte-identical; main differs only by unit. All numeric/boolean constants remain unchanged. Request transport, Location retention, URL/query/token/time checks, original recipe authenticator, archive/parser/notice/storage and cleanup logic retain their already-reviewed bytes.",
+      "id": "UNCHANGED-CORE",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "All six runtime lookup values are exact except the assigned outputDirectory. The complete embedded live policy and its SHA remain identical to the policy file. The only other plan uses pass it to unchanged collect() and save it through frozen-plan.json. That save describes the new plan; the27,359-byte prior plan is separately preserved byte-identically.",
+      "id": "PLAN-CONSUMPTION",
+      "status": "PASS_STATIC"
+    },
+    {
+      "finding": "The source binds the exact original12-method harness and fixture metadata, without copying a harness or executing controls. Its original source-stage NOT_RUN label is historical. Any later root-controlled result is separate and was not queried or inferred in this review.",
+      "id": "HISTORICAL-CONTROLS",
+      "status": "NO_NEW_RESULT"
+    },
+    {
+      "finding": "The source checkpoint remains237/266 with29 unresolved and zero addition. Private record/Git transfer, GCP environment qualification, fresh resources and owners, outer binding and actual execution remain root decisions. No resource or runtime acceptance follows from source equality.",
+      "id": "NO-ADMISSION-PROMOTION",
+      "status": "NO_NEW_RESULT"
+    }
+  ],
+  "historicalScope": {
+    "acceptedAuxvPatchNotRefetchedOrRecounted": true,
+    "inheritedSourceScopeFileMeaning": "The byte-identical source-scope.json retains the original live-policy parent and full original scope. New path-only scope is separately described by root-source-scope.json, source-transform.json and reuse-analysis.json.",
+    "newCustodyRows": 0,
+    "originalExactTargetNoDispatchPreserved": true,
+    "originalFailureAcceptedRows": 235,
+    "originalFindingsAndCorrectionsPreserved": true,
+    "originalSourceAcceptedRows": 234,
+    "preparedCurrentAcceptedRows": 237,
+    "preparedUnresolvedRows": 29,
+    "totalRows": 266
+  },
+  "inheritedTransportAndResourceBoundary": {
+    "additionalFreeMarginMiB": 64,
+    "attemptCountersAndPreSecondGETRecheckLimitations": "The prior review limitations remain inherited and unchanged; this path review adds no server-receipt or placement-control result.",
+    "claimsAreNotCryptographicAuthentication": true,
+    "codeloadOrAlternateArchiveSubstitutionAllowed": false,
+    "collectorTotalSeconds": 600,
+    "compressedMiB": 64,
+    "expandedMiB": 512,
+    "fallbackCount": 0,
+    "fixedReleaseAssetPathAndQueryPolicyUnchanged": true,
+    "initialURLAndOriginalRecipeSHA512Unchanged": true,
+    "maximum302Follows": 1,
+    "maximumGETAttempts": 2,
+    "noFitOrTransferOrTLSResult": true,
+    "ownedMiB": 768,
+    "retryCount": 0,
+    "sharedRequestSeconds": 120,
+    "unchangedMemberNoticeInventoryAndPathGuards": true,
+    "wholeOriginalOpenSSLAssetRequired": true,
+    "workSeconds": 570
+  },
+  "mechanicalProof": {
+    "allNumericConstantsUnchanged": true,
+    "changedPlanMetadataKeys": [
+      "collectorSHA256",
+      "controlledCases",
+      "futureDispatch",
+      "gcpPathSpecialization",
+      "outputDirectory",
+      "proposedOuterDirectory",
+      "repositoryDirectory",
+      "sourceBaseCommit",
+      "state",
+      "unit"
+    ],
+    "definitions": [
+      {
+        "byteIdentical": true,
+        "name": "Refusal",
+        "newBytes": 34,
+        "newSHA256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec",
+        "originalBytes": 34,
+        "originalSHA256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "byteIdentical": true,
+        "name": "require",
+        "newBytes": 85,
+        "newSHA256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61",
+        "originalBytes": 85,
+        "originalSHA256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "byteIdentical": true,
+        "name": "utc",
+        "newBytes": 78,
+        "newSHA256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48",
+        "originalBytes": 78,
+        "originalSHA256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "byteIdentical": true,
+        "name": "sha",
+        "newBytes": 58,
+        "newSHA256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21",
+        "originalBytes": 58,
+        "originalSHA256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "byteIdentical": true,
+        "name": "git_blob",
+        "newBytes": 106,
+        "newSHA256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34",
+        "originalBytes": 106,
+        "originalSHA256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "byteIdentical": true,
+        "name": "git",
+        "newBytes": 283,
+        "newSHA256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d",
+        "originalBytes": 283,
+        "originalSHA256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "byteIdentical": true,
+        "name": "read_blob",
+        "newBytes": 479,
+        "newSHA256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f",
+        "originalBytes": 479,
+        "originalSHA256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "byteIdentical": true,
+        "name": "digest_file",
+        "newBytes": 443,
+        "newSHA256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41",
+        "originalBytes": 443,
+        "originalSHA256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "byteIdentical": true,
+        "name": "write_json",
+        "newBytes": 305,
+        "newSHA256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632",
+        "originalBytes": 305,
+        "originalSHA256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "byteIdentical": true,
+        "name": "storage_observation",
+        "newBytes": 809,
+        "newSHA256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74",
+        "originalBytes": 809,
+        "originalSHA256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "byteIdentical": true,
+        "name": "safe_name",
+        "newBytes": 520,
+        "newSHA256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480",
+        "originalBytes": 520,
+        "originalSHA256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "byteIdentical": true,
+        "name": "safe_link",
+        "newBytes": 456,
+        "newSHA256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281",
+        "originalBytes": 456,
+        "originalSHA256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "byteIdentical": true,
+        "name": "physical_tar_inventory",
+        "newBytes": 1718,
+        "newSHA256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f",
+        "originalBytes": 1718,
+        "originalSHA256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "byteIdentical": true,
+        "name": "inspect_archive",
+        "newBytes": 6060,
+        "newSHA256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64",
+        "originalBytes": 6060,
+        "originalSHA256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      },
+      {
+        "byteIdentical": true,
+        "name": "authenticate_references",
+        "newBytes": 8408,
+        "newSHA256": "42e7338d2d5e252f59c48b782134b96af8a80321761f22e99f9132be060c1f46",
+        "originalBytes": 8408,
+        "originalSHA256": "42e7338d2d5e252f59c48b782134b96af8a80321761f22e99f9132be060c1f46"
+      },
+      {
+        "byteIdentical": false,
+        "name": "read_saved_binding_record",
+        "newBytes": 841,
+        "newSHA256": "51d295baca57bbe3a145f8b787113ab55b6fdea3aa1501d3a606b74092c6c53f",
+        "originalBytes": 691,
+        "originalSHA256": "7f031d1ef4a0386fc15c06b818717e0247bfba82d663c04ea13a67e1aa1a03ce"
+      },
+      {
+        "byteIdentical": true,
+        "name": "decode_fixed_query_value",
+        "newBytes": 1093,
+        "newSHA256": "2cc2d21b6e18d1f51524951c45fa8cb127837afbaeb263546940ab4808b9dee6",
+        "originalBytes": 1093,
+        "originalSHA256": "2cc2d21b6e18d1f51524951c45fa8cb127837afbaeb263546940ab4808b9dee6"
+      },
+      {
+        "byteIdentical": true,
+        "name": "parse_fixed_release_location",
+        "newBytes": 1833,
+        "newSHA256": "e47b57067ef0532435954bdf7404de2eef03f83302a475549372028c865ee8cd",
+        "originalBytes": 1833,
+        "originalSHA256": "e47b57067ef0532435954bdf7404de2eef03f83302a475549372028c865ee8cd"
+      },
+      {
+        "byteIdentical": true,
+        "name": "parse_release_utc",
+        "newBytes": 530,
+        "newSHA256": "bdc27ba1ad005f85444eb0c3ee55e88480f01c23ed0c9a2a85967cebccc94438",
+        "originalBytes": 530,
+        "originalSHA256": "bdc27ba1ad005f85444eb0c3ee55e88480f01c23ed0c9a2a85967cebccc94438"
+      },
+      {
+        "byteIdentical": true,
+        "name": "decode_release_jwt",
+        "newBytes": 2258,
+        "newSHA256": "6b893941485a9c4037adbb8ce7874a06e8ab0132d3c3c70b38319e6be71f28f5",
+        "originalBytes": 2258,
+        "originalSHA256": "6b893941485a9c4037adbb8ce7874a06e8ab0132d3c3c70b38319e6be71f28f5"
+      },
+      {
+        "byteIdentical": true,
+        "name": "decode_release_signature",
+        "newBytes": 550,
+        "newSHA256": "f306965ec0ac021fded72216a1602a88ed34f81a5f37dddcb1939c477c49fffe",
+        "originalBytes": 550,
+        "originalSHA256": "f306965ec0ac021fded72216a1602a88ed34f81a5f37dddcb1939c477c49fffe"
+      },
+      {
+        "byteIdentical": true,
+        "name": "release_time_claims",
+        "newBytes": 614,
+        "newSHA256": "b5372ae5cd271f058bd60c9e8c505253f30a58dcbc40bb9f5d7c601305a06a76",
+        "originalBytes": 614,
+        "originalSHA256": "b5372ae5cd271f058bd60c9e8c505253f30a58dcbc40bb9f5d7c601305a06a76"
+      },
+      {
+        "byteIdentical": true,
+        "name": "require_live_location_window",
+        "newBytes": 572,
+        "newSHA256": "02e04c9eee70ffcba2195c0122ea07c98ffdb7310b1fc95ae82a73b8608e8d75",
+        "originalBytes": 572,
+        "originalSHA256": "02e04c9eee70ffcba2195c0122ea07c98ffdb7310b1fc95ae82a73b8608e8d75"
+      },
+      {
+        "byteIdentical": true,
+        "name": "qualify_new_release_location",
+        "newBytes": 1655,
+        "newSHA256": "be29033a11caa7423906f921dd14bbb2fd65cd1c12012fce87c6f3d3930052e5",
+        "originalBytes": 1655,
+        "originalSHA256": "be29033a11caa7423906f921dd14bbb2fd65cd1c12012fce87c6f3d3930052e5"
+      },
+      {
+        "byteIdentical": true,
+        "name": "load_live_policy_baseline",
+        "newBytes": 6756,
+        "newSHA256": "9450afb050f0c6b698cb3e33db12b6b9d709ae36916a2b707bcf03d5e6273da8",
+        "originalBytes": 6756,
+        "originalSHA256": "9450afb050f0c6b698cb3e33db12b6b9d709ae36916a2b707bcf03d5e6273da8"
+      },
+      {
+        "byteIdentical": true,
+        "name": "collect",
+        "newBytes": 11967,
+        "newSHA256": "6e8eac61ad955b271621c0c2aa24dbb619dccf8de7ed61989a852fbc6104cc2a",
+        "originalBytes": 11967,
+        "originalSHA256": "6e8eac61ad955b271621c0c2aa24dbb619dccf8de7ed61989a852fbc6104cc2a"
+      },
+      {
+        "byteIdentical": false,
+        "name": "main",
+        "newBytes": 8282,
+        "newSHA256": "484c34cf1e3faee07d4409799a5b57aec40c4a43d26033d7e130b6e5a922e562",
+        "originalBytes": 8273,
+        "originalSHA256": "8660340d5fd9a3181ce670e708070112303da4870c44b670a9df510e8629b7d2"
+      }
+    ],
+    "exactDelta": true,
+    "exactPlanDelta": true,
+    "fallbackToHistoricalPath": false,
+    "fileBindingsVerified": 17,
+    "fixedMapRoleSetExact": true,
+    "fullHistoricalPlanByteIdentical": true,
+    "historicalTable": {
+      "byteIdentical": true,
+      "bytes": 1020,
+      "sha256": "249965d5038144184786fedd9bac9704f67464df5ab2efc82e6a394a271c339d"
+    },
+    "importsByteASTExact": true,
+    "internalChainFunctionSHA256": "9450afb050f0c6b698cb3e33db12b6b9d709ae36916a2b707bcf03d5e6273da8",
+    "internalSavedTraceEqualityUnchanged": true,
+    "mainUnitOnly": true,
+    "manifestPayloadBindingsVerified": 16,
+    "newMapAndHelperGuardAreExplicitStructuralDelta": true,
+    "otherPlanUses": [
+      "Pass to unchanged collect",
+      "Retain the complete new plan as new frozen-plan evidence"
+    ],
+    "policyReferenceChainAndScopeFilesByteIdentical": true,
+    "readerAdmissionTailASTUnchanged": true,
+    "runtimePlanKeys": [
+      "expectedSHA512",
+      "liveLocationPolicy",
+      "liveLocationPolicySHA256",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "runtimePlanValueParity": [
+      {
+        "currentValueSHA256": "84b37b2151e77bac22f07d20910c1bf551b8cf6564674ffff48616dab72daf7b",
+        "historicalValueSHA256": "84b37b2151e77bac22f07d20910c1bf551b8cf6564674ffff48616dab72daf7b",
+        "key": "expectedSHA512",
+        "matchesAssignedValue": true,
+        "sameAsHistorical": true
+      },
+      {
+        "currentValueSHA256": "0dfaaf71b3f5231336520779cf16d28e5ab0c1c379d4c181636469f76ed70dad",
+        "historicalValueSHA256": "0dfaaf71b3f5231336520779cf16d28e5ab0c1c379d4c181636469f76ed70dad",
+        "key": "liveLocationPolicy",
+        "matchesAssignedValue": true,
+        "sameAsHistorical": true
+      },
+      {
+        "currentValueSHA256": "8d4ab072c33b8a9f1e373c03e5c1949a3df1316b5cdae7e61cdc5b20bea63254",
+        "historicalValueSHA256": "8d4ab072c33b8a9f1e373c03e5c1949a3df1316b5cdae7e61cdc5b20bea63254",
+        "key": "liveLocationPolicySHA256",
+        "matchesAssignedValue": true,
+        "sameAsHistorical": true
+      },
+      {
+        "currentValueSHA256": "ec42a32493e9bb991a8ff5ab2584f00149ed3a9a41ba2f70df6b9225edd99b26",
+        "historicalValueSHA256": "52a1f3254b71b69b88a39ca095e3aa6c4382b4437d139d0c9d07544a7d0f2365",
+        "key": "outputDirectory",
+        "matchesAssignedValue": true,
+        "sameAsHistorical": false
+      },
+      {
+        "currentValueSHA256": "c5dc5b9f0cc11f42673f696ac90d7de027eb611179116d58fb06fe60868627a6",
+        "historicalValueSHA256": "c5dc5b9f0cc11f42673f696ac90d7de027eb611179116d58fb06fe60868627a6",
+        "key": "referenceBindingsSHA256",
+        "matchesAssignedValue": true,
+        "sameAsHistorical": true
+      },
+      {
+        "currentValueSHA256": "b1911c5af8238debe2e60e58d10fc730a539e7361c3c7e90de086f98d0a687dd",
+        "historicalValueSHA256": "b1911c5af8238debe2e60e58d10fc730a539e7361c3c7e90de086f98d0a687dd",
+        "key": "url",
+        "matchesAssignedValue": true,
+        "sameAsHistorical": true
+      }
+    ],
+    "sourceInverse": {
+      "bytes": 61366,
+      "exact": true,
+      "fixedLocalReadPaths": 4,
+      "fourIdentityLiterals": 4,
+      "helperChanges": 1,
+      "otherTopLevelDefinitionsUnchanged": 25,
+      "sha256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
+      "transformations": 6
+    },
+    "unchangedDefinitionCount": 25,
+    "wholeModuleASTAfterExplicitInverseExact": true
+  },
+  "privacy": "The safe bundle contains this attributed report and manifest only. Full saved source snapshots and readers remain private. No raw signed Location, query value, absolute expiry, token, environment value or actual runtime record was read or copied for this delta review.",
+  "privateEvidence": {
+    "comparisonReader": {
+      "bytes": 12750,
+      "path": "/Users/m1/builds/hanlin-linux-openssl-live-gcp-path-source-review-ff770f81/private/01-static-comparison.py",
+      "sha256": "8794282aed4a9e5050761aba55943efc66b313ed74fd49a48c49950054ec2cd9"
+    },
+    "sourceReader": {
+      "bytes": 2696,
+      "path": "/Users/m1/builds/hanlin-linux-openssl-live-gcp-path-source-review-ff770f81/private/00-read-frozen-successor.py",
+      "sha256": "c711036616fcaae1315b1c40687f976130f5a7e3a847ca4df8a08be81c452d72"
+    },
+    "sourceSnapshot": {
+      "bytes": 188490,
+      "path": "/Users/m1/builds/hanlin-linux-openssl-live-gcp-path-source-review-ff770f81/private/00-frozen-successor-snapshot.json",
+      "sha256": "056ed0f1548091d4d7283622b947cbaa1f74be0c4494eaaaad4bcad2de6ef169"
+    },
+    "staticComparison": {
+      "bytes": 23646,
+      "path": "/Users/m1/builds/hanlin-linux-openssl-live-gcp-path-source-review-ff770f81/private/01-static-comparison.json",
+      "sha256": "d53f6b5dccefe362d08242008dc1ab5f902b6de4a8b6291c617ff4118143a482"
+    }
+  },
+  "privateInputTransferContract": {
+    "copiesNotCreatedByReviewer": true,
+    "originalPrivateValuesNotPublished": true,
+    "rawPrivateRecordBodiesReadInReview": 0,
+    "readPathsNotProbed": true,
+    "records": [
+      {
+        "historicalBodyNotReadOrRefreshed": true,
+        "historicalProvenancePathSHA256": "86d286abcafa19659c5b3a97e2ede823d7d60c851f687e75e0077a3b0377a2d0",
+        "historicalRecordBytes": 2754,
+        "historicalRecordSHA256": "371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0",
+        "newFixedLocalReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/closeout.original.json",
+        "oldProvenancePathPreserved": true,
+        "role": "closeout"
+      },
+      {
+        "historicalBodyNotReadOrRefreshed": true,
+        "historicalProvenancePathSHA256": "c82b5ae82c0ece34d1fb3677b32f2d966f3036a5a70ffdfd8b8cd14dff28cde3",
+        "historicalRecordBytes": 2787,
+        "historicalRecordSHA256": "dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188",
+        "newFixedLocalReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/proposal.original.json",
+        "oldProvenancePathPreserved": true,
+        "role": "proposal"
+      },
+      {
+        "historicalBodyNotReadOrRefreshed": true,
+        "historicalProvenancePathSHA256": "a80ea27a97c86e1ea5661de9af1aab5b31461d12db3caa29a1a99e6888ef49d1",
+        "historicalRecordBytes": 5526,
+        "historicalRecordSHA256": "9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52",
+        "newFixedLocalReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/receipt.original.json",
+        "oldProvenancePathPreserved": true,
+        "role": "receipt"
+      },
+      {
+        "historicalBodyNotReadOrRefreshed": true,
+        "historicalProvenancePathSHA256": "ea252a637bb05bc2237b042b529803f5311f5e6dba94e1b885bc74d2ebc01964",
+        "historicalRecordBytes": 1543,
+        "historicalRecordSHA256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8",
+        "newFixedLocalReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/trace.original.json",
+        "oldProvenancePathPreserved": true,
+        "role": "trace"
+      }
+    ],
+    "requiredSemantics": "Copy each original private record byte-for-byte to its assigned fixed GCP location. Preserve the Mac path text contained inside those bytes. The unchanged content hash and internal-chain checks bind the copy; no new trust or destination grant is inferred."
+  },
+  "remainingRootConditions": [
+    "Independently accept and retain this exact source and bind an original outer; no actual authority is granted here.",
+    "Qualify the exact source/Git readset and the four private byte-identical GCP copies without rewriting their historical provenance.",
+    "Qualify the Linux Python/Git/POSIX/TLS environment and current owner/resource limits before any new operation.",
+    "Keep root-controlled fixture outcomes, source preparation, actual transport/archive results and eventual custody acceptance separately attributed."
+  ],
+  "reviewActions": {
+    "GCPProbes": 0,
+    "actualOutputOrOuterProbes": 0,
+    "archiveOrBodyReads": 0,
+    "harnessRuns": 0,
+    "networkRequests": 0,
+    "newTests": 0,
+    "originalAuditReplays": 0,
+    "originalControlResultQueries": 0,
+    "processDeviceOrResourceQueries": 0,
+    "rawPrivateRecordReads": 0,
+    "rawSavedTargetReads": 0,
+    "rootOrAuthorSourceMutations": 0,
+    "sourceParsingOnly": true,
+    "targetImports": 0
+  },
+  "reviewHistory": {
+    "failedReviewerSteps": 0,
+    "findingsRequiringSourceCorrection": 0
+  },
+  "reviewKind": "INDEPENDENT_SOURCE_ONLY",
+  "reviewer": {
+    "agent": "/root/upstream_gate",
+    "author": "/root/quality_upstream",
+    "executionMode": "SUBAGENT",
+    "independentOfAuthor": true
+  },
+  "schema": 1,
+  "sourceIdentities": {
+    "README.md": {
+      "bytes": 2935,
+      "gitBlobID": "c51a3d23453ced0592389b978687e0e0c0be1630",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/README.md",
+      "sha256": "410d842a6cd7b2030b8ec8b89647c48cfe10b4695d9f54bf11b0eb353bf54d83"
+    },
+    "closed-chain-bindings.json": {
+      "bytes": 2723,
+      "gitBlobID": "1e7e4b62c8e87297437e67e146ecc4b62260d49d",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/closed-chain-bindings.json",
+      "sha256": "62d0e2993582c1e1954db08ad170a2d9da864053f9e7c15f0821df6a2e7b15ee"
+    },
+    "collect_openssl_source.py": {
+      "bytes": 62081,
+      "gitBlobID": "86d85c2eff3715e4b73cc0fa21cafade473d2c3c",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/collect_openssl_source.py",
+      "sha256": "2eac6cebf176f66ed44ce4dba7dc0c2dee4cb472c1bc1b24245b6ba7f75e663a"
+    },
+    "collector-delta.patch": {
+      "bytes": 2824,
+      "gitBlobID": "e8896f29c79ca4005ec78bd9a59f6a9dd1a9b175",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "a120412f2e4fc861239fea6eba7bc0210fa2ac08d8fb9d30b752e3716043f8e3"
+    },
+    "control-provenance.json": {
+      "bytes": 2654,
+      "gitBlobID": "fb839c959dc34d16ca1094cf47a785b59d5dcc35",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/control-provenance.json",
+      "sha256": "f7d92b67bd2afa8a8b50832544082190e89700360c7609b6a8ab332b42c4e5a3"
+    },
+    "historical-live-plan.json": {
+      "bytes": 27359,
+      "gitBlobID": "e33d3b8d2d923d60aa2dd0afe1a35b7e8d759619",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/historical-live-plan.json",
+      "sha256": "2bd8ea4b69783ae59d00bcf11ccac80835810ba8d578b27ddd359a3610f84b38"
+    },
+    "live-location-policy.json": {
+      "bytes": 9040,
+      "gitBlobID": "d801680d17a26a173e78b8d8e9a9fca4fd08e405",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/live-location-policy.json",
+      "sha256": "34593779f258453108466395464239de43c1cca96371df03ee3e608169153c9a"
+    },
+    "local-read-path-bindings.json": {
+      "bytes": 2062,
+      "gitBlobID": "da7fcf38eea918cc09bab59c948cef5fb8da59f7",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/local-read-path-bindings.json",
+      "sha256": "271eb25e6bf7d3d0c757a666d82c73999f135aa608b78b9b172265428049f0cb"
+    },
+    "manifest.json": {
+      "bytes": 2596,
+      "gitBlobID": "7be842477dd6bc26c54397e7c037f19e2cc9ac68",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/manifest.json",
+      "sha256": "fcb9142823f7436b3059d06d9e5bcf90a980fbab85deb0a8315012d335f57f5a"
+    },
+    "original-source-bindings.json": {
+      "bytes": 2880,
+      "gitBlobID": "e9370ac2f6a45725712e7db21773f47224d9bb72",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/original-source-bindings.json",
+      "sha256": "9bb8b82e145fbbd87f4221aa79e96ce0425ca6fcdb9af5ac18cb4eb80037cecc"
+    },
+    "plan-delta.patch": {
+      "bytes": 7885,
+      "gitBlobID": "d10469790e822ef9002e6fc08519950f6f6fa5e8",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/plan-delta.patch",
+      "sha256": "f98da92bf33b11862fe3c4bdbb0ae3b81e338dd86a4602a04dac3fe4e8a8a595"
+    },
+    "plan.json": {
+      "bytes": 27658,
+      "gitBlobID": "4f98cf2f50f4fb627ffe9588776c3aab57d761d6",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/plan.json",
+      "sha256": "8dd53705d0714fb3e136a06c99ab790a48cd0ecd28ad58e2bbabb06a6d622be3"
+    },
+    "reference-bindings.json": {
+      "bytes": 2706,
+      "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/reference-bindings.json",
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+    },
+    "reuse-analysis.json": {
+      "bytes": 2374,
+      "gitBlobID": "a04750bfeb819c8c1b452fc784bce1b7362121c7",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/reuse-analysis.json",
+      "sha256": "5266af477fda33c4d48c8d6361756419d41afcc144a4ce22b815dfb0e8a3b83e"
+    },
+    "root-source-scope.json": {
+      "bytes": 1183,
+      "gitBlobID": "4e00f67a8a743ee9b97adbbde192ca9ea3542b76",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/root-source-scope.json",
+      "sha256": "d285704c5bfaf5a2d9de6e09c7e1656f87ccbc7b051695f167e64e4e6afc799c"
+    },
+    "source-scope.json": {
+      "bytes": 2095,
+      "gitBlobID": "5051cbf0e1bb1e1561d266237cc0a121e0254175",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/source-scope.json",
+      "sha256": "e96211229a793dc8a7e1d2a22b865fe2d2a55822054fe758b586f9a8ae7fca32"
+    },
+    "source-transform.json": {
+      "bytes": 4022,
+      "gitBlobID": "db169ebf84a3afb0b073097287e4cadb619eb6be",
+      "gitCommit": "544e738153a77288ced30adbf0043ff142fe9059",
+      "path": "docs/runtime/linux/openssl-live-gcp-path-source-20261209/source-transform.json",
+      "sha256": "7facd16480e003ae3b9d99767ec0620c67319edbdaadb62043025cd55399bbe6"
+    }
+  },
+  "subject": {
+    "cleanAtSavedRead": true,
+    "commit": "544e738153a77288ced30adbf0043ff142fe9059",
+    "exactPrefixOnly": true,
+    "fileCount": 17,
+    "parent": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "prefix": "docs/runtime/linux/openssl-live-gcp-path-source-20261209",
+    "totalBytes": 165077,
+    "worktree": "/Users/m1/builds/hanlin-linux-openssl-live-gcp-path-source-ff770f81"
+  }
+}

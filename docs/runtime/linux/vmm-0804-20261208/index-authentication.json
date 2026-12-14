@@ -1,0 +1,41 @@
+{
+  "timeUTC": "2026-12-08T14:57:56Z",
+  "signatureAlgorithm": "RSA-PKCS1-v1_5/SHA1 as .SIGN.RSA",
+  "signedScope": "exact compressed index gzip member, excluding signature gzip member",
+  "trustedKeySource": "exact previously GPG-authenticated Alpine minirootfs 3.25.0 tar.gz sha256 d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "argv": [
+    "/usr/bin/openssl",
+    "dgst",
+    "-sha1",
+    "-verify",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "-signature",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signature",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signed.gz"
+  ],
+  "rc": 0,
+  "stdout": "Verified OK\n",
+  "stderr": "",
+  "files": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/APKINDEX.tar.gz",
+      "sizeBytes": 539859,
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "sizeBytes": 800,
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signature",
+      "sizeBytes": 512,
+      "sha256": "3495620cba240c07ec93e405e70181f0cf7e8aac34418352c72b4b0526029a10"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/inputs/index.signed.gz",
+      "sizeBytes": 539110,
+      "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2"
+    }
+  ]
+}

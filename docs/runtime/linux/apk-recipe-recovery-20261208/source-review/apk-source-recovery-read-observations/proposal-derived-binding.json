@@ -1,0 +1,459 @@
+{
+  "allGroupIdentitiesMatchPriorReviewedProjection": true,
+  "atUTC": "2026-12-08T20:42:04.638231+00:00",
+  "candidateChecks": [
+    {
+      "candidatePaths": [
+        "main/ada/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "ada",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/alpine-base/APKBUILD",
+        "community/alpine-base/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "alpine-base",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 2,
+      "revision": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/alpine-baselayout/APKBUILD",
+        "community/alpine-baselayout/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "alpine-baselayout",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 2,
+      "revision": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/alpine-keys/APKBUILD",
+        "community/alpine-keys/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "alpine-keys",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 2,
+      "revision": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/bash/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "bash",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/brotli/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "brotli",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/bzip2/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "bzip2",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "33283848034c9885d984c8e8697c645c57324938",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/c-ares/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "c-ares",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/ca-certificates/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "ca-certificates",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/curl/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "curl",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "b92ab102bb2a752ea3f69911889ebd462b801121",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/expat/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "expat",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "17a850105cb64f89503b8f0735b3330a65830387",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/gcc/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "gcc",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/git/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "git",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/hdrhistogram-c/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "hdrhistogram-c",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/icu/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "icu",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/libffi/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "libffi",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/libidn2/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "libidn2",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/libpsl/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "libpsl",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/libunistring/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "libunistring",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/llhttp/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "llhttp",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "f8ea0625b480eb7768758762207fdd658f902bb2",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/mpdecimal/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "mpdecimal",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/musl/APKBUILD",
+        "community/musl/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "musl",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 2,
+      "revision": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/ncurses/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "ncurses",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/nghttp2/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "nghttp2",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/nodejs/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "nodejs",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "community/npm/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "npm",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/openssl/APKBUILD",
+        "community/openssl/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "openssl",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 2,
+      "revision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/pax-utils/APKBUILD",
+        "community/pax-utils/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "pax-utils",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 2,
+      "revision": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/pcre2/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "pcre2",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/py3-pip/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "py3-pip",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/python3/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "python3",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/readline/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "readline",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/simdjson/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "simdjson",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/simdutf/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "simdutf",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/sqlite/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "sqlite",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/xz/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "xz",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/zlib/APKBUILD",
+        "community/zlib/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "zlib",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 2,
+      "revision": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+      "unknownRecipeHashesExplicit": true
+    },
+    {
+      "candidatePaths": [
+        "main/zstd/APKBUILD"
+      ],
+      "exactOfficialURLsAndRefs": true,
+      "origin": "zstd",
+      "packagesMatchPriorReviewedSBOM": true,
+      "requestCount": 1,
+      "revision": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "unknownRecipeHashesExplicit": true
+    }
+  ],
+  "collectorExecuted": false,
+  "collectorReviewed": false,
+  "explicitFallbackGroups": 7,
+  "frozenProposalCommit": "fe523a7b137c0f84faa3c6e42e0fc3b23a4220a4",
+  "groupCount": 38,
+  "maximumRequests": 45,
+  "packageCount": 51,
+  "proposal": {
+    "bytes": 84267,
+    "matchesFrozenGit": true,
+    "path": "proposal.json",
+    "sha256": "0e472eac23bc5784bab858ad645a8a2e23b1b28f18b1d57747ccf3cad14d9abb"
+  },
+  "requestedCollectorPolicy": "Stop on every non-404 failure; only an explicitly listed second candidate after first exact-origin 404. All non-unit-1 operations excluded.",
+  "schema": "hanlin.read-only-proposal-review-observation/1",
+  "scope": "Local bounded comparison of already retained text; no external requests, runtime, tests, index/provider enumeration or signatures.",
+  "sourceInputs": [
+    {
+      "bytes": 79359,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/apk-source-recovery-read-observations/proposal-body.json",
+      "sha256": "f0f387f8b676de8aaaa0ef15595d5006b67be377ffb1c334d10fda528587cbce"
+    },
+    {
+      "bytes": 66555,
+      "path": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/apk-sbom-read-observations/source-coverage-scope.json",
+      "sha256": "3963069b634f1992a8dcb83299e1bae3ec090be203a75b0707f34498e43a78c1"
+    }
+  ]
+}

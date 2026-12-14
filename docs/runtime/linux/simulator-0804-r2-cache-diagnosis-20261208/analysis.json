@@ -1,0 +1,233 @@
+{
+  "classification": "SOURCE_SUPPORTED_LOCAL_STAGING_DIRECTORY_OMISSION",
+  "comparisons": {
+    "r2_private_cache": {
+      "all_file_paths_and_sizes_match_donor": true,
+      "extra_directories": [],
+      "file_count": 22,
+      "file_mode_differences": [
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/applypatch-msg.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/commit-msg.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/fsmonitor-watchman.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/post-update.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-applypatch.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-commit.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-merge-commit.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-push.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-rebase.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-receive.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/prepare-commit-msg.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/push-to-checkout.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/sendemail-validate.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/update.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.idx"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.pack"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.rev"
+        }
+      ],
+      "git_exact_commit_exit": 128,
+      "git_is_bare_exit": 128,
+      "missing_directories": [
+        "objects/info",
+        "refs",
+        "refs/heads",
+        "refs/tags"
+      ],
+      "small_metadata_byte_equal": {
+        "HEAD": true,
+        "config": true,
+        "packed-refs": true
+      }
+    },
+    "r2_sourcepackages_repository": {
+      "all_file_paths_and_sizes_match_donor": true,
+      "extra_directories": [],
+      "file_count": 22,
+      "file_mode_differences": [
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/applypatch-msg.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/commit-msg.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/fsmonitor-watchman.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/post-update.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-applypatch.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-commit.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-merge-commit.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-push.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-rebase.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/pre-receive.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/prepare-commit-msg.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/push-to-checkout.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/sendemail-validate.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o755",
+          "path": "hooks/update.sample"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.idx"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.pack"
+        },
+        {
+          "copy": "0o644",
+          "donor": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.rev"
+        }
+      ],
+      "git_exact_commit_exit": 128,
+      "git_is_bare_exit": 128,
+      "missing_directories": [
+        "objects/info",
+        "refs",
+        "refs/heads",
+        "refs/tags"
+      ],
+      "small_metadata_byte_equal": {
+        "HEAD": true,
+        "config": true,
+        "packed-refs": true
+      }
+    }
+  },
+  "correction_proposal": "In the existing stage() preserve bounded validated directory topology including empty directories, retain original regular-file hash copy, then require original Git to accept the copied bare repository and exact commit plus original manifest before the unchanged resolver. Use only a separately frozen fresh R3 workspace; never repair R2.",
+  "donor_commit_stdout": "12384d711b95fce50da5ec43acba78e3be45c0b6\n",
+  "donor_git_bare_exit": 0,
+  "donor_git_commit_exit": 0,
+  "observation_sha256": "9189ba849f76296f4f0785907bd9e98aaa40a1c5cc1f661003262488ed8872dc",
+  "outcome_frozen_first": "5db108527ebca94238d49bb303a0abcd3f4b5907",
+  "product_or_G0_G1_security_distribution_accepted": false,
+  "r3_implementation_authorized_by_root_after_diagnosis": true,
+  "r3_native_execution_authorized": false,
+  "schema": 1,
+  "scope_limits": [
+    "No R2 cache, donor, source, global configuration or previous outcome was modified by the diagnosis.",
+    "Pack/framework binaries were not rehashed; existing staged-byte receipts remain the prior identity evidence. Small HEAD/config/packed-refs were read and compared.",
+    "Observed file mode differences are retained; this observation is not a claim that every filesystem attribute was faithfully copied.",
+    "No corrected resolver attempt or Simulator acceptance is established.",
+    "User global Git configuration was not read; the recorded child environment disabled global/system config for the six bounded local Git identity reads."
+  ],
+  "source_explanation": "stage() enumerates directories only to reject symlinks, retains a files list, then copy() creates only each file parent. Empty directory subtrees are therefore omitted. No original-Git admission of the copied private bare cache ran before SwiftPM."
+}

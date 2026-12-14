@@ -1,0 +1,29 @@
+diff --git a/docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py b/docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py
+index 15ef7d80b..3066b01e4 100644
+--- a/docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py
++++ b/docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py
+@@ -191,3 +191,3 @@ def validate_spec(args):
+ 
+-def authenticate_api(body, headers, row, candidate):
++def authenticate_api(body, headers, row, candidate, remaining_decoded):
+     content = unique_json(body)
+@@ -202,2 +202,4 @@ def authenticate_api(body, headers, row, candidate):
+     require(type(content['size']) is int and 0 <= content['size'] <= MAX_DECODED, 'Decoded file size invalid/oversize')
++    require(type(remaining_decoded) is int and 0 <= remaining_decoded <= MAX_DECODED_AGGREGATE
++            and content['size'] <= remaining_decoded, 'Remaining decoded-byte budget exceeded before decode')
+     require(type(content['execute_filemode']) is bool, 'API file-mode field')
+@@ -209,3 +211,7 @@ def authenticate_api(body, headers, row, candidate):
+     compact = content['content'].replace('\n', '').replace('\r', '')
+-    require(len(compact) <= 4 * ((MAX_DECODED + 2) // 3), 'Encoded payload exceeds decoded bound')
++    require(len(compact) == 4 * ((content['size'] + 2) // 3), 'Encoded payload does not match declared size')
++    padding = (-content['size']) % 3
++    require((padding == 0 and '=' not in compact)
++            or (padding > 0 and compact.endswith('=' * padding) and '=' not in compact[:-padding]),
++            'Base64 padding does not match declared decoded size')
+     decoded = base64.b64decode(compact, validate=True)
+@@ -311,3 +317,4 @@ def request_once(opener, out, number, row, candidate, aggregate, decoded_aggrega
+         require(content_type == 'application/json', 'Expected official JSON content type')
+-        decoded, identity = authenticate_api(bytes(body), safe_headers, row, candidate)
++        decoded, identity = authenticate_api(bytes(body), safe_headers, row, candidate,
++                                              MAX_DECODED_AGGREGATE - decoded_aggregate[0])
+         require(decoded_aggregate[0] + len(decoded) <= MAX_DECODED_AGGREGATE, 'Aggregate decoded-byte cap exceeded')

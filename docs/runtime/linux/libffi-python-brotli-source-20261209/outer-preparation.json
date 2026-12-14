@@ -1,0 +1,63 @@
+{
+  "baseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "deferredReason": "Execution HEAD and new attributed review hash do not exist before source freeze/review; do not invent them or relabel old approval.",
+  "networkRequests": 0,
+  "newExecutor": false,
+  "outputOrOuterDirectoriesCreated": false,
+  "perProfileOriginalOuterCopyMustBeReviewedBeforeRootDispatch": true,
+  "profiles": [
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04",
+      "expectedSpec": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-ff770f81-r1",
+      "profile": "libffi",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collect_support.py",
+      "specPath": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/specification.json"
+    },
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311",
+      "expectedSpec": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-ff770f81-r1",
+      "profile": "python3",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collect_support.py",
+      "specPath": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/specification.json"
+    },
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5",
+      "expectedSpec": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-ff770f81-r1",
+      "profile": "brotli",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py",
+      "specPath": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/specification.json"
+    }
+  ],
+  "schema": 1,
+  "status": "PREPARED_IDENTITY_MAP_NOT_EXECUTABLE_DISPATCH"
+}

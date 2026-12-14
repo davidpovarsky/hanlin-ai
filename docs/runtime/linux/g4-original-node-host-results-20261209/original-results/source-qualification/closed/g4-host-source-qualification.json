@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "status": "SOURCE_ONLY_SELECTED_HOST_GROUPS_QUALIFIED_WITH_SCOPED_PARITY",
+  "retention": {
+    "createdAfterParentCustodyRequest": true,
+    "previousHandoff": "Chat-only; no earlier report or manifest existed.",
+    "originalSourceObservationTimes": "Not independently captured by these reader outputs; no reconstructed timestamps.",
+    "newSourceReadsDuringRetention": 0
+  },
+  "scope": "Immutable already-present Git objects only. Original selected Node Host lifecycle, MCP cancellation-ordering and TypeScript compiler fixtures, their dependencies and generic original process guard; no execution readiness or product acceptance claim.",
+  "references": [
+    {
+      "revision": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+      "hostTree": "60ed0ce42b4ef58c3f39852f18adc266a9fcc70d",
+      "hostDiff": ""
+    },
+    {
+      "revision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+      "hostDiff": "A\tAI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs\nM\tAI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\nA\tAI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs\nM\tAI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs\n"
+    },
+    {
+      "revision": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+      "hostTree": "60ed0ce42b4ef58c3f39852f18adc266a9fcc70d",
+      "hostDiff": ""
+    },
+    {
+      "revision": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+      "hostTree": "60ed0ce42b4ef58c3f39852f18adc266a9fcc70d",
+      "hostDiff": ""
+    }
+  ],
+  "hostPrefix": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+  "inspectedInputCount": 18,
+  "inputParity": [
+    {
+      "path": "Tests/execution-jobs.test.mjs",
+      "bytes": 23830,
+      "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "Tests/mcp-cancellation-ordering.test.mjs",
+      "bytes": 17905,
+      "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "Tests/typescript-jobs.test.mjs",
+      "bytes": 7594,
+      "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "package.json",
+      "bytes": 816,
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 74848,
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "host.mjs",
+      "bytes": 45339,
+      "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "execution-jobs.mjs",
+      "bytes": 27376,
+      "sha256": "2a0f274b8a7e63512fdd53df3f713abfa717a8e6cec8c373d96ed131d3bb98b6",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "execution-worker.mjs",
+      "bytes": 1284,
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "execution-context.mjs",
+      "bytes": 2959,
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "execution-modules.mjs",
+      "bytes": 3438,
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "runtime-command-broker.mjs",
+      "bytes": 5880,
+      "sha256": "4e208da349560179aa791745fa415b077b5e4ea463008154b2f377833036dffc",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "execution-input.mjs",
+      "bytes": 3986,
+      "sha256": "127a06f12bb687736c0e28a7fd0a8f6e060325d4b518e487ed37c0bef8b5c3b0",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "mcp-framing.mjs",
+      "bytes": 823,
+      "sha256": "6c558bb28dae24ea4582450a0af7067bbbb7cee9d675e6ccb047ce3140eebffb",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "typescript-compiler.mjs",
+      "bytes": 9112,
+      "sha256": "5087914fff6d01aa9c264d99c6620aa45f70cf55630261590fc696bb952b95b7",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "global-package-state.mjs",
+      "bytes": 4994,
+      "sha256": "1ec7ffe20def4025cec4d228b8432c9d9950d01ccdf5b076a3c4b92dd3a16a5c",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "apple-type-overlays.mjs",
+      "bytes": 4700,
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "fetch-compatibility.mjs",
+      "bytes": 2341,
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+      "allFourRevisionsEqual": true
+    },
+    {
+      "path": "mcp-package-generations.mjs",
+      "bytes": 4714,
+      "sha256": "67b608d52a7bdc7dea854c50e777ab4d466517958903bcc746a13e98a132d96c",
+      "allFourRevisionsEqual": true
+    }
+  ],
+  "selectedFixtureScope": {
+    "lifecycle": "Three exact existing tests: actual Worker interruption/reopen, explicit timeout, explicit cancellation.",
+    "mcp": "Five original cancellation-ordering tests with existing HANLIN_MCP_ORDERING_EVIDENCE hook.",
+    "typescript": "Two original tests: project compiler >128 argv/identity/output and actual failing compiler diagnostics."
+  },
+  "maintainedMiniAppsDelta": {
+    "paths": [
+      "Tests/miniapp-visual-native-values.test.mjs",
+      "miniapp-authoring.mjs",
+      "miniapp-visual-native-values.mjs",
+      "miniapp-visual-structured-values.mjs"
+    ],
+    "selectedFixtureSourcesChanged": false,
+    "dependencyManifestsChanged": false,
+    "hostMjsHasMiniappReferences": false,
+    "scopeLimit": "The complete MiniApps Host tree is different. Only selected consumed-input parity is claimed; recommended private staging uses exact complete MiniApps 7b718 tree."
+  },
+  "originalRunner": {
+    "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+    "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "function": "guarded_invoke",
+    "signature": "command, work, env, timeout, stem, *, limits=None, cancellation_requested=None",
+    "delegatesTo": "Scripts/Runtime/linux-poc/run_poc.py::invoke",
+    "delegateSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "invocation": "guarded_invoke([absoluteNice, '-n', '19', absoluteVerifiedNode, '--test', '--test-concurrency=1', optionalExactPattern, absoluteOriginalTest], work, explicitEnvironment, finiteTimeout, uniqueStem, cancellation_requested=existingPendingCancellation)",
+    "workIsChildCwd": true,
+    "absoluteOriginalTestPathsRequired": true,
+    "receiptsDirectoryRequired": true,
+    "newVmmValidationBuildOrBootNotInvokedByFunction": true,
+    "limits": {
+      "maximumOwnedAllocatedBytes": 2147483648,
+      "maximumOwnedGroupRSSBytes": 4294967296,
+      "minimumHostFreeDiskBytes": 6442450944,
+      "minimumMemoryPressureFreePercent": 20,
+      "maximumRawLogBytes": 33554432
+    },
+    "limitsScope": "Existing generic guard; availability of a live resource sample, current capacity and command outcome remain actual-run questions. No guaranteed 16-second filesystem accounting/watchdog join is claimed."
+  },
+  "environment": {
+    "temporaryRoots": "All three original fixtures use fs.mkdtemp beneath os.tmpdir(); an absolute owned TMPDIR confines fixture roots to the owned workspace.",
+    "ordinaryWorkers": "ExecutionJobs freezes the explicit parent process environment and copies it to ordinary Workers. Selected tests do not use the narrower Skill allowlist; outer minimal credential-free environment is required.",
+    "mcpChild": "Original spawn omits env/cwd, inherits sanitized environment/work cwd and passes absolute Host/root/ready/log paths.",
+    "originalHostOverrides": "Inside its own child process, original host.mjs sets HOME/USERPROFILE to fixture runtime/home, TMPDIR/TMP/TEMP to staging/tmp, XDG_CACHE_HOME to cache/xdg and npm cache/prefix to fixture-owned paths. It writes fixture runtime/npmrc with audit=false, fund=false, ignore-scripts=true and selects that user config.",
+    "originalHostOverrideLimit": "Outer npm /dev/null user-config flags are not a claim about the child's final user config. No test/source environment behavior was modified.",
+    "packageStagingCwd": "npm staging must explicitly target copied Host directory through cwd or --prefix; absolute Node test paths can run from guarded work cwd.",
+    "dependencies": "Unchanged original Host package-lock; declared Node24.5.0, TypeScript6.0.3, @types/node24.5.2. Any use of retained desktop Node24.22.1 must be reported as its actual separate version.",
+    "sourceNetworkExpectation": "No required external network in the selected Worker/TypeScript cases after dependency staging. MCP creates its local fixture package and uses original Host on127.0.0.1 ephemeral port; package-install routes are not selected.",
+    "networkLimit": "Source-derived expectation only; no OS network-denial or actual endpoint trace claim. Dependency staging may separately retrieve locked registry resources.",
+    "cleanup": "Original fixture cleanup removes own temporary roots. MCP evidence hook copies its HTTP/IPC/frames/journals/ownership records before deletion; selected Worker/TS durable result is outer TAP/output and guard receipts unless separately retained."
+  },
+  "sourceOnlyActions": {
+    "immutableGitTextReads": true,
+    "sourceImports": 0,
+    "nodeOrNpmExecution": 0,
+    "tests": 0,
+    "installs": 0,
+    "processOrDeviceQueries": 0,
+    "networkOperations": 0,
+    "archiveReads": 0,
+    "sourceChanges": 0
+  },
+  "acceptance": {
+    "runtimeExecutedByReviewer": false,
+    "embeddedNodeMobile": false,
+    "swiftBroker": false,
+    "productAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "performanceAcceptance": false
+  },
+  "observations": [
+    "../g4-host-source-observations/maintained-source-tree-comparison.json",
+    "../g4-host-source-observations/consumed-source-and-original-guard.json",
+    "../g4-host-source-observations/eighteen-input-parity.json",
+    "../g4-host-source-observations/fixture-environment-boundaries.json",
+    "../g4-host-source-observations/original-host-environment-assignments.json",
+    "../g4-host-source-observations/locked-compiler-dependencies.json"
+  ],
+  "observationDisplayNote": "Complete tool outputs were preserved and JSON-parsed. Some model-facing displays exceeded token budget; that was presentation truncation, not a missing or reconstructed raw observation."
+}

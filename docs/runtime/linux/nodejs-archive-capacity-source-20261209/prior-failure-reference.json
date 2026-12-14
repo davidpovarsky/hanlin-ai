@@ -1,0 +1,84 @@
+{
+  "archiveInspectionStarted": false,
+  "bodyBytesRead": 0,
+  "bodyFileCreated": false,
+  "bodyOpenedHashedOrParsedByThisPreparation": false,
+  "completeBodyOrRecipeChecksumQualified": false,
+  "custodyAfter": 237,
+  "custodyBefore": 237,
+  "declaredArchiveBytes": 128969415,
+  "declaredContentLengthLiteral": "128969415",
+  "declaredLengthIsNotReceivedBodySize": true,
+  "failure": {
+    "message": "HTTP archive length outside cap",
+    "type": "Refusal"
+  },
+  "httpStatus": 200,
+  "noAutomaticRetryOrExpansion": true,
+  "originalCompressedCapBytes": 8388608,
+  "originalNumericTokens": [
+    {
+      "field": "elapsedSeconds",
+      "logicalSource": "receipt",
+      "originalByteEnd": 300,
+      "originalByteStart": 281,
+      "provenance": "Exact token from the already closed root closeout.",
+      "rawToken": "0.48665262500000006",
+      "receiptByteSpanIndependentlyMatched": true
+    },
+    {
+      "field": "workElapsedSeconds",
+      "logicalSource": "receipt",
+      "originalByteEnd": 7657,
+      "originalByteStart": 7638,
+      "provenance": "Exact token from the already closed root closeout.",
+      "rawToken": "0.48561862499999997",
+      "receiptByteSpanIndependentlyMatched": true
+    },
+    {
+      "field": "elapsedSeconds",
+      "logicalSource": "dispatch",
+      "notReopenedByThisPreparation": true,
+      "originalByteEnd": 941,
+      "originalByteStart": 930,
+      "provenance": "Exact token from the already closed root closeout.",
+      "rawToken": "0.782592417",
+      "receiptByteSpanIndependentlyMatched": false
+    },
+    {
+      "field": "duration_s",
+      "logicalSource": "terminal",
+      "notReopenedByThisPreparation": true,
+      "originalByteEnd": 356,
+      "originalByteStart": 352,
+      "provenance": "Exact token from the already closed root closeout.",
+      "rawToken": "0.91",
+      "receiptByteSpanIndependentlyMatched": false
+    }
+  ],
+  "originalOutputAndEvidenceUnchanged": true,
+  "originalPlanSHA256": "c64d70315627479875dbe528455249ffcab21c07bdc066c4a89a2db9927d0bd2",
+  "originalSourceCollectorSHA256": "d1c0248f856f34798133d503a12e528a3d7ff2d4974ae5e74e4970e3d1c0cd1b",
+  "originalSourceCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+  "rawResponseHeaderRuntimeArgvEnvironmentJobAndProcessValuesPublished": false,
+  "receiptIdentity": {
+    "bytes": 7717,
+    "logicalRecord": "closed-first-receipt",
+    "sha256": "27d6c101b599c1cd67a7d930814c1b91840c25b5a73a61b905b629245e255be6"
+  },
+  "redirectsFollowed": 0,
+  "requestCount": 1,
+  "retries": 0,
+  "rootCloseoutIdentity": {
+    "bytes": 2935,
+    "logicalRecord": "closed-first-root-closeout",
+    "sha256": "7ed99034b86c5cb6fdd46c05057bc736e8d0239da785f0fe3d01ee3f7ea50f0a"
+  },
+  "rowsAdded": 0,
+  "schema": 1,
+  "scope": "Safe bounded reference to the closed first failure; not a new operation or replacement result review.",
+  "sourceCustodyQualified": false,
+  "status": "FAILED",
+  "total": 266,
+  "unresolved": 29
+}

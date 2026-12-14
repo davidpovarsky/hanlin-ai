@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "state": "FROZEN_PENDING_INDEPENDENT_SOURCE_REVIEW",
+  "frozenAtUTC": "2026-12-13T05:17:08.759921+00:00",
+  "workflowBaseCommit": "9e8c98a4850fd2656d9f98f0f223de15eedf75c1",
+  "runtimeSourceS8": "1d33cf93dfb052d1ee6e1fbcb155275a6d5805b5",
+  "runtimeSourceS9": "33098916f9950d27d4c47991b91074d57b3c166e",
+  "candidateFileCount": 5,
+  "candidate": [
+    {
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "bytes": 90686,
+      "sha256": "5b5254712080d4db9a56d4478141180e159fdfe0b32ae22604595e8f8f538086",
+      "gitBlobID": "b6015cc1e9849820c4e195d2fc874809ba8ed6ab"
+    },
+    {
+      "path": "docs/runtime/linux/ca-certificates-source-ci-20261211/ca-certificates-source-objects.pack",
+      "bytes": 94342,
+      "sha256": "c76c4b85a00c60f1fb8934e8d152a4b74061c58bb3cda6131a18c93f5aded8f6",
+      "gitBlobID": "4c63f19442bf44e456e19a943f2072191a0849e9"
+    },
+    {
+      "path": "docs/runtime/linux/ca-certificates-source-ci-20261211/dispatch.bound.py",
+      "bytes": 4482,
+      "sha256": "c811f40f8180520570bb927120dd724c3bdd3ce71f335adee5cd646277ad14d1",
+      "gitBlobID": "c39a77be521ad6674172ea024df788d0b7a9f80b"
+    },
+    {
+      "path": "docs/runtime/linux/pcre2-source-ci-20261211/dispatch.bound.py",
+      "bytes": 4412,
+      "sha256": "9eca0f875c761ba8bd90a9c568feb5e832560dc2fe59eb69d161168c7ad398b9",
+      "gitBlobID": "4f7b0c1ae31a5bb32013d2eb9dd01afa32cd43e8"
+    },
+    {
+      "path": "docs/runtime/linux/pcre2-source-ci-20261211/pcre2-source-objects.pack",
+      "bytes": 93692,
+      "sha256": "ff4f989b0ffba385fa944a7a4088b7dcbdf9a5da40e7c1c2d0c02c1ea5406703",
+      "gitBlobID": "3ee0d71778833554fd818450af5571d81b584bc7"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "README.md",
+      "bytes": 6098,
+      "sha256": "f60c1b233de6ce2146ee5614f20371830e8e88c6d050507acb6b956bf3baf35e",
+      "gitBlobID": "dd703d1047817b2492a003b0b63ba3699614bb1a"
+    },
+    {
+      "path": "candidate.diff",
+      "bytes": 15594,
+      "sha256": "562fd4cd50346018ebc90f42f8dea91bb2396a79d4c6f84451eab166a15c14ab",
+      "gitBlobID": "806ce552dc22f04fc5014136eadbc7c500c2e1d7"
+    },
+    {
+      "path": "binding-evidence.json",
+      "bytes": 17004,
+      "sha256": "a09c93369b6cf1e1c2dca02e53094816f807d798eac7a022937aed3686d31fc9",
+      "gitBlobID": "82abefd95420b0bdf2c11e1a2732ec4111db7865"
+    },
+    {
+      "path": "prepare_profiles.py",
+      "bytes": 13776,
+      "sha256": "93fb8800794f013a80c4d13d476309811e168203c93b964cbe767f06999c6fbe",
+      "gitBlobID": "55ae6310f803e80d50b7fa63fe1db88c36e2dd82"
+    },
+    {
+      "path": "original-workflow.yml",
+      "bytes": 84974,
+      "sha256": "341b3b7029d77689752b56718629906a2f62e86414d7966717b9b00e38c2216a",
+      "gitBlobID": "aa88a103cec45a747d5829d3f4dbd32eb5c6ed90"
+    }
+  ],
+  "pinnedSourceReceipts": [
+    {
+      "path": "source-receipts/ca-bzip2-codec-policy.json.github-provider.json",
+      "bytes": 3843,
+      "sha256": "3d3d1f0cf1252d0e5e385849f12bbb66a3649d55f889878a6c8ac69fed63ae67",
+      "gitBlobID": "a521fe049081f7cff1f7c4982801115a642cd16c"
+    },
+    {
+      "path": "source-receipts/ca-collect_ca_certificates_source.py.github-provider.json",
+      "bytes": 58009,
+      "sha256": "a81afdfe6a32cc1831182f4ef8626a99c7a4242401ff9e86b854f143080a6145",
+      "gitBlobID": "e8cb7bcb7cb3a98b7e4fa2e7c6ba54a740dafccb"
+    },
+    {
+      "path": "source-receipts/ca-reference-bindings.json.github-provider.json",
+      "bytes": 4321,
+      "sha256": "04d45aea9d2e340322d342b8894810d4f3fd6e1f3dece708406232c95ab5b867",
+      "gitBlobID": "f3b106cad1a2f096c8ebcf096505fae91a423ada"
+    },
+    {
+      "path": "source-receipts/pcre2-bzip2-codec-policy.json.github-provider.json",
+      "bytes": 3833,
+      "sha256": "37688577593785a8dba6f1116352e03a179aa1da109307e799c427b1f88def2b",
+      "gitBlobID": "f374506fdf8d6b17d56142ff5ebad45481315339"
+    },
+    {
+      "path": "source-receipts/pcre2-collect_pcre2_source.py.github-provider.json",
+      "bytes": 57525,
+      "sha256": "7843c39fe0ee78567eeb721bf22373fd4324200f5a3dba48c4958f00a03d8c1d",
+      "gitBlobID": "b4cc0a89fd274c76d958919dde92d42e12f6a402"
+    },
+    {
+      "path": "source-receipts/pcre2-reference-bindings.json.github-provider.json",
+      "bytes": 4229,
+      "sha256": "2f985e39867d59b3a1c058dd943b34b1e6adc8684c3c45b2ef4434518a8c0c18",
+      "gitBlobID": "7b89cc1b37d47933be10f52da246c91816fb0ac2"
+    }
+  ],
+  "sourceOnly": true,
+  "targetOperations": 0,
+  "custodyRowsAdded": 0,
+  "publisherAndDispatcher": "Matan/root"
+}

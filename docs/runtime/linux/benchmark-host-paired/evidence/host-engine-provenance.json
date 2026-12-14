@@ -1,0 +1,105 @@
+{
+  "recordedAt": "2026-12-08T11:12:49.717760+00:00",
+  "hostIdentitySHA256": "b5f52032a94d3566e06b2e3f1b2831baa1e5e39c18b7fd7ddfa5d512273026af",
+  "environmentKind": "host",
+  "artifacts": {
+    "LibSwipterm": {
+      "path": "swift-build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/LibSwipterm",
+      "bytes": 18804360,
+      "sha256": "f40c702902892497bf8d524b2efabfb29e0a75514290155afd69643312071c47"
+    },
+    "LibSwiptermKernel": {
+      "path": "swift-build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "bytes": 22662312,
+      "sha256": "548b59868ea201abe724080a54271b5ff4a116c1522930104bd5711d4f3b2fbc"
+    },
+    "ish-emulated-kernel": {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a",
+      "bytes": 598944,
+      "sha256": "9065ae04409532b02eceef63d7ab9dd0c0839844675fde9b2f36489a5d59de07"
+    }
+  },
+  "observations": [
+    {
+      "argv": [
+        "/usr/bin/swift",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    {
+      "argv": [
+        "/usr/bin/sw_vers"
+      ],
+      "exitCode": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.model",
+        "hw.memsize",
+        "hw.ncpu"
+      ],
+      "exitCode": 0,
+      "stdout": "Mac14,12\n17179869184\n10\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81"
+      ],
+      "exitCode": 0,
+      "stdout": "311620\t/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark\n670348\t/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "-d",
+        "--verbose=2",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/swift-build/out/Products/Release/HanlinLinuxUpstreamPOC"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/swift-build/out/Products/Release/HanlinLinuxUpstreamPOC\nIdentifier=HanlinLinuxUpstreamPOC\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=270703 flags=0x20002(adhoc,linker-signed) hashes=8456+0 location=embedded\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    }
+  ],
+  "SwiptermKernelVersion": "6.12.120-swipterm",
+  "kernelVersionEvidence": "Source-gate observed version on Mac1; exact same macos-arm64 framework SHA independently verified here",
+  "fullUpstreamProducerRebuild": false,
+  "physicalAcceptance": "NOT_RUN",
+  "freeDataVolumeBytes": 65009483776,
+  "activeBenchmarkRoots": 0
+}

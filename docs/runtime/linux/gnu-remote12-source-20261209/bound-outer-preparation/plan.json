@@ -1,0 +1,69 @@
+{
+  "cleanupScope": "Original owned leader/session/group logic only; no new arbitrary-descendant or PID-start-time guarantee is added.",
+  "contemporaneousRootReference": {
+    "accepted": 222,
+    "commit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+    "separateFromImmutableSourceTime204": true,
+    "source": "Parent-supplied accepted root checkpoint; no root probe or mutation",
+    "total": 266,
+    "unresolved": 44
+  },
+  "expectedSourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+  "historicalSourceOnlyAccountingPreservedFromPendingPreparation": true,
+  "independentCollectorReview": {
+    "bytes": 9029,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-review-ff770f81/closed/gnu-remote12-source-review.json",
+    "sha256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6",
+    "status": "CLOSED_CORRECTED_SOURCE_ONLY"
+  },
+  "newAcceptedCustodyByThisPreparation": 0,
+  "noNewRunnerOrPackageEngine": true,
+  "order": [
+    "bash9",
+    "readline3"
+  ],
+  "originalCollectorBounds": {
+    "aggregateRawBytes": 8388608,
+    "closeoutSeconds": 30,
+    "expectedCounts": [
+      9,
+      3
+    ],
+    "maximumRequestsCeiling": 14,
+    "minimumFreeBytesPerProfile": 134217728,
+    "ownedBytesPerProfile": 67108864,
+    "perFileBytes": 1048576,
+    "requestSeconds": 20,
+    "workSeconds": 570
+  },
+  "originalOuterControls": {
+    "killGraceSeconds": 5,
+    "minimalEnvironmentUnchanged": true,
+    "newOwnedSessionAndGroup": true,
+    "nice": 19,
+    "processTimeoutSeconds": 600,
+    "retryCount": 0,
+    "sentinelEnvelopeSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "rootOuterAcceptance": "PENDING",
+  "rootPrerequisites": [
+    "Closed collector review bytes are bound; root must independently review these exact bound outer sources before any actual authorization.",
+    "Root review/intake of exact collector/spec/source/outer identities",
+    "Root's own fresh source/output/capacity checks at authorized dispatch",
+    "Bash9 closes before any Readline3 operation; no retry or automatic continuation",
+    "After each actual outer result, root must inspect the actual collector result and source/spec post-hash records; wrapper exit alone is not custody acceptance"
+  ],
+  "rootStartsNextOnlyAfterClosedFirstOutcome": true,
+  "schema": 1,
+  "serialOnly": true,
+  "sourceOnlyAccounting": {
+    "acceptedAtSource": 204,
+    "newAcceptedCustody": 0,
+    "pendingKey18Excluded": true,
+    "total": 266
+  },
+  "status": "SOURCE_ONLY_BOUND_OUTERS_AWAIT_ROOT_ACCEPTANCE_AND_DISPATCH",
+  "templateReviewBindingCannotMatchASHA256": false,
+  "templateReviewBindingIsExactClosedSourceReview": true
+}

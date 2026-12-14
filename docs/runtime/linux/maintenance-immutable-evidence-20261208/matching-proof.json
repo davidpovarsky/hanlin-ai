@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "ORIGINAL_RENOVATE_MATCHER_RED_AND_GREEN_VERIFIED",
+  "observedAtUTC": "2026-12-08T13:27:06.904Z",
+  "sourceSHA": "801bebd709ca87d8f0cc6bf3dafb7cb266ba4502",
+  "node": "v24.22.1",
+  "renovate": "44.239.1",
+  "matcherPath": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/Scripts/Runtime/DependencyUpdates/node_modules/renovate/dist/workers/repository/extract/file-match.js",
+  "matcherSHA256": "c96e0830dcdeb6f549e976c295b8138c16035d92b7fe559668250b27e0dc892a",
+  "scriptSHA256": "423d42b0d4a98197e00120c0b7add865eb4b9c36f30c6e46222c2467ffc63f6c",
+  "originalConfigSHA256": "22b801e2a9981f3154f763d866f3f6f8a746cb387367b60934985bebe4d9b9e5",
+  "candidateConfigSHA256": "7de26f65d621b744a83db854a4f6991d79e164b522bfd58a9a8096d6d74e4dc1",
+  "filenameQuery": [
+    "ls-files",
+    "-z",
+    "--",
+    ":(glob)**/Package.swift",
+    ":(glob)**/package.json",
+    ":(top)Scripts/Runtime/upstream-sources.json"
+  ],
+  "filenameCount": 197,
+  "filenameBytes": 18166,
+  "results": [
+    {
+      "manager": "swift",
+      "managerFilePatterns": [
+        "/(^|/)Package\\.swift/"
+      ],
+      "beforeCount": 51,
+      "afterCount": 47,
+      "frozenBefore": [
+        "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/consumer/Package.swift",
+        "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/source-basis/Package.swift",
+        "Scripts/Runtime/linux-poc/evidence/20261208/native-soak/frozen-source/Package.swift",
+        "docs/runtime/linux/benchmark-host-paired/swipterm-poc-source/Package.swift"
+      ],
+      "frozenAfter": [],
+      "unchangedOutsideEvidence": true,
+      "activePOCRemainsIncluded": true,
+      "originalNodeHostRemainsIncluded": false
+    },
+    {
+      "manager": "npm",
+      "managerFilePatterns": [
+        "/(^|/)package\\.json$/",
+        "/(^|/)pnpm-workspace\\.yaml$/",
+        "/(^|/)\\.yarnrc\\.yml$/"
+      ],
+      "beforeCount": 88,
+      "afterCount": 88,
+      "frozenBefore": [],
+      "frozenAfter": [],
+      "unchangedOutsideEvidence": true,
+      "activePOCRemainsIncluded": false,
+      "originalNodeHostRemainsIncluded": true
+    }
+  ],
+  "customSourceFiles": [
+    "Scripts/Runtime/upstream-sources.json"
+  ],
+  "protectedPrefixes": [
+    "Scripts/Runtime/linux-poc/evidence/",
+    "docs/runtime/linux/"
+  ],
+  "unrelatedConsumersChanged": false,
+  "networkRequests": 0,
+  "updaterExecution": false,
+  "nativeExecutions": 0,
+  "productionAdmission": false
+}

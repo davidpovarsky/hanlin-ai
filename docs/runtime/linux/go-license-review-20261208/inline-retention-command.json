@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-12-08T11:48:01.973567+00:00",
+  "command": [
+    "python3",
+    "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-license-review-20261208/tools/retain_go_inline_notices.py",
+    "--artifact-root",
+    "/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48047989349/native",
+    "--review-root",
+    "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/go-license-review-20261208"
+  ],
+  "returncode": 0,
+  "stdout": "{\"files_retained\": 73, \"bytes_retained\": 71518}\n",
+  "stderr": ""
+}

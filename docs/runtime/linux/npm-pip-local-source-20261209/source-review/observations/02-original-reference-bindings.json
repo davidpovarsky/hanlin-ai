@@ -1,0 +1,742 @@
+{
+  "deltaShapes": [
+    {
+      "keys": [
+        "buildInputCompletenessEstablished",
+        "completeCorrespondingSource",
+        "declaredRecipeRowCoverageAfterThisLocalInputCustody",
+        "distributionAllowed",
+        "excludedUncollectedArchiveCount",
+        "excludedUncollectedArchives",
+        "literalChecksumRowAccountingOnly",
+        "newDistinctRows",
+        "noticeInventoryComplete",
+        "originalSourceLedger",
+        "originalUnresolvedRowsMatchedExactly",
+        "precedingAdditiveDelta",
+        "previousFullCustodyBinding",
+        "priorSnapshotModified",
+        "productAcceptance",
+        "rows",
+        "schema",
+        "sourceCodeBehaviorAnalyzed",
+        "sourceDeclarationsReparsedOrEvaluated",
+        "type"
+      ],
+      "listFields": {
+        "excludedUncollectedArchives": {
+          "firstKeys": [
+            "archivePayloadOpened",
+            "archiveRequestPrepared",
+            "declaredSHA512",
+            "filename",
+            "originPackage",
+            "originalSourceFirstLine",
+            "referencedCustodyEstablished"
+          ],
+          "length": 3
+        },
+        "rows": {
+          "firstKeys": [
+            "actualHTTPStatus",
+            "aportsRevision",
+            "bytes",
+            "currentCustody",
+            "declaredFilename",
+            "declaredSHA512",
+            "gitBlob",
+            "originPackage",
+            "previousCustody",
+            "recipeSHA256",
+            "retainedAuthentication",
+            "retainedDecodedText",
+            "sha256",
+            "summary"
+          ],
+          "length": 8
+        }
+      },
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json"
+    },
+    {
+      "keys": [
+        "buildInputCompletenessEstablished",
+        "completeCorrespondingSource",
+        "declaredRecipeRowCoverageWithPreviouslyClosedArchives",
+        "distributionAllowed",
+        "excludedAppendedReadlinePatchCount",
+        "excludedAppendedReadlinePatchRows",
+        "literalChecksumRowAccountingOnly",
+        "newDistinctRows",
+        "noticeInventoryComplete",
+        "originalSourceLedger",
+        "originalUnresolvedRowsMatchedExactly",
+        "precedingAdditiveDelta",
+        "priorSnapshotModified",
+        "productAcceptance",
+        "rows",
+        "schema",
+        "sourceCodeBehaviorAnalyzed",
+        "sourceDeclarationsReparsedOrEvaluated",
+        "type"
+      ],
+      "listFields": {
+        "excludedAppendedReadlinePatchRows": {
+          "firstKeys": [
+            "declaredSHA512",
+            "filename",
+            "reason"
+          ],
+          "length": 3
+        },
+        "rows": {
+          "firstKeys": [
+            "actualHTTPStatus",
+            "aportsRevision",
+            "bytes",
+            "currentCustody",
+            "declaredFilename",
+            "declaredSHA512",
+            "gitBlob",
+            "originPackage",
+            "previousCustody",
+            "recipeSHA256",
+            "retainedAuthentication",
+            "retainedDecodedText",
+            "sha256",
+            "summary"
+          ],
+          "length": 9
+        }
+      },
+      "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json"
+    },
+    {
+      "keys": [
+        "buildInputCompletenessEstablished",
+        "completeCorrespondingSource",
+        "distributionAllowed",
+        "excludedInputCountForThisBatch",
+        "literalChecksumRowAccountingOnly",
+        "noticeInventoryComplete",
+        "originalSourceLedger",
+        "otherDeclaredInputsExcludedFromTheseFourProfiles",
+        "precedingAdditiveDelta",
+        "priorSnapshotModified",
+        "productAcceptance",
+        "rows",
+        "schema",
+        "sourceDeclarationsReparsedOrEvaluated",
+        "type"
+      ],
+      "listFields": {
+        "otherDeclaredInputsExcludedFromTheseFourProfiles": {
+          "firstKeys": [
+            "custody",
+            "declarationStartLine",
+            "declaredSHA512",
+            "filename",
+            "filenameHintOnly",
+            "origin"
+          ],
+          "length": 7
+        },
+        "rows": {
+          "firstKeys": [
+            "aportsRevision",
+            "archiveIdentityFromOriginalReceipt",
+            "currentCustody",
+            "declaredFilename",
+            "declaredSHA512",
+            "originPackage",
+            "previousCustody",
+            "receipt",
+            "recipeSHA256"
+          ],
+          "length": 4
+        }
+      },
+      "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json"
+    },
+    {
+      "keys": [
+        "aportsCommit",
+        "appendedSourceLoopEvaluated",
+        "appendedUpstreamPatchRowsUncollected",
+        "archive",
+        "buildInputCompletenessEstablished",
+        "currentCustody",
+        "declaredFilename",
+        "declaredSHA512",
+        "distributionAllowed",
+        "installedPackageVersion",
+        "literalChecksumRowAccountingOnly",
+        "noticeInventoryComplete",
+        "originPackage",
+        "originalSourceLedger",
+        "precedingAdditiveDelta",
+        "previousCustody",
+        "priorSnapshotModified",
+        "productAcceptance",
+        "receipt",
+        "recipeSHA256",
+        "remainingReadlineRecipeInputs",
+        "schema",
+        "sourceDeclarationsReparsed",
+        "sourceVersion",
+        "staticLocalInputsUncollected",
+        "type"
+      ],
+      "listFields": {
+        "remainingReadlineRecipeInputs": {
+          "firstKeys": [
+            "declaredSHA512",
+            "filename"
+          ],
+          "length": 5
+        }
+      },
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json"
+    },
+    {
+      "keys": [
+        "aportsCommit",
+        "buildInputCompletenessEstablished",
+        "currentCustody",
+        "distributionAllowed",
+        "literalChecksumRowAccountingOnly",
+        "muslDeclaredChecksumRows",
+        "muslDeclaredChecksumRowsWithCustody",
+        "newDistinctRows",
+        "noticeInventoryComplete",
+        "originPackage",
+        "originalSourceLedger",
+        "precedingAdditiveDelta",
+        "previousCustody",
+        "priorSnapshotModified",
+        "priorUnresolvedRowsMatchedExactly",
+        "productAcceptance",
+        "recipeSHA256",
+        "remainingDeclaredLocalMuslChecksumRowsWithoutCustody",
+        "rows",
+        "schema",
+        "sourceDeclarationsReparsed",
+        "summary",
+        "type"
+      ],
+      "listFields": {
+        "rows": {
+          "firstKeys": [
+            "aportsPath",
+            "declaredSHA512",
+            "decodedBytes",
+            "decodedSHA256",
+            "evidence",
+            "filename",
+            "gitBlob"
+          ],
+          "length": 14
+        }
+      },
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json"
+    },
+    {
+      "keys": [
+        "aportsCommit",
+        "archive",
+        "buildInputCompletenessEstablished",
+        "currentCustody",
+        "declaredFilename",
+        "declaredSHA512",
+        "distributionAllowed",
+        "literalChecksumRowAccountingOnly",
+        "noticeInventoryComplete",
+        "originPackage",
+        "originalSourceLedger",
+        "precedingAdditiveDelta",
+        "previousCustody",
+        "priorSnapshotModified",
+        "productAcceptance",
+        "receipt",
+        "recipeSHA256",
+        "remainingLocalMuslRecipeInputs",
+        "schema",
+        "sourceDeclarationsReparsed",
+        "type"
+      ],
+      "listFields": {
+        "remainingLocalMuslRecipeInputs": {
+          "firstKeys": [
+            "declaredSHA512",
+            "filename"
+          ],
+          "length": 14
+        }
+      },
+      "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json"
+    },
+    {
+      "keys": [
+        "aportsCommit",
+        "archive",
+        "buildInputCompletenessEstablished",
+        "currentCustody",
+        "declaredFilename",
+        "declaredSHA512",
+        "distributionAllowed",
+        "literalChecksumRowAccountingOnly",
+        "noticeInventoryComplete",
+        "originPackage",
+        "originalSourceLedger",
+        "previousCustody",
+        "priorSnapshotModified",
+        "productAcceptance",
+        "receipt",
+        "schema",
+        "sourceDeclarationsReparsed",
+        "type"
+      ],
+      "listFields": {},
+      "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json"
+    }
+  ],
+  "ledgerShape": {
+    "acceptance": {
+      "G0Approved": false,
+      "completeCorrespondingSource": false,
+      "distributionAllowed": false,
+      "licenseClearance": false,
+      "productAcceptance": false,
+      "securityClearance": false
+    },
+    "baseEvidenceGitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "counts": {
+      "exactRetainedRecipeOriginsNow": 40,
+      "exactRetainedRecipeOriginsPreviously": 2,
+      "filenameHints": {
+        "archive_filename_hint": {
+          "type": "int"
+        },
+        "other_support_filename_hint": {
+          "type": "int"
+        },
+        "patch_filename_hint": {
+          "type": "int"
+        }
+      },
+      "installedPackages": 56,
+      "literalChecksumRows": 266,
+      "literalChecksumRowsWithReferencedCustody": 76,
+      "literalChecksumRowsWithoutReferencedCustody": 190,
+      "originCommitGroups": 40,
+      "originsWithChecksumSyntaxUnresolved": 0
+    },
+    "method": {
+      "binaryPayloadsRead": 0,
+      "licenseExpressionsNormalized": false,
+      "networkRequests": 0,
+      "old38LexicalObservationsReused": true,
+      "originalLexicalHelper": {
+        "bytes": {
+          "type": "int"
+        },
+        "gitBlob": {
+          "type": "str"
+        },
+        "gitCommit": {
+          "type": "str"
+        },
+        "path": {
+          "type": "str"
+        },
+        "sha256": {
+          "type": "str"
+        }
+      },
+      "originalProjection": {
+        "bytes": {
+          "type": "int"
+        },
+        "gitBlob": {
+          "type": "str"
+        },
+        "gitCommit": {
+          "type": "str"
+        },
+        "path": {
+          "type": "str"
+        },
+        "sha256": {
+          "type": "str"
+        }
+      },
+      "shellEvaluated": false,
+      "sourceArchivesRead": 0,
+      "sourceScopeResolved": false
+    },
+    "originGroups": {
+      "first": {
+        "aportsCommitDeclared": {
+          "type": "str"
+        },
+        "buildToolchainAndTransitiveSources": {
+          "type": "str"
+        },
+        "checksumSyntaxUnresolved": {
+          "firstKeys": null,
+          "length": 0,
+          "type": "list"
+        },
+        "completeCorrespondingSource": {
+          "type": "str"
+        },
+        "completeLicenseNoticeInventory": {
+          "type": "str"
+        },
+        "computedOrIncompleteFields": {
+          "firstKeys": null,
+          "length": 2,
+          "type": "list"
+        },
+        "controlFlowLexicalHintsNotEvaluated": {
+          "firstKeys": null,
+          "length": 0,
+          "type": "list"
+        },
+        "exactRecipe": {
+          "type": "dict"
+        },
+        "fieldsWithoutColumnZeroLexicalOccurrence": {
+          "firstKeys": null,
+          "length": 7,
+          "type": "list"
+        },
+        "historicalRecipeEvidenceWasAbsent": {
+          "type": "bool"
+        },
+        "lexicalEvidence": {
+          "type": "dict"
+        },
+        "limits": {
+          "firstKeys": null,
+          "length": 3,
+          "type": "list"
+        },
+        "literalChecksumRows": {
+          "firstKeys": [
+            "custody",
+            "declarationStartLine",
+            "declaredSHA512",
+            "filename",
+            "filenameHintOnly"
+          ],
+          "length": 2,
+          "type": "list"
+        },
+        "originPackage": {
+          "type": "str"
+        },
+        "packages": {
+          "firstKeys": [
+            "architecture",
+            "declaredLicenseExpression",
+            "name",
+            "version"
+          ],
+          "length": 1,
+          "type": "list"
+        },
+        "rawRecipeDeclarations": {
+          "firstKeys": [
+            "endLine",
+            "interpretation",
+            "literalValueIfUnambiguous",
+            "name",
+            "rawAssignmentOrFirstLine",
+            "scopeAnalysis",
+            "simpleLexicalCaptureComplete",
+            "startLine"
+          ],
+          "length": 12,
+          "type": "list"
+        },
+        "recipeAuthenticationEvidence": {
+          "type": "dict"
+        },
+        "repeatedLexicalFields": {
+          "firstKeys": null,
+          "length": 0,
+          "type": "list"
+        }
+      },
+      "length": 40,
+      "type": "list"
+    },
+    "originalLedgerUnchanged": {
+      "bytes": 321447,
+      "gitBlob": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    "remainingCommonEvidence": {
+      "first": "Original full source archives and local inputs not represented by the cited custody receipts.",
+      "length": 4,
+      "type": "list"
+    },
+    "schema": 1,
+    "scope": "Additive source-custody supplement to the original closed 56-package APK runtime ledger",
+    "unit2EvidenceGitCommit": "f5d14b95f455c9ce60b30e404dafee34d3447e6c"
+  },
+  "observedUTC": "2026-12-09T01:58:46.306770+00:00",
+  "recipeAuthentication": {
+    "npm": {
+      "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+      "blob_id": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+      "commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "computedGitBlob": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+      "content_sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "decodedBytes": 2979,
+      "decodedSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "encoding": "base64",
+      "execute_filemode": false,
+      "file_name": "APKBUILD",
+      "file_path": "community/npm/APKBUILD",
+      "last_commit_id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "matchedSafeIdentityHeaders": {
+        "x-gitlab-blob-id": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+        "x-gitlab-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "x-gitlab-content-sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+        "x-gitlab-encoding": "base64",
+        "x-gitlab-file-name": "APKBUILD",
+        "x-gitlab-file-path": "community/npm/APKBUILD",
+        "x-gitlab-last-commit-id": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "x-gitlab-ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "x-gitlab-size": "2979"
+      },
+      "ref": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "size": 2979
+    },
+    "py3-pip": {
+      "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+      "blob_id": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "computedGitBlob": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "content_sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "decodedBytes": 3697,
+      "decodedSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "encoding": "base64",
+      "execute_filemode": false,
+      "file_name": "APKBUILD",
+      "file_path": "main/py3-pip/APKBUILD",
+      "last_commit_id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "matchedSafeIdentityHeaders": {
+        "x-gitlab-blob-id": "613537515239e15dcebcee5236c864f4b19da1f8",
+        "x-gitlab-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "x-gitlab-content-sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+        "x-gitlab-encoding": "base64",
+        "x-gitlab-file-name": "APKBUILD",
+        "x-gitlab-file-path": "main/py3-pip/APKBUILD",
+        "x-gitlab-last-commit-id": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "x-gitlab-ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "x-gitlab-size": "3697"
+      },
+      "ref": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "size": 3697
+    }
+  },
+  "recipeTexts": {
+    "npm": "# Contributor: Jakub Jirutka <jakub@jirutka.cz>\n# Maintainer: Jakub Jirutka <jakub@jirutka.cz>\npkgname=npm\npkgver=12.2.3\npkgrel=0\npkgdesc=\"The package manager for JavaScript\"\nurl=\"https://www.npmjs.com/\"\narch=\"noarch\"\nlicense=\"Artistic-2.0\"\ndepends=\"nodejs\"\nreplaces=\"nodejs-doc\"  # for backward compatibility\nsubpackages=\"$pkgname-doc $pkgname-bash-completion\"\nsource=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz\n\tdont-check-for-last-version.patch\n\tnpmrc\n\t\"\nbuilddir=\"$srcdir/package\"\n\n# secfixes:\n#   10.9.1-r0:\n#     - CVE-2024-21538\n#   8.1.4-r0:\n#     - CVE-2021-43616\n\nprepare() {\n\tdefault_prepare\n\n\t# Remove bunch of unnecessary files to reduce size of the package.\n\n\t# Wrapper scripts written in Bash and CMD.\n\trm bin/npm bin/npx bin/*.cmd\n\trm README.md\n\t# HTML docs\n\trm -rf docs\n\n\tcd node_modules\n\n\tfind . -type f \\( \\\n\t\t-name '.*' -o \\\n\t\t-name '*.cmd' -o \\\n\t\t-name '*.bat' -o \\\n\t\t-name '*.map' -o \\\n\t\t-name '*.md' -o \\\n\t\t\\( -name '*.ts' -a ! -name '*.d.ts' \\) -o \\\n\t\t-name 'AUTHORS*' -o \\\n\t\t-name 'LICENSE*' -o \\\n\t\t-name 'license' -o \\\n\t\t-name 'Makefile' -o \\\n\t\t-name 'README*' -o \\\n\t\t-name 'readme.markdown' \\) -delete\n\trm -rf ./*/.git* ./*/doc ./*/docs ./*/examples ./*/scripts ./*/test\n\trm -rf ./node-gyp/gyp/.git*\n\n\t# No files should be executable here, except node-gyp.\n\tfind . -type f -executable ! -name 'node-gyp*' -exec chmod -x {} \\;\n\n\tcd ../man\n\n\t# XXX: Workaround for https://github.com/npm/cli/issues/780.\n\tlocal f name sec title\n\tfor f in man5/folders.5 man5/install.5 man7/*.7; do\n\t\tsec=${f##*.}\n\t\tname=$(basename $f .$sec)\n\t\ttitle=$(echo \"$name\" | tr '[:lower:]' '[:upper:]')\n\n\t\tsed -Ei \"s/^\\.TH \\\"$title\\\"/.TH \\\"NPM-$title\\\"/\" \"$f\"\n\t\tmv \"$f\" \"${f%/*}/npm-$name.$sec\"\n\tdone\n}\n\ncheck() {\n\t./bin/npm-cli.js --version\n\t./bin/npx-cli.js --version\n}\n\npackage() {\n\tlocal destdir=\"$pkgdir/usr/lib/node_modules/npm\"\n\n\tmkdir -p \"$destdir\"\n\tcp -r \"$builddir\"/* \"$destdir\"/\n\tcp \"$srcdir\"/npmrc \"$destdir\"/\n\n\tcd \"$pkgdir\"\n\n\tmkdir -p usr/bin\n\tln -s ../lib/node_modules/npm/bin/npm-cli.js usr/bin/npm\n\tln -s ../lib/node_modules/npm/bin/npx-cli.js usr/bin/npx\n\tln -s ../lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js usr/bin/node-gyp\n\n\tmkdir -p usr/share\n\tmv \"$destdir\"/man usr/share/\n\tln -s ../../../share/man \"$destdir\"/man\n\n\tmkdir -p usr/share/licenses/$pkgname\n\tmv \"$destdir\"/LICENSE usr/share/licenses/$pkgname/\n\n\tinstall -D -m644 \"$destdir\"/lib/utils/completion.sh \\\n\t\t\"$pkgdir\"/usr/share/bash-completion/completions/npm\n}\n\ndoc() {\n\tdefault_doc\n\n\tamove usr/lib/node_modules/npm/man\n}\n\nsha512sums=\"\na2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5  npm-12.2.3.tgz\nb5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3  dont-check-for-last-version.patch\ne92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4  npmrc\n\"\n",
+    "py3-pip": "# Contributor: Fabian Affolter <fabian@affolter-engineering.ch>\nmaintainer=\"Achill Gilgenast <achill@achill.org>\"\npkgname=py3-pip\npkgver=26.2.1\npkgrel=1\npkgdesc=\"Tool for installing and managing Python packages\"\nurl=\"https://pip.pypa.io\"\narch=\"noarch\"\nlicense=\"MIT\"\ndepends=\"\n\tpython3\n\t\"\nmakedepends=\"\n\tpy3-flit-core\n\tpy3-gpep517\n\tpy3-sphinx\n\tpy3-wheel\n\t\"\ncheckdepends=\"\n\tpy3-cryptography\n\tpy3-freezegun\n\tpy3-pytest\n\tpy3-scripttest\n\tpy3-tomli-w\n\tpy3-virtualenv\n\tpy3-werkzeug\n\tgit\n\t\"\nsubpackages=\"\n\t$pkgname-doc\n\t$pkgname-pyc\n\t$pkgname-zsh-completion\n\t$pkgname-bash-completion\n\t\"\nsource=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t\"\nbuilddir=\"$srcdir/pip-$pkgver\"\n\nprovides=\"py-pip=$pkgver-r$pkgrel\" # Backwards compatibility\nreplaces=\"py-pip\" # Backwards compatibility\n\n# secfixes:\n#   26.2.1-r0:\n#     - CVE-2026-133949\n\nprepare() {\n\tdefault_prepare\n\n\t# Remove certifi usage (but does it really?)\n\t# TODO: unvendor certifi, or at least its cacert.pem\n\tsed -i 's|from pip._vendor.certifi import where|where = lambda: \"/etc/ssl/certs/ca-certificates.crt\"|' src/pip/_internal/commands/debug.py\n\n\t# Do not use furo as HTML theme in docs\n\t# furo is not available in Alpine\n\tsed -i '/html_theme = \"furo\"/d' docs/html/conf.py\n\n\t# Upstream uses a Python 2/3 compatibility library for csv with Python 3 semantics in tests\n\t# We only target Python 3 and csv23 is not (yet) packaged\n\t# As of 20.1b1, this workaround was sufficient to get around the missing dependency\n\tsed -i 's/csv23/csv/g' tests/lib/wheel.py\n}\n\nbuild() {\n\tgpep517 build-wheel --wheel-dir .dist --output-fd 3 3>&1 >&2\n\n\t# see noxfile.py\n\tpython3 -m venv --clear --without-pip --system-site-packages .docenv\n\t.docenv/bin/python3 -m installer .dist/*.whl\n\t.docenv/bin/python3 -m sphinx --tag man -c docs/html -d docs/build/doctrees/man -b man docs/man docs/build/man\n}\n\ncheck() {\n\t# avoid \"addopt\" options in pyproject.toml for pytest plugins we don't have\n\t: > empty-pytest.toml\n\tpython3 -m venv --clear --without-pip --system-site-packages .testenv\n\t.testenv/bin/python3 -m installer .dist/*.whl\n\t# --deselect'ed and -k'ed tests are not compatible with the latest virtualenv\n\t# These files contain almost 500 tests so we should enable them back\n\t# as soon as pip will be compatible upstream\n\t# https://github.com/pypa/pip/issues/8273\n\t.testenv/bin/python3 -m pytest -c empty-pytest.toml \\\n\t\t-m 'not network' \\\n\t\t-k \"not test_from_link_vcs_with_source_dir_obtains_commit_id and not test_from_link_vcs_without_source_dir and not test_should_cache_git_sha\" \\\n\t\t--deselect tests/functional \\\n\t\t--deselect tests/lib/test_lib.py \\\n\t\t--deselect tests/unit/test_build_env.py \\\n\t\t--deselect tests/unit/test_vcs.py \\\n\t\t--ignore tests/functional/test_proxy.py\n}\n\npackage() {\n\tpython3 -m installer -d \"$pkgdir\" .dist/*.whl\n\n\tinstall -Dm644 docs/build/man/* -t \"$pkgdir\"/usr/share/man/man1\n\n\tlocal _py3ver=$(python3 -c 'import sys; print(\"{}.{}\".format(sys.version_info.major, sys.version_info.minor))')\n\tPYTHONPATH=\"$pkgdir\"/usr/lib/python$_py3ver/site-packages \"$pkgdir\"/usr/bin/pip \\\n\t\tcompletion --bash | \\\n\t\tinstall -Dm644 /dev/stdin \"$pkgdir\"/usr/share/bash-completion/completions/pip\n\n\tPYTHONPATH=\"$pkgdir\"/usr/lib/python$_py3ver/site-packages \"$pkgdir\"/usr/bin/pip \\\n\t\tcompletion --zsh | \\\n\t\tinstall -Dm644 /dev/stdin \"$pkgdir\"/usr/share/zsh/site-functions/_pip\n}\n\nsha512sums=\"\n03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0  pip-26.2.1.tar.gz\n4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4  certifi-cacert-2026.10.23.patch\n\"\n"
+  },
+  "records": [
+    {
+      "bytes": 30650,
+      "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+      "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "privateReviewCopy": "references/00-collect_support.py.txt",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    {
+      "bytes": 4117,
+      "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+      "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+      "privateReviewCopy": "references/01-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "privateReviewCopy": "references/02-source-coverage.json.txt",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 2979,
+      "gitBlobID": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/APKBUILD",
+      "privateReviewCopy": "references/03-APKBUILD.txt",
+      "sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8"
+    },
+    {
+      "bytes": 6768,
+      "gitBlobID": "798b03b3b1d30c8dc3e1d2a97c48398693fc934f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/lexical-declarations.json",
+      "privateReviewCopy": "references/04-lexical-declarations.json.txt",
+      "sha256": "5aafa78487b25f2fda4b635babb48c7523e084cc293132fe6c01d4344d98bea2"
+    },
+    {
+      "bytes": 1340,
+      "gitBlobID": "81c88d10b62d1cc79bc64405567fb3366e261986",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/authenticated-source.json",
+      "privateReviewCopy": "references/05-authenticated-source.json.txt",
+      "sha256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9"
+    },
+    {
+      "bytes": 703,
+      "gitBlobID": "9223684d8bd9780ecb47f7a8ed527137f7f6e766",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/request.json",
+      "privateReviewCopy": "references/06-request.json.txt",
+      "sha256": "d01dcf07d4d62b55dfb9f1d64f5641ed156232f797611d75686603e610e0f698"
+    },
+    {
+      "bytes": 3697,
+      "gitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+      "privateReviewCopy": "references/07-APKBUILD.txt",
+      "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+    },
+    {
+      "bytes": 8152,
+      "gitBlobID": "a4f689e345c03faf925258eec7e5d360d199cf7a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/lexical-declarations.json",
+      "privateReviewCopy": "references/08-lexical-declarations.json.txt",
+      "sha256": "4797bd3679c65ff62b626c03e02069cb5f43901557b7796fcbe995c73aa451d5"
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+      "privateReviewCopy": "references/09-authenticated-source.json.txt",
+      "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+    },
+    {
+      "bytes": 704,
+      "gitBlobID": "7d3e1216b12c730968b91613df249c074609affa",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/request.json",
+      "privateReviewCopy": "references/10-request.json.txt",
+      "sha256": "1015feead81e64eea3eabe043153dcf7d1730f16ecd8d80951a0ed22c4643271"
+    },
+    {
+      "bytes": 13194,
+      "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+      "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+      "privateReviewCopy": "references/11-ledger-delta.json.txt",
+      "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+    },
+    {
+      "bytes": 13378,
+      "gitBlobID": "6fdfcabc8fe74d31bc486c28893e5b60588b9ba6",
+      "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+      "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+      "privateReviewCopy": "references/12-ledger-delta.json.txt",
+      "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+    },
+    {
+      "bytes": 8991,
+      "gitBlobID": "2b71c40e18c919ca5aa57af96e6aa43b357e3dbf",
+      "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+      "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+      "privateReviewCopy": "references/13-ledger-delta.json.txt",
+      "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+    },
+    {
+      "bytes": 3598,
+      "gitBlobID": "ca11b01b07fb9942c05b8ac68c84fca157320277",
+      "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+      "privateReviewCopy": "references/14-ledger-delta.json.txt",
+      "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+    },
+    {
+      "bytes": 9468,
+      "gitBlobID": "3459a8fd0ef315680c78126eb3e1230dd29e6643",
+      "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+      "privateReviewCopy": "references/15-ledger-delta.json.txt",
+      "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+    },
+    {
+      "bytes": 5331,
+      "gitBlobID": "53603fe61470c572a494a9805c035dbe70ede8d2",
+      "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+      "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+      "privateReviewCopy": "references/16-ledger-delta.json.txt",
+      "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+    },
+    {
+      "bytes": 1869,
+      "gitBlobID": "ef90b0f003863b68055c451b6a5475eb9d172dc6",
+      "gitCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+      "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+      "privateReviewCopy": "references/17-ledger-delta.json.txt",
+      "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+    }
+  ],
+  "referenceCount": 18,
+  "requestRecords": {
+    "npm": {
+      "authorizationOrCookiesSent": false,
+      "candidateOrder": 1,
+      "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "expectedPath": "community/npm/APKBUILD",
+      "method": "GET",
+      "number": 26,
+      "origin": "npm",
+      "redirectsAllowed": false,
+      "requestDeadlineSeconds": 20,
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Accept-Encoding": "identity",
+        "User-Agent": "Hanlin-source-custody/1"
+      },
+      "retries": 0,
+      "startedAtUTC": "2026-12-08T20:52:02.216194+00:00",
+      "startedMonotonic": 3.734861541,
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2FAPKBUILD?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+    },
+    "py3-pip": {
+      "authorizationOrCookiesSent": false,
+      "candidateOrder": 1,
+      "expectedAportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "expectedPath": "main/py3-pip/APKBUILD",
+      "method": "GET",
+      "number": 30,
+      "origin": "py3-pip",
+      "redirectsAllowed": false,
+      "requestDeadlineSeconds": 20,
+      "requestHeaders": {
+        "Accept": "application/json",
+        "Accept-Encoding": "identity",
+        "User-Agent": "Hanlin-source-custody/1"
+      },
+      "retries": 0,
+      "startedAtUTC": "2026-12-08T20:52:02.796827+00:00",
+      "startedMonotonic": 4.31549425,
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2FAPKBUILD?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+    }
+  },
+  "scope": "Exact immutable Git text references; no HTTP/archive/collector execution"
+}

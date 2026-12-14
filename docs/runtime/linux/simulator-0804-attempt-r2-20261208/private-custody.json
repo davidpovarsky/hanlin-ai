@@ -1,0 +1,14 @@
+{
+  "archiveOrReplicaOperation": "NOT_PERFORMED_BY_THIS_LANE",
+  "cacheLayoutDiagnosis": "Not yet performed at outcome freeze; any later read-only observation must be additive.",
+  "existingPrivateInputs": "Remain at the recorded original donor/asset/rootfs and actual R2 workspace paths; their existing staged/original SHA identities are retained in raw receipts.",
+  "generatedDependencyManifest": "Actual staged consumer Package.swift retained under its natural name; no Package.resolved exists or is fabricated.",
+  "innerWorkspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2",
+  "originalCacheRootfsFrameworkPayloadsCopiedToGit": false,
+  "outerWorkspace": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r2",
+  "schema": 1,
+  "scope": "Closed failed operation custody; root owns archival/replication.",
+  "textCopiedFromTerminalWorkspace": true,
+  "textFilesCopied": 48,
+  "workspaceOrDonorDeletedOrModifiedDuringCloseout": false
+}

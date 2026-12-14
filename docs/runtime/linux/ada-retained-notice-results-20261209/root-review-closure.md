@@ -1,0 +1,9 @@
+# Ada retained-archive custody accepted
+
+Root accepts one distinct Ada archive checksum tuple after reading the exact closed safe result and independent review. The existing source profile establishes its single original archive-row scope. The already accepted use-any-simdjson-version.patch is excluded without recount. The prior accepted authority is the HdrHistogram 237 receipt; this one additive acceptance composes 237 to 238, leaving 28 of 266 unresolved. No full 237 or 238 identity set or digest was reconstructed.
+
+Seven frozen safe result-peer files are retained byte-for-byte. They contain the 244-row member inventory and two exact notice texts, totaling 12,413 notice bytes. The independent peer verified 201 typed mappings, 14 derived mappings and 264 original numeric spans privately; the three safe elapsed lexemes are retained as exact strings. The distinct actual operation performed one local inspection of the previously retained recipe-SHA512-qualified archive and made zero GETs, redirects or retries. This intake repeats no collection, archive-body read/hash/parse, original source audit, runtime, authentication or test.
+
+Historical 237/29, the original Ada failed notice-selection result, R1 NO_DISPATCH, PENDING and NOT_RUN records remain unchanged. The raw archive, operational receipts, process/environment/argument records and readers remain private. Before/after saved file equality is not an exclusive-lease or no-intermediate-write assertion. PAX text does not authenticate a Git revision.
+
+The declared license expression is ( Apache-2.0 OR MIT ) AND CC0-1.0. Retaining LICENSE-APACHE and LICENSE-MIT does not establish complete license/notice coverage, build-input completeness or legal clearance. noticeInventoryComplete remains false. Complete corresponding source/notices, installed-binary correspondence, signatures, security, licensing and G0/G1/G6 remain open. No production dependency/provider or distribution is enabled.

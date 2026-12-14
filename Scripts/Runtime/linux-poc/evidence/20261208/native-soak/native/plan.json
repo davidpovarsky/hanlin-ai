@@ -1,0 +1,28 @@
+{
+  "build_jobs": 2,
+  "concurrency_sequence": [
+    1,
+    2,
+    4
+  ],
+  "cooldown_seconds": 2,
+  "full_source_rebuild": false,
+  "jit_enabled": false,
+  "max_process_rss_bytes": 805306368,
+  "minimum_host_free_disk_bytes": 2147483648,
+  "native_progress_deadline_seconds": 45,
+  "phase": "soak",
+  "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "rootfs_url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+  "scope": "standalone macOS host native-kernel POC; no production app linking",
+  "single_long_lived_runtime": true,
+  "soak_seconds": 1800,
+  "source": "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc",
+  "source_files_sha256": {
+    "Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+    "run_poc.py": "92ce511f6ce24c518698b8893e9f6a602ecc94d7633eb7d1f00d50b5cdbdad09"
+  },
+  "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334",
+  "workspace": "/Users/m1/builds/hanlin-linux-soak-ff770f81/native"
+}

@@ -1,0 +1,77 @@
+{
+  "asset_identity_reference": {
+    "package_commit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "package_release": "0.2.2026120804",
+    "private_asset_receipt_path": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/closed-assets.json",
+    "private_asset_receipt_sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+    "producer_commit": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+  },
+  "base_commit": "168998d42a5f3bc6a54a976c2570532851e07e13",
+  "confirmed_by_source_inspection": [
+    "Exact immutable original-0804 producer, source tree, package revision, manifest SHA, binary tag and two published comparison hashes move together.",
+    "Explicit original-0804 rejects absent, old or mismatched source profiles across stage receipts, local specifications, input staging, native recording and functional source receipts.",
+    "Default original-0801 preserves its fixed original producer/comparison pins and legacy absence only while source/run/payload guards remain required.",
+    "Workflow emits only the selected frozen source revision before official checkout, with all ten source-helper calls carrying profile and native executor selection.",
+    "Explicit local route skips the hosted Apple job; profile/Linux handoff receipts mark native NOT_RUN and do not assert native execution.",
+    "Local continuation retains separate authenticated local executor identity, official same-run artifact provenance and current source/container/receipt checks.",
+    "Focused validation step runs only on Linux guest matrix entry, uses set -euo pipefail, and includes .github/workflows in sparse checkout.",
+    "Original producer commands, exact Go version and hosted runner selections remain unchanged."
+  ],
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distribution_allowed": false,
+  "execution_counts_by_reviewer": {
+    "additional_asset_downloads_during_review": 0,
+    "builds": 0,
+    "guest_runs": 0,
+    "native_runs": 0,
+    "tests": 0
+  },
+  "final_review_commit": "7ca0b0d5c9409d6c299316ea196ece3e65bad3cc",
+  "final_source_files": [
+    {
+      "bytes": 75069,
+      "path": "Scripts/Runtime/swipterm-source-poc.py",
+      "sha256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc"
+    },
+    {
+      "bytes": 42939,
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha256": "d322b5afb666fff54364639411f3965e49247d209f5eff5786c737ae921b5c9b"
+    },
+    {
+      "bytes": 12788,
+      "path": "Scripts/Runtime/Tests/test_swipterm_source_profiles.py",
+      "sha256": "f1377f8b66b86e5df6b92454f8c99bd1cad6805e6f26fa5a088a5e42720f9d23"
+    },
+    {
+      "bytes": 35791,
+      "path": "Scripts/Runtime/Tests/test_linux_source_poc.py",
+      "sha256": "dd59eb1461bed48f05f9bed71b8ddabd1b11acfef71e21fa926a1b8015d6c625"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SOURCE_PROFILE_REVIEW_001",
+      "location": "Scripts/Runtime/swipterm-source-poc.py: record(), native verified-inputs guard",
+      "problem": "Initial code checked profile, execution and exact four input paths but omitted top-level verified-inputs.sourceRevision. Default original-0801 accepts legacy profile absence, so an otherwise matching legacy-shaped input record with a wrong producer revision was not rejected by this later guard.",
+      "resolution": "Final code explicitly requires inputs.sourceRevision == selected SOURCE before native BUILT. A focused negative test supplies a valid legacy-shaped staging record with original-0804 revision under original-0801 and asserts FAILED.",
+      "reviewer_executed_test": false,
+      "status": "RESOLVED_BY_SOURCE_INSPECTION",
+      "test": "ProfileControls.test_legacy_native_record_cannot_mask_changed_staged_source_revision"
+    }
+  ],
+  "initial_review_commit": "721fbe8ae797133bcff1d94e62ea88fabffb543b",
+  "limitations": [
+    "Scoped source review is not test execution or source-build completion.",
+    "Existing local provenance helper was reviewed by its separate owner; this review covered its profile-binding delta and surrounding calls.",
+    "No licensing, security, product, physical-device, performance or distribution admission follows from this review."
+  ],
+  "method": "Read-only inspection of immutable Git source, complete relevant diff, adjacent identity/staging/recording code, focused test source and workflow routing. No producer or test execution by reviewer.",
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "required_dispatch_prerequisite": "Root combined immutable head must include canonical rehearsal source/tests along with this final profile/workflow chain; author branch alone is not the combined dispatch artifact.",
+  "reviewed_at_utc": "2026-12-08T13:57:57.129411+00:00",
+  "reviewer": "/root/mac2_inventory",
+  "schema_version": 1,
+  "status": "NO_BLOCKING_FINDINGS_AFTER_TARGETED_FIX"
+}

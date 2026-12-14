@@ -1,0 +1,6 @@
+{"at":"2026-12-08T10:29:09Z","check":"jitless","enabled":false,"prepared":false,"status":"passed"}
+{"at":"2026-12-08T10:29:09Z","check":"rootfs","seconds":0.00082783399999999995,"status":"passed"}
+{"at":"2026-12-08T10:29:10Z","check":"native_boot","device_kind":"macOS_host_not_iOS","kernel_mode":"native","seconds":0.21206229200000001,"status":"passed"}
+{"all_ready_before_release":true,"at":"2026-12-08T10:29:10Z","check":"concurrent_process_barrier","count":8,"output":["CONCURRENT_0_OK\r\n","CONCURRENT_1_OK\r\n","CONCURRENT_2_OK\r\n","CONCURRENT_3_OK\r\n","CONCURRENT_4_OK\r\n","CONCURRENT_5_OK\r\n","CONCURRENT_6_OK\r\n","CONCURRENT_7_OK\r\n"],"scope":"one_native_runtime_eight_guest_processes","seconds":0.172808042,"status":"passed"}
+{"at":"2026-12-08T10:29:10Z","check":"shutdown","seconds":0.017455666000000002,"status":"passed"}
+{"at":"2026-12-08T10:29:10Z","check":"poc","g0":"blocked_external_license_model","g1":"incomplete_physical_device_and_rebuild","not_claimed":["Hanlin integration","iOS device acceptance","source rebuild reproducibility","performance comparison","separate stdout stderr","outbound network policy"],"status":"passed"}

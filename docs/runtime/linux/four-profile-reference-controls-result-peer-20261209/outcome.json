@@ -1,0 +1,336 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualCollectorAcceptance": false,
+    "distributionAllowed": false,
+    "futureGCPAcceptance": false,
+    "gatesRemainOpen": [
+      "G0",
+      "G1",
+      "G6"
+    ],
+    "historicalSourceNotRunAndPriorRefusalUnmodified": true,
+    "newArchiveCustodyRows": 0,
+    "productAcceptance": false,
+    "sourceCheckpointAcceptedRows": 237,
+    "sourceCheckpointUnresolvedRows": 29,
+    "totalLedgerRows": 266,
+    "transportOrParserAcceptanceAdded": false
+  },
+  "admission": {
+    "authorizedOnce": true,
+    "currentResourceOrFutureAdmissionClaim": false,
+    "dispatchStatus": "ADMITTED",
+    "externalSentinelSeconds": 210,
+    "oldCommitmentNotReused": true,
+    "priorRefusalPreserved": {
+      "firstActualNeverDispatched": true,
+      "sha256": "83b853e4fcc9d53bd6968f08d472dbb84301d0391c4bd6fdc6d063e2238e65da"
+    },
+    "rootAdmissionIdentity": {
+      "bytes": 2883,
+      "sha256": "d3f9f2a9e93db97867c4b49b1ffaebe7c0440bb871b08f02157e5344d6df889b"
+    },
+    "rootStatus": "AUTHORIZED_FOR_ONE_OFFLINE_REFERENCE_CONTROL"
+  },
+  "cases": [
+    {
+      "REPOOverrideMatchesFrozenPlan": true,
+      "afterCheckFailure": null,
+      "authenticatorCalled": true,
+      "beforeAfterEqual": true,
+      "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+      "elapsedSecondsOriginalToken": "0.324404708",
+      "expectedOriginalSummaryMatched": true,
+      "frozenSourceInputs": [
+        {
+          "bytes": 38240,
+          "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0",
+          "name": "collect_ada_source.py",
+          "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+        },
+        {
+          "bytes": 9254,
+          "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65",
+          "name": "plan.json",
+          "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+        },
+        {
+          "bytes": 2697,
+          "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091",
+          "name": "reference-bindings.json",
+          "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+        }
+      ],
+      "originalReferenceGitCalls": 14,
+      "profile": "ada",
+      "rawIdentity": {
+        "bytes": 4645,
+        "gitBlobID": "dd84a700da299334022d7d05686298f188be32cd",
+        "sha256": "62148c6ee8c8be00c7a12f35c74a2d1434be1cdeee6d32cce46955d10f8610a0"
+      },
+      "referenceDocuments": 7,
+      "selectedArchiveFilename": "ada-4.1.1.tar.gz",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "wholeChecksumUniverseCount": 2,
+      "worktreeCleanAfter": true,
+      "worktreeCleanBefore": true
+    },
+    {
+      "REPOOverrideMatchesFrozenPlan": true,
+      "afterCheckFailure": null,
+      "authenticatorCalled": true,
+      "beforeAfterEqual": true,
+      "commit": "75614663812151d0a7681b54835ed4534276045a",
+      "elapsedSecondsOriginalToken": "0.299097792",
+      "expectedOriginalSummaryMatched": true,
+      "frozenSourceInputs": [
+        {
+          "bytes": 38085,
+          "gitBlobID": "103e462712e69939c65f8f9a3fe4096dd53d110d",
+          "name": "collect_simdjson_source.py",
+          "sha256": "aaa3688d4cc9670d4cd328799ee167680bac34111060227da6768a5535e54b4a"
+        },
+        {
+          "bytes": 8109,
+          "gitBlobID": "96e95bd681b66cfb344d355b6c85fd3c51daecf8",
+          "name": "plan.json",
+          "sha256": "f1b1424c41be777de1dddcab0d0c657c9a277db0b2fa720e3352443c7136933f"
+        },
+        {
+          "bytes": 2732,
+          "gitBlobID": "a910c46cb3496b288638b5517037d3066c8a3bd2",
+          "name": "reference-bindings.json",
+          "sha256": "05cd08223d91c070c9c995a25b5586afe8a1159e7a41d243fa4786771cc26bfc"
+        }
+      ],
+      "originalReferenceGitCalls": 14,
+      "profile": "simdjson",
+      "rawIdentity": {
+        "bytes": 4459,
+        "gitBlobID": "63ea1f6750f03d4478463e49c15245889a329099",
+        "sha256": "68e59fe5f39f277aa7f82230cc14414a60cfe47a687f8802775b9ba1f80c457a"
+      },
+      "referenceDocuments": 7,
+      "selectedArchiveFilename": "simdjson-5.2.0.tar.gz",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "wholeChecksumUniverseCount": 1,
+      "worktreeCleanAfter": true,
+      "worktreeCleanBefore": true
+    },
+    {
+      "REPOOverrideMatchesFrozenPlan": true,
+      "afterCheckFailure": null,
+      "authenticatorCalled": true,
+      "beforeAfterEqual": true,
+      "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+      "elapsedSecondsOriginalToken": "0.271156708",
+      "expectedOriginalSummaryMatched": true,
+      "frozenSourceInputs": [
+        {
+          "bytes": 38059,
+          "gitBlobID": "57606add4c78d71cb6abacb1553bd2321a2a5dca",
+          "name": "collect_simdutf_source.py",
+          "sha256": "79cfa9c3f0fc4c9e225611d531b59dccfc556532cb4e58687a07629d9f9600e8"
+        },
+        {
+          "bytes": 8087,
+          "gitBlobID": "0ab2fd413b81be78bb7036bbf971e8739388a32a",
+          "name": "plan.json",
+          "sha256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591"
+        },
+        {
+          "bytes": 2725,
+          "gitBlobID": "be3e572633c56792ac42dc8c5c0271246640efe3",
+          "name": "reference-bindings.json",
+          "sha256": "6cf78ee66b3f09884ae857b9cd8fc9bc6f06fd3f159f270bd62b43a59e670c70"
+        }
+      ],
+      "originalReferenceGitCalls": 14,
+      "profile": "simdutf",
+      "rawIdentity": {
+        "bytes": 4444,
+        "gitBlobID": "874dec599605a962d36605fe8a62af06c771fc6f",
+        "sha256": "ae37dc1249b4372eabae8c90fb4b8a17edcfa9d4b73a97a665fb5b6a2d0e9f9b"
+      },
+      "referenceDocuments": 7,
+      "selectedArchiveFilename": "simdutf-9.4.0.tar.gz",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "wholeChecksumUniverseCount": 1,
+      "worktreeCleanAfter": true,
+      "worktreeCleanBefore": true
+    },
+    {
+      "REPOOverrideMatchesFrozenPlan": true,
+      "afterCheckFailure": null,
+      "authenticatorCalled": true,
+      "beforeAfterEqual": true,
+      "commit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "elapsedSecondsOriginalToken": "0.290774917",
+      "expectedOriginalSummaryMatched": true,
+      "frozenSourceInputs": [
+        {
+          "bytes": 38004,
+          "gitBlobID": "d2e9c7eb7062dd92ae0424d3132c5662eebd8690",
+          "name": "collect_xz_source.py",
+          "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+        },
+        {
+          "bytes": 8088,
+          "gitBlobID": "19fa05cbb15fe96969338b6561e7dce245007af6",
+          "name": "plan.json",
+          "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+        },
+        {
+          "bytes": 2690,
+          "gitBlobID": "bf6362300f85a20eda2519814944dfa35e22779f",
+          "name": "reference-bindings.json",
+          "sha256": "ad674bfd2710152629e4c0ff99deeeff9247002ede1799b7ead29cba9a847a61"
+        }
+      ],
+      "originalReferenceGitCalls": 14,
+      "profile": "xz",
+      "rawIdentity": {
+        "bytes": 4468,
+        "gitBlobID": "a44b2a1586776199f3926162cf121b894a767939",
+        "sha256": "242cc8aeb56747ac6911073f189354316b3c14836e8ccce46a0b97083797e21d"
+      },
+      "referenceDocuments": 7,
+      "selectedArchiveFilename": "xz-5.8.5.tar.gz",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "wholeChecksumUniverseCount": 1,
+      "worktreeCleanAfter": true,
+      "worktreeCleanBefore": true
+    }
+  ],
+  "deadlineScope": {
+    "KILLGraceSeconds": 2,
+    "TERMGraceSeconds": 5,
+    "childWaitAndCleanupBudgetSeconds": 127,
+    "harnessCloseoutSeconds": 30,
+    "harnessTotalSeconds": 120,
+    "harnessWorkSeconds": 90,
+    "metadataSamplingAndPhysicalClosureAreOutsideChildWaitBudget": true,
+    "outerWaitSeconds": 120
+  },
+  "harness": {
+    "actualHTTPRequests": 0,
+    "archiveBodiesRead": 0,
+    "archiveInspectorCalls": 0,
+    "authenticatorCalls": 4,
+    "collectCalls": 0,
+    "countsAreCallsNotDistinctReferenceDocumentCount": true,
+    "deniedProcessAttempts": 0,
+    "elapsedSecondsOriginalToken": "1.1882962080000001",
+    "firstFailure": null,
+    "gitCalls": 96,
+    "mainCalls": 0,
+    "networkAttempts": 0,
+    "onlyCollectorGlobalOverridden": "REPO",
+    "originalReferenceBytesModified": false,
+    "originalReferenceGitCalls": 56,
+    "passedPositiveChecks": 4,
+    "requestedPositiveChecks": 4,
+    "sourceCheckpointGitCalls": 40,
+    "sourceRecipeAuthenticationMocked": false,
+    "status": "ALL_FOUR_REAL_ORIGINAL_REFERENCES_AUTHENTICATED_OFFLINE"
+  },
+  "outer": {
+    "childWaitAndCleanupElapsedSecondsOriginalToken": "1.4311207089999998",
+    "elapsedSecondsOriginalToken": "3.5149966249999998",
+    "firstOuterFailure": null,
+    "normalLeaderReaped": true,
+    "ownedProcessScopeClosed": true,
+    "returncode": 0,
+    "signalsSentCount": 0,
+    "status": "PASS_ORIGINAL_REFERENCE_CONTROLS_ONLY",
+    "timedOut": false
+  },
+  "recordedCleanup": {
+    "arbitraryDescendantOrServiceClearanceClaim": false,
+    "normalLeaderReaped": true,
+    "observations": [
+      {
+        "leaderAbsent": true,
+        "ownedProcessGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "ownedProcessGroupAbsent": true
+      }
+    ],
+    "observationsCount": 2,
+    "scope": "Two observations of only the saved child leader PID and owned process group; no arbitrary descendant-clearance claim",
+    "temporaryRootEmpty": true,
+    "temporaryRootWasNotAddedToFrozenChildEnvironment": true
+  },
+  "reviewer": {
+    "operationReplay": false,
+    "targetImportsTestsRequestsArchiveOrResourceProcessObservations": 0
+  },
+  "schema": 1,
+  "scope": "MAC_OFFLINE_ORIGINAL_REFERENCE_AUTHENTICATION_ONLY",
+  "sourceBindings": {
+    "closedOuterSourcePeerIdentity": {
+      "bytes": 17248,
+      "sha256": "caec3b737126429a1f4333cda47c2434888e2c7de28978039ab7f524b9bfbc3f"
+    },
+    "exactInvocationSHA256": "c5d14a63671e2cdfe0dcfd160f8bf6ee65909856ff9769dc4b386940625424a9",
+    "harnessPlanSHA256": "a4399bf61ecf8916c97779e40f9343cccc8e45468734df25defbb97551b7cea0",
+    "harnessSHA256": "08594cfbe47696b73cf50b9f07aa749ca7159e1a48898747d7121e8368725616",
+    "nineOuterBeforeAfterInputRowsEqual": true,
+    "outerFrozenInputsBefore": [
+      {
+        "bytes": 3266,
+        "role": "README.md",
+        "sha256": "3fe3c9ccabf4f74d484652b2e97fd874dbdd32cd74f9d9d08673fc39b97fdd4e"
+      },
+      {
+        "bytes": 1895,
+        "role": "exact-invocation.json",
+        "sha256": "c5d14a63671e2cdfe0dcfd160f8bf6ee65909856ff9769dc4b386940625424a9"
+      },
+      {
+        "bytes": 3780,
+        "role": "freeze.json",
+        "sha256": "d516934a75173a08730e491575a92bd5165d6d2923694b845f3b24a8b80a2f65"
+      },
+      {
+        "bytes": 1222,
+        "role": "manifest.json",
+        "sha256": "bdaa0226172a940788eb2f49b2cd56b0d886882c483a6f94b61e3836a1e270d5"
+      },
+      {
+        "bytes": 22209,
+        "role": "offline-authentication-controls.py",
+        "sha256": "08594cfbe47696b73cf50b9f07aa749ca7159e1a48898747d7121e8368725616"
+      },
+      {
+        "bytes": 25450,
+        "role": "peer/four-profile-reference-controls-source-review.json",
+        "sha256": "3e422d3aa6e95c0f6f80f1f439f341e6b49dbd07dcab82e3e35855ca52b52c16"
+      },
+      {
+        "bytes": 304,
+        "role": "peer/manifest.json",
+        "sha256": "6dfa109ca14f475363c7814d1b11f9d4d1aa9984bc6d1138d0ed81f5adb45678"
+      },
+      {
+        "bytes": 34851,
+        "role": "plan.json",
+        "sha256": "a4399bf61ecf8916c97779e40f9343cccc8e45468734df25defbb97551b7cea0"
+      },
+      {
+        "bytes": 3689,
+        "role": "source-preparation.json",
+        "sha256": "04d04ddacc2d71dc1832891b42204607bdff0d9abf8ff1b825521858d0c17190"
+      }
+    ],
+    "outerPlanSHA256": "0ff83e17516828d7554e9aacac44cf823dc3bb1917631a3550779ccd8c2b4f54",
+    "runnerSHA256": "cb0a8214f9e268430405e36a166cb6059fd44a340d08821e0297211d754ebf79",
+    "sourcePeerSHA256": "3e422d3aa6e95c0f6f80f1f439f341e6b49dbd07dcab82e3e35855ca52b52c16",
+    "twelveSourceFileRowsEqualFrozenPlan": true
+  }
+}

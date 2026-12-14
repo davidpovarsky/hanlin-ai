@@ -1,0 +1,33 @@
+{
+  "actualOperationsRepresented": 2,
+  "d01BlockedSourceHistoryPreservedByCanonicalSourceReference": true,
+  "noAutomaticRetryClaimFromPreflightFailure": true,
+  "originalFailedPreflight": {
+    "actualCollectorOrOuterInvocations": 0,
+    "actualFrozenOrder": [
+      "bash9",
+      "readline3"
+    ],
+    "classification": "ROOT_PREFLIGHT_COMPOSITION_ORDER_ASSERTION",
+    "failedExpectedOrder": [
+      "readline3",
+      "readline3"
+    ],
+    "firstFailureBeforeOutputOrCapacityChecks": true,
+    "privateClosure": {
+      "bytes": 735,
+      "classification": "PRIVATE_ROOT_PREFLIGHT_HISTORY_OR_SOURCE",
+      "id": "shared/preflight-history/readline3-attempt1/closure.json",
+      "sha256": "0c32ca31341d693ec3dac163638af0a1ec1bb1831319b0f91d8b967c6653e5a7"
+    },
+    "recordedUTC": "2026-12-09T06:12:38.118194+00:00",
+    "requests": 0,
+    "sourceAndPlanUnchanged": true
+  },
+  "preparationAndAuthorizationNOT_RUNOrNOT_YET_EXECUTEDLabelsRemainHistorical": true,
+  "schema": 1,
+  "successfulOriginalOperationCountByProfile": {
+    "bash9": 1,
+    "readline3": 1
+  }
+}

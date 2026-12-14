@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "PREPARED_NOT_ENTERED",
+  "created_at": "2026-12-13T06:22:34.075535+00:00",
+  "archive": {
+    "name": "prepared-continuations.zip",
+    "bytes": 451579,
+    "sha256": "9e6d545a49ce6f330e6a3f47b8e056fbfafa305bf96e500e11eeb03bbd85045c"
+  },
+  "manifest": {
+    "name": "MANIFEST.json",
+    "bytes": 28215,
+    "sha256": "5332593391f47db7c7ac3de907947b23031a0e776e795d9f74501287ba72df8a"
+  },
+  "readme": {
+    "name": "README.md",
+    "bytes": 5317,
+    "sha256": "002a4621477d0faabccf536c3040c996fe40dd8bf5d2fa1c6583ca57bc7a9fde"
+  },
+  "publication_map": {
+    "name": "publication-map.json",
+    "bytes": 1104,
+    "sha256": "e7132f1deacb53156f5644c8aceaf0aa77faa3a0b8cf30295db55abf80d95bc2"
+  },
+  "source_file_count": 63,
+  "archive_entry_count": 66,
+  "uncompressed_original_source_and_evidence_bytes": 1528649,
+  "all_entries_exact_size_sha_readback": true,
+  "original_sources_unchanged_after_pack": true,
+  "missing_accepted_local_files": [],
+  "excluded_actual_admission_or_composed_files_count": 4,
+  "external_native_environment_files_not_materialized_or_probed": 17,
+  "credential_or_auth_session_store_included": false,
+  "recognizable_credential_literal_scan_hits": [],
+  "capacity_before": {
+    "workspace_free_bytes": 565080064,
+    "memavailable_raw": [
+      "MemAvailable:    5889364 kB"
+    ],
+    "maximum_new_owned_pack_bytes": 33554432
+  },
+  "pack_and_readback_seconds": 0.11088204300176585,
+  "new_tests_or_runtime_executions": 0,
+  "remote_upload_performed": false,
+  "later_admission_owner": "Matan",
+  "readonly_file_mode": "0444 after successful readback; hash binding defines frozen content, no universal filesystem immutability claim"
+}

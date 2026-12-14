@@ -1,0 +1,21 @@
+{
+  "url": "https://security.alpinelinux.org/branch/3.25-community",
+  "method": "HEAD",
+  "reason": "Determine header-reported size after bounded JSON-LD fetch failed; no response body fetched",
+  "started_at": "2026-12-08T12:13:33.428663+00:00",
+  "request_headers": {
+    "Accept": "application/ld+json",
+    "Accept-Encoding": "identity"
+  },
+  "http_status": 200,
+  "final_url": "https://security.alpinelinux.org/branch/3.25-community",
+  "headers": {
+    "Content-Length": "32506020",
+    "Content-Type": "application/json",
+    "Date": "Tue, 08 Dec 2026 12:13:50 GMT",
+    "Connection": "close"
+  },
+  "status": "HEADERS_ONLY",
+  "body_fetched": false,
+  "finished_at": "2026-12-08T12:13:50.140754+00:00"
+}

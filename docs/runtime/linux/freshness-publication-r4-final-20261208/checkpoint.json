@@ -1,0 +1,47 @@
+{
+  "allEightOriginalContractsEqualBetweenMaintainedRefs": true,
+  "assessedRoot": "7af662dcaf9eda324141db783be57fc29fee8f90",
+  "closedUTC": "2026-12-08T23:54:06.404523+00:00",
+  "completeWholeRepositoryEquivalenceClaimed": false,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "coordination": {
+    "bytes": 9845,
+    "path": "coordination-public.json",
+    "sha256": "def49dcd3c0da8befac0ddf72a449b05020cd3d82332653d8b62b1dbf7e4d85c"
+  },
+  "distributionAllowed": false,
+  "fetchScope": "Exact MiniApps commit into new owned observation ref only, no FETCH_HEAD/tag/owner-head writes.",
+  "fourProfileSourceFreezeUnchanged": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+  "freshHeartbeatObservationUTC": "2026-12-08T23:49:57.440634+00:00",
+  "freshRefObservationUTC": "2026-12-08T23:49:54.600734+00:00",
+  "knownFourNodeHostDeltasStillDistinctFromApp160": true,
+  "knownNodeHostDeltaSincePreviousCheckpoint": false,
+  "miniAppsIncrementalPaths": 76,
+  "miniAppsIncrementalSourcePaths": 7,
+  "nativeBuildTestOrPhysicalDeviceActions": 0,
+  "newExactPathOverlapObserved": false,
+  "observedFetchCount": 1,
+  "otherOwnerEvidenceTransferred": false,
+  "ownerRefsMovedOrCheckedOut": false,
+  "physicalDeviceAcceptance": false,
+  "previousCheckpoint": "b15114104b981f10e1e06caee8edd7adfdbebd0e",
+  "rawHeartbeatOrInboxPublished": false,
+  "releaseIntegrationRefChanged": false,
+  "reusedOfficialMetadata": {
+    "GETsRepeated": 0,
+    "actualOriginalCaptureUTC": "2026-12-08T23:42:19.821027+00:00",
+    "bytes": 5135,
+    "path": "reused-current-metadata.json",
+    "sha256": "6d1120853aec6275fc1b294ef9cebf1d34e5286847cd6e39228271268535b3fe"
+  },
+  "reviewer": "/root/mac2_inventory",
+  "rootOwnsPublicationAndAnyNewDispatch": true,
+  "rootProtectedProductObjectsEqualApp160": true,
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "sourceComparison": {
+    "bytes": 23154,
+    "path": "source-comparison.json",
+    "sha256": "175e8e256d6bde8c5158765ee8a5b45e11f307e4b871e6d30ae602c056d9cd4e"
+  }
+}

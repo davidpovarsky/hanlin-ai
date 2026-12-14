@@ -1,0 +1,96 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualDestinationsProbedOrCreated": false,
+  "assignedFinalLiteralReview": "PENDING",
+  "otherDeclaredInputsExcluded": 1,
+  "outerGitChecksCount": 2,
+  "outerReadFileInputsCount": 4,
+  "outerReadInputsMeaning": "Four files: collector, plan, source review and source delta. Two Git checks: exact HEAD and clean status. These are source requirements, not observations of GCP staging.",
+  "pendingPredecessorOuter": {
+    "bytes": 4474,
+    "gitBlobID": "75a5bb27f943f1a817d0a996366ece8a4bab37a6",
+    "sha256": "80e87d604b35df715b486a8ac9767b221a6b80f9bf4ce3971ca14d0e722197d7"
+  },
+  "privateLiteralDelta": {
+    "bytes": 2248,
+    "gitBlobID": "80400ff218f3ed94db9288515a64ba019b77a38b",
+    "sha256": "29871cb554c3d980c8cba3067f8d3ded128e61b84925be26f68b23112a6a480e"
+  },
+  "privateOuter": {
+    "bytes": 4484,
+    "gitBlobID": "cf4cfc5fbe443efda4ec92a0213c523f33870e21",
+    "sha256": "72af30d446b07d2ad4c7961a3241be296b917a1991bb8558f7ebd34d68ca95d1"
+  },
+  "profile": "zstd",
+  "profileSourceReview": {
+    "bytes": 26952,
+    "copiedHere": false,
+    "filename": "zstd-gcp-source-review.json",
+    "futureGCPTargetUnchangedAndNotStaged": true,
+    "manifestSHA256": "d770e669ce6970e44b3c98125823b85bbac9e485e387d03e895a236392b516d8",
+    "reviewIsSourceOnlyNotExecutionAuthorization": true,
+    "sha256": "33ed4f7ae5e9fe9806a7bd46f0432b6167f35ad7c4835d46d5adaa0d3d3e40c4",
+    "state": "CLOSED_INDEPENDENT_SOURCE_PEER"
+  },
+  "profileWholeChecksumUniverseRows": 2,
+  "runtimeEntryInputCount": 3,
+  "runtimeEntryInputNames": [
+    "collect_zstd_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "schema": 1,
+  "selectedArchiveRows": 1,
+  "sourceCommit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+  "sourceFiles": {
+    "collect_zstd_source.py": {
+      "bytes": 38557,
+      "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+      "gitBlobID": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129",
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152"
+    },
+    "collector-delta.patch": {
+      "bytes": 14452,
+      "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+      "gitBlobID": "de22eb80e785cd68117e9cdf375bc771630e4f81",
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collector-delta.patch",
+      "sha256": "e17062525c60b7f676b43c4c122ff332878ce032275d271d348e46394bbc299e"
+    },
+    "plan.json": {
+      "bytes": 9085,
+      "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+      "gitBlobID": "f1471a4112c27e10993c649353fa2f730adcc090",
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+      "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf"
+    },
+    "reference-bindings.json": {
+      "bytes": 2703,
+      "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+      "gitBlobID": "1fb1aacee4e75669f7ae438f42db9f18ef878c20",
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/reference-bindings.json",
+      "sha256": "532b78a64035155c7a8c1a45e445512dae645b665398cf1775d4a16a93e08091"
+    }
+  },
+  "sourceFreeze": {
+    "bytes": 5724,
+    "gitBlobID": "1bad3e2bde20bd429cbf0fcc0a86fc2d86677774",
+    "sha256": "e269fabce61134aa031d809e5eadf260a74722b3da0f8591c202451fd5db1db7"
+  },
+  "sourceManifest": {
+    "bytes": 2932,
+    "gitBlobID": "7e8f80f1b03b8ac3d56f0f8835e9a3d3a3597cd1",
+    "sha256": "7d064aa01d01fad73343e78a38b341c50ff7e3fbb31d4ac7f514dcf8c60f95cb"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/zstd-gcp-source-20261209",
+  "sourceReviewTargetSameLiteralAsPending": true,
+  "sourceWorktreeChanged": false,
+  "structuralSourceReview": {
+    "bytes": 16550,
+    "copiedHere": false,
+    "manifestSHA256": "e488ca58f623d89a6d779183147a9a27d4274c769d83c2ad9fb49f46e9de268f",
+    "scope": "Independent structural review of exact preserved pending outers. This new successor still needs the assigned final two-site binding review.",
+    "sha256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+  }
+}

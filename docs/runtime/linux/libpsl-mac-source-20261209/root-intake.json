@@ -1,0 +1,268 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 2617,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "bf0a8ec269b392a3e0ce799c4fa2599df9109581"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/README.md",
+      "sha256": "df0fe1dd7359caac640119b71e1eb4bb67653ebcea666d4ac71b2cf25d7a3156"
+    },
+    {
+      "bytes": 30884,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "d12038fe633b008a9338f36f1866743e4ec43bdd"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/collect_libpsl_source.py",
+      "sha256": "ad2b56857beb26dc9fe35f0531c021874e18ddcd790d90a1b4b9dd64d4286146"
+    },
+    {
+      "bytes": 13712,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "00c82276462a14841200979892ed3e831e22f53f"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/collector-delta.patch",
+      "sha256": "29011e86663cf23022828902a684163083ef3fd22014bdaed33dbc72dff52455"
+    },
+    {
+      "bytes": 1264,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "c40fb36185e79ab53350e0697221a13a187baf3d"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/fixed-source-policy.json",
+      "sha256": "130ea40db8a00ff27bdd3a29862b7c0c7285e83cf339912b1d25df5609712396"
+    },
+    {
+      "bytes": 1587,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "4c06f87e19cedcb667039aa2c3946cda4aad5bc1"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/historical-metadata.json",
+      "sha256": "88f76a78f6ccb9404461a12651307d61b810ea0ff980a8b543dcfeb22044ebb6"
+    },
+    {
+      "bytes": 2569,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "2390609cf26d29265947e74a791b4bf08dda8a30"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/manifest.json",
+      "sha256": "da967ffcc3792e234281e87bc7205480942a80decf479e3af06f71c1b6e6723a"
+    },
+    {
+      "bytes": 7481,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "f3e1933f72b10be1411b12877e575f5f8710044d"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/plan.json",
+      "sha256": "e183adf4a6603de77a40fb0915277af47653d96d89eb260fe36fa63ffad3e101"
+    },
+    {
+      "bytes": 2672,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "79c5a7af5443afc6a26381ede1c75eaac1f23997"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/reference-bindings.json",
+      "sha256": "8c6465f7b2b11bd47ee2d3aa44f3912bf511e26b776ff2f973bbbaa003c5027d"
+    },
+    {
+      "bytes": 5707,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "d323faf5788ae0c60aef402b69214de48ec3fe6a"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/reuse-analysis.json",
+      "sha256": "4faf83870e87b3ab155ab8f6e600320111bda6496474ca85246848be9598d600"
+    },
+    {
+      "bytes": 3032,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "5987e2262f5938f68e78f378d8600e8b82965a51"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/source-bindings.json",
+      "sha256": "f847661766f8831db4dea8c7b9f3bf65fa546170d7c78e74672e60fc4ebcfd0c"
+    },
+    {
+      "bytes": 3441,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "7152f8b3800180ae928113979e414ca18236578b"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/source-scope.json",
+      "sha256": "4129a560a15f6d7b1c3372d48e3b6fd87229f216f626f161a63ae48d57ea5974"
+    },
+    {
+      "bytes": 12090,
+      "origin": {
+        "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "gitBlobID": "f003b0f2f240e9d61f711faa51b19e843031090c"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/template-delta.patch",
+      "sha256": "f257652a8277594d6b8125503c5628f44ea929ef6df17b835b3060081825814a"
+    },
+    {
+      "bytes": 19456,
+      "origin": {
+        "safeIndependentResultReview": "libpsl-mac-source-review.json"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/independent-review/libpsl-mac-source-review.json",
+      "sha256": "c17831e61da27ca7be3ba476ce34c0b28a6aa3ca140d9f81dfde008f7cd8c7f8"
+    },
+    {
+      "bytes": 295,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/independent-review/manifest.json",
+      "sha256": "505d628a76fa71a0f5164d7baac65260dc26d2e9f36a4b711a370e9548087d28"
+    },
+    {
+      "bytes": 1459,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/execution-boundaries.json",
+      "sha256": "2a9f992c402ff0ce3d4691150e8d26a96328d6c8a36c5dcbbb9313f7411e2be8"
+    },
+    {
+      "bytes": 1730,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/literal-change-summary.json",
+      "sha256": "19f0e59b04dbeac959236e8e41e0a80adc8bf3fac4240c8be3fdf0ff7bcf881c"
+    },
+    {
+      "bytes": 1192,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/manifest.json",
+      "sha256": "aa467bb1e6435f2d60efa8257bbd7355af13f5db68094ca97eae085ece5d295e"
+    },
+    {
+      "bytes": 3108,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/original-reuse.json",
+      "sha256": "ef3b1d8b7c311097ce713632903efe02ecab2ff189c6bc8f8053030716f96578"
+    },
+    {
+      "bytes": 1194,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/preparation.json",
+      "sha256": "231c358d24a550acb1e1dd501343606125239e3ce087a5e4fec0d3c4b74b15f4"
+    },
+    {
+      "bytes": 705,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/privacy-boundary.json",
+      "sha256": "b5da1cafb31ff7c3db21b3a9b2e01c0bb1798fc78108afe812af25b174bbffd0"
+    },
+    {
+      "bytes": 1820,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/README.md",
+      "sha256": "6534a0cdc2b0b177ef133c8a67b66bc0226489bef14e0e59ef1cfe7456660f14"
+    },
+    {
+      "bytes": 2000,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-source/source-bindings.json",
+      "sha256": "60592c565b928efa158ea2e33071c58da14fbce821b249e8b2154f3c833c8397"
+    },
+    {
+      "bytes": 8586,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-independent-review/libpsl-mac-outer-source-review.json",
+      "sha256": "0f6a7ca42dbb499e5583118940f791f5ce362223a052754598064de21c74ea11"
+    },
+    {
+      "bytes": 288,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/libpsl-mac-source-20261209/mac-outer-independent-review/manifest.json",
+      "sha256": "922dbdab6ceb80a36087bc91e52b9c48ea519e192272e61348ff38debe3c465c"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "c17831e61da27ca7be3ba476ce34c0b28a6aa3ca140d9f81dfde008f7cd8c7f8",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "6bf5b2aa131c5ff7bfb5b556372d10db4afb5166",
+  "payloadBytes": 128889,
+  "payloadFiles": 24,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T18:47:40.304506+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualResourceAdmissionGranted": false,
+    "actualStatus": "NOT_RUN",
+    "archiveRootBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "newCustodyRows": 0,
+    "originalBuilddirDeclarations": [],
+    "originalProcessSuffixBytes": 1530,
+    "originalProcessSuffixSHA256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba",
+    "originalQualifiedMapRootCandidate": null,
+    "originalSingleGET200Only": true,
+    "outerChangedStringSites": 13,
+    "outerLiteralClasses": 12,
+    "outerPeerSHA256": "0f6a7ca42dbb499e5583118940f791f5ce362223a052754598064de21c74ea11",
+    "outerSourceSHA256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3",
+    "outerUnchangedNonStringConstants": 24,
+    "positiveMacReferenceAuthentication": "NOT_RUN_FOR_THIS_PROFILE",
+    "redirects": 0,
+    "retries": 0,
+    "rootArchiveFloorGiB": 18,
+    "rootSemanticReviewClosed": true,
+    "scope": "Source and safe closed source/outer reviews only",
+    "sourceAuthenticatorSpecializationExplicit": true,
+    "sourceCommit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+    "sourcePeerSHA256": "c17831e61da27ca7be3ba476ce34c0b28a6aa3ca140d9f81dfde008f7cd8c7f8",
+    "unchangedHelperOrClassDefinitions": 14,
+    "wholeChecksumUniverseRows": 1
+  },
+  "schema": 1,
+  "sourceCommit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+  "sourceDirectParent": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+  "sourceFiles": 12,
+  "status": "ROOT_RETAINED_LIBPSL_MAC_SOURCE_AND_CLOSED_OUTER_REVIEWS_ACTUAL_NOT_RUN",
+  "unresolved": 29
+}

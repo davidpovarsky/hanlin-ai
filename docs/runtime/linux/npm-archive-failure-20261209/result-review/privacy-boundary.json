@@ -1,0 +1,35 @@
+{
+  "acceptance": {
+    "distribution": false,
+    "legal": false,
+    "product": false,
+    "security": false,
+    "sourceCustody": false
+  },
+  "archive": "Not read or reparsed; only saved identity equality is reported.",
+  "originalPublicLicenseTexts": "Remain in the immutable author result; not duplicated by the peer.",
+  "privateOnly": [
+    "Original raw HTTP headers and request metadata",
+    "Campaign marker",
+    "Process and job identifiers",
+    "Runtime command arguments and environment values",
+    "Raw terminal and supervisor records",
+    "Host paths and toolchain observations",
+    "Reviewer readers, raw tool results and failure tracebacks"
+  ],
+  "projectionException": {
+    "allowedFields": [
+      "duration_s",
+      "exit_code",
+      "finished_at",
+      "output_truncated",
+      "started_at",
+      "status",
+      "timeout_s"
+    ],
+    "logicalField": "dispatch/terminal-projection.json:/job",
+    "otherFieldsAllowed": false
+  },
+  "safePeerFiles": "Explicit summaries, logical checks and cryptographic identities only.",
+  "schema": 1
+}

@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-08",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "reporter": "[SUBAGENT] /root/upstream_gate",
+  "asana": {
+    "master": "1221274717260888",
+    "gate": "1221274730156742",
+    "original_poc": "1220546608369952"
+  },
+  "hanlin_base_revision": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "gate_state": {
+    "G0": {
+      "status": "NOT_ACCEPTED",
+      "reason": "Documented combined distribution, transitive licensing, native-kernel compatibility and app-specific Apple requirements unresolved"
+    },
+    "G1": {
+      "status": "NOT_ACCEPTED",
+      "reason": "Actual macOS binary-backed scoped POC exists; original producer reconstruction and physical-device acceptance still separate outstanding obligations"
+    }
+  },
+  "source": {
+    "repository": "https://github.com/swipt-automation/SwiptermKit",
+    "observed_main": "fa890771f27f9d64760afdaa8b8926522be621ea",
+    "package_tag": "0.2.2026120801",
+    "package_revision": "3ddefa0506f162e45c7191497f959726c9530334",
+    "binary_tag": "binary.2efe5362f42b",
+    "binary_producer_revision": "05619decd1b7af167232d589cbd9081931d2ad51",
+    "recomputed_guest_tag": "guest.919cf88c6f1b",
+    "recomputed_kernel_tag": "kernel.72b4d3a7325d",
+    "upstream_modified": false,
+    "detached_fork_created": false,
+    "production_linked": false
+  },
+  "artifacts": [
+    {
+      "name": "LibSwipterm.xcframework.zip",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwipterm.xcframework.zip",
+      "bytes": 24403537,
+      "sha256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a",
+      "verification": "EXECUTED_PASS downloaded bytes match tagged SwiftPM checksum and GitHub asset digest"
+    },
+    {
+      "name": "LibSwiptermKernel.xcframework.zip",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.2efe5362f42b/LibSwiptermKernel.xcframework.zip",
+      "bytes": 30842711,
+      "sha256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9",
+      "verification": "EXECUTED_PASS downloaded bytes match tagged SwiftPM checksum and GitHub asset digest"
+    }
+  ],
+  "kernel": {
+    "repository": "https://github.com/swipt-automation/swipterm-kernel",
+    "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+    "version": "6.12.120",
+    "observed_guest_release": "6.12.120-swipterm",
+    "declared_license": "GPL-2.0-only WITH Linux-syscall-note",
+    "mode_tested": "native",
+    "producer_source_rebuilt_in_this_lane": false
+  },
+  "rootfs": {
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "version": "Alpine 3.25.0",
+    "architecture": "aarch64",
+    "bytes": 4043683,
+    "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "signature_status": "GOODSIG and VALIDSIG; no trust override",
+    "signing_fingerprint": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+    "key_url": "https://alpinelinux.org/keys/ncopa.asc",
+    "declared_packages": [
+      {
+        "P": "alpine-baselayout",
+        "V": "3.8.0-r0",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "alpine-baselayout",
+        "c": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "T": "Alpine base dir structure and init scripts",
+        "U": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout"
+      },
+      {
+        "P": "alpine-baselayout-data",
+        "V": "3.8.0-r0",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "alpine-baselayout",
+        "c": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "T": "Alpine base dir structure and init scripts",
+        "U": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout"
+      },
+      {
+        "P": "alpine-keys",
+        "V": "2.6-r0",
+        "A": "aarch64",
+        "L": "MIT",
+        "o": "alpine-keys",
+        "c": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+        "T": "Public keys for Alpine Linux packages",
+        "U": "https://alpinelinux.org"
+      },
+      {
+        "P": "alpine-release",
+        "V": "3.25.0-r0",
+        "A": "aarch64",
+        "L": "MIT",
+        "o": "alpine-base",
+        "c": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+        "T": "Alpine release data",
+        "U": "https://alpinelinux.org"
+      },
+      {
+        "P": "apk-tools",
+        "V": "3.0.11-r0",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "apk-tools",
+        "c": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+        "T": "Alpine Package Keeper - package manager for alpine",
+        "U": "https://gitlab.alpinelinux.org/alpine/apk-tools"
+      },
+      {
+        "P": "busybox",
+        "V": "1.38.0-r9",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "busybox",
+        "c": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+        "T": "Size optimized toolbox of many common UNIX utilities",
+        "U": "https://busybox.net/"
+      },
+      {
+        "P": "busybox-binsh",
+        "V": "1.38.0-r9",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "busybox",
+        "c": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+        "T": "busybox ash /bin/sh",
+        "U": "https://busybox.net/"
+      },
+      {
+        "P": "ca-certificates-bundle",
+        "V": "20261020-r0",
+        "A": "aarch64",
+        "L": "MPL-2.0 AND MIT",
+        "o": "ca-certificates",
+        "c": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+        "T": "Pre generated bundle of Mozilla certificates",
+        "U": "https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/"
+      },
+      {
+        "P": "libapk",
+        "V": "3.0.11-r0",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "apk-tools",
+        "c": "2352a603e541c6c9f08c6099c8c101178779fb7d",
+        "T": "Alpine Package Keeper - package manager for alpine",
+        "U": "https://gitlab.alpinelinux.org/alpine/apk-tools"
+      },
+      {
+        "P": "libcrypto3",
+        "V": "3.5.10-r0",
+        "A": "aarch64",
+        "L": "Apache-2.0",
+        "o": "openssl",
+        "c": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+        "T": "Crypto library from openssl",
+        "U": "https://www.openssl.org/"
+      },
+      {
+        "P": "libssl3",
+        "V": "3.5.10-r0",
+        "A": "aarch64",
+        "L": "Apache-2.0",
+        "o": "openssl",
+        "c": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+        "T": "SSL shared libraries",
+        "U": "https://www.openssl.org/"
+      },
+      {
+        "P": "musl",
+        "V": "1.2.6-r7",
+        "A": "aarch64",
+        "L": "MIT",
+        "o": "musl",
+        "c": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+        "T": "the musl c library (libc) implementation",
+        "U": "https://musl.libc.org/"
+      },
+      {
+        "P": "musl-utils",
+        "V": "1.2.6-r7",
+        "A": "aarch64",
+        "L": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+        "o": "musl",
+        "c": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+        "T": "the musl c library (libc) implementation",
+        "U": "https://musl.libc.org/"
+      },
+      {
+        "P": "scanelf",
+        "V": "1.3.11-r0",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "pax-utils",
+        "c": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+        "T": "Scan ELF binaries for stuff",
+        "U": "https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities"
+      },
+      {
+        "P": "ssl_client",
+        "V": "1.38.0-r9",
+        "A": "aarch64",
+        "L": "GPL-2.0-only",
+        "o": "busybox",
+        "c": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+        "T": "External ssl_client for busybox wget",
+        "U": "https://busybox.net/"
+      },
+      {
+        "P": "zlib",
+        "V": "1.4-r0",
+        "A": "aarch64",
+        "L": "Zlib",
+        "o": "zlib",
+        "c": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+        "T": "A compression/decompression Library",
+        "U": "https://zlib.net/"
+      }
+    ]
+  },
+  "e2fsprogs": {
+    "version": "1.47.4",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz",
+    "bytes": 7337236,
+    "sha256": "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b",
+    "uncompressed_tar_sha256": "0aa08dd4eacb96a842c159509a508f716640ec0a15ac388ea113e2ecc44f1c07",
+    "signature_status": "GOODSIG and VALIDSIG after same-primary public-key refresh",
+    "primary_fingerprint": "3AB057B7E78D945C8C5591FBD36F769BC11804F0",
+    "signing_subkey": "2B69B954DBFE0879288137C9F2F95956950D81A3",
+    "original_producer_enforces_digest": false
+  },
+  "trust": {
+    "github_main_signature_report": "valid",
+    "github_release_commit_signature_report": "unsigned",
+    "release_immutable": false,
+    "binary_release_immutable": false,
+    "framework_container_signature": "All six original static ar framework slices report unsigned via native codesign; final application signing is a separate gate",
+    "publisher_attestation": "NOT_VERIFIED",
+    "local_git_signature": "NOT_VERIFIED missing public key",
+    "rootfs_developer_signature": "EXECUTED_PASS",
+    "e2fsprogs_developer_signature": "EXECUTED_PASS"
+  },
+  "dependencies": {
+    "go_version": "1.26.8",
+    "go_modules": [
+      {
+        "module": "github.com/miekg/dns",
+        "version": "v1.1.72",
+        "indirect": false,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/sagernet/gomobile",
+        "version": "v0.1.13",
+        "indirect": false,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/sagernet/sing",
+        "version": "v0.9.7-0.20261110095940-27b73774b240",
+        "indirect": false,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/sagernet/sing-tun",
+        "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+        "indirect": false,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "golang.org/x/sync",
+        "version": "v0.20.0",
+        "indirect": false,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "golang.org/x/sys",
+        "version": "v0.47.0",
+        "indirect": false,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/florianl/go-nfqueue/v2",
+        "version": "v2.1.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/fsnotify/fsnotify",
+        "version": "v1.9.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/go-ole/go-ole",
+        "version": "v1.3.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/google/btree",
+        "version": "v1.1.3",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/google/go-cmp",
+        "version": "v0.7.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/mdlayher/netlink",
+        "version": "v1.11.2",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/mdlayher/socket",
+        "version": "v0.6.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/sagernet/fswatch",
+        "version": "v0.1.2",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/sagernet/gvisor",
+        "version": "v0.0.0-20260727.0-sing-box-mod.1",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/sagernet/netlink",
+        "version": "v0.0.0-20261125120807-b006b90aa077",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/sagernet/nftables",
+        "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "github.com/vishvananda/netns",
+        "version": "v0.0.4",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "go4.org/netipx",
+        "version": "v0.0.0-20231129151722-fdeea329fbba",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "golang.org/x/exp",
+        "version": "v0.0.0-20250711185948-6ae5c78190dc",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "golang.org/x/mod",
+        "version": "v0.31.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "golang.org/x/net",
+        "version": "v0.57.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "golang.org/x/time",
+        "version": "v0.15.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      },
+      {
+        "module": "golang.org/x/tools",
+        "version": "v0.40.0",
+        "indirect": true,
+        "license_review": "pending_exact_dependency_source"
+      }
+    ],
+    "complete_transitive_license_review": "NOT_COMPLETED",
+    "kit_license": "GPL-3.0-or-later plus upstream name/association condition",
+    "hanlin_root_license": "MIT",
+    "existing_transitive_review_example": "iosSystem OpenSSL 1.1.1w original OpenSSL/SSLeay terms"
+  },
+  "source_main_file_digests": {
+    "LICENSE": "b5b7f6c6e813a07920a90e31c4533c220cae6e54b7886be2ec12bc2696826ceb",
+    "Package.swift": "9214cf93b5e9bde0f5892f4b31dee52020ce89af06db87846a824b35751cfcbc",
+    "go.mod": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29",
+    "go.sum": "3670cde086c3f93c00695adb387c1aa407ebc8af94c304193ce120d384621f18",
+    "internal/cmd/build_kernel/main.go": "9e4d424c01e62f0402d05df61710eabacceac5cc30168f81e437987020b17488",
+    "internal/cmd/build_guest/build.go": "8a9038693adf2eaa3288e21df8c3a9c630cb5154dc6af903d046b8d0a4702694",
+    "internal/cmd/build_libswipterm/main.go": "afd68996621dba1ac11a09b74a2a88194ad83e66297fb8f9e50c631856f95d9d",
+    "internal/cmd/build_libswipterm/kernel.go": "85f41a51e1e4d339962a543055c51afb596b533275c68edc039a3acac8f64048",
+    "internal/artifact/artifact.go": "fbd1b05c58b15a0519f108680beacb8028641289fdd094f807708e12b7d08c02",
+    ".github/workflows/release.yml": "bb496f627d8838a23cbd696e28af6e81c9dbaede57140f0990c037aa9ac4fd1b"
+  },
+  "native_poc": {
+    "status": "EXECUTED_PASS",
+    "scope": "Canonical R5 standalone original-runtime macOS native probe phase all; all recorded checks executed and passed",
+    "production_integrated": false,
+    "nativeAcceptanceVerified": false,
+    "distributionApproved": false,
+    "fullSourceRebuildVerified": false,
+    "physicalDeviceVerified": false,
+    "host": {
+      "platform": "macOS27.0",
+      "architecture": "arm64",
+      "xcode": "27.0",
+      "xcode_build": "27A266a",
+      "swift": "6.4"
+    },
+    "final_phase": "all",
+    "final_binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+    "final_run_seconds": 2.42663375,
+    "final_max_rss_bytes": 195510272,
+    "final_peak_footprint_bytes": 167248952,
+    "evidence_root": "Scripts/Runtime/linux-poc/evidence/20261208",
+    "measurement_limit": "Short host-process diagnostic observations, not a controlled cross-engine or physical-device benchmark",
+    "not_claimed": [
+      "separate stdout stderr",
+      "outbound network policy",
+      "sustained load stability",
+      "energy benchmark",
+      "multiple native kernel instances",
+      "complete producer reconstruction",
+      "Hanlin integration",
+      "iOS physical acceptance",
+      "full Hanlin/device acceptance"
+    ],
+    "canonical_run": "R5",
+    "canonical_full_native_probe_passed": true
+  },
+  "technical_constraints": {
+    "global_native_runtime_limit": 1,
+    "preemption_signal": "SIGEMT",
+    "tested_guest_parallelism": 8,
+    "configured_JIT": false,
+    "public_per_instance_cpu_ram_caps": "not exposed in inspected config",
+    "device_pairing_blocker": {
+      "present_on_observed_main": true,
+      "absent_in_consumed_release": true,
+      "default": false
+    },
+    "separate_streams_verified": false
+  },
+  "evidence": {
+    "report": "docs/runtime/linux/upstream-gate-20261208.md",
+    "manifest": "Scripts/Runtime/linux-poc/evidence/20261208/manifest.json",
+    "native_receipt": "Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json",
+    "source_identity": "Scripts/Runtime/linux-poc/evidence/20261208/upstream/producer-source-identity.json"
+  },
+  "independent_lanes": {
+    "source_rebuild": "/root/quality_upstream and /root dispatch existing maintenance workflow",
+    "comparators": "/root/mac2_inventory",
+    "production_and_task_reporting": "/root"
+  }
+}

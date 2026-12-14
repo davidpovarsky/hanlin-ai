@@ -1,0 +1,102 @@
+{
+  "capacityRule": "Measured memory/swap/disk envelope; no CPU idle, load or job count gate",
+  "catalogRecords": 56,
+  "commands": {
+    "host-cpu": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "hw.ncpu",
+        "hw.memsize",
+        "vm.loadavg"
+      ],
+      "returncode": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "3f40cc323b5f2a9349ba85e211c79d1742d1a4e1f7e4434a77840761e0aefb6b"
+    },
+    "memory-pressure": {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "returncode": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    "swap-after": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "returncode": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    "swap-before": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "returncode": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    "vm-stat": {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "returncode": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "397f6d1e95ad4cafd3b719fe705699812884506e24ea9428ff32d4f09af8dfad"
+    },
+    "xcode": {
+      "command": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "returncode": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    }
+  },
+  "consumedSourceCount": 11,
+  "controllerRevision": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+  "fixtureCount": 11,
+  "incrementalOwnedAllocationEstimateBytes": 1073741824,
+  "initialMinimumFreeDiskBytes": 8589934592,
+  "intendedWorkspace": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5",
+  "limits": {
+    "build_seconds": 180,
+    "maximum_archive_bytes": 104857600,
+    "maximum_installed_bytes": 314572800,
+    "maximum_new_packages": 64,
+    "outer_seconds": 540,
+    "package_seconds": 180,
+    "root_and_boot_seconds": 45,
+    "stream_bytes": 4194304,
+    "tools_seconds": 90
+  },
+  "minimumFreeMemoryPercent": 20,
+  "noExecutionAuthorizationInferred": true,
+  "observed": {
+    "capacityDisposition": "GO_RESOURCE_ENVELOPE_ONLY",
+    "endedAtUTC": "2026-12-08T19:08:05.500341+00:00",
+    "freeDiskBytes": 25689231360,
+    "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "memoryPressureFreePercent": 68,
+    "metadataProofSHA256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2",
+    "observedOwnedProcesses": [],
+    "originalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+    "specSHA256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe",
+    "startedAtUTC": "2026-12-08T19:08:04.350126+00:00",
+    "swapObservedGrowthBytes": 0,
+    "workspaceAbsent": true
+  },
+  "schema": 1,
+  "scope": "Read-only preflight only; no build/guest/payload/solver/install/tool execution",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+  "watchdogLimits": {
+    "maximum_owned_allocated_bytes": 1073741824,
+    "maximum_owned_group_rss_bytes": 2147483648,
+    "minimum_host_free_disk_bytes": 6442450944
+  }
+}

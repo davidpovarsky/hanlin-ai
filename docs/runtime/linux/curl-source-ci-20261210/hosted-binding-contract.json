@@ -1,0 +1,161 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/curl-source-ci-20261210/collect_curl_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "a7111a869241665310608cd90d0240fa9af07c67c4618ee2e8f79626bf9f9d6b"
+  ],
+  "collectorDelta": {
+    "bytes": 1350,
+    "sha256": "79678316f1aabd25c56c31966ddcb53c72ef782df474e7942e2960f84ca92be8"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "existingExternalAndClosureContract": {
+    "artifactRetention": "Preserve raw stdout/stderr and numeric external status even on failure. Existing upload includes hidden evidence and compression-level0.",
+    "attempt": 1,
+    "closure": "Require the original saved result, pid==pgid and ownedLeaderExited, then read-only leader/group absence twice1s apart. Only ProcessLookupError establishes absence; missing/alive/denied/error is FAIL or UNKNOWN. No uncertain or foreign signals.",
+    "externalArgvTemplate": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "655s",
+      "/usr/bin/python3",
+      "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1/dispatch.py"
+    ],
+    "externalScheduleSeconds": 660,
+    "forecastsAreQuotas": false,
+    "freshDiskForecastBytes": 167772160,
+    "freshMemAvailableForecastBytes": 1073741824,
+    "notAuthoredOrExecutedHere": true
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "exactRequirements": {
+      "bytes": 5940,
+      "sha256": "1b966f0f530cbe8355a109098bcb9811b90591bcc5051e5ef791e907372a9a5a"
+    },
+    "hostedObjectPresenceEstablished": false,
+    "packIdentity": null,
+    "paxPackSubstitutionAllowed": false,
+    "rootOwnsPackCreationAndImport": true,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "historicalProfilesAndPermissionStopsPreserved": true,
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine new hosted Curl source commit S; not the historical GCP commit, current workflow context, or a dynamically read HEAD.",
+      "textSites": 1
+    },
+    {
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "requiredValue": "Exact SHA256 of the closed different-author hosted Curl source/template peer.",
+      "textSites": 2
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "review.parent / absolute delta path remains absolute and value-preserving; no path-resolution logic changed.",
+  "originalSelfCopyPreserved": "__file__ is copied by the original supervisor; the bound dispatcher is staged outside the clean source checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerTemplate": {
+    "bytes": 4324,
+    "sha256": "3f7c5d3078b18c592f7205da4d2ba1350e1db8a201ee6574ffb807527a305ff4"
+  },
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "9a291c687ec2ab77c787378fe2cff554b49fb6cc",
+  "rootSelectedWorkflowSequence": [
+    "Root refreshes the canonical parent and publishes the exact Curl runtime profile as genuine source commit S.",
+    "After S and the different-author hosted source peer exist, bind the two original outer literal classes and obtain focused binding review.",
+    "Publish the reviewed fixed workflow binding and outer as W descendant of S, with fixed source, paths and body identities; no arbitrary ref or package input.",
+    "Existing checkout of W uses persist-credentials:false and fetch-depth:1; materialize the exact outer, peer, delta and separately qualified Curl pack into the fixed sibling binding directory.",
+    "Existing checkout of fixed S in the same workspace uses persist-credentials:false and fetch-depth:1; import the exact genuine Curl reference pack once with the original bounded offline native transport.",
+    "Run the original outer once with expectedHead=S and all original clean-checkout, committed-body and reference authentication guards."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 34645,
+      "sha256": "a6e621d1d8055240db1892633cb2ca5da1b20b30209ddd675e205d8eb2def3e1"
+    },
+    "entry": {
+      "bytes": 5851,
+      "sha256": "5cbf9c53a89bc1392e73189e3ef84e3a8ba11a37c29ae214161abb306c8f9ce2"
+    },
+    "plan": {
+      "bytes": 10982,
+      "sha256": "a7111a869241665310608cd90d0240fa9af07c67c4618ee2e8f79626bf9f9d6b"
+    },
+    "prefix": "docs/runtime/linux/curl-source-ci-20261210",
+    "referenceBindings": {
+      "bytes": 2772,
+      "sha256": "7e8d61b60c00a6a082b78e2472f43167cfbcb0350c3cf7d9e4822d5686ab0aa6"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_curl_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_CURL_INITIAL_HOSTED_FIXED_BINDING_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "Root owns any separately assigned fixed Curl workflow/routing changes. This cohort changes no workflow or tests and cannot dispatch the existing Pax-only job as Curl."
+}

@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "bytes": 30316,
+      "path": "collector.py",
+      "sha256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5"
+    },
+    {
+      "bytes": 1532,
+      "path": "one-campaign-marker.json",
+      "sha256": "f656e81ec0458ed4d7f2d6b9a4cfec26e5ea21813ba7591f21378be3fe18fbbe"
+    },
+    {
+      "bytes": 1571,
+      "path": "requests/01-optimize-mips.patch/authenticated-source.json",
+      "sha256": "7a7533951b05fb1bf1c495ebaa37653213182b1f5615932d7bf40dd5e5dfd8e1"
+    },
+    {
+      "bytes": 1474,
+      "path": "requests/01-optimize-mips.patch/decoded-source.txt",
+      "sha256": "b30d0c6164132d2e7d76f0229e941f51660816af3af1f0edd47640f1f74a7f53"
+    },
+    {
+      "bytes": 858,
+      "path": "requests/01-optimize-mips.patch/request.json",
+      "sha256": "f3ed8b68c446d8e541830cf9ffd20c026442bbf1c9d3bd3d23910deec3d828e8"
+    },
+    {
+      "bytes": 2103,
+      "path": "requests/01-optimize-mips.patch/response-receipt.json",
+      "sha256": "d316007917e12aa45cbb3aface5c00d5d5d73a118bc7c9d1ceb47bf8b5a511ed"
+    },
+    {
+      "bytes": 2420,
+      "path": "requests/01-optimize-mips.patch/response.body",
+      "sha256": "712a93fc5a37e30961cb9358a6069b8b3a700e3430727e2390ad8bc315613135"
+    },
+    {
+      "bytes": 1551,
+      "path": "requests/02-fix-lp64.patch/authenticated-source.json",
+      "sha256": "4700e939da80a9f940a59ceb36029c10418c1f9f52f823f58516642c66e12c67"
+    },
+    {
+      "bytes": 1630,
+      "path": "requests/02-fix-lp64.patch/decoded-source.txt",
+      "sha256": "5e8d058bc4a37b06f36004e9b0d890978059f598abd6855dbce9a82a61617857"
+    },
+    {
+      "bytes": 848,
+      "path": "requests/02-fix-lp64.patch/request.json",
+      "sha256": "b5ebe75cbdeb49d2a9314156b37afe688240300166b4b4f74db4546f024e928f"
+    },
+    {
+      "bytes": 2091,
+      "path": "requests/02-fix-lp64.patch/response-receipt.json",
+      "sha256": "df1d52ab332d44a5269f147184d01bdd06cf8cdc08c22c3305b983862667db32"
+    },
+    {
+      "bytes": 2618,
+      "path": "requests/02-fix-lp64.patch/response.body",
+      "sha256": "a3b3fbffb5bb51d40a2e775b6ad31dcaa3f80e8b524ff4081dfed3e8ba0cd2a6"
+    },
+    {
+      "bytes": 1750,
+      "path": "specification.json",
+      "sha256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    },
+    {
+      "bytes": 2918,
+      "path": "summary.json",
+      "sha256": "b9db0c7693dfbef13d29bd55a2449c6ec240cc20fe53a919e5d3786ab78edf59"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

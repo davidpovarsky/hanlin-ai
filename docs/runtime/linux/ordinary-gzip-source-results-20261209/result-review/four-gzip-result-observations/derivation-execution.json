@@ -1,0 +1,7 @@
+{
+  "chunk_id": "629a47",
+  "wall_time_seconds": 0.000048845,
+  "exit_code": 1,
+  "original_token_count": 90,
+  "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/0eb5500e7ead/review-compatibility-0804/four-gzip-result-observations/derive-four-result-bindings.py\", line 22, in <module>\n    for x in custody[\"retainedTextFiles\"]:assert ident(x)==ident(by[x[\"path\"]])\n                                                                    ~^^^^^^^^\nKeyError: 'path'\n"
+}

@@ -1,0 +1,69 @@
+{
+  "bytesExcludingManifest": 1032872,
+  "fileCountExcludingManifest": 12,
+  "files": [
+    {
+      "bytes": 17259,
+      "path": "baselayout-icu-node-result-review.json",
+      "sha256": "71b484789a314f28b67129b3a8414104d96e991712232e5cfdaa984eb415aa2f"
+    },
+    {
+      "bytes": 645458,
+      "path": "../observations/01-frozen-payload-map.json",
+      "sha256": "86874b559b74fc505f730dbb672315ab15c867f0af53bb1babba25284957c246"
+    },
+    {
+      "bytes": 67283,
+      "path": "../observations/02-record-schema-and-manifest-parity.json",
+      "sha256": "a1f7e9bc229885c3145d2104655166658bd331977c8ec58f614f3cdfe8aa4951"
+    },
+    {
+      "bytes": 239287,
+      "path": "../observations/03-canonical-and-source-binding.json",
+      "sha256": "69f88d844d1bb4df265a32a81d2ad347968fe115d7c47e6c1e9415dee8dc5640"
+    },
+    {
+      "bytes": 30229,
+      "path": "../observations/04-actual-record-bindings.json",
+      "sha256": "f2db9409addc5ad30708083006f28755e60a3aeb975a9052544a4581f795250f"
+    },
+    {
+      "bytes": 3278,
+      "path": "../observations/05-review-reader-receipts.json",
+      "sha256": "cc364f8b1802538999627584f9cd0152995596d37741e32e97e2b148afabc03e"
+    },
+    {
+      "bytes": 2444,
+      "path": "../readers/01-next31ResultSnapshot.py",
+      "sha256": "0fd0951c642784dcb71a74b0f72ed01fa17503bdce533ef9523d9ad1853a78e1"
+    },
+    {
+      "bytes": 2636,
+      "path": "../readers/02-next31ResultSchema.py",
+      "sha256": "40aeee392754b409b71565822550fe433d2b62e5481beb7d1fd32323d14bb818"
+    },
+    {
+      "bytes": 1091,
+      "path": "../readers/03-next31ResultSchemaDetail.py",
+      "sha256": "93ee4f232363828f19fe400cdea01fc5b603437a5c959f86d0a351470cfef768"
+    },
+    {
+      "bytes": 3482,
+      "path": "../readers/04-next31ResultCanonical.py",
+      "sha256": "ac0a5e5b4eac6a1c78e708c1154151381bf5d18f92fc20af801450fc8392935e"
+    },
+    {
+      "bytes": 626,
+      "path": "../readers/05-next31ResultFinalRows.py",
+      "sha256": "b088eca05bfe9328437d3fe8dae7c1cf384881739be2f7e119ba2e9a60e2f4d8"
+    },
+    {
+      "bytes": 19799,
+      "path": "../readers/06-next31ResultBinding.py",
+      "sha256": "2757fae9156bd0b54430d534ad9398db82e3511aafb0b34b3ce48927f9a9e114"
+    }
+  ],
+  "resultCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+  "schema": 1,
+  "scope": "Independent retained actual31 result review"
+}

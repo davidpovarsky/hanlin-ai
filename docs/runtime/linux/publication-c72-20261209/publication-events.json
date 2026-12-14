@@ -1,0 +1,72 @@
+{
+  "acceptedAuditPublishedField": false,
+  "automaticRuntimeOrPublicationReplayByClosure": false,
+  "events": [
+    {
+      "durationSeconds": 1.34,
+      "exitCode": 1,
+      "finishedUTC": "2026-12-09T05:30:18.181824+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 746,
+        "logicalName": "firstAudit/sentinel-audit-job.json",
+        "sha256": "86c310df70919457c5970898051c0ce2c4a2ce3472fff0ea0ead04c5624409d8"
+      },
+      "stage": "initial-owner-freshness-audit",
+      "startedUTC": "2026-12-09T05:30:16.844816+00:00",
+      "status": "failed"
+    },
+    {
+      "durationSeconds": 1.29,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T05:32:39.481453+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 26133,
+        "logicalName": "reconciliation/terminal",
+        "sha256": "8e07da5ccb201bbfd9cca483ef2340e8b50eadcdf1f89d59f85bcf46ceba20e7"
+      },
+      "stage": "exact-source-reconciliation",
+      "startedUTC": "2026-12-09T05:32:38.195967+00:00",
+      "status": "succeeded"
+    },
+    {
+      "durationSeconds": 1.98,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T05:34:17.523439+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 75167,
+        "logicalName": "audit-sentinel-terminal",
+        "sha256": "3c77f87172f0112c779e877bc2c4b442393dfd2fa332c5bc65cfbbdea918da9b"
+      },
+      "stage": "accepted-publication-audit",
+      "startedUTC": "2026-12-09T05:34:15.547676+00:00",
+      "status": "succeeded"
+    },
+    {
+      "durationSeconds": 9.03,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T05:36:37.970983+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 1044,
+        "logicalName": "dispatch/sentinel-job.json",
+        "sha256": "ce9a8c3b4e2aef0925f95f788a44b7b47530d20d5a2a39fc548fcffef5f2260f"
+      },
+      "stage": "single-publication-and-readback",
+      "startedUTC": "2026-12-09T05:36:28.944099+00:00",
+      "status": "succeeded"
+    }
+  ],
+  "initialFailureMeaning": "The first audit stopped on the captured MiniApps mismatch from 724d to 41f0 before publication; its exit 1 and original expected refs remain unchanged.",
+  "initialFailurePreserved": true,
+  "publicationIsSeparateLaterEvent": true,
+  "rawJobAndProcessIdentifiersIncluded": false,
+  "reconciliationMeaning": "The later saved source-only reader established the same Host tree and six selected source bytes. Its historical ten-test/proposed-CLI labels remain historical; it adds no runtime acceptance.",
+  "schema": 1
+}

@@ -1,0 +1,41 @@
+--- e18bc0373c4f4316cf3165fa585e91613e584f52:docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py
++++ ncurses-dispatch.py
+@@ -1,14 +1,14 @@
+ import pathlib,subprocess,hashlib,json,datetime,os,signal,time,shutil,sys
+ work=pathlib.Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-source=work/'docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py'
++source=work/'docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/collect_support.py'
+ spec=source.parent/'specification.json'
+-review=source.parent/'source-review/closed/musl-unit6-source-review.json'
+-expectedHead='8d0ae363524dfd3f16233b7bad224a4143b963a6'
+-expectedSource='6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb'
+-expectedSpec='44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6'
+-expectedReview='9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e'
+-out=pathlib.Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')
+-outer=pathlib.Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81')
++review=source.parent/'/Users/m1/builds/hanlin-linux-nine-local-source-review-ff770f81/closed/nine-local-inputs-source-review.json'
++expectedHead='1b41c57d91f5c14eaff36560eb115fe2b5c9c894'
++expectedSource='694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95'
++expectedSpec='8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964'
++expectedReview='b78b0180ca31b460d77cb30278de2d9478aeb16a8cc88307591af2c55be38291'
++out=pathlib.Path('/Users/m1/builds/hanlin-linux-ncurses-local-inputs-ff770f81-r1')
++outer=pathlib.Path('/Users/m1/builds/hanlin-linux-ncurses-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource
+ assert hashlib.sha256(spec.read_bytes()).hexdigest()==expectedSpec
+ assert hashlib.sha256(review.read_bytes()).hexdigest()==expectedReview
+@@ -18,13 +18,13 @@
+ assert not outer.exists()
+ os.umask(0o077)
+ outer.mkdir(mode=0o700);(outer/'tmp').mkdir()
+-(outer/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n')
++(outer/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da Original ncurses local-input source custody; root owns archival\n')
+ (outer/'dispatch.py').write_bytes(pathlib.Path(__file__).read_bytes())
+ shutil.copyfile(review,outer/'independent-source-review.json')
+ env={'PATH':'/usr/bin:/bin:/usr/sbin:/sbin','LANG':'C','LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null','GIT_TERMINAL_PROMPT':'0','TMPDIR':str(outer/'tmp')}
+ argv=['/usr/bin/nice','-n','19','/Applications/Xcode.app/Contents/Developer/usr/bin/python3',str(source),'--execute-authorized-once','--expected-commit',expectedHead,'--expected-spec-sha256',expectedSpec]
+ started=datetime.datetime.now(datetime.timezone.utc).isoformat();t0=time.monotonic()
+-record={'schema':1,'unit':'UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS','startedUTC':started,'argv':argv,'cwd':str(work),'environment':env,'expectedCommit':expectedHead,'collectorSHA256':expectedSource,'specSHA256':expectedSpec,'independentSourceReviewSHA256':expectedReview,'outerProcessDeadlineSeconds':600,'terminationGraceSeconds':10,'killGraceSeconds':5,'retryCount':0,'actions':[]}
++record={'schema':1,'unit':'ORIGINAL_NCURSES_LOCAL_INPUTS_PROFILE','startedUTC':started,'argv':argv,'cwd':str(work),'environment':env,'expectedCommit':expectedHead,'collectorSHA256':expectedSource,'specSHA256':expectedSpec,'independentSourceReviewSHA256':expectedReview,'outerProcessDeadlineSeconds':600,'terminationGraceSeconds':10,'killGraceSeconds':5,'retryCount':0,'actions':[]}
+ (outer/'dispatch-start.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+ with (outer/'collector.stdout').open('xb') as stdout,(outer/'collector.stderr').open('xb') as stderr:
+  p=subprocess.Popen(argv,cwd=work,env=env,stdout=stdout,stderr=stderr,start_new_session=True)

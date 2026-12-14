@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "stage": "GREEN_EXPIRED_DEADLINE_ZERO_EXIT",
+  "selected_tests": [
+    "test_vmm.OwnershipControls.test_expired_deadline_rejects_zero_exit_and_reaps_on_signal_race"
+  ],
+  "started_at": "2026-12-13T04:07:55.071349+00:00",
+  "finished_at": "2026-12-13T04:07:55.173952+00:00",
+  "elapsed_seconds": 0.10260184400249273,
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "tests": [
+    {
+      "id": "test_vmm.OwnershipControls.test_expired_deadline_rejects_zero_exit_and_reaps_on_signal_race",
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "interpreter": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "max_rss_bytes": 23490560,
+  "loaded_source_modules": [
+    {
+      "module": "run_poc",
+      "path": "run_poc.py",
+      "bytes": 25304,
+      "sha256": "559b0dc80fdd2c03744e9c04d5f0f469039a512e5a1fdaff1a0e55534fc108b7"
+    },
+    {
+      "module": "candidate_identity",
+      "path": "candidate_identity.py",
+      "bytes": 11363,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "module": "rehearsal_driver",
+      "path": "rehearsal_driver.py",
+      "bytes": 18624,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "module": "vmm_driver",
+      "path": "vmm_driver.py",
+      "bytes": 48665,
+      "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+    },
+    {
+      "module": "test_vmm",
+      "path": "test_vmm.py",
+      "bytes": 53076,
+      "sha256": "a0aa6bfff8764581b0d55ad8213d9af0fb50198a28771b8823cb5a07b6df694c"
+    }
+  ],
+  "scope": "mocked Popen/poll/wait/signal endpoints; real isolated receipt writes; control-flow proof only, no actual OS child/engine/guest/network/native execution"
+}

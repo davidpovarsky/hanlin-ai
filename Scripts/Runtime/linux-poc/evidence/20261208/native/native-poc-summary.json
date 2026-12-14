@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "status": "EXECUTED_PASS",
+  "scope": "Canonical R5 standalone original-runtime macOS native probe phase all; all recorded checks executed and passed",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "agent": "/root/upstream_gate",
+  "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334",
+  "upstream_modified": false,
+  "jit_enabled": false,
+  "nativeAcceptanceVerified": false,
+  "distributionApproved": false,
+  "fullSourceRebuildVerified": false,
+  "physicalDeviceVerified": false,
+  "final_source_sha256": "501544b36b5adb926e16e1a0c0b93028125ebb6b20f40c92544e3c16b7027114",
+  "final_binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+  "runs": [
+    {
+      "run": "R1",
+      "phase": "all",
+      "native_exit": 1,
+      "timed_out": false,
+      "binary_sha256": "9715a0b4f411e604a1346be480f777ca8da62b6634b91c70393e5c8e02808f54",
+      "receipt": "Scripts/Runtime/linux-poc/evidence/20261208/native/runtime-r1-result.json",
+      "receipt_sha256": "f9ded065a913992acb7ac0fc623dfe744f28ef1470eab7563d134bd2d5ecb592",
+      "exact_source_snapshot_sha256": "438b9e0973e7a462b79baec6e30b1b6748ba93edbf94e60e39595e37dd358915",
+      "exact_source_snapshot_retained": true,
+      "checks": [
+        {
+          "at": "2026-12-08T10:20:42Z",
+          "check": "jitless",
+          "enabled": false,
+          "prepared": false,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:20:42Z",
+          "check": "rootfs",
+          "seconds": 0.157982458,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:20:42Z",
+          "check": "native_boot",
+          "device_kind": "macOS_host_not_iOS",
+          "kernel_mode": "native",
+          "seconds": 0.325173542,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:20:42Z",
+          "check": "process_pty_exit",
+          "output": "HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n",
+          "seconds": 0.133472625,
+          "status": "passed",
+          "streams": "combined_pty_not_separate",
+          "termination": "exited(7)"
+        },
+        {
+          "at": "2026-12-08T10:20:42Z",
+          "bytes": 29,
+          "check": "file_roundtrip",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:20:43Z",
+          "check": "host_mount_boundary",
+          "output": "HANLIN_ALLOWED_FIXTURE\r\n/bin/sh: line 2: can't create /mnt/host-fixture/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:20:44Z",
+          "check": "poc",
+          "error": "failed(\"guest loopback failed\")",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "run": "R2",
+      "phase": "network_and_lifecycle",
+      "native_exit": 1,
+      "timed_out": false,
+      "binary_sha256": "87a3f4991c05bf31c2539021074f24cc6d615bc6f0899b55c8ceb1a84daaf107",
+      "receipt": "Scripts/Runtime/linux-poc/evidence/20261208/native/runtime-r2-result.json",
+      "receipt_sha256": "a92fe7ad6b4b9aee744faf47f7bdfde25cd63f4d7425783d700bfa92d60b186a",
+      "exact_source_snapshot_sha256": null,
+      "exact_source_snapshot_retained": false,
+      "checks": [
+        {
+          "at": "2026-12-08T10:22:03Z",
+          "check": "jitless",
+          "enabled": false,
+          "prepared": false,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:22:03Z",
+          "check": "rootfs",
+          "seconds": 0.000496416,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:22:04Z",
+          "check": "native_boot",
+          "device_kind": "macOS_host_not_iOS",
+          "kernel_mode": "native",
+          "seconds": 0.194031625,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:22:05Z",
+          "check": "guest_loopback",
+          "host_forwarding_enabled": false,
+          "output": "httpd: applet not found\r\nwget: can't connect to remote host (127.0.0.1): Connection refused\r\n",
+          "status": "failed",
+          "termination": "exited(1)"
+        },
+        {
+          "at": "2026-12-08T10:22:05Z",
+          "check": "cancel_process",
+          "mechanism": "upstream_process_signal_not_task_cancel",
+          "seconds": 0.001739916,
+          "status": "passed",
+          "termination": "signaled(SwiptermKit.LinuxSignal(rawValue: 9))"
+        },
+        {
+          "at": "2026-12-08T10:22:05Z",
+          "check": "suspend_resume",
+          "seconds": 0.1751735,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:22:05Z",
+          "check": "shutdown",
+          "seconds": 0.02057775,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:22:05Z",
+          "check": "poc",
+          "error": "failed(\"guest loopback failed; independent lifecycle checks executed\")",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "run": "R3",
+      "phase": "network_only",
+      "native_exit": 0,
+      "timed_out": false,
+      "binary_sha256": "8cfdacb7fb5af1c34eeb256646153c9bed1128de0e5ee38b5123e53106ca3460",
+      "receipt": "Scripts/Runtime/linux-poc/evidence/20261208/native/runtime-r3-result.json",
+      "receipt_sha256": "27e3030e92c3c4829b6ab706e1c84dabdc9eae2b1be72bacdf336bbc2433d03d",
+      "exact_source_snapshot_sha256": "bfb9b772d2eddb1173b6a060ea3bfa260230338bd1bcbd20e93ad11d0efbeb4d",
+      "exact_source_snapshot_retained": true,
+      "checks": [
+        {
+          "at": "2026-12-08T10:23:59Z",
+          "check": "jitless",
+          "enabled": false,
+          "prepared": false,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:23:59Z",
+          "check": "rootfs",
+          "seconds": 0.000225667,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:23:59Z",
+          "check": "native_boot",
+          "device_kind": "macOS_host_not_iOS",
+          "kernel_mode": "native",
+          "seconds": 0.213601459,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:24:00Z",
+          "check": "guest_loopback",
+          "host_forwarding_enabled": false,
+          "output": "LOOPBACK_OK\r\n",
+          "status": "passed",
+          "termination": "exited(0)"
+        },
+        {
+          "at": "2026-12-08T10:24:00Z",
+          "check": "shutdown",
+          "seconds": 0.0136415,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:24:00Z",
+          "check": "poc",
+          "g0": "blocked_external_license_model",
+          "g1": "incomplete_physical_device_and_rebuild",
+          "not_claimed": [
+            "Hanlin integration",
+            "iOS device acceptance",
+            "source rebuild reproducibility",
+            "performance comparison",
+            "separate stdout stderr",
+            "outbound network policy"
+          ],
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "R4",
+      "phase": "concurrency_only",
+      "native_exit": 0,
+      "timed_out": false,
+      "binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+      "receipt": "Scripts/Runtime/linux-poc/evidence/20261208/native/runtime-r4-result.json",
+      "receipt_sha256": "c5a7ac52610b0d747b8d6933db1f122a95f3284f921bc4dbc20ce13fa20fc32e",
+      "exact_source_snapshot_sha256": "501544b36b5adb926e16e1a0c0b93028125ebb6b20f40c92544e3c16b7027114",
+      "exact_source_snapshot_retained": true,
+      "checks": [
+        {
+          "at": "2026-12-08T10:29:09Z",
+          "check": "jitless",
+          "enabled": false,
+          "prepared": false,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:29:09Z",
+          "check": "rootfs",
+          "seconds": 0.000827834,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:29:10Z",
+          "check": "native_boot",
+          "device_kind": "macOS_host_not_iOS",
+          "kernel_mode": "native",
+          "seconds": 0.212062292,
+          "status": "passed"
+        },
+        {
+          "all_ready_before_release": true,
+          "at": "2026-12-08T10:29:10Z",
+          "check": "concurrent_process_barrier",
+          "count": 8,
+          "output": [
+            "CONCURRENT_0_OK\r\n",
+            "CONCURRENT_1_OK\r\n",
+            "CONCURRENT_2_OK\r\n",
+            "CONCURRENT_3_OK\r\n",
+            "CONCURRENT_4_OK\r\n",
+            "CONCURRENT_5_OK\r\n",
+            "CONCURRENT_6_OK\r\n",
+            "CONCURRENT_7_OK\r\n"
+          ],
+          "scope": "one_native_runtime_eight_guest_processes",
+          "seconds": 0.172808042,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:29:10Z",
+          "check": "shutdown",
+          "seconds": 0.017455666,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:29:10Z",
+          "check": "poc",
+          "g0": "blocked_external_license_model",
+          "g1": "incomplete_physical_device_and_rebuild",
+          "not_claimed": [
+            "Hanlin integration",
+            "iOS device acceptance",
+            "source rebuild reproducibility",
+            "performance comparison",
+            "separate stdout stderr",
+            "outbound network policy"
+          ],
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "run": "R5",
+      "phase": "all",
+      "native_exit": 0,
+      "timed_out": false,
+      "binary_sha256": "f73afd202aef70099c6f6dc18f90058ed0e75dfe5529a680cbb0083093ef563a",
+      "receipt": "Scripts/Runtime/linux-poc/evidence/20261208/native/runtime-r5-canonical-result.json",
+      "receipt_sha256": "90dbc847dd3e435d1e074c53ca2cb5a66485517240ef11dfe0ba0e27741e0f35",
+      "exact_source_snapshot_sha256": "501544b36b5adb926e16e1a0c0b93028125ebb6b20f40c92544e3c16b7027114",
+      "exact_source_snapshot_retained": true,
+      "checks": [
+        {
+          "at": "2026-12-08T10:48:32Z",
+          "check": "jitless",
+          "enabled": false,
+          "prepared": false,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:32Z",
+          "check": "rootfs",
+          "seconds": 0.000902541,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:32Z",
+          "check": "native_boot",
+          "device_kind": "macOS_host_not_iOS",
+          "kernel_mode": "native",
+          "seconds": 0.284841166,
+          "status": "passed"
+        },
+        {
+          "all_ready_before_release": true,
+          "at": "2026-12-08T10:48:33Z",
+          "check": "concurrent_process_barrier",
+          "count": 8,
+          "output": [
+            "CONCURRENT_0_OK\r\n",
+            "CONCURRENT_1_OK\r\n",
+            "CONCURRENT_2_OK\r\n",
+            "CONCURRENT_3_OK\r\n",
+            "CONCURRENT_4_OK\r\n",
+            "CONCURRENT_5_OK\r\n",
+            "CONCURRENT_6_OK\r\n",
+            "CONCURRENT_7_OK\r\n"
+          ],
+          "scope": "one_native_runtime_eight_guest_processes",
+          "seconds": 0.212198125,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:33Z",
+          "check": "process_pty_exit",
+          "output": "HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n",
+          "seconds": 0.211662,
+          "status": "passed",
+          "streams": "combined_pty_not_separate",
+          "termination": "exited(7)"
+        },
+        {
+          "at": "2026-12-08T10:48:33Z",
+          "bytes": 29,
+          "check": "file_roundtrip",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:33Z",
+          "check": "host_mount_boundary",
+          "output": "HANLIN_ALLOWED_FIXTURE\r\n/bin/sh: line 2: can't create /mnt/host-fixture/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "guest_loopback",
+          "host_forwarding_enabled": false,
+          "output": "LOOPBACK_OK\r\n",
+          "status": "passed",
+          "termination": "exited(0)"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "cancel_process",
+          "mechanism": "upstream_process_signal_not_task_cancel",
+          "seconds": 0.000373583,
+          "status": "passed",
+          "termination": "signaled(SwiptermKit.LinuxSignal(rawValue: 9))"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "suspend_resume",
+          "seconds": 0.13009725,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "shutdown",
+          "seconds": 0.02087075,
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T10:48:34Z",
+          "check": "poc",
+          "g0": "blocked_external_license_model",
+          "g1": "incomplete_physical_device_and_rebuild",
+          "not_claimed": [
+            "Hanlin integration",
+            "iOS device acceptance",
+            "source rebuild reproducibility",
+            "performance comparison",
+            "separate stdout stderr",
+            "outbound network policy"
+          ],
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "R1/R2 loopback fixture failure retained; minimal BusyBox lacks httpd",
+    "R3 corrected loopback to available nc applet and passed",
+    "R4 executes eight guest processes held at a readiness barrier in one runtime",
+    "No earlier case relabeled as fresh execution or verified reuse at final source",
+    "R2 exact full source snapshot not retained; raw execution receipt and binary digest retained",
+    "Physical-device and full producer rebuild gates remain separate",
+    "Host timing/RSS are diagnostic measurements, not a fair engine or energy benchmark",
+    "R5 freshly executes every concrete canonical probe check in one invocation of unchanged R4 binary/source; it closes the combined-run and cancellation source-provenance gap without asserting G0/G1 acceptance"
+  ],
+  "canonical_full_native_probe_passed": true,
+  "canonical_run": "R5",
+  "canonical_source_snapshot": "Scripts/Runtime/linux-poc/evidence/20261208/native/harness-r4.swift"
+}

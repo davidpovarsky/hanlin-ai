@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/candidate-canonical-all/receipts/runtime-time.log",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/candidate-canonical-all/guest-root",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/candidate-canonical-all/host-fixture",
+    "all"
+  ],
+  "owned_pid": 3911,
+  "owned_process_group": 3911,
+  "started_at": "2026-12-08T13:48:45.655581+00:00",
+  "timeout_seconds": 60
+}

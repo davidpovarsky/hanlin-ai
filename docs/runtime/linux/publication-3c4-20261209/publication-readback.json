@@ -1,0 +1,144 @@
+{
+  "bodyBytesEqualPreparedBody": true,
+  "bodyEditCompleted": true,
+  "commands": [
+    {
+      "durationSeconds": 4.224212334000001,
+      "exitCode": 0,
+      "operation": "push",
+      "rawArgumentsIncluded": false,
+      "receipt": {
+        "bytes": 493,
+        "logicalName": "actual/execution/push.json",
+        "sha256": "f9d563ae22895703c1eb6c3a08e03323bfd297899f69da56ca3fb6fd8c3dc5dc"
+      },
+      "stderrDigest": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutDigest": {
+        "bytes": 171,
+        "sha256": "695ed6c4a500e9abe882c780dbbf618305c6645dddb3e069a902e203f7f87c22"
+      },
+      "timeoutSecondsFromExactSource": 45
+    },
+    {
+      "durationSeconds": 1.6544219159999995,
+      "exitCode": 0,
+      "operation": "pr-edit",
+      "rawArgumentsIncluded": false,
+      "receipt": {
+        "bytes": 568,
+        "logicalName": "actual/execution/pr-edit.json",
+        "sha256": "7d745996c728907dfef51b0453302e6f5cab147ac954dd7b3967df09f85fbb28"
+      },
+      "stderrDigest": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutDigest": {
+        "bytes": 51,
+        "sha256": "0c988ec9283177cfab956dba3b86dae61ddb5c03a76d8edba548959dfffd5a58"
+      },
+      "timeoutSecondsFromExactSource": 25
+    },
+    {
+      "durationSeconds": 1.3405557909999999,
+      "exitCode": 0,
+      "operation": "pr-readback",
+      "rawArgumentsIncluded": false,
+      "receipt": {
+        "bytes": 425,
+        "logicalName": "actual/execution/pr-readback.json",
+        "sha256": "56d5e618056cc1f7eb7563cc5c8be230ef787ac8e63fe5ffae46d111144c134b"
+      },
+      "stderrDigest": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutDigest": {
+        "bytes": 24468,
+        "sha256": "8c099f84496bc26a5ad20167d87d08e38562009f0ddc0ffb214d1e5c4348b724"
+      },
+      "timeoutSecondsFromExactSource": 20
+    },
+    {
+      "durationSeconds": 0.3732295839999997,
+      "exitCode": 0,
+      "operation": "remote-readback",
+      "rawArgumentsIncluded": false,
+      "receipt": {
+        "bytes": 438,
+        "logicalName": "actual/execution/remote-readback.json",
+        "sha256": "2e1b9016cf2d54b8605df13456119d47b360fc2b74f778e80fbe5f44d842ab47"
+      },
+      "stderrDigest": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutDigest": {
+        "bytes": 93,
+        "sha256": "1b8e131ef963e5980aa94ba0cfaf70002bc228ddc0992f403ebaf5631e27217a"
+      },
+      "timeoutSecondsFromExactSource": 20
+    }
+  ],
+  "currentSchemaInterpretation": "templateSHA256 and rootHead are taken from the current source binding. Previous head and force/merge/release flags are bound to the actual intent, prepared record and audit. No historical binding fields were invented.",
+  "finishedUTC": "2026-12-09T04:34:23.495126+00:00",
+  "force": false,
+  "head": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+  "merge": false,
+  "newAcceptance": false,
+  "normalFastForwardOnly": true,
+  "preparationStatePreserved": {
+    "fixedDigestSubstitutions": 4,
+    "publicationPerformed": false,
+    "rootHead": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+    "sourceOnlyAtPreparation": true
+  },
+  "previousPublishedHead": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "publicationJob": {
+    "bytes": 1044,
+    "logicalName": "dispatch/sentinel-job.json",
+    "sha256": "e880414cf89ef36273e9afb46b412b6985135a01c519d4cf3e2fcb770fe6b3da"
+  },
+  "pullRequest": {
+    "bodyBytes": 7911,
+    "bodySHA256": "300a2e55bc9fa2d9a807be497c3f1754d5bd18897cc37e54507fc3f7613250f7",
+    "draft": true,
+    "head": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+    "merged": false,
+    "number": 48,
+    "rawBodyIncluded": false,
+    "state": "open",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/pull/48"
+  },
+  "pushCompleted": true,
+  "readbackVerified": true,
+  "release": false,
+  "remoteHead": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+  "savedPublicationOutputEqualsTerminal": true,
+  "schema": 1,
+  "sourceBinding": {
+    "bytes": 547,
+    "logicalName": "dispatch/source-binding.json",
+    "sha256": "70e66701687f912380f84ab851108eaef367276e9d6edea01751f6e3dadffe68"
+  },
+  "sourceIdentity": {
+    "bytes": 3355,
+    "logicalName": "dispatch/publication-source.py",
+    "sha256": "1ce52839ec406f25c89480481202efcde2030e0b231ace97b6c186aa6dacf8e8"
+  },
+  "startedUTC": "2026-12-09T04:34:15.898509+00:00",
+  "status": "PUBLISHED_AND_READBACK_VERIFIED",
+  "templateIdentity": {
+    "bytes": 3248,
+    "logicalName": "template/publication-source.template.py",
+    "sha256": "3d88697753fcb0f46dbbbf288bbad2ff64099dc36002eaf1305d55b4fdde4730"
+  },
+  "terminal": {
+    "bytes": 534,
+    "logicalName": "actual/execution/terminal.json",
+    "sha256": "eabda46b756b116dcad1c88b56141742006995766d2c84a1029306a4e20651fc"
+  }
+}

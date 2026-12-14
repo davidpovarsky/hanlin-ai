@@ -1,0 +1,20 @@
+{
+  "storeKey": "compatQueryWorldClosure",
+  "observation": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_af768b42d9b24f4981ca5f085999ce48/script.py"
+    ],
+    "output": "851: \t\t\tss->errors++;\n852: \t\t}\n853: \t}\n854: }\n855: \n856: static void record_change(struct apk_solver_state *ss, struct apk_package *opkg, struct apk_package *npkg)\n857: {\n858: \tstruct apk_changeset *changeset = ss->changeset;\n859: \tstruct apk_change *change;\n860: \n861: \tchange = apk_change_array_add(&changeset->changes, (struct apk_change) {\n862: \t\t.old_pkg = opkg,\n863: \t\t.old_repository_tag = opkg ? opkg->ipkg->repository_tag : 0,\n864: \t\t.new_pkg = npkg,\n865: \t\t.new_repository_tag = npkg ? get_tag(ss->db, npkg->ss.pinning_allowed, get_pkg_repos(ss->db, npkg)) : 0,\n866: \t\t.reinstall = npkg ? !!(npkg->ss.solver_flags & APK_SOLVERF_REINSTALL) : 0,\n867: \t});\n868: \tif (npkg == NULL)\n869: \t\tchangeset->num_remove++;\n870: \telse if (opkg == NULL)\n871: \t\tchangeset->num_install++;\n872: \telse if (npkg != opkg || change->reinstall || change->new_repository_tag != change->old_repository_tag)\n873: \t\tchangeset->num_adjust++;\n874: }\n875: \n876: static void cset_gen_name_change(struct apk_solver_state *ss, struct apk_name *name);\n877: static void cset_gen_name_remove(struct apk_solver_state *ss, struct apk_package *pkg);\n878: static void cset_gen_dep(struct apk_solver_state *ss, struct apk_package *ppkg, struct apk_dependency *dep);\n1045: \n1046: static int cset_reset_name(apk_hash_item item, void *ctx)\n1047: {\n1048: \tstruct apk_name *name = (struct apk_name *) item;\n1049: \tname->ss.installed_pkg = NULL;\n1050: \tname->ss.installed_name = NULL;\n1051: \tname->ss.requirers = 0;\n1052: \treturn 0;\n1053: }\n1054: \n1055: static void generate_changeset(struct apk_solver_state *ss, struct apk_dependency_array *world)\n1056: {\n1057: \tstruct apk_changeset *changeset = ss->changeset;\n1058: \tstruct apk_package *pkg;\n1059: \tstruct apk_installed_package *ipkg;\n1060: \n1061: \tapk_array_truncate(changeset->changes, 0);\n1062: \n1063: \tapk_hash_foreach(&ss->db->available.names, cset_reset_name, NULL);\n1064: \tlist_for_each_entry(ipkg, &ss->db->installed.packages, installed_pkgs_list) {\n1065: \t\tpkg = ipkg->pkg;\n1066: \t\tpkg->name->ss.installed_pkg = pkg;\n1067: \t\tpkg->name->ss.installed_name = pkg->name;\n1068: \t\tapk_array_foreach(d, pkg->provides)\n1069: \t\t\tif (d->version != &apk_atom_null)\n1070: \t\t\t\td->name->ss.installed_name = pkg->name;\n1071: \t}\n1183: \t\twhile (!list_empty(&ss->dirty_head)) {\n1184: \t\t\tname = list_pop(&ss->dirty_head, struct apk_name, ss.dirty_list);\n1185: \t\t\treconsider_name(ss, name);\n1186: \t\t}\n1187: \t\tname = dequeue_next_name(ss);\n1188: \t\tif (name == NULL)\n1189: \t\t\tbreak;\n1190: \t\tselect_package(ss, name);\n1191: \t} while (1);\n1192: \n1193: \tgenerate_changeset(ss, world);\n1194: \n1195: \tif (ss->errors && (db->ctx->force & APK_FORCE_BROKEN_WORLD)) {\n1196: \t\tapk_array_foreach(d, world) {\n1197: \t\t\tname = d->name;\n1198: \t\t\tpkg = name->ss.chosen.pkg;\n1199: \t\t\tif (pkg == NULL || pkg->ss.error) {\n1200: \t\t\t\td->broken = 1;\n1201: \t\t\t\tdbg_printf(\"disabling broken world dep: %s\\n\", name->name);\n1202: \t\t\t}\n1203: \t\t}\n1204: \t\tapk_solver_state_cleanup(ss);\n1205: \t\tgoto restart;\n1206: \t}\n1207: \n1208: \tapk_array_foreach(d, world) {\n1209: \t\tif (!d->name->ss.chosen.pkg) continue;",
+    "duration": 0.05,
+    "returncode": 0
+  }
+}
+

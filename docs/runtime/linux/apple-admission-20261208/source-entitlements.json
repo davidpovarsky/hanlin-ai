@@ -1,0 +1,56 @@
+{
+  "observedAtUTC": "2026-12-08T12:05:46.788735+00:00",
+  "apps": [
+    {
+      "app": "Hanlin AI",
+      "source": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "path": "AI_HLY/AI_HLY.entitlements",
+      "sha256": "e720f17906a84c20a40e48714726ca17a307be5d27ac80c24f40bb017c537481",
+      "sizeBytes": 1344,
+      "keys": [
+        "aps-environment",
+        "com.apple.developer.healthkit",
+        "com.apple.developer.homekit",
+        "com.apple.developer.icloud-container-identifiers",
+        "com.apple.developer.icloud-services",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.siri",
+        "com.apple.developer.translation-app",
+        "com.apple.developer.ubiquity-kvstore-identifier",
+        "com.apple.developer.usernotifications.time-sensitive",
+        "com.apple.developer.weatherkit",
+        "com.apple.security.application-groups",
+        "keychain-access-groups"
+      ],
+      "relevantEntitlements": {
+        "com.apple.developer.kernel.extended-virtual-addressing": true
+      },
+      "scope": "Source plist only, not signed built app/provisioning entitlements"
+    },
+    {
+      "app": "Hanlin MiniApps",
+      "source": "65901ab12e170d140b6317a71a238f6a464bf895",
+      "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+      "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e",
+      "sizeBytes": 1250,
+      "keys": [
+        "aps-environment",
+        "com.apple.developer.healthkit",
+        "com.apple.developer.homekit",
+        "com.apple.developer.icloud-container-identifiers",
+        "com.apple.developer.icloud-services",
+        "com.apple.developer.kernel.extended-virtual-addressing",
+        "com.apple.developer.ubiquity-container-identifiers",
+        "com.apple.developer.usernotifications.time-sensitive",
+        "com.apple.developer.weatherkit",
+        "com.apple.security.application-groups",
+        "keychain-access-groups"
+      ],
+      "relevantEntitlements": {
+        "com.apple.developer.kernel.extended-virtual-addressing": true
+      },
+      "scope": "Source plist only, not signed built app/provisioning entitlements"
+    }
+  ],
+  "distributionAllowed": false
+}

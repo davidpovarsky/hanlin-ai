@@ -1,0 +1,420 @@
+{
+  "actual": {
+    "collectorCommit": "7a95a2575b7827632bf24d327fc1288559a03a36",
+    "collectorElapsedSecondsOriginalToken": "0.037818418990354985",
+    "collectorFinishedUTC": "2026-12-10T08:58:31.702423+00:00",
+    "collectorSHA256": "6d398aaadcc68779511fcd07432a9b15034b1e2a1c49ba10f047a2d3302ecf82",
+    "collectorStartedUTC": "2026-12-10T08:58:31.664611+00:00",
+    "exitCodeOriginalToken": "0",
+    "hostScope": "isolated_local_Linux_not_shared_GCP",
+    "originalUnitLabel": "UNIT7_PY3_PIP_TWO_FIXED_METADATA_EVIDENCE_INSPECTION_GCP_R1",
+    "outerElapsedSecondsOriginalToken": "0.11420403599913698",
+    "outerFinishedUTC": "2026-12-10T08:58:31.726766+00:00",
+    "outerStartedUTC": "2026-12-10T08:58:31.612567+00:00",
+    "planSHA256": "5c004885fcd7bf207810607fc05016a399cb03dce2207bc8802cadd9b1a1798a",
+    "scopeQualification": "Execution occurred in the isolated local Linux executor. GCP wording in the unchanged original unit and plan is a historical label; it does not establish an execution or reservation on shared GCP.",
+    "singleOperation": "Root supplied one dispatch; saved authorization permits one operation and the closure says targetRepeated=false. This peer does not make a host-wide activity claim.",
+    "status": "ORIGINAL_PY3_PIP_TWO_FIXED_METADATA_EVIDENCE_INSPECTION_COMPLETE_DIAGNOSTIC_ONLY",
+    "workElapsedSecondsOriginalToken": "0.03772652099723928"
+  },
+  "authorship": "Different-author saved-result peer; no source acceptance re-audit or operation replay.",
+  "blockingFindings": [],
+  "bounds": {
+    "collectorTotalSecondsOriginalToken": "600",
+    "collectorWorkSecondsOriginalToken": "570",
+    "crcQualification": "Source-bound original ZipFile streams reach EOF for nonempty member identities and selected texts; exact empty-module CRC==0/read(1)==EOF guard is present. Reviewer did not open ZIP binaries or recompute their CRCs.",
+    "forecastQualification": "Saved conservative forecasts and preflight/observation checks are not hard quotas, continuous monitoring, reclamation evidence or fresh capacity admission.",
+    "maximumAggregateExpandedBytesAcrossBothOriginalToken": "4194304",
+    "maximumGETAttemptsOriginalToken": "0",
+    "maximumInventoryBytesOriginalToken": "8388608",
+    "maximumMembersPerContainerOriginalToken": "512",
+    "maximumMetadataFileBytesOriginalToken": "8388608",
+    "maximumNoticeBytesOriginalToken": "4194304",
+    "maximumNoticeFileBytesOriginalToken": "262144",
+    "maximumNoticeFilesOriginalToken": "32",
+    "maximumOwnedPathsOriginalToken": "100",
+    "maximumOwnedStorageBytesOriginalToken": "100663296",
+    "maximumSingleUncompressedMemberBytesOriginalToken": "262144",
+    "minimumFreeMarginBytesOriginalToken": "67108864",
+    "minimumOwnDiskAndMarginBytesOriginalToken": "167772160",
+    "outerKILLGraceSecondsOriginalToken": "5",
+    "outerTERMGraceSecondsOriginalToken": "10",
+    "outerWaitSecondsOriginalToken": "600",
+    "redirectsOriginalToken": "0",
+    "retriesOriginalToken": "0",
+    "rootDiskForecastBytesOriginalToken": "167772160",
+    "rootExternalKILLGraceSecondsOriginalToken": "5",
+    "rootExternalMaximumSecondsOriginalToken": "660",
+    "rootExternalTERMSecondsOriginalToken": "655",
+    "rootMemoryForecastBytesOriginalToken": "1073741824",
+    "savedReferenceBindingStatus": "NOT_REPLAYED_EXACT_SAVED_CENSUS_BOUND",
+    "sourceReferencesReplayed": false
+  },
+  "completedFacts": {
+    "archiveGitRevisionAsserted": false,
+    "archiveMembersExtracted": "0",
+    "diagnosticComplete": true,
+    "diagnosticOnly": true,
+    "distributionAllowed": false,
+    "emptyNonNoticeModuleIdentityReads": "2",
+    "inventoryIdentity": {
+      "bytes": 3840,
+      "sha256": "10df82794aeff9328e88cc13b3142f36036dd3c50f379ae912890a3c1cf02b01"
+    },
+    "inventoryRowsExactlyMatchPriorFrozenRows": true,
+    "licenseClassificationPerformed": false,
+    "metadataBytes": "622",
+    "metadataEvidenceComplete": true,
+    "nativeExecutions": "0",
+    "networkCollectorInvoked": false,
+    "newCustodyRows": "0",
+    "noRecordedNoticeFiles": true,
+    "noticeBytes": "0",
+    "noticeInventoryComplete": false,
+    "originalTenMemberIdentitiesMatched": true,
+    "originalZIPInputBeforeAfterVerified": true,
+    "outerTarReadOrParsed": false,
+    "packageInstallations": "0",
+    "priorEmptyMemberFailureBeforeAfterVerified": true,
+    "productAcceptance": false,
+    "redirectsFollowed": "0",
+    "requestCount": "0",
+    "retries": "0",
+    "savedCensusBeforeAfterIdentitiesEqual": true,
+    "savedMetadataBasisBeforeAfterVerified": true,
+    "selectedMetadataBytesDeclared": "622",
+    "selectedMetadataCountDeclared": "2",
+    "selectedMetadataPayloadReads": "2",
+    "selectedNoticeBytesDeclared": "0",
+    "selectedNoticeCountDeclared": "0",
+    "selectedNoticePayloadReads": "0",
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "substitutions": "0",
+    "twoContainersCompleted": true,
+    "zipAggregateDeclaredExpandedBytes": "2082",
+    "zipMemberIdentityReads": "10"
+  },
+  "custodyAndAcceptance": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "MacCompatibilityAcceptance": false,
+    "acceptedSourceRows": 239,
+    "currentAuthority": "Root-attributed at assignment; not recomputed by this peer.",
+    "custodyAddedOriginalToken": "0",
+    "distributionAllowed": false,
+    "engineOrNativeBuildAcceptance": false,
+    "legalAcceptance": false,
+    "productAcceptance": false,
+    "remainingSourceRows": 27,
+    "rootCustodyAcceptance": false,
+    "sharedGCPAcceptance": false,
+    "totalSourceRows": 266
+  },
+  "decision": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+  "evidenceIdentities": [
+    {
+      "bytes": 23010,
+      "role": "receipt",
+      "sha256": "156788b59093f50558d86a63d14fc260f100170b5f6edae49520f21bb70edb8e"
+    },
+    {
+      "bytes": 2193,
+      "role": "outer",
+      "sha256": "b400cdbca301aaac082af735dd35c46feca37a2f6470a20fb2027883f8217e07"
+    },
+    {
+      "bytes": 19329,
+      "role": "stdout",
+      "sha256": "69acf55990ffedfb6451defc66c34daaa14bc3fdab69d2eedb63815a89d8aa87"
+    },
+    {
+      "bytes": 0,
+      "role": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 605,
+      "role": "closure",
+      "sha256": "cf8ca0fa6b73ebae44001a7ef95d1142582302b45752def975a586403aee5548"
+    },
+    {
+      "bytes": 3840,
+      "role": "inventory",
+      "sha256": "10df82794aeff9328e88cc13b3142f36036dd3c50f379ae912890a3c1cf02b01"
+    },
+    {
+      "bytes": 328,
+      "role": "metadata-0",
+      "sha256": "e384c581c59c5fa2c03a3889016d9fe4d1570a74bc718b715eed55bae6ca9194"
+    },
+    {
+      "bytes": 294,
+      "role": "metadata-1",
+      "sha256": "70fcee765edfb6b480e9853ca2cb0e612c002657b73d6758e80b43f383bcb8e9"
+    },
+    {
+      "bytes": 26531,
+      "role": "plan",
+      "sha256": "5c004885fcd7bf207810607fc05016a399cb03dce2207bc8802cadd9b1a1798a"
+    },
+    {
+      "bytes": 1847,
+      "role": "admission",
+      "sha256": "b2964bfd0778c7176c2a4d2a7a25005cecc09f420e52129d0da9bf629b7c5415"
+    },
+    {
+      "bytes": 1134,
+      "role": "root-dispatch",
+      "sha256": "dd1c17695d4051cd19d37e596da79ae8ddef028ae1551fb0527b4476a128c67b"
+    },
+    {
+      "bytes": 101181,
+      "role": "collector",
+      "sha256": "6d398aaadcc68779511fcd07432a9b15034b1e2a1c49ba10f047a2d3302ecf82"
+    },
+    {
+      "bytes": 17373,
+      "role": "census",
+      "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+    },
+    {
+      "bytes": 3691,
+      "role": "prior-empty",
+      "sha256": "cf4be5169950fa37546984486ca6846593d9828cd613d976b55cd08b87d374f8"
+    },
+    {
+      "bytes": 10145,
+      "role": "prior-no-notice",
+      "sha256": "afbb4a1d22469e424b676f3fd6a5fe647bb5c946369d73555d48717d80c69843"
+    }
+  ],
+  "evidenceMethod": {
+    "authorizedSavedPayloadReadScope": "Exactly the two retained METADATA texts, after byte-count and SHA256 matches. No other binary, member or notice payload was opened.",
+    "inventoryRows": 10,
+    "largeIntegerTokens": 62,
+    "noTargetRerunOrImport": true,
+    "originalNumericTokens": 1093,
+    "originalNumericTokensPreserved": "All JSON numbers are catalogued by exact original token and UTF8 byte span; displayed original numeric facts are explicitly tagged strings. Large historical and local filesystem timestamps remain private.",
+    "rawOriginalsReserialized": false,
+    "receiptStdoutNumericPairs": 259,
+    "receiptStdoutScalarPairs": 473,
+    "requestedHistoricalTimestampTokensPreserved": 6,
+    "savedOnly": true,
+    "typedEndpointPairs": 3
+  },
+  "historicalReceipts": [
+    {
+      "identity": {
+        "bytes": 17373,
+        "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+      },
+      "role": "census",
+      "status": "ORIGINAL_PY3_PIP_RETAINED_NOTICE_CANDIDATE_CENSUS_COMPLETE_DIAGNOSTIC_ONLY",
+      "unchangedOriginalBytesRetainedPrivately": true
+    },
+    {
+      "failureMessage": "Invalid or oversized original artifact member: licensedist/__init__.py",
+      "identity": {
+        "bytes": 3691,
+        "sha256": "cf4be5169950fa37546984486ca6846593d9828cd613d976b55cd08b87d374f8"
+      },
+      "role": "prior-empty",
+      "status": "FAILED",
+      "unchangedOriginalBytesRetainedPrivately": true
+    },
+    {
+      "failureMessage": "no original inner notice/header candidates found in fixed ZIP inputs",
+      "identity": {
+        "bytes": 10145,
+        "sha256": "afbb4a1d22469e424b676f3fd6a5fe647bb5c946369d73555d48717d80c69843"
+      },
+      "role": "prior-no-notice",
+      "status": "FAILED",
+      "unchangedOriginalBytesRetainedPrivately": true
+    }
+  ],
+  "historicalSourcePlan": {
+    "actualAuthorized": false,
+    "qualification": "The original frozen source-only/null/NOT_RUN fields remain immutable historical preparation metadata. The distinct later local actual is established by its separate authorization, dispatch, receipt and closure.",
+    "sourceCommit": null,
+    "state": "SOURCE_ONLY_TWO_FIXED_METADATA_EVIDENCE_INSPECTION_NOT_RUN"
+  },
+  "kind": "IndependentSavedResultReview",
+  "limitations": [
+    "Successful completion is limited to the fixed metadata evidence question. The original notice selector still selected no member; no complete notice inventory or source-custody promotion follows.",
+    "The expression and legacy declaration are literal fixture metadata, not a legal determination. Absence of a field from one exact text does not establish a missing project license.",
+    "The original ZIP/member identity work is evidenced by the closed receipt and unchanged inventory. This peer did not reopen the ZIPs, outer tar, remaining member payloads or any notice text.",
+    "The saved current and historical filesystem timestamp tokens are distinct observations. Exact before/after equality is not exclusive-lease or intermediate-write proof.",
+    "Existing prior FAILED receipts and the native-stage first failure/legitimate continuation remain preserved. This review neither replays nor reclassifies those operations.",
+    "Historical source-only NOT_RUN/null fields, and historical GCP unit/path labels, are not rewritten to describe the later local execution.",
+    "No package installation, native/engine execution, signing verification, legal clearance, product distribution approval or shared-host admission is granted."
+  ],
+  "memberIdentities": [
+    {
+      "bytesOriginalToken": "328",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "0",
+      "memberName": "license.dist-0.1.dist-info/METADATA",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "1",
+      "sha256": "e384c581c59c5fa2c03a3889016d9fe4d1570a74bc718b715eed55bae6ca9194"
+    },
+    {
+      "bytesOriginalToken": "295",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "0",
+      "memberName": "license.dist-0.1.dist-info/RECORD",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "2",
+      "sha256": "6f5c8d6c27aad140d38c413a3a4480d42ad621568254f5733bd638813fbd97a5"
+    },
+    {
+      "bytesOriginalToken": "371",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "0",
+      "memberName": "license.dist-0.1.dist-info/RECORD.jws",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "3",
+      "sha256": "647330463ed99b1e31257eba2b3603d8fd1ee6d0118c3d0cabd4e7630fb3831f"
+    },
+    {
+      "bytesOriginalToken": "64",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "0",
+      "memberName": "license.dist-0.1.dist-info/WHEEL",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "4",
+      "sha256": "68b6319b3b9877ffba957c4468a4bc373310ca46eb416dfe32b58f501fb504ec"
+    },
+    {
+      "bytesOriginalToken": "0",
+      "exactEmptyModulePolicyApplied": true,
+      "inputIndexOriginalToken": "0",
+      "memberName": "licensedist/__init__.py",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "5",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytesOriginalToken": "294",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "1",
+      "memberName": "license.dist-0.2.dist-info/METADATA",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "1",
+      "sha256": "70fcee765edfb6b480e9853ca2cb0e612c002657b73d6758e80b43f383bcb8e9"
+    },
+    {
+      "bytesOriginalToken": "295",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "1",
+      "memberName": "license.dist-0.2.dist-info/RECORD",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "2",
+      "sha256": "98654370861bd884b588239efdd29ffdde971c3186265e30b893ca085d6b8515"
+    },
+    {
+      "bytesOriginalToken": "371",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "1",
+      "memberName": "license.dist-0.2.dist-info/RECORD.jws",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "3",
+      "sha256": "647330463ed99b1e31257eba2b3603d8fd1ee6d0118c3d0cabd4e7630fb3831f"
+    },
+    {
+      "bytesOriginalToken": "64",
+      "exactEmptyModulePolicyApplied": false,
+      "inputIndexOriginalToken": "1",
+      "memberName": "license.dist-0.2.dist-info/WHEEL",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "4",
+      "sha256": "68b6319b3b9877ffba957c4468a4bc373310ca46eb416dfe32b58f501fb504ec"
+    },
+    {
+      "bytesOriginalToken": "0",
+      "exactEmptyModulePolicyApplied": true,
+      "inputIndexOriginalToken": "1",
+      "memberName": "licensedist/__init__.py",
+      "noticeSelected": false,
+      "ordinalOriginalToken": "5",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "metadataEvidence": [
+    {
+      "bytesOriginalToken": "328",
+      "collectorPerformedLicenseClassification": false,
+      "encodingStatus": "STRICT_UTF8_VALID",
+      "evidenceClass": "EXACT_RETAINED_METADATA_TEXT_LITERAL_OBSERVATIONS_ONLY",
+      "interpretation": "These are literal fields in the two captured test-fixture METADATA texts. They do not establish legal clearance, an applicable license, completeness, an exemption, or that either opaque ZIP is itself license text.",
+      "licenseExpressionHeaderPresentInThisExactText": true,
+      "literalHeaderLines": [
+        "Metadata-Version: 2.4",
+        "Name: license.dist",
+        "Version: 0.1",
+        "Summary: A testing distribution \u2603",
+        "License-Expression: MIT AND MIT-0",
+        "License: The legacy license declaration"
+      ],
+      "memberName": "license.dist-0.1.dist-info/METADATA",
+      "selectedByOriginalNoticePredicate": false,
+      "sha256": "e384c581c59c5fa2c03a3889016d9fe4d1570a74bc718b715eed55bae6ca9194",
+      "strictUTF8Valid": true
+    },
+    {
+      "bytesOriginalToken": "294",
+      "collectorPerformedLicenseClassification": false,
+      "encodingStatus": "STRICT_UTF8_VALID",
+      "evidenceClass": "EXACT_RETAINED_METADATA_TEXT_LITERAL_OBSERVATIONS_ONLY",
+      "interpretation": "These are literal fields in the two captured test-fixture METADATA texts. They do not establish legal clearance, an applicable license, completeness, an exemption, or that either opaque ZIP is itself license text.",
+      "licenseExpressionHeaderPresentInThisExactText": false,
+      "literalHeaderLines": [
+        "Metadata-Version: 2.4",
+        "Name: license.dist",
+        "Version: 0.2",
+        "Summary: A testing distribution \u2603",
+        "License: The legacy license declaration"
+      ],
+      "memberName": "license.dist-0.2.dist-info/METADATA",
+      "selectedByOriginalNoticePredicate": false,
+      "sha256": "70fcee765edfb6b480e9853ca2cb0e612c002657b73d6758e80b43f383bcb8e9",
+      "strictUTF8Valid": true
+    }
+  ],
+  "physicalClosure": {
+    "noForeignScopeClaim": true,
+    "observations": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-10T08:58:53.962998+00:00",
+        "ownedGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-10T08:58:54.963216+00:00",
+        "ownedGroupAbsent": true
+      }
+    ],
+    "outerRecordedActionsEmpty": true,
+    "ownedLeaderAndGroupClosed": true,
+    "planUnchangedAfter": true,
+    "qualification": "Two saved observations concern only the owned leader and group. They do not prove absence of other workloads or uninterrupted ownership of retained inputs.",
+    "sourceUnchangedAfter": true,
+    "standardErrorEmpty": true,
+    "targetRepeated": false
+  },
+  "reviewScope": "One closed local execution of the unchanged original Pip fixed-METADATA collector. Saved records and the two expressly authorized retained METADATA texts only.",
+  "reviewerHistory": {
+    "metadataOnlyStops": [
+      "One successful supporting-record capture exceeded the tool display budget; originals had already been saved and were recovered only from those copies. A JSON-envelope display parse then refused the warning prefix.",
+      "One attempted bulk history retention was rejected before process creation because its command argument was too long; the same saved history was retained through file edits, without any original read or target replay.",
+      "The first saved-data comparison assumed identical top-level stdout and receipt schemas. It stopped before proof or public writes; the original stdout adds exactly receiptIdentity. The successor verifies that additional identity and all shared scalar and number tokens, preserving the initial reviewer traceback."
+    ],
+    "sourceOrResultCorrectionsRequested": false,
+    "targetOperationStops": 0
+  },
+  "schemaVersion": 1
+}

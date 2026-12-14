@@ -1,0 +1,21 @@
+{
+  "kind": "SAVED_REVIEW_TOOL_RESULT_SERIALIZATION",
+  "operationKey": "next31RequestSchema",
+  "result": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_1fb95676555745d883ab0424242438ce/script.py"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "duration": 0.08,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/request.json\": {\"authorizationOrCookiesSent\": false, \"candidateOrder\": 1, \"expectedAportsCommit\": \"5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65\", \"expectedPath\": \"main/alpine-baselayout/APKBUILD\", \"method\": \"GET\", \"number\": 3, \"origin\": \"alpine-baselayout\", \"redirectsAllowed\": false, \"requestDeadlineSeconds\": 20, \"requestHeaders\": {\"Accept\": \"application/json\", \"Accept-Encoding\": \"identity\", \"User-Agent\": \"Hanlin-source-custody/1\"}, \"retries\": 0, \"startedAtUTC\": \"2026-12-08T20:51:58.827453+00:00\", \"startedMonotonic\": 0.34610675, \"url\": \"https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2FAPKBUILD?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65\"}, \"24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/15-icu-main/request.json\": {\"authorizationOrCookiesSent\": false, \"candidateOrder\": 1, \"expectedAportsCommit\": \"272562d96b1c5b44645b90b79985b1e9530fa1e3\", \"expectedPath\": \"main/icu/APKBUILD\", \"method\": \"GET\", \"number\": 15, \"origin\": \"icu\", \"redirectsAllowed\": false, \"requestDeadlineSeconds\": 20, \"requestHeaders\": {\"Accept\": \"application/json\", \"Accept-Encoding\": \"identity\", \"User-Agent\": \"Hanlin-source-custody/1\"}, \"retries\": 0, \"startedAtUTC\": \"2026-12-08T20:52:00.647606+00:00\", \"startedMonotonic\": 2.16626625, \"url\": \"https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2FAPKBUILD?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3\"}, \"24aa7058009ff57c1d0363cb8846a91b1dff87ae:docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/request.json\": {\"authorizationOrCookiesSent\": false, \"candidateOrder\": 1, \"expectedAportsCommit\": \"6bdcbceabf866c50d9253a5294be9cbe946b4288\", \"expectedPath\": \"main/nodejs/APKBUILD\", \"method\": \"GET\", \"number\": 25, \"origin\": \"nodejs\", \"redirectsAllowed\": false, \"requestDeadlineSeconds\": 20, \"requestHeaders\": {\"Accept\": \"application/json\", \"Accept-Encoding\": \"identity\", \"User-Agent\": \"Hanlin-source-custody/1\"}, \"retries\": 0, \"startedAtUTC\": \"2026-12-08T20:52:02.047444+00:00\", \"startedMonotonic\": 3.5661075, \"url\": \"https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2FAPKBUILD?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288\"}}",
+    "returncode": 0,
+    "sudo": false
+  },
+  "scope": "Original tool output string preserved; structured JSON serialization is not a transport-byte assertion."
+}

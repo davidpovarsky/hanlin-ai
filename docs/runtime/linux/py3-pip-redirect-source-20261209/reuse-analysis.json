@@ -1,0 +1,227 @@
+{
+  "addedFixedPolicyGlobalNames": [
+    "MAX_GET_ATTEMPTS",
+    "MAX_REDIRECTS",
+    "LOCATION_CAP",
+    "REDIRECT_TARGETS"
+  ],
+  "allOriginalGlobalsExceptThreeIdentityPathsByteAndASTEqual": true,
+  "changedOriginalGlobalNames": [
+    "REPO",
+    "PREFIX",
+    "OUTPUT"
+  ],
+  "collectComparedToHDR": {
+    "allNonStringASTEqual": true,
+    "changedStringASTSites": 1,
+    "fullDefinitionEqualAfterOneSuccessLabelRestoration": true,
+    "transportRegion": {
+      "bytes": 8972,
+      "sha256": "2284ddbd6c484cae23f585b883eb6b1e97ea52c2ad0a1111efa3f0604835fbe7"
+    },
+    "transportRegionByteIdentical": true
+  },
+  "importsByteAndASTEqualOriginalPip": true,
+  "initialPipURLAndHTTPPathUnchanged": true,
+  "mainComparedToHDR": {
+    "allNonStringASTEqual": true,
+    "changedStringASTSites": 3,
+    "fullDefinitionEqualAfterUnitAndTwoControllerFilenameRestorations": true,
+    "planRedirectGuardPreserved": true
+  },
+  "newCollector": {
+    "bytes": 37764,
+    "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+  },
+  "newCustodyRows": 0,
+  "newPrivateActualPathsProbed": false,
+  "noFixtureOrTargetExecution": true,
+  "noOriginalReferenceAuditRepeated": true,
+  "originalFourteenHelpersAndAuthenticatorUnchanged": true,
+  "originalPipCollector": {
+    "bytes": 30789,
+    "gitBlobID": "96eb11cfcd78a63399c12ef068f039dc4316e189",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/py3-pip-archive-source-20261209/collect_py3_pip_source.py",
+    "sha256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb"
+  },
+  "originalPipDefinitionsUnchanged": [
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 35,
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 86,
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 79,
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 107,
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 284,
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 480,
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 444,
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 306,
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 810,
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 521,
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 457,
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 1719,
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 6061,
+      "name": "inspect_archive",
+      "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+    },
+    {
+      "ASTEqualOriginalPip": true,
+      "byteEqualOriginalPip": true,
+      "bytes": 8297,
+      "name": "authenticate_references",
+      "sha256": "c7c53ed0446acfac802fcf3081b280891d7007726ebcf44f6d1f0a33a52816e8"
+    }
+  ],
+  "originalPipExpectedSHA512RootArchiveAndAPortsIdentityUnchanged": true,
+  "originalPipFullInverse": {
+    "byteExact": true,
+    "reconstructed": {
+      "bytes": 30789,
+      "sha256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb"
+    },
+    "removeExactFixedPolicyGlobals": true,
+    "restoreCollectAndMain": true,
+    "restoreThreePathsAndDocstring": true
+  },
+  "preservedOriginalNumericCaps": {
+    "COMPRESSED_CAP": {
+      "originalPipByteAndASTEqual": true,
+      "source": "COMPRESSED_CAP = 8 * MIB"
+    },
+    "EXPANDED_CAP": {
+      "originalPipByteAndASTEqual": true,
+      "source": "EXPANDED_CAP = 64 * MIB"
+    },
+    "MAX_MEMBERS": {
+      "originalPipByteAndASTEqual": true,
+      "source": "MAX_MEMBERS = 10000"
+    },
+    "MAX_NOTICE_FILES": {
+      "originalPipByteAndASTEqual": true,
+      "source": "MAX_NOTICE_FILES = 32"
+    },
+    "METADATA_CAP": {
+      "originalPipByteAndASTEqual": true,
+      "source": "METADATA_CAP = 8 * MIB"
+    },
+    "MIB": {
+      "originalPipByteAndASTEqual": true,
+      "source": "MIB = 1024 * 1024"
+    },
+    "NOTICE_CAP": {
+      "originalPipByteAndASTEqual": true,
+      "source": "NOTICE_CAP = 4 * MIB"
+    },
+    "NOTICE_FILE_CAP": {
+      "originalPipByteAndASTEqual": true,
+      "source": "NOTICE_FILE_CAP = 256 * 1024"
+    },
+    "REQUEST_SECONDS": {
+      "originalPipByteAndASTEqual": true,
+      "source": "REQUEST_SECONDS = 120"
+    },
+    "STORAGE_CAP": {
+      "originalPipByteAndASTEqual": true,
+      "source": "STORAGE_CAP = 96 * MIB"
+    },
+    "TOTAL_SECONDS": {
+      "originalPipByteAndASTEqual": true,
+      "source": "TOTAL_SECONDS = 600"
+    },
+    "WORK_SECONDS": {
+      "originalPipByteAndASTEqual": true,
+      "source": "WORK_SECONDS = 570"
+    }
+  },
+  "rawLocationValuesObservedDuringSourcePreparation": false,
+  "reviewedHDRCollector": {
+    "bytes": 38221,
+    "gitBlobID": "d8970b663d758c3f06255ff9781f2b24d0a76e62",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collect_hdrhistogram_c_source.py",
+    "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+  },
+  "schema": 1,
+  "unchangedDefinitionCount": 15,
+  "wholeOriginalAuthenticatorByteAndASTEqual": true
+}

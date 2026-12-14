@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "bytes": 2815,
+      "path": "README.md",
+      "sha256": "9fca28576cfc6a5a439e953fbe539fbc4e68f5574ac0aadf99b3f4a3781041a6"
+    },
+    {
+      "bytes": 34660,
+      "path": "collect_bash_source.py",
+      "sha256": "7e4248a232cb93360ad6a1d11e7ed43e13acd3826a7dc46b62746b15450be9b9"
+    },
+    {
+      "bytes": 1696,
+      "path": "collector-delta.patch",
+      "sha256": "0a2807cd1784396600e320dbaae37e031c1ea1f1abc1c194bce1295c76c6b46d"
+    },
+    {
+      "bytes": 8641,
+      "path": "plan-delta.patch",
+      "sha256": "dc9c62a29dc5670073c2504f5739619444f4a08b471940f567ea534ce505967a"
+    },
+    {
+      "bytes": 13362,
+      "path": "plan.json",
+      "sha256": "62745fc42bf7782e8fc2fd7092db14d3e17ab084f4dea8d6bb51eb88dfb04e2e"
+    },
+    {
+      "bytes": 807,
+      "path": "preparation.json",
+      "sha256": "f52738c01da372f2a40c1de8fae7b057948434b08473535a2714e09f1e5e4b44"
+    },
+    {
+      "bytes": 1252,
+      "path": "prior-failure-scope.json",
+      "sha256": "c61169606718dd86fd5a2c40ab79fd0d1f2b6465dc7b55f0a1ce15d2a41a7cf9"
+    },
+    {
+      "bytes": 2684,
+      "path": "reference-bindings.json",
+      "sha256": "8a5bd07ce190c7d82163e81f20caccb3c28d08cec1ad3f17148f1e651889fa1f"
+    },
+    {
+      "bytes": 5440,
+      "path": "reuse-analysis.json",
+      "sha256": "8135114b9b6cc5780534f72cdd89c5fbfcc55cad90c62525035c60e25eb38b83"
+    },
+    {
+      "bytes": 19153,
+      "path": "source-scope.json",
+      "sha256": "eb5b37ce81e39483c728720e1a9830f24aeb134901aa66ce3d51ded083ed3570"
+    },
+    {
+      "bytes": 3820,
+      "path": "successor-bindings.json",
+      "sha256": "2c069e35fd46cb7c48871577adf7f63804e2436c525e3b00685bba05536e3f77"
+    }
+  ],
+  "newCustodyRows": 0,
+  "payloadBytes": 94330,
+  "payloadFiles": 11,
+  "schema": 1,
+  "scope": "Distinct unexecuted Bash16 original source profile; one numeric cap change only."
+}

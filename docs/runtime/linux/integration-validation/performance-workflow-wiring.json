@@ -1,0 +1,45 @@
+{
+  "atUTC": "2026-12-08T10:39:39.816686+00:00",
+  "checks": [
+    {
+      "case": "focused-empty",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "selectionStatus": "NOT_SELECTED",
+      "measurementStatus": "NOT_RUN",
+      "hardGatePassed": false
+    },
+    {
+      "case": "full-empty",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "selectionStatus": "SELECTED",
+      "measurementStatus": "NOT_RUN",
+      "hardGatePassed": false
+    },
+    {
+      "case": "selected-empty",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "selectionStatus": "SELECTED",
+      "measurementStatus": "NOT_RUN",
+      "hardGatePassed": false
+    },
+    {
+      "case": "focused-invalid",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "selectionStatus": "SELECTED",
+      "measurementStatus": "NOT_RUN",
+      "hardGatePassed": false
+    }
+  ],
+  "yamlParse": "PASS",
+  "performanceWorkflowUsesOriginalSelector": true,
+  "fixturesOnly": true,
+  "nativeExecutions": 0,
+  "workflowSHA256": {
+    "build-ios26-unsigned-ipa.yml": "69e786587a3564b75fa199c749fc068455b2910a2febb6922c79917fe26f960f",
+    "validate-performance-regression.yml": "2e84283d151d96f545a644b7b6295ef7f8617c154d993d2c86920914fe39830d"
+  }
+}

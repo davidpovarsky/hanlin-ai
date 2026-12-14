@@ -1,0 +1,398 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "authorFreeze": {
+    "bytes": 6396,
+    "sha256": "226e3d8a8add64f72969549aee286ab2539f407f5968f92c13d9d6510100187d"
+  },
+  "authorityAtAssignment": {
+    "accepted": 241,
+    "newRows": 0,
+    "remaining": 25,
+    "total": 266
+  },
+  "blockingFindings": [],
+  "collectorFindings": {
+    "XZASTSegment": {
+      "bytes": 3207,
+      "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+    },
+    "XZCompleteLinesPlusLF": {
+      "bytes": 3208,
+      "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+    },
+    "XZSpanFraming": "The AST source segment excludes its terminal LF; the complete-line identity includes that LF. Both match independently.",
+    "authorJournalAndRegeneratedDeltaExact": true,
+    "imports": 18,
+    "importsExact": true,
+    "independentFullForwardAndInverseExact": true,
+    "literalClasses": 4,
+    "literalSites": 4,
+    "mainOnlyReceiptUnitChanged": true,
+    "nonStringConstants": 236,
+    "nonStringConstantsExact": true,
+    "normalizedASTExact": true,
+    "numericSpellingsExact": true,
+    "numericTokenSpellings": 140,
+    "onlyChangedValues": [
+      "repository",
+      "source prefix",
+      "output directory",
+      "receipt unit"
+    ],
+    "original": {
+      "bytes": 34897,
+      "sha256": "ea16415f60f5723cbdfe5ad868f49985e3751b92b143ae2a98672be65820453d"
+    },
+    "unchangedBehavior": [
+      "Exact seven-document native reference protocol",
+      "Installed nghttp2-libs tuple and exact original recipe/API/ledger identities",
+      "Exact complete source statement and precisely two fixed pkgver occurrences",
+      "Complete one-row checksum universe and empty continuation/local-token sets",
+      "Fixed unobserved filename-derived root policy",
+      "One HTTPS request, required HTTP 200, no redirect, retry or alternate URL",
+      "Original XZ checks, physical/logical tar rules, path and link constraints",
+      "Original notice selector, count/per-file/aggregate limits and strict UTF-8",
+      "Original storage accounting, work/request/closeout bounds, failures and exit behavior"
+    ],
+    "unchangedDefinitions": [
+      {
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "bytes": 3207,
+        "name": "expand_fixed_xz",
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      },
+      {
+        "bytes": 5597,
+        "name": "inspect_archive",
+        "sha256": "02ae683d4a18f37f84510ad88f7a1bc6ab68e517e96b081386d35222e3401d40"
+      },
+      {
+        "bytes": 8554,
+        "name": "authenticate_references",
+        "sha256": "e292822c48cbff73e6670104872ef9b66e6f36eedea1d41784a241b3c72f9630"
+      },
+      {
+        "bytes": 4490,
+        "name": "collect",
+        "sha256": "26a976d64741e49d2b00328ff07f3cf21651369c2e9a6c2a6fd1704fcd9e6782"
+      }
+    ]
+  },
+  "completeCorrespondingSource": false,
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_HOSTED_NGHTTP2_PROFILE_AND_ORIGINAL_OUTER_TEMPLATE",
+  "distributionAllowed": false,
+  "historyAndQualifications": [
+    "Original GCP source commit91d21879181c82157371ad74d4114de1b00c0238, source/outer peers and prior blocker remain exact saved history.",
+    "Historical prior actual use remains UNKNOWN; the distinct hosted profile is NOT_RUN. No current source absence is inferred from the retained root-attributed public422 observation.",
+    "The original currentAuthority240/266/26 object is preserved and explicitly historical. Separate root-provided assignment context241/266/25 is not an accepted-set query or new ledger.",
+    "The byte-exact fixed-source policy retains historical initial-GCP wording. The plan explicitly qualifies that wording and preserves the same unobserved filename-derived root and transport/codec policy for this initial hosted route.",
+    "Root-supplied preparation context59aceaddf36c11e2dec575253ce01d8ec6f8d7f2 is not the new runtime source commit. Root must refresh the current canonical parent before publication.",
+    "Current hosted interpreter, codec support, HTTP response, output presence, memory/disk admission, reference-object availability and pack identity remain unestablished.",
+    "The required HTTP200-only policy can refuse a future non-200 response; no redirect or archive contents were observed here.",
+    "Closed original codec and source mechanisms are reused by identity, with no repeated codec controls or transfer of another profile runtime acceptance."
+  ],
+  "kind": "DIFFERENT_AUTHOR_HOSTED_NGHTTP2_SOURCE_AND_ORIGINAL_OUTER_TEMPLATE_REVIEW",
+  "legalClearance": false,
+  "metadataFindings": {
+    "changedTopLevelKeys": {
+      "bindingContract": 14,
+      "entry": 27,
+      "outerPlan": 14,
+      "plan": 27
+    },
+    "completeSerializedForwardAndRawByteInverses": true,
+    "environmentFields": 9,
+    "expectedCommitFlagSeparateFromStoreTrueAuthorizationFlag": true,
+    "genuineCommittedBodyGuardsUnchanged": true,
+    "onlyChangedRuntimePlanKey": "outputDirectory",
+    "onlyEnvironmentValueChange": "fixed TMPDIR",
+    "originalArgvShapeAndPlanHashBindingExact": true,
+    "originalBoundsExact": true,
+    "originalForecastAndDeadlinesExact": true,
+    "referenceFixedSourceAndXZPolicyFilesByteExact": true,
+    "runtimeFiles": [
+      "collect_nghttp2_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ],
+    "runtimePlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url",
+      "xzCodecPolicy"
+    ],
+    "sourceBaseCommit": null,
+    "sourceCommit": null,
+    "sourcePlanEntryBindingContractAndOuterIdentitiesAgree": true,
+    "workflowCommit": null
+  },
+  "newCustodyRows": 0,
+  "outerFindings": {
+    "KILLGraceSeconds": 5,
+    "TERMGraceSeconds": 10,
+    "allAuthorJournalsAndDeltasAgree": true,
+    "allThreeIndependentFullInversesExact": true,
+    "directLeaderExitQualification": "Original supervisor records the direct child leader exit. It does not by itself establish arbitrary descendant absence or the external 660-second limit.",
+    "directNghttp2Classes": 12,
+    "directNghttp2Sites": 13,
+    "directOriginalClasses": 12,
+    "directOriginalSites": 13,
+    "environmentAndArgvAssignmentBytesExact": true,
+    "exclusiveStdoutStderrRetention": true,
+    "externalBoundary": "The separately reviewed existing workflow must supply its 655-second TERM plus 5-second KILL schedule and the read-only owned leader/group closure checks. Neither ran in this source peer.",
+    "immediateHostedCurlDonor": {
+      "bytes": 4324,
+      "sha256": "3f7c5d3078b18c592f7205da4d2ba1350e1db8a201ee6574ffb807527a305ff4"
+    },
+    "immediateLiteralClasses": 9,
+    "immediateLiteralSites": 9,
+    "lifecycleSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "lifecycleSuffixByteExactAgainstAllThreeOriginals": true,
+    "nonStringASTConstantsAndNumericSpellingsExact": true,
+    "nonStringConstants": 24,
+    "numericTokenSpellings": 15,
+    "originalAbsoluteDeltaJoinAndSelfCopySyntaxPreserved": true,
+    "originalHEADCleanWorktreeInputHashAndAbsentOutputChecksUnchanged": true,
+    "originalNghttp2GCPOuter": {
+      "bytes": 4528,
+      "sha256": "e7d7550a698a08d918fea77cdfeee5eae4614d1569c3db97f537bf3e50d43a0e"
+    },
+    "originalUNIT7LinuxOuter": {
+      "bytes": 4579,
+      "sha256": "7aab12007b68f44d81fc84b0533183bfe2439f889d5a325af2ebf75e36f83e45"
+    },
+    "physicalClosureContract": "Saved pid must equal pgid, ownedLeaderExited must be true, and leader/group absence must be observed twice one second apart. Only ProcessLookupError establishes absence; missing, alive, denied or error evidence is failure or unknown.",
+    "placeholderTemplateIsExecutableAuthority": false,
+    "requiredNextBinding": "Root binds only the genuine new nghttp2 runtime source S and exact closed hosted source-peer digest, then obtains the focused final outer review.",
+    "retryCount": 0,
+    "sourceAndPlanHashesBeforeAfter": true,
+    "startNewSession": true,
+    "unboundSourceCommitSites": 1,
+    "unboundSourcePeerDigestSites": 2,
+    "waitSeconds": 600
+  },
+  "productAcceptance": false,
+  "proofIdentities": {
+    "authorOriginalsBeforeAfter": {
+      "bytes": 15302,
+      "sha256": "a180c6c3e43def98f6fb65b0339cf3244fbdb7474af8944d5e02a596fee5ce4e"
+    },
+    "exactInputIndex": {
+      "bytes": 26701,
+      "sha256": "df79621a74d884c56f8c1f082746d8c6b2881a1f7d4c6414650701c153fcf405"
+    },
+    "independentSourceProof": {
+      "bytes": 34719,
+      "sha256": "5d57ffb9c2d471ffd6d2c6bc919f862373decbc76abf276b01711995101652e6"
+    },
+    "reviewHistory": {
+      "bytes": 835,
+      "sha256": "c985d9ee4f90ddc279c2f060428a241e121d9e97bed833fd28f02404c54e391b"
+    }
+  },
+  "publicationFindings": {
+    "allProposedModes": "100644",
+    "bytes": 87036,
+    "files": 12,
+    "freezeManifestAndSourceVectorAgree": true,
+    "genuinePublicationOrCurrentGitAncestryVerifiedHere": false,
+    "outerTemplateExcludedPendingBinding": true,
+    "packWorkflowTestsExcluded": true,
+    "profileManifestMustNotBeOverwrittenByOuterManifest": true,
+    "repositoryPrefix": "docs/runtime/linux/nghttp2-source-ci-20261210"
+  },
+  "referenceFindings": {
+    "PaxOrCurlPackAssumedSufficient": false,
+    "bytes": 627256,
+    "copiedJSONOrMocksMayReplaceNativeReferenceProtocol": false,
+    "documents": 7,
+    "fullHistoricalParentAncestryClaimed": false,
+    "futureRequirement": "The separately qualified original native exporter and bounded import must provide the genuine fixed commits, path trees, six nghttp2 recipe/API blobs, common ledger and exact seven commit:path joins.",
+    "ledgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "nativeReferenceReads": 14,
+    "nghttp2LeafTreeObjectCountAndPackIdentities": null,
+    "offlineSetupEnvironmentFields": 10,
+    "originalAuthenticatorCalled": false,
+    "packRequirementsExactlyMatchReferenceVector": true,
+    "perReadTimeoutSeconds": 10,
+    "recipeCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "setupEnvironmentQualification": "The original offline transport setup remains separate from the unchanged nine-field child environment.",
+    "sharedLedgerBytes": 613061,
+    "sharedLedgerQualification": "Original identity retained; its complete body was not reopened, copied or reauthenticated in this peer.",
+    "sharedLedgerSHA256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+    "sixPackageBytes": 14195,
+    "sixPackageDocuments": 6,
+    "sixSavedBodySHA256LengthAndGitBlobDigestsAgree": true
+  },
+  "reviewHistory": {
+    "authorCorrectionRequested": false,
+    "displayOnlyTruncationQualifiedAndResolvedFromCompleteCachedReaderOutput": true,
+    "metadataAssertionStops": 0,
+    "targetFailures": 0
+  },
+  "reviewedIdentities": {
+    "bindingContract": {
+      "bytes": 7225,
+      "sha256": "653b6f64684e58ce0566e459fd28b5d3e502f2a4e9398228e77eddf380ef7898"
+    },
+    "collector": {
+      "bytes": 34875,
+      "sha256": "4c07e0ecb67ab3aaa083cf6e44e8ea28f494bec2eb3868289b96c0164524ca5c"
+    },
+    "collectorDelta": {
+      "bytes": 1380,
+      "sha256": "be6c89e7bb463bae9e95a48122dea8a14905f5f7b9fc147b1e7e24bc1c27ffab"
+    },
+    "entry": {
+      "bytes": 6351,
+      "sha256": "639312379e876b9bbb724f44fcb6156fdd50c3623d21b66c9bbd8eaaabe9df79"
+    },
+    "fixedSourcePolicy": {
+      "bytes": 2506,
+      "sha256": "b95cc8a7f5a611d6353438b7106f4ded962743fe53acaff0467269939b77b26e"
+    },
+    "genuinePackRequirements": {
+      "bytes": 6241,
+      "sha256": "d77ef3447f5a80b60d77d442242cb614571efe91246fbe17d55ce4e88fd30573"
+    },
+    "outerDelta": {
+      "bytes": 4081,
+      "sha256": "932348f2f9cbc972e10b3bbf0514875b321158ac63ca5fe593ca8aeaa9b735f7"
+    },
+    "outerPlan": {
+      "bytes": 3625,
+      "sha256": "db1429f00611fa526cc9bf6c2907fe8e13ea032f3406c4dc60fd7a6ee5f424ab"
+    },
+    "outerTemplate": {
+      "bytes": 4345,
+      "sha256": "7347589598c65400b8bd86135ad978996530002d109636ce021e133993434288"
+    },
+    "plan": {
+      "bytes": 12124,
+      "sha256": "be99e3cc7a048980346c1381868b0fdec196233593857c9b07d4a2b1b255f629"
+    },
+    "publicationVector": {
+      "bytes": 4708,
+      "sha256": "e88f12ee1bc87d812d231b3527ef893956f6f781da28e170eda74dc76764d0ff"
+    },
+    "referenceBindings": {
+      "bytes": 2848,
+      "sha256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94"
+    },
+    "xzCodecPolicy": {
+      "bytes": 853,
+      "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+    }
+  },
+  "rootOwnsPublicationFinalBindingAdmissionActualAndIntake": true,
+  "schema": 1,
+  "scope": {
+    "HTTPOrHostCalls": 0,
+    "archiveOrNoticePayloadReads": 0,
+    "candidateOrCanonicalMutation": 0,
+    "codecOrTests": 0,
+    "collectorImports": 0,
+    "collectorOrAuthenticatorExecution": 0,
+    "exactRetainedBytes": 550282,
+    "exactRetainedFiles": 70,
+    "inertFrozenSourceAndSavedMetadataOnly": true,
+    "nativeGitOrImport": 0,
+    "resourceOrProcessOrFuturePathProbes": 0
+  },
+  "signatureAcceptance": false,
+  "sourceCustodyAccepted": false,
+  "state": "CLOSED_SOURCE_ONLY_PEER",
+  "unchangedLimits": {
+    "KILLSeconds": 5,
+    "RAMForecastBytes": 1073741824,
+    "TERMSeconds": 10,
+    "XZDecoderMemoryBytes": 67108864,
+    "actualArchiveSizeOrNoticeContentsObserved": false,
+    "closeoutReserveSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "externalSeconds": 660,
+    "forecastsAreHardQuotasOrAdmission": false,
+    "inventoryBytes": 8388608,
+    "marginDiskBytes": 67108864,
+    "noticeFileBytes": 262144,
+    "noticeFiles": 32,
+    "noticeTotalBytes": 4194304,
+    "outerWaitSeconds": 600,
+    "ownDiskAndMarginBytes": 167772160,
+    "ownedDiskBytes": 100663296,
+    "physicalHeadersAndLogicalMembersEach": 10000,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  }
+}

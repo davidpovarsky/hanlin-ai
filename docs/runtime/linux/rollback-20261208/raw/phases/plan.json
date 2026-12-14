@@ -1,0 +1,22 @@
+{
+  "automatic_replay": false,
+  "build_jobs": 2,
+  "canonical_candidate_boots": 1,
+  "offline_restore_boots": 0,
+  "purpose": "internal-update-rollback-rehearsal",
+  "revision_sequence": [
+    "3ddefa0506f162e45c7191497f959726c9530334",
+    "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "3ddefa0506f162e45c7191497f959726c9530334"
+  ],
+  "runtime_boots": 3,
+  "schema": 1,
+  "scope": "owned fixture data only; all product/device/distribution gates remain false",
+  "sequence": [
+    "baseline-write",
+    "candidate-update",
+    "rollback-read"
+  ],
+  "total_runtime_boots": 4,
+  "workspace": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native"
+}

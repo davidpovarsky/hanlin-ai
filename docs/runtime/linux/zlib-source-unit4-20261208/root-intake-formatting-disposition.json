@@ -1,0 +1,34 @@
+{
+  "archiveReplay": false,
+  "atUTC": "2026-12-08T21:56:57.419188+00:00",
+  "byteIdenticalExceptions": [
+    {
+      "bytes": 16097,
+      "equalsImmutableSourceCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+      "path": "docs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch",
+      "sha256": "14a02a07d3987d0939759bf02b761004ce7902dd7bdc3d2d28ddbecb5223e58f"
+    },
+    {
+      "bytes": 16053,
+      "equalsImmutableSourceCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+      "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch",
+      "sha256": "7097839a7282fa9393aa83713ac2c7029fe48420677e27d9f982a805e6d75b43"
+    },
+    {
+      "bytes": 16053,
+      "equalsImmutableSourceCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+      "path": "docs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch",
+      "sha256": "7097839a7282fa9393aa83713ac2c7029fe48420677e27d9f982a805e6d75b43"
+    }
+  ],
+  "collectorReplay": false,
+  "disposition": "PRESERVE_AUTHENTICATED_FROZEN_PATCH_CONTEXT_BYTES",
+  "explanation": "The only reported whitespace is the original single-space context-line prefix of retained unified diffs. All three complete patch blobs match immutable source and review evidence exactly. Normalizing them would alter retained evidence. All other 50 staged paths pass the same formatting check.",
+  "fullCheckExit": 2,
+  "fullCheckOutput": "docs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:4: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:5: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:48: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:49: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:109: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:110: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:199: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:200: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:219: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/collector-delta.patch:220: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:4: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:5: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:48: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:49: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:109: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:110: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:199: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:200: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:219: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/execution/dispatch/source-delta.patch:220: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:4: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:5: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:48: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:49: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:109: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:110: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:199: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:200: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:219: trailing whitespace.\n+ \ndocs/runtime/linux/zlib-source-unit4-20261208/review/root-source-delta.patch:220: trailing whitespace.\n+ \n",
+  "otherFormattingExit": 0,
+  "otherStagedPaths": 50,
+  "schema": 1,
+  "scope": "Root mechanical formatting check of exact evidence intake",
+  "testsExecuted": 0
+}

@@ -1,0 +1,78 @@
+{
+  "candidate": "Tests/portable-shell.test.mjs",
+  "closedInstallReceiptObservation": {
+    "bytes": 5832,
+    "metadata": {
+      "allTopLevelKeys": [
+        "actualDesktopNode",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "commandTimeoutSeconds",
+        "declaredHostNodeVersion",
+        "dependencyInstallScriptsAllowed",
+        "embeddedOrProductOrDistributionAcceptance",
+        "environment",
+        "execution",
+        "explicitAttempt",
+        "finishedUTC",
+        "g4-npm-install-r2-resource-summary.json",
+        "g4-npm-install-r2-resources.jsonl",
+        "g4-npm-install-r2.json",
+        "g4-npm-install-r2.stderr.log",
+        "g4-npm-install-r2.stdout.log",
+        "hostRevision",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "installedLock",
+        "installedVersions",
+        "nodeSHA256",
+        "npmPackageSHA256",
+        "npmVersion",
+        "operation",
+        "originalGuardSHA256",
+        "originalHostLockSHA256After",
+        "originalLauncherSHA256",
+        "previousFailureRetained",
+        "retryCount",
+        "schema",
+        "sourceFilesAfterUnchanged",
+        "sourceFilesBefore",
+        "sourceManifestSHA256",
+        "startedUTC",
+        "status",
+        "testsExecuted",
+        "totalSeconds"
+      ],
+      "operation": "ORIGINAL_NPM_LOCKED_DEPENDENCY_STAGING",
+      "patchNamedFields": {},
+      "sourceFilesAfterUnchanged": 162,
+      "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+      "status": "ORIGINAL_NPM_LOCKED_STAGING_PASS"
+    },
+    "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+  },
+  "concretePrerequisite": "portable-shell.mjs imports hanlinCommandAdapterVersion from @yarnpkg/shell and requires exactly 1. The closed locked-install receipt has no patch-specific result; it alone does not establish this custom export.",
+  "limit": "This does not establish that the actual dependency patch is absent. Authenticated patch application/availability remains unqualified from the allowed saved records.",
+  "newPatchInstallOrImportProposed": false,
+  "originalTopLevelTests": 8,
+  "schema": 1,
+  "selectedGroupImportsPortableShell": false,
+  "sourceFiles": [
+    {
+      "bytes": 6081,
+      "gitBlobID": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+      "retainedSourcePath": "inspected-not-selected/portable-shell.test.mjs.txt",
+      "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a"
+    },
+    {
+      "bytes": 5259,
+      "gitBlobID": "6e0c5d1594f37685f939202d825e2bb41d6e7323",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/portable-shell.mjs",
+      "retainedSourcePath": "inspected-not-selected/portable-shell.mjs.txt",
+      "sha256": "2059b49ae6e86d45d8533e2a2bd66e2f9604307c73b3784f04c370f8c87b91f3"
+    }
+  ],
+  "status": "INSPECTED_NOT_SELECTED"
+}

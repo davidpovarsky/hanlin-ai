@@ -1,0 +1,117 @@
+{
+  "currentProjectionHistory": [
+    {
+      "correction": "Omit only that exact historical archive privatePath field; preserve original record and failure privately. No archive body was opened.",
+      "finding": "The whole historical checksum universe also retained one private archive-custody path, beyond the 118 local reference paths.",
+      "outcome": "Stopped before any public write by the privacy guard.",
+      "stage": "Safe projection author r1"
+    }
+  ],
+  "historicalReaderCorrections": [
+    {
+      "correction": "Method-only records remain explicit. Exact declared authentication SHA/blob values are bound at existing20ae for those two omitted-commit records;38 standard lexical files remain exact.",
+      "failure": "Two original authentication references omit gitCommit and two lexical records are method-only. The uniform-file-schema assumption failed while constructing the query, before its Git batch or reference-copy writes.",
+      "originalEvidenceChanged": false,
+      "stage": "Forty-reference metadata reader r1"
+    },
+    {
+      "correction": "Matched the exact original source token before any URL request or qualification freeze; original draft disposition retained.",
+      "failure": "An extra git path segment was present in the manually authored draft URL.",
+      "originalEvidenceChanged": false,
+      "stage": "Fixed URL author draft before qualification"
+    },
+    {
+      "correction": "Bind both exact occurrences, explicitly retain the literal comment, and require exactly one occurrence inside the existing recorded source declaration. No shell/conditional evaluation or ignored source assignment.",
+      "failure": "GCC release URL appears once as the original comment at line210 and once in the active saved source declaration at221; the whole-file count==1 assumption failed.",
+      "originalEvidenceChanged": false,
+      "stage": "Fixed metadata qualifier r1"
+    }
+  ],
+  "noAdditionalArchiveOrKeyCustody": true,
+  "originalPrivateQualification": {
+    "all165OriginalFilesRemainPrivate": true,
+    "fileCountIncludingManifest": 165,
+    "logicalLabel": "frozen remaining32 archive qualification",
+    "manifestBytes": 29245,
+    "manifestSHA256": "254f56f5b82084d4838b754b2f37e1bbd06016b27102a962b2d5a6c6ca9f519d",
+    "payloadBytesExcludingManifest": 2686876,
+    "totalBytesIncludingManifest": 2716121
+  },
+  "originalReaderHistoryBytes": 2772,
+  "originalReaderHistorySHA256": "45a79f73dd986c0d91f92fed35c289bfd50fe43a4d96374597c37abcad44ddd3",
+  "privateCorrectionRecordIdentities": [
+    {
+      "bytes": 2118,
+      "logicalLabel": "first-reference-reader-failure.json",
+      "rawRecordPrivate": true,
+      "sha256": "bece770f53df189566d98ce0253b6e0ddd45e37ecc9862fc8a2f622f81322577"
+    },
+    {
+      "bytes": 1580,
+      "logicalLabel": "fixed-map-reader-r1-failure.json",
+      "rawRecordPrivate": true,
+      "sha256": "46694ecaa5c19dafdc94e070d1cc2680f7a00475ea2bded4f7cc170c1302a8b4"
+    },
+    {
+      "bytes": 563,
+      "logicalLabel": "initial-url-draft-correction.json",
+      "rawRecordPrivate": true,
+      "sha256": "2fcc961ba005a216b143cc0950e25de318cf71e26bc39ad03a935ae36cf95b65"
+    },
+    {
+      "bytes": 13659,
+      "logicalLabel": "gcc-token-occurrence-observation.json",
+      "rawRecordPrivate": true,
+      "sha256": "e69153ffa1b54bfc1ade7a6f6571e6adcb1f04002446f913d8982c02e8a27b41"
+    }
+  ],
+  "privateOriginalsModified": false,
+  "repeatedActions": {
+    "actualOutputOrOuterDirectoryProbes": 0,
+    "archiveBodyReads": 0,
+    "archiveExtractionOrParsing": 0,
+    "archiveRequests": 0,
+    "collectorImportsOrRuns": 0,
+    "hostResourceOrProcessJobProbes": 0,
+    "keyImportOrSignature": 0,
+    "native": 0,
+    "sourceOrPatchExecution": 0,
+    "tests": 0
+  },
+  "safeProjectionRules": {
+    "fixed32Mapping": "Exact original metadata bytes; contains source declarations and immutable canonical source references, no observed execution metadata.",
+    "fortyOriginMap": "The 118 reference localPath fields and one historical apk-tools archive evidence privatePath field are omitted. All remaining 40-origin/56-installed/266-checksum content is preserved.",
+    "lineageAndHistorical204": "Only private localPath reference fields are omitted; old values remain historical.",
+    "rawRecordsExcluded": [
+      "reader source and tracebacks",
+      "observed terminal/job/process identifiers",
+      "observed argv and environment",
+      "raw service/API wrappers",
+      "private filesystem custody paths"
+    ],
+    "sourceStatementsAreNotObservedRuntimeArguments": true
+  },
+  "schema": 1,
+  "selectedFrozenMetadata": [
+    {
+      "bytes": 7358,
+      "logicalLabel": "qualification.json",
+      "sha256": "2b2cfc1338bb48d1d2ee8d714cfa366ab8504b84f17d00b90246b321fe179c1b"
+    },
+    {
+      "bytes": 201015,
+      "logicalLabel": "analysis/fixed32-archive-mappings.json",
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    {
+      "bytes": 252239,
+      "logicalLabel": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "sha256": "12d83a5180693aa449189bc316116d1b0667dcfe378dba1021bd7360c195b6ad"
+    },
+    {
+      "bytes": 2847,
+      "logicalLabel": "next-source-preparation-candidate.json",
+      "sha256": "456d7589daf0242a6956a257b28176f7f08f50d83160236b78e5b9a539cb9ea2"
+    }
+  ]
+}

@@ -1,0 +1,396 @@
+﻿2026-12-08T13:07:03.3297230Z Current runner version: '2.338.2'
+2026-12-08T13:07:03.3317230Z ##[group]Runner Image Provisioner
+2026-12-08T13:07:03.3317830Z Hosted Compute Agent
+2026-12-08T13:07:03.3318200Z Version: 20261111.635
+2026-12-08T13:07:03.3318600Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T13:07:03.3319070Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T13:07:03.3319500Z Worker ID: {c87bbab5-a845-44d0-8f74-f090af108c0e}
+2026-12-08T13:07:03.3319990Z Region: westus
+2026-12-08T13:07:03.3320360Z Cloud: MacCloud
+2026-12-08T13:07:03.3320730Z ##[endgroup]
+2026-12-08T13:07:03.3321750Z ##[group]Operating System
+2026-12-08T13:07:03.3322130Z macOS
+2026-12-08T13:07:03.3322450Z 26.7.2
+2026-12-08T13:07:03.3322770Z 25G332
+2026-12-08T13:07:03.3323090Z ##[endgroup]
+2026-12-08T13:07:03.3323430Z ##[group]Runner Image
+2026-12-08T13:07:03.3323800Z Image: macos-26-arm64
+2026-12-08T13:07:03.3324160Z Version: 20261130.0538.1
+2026-12-08T13:07:03.3325040Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md
+2026-12-08T13:07:03.3326150Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261130.0538
+2026-12-08T13:07:03.3326850Z ##[endgroup]
+2026-12-08T13:07:03.3327640Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T13:07:03.3329060Z Contents: write
+2026-12-08T13:07:03.3329430Z Metadata: read
+2026-12-08T13:07:03.3329790Z ##[endgroup]
+2026-12-08T13:07:03.3331280Z Secret source: Actions
+2026-12-08T13:07:03.3331880Z Cache mode: write
+2026-12-08T13:07:03.3332320Z Prepare workflow directory
+2026-12-08T13:07:03.3693830Z Prepare all required actions
+2026-12-08T13:07:03.3727970Z Getting action download info
+2026-12-08T13:07:03.5394720Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-08T13:07:03.7320220Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-08T13:07:04.5923200Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-08T13:07:04.7341930Z Complete job name: release
+2026-12-08T13:07:04.7831570Z ##[group]Run actions/checkout@v5
+2026-12-08T13:07:04.7832450Z with:
+2026-12-08T13:07:04.7832830Z   repository: swipt-automation/SwiptermKit
+2026-12-08T13:07:04.7835840Z   token: ***
+2026-12-08T13:07:04.7836170Z   ssh-strict: true
+2026-12-08T13:07:04.7836520Z   ssh-user: git
+2026-12-08T13:07:04.7836860Z   persist-credentials: true
+2026-12-08T13:07:04.7837240Z   clean: true
+2026-12-08T13:07:04.7837600Z   sparse-checkout-cone-mode: true
+2026-12-08T13:07:04.7849610Z   fetch-depth: 1
+2026-12-08T13:07:04.7850010Z   fetch-tags: false
+2026-12-08T13:07:04.7850430Z   show-progress: true
+2026-12-08T13:07:04.7850810Z   lfs: false
+2026-12-08T13:07:04.7851190Z   submodules: false
+2026-12-08T13:07:04.7851680Z   set-safe-directory: true
+2026-12-08T13:07:04.7852140Z   allow-unsafe-pr-checkout: false
+2026-12-08T13:07:04.7852720Z env:
+2026-12-08T13:07:04.7855700Z   GH_TOKEN: ***
+2026-12-08T13:07:04.7856260Z ##[endgroup]
+2026-12-08T13:07:05.0334630Z Syncing repository: swipt-automation/SwiptermKit
+2026-12-08T13:07:05.0336430Z ##[group]Getting Git version info
+2026-12-08T13:07:05.0337070Z Working directory is '/Users/runner/work/SwiptermKit/SwiptermKit'
+2026-12-08T13:07:05.0337980Z [command]/opt/homebrew/bin/git version
+2026-12-08T13:07:05.0567810Z git version 2.56.1
+2026-12-08T13:07:05.0579910Z ##[endgroup]
+2026-12-08T13:07:05.0587540Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ad297443-9b2a-49e0-b9e4-0a31fda1d185/.gitconfig'
+2026-12-08T13:07:05.0594680Z Temporarily overriding HOME='/Users/runner/work/_temp/ad297443-9b2a-49e0-b9e4-0a31fda1d185' before making global git config changes
+2026-12-08T13:07:05.0595840Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T13:07:05.0598510Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/SwiptermKit/SwiptermKit
+2026-12-08T13:07:05.0698120Z Deleting the contents of '/Users/runner/work/SwiptermKit/SwiptermKit'
+2026-12-08T13:07:05.0700770Z ##[group]Initializing the repository
+2026-12-08T13:07:05.0704880Z [command]/opt/homebrew/bin/git init /Users/runner/work/SwiptermKit/SwiptermKit
+2026-12-08T13:07:05.0903510Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T13:07:05.0904370Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T13:07:05.0905220Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T13:07:05.0905880Z hint: call:
+2026-12-08T13:07:05.0906260Z hint:
+2026-12-08T13:07:05.0906790Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T13:07:05.0907300Z hint:
+2026-12-08T13:07:05.0907790Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T13:07:05.0908620Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T13:07:05.0909220Z hint:
+2026-12-08T13:07:05.0909570Z hint: 	git branch -m <name>
+2026-12-08T13:07:05.0910010Z hint:
+2026-12-08T13:07:05.0910620Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T13:07:05.0915530Z Initialized empty Git repository in /Users/runner/work/SwiptermKit/SwiptermKit/.git/
+2026-12-08T13:07:05.0923550Z [command]/opt/homebrew/bin/git remote add origin https://github.com/swipt-automation/SwiptermKit
+2026-12-08T13:07:05.0990820Z ##[endgroup]
+2026-12-08T13:07:05.0991510Z ##[group]Disabling automatic garbage collection
+2026-12-08T13:07:05.0993280Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-08T13:07:05.1047870Z ##[endgroup]
+2026-12-08T13:07:05.1048500Z ##[group]Setting up auth
+2026-12-08T13:07:05.1052610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T13:07:05.1110980Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T13:07:05.2012110Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T13:07:05.2066560Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T13:07:05.2784690Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T13:07:05.2837430Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T13:07:05.3553360Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T13:07:05.3617420Z ##[endgroup]
+2026-12-08T13:07:05.3618330Z ##[group]Fetching the repository
+2026-12-08T13:07:05.3622220Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3e36254af48c34214e739f5b5a0c09ae220a49ca:refs/remotes/origin/main
+2026-12-08T13:07:06.5514010Z From https://github.com/swipt-automation/SwiptermKit
+2026-12-08T13:07:06.5518130Z  * [new ref]         3e36254af48c34214e739f5b5a0c09ae220a49ca -> origin/main
+2026-12-08T13:07:06.5526240Z ##[endgroup]
+2026-12-08T13:07:06.5527470Z ##[group]Determining the checkout info
+2026-12-08T13:07:06.5529580Z ##[endgroup]
+2026-12-08T13:07:06.5530490Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-08T13:07:06.5606970Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T13:07:06.5671780Z ##[group]Checking out the ref
+2026-12-08T13:07:06.5680990Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-08T13:07:06.6127920Z Switched to a new branch 'main'
+2026-12-08T13:07:06.6136500Z branch 'main' set up to track 'origin/main'.
+2026-12-08T13:07:06.6140220Z ##[endgroup]
+2026-12-08T13:07:06.6314260Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-08T13:07:06.6317410Z 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T13:07:06.6568740Z ##[group]Run actions/setup-go@v5
+2026-12-08T13:07:06.6569560Z with:
+2026-12-08T13:07:06.6570150Z   go-version-file: go.mod
+2026-12-08T13:07:06.6570890Z   check-latest: false
+2026-12-08T13:07:06.6578390Z   token: ***
+2026-12-08T13:07:06.6579010Z   cache: true
+2026-12-08T13:07:06.6579630Z env:
+2026-12-08T13:07:06.6586870Z   GH_TOKEN: ***
+2026-12-08T13:07:06.6587480Z ##[endgroup]
+2026-12-08T13:07:06.7758520Z Setup go version spec 1.26.8
+2026-12-08T13:07:06.7770090Z Attempting to download 1.26.8...
+2026-12-08T13:07:06.7890160Z (node:1168) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T13:07:06.7892830Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T13:07:07.8596600Z matching 1.26.8...
+2026-12-08T13:07:07.8624430Z Acquiring 1.26.8 from https://github.com/actions/go-versions/releases/download/1.26.8-33583485350/go-1.26.8-darwin-arm64.tar.gz
+2026-12-08T13:07:08.5149450Z Extracting Go...
+2026-12-08T13:07:08.5420000Z [command]/usr/bin/tar xz -C /Users/runner/work/_temp/4ece6e94-07d9-443f-a5a9-66c271572b32 -f /Users/runner/work/_temp/ca8b8786-f013-45a9-931d-387ed3bfa672
+2026-12-08T13:07:10.9343370Z Successfully extracted go to /Users/runner/work/_temp/4ece6e94-07d9-443f-a5a9-66c271572b32
+2026-12-08T13:07:10.9344040Z Adding to the cache ...
+2026-12-08T13:07:17.7618480Z Successfully cached go to /Users/runner/hostedtoolcache/go/1.26.8/arm64
+2026-12-08T13:07:17.7620100Z Added go to the path
+2026-12-08T13:07:17.7622710Z Successfully set up Go version 1.26.8
+2026-12-08T13:07:17.8526690Z [command]/Users/runner/hostedtoolcache/go/1.26.8/arm64/bin/go env GOMODCACHE
+2026-12-08T13:07:17.8534780Z [command]/Users/runner/hostedtoolcache/go/1.26.8/arm64/bin/go env GOCACHE
+2026-12-08T13:07:17.8597350Z /Users/runner/Library/Caches/go-build
+2026-12-08T13:07:17.8598090Z /Users/runner/go/pkg/mod
+2026-12-08T13:07:17.9369240Z Cache hit for: setup-go-macOS-arm64-go-1.26.8-486ab423346ef4ca78e628b5f55d95d82573a3e44f38660c38f8ad9080542256
+2026-12-08T13:07:17.9552570Z (node:1168) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T13:07:18.7210240Z Received 110414400 of 110414400 (100.0%), 149.6 MBs/sec
+2026-12-08T13:07:18.7366710Z Cache Size: ~105 MB (110414400 B)
+2026-12-08T13:07:18.7398910Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/8a1b5fad-664c-4321-b87f-4888426f99db/cache.tzst -P -C /Users/runner/work/SwiptermKit/SwiptermKit --delay-directory-restore --use-compress-program unzstd
+2026-12-08T13:07:20.8256060Z Cache restored successfully
+2026-12-08T13:07:20.8300110Z Cache restored from key: setup-go-macOS-arm64-go-1.26.8-486ab423346ef4ca78e628b5f55d95d82573a3e44f38660c38f8ad9080542256
+2026-12-08T13:07:20.8334960Z go version go1.26.8 darwin/arm64
+2026-12-08T13:07:20.8335180Z 
+2026-12-08T13:07:20.8335700Z ##[group]go env
+2026-12-08T13:07:22.5443390Z AR='ar'
+2026-12-08T13:07:22.5445210Z CC='clang'
+2026-12-08T13:07:22.5445700Z CGO_CFLAGS='-O2 -g'
+2026-12-08T13:07:22.5446000Z CGO_CPPFLAGS=''
+2026-12-08T13:07:22.5446450Z CGO_CXXFLAGS='-O2 -g'
+2026-12-08T13:07:22.5446780Z CGO_ENABLED='1'
+2026-12-08T13:07:22.5447050Z CGO_FFLAGS='-O2 -g'
+2026-12-08T13:07:22.5447430Z CGO_LDFLAGS='-O2 -g'
+2026-12-08T13:07:22.5447740Z CXX='clang++'
+2026-12-08T13:07:22.5448810Z GCCGO='gccgo'
+2026-12-08T13:07:22.5449210Z GO111MODULE=''
+2026-12-08T13:07:22.5449500Z GOARCH='arm64'
+2026-12-08T13:07:22.5449850Z GOARM64='v8.0'
+2026-12-08T13:07:22.5450220Z GOAUTH='netrc'
+2026-12-08T13:07:22.5450470Z GOBIN=''
+2026-12-08T13:07:22.5450840Z GOCACHE='/Users/runner/Library/Caches/go-build'
+2026-12-08T13:07:22.5451240Z GOCACHEPROG=''
+2026-12-08T13:07:22.5451560Z GODEBUG=''
+2026-12-08T13:07:22.5451970Z GOENV='/Users/runner/Library/Application Support/go/env'
+2026-12-08T13:07:22.5463490Z GOEXE=''
+2026-12-08T13:07:22.5463890Z GOEXPERIMENT=''
+2026-12-08T13:07:22.5465030Z GOFIPS140='off'
+2026-12-08T13:07:22.5465500Z GOFLAGS=''
+2026-12-08T13:07:22.5466650Z GOGCCFLAGS='-fPIC -arch arm64 -pthread -fno-caret-diagnostics -Qunused-arguments -fmessage-length=0 -ffile-prefix-map=/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/go-build354959838=/tmp/go-build -gno-record-gcc-switches -fno-common'
+2026-12-08T13:07:22.5467880Z GOHOSTARCH='arm64'
+2026-12-08T13:07:22.5468300Z GOHOSTOS='darwin'
+2026-12-08T13:07:22.5468740Z GOINSECURE=''
+2026-12-08T13:07:22.5469140Z GOMOD='/Users/runner/work/SwiptermKit/SwiptermKit/go.mod'
+2026-12-08T13:07:22.5469700Z GOMODCACHE='/Users/runner/go/pkg/mod'
+2026-12-08T13:07:22.5470070Z GONOPROXY=''
+2026-12-08T13:07:22.5470530Z GONOSUMDB=''
+2026-12-08T13:07:22.5470930Z GOOS='darwin'
+2026-12-08T13:07:22.5471230Z GOPATH='/Users/runner/go'
+2026-12-08T13:07:22.5471640Z GOPRIVATE=''
+2026-12-08T13:07:22.5472080Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-08T13:07:22.5473120Z GOROOT='/Users/runner/hostedtoolcache/go/1.26.8/arm64'
+2026-12-08T13:07:22.5475110Z GOSUMDB='sum.golang.org'
+2026-12-08T13:07:22.5476640Z GOTELEMETRY='local'
+2026-12-08T13:07:22.5477800Z GOTELEMETRYDIR='/Users/runner/Library/Application Support/go/telemetry'
+2026-12-08T13:07:22.5478710Z GOTMPDIR=''
+2026-12-08T13:07:22.5479030Z GOTOOLCHAIN='auto'
+2026-12-08T13:07:22.5480180Z GOTOOLDIR='/Users/runner/hostedtoolcache/go/1.26.8/arm64/pkg/tool/darwin_arm64'
+2026-12-08T13:07:22.5481930Z GOVCS=''
+2026-12-08T13:07:22.5482190Z GOVERSION='go1.26.8'
+2026-12-08T13:07:22.5483690Z GOWORK=''
+2026-12-08T13:07:22.5484050Z PKG_CONFIG='pkg-config'
+2026-12-08T13:07:22.5484570Z 
+2026-12-08T13:07:22.5485950Z ##[endgroup]
+2026-12-08T13:07:22.5784510Z ##[group]Run actions/cache@v4
+2026-12-08T13:07:22.5784870Z with:
+2026-12-08T13:07:22.5785180Z   path: ~/go/bin
+build/macosx
+build/iphoneos
+build/iphonesimulator
+
+2026-12-08T13:07:22.5785680Z   key: libswipterm-macOS-ARM64-binary.b5c4478e10b3
+2026-12-08T13:07:22.5785980Z   restore-keys: libswipterm-macOS-ARM64-
+
+2026-12-08T13:07:22.5786200Z   enableCrossOsArchive: false
+2026-12-08T13:07:22.5786390Z   fail-on-cache-miss: false
+2026-12-08T13:07:22.5786560Z   lookup-only: false
+2026-12-08T13:07:22.5786710Z   save-always: false
+2026-12-08T13:07:22.5786980Z env:
+2026-12-08T13:07:22.5789250Z   GH_TOKEN: ***
+2026-12-08T13:07:22.5789420Z ##[endgroup]
+2026-12-08T13:07:22.7129840Z (node:1300) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T13:07:22.7130540Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T13:07:22.8298580Z Cache hit for restore-key: libswipterm-macOS-ARM64-binary.b3c675738a10
+2026-12-08T13:07:22.8386350Z (node:1300) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T13:07:23.4638450Z Received 69451618 of 69451618 (100.0%), 115.2 MBs/sec
+2026-12-08T13:07:23.4842040Z Cache Size: ~66 MB (69451618 B)
+2026-12-08T13:07:23.4852740Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/b0133849-88b2-4a8e-9969-16d5d8c8670f/cache.tzst -P -C /Users/runner/work/SwiptermKit/SwiptermKit --delay-directory-restore --use-compress-program unzstd
+2026-12-08T13:07:23.7784670Z Cache restored successfully
+2026-12-08T13:07:23.8056450Z Cache restored from key: libswipterm-macOS-ARM64-binary.b3c675738a10
+2026-12-08T13:07:23.8137550Z ##[group]Run gh release download "$GUEST_TAG" --pattern initramfs.cpio.gz --dir build &
+2026-12-08T13:07:23.8138110Z [36;1mgh release download "$GUEST_TAG" --pattern initramfs.cpio.gz --dir build &[0m
+2026-12-08T13:07:23.8138460Z [36;1mp1=$![0m
+2026-12-08T13:07:23.8138730Z [36;1mgh release download "$KERNEL_TAG" --pattern vmlinux --dir build &[0m
+2026-12-08T13:07:23.8139070Z [36;1mp2=$![0m
+2026-12-08T13:07:23.8139350Z [36;1mgh release download "$KERNEL_TAG" --pattern host.h --dir build/asm &[0m
+2026-12-08T13:07:23.8139860Z [36;1mp3=$![0m
+2026-12-08T13:07:23.8140140Z [36;1mgh release download "$KERNEL_TAG" --pattern modules.cpio --dir build &[0m
+2026-12-08T13:07:23.8140590Z [36;1mp4=$![0m
+2026-12-08T13:07:23.8140870Z [36;1mwait "$p1" && wait "$p2" && wait "$p3" && wait "$p4"[0m
+2026-12-08T13:07:23.8141270Z [36;1mgo run ./internal/cmd/build_libswipterm[0m
+2026-12-08T13:07:23.8325460Z shell: /bin/bash -e {0}
+2026-12-08T13:07:23.8325660Z env:
+2026-12-08T13:07:23.8328000Z   GH_TOKEN: ***
+2026-12-08T13:07:23.8328250Z   GUEST_TAG: guest.919cf88c6f1b
+2026-12-08T13:07:23.8328540Z   KERNEL_TAG: kernel.72b4d3a7325d
+2026-12-08T13:07:23.8328750Z ##[endgroup]
+2026-12-08T13:07:31.7429410Z Generated 1618 AARCHMRS encodings -> 190 decode ops, 231 sysregs, 88 sysops, 14593 passthrough encodings in 901 groups
+2026-12-08T13:07:47.1032290Z xcframework successfully written out to: /Users/runner/work/SwiptermKit/SwiptermKit/Frameworks/LibSwiptermKernel.xcframework
+2026-12-08T13:08:02.1353870Z github.com/swipt-automation/SwiptermKit/internal/netstack
+2026-12-08T13:08:02.1354830Z github.com/swipt-automation/SwiptermKit/internal/netstack
+2026-12-08T13:08:02.1553580Z github.com/swipt-automation/SwiptermKit/internal/netstack
+2026-12-08T13:08:02.8376260Z github.com/swipt-automation/SwiptermKit/libswipterm
+2026-12-08T13:08:02.8485920Z github.com/swipt-automation/SwiptermKit/libswipterm
+2026-12-08T13:08:02.8688180Z github.com/swipt-automation/SwiptermKit/libswipterm
+2026-12-08T13:08:06.4114550Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/ios/iphoneos/LibSwipterm.framework/Versions/A/Headers/Libswipterm.objc.h
+2026-12-08T13:08:06.4119620Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/ios/iphoneos/LibSwipterm.framework/Versions/A/Headers/Universe.objc.h
+2026-12-08T13:08:06.4123070Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/ios/iphoneos/LibSwipterm.framework/Versions/A/Headers/ref.h
+2026-12-08T13:08:06.4127520Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/ios/iphoneos/LibSwipterm.framework/Versions/A/Headers/LibSwipterm.h
+2026-12-08T13:08:06.4142500Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/ios/iphoneos/LibSwipterm.framework/Resources/Info.plist
+2026-12-08T13:08:06.4144020Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/ios/iphoneos/LibSwipterm.framework/Versions/A/Modules/module.modulemap
+2026-12-08T13:08:06.4350310Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/iossimulator/iphonesimulator/LibSwipterm.framework/Versions/A/Headers/Libswipterm.objc.h
+2026-12-08T13:08:06.4351910Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/iossimulator/iphonesimulator/LibSwipterm.framework/Versions/A/Headers/Universe.objc.h
+2026-12-08T13:08:06.4353150Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/iossimulator/iphonesimulator/LibSwipterm.framework/Versions/A/Headers/ref.h
+2026-12-08T13:08:06.4356200Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/iossimulator/iphonesimulator/LibSwipterm.framework/Versions/A/Headers/LibSwipterm.h
+2026-12-08T13:08:06.4359070Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/iossimulator/iphonesimulator/LibSwipterm.framework/Resources/Info.plist
+2026-12-08T13:08:06.4363080Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/iossimulator/iphonesimulator/LibSwipterm.framework/Versions/A/Modules/module.modulemap
+2026-12-08T13:08:06.4575870Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/macos/macosx/LibSwipterm.framework/Versions/A/Headers/Libswipterm.objc.h
+2026-12-08T13:08:06.4594960Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/macos/macosx/LibSwipterm.framework/Versions/A/Headers/Universe.objc.h
+2026-12-08T13:08:06.4597840Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/macos/macosx/LibSwipterm.framework/Versions/A/Headers/ref.h
+2026-12-08T13:08:06.4601740Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/macos/macosx/LibSwipterm.framework/Versions/A/Headers/LibSwipterm.h
+2026-12-08T13:08:06.4604380Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/macos/macosx/LibSwipterm.framework/Resources/Info.plist
+2026-12-08T13:08:06.4607080Z write /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/gomobile-work-4215971681/macos/macosx/LibSwipterm.framework/Versions/A/Modules/module.modulemap
+2026-12-08T13:08:07.5732140Z xcframework successfully written out to: /Users/runner/work/SwiptermKit/SwiptermKit/build/gomobile/LibSwipterm.xcframework
+2026-12-08T13:08:08.6163950Z xcframework successfully written out to: /Users/runner/work/SwiptermKit/SwiptermKit/Frameworks/LibSwipterm.xcframework
+2026-12-08T13:08:10.9369040Z ##[group]Run swift build --scratch-path build/spm &
+2026-12-08T13:08:10.9369660Z [36;1mswift build --scratch-path build/spm &[0m
+2026-12-08T13:08:10.9369950Z [36;1mp1=$![0m
+2026-12-08T13:08:10.9370500Z [36;1mxcodebuild build -quiet -derivedDataPath build/dd-ios -scheme SwiptermKit-Package -destination 'generic/platform=iOS' &[0m
+2026-12-08T13:08:10.9371070Z [36;1mp2=$![0m
+2026-12-08T13:08:10.9371660Z [36;1mxcodebuild build -quiet -derivedDataPath build/dd-sim -scheme SwiptermKit-Package -destination 'generic/platform=iOS Simulator' ARCHS=arm64 &[0m
+2026-12-08T13:08:10.9372240Z [36;1mp3=$![0m
+2026-12-08T13:08:10.9372520Z [36;1mwait "$p1" && wait "$p2" && wait "$p3"[0m
+2026-12-08T13:08:11.0548800Z shell: /bin/bash -e {0}
+2026-12-08T13:08:11.0549190Z env:
+2026-12-08T13:08:11.0552330Z   GH_TOKEN: ***
+2026-12-08T13:08:11.0552690Z ##[endgroup]
+2026-12-08T13:08:16.7775050Z Building for debugging...
+2026-12-08T13:08:16.7817970Z [0/6] Write sources
+2026-12-08T13:08:16.7892120Z [2/6] Copying LibSwipterm.framework
+2026-12-08T13:08:16.7892920Z [3/6] Copying LibSwiptermKernel.framework
+2026-12-08T13:08:16.9284880Z [4/6] Write swift-version-7974D3F7F03D5E95.txt
+2026-12-08T13:08:16.9951160Z [5/6] Compiling CSwiptermKit CSwiptermKit.c
+2026-12-08T13:08:19.7590570Z 2026-12-08 13:08:19.754 xcodebuild[2363:10944] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-08T13:08:19.8427960Z 2026-12-08 13:08:19.840 xcodebuild[2364:10943] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-08T13:08:19.8830440Z [7/21] Emitting module SwiptermKit
+2026-12-08T13:08:25.0705600Z [8/28] Compiling SwiptermKit HTTPClient.swift
+2026-12-08T13:08:25.0806810Z [9/28] Compiling SwiptermKit HostCommand.swift
+2026-12-08T13:08:25.0908080Z [10/28] Compiling SwiptermKit LinuxArchiveReader.swift
+2026-12-08T13:08:25.1013140Z [11/28] Compiling SwiptermKit LinuxCharacterDevice.swift
+2026-12-08T13:08:25.1115130Z [12/28] Compiling SwiptermKit LinuxClipboard.swift
+2026-12-08T13:08:25.1216430Z [13/28] Compiling SwiptermKit LinuxDisk.swift
+2026-12-08T13:08:25.1317830Z [14/28] Compiling SwiptermKit LinuxError.swift
+2026-12-08T13:08:25.1420470Z [15/28] Compiling SwiptermKit LinuxFileSystem.swift
+2026-12-08T13:08:25.1521750Z [16/28] Compiling SwiptermKit LinuxNativeKernel.swift
+2026-12-08T13:08:25.1623250Z [17/28] Compiling SwiptermKit LinuxNetwork.swift
+2026-12-08T13:08:25.1724830Z [18/28] Compiling SwiptermKit LinuxPipe.swift
+2026-12-08T13:08:25.1809500Z [19/28] Compiling SwiptermKit LinuxProcess.swift
+2026-12-08T13:08:25.1910930Z [20/28] Compiling SwiptermKit LinuxRootImage.swift
+2026-12-08T13:08:25.2012520Z [21/28] Compiling SwiptermKit LinuxRuntime.swift
+2026-12-08T13:08:25.7409270Z [22/28] Compiling SwiptermKit LinuxSignal.swift
+2026-12-08T13:08:25.7517620Z [23/28] Compiling SwiptermKit LinuxTerminal.swift
+2026-12-08T13:08:25.7619210Z [24/28] Compiling SwiptermKit OCIImageArchive.swift
+2026-12-08T13:08:25.7720600Z [25/28] Compiling SwiptermKit OCIRegistry.swift
+2026-12-08T13:08:25.7830800Z [26/28] Compiling SwiptermKit RuntimeCallbacks.swift
+2026-12-08T13:08:25.7932270Z [27/28] Compiling SwiptermKit RuntimeReadiness.swift
+2026-12-08T13:08:25.8033980Z [28/28] Compiling SwiptermKit Support.swift
+2026-12-08T13:08:26.1402220Z [29/30] Emitting module SwiptermKernel
+2026-12-08T13:08:26.1504260Z [30/30] Compiling SwiptermKernel LinuxNativeKernel.swift
+2026-12-08T13:08:26.1618530Z Build complete! (9.41s)
+2026-12-08T13:08:31.0570990Z ##[group]Run gh release create "$BINARY_TAG" build/LibSwipterm.xcframework.zip build/LibSwiptermKernel.xcframework.zip \
+2026-12-08T13:08:31.0572040Z [36;1mgh release create "$BINARY_TAG" build/LibSwipterm.xcframework.zip build/LibSwiptermKernel.xcframework.zip \[0m
+2026-12-08T13:08:31.0572780Z [36;1m  --target "$GITHUB_SHA" --title "$BINARY_TAG" --notes "LibSwipterm $(git rev-parse --short HEAD)" --prerelease[0m
+2026-12-08T13:08:31.0807640Z shell: /bin/bash -e {0}
+2026-12-08T13:08:31.0807960Z env:
+2026-12-08T13:08:31.0811060Z   GH_TOKEN: ***
+2026-12-08T13:08:31.0811360Z   BINARY_TAG: binary.b5c4478e10b3
+2026-12-08T13:08:31.0811690Z ##[endgroup]
+2026-12-08T13:08:36.4471730Z https://github.com/swipt-automation/SwiptermKit/releases/tag/binary.b5c4478e10b3
+2026-12-08T13:08:36.4527300Z ##[group]Run go run ./internal/cmd/release manifest -repository "$GITHUB_REPOSITORY" -binary-tag "$BINARY_TAG"
+2026-12-08T13:08:36.4528740Z [36;1mgo run ./internal/cmd/release manifest -repository "$GITHUB_REPOSITORY" -binary-tag "$BINARY_TAG"[0m
+2026-12-08T13:08:36.4529280Z [36;1mgit diff Package.swift[0m
+2026-12-08T13:08:36.4529720Z [36;1mgit config user.name "github-actions[bot]"[0m
+2026-12-08T13:08:36.4530120Z [36;1mgit config user.email "github-actions[bot]@users.noreply.github.com"[0m
+2026-12-08T13:08:36.4530610Z [36;1mgit checkout --detach[0m
+2026-12-08T13:08:36.4530840Z [36;1mgit add Package.swift[0m
+2026-12-08T13:08:36.4531150Z [36;1mgit commit -m "release: $VERSION"[0m
+2026-12-08T13:08:36.4531450Z [36;1mgit push origin "HEAD:refs/tags/$VERSION"[0m
+2026-12-08T13:08:36.4531910Z [36;1mgh release create "$VERSION" --verify-tag --title "$VERSION" \[0m
+2026-12-08T13:08:36.4532410Z [36;1m  --notes "SwiptermKit $VERSION ($BINARY_TAG)"[0m
+2026-12-08T13:08:36.4576960Z shell: /bin/bash -e {0}
+2026-12-08T13:08:36.4577190Z env:
+2026-12-08T13:08:36.4579820Z   GH_TOKEN: ***
+2026-12-08T13:08:36.4580090Z   VERSION: 0.2.2026120804
+2026-12-08T13:08:36.4580290Z   BINARY_TAG: binary.b5c4478e10b3
+2026-12-08T13:08:36.4580660Z ##[endgroup]
+2026-12-08T13:08:36.9458550Z diff --git a/Package.swift b/Package.swift
+2026-12-08T13:08:36.9459000Z index 54ead2c..41adb92 100644
+2026-12-08T13:08:36.9459230Z --- a/Package.swift
+2026-12-08T13:08:36.9459460Z +++ b/Package.swift
+2026-12-08T13:08:36.9459670Z @@ -12,11 +12,13 @@ let package = Package(
+2026-12-08T13:08:36.9459940Z      targets: [
+2026-12-08T13:08:36.9460180Z          .binaryTarget(
+2026-12-08T13:08:36.9460490Z              name: "LibSwipterm",
+2026-12-08T13:08:36.9460840Z -            path: "Frameworks/LibSwipterm.xcframework"
+2026-12-08T13:08:36.9461570Z +            url: "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+2026-12-08T13:08:36.9462300Z +            checksum: "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8"
+2026-12-08T13:08:36.9462690Z          ),
+2026-12-08T13:08:36.9462910Z          .binaryTarget(
+2026-12-08T13:08:36.9463250Z              name: "LibSwiptermKernel",
+2026-12-08T13:08:36.9463590Z -            path: "Frameworks/LibSwiptermKernel.xcframework"
+2026-12-08T13:08:36.9464240Z +            url: "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip",
+2026-12-08T13:08:36.9464920Z +            checksum: "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+2026-12-08T13:08:36.9465280Z          ),
+2026-12-08T13:08:36.9465470Z          .target(
+2026-12-08T13:08:36.9465790Z              name: "CSwiptermKit",
+2026-12-08T13:08:36.9717640Z HEAD is now at 3e36254 Add option to block connections to lockdownd and remotepairingd
+2026-12-08T13:08:36.9729800Z M	Package.swift
+2026-12-08T13:08:36.9923370Z [detached HEAD 12384d7] release: 0.2.2026120804
+2026-12-08T13:08:36.9923790Z  1 file changed, 4 insertions(+), 2 deletions(-)
+2026-12-08T13:08:38.5692470Z To https://github.com/swipt-automation/SwiptermKit
+2026-12-08T13:08:38.5693210Z  * [new tag]         HEAD -> 0.2.2026120804
+2026-12-08T13:08:39.5676360Z https://github.com/swipt-automation/SwiptermKit/releases/tag/0.2.2026120804
+2026-12-08T13:08:39.5903100Z Post job cleanup.
+2026-12-08T13:08:39.9632200Z (node:3037) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T13:08:39.9725850Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T13:08:39.9929890Z [command]/opt/homebrew/bin/gtar --posix -cf cache.tzst --exclude cache.tzst -P -C /Users/runner/work/SwiptermKit/SwiptermKit --files-from manifest.txt --delay-directory-restore --use-compress-program zstdmt
+2026-12-08T13:08:40.6266290Z (node:3037) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T13:08:41.6230320Z Sent 67305472 of 69452562 (96.9%), 64.1 MBs/sec
+2026-12-08T13:08:41.9150250Z Sent 69452562 of 69452562 (100.0%), 51.2 MBs/sec
+2026-12-08T13:08:42.0061550Z Cache saved with key: libswipterm-macOS-ARM64-binary.b5c4478e10b3
+2026-12-08T13:08:42.0155050Z Post job cleanup.
+2026-12-08T13:08:42.1419180Z (node:3050) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T13:08:42.1419860Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T13:08:42.1465720Z [command]/Users/runner/hostedtoolcache/go/1.26.8/arm64/bin/go env GOCACHE
+2026-12-08T13:08:42.1486830Z [command]/Users/runner/hostedtoolcache/go/1.26.8/arm64/bin/go env GOMODCACHE
+2026-12-08T13:08:42.1562460Z /Users/runner/Library/Caches/go-build
+2026-12-08T13:08:42.1563420Z /Users/runner/go/pkg/mod
+2026-12-08T13:08:42.1575630Z Cache hit occurred on the primary key setup-go-macOS-arm64-go-1.26.8-486ab423346ef4ca78e628b5f55d95d82573a3e44f38660c38f8ad9080542256, not saving cache.
+2026-12-08T13:08:42.1726000Z Post job cleanup.
+2026-12-08T13:08:42.3124680Z [command]/opt/homebrew/bin/git version
+2026-12-08T13:08:42.3225570Z git version 2.56.1
+2026-12-08T13:08:42.3730050Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/735414f2-39dc-4b0c-8f11-d38b5885fc3d/.gitconfig'
+2026-12-08T13:08:42.3830510Z Temporarily overriding HOME='/Users/runner/work/_temp/735414f2-39dc-4b0c-8f11-d38b5885fc3d' before making global git config changes
+2026-12-08T13:08:42.3933290Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T13:08:42.4035020Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/SwiptermKit/SwiptermKit
+2026-12-08T13:08:42.4336900Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T13:08:42.4640420Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T13:08:42.5041560Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T13:08:42.5144370Z http.https://github.com/.extraheader
+2026-12-08T13:08:42.5446690Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T13:08:42.5750780Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T13:08:42.6690400Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T13:08:42.6826690Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T13:08:42.8017580Z Cleaning up orphan processes
+2026-12-08T13:08:43.8629370Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

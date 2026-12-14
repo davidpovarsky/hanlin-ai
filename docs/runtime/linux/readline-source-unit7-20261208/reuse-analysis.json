@@ -1,0 +1,114 @@
+{
+  "analysisMethod": "Static AST and exact source-segment comparison only.",
+  "archiveParserOrCollectorImportedOrExecuted": false,
+  "baseline": {
+    "bytes": 28883,
+    "gitCommit": "a6f89e41e6eeb4f6cd836cc732110ef781977773",
+    "path": "docs/runtime/linux/musl-source-unit5-20261208/collect_musl_source.py",
+    "sha256": "9a35af65914d8663180d0d4169cb678ad69914d4831cb068ec37be35cd0ab7aa"
+  },
+  "changedDefinitions": [
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "collectOnlyEndpointAndStatusIdentityChanged": true,
+  "identityReplacements": [
+    {
+      "after": "docs/runtime/linux/readline-source-unit7-20261208",
+      "before": "docs/runtime/linux/musl-source-unit5-20261208",
+      "occurrences": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-musl-source-ff770f81-r1",
+      "occurrences": 1
+    },
+    {
+      "after": "requests/32-readline-main/",
+      "before": "requests/22-musl-main/",
+      "occurrences": 1
+    },
+    {
+      "after": "URL = 'https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz'",
+      "before": "URL = 'https://musl.libc.org/releases/musl-1.2.6.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "HTTP_PATH = '/gnu/readline/readline-8.3.tar.gz'",
+      "before": "HTTP_PATH = '/releases/musl-1.2.6.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ARCHIVE_NAME = 'readline-8.3.tar.gz'",
+      "before": "ARCHIVE_NAME = 'musl-1.2.6.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ROOT_NAME = 'readline-8.3'",
+      "before": "ROOT_NAME = 'musl-1.2.6'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_VERSION = '8.3'",
+      "before": "ORIGINAL_VERSION = '1.2.6'",
+      "occurrences": 1
+    },
+    {
+      "after": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "before": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "occurrences": 1
+    },
+    {
+      "after": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+      "before": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+      "occurrences": 1
+    },
+    {
+      "after": "http.client.HTTPSConnection('ftp.gnu.org'",
+      "before": "http.client.HTTPSConnection('musl.libc.org'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "before": "ORIGINAL_MUSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "occurrences": 1
+    },
+    {
+      "after": "UNIT7_READLINE_ORIGINAL_SOURCE",
+      "before": "UNIT5_MUSL_ORIGINAL_SOURCE",
+      "occurrences": 1
+    },
+    {
+      "after": "collect_readline_source.py",
+      "before": "collect_musl_source.py",
+      "occurrences": 2
+    }
+  ],
+  "newRequests": 0,
+  "schema": 1,
+  "successor": {
+    "bytes": 30028,
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "testsExecuted": 0,
+  "transportParserSizeTimeControlsUnchanged": true,
+  "unchangedDefinitionCount": 14,
+  "unchangedDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive"
+  ]
+}

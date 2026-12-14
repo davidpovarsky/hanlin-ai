@@ -1,0 +1,102 @@
+{
+  "after": {
+    "executed_controls": 120,
+    "failed": 0,
+    "native_guest_or_source_build_executed": false,
+    "node_version": "v22.23.5",
+    "passed": 120,
+    "skipped": 0
+  },
+  "base_commit": "c435871397755257b0a515d49beb7c726c6208af",
+  "before": {
+    "executed_controls": 2,
+    "expected_failure": "Actual unchanged0802 schema:1 was rejected by legacy schema_version:1 loader",
+    "failed": 1,
+    "historical_R5_passed": true,
+    "passed": 1
+  },
+  "binding": "Strict SHA256 of bounded retained summary plus declared release/producer/asset identity and supported check semantics; not independent verification of an issuer or each underlying runtime fact",
+  "candidate_receipt": {
+    "bytes": 5997,
+    "modified": false,
+    "path": "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/candidate-poc-summary.json",
+    "producer_revision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+    "release": "0.2.2026120802",
+    "release_revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+    "schema": 1,
+    "sha256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d"
+  },
+  "canonical_candidate_registry_modified": false,
+  "distribution_accepted": false,
+  "physical_device_accepted": false,
+  "product_integration_accepted": false,
+  "required_checks": [
+    "jitless",
+    "rootfs",
+    "native_boot",
+    "concurrent_process_barrier",
+    "process_pty_exit",
+    "file_roundtrip",
+    "host_mount_boundary",
+    "guest_loopback",
+    "cancel_process",
+    "suspend_resume",
+    "shutdown",
+    "poc"
+  ],
+  "required_false_claims": [
+    "distribution_admitted",
+    "g0_accepted",
+    "g1_accepted",
+    "native_acceptance_verified",
+    "physical_device_acceptance",
+    "production_integration",
+    "security_clearance",
+    "full_source_rebuild",
+    "performance_comparison"
+  ],
+  "schema_version": 1,
+  "scope": "Existing upstream monitor receipt compatibility only; no engine execution or product admission",
+  "source_identities": [
+    {
+      "bytes": 15825,
+      "path": "Scripts/Runtime/upstream-source-monitor.mjs",
+      "sha256": "f330efd4acd61e8544f85dd63c26d369e64fd728b222114fb74f008051c37c9e"
+    },
+    {
+      "bytes": 28843,
+      "path": "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs",
+      "sha256": "12e5e1d8f78bd85c735fbd69f1a84b29b6c3ad98c32cd02316a8edb764e0411c"
+    },
+    {
+      "bytes": 4738,
+      "path": "Scripts/Runtime/Tests/Fixtures/swiptermkit-0802-native.json",
+      "sha256": "023e6a9adc56e8b7ae712975575594bafea76487ae3e53788141cbaee5466ace"
+    },
+    {
+      "bytes": 4477,
+      "path": "Scripts/Runtime/Tests/Fixtures/swiptermkit-0801.json",
+      "sha256": "ac71f7ed09454181755bf05e1729dc99126999b9a3d06952872df669d31e99d8"
+    },
+    {
+      "bytes": 4577,
+      "path": "Scripts/Runtime/UpstreamCandidates/swiptermkit.json",
+      "sha256": "57dddb1822d2eacd43fefab062248aac1a70e9522c5e3c6b1e5523037831ee2a"
+    },
+    {
+      "bytes": 1833,
+      "path": "Scripts/Runtime/upstream-sources.json",
+      "sha256": "abf6dfa892fd2ab3abae4537447e8f6e3b2c73f0260f3326a64650e1f36feb25"
+    },
+    {
+      "bytes": 5997,
+      "path": "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/candidate-poc-summary.json",
+      "sha256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d"
+    },
+    {
+      "bytes": 14362,
+      "path": "Scripts/Runtime/linux-poc/evidence/20261208/native/native-poc-summary.json",
+      "sha256": "134a3ceda312a99cc3f2f9853ff19c89c9193deb0d70d71e287f9e595b12f65e"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-08T11:01:19.667327+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "branch": "hanlin/linux-admission-20261208-ff770f81",
+  "sourceSHA": "1180b48a4b8f8524ff73156e28f6fef24858109b",
+  "operation": "linux-source-poc",
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "workflow",
+    "run",
+    "check-runtime-dependency-updates.yml",
+    "--repo",
+    "davidpovarsky/hanlin-ai",
+    "--ref",
+    "hanlin/linux-admission-20261208-ff770f81",
+    "-f",
+    "operation=linux-source-poc"
+  ],
+  "exitCode": 1,
+  "stdout": "",
+  "stderr": "could not create workflow dispatch event: HTTP 422: Invalid Argument - failed to parse workflow: (Line: 589, Col: 15): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 590, Col: 19): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 591, Col: 16): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 592, Col: 23): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 593, Col: 19): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 674, Col: 15): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 675, Col: 19): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 676, Col: 16): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp, (Line: 677, Col: 23): Unrecognized named-value: 'runner'. Located at position 1 within expression: runner.temp (https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/workflows/423297153/dispatches)\n",
+  "scope": "Original source producers on hosted ARM Linux/Mac; no release/tag/product/physical acceptance"
+}

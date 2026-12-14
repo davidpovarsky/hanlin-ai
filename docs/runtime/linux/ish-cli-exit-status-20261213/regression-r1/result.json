@@ -1,0 +1,921 @@
+{
+  "schema": "hanlin.ish-halt-function-regression.v1",
+  "startedUTC": "2026-12-13T04:22:39.084892+00:00",
+  "upstreamCommit": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+  "scope": "Exact shutdown function with controlled dependencies and real _exit; no guest or iSH binary.",
+  "limits": {
+    "overallSeconds": 40,
+    "compilerSeconds": 10,
+    "caseSeconds": 2,
+    "childAddressSpaceBytes": 134217728,
+    "childCpuSeconds": 5,
+    "childFileBytes": 4194304,
+    "outputBudgetBytes": 33554432
+  },
+  "admission": {
+    "freeDiskBytes": 2352775168,
+    "availableMemoryBytes": 5481435136
+  },
+  "sourceHashes": [
+    {
+      "scope": "original",
+      "path": "kernel/exit.c",
+      "bytes": 32376,
+      "sha256": "a87357de094a48c1fe224636af171323f34dfa9c1e6b839510aa2722f2c1f0af",
+      "gitBlob": "fa51fc2f4c7d610fc7671cd0401bf2aa2f4167da"
+    },
+    {
+      "scope": "original",
+      "path": "main.c",
+      "bytes": 20639,
+      "sha256": "36ab63d2c5df304a5b6844190efae90c0af5513177195f460d21866a7abc1bc9",
+      "gitBlob": "9ae29064744ac9d5e47ce874560239501bbbf9ec"
+    },
+    {
+      "scope": "original",
+      "path": "xX_main_Xx.h",
+      "bytes": 10514,
+      "sha256": "5826ff9021bd16d4a7f8c11ed9fc6e9c605b0bac778e12431a602f9eb16d924b",
+      "gitBlob": "22f14352bc99f83deb98152b347c849a7e46b28f"
+    },
+    {
+      "scope": "candidate",
+      "path": "kernel/exit.c",
+      "bytes": 32605,
+      "sha256": "9d612b1984c24df0e997b996a6b00a167858dd0ad067a305cc21b62676702f86",
+      "gitBlob": "88f76fa164c58e304e0c468680b5296b89498f9a"
+    },
+    {
+      "scope": "candidate",
+      "path": "main.c",
+      "bytes": 20843,
+      "sha256": "e146df32b53208a2fd8ce6fc311de1e09ba8ea9d9bf2d13bde7cca47a58f72d9",
+      "gitBlob": "1740d614227fa5c18a4f127c4d0fd82247eeea16"
+    }
+  ],
+  "preservation": {
+    "shutdownBodyInverseByteExact": true,
+    "doExitInverseByteExact": true,
+    "singleHaltCallerReceivesRawStatus": true,
+    "existingCliMappingExpressionsPreserved": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "pid": 5,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.003371,
+      "stdout": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=gnu11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/original.c",
+        "-o",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/original"
+      ],
+      "pid": 6,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.072293,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=gnu11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default.c",
+        "-o",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default"
+      ],
+      "pid": 11,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.080357,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-std=gnu11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli.c",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate_cli_status.c",
+        "-o",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli"
+      ],
+      "pid": 16,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.086194,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/original",
+        "0",
+        "0"
+      ],
+      "pid": 23,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002155,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/original",
+        "0",
+        "1"
+      ],
+      "pid": 24,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.00206,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/original",
+        "1792",
+        "0"
+      ],
+      "pid": 25,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002262,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/original",
+        "1792",
+        "1"
+      ],
+      "pid": 26,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002336,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "0",
+        "0"
+      ],
+      "pid": 27,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002356,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "0",
+        "1"
+      ],
+      "pid": 28,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002336,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "256",
+        "0"
+      ],
+      "pid": 29,
+      "returncode": 1,
+      "timedOut": false,
+      "durationSeconds": 0.002614,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "256",
+        "1"
+      ],
+      "pid": 30,
+      "returncode": 1,
+      "timedOut": false,
+      "durationSeconds": 0.002625,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "1792",
+        "0"
+      ],
+      "pid": 31,
+      "returncode": 7,
+      "timedOut": false,
+      "durationSeconds": 0.002259,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "1792",
+        "1"
+      ],
+      "pid": 32,
+      "returncode": 7,
+      "timedOut": false,
+      "durationSeconds": 0.002414,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "10752",
+        "0"
+      ],
+      "pid": 33,
+      "returncode": 42,
+      "timedOut": false,
+      "durationSeconds": 0.002314,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "10752",
+        "1"
+      ],
+      "pid": 34,
+      "returncode": 42,
+      "timedOut": false,
+      "durationSeconds": 0.002285,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "65280",
+        "0"
+      ],
+      "pid": 35,
+      "returncode": 255,
+      "timedOut": false,
+      "durationSeconds": 0.002544,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "65280",
+        "1"
+      ],
+      "pid": 36,
+      "returncode": 255,
+      "timedOut": false,
+      "durationSeconds": 0.002708,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "9",
+        "0"
+      ],
+      "pid": 37,
+      "returncode": 137,
+      "timedOut": false,
+      "durationSeconds": 0.002381,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "9",
+        "1"
+      ],
+      "pid": 38,
+      "returncode": 137,
+      "timedOut": false,
+      "durationSeconds": 0.002433,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "15",
+        "0"
+      ],
+      "pid": 39,
+      "returncode": 143,
+      "timedOut": false,
+      "durationSeconds": 0.002436,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli",
+        "15",
+        "1"
+      ],
+      "pid": 40,
+      "returncode": 143,
+      "timedOut": false,
+      "durationSeconds": 0.00259,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default",
+        "0",
+        "0"
+      ],
+      "pid": 41,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002332,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default",
+        "0",
+        "1"
+      ],
+      "pid": 42,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002239,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default",
+        "1792",
+        "0"
+      ],
+      "pid": 43,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.00181,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default",
+        "1792",
+        "1"
+      ],
+      "pid": 44,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.001845,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default",
+        "15",
+        "0"
+      ],
+      "pid": 45,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.001792,
+      "stdout": "mount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default",
+        "15",
+        "1"
+      ],
+      "pid": 46,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.002184,
+      "stdout": "guest_term\nsleep_1\nguest_kill\nsleep_1\nhost_thread_term\nmount_lock\nunmount_1\nunmount_2\nmount_unlock\nrestore_termios\ndump_pc_hist\ndump_wx_stats\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/nm",
+        "-g",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-default"
+      ],
+      "pid": 47,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.006213,
+      "stdout": "0000000000002000 R _IO_stdin_used\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n0000000000004070 D __TMC_END__\n0000000000004070 B __bss_start\n                 U __cxa_atexit@GLIBC_2.2.5\n                 w __cxa_finalize@GLIBC_2.2.5\n0000000000004030 D __data_start\n0000000000004038 D __dso_handle\n                 w __gmon_start__\n                 U __libc_start_main@GLIBC_2.34\n0000000000004070 D _edata\n0000000000004078 B _end\n                 U _exit@GLIBC_2.2.5\n0000000000001480 T _fini\n0000000000001000 T _init\n0000000000001240 T _start\n0000000000004030 W data_start\n0000000000001400 T dump_pc_hist\n0000000000001430 T dump_wx_stats\n0000000000004050 D exit_hook\n0000000000001460 W halt_system_exit_status\n0000000000001090 T main\n00000000000013d0 T restore_termios\n                 U strlen@GLIBC_2.2.5\n                 U strtol@GLIBC_2.2.5\n                 U write@GLIBC_2.2.5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/nm",
+        "-g",
+        "/workspace/scratch/aacc42e7b21c/nevo_ish_cli_exit_fix/regression-r1/candidate-cli"
+      ],
+      "pid": 48,
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 0.003308,
+      "stdout": "0000000000002000 R _IO_stdin_used\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n0000000000004070 D __TMC_END__\n0000000000004070 B __bss_start\n                 U __cxa_atexit@GLIBC_2.2.5\n                 w __cxa_finalize@GLIBC_2.2.5\n0000000000004030 D __data_start\n0000000000004038 D __dso_handle\n                 w __gmon_start__\n                 U __libc_start_main@GLIBC_2.34\n0000000000004070 D _edata\n0000000000004078 B _end\n                 U _exit@GLIBC_2.2.5\n00000000000014a0 T _fini\n0000000000001000 T _init\n0000000000001240 T _start\n0000000000004030 W data_start\n0000000000001400 T dump_pc_hist\n0000000000001430 T dump_wx_stats\n0000000000004050 D exit_hook\n0000000000001470 T halt_system_exit_status\n0000000000001090 T main\n00000000000013d0 T restore_termios\n                 U strlen@GLIBC_2.2.5\n                 U strtol@GLIBC_2.2.5\n                 U write@GLIBC_2.2.5\n",
+      "stderr": ""
+    }
+  ],
+  "cases": [
+    {
+      "mode": "original",
+      "case": "normal-zero",
+      "rawWaitStatus": 0,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 4
+    },
+    {
+      "mode": "original",
+      "case": "normal-zero",
+      "rawWaitStatus": 0,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 5
+    },
+    {
+      "mode": "original",
+      "case": "normal-seven-defect",
+      "rawWaitStatus": 1792,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": true,
+      "requiredGuestStatus": 7,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 6
+    },
+    {
+      "mode": "original",
+      "case": "normal-seven-defect",
+      "rawWaitStatus": 1792,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": true,
+      "requiredGuestStatus": 7,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 7
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-0",
+      "rawWaitStatus": 0,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 8
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-0",
+      "rawWaitStatus": 0,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 9
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-1",
+      "rawWaitStatus": 256,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 1,
+      "observedHostStatus": 1,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 10
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-1",
+      "rawWaitStatus": 256,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 1,
+      "observedHostStatus": 1,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 11
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-7",
+      "rawWaitStatus": 1792,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 7,
+      "observedHostStatus": 7,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 12
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-7",
+      "rawWaitStatus": 1792,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 7,
+      "observedHostStatus": 7,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 13
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-42",
+      "rawWaitStatus": 10752,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 42,
+      "observedHostStatus": 42,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 14
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-42",
+      "rawWaitStatus": 10752,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 42,
+      "observedHostStatus": 42,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 15
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-255",
+      "rawWaitStatus": 65280,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 255,
+      "observedHostStatus": 255,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 16
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "normal-255",
+      "rawWaitStatus": 65280,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 255,
+      "observedHostStatus": 255,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 17
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "signal-nine",
+      "rawWaitStatus": 9,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 137,
+      "observedHostStatus": 137,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 18
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "signal-nine",
+      "rawWaitStatus": 9,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 137,
+      "observedHostStatus": 137,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 19
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "signal-fifteen",
+      "rawWaitStatus": 15,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 143,
+      "observedHostStatus": 143,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 20
+    },
+    {
+      "mode": "candidate-cli",
+      "case": "signal-fifteen",
+      "rawWaitStatus": 15,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 143,
+      "observedHostStatus": 143,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 21
+    },
+    {
+      "mode": "candidate-default",
+      "case": "normal-zero",
+      "rawWaitStatus": 0,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 22
+    },
+    {
+      "mode": "candidate-default",
+      "case": "normal-zero",
+      "rawWaitStatus": 0,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 23
+    },
+    {
+      "mode": "candidate-default",
+      "case": "normal-seven",
+      "rawWaitStatus": 1792,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 24
+    },
+    {
+      "mode": "candidate-default",
+      "case": "normal-seven",
+      "rawWaitStatus": 1792,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 25
+    },
+    {
+      "mode": "candidate-default",
+      "case": "signal-fifteen",
+      "rawWaitStatus": 15,
+      "persistentTaskFixture": false,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 26
+    },
+    {
+      "mode": "candidate-default",
+      "case": "signal-fifteen",
+      "rawWaitStatus": 15,
+      "persistentTaskFixture": true,
+      "expectedHostStatus": 0,
+      "observedHostStatus": 0,
+      "historicalDefectControl": false,
+      "requiredGuestStatus": null,
+      "checks": {
+        "hostStatus": true,
+        "cleanupOrder": true,
+        "stderrEmpty": true,
+        "noAtexitOrGenericHook": true
+      },
+      "commandIndex": 27
+    }
+  ],
+  "status": "PASS",
+  "nativeBuild": "NOT_RUN",
+  "nativeCliAcceptance": "NOT_RUN",
+  "iOSBuildAndRuntime": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "TestFlight": "NOT_RUN",
+  "extractedFunctions": [
+    {
+      "path": "original_halt.c",
+      "bytes": 1870,
+      "sha256": "f036d3d06a5319ffcb930cdcc5885bfc8083978dc46dbbb9dabe3fe85aab324a"
+    },
+    {
+      "path": "candidate_halt.c",
+      "bytes": 1906,
+      "sha256": "f22b42148e393ff555cf4f3438e5bbdd5dd0df9f34f89b56874b191e8a9052de"
+    },
+    {
+      "path": "candidate_weak_status.c",
+      "bytes": 99,
+      "sha256": "ab8f22d4782f28f1cfd43c84fcb8faa8e3a9c94cc88b0dbf441d86ece8610da9"
+    },
+    {
+      "path": "candidate_cli_status.c",
+      "bytes": 129,
+      "sha256": "a23762e3158f2681f4fb2353c537b5706424c8e52646d97b5faf5fd41d38abee"
+    }
+  ],
+  "linkSymbols": {
+    "candidate-default": "0000000000001460 W halt_system_exit_status",
+    "candidate-cli": "0000000000001470 T halt_system_exit_status"
+  },
+  "baselineDefectReproduced": true,
+  "candidateCliCasesPassed": 14,
+  "candidateDefaultCasesPassed": 6,
+  "baselineControlsPassed": 4,
+  "finishedUTC": "2026-12-13T04:22:39.395981+00:00",
+  "elapsedSeconds": 0.311116,
+  "outputBytesBeforeReceipt": 68176
+}

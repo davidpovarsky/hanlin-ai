@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "bytes": 5244,
+      "path": "gnu-remote12-result-review.json",
+      "sha256": "bda7e1f07b59a2de03e919b1b42ae93182fcea0ed4ef14a21bc06cfa5fe14fca"
+    },
+    {
+      "bytes": 1058,
+      "path": "private-evidence-custody.json",
+      "sha256": "01bfaf03098fc4caec21044de4f9653d2dd36cbc23e1a0d71332548a2bee4b8f"
+    },
+    {
+      "bytes": 2909,
+      "path": "safe-observations/actual-outcomes.json",
+      "sha256": "f368f402cbb7f735d75863eb72632d1cb0942e1f36b755a78895f86bef366f8e"
+    },
+    {
+      "bytes": 9544,
+      "path": "safe-observations/ledger-disjointness.json",
+      "sha256": "ccc6ad1b8b9252dd472a5460e0e09cfbceab60d2837a49fbb6f12b838dab918d"
+    },
+    {
+      "bytes": 2421,
+      "path": "safe-observations/privacy-and-history.json",
+      "sha256": "2a0f2c2cd414ce08335a8a7dc8608fca42ef9438f90cc00fd265ed3f4a2e2caa"
+    },
+    {
+      "bytes": 2276,
+      "path": "safe-observations/record-bindings.json",
+      "sha256": "d23529f99b89470ecb54c2d14afe0feea1d34b1b2f9e54efd2f178e0e671116a"
+    }
+  ],
+  "schema": 1,
+  "scope": "Safe attributed GNU12 independent actual-result peer only; private payloads excluded"
+}

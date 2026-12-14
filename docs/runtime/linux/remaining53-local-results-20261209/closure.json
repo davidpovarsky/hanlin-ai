@@ -1,0 +1,497 @@
+{
+  "G0Approved": false,
+  "allSevenSavedRootCloseoutsBound": true,
+  "archiveOperations": 0,
+  "attempts": [
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 1,
+      "collectorSeconds": 0.392156583,
+      "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "decodedBytes": 661,
+      "httpRequests": 1,
+      "normalLeaderReaped": true,
+      "observedPIDArgvEnvironmentAndStartIdentitiesPublished": false,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originPackage": "ada",
+      "originalCaptureManifest": {
+        "bytes": 1748,
+        "sha256": "c936bc7ac1628a9d008b3bc8156b1ec5beb66230148e56b593ee8b4dab890481"
+      },
+      "originalCapturePayloadCount": 9,
+      "outerSeconds": 0.691820667,
+      "profile": "ada",
+      "profileQualified": true,
+      "rawResponseBytes": 1354,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "safeOuterProjection": {
+        "bytes": 5907,
+        "path": "ada/outer-projection.json",
+        "sha256": "d5abf04fe5a7c03ad999b5830990cc37f79988122193a3e0c968655dc5daa3e5"
+      },
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 0.89,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/collect_support.py",
+        "sha256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063"
+      },
+      "sourceScope": {
+        "bytes": 4048,
+        "gitBlobID": "dc946c0ed261601c1b678cc503561c7ba3591a6b",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/source-scope.json",
+        "sha256": "ab6f6478dc9aed1e5ef8f169dc2e50e9e6bf21d0e77d41f8a057f71cb31a90e7"
+      },
+      "specification": {
+        "bytes": 1244,
+        "gitBlobID": "d248c3122c263adb618af1ff3e42614947b144c3",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/specification.json",
+        "sha256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+      },
+      "summary": {
+        "bytes": 2012,
+        "sha256": "2ed78ea565569da4209353499b1501e34f3c5195a809d4a3c053407f09d1ad8b"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 3,
+      "collectorSeconds": 1.28868625,
+      "collectorStatus": "ALL_3_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "decodedBytes": 1060,
+      "httpRequests": 3,
+      "normalLeaderReaped": true,
+      "observedPIDArgvEnvironmentAndStartIdentitiesPublished": false,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originPackage": "bash",
+      "originalCaptureManifest": {
+        "bytes": 3449,
+        "sha256": "e2f83d33850a15c9ec7fa7346db7acfcea4e33a656a67974c2ff8459aebac448"
+      },
+      "originalCapturePayloadCount": 19,
+      "outerSeconds": 1.700288458,
+      "profile": "bash",
+      "profileQualified": true,
+      "rawResponseBytes": 2729,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "safeOuterProjection": {
+        "bytes": 5923,
+        "path": "bash/outer-projection.json",
+        "sha256": "623af7ee6ffbef2c6890012fd40f111aadd6d4f7e9558227afcf5a8f43609652"
+      },
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 1.89,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/collect_support.py",
+        "sha256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062"
+      },
+      "sourceScope": {
+        "bytes": 13369,
+        "gitBlobID": "5f642f15ad98624b1dd63c61bf0c634453dfc5d3",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/source-scope.json",
+        "sha256": "c04e3211a7be3f68a9c3c80cb2ad59795c2386a61e2aec94b1b2c1a91296c444"
+      },
+      "specification": {
+        "bytes": 2240,
+        "gitBlobID": "7cd2aeb625f1423db8e4377e7ca9cef1c45f0787",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/specification.json",
+        "sha256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a"
+      },
+      "summary": {
+        "bytes": 3816,
+        "sha256": "334fc9517487c6ab13ff893551f2cf69cdfe0252db06707f5179e2770a3dd495"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 30,
+      "collectorSeconds": 6.631550958,
+      "collectorStatus": "ALL_30_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "decodedBytes": 74635,
+      "httpRequests": 30,
+      "normalLeaderReaped": true,
+      "observedPIDArgvEnvironmentAndStartIdentitiesPublished": false,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originPackage": "gcc",
+      "originalCaptureManifest": {
+        "bytes": 32920,
+        "sha256": "29f8a48061b157c1eefa8fd00502781fd89cddf89c7c7feb1523b3967aeb2f42"
+      },
+      "originalCapturePayloadCount": 154,
+      "outerSeconds": 7.014441375,
+      "profile": "gcc-01",
+      "profileQualified": true,
+      "rawResponseBytes": 114804,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "safeOuterProjection": {
+        "bytes": 5963,
+        "path": "gcc-01/outer-projection.json",
+        "sha256": "e20c3c6b570ccaa76f6f1e683738063ff8b6a738e261a0d93646ff03fb27ad99"
+      },
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 7.21,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collect_support.py",
+        "sha256": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688"
+      },
+      "sourceScope": {
+        "bytes": 50688,
+        "gitBlobID": "343626cfef725cd0073f346d2ef02c9e08323547",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/source-scope.json",
+        "sha256": "bc775967dcccaa0e68791ae97f8ef928384f50390686f1472f36f9a219de2bf5"
+      },
+      "specification": {
+        "bytes": 19438,
+        "gitBlobID": "ed952beb3eff061382935de2fd9fc52f1fa95231",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/specification.json",
+        "sha256": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b"
+      },
+      "summary": {
+        "bytes": 33283,
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 15,
+      "collectorSeconds": 3.05687,
+      "collectorStatus": "ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "decodedBytes": 38917,
+      "httpRequests": 15,
+      "normalLeaderReaped": true,
+      "observedPIDArgvEnvironmentAndStartIdentitiesPublished": false,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originPackage": "gcc",
+      "originalCaptureManifest": {
+        "bytes": 17375,
+        "sha256": "c67cd5e685f18afde76bcba9dfabdc52cdb8cb9941b37561894b35c089c6bbc3"
+      },
+      "originalCapturePayloadCount": 79,
+      "outerSeconds": 3.383517458,
+      "profile": "gcc-02",
+      "profileQualified": true,
+      "rawResponseBytes": 59751,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "safeOuterProjection": {
+        "bytes": 5958,
+        "path": "gcc-02/outer-projection.json",
+        "sha256": "29b296e4ab90be524d1bf64d255a76269c5e9f90cf28bf2be8a9d38d6e115c6c"
+      },
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 3.57,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py",
+        "sha256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd"
+      },
+      "sourceScope": {
+        "bytes": 47023,
+        "gitBlobID": "ccd194ef79d9e1e60ab22e8c9d3c4d22358b7930",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/source-scope.json",
+        "sha256": "a76039a612b4846fa0b61367211a3bd96d8fbc774d0f50ed84a2898cd029c853"
+      },
+      "specification": {
+        "bytes": 10378,
+        "gitBlobID": "e532a7ee6cfab09b5b9f413acc74f9ee2ac293d9",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/specification.json",
+        "sha256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+      },
+      "summary": {
+        "bytes": 17565,
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 2,
+      "collectorSeconds": 1.278142959,
+      "collectorStatus": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "decodedBytes": 1085,
+      "httpRequests": 2,
+      "normalLeaderReaped": true,
+      "observedPIDArgvEnvironmentAndStartIdentitiesPublished": false,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originPackage": "git",
+      "originalCaptureManifest": {
+        "bytes": 2584,
+        "sha256": "abd746323358b2b5b5ad0bce8d7211c0eee3da9db941a094e2a71e888f7073af"
+      },
+      "originalCapturePayloadCount": 14,
+      "outerSeconds": 1.5743695,
+      "profile": "git",
+      "profileQualified": true,
+      "rawResponseBytes": 2332,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "safeOuterProjection": {
+        "bytes": 5905,
+        "path": "git/outer-projection.json",
+        "sha256": "2052c208fe41cc452877f7fc7e3c1057fdf5f1680c9bd5ac249f6c39a02e8bc1"
+      },
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 1.8,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/collect_support.py",
+        "sha256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32"
+      },
+      "sourceScope": {
+        "bytes": 5446,
+        "gitBlobID": "8c7a02bbc1ffa94d0b6bb5d8fdb00dca03c67cb5",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/source-scope.json",
+        "sha256": "572fcc4111778f06570611f6d39b8f6f1e64297933782d139bd264744871616e"
+      },
+      "specification": {
+        "bytes": 1729,
+        "gitBlobID": "dc1898436d3539c34827733dcb0ed4819d982df8",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/specification.json",
+        "sha256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093"
+      },
+      "summary": {
+        "bytes": 2900,
+        "sha256": "ec336a9926728202f001fa80d4c4bf51d145ff1e974a32e4edf236ae6a8362e6"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 1,
+      "collectorSeconds": 0.34808466600000004,
+      "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "decodedBytes": 2013,
+      "httpRequests": 1,
+      "normalLeaderReaped": true,
+      "observedPIDArgvEnvironmentAndStartIdentitiesPublished": false,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originPackage": "openssl",
+      "originalCaptureManifest": {
+        "bytes": 1649,
+        "sha256": "6b02c911052ec9ce4a3734e7d2cbf2bb9d915d4fe7096791c832ea84247514be"
+      },
+      "originalCapturePayloadCount": 9,
+      "outerSeconds": 0.625599416,
+      "profile": "openssl",
+      "profileQualified": true,
+      "rawResponseBytes": 3119,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "safeOuterProjection": {
+        "bytes": 5980,
+        "path": "openssl/outer-projection.json",
+        "sha256": "de36de9afa2619e16120a15531e29d839137a4a8878d5f9214462d9f731fdab9"
+      },
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 0.86,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collect_support.py",
+        "sha256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688"
+      },
+      "sourceScope": {
+        "bytes": 4300,
+        "gitBlobID": "783fa5e5791ed8cc56ed8947ed78881aa74234ea",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/source-scope.json",
+        "sha256": "9540191f0f04c0eb4fb6ed56d0ce1de265b57336bbc4100d94dbbff10f427f21"
+      },
+      "specification": {
+        "bytes": 1200,
+        "gitBlobID": "bb850c9d9b6aac4525ff9776ea2115fec7275cf2",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/specification.json",
+        "sha256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+      },
+      "summary": {
+        "bytes": 1950,
+        "sha256": "8a8dc609b14ba3c2fa1593070ffc13f48d198d1d41ab25097423975ab468eea9"
+      }
+    },
+    {
+      "alternateRequests": 0,
+      "arbitraryDescendantOrHostClearanceClaimed": false,
+      "authenticatedInputs": 1,
+      "collectorSeconds": 0.302348083,
+      "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "decodedBytes": 658,
+      "httpRequests": 1,
+      "normalLeaderReaped": true,
+      "observedPIDArgvEnvironmentAndStartIdentitiesPublished": false,
+      "oneSavedLaterNumericPIDProbeAbsent": true,
+      "originPackage": "zstd",
+      "originalCaptureManifest": {
+        "bytes": 1763,
+        "sha256": "7c56dcce9a9dd8b0d1cf4741f79b84eb49af4b86eeb8ad9c0b6523ec2ca7e70a"
+      },
+      "originalCapturePayloadCount": 9,
+      "outerSeconds": 0.599665333,
+      "profile": "zstd",
+      "profileQualified": true,
+      "rawResponseBytes": 1357,
+      "requestRetries": 0,
+      "rootAcceptedOnlyForSerialNextDecision": true,
+      "safeOuterProjection": {
+        "bytes": 5923,
+        "path": "zstd/outer-projection.json",
+        "sha256": "a243c8ecaeef2b62a3bc809414fa2f3521ba503fa9e86c2f5012dfc5a44808ab"
+      },
+      "savedTmpEmpty": true,
+      "sentinelSeconds": 0.84,
+      "sentinelTimeoutSeconds": 660,
+      "signalsSentByOriginalOuter": 0,
+      "source": {
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collect_support.py",
+        "sha256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a"
+      },
+      "sourceScope": {
+        "bytes": 4319,
+        "gitBlobID": "94acad3b5c36dac609c6662f7493e96136322e4c",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/source-scope.json",
+        "sha256": "2698026933fb636ca2eafaebed5b78d88235977b471f19205aa8bed40ce7148c"
+      },
+      "specification": {
+        "bytes": 1257,
+        "gitBlobID": "fd50ba1228e43e7b33e367a1528d970ef4769086",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/specification.json",
+        "sha256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+      },
+      "summary": {
+        "bytes": 2026,
+        "sha256": "cb297ef03fb5f57bc26cf16ad98c1eeb1fc6c9e1185d9152b45ac7d882634696"
+      }
+    }
+  ],
+  "canonicalPayloadReferences": 28,
+  "canonicalRootCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+  "cleanupScope": "Original normal leader reap and root saved later numeric PID absence/tmp-empty records only; no live query or arbitrary descendant/host clearance.",
+  "closedAtUTC": "2026-12-09T04:04:32.129404+00:00",
+  "collectorOrJobReplays": 0,
+  "completeCorrespondingSource": false,
+  "decodedOriginalSourceTextBytes": 119029,
+  "distributionAllowed": false,
+  "legalClearance": false,
+  "newDistinctLiteralRows": 53,
+  "observedOuterPIDArgvEnvironmentStartIdentitiesPublished": false,
+  "originalCaptureManifestPayloadsVerified": 293,
+  "originalRawEvidenceUnchanged": true,
+  "packageOrNativeExecutions": 0,
+  "privateCustody": {
+    "bytes": 117138,
+    "path": "/Users/m1/builds/hanlin-linux-remaining53-local-results-ff770f81/private-custody.json",
+    "sha256": "5fb9acff75e965ae961a6f5812adff3c94f7591ccbf11374a80e7353c9749f6d"
+  },
+  "privateOuterRawFileCount": 42,
+  "privateValidatedRawTextCopies": 328,
+  "privateValidation": {
+    "alreadyExecutedOnce": true,
+    "closure": {
+      "bytes": 23412,
+      "gitBlobID": "3f71d183589b583f199bbdc7f6b8df3161a26e05",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/closure.json",
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "sha256": "247bcdb37b23d0a689c996a9e76637ed7b4949defda1a741cc91a4ea31ce00b1"
+    },
+    "commit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+    "manifest": {
+      "bytes": 72180,
+      "gitBlobID": "d20d0a40bb03eaae79be032f91654f0d33bd1eaa",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/manifest.json",
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "sha256": "3147cfcf5f7d96b2beb6f98e96632a1462a6d8c9ddb8ec8d948c7fccf016f3cb"
+    },
+    "privateCommitMustNotBePublicAncestor": true,
+    "replayed": false,
+    "source": {
+      "bytes": 47501,
+      "gitBlobID": "b21de4d15a9b50aa22c48afb7ff93b313f29fb08",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/analysis/retain-result-text.py",
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "sha256": "d193e614da15859b1bfc41e7c2f890b4381a54a43c58bece32c9e7d53d8b528f"
+    },
+    "status": "ALL_FIFTY_THREE_EXACT_ORIGINAL_LOCAL_INPUT_RECORDS_BOUND"
+  },
+  "productAcceptance": false,
+  "publicOuterProjectionCount": 7,
+  "publicProjectionMethod": "Separate sibling off executed source parent; exact original source/API blobs plus whitelisted outer projections and private hashes.",
+  "publicRawTextCopies": 286,
+  "rawAPIResponseBytes": 185446,
+  "rawTerminalOrOuterStreamsPublished": false,
+  "rootAcceptancePendingIndependentResultReviewAndIntake": true,
+  "rootAuthorization": {
+    "bytes": 1302,
+    "gitBlobID": "2a5227826bc95890b0f9eb16bfd7b70490542e0a",
+    "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/root-authorization.json",
+    "sha256": "fd7261c93380f4af083c59404d49066f1f94e9de2a5285423b41989f7e2aece0"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "savedSerialOrderVerified": true,
+  "schema": 1,
+  "securityBehaviorOrReproducerExecuted": false,
+  "securityClearance": false,
+  "signatureVerifications": 0,
+  "sourceBatch": {
+    "bytes": 16623,
+    "gitBlobID": "26fcad56d7cfe68520e1c1205e7e1a9d408f1a6d",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/batch-plan.json",
+    "sha256": "9223ff51fbf60bd3121f24fb5a420ef708413e19da4d678d746f6e8b8f3e6553"
+  },
+  "sourceCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "sourceHeadersNoticesAndAttribution": "All53 original decoded text files retained byte-for-byte with original API bodies/authentication records; no semantic or security-behavior analysis.",
+  "sourcePatchesApplied": false,
+  "sourceReview": {
+    "bytes": 36702,
+    "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+    "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+    "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+    "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+  },
+  "sourceShellEvaluated": false,
+  "sourceToBinaryCorrespondenceEstablished": false,
+  "status": "ALL_FIFTY_THREE_SAVED_RECORDS_BOUND_PUBLIC_SAFE_PROJECTION",
+  "testsExecuted": 0
+}
