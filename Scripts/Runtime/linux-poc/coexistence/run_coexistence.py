@@ -309,9 +309,9 @@ def run_test(work, attempt):
     name = 'Hanlin-Coexistence-' + uuid.uuid4().hex[:10]
     udid = invoke(work, prefix + 'create-owned-simulator', ['xcrun', 'simctl', 'create', name, device_type['identifier'], runtime['identifier']], 30).strip()
     uuid.UUID(udid)
-    save(work / 'receipts' / (prefix + 'simulator-owner.json'), {'name': name, 'udid': udid, 'runtime': runtime,
-        'deviceType': device_type, 'owner': '/root/quality_upstream', 'createdAt': utc()})
     try:
+        save(work / 'receipts' / (prefix + 'simulator-owner.json'), {'name': name, 'udid': udid, 'runtime': runtime,
+            'deviceType': device_type, 'owner': '/root/quality_upstream', 'createdAt': utc()})
         invoke(work, prefix + 'test', ['xcodebuild', 'test', '-scheme', SCHEME,
             '-destination', 'platform=iOS Simulator,id=' + udid, '-destination-timeout', '120',
             '-derivedDataPath', str(work / 'DerivedData'), '-clonedSourcePackagesDirPath', str(work / 'SourcePackages'),
