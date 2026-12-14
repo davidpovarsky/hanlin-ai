@@ -3227,8 +3227,10 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
             let authority = try HanlinCanonicalToolAuthority.build(nativeSources: [source], mcpTools: [])
             var calls = 0, current = true
             var toolEvents: [AgentEvent] = []
-            let executors = AssistantToolBridge.Executors(executeNative: { _, _, arguments, _ in
+            var nativeInvocations: [HanlinHostInvocation] = []
+            let executors = AssistantToolBridge.Executors(executeNative: { _, _, arguments, nativeContext in
                 calls += 1
+                if let invocation = nativeContext.originalHostInvocation { nativeInvocations.append(invocation) }
                 do { try HanlinHostSchemaValidation.requireSameValue(originalJSON: Data(item.input.utf8), projectedJSON: Data(arguments.utf8)) }
                 catch { Issue.record("Original executor received a changed business value") }
                 return NativeToolResult(modelText: "Authoritative operation acknowledgement", outcome: .succeeded)
@@ -3248,13 +3250,24 @@ private struct OwnerControlledTextModel: LanguageModelV3 {
             let dispatcher = HanlinHostDispatcher(host: host)
             // A stale context suppresses delivery but retains the original no-dispatch receipt.
             do {
-                _ = try await dispatcher.dispatchEvent(alias: alias, argumentsJSON: item.input, providerCallID: "exact",
+                let event = try await dispatcher.dispatchEvent(alias: alias, argumentsJSON: item.input, providerCallID: "exact",
                     runID: UUID(), step: 0, session: identity, catalog: catalog, limits: .init())
                 #expect(!item.invalidate)
+                if item.calls == 1 {
+                    let forwarded = try #require(nativeInvocations.first)
+                    #expect(forwarded.resultID == event.resultID && forwarded.session == event.call.session)
+                    #expect(forwarded.runID == event.call.runID && forwarded.step == event.call.step)
+                    #expect(forwarded.providerCallID == event.call.providerCallID)
+                    #expect(forwarded.request.id == event.call.invocationID)
+                    #expect(forwarded.request.logicalToolID == event.call.logicalToolID)
+                    #expect(forwarded.request.aliasUsed == alias && forwarded.originalArgumentsJSON == Data(item.input.utf8))
+                }
             } catch { #expect(item.invalidate && error as? HanlinHostError == .staleContext) }
             let receipts = await dispatcher.receipts(for: identity)
             let receipt = try #require(receipts.first)
             #expect(calls == item.calls && receipts.count == 1)
+            #expect(nativeInvocations.count == item.calls)
+            #expect(HanlinAISDKToolAdapter.originalHostInvocation == nil)
             if item.invalidate {
                 let started = toolEvents.compactMap { event -> String? in
                     if case .toolExecutionStarted(let execution) = event { return execution.id }; return nil
