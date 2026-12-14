@@ -45,6 +45,7 @@ struct MCPServerDiagnosticsView: View {
     @State private var provider = MCPRuntimeProvider.shared
     @State private var isSavingPreload = false
     @State private var preloadFailure: (serverID: UUID, message: String)?
+    @State private var operationFailure: (serverID: UUID, message: String)?
 
     let server: MCPServerDescriptor
 
@@ -66,16 +67,26 @@ struct MCPServerDiagnosticsView: View {
                         value: failure.kind.rawValue
                     )
                 }
+                if let failure = operationFailure, failure.serverID == server.id,
+                   failure.message != status.message {
+                    Text(failure.message).font(HanlinTypography.caption).foregroundStyle(.red)
+                }
                 HStack {
-                    Button(MCPL10n.string("Start")) { Task { await provider.start(server) } }
-                        .disabled(!canStart)
-                    Button(MCPL10n.string("Stop")) { Task { await provider.stop(server) } }
-                        .disabled(!canStop)
-                    Button(MCPL10n.string("Restart")) { Task { await provider.restart(server) } }
-                        .disabled(!canRestart)
+                    Button(MCPL10n.string("Start")) {
+                        performOperation { try await provider.startReporting(server) }
+                    }
+                    .disabled(!canStart)
+                    Button(MCPL10n.string("Stop")) {
+                        performOperation { try await provider.stopReporting(server) }
+                    }
+                    .disabled(!canStop)
+                    Button(MCPL10n.string("Restart")) {
+                        performOperation { try await provider.restartReporting(server) }
+                    }
+                    .disabled(!canRestart)
                 }
                 Button(MCPL10n.string("Refresh tools")) {
-                    Task { await provider.refreshTools(server) }
+                    performOperation { try await provider.refreshToolsReporting(server) }
                 }
                 .disabled(status.state != .running)
                 NavigationLink(MCPL10n.string("View tools")) {
@@ -142,6 +153,18 @@ struct MCPServerDiagnosticsView: View {
             }
         }
         .navigationTitle(server.displayName)
+    }
+
+    private func performOperation(_ operation: @escaping @MainActor () async throws -> Void) {
+        let selectedServerID = server.id
+        operationFailure = nil
+        Task { @MainActor in
+            do {
+                try await operation()
+            } catch {
+                operationFailure = (selectedServerID, error.localizedDescription)
+            }
+        }
     }
 
     private func savePreload(_ value: Bool) {
