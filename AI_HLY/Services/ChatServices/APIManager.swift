@@ -497,8 +497,23 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                 $0.score != $1.score ? $0.score > $1.score : $0.originalIndex < $1.originalIndex
             }
             
-            let results = sorted.map {
-                $0.content.trimmingCharacters(in: .whitespacesAndNewlines)
+            // Conservative recall output policy, not provider-specific token accounting.
+            // Keep whole memories in their original rank; every stored record remains intact.
+            let maximumResults = 8
+            let maximumUTF8Bytes = 16_384
+            var results: [String] = []
+            var resultUTF8Bytes = 0
+            for match in sorted {
+                guard results.count < maximumResults else { break }
+                let content = match.content.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !content.isEmpty else { continue }
+                let contentBytes = content.utf8.count
+                let separatorBytes = results.isEmpty ? 0 : 2 // Original double newline.
+                guard contentBytes <= maximumUTF8Bytes - resultUTF8Bytes - separatorBytes else {
+                    continue
+                }
+                results.append(content)
+                resultUTF8Bytes += separatorBytes + contentBytes
             }
             
             print("召回记忆完成，记录数：", results.count)
