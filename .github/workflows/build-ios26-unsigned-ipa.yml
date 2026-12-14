@@ -5047,6 +5047,7 @@ jobs:
            namespace_raw=(json.dumps(members_before,sort_keys=True,separators=(",",":"))+"\n").encode();create(EVID/"checkout-namespace-before.json",namespace_raw)
            control_records["checkoutNamespace"]={"path":str(EVID/"checkout-namespace-before.json"),"identity":bounded_identity(EVID/"checkout-namespace-before.json",INDEX_LIMIT)}
            r["checkoutNamespaceBefore"]=digest(namespace_raw);r["checkoutNamespaceCount"]=len(members_before)
+           del namespace_raw
            latest=verify_boundary("before-original-seventeen",set(),latest)
            out,err=run_command("original-seventeen",[str(PYTHON),*expected_argv[1:]],180,role="original-fixture")
            r["originalSeventeenOutcome"]="RETURNED_ZERO_FULL_LOG_REVIEW_PENDING"
@@ -5100,6 +5101,7 @@ jobs:
              r["controlsAfter"]={}
              for name,c in control_records.items():
               raw,ident=read_owned_payload(pathlib.Path(c["path"]),c["identity"]["bytes"],physical=c["identity"]);r["controlsAfter"][name]=ident
+              del raw
              r["temporaryEvidenceAfter"]=temporary_capture();r["fixtureResidueDeletedByController"]=False
              checkpoint("terminal-before-receipt")
              r["allocationComponentsBeforeReceipt"]=execution_allocation();r["allocatedBytesBeforeReceipt"]=r["allocationComponentsBeforeReceipt"]["combinedBytes"]

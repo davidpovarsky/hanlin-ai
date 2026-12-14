@@ -1,0 +1,651 @@
+{
+  "schema": "hanlin-share17-failed-artifact-and-memory-qualification-v1",
+  "status": "FAILED_RUN_ARTIFACT_MEMBERS_QUALIFIED_ORIGINAL17_NOT_RUN_TERMINAL_CUSTODY_INCOMPLETE",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "earlierLimitedPeer": {
+    "git": "7115f2e8add95a422d921a0cba3b2d942d097b52",
+    "bytes": 18034,
+    "sha256": "974e81d221de3cb524cd2bc6c166c24f7826290a809e1e7cdbd7e9ab7c4a7f8f"
+  },
+  "immutableResult": {
+    "git": "8353fd9d37cbf3b45563aa7664622292e2b54fab",
+    "bytes": 52733,
+    "sha256": "5423f5e83735aa7cf32643a2b37d4f5c59155cb0fe87e59332eb2b084aebea45"
+  },
+  "transport": {
+    "record": {
+      "git": "f5e260c0e2daaf4eb8dff35b4626abfb18d95716",
+      "bytes": 4139,
+      "sha256": "65d08cd3adae6e70de71beb0316cf64f1385fbdae0ac31d4eb80ac7ffc05c91f"
+    },
+    "source": {
+      "role": "candidate",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "4c942d29f5a0a8f4a4f311137f1517a9d1257676",
+      "bytes": 2523,
+      "sha256": "762903e56ddcf2c9eb21fb3b2ddfdc8b023a4d345466a03cc2b581740af4b7ff",
+      "wholeReadback": true
+    },
+    "sourcePeer": {
+      "git": "cdadac1cb3da57839158109f4c553db8933d3417",
+      "bytes": 17772,
+      "sha256": "cb3b916ecb10da6381a6be42d507342a30e2287e504c86cf810b2fbfe25e07e9"
+    },
+    "archive": {
+      "kind": "archive",
+      "artifactID": 16705053061,
+      "at": "2026-12-14T00:28:52.353149+00:00",
+      "bytes": 1641776,
+      "sha256": "f9fc79249a86cf378454a02963e01af85d60a517a9ed1b2a299463326c216934",
+      "files": 18,
+      "uncompressed": 12737430,
+      "extracted": false,
+      "sourceCommandsExecuted": false
+    },
+    "completion": {
+      "kind": "complete",
+      "elapsedSeconds": 12.381319781998172,
+      "files": 18,
+      "sourceCommandsExecuted": false,
+      "sourceFilesystemMutated": false
+    },
+    "actualBytesAndCRC": "Attributed to Root's single original fixed transport; all resulting complete member Git bodies independently re-read/hash-joined here.",
+    "reviewerArchiveGETs": 0,
+    "reviewerExtractions": 0,
+    "transportOwnProcessReturn": "Separate Root authority; not inferred from member hashes or this reviewer."
+  },
+  "memberClosure": [
+    {
+      "kind": "member",
+      "path": "checkout-namespace-before.json",
+      "bytes": 5213485,
+      "sha256": "659c0f740c0856edceca36c114a03d3b93f2e62475caf48a9031635379c6ccca",
+      "git": "b05b12f82770162605c8a15f6010ef5e524e1252"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-full-tree.stdout",
+      "bytes": 3756858,
+      "sha256": "7079c5bb6dda1bc144275527927bae9c9011b34141b2368e0fdc07410fbb625e",
+      "git": "83b59b0d2c9ef3181a207bf7519290d7f15815a4"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-full-tree.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-head.stdout",
+      "bytes": 41,
+      "sha256": "5a0bc5c93fe58d9112f412566e9daa7eacb3b108c76a06024ed7a3c47fda2f71",
+      "git": "b220311204690dbc4e3bd1891654fc9fef5e4467"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-stage-zero-index.stdout",
+      "bytes": 3686454,
+      "sha256": "b145c046554a7b889ba36c281b281cef55b6c3379dc68aa2c45f432ea76077b8",
+      "git": "5ed21dea80b7120bedd5dc3edc088b42a6bfbee1"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-stage-zero-index.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-tree.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/actual-tree.stdout",
+      "bytes": 41,
+      "sha256": "8355bbcfe4bfd46820d15f110c6a412a4ef9ee568d6391c0b1cc2a9328b33bf1",
+      "git": "cf7f12fcf49bdf875bf5f01bf92063a0114d8511"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/git-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/git-version.stdout",
+      "bytes": 19,
+      "sha256": "0eff67955296e123526d7f9b9146fff8d8dc8d6dbf4f49ba5f838923d2b4af71",
+      "git": "eeec1d5a23b1d1fbff5fc0b5e16d084870c8ad1c"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/python-version.stdout",
+      "bytes": 14,
+      "sha256": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366",
+      "git": "4e0cbc8df831391cb93cba378c5b05925a2a6898"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/python-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/source-status-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/logs/source-status-before.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "execution/run.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "kind": "member",
+      "path": "result.json",
+      "bytes": 52733,
+      "sha256": "5423f5e83735aa7cf32643a2b37d4f5c59155cb0fe87e59332eb2b084aebea45",
+      "git": "8353fd9d37cbf3b45563aa7664622292e2b54fab"
+    },
+    {
+      "kind": "member",
+      "path": "share17-inputs.json",
+      "bytes": 27785,
+      "sha256": "a475380b1e5ea5079bdf9580b27e093474051b66ae2589a7dc0c30122162e0d1",
+      "git": "203a3a5a0d32021439a8b629b911586fb7ef9f17"
+    }
+  ],
+  "independentlyVerified": {
+    "actualResult": {
+      "git": "8353fd9d37cbf3b45563aa7664622292e2b54fab",
+      "bytes": 52733,
+      "sha256": "5423f5e83735aa7cf32643a2b37d4f5c59155cb0fe87e59332eb2b084aebea45"
+    },
+    "artifactMembers": 18,
+    "uniqueBodies": 10,
+    "allWholeBodyHashes": true,
+    "archiveCRCByteAttribution": "Root original fixed transport f5e260; no repeated reviewer GET",
+    "exactSevenReadOnlyCommandsAndFourteenStreams": true,
+    "allSevenNaturalZeroAndTwoEmptySamples": true,
+    "knownBirths": 7,
+    "knownPGs": 7,
+    "knownSIDs": 7,
+    "finalTwoEmptySamples": [
+      {
+        "at": "2026-12-14T00:23:15.623423+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-14T00:23:15.825285+00:00",
+        "members": []
+      }
+    ],
+    "lockReleasedAndClosed": true,
+    "actualOriginalFixture": "NOT_RUN",
+    "sourceBefore": 14,
+    "sourcePreFixtureCheckpointWholeReconstructed": true,
+    "fullIndexAndTreeLeaves": 23468,
+    "reconstructedTree": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+    "reconstructedTrees": 7382,
+    "namespaceEntries": 30849,
+    "namespaceFiles": 23468,
+    "namespaceDirectories": 7381,
+    "firstFailingStage": "boundary-before-original-seventeen",
+    "firstFailureAt": "2026-12-14T00:23:15.619432+00:00",
+    "actualRSSBytes": 67821568,
+    "controllerCapBytes": 67108864,
+    "excessBytes": 712704,
+    "priorCheckpoint": {
+      "allocatedBytes": 12730368,
+      "allocationComponents": {
+        "combinedBytes": 12730368,
+        "ownedRootBytes": 12730368,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T00:23:13.839644+00:00",
+      "controllerAndFamilyRSSBytes": 60887040,
+      "elapsedSeconds": 6.290030887000057,
+      "freeBytes": 92395917312,
+      "memoryAvailableBytes": 15032459264,
+      "stage": "source-0"
+    },
+    "namespaceBufferBytes": 5213485,
+    "componentAssessment": "Controller RSS: all seven child commands have returned and been reaped with two empty samples; no Popen or child creation occurs between the last return and this synchronous pre-fixture boundary. This conclusion combines source control flow and actual return records, not a separately recorded own_rss field.",
+    "absentTerminalFields": [
+      "sourceAfter",
+      "gitMetadataAfter",
+      "toolsAfter",
+      "controlsAfter",
+      "checkoutNamespaceAfter",
+      "terminalBudgetWithReceiptReservePassed"
+    ],
+    "wholeTerminalSourceToolAcceptance": false,
+    "historicalFailureUnchanged": true
+  },
+  "exactObservedFailure": {
+    "stage": "boundary-before-original-seventeen",
+    "at": "2026-12-14T00:23:15.619432+00:00",
+    "rssBytes": 67821568,
+    "controllerLimitBytes": 67108864,
+    "excessBytes": 712704,
+    "finalStage": "source-0",
+    "finalAt": "2026-12-14T00:23:16.041301+00:00",
+    "finalRSSBytes": 67821568,
+    "component": "Controller-only at this synchronous boundary, inferred from exact source flow plus all prior child-return records. The raw checkpoint itself stores aggregate RSS.",
+    "noIndividualAllocationProfilerHeld": true,
+    "noAllocatorReleaseGuarantee": true
+  },
+  "sourceCustody": {
+    "initial14WholeHashesModesSizesAndUIDMatch": true,
+    "preFixture14PhysicalTupleCheckpointReconstructed": true,
+    "genuineFullTreeAndStageZeroIndex23468RowsAgree": true,
+    "completeLeafVectorReconstructsPinnedTree": true,
+    "namespace30849RowsComplete": true,
+    "sourceAfterAbsent": true,
+    "gitMetadataAfterAbsent": true,
+    "toolsAfterAbsent": true,
+    "controlsAfterAbsent": true,
+    "terminalBudgetAbsent": true,
+    "noCompleteTerminalSourceToolCustodyAcceptance": true
+  },
+  "commandReturn": {
+    "commands": [
+      {
+        "label": "python-version",
+        "argv": [
+          "/opt/hostedtoolcache/Python/3.12.3/x64/bin/python3",
+          "--version"
+        ],
+        "role": "read-only-qualification",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "directIdentity": {
+          "pgid": 2377,
+          "pid": 2377,
+          "ppid": 2376,
+          "rssBytes": 3264512,
+          "sid": 2377,
+          "startTicks": 52873,
+          "state": "R"
+        },
+        "returnSamples": [
+          {
+            "at": "2026-12-14T00:23:07.872814+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-14T00:23:08.074448+00:00",
+            "members": []
+          }
+        ]
+      },
+      {
+        "label": "git-version",
+        "argv": [
+          "/usr/bin/git",
+          "--version"
+        ],
+        "role": "read-only-qualification",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "directIdentity": {
+          "pgid": 2378,
+          "pid": 2378,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2378,
+          "startTicks": 52915,
+          "state": "Z"
+        },
+        "returnSamples": [
+          {
+            "at": "2026-12-14T00:23:08.287571+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-14T00:23:08.489123+00:00",
+            "members": []
+          }
+        ]
+      },
+      {
+        "label": "actual-head",
+        "argv": [
+          "/usr/bin/git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "role": "read-only-qualification",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "directIdentity": {
+          "pgid": 2379,
+          "pid": 2379,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2379,
+          "startTicks": 52956,
+          "state": "Z"
+        },
+        "returnSamples": [
+          {
+            "at": "2026-12-14T00:23:08.701459+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-14T00:23:08.903091+00:00",
+            "members": []
+          }
+        ]
+      },
+      {
+        "label": "actual-tree",
+        "argv": [
+          "/usr/bin/git",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "role": "read-only-qualification",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "directIdentity": {
+          "pgid": 2380,
+          "pid": 2380,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2380,
+          "startTicks": 52997,
+          "state": "R"
+        },
+        "returnSamples": [
+          {
+            "at": "2026-12-14T00:23:09.115645+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-14T00:23:09.317249+00:00",
+            "members": []
+          }
+        ]
+      },
+      {
+        "label": "actual-full-tree",
+        "argv": [
+          "/usr/bin/git",
+          "ls-tree",
+          "-r",
+          "-z",
+          "HEAD"
+        ],
+        "role": "read-only-qualification",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "directIdentity": {
+          "pgid": 2381,
+          "pid": 2381,
+          "ppid": 2376,
+          "rssBytes": 5820416,
+          "sid": 2381,
+          "startTicks": 53039,
+          "state": "R"
+        },
+        "returnSamples": [
+          {
+            "at": "2026-12-14T00:23:09.731306+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-14T00:23:09.932870+00:00",
+            "members": []
+          }
+        ]
+      },
+      {
+        "label": "actual-stage-zero-index",
+        "argv": [
+          "/usr/bin/git",
+          "ls-files",
+          "--stage",
+          "-z"
+        ],
+        "role": "read-only-qualification",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "directIdentity": {
+          "pgid": 2382,
+          "pid": 2382,
+          "ppid": 2376,
+          "rssBytes": 5296128,
+          "sid": 2382,
+          "startTicks": 53102,
+          "state": "R"
+        },
+        "returnSamples": [
+          {
+            "at": "2026-12-14T00:23:10.364751+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-14T00:23:10.566361+00:00",
+            "members": []
+          }
+        ]
+      },
+      {
+        "label": "source-status-before",
+        "argv": [
+          "/usr/bin/git",
+          "status",
+          "--porcelain=v1",
+          "-z",
+          "--untracked-files=all"
+        ],
+        "role": "read-only-qualification",
+        "returncode": 0,
+        "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+        "directIdentity": {
+          "pgid": 2383,
+          "pid": 2383,
+          "ppid": 2376,
+          "rssBytes": 5394432,
+          "sid": 2383,
+          "startTicks": 53193,
+          "state": "R"
+        },
+        "returnSamples": [
+          {
+            "at": "2026-12-14T00:23:11.475762+00:00",
+            "members": []
+          },
+          {
+            "at": "2026-12-14T00:23:11.677509+00:00",
+            "members": []
+          }
+        ]
+      }
+    ],
+    "knownProcessIdentities": [
+      {
+        "last": {
+          "pgid": 2377,
+          "pid": 2377,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2377,
+          "startTicks": 52873,
+          "state": "Z"
+        },
+        "pid": 2377,
+        "startTicks": 52873
+      },
+      {
+        "last": {
+          "pgid": 2378,
+          "pid": 2378,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2378,
+          "startTicks": 52915,
+          "state": "Z"
+        },
+        "pid": 2378,
+        "startTicks": 52915
+      },
+      {
+        "last": {
+          "pgid": 2379,
+          "pid": 2379,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2379,
+          "startTicks": 52956,
+          "state": "Z"
+        },
+        "pid": 2379,
+        "startTicks": 52956
+      },
+      {
+        "last": {
+          "pgid": 2380,
+          "pid": 2380,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2380,
+          "startTicks": 52997,
+          "state": "Z"
+        },
+        "pid": 2380,
+        "startTicks": 52997
+      },
+      {
+        "last": {
+          "pgid": 2381,
+          "pid": 2381,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2381,
+          "startTicks": 53039,
+          "state": "Z"
+        },
+        "pid": 2381,
+        "startTicks": 53039
+      },
+      {
+        "last": {
+          "pgid": 2382,
+          "pid": 2382,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2382,
+          "startTicks": 53102,
+          "state": "Z"
+        },
+        "pid": 2382,
+        "startTicks": 53102
+      },
+      {
+        "last": {
+          "pgid": 2383,
+          "pid": 2383,
+          "ppid": 2376,
+          "rssBytes": 0,
+          "sid": 2383,
+          "startTicks": 53193,
+          "state": "Z"
+        },
+        "pid": 2383,
+        "startTicks": 53193
+      }
+    ],
+    "finalOwnedFamilySamples": [
+      {
+        "at": "2026-12-14T00:23:15.623423+00:00",
+        "members": []
+      },
+      {
+        "at": "2026-12-14T00:23:15.825285+00:00",
+        "members": []
+      }
+    ],
+    "ownedFamilyAbsent": true,
+    "lock": {
+      "allocatedBytes": 0,
+      "bytes": 0,
+      "ctime_ns": "1797207787548044609",
+      "dev": 64512,
+      "gid": 1001,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "inode": 1601074,
+      "mode": "0o600",
+      "mtime_ns": "1797207787548044609",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 1001
+    },
+    "ownLockReleased": true,
+    "lockDescriptorClosed": true,
+    "scope": "Recorded exact descendants and locks from the original controller; the job's natural exit1 is separately retained in the full terminal log. No global/foreign return claim."
+  },
+  "memoryLifetimeFinding": {
+    "originalSource": {
+      "git": "7958ff07656b17b3445ecbd0074c55895f1d9bbf",
+      "bytes": 34743,
+      "sha256": "bd8f56bdee542db9c416c26b1a65ea173e2b871262fb4c27868cd381c12b3d55"
+    },
+    "unusedInitialNamespaceBytes": 5213485,
+    "remainingReference": "namespace_raw remains after exact create, control identity and digest; no later consumer.",
+    "repeatedNamespaceRead": "The complete namespace baseline and fresh comparisons remain required and unchanged.",
+    "preventativeFinalRead": "The final control loop would retain the same full namespace in raw after saving its exact identity. That loop was not reached in this failure; releasing raw there is a source-dataflow precaution, not an observed contributor.",
+    "existingFullIndexDeletionAlreadyPresent": true,
+    "proposedChangeOnly": "Release these two no-longer-used byte references after their existing complete evidence checks. Do not change source custody, caps, fixtures or oracles.",
+    "unexecuted": true
+  },
+  "preservedOutcome": {
+    "run": "FAILED",
+    "originalCommandCount": 0,
+    "originalSeventeenOutcome": "NOT_RUN",
+    "native": "NOT_RUN",
+    "old15AndNew2Assertions": "171 source sites only; no17 execution occurred",
+    "futureCorrectedOutcome": "UNOBSERVED"
+  },
+  "operations": {
+    "pureDataAnalysis": true,
+    "wholeImmutableGitReads": true,
+    "artifactDownloads": 0,
+    "hostCalls": 0,
+    "sourceExecution": 0,
+    "syntaxCompile": 0,
+    "tests": 0,
+    "reruns": 0,
+    "signalsOrCleanup": 0,
+    "treeOrRefMutation": 0
+  }
+}
