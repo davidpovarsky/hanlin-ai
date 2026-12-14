@@ -90,7 +90,7 @@ function rejectDuplicateKeys(text) {
     }
 }
 
-function decodeRequest(payload, maximumBytes) {
+function decodeEnvelope(payload, maximumBytes) {
     if (!(payload instanceof Uint8Array) || payload.byteLength === 0 || payload.byteLength > maximumBytes) fail('invalidArguments');
     let request;
     try {
@@ -99,6 +99,19 @@ function decodeRequest(payload, maximumBytes) {
         rejectDuplicateKeys(text);
     }
     catch { fail('invalidArguments'); }
+    return request;
+}
+
+function decodeCancellation(payload, maximumBytes) {
+    const request = decodeEnvelope(payload, maximumBytes);
+    if (!exactKeys(request, ['schemaVersion', 'id', 'scope', 'actionRequestID'])) fail('invalidArguments');
+    if (request.schemaVersion !== 1) fail('unsupportedVersion');
+    if (!uuid(request.id) || !uuid(request.actionRequestID) || !scopeIsValid(request.scope)) fail('invalidContext');
+    return request;
+}
+
+function decodeRequest(payload, maximumBytes) {
+    const request = decodeEnvelope(payload, maximumBytes);
     if (!exactKeys(request, ['schemaVersion', 'id', 'scope', 'expectedURL', 'action', 'deadlineEpochMilliseconds'], ['consentRequestID'])) fail('invalidArguments');
     if (request.schemaVersion !== 1) fail('unsupportedVersion');
     if (!uuid(request.id) || !scopeIsValid(request.scope)) fail('invalidContext');
@@ -190,6 +203,8 @@ export class HanlinPlaywrightPageAdapter {
     #elements = new Map();
     #retired = [];
     #active = false;
+    #cancellationTarget;
+    #unresolvedCancellation = false;
     #closed = false;
     #onNavigation;
 
@@ -226,6 +241,7 @@ export class HanlinPlaywrightPageAdapter {
     }
 
     #checkOwner(request, environment) {
+        if (this.#unresolvedCancellation) fail('unresolvedWrite');
         if (this.#closed || this.#page.isClosed()) fail('cancelled');
         if (environment.signal.aborted) fail(environment.signal.reason === 'deadlineExceeded' ? 'deadlineExceeded' : 'cancelled');
         if (this.#now() >= request.deadlineEpochMilliseconds) fail('deadlineExceeded');
@@ -303,6 +319,24 @@ export class HanlinPlaywrightPageAdapter {
     }
 
     /**
+     * Receives the ORIGINAL HanlinBrowserCancellationRequest bytes from the trusted
+     * Host, never from a separately exposed model/page endpoint. The envelope is
+     * correlation, not cancellation authority. Stop targets only the exact active
+     * operation; it never follows a later invocation or grants current-scope access.
+     * Resolution joins that operation and its original Host cancellation. A failed
+     * Host drain rejects with unresolvedWrite; no new acknowledgement wire is minted.
+     */
+    async cancel(payload) {
+        const request = decodeCancellation(payload, this.#limits.inputBytes);
+        const target = this.#cancellationTarget;
+        if (!target || request.actionRequestID.toLowerCase() !== target.actionRequestID
+            || scopeIdentity(request.scope) !== target.scope) fail('resultMismatch');
+        target.abort();
+        await target.drained;
+        if (target.cancellationFailed()) fail('unresolvedWrite');
+    }
+
+    /**
      * Receives the ORIGINAL bounded UTF-8 JSON bytes from the Host tool boundary.
      * host.withInvocation must reserve that original invocation and consume exact
      * one-action consent before invoking perform; it must await perform and retain
@@ -311,6 +345,7 @@ export class HanlinPlaywrightPageAdapter {
      */
     async execute(payload, { signal } = {}) {
         const { request, action, args } = decodeRequest(payload, this.#limits.inputBytes);
+        if (this.#unresolvedCancellation) fail('unresolvedWrite');
         if (this.#closed) fail('cancelled');
         if (this.#active) fail('duplicateInvocation');
         this.#active = true;
@@ -324,11 +359,15 @@ export class HanlinPlaywrightPageAdapter {
         let work;
         let workSettled = false;
         let failureCode;
+        let cancellationFailed = false;
+        let resolveDrained;
+        const drained = new Promise((resolve) => { resolveDrained = resolve; });
         const abort = (reason) => {
             if (controller.signal.aborted) return;
             controller.abort(reason);
             // Cancellation is routed to the original owner, never silently raced.
-            cancellation = Promise.resolve().then(() => this.#host.cancel(request, environment)).catch(() => undefined);
+            cancellation = Promise.resolve().then(() => this.#host.cancel(request, environment))
+                .catch(() => { cancellationFailed = true; });
         };
         const onAbort = () => abort('cancelled');
         signal?.addEventListener('abort', onAbort, { once: true });
@@ -339,6 +378,11 @@ export class HanlinPlaywrightPageAdapter {
             this.#check(request, environment);
             if (action === 'navigate' && !this.#origins.has(httpURL(args.url).origin)) fail('denied');
             if (action !== 'read' && !request.consentRequestID) fail('denied');
+            this.#cancellationTarget = Object.freeze({
+                actionRequestID: request.id.toLowerCase(), scope: scopeIdentity(request.scope),
+                abort: () => abort('cancelled'), drained,
+                cancellationFailed: () => cancellationFailed
+            });
             await this.#host.withInvocation(request, Buffer.from(payload), environment, () => {
                 if (!admissionOpen) fail('denied');
                 if (invoked) fail('duplicateInvocation');
@@ -387,11 +431,23 @@ export class HanlinPlaywrightPageAdapter {
         } finally {
             admissionOpen = false;
             await work?.catch(() => undefined);
-            await cancellation;
+            // Cancellation can arrive while a retired handle is being disposed.
+            // Finish that await before sealing every cancellation input; only then
+            // is the captured original Host cancellation promise final.
+            await this.#releaseRetired();
             clearTimeout(timer);
             signal?.removeEventListener('abort', onAbort);
-            await this.#releaseRetired();
+            this.#cancellationTarget = undefined;
+            await cancellation;
+            if (cancellationFailed) {
+                // The original worker has not provided a clean drain. Fence this
+                // instance without closing or replacing Host-owned resources.
+                failureCode = 'unresolvedWrite';
+                this.#unresolvedCancellation = true;
+                this.#closed = true;
+            }
             this.#active = false;
+            resolveDrained();
         }
         // Cleanup itself awaits work. Revalidate after those awaits, with no further
         // suspension before the result is serialized and released to the caller.
