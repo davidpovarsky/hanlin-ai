@@ -290,6 +290,7 @@ struct HanlinWorkspaceArtifactEditorView: View {
         let selectedTitle = title, selectedMIME = mimeType, selectedMode = mode
         let originalPresentation = presentationID
         submitting = true
+        error = nil
         Task { @MainActor in
             defer { if presentationID == originalPresentation { submitting = false } }
             do {
