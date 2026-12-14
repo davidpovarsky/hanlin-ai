@@ -7,6 +7,7 @@ private final class NodePackagesModel {
     var packageName = ""
     var version = ""
     var installed: [NodePackageDetails] = []
+    var installedLoadFailed = false
     var preview: NodePackageDetails?
     var probeOutput: String?
     var message: String?
@@ -14,8 +15,14 @@ private final class NodePackagesModel {
     private var operation: Task<Void, Never>?
 
     func reload() async {
-        do { installed = try await AppRuntimeCore.shared.nodePackages.installed() }
-        catch { message = error.localizedDescription }
+        message = nil
+        do {
+            installed = try await AppRuntimeCore.shared.nodePackages.installed()
+            installedLoadFailed = false
+        } catch {
+            installedLoadFailed = true
+            message = error.localizedDescription
+        }
     }
 
     func inspect() { run { self.preview = try await AppRuntimeCore.shared.nodePackages.preview(name: self.packageName, version: self.version.nilIfEmpty) } }
@@ -23,10 +30,11 @@ private final class NodePackagesModel {
         run {
             self.preview = try await AppRuntimeCore.shared.nodePackages.install(name: self.packageName, version: self.version.nilIfEmpty)
             self.installed = try await AppRuntimeCore.shared.nodePackages.installed()
+            self.installedLoadFailed = false
         }
     }
     func update(_ item: NodePackageDetails) { packageName = item.name; version = ""; install() }
-    func uninstall(_ item: NodePackageDetails) { run { try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name); self.installed = try await AppRuntimeCore.shared.nodePackages.installed() } }
+    func uninstall(_ item: NodePackageDetails) { run { try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name); self.installed = try await AppRuntimeCore.shared.nodePackages.installed(); self.installedLoadFailed = false } }
     func probe(_ item: NodePackageDetails) {
         run {
             let result = try await AppRuntimeCore.shared.nodePackages.probe(item)
@@ -99,7 +107,7 @@ struct NodePackagesView: View {
             if let item = model.preview { NodePackageDetailsView(item: item) }
 
             Section(RuntimeL10n.string("Installed global packages")) {
-                if model.installed.isEmpty {
+                if model.installed.isEmpty && !model.installedLoadFailed {
                     ContentUnavailableView(RuntimeL10n.string("No global Node packages"), systemImage: "shippingbox")
                         .accessibilityIdentifier("hanlin-npm-empty-state")
                 }
