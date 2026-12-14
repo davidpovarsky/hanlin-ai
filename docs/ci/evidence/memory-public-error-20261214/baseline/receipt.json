@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "error": "unexpected(\"Store failure returned non-public detail: \u68c0\u7d22\u8fc7\u7a0b\u4e2d\u51fa\u73b0\u4e86\u9519\u8bef / Error during memory retrieval: SYNTHETIC_PRIVATE_DETAIL: fixture-only store/access failure\")",
+      "name": "storeFailureReturnsBoundedPublicMessage",
+      "status": "FAILED"
+    },
+    {
+      "error": "unexpected(\"Post-read access failure projection: \u68c0\u7d22\u8fc7\u7a0b\u4e2d\u51fa\u73b0\u4e86\u9519\u8bef / Error during memory retrieval: SYNTHETIC_PRIVATE_DETAIL: fixture-only store/access failure\")",
+      "name": "revokedAccessAfterReadDoesNotReturnPrivateErrorOrMemory",
+      "status": "FAILED"
+    },
+    {
+      "name": "initialAccessDenialReadsNothing",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "authorizedSuccessfulReadRetainsOriginalMemory",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "emptyQueryRetainsOriginalNoReadBehavior",
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "compileCommand": [
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "/private/tmp/hanlin-noa-memory-error-privacy-4b467/evidence-baseline/MemoryPrivacyTests.swift",
+    "-o",
+    "/private/tmp/hanlin-noa-memory-error-privacy-4b467/evidence-baseline/memory-privacy-tests"
+  ],
+  "compileExitCode": 0,
+  "finishedAtUTC": "2026-12-14T17:24:44Z",
+  "generatedHarnessSHA256": "d9926edc35bf5ffafe3534fd6e1805cedf4d1267032b6d6b0b6e393ba90cdcdf",
+  "inputs": {
+    "AI_HLY/Services/ChatServices/APIManager.swift": "7bd08386359d7a8bab3e5a527904d7386d089e38d8a978ebe344dcd5a9cfebaa",
+    "Scripts/Tests/Fixtures/MemoryPrivacy/MemoryPrivacyTests.swift": "7283bfdc0e5896754cb0e9f50e350d164ed91bc029adf95ea017006dc7e940ee",
+    "Scripts/Tests/run_memory_privacy_tests.py": "6a7e56865cd57dde324983646f75ff0e809fd79cde0516b197e65f2f2b66efa9"
+  },
+  "methodSHA256": "d86143837c4476b06baeba2c0af629c3606134253679473dbd0bc4f753d0c43b",
+  "notCovered": [
+    "SwiftData",
+    "actual scope/consent authority",
+    "production memoryConfig resource",
+    "provider calls",
+    "retrieval quality/budget",
+    "full app/device"
+  ],
+  "passed": false,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Complete original retrieveMemory with synthetic store/access boundaries; public error projection",
+  "sourceSHA": "6e6315186e7774cd82c4d213dc49c3afb4df2eca",
+  "sourceStatus": "exported source; verify input hashes against the declared revision",
+  "startedAtUTC": "2026-12-14T17:24:43Z",
+  "testExitCode": 1,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0"
+}
