@@ -1,0 +1,73 @@
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift
+index a8c2e3e7fa4dc92de4b1f16cd49a7608bb232214..85ad32aa92fe797b6ef6d3eab4842d53fad5d292 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift
+@@ -284,7 +284,7 @@
+             else {
+                 TextField(text("placeholder"), text: stringBinding).textFieldStyle(.roundedBorder)
+                     #if canImport(UIKit)
+-                    .keyboardType(text("type") == "number" ? .decimalPad : text("type") == "email" ? .emailAddress : .default)
++                    .keyboardType(text("type") == "number" ? .decimalPad : text("type") == "email" ? .emailAddress : text("type") == "url" ? .URL : .default)
+                     #endif
+                     .disabled(!enabled)
+             }
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift
+index 0c8e299c305f73f7bdc36f4c0ddf8df7940def0a..c508a9f5ccdaf61fb9e9476863a240c187bcab02 100644
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift
+@@ -129,6 +129,55 @@
+         try await eventually { host.current == nil }
+     }
+ 
++    @Test(arguments: ["text", "email", "number", "url", "password"])
++    func publicNativeInputKeepsDeclaredKeyboardAndAcknowledgedValue(_ inputType: String) async throws {
++        let original = try self.fixture(target: .swiftui)
++        let source = """
++        $draft = "Initial draft"
++        root = Input("homeDraft", "Home draft", "\(inputType)", null, $draft)
++        """
++        let fixture = Fixture(part: .init(
++            id: original.part.id, identity: original.part.identity,
++            streamOrder: original.part.streamOrder, catalogVersions: original.part.catalogVersions,
++            payload: .openUI(program: source, target: .swiftui), isComplete: original.part.isComplete),
++            state: original.state)
++        let scope = OpenUICommitScope(), host = Host()
++        try await withHost(block(fixture, scope: scope, host: host)) { controller in
++            let web = try await readyWebView(in: controller.view)
++            try await eventually { host.current != nil && findTextField(in: controller.view) != nil }
++            let expected = try #require(host.current)
++            let field = try #require(findTextField(in: controller.view))
++            #expect(field.isSecureTextEntry == (inputType == "password"))
++            let value: String
++            switch inputType {
++            case "url":
++                #expect(field.keyboardType == .URL)
++                value = "https://example.invalid/path?query=hello"
++            case "email":
++                #expect(field.keyboardType == .emailAddress)
++                value = "example@example.invalid"
++            case "number":
++                #expect(field.keyboardType == .decimalPad)
++                value = "42.5"
++            case "password":
++                value = "Private draft שלום 42"
++            default:
++                #expect(field.keyboardType == .default)
++                value = "Latest Hebrew שלום and English draft"
++            }
++            try await editOriginalInput(value, target: .swiftui, in: controller.view, web: web)
++            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
++            try await scope.commitPendingChanges(for: [fixture.part]) { try host.validate(expected) }
++            host.persisted = fixture.state.snapshot
++            #expect(host.persisted?.values["$draft"] == .string(value))
++            #expect(fixture.state.values["$draft"] == .string(value))
++            #expect(host.current == expected)
++            #expect(!scope.isCommitting && !scope.hasPendingChanges)
++            #expect(host.calls == 0, "A keyboard trait must not create a Host action")
++        }
++        try await eventually { host.current == nil }
++    }
++
+     private func block(_ fixture: Fixture, scope: OpenUICommitScope, host: Host) -> OpenUIBlock {
+         OpenUIBlock(part: fixture.part, state: fixture.state, commitScope: scope,
+             onRendererLifecycle: host.lifecycle, validateState: { snapshot in

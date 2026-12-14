@@ -284,7 +284,7 @@ struct NativeOpenUINode: View {
             else {
                 TextField(text("placeholder"), text: stringBinding).textFieldStyle(.roundedBorder)
                     #if canImport(UIKit)
-                    .keyboardType(text("type") == "number" ? .decimalPad : text("type") == "email" ? .emailAddress : .default)
+                    .keyboardType(text("type") == "number" ? .decimalPad : text("type") == "email" ? .emailAddress : text("type") == "url" ? .URL : .default)
                     #endif
                     .disabled(!enabled)
             }
