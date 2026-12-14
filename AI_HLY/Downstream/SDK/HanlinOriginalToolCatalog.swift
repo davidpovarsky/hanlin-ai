@@ -46,15 +46,21 @@ enum HanlinOriginalToolCatalog {
         guard Set(tools.map { $0.route.alias }).count == tools.count else { throw HanlinHostError.duplicateAlias }
         // JSON dictionaries must be canonical before hashing or unchanged schemas spuriously
         // change the catalog generation. No process-random Hasher is used for public revision.
-        let canonicalTools = try tools.map { tool in HanlinJSONValue.object([
-            "alias": .string(tool.route.alias),
-            // Effect-policy changes invalidate snapshots even when schema and descriptor stay equal.
-            "writeGuarantee": .string(tool.writeGuarantee.rawValue),
-            // Definition bytes are emitted with sorted keys at the existing declaration boundary.
-            // Bind their exact numeric/key content too; the portable descriptor may be lossy.
-            "originalSchemaBase64": .string(tool.originalInputSchemaJSON?.base64EncodedString() ?? ""),
-            "descriptor": try HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(tool.descriptor))
-        ]) }
+        let canonicalTools = try tools.map { tool in
+            var canonicalTool: [String: HanlinJSONValue] = [
+                "alias": .string(tool.route.alias),
+                // Effect-policy changes invalidate snapshots even when schema and descriptor stay equal.
+                "writeGuarantee": .string(tool.writeGuarantee.rawValue),
+                // Definition bytes are emitted with sorted keys at the existing declaration boundary.
+                // Bind their exact numeric/key content too; the portable descriptor may be lossy.
+                "originalSchemaBase64": .string(tool.originalInputSchemaJSON?.base64EncodedString() ?? ""),
+                "descriptor": try HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(tool.descriptor))
+            ]
+            if let nativeUI = tool.nativeUI {
+                canonicalTool["nativeUI"] = try HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(nativeUI))
+            }
+            return HanlinJSONValue.object(canonicalTool)
+        }
         let digestInput = try HanlinJSONValue.array(canonicalTools).canonicalJSONData()
         let value = SHA256.hash(data: digestInput).prefix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
         let definitions = Dictionary(uniqueKeysWithValues: available.map { ($0.name, $0) })
