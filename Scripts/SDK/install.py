@@ -60,6 +60,17 @@ def git(root: Path, *arguments: str) -> str:
     return run(["git", "-C", str(root), *arguments])
 
 
+def git_nul(root: Path, *arguments: str, input_paths: list[str] | None = None) -> str:
+    """Keep NUL-delimited filesystem names byte-exact, including CR and non-UTF8."""
+    data = None if input_paths is None else b"".join(os.fsencode(name) + b"\0" for name in input_paths)
+    result = subprocess.run(["git", "-C", str(root), *arguments], input=data,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    if result.returncode:
+        raise RuntimeError(os.fsdecode(result.stderr).strip() or os.fsdecode(result.stdout).strip() or
+                           f"git failed with exit {result.returncode}")
+    return os.fsdecode(result.stdout)
+
+
 def read_lock(path: Path) -> dict:
     value = json.loads(path.read_text())
     if not isinstance(value, dict):
@@ -104,18 +115,43 @@ def native_artifact_tools():
     return module
 
 
+def reject_external_filters(root: Path) -> None:
+    """Do not execute a consumer's clean/process driver while checking source ownership."""
+    materialized = []
+    for name in git_nul(root, "ls-files", "-z").split("\0"):
+        if not name:
+            continue
+        try:
+            info = (root / name).lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISREG(info.st_mode):
+            materialized.append(name)
+    if not materialized:
+        return
+    records = git_nul(root, "check-attr", "--all", "-z", "--stdin",
+                      input_paths=materialized).split("\0")
+    if records.pop() != "" or len(records) % 3:
+        raise ValueError("Cannot verify SDK Git attributes; preserve the checkout before installing")
+    for name, attribute, _ in zip(records[::3], records[1::3], records[2::3]):
+        # --all separates an absent attribute from a driver literally named
+        # 'unspecified'. Conservatively refuse every reported filter value.
+        if attribute == "filter":
+            raise ValueError(f"SDK checkout declares an external Git filter; preserve it before installing: {name}")
+
+
 def flagged_source_changes(root: Path) -> list[str]:
     """Inspect materialized index entries that Git status deliberately omits.
 
     Do not clear index flags: absent skip-worktree entries are the installer's
     normal sparse checkout, and the host owns any assume-unchanged settings.
-    Hash regular files through Git's existing attributes to preserve clean EOL
-    conversions; symbolic links are compared by their target, never followed.
+    After rejecting external filters, use Git's built-in EOL normalization.
+    Symbolic links are compared by their target, never followed.
     """
     changes = []
     filemode = git(root, "config", "--bool", "--default", "true", "--get", "core.filemode") == "true"
     symlinks = git(root, "config", "--bool", "--default", "true", "--get", "core.symlinks") == "true"
-    for record in git(root, "ls-files", "--stage", "-v", "-z").split("\0"):
+    for record in git_nul(root, "ls-files", "--stage", "-v", "-z").split("\0"):
         if not record:
             continue
         metadata, name = record.split("\t", 1)
@@ -136,7 +172,7 @@ def flagged_source_changes(root: Path) -> list[str]:
             actual = run(["git", "-C", str(root), "hash-object", "--stdin"],
                          input_text=os.readlink(path))
         elif stat.S_ISREG(info.st_mode):
-            actual_mode = "100755" if info.st_mode & 0o111 else "100644"
+            actual_mode = "100755" if info.st_mode & stat.S_IXUSR else "100644"
             if not filemode and mode in {"100644", "100755"}:
                 actual_mode = mode
             if mode == "120000" and not symlinks:
@@ -153,7 +189,10 @@ def flagged_source_changes(root: Path) -> list[str]:
 
 def verify_owned_changes(root: Path, receipt: dict | None) -> None:
     """Only unchanged installer-generated output may be reset during an upgrade."""
-    records = git(root, "status", "--porcelain=v1", "-z", "--untracked-files=normal").split("\0")
+    # Even status may execute an external clean/process filter. Refuse first,
+    # without altering attributes, configuration, file contents or index flags.
+    reject_external_filters(root)
+    records = git_nul(root, "status", "--porcelain=v1", "-z", "--untracked-files=normal").split("\0")
     records += [" M " + path for path in flagged_source_changes(root)]
     native_owned = None
     for record in records:

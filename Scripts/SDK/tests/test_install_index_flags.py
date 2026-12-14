@@ -7,7 +7,10 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import shlex
+import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -164,6 +167,95 @@ class SDKIndexFlagTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "actual source edit"):
             installer.verify_owned_changes(self.root, self.receipt)
         self.assertTrue((self.root / name).stat().st_mode & 0o111)
+
+    def test_hidden_owner_execute_removal_is_refused(self):
+        for flag in ("assume-unchanged", "skip-worktree"):
+            with self.subTest(flag=flag):
+                self.fixture()
+                name = "Sources/Original/Value.swift"
+                path = self.root / name
+                path.chmod(0o755)
+                self.git("add", name)
+                self.git("commit", "-m", "Original executable source")
+                self.flag(name, flag)
+                path.chmod(0o655)
+                before = self.git("ls-files", "-v", "--", name)
+                with self.assertRaisesRegex(ValueError, "actual source edit"):
+                    installer.verify_owned_changes(self.root, self.receipt)
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o655)
+                self.assertEqual(self.git("ls-files", "-v", "--", name), before)
+
+    def test_nonowner_execute_bits_follow_git_filemode_semantics(self):
+        for flag in ("assume-unchanged", "skip-worktree"):
+            with self.subTest(flag=flag):
+                self.fixture()
+                name = "Sources/Original/Value.swift"
+                path = self.root / name
+                self.flag(name, flag)
+                path.chmod(0o655)
+                before = self.git("ls-files", "-v", "--", name)
+                installer.verify_owned_changes(self.root, self.receipt)
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o655)
+                self.assertEqual(self.git("ls-files", "-v", "--", name), before)
+
+    def test_external_filters_are_refused_before_status_or_hashing(self):
+        cases = ((None, "clean", "sdk-test"),
+                 ("assume-unchanged", "clean", "sdk-test"),
+                 ("skip-worktree", "process", "sdk-test"),
+                 ("skip-worktree", "clean", "unspecified"))
+        for flag, kind, driver in cases:
+            with self.subTest(flag=flag, kind=kind, driver=driver):
+                self.fixture()
+                name = "Sources/Original/Value.swift"
+                path = self.root / name
+                marker = self.root / ".git/filter-ran"
+                script = self.root / ".git/filter-probe.py"
+                script.write_text(
+                    "from pathlib import Path\nimport sys\n"
+                    "Path('.git/filter-ran').write_text('invoked')\n"
+                    "if len(sys.argv) > 1: sys.exit(1)\n"
+                    "sys.stdout.buffer.write(sys.stdin.buffer.read())\n")
+                command = [sys.executable, str(script)]
+                if kind == "process":
+                    command.append("exit-before-handshake")
+                if flag:
+                    self.flag(name, flag)
+                self.git("config", f"filter.{driver}.{kind}", shlex.join(command))
+                (self.root / ".git/info/attributes").write_text(f"{name} filter={driver}\n")
+                path.write_text("// preserve user's filtered source edit\n")
+                self.assertFalse(marker.exists(), "Fixture setup must not execute the filter")
+                before = path.read_bytes()
+                index = (self.root / ".git/index").read_bytes()
+                error = None
+                try:
+                    installer.verify_owned_changes(self.root, self.receipt)
+                except Exception as caught:
+                    error = caught
+                self.assertFalse(marker.exists(), "The edit guard must not execute the filter")
+                self.assertIsInstance(error, ValueError)
+                self.assertIn("external Git filter", str(error))
+                self.assertEqual(path.read_bytes(), before)
+                self.assertEqual((self.root / ".git/index").read_bytes(), index)
+
+    def test_cr_filenames_keep_materialized_hidden_edits_visible(self):
+        for flag in ("assume-unchanged", "skip-worktree"):
+            for separator in ("\r", "\r\n"):
+                with self.subTest(flag=flag, separator=repr(separator)):
+                    self.fixture()
+                    name = "Sources/Original/Value" + separator + "Name.swift"
+                    path = self.root / name
+                    path.write_text("// original source\n")
+                    self.git("add", name)
+                    self.git("commit", "-m", "Original control-character filename")
+                    self.flag(name, flag)
+                    installer.verify_owned_changes(self.root, self.receipt)
+                    path.write_text("// user's edit in the exact filename\n")
+                    before = path.read_bytes()
+                    flags = self.git("ls-files", "-v", "--", name)
+                    with self.assertRaisesRegex(ValueError, "actual source edit"):
+                        installer.verify_owned_changes(self.root, self.receipt)
+                    self.assertEqual(path.read_bytes(), before)
+                    self.assertEqual(self.git("ls-files", "-v", "--", name), flags)
 
     def test_git_normalized_line_endings_do_not_look_like_source_edits(self):
         self.fixture()

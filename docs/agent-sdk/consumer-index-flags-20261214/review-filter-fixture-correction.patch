@@ -1,0 +1,17 @@
+--- initial/test_install_index_flags.py
++++ final/test_install_index_flags.py
+@@ -218,11 +218,12 @@
+                 command = [sys.executable, str(script)]
+                 if kind == "process":
+                     command.append("exit-before-handshake")
++                if flag:
++                    self.flag(name, flag)
+                 self.git("config", f"filter.{driver}.{kind}", shlex.join(command))
+                 (self.root / ".git/info/attributes").write_text(f"{name} filter={driver}\n")
+-                if flag:
+-                    self.flag(name, flag)
+                 path.write_text("// preserve user's filtered source edit\n")
++                self.assertFalse(marker.exists(), "Fixture setup must not execute the filter")
+                 before = path.read_bytes()
+                 index = (self.root / ".git/index").read_bytes()
+                 error = None
