@@ -191,12 +191,8 @@ struct ChatMarkdownView: View {
 
     private var imageConfig: ImageConfig {
         guard allowsRemoteImages else { return .disabled }
-        #if HANLIN_A2UI_POC
         return ImageConfig(enabled: true,
             allowedImageTypes: [.remote(allowedDomains: [])], fullscreenViewerEnabled: true)
-        #else
-        return .disabled
-        #endif
     }
 }
 
