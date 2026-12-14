@@ -86,7 +86,7 @@ public struct DrawingLineChart: View {
                         .overlay(Circle().stroke(.white, lineWidth: 2))
                         .position(last)
                         .scaleEffect(progress >= 1 ? 1 : 0.01, anchor: UnitPoint(x: last.x / max(1, geometry.size.width), y: last.y / max(1, geometry.size.height)))
-                        .animation(.spring(duration: 0.35, bounce: 0.5), value: progress >= 1)
+                        .animation(reduceMotion ? nil : .spring(duration: 0.35, bounce: 0.5), value: progress >= 1)
                 }
             }
         }
