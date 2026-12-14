@@ -1,0 +1,110 @@
+diff --git a/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs b/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
+index b8af681ad5253d56022ca3c36464ee0db8aafe4e..b8532a494b2bcee1ebcc0d677875038cf58ff0e1 100644
+--- a/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
++++ b/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
+@@ -535,7 +535,7 @@
+   return hashes;
+ }
+ 
+-async function copyResources(input, root, didCopy, excludedRoot = root) {
++async function copyResources(input, root, didCopy, excludedRoot = root, willCopy) {
+   const outputRoot = await fs.realpath(excludedRoot);
+   const copy = async (relative, ancestors = new Set()) => {
+     const actual = await fs.realpath(child(input.sourceRoot, relative));
+@@ -553,6 +553,7 @@
+     if (!info.isFile()) throw new Error('Resource must be a regular file or directory: ' + relative);
+     const bytes = await fs.readFile(actual);
+     const target = child(root, relative);
++    if (willCopy && !await willCopy(relative, bytes, target)) return;
+     await fs.mkdir(path.dirname(target), {recursive: true});
+     await fs.writeFile(target, bytes);
+     didCopy?.(relative, bytes);
+@@ -836,6 +837,7 @@
+   // maxWorkers=1 also keeps both compiler worker pools inside the existing Node process.
+   config.resolver.unstable_enablePackageExports = true;
+   await fs.mkdir(config.fileMapCacheDirectory, {recursive: true});
++  const outputOwners = new Set();
+   const bundle = async (entryFile, output) => {
+     await fs.mkdir(output, {recursive: true});
+     const result = await metro.runBuild(config, {
+@@ -850,6 +852,8 @@
+       const saveAssets = requireSDK(path.join(pluginRoot, 'dist/commands/bundle/saveAssets.js')).default;
+       await saveAssets(result.assets, 'ios', output);
+     }
++    outputOwners.add(path.resolve(output, 'bundle.js'));
++    outputOwners.add(path.resolve(output, 'bundle.js.map'));
+   };
+   await bundle(input.entryFile, stage);
+   const wrappers = path.join(stage, '.assistant-tool-sources');
+@@ -861,7 +865,15 @@
+   }
+   await fs.rm(path.join(stage, '.metro-cache'), {recursive: true, force: true});
+   await fs.rm(wrappers, {recursive: true, force: true});
+-  await copyResources(input, stage);
++  await copyResources(input, stage, undefined, stage, (relative, _bytes, target) => {
++    if (outputOwners.has(target)) throw Object.assign(
++      new Error('Resource ' + JSON.stringify(relative) + ' would overwrite an emitted runtime module: '
++        + slash(path.relative(stage, target)) + '.'), {
++        miniAppCode: 'MINIAPP_RESOURCE_OUTPUT_COLLISION', filename: path.join(input.sourceRoot, relative),
++        remediation: 'Move this resource to a path that does not replace an emitted runtime module, then build again.'
++      });
++    return true;
++  });
+   await writeJSON(path.join(stage, 'script.json'), {...input.script, entry: 'bundle.js', runInApp: true, hanlinRuntime: 'hanlin-expo'});
+   const contract = sdkEngine.hostContract;
+   const dependencies = Object.fromEntries(Object.entries(input.pkg.dependencies ?? {}).map(([name, version]) =>
+diff --git a/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs b/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs
+index 8cacf616adee20851cf579b4099dd743632d65bd..d8e711a8d846e2e6978c4c3b273c3bbac8bbc0bf 100644
+--- a/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs
++++ b/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs
+@@ -622,3 +622,50 @@
+   assert.deepEqual(revalidated.diagnostics, []);
+   assert.equal(revalidated.sdk.compilerVersion, ts.version);
+ });
++
++test('Expo resources cannot replace generated bundles or source maps', {
++  skip: process.env.HANLIN_AUTHORING_EXPO_SDK ? false
++    : 'Requires HANLIN_AUTHORING_EXPO_SDK pointing to a genuine staged Expo/Metro SDK.'
++}, async t => {
++  const sdkRoot = path.resolve(process.env.HANLIN_AUTHORING_EXPO_SDK);
++  const sdk = await readMiniAppSDK(sdkRoot, {engine: 'expo'});
++  assert.equal(sdk.engine, 'expo');
++  assert.equal(typeof sdk.selectedEngine.toolingRoot, 'string');
++  const cases = [
++    ['bundle.js', 'globalThis.__authoredResourceSentinel = 99;\n'],
++    ['bundle.js.map', '{"authoredResourceMap":true}\n']
++  ];
++  for (const [index, [resource, resourceBytes]] of cases.entries()) {
++    const f = await fixture(t, 'expo');
++    const scriptFile = path.join(f.project, 'script.json');
++    const script = JSON.parse(await fs.readFile(scriptFile, 'utf8'));
++    delete script.entrypoints;
++    await fs.writeFile(scriptFile, JSON.stringify(script));
++    const authoringFile = path.join(f.project, 'hanlin.authoring.json');
++    const authoring = JSON.parse(await fs.readFile(authoringFile, 'utf8'));
++    authoring.resources = [resource];
++    await fs.writeFile(authoringFile, JSON.stringify(authoring));
++    await fs.writeFile(path.join(f.project, resource), resourceBytes);
++    const inputFiles = ['index.ts', 'tsconfig.json', 'script.json', 'package.json',
++      'hanlin.authoring.json', 'data.json', resource];
++    const originals = new Map(await Promise.all(inputFiles.map(async name =>
++      [name, await fs.readFile(path.join(f.project, name), 'utf8')])));
++    const outputDirectory = path.join(f.root, 'expo-resource-collision-output-' + index);
++    const report = await runMiniAppOperation({operation: 'build', engine: 'expo',
++      projectRoot: f.project, outputDirectory}, {sdkRoot, compiler: ts});
++    for (const [name, bytes] of originals)
++      assert.equal(await fs.readFile(path.join(f.project, name), 'utf8'), bytes, name);
++    let overwrittenOutput = null;
++    if (report.succeeded) {
++      assert.equal(report.preparedPackagePath, outputDirectory, JSON.stringify(report));
++      overwrittenOutput = await fs.readFile(path.join(outputDirectory, resource), 'utf8');
++      assert.equal(overwrittenOutput, resourceBytes, JSON.stringify({resource, report}));
++    }
++    assert.equal(report.succeeded, false, 'EXPO_RESOURCE_OVERWROTE_GENERATED_OUTPUT '
++      + JSON.stringify({resource, report, overwrittenOutput}));
++    assert.ok(report.diagnostics.some(item => item.code === 'MINIAPP_RESOURCE_OUTPUT_COLLISION'
++      && item.file === resource), JSON.stringify(report));
++    assert.equal(report.preparedPackagePath, undefined, JSON.stringify(report));
++    await assert.rejects(fs.stat(outputDirectory), {code: 'ENOENT'});
++  }
++});

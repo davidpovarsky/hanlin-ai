@@ -1,0 +1,165 @@
+{
+  "schema": "hanlin-original-expo-collision-current-intake-author.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "executionMode": "SUBAGENT",
+  "logicalRole": "Scoped source implementation",
+  "status": "FROZEN_PRIVATE_SOURCE_PACKET_READY_FOR_ROOT_SOLE_PEER",
+  "source": {
+    "git": "48cf2ba90e28733911e957857fb8b0f8dac6878e",
+    "bytes": 37370,
+    "sha256": "d2f065295356de0a83d3e1a1a25105e0f3c2e367cdc456ccfacc708b004e03da"
+  },
+  "currentReceivingComposition": {
+    "git": "53b1ea4e03d2c7ead4c2ee9fed75cedecaa8ad29",
+    "bytes": 31320,
+    "sha256": "527d6aeebd097d0a0eb21caa03500fe7594e4da0e7859dce8e357fdf97aa3040"
+  },
+  "members": [
+    {
+      "role": "production",
+      "git": "b8532a494b2bcee1ebcc0d677875038cf58ff0e1",
+      "bytes": 96480,
+      "sha256": "42f45ec5d8434204872261ea3dbd8c4a758b0c9c9b888bf59b32bec3949ff90f",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "fixture",
+      "git": "d8e711a8d846e2e6978c4c3b273c3bbac8bbc0bf",
+      "bytes": 41459,
+      "sha256": "83e81df540b8518d3869d4fa449a04f711d50af7d5967e63dbc9364471637a3a",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "git": "d5fc293475dc52c84e9017e475b47d32c8a3b2ba",
+      "bytes": 6426,
+      "sha256": "a30352e5dc0d5150e124ec210705a995c5d44d3a64962ed7cedc56309f0de253",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "mechanics",
+      "git": "6f14c7af01f9c5c371c2040f74c6c24ac9f69fc5",
+      "bytes": 219082,
+      "sha256": "a3f377b33780e2dcfad0975a45e30726ef98510950d5c88c5970e88ef2fde136",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "source",
+      "git": "48cf2ba90e28733911e957857fb8b0f8dac6878e",
+      "bytes": 37370,
+      "sha256": "d2f065295356de0a83d3e1a1a25105e0f3c2e367cdc456ccfacc708b004e03da",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "receivingComposition",
+      "git": "53b1ea4e03d2c7ead4c2ee9fed75cedecaa8ad29",
+      "bytes": 31320,
+      "sha256": "527d6aeebd097d0a0eb21caa03500fe7594e4da0e7859dce8e357fdf97aa3040",
+      "wholeReadbackExact": true
+    }
+  ],
+  "membership": {
+    "payloads": 6,
+    "payloadBytes": 432137,
+    "allPayloadsFreshlyWholeReadBack": true,
+    "authorIsAdditionalSeventhObject": true
+  },
+  "actualSourceBase": {
+    "commit": "29210e76e578e9d6f75194ed558fe396950636f7",
+    "tree": "b395a9918421b42699dcb37c117b53989afe9be8"
+  },
+  "actualReceivingBase": {
+    "commit": "85d524c2ac297c19f0abe03bec764d4ec928e12a",
+    "tree": "3395dd9c409d37594d7eafeb2cb72075ca43d952",
+    "soleParent": "29210e76e578e9d6f75194ed558fe396950636f7"
+  },
+  "receivingPrecision": "SOURCE48cf retains the original29210 authoring snapshot. The separate53b1 record proves the genuine85d524 child changes only the root Evidence entry, reuses six full non-root pairs, and composes the unchanged source blobs while retaining all current Evidence.",
+  "computedOnlyProductRoot": "95695a6bdf25250c4d3d389a443697afde150af3",
+  "preservedCurrentEvidence": "12ed27f48ab891dc2190f481d1e38a0b8f62503b",
+  "changedPaths": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "mode": "100644",
+      "before": {
+        "git": "b8af681ad5253d56022ca3c36464ee0db8aafe4e",
+        "bytes": 95725,
+        "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967"
+      },
+      "after": {
+        "git": "b8532a494b2bcee1ebcc0d677875038cf58ff0e1",
+        "bytes": 96480,
+        "sha256": "42f45ec5d8434204872261ea3dbd8c4a758b0c9c9b888bf59b32bec3949ff90f"
+      }
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "mode": "100644",
+      "before": {
+        "git": "8cacf616adee20851cf579b4099dd743632d65bd",
+        "bytes": 38723,
+        "sha256": "c0488941c09d6de75835f5c2a831508ece2dcf749a0b808ced11dcf95b82c214"
+      },
+      "after": {
+        "git": "d8e711a8d846e2e6978c4c3b273c3bbac8bbc0bf",
+        "bytes": 41459,
+        "sha256": "83e81df540b8518d3869d4fa449a04f711d50af7d5967e63dbc9364471637a3a"
+      }
+    }
+  ],
+  "scopeSummary": "Only the original optional pre-write seam, original Expo generated bundle/map ownership guard, and original2735-byte callback. One separator LF is appended before the callback. No additional production behavior, test assertion, dependency, compiler, generator, workflow or preparer change.",
+  "selfChecks": {
+    "completeGroupsForward": 6,
+    "completeGroupsReverse": 6,
+    "strictTextReplay": {
+      "forwardHunks": 6,
+      "reverseHunks": 6,
+      "wholeBodiesExact": true,
+      "noExternalCommandUsed": true
+    },
+    "productionOutsideChangedFunctionsWholeBytes": 88500,
+    "wholeOriginalFixtureBytes": 38723,
+    "oldCallbacksPreserved": 27,
+    "totalCallbacks": 28,
+    "namedTopLevelDefinitionIntervals": 29,
+    "unchangedIntervals": 27,
+    "bothPostimageFunctionBodiesWholeExactToDonor": true,
+    "originalCurrentTreePairs": 7,
+    "donorDirectoryTrees": 7,
+    "receivingAdditionalRootPair": 1,
+    "rawCanonicalByteSHA256Verified": true,
+    "inputSourceModesPreserved": true,
+    "canonicalTreesComputedOnly": true,
+    "checksAreInertSourceData": true
+  },
+  "independentReview": {
+    "reviewer": "/root",
+    "status": "PENDING_ROOT_SOURCE_PEER",
+    "thisAuthorDoesNotClaimIndependentReview": true
+  },
+  "ownership": {
+    "MainExactNoOverlap": "msg-8f345f5eeb9347388bd13f26c497acf9",
+    "CoreExactNone": "msg-21ef05e404804a759d37785ac5d8b33a",
+    "basis": "Root's authenticated current exact-scope handoff; no whole-file, runtime, native or third-path authority is inferred."
+  },
+  "execution": {
+    "syntax": "NOT_RUN",
+    "focusedBaseline": "NOT_RUN",
+    "focusedCandidate": "NOT_RUN",
+    "fullModule": "NOT_RUN",
+    "originalSDKHostProducer": "NOT_RUN",
+    "hostCalls": 0,
+    "productBodyImports": 0,
+    "tests": 0,
+    "newArtifactDownloads": 0,
+    "treeCreations": 0,
+    "commits": 0,
+    "refMutations": 0,
+    "workflowDispatches": 0,
+    "filesPublished": "Only unreferenced immutable Git blobs in the existing repository.",
+    "finalPublicationCommit": null,
+    "finalPublicationBranch": null
+  },
+  "nextOwnerAction": "Root reviews the frozen original-source intake, composes it into the then-current receiving tree without dropping Evidence, and separately binds the original focused validation route when fresh source/tool/SDK/resource inputs are qualified.",
+  "excludedThirdScope": "prepare-runtime-host.sh's original52-byte HANLIN_AUTHORING_EXPO_SDK prefix remains unmodified and separately coordinated."
+}
