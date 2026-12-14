@@ -32,10 +32,24 @@ def utc():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
-def sha(path):
+def bounded_chunks(stream, maximum):
+    remaining = maximum
+    while True:
+        data = stream.read(min(1024 * 1024, remaining + 1))
+        if not data:
+            return
+        if len(data) > remaining:
+            raise ValueError('Original input exceeds the byte budget while reading')
+        remaining -= len(data)
+        yield data
+
+
+def sha(path, maximum=None):
     h = hashlib.sha256()
     with Path(path).open('rb') as stream:
-        for data in iter(lambda: stream.read(1024 * 1024), b''):
+        chunks = (bounded_chunks(stream, maximum) if maximum is not None else
+                  iter(lambda: stream.read(1024 * 1024), b''))
+        for data in chunks:
             h.update(data)
     return h.hexdigest()
 
@@ -54,18 +68,26 @@ def identity(path):
 
 def checked_copy(source, target, expected, maximum):
     before = identity(source)
-    if before[2] > maximum or sha(source) != expected:
+    if before[2] > maximum or sha(source, maximum) != expected:
         raise ValueError('Original input hash/size mismatch: ' + str(source))
     target = Path(target)
     if target.exists():
         raise FileExistsError(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with Path(source).open('rb') as src, target.open('xb') as dst:
-        shutil.copyfileobj(src, dst, 1024 * 1024)
-    if identity(source) != before or sha(target) != expected:
-        raise ValueError('Original input changed while copying: ' + str(source))
-    return {'source': str(source), 'retained': str(target), 'sha256': expected,
-            'bytes': before[2], 'sourceIdentity': before}
+    created = False
+    try:
+        with Path(source).open('rb') as src, target.open('xb') as dst:
+            created = True
+            for data in bounded_chunks(src, maximum):
+                dst.write(data)
+        if identity(source) != before or sha(target, maximum) != expected:
+            raise ValueError('Original input changed while copying: ' + str(source))
+        return {'source': str(source), 'retained': str(target), 'sha256': expected,
+                'bytes': before[2], 'sourceIdentity': before}
+    except BaseException:
+        if created:
+            target.unlink(missing_ok=True)
+        raise
 
 
 def extract_regular_zip(archive, target, expected_root=None):

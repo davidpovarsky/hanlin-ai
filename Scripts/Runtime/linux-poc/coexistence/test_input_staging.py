@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 import stat
 
@@ -63,6 +64,144 @@ class InputStagingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 probe.checked_copy(source, root / 'copy', probe.sha(source), 2)
             self.assertFalse((root / 'copy').exists())
+
+    def test_source_growth_during_preflight_hash_has_a_bounded_read(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, target = root / 'source', root / 'copy'
+            source.write_bytes(b'original')
+            expected = probe.sha(source)
+            maximum = source.stat().st_size
+            original_open = Path.open
+            observed = {'read': 0}
+
+            class GrowingReader:
+                def __enter__(self):
+                    with original_open(source, 'ab') as output:
+                        output.write(b'x' * 64)
+                    self.stream = original_open(source, 'rb')
+                    return self
+
+                def read(self, count):
+                    data = self.stream.read(count)
+                    observed['read'] += len(data)
+                    return data
+
+                def __exit__(self, *args):
+                    self.stream.close()
+
+            def opened(path, mode='r', *args, **kwargs):
+                if path == source and mode == 'rb':
+                    return GrowingReader()
+                return original_open(path, mode, *args, **kwargs)
+
+            with mock.patch.object(Path, 'open', opened):
+                with self.assertRaises(ValueError):
+                    probe.checked_copy(source, target, expected, maximum)
+            self.assertLessEqual(observed['read'], maximum + 1)
+            self.assertFalse(target.exists())
+
+    def test_source_growth_after_hash_never_writes_past_the_copy_budget(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, target = root / 'source', root / 'copy'
+            source.write_bytes(b'original')
+            expected = probe.sha(source)
+            maximum = source.stat().st_size
+            original_open = Path.open
+            observed = {'sourceOpens': 0, 'written': 0}
+
+            class ObservedWriter:
+                def __enter__(self):
+                    self.stream = original_open(target, 'xb')
+                    return self
+
+                def write(self, data):
+                    observed['written'] += len(data)
+                    return self.stream.write(data)
+
+                def __exit__(self, *args):
+                    self.stream.close()
+
+            def opened(path, mode='r', *args, **kwargs):
+                if path == source and mode == 'rb':
+                    observed['sourceOpens'] += 1
+                    if observed['sourceOpens'] == 2:
+                        with original_open(source, 'ab') as output:
+                            output.write(b'x' * 64)
+                if path == target and mode == 'xb':
+                    return ObservedWriter()
+                return original_open(path, mode, *args, **kwargs)
+
+            with mock.patch.object(Path, 'open', opened):
+                with self.assertRaises(ValueError):
+                    probe.checked_copy(source, target, expected, maximum)
+            self.assertLessEqual(observed['written'], maximum)
+            self.assertFalse(target.exists())
+
+    def test_interrupted_copy_removes_only_its_created_target(self):
+        for failure in (OSError, KeyboardInterrupt):
+            with self.subTest(failure=failure.__name__), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source, target = root / 'source', root / 'copy'
+                source.write_bytes(b'original')
+                expected = probe.sha(source)
+                original_open = Path.open
+
+                class InterruptedWriter:
+                    def __enter__(self):
+                        self.stream = original_open(target, 'xb')
+                        return self
+
+                    def write(self, data):
+                        self.stream.write(data[:2])
+                        raise failure('controlled copy interruption')
+
+                    def __exit__(self, *args):
+                        self.stream.close()
+
+                def opened(path, mode='r', *args, **kwargs):
+                    if path == target and mode == 'xb':
+                        return InterruptedWriter()
+                    return original_open(path, mode, *args, **kwargs)
+
+                with mock.patch.object(Path, 'open', opened):
+                    with self.assertRaises(failure):
+                        probe.checked_copy(source, target, expected, 100)
+                self.assertFalse(target.exists())
+                self.assertEqual(source.read_bytes(), b'original')
+
+    def test_source_identity_change_after_copy_removes_the_rejected_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, target = root / 'source', root / 'copy'
+            source.write_bytes(b'original')
+            expected = probe.sha(source)
+            original_open = Path.open
+
+            class ChangingWriter:
+                def __enter__(self):
+                    self.stream = original_open(target, 'xb')
+                    return self
+
+                def write(self, data):
+                    return self.stream.write(data)
+
+                def __exit__(self, *args):
+                    self.stream.close()
+                    with original_open(source, 'wb') as output:
+                        output.write(b'changed!')
+
+            def opened(path, mode='r', *args, **kwargs):
+                if path == target and mode == 'xb':
+                    return ChangingWriter()
+                return original_open(path, mode, *args, **kwargs)
+
+            with mock.patch.object(Path, 'open', opened):
+                with self.assertRaises(ValueError):
+                    probe.checked_copy(source, target, expected, 100)
+            self.assertFalse(target.exists())
+            self.assertEqual(source.read_bytes(), b'changed!')
 
 
 if __name__ == '__main__':
