@@ -1,0 +1,9 @@
+{
+  "name": "hanlin-voltra-lab",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {"test":"node --test adapter.test.cjs"},
+  "dependencies": {"@use-voltra/ios-server":"2.8.0", "react":"19.2.0"},
+  "overrides": {"@use-voltra/ios":"2.8.0", "@use-voltra/core":"2.8.0", "@use-voltra/server":"2.8.0", "react-is":"19.2.0"}
+}

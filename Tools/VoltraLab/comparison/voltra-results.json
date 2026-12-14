@@ -1,0 +1,54 @@
+[
+  {
+    "bytes" : 361,
+    "case" : "status",
+    "engine" : "Voltra",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 272.375383,
+      "p50_us" : 253.458,
+      "p95_us" : 389.16699999999997
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 433,
+    "case" : "progress",
+    "engine" : "Voltra",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 656.23099499999989,
+      "p50_us" : 595,
+      "p95_us" : 1276.2080000000001
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 345,
+    "case" : "countdown",
+    "engine" : "Voltra",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 265.6359319999998,
+      "p50_us" : 247.875,
+      "p95_us" : 405.125
+    },
+    "warmups" : 100
+  },
+  {
+    "bytes" : 453,
+    "case" : "metrics",
+    "engine" : "Voltra",
+    "iterations" : 1000,
+    "status" : "PASS",
+    "timings" : {
+      "mean_us" : 878.62495199999967,
+      "p50_us" : 830.375,
+      "p95_us" : 1408.75
+    },
+    "warmups" : 100
+  }
+]

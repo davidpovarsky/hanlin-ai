@@ -1,0 +1,110 @@
+shared/VoltraLiveActivityPayload.swift:81:16: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+ 79 |       return try nodeArray.compactMap { nodeJson in
+ 80 |         guard case .object = nodeJson else { return nil }
+ 81 |         return try VoltraNode(from: nodeJson, stylesheet: stylesheet, sharedElements: sharedElements)
+    |                `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+ 82 |       }
+ 83 |     } else if case .object = value {
+
+shared/VoltraLiveActivityPayload.swift:85:14: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+ 83 |     } else if case .object = value {
+ 84 |       // Single node wrapped in array
+ 85 |       return try [VoltraNode(from: value, stylesheet: stylesheet, sharedElements: sharedElements)]
+    |              `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+ 86 |     } else {
+ 87 |       return []
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+shared/dynamic-live-activity/VoltraDynamicLiveActivityObserver.swift:32:21: warning: conformance of 'Attributes' to protocol 'VoltraDynamicLiveActivityDefinition' may be isolated and cannot be passed to actor-isolated context [#IsolatedConformances]
+30 |     definitionTasks[definitionId] = Task { [weak self] in
+31 |       for activity in Activity<Attributes>.activities {
+32 |         await self?.observe(activity, definitionId: definitionId)
+   |                     `- warning: conformance of 'Attributes' to protocol 'VoltraDynamicLiveActivityDefinition' may be isolated and cannot be passed to actor-isolated context [#IsolatedConformances]
+33 |       }
+34 |       for await activity in Activity<Attributes>.activityUpdates {
+
+shared/dynamic-live-activity/VoltraDynamicLiveActivityObserver.swift:35:21: warning: conformance of 'Attributes' to protocol 'VoltraDynamicLiveActivityDefinition' may be isolated and cannot be passed to actor-isolated context [#IsolatedConformances]
+33 |       }
+34 |       for await activity in Activity<Attributes>.activityUpdates {
+35 |         await self?.observe(activity, definitionId: definitionId)
+   |                     `- warning: conformance of 'Attributes' to protocol 'VoltraDynamicLiveActivityDefinition' may be isolated and cannot be passed to actor-isolated context [#IsolatedConformances]
+36 |       }
+37 |       await self?.removeDefinitionTask(for: definitionId)
+
+[#IsolatedConformances]: <https://docs.swift.org/compiler/documentation/diagnostics/isolated-conformances>
+shared/dynamic-live-activity/VoltraDynamicLiveActivityRegistry.swift:27:26: warning: conformance of 'Attributes' to protocol 'VoltraDynamicLiveActivityDefinition' may be isolated and cannot be passed to actor-isolated context [#IsolatedConformances]
+ 25 |     activities = { VoltraDynamicLiveActivityOperations.activities(attributes) }
+ 26 |     pushTokens = { VoltraDynamicLiveActivityOperations.pushTokens(attributes) }
+ 27 |     observe = { await $0.observe(attributes) }
+    |                          `- warning: conformance of 'Attributes' to protocol 'VoltraDynamicLiveActivityDefinition' may be isolated and cannot be passed to actor-isolated context [#IsolatedConformances]
+ 28 |     reload = { await VoltraDynamicLiveActivityOperations.reload(attributes) }
+ 29 |   }
+
+[#IsolatedConformances]: <https://docs.swift.org/compiler/documentation/diagnostics/isolated-conformances>
+target/VoltraHomeWidget.swift:226:27: warning: result of call to 'pruneExpiredEntries(widgetId:)' is unused [#NoUsage]
+224 |   /// Build a timeline from locally stored data (UserDefaults / initial state).
+225 |   private func localTimeline(in context: Context, policy: TimelineReloadPolicy) -> Timeline<VoltraHomeWidgetEntry> {
+226 |     VoltraHomeWidgetStore.pruneExpiredEntries(widgetId: widgetId)
+    |                           `- warning: result of call to 'pruneExpiredEntries(widgetId:)' is unused [#NoUsage]
+227 | 
+228 |     if let timeline = VoltraHomeWidgetStore.readTimeline(widgetId: widgetId), !timeline.entries.isEmpty {
+
+target/VoltraHomeWidget.swift:362:3: warning: switch must be exhaustive
+360 | /// Maps WidgetFamily to the JSON key
+361 | private func familyToKey(_ family: WidgetFamily) -> String {
+362 |   switch family {
+    |   |- warning: switch must be exhaustive
+    |   `- note: add missing case: '.systemExtraLargePortrait'
+363 |   case .systemSmall: return "systemSmall"
+364 |   case .systemMedium: return "systemMedium"
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+ui/Layout/VoltraFlexStackLayout.swift:119:11: warning: initialization of immutable value 'margin' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+117 |     for (i, subview) in subviews.enumerated() {
+118 |       let values = subview[FlexItemLayoutKey.self]
+119 |       let margin = values.margin ?? EdgeInsets()
+    |           `- warning: initialization of immutable value 'margin' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+120 | 
+121 |       // Determine main-axis basis
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+ui/Modifiers/BuiltInModifiers.swift:348:15: warning: unnecessary check for 'iOS'; enclosing scope ensures guard will always be true [#UselessAvailabilityCheck]
+338 | 
+339 |   func body(content: Content) -> some View {
+340 |     if #available(iOS 18.0, macOS 15.0, *) {
+    |     `- note: enclosing scope here
+341 |       switch effect {
+342 |       case .pulse: content.symbolEffect(.pulse)
+    :
+346 |       case .wiggle: content.symbolEffect(.wiggle)
+347 |       }
+348 |     } else if #available(iOS 17.0, macOS 14.0, *) {
+    |               `- warning: unnecessary check for 'iOS'; enclosing scope ensures guard will always be true [#UselessAvailabilityCheck]
+349 |       switch effect {
+350 |       case .pulse: content.symbolEffect(.pulse)
+
+[#UselessAvailabilityCheck]: <https://docs.swift.org/compiler/documentation/diagnostics/useless-availability-check>
+ui/Style/JSStyleParser.swift:143:26: warning: assuming you mean 'Optional<GlassEffect>.none'; did you mean 'GlassEffect.none' instead?
+141 |     case "identity": return .identity
+142 |     case "regular": return .regular
+143 |     case "none": return .none
+    |                         |`- warning: assuming you mean 'Optional<GlassEffect>.none'; did you mean 'GlassEffect.none' instead?
+    |                         |- note: explicitly specify 'Optional' to silence this warning
+    |                         `- note: use 'GlassEffect.none' instead
+144 |     default: return nil
+145 |     }
+ui/Views/VoltraGauge.swift:18:38: warning: left side of nil coalescing operator '??' has non-optional type 'Double', so the right side is never used
+16 |     let maximumValueLabel = element.componentProp("maximumValueLabel")
+17 |     let value = params.value ?? 0.0
+18 |     let range = (params.minimumValue ?? 0.0) ... (params.maximumValue ?? 1.0)
+   |                                      `- warning: left side of nil coalescing operator '??' has non-optional type 'Double', so the right side is never used
+19 |     let gaugeStyle = params.gaugeStyle
+20 |     let tintColor = params.tintColor
+
+ui/Views/VoltraGauge.swift:18:71: warning: left side of nil coalescing operator '??' has non-optional type 'Double', so the right side is never used
+16 |     let maximumValueLabel = element.componentProp("maximumValueLabel")
+17 |     let value = params.value ?? 0.0
+18 |     let range = (params.minimumValue ?? 0.0) ... (params.maximumValue ?? 1.0)
+   |                                                                       `- warning: left side of nil coalescing operator '??' has non-optional type 'Double', so the right side is never used
+19 |     let gaugeStyle = params.gaugeStyle
+20 |     let tintColor = params.tintColor
