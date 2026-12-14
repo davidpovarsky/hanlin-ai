@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "name": "fetchFailureReturnsPublicMessageWithoutStoreDetail",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "initialAccessDenialRetainsOriginalMessageAndDoesNotFetch",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "recheckedAccessDenialDoesNotDiscloseOrUpdate",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "staleOriginalScopeDoesNotDiscloseOrUpdate",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "authorizedUpdatePreservesVisibleFilteringAndOriginalSuccessText",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "noMatchPreservesOriginalMessageAndDoesNotUpdateHiddenRecord",
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "compileCommand": [
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "/Users/m1/builds/hanlin-noa-memory-update-privacy-v5-4b467304/fixed/MemoryUpdatePrivacyTests.swift",
+    "-o",
+    "/Users/m1/builds/hanlin-noa-memory-update-privacy-v5-4b467304/fixed/memory-update-privacy-tests"
+  ],
+  "compileExitCode": 0,
+  "compileTimeoutSeconds": 90,
+  "finishedAtUTC": "2026-12-14T19:09:44Z",
+  "generatedHarnessSHA256": "1365f020ffae388414a575eb04757c81e609141f8992d2cd86f5630ce7da0786",
+  "inputs": {
+    "AI_HLY/Services/ChatServices/APIManager.swift": "d405bc0f30cdbb3e0d342072bfce7f3d87cd3363ba7a252117e3d106c41e528e",
+    "Scripts/Tests/Fixtures/MemoryUpdatePrivacy/MemoryUpdatePrivacyTests.swift": "7625a3a46a2f99c3c34521dc386e365aea72501129ed4419a5c354215a9a5418",
+    "Scripts/Tests/run_memory_update_privacy_tests.py": "950bb505900548c4865a9d5eb73f172676247feb8ca9c371e24af97e87232f64"
+  },
+  "methodSHA256": "c260c1644919e01e482c5c372106608f6b6d056dd150330322b35f955b510c24",
+  "notCovered": [
+    "SwiftData query execution or durable persistence",
+    "actual scope/consent authority",
+    "NativeToolResult outcome classification",
+    "provider calls",
+    "full app/device"
+  ],
+  "passed": true,
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "scope": "Complete original updateMemory method; synthetic fetch/access/visibility boundaries",
+  "sdkVersion": "27.0",
+  "sourceSHA": "f6b6fe989eecb0f1910a508d10e750732811c27b",
+  "sourceStatus": "exported exact source closure; compare input hashes with the declared revision",
+  "startedAtUTC": "2026-12-14T19:09:43Z",
+  "testExitCode": 0,
+  "testTimeoutSeconds": 15,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+}

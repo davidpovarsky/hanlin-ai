@@ -1,0 +1,61 @@
+{
+  "productBase": "9a9ef25b9e9266b0c83094e591c0dd99a559e783",
+  "baselineSHA": "e4574294b9ef37dbf1c4d59e35e995415aa46890",
+  "fixedSourceSHA": "f6b6fe989eecb0f1910a508d10e750732811c27b",
+  "productionPath": "AI_HLY/Services/ChatServices/APIManager.swift",
+  "productionDelta": "Only the final catch public text in updateMemory",
+  "bytePatchExactlyMatchesExpected": true,
+  "baselineAPI_SHA256": "54b1806602237d2a07c6b4dc93f8d05b6d70be90935ac5bf00d329bd275439ae",
+  "fixedAPI_SHA256": "d405bc0f30cdbb3e0d342072bfce7f3d87cd3363ba7a252117e3d106c41e528e",
+  "PR109MergeIsAncestor": true,
+  "changedSourceAndTestPaths": [
+    "AI_HLY/Services/ChatServices/APIManager.swift",
+    "Scripts/Tests/Fixtures/MemoryUpdatePrivacy/MemoryUpdatePrivacyTests.swift",
+    "Scripts/Tests/run_memory_update_privacy_tests.py"
+  ],
+  "retrieveMemoryBeforeMethodSHA256": "2c2b6e406604729b5be2ac74d7bd1c8f5d86b98c45d37a157621897fe247abe7",
+  "retrieveMemoryAfterMethodSHA256": "2c2b6e406604729b5be2ac74d7bd1c8f5d86b98c45d37a157621897fe247abe7",
+  "previousAcceptedRetrievalNativeUIGatewayTestsExecuted": [],
+  "newCases": [
+    "fetchFailureReturnsPublicMessageWithoutStoreDetail",
+    "initialAccessDenialRetainsOriginalMessageAndDoesNotFetch",
+    "recheckedAccessDenialDoesNotDiscloseOrUpdate",
+    "staleOriginalScopeDoesNotDiscloseOrUpdate",
+    "authorizedUpdatePreservesVisibleFilteringAndOriginalSuccessText",
+    "noMatchPreservesOriginalMessageAndDoesNotUpdateHiddenRecord"
+  ],
+  "scopeQuery": "msg-e791a5e4b19140aabd38a406c5b52411",
+  "exactCoreRootHMBNoneReply": "msg-e0c183fe6ae94f708a929417ba4f14a3",
+  "adjacentSourceReview": {
+    "saveMemory": "Bool result and fixed tool error wording; unchanged",
+    "createDeleteTool": "No additional original create_memory/delete_memory case found",
+    "MemoryArchiveViewDelete": "User-interface-only error; unchanged",
+    "VisionAPIRecall": "Catch returns empty string; unchanged"
+  },
+  "limits": [
+    "SwiftData query execution or durable persistence",
+    "actual scope/consent authority",
+    "NativeToolResult outcome classification",
+    "provider calls",
+    "full app/device"
+  ],
+  "originalMethodStorage": {
+    "format": "deterministic gzip with original bytes/trailing whitespace retained",
+    "manifest": [
+      {
+        "phase": "baseline",
+        "compressed_path": "docs/ci/evidence/memory-update-public-error-20261214/baseline/original-method.swift.gz",
+        "compressed_sha256": "a0c0a14dbdbcdd796c6f2aa5ba58c0803784c2c47fb0b87a94ac1d633bfc2397",
+        "original_sha256": "7c6f405cc599bf98bfbe15c1b8cb276a3ab18bb941019174a62c7765121c9e68",
+        "retained_original": "/mnt/development/projects/noa-memory-update-exact-methods-4b467/baseline-original-method.swift"
+      },
+      {
+        "phase": "fixed",
+        "compressed_path": "docs/ci/evidence/memory-update-public-error-20261214/fixed/original-method.swift.gz",
+        "compressed_sha256": "f6554f6d5a511041250ea4c799a3c17a4def670e60f685505b63156c53935239",
+        "original_sha256": "c260c1644919e01e482c5c372106608f6b6d056dd150330322b35f955b510c24",
+        "retained_original": "/mnt/development/projects/noa-memory-update-exact-methods-4b467/fixed-original-method.swift"
+      }
+    ]
+  }
+}
