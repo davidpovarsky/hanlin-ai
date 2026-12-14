@@ -1,0 +1,2724 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_EXPO_TEST_ENVIRONMENT_PREFIX_CURRENT_PR90_WHOLE_INVERSE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "path": "Scripts/Runtime/prepare-runtime-host.sh",
+  "mode": "100644",
+  "current": {
+    "commit": "0be1a6097bba8d02615bdd746d3e4644753d9a6e",
+    "tree": "be121e405644c5b9a337f6c77b1397a6168e4c78",
+    "soleParent": "85d524c2ac297c19f0abe03bec764d4ec928e12a",
+    "blob": {
+      "git": "904e2272331bb141af96aef9ad37b0f1e756936a",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+    }
+  },
+  "originalDonor": {
+    "commit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+    "tree": "d5fef7333fbcc36da577350da37462635247cd85",
+    "blob": {
+      "git": "931e72cd806ddd1157bea6eeb813042c66920161",
+      "bytes": 5605,
+      "sha256": "d4328bba81ca1c117f3515d689b3b31b9eb484e65838799ac5b4f033a89cfb91"
+    },
+    "wholeExistingPublishedBlobReused": true
+  },
+  "completeSequentialGroups": [
+    {
+      "label": "restore original Expo SDK environment only for npm test",
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "offsetCodeUnits": 3830,
+      "offsetUTF8Bytes": 3830,
+      "before": "",
+      "after": "HANLIN_AUTHORING_EXPO_SDK=\"${WORK_ROOT}/MiniAppSDK\" ",
+      "preimage": {
+        "git": "904e2272331bb141af96aef9ad37b0f1e756936a",
+        "bytes": 5553,
+        "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a"
+      },
+      "postimage": {
+        "git": "931e72cd806ddd1157bea6eeb813042c66920161",
+        "bytes": 5605,
+        "sha256": "d4328bba81ca1c117f3515d689b3b31b9eb484e65838799ac5b4f033a89cfb91"
+      }
+    }
+  ],
+  "strictPatch": {
+    "identity": {
+      "git": "2f52bc1b1ca7028c5e0d88c4e23ca39f3c74246f",
+      "bytes": 637,
+      "sha256": "7254efcdab36fd16d3c5bfeea06d046fe4b9e2b49385226693417a22a1c5c580"
+    },
+    "body": "diff --git a/Scripts/Runtime/prepare-runtime-host.sh b/Scripts/Runtime/prepare-runtime-host.sh\n--- a/Scripts/Runtime/prepare-runtime-host.sh\n+++ b/Scripts/Runtime/prepare-runtime-host.sh\n@@ -68,7 +68,7 @@\n   node apply-host-dependency-patches.mjs\n   node \"${SCRIPT_DIR}/generate-yarn-unicode-patch.mjs\" --root \"${WORK_ROOT}\"\n   node \"${SCRIPT_DIR}/generate-yarn-multiline-patch.mjs\" --root \"${WORK_ROOT}\" --compiler-root \"${GRAMMAR_TOOL_ROOT}\"\n-  npm test\n+  HANLIN_AUTHORING_EXPO_SDK=\"${WORK_ROOT}/MiniAppSDK\" npm test\n   rm -rf Tests\n   find . -type f -print | LC_ALL=C sort | zip -X -q \"${OUTPUT_ROOT}/RuntimeHostResources.zip\" -@\n )\n",
+    "hunks": 1,
+    "addedLines": 1,
+    "removedLines": 1,
+    "wholeForwardAndReverseExact": true,
+    "reversePatch": "diff --git a/Scripts/Runtime/prepare-runtime-host.sh b/Scripts/Runtime/prepare-runtime-host.sh\n--- a/Scripts/Runtime/prepare-runtime-host.sh\n+++ b/Scripts/Runtime/prepare-runtime-host.sh\n@@ -68,7 +68,7 @@\n   node apply-host-dependency-patches.mjs\n   node \"${SCRIPT_DIR}/generate-yarn-unicode-patch.mjs\" --root \"${WORK_ROOT}\"\n   node \"${SCRIPT_DIR}/generate-yarn-multiline-patch.mjs\" --root \"${WORK_ROOT}\" --compiler-root \"${GRAMMAR_TOOL_ROOT}\"\n+  npm test\n-  HANLIN_AUTHORING_EXPO_SDK=\"${WORK_ROOT}/MiniAppSDK\" npm test\n   rm -rf Tests\n   find . -type f -print | LC_ALL=C sort | zip -X -q \"${OUTPUT_ROOT}/RuntimeHostResources.zip\" -@\n )\n"
+  },
+  "preserved": {
+    "allOldBytesRetainedInOrder": 5553,
+    "addedBytes": 52,
+    "deletedBytes": 0,
+    "lineProof": {
+      "totalBefore": 100,
+      "totalAfter": 100,
+      "changedPhysicalLines": [
+        71
+      ],
+      "unchangedPhysicalLines": 99
+    },
+    "beforeInsertion": {
+      "beforeOffset": 0,
+      "afterOffset": 0,
+      "git": "710cc28f5357ace2cf12cf57c946807a0754f355",
+      "bytes": 3830,
+      "sha256": "ff8ab8c80d7f2516fa6e12f47c573e331320fb5b5a43de593b7f61ae7987284b"
+    },
+    "afterInsertion": {
+      "beforeOffset": 3830,
+      "afterOffset": 3882,
+      "git": "85c237da15cf3ced9630890f81bea3537442f889",
+      "bytes": 1723,
+      "sha256": "e20aef6bd8775ac6c94f8d57531175746f2e6285b6560ac39f070466078a8ada"
+    },
+    "cleanupFunction": {
+      "git": "12002888063ff2755659c26ce123ba84086d3811",
+      "bytes": 138,
+      "sha256": "fbd4059133dc662e9a44998434bd1256b2695238d07d679f4b12e6e14ad88af8",
+      "body": "cleanup_host_work() {\n  rm -rf \"${WORK_ROOT}\" \"${GRAMMAR_TOOL_ROOT}\"\n  if [[ -n \"${VERIFY_ROOT:-}\" ]]; then rm -rf \"${VERIFY_ROOT}\"; fi\n}\n"
+    },
+    "npmTestLiteral": "npm test",
+    "allOther99PhysicalLinesExact": true,
+    "modeUnchanged": "100644"
+  },
+  "trees": {
+    "canonicalDefinition": "Git tree body consists of UTF-8 mode-without-leading-zero + space + path + NUL + raw 20-byte object SHA, sorted by Git tree entry order. SHA256 covers those raw canonical bytes. Git SHA1 covers tree-length header plus raw body.",
+    "currentFullPairs": [
+      {
+        "directory": "Scripts/Runtime",
+        "change": {
+          "path": "prepare-runtime-host.sh",
+          "mode": "100644",
+          "type": "blob",
+          "before": "904e2272331bb141af96aef9ad37b0f1e756936a",
+          "after": "931e72cd806ddd1157bea6eeb813042c66920161"
+        },
+        "before": {
+          "entries": [
+            {
+              "path": "DependencyUpdates",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e0d8128308edde1c401fd5979cda5b88b91fcf0b"
+            },
+            {
+              "path": "HostGrammarTools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "80281b3ef12175d3e6b7055b2218c2c39a2b6543"
+            },
+            {
+              "path": "NodeMobile.exports",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd50a3cf50faba891336f08d1b977fde8a6c8f55"
+            },
+            {
+              "path": "Patches",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "aaf74d0e6193baa80aacc616526dfc8616c1ecdc"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b7abe038b05d499e01c3b1c6b3e899e3db5ffd88"
+            },
+            {
+              "path": "apply-node-source-patches.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "76fa274ca29f5fdab89e42d50cc312e554bfca69"
+            },
+            {
+              "path": "assemble-runtime-bundle.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1abdbd66ab9b599269ffa53adbf56969f85a24ce"
+            },
+            {
+              "path": "build-node-slice.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "899ddae32be2371aea6053215db3df44e96d7e13"
+            },
+            {
+              "path": "build-runtime-bundle.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c493c0794d97181f24aec123344558d8370ed2ad"
+            },
+            {
+              "path": "check-upstream-merge-gate.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ce6dccb830446cb5994e0b908083c9b2f0afe1bf"
+            },
+            {
+              "path": "compute-runtime-dependency-hash.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4b9ebc2c8e58557d33fb1a9986779f49769af8be"
+            },
+            {
+              "path": "configure-node-wasm.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f1712bc8a995e4e98dddafb405e86330dafd4646"
+            },
+            {
+              "path": "consume-upstream-run.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ae49122b0cb728f1ba370edb9bd008b883a4baf7"
+            },
+            {
+              "path": "dependency-update-policy.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8b53251853474713e51b0dbafe89ad2482faf04f"
+            },
+            {
+              "path": "dispatch-upstream-proof.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9d101dcad07bdd74cad493ebe848cf164b9c7392"
+            },
+            {
+              "path": "generate-runtime-manifest.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "364c236361bd985df6fc0333cb3452835748846c"
+            },
+            {
+              "path": "generate-yarn-multiline-patch.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4e2f5c25bc49966b4acf2deee3ce0d6f30ea059c"
+            },
+            {
+              "path": "generate-yarn-unicode-patch.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a4f1ee9d17668094979b7c92cd1c6e23a7f76c40"
+            },
+            {
+              "path": "inventory-upstream-dependencies.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "526a6de9ee7eba4164876199e774192dc0108cfe"
+            },
+            {
+              "path": "local-mac-host-accounting.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9419a7d3e8e5a16e044fafafd726fbf4dcd3f9e3"
+            },
+            {
+              "path": "package-python-native-probe.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "195a6db7e559b979bb7bc88c75c5817f3f984bd0"
+            },
+            {
+              "path": "preflight-runtime-core.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "b2f188a85949756cbfc80ecab1d43724bc5d5c06"
+            },
+            {
+              "path": "prepare-node-source.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6cf8651253975e91ebd6f9fb673d36975d5c7016"
+            },
+            {
+              "path": "prepare-python-runtime.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c10c94ec3cf1d7ffd2d30e505bc709c14c7b4f0c"
+            },
+            {
+              "path": "prepare-runtime-core.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "85d29101a43f4ae65698042e3468ce36259bed85"
+            },
+            {
+              "path": "prepare-runtime-host.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "904e2272331bb141af96aef9ad37b0f1e756936a"
+            },
+            {
+              "path": "prepare-upstream-verification.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4c23a41c31d20f3548ab450fc6abbf0812e1f9c6"
+            },
+            {
+              "path": "record-local-mac-host-receipt.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c6c5e6c41320d97b214bcfb9e29d59bb7c749c9f"
+            },
+            {
+              "path": "record-upstream-receipt.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e28f5e141940374bc1f038b617f75f7d0199585c"
+            },
+            {
+              "path": "run-upstream-bot.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d7b2f3afebf8816da50acc42f8fe9dab5bf366a"
+            },
+            {
+              "path": "run-with-heartbeat.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5778335a7996365cd50d6aa8d8584eac2e65388e"
+            },
+            {
+              "path": "run_runtime_tooling_acceptance.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6efd9935ba828c997cec0eacea9e5ede82a55320"
+            },
+            {
+              "path": "runtime_bundle_source.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e50dee04e12917372cb1ab8d8a413cc7f03ba460"
+            },
+            {
+              "path": "runtime_host_archive.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "02d345a91e7093a208825522ab1e85135b9d5c97"
+            },
+            {
+              "path": "runtime_native_identity.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "63a340ddfaff66f517e118ab9fabf90847d62632"
+            },
+            {
+              "path": "select-host-package-version.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25551940390b1a0a2620ba0cbd4ca10d9ed8b890"
+            },
+            {
+              "path": "sync-upstream-host-pr.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bbbdfb3f2018e28b6fd9e1f3def2e626e5d5359a"
+            },
+            {
+              "path": "update-runtime-dependencies.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "27367ccf6936d7e498d44809f5557f32e31397de"
+            },
+            {
+              "path": "upstream-check-lineage.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "897cf00995bb5c4f02914828f21c8798d23e2f8b"
+            },
+            {
+              "path": "upstream-dispatch-synchronization.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "37375c2d6b404da768ff5e09964c55b39f24692e"
+            },
+            {
+              "path": "upstream-host-accounting.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "18c39c92f3f4ead50135454d09a65c418447b4d4"
+            },
+            {
+              "path": "upstream-proof-handoff.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "82c497a797d0e1a675678a3775a0cca9cf885cdb"
+            },
+            {
+              "path": "upstream-protection-access.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0f33714260be2cdf46444968309e6a513d804bc3"
+            },
+            {
+              "path": "upstream-protection-reader.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c85cedcad98e97444a4d6012dd2c0d1add2baa4f"
+            },
+            {
+              "path": "upstream-run-consumer-policy.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "be161be2cb06a874343a332a4e678d36b8bff1a4"
+            },
+            {
+              "path": "upstream-sources.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7525f911e7a01ba62a5fb3820f8f1b25e003d6e0"
+            },
+            {
+              "path": "validate-app-dyld-closure.py",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "d89bd8d286f55207ffb88800be03a7e3f68218f2"
+            },
+            {
+              "path": "validate-ios-system-package.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "964e02c804a5f3b7a54c38580f1c55f8a21c3b8e"
+            },
+            {
+              "path": "validate-mcp-install-dedup.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8e45392bc946efb10f9d7016fcb16e72f94afbce"
+            },
+            {
+              "path": "validate-runtime-localization.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "07051bc35b11c72b8244c0724f01b5cc8dd6a639"
+            },
+            {
+              "path": "validate-runtime-lock.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8546acf0032bab921f426d335dea95a56a63addd"
+            },
+            {
+              "path": "validate_ios_system_resources.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e44bfc7cb12237a6560348753ef3437e405e2d47"
+            },
+            {
+              "path": "validate_mcp_acceptance.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c4cd92a420e669e8f845b0a28160fe7b0da277d2"
+            },
+            {
+              "path": "validate_runtime_host_source_exclusion.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9bd390a452ad67499e98aa2fd7cdf7ec967c027b"
+            },
+            {
+              "path": "validate_shell_acceptance.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d84f01073a3e5b8eda831d9e5c9598b9a7d3ed96"
+            },
+            {
+              "path": "verify-runtime-job-foundation.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "80de7825701c9684baabb77845d00c424808b77c"
+            },
+            {
+              "path": "verify-swiftpm-pin.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "63079ea6f0a52fb6e1969ac2355f8dd6416427bd"
+            },
+            {
+              "path": "verify-swiftpm-update.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8c1db95a8e282da3d34640278a6a25fde849ea38"
+            },
+            {
+              "path": "verify-upstream-proof.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e0008b8a60b18148d5981972f79c1a68c9133688"
+            },
+            {
+              "path": "verify_runtime_reuse.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "be966b3086b8a4f51e36cf30d967c394b3437d06"
+            }
+          ],
+          "git": "adad5e6efb69f0daab5b5729ccf18497016ca7f1",
+          "canonicalBodyBytes": 3260,
+          "canonicalBodySHA256": "9e533fbda9da1a5c6bfa35c2fc4a580a80996550c722823153d0d546e3b8d246"
+        },
+        "after": {
+          "entries": [
+            {
+              "path": "DependencyUpdates",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e0d8128308edde1c401fd5979cda5b88b91fcf0b"
+            },
+            {
+              "path": "HostGrammarTools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "80281b3ef12175d3e6b7055b2218c2c39a2b6543"
+            },
+            {
+              "path": "NodeMobile.exports",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd50a3cf50faba891336f08d1b977fde8a6c8f55"
+            },
+            {
+              "path": "Patches",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "aaf74d0e6193baa80aacc616526dfc8616c1ecdc"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b7abe038b05d499e01c3b1c6b3e899e3db5ffd88"
+            },
+            {
+              "path": "apply-node-source-patches.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "76fa274ca29f5fdab89e42d50cc312e554bfca69"
+            },
+            {
+              "path": "assemble-runtime-bundle.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1abdbd66ab9b599269ffa53adbf56969f85a24ce"
+            },
+            {
+              "path": "build-node-slice.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "899ddae32be2371aea6053215db3df44e96d7e13"
+            },
+            {
+              "path": "build-runtime-bundle.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c493c0794d97181f24aec123344558d8370ed2ad"
+            },
+            {
+              "path": "check-upstream-merge-gate.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ce6dccb830446cb5994e0b908083c9b2f0afe1bf"
+            },
+            {
+              "path": "compute-runtime-dependency-hash.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4b9ebc2c8e58557d33fb1a9986779f49769af8be"
+            },
+            {
+              "path": "configure-node-wasm.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f1712bc8a995e4e98dddafb405e86330dafd4646"
+            },
+            {
+              "path": "consume-upstream-run.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ae49122b0cb728f1ba370edb9bd008b883a4baf7"
+            },
+            {
+              "path": "dependency-update-policy.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8b53251853474713e51b0dbafe89ad2482faf04f"
+            },
+            {
+              "path": "dispatch-upstream-proof.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9d101dcad07bdd74cad493ebe848cf164b9c7392"
+            },
+            {
+              "path": "generate-runtime-manifest.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "364c236361bd985df6fc0333cb3452835748846c"
+            },
+            {
+              "path": "generate-yarn-multiline-patch.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4e2f5c25bc49966b4acf2deee3ce0d6f30ea059c"
+            },
+            {
+              "path": "generate-yarn-unicode-patch.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "a4f1ee9d17668094979b7c92cd1c6e23a7f76c40"
+            },
+            {
+              "path": "inventory-upstream-dependencies.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "526a6de9ee7eba4164876199e774192dc0108cfe"
+            },
+            {
+              "path": "local-mac-host-accounting.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9419a7d3e8e5a16e044fafafd726fbf4dcd3f9e3"
+            },
+            {
+              "path": "package-python-native-probe.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "195a6db7e559b979bb7bc88c75c5817f3f984bd0"
+            },
+            {
+              "path": "preflight-runtime-core.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "b2f188a85949756cbfc80ecab1d43724bc5d5c06"
+            },
+            {
+              "path": "prepare-node-source.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6cf8651253975e91ebd6f9fb673d36975d5c7016"
+            },
+            {
+              "path": "prepare-python-runtime.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c10c94ec3cf1d7ffd2d30e505bc709c14c7b4f0c"
+            },
+            {
+              "path": "prepare-runtime-core.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "85d29101a43f4ae65698042e3468ce36259bed85"
+            },
+            {
+              "path": "prepare-runtime-host.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "931e72cd806ddd1157bea6eeb813042c66920161"
+            },
+            {
+              "path": "prepare-upstream-verification.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "4c23a41c31d20f3548ab450fc6abbf0812e1f9c6"
+            },
+            {
+              "path": "record-local-mac-host-receipt.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c6c5e6c41320d97b214bcfb9e29d59bb7c749c9f"
+            },
+            {
+              "path": "record-upstream-receipt.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e28f5e141940374bc1f038b617f75f7d0199585c"
+            },
+            {
+              "path": "run-upstream-bot.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d7b2f3afebf8816da50acc42f8fe9dab5bf366a"
+            },
+            {
+              "path": "run-with-heartbeat.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5778335a7996365cd50d6aa8d8584eac2e65388e"
+            },
+            {
+              "path": "run_runtime_tooling_acceptance.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6efd9935ba828c997cec0eacea9e5ede82a55320"
+            },
+            {
+              "path": "runtime_bundle_source.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e50dee04e12917372cb1ab8d8a413cc7f03ba460"
+            },
+            {
+              "path": "runtime_host_archive.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "02d345a91e7093a208825522ab1e85135b9d5c97"
+            },
+            {
+              "path": "runtime_native_identity.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "63a340ddfaff66f517e118ab9fabf90847d62632"
+            },
+            {
+              "path": "select-host-package-version.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25551940390b1a0a2620ba0cbd4ca10d9ed8b890"
+            },
+            {
+              "path": "sync-upstream-host-pr.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bbbdfb3f2018e28b6fd9e1f3def2e626e5d5359a"
+            },
+            {
+              "path": "update-runtime-dependencies.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "27367ccf6936d7e498d44809f5557f32e31397de"
+            },
+            {
+              "path": "upstream-check-lineage.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "897cf00995bb5c4f02914828f21c8798d23e2f8b"
+            },
+            {
+              "path": "upstream-dispatch-synchronization.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "37375c2d6b404da768ff5e09964c55b39f24692e"
+            },
+            {
+              "path": "upstream-host-accounting.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "18c39c92f3f4ead50135454d09a65c418447b4d4"
+            },
+            {
+              "path": "upstream-proof-handoff.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "82c497a797d0e1a675678a3775a0cca9cf885cdb"
+            },
+            {
+              "path": "upstream-protection-access.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0f33714260be2cdf46444968309e6a513d804bc3"
+            },
+            {
+              "path": "upstream-protection-reader.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c85cedcad98e97444a4d6012dd2c0d1add2baa4f"
+            },
+            {
+              "path": "upstream-run-consumer-policy.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "be161be2cb06a874343a332a4e678d36b8bff1a4"
+            },
+            {
+              "path": "upstream-sources.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7525f911e7a01ba62a5fb3820f8f1b25e003d6e0"
+            },
+            {
+              "path": "validate-app-dyld-closure.py",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "d89bd8d286f55207ffb88800be03a7e3f68218f2"
+            },
+            {
+              "path": "validate-ios-system-package.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "964e02c804a5f3b7a54c38580f1c55f8a21c3b8e"
+            },
+            {
+              "path": "validate-mcp-install-dedup.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8e45392bc946efb10f9d7016fcb16e72f94afbce"
+            },
+            {
+              "path": "validate-runtime-localization.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "07051bc35b11c72b8244c0724f01b5cc8dd6a639"
+            },
+            {
+              "path": "validate-runtime-lock.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8546acf0032bab921f426d335dea95a56a63addd"
+            },
+            {
+              "path": "validate_ios_system_resources.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e44bfc7cb12237a6560348753ef3437e405e2d47"
+            },
+            {
+              "path": "validate_mcp_acceptance.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c4cd92a420e669e8f845b0a28160fe7b0da277d2"
+            },
+            {
+              "path": "validate_runtime_host_source_exclusion.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9bd390a452ad67499e98aa2fd7cdf7ec967c027b"
+            },
+            {
+              "path": "validate_shell_acceptance.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d84f01073a3e5b8eda831d9e5c9598b9a7d3ed96"
+            },
+            {
+              "path": "verify-runtime-job-foundation.sh",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "80de7825701c9684baabb77845d00c424808b77c"
+            },
+            {
+              "path": "verify-swiftpm-pin.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "63079ea6f0a52fb6e1969ac2355f8dd6416427bd"
+            },
+            {
+              "path": "verify-swiftpm-update.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8c1db95a8e282da3d34640278a6a25fde849ea38"
+            },
+            {
+              "path": "verify-upstream-proof.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e0008b8a60b18148d5981972f79c1a68c9133688"
+            },
+            {
+              "path": "verify_runtime_reuse.py",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "be966b3086b8a4f51e36cf30d967c394b3437d06"
+            }
+          ],
+          "git": "f63a7dbc4c9a8b363b02ce8275d6b177e6b32f03",
+          "canonicalBodyBytes": 3260,
+          "canonicalBodySHA256": "28bb806cf0bc244abddd8ac122beb8b712a2749231d25a68314a6fa2a2d0c89e"
+        },
+        "wholeInverseExact": true,
+        "unchangedEntries": 59
+      },
+      {
+        "directory": "Scripts",
+        "change": {
+          "path": "Runtime",
+          "mode": "040000",
+          "type": "tree",
+          "before": "adad5e6efb69f0daab5b5729ccf18497016ca7f1",
+          "after": "f63a7dbc4c9a8b363b02ce8275d6b177e6b32f03"
+        },
+        "before": {
+          "entries": [
+            {
+              "path": "Acceptance",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6f95450830af163fa1228d5760c04fb1722d6934"
+            },
+            {
+              "path": "Audit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "05de1c92d6ee652dfd7d4ec1fdba3450cdc9e1bf"
+            },
+            {
+              "path": "CI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e22c2961401f3d1d447ed03b24c6f52fb72ed771"
+            },
+            {
+              "path": "ChatRendering",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4dcc892ffb35c452d0da8a0469101d79d3f5d8ed"
+            },
+            {
+              "path": "Diagnostics",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2cb13bc127c5297a418d72e58e63e2426ff16dc3"
+            },
+            {
+              "path": "Expo",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "00531a951df857afade354b745822df309d89264"
+            },
+            {
+              "path": "ExpoNativeAPI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3945f24d1114fc9b7732b104c3441198196b0615"
+            },
+            {
+              "path": "Extensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "abd2382d34e3739bda435eaf8913d1c6e3156283"
+            },
+            {
+              "path": "Localization",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c4856b13b521822858919d0ec5d3988bc8a1a8d4"
+            },
+            {
+              "path": "MiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "200503bb9eebd72bcc62785aa9715b4f9d65125c"
+            },
+            {
+              "path": "NativeScript",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "622a2a6bb7b1c0150c91095a650ad2bec8b358df"
+            },
+            {
+              "path": "NativeUIRegression",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "31c5e6178aed5a763fc69972a5f4875e51f3ad87"
+            },
+            {
+              "path": "OpenUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "26c298350e2e2d9eff0a02f55fb2ab6d1a4c0366"
+            },
+            {
+              "path": "ProductSplit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2310810c66b57642600b1f14e78f40e8243fe5e3"
+            },
+            {
+              "path": "Runtime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "adad5e6efb69f0daab5b5729ccf18497016ca7f1"
+            },
+            {
+              "path": "SDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "77ece261b0341c21797cda1a82127e77cea9374d"
+            },
+            {
+              "path": "ScriptingCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0610a620c52ee70f4820ae4e4656eefc93c260ff"
+            },
+            {
+              "path": "ScriptingReference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0e8002cbb47b7e95368805abfb97017b4611655b"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5967e7aacd8cf95670855d60741801d002c6cb8d"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "38522a6ca0ca6162ae1caba792507d362af8c745"
+            },
+            {
+              "path": "Validation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "a9dfdb7eafa18a82b9d9d3d55b884435553be538"
+            },
+            {
+              "path": "Widgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e04524d52391dc584a5e66599d4ceccdfbe0ff33"
+            },
+            {
+              "path": "generate_acceptance_results.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f795034644027861db48438d119e43bf1ff7a364"
+            },
+            {
+              "path": "validate-project-board.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "830231a8479d23b1b6cc86c17317d73b11289f81"
+            }
+          ],
+          "git": "ea119e74b89affd61f016dc4ba53e470277c2f68",
+          "canonicalBodyBytes": 915,
+          "canonicalBodySHA256": "21d3c8846fb179c9f7e4ef352ae698e6726dedc9f76167c372158ae72e13f591"
+        },
+        "after": {
+          "entries": [
+            {
+              "path": "Acceptance",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "6f95450830af163fa1228d5760c04fb1722d6934"
+            },
+            {
+              "path": "Audit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "05de1c92d6ee652dfd7d4ec1fdba3450cdc9e1bf"
+            },
+            {
+              "path": "CI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e22c2961401f3d1d447ed03b24c6f52fb72ed771"
+            },
+            {
+              "path": "ChatRendering",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4dcc892ffb35c452d0da8a0469101d79d3f5d8ed"
+            },
+            {
+              "path": "Diagnostics",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2cb13bc127c5297a418d72e58e63e2426ff16dc3"
+            },
+            {
+              "path": "Expo",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "00531a951df857afade354b745822df309d89264"
+            },
+            {
+              "path": "ExpoNativeAPI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "3945f24d1114fc9b7732b104c3441198196b0615"
+            },
+            {
+              "path": "Extensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "abd2382d34e3739bda435eaf8913d1c6e3156283"
+            },
+            {
+              "path": "Localization",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c4856b13b521822858919d0ec5d3988bc8a1a8d4"
+            },
+            {
+              "path": "MiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "200503bb9eebd72bcc62785aa9715b4f9d65125c"
+            },
+            {
+              "path": "NativeScript",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "622a2a6bb7b1c0150c91095a650ad2bec8b358df"
+            },
+            {
+              "path": "NativeUIRegression",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "31c5e6178aed5a763fc69972a5f4875e51f3ad87"
+            },
+            {
+              "path": "OpenUI",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "26c298350e2e2d9eff0a02f55fb2ab6d1a4c0366"
+            },
+            {
+              "path": "ProductSplit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2310810c66b57642600b1f14e78f40e8243fe5e3"
+            },
+            {
+              "path": "Runtime",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f63a7dbc4c9a8b363b02ce8275d6b177e6b32f03"
+            },
+            {
+              "path": "SDK",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "77ece261b0341c21797cda1a82127e77cea9374d"
+            },
+            {
+              "path": "ScriptingCompiler",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0610a620c52ee70f4820ae4e4656eefc93c260ff"
+            },
+            {
+              "path": "ScriptingReference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0e8002cbb47b7e95368805abfb97017b4611655b"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5967e7aacd8cf95670855d60741801d002c6cb8d"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "38522a6ca0ca6162ae1caba792507d362af8c745"
+            },
+            {
+              "path": "Validation",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "a9dfdb7eafa18a82b9d9d3d55b884435553be538"
+            },
+            {
+              "path": "Widgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e04524d52391dc584a5e66599d4ceccdfbe0ff33"
+            },
+            {
+              "path": "generate_acceptance_results.mjs",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f795034644027861db48438d119e43bf1ff7a364"
+            },
+            {
+              "path": "validate-project-board.sh",
+              "mode": "100755",
+              "type": "blob",
+              "sha": "830231a8479d23b1b6cc86c17317d73b11289f81"
+            }
+          ],
+          "git": "1d23fd609d0a3996998ea3a2404b546508aed580",
+          "canonicalBodyBytes": 915,
+          "canonicalBodySHA256": "090169f49fcd49b17b4d14426a0f0a29cfc3374a398b43dc9da972addc4d5e46"
+        },
+        "wholeInverseExact": true,
+        "unchangedEntries": 23
+      },
+      {
+        "directory": "",
+        "change": {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "before": "ea119e74b89affd61f016dc4ba53e470277c2f68",
+          "after": "1d23fd609d0a3996998ea3a2404b546508aed580"
+        },
+        "before": {
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0223fc259bad51f68264b638ad8da33d2e798ffb"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "02880d70fd23bbd175c2985bc2a63814817a3ad0"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "90b265301e86e43060dd15ae35d8d5df16e46859"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c8d9bfb86e8f5a4180dc183d56458745e82a1ab6"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "ea119e74b89affd61f016dc4ba53e470277c2f68"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "89fbdc4ebd77418c923a0b2a6beba8c5bbc00369"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+            }
+          ],
+          "git": "be121e405644c5b9a337f6c77b1397a6168e4c78",
+          "canonicalBodyBytes": 2208,
+          "canonicalBodySHA256": "9f01773dd930cc279e426bda903db1eda7073d1f9ebcff44b8dfb9b3301f3778"
+        },
+        "after": {
+          "entries": [
+            {
+              "path": ".agents",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+            },
+            {
+              "path": ".codex",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+            },
+            {
+              "path": ".gitattributes",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+            },
+            {
+              "path": ".github",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+            },
+            {
+              "path": ".gitignore",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+            },
+            {
+              "path": ".renovaterc.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+            },
+            {
+              "path": "AGENTS.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+            },
+            {
+              "path": "AI-HLY-Info.plist",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+            },
+            {
+              "path": "AI_HLY.xcodeproj",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2051e15063e899d4a55e0ebbd6e61d3982d7a1e5"
+            },
+            {
+              "path": "AI_HLY",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "0223fc259bad51f68264b638ad8da33d2e798ffb"
+            },
+            {
+              "path": "AI_HLYTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "27027d0b01258a45cf60c7c58fb5960909919e11"
+            },
+            {
+              "path": "AI_HLYUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+            },
+            {
+              "path": "CLAUDE (2).md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+            },
+            {
+              "path": "CLAUDE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+            },
+            {
+              "path": "ChavrusaChatNotificationService",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+            },
+            {
+              "path": "ChavrusaChatShare",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+            },
+            {
+              "path": "ChavrusaChatTranslationProvider",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+            },
+            {
+              "path": "Config.xcconfig.template",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+            },
+            {
+              "path": "DemoMiniApps",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+            },
+            {
+              "path": "Evidence",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "02880d70fd23bbd175c2985bc2a63814817a3ad0"
+            },
+            {
+              "path": "Examples",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+            },
+            {
+              "path": "Fixtures",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+            },
+            {
+              "path": "GEMINI.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+            },
+            {
+              "path": "Generated",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+            },
+            {
+              "path": "HanlinMiniAppsApp",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "90b265301e86e43060dd15ae35d8d5df16e46859"
+            },
+            {
+              "path": "HanlinMiniAppsExtensions",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+            },
+            {
+              "path": "HanlinMiniAppsTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+            },
+            {
+              "path": "HanlinMiniAppsUITests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+            },
+            {
+              "path": "HanlinScriptingWidgets",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+            },
+            {
+              "path": "LICENSE",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+            },
+            {
+              "path": "PROJECT_AGENT_GUIDANCE.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+            },
+            {
+              "path": "PROJECT_BOARD.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+            },
+            {
+              "path": "Package.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+            },
+            {
+              "path": "Packages",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "c8d9bfb86e8f5a4180dc183d56458745e82a1ab6"
+            },
+            {
+              "path": "README.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+            },
+            {
+              "path": "README_CN.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+            },
+            {
+              "path": "Reference",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+            },
+            {
+              "path": "RuntimeDependencies.lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+            },
+            {
+              "path": "Scripts",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1d23fd609d0a3996998ea3a2404b546508aed580"
+            },
+            {
+              "path": "Services",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+            },
+            {
+              "path": "Skills",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+            },
+            {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+            },
+            {
+              "path": "Tools",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+            },
+            {
+              "path": "Vendor",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+            },
+            {
+              "path": "capability-invariants.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+            },
+            {
+              "path": "capability-invariants.md",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+            },
+            {
+              "path": "cherry_icon.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+            },
+            {
+              "path": "docs",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "89fbdc4ebd77418c923a0b2a6beba8c5bbc00369"
+            },
+            {
+              "path": "logo_3_0.png",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+            },
+            {
+              "path": "package-lock.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+            },
+            {
+              "path": "provider-conformance-summary.json",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+            },
+            {
+              "path": "recovery-state-before.txt",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+            },
+            {
+              "path": "test-results.jsonl",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+            }
+          ],
+          "git": "39d718319bf8a9bba7c22637b09cbebd8ae8dcfd",
+          "canonicalBodyBytes": 2208,
+          "canonicalBodySHA256": "9a886bd757d08ba894ccbc5b3e73afba425af453ed44b04a17e5d3550b91db1f"
+        },
+        "wholeInverseExact": true,
+        "unchangedEntries": 52
+      }
+    ],
+    "originalDonorFullTrees": [
+      {
+        "role": "donorRuntime",
+        "entries": [
+          {
+            "path": "DependencyUpdates",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e0d8128308edde1c401fd5979cda5b88b91fcf0b"
+          },
+          {
+            "path": "HostGrammarTools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "80281b3ef12175d3e6b7055b2218c2c39a2b6543"
+          },
+          {
+            "path": "NodeMobile.exports",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dd50a3cf50faba891336f08d1b977fde8a6c8f55"
+          },
+          {
+            "path": "Patches",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "aaf74d0e6193baa80aacc616526dfc8616c1ecdc"
+          },
+          {
+            "path": "Tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "132d57fccb39616c39024def927507b27f14cf79"
+          },
+          {
+            "path": "apply-node-source-patches.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76fa274ca29f5fdab89e42d50cc312e554bfca69"
+          },
+          {
+            "path": "assemble-runtime-bundle.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1abdbd66ab9b599269ffa53adbf56969f85a24ce"
+          },
+          {
+            "path": "build-node-slice.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "899ddae32be2371aea6053215db3df44e96d7e13"
+          },
+          {
+            "path": "build-runtime-bundle.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c493c0794d97181f24aec123344558d8370ed2ad"
+          },
+          {
+            "path": "check-upstream-merge-gate.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ce6dccb830446cb5994e0b908083c9b2f0afe1bf"
+          },
+          {
+            "path": "compute-runtime-dependency-hash.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4b9ebc2c8e58557d33fb1a9986779f49769af8be"
+          },
+          {
+            "path": "configure-node-wasm.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f1712bc8a995e4e98dddafb405e86330dafd4646"
+          },
+          {
+            "path": "consume-upstream-run.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae49122b0cb728f1ba370edb9bd008b883a4baf7"
+          },
+          {
+            "path": "dependency-update-policy.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b53251853474713e51b0dbafe89ad2482faf04f"
+          },
+          {
+            "path": "dispatch-upstream-proof.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9d101dcad07bdd74cad493ebe848cf164b9c7392"
+          },
+          {
+            "path": "generate-runtime-manifest.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "364c236361bd985df6fc0333cb3452835748846c"
+          },
+          {
+            "path": "generate-yarn-multiline-patch.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e2f5c25bc49966b4acf2deee3ce0d6f30ea059c"
+          },
+          {
+            "path": "generate-yarn-unicode-patch.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a4f1ee9d17668094979b7c92cd1c6e23a7f76c40"
+          },
+          {
+            "path": "inventory-upstream-dependencies.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "526a6de9ee7eba4164876199e774192dc0108cfe"
+          },
+          {
+            "path": "local-mac-host-accounting.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9419a7d3e8e5a16e044fafafd726fbf4dcd3f9e3"
+          },
+          {
+            "path": "package-python-native-probe.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "195a6db7e559b979bb7bc88c75c5817f3f984bd0"
+          },
+          {
+            "path": "preflight-runtime-core.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "b2f188a85949756cbfc80ecab1d43724bc5d5c06"
+          },
+          {
+            "path": "prepare-node-source.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6cf8651253975e91ebd6f9fb673d36975d5c7016"
+          },
+          {
+            "path": "prepare-python-runtime.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c10c94ec3cf1d7ffd2d30e505bc709c14c7b4f0c"
+          },
+          {
+            "path": "prepare-runtime-core.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "85d29101a43f4ae65698042e3468ce36259bed85"
+          },
+          {
+            "path": "prepare-runtime-host.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "931e72cd806ddd1157bea6eeb813042c66920161"
+          },
+          {
+            "path": "prepare-upstream-verification.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4c23a41c31d20f3548ab450fc6abbf0812e1f9c6"
+          },
+          {
+            "path": "record-local-mac-host-receipt.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c6c5e6c41320d97b214bcfb9e29d59bb7c749c9f"
+          },
+          {
+            "path": "record-upstream-receipt.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e28f5e141940374bc1f038b617f75f7d0199585c"
+          },
+          {
+            "path": "run-upstream-bot.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8d7b2f3afebf8816da50acc42f8fe9dab5bf366a"
+          },
+          {
+            "path": "run-with-heartbeat.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5778335a7996365cd50d6aa8d8584eac2e65388e"
+          },
+          {
+            "path": "run_runtime_tooling_acceptance.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6efd9935ba828c997cec0eacea9e5ede82a55320"
+          },
+          {
+            "path": "runtime_bundle_source.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e50dee04e12917372cb1ab8d8a413cc7f03ba460"
+          },
+          {
+            "path": "runtime_host_archive.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02d345a91e7093a208825522ab1e85135b9d5c97"
+          },
+          {
+            "path": "runtime_native_identity.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "63a340ddfaff66f517e118ab9fabf90847d62632"
+          },
+          {
+            "path": "select-host-package-version.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "25551940390b1a0a2620ba0cbd4ca10d9ed8b890"
+          },
+          {
+            "path": "sync-upstream-host-pr.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bbbdfb3f2018e28b6fd9e1f3def2e626e5d5359a"
+          },
+          {
+            "path": "update-runtime-dependencies.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "27367ccf6936d7e498d44809f5557f32e31397de"
+          },
+          {
+            "path": "upstream-check-lineage.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "897cf00995bb5c4f02914828f21c8798d23e2f8b"
+          },
+          {
+            "path": "upstream-dispatch-synchronization.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "37375c2d6b404da768ff5e09964c55b39f24692e"
+          },
+          {
+            "path": "upstream-host-accounting.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "18c39c92f3f4ead50135454d09a65c418447b4d4"
+          },
+          {
+            "path": "upstream-proof-handoff.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82c497a797d0e1a675678a3775a0cca9cf885cdb"
+          },
+          {
+            "path": "upstream-protection-access.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0f33714260be2cdf46444968309e6a513d804bc3"
+          },
+          {
+            "path": "upstream-protection-reader.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c85cedcad98e97444a4d6012dd2c0d1add2baa4f"
+          },
+          {
+            "path": "upstream-run-consumer-policy.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "be161be2cb06a874343a332a4e678d36b8bff1a4"
+          },
+          {
+            "path": "upstream-sources.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7525f911e7a01ba62a5fb3820f8f1b25e003d6e0"
+          },
+          {
+            "path": "validate-app-dyld-closure.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "d89bd8d286f55207ffb88800be03a7e3f68218f2"
+          },
+          {
+            "path": "validate-ios-system-package.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "964e02c804a5f3b7a54c38580f1c55f8a21c3b8e"
+          },
+          {
+            "path": "validate-mcp-install-dedup.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8e45392bc946efb10f9d7016fcb16e72f94afbce"
+          },
+          {
+            "path": "validate-runtime-localization.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "07051bc35b11c72b8244c0724f01b5cc8dd6a639"
+          },
+          {
+            "path": "validate-runtime-lock.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8546acf0032bab921f426d335dea95a56a63addd"
+          },
+          {
+            "path": "validate_ios_system_resources.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e44bfc7cb12237a6560348753ef3437e405e2d47"
+          },
+          {
+            "path": "validate_mcp_acceptance.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c4cd92a420e669e8f845b0a28160fe7b0da277d2"
+          },
+          {
+            "path": "validate_runtime_host_source_exclusion.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9bd390a452ad67499e98aa2fd7cdf7ec967c027b"
+          },
+          {
+            "path": "validate_shell_acceptance.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d84f01073a3e5b8eda831d9e5c9598b9a7d3ed96"
+          },
+          {
+            "path": "verify-runtime-job-foundation.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "80de7825701c9684baabb77845d00c424808b77c"
+          },
+          {
+            "path": "verify-swiftpm-pin.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "63079ea6f0a52fb6e1969ac2355f8dd6416427bd"
+          },
+          {
+            "path": "verify-swiftpm-update.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8c1db95a8e282da3d34640278a6a25fde849ea38"
+          },
+          {
+            "path": "verify-upstream-proof.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e0008b8a60b18148d5981972f79c1a68c9133688"
+          },
+          {
+            "path": "verify_runtime_reuse.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "be966b3086b8a4f51e36cf30d967c394b3437d06"
+          }
+        ],
+        "git": "cf9859d6ee25233672200c24116a308c6796a966",
+        "canonicalBodyBytes": 3260,
+        "canonicalBodySHA256": "28816b57c274c2a29b21fd56728315657a15e3eaef7316752b2773d6a6088cfb"
+      },
+      {
+        "role": "donorScripts",
+        "entries": [
+          {
+            "path": "Acceptance",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6f95450830af163fa1228d5760c04fb1722d6934"
+          },
+          {
+            "path": "Audit",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2930457556390edb67159ea2ed3a79bd47637e26"
+          },
+          {
+            "path": "CI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5e3ce21a95ca08bcd7382e395fb662ddd504c6ad"
+          },
+          {
+            "path": "ChatRendering",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4dcc892ffb35c452d0da8a0469101d79d3f5d8ed"
+          },
+          {
+            "path": "Diagnostics",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c3d4eb07c5a522132676a3ac34c184d98b1bdeff"
+          },
+          {
+            "path": "Expo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fff808477b1a3559b9f442f47bde2adafe958888"
+          },
+          {
+            "path": "ExpoNativeAPI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "44a3a384d4c178594cd2e0ef224267e11b2e5d74"
+          },
+          {
+            "path": "Extensions",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "abd2382d34e3739bda435eaf8913d1c6e3156283"
+          },
+          {
+            "path": "Localization",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c4856b13b521822858919d0ec5d3988bc8a1a8d4"
+          },
+          {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f2566574dc869aa8e7dc469d55c24d3414b86c42"
+          },
+          {
+            "path": "NativeScript",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "84e1640fc25770cdea9c02d78eddd13985462c41"
+          },
+          {
+            "path": "OpenUI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "82deb5f5ac6813fdde2b9cfe51f2e63dd96a6f40"
+          },
+          {
+            "path": "ProductSplit",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e0d77d45f12be6d7d6af14b026633c8519a33a2e"
+          },
+          {
+            "path": "Runtime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cf9859d6ee25233672200c24116a308c6796a966"
+          },
+          {
+            "path": "SDK",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8b4248ae2bd85bd834c9e9640a88ca0674aacd9e"
+          },
+          {
+            "path": "ScriptingCompiler",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0610a620c52ee70f4820ae4e4656eefc93c260ff"
+          },
+          {
+            "path": "ScriptingReference",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0e8002cbb47b7e95368805abfb97017b4611655b"
+          },
+          {
+            "path": "Skills",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5967e7aacd8cf95670855d60741801d002c6cb8d"
+          },
+          {
+            "path": "Tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "38522a6ca0ca6162ae1caba792507d362af8c745"
+          },
+          {
+            "path": "Validation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a9dfdb7eafa18a82b9d9d3d55b884435553be538"
+          },
+          {
+            "path": "Widgets",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e04524d52391dc584a5e66599d4ceccdfbe0ff33"
+          },
+          {
+            "path": "generate_acceptance_results.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f795034644027861db48438d119e43bf1ff7a364"
+          }
+        ],
+        "git": "99100d327e103b26c89004c70152391909380d37",
+        "canonicalBodyBytes": 817,
+        "canonicalBodySHA256": "eff3c54caf587ad375f8d33619ed7a6fe08d4c14e13b348b2f42d51ce20361c5"
+      },
+      {
+        "role": "donorRoot",
+        "entries": [
+          {
+            "path": ".agents",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+          },
+          {
+            "path": ".codex",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+          },
+          {
+            "path": ".gitattributes",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+          },
+          {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1e092e445c4cc7ffd4f96a5a91576742fd10ccbc"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+          },
+          {
+            "path": ".renovaterc.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+          },
+          {
+            "path": "AGENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+          },
+          {
+            "path": "AI-HLY-Info.plist",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+          },
+          {
+            "path": "AI_HLY.xcodeproj",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5e2b51194fe350b340eec8251ee8fc61dba519fd"
+          },
+          {
+            "path": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7d5428ca32158a80d403e9ad4f4d91eaeac739ee"
+          },
+          {
+            "path": "AI_HLYTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b3aa67ec38d0f1ca53dba74b844e9859e2db6244"
+          },
+          {
+            "path": "AI_HLYUITests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bdd618e89350b96318067f787c5eb2fee6f5bb98"
+          },
+          {
+            "path": "CLAUDE (2).md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+          },
+          {
+            "path": "CLAUDE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+          },
+          {
+            "path": "ChavrusaChatNotificationService",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+          },
+          {
+            "path": "ChavrusaChatShare",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+          },
+          {
+            "path": "ChavrusaChatTranslationProvider",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+          },
+          {
+            "path": "Config.xcconfig.template",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+          },
+          {
+            "path": "DemoMiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+          },
+          {
+            "path": "Docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "69021f298000f2175a87e04c4c0c315d8d99e30c"
+          },
+          {
+            "path": "Evidence",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "913cdfa7f964a6909feeb5a9ae0d9b93a2bf066e"
+          },
+          {
+            "path": "Examples",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ebb30c1f30cc4aea7d88fa3f680b2d1c4f7ddf6d"
+          },
+          {
+            "path": "Fixtures",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "98a7a0be60824b63f7cc1a6497687c01d73d895d"
+          },
+          {
+            "path": "GEMINI.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+          },
+          {
+            "path": "Generated",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6173142e9c0fae2ab8fd067747dc5d20cdf5d0c6"
+          },
+          {
+            "path": "HanlinMiniAppsApp",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c7e1e143967a946185917f58ce50621a3a987257"
+          },
+          {
+            "path": "HanlinMiniAppsExtensions",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "70d1dda838a2f63637bca3709931777cf98e2f15"
+          },
+          {
+            "path": "HanlinMiniAppsTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "05112702d2fab461922426c523942f3ddb8df89e"
+          },
+          {
+            "path": "HanlinMiniAppsUITests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "01d6b0acd46572a5d66effdfb9eb1aee18de0ce5"
+          },
+          {
+            "path": "HanlinScriptingWidgets",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+          },
+          {
+            "path": "LICENSE",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+          },
+          {
+            "path": "PROJECT_AGENT_GUIDANCE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+          },
+          {
+            "path": "PROJECT_BOARD.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+          },
+          {
+            "path": "Package.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "eb8bb281266014055d8834abf2ae988ad09457c2"
+          },
+          {
+            "path": "Packages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7b59d4eb27730e5798ec9330fdfcd2fbe14b1e66"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5ed2f67ebe3935703f072b221c1ad8a3e94bb60b"
+          },
+          {
+            "path": "README_CN.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+          },
+          {
+            "path": "Reference",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+          },
+          {
+            "path": "RuntimeDependencies.lock.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+          },
+          {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "99100d327e103b26c89004c70152391909380d37"
+          },
+          {
+            "path": "Services",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+          },
+          {
+            "path": "Skills",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+          },
+          {
+            "path": "Tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+          },
+          {
+            "path": "Tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "04dd7d0451b3e6103e9ff2516b4ed5c46e70fe64"
+          },
+          {
+            "path": "Vendor",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+          },
+          {
+            "path": "capability-invariants.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+          },
+          {
+            "path": "capability-invariants.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+          },
+          {
+            "path": "cherry_icon.png",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e77bb20ea8f01d1a5d358e6ee1429a0452ecfda3"
+          },
+          {
+            "path": "logo_3_0.png",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+          },
+          {
+            "path": "package-lock.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+          },
+          {
+            "path": "provider-conformance-summary.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+          },
+          {
+            "path": "recovery-state-before.txt",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+          },
+          {
+            "path": "scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7c1c4d6e9e6025ef745e0390cebcbb9ddd534be5"
+          },
+          {
+            "path": "test-results.jsonl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+          },
+          {
+            "path": "tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "279ef4a16d37d9a5519f42b10e17447350fff5ad"
+          }
+        ],
+        "git": "d5fef7333fbcc36da577350da37462635247cd85",
+        "canonicalBodyBytes": 2305,
+        "canonicalBodySHA256": "597b6436181c06a0d4b075f0b0cea1d20fc5cac60c1dd9700c0c24f10c156982"
+      }
+    ],
+    "canonicalRecordCount": 9,
+    "allWholeTreeGitAndRawSHA256Recomputed": true,
+    "allThreeInversePairsExact": true,
+    "computedOnlyProductRoot": "39d718319bf8a9bba7c22637b09cbebd8ae8dcfd",
+    "currentRootRowsUnchanged": [
+      {
+        "path": "Evidence",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "02880d70fd23bbd175c2985bc2a63814817a3ad0"
+      },
+      {
+        "path": "AI_HLY",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "0223fc259bad51f68264b638ad8da33d2e798ffb"
+      },
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+      },
+      {
+        "path": "Packages",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c8d9bfb86e8f5a4180dc183d56458745e82a1ab6"
+      },
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+      }
+    ],
+    "createdTrees": 0
+  },
+  "acceptance": {
+    "analysisOnly": true,
+    "sourceBodyExecution": false,
+    "bashSyntax": "NOT_RUN",
+    "host": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "gitCLI": false,
+    "treeCommitRefMutation": false,
+    "actualReceivingCommit": null
+  }
+}
