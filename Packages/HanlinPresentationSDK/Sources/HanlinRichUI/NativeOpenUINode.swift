@@ -30,7 +30,7 @@ struct NativeOpenUINode: View {
         let contentSizes: [PresentationValue]
 
         func hasSameMount(as other: Self) -> Bool {
-            runtime == other.runtime && renderer == other.renderer && nodeID == other.nodeID
+            runtime == other.runtime && renderer == other.renderer && nodeID.utf8.elementsEqual(other.nodeID.utf8)
         }
         var firstValue: String { items.first?.object?["props"]?.object?["value"]?.string ?? "" }
 
