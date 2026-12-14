@@ -1,0 +1,106 @@
+{
+  "casePrefix": "",
+  "cases": [
+    {
+      "name": "nonOpenAIDefaultRetainsStableAndCurrentContext",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "nonOpenAICustomRetainsCurrentContext",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "contextRefreshPreservesStableCachePrefix",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "generatedPrefixDoesNotAdmitHistoricalSystem",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "leadingExplicitSystemKeepsOriginalSingleSystemPolicy",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "stableOnlyDoesNotCreateEmptyContext",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "contextOnlyUsesOneSystemSlot",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "emptyPromptRetainsOriginalHistoricalSystemPolicy",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "openAIDeveloperSectionsAndExistingSystemPolicyStayIntact",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "unknownProviderRetainsContext",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "caseInsensitiveOpenAIRemainsDeveloper",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "contentRemainsVerbatimAndNonConversationRolesStayFiltered",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "canvasStandardBeforeCurrentUserAfterSystemPrefix",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "canvasBeforeLastUserPreservesEarlierHistory",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "canvasWithoutSystemBeforeFirstUser",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "canvasExplicitLeadingSystemRemainsFirst",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "name": "canvasWithoutAnyUserAppends",
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "compileCommand": [
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "/private/tmp/hanlin-noa-canvas-format-4b467/evidence-fixed/HanlinSystemPromptSections.swift",
+    "/private/tmp/hanlin-noa-canvas-format-4b467/evidence-fixed/FormatterTests.swift",
+    "-o",
+    "/private/tmp/hanlin-noa-canvas-format-4b467/evidence-fixed/formatter-tests"
+  ],
+  "compileExitCode": 0,
+  "formatterSHA256": "dbc6cc38e3c11e8c119537bfbf97877d5fc74ec4112cec9c4cdb56da3bd76e6b",
+  "generatedHarnessSHA256": "8cfdbb4e21939fc81db09985f81c4da6fa3f1cd59e9d4b00126cd6eb6d086544",
+  "inputs": {
+    "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift": "dc97c31a0ef9bf4d4dc72f0d4d73df3fc1f584f04bfeda838b410fefb558f593",
+    "AI_HLY/Services/ChatServices/APIManager.swift": "7bd08386359d7a8bab3e5a527904d7386d089e38d8a978ebe344dcd5a9cfebaa",
+    "Scripts/Tests/Fixtures/PromptFormatter/FormatterTests.swift": "d89d88499996007090b58a370f633cc52d94552d2e15c9166fd9ac5e0ac4c12c",
+    "Scripts/Tests/run_prompt_formatter_tests.py": "eee67c04206982a6cbd3165a55c2b9838b905dd5c855c68ef89e543b15efb09b"
+  },
+  "notCovered": [
+    "memory retrieval",
+    "provider request",
+    "SwiftData",
+    "application build",
+    "device UI"
+  ],
+  "passed": true,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Complete original buildFormattedMessages; synthetic offline dependency fixtures",
+  "sourceSHA": "e4042e4e8866275a27f0c95b398e4aafb1e12b72",
+  "sourceStatus": "exported source; verify input hashes against the declared revision",
+  "testExitCode": 0,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0"
+}

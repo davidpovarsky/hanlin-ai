@@ -2182,7 +2182,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             
             // 插入位置：紧跟最后一个 user 消息之前
             if let lastUserIndex = formattedMessages.lastIndex(where: { $0["role"] as! String == "user" }) {
-                formattedMessages.insert(assistantMessage, at: lastUserIndex - 1)
+                formattedMessages.insert(assistantMessage, at: lastUserIndex)
             } else {
                 // 若找不到 user 消息，就直接追加
                 formattedMessages.append(assistantMessage)

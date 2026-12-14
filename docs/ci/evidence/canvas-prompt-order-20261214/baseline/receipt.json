@@ -1,0 +1,43 @@
+{
+  "casePrefix": "canvasStandard",
+  "cases": [
+    {
+      "error": "mismatch(\"Expected [(\\\"system\\\", \\\"Stable\\\"), (\\\"system\\\", \\\"Current memory\\\"), (\\\"user\\\", \\\"<canvas>\\\"), (\\\"user\\\", \\\"Question\\\")]; observed roles [Optional(\\\"system\\\"), Optional(\\\"user\\\"), Optional(\\\"system\\\"), Optional(\\\"user\\\")], content [Optional(\\\"Stable\\\"), Optional(\\\"<canvas>\\\"), Optional(\\\"Current memory\\\"), Optional(\\\"Question\\\")]\")",
+      "name": "canvasStandardBeforeCurrentUserAfterSystemPrefix",
+      "status": "FAILED"
+    }
+  ],
+  "compileCommand": [
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "/private/tmp/hanlin-noa-canvas-format-4b467/evidence-baseline/HanlinSystemPromptSections.swift",
+    "/private/tmp/hanlin-noa-canvas-format-4b467/evidence-baseline/FormatterTests.swift",
+    "-o",
+    "/private/tmp/hanlin-noa-canvas-format-4b467/evidence-baseline/formatter-tests"
+  ],
+  "compileExitCode": 0,
+  "formatterSHA256": "9839cca33979b4437a854308cb4ce91578c2f6a23ac2f6d38f164f0820b35ec9",
+  "generatedHarnessSHA256": "2aee9f605649419bd648fb471d8128996bf367f8955960a3220047515740cd39",
+  "inputs": {
+    "AI_HLY/Downstream/ChatCore/HanlinSystemPromptSections.swift": "dc97c31a0ef9bf4d4dc72f0d4d73df3fc1f584f04bfeda838b410fefb558f593",
+    "AI_HLY/Services/ChatServices/APIManager.swift": "7e7d3be2de15cadee8caca403e6cbd785466d48e5a1c5015eea3b54fc841aa64",
+    "Scripts/Tests/Fixtures/PromptFormatter/FormatterTests.swift": "d89d88499996007090b58a370f633cc52d94552d2e15c9166fd9ac5e0ac4c12c",
+    "Scripts/Tests/run_prompt_formatter_tests.py": "eee67c04206982a6cbd3165a55c2b9838b905dd5c855c68ef89e543b15efb09b"
+  },
+  "notCovered": [
+    "memory retrieval",
+    "provider request",
+    "SwiftData",
+    "application build",
+    "device UI"
+  ],
+  "passed": false,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Complete original buildFormattedMessages; synthetic offline dependency fixtures",
+  "sourceSHA": "61ab7961b06bdede5b8d37c03283c7cd5f9ca8b3",
+  "sourceStatus": "exported source; verify input hashes against the declared revision",
+  "testExitCode": 1,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0"
+}

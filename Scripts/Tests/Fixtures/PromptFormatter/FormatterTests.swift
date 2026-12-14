@@ -73,11 +73,11 @@ private final class FormatterFixture {
         throw FixtureError.dependencyOutsideScope
     }
     func format(company: String? = "ANTHROPIC", system: String = "Default",
-                messages: [RequestMessage]) async throws -> [[String: Any]] {
+                messages: [RequestMessage], canvas: CanvasData = CanvasData()) async throws -> [[String: Any]] {
         try await buildFormattedMessages(
             from: messages, modelInfo: AllModels(company: company), currentLanguage: "en",
             selectedPromptsContent: nil, isObservation: false, toolUseEnabled: false,
-            systemMessage: system, canvasData: CanvasData(), continuation: nil)
+            systemMessage: system, canvasData: canvas, continuation: nil)
     }
 
     // ORIGINAL_API_MANAGER_FORMATTER
@@ -96,9 +96,20 @@ private struct FormatterTests {
             throw FixtureError.mismatch("Expected \(expected); observed roles \(roles), content \(content)")
         }
     }
+    static func assertCanvasSequence(_ actual: [[String: Any]], _ expected: [(String, String)]) throws {
+        let normalized = actual.map { message -> [String: Any] in
+            guard let content = message["content"] as? String,
+                  content.contains("Canvas Title:\nFixture title"),
+                  content.contains("Canvas Content:\nFixture body") else { return message }
+            return ["role": message["role"] ?? "", "content": "<canvas>"]
+        }
+        try assertMessages(normalized, expected)
+    }
     static func main() async throws {
         var results: [[String: String]] = []
+        let casePrefix = CommandLine.arguments.dropFirst().first ?? ""
         func run(_ name: String, _ test: () async throws -> Void) async {
+            guard name.hasPrefix(casePrefix) else { return }
             do {
                 try await test()
                 results.append(["name": name, "status": "EXECUTED_PASS"])
@@ -178,6 +189,38 @@ private struct FormatterTests {
             try await assertMessages(f.format(messages: [
                 message("information", "hidden"), message("error", "hidden"), message("search", "results"), message("user", " שאלה ")]),
                 [("system", "  הוראות\n原文  "), ("system", "זיכרון\n\nTime"), ("user", "results"), ("user", " שאלה ")])
+        }
+        await run("canvasStandardBeforeCurrentUserAfterSystemPrefix") {
+            let f = FormatterFixture(stable: ["Stable"], context: ["Current memory"])
+            try await assertCanvasSequence(f.format(messages: [message("user", "Question")],
+                canvas: CanvasData(title: "Fixture title", content: "Fixture body")),
+                [("system", "Stable"), ("system", "Current memory"), ("user", "<canvas>"), ("user", "Question")])
+        }
+        await run("canvasBeforeLastUserPreservesEarlierHistory") {
+            let f = FormatterFixture(stable: ["Stable"], context: ["Current memory"])
+            try await assertCanvasSequence(f.format(messages: [
+                message("user", "Earlier"), message("assistant", "Answer"), message("user", "Current")],
+                canvas: CanvasData(title: "Fixture title", content: "Fixture body")),
+                [("system", "Stable"), ("system", "Current memory"), ("user", "Earlier"),
+                 ("assistant", "Answer"), ("user", "<canvas>"), ("user", "Current")])
+        }
+        await run("canvasWithoutSystemBeforeFirstUser") {
+            let f = FormatterFixture(stable: [], context: [])
+            try await assertCanvasSequence(f.format(messages: [message("user", "Question")],
+                canvas: CanvasData(title: "Fixture title", content: "Fixture body")),
+                [("user", "<canvas>"), ("user", "Question")])
+        }
+        await run("canvasExplicitLeadingSystemRemainsFirst") {
+            let f = FormatterFixture(stable: ["Generated"], context: ["Generated memory"])
+            try await assertCanvasSequence(f.format(messages: [message("system", "Explicit"), message("user", "Question")],
+                canvas: CanvasData(title: "Fixture title", content: "Fixture body")),
+                [("system", "Explicit"), ("user", "<canvas>"), ("user", "Question")])
+        }
+        await run("canvasWithoutAnyUserAppends") {
+            let f = FormatterFixture(stable: ["Stable"], context: ["Current memory"])
+            try await assertCanvasSequence(f.format(messages: [message("assistant", "Answer")],
+                canvas: CanvasData(title: "Fixture title", content: "Fixture body")),
+                [("system", "Stable"), ("system", "Current memory"), ("assistant", "Answer"), ("user", "<canvas>")])
         }
         let encoded = try JSONSerialization.data(withJSONObject: results, options: [.sortedKeys])
         print("RESULT_JSON:" + String(decoding: encoded, as: UTF8.self))
