@@ -1,0 +1,1408 @@
+{
+  "schema": "hanlin-original-openui-share-authoring-restore-source-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SOURCE_ONLY_ORIGINAL_DECLARATIONS_AND_TESTS_RESTORED_CURRENT_EXECUTION_NOT_RUN",
+  "author": "/root/miniapps_share",
+  "independentReviewer": "/root",
+  "receiving": {
+    "commit": "5e6da3ad90df228e6c244751dab5b1aa118ed9a8",
+    "tree": "ed155a459fd6020da8d947a929fbcefba9bdb79c",
+    "parent": "14f3ae6752ffd4b6ac4ed1dedeb88b0d1e0e249a",
+    "pr": 90,
+    "branch": "fix/expo-resource-output-20261214-3be487f3",
+    "currentCommitAPI": {
+      "git": "e06cd53e5f20250c9b04844c7f09acc4f5623e3a",
+      "bytes": 1549,
+      "sha256": "94ac9999ad39c58bdf7eed5ce7e97b9474d84ee1ae7a991844ef558ea855f73d"
+    },
+    "scriptsTree": "2373473b9e1f92e75ddf5d989c1dc34d2c1c8a65",
+    "packagesTree": "eb1c7d7daeeca5249c445d6e596c86575e87180b",
+    "computedOnlyProductRoot": "a879037d517d3d20fa3cc1afb682ee838ce92085",
+    "candidateCommit": null
+  },
+  "requirement": {
+    "taskGID": "1221078484607767",
+    "taskName": "[W4][P0] Hanlin MiniApps — קטלוג רכיבים, Bridge, יצירת אפליקציות ו־Studio חזותי",
+    "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221078484607767",
+    "modifiedAt": "2026-12-14T06:50:39.827Z",
+    "notesIdentity": {
+      "git": "4c5cf51486771714f82239046ce2ea9e3e1867c4",
+      "bytes": 3891,
+      "sha256": "25f220f8e882ac13c83ac77d4ec538d6ea170dcbe660b8924a2c4af2fffaefbb"
+    },
+    "originalReleaseExcerpt": "[SHORTCUTS AUTHORING INTEGRATION 2026-12-07 22:08 UTC]\nPublished67656e on root integration (current916819b78b7db0754f0ec0e056ef19da2b28154c), ownerroot conv3be487f3; independent presentation review. Existing public NativePresentationDefinition widget interface preserved; explicit OpenUIPresentationDefinition union in same nativePresentations map, same installed entrypoint/action IDs. @hanlin/system-surfaces source version1.1.0. Originalstage fingerprint includes9 existing OpenUI/native/canonicalcatalog inputs; no competing renderer/JS engine/catalog/store or technical main-screen additions. Actual originalTS6.0.3 strict suite4PASS/0FAIL/0SKIP; generator andcheckPASS,41globals24objects118methods unchanged; original-api.d.ts byte-identical.6changedfiles: native-presentations.d.ts,scriptwidget-services.test.mjs,native-api.json,stage-sdk.mjs,system-surfaces/package.json,SYSTEM_SURFACE_ACTIONS.md. Actual logs retained8b4a7; docs use Get MiniApp Result and exact invocation ID. Native metadata10 separatelyPASS; editable nativeUI, ShortcutsShare/Snippet, stagedSDKdistribution, fullStudio demos and physical acceptance remain distinct OPEN gates. Reference: https://github.com/davidpovarsky/hanlin-ai/blob/916819b78b7db0754f0ec0e056ef19da2b28154c/Evidence/OpenUIShareAuthoring-20261207/README.md . No task completion claimed.\n",
+    "relatedOriginalTasks": [
+      {
+        "gid": "1221233946586333",
+        "role": "ARCH01"
+      },
+      {
+        "gid": "1221079871767235",
+        "role": "SDK parent"
+      },
+      {
+        "gid": "1220373592380175",
+        "role": "MiniApp SDK parent"
+      },
+      {
+        "gid": "1220373608755846",
+        "role": "NativeScript type declarations; scoped completion retained"
+      },
+      {
+        "gid": "1220373832827086",
+        "role": "Expo declarations; scoped completion retained"
+      },
+      {
+        "gid": "1220849081007269",
+        "role": "ScriptWidget public API; scoped completion retained"
+      }
+    ]
+  },
+  "donor": {
+    "snapshotCommit": "916819b78b7db0754f0ec0e056ef19da2b28154c",
+    "tree": "41baca3165e223c07f46ab5c56e1c9a53afd74a3",
+    "parent": "5e5471f2e86b2354e415a3ef553c4bfd2659aeee",
+    "commitAPI": {
+      "git": "9b3df9a5d25bbc1d6043aa61406906c1f8d95009",
+      "bytes": 1188,
+      "sha256": "18be80cadc8dc6d6c3c3511e20adfb6a0e9c59a21048c383746d6b5846fe3a89"
+    },
+    "note": "This is the genuine original release snapshot named by the task, not a claim that its final commit introduced every authoring change.",
+    "files": [
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "mode": "100644",
+        "git": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+        "bytes": 8757,
+        "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+      },
+      {
+        "path": "Scripts/MiniApps/system-surfaces/package.json",
+        "mode": "100644",
+        "git": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+        "bytes": 247,
+        "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada"
+      },
+      {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "mode": "100644",
+        "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "mode": "100644",
+        "git": "24fa8050268c804d7f0c023a76c5a5120b6839a8",
+        "bytes": 20394,
+        "sha256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1"
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "mode": "100644",
+        "git": "8efb7951ac6f0ee1ff6ea05d1de56e223ada01d2",
+        "bytes": 29975,
+        "sha256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "mode": "100644",
+        "git": "de0e0b12132c20e0a78833f7fe61a970b06fa1bf",
+        "bytes": 74124,
+        "sha256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd"
+      }
+    ],
+    "scriptsRecursive": {
+      "git": "27357678a7de9aed44cad499dc1706860498454f",
+      "truncated": false,
+      "rows": 1464,
+      "all183DirectoryVectorsRecomputed": true,
+      "selectedDirectoryProof": [
+        {
+          "path": "MiniApps/system-surfaces",
+          "git": "9ef19b22111bbe0187457061fc8de4d02179e27b",
+          "bytes": 40,
+          "sha256": "d9e280350c5e42e5f01a5895f78d0f6a0e9ee480be33f234c9e0a316a983a6f2",
+          "members": 1
+        },
+        {
+          "path": "MiniApps/scriptwidget",
+          "git": "84b1b77aeec6eb346bef2dab7419d417341cdcd9",
+          "bytes": 498,
+          "sha256": "e9bacd903ee0a952137272364a5f11dd2f02dd17ccc0e1ebb025a31e8bed5444",
+          "members": 11
+        },
+        {
+          "path": "MiniApps/Tests",
+          "git": "6a9cf57bd9ee30629e0920ed443a4e9b363c44ee",
+          "bytes": 999,
+          "sha256": "d9d7df878a4ea74ae43190fecec3f0d0db114b61d31b8c6e3110a5abc43fda02",
+          "members": 18
+        },
+        {
+          "path": "MiniApps",
+          "git": "693cdc7b4cc1c7d70444ab09c2f29278bb14bb69",
+          "bytes": 1127,
+          "sha256": "56b93ca94abf4dd561cb4fa55f75228aecfc58d70724f258177c066d04bff5d2",
+          "members": 23
+        },
+        {
+          "path": ".",
+          "git": "27357678a7de9aed44cad499dc1706860498454f",
+          "bytes": 817,
+          "sha256": "da1eeeeb5026c09143504662f3ef5197ea21668442fe405b780f1e062ba8d1c3",
+          "members": 22
+        }
+      ]
+    },
+    "documentationTrees": [
+      {
+        "path": "docs",
+        "git": "b561b1753f071f42e7fb9bface4e4f391a5c0bfb"
+      },
+      {
+        "path": "docs/miniapp-sdk",
+        "git": "afa66aa38daf97c0766adc1c34e8a69c3780dbf2"
+      }
+    ],
+    "evidenceTrees": [
+      {
+        "path": "Evidence",
+        "git": "c81196dcce4b69153df39781574cca39b071c13d"
+      },
+      {
+        "path": "Evidence/OpenUIShareAuthoring-20261207",
+        "git": "d478692058c1cdb2d958052c43dc90e491d87857"
+      }
+    ]
+  },
+  "changes": [
+    {
+      "name": "types",
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "before": {
+        "git": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+        "bytes": 7332,
+        "sha256": "4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d"
+      },
+      "after": {
+        "git": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+        "bytes": 8757,
+        "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+      },
+      "groups": 4,
+      "changes": [
+        {
+          "line": 32,
+          "removedBytes": 0,
+          "addedBytes": 94,
+          "before": "",
+          "after": "  /** Omission retains the original widget metadata wire format. */\n  contentType?: 'widget';\n"
+        },
+        {
+          "line": 40,
+          "removedBytes": 0,
+          "addedBytes": 1244,
+          "before": "",
+          "after": "/**\n * Original OpenUI program presented only in the interactive Share surface.\n * The host resolves this exact original profile; declaring it grants no capability.\n */\nexport interface OpenUIPresentationDefinition {\n  contentType: 'openUI';\n  /** Package-relative original OpenUI source, retained verbatim rather than compiled as TSX. */\n  sourcePath: string;\n  /** Nonempty, at most 256 UTF-8 bytes, with no control characters; checked natively. */\n  profileID: string;\n  /** Positive integer. TypeScript's number type does not enforce this native check. */\n  profileVersion: number;\n  /**\n   * Exact raw top-level state key, including any dollar sign; not a JSON path.\n   * Nonempty, at most 256 UTF-8 bytes, no control characters. Missing prevents Done;\n   * a present null/false/empty string is a result. No implicit export of all state.\n   */\n  resultStateKey: string;\n  /** OpenUI uses its original interpreter and local actions, without a widget engine. */\n  engine?: never;\n  sourceFormat?: never;\n  actions?: never;\n  input?: never;\n}\n/** Legacy widgets and explicit OpenUI share the existing installed entrypoint map. */\nexport type NativePresentationDeclaration =\n  | NativePresentationDefinition\n  | OpenUIPresentationDefinition;\n\n"
+        },
+        {
+          "line": 62,
+          "removedBytes": 0,
+          "addedBytes": 86,
+          "before": "",
+          "after": "   * Explicit openUI declarations currently require appIntent and support Share only.\n"
+        },
+        {
+          "line": 63,
+          "removedBytes": 70,
+          "addedBytes": 71,
+          "before": "  nativePresentations?: Record<string, NativePresentationDefinition>;\n",
+          "after": "  nativePresentations?: Record<string, NativePresentationDeclaration>;\n"
+        }
+      ],
+      "donorIdentity": {
+        "git": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+        "bytes": 8757,
+        "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+      }
+    },
+    {
+      "name": "package",
+      "path": "Scripts/MiniApps/system-surfaces/package.json",
+      "before": {
+        "git": "c7e2e9dc618c4af08a12249014f56a573705c944",
+        "bytes": 221,
+        "sha256": "f4e60d5adc5d2a24a5c420ffb77623701edd12f3b4d915ced71f600588a906bf"
+      },
+      "after": {
+        "git": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+        "bytes": 247,
+        "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada"
+      },
+      "groups": 2,
+      "changes": [
+        {
+          "line": 3,
+          "removedBytes": 22,
+          "addedBytes": 22,
+          "before": "  \"version\": \"1.0.0\",\n",
+          "after": "  \"version\": \"1.1.0\",\n"
+        },
+        {
+          "line": 6,
+          "removedBytes": 114,
+          "addedBytes": 140,
+          "before": "  \"description\": \"Hanlin declarations for native presentation metadata and widget or Live Activity Host actions.\"\n",
+          "after": "  \"description\": \"Hanlin declarations for original widget and OpenUI Share presentation metadata and widget or Live Activity Host actions.\"\n"
+        }
+      ],
+      "donorIdentity": {
+        "git": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+        "bytes": 247,
+        "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada"
+      }
+    },
+    {
+      "name": "stage",
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "before": {
+        "git": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+        "bytes": 27535,
+        "sha256": "60b6b9496330d4605f60f56587170b06c7eced31a6b3d79ef04aa8faa548022c"
+      },
+      "after": {
+        "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      },
+      "groups": 1,
+      "changes": [
+        {
+          "line": 98,
+          "removedBytes": 0,
+          "addedBytes": 847
+        }
+      ],
+      "donorIdentity": {
+        "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+      }
+    },
+    {
+      "name": "fixture",
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "before": {
+        "git": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+        "bytes": 27819,
+        "sha256": "f5c425423d8bb8d7059780d0e7bd0a37739bfabad06eb66f3acd9176c511da9d"
+      },
+      "after": {
+        "git": "cfd1b74d05567b0c024c05404b939aade351f62d",
+        "bytes": 31705,
+        "sha256": "e6a7b951bfbf5f1e6ff7cc73ec342178d827c26463f326e9507d9d095d1f9dc4"
+      },
+      "groups": 1,
+      "changes": [
+        {
+          "line": 436,
+          "removedBytes": 0,
+          "addedBytes": 3886
+        }
+      ],
+      "donorIdentity": {
+        "git": "24fa8050268c804d7f0c023a76c5a5120b6839a8",
+        "bytes": 20394,
+        "sha256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1"
+      }
+    },
+    {
+      "name": "docs",
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "before": {
+        "git": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+        "bytes": 25258,
+        "sha256": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951"
+      },
+      "after": {
+        "git": "76593b5c5581706a9332093a7f8931dae4ba201a",
+        "bytes": 29195,
+        "sha256": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b"
+      },
+      "groups": 1,
+      "changes": [
+        {
+          "line": 344,
+          "removedBytes": 0,
+          "addedBytes": 3937
+        }
+      ],
+      "donorIdentity": {
+        "git": "8efb7951ac6f0ee1ff6ea05d1de56e223ada01d2",
+        "bytes": 29975,
+        "sha256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805"
+      }
+    },
+    {
+      "name": "provenance",
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "before": {
+        "git": "52b81c937660fcfd6903dafdb3c05c5f9b933f8d",
+        "bytes": 101587,
+        "sha256": "5bb9937e4c74956f3e279e009261ade0a7617675d50d903f421155ee232cc392"
+      },
+      "after": {
+        "git": "bf4cc26bf812f04877f270441e035fb357918d21",
+        "bytes": 101587,
+        "sha256": "ebbb2b0a60d2b795c3117a1f160a5896fa650168cc07bb266d63772c2d7ed276"
+      },
+      "groups": 1,
+      "changes": [
+        {
+          "line": 2801,
+          "removedBytes": 83,
+          "addedBytes": 83,
+          "before": "      \"sha256\": \"4cc1766e4a259df07a1b53135f1b21b2480e31280f83e9264c4147e3df98b35d\"\n",
+          "after": "      \"sha256\": \"c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106\"\n"
+        }
+      ],
+      "donorIdentity": {
+        "git": "de0e0b12132c20e0a78833f7fe61a970b06fa1bf",
+        "bytes": 74124,
+        "sha256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd"
+      }
+    }
+  ],
+  "mechanics": {
+    "identity": {
+      "git": "5c6ef7daa7f453f26d3aff32871cf1a956b7bae4",
+      "bytes": 120540,
+      "sha256": "40b7cb43d488b8be80ed10c0a829b6fcccc13c3c5c5dcd75be761ed682f2b4c5"
+    },
+    "strictPatchIdentity": {
+      "git": "40f43d714ce1ab6f25da0c853e13c9702ebb4324",
+      "bytes": 50071,
+      "sha256": "d7f7465e1a87122ddddf6b40c177418b771c052f7ce66c1d619bf42844fc6a34"
+    },
+    "totals": {
+      "files": 6,
+      "groups": 10,
+      "strictHunks": 8,
+      "addedLines": 162,
+      "removedLines": 4,
+      "beforeBytes": 189752,
+      "afterBytes": 199873,
+      "untouchedBytes": 189463,
+      "actualDirectoryPairs": 8
+    },
+    "treePairs": [
+      {
+        "path": "Scripts/MiniApps/Tests",
+        "actualBefore": {
+          "git": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa",
+          "bytes": 1133,
+          "sha256": "08092ce2027796693e1825b65109c54de3dc7cf9543c2b9105b0f7af711bf933"
+        },
+        "computedAfter": {
+          "git": "8327492e11013a485c91c3027d993babbff99d93",
+          "bytes": 1133,
+          "sha256": "46a05b4562a075410ee4cbe252630f5baa06d941fb93bb21e93261956d170e0e"
+        },
+        "changedEntries": [
+          {
+            "path": "scriptwidget-services.test.mjs",
+            "before": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+            "after": "cfd1b74d05567b0c024c05404b939aade351f62d"
+          }
+        ],
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/MiniApps/system-surfaces",
+        "actualBefore": {
+          "git": "15ddd97d0bfd5f548c5b9b789b31abc5ce441843",
+          "bytes": 40,
+          "sha256": "dda04eb198c714fb75b448dbc2275faba6355cf584bc0b752eaf4c51762f06b7"
+        },
+        "computedAfter": {
+          "git": "9ef19b22111bbe0187457061fc8de4d02179e27b",
+          "bytes": 40,
+          "sha256": "d9e280350c5e42e5f01a5895f78d0f6a0e9ee480be33f234c9e0a316a983a6f2"
+        },
+        "changedEntries": [
+          {
+            "path": "package.json",
+            "before": "c7e2e9dc618c4af08a12249014f56a573705c944",
+            "after": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b"
+          }
+        ],
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget",
+        "actualBefore": {
+          "git": "376d20e96715a381ee2b9ca1c7136fc1ba9018e8",
+          "bytes": 549,
+          "sha256": "f99b90da899cc1259148f298e90a7c6824559871060457c6aaafbba4a5296aa9"
+        },
+        "computedAfter": {
+          "git": "011656fae7a70c032b5093695d1922c33b6bd663",
+          "bytes": 549,
+          "sha256": "2ddd408f39fb888d76b75f7728eee05760c50db45fdce9e0bd04762941ca6ccc"
+        },
+        "changedEntries": [
+          {
+            "path": "native-api.json",
+            "before": "52b81c937660fcfd6903dafdb3c05c5f9b933f8d",
+            "after": "bf4cc26bf812f04877f270441e035fb357918d21"
+          }
+        ],
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts/MiniApps",
+        "actualBefore": {
+          "git": "200503bb9eebd72bcc62785aa9715b4f9d65125c",
+          "bytes": 1127,
+          "sha256": "40aa90558e747c61bb825ea15ebb2b4f1dd21b9b9f2d2f5c1f77b98f4f5ccc1b"
+        },
+        "computedAfter": {
+          "git": "ca14da84dbd409c73aa7f47f5c9f37d50d3b5ccb",
+          "bytes": 1127,
+          "sha256": "2f9d94712ad1a3a3035e0eacbd0dd291df64349c8739118111543c7a957bd014"
+        },
+        "changedEntries": [
+          {
+            "path": "Tests",
+            "before": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa",
+            "after": "8327492e11013a485c91c3027d993babbff99d93"
+          },
+          {
+            "path": "native-presentations.d.ts",
+            "before": "53c7cd5e650d7e740b2194939cc6b0e4e4b7722d",
+            "after": "93fb15d06c84b39fbd73a98a46863b2c12dd939d"
+          },
+          {
+            "path": "scriptwidget",
+            "before": "376d20e96715a381ee2b9ca1c7136fc1ba9018e8",
+            "after": "011656fae7a70c032b5093695d1922c33b6bd663"
+          },
+          {
+            "path": "stage-sdk.mjs",
+            "before": "98882a8ce4fe6e5eb2208897e0c1f962826da2be",
+            "after": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4"
+          },
+          {
+            "path": "system-surfaces",
+            "before": "15ddd97d0bfd5f548c5b9b789b31abc5ce441843",
+            "after": "9ef19b22111bbe0187457061fc8de4d02179e27b"
+          }
+        ],
+        "reverseExact": true
+      },
+      {
+        "path": "Scripts",
+        "actualBefore": {
+          "git": "2373473b9e1f92e75ddf5d989c1dc34d2c1c8a65",
+          "bytes": 915,
+          "sha256": "c7fc4c3502e83ea114ac7594c4c766fbf0dd4d93930cdeeffba066c3c5d86a61"
+        },
+        "computedAfter": {
+          "git": "2e44b312ca212b8ce25751f4338ae4b710412b66",
+          "bytes": 915,
+          "sha256": "99a183432f926729373671a95ab158362f529886342c4668b253c0470ebdec52"
+        },
+        "changedEntries": [
+          {
+            "path": "MiniApps",
+            "before": "200503bb9eebd72bcc62785aa9715b4f9d65125c",
+            "after": "ca14da84dbd409c73aa7f47f5c9f37d50d3b5ccb"
+          }
+        ],
+        "reverseExact": true
+      },
+      {
+        "path": "docs/miniapp-sdk",
+        "actualBefore": {
+          "git": "11f99e5e2ac3aa26c8de4b7963973f5473ae7992",
+          "bytes": 1625,
+          "sha256": "8fa081be9669ece8f4f05b1bc529f10f051955644052193e6a619a311b5a34a3"
+        },
+        "computedAfter": {
+          "git": "686fa5728d750f740e47a1d817585acf2c429463",
+          "bytes": 1625,
+          "sha256": "d834c13a2c6e39989639da14d78bea41fa8b17d3d058849a101d7165c818a24f"
+        },
+        "changedEntries": [
+          {
+            "path": "SYSTEM_SURFACE_ACTIONS.md",
+            "before": "74734dfa6a8dbeadab46d2f309c8cbe941649633",
+            "after": "76593b5c5581706a9332093a7f8931dae4ba201a"
+          }
+        ],
+        "reverseExact": true
+      },
+      {
+        "path": "docs",
+        "actualBefore": {
+          "git": "89fbdc4ebd77418c923a0b2a6beba8c5bbc00369",
+          "bytes": 2789,
+          "sha256": "78d13dd75e23ec036ff07550af4ec005c5aaab39db69db19b14fac195abde8b7"
+        },
+        "computedAfter": {
+          "git": "3e1a0f2ef0f12f8fe450f8e2d99ca52130529dc6",
+          "bytes": 2789,
+          "sha256": "da6c4931611a9b0b341e66714070744c03c0ee0e68e6134d4629ab1dcacb0367"
+        },
+        "changedEntries": [
+          {
+            "path": "miniapp-sdk",
+            "before": "11f99e5e2ac3aa26c8de4b7963973f5473ae7992",
+            "after": "686fa5728d750f740e47a1d817585acf2c429463"
+          }
+        ],
+        "reverseExact": true
+      },
+      {
+        "path": ".",
+        "actualBefore": {
+          "git": "ed155a459fd6020da8d947a929fbcefba9bdb79c",
+          "bytes": 2208,
+          "sha256": "3fa6d4d2c77d6e707007da3b25b53ba7cda6324f87c0455179f62440be216941"
+        },
+        "computedAfter": {
+          "git": "a879037d517d3d20fa3cc1afb682ee838ce92085",
+          "bytes": 2208,
+          "sha256": "191f3b0e8aa5300d5b48334b9d9c9d7a2077600a97de28fc258c08284b8d90ea"
+        },
+        "changedEntries": [
+          {
+            "path": "Scripts",
+            "before": "2373473b9e1f92e75ddf5d989c1dc34d2c1c8a65",
+            "after": "2e44b312ca212b8ce25751f4338ae4b710412b66"
+          },
+          {
+            "path": "docs",
+            "before": "89fbdc4ebd77418c923a0b2a6beba8c5bbc00369",
+            "after": "3e1a0f2ef0f12f8fe450f8e2d99ca52130529dc6"
+          }
+        ],
+        "reverseExact": true
+      }
+    ],
+    "computedTreesOrCommitCreated": false
+  },
+  "preservation": {
+    "current16FixtureNames": [
+      "generated API inventory agrees with actual installed native exports and original catalog provenance",
+      "real TypeScript accepts typed original services, nullable results, native await and JSX",
+      "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+      "a new original native method cannot silently receive a fabricated result schema",
+      "actual presentation bindings preserve native context, regions, action values and diagnostics",
+      "freshly generated action parameters retain the real JSON typing contract",
+      "native action parameter bindings reject conversion, payload and registration drift",
+      "the original compiler checks explicit snippet results in both original engine surfaces",
+      "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+      "new native surface kinds cannot silently leave exported authoring declarations stale",
+      "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+      "file JSON reads preserve native undefined results",
+      "unrefined optional synchronous native results require an explicit result schema",
+      "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+      "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+      "settings declarations reject drift in the original lazy readonly resolver"
+    ],
+    "final19FixtureNames": [
+      "generated API inventory agrees with actual installed native exports and original catalog provenance",
+      "real TypeScript accepts typed original services, nullable results, native await and JSX",
+      "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+      "a new original native method cannot silently receive a fabricated result schema",
+      "actual presentation bindings preserve native context, regions, action values and diagnostics",
+      "freshly generated action parameters retain the real JSON typing contract",
+      "native action parameter bindings reject conversion, payload and registration drift",
+      "the original compiler checks explicit snippet results in both original engine surfaces",
+      "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+      "new native surface kinds cannot silently leave exported authoring declarations stale",
+      "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+      "file JSON reads preserve native undefined results",
+      "unrefined optional synchronous native results require an explicit result schema",
+      "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+      "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+      "settings declarations reject drift in the original lazy readonly resolver",
+      "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+      "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+      "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+    ],
+    "originalThreeNames": [
+      "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+      "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+      "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+    ],
+    "currentFixtureCompletePrefix": {
+      "git": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+      "bytes": 27819,
+      "sha256": "f5c425423d8bb8d7059780d0e7bd0a37739bfabad06eb66f3acd9176c511da9d"
+    },
+    "addedTestBody": {
+      "git": "b9effa692f487d605f3e4486ed35c6ea977b52c8",
+      "bytes": 3885,
+      "sha256": "5e5d3ad926c85ae41c3ab11e8f68cdb3a74464358adef0f23657b776d5e483b6"
+    },
+    "oneSeparatorLF": true,
+    "originalDiagnosticsAndImportsWholeExact": {
+      "git": "02115eed60c62aec797df51f9d32c647f018bfed",
+      "bytes": 1836,
+      "sha256": "8997e8838429e9d2e8858768f169d807e683a6b4a63d8f5e14d0413ba73b6836"
+    },
+    "nativeKindWholeExact": {
+      "git": "442c8a57a918c3f8569a22ec5e8c379c3f36564a",
+      "bytes": 107,
+      "sha256": "cb23fd9ea3994c9b4597d2b2b7433a8407579c56d58922921ad36a4a29d07184"
+    },
+    "nativePresentationPublicInterfaceRetained": true,
+    "currentAPI": {
+      "globals": 43,
+      "objects": 25,
+      "methods": 125,
+      "sources": 46,
+      "onlyChangedSourceIndex": 44,
+      "onlyChangedSourcePath": "Scripts/MiniApps/native-presentations.d.ts",
+      "allOtherJSONExact": true
+    },
+    "unchangedOriginalAPI": {
+      "git": "2695b252f65fd7f78eeb8cd180898c5b3121c0c3",
+      "bytes": 70814,
+      "sha256": "25489ac8de6b1f09837431b0309fba8ca97b105432c533674e5c4a6c44cacc7c"
+    },
+    "unchangedGenerator": {
+      "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542,
+      "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+    },
+    "unchangedServiceShapes": {
+      "git": "50c23f2f2ad781d6b049e19b58af6697578291de",
+      "bytes": 4115,
+      "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+    },
+    "stageNineOriginalLines": {
+      "git": "ce210ea0a825facc1c6a4832bb22023bbfc4c336",
+      "bytes": 847,
+      "sha256": "c1110577599312da558510bb91289dd57eec928fa9644ee335ef8e5d1dc1b6f0"
+    },
+    "stageWholeInverseToCurrent": true,
+    "docsOriginalOpenUISection": {
+      "git": "1fd17e968dd0fb517b368ba0a6e060f627fe9f67",
+      "bytes": 3936,
+      "sha256": "fb93741c7d094f57291578ac3218486910e24bfe14645df61f51ae8a2bdd60f8"
+    },
+    "unrelatedDonorParametersJSONParagraphExcluded": true
+  },
+  "currentDependencyReadset": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "mode": "100644",
+      "original": {
+        "git": "e3ed79b8794c1de9e2e9b299f04d9a1181327bd5",
+        "bytes": 4572,
+        "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+      },
+      "current": {
+        "git": "e3ed79b8794c1de9e2e9b299f04d9a1181327bd5",
+        "bytes": 4572,
+        "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+      },
+      "wholeEqual": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift",
+      "mode": "100644",
+      "original": {
+        "git": "cc9ccdf7a6600a50f52bf1ee1ad8e7e34a16fcdd",
+        "bytes": 4853,
+        "sha256": "bc97d6796d5dc12bc958745fd4e5e6f6f6caf5efa0b31f4c403eeab3824d170e"
+      },
+      "current": {
+        "git": "21d376339d7b6ba6f142147a6804e5276b71ee08",
+        "bytes": 4903,
+        "sha256": "6637839b6451388dab90e702e67a1a5a7e8c8cecb88641f2b37e972b8f58ca12"
+      },
+      "wholeEqual": false
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "mode": "100644",
+      "original": {
+        "git": "bf4836333b29b20368c96b889f1153f94d3513ca",
+        "bytes": 2589,
+        "sha256": "7ea3cf63214970d6ded5d8bbfe15359bd779d57df7250d5a0a5e0d61165fed94"
+      },
+      "current": {
+        "git": "895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8",
+        "bytes": 6479,
+        "sha256": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366"
+      },
+      "wholeEqual": false
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "mode": "100644",
+      "original": {
+        "git": "c5407276e053c4ccc1cb628c35258318cb51389b",
+        "bytes": 37473,
+        "sha256": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee"
+      },
+      "current": {
+        "git": "b0ad267814890d693e43e531c5f2859bf1e34b5e",
+        "bytes": 40618,
+        "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+      },
+      "wholeEqual": false
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "mode": "100644",
+      "original": {
+        "git": "3c29fc68da4f0187487b86260f5317931a3d1216",
+        "bytes": 10944,
+        "sha256": "fa2e0494640273b4cce954844e2ea2aee936e3015529b327009ee7f5375c3578"
+      },
+      "current": {
+        "git": "f5819ba25a41637f1427b00ba723179ef7ef0834",
+        "bytes": 11073,
+        "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
+      },
+      "wholeEqual": false
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+      "mode": "100644",
+      "original": {
+        "git": "e4cd4eb0e9366f52363233d2a6fe705673e37c6f",
+        "bytes": 2668,
+        "sha256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874"
+      },
+      "current": {
+        "git": "e4cd4eb0e9366f52363233d2a6fe705673e37c6f",
+        "bytes": 2668,
+        "sha256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874"
+      },
+      "wholeEqual": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "mode": "100644",
+      "original": {
+        "git": "93d1054912ed24cd8a3e88ff78543c3859e63f1a",
+        "bytes": 8761,
+        "sha256": "c97ec243ae3ace15ea4c682d92f13e0d17c67541981d9e7393e936252f845ccb"
+      },
+      "current": {
+        "git": "4e76d5603d33c8de7dddc57797b9233af3bec857",
+        "bytes": 8946,
+        "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
+      },
+      "wholeEqual": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift",
+      "mode": "100644",
+      "original": {
+        "git": "d8cc12fdf72de7232420424e5b270d302cbbd076",
+        "bytes": 4420,
+        "sha256": "c7a5bbe01dd665a729a130a92e1561c4a1d178cfab4897ea5b93181d5596c2d3"
+      },
+      "current": {
+        "git": "0263ad36c36563fb13bf87d7a06bf4328edc4950",
+        "bytes": 6854,
+        "sha256": "0979303aa64d3c4f166c20b434be279748f4f21b34f57163d653c041af46f862"
+      },
+      "wholeEqual": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "mode": "100644",
+      "original": {
+        "git": "26434e5bdfcff15ad5fc4fb25db4ad488578744c",
+        "bytes": 7006,
+        "sha256": "f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30"
+      },
+      "current": {
+        "git": "1261bf4f0e7997b6acb90c02d05b58671807d137",
+        "bytes": 10031,
+        "sha256": "e0ddc3abfb9e41eab2cb47231241db19728c91010374fc5548866e0e0c95ba20"
+      },
+      "wholeEqual": false
+    }
+  ],
+  "currentDependencyPathJoins": [
+    {
+      "path": "Packages/HanlinPlatform",
+      "tree": "952dab594a5c9256bba6cfada023a1811233e568",
+      "mode": "040000",
+      "priorRecursiveRoot": "c8d9bfb86e8f5a4180dc183d56458745e82a1ab6",
+      "currentPackageRoot": "eb1c7d7daeeca5249c445d6e596c86575e87180b",
+      "wholeSubtreeEqual": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK",
+      "tree": "ccd161efdc8a7198ccc9871bbba6c7c552fcedcf",
+      "mode": "040000",
+      "priorRecursiveRoot": "c8d9bfb86e8f5a4180dc183d56458745e82a1ab6",
+      "currentPackageRoot": "eb1c7d7daeeca5249c445d6e596c86575e87180b",
+      "wholeSubtreeEqual": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK",
+      "tree": "3be6f02c1a591aea048fac1f141261ec430eedf7",
+      "mode": "040000",
+      "priorRecursiveRoot": "c8d9bfb86e8f5a4180dc183d56458745e82a1ab6",
+      "currentPackageRoot": "eb1c7d7daeeca5249c445d6e596c86575e87180b",
+      "wholeSubtreeEqual": true
+    }
+  ],
+  "currentRuntimeContract": {
+    "metadataWholeExact": {
+      "git": "e3ed79b8794c1de9e2e9b299f04d9a1181327bd5",
+      "bytes": 4572,
+      "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+    },
+    "openUIOnlyAppIntent": true,
+    "sourceKeptVerbatim": true,
+    "shareOnlyAdapter": true,
+    "exactOriginalProfileResolver": true,
+    "sevenOtherDependencyBodiesNotClaimedWholeEqualToDonor": true,
+    "preservedCurrentDifferences": [
+      "Widget preparation retains the current appIntent/translationUI entrypoint admission; OpenUI case still requires appIntent.",
+      "Native/rich descriptors retain their current original action-schema binding and output validation.",
+      "OpenUI adapter retains current staleAction errors and validatingFormRules:true acknowledgment.",
+      "Share session retains existing native/rich output validators.",
+      "OpenUICatalogs retains explicit optional motion/motionV2 profiles with original default calls unchanged.",
+      "Current catalog manifest is fingerprinted as it exists, without catalog substitution."
+    ],
+    "catalogCommonDataComparison": {
+      "original": true,
+      "torah": true,
+      "currentTopLevelKeys": [
+        "original",
+        "native",
+        "motion",
+        "motionV2",
+        "torah",
+        "packages",
+        "invocationMetadata"
+      ],
+      "donorTopLevelKeys": [
+        "original",
+        "native",
+        "torah",
+        "packages",
+        "invocationMetadata"
+      ]
+    }
+  },
+  "generatorReasoning": {
+    "generator": {
+      "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542,
+      "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+    },
+    "sourceRecorderLines": [
+      50,
+      55
+    ],
+    "publicTypeConsumerLines": [
+      191,
+      196
+    ],
+    "manifestOutputLines": [
+      241,
+      254
+    ],
+    "nativeKindWholeExact": true,
+    "onlyExpectedGeneratedDifference": "The sole source SHA256 for Scripts/MiniApps/native-presentations.d.ts.",
+    "expectedInventory": {
+      "globals": 43,
+      "objects": 25,
+      "methods": 125,
+      "sources": 46
+    },
+    "currentOriginalAPI": {
+      "git": "2695b252f65fd7f78eeb8cd180898c5b3121c0c3",
+      "bytes": 70814,
+      "sha256": "25489ac8de6b1f09837431b0309fba8ca97b105432c533674e5c4a6c44cacc7c"
+    },
+    "currentServiceShapes": {
+      "git": "50c23f2f2ad781d6b049e19b58af6697578291de",
+      "bytes": 4115,
+      "sha256": "5dc2ec60cabb1c8eae83ff967242fd9e56082709afc3eb65bfb9dc689335f3b5"
+    },
+    "actualGeneration": false,
+    "actualFreshness": false,
+    "conclusionIsSourceInference": true
+  },
+  "testOriginalJoin": {
+    "currentFixture": {
+      "git": "8a68e916d47de9bc6fa70b1fbd6333a0a6ebf667",
+      "bytes": 27819,
+      "sha256": "f5c425423d8bb8d7059780d0e7bd0a37739bfabad06eb66f3acd9176c511da9d"
+    },
+    "donorFixture": {
+      "git": "24fa8050268c804d7f0c023a76c5a5120b6839a8",
+      "bytes": 20394,
+      "sha256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1"
+    },
+    "prospectiveFixture": {
+      "git": "cfd1b74d05567b0c024c05404b939aade351f62d",
+      "bytes": 31705,
+      "sha256": "e6a7b951bfbf5f1e6ff7cc73ec342178d827c26463f326e9507d9d095d1f9dc4"
+    },
+    "current16Methods": [
+      "generated API inventory agrees with actual installed native exports and original catalog provenance",
+      "real TypeScript accepts typed original services, nullable results, native await and JSX",
+      "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+      "a new original native method cannot silently receive a fabricated result schema",
+      "actual presentation bindings preserve native context, regions, action values and diagnostics",
+      "freshly generated action parameters retain the real JSON typing contract",
+      "native action parameter bindings reject conversion, payload and registration drift",
+      "the original compiler checks explicit snippet results in both original engine surfaces",
+      "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+      "new native surface kinds cannot silently leave exported authoring declarations stale",
+      "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+      "file JSON reads preserve native undefined results",
+      "unrefined optional synchronous native results require an explicit result schema",
+      "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+      "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+      "settings declarations reject drift in the original lazy readonly resolver"
+    ],
+    "original3RestoredMethods": [
+      "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+      "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+      "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+    ],
+    "final19Methods": [
+      "generated API inventory agrees with actual installed native exports and original catalog provenance",
+      "real TypeScript accepts typed original services, nullable results, native await and JSX",
+      "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+      "a new original native method cannot silently receive a fabricated result schema",
+      "actual presentation bindings preserve native context, regions, action values and diagnostics",
+      "freshly generated action parameters retain the real JSON typing contract",
+      "native action parameter bindings reject conversion, payload and registration drift",
+      "the original compiler checks explicit snippet results in both original engine surfaces",
+      "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+      "new native surface kinds cannot silently leave exported authoring declarations stale",
+      "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+      "file JSON reads preserve native undefined results",
+      "unrefined optional synchronous native results require an explicit result schema",
+      "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+      "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+      "settings declarations reject drift in the original lazy readonly resolver",
+      "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+      "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+      "OpenUI documentation metadata is accepted by the original strict TypeScript compiler"
+    ],
+    "wholeCurrentPrefixExact": true,
+    "originalAppendedTestSpan": {
+      "git": "b9effa692f487d605f3e4486ed35c6ea977b52c8",
+      "bytes": 3885,
+      "sha256": "5e5d3ad926c85ae41c3ab11e8f68cdb3a74464358adef0f23657b776d5e483b6"
+    },
+    "existingDiagnosticsWholeExact": {
+      "git": "02115eed60c62aec797df51f9d32c647f018bfed",
+      "bytes": 1836,
+      "sha256": "8997e8838429e9d2e8858768f169d807e683a6b4a63d8f5e14d0413ba73b6836"
+    },
+    "compilerOptions": {
+      "strict": true,
+      "skipLibCheck": false,
+      "noEmit": true,
+      "target": "ES2023",
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
+      "jsx": "Preserve",
+      "lib": [
+        "lib.es2023.d.ts"
+      ],
+      "types": []
+    },
+    "invalidLiteralRows": 5,
+    "exactOriginalJSONExample": {
+      "literal": "{\n  \"contentType\": \"openUI\",\n  \"sourcePath\": \"native/contact.openui\",\n  \"profileID\": \"hanlin.standard\",\n  \"profileVersion\": 1,\n  \"resultStateKey\": \"$result\"\n}",
+      "identity": {
+        "git": "6139184174a26806d08d048f87866c1f391f52de",
+        "bytes": 158,
+        "sha256": "bb1941188a3a3dbbb9879b55c2a0c8e7251862e07ba5161041d4a51f9081a3fd"
+      },
+      "parsed": {
+        "contentType": "openUI",
+        "sourcePath": "native/contact.openui",
+        "profileID": "hanlin.standard",
+        "profileVersion": 1,
+        "resultStateKey": "$result"
+      },
+      "unique": true
+    },
+    "currentOutcome": "NOT_RUN"
+  },
+  "historicalEvidence": {
+    "readme": {
+      "git": "2c4c0a03d6b248d997ec24f05dfe0d57fe56c437",
+      "bytes": 2861,
+      "sha256": "3f0d6b1db2eb9c871e74bd6ab35e5d1d71f555c74ea05c18a22892e7de41ebde"
+    },
+    "sourceReview": {
+      "git": "c46bd21da7f9a52520633bab40f135f5162daece",
+      "bytes": 3104,
+      "sha256": "9de711351f79d37609e4e5e8df10bbca16fedbc2a6ad148cb9ea02ad09fe20fe"
+    },
+    "execution": {
+      "git": "e4cfa98884e15eb303e44fd3571b6de55bd7efc8",
+      "bytes": 1723,
+      "sha256": "cea0d6b7e25551617aa7c2b55f4e6474ef2e96f9a5d78891c73c62745cfd0338"
+    },
+    "sourceReviewBody": {
+      "reviewedUTC": "2026-12-07T22:03:28.915629+00:00",
+      "parent": "43765c9e3e5b1ef3243327f1480d00a0d036bba4",
+      "executionParent": "12c2a9a595d4d35a072b85821baafec7345421ca",
+      "executionReceiptSHA256": "cea0d6b7e25551617aa7c2b55f4e6474ef2e96f9a5d78891c73c62745cfd0338",
+      "sourceInputsAtReview": [
+        {
+          "path": "Scripts/MiniApps/native-presentations.d.ts",
+          "bytes": 8757,
+          "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+        },
+        {
+          "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+          "bytes": 20394,
+          "sha256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+          "bytes": 74124,
+          "sha256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd"
+        },
+        {
+          "path": "Scripts/MiniApps/stage-sdk.mjs",
+          "bytes": 28382,
+          "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+        },
+        {
+          "path": "Scripts/MiniApps/system-surfaces/package.json",
+          "bytes": 247,
+          "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada"
+        },
+        {
+          "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+          "bytes": 29975,
+          "sha256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805"
+        },
+        {
+          "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "bytes": 16532,
+          "sha256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+          "bytes": 21535,
+          "sha256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+          "bytes": 4572,
+          "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+        }
+      ],
+      "peerReviewer": "/root/presentation_sdk",
+      "peerOutcome": "Six-file public contract review found no blocking mismatch with the original native metadata; one action-title correction applied.",
+      "postExecutionChange": {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "old": "Get MiniApp Invocation Result",
+        "new": "Get MiniApp Result",
+        "scope": "Prose only; exact tested JSON example unchanged."
+      },
+      "strictTypeScriptCasesPassed": 4,
+      "failures": 0,
+      "skipped": 0,
+      "generatorAPISurface": {
+        "globals": 41,
+        "objects": 24,
+        "methods": 118
+      },
+      "unchangedOriginalServiceDeclarationsSHA256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358",
+      "scope": "Source review binds the files after the original targeted run. Initial execution retained raw logs and command/compiler identity; this review did not rerun valid tests or stage a new shipping SDK archive.",
+      "notRun": [
+        "Full native host compiler",
+        "Editable OpenUI component tests",
+        "System Share and Snippet round trips",
+        "Physical device acceptance",
+        "Staged SDK distribution artifact"
+      ]
+    },
+    "executionBody": {
+      "atUTC": "2026-12-07T21:48:08.587887+00:00",
+      "parent": "12c2a9a595d4d35a072b85821baafec7345421ca",
+      "compiler": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "executions": [
+        {
+          "label": "generate",
+          "argv": [
+            "node",
+            "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+          ],
+          "exit": 0,
+          "seconds": 0.19020206097047776,
+          "stdoutSHA256": "9828e44f8f79dcccf808468ce4f3460ee2df418a0fa0a2dd16af5f30f83329e9",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "freshness",
+          "argv": [
+            "node",
+            "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+            "--check"
+          ],
+          "exit": 0,
+          "seconds": 0.13275227800477296,
+          "stdoutSHA256": "9828e44f8f79dcccf808468ce4f3460ee2df418a0fa0a2dd16af5f30f83329e9",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "label": "targeted-types",
+          "argv": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "OpenUI|generated API inventory",
+            "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+          ],
+          "exit": 0,
+          "seconds": 4.361602000077255,
+          "stdoutSHA256": "c60a1c1116c499c7cb2940523cbbf338e482e180f61a574058c1bdf0cac2b410",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "Original strict TypeScript/public metadata/source fingerprint only; no native/UI/runtime acceptance."
+    },
+    "targetedStdout": {
+      "git": "c08cbb251b27a5f21151536c24f17c4da13d58a5",
+      "bytes": 556,
+      "sha256": "c60a1c1116c499c7cb2940523cbbf338e482e180f61a574058c1bdf0cac2b410",
+      "body": "✔ generated API inventory agrees with actual installed native exports and original catalog provenance (943.184608ms)\n✔ OpenUI declarations preserve legacy widget typing and narrow the original shared manifest (602.632638ms)\n✔ OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations (1868.221238ms)\n✔ OpenUI documentation metadata is accepted by the original strict TypeScript compiler (286.566234ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4288.705137\n"
+    },
+    "generationAndFreshnessStdout": {
+      "git": "4c462881214f347ad8cd363272a174570e83b267",
+      "bytes": 168,
+      "sha256": "9828e44f8f79dcccf808468ce4f3460ee2df418a0fa0a2dd16af5f30f83329e9",
+      "body": "{\"globals\":41,\"nativeObjects\":24,\"nativeMethods\":118,\"output\":\"/mnt/development/projects/worktrees/hanlin-shortcuts-integrated-3be487f3/Scripts/MiniApps/scriptwidget\"}\n"
+    },
+    "allThreeStderr": {
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notTransferredToCurrent": true
+  },
+  "scopeExclusions": [
+    "Withdrawn PR62 NativePresentationDefinition interface-to-union proposal.",
+    "All nine current native/runtime/catalog dependency bodies.",
+    "Current original-api.d.ts, generator and service-shapes implementation.",
+    "Donor Parameters JSON admission paragraph and other unrelated documentation.",
+    "Expo runtime/source-stage/GCP custody controls.",
+    "Any host/compiler/test/staged artifact/native or distribution acceptance."
+  ],
+  "ownership": {
+    "root": {
+      "role": "Integration and independent current source review",
+      "review": "PENDING"
+    },
+    "sourceLane": "NONE for exactly six hunks; ownership-only response",
+    "presentationLane": "NONE for exactly six hunks; ownership-only response",
+    "main": {
+      "query": "msg-74748ceab5f44de5bb60f4168eb6f764",
+      "sentUTC": "2026-12-14T10:26:55Z",
+      "status": "PENDING_AT_SOURCE_CREATION"
+    },
+    "core": {
+      "query": "msg-f39faf1343d94df583b588ab81f3a990",
+      "sentUTC": "2026-12-14T10:26:55Z",
+      "status": "PENDING_AT_SOURCE_CREATION"
+    }
+  },
+  "futureOriginalValidation": {
+    "historicalCommands": [
+      {
+        "label": "generate",
+        "argv": [
+          "node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+        ]
+      },
+      {
+        "label": "freshness",
+        "argv": [
+          "node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "--check"
+        ]
+      },
+      {
+        "label": "targeted-types",
+        "argv": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "OpenUI|generated API inventory",
+          "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+        ]
+      }
+    ],
+    "compilerEnvironment": "HANLIN_AUTHORING_TYPESCRIPT",
+    "currentCompilerAvailability": "UNOBSERVED",
+    "currentAdmissionAndCaller": "NOT_QUALIFIED_BY_THIS_SOURCE_PACKET",
+    "historicalFiniteBounds": "NOT_INFERRED_FROM_DURATION_FIELDS",
+    "currentGenerator": "NOT_RUN",
+    "currentFreshness": "NOT_RUN",
+    "currentTargetedTypeScript": "NOT_RUN",
+    "currentWhole19Fixture": "NOT_RUN",
+    "currentStage": "NOT_RUN",
+    "currentNative": "NOT_RUN"
+  },
+  "payloadMembers": [
+    {
+      "role": "types",
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "mode": "100644",
+      "git": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+    },
+    {
+      "role": "package",
+      "path": "Scripts/MiniApps/system-surfaces/package.json",
+      "mode": "100644",
+      "git": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+      "bytes": 247,
+      "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada"
+    },
+    {
+      "role": "stage",
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "mode": "100644",
+      "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    {
+      "role": "fixture",
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "mode": "100644",
+      "git": "cfd1b74d05567b0c024c05404b939aade351f62d",
+      "bytes": 31705,
+      "sha256": "e6a7b951bfbf5f1e6ff7cc73ec342178d827c26463f326e9507d9d095d1f9dc4"
+    },
+    {
+      "role": "docs",
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "mode": "100644",
+      "git": "76593b5c5581706a9332093a7f8931dae4ba201a",
+      "bytes": 29195,
+      "sha256": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b"
+    },
+    {
+      "role": "provenance",
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "mode": "100644",
+      "git": "bf4cc26bf812f04877f270441e035fb357918d21",
+      "bytes": 101587,
+      "sha256": "ebbb2b0a60d2b795c3117a1f160a5896fa650168cc07bb266d63772c2d7ed276"
+    },
+    {
+      "role": "mechanics",
+      "git": "5c6ef7daa7f453f26d3aff32871cf1a956b7bae4",
+      "bytes": 120540,
+      "sha256": "40b7cb43d488b8be80ed10c0a829b6fcccc13c3c5c5dcd75be761ed682f2b4c5"
+    },
+    {
+      "role": "patches",
+      "git": "40f43d714ce1ab6f25da0c853e13c9702ebb4324",
+      "bytes": 50071,
+      "sha256": "d7f7465e1a87122ddddf6b40c177418b771c052f7ce66c1d619bf42844fc6a34"
+    },
+    {
+      "role": "README",
+      "git": "48df614ca9eb3f020ddc7e9ffbc1810379c25024",
+      "bytes": 6958,
+      "sha256": "56bd84396e4d129eb19b53a64d19ef0c8336d1247f733a3b98dd27a1c59b6bf9"
+    }
+  ],
+  "payloadBytes": 377442,
+  "readback": {
+    "members": [
+      {
+        "role": "types",
+        "git": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+        "bytes": 8757,
+        "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+        "wholeEqual": true
+      },
+      {
+        "role": "package",
+        "git": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+        "bytes": 247,
+        "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada",
+        "wholeEqual": true
+      },
+      {
+        "role": "stage",
+        "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "bytes": 28382,
+        "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+        "wholeEqual": true
+      },
+      {
+        "role": "fixture",
+        "git": "cfd1b74d05567b0c024c05404b939aade351f62d",
+        "bytes": 31705,
+        "sha256": "e6a7b951bfbf5f1e6ff7cc73ec342178d827c26463f326e9507d9d095d1f9dc4",
+        "wholeEqual": true
+      },
+      {
+        "role": "docs",
+        "git": "76593b5c5581706a9332093a7f8931dae4ba201a",
+        "bytes": 29195,
+        "sha256": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b",
+        "wholeEqual": true
+      },
+      {
+        "role": "provenance",
+        "git": "bf4cc26bf812f04877f270441e035fb357918d21",
+        "bytes": 101587,
+        "sha256": "ebbb2b0a60d2b795c3117a1f160a5896fa650168cc07bb266d63772c2d7ed276",
+        "wholeEqual": true
+      },
+      {
+        "role": "mechanics",
+        "git": "5c6ef7daa7f453f26d3aff32871cf1a956b7bae4",
+        "bytes": 120540,
+        "sha256": "40b7cb43d488b8be80ed10c0a829b6fcccc13c3c5c5dcd75be761ed682f2b4c5",
+        "wholeEqual": true
+      },
+      {
+        "role": "patches",
+        "git": "40f43d714ce1ab6f25da0c853e13c9702ebb4324",
+        "bytes": 50071,
+        "sha256": "d7f7465e1a87122ddddf6b40c177418b771c052f7ce66c1d619bf42844fc6a34",
+        "wholeEqual": true
+      },
+      {
+        "role": "README",
+        "git": "48df614ca9eb3f020ddc7e9ffbc1810379c25024",
+        "bytes": 6958,
+        "sha256": "56bd84396e4d129eb19b53a64d19ef0c8336d1247f733a3b98dd27a1c59b6bf9",
+        "wholeEqual": true
+      }
+    ],
+    "README": "WHOLE_READBACK_EXACT",
+    "algorithm": "Whole UTF-8 bytes plus Git blob SHA1 and SHA256"
+  }
+}

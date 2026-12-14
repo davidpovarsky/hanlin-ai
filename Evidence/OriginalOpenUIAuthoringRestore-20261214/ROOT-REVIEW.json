@@ -1,0 +1,298 @@
+{
+  "schema": "root-original-openui-authoring-source-review.v1",
+  "at": "2026-12-14T10:52:15Z",
+  "reviewer": "/root",
+  "author": "/root/miniapps_share",
+  "verdict": "CLEAR_SOURCE_ONLY_ORIGINAL_SIX_FILE_RESTORATION_CURRENT_TESTS_NOT_RUN",
+  "source": {
+    "git": "ec2cc64db9dcaed8df232e05ce925bb8e83aec66",
+    "bytes": 57929,
+    "sha256": "844004d6d5accee3b38f49fcd2f3e1bc7d17f5a21205798920257f4fc84d0466"
+  },
+  "authorReceipt": {
+    "git": "a836f5c59696aa41e51aa3868aa576decd55ca09",
+    "bytes": 8614,
+    "sha256": "e72b4bb528a782bd725624af59b1fe69c09c45dc1b2aa29e342edde05a814d51"
+  },
+  "readme": {
+    "git": "48df614ca9eb3f020ddc7e9ffbc1810379c25024",
+    "bytes": 6958,
+    "sha256": "56bd84396e4d129eb19b53a64d19ef0c8336d1247f733a3b98dd27a1c59b6bf9"
+  },
+  "mechanics": {
+    "git": "5c6ef7daa7f453f26d3aff32871cf1a956b7bae4",
+    "bytes": 120540,
+    "sha256": "40b7cb43d488b8be80ed10c0a829b6fcccc13c3c5c5dcd75be761ed682f2b4c5"
+  },
+  "patches": {
+    "git": "40f43d714ce1ab6f25da0c853e13c9702ebb4324",
+    "bytes": 50071,
+    "sha256": "d7f7465e1a87122ddddf6b40c177418b771c052f7ce66c1d619bf42844fc6a34"
+  },
+  "receiving": {
+    "commit": "5e6da3ad90df228e6c244751dab5b1aa118ed9a8",
+    "root": "ed155a459fd6020da8d947a929fbcefba9bdb79c",
+    "draftPR": 90,
+    "priorFiles": 99
+  },
+  "membership": {
+    "objects": 11,
+    "payloads": 10,
+    "payloadBytes": 435371,
+    "objectsBytes": 443985,
+    "allWholeUTF8GitSHA256Readback": true
+  },
+  "mechanical": {
+    "files": [
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "groups": 4,
+        "hunks": 3,
+        "added": 33,
+        "removed": 1,
+        "forward": true,
+        "reverse": true,
+        "unchangedNoFinalLF": false
+      },
+      {
+        "path": "Scripts/MiniApps/system-surfaces/package.json",
+        "groups": 2,
+        "hunks": 1,
+        "added": 2,
+        "removed": 2,
+        "forward": true,
+        "reverse": true,
+        "unchangedNoFinalLF": false
+      },
+      {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "groups": 1,
+        "hunks": 1,
+        "added": 9,
+        "removed": 0,
+        "forward": true,
+        "reverse": true,
+        "unchangedNoFinalLF": true
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "groups": 1,
+        "hunks": 1,
+        "added": 47,
+        "removed": 0,
+        "forward": true,
+        "reverse": true,
+        "unchangedNoFinalLF": false
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "groups": 1,
+        "hunks": 1,
+        "added": 70,
+        "removed": 0,
+        "forward": true,
+        "reverse": true,
+        "unchangedNoFinalLF": false
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "groups": 1,
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "forward": true,
+        "reverse": true,
+        "unchangedNoFinalLF": false
+      }
+    ],
+    "trees": [
+      {
+        "path": "Scripts/MiniApps/Tests",
+        "before": "cbdf02646ccf46503a9c8fe1ff750ac5359c6aaa",
+        "after": "8327492e11013a485c91c3027d993babbff99d93"
+      },
+      {
+        "path": "Scripts/MiniApps/system-surfaces",
+        "before": "15ddd97d0bfd5f548c5b9b789b31abc5ce441843",
+        "after": "9ef19b22111bbe0187457061fc8de4d02179e27b"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget",
+        "before": "376d20e96715a381ee2b9ca1c7136fc1ba9018e8",
+        "after": "011656fae7a70c032b5093695d1922c33b6bd663"
+      },
+      {
+        "path": "Scripts/MiniApps",
+        "before": "200503bb9eebd72bcc62785aa9715b4f9d65125c",
+        "after": "ca14da84dbd409c73aa7f47f5c9f37d50d3b5ccb"
+      },
+      {
+        "path": "Scripts",
+        "before": "2373473b9e1f92e75ddf5d989c1dc34d2c1c8a65",
+        "after": "2e44b312ca212b8ce25751f4338ae4b710412b66"
+      },
+      {
+        "path": "docs/miniapp-sdk",
+        "before": "11f99e5e2ac3aa26c8de4b7963973f5473ae7992",
+        "after": "686fa5728d750f740e47a1d817585acf2c429463"
+      },
+      {
+        "path": "docs",
+        "before": "89fbdc4ebd77418c923a0b2a6beba8c5bbc00369",
+        "after": "3e1a0f2ef0f12f8fe450f8e2d99ca52130529dc6"
+      },
+      {
+        "path": ".",
+        "before": "ed155a459fd6020da8d947a929fbcefba9bdb79c",
+        "after": "a879037d517d3d20fa3cc1afb682ee838ce92085"
+      }
+    ],
+    "groups": 10,
+    "hunks": 8,
+    "added": 162,
+    "removed": 4,
+    "noFinalLFHandling": "stage-sdk unchanged unterminated final line retained; LF-only verifier uses identical temporary terminal LF on both operands and removes exactly that LF before whole UTF8 equality, no source bytes changed."
+  },
+  "genuineDonor": {
+    "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c",
+    "tree": "41baca3165e223c07f46ab5c56e1c9a53afd74a3",
+    "actualTrees": 7,
+    "joinedOriginalProductFiles": 5,
+    "unneededHistoricalAPIReplacementExcluded": true,
+    "allTreeHashesRecomputed": true
+  },
+  "currentDependencyJoins": {
+    "packagesTree": "eb1c7d7daeeca5249c445d6e596c86575e87180b",
+    "recursiveTrees": [
+      {
+        "path": "Packages/HanlinPlatform",
+        "tree": "952dab594a5c9256bba6cfada023a1811233e568",
+        "directoryVectors": 70,
+        "rows": 838,
+        "allCurrentDependenciesJoined": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK",
+        "tree": "ccd161efdc8a7198ccc9871bbba6c7c552fcedcf",
+        "directoryVectors": 15,
+        "rows": 55,
+        "allCurrentDependenciesJoined": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK",
+        "tree": "3be6f02c1a591aea048fac1f141261ec430eedf7",
+        "directoryVectors": 141,
+        "rows": 818,
+        "allCurrentDependenciesJoined": true
+      }
+    ],
+    "originalAppendedTestsExact": true,
+    "current16PrefixExact": true,
+    "originalDocsSectionExact": true,
+    "onlyAPIProvenanceRowChanged": true,
+    "generatorAlgorithmUnchanged": true
+  },
+  "operativeFindings": [
+    "NativePresentationDefinition remains the existing public widget interface; optional widget discriminator preserves omitted legacy wire form. Separate OpenUIPresentationDefinition enters the same nativePresentations entrypoint map through NativePresentationDeclaration. No withdrawn PR62 interface replacement.",
+    "Current original Codable discriminator accepts omission/widget or explicit openUI and rejects null/unknown. Native fields constrain exact source/profile/result metadata. Existing package preparation requires appIntent for openUI, validates normalized source paths and keeps UTF8 program bytes verbatim.",
+    "Current rich descriptor only allows Share. Original profile resolver, original OpenUIBlock, original invocation-scoped store and exact UTF8 result-key selection remain the native consumers; no new runtime/renderer/catalog/store/capability.",
+    "Root read current adapter mount lease/renderer generation checks, original durable stageRich CAS, commitPendingChanges validatingFormRules and terminal confirmation/output-schema paths. All are unchanged, including cancellation terminal-winner behavior. Their current source is not new UI acceptance.",
+    "Original full 27819-byte test prefix and all16 methods remain exact. Three appended original test bodies match donor; diagnostics retain strict true/skipLibCheck false/noEmit true/ES2023/Bundler and real compiler imports. Five negative declaration values remain original. Current19 declared methods are not19 executed tests.",
+    "Original OpenUI documentation section and158-byte JSON example match donor. Unrelated Parameters JSON paragraph excluded; docs retain exact invocationID result retrieval and separate native qualification limits.",
+    "Unchanged generator whole19542B read. Its only consumption of declaration content for projected types is unchanged NativePresentationKind; source recorder requires exactly one new d.ts SHA row. Root whole JSON compare confirms all other globals43/objects25/methods125/sources46/bindings/provenance unchanged. This is source reasoning, not generator execution.",
+    "stage-sdk only appends nine original fingerprint paths. All nine actual current dependencies are joined through unchanged package subtrees; current schema/form/stale-callback/motion changes stay exact. Existing Expo artifacts cannot be credited as a rebuilt SDK with this changed fingerprint.",
+    "All6 body inverses,8 strict hunks and16 canonical before/after directory bodies verified. stage-sdk's existing non-LF-terminated EOF preserved exactly. Eight actual receiving directories and seven donor directories rehashed. No current source/runtime product body executed."
+  ],
+  "sourceReadSet": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "git": "e3ed79b8794c1de9e2e9b299f04d9a1181327bd5",
+      "bytes": 4572,
+      "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinWidgetPackagePreparation.swift",
+      "git": "21d376339d7b6ba6f142147a6804e5276b71ee08",
+      "bytes": 4903,
+      "sha256": "6637839b6451388dab90e702e67a1a5a7e8c8cecb88641f2b37e972b8f58ca12"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "git": "895f80c02a8bb24abce5f4cdfe12c9baceb8e0c8",
+      "bytes": 6479,
+      "sha256": "387351a7448edc20cb5becdd149dfb7e7c3ac269d0241233fea0cbc782603366"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "git": "b0ad267814890d693e43e531c5f2859bf1e34b5e",
+      "bytes": 40618,
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "git": "f5819ba25a41637f1427b00ba723179ef7ef0834",
+      "bytes": 11073,
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+      "git": "e4cd4eb0e9366f52363233d2a6fe705673e37c6f",
+      "bytes": 2668,
+      "sha256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "git": "4e76d5603d33c8de7dddc57797b9233af3bec857",
+      "bytes": 8946,
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICatalogs.swift",
+      "git": "0263ad36c36563fb13bf87d7a06bf4328edc4950",
+      "bytes": 6854,
+      "sha256": "0979303aa64d3c4f166c20b434be279748f4f21b34f57163d653c041af46f862"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "git": "1261bf4f0e7997b6acb90c02d05b58671807d137",
+      "bytes": 10031,
+      "sha256": "e0ddc3abfb9e41eab2cb47231241db19728c91010374fc5548866e0e0c95ba20"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "git": "346cd08b01ee0476514b442aadd1fd2f0d3da103",
+      "bytes": 19542,
+      "sha256": "165a69a9ce33412455f49f5805afd0ff12590b3c53b49b12931e21d22b2ded0c"
+    }
+  ],
+  "ownership": {
+    "main": "msg-30fd847de55a4a1e9432ab231a7288a6",
+    "core": "msg-909001b4a84044ef8effcb63ecff25cf",
+    "exactCurrentNONE": true,
+    "historicalAdoption": "UNKNOWN"
+  },
+  "preserve": {
+    "existingPRFiles": 99,
+    "packagesRoot": "eb1c7d7daeeca5249c445d6e596c86575e87180b",
+    "existingEvidenceRoot": "9a90048b6f473830caa5246a9bded643465051c8",
+    "bridgeInsert": "8cfb037614ae61303805bd4553d821a78afa13b5",
+    "bridgeLocale": "3012590cafa556107fe7ad830e39043b323d14cc",
+    "expoAuthoring": "b8532a494b2bcee1ebcc0d677875038cf58ff0e1",
+    "sdkConsumerPin": "6f3f6cd0a4ce92a7694e714c9dc8045354a1880d"
+  },
+  "currentAcceptance": {
+    "syntax": "NOT_RUN",
+    "generation": "NOT_RUN",
+    "freshness": "NOT_RUN",
+    "focusedTypeScript": "NOT_RUN",
+    "full19Tests": "NOT_RUN",
+    "stagedSDK": "NOT_RUN",
+    "nativeMetadataExecution": "NOT_RUN",
+    "editableShareUI": "NOT_RUN",
+    "realShortcuts": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "MainAdoption": "NOT_DONE",
+    "release": "NOT_DONE"
+  },
+  "historicalBoundary": "Donor four-pass record is historical only; no transfer to current6file/currentSDK/native candidate."
+}

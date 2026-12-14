@@ -1,0 +1,243 @@
+{
+  "schema": "hanlin-original-openui-share-authoring-restore-author-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "scope": "SOURCE_ONLY_ORIGINAL_SIX_FILE_RESTORATION_NO_CURRENT_EXECUTION",
+  "source": {
+    "git": "ec2cc64db9dcaed8df232e05ce925bb8e83aec66",
+    "bytes": 57929,
+    "sha256": "844004d6d5accee3b38f49fcd2f3e1bc7d17f5a21205798920257f4fc84d0466"
+  },
+  "README": {
+    "git": "48df614ca9eb3f020ddc7e9ffbc1810379c25024",
+    "bytes": 6958,
+    "sha256": "56bd84396e4d129eb19b53a64d19ef0c8336d1247f733a3b98dd27a1c59b6bf9"
+  },
+  "receiving": {
+    "commit": "5e6da3ad90df228e6c244751dab5b1aa118ed9a8",
+    "tree": "ed155a459fd6020da8d947a929fbcefba9bdb79c",
+    "parent": "14f3ae6752ffd4b6ac4ed1dedeb88b0d1e0e249a",
+    "pr": 90,
+    "branch": "fix/expo-resource-output-20261214-3be487f3",
+    "currentCommitAPI": {
+      "git": "e06cd53e5f20250c9b04844c7f09acc4f5623e3a",
+      "bytes": 1549,
+      "sha256": "94ac9999ad39c58bdf7eed5ce7e97b9474d84ee1ae7a991844ef558ea855f73d"
+    },
+    "scriptsTree": "2373473b9e1f92e75ddf5d989c1dc34d2c1c8a65",
+    "packagesTree": "eb1c7d7daeeca5249c445d6e596c86575e87180b",
+    "computedOnlyProductRoot": "a879037d517d3d20fa3cc1afb682ee838ce92085",
+    "candidateCommit": null
+  },
+  "donor": {
+    "commit": "916819b78b7db0754f0ec0e056ef19da2b28154c",
+    "tree": "41baca3165e223c07f46ab5c56e1c9a53afd74a3"
+  },
+  "members": [
+    {
+      "role": "types",
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "mode": "100644",
+      "git": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106"
+    },
+    {
+      "role": "package",
+      "path": "Scripts/MiniApps/system-surfaces/package.json",
+      "mode": "100644",
+      "git": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+      "bytes": 247,
+      "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada"
+    },
+    {
+      "role": "stage",
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "mode": "100644",
+      "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3"
+    },
+    {
+      "role": "fixture",
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "mode": "100644",
+      "git": "cfd1b74d05567b0c024c05404b939aade351f62d",
+      "bytes": 31705,
+      "sha256": "e6a7b951bfbf5f1e6ff7cc73ec342178d827c26463f326e9507d9d095d1f9dc4"
+    },
+    {
+      "role": "docs",
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "mode": "100644",
+      "git": "76593b5c5581706a9332093a7f8931dae4ba201a",
+      "bytes": 29195,
+      "sha256": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b"
+    },
+    {
+      "role": "provenance",
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "mode": "100644",
+      "git": "bf4cc26bf812f04877f270441e035fb357918d21",
+      "bytes": 101587,
+      "sha256": "ebbb2b0a60d2b795c3117a1f160a5896fa650168cc07bb266d63772c2d7ed276"
+    },
+    {
+      "role": "mechanics",
+      "git": "5c6ef7daa7f453f26d3aff32871cf1a956b7bae4",
+      "bytes": 120540,
+      "sha256": "40b7cb43d488b8be80ed10c0a829b6fcccc13c3c5c5dcd75be761ed682f2b4c5"
+    },
+    {
+      "role": "patches",
+      "git": "40f43d714ce1ab6f25da0c853e13c9702ebb4324",
+      "bytes": 50071,
+      "sha256": "d7f7465e1a87122ddddf6b40c177418b771c052f7ce66c1d619bf42844fc6a34"
+    },
+    {
+      "role": "README",
+      "git": "48df614ca9eb3f020ddc7e9ffbc1810379c25024",
+      "bytes": 6958,
+      "sha256": "56bd84396e4d129eb19b53a64d19ef0c8336d1247f733a3b98dd27a1c59b6bf9"
+    },
+    {
+      "role": "SOURCE",
+      "git": "ec2cc64db9dcaed8df232e05ce925bb8e83aec66",
+      "bytes": 57929,
+      "sha256": "844004d6d5accee3b38f49fcd2f3e1bc7d17f5a21205798920257f4fc84d0466"
+    }
+  ],
+  "memberCount": 10,
+  "payloadBytes": 435371,
+  "objectsIncludingThisAuthor": 11,
+  "freshWholeReadback": [
+    {
+      "role": "types",
+      "git": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+      "wholeReadback": true
+    },
+    {
+      "role": "package",
+      "git": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+      "bytes": 247,
+      "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada",
+      "wholeReadback": true
+    },
+    {
+      "role": "stage",
+      "git": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+      "wholeReadback": true
+    },
+    {
+      "role": "fixture",
+      "git": "cfd1b74d05567b0c024c05404b939aade351f62d",
+      "bytes": 31705,
+      "sha256": "e6a7b951bfbf5f1e6ff7cc73ec342178d827c26463f326e9507d9d095d1f9dc4",
+      "wholeReadback": true
+    },
+    {
+      "role": "docs",
+      "git": "76593b5c5581706a9332093a7f8931dae4ba201a",
+      "bytes": 29195,
+      "sha256": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b",
+      "wholeReadback": true
+    },
+    {
+      "role": "provenance",
+      "git": "bf4cc26bf812f04877f270441e035fb357918d21",
+      "bytes": 101587,
+      "sha256": "ebbb2b0a60d2b795c3117a1f160a5896fa650168cc07bb266d63772c2d7ed276",
+      "wholeReadback": true
+    },
+    {
+      "role": "mechanics",
+      "git": "5c6ef7daa7f453f26d3aff32871cf1a956b7bae4",
+      "bytes": 120540,
+      "sha256": "40b7cb43d488b8be80ed10c0a829b6fcccc13c3c5c5dcd75be761ed682f2b4c5",
+      "wholeReadback": true
+    },
+    {
+      "role": "patches",
+      "git": "40f43d714ce1ab6f25da0c853e13c9702ebb4324",
+      "bytes": 50071,
+      "sha256": "d7f7465e1a87122ddddf6b40c177418b771c052f7ce66c1d619bf42844fc6a34",
+      "wholeReadback": true
+    },
+    {
+      "role": "README",
+      "git": "48df614ca9eb3f020ddc7e9ffbc1810379c25024",
+      "bytes": 6958,
+      "sha256": "56bd84396e4d129eb19b53a64d19ef0c8336d1247f733a3b98dd27a1c59b6bf9",
+      "wholeReadback": true
+    },
+    {
+      "role": "SOURCE",
+      "git": "ec2cc64db9dcaed8df232e05ce925bb8e83aec66",
+      "bytes": 57929,
+      "sha256": "844004d6d5accee3b38f49fcd2f3e1bc7d17f5a21205798920257f4fc84d0466",
+      "wholeReadback": true
+    }
+  ],
+  "verification": {
+    "allSixForwardReverseUTF8": true,
+    "groups": 10,
+    "strictHunks": 8,
+    "addedLines": 162,
+    "removedLines": 4,
+    "currentDirectoryPairs": 8,
+    "current16FixtureCompletePrefix": true,
+    "originalThreeMethodsExact": true,
+    "final19MethodNamesUnique": true,
+    "currentAPIInventory": [
+      43,
+      25,
+      125
+    ],
+    "allOtherCurrentAPIJSONExact": true,
+    "originalNativePresentationInterfacePreserved": true,
+    "currentGeneratorAndOriginalAPINotModified": true,
+    "allNineCurrentFingerprintBodiesRetained": true
+  },
+  "ownershipAtAuthorSeal": {
+    "root": "Sole current integration and independent source reviewer; final review pending.",
+    "localSourceLane": "Exact NONE; ownership only.",
+    "localPresentationLane": "Exact NONE; ownership only.",
+    "main": {
+      "attributedBy": "/root",
+      "messageID": "msg-30fd847de55a4a1e9432ab231a7288a6",
+      "receivedUTC": "2026-12-14T10:38:29Z",
+      "scope": "Only the six named 916819 OpenUI hunks",
+      "disposition": "A/UI Root/B/C current NONE; no held adopted successor; historical adoption UNKNOWN; no semantic or execution grant."
+    },
+    "core": {
+      "query": "msg-f39faf1343d94df583b588ab81f3a990",
+      "status": "PENDING"
+    },
+    "sourcePendingFields": "Creation-time historical fields remain unchanged; this ownership record is additive."
+  },
+  "actualCurrent": {
+    "syntax": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "freshness": "NOT_RUN",
+    "targetedTypeScript": "NOT_RUN",
+    "whole19Fixture": "NOT_RUN",
+    "SDKStage": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "preservedHistoricalBoundary": "The donor's 4 PASS / 0 FAIL / 0 SKIP and old 41/24/118 generator receipt are historical only; they do not qualify the present source.",
+  "noFurtherAuthorCorrectionPending": true,
+  "actionsPerformed": "Read-only connector source/task/tree reads; in-analysis exact byte/hash/tree/inverse verification; private immutable Git blob publication and complete readback.",
+  "actionsNotPerformed": [
+    "Host or toolchain probe",
+    "Source or test execution",
+    "Generator invocation",
+    "SDK distribution staging",
+    "Native build, simulator or device entry",
+    "Commit, ref, PR or workflow dispatch",
+    "External ownership message"
+  ]
+}
