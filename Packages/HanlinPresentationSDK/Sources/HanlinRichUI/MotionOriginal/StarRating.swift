@@ -10,6 +10,7 @@ public struct StarRating: View {
     private let size: CGFloat
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isEnabled) private var isEnabled
 
     /// - Parameters:
     ///   - rating: The number of filled stars, 0…maximum.
@@ -34,6 +35,7 @@ public struct StarRating: View {
         .accessibilityLabel("Rating")
         .accessibilityValue("\(rating) of \(maximum)")
         .accessibilityAdjustableAction { direction in
+            guard isEnabled else { return }
             switch direction {
             case .increment: rating = min(maximum, rating + 1)
             case .decrement: rating = max(0, rating - 1)
@@ -63,7 +65,10 @@ public struct StarRating: View {
                 }
             }
             .contentShape(Rectangle())
-            .onTapGesture { rating = index }
+            .onTapGesture {
+                guard isEnabled else { return }
+                rating = index
+            }
     }
 }
 

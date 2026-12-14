@@ -299,6 +299,45 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test func publicStarRatingHonorsInheritedDisabledStateForAdjustments() async throws {
+        var rating = 2
+        var writes: [Int] = []
+        func content(parentDisabled: Bool) -> some View {
+            VStack {
+                StarRating(rating: Binding(get: { rating }, set: {
+                    rating = $0
+                    writes.append($0)
+                }), maximum: 5)
+                .environment(\.accessibilityReduceMotion, true)
+                .accessibilityIdentifier(parentDisabled ? "original-rating-disabled" : "original-rating-enabled")
+            }
+            .disabled(parentDisabled)
+        }
+        try await withHost(content(parentDisabled: false)) { host in
+            for parentDisabled in [false, true, false] {
+                host.rootView = content(parentDisabled: parentDisabled)
+                host.view.layoutIfNeeded()
+                let identifier = parentDisabled ? "original-rating-disabled" : "original-rating-enabled"
+                try await eventually {
+                    guard let control = findGalleryElement(identifier: identifier, in: host.view) else { return false }
+                    return control.accessibilityLabel == "Rating" &&
+                        control.accessibilityValue == "2 of 5" &&
+                        control.accessibilityTraits.contains(.adjustable)
+                }
+                let control = try #require(findGalleryElement(identifier: identifier, in: host.view))
+                let previousWrites = writes
+                // Exercise the original public AX actions on the same rendered control.
+                control.accessibilityIncrement()
+                #expect(rating == (parentDisabled ? 2 : 3))
+                #expect(writes == (parentDisabled ? previousWrites : previousWrites + [3]))
+                control.accessibilityDecrement()
+                #expect(rating == 2)
+                #expect(writes == (parentDisabled ? previousWrites : previousWrites + [3, 2]))
+            }
+        }
+        #expect(writes == [3, 2, 3, 2])
+    }
+
     @Test func publicMorphingTextRetainsSelectionAcrossWordListShrink() async throws {
         let firstWords = ["First word", "Second word", "Chosen third word"]
         let remainingWords = ["Remaining word"]
