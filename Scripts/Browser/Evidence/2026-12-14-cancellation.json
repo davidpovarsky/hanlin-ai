@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "utcDate": "2026-12-14",
+  "scope": "Original Core03 cancellation envelope joins the existing page adapter's single active invocation. No production Host/transport integration.",
+  "baseCommit": "9cbdc19068afc087171bce94bba8b75fe533e5f2",
+  "sourceHashes": {
+    "adapterSHA256": "56eb501f67e365f5a77cf8794402ac9f43de94816fbf40e6f935591f32021369",
+    "cancellationTestsSHA256": "4579f47057a446adb055cf245b57f96b9d08bff9581ad1a861616bb604967a9f",
+    "readmeSHA256": "24d2b2b020513d47f56301777c8dcbb96239dab1fee40bffcc85374e2926545c",
+    "testLogSHA256": "f0075a64567b95f1e1114bc7867153f8cf91f0bda2590ae83ff2b4686462f276"
+  },
+  "contract": {
+    "commit": "acd21025e56c6404302dbb18df561605a6c97e06",
+    "blob": "9c649a557729a6e724ae34321ff1747672f378fc",
+    "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinBrowserContracts.swift",
+    "originalContractTestsCommit": "0abf247fceaa912123e13f018536ed7ee1fefabe",
+    "type": "HanlinBrowserCancellationRequest",
+    "schemaVersion": 1,
+    "keys": [
+      "schemaVersion",
+      "id",
+      "scope",
+      "actionRequestID"
+    ],
+    "authority": "Intent/correlation only; original trusted Host remains the caller and authority."
+  },
+  "originalHostSourceRead": {
+    "commit": "3ef963d26b718128738a3d13817b4ca29a5dcf74",
+    "dispatcher": {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift",
+      "blob": "9e87beee3ab3983f0cdbcb09db06424375dd15b4",
+      "existingEntryPoints": [
+        "isReserved",
+        "cancelAndDrain",
+        "drainOriginalWorkers"
+      ]
+    },
+    "integration": {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+      "blob": "a43fab2862f70897a69372cd6a1eb103dd70723d",
+      "existingEntryPoints": [
+        "HanlinHostIntegration.cancel",
+        "HanlinHostCancellationDrainSource.drainCancelledInvocation"
+      ]
+    },
+    "appHost": {
+      "path": "AI_HLY/Downstream/ChatCore/HanlinAppHostIntegration.swift",
+      "blob": "0803fab76cfed42207ab792e3b4e5f366607021a"
+    },
+    "appAdapter": {
+      "path": "AI_HLY/Downstream/AgentSkills/HanlinAISDKToolAdapter.swift",
+      "blob": "7ad268fa3e96e2b58947e0d73602229f3aa47b84"
+    },
+    "toolBridge": {
+      "path": "AI_HLY/Downstream/MCP/ToolIntegration/AssistantToolBridge.swift",
+      "blob": "0bceb553557451588cf9546518a903828d9ccb8e"
+    },
+    "finding": "The original reservation and cancellation/drain owners already exist. The inspected source/task map does not establish a live registered Browser descriptor/transport/current document producer. No whole-repository absence is inferred; these original paths were not changed."
+  },
+  "semantics": {
+    "scopeBinding": "Full original scope plus actionRequestID, before any Host cancellation; UUID case equivalent only; other strings byte exact; optional null equals omitted.",
+    "activeOperationOnly": true,
+    "initialRefusalHasCancellationTarget": false,
+    "newTransportOrRegistry": false,
+    "cancelOnce": true,
+    "joinOriginalWorkAndCancellation": true,
+    "newAcknowledgementWire": false,
+    "failedDrain": {
+      "cancelError": "unresolvedWrite",
+      "executeFailure": "unresolvedWrite",
+      "dispatchedEffect": "uncertain",
+      "instanceReuse": "FENCED",
+      "hostResourcesClosedOrReplaced": false
+    },
+    "finalInputClosure": "Join work and retired-handle disposal; synchronously detach target/timer/AbortSignal listener; await final cancellation promise; classify failure; release active invocation and admitted cancellation callers."
+  },
+  "tests": {
+    "status": "PASS_FOCUSED_SOURCE_ONLY",
+    "command": "node --test Scripts/Browser/Tests/cancellation-adapter.test.mjs",
+    "node": "v24.24.0",
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMilliseconds": 376.795771,
+    "log": "cancellation-tests.txt",
+    "coverage": [
+      "current original action and delayed drain",
+      "all scope identity fields and foreign action ID",
+      "Swift UUID and optional nil identity",
+      "repeated cancellation deduplication",
+      "late cancellation cannot follow a new invocation",
+      "initial scope refusal",
+      "revoked-scope cancellation without execution authority",
+      "malformed/oversized/ambiguous/future input",
+      "failed drain reported to both APIs and reuse fenced",
+      "cancellation during delayed handle disposal waits for the final delayed Host drain"
+    ]
+  },
+  "baselineEvidenceReuse": {
+    "commit": "9cbdc19068afc087171bce94bba8b75fe533e5f2",
+    "sourceTestPass": 25,
+    "macFixturePass": 9,
+    "rerun": false,
+    "reason": "Only the typed cancellation seam and failed-drain handling changed. Original action dispatch, fixture, runner, dependency pins and baseline tests remain unchanged; the new focused tests cover the changed branches. Prior results remain historical evidence at their exact original source hashes, not a runtime proof of the new seam.",
+    "unchangedHashes": {
+      "pageAdapterTests": "e5573f324d66d8b10588d61a6b969e0afe91f4bb4e388aae065a51a8a997dab7",
+      "fixture": "bcc82e7731c1bf0075279ef03fd647e27f05a261371fadd6fa34b4fbc4760ed4",
+      "runner": "ba95774a2499e780d17d2a2640eb6d469b9d2687653dff98bb4d53d30b7f3d44",
+      "baselineValidation": "11a9b65e73e1ed28795a93e07096ee33673abf7f0909dbb31c12a11e9796f263",
+      "baselineUnitLog": "3f8d08f59086fba9687b9a433c5daa9318c851d6f3d5d19fe2ca9ecf81c2ebc8",
+      "acceptedMacPilot": "77d5a286136f1ac814fbd29839990289d67338eb1ca3622562f90a79961d5d63"
+    }
+  },
+  "acceptance": {
+    "originalSwiftHostSeam": "NOT_INTEGRATED",
+    "linuxSandbox": "BLOCKED",
+    "macDistributionSigning": "OPEN",
+    "newBrowserOrMacRun": "NOT_RUN",
+    "nativeAndPhysical": "NOT_RUN",
+    "productionAcceptance": "OPEN"
+  }
+}

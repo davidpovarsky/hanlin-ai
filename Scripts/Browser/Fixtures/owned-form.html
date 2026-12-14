@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Hanlin owned Browser fixture</title>
+<main>
+    <h1>Owned fixture · בדיקה מקומית</h1>
+    <p>This page is supplied entirely by the test. It has no external resources.</p>
+    <form id="fixture-form">
+        <label for="fixture-name">Display name</label>
+        <input id="fixture-name" name="display-name" type="text" autocomplete="off">
+        <button type="submit">Save locally</button>
+    </form>
+    <p role="status" aria-live="polite">Not saved</p>
+    <section data-hanlin-sensitive>
+        <label for="fixture-password">Password</label>
+        <input id="fixture-password" type="password" value="SYNTHETIC_ONLY_PASSWORD">
+        <textarea>SYNTHETIC_ONLY_TEXTAREA</textarea>
+    </section>
+    <input type="text" name="api-key" value="SYNTHETIC_ONLY_API_KEY" aria-label="API key">
+    <input type="text" autocomplete="one-time-code" value="SYNTHETIC_ONLY_OTP" aria-label="One time code">
+    <button type="button">Sensitive child <span data-hanlin-sensitive>SYNTHETIC_ONLY_NESTED</span></button>
+    <label for="sensitive-label">Associated <span data-hanlin-sensitive>SYNTHETIC_ONLY_LABEL</span></label>
+    <input id="sensitive-label" type="text">
+    <a href="/second">Second owned page</a>
+</main>
+<script>
+    let savedCount = 0;
+    document.querySelector('#fixture-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        savedCount++;
+        document.querySelector('[role=status]').textContent = 'Saved locally ' + savedCount + ': '
+            + document.querySelector('#fixture-name').value;
+    });
+</script>
+</html>
