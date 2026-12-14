@@ -1,0 +1,351 @@
+{
+  "schema": "hanlin-original-openui-temporary-boundary-materialized-source-v1",
+  "title": "Separate setup TMPDIR from the original OpenUI product temporary namespace",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "MATERIALIZED_EXACT_REVIEWED_SOURCE_ONLY_ROOT_INDEPENDENT_REVIEW_PENDING",
+  "authoringRole": {
+    "materializer": "/root/presentation_sdk",
+    "findingAuthor": "/root/shortcuts_source",
+    "independentPublicationReviewerAndIntegrator": "/root",
+    "authorization": "Root authorized publishing the exact independently reproduced ed0a/4d7 bodies and reversible evidence only. No new semantic change or execution."
+  },
+  "readme": {
+    "problem": "Run 49351001543 failed the original pre-product assertion because ROOT/tmp was nonempty after setup. All ten recorded setup/qualification commands returned zero, but neither original product command began.",
+    "exactChange": "Setup and qualification children receive TMPDIR=ROOT/npm-cache, a private directory the original controller already creates. Immediately before the unchanged pre-product empty-temp assertion, one assignment restores TMPDIR=ROOT/tmp. Both product commands retain their original temporary directory and both emptiness guards remain exact.",
+    "scope": "The standalone controller is the exact embedded controller body. The workflow replaces only these two top-level sites. No new directory, cleanup, helper, version, cap, source input, command, case or fixture is introduced.",
+    "causeLimit": "Matching-version npm and Node primary source supports compile-cache creation under the setup TMPDIR as an explanation. Actual leftover names, types, contents and the first writer were not captured; that mechanism remains an inference.",
+    "acceptance": "This publication does not change the old failed result. Corrected syntax, workflow execution, the four selected cases, other tests and native acceptance remain NOT_RUN."
+  },
+  "authorities": {
+    "originalFinding": {
+      "git": "d291422085271359b3746a0d530b2d93ceed8048",
+      "bytes": 45352,
+      "sha256": "f8d51d26834a2d8b8ef5700539370ee8a48c9ecdd92ff95f7b6204f5ef103f33"
+    },
+    "independentPrepublicationPeer": {
+      "git": "d2e17eb3e7fa9b301357e19974251a9847c42238",
+      "bytes": 29595,
+      "sha256": "b0ab2f9df678a4c8b3f2df66b37ed95603b8984540c98db8e0b5bb7f6795942f"
+    },
+    "peerChronology": "d2e17 independently reproduced these exact candidate identities before executable blobs were positively retrievable. It remains prepublication evidence. The same agent now performs authorized exact materialization; Root provides the independent publication/integration review.",
+    "originalController": {
+      "git": "a1811853ff053423797de1c4be80c572c1559502",
+      "bytes": 41941,
+      "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+    },
+    "originalWorkflow": {
+      "git": "14087e4bf36008a914973d56cfa7d27586449597",
+      "bytes": 100048,
+      "sha256": "ecb652bb1eceda7e7930272941d0b39962f738f51447b509d5d4a745e415e312"
+    },
+    "unchangedInput": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+      "bytes": 56941,
+      "sha256": "e3c96a700bfab16e0aed945ca9bd33f9a02c17a1e714f729578c140ab94f655a"
+    },
+    "unchangedInstalledManifest": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "e131940125fda192906334dc43bf54a060b65e19",
+      "bytes": 43346,
+      "sha256": "dd4865919cd14e3a8eab3486578bdf912a41aebc80383758642fe3b9bfce3757"
+    },
+    "originalWorkflowPath": ".github/workflows/build-runtime-bundle.yml",
+    "observedOldDriverCommit": "075a8eea64fb25a00577c46eac56accbdd831eb7",
+    "originalProductSourceCommit": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "originalProductSourceTree": "b81e38e6101338c34fb06da35c63d669f44d9979"
+  },
+  "members": [
+    {
+      "role": "controller",
+      "git": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+      "bytes": 41978,
+      "sha256": "46675d43d31df888d205be22edcc17a9776d12208b4e5cd200c2c89ba8215398",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "workflow",
+      "git": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+      "bytes": 100095,
+      "sha256": "71b6e2d28c9956be704b5de55416f7f7dbe4342a444dc9f90b7017b393b8b051",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "git": "3beb66dedf6d69439f04070425f2ee4cbba2e3ee",
+      "bytes": 2015,
+      "sha256": "1a45154aa0bd212f281c3a4a9b7f71babd5a5e35fd8aca984a6f222f96368898",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "mechanics",
+      "git": "a4f1923bf6269b1575f023501201116f7fb27689",
+      "bytes": 52064,
+      "sha256": "591c8ba5e50ac8bfd1f40dc299b052a508d9defa8b5f8ee6f9126ae0c117beaa",
+      "wholeReadbackExact": true
+    }
+  ],
+  "exactSourceDelta": {
+    "controller": {
+      "before": {
+        "git": "a1811853ff053423797de1c4be80c572c1559502",
+        "bytes": 41941,
+        "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+      },
+      "after": {
+        "git": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+        "bytes": 41978,
+        "sha256": "46675d43d31df888d205be22edcc17a9776d12208b4e5cd200c2c89ba8215398"
+      },
+      "deltaBytes": 37,
+      "groups": 2,
+      "strictHunks": 2,
+      "addedLines": 2,
+      "removedLines": 1,
+      "unchangedOriginalBytes": 41661
+    },
+    "workflow": {
+      "before": {
+        "git": "14087e4bf36008a914973d56cfa7d27586449597",
+        "bytes": 100048,
+        "sha256": "ecb652bb1eceda7e7930272941d0b39962f738f51447b509d5d4a745e415e312"
+      },
+      "after": {
+        "git": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+        "bytes": 100095,
+        "sha256": "71b6e2d28c9956be704b5de55416f7f7dbe4342a444dc9f90b7017b393b8b051"
+      },
+      "deltaBytes": 47,
+      "groups": 2,
+      "strictHunks": 2,
+      "addedLines": 2,
+      "removedLines": 1,
+      "unchangedOriginalBytes": 99758
+    },
+    "patchPublication": "The workflow strict patch is a separate published blob. The complete standalone-controller strict patch is embedded in mechanics, identified by its raw text hash, with no separate-blob publication claim.",
+    "fullForwardInverseVerified": true,
+    "workflowEmbedding": {
+      "indentSpaces": 10,
+      "characterOffset": 34685,
+      "byteOffset": 34719,
+      "controllerFirstWorkflowLine": 800,
+      "prefix": {
+        "git": "64a0c557d56eb4f421dbc414d95f69e7d4dc17f6",
+        "bytes": 34719,
+        "sha256": "e656d740ed1cf9b1dd1318d25666ca334362fd1aa02e9b8473203b40bf7730de"
+      },
+      "suffix": {
+        "git": "464b280b2e75b746aba642cf6545e3943d572f7e",
+        "bytes": 17608,
+        "sha256": "143a58e18647cf68c14a7817502139aa903a8c81c9e2f52bc173055b7db32a0f"
+      },
+      "outsideControllerBytes": 52327
+    },
+    "definitionPreservation": {
+      "count": 30,
+      "recordedExtentBytes": 22150,
+      "trimmedFunctionBodyBytes": 22119,
+      "separatorLFBytes": 31,
+      "allExact": true,
+      "completeOriginalBodiesAndIdentities": "Embedded in mechanics."
+    },
+    "unchangedGuardLoci": [
+      {
+        "git": "7b26f0538674fe4b10c9c003a281fc74678f61c5",
+        "bytes": 100,
+        "sha256": "0eb8f277db877407f760ccc0e7c53276aadd6f7a04b75ca502261f1681480e1f",
+        "text": " assert not any((ROOT/\"tmp\").iterdir()),\"original temporary namespace is not empty before commands\"\n",
+        "controller": {
+          "beforeLine": 477,
+          "afterLine": 478
+        },
+        "workflow": {
+          "beforeLine": 1276,
+          "afterLine": 1277
+        }
+      },
+      {
+        "git": "29375a8e112ebd047b328b4a11030c1a83d7b6fa",
+        "bytes": 85,
+        "sha256": "f5e6e4204f9de78535b784c7ecbd82176deebc8dbb825d9779c199c3fe630e25",
+        "text": "  assert not any((ROOT/\"tmp\").iterdir()),\"original command temporary outputs remain\"\n",
+        "controller": {
+          "beforeLine": 486,
+          "afterLine": 487
+        },
+        "workflow": {
+          "beforeLine": 1285,
+          "afterLine": 1286
+        }
+      }
+    ]
+  },
+  "preservedControls": {
+    "limits": {
+      "Node": "24.22.0",
+      "Python": "3.12.3",
+      "compiler": "typescript6.0.3 through the exact original alias/installed manifest",
+      "wholeSeconds": 600,
+      "closureReserveSeconds": 15,
+      "sampledControllerFamilyRSSBytes": 536870912,
+      "incrementalOwnedAllocationBytes": 134217728,
+      "receiptReserveBytes": 8388608,
+      "dependencyInstallSeconds": 180,
+      "productCommandSeconds": [
+        300,
+        300
+      ],
+      "stdoutDefaultBytes": 4194304,
+      "indexBytes": 8388608,
+      "runningRAMFloorBytes": 2684354560,
+      "entryRAMIncludingOwnBoundBytes": 3221225472,
+      "runningDiskFloorBytes": 2281701376,
+      "entryDiskIncludingOwnNEWBytes": 2415919104,
+      "sourceRows": 63,
+      "compilerRows": 149,
+      "commands": 2,
+      "selectedCases": 4,
+      "unselectedCases": 15
+    },
+    "originalCommands": [
+      {
+        "name": "original-freshness",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "--check"
+        ],
+        "seconds": 300,
+        "role": "original-producer",
+        "allowedWrites": []
+      },
+      {
+        "name": "original-openui-four",
+        "argv": [
+          "/usr/local/bin/node",
+          "--test",
+          "--test-name-pattern",
+          "OpenUI|generated API inventory",
+          "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+        ],
+        "seconds": 300,
+        "role": "original-fixture",
+        "allowedWrites": []
+      }
+    ],
+    "allocationAccounting": "The original whole-owned-ROOT calculation remains unchanged. Setup cache stays within the existing 128 MiB incremental bound and 8 MiB receipt reserve.",
+    "boundaries": [
+      "All original environment override refusals remain.",
+      "All 30 original function extents remain exact.",
+      "Original source63, compiler149, process-family, tool, stream, closure and lock predicates remain.",
+      "The input JSON and both product argv arrays remain byte-exact.",
+      "No Node/Python/npm/compiler version changes.",
+      "The selected four-case and unselected fifteen-case scope remains unchanged.",
+      "No cleanup or guard weakening."
+    ]
+  },
+  "actualFailurePreserved": {
+    "runID": 49351001543,
+    "attempt": 1,
+    "jobID": 151872318949,
+    "rawReceipt": {
+      "git": "026662fa14477355d2bfc2c279e4ade95d98db8b",
+      "bytes": 275572,
+      "sha256": "adab41a27515af8947bc3d817f5f47a3f214882fbceb698bcc5648ea91064c9c"
+    },
+    "fullJobLog": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "6ba02a0b926567ca8730db0e2db9664da32eeb56",
+      "bytes": 95642,
+      "sha256": "cea3590a749222a2c40c95058469b9b4472d0fd307f5bdabee886c3589751bd0"
+    },
+    "status": "FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_OPENUI_SERVICES",
+    "error": "AssertionError: original temporary namespace is not empty before commands",
+    "setupCommandsReturnedZero": 10,
+    "productCommandsEntered": 0,
+    "selectedCases": 4,
+    "selectedCasesStatus": "NOT_RUN",
+    "unselectedCases": 15,
+    "unselectedCasesStatus": "NOT_RUN",
+    "nativeStatus": "NOT_RUN",
+    "actualLeftoverEntryNames": null,
+    "actualLeftoverEntryTypeOrContent": null,
+    "actualFirstWriter": null,
+    "acquisition": {
+      "artifactID": 16789916233,
+      "zip": {
+        "bytes": 7880358,
+        "git": "97b36afcc1a759047ac9cd9ea5541bed156d12fe",
+        "sha256": "c58d4feca14b9f12ac5b33632b0283d3c721e211b7b7821996076adca16abf05"
+      },
+      "reportedMembers": 24,
+      "reportedLogicalBytes": 7876528,
+      "rootReportedDownloadRequests": 2,
+      "rootSuccessfulByteCopies": 1,
+      "firstSignedURI": "Expired; no successful first materialization.",
+      "sameArtifact": true,
+      "attribution": "Root's acquisition chronology, as retained by the finding and prepublication peer. This materialization task performs no artifact download or local binary re-read.",
+      "archiveCoverage": "ROOT/evidence only. Actual ROOT/tmp entries and npm-cache contents were not uploaded."
+    }
+  },
+  "primarySourceInference": {
+    "classification": "Source-supported explanation; not forensic proof of the actual leftover or installed npm library bytes.",
+    "npm": {
+      "repository": "npm/cli",
+      "ref": "v11.19.1",
+      "path": "lib/cli.js",
+      "git": "00b4fc0bd7fb72c9c2f9717a62755b01e110b3ff",
+      "url": "https://github.com/npm/cli/blob/v11.19.1/lib/cli.js",
+      "fact": "Calls enableCompileCache without a directory when available."
+    },
+    "nodeModule": {
+      "repository": "nodejs/node",
+      "ref": "v24.22.0",
+      "path": "doc/api/module.md",
+      "git": "91b3631883021274ab6c7e1eb947ebd776c7c97e",
+      "url": "https://github.com/nodejs/node/blob/v24.22.0/doc/api/module.md",
+      "fact": "The default compile-cache location uses os.tmpdir when no directory/override is selected."
+    },
+    "nodeOS": {
+      "repository": "nodejs/node",
+      "ref": "v24.22.0",
+      "path": "doc/api/os.md",
+      "git": "a2592a2f20cc9dd9fc657a14ac45af5fdc191a9f",
+      "url": "https://github.com/nodejs/node/blob/v24.22.0/doc/api/os.md",
+      "fact": "On non-Windows platforms TMPDIR takes precedence over TMP and TEMP."
+    },
+    "installedLibraryByteAttestation": false,
+    "actualNODE_DISABLE_COMPILE_CACHE": "Not recorded; no presence/absence inference or new flag."
+  },
+  "publicationAndNextStep": {
+    "publishedOnly": "Four payload Git blobs plus this SOURCE and a separate AUTHOR. No branch, ref, tree, commit, PR or workflow dispatch is changed by this task.",
+    "fourPayloadWholeReadback": {
+      "roles": [
+        "controller",
+        "workflow",
+        "patch",
+        "mechanics"
+      ],
+      "bytes": 196152,
+      "complete": true
+    },
+    "receivingHead": null,
+    "currentRefClaim": false,
+    "independentRootReview": "PENDING at creation; Root should replay exact prior/candidate identities and strict inverses, then compose onto its freshly verified receiving workflow and add current owner coordination.",
+    "correctedSyntax": "NOT_RUN",
+    "correctedControllerExecution": "NOT_RUN",
+    "correctedWorkflowRun": "NOT_RUN",
+    "currentCapacityOrWindow": "NOT_OBSERVED_OR_GRANTED",
+    "scopeCounters": {
+      "hostCalls": 0,
+      "artifactPayloadGETs": 0,
+      "workflowDispatchPOSTs": 0,
+      "sourceBodyExecutions": 0,
+      "tests": 0,
+      "refs": 0,
+      "trees": 0,
+      "commits": 0,
+      "cleanupOperations": 0
+    }
+  }
+}

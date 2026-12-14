@@ -1,0 +1,700 @@
+{
+  "schema": "hanlin-openui-setup-temporary-boundary-materialization-mechanics-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "role": "Exact immutable materialization of the independently reproduced proposal; no new source design or execution.",
+  "authority": {
+    "finding": {
+      "git": "d291422085271359b3746a0d530b2d93ceed8048",
+      "bytes": 45352,
+      "sha256": "f8d51d26834a2d8b8ef5700539370ee8a48c9ecdd92ff95f7b6204f5ef103f33"
+    },
+    "prepublicationIndependentPeer": {
+      "git": "d2e17eb3e7fa9b301357e19974251a9847c42238",
+      "bytes": 29595,
+      "sha256": "b0ab2f9df678a4c8b3f2df66b37ed95603b8984540c98db8e0b5bb7f6795942f"
+    }
+  },
+  "representation": {
+    "textEncoding": "UTF-8",
+    "gitIdentity": "Git blob SHA-1 over exact raw UTF-8 bytes, with the blob size header",
+    "sha256": "SHA-256 of exact raw UTF-8 bytes",
+    "characterOffsets": "JavaScript UTF-16 string positions; byteOffset is separately computed over the complete UTF-8 prefix",
+    "literalGroups": "Apply in listed sequence at recorded characterOffset and require exact before bytes; reverse in opposite order using exact after bytes. The empty before string is an insertion at its fixed recorded offset.",
+    "definitionExtents": "Complete original definition extents include the explicitly counted separator LF bytes. 30 extents total 22,150 B, comprising 22,119 B of trimmed definition bodies and 31 B of separator LF."
+  },
+  "controller": {
+    "before": {
+      "git": "a1811853ff053423797de1c4be80c572c1559502",
+      "bytes": 41941,
+      "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+    },
+    "after": {
+      "git": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+      "bytes": 41978,
+      "sha256": "46675d43d31df888d205be22edcc17a9776d12208b4e5cd200c2c89ba8215398"
+    },
+    "deltaBytes": 37,
+    "completeForwardInverseGroups": [
+      {
+        "label": "Owned setup commands use the already-created npm-cache temporary namespace",
+        "characterOffset": 31072,
+        "byteOffset": 31072,
+        "before": " env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"tmp\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n",
+        "after": " env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"npm-cache\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n",
+        "parent": {
+          "git": "a1811853ff053423797de1c4be80c572c1559502",
+          "bytes": 41941,
+          "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+        },
+        "postimage": {
+          "git": "dd8194a5b782b0428423c64d0aba74e763015239",
+          "bytes": 41947,
+          "sha256": "6f58d5dc8eda03d7d8c81af21a2b8bd45cd5d12dd067eb81b8485cda644f49c8"
+        }
+      },
+      {
+        "label": "Restore the original product TMPDIR immediately before the unchanged admission guard",
+        "characterOffset": 35365,
+        "byteOffset": 35365,
+        "before": "",
+        "after": " env[\"TMPDIR\"]=str(ROOT/\"tmp\")\n",
+        "parent": {
+          "git": "dd8194a5b782b0428423c64d0aba74e763015239",
+          "bytes": 41947,
+          "sha256": "6f58d5dc8eda03d7d8c81af21a2b8bd45cd5d12dd067eb81b8485cda644f49c8"
+        },
+        "postimage": {
+          "git": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+          "bytes": 41978,
+          "sha256": "46675d43d31df888d205be22edcc17a9776d12208b4e5cd200c2c89ba8215398"
+        }
+      }
+    ],
+    "strictPatch": {
+      "identity": {
+        "git": "0c9180d23f6dc2a0d4909e09275653c7706d91ef",
+        "bytes": 1839,
+        "sha256": "a2cfee23fc9206e08dc553cd89fea475a6c345121ee70e69f3ca31083168699b"
+      },
+      "completeText": "--- a/hosted-original-openui-controller.py\n+++ b/hosted-original-openui-controller.py\n@@ -423,7 +423,7 @@\n  r[\"originalCaseAcceptance\"]=\"NOT_RUN\";r[\"originalCommandsAttempted\"]=False\n  for key in audit[\"environmentRefusals\"]:assert not env.get(key),\"unqualified environment override: \"+key\n  assert not any(v for k,v in env.items() if k.startswith(\"GIT_TRACE\") or k==\"GIT_CURL_VERBOSE\")\n- env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"tmp\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n+ env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"npm-cache\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n  NODE=pathlib.Path(shutil.which(\"node\"));GIT=pathlib.Path(shutil.which(\"git\"));NPM=pathlib.Path(shutil.which(\"npm\"));PYTHON=pathlib.Path(sys.executable)\n  for p in (NODE,PYTHON,GIT,NPM):\n   resolved=p.resolve();s=resolved.stat();assert stat.S_ISREG(s.st_mode) and 0<s.st_size<=256*MiB\n@@ -474,7 +474,8 @@\n   [\"/usr/local/bin/node\",\"Scripts/MiniApps/generate-scriptwidget-service-types.mjs\",\"--check\"],\n   [\"/usr/local/bin/node\",\"--test\",\"--test-name-pattern\",\"OpenUI|generated API inventory\",\"Scripts/MiniApps/Tests/scriptwidget-services.test.mjs\"]]\n  env[\"HANLIN_AUTHORING_TYPESCRIPT\"]=(COMPILER/\"node_modules/@typescript/old/lib/typescript.js\").as_uri()\n+ env[\"TMPDIR\"]=str(ROOT/\"tmp\")\n  assert not any((ROOT/\"tmp\").iterdir()),\"original temporary namespace is not empty before commands\"\n  for command in inputs[\"commands\"]:\n   current=None\n   argv=[str(NODE),*command[\"argv\"][1:]]\n",
+      "publication": "Embedded complete patch; its text identity is not a separately published-blob claim."
+    },
+    "strictReplay": {
+      "hunks": 2,
+      "addedLines": 2,
+      "removedLines": 1,
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    "wholeUnchangedSpans": [
+      {
+        "beforeCharacterOffset": 0,
+        "afterCharacterOffset": 0,
+        "identity": {
+          "git": "07565337c707d51fb0e2bf575d8bea298300974b",
+          "bytes": 31072,
+          "sha256": "28c6bc3c3e9fd78510a49c18b44951a3749c3f95e7f1df36b449e9ec979a5241"
+        }
+      },
+      {
+        "beforeCharacterOffset": 31352,
+        "afterCharacterOffset": 31358,
+        "identity": {
+          "git": "6fef3cb3d4fb4dba7367824ad518ce50a2f40404",
+          "bytes": 4007,
+          "sha256": "abaa7087eb4851cb3cc995f03ce65aaef79f8737418675d83dc5cb49d4d9e49b"
+        }
+      },
+      {
+        "beforeCharacterOffset": 35359,
+        "afterCharacterOffset": 35396,
+        "identity": {
+          "git": "d09232cddb5cdc34695b36e4b53ab02c95b2aa2c",
+          "bytes": 6582,
+          "sha256": "d512034eddf35ef03805f9bf5d6d34b9174801e10c542ffa48eb6c07fc085af8"
+        }
+      }
+    ]
+  },
+  "workflow": {
+    "path": ".github/workflows/build-runtime-bundle.yml",
+    "before": {
+      "git": "14087e4bf36008a914973d56cfa7d27586449597",
+      "bytes": 100048,
+      "sha256": "ecb652bb1eceda7e7930272941d0b39962f738f51447b509d5d4a745e415e312"
+    },
+    "after": {
+      "git": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+      "bytes": 100095,
+      "sha256": "71b6e2d28c9956be704b5de55416f7f7dbe4342a444dc9f90b7017b393b8b051"
+    },
+    "deltaBytes": 47,
+    "completeForwardInverseGroups": [
+      {
+        "label": "Owned setup commands use the already-created npm-cache temporary namespace",
+        "characterOffset": 70007,
+        "byteOffset": 70041,
+        "before": "           env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"tmp\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n",
+        "after": "           env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"npm-cache\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n",
+        "parent": {
+          "git": "14087e4bf36008a914973d56cfa7d27586449597",
+          "bytes": 100048,
+          "sha256": "ecb652bb1eceda7e7930272941d0b39962f738f51447b509d5d4a745e415e312"
+        },
+        "postimage": {
+          "git": "557701d8960acb194d0eb95b34465fce91d77c4b",
+          "bytes": 100054,
+          "sha256": "d69a9cfb98937a6015b0664fce1c1bb2e408d4ed54f7ed93194cab8b53a9888b"
+        }
+      },
+      {
+        "label": "Restore the original product TMPDIR immediately before the unchanged admission guard",
+        "characterOffset": 74810,
+        "byteOffset": 74844,
+        "before": "",
+        "after": "           env[\"TMPDIR\"]=str(ROOT/\"tmp\")\n",
+        "parent": {
+          "git": "557701d8960acb194d0eb95b34465fce91d77c4b",
+          "bytes": 100054,
+          "sha256": "d69a9cfb98937a6015b0664fce1c1bb2e408d4ed54f7ed93194cab8b53a9888b"
+        },
+        "postimage": {
+          "git": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+          "bytes": 100095,
+          "sha256": "71b6e2d28c9956be704b5de55416f7f7dbe4342a444dc9f90b7017b393b8b051"
+        }
+      }
+    ],
+    "strictPatch": {
+      "git": "3beb66dedf6d69439f04070425f2ee4cbba2e3ee",
+      "bytes": 2015,
+      "sha256": "1a45154aa0bd212f281c3a4a9b7f71babd5a5e35fd8aca984a6f222f96368898",
+      "completeText": "--- a/.github/workflows/build-runtime-bundle.yml\n+++ b/.github/workflows/build-runtime-bundle.yml\n@@ -1222,7 +1222,7 @@\n            r[\"originalCaseAcceptance\"]=\"NOT_RUN\";r[\"originalCommandsAttempted\"]=False\n            for key in audit[\"environmentRefusals\"]:assert not env.get(key),\"unqualified environment override: \"+key\n            assert not any(v for k,v in env.items() if k.startswith(\"GIT_TRACE\") or k==\"GIT_CURL_VERBOSE\")\n-           env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"tmp\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n+           env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"npm-cache\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n            NODE=pathlib.Path(shutil.which(\"node\"));GIT=pathlib.Path(shutil.which(\"git\"));NPM=pathlib.Path(shutil.which(\"npm\"));PYTHON=pathlib.Path(sys.executable)\n            for p in (NODE,PYTHON,GIT,NPM):\n             resolved=p.resolve();s=resolved.stat();assert stat.S_ISREG(s.st_mode) and 0<s.st_size<=256*MiB\n@@ -1273,7 +1273,8 @@\n             [\"/usr/local/bin/node\",\"Scripts/MiniApps/generate-scriptwidget-service-types.mjs\",\"--check\"],\n             [\"/usr/local/bin/node\",\"--test\",\"--test-name-pattern\",\"OpenUI|generated API inventory\",\"Scripts/MiniApps/Tests/scriptwidget-services.test.mjs\"]]\n            env[\"HANLIN_AUTHORING_TYPESCRIPT\"]=(COMPILER/\"node_modules/@typescript/old/lib/typescript.js\").as_uri()\n+           env[\"TMPDIR\"]=str(ROOT/\"tmp\")\n            assert not any((ROOT/\"tmp\").iterdir()),\"original temporary namespace is not empty before commands\"\n            for command in inputs[\"commands\"]:\n             current=None\n             argv=[str(NODE),*command[\"argv\"][1:]]\n",
+      "publication": "Separate immutable Git blob, fully read back."
+    },
+    "strictReplay": {
+      "hunks": 2,
+      "addedLines": 2,
+      "removedLines": 1,
+      "forwardExact": true,
+      "inverseExact": true
+    },
+    "embedding": {
+      "indentSpaces": 10,
+      "characterOffset": 34685,
+      "byteOffset": 34719,
+      "controllerFirstWorkflowLine": 800,
+      "prefix": {
+        "git": "64a0c557d56eb4f421dbc414d95f69e7d4dc17f6",
+        "bytes": 34719,
+        "sha256": "e656d740ed1cf9b1dd1318d25666ca334362fd1aa02e9b8473203b40bf7730de"
+      },
+      "suffix": {
+        "git": "464b280b2e75b746aba642cf6545e3943d572f7e",
+        "bytes": 17608,
+        "sha256": "143a58e18647cf68c14a7817502139aa903a8c81c9e2f52bc173055b7db32a0f"
+      },
+      "outsideControllerBytes": 52327
+    },
+    "wholeUnchangedSpans": [
+      {
+        "beforeCharacterOffset": 0,
+        "afterCharacterOffset": 0,
+        "identity": {
+          "git": "49dc8e766e66c0532956cfa3d2dff0c31135988e",
+          "bytes": 70041,
+          "sha256": "167ababd32bb57e716cab7cd9cfafb77619116d685f3eccb212b2c52b0045678"
+        }
+      },
+      {
+        "beforeCharacterOffset": 70297,
+        "afterCharacterOffset": 70303,
+        "identity": {
+          "git": "221c30f717df0bd718a8482cb0b11d6e3c0e44d6",
+          "bytes": 4507,
+          "sha256": "0b604cbb9cdb041c7f4c8cbff0684c766da9c36169f3b65b8083678dd9517305"
+        }
+      },
+      {
+        "beforeCharacterOffset": 74804,
+        "afterCharacterOffset": 74851,
+        "identity": {
+          "git": "5c47385014bb0af18dc704ff0d8a7dd7db96237f",
+          "bytes": 25210,
+          "sha256": "d170f2ccd9f87aa0e276af220cbbc6856f01f5d73cbd238181db25d3a909c883"
+        }
+      }
+    ]
+  },
+  "unchangedGuards": [
+    {
+      "git": "7b26f0538674fe4b10c9c003a281fc74678f61c5",
+      "bytes": 100,
+      "sha256": "0eb8f277db877407f760ccc0e7c53276aadd6f7a04b75ca502261f1681480e1f",
+      "text": " assert not any((ROOT/\"tmp\").iterdir()),\"original temporary namespace is not empty before commands\"\n",
+      "controller": {
+        "beforeLine": 477,
+        "afterLine": 478
+      },
+      "workflow": {
+        "beforeLine": 1276,
+        "afterLine": 1277
+      }
+    },
+    {
+      "git": "29375a8e112ebd047b328b4a11030c1a83d7b6fa",
+      "bytes": 85,
+      "sha256": "f5e6e4204f9de78535b784c7ecbd82176deebc8dbb825d9779c199c3fe630e25",
+      "text": "  assert not any((ROOT/\"tmp\").iterdir()),\"original command temporary outputs remain\"\n",
+      "controller": {
+        "beforeLine": 486,
+        "afterLine": 487
+      },
+      "workflow": {
+        "beforeLine": 1285,
+        "afterLine": 1286
+      }
+    }
+  ],
+  "unchangedDefinitions": {
+    "count": 30,
+    "extentBytes": 22150,
+    "separatorLFBytes": 31,
+    "rows": [
+      {
+        "name": "now",
+        "beforeCharacterOffset": 5747,
+        "afterCharacterOffset": 5747,
+        "identity": {
+          "git": "ac519bd867eceaac2f6a4c2e0fe7eb112720d5f0",
+          "bytes": 75,
+          "sha256": "d0e9540e8d38e58b40684c5881d3ed1d1b954454a8582ea15be3d575448f497d"
+        },
+        "separatorBytes": 1,
+        "body": "def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()\n\n"
+      },
+      {
+        "name": "digest",
+        "beforeCharacterOffset": 5822,
+        "afterCharacterOffset": 5822,
+        "identity": {
+          "git": "d071182be407777ea5bbc114d17bd0ebd00040c0",
+          "bytes": 153,
+          "sha256": "1cab930679e5fe70fa160f286570abec05132cba8a9ab22adb3dd66b20e26294"
+        },
+        "separatorBytes": 1,
+        "body": "def digest(b):return {\"bytes\":len(b),\"git\":hashlib.sha1(b\"blob \"+str(len(b)).encode()+bytes([0])+b).hexdigest(),\"sha256\":hashlib.sha256(b).hexdigest()}\n\n"
+      },
+      {
+        "name": "filehash",
+        "beforeCharacterOffset": 5975,
+        "afterCharacterOffset": 5975,
+        "identity": {
+          "git": "a4d6d2bc16ec920596a54be1af7eb2b6df3c1072",
+          "bytes": 149,
+          "sha256": "04cb04159ab3fdc0b57d94f25c1a26c9d8eaa7f79434b0d5e7fc1909df0a4daf"
+        },
+        "separatorBytes": 1,
+        "body": "def filehash(p):\n h=hashlib.sha256()\n with p.open(\"rb\") as f:\n  for chunk in iter(lambda:f.read(1048576),b\"\"):h.update(chunk)\n return h.hexdigest()\n\n"
+      },
+      {
+        "name": "bounded_identity",
+        "beforeCharacterOffset": 6124,
+        "afterCharacterOffset": 6124,
+        "identity": {
+          "git": "e137620d4d321be8de9dc280015ce02fd05ea103",
+          "bytes": 1358,
+          "sha256": "f253b838f1c9b459c87ecbc61251fd23898c275dd7bc93345afbc59c07c19504"
+        },
+        "separatorBytes": 1,
+        "body": "def bounded_identity(p,maximum_bytes):\n try:\n  s=p.lstat()\n  if not stat.S_ISREG(s.st_mode) or p.is_symlink() or s.st_size>maximum_bytes:\n   return {\"capture\":\"NONREGULAR_SYMLINK_OR_OVERSIZED_RETAINED\",\"bytes\":s.st_size,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"uid\":s.st_uid,\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns)}\n  def stable_tuple(x):return (x.st_dev,x.st_ino,x.st_uid,x.st_gid,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns,x.st_blocks)\n  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\n  with os.fdopen(fd,\"rb\") as f:\n   opened=os.fstat(f.fileno())\n   if stable_tuple(opened)!=stable_tuple(s):return {\"capture\":\"CHANGED_BEFORE_OPEN_RETAINED\"}\n   b=f.read(maximum_bytes+1);after_fd=os.fstat(f.fileno())\n  after_path=p.lstat()\n  if len(b)>maximum_bytes or len(b)!=s.st_size or stable_tuple(s)!=stable_tuple(after_fd) or stable_tuple(s)!=stable_tuple(after_path):\n   return {\"capture\":\"CHANGED_DURING_BOUNDED_READ_OR_OVERSIZED_RETAINED\",\"beforeBytes\":s.st_size,\"afterBytes\":after_path.st_size,\"capturedBytes\":len(b)}\n  return {\"dev\":s.st_dev,\"inode\":s.st_ino,\"uid\":s.st_uid,\"gid\":s.st_gid,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns),\"allocatedBytes\":s.st_blocks*512,**digest(b)}\n except (OSError,AssertionError) as exc:return {\"capture\":\"UNAVAILABLE\",\"error\":type(exc).__name__+\": \"+str(exc)}\n\n"
+      },
+      {
+        "name": "create",
+        "beforeCharacterOffset": 7482,
+        "afterCharacterOffset": 7482,
+        "identity": {
+          "git": "aca53b9e94400459800ea9db70989ae7eb515087",
+          "bytes": 158,
+          "sha256": "49c9b3713b057ba856ce16076d1f5d1466e1967e74b2965f176452c528fc2d23"
+        },
+        "separatorBytes": 1,
+        "body": "def create(p,b):\n fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\n with os.fdopen(fd,\"wb\") as f:f.write(b);f.flush();os.fsync(f.fileno())\n\n"
+      },
+      {
+        "name": "allocated",
+        "beforeCharacterOffset": 7640,
+        "afterCharacterOffset": 7640,
+        "identity": {
+          "git": "8dc0ecfbab47630c35a085d624add4631f1f8e91",
+          "bytes": 361,
+          "sha256": "4a1d0a9d1c5255a6713dfed3a859263fd234a5496c2fbc8f09e34012b7e15455"
+        },
+        "separatorBytes": 1,
+        "body": "def allocated(root):\n total=0;seen=set()\n for parent,dirs,files in os.walk(root,followlinks=False):\n  for name in [\".\",*dirs,*files]:\n   p=pathlib.Path(parent) if name==\".\" else pathlib.Path(parent)/name\n   try:s=p.lstat()\n   except FileNotFoundError:continue\n   key=(s.st_dev,s.st_ino)\n   if key not in seen:total+=s.st_blocks*512;seen.add(key)\n return total\n\n"
+      },
+      {
+        "name": "family",
+        "beforeCharacterOffset": 8001,
+        "afterCharacterOffset": 8001,
+        "identity": {
+          "git": "7a4ad9fbb463b5b83ba9bd5b451e3fa2d633847f",
+          "bytes": 403,
+          "sha256": "26b9381e99e72d416ed1ee99801ac83575a38ce9b247a7de96d35bbdf5eb0727"
+        },
+        "separatorBytes": 1,
+        "body": "def family():\n rows=procrows();ids={OWN}\n changed=True\n while changed:\n  changed=False\n  for pid,x in rows.items():\n   if x[\"ppid\"] in ids and pid not in ids:ids.add(pid);changed=True\n for pid,x in rows.items():\n  if (pid,x[\"startTicks\"]) in known:ids.add(pid)\n current=[rows[pid] for pid in ids if pid!=OWN and pid in rows]\n for x in current:known[(x[\"pid\"],x[\"startTicks\"])]=x.copy()\n return current\n\n"
+      },
+      {
+        "name": "reap_adopted",
+        "beforeCharacterOffset": 8404,
+        "afterCharacterOffset": 8404,
+        "identity": {
+          "git": "6770e76a914db0b26b7f79d6ee4e43af11e2806e",
+          "bytes": 206,
+          "sha256": "9262d85f589ff214af313b05e80b38a59b44f6a68e1950fcf5f0e6949eb5fd97"
+        },
+        "separatorBytes": 1,
+        "body": "def reap_adopted(main_pid):\n for x in family():\n  if x[\"ppid\"]==OWN and x[\"pid\"]!=main_pid and x[\"state\"]==\"Z\":\n   try:os.waitpid(x[\"pid\"],os.WNOHANG)\n   except (ChildProcessError,ProcessLookupError):pass\n\n"
+      },
+      {
+        "name": "signal_owned",
+        "beforeCharacterOffset": 8610,
+        "afterCharacterOffset": 8610,
+        "identity": {
+          "git": "af3e5c7a1e05febd7a0d400da687d136cdd26009",
+          "bytes": 240,
+          "sha256": "75a430025dc0d989775096d1c022e0994313ff1647f428f509ba05534c8b5e1f"
+        },
+        "separatorBytes": 1,
+        "body": "def signal_owned(sig):\n rows=procrows()\n for x in family():\n  current=rows.get(x[\"pid\"])\n  if current and current[\"startTicks\"]==x[\"startTicks\"] and current[\"pid\"]!=OWN:\n   try:os.kill(current[\"pid\"],sig)\n   except ProcessLookupError:pass\n\n"
+      },
+      {
+        "name": "process_memory",
+        "beforeCharacterOffset": 8850,
+        "afterCharacterOffset": 8850,
+        "identity": {
+          "git": "ae68bc34cb503e850444a444b8e9bfee3423f8c4",
+          "bytes": 154,
+          "sha256": "14878d18a86908212e58303287780e85df54dc454dc89a0e28e5542a2b65b96e"
+        },
+        "separatorBytes": 1,
+        "body": "def process_memory():\n return int(next(x.split()[1] for x in pathlib.Path(\"/proc/self/status\").read_text().splitlines() if x.startswith(\"VmRSS:\")))*1024\n\n"
+      },
+      {
+        "name": "closed_log",
+        "beforeCharacterOffset": 9004,
+        "afterCharacterOffset": 9004,
+        "identity": {
+          "git": "ae4deac8d6f087b701c98b882ec2191186fdbde6",
+          "bytes": 363,
+          "sha256": "02a717abda2fdbae78cc120b26ae48a46a1907d51d962d587536bed5a089c6b9"
+        },
+        "separatorBytes": 1,
+        "body": "def closed_log(path,limit,closed):\n if not path.exists():return {\"path\":str(path),\"capture\":\"MISSING\"}\n if not closed:return {\"path\":str(path),\"capture\":\"RETAINED_WITHOUT_FULL_CAPTURE\",\"bytes\":path.lstat().st_size}\n value=bounded_identity(path,limit)\n return {\"path\":str(path),\"capture\":\"COMPLETE_STABLE\" if \"capture\" not in value else value[\"capture\"],**value}\n\n"
+      },
+      {
+        "name": "safe_relative",
+        "beforeCharacterOffset": 9367,
+        "afterCharacterOffset": 9367,
+        "identity": {
+          "git": "5adb6f3d8a89e32a9885d5dde0c79607606e9d40",
+          "bytes": 421,
+          "sha256": "f9deab3b36eee082e07405823998bdef6149db00546455f61eb49fdb509fc355"
+        },
+        "separatorBytes": 1,
+        "body": "def safe_relative(value,pattern=False):\n p=pathlib.PurePosixPath(value)\n assert value and not p.is_absolute() and p.as_posix()==value and all(x not in (\"\",\".\",\"..\",\".git\") for x in p.parts)\n assert \"\\x00\" not in value\n if pattern:\n  assert not any(ord(c)<32 or ord(c)==127 for c in value)\n  assert not any(c in value for c in \"\\\\*?[]\") and not value.endswith(\" \"),\"unreviewed sparse-pattern metacharacter\"\n return value\n\n"
+      },
+      {
+        "name": "parse_index",
+        "beforeCharacterOffset": 9788,
+        "afterCharacterOffset": 9788,
+        "identity": {
+          "git": "f6887cda8633c1227eba19e55ca2dc25d911365e",
+          "bytes": 524,
+          "sha256": "2571089bc5c938f97e077f6c9186d35c97bac74ac4fc943d46a5b1e2feb7d931"
+        },
+        "separatorBytes": 1,
+        "body": "def parse_index(raw):\n assert raw and raw.endswith(b\"\\0\"),\"full index requires natural complete NUL stream\"\n result={}\n for line in raw[:-1].split(b\"\\0\"):\n  header,path=line.split(b\"\\t\",1);mode,oid,stage=header.split(b\" \")\n  name=path.decode(\"utf-8\");safe_relative(name)\n  m=mode.decode(\"ascii\");g=oid.decode(\"ascii\")\n  assert stage==b\"0\" and m in (\"100644\",\"100755\",\"120000\",\"160000\") and not name.endswith(\"/\") and re.fullmatch(\"[0-9a-f]{40}\",g)\n  assert name not in result;result[name]={\"mode\":m,\"git\":g}\n return result\n\n"
+      },
+      {
+        "name": "tool_observation",
+        "beforeCharacterOffset": 10312,
+        "afterCharacterOffset": 10312,
+        "identity": {
+          "git": "e632128b834974a560325d172e7ce3b6d2948ecd",
+          "bytes": 743,
+          "sha256": "924485cc0511dd0cee67a9ba7bd249006a2cd67f2b8a560411b398095c3bbb79"
+        },
+        "separatorBytes": 1,
+        "body": "def tool_observation():\n rows=[]\n for x in tools[\"executables\"]:\n  p=pathlib.Path(x[\"path\"]);rp=p.resolve()\n  assert str(rp)==x[\"resolved\"]\n  s=rp.stat();assert stat.S_ISREG(s.st_mode) and s.st_size==x[\"bytes\"]\n  sha=filehash(rp);e=rp.stat()\n  a=(s.st_dev,s.st_ino,s.st_uid,s.st_gid,s.st_mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)\n  b=(e.st_dev,e.st_ino,e.st_uid,e.st_gid,e.st_mode,e.st_size,e.st_mtime_ns,e.st_ctime_ns)\n  assert a==b and str(p.resolve())==str(rp) and sha==x[\"sha256\"]\n  rows.append({\"path\":x[\"path\"],\"resolved\":str(rp),\"dev\":s.st_dev,\"inode\":s.st_ino,\"uid\":s.st_uid,\"gid\":s.st_gid,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"bytes\":s.st_size,\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns),\"sha256\":sha})\n return rows\n\n"
+      },
+      {
+        "name": "generated_output_join",
+        "beforeCharacterOffset": 11055,
+        "afterCharacterOffset": 11055,
+        "identity": {
+          "git": "fafe11aa3b107104bf56e4ac002bd9940958ee85",
+          "bytes": 2038,
+          "sha256": "fc7b525cdeed9e4257f377cef62958dc171f87fd9002f0389d0955aa20519392"
+        },
+        "separatorBytes": 1,
+        "body": "def generated_output_join(with_reachability):\n raw,identity=read_owned_payload(SRC/\"docs/miniapp-sdk/source-inventory.json\",OUTPUT_LIMIT,physical=latest[\"docs/miniapp-sdk/source-inventory.json\"])\n inventory=json.loads(raw)\n assert inventory[\"sourceCommit\"]==inputs[\"sourceCommit\"] and inventory[\"uncommittedSourcePaths\"]==[]\n expected_sources=[{\"path\":x[\"path\"],\"sha256\":x[\"sha256\"]} for x in selected if \"source-inventory-105\" in x[\"roles\"]]\n assert len(expected_sources)==105 and inventory[\"sources\"]==expected_sources,\"original inventory did not read the exact current105 sources\"\n assert inventory[\"auditParser\"][\"package\"]==\"@typescript/typescript6\" and inventory[\"auditParser\"][\"version\"]==\"6.0.2\" and inventory[\"auditParser\"][\"reportedCompilerVersion\"]==\"6.0.3\" and inventory[\"auditParser\"][\"sha256\"]==audit[\"compiler\"][\"entrySHA256\"]\n value={\"inventory\":digest(raw),\"sourceCommit\":inventory[\"sourceCommit\"],\"all105CurrentSourceHashes\":True,\"uncommittedSourcePaths\":[],\"auditParser\":inventory[\"auditParser\"],\"nativeAcceptance\":\"NOT_RUN\"}\n if with_reachability:\n  raw,identity=read_owned_payload(SRC/\"docs/miniapp-sdk/extension-reachability.json\",OUTPUT_LIMIT,physical=latest[\"docs/miniapp-sdk/extension-reachability.json\"])\n  reachability=json.loads(raw)\n  assert reachability[\"sourceCommit\"]==inputs[\"sourceCommit\"] and reachability[\"uncommittedSourcePaths\"]==[] and reachability[\"sdkSources\"]==inventory[\"sources\"]\n  assert len(reachability[\"matrix\"])==100 and len({(x[\"surface\"],x[\"engine\"],x[\"runtime\"]) for x in reachability[\"matrix\"]})==100\n  assert all(x[\"realSurfaceE2E\"] is False and x[\"onDeviceProof\"] is None for x in reachability[\"matrix\"])\n  for x in reachability[\"sourceRefs\"].values():\n   assert x[\"file\"] in latest and x[\"sha256\"]==latest[x[\"file\"]][\"sha256\"],\"generated source-ref bytes differ from exact selected source\"\n  value.update({\"reachability\":digest(raw),\"matrixCells\":100,\"sourceRefCount\":len(reachability[\"sourceRefs\"]),\"allCurrentSourceRefs\":True,\"physicalAndE2EAcceptance\":\"NOT_RUN\"})\n return value\n\n"
+      },
+      {
+        "name": "stable_fields",
+        "beforeCharacterOffset": 13093,
+        "afterCharacterOffset": 13093,
+        "identity": {
+          "git": "76c8a32cf96959e78fa46373ba5db88ed9316bf1",
+          "bytes": 89,
+          "sha256": "d46afb79fac668ca7416e36789889677108f252c5c72b95dbfea3dbec8cd1433"
+        },
+        "separatorBytes": 1,
+        "body": "def stable_fields(value):\n return {k:v for k,v in value.items() if k!=\"allocatedBytes\"}\n\n"
+      },
+      {
+        "name": "procrows",
+        "beforeCharacterOffset": 13182,
+        "afterCharacterOffset": 13182,
+        "identity": {
+          "git": "6f16cd428e5fff729ba1959c54fb10e7c03339a0",
+          "bytes": 507,
+          "sha256": "ca024eeeeed81ae03922e930d3de7e7f3ba448995b43054830544173cde4488e"
+        },
+        "separatorBytes": 1,
+        "body": "def procrows():\n out={}\n for p in pathlib.Path(\"/proc\").iterdir():\n  if not p.name.isdigit():continue\n  try:\n   if p.stat().st_uid!=UID:continue\n   text=(p/\"stat\").read_text();right=text.rfind(\")\");a=text[right+2:].split()\n   pid=int(p.name);out[pid]={\"pid\":pid,\"state\":a[0],\"ppid\":int(a[1]),\"pgid\":int(a[2]),\"sid\":int(a[3]),\"startTicks\":int(a[19]),\"rssBytes\":int(a[21])*os.sysconf(\"SC_PAGE_SIZE\")}\n  except (FileNotFoundError,ProcessLookupError,PermissionError,ValueError,IndexError):continue\n return out\n\n"
+      },
+      {
+        "name": "read_owned_payload",
+        "beforeCharacterOffset": 13689,
+        "afterCharacterOffset": 13689,
+        "identity": {
+          "git": "a34eea7f2d62c63b926bbc0aaec270d2bf06cc0a",
+          "bytes": 1218,
+          "sha256": "653179e5b075551bf79912ac9fcfbd186009d5ad8f1fe37613f3bb8539550104"
+        },
+        "separatorBytes": 1,
+        "body": "def read_owned_payload(path,maximum_bytes,expected=None,physical=None):\n s=path.lstat()\n assert stat.S_ISREG(s.st_mode) and not path.is_symlink() and s.st_uid==UID and s.st_nlink==1 and s.st_size<=maximum_bytes\n def same(x):return (x.st_dev,x.st_ino,x.st_uid,x.st_gid,x.st_mode,x.st_size,x.st_mtime_ns,x.st_ctime_ns,x.st_blocks,x.st_nlink)\n fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)\n with os.fdopen(fd,\"rb\") as f:\n  assert same(os.fstat(f.fileno()))==same(s),\"retained payload changed before open\"\n  body=f.read(maximum_bytes+1);after_fd=os.fstat(f.fileno())\n assert len(body)==s.st_size and len(body)<=maximum_bytes and same(after_fd)==same(s) and same(path.lstat())==same(s),\"retained payload changed during read\"\n actual={\"dev\":s.st_dev,\"inode\":s.st_ino,\"uid\":s.st_uid,\"gid\":s.st_gid,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"mtime_ns\":str(s.st_mtime_ns),\"ctime_ns\":str(s.st_ctime_ns),\"allocatedBytes\":s.st_blocks*512,**digest(body)}\n if expected is not None:assert {k:actual[k] for k in (\"bytes\",\"git\",\"sha256\")}=={k:expected[k] for k in (\"bytes\",\"git\",\"sha256\")},\"retained payload whole-body mismatch\"\n if physical is not None:assert actual==physical,\"retained payload physical identity changed\"\n return body,actual\n\n"
+      },
+      {
+        "name": "run_command",
+        "beforeCharacterOffset": 14907,
+        "afterCharacterOffset": 14907,
+        "identity": {
+          "git": "0262e5278a8638b17c23f9791dc1de75363316ae",
+          "bytes": 3855,
+          "sha256": "a60f8310b9455cf73a6b3d0d949529d78d59ef9eabbfd9245eafd85f1a588889"
+        },
+        "separatorBytes": 2,
+        "body": "def run_command(label,argv,seconds,role=\"read-only-qualification\",stdout_limit=DIAGNOSTIC_LIMIT,cwd=None):\n global proc,current\n if cwd is None:cwd=SRC\n proc=None\n checkpoint(\"before-\"+label);assert not family(),\"owned descendant remains before command\"\n assert tool_observation()==tools_before,\"qualified Node/Python/Git identities changed\"\n assert shutil.which(\"git\",path=env[\"PATH\"])==str(GIT),\"original Git PATH resolution changed\"\n outpath=LOGS/(label+\".stdout\");errpath=LOGS/(label+\".stderr\")\n command_env=env.copy()\n current={\"label\":label,\"argv\":argv,\"cwd\":str(cwd),\"secondsLimit\":seconds,\"role\":role,\"networkAllowed\":role==\"dependency-install\",\"tracePacket\":False,\"stdoutLimitBytes\":stdout_limit,\"stderrLimitBytes\":DIAGNOSTIC_LIMIT,\"started\":now(),\"returncode\":None,\"status\":\"IN_PROGRESS\"}\n r[\"commands\"].append(current)\n try:\n  outfd=os.open(outpath,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)\n  errfd=os.open(errpath,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)\n  start=time.monotonic()\n  with os.fdopen(outfd,\"wb\",buffering=0) as out,os.fdopen(errfd,\"wb\",buffering=0) as err:\n   proc=subprocess.Popen(current[\"argv\"],cwd=cwd,env=command_env,stdin=subprocess.DEVNULL,stdout=out,stderr=err,start_new_session=True)\n   current[\"directPID\"]=proc.pid;last_checkpoint=0\n   if role in (\"original-producer\",\"original-fixture\"):r[\"originalFiveCommandCount\"]+=1\n   while True:\n    members=family();elapsed=time.monotonic()-start\n    if current.get(\"directIdentity\") is None:\n     current[\"directIdentity\"]=next((x.copy() for x in members if x[\"pid\"]==proc.pid),None)\n     if current[\"directIdentity\"] is None:raise RuntimeError(\"direct command birth identity unavailable\")\n    if outpath.stat().st_size>stdout_limit or errpath.stat().st_size>DIAGNOSTIC_LIMIT:raise RuntimeError(label+\" complete capture cap exceeded\")\n    if elapsed>seconds:raise TimeoutError(label+\" command deadline reached\")\n    if time.monotonic()-wall_start>WHOLE_SECONDS-15:raise TimeoutError(\"checked600s Audit closure reserve reached\")\n    if elapsed-last_checkpoint>=2 or last_checkpoint==0:checkpoint(label);last_checkpoint=elapsed\n    rc=proc.poll();reap_adopted(proc.pid)\n    if rc is not None:current[\"returncode\"]=rc;break\n    time.sleep(.2)\n   drain_end=min(wall_start+WHOLE_SECONDS-12,time.monotonic()+5)\n   while time.monotonic()<drain_end:\n    reap_adopted(proc.pid)\n    if not family():break\n    time.sleep(.2)\n   samples=[]\n   for _ in range(2):\n    reap_adopted(proc.pid);members=family();samples.append({\"at\":now(),\"members\":members});time.sleep(.2)\n   current[\"returnSamples\"]=samples\n   if any(x[\"members\"] for x in samples) or family():raise RuntimeError(label+\" returned with remaining owned descendants\")\n  current[\"stdout\"]=closed_log(outpath,stdout_limit,True);current[\"stderr\"]=closed_log(errpath,DIAGNOSTIC_LIMIT,True)\n  assert current[\"stdout\"][\"capture\"]==current[\"stderr\"][\"capture\"]==\"COMPLETE_STABLE\",\"original command capture incomplete\"\n  assert current[\"returncode\"]==0,label+\" returned nonzero\"\n  stdout=outpath.read_bytes();stderr=errpath.read_bytes()\n  assert digest(stdout)=={k:current[\"stdout\"][k] for k in (\"bytes\",\"git\",\"sha256\")}\n  assert digest(stderr)=={k:current[\"stderr\"][k] for k in (\"bytes\",\"git\",\"sha256\")}\n  assert bounded_identity(outpath,stdout_limit)=={k:v for k,v in current[\"stdout\"].items() if k not in (\"path\",\"capture\")},\"stdout identity changed during full read\"\n  assert bounded_identity(errpath,DIAGNOSTIC_LIMIT)=={k:v for k,v in current[\"stderr\"].items() if k not in (\"path\",\"capture\")},\"stderr identity changed during full read\"\n  current[\"status\"]=\"RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT\";current[\"finished\"]=now();current[\"elapsedSeconds\"]=time.monotonic()-start\n  checkpoint(\"after-\"+label)\n  return stdout,stderr\n finally:\n  if current is not None:current[\"captureAttemptEnded\"]=now()\n\n\n"
+      },
+      {
+        "name": "directory_identity",
+        "beforeCharacterOffset": 18762,
+        "afterCharacterOffset": 18762,
+        "identity": {
+          "git": "a7144010a508b7807f0f1262443944d6a1ce62a8",
+          "bytes": 241,
+          "sha256": "c9476f42b6471401d81c6e391b35db3a949d52123799fcd1682a870630eba19f"
+        },
+        "separatorBytes": 1,
+        "body": "def directory_identity(p):\n s=p.lstat()\n assert stat.S_ISDIR(s.st_mode) and not p.is_symlink() and p.resolve()==p and s.st_uid==UID\n return {\"dev\":s.st_dev,\"inode\":s.st_ino,\"uid\":s.st_uid,\"gid\":s.st_gid,\"mode\":oct(stat.S_IMODE(s.st_mode))}\n\n"
+      },
+      {
+        "name": "receipt_parent_is_owned",
+        "beforeCharacterOffset": 19003,
+        "afterCharacterOffset": 19003,
+        "identity": {
+          "git": "81d12679b00b3f4a6b8a9ba905b39fb7646d0b91",
+          "bytes": 235,
+          "sha256": "f782579bb841fffb2356d6350bbc5c4edb90d7fc6389d111e83d84a058de5928"
+        },
+        "separatorBytes": 1,
+        "body": "def receipt_parent_is_owned():\n if not phase_created:return False\n return all(directory_identity(p)==r[k] for p,k in ((ROOT,\"rootIdentity\"),(EVID,\"evidenceIdentity\"),(PHASEDIR,\"phaseDirectoryIdentity\"),(LOGS,\"logDirectoryIdentity\")))\n\n"
+      },
+      {
+        "name": "execution_allocation",
+        "beforeCharacterOffset": 19238,
+        "afterCharacterOffset": 19238,
+        "identity": {
+          "git": "3f131043751c524dd66f48f08c846203d7cd0d56",
+          "bytes": 571,
+          "sha256": "ff8ada7052a313ee06cea3cfca3b5abb83b44bfcf1ab5da90a6b024e9f0e060e"
+        },
+        "separatorBytes": 1,
+        "body": "def execution_allocation():\n root_bytes=allocated(ROOT);growth={}\n for path,baseline in source_output_allocations_before.items():\n  p=SRC/path\n  try:s=p.lstat()\n  except FileNotFoundError:\n   growth[path]=0\n   continue\n  assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_uid==UID and s.st_nlink==1,\"generated output allocation target changed\"\n  growth[path]=max(0,s.st_blocks*512-baseline)\n return {\"ownedRootBytes\":root_bytes,\"sourceOutputGrowthBytes\":sum(growth.values()),\"sourceOutputGrowthByPath\":growth,\"combinedBytes\":root_bytes+sum(growth.values())}\n\n"
+      },
+      {
+        "name": "checkpoint",
+        "beforeCharacterOffset": 19809,
+        "afterCharacterOffset": 19809,
+        "identity": {
+          "git": "72081c987eff95461b29b740277a3856d3ac73ab",
+          "bytes": 1257,
+          "sha256": "b7236d5a9f0546a872def0aa389716325f017b15013508ed31c6aea18fd7960b"
+        },
+        "separatorBytes": 1,
+        "body": "def checkpoint(stage):\n assert receipt_parent_is_owned(),\"owned evidence namespace changed\"\n usage=execution_allocation();used=usage[\"combinedBytes\"];elapsed=time.monotonic()-wall_start\n mem=int(next(x.split()[1] for x in pathlib.Path(\"/proc/meminfo\").read_text().splitlines() if x.startswith(\"MemAvailable:\")))*1024\n free=shutil.disk_usage(ROOT).free;rss=process_memory()+sum(x[\"rssBytes\"] for x in family())\n r[\"maximumObservedAllocatedBytes\"]=max(r[\"maximumObservedAllocatedBytes\"],used)\n r[\"maxSampledControllerAndFamilyRSSBytes\"]=max(r[\"maxSampledControllerAndFamilyRSSBytes\"],rss)\n r[\"resourceCheckpoints\"].append({\"at\":now(),\"stage\":stage,\"elapsedSeconds\":elapsed,\"allocatedBytes\":used,\"allocationComponents\":usage,\"controllerAndFamilyRSSBytes\":rss,\"memoryAvailableBytes\":mem,\"freeBytes\":free})\n if elapsed>WHOLE_SECONDS-15:raise TimeoutError(\"original 600-second phase closure reserve reached\")\n if used-start_alloc+RECEIPT_RESERVE>NEW:raise RuntimeError(\"128 MiB incremental owned allocation including 8 MiB receipt reserve exceeded\")\n if mem<required_ram or free<required_disk:raise RuntimeError(\"hosted OS residual and ordinary margin unavailable\")\n if rss>RAM:raise RuntimeError(\"original sampled 512 MiB controller/family RSS bound exceeded\")\n\n"
+      },
+      {
+        "name": "original_blob",
+        "beforeCharacterOffset": 21066,
+        "afterCharacterOffset": 21066,
+        "identity": {
+          "git": "45fabca1329d6ba4300746d48c61520d46980cc7",
+          "bytes": 875,
+          "sha256": "32fb2e0b30fc28d50917dc7c420202691a5158f609ab7724c865e2076929ae68"
+        },
+        "separatorBytes": 1,
+        "body": "def original_blob(pin):\n url=\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs/\"+pin[\"git\"]\n request=urllib.request.Request(url,headers={\"Accept\":\"application/vnd.github+json\",\"Authorization\":\"Bearer \"+os.environ[\"GH_TOKEN\"],\"X-GitHub-Api-Version\":\"2022-11-28\",\"User-Agent\":\"hanlin-original-audit-custody\"})\n cap=2*pin[\"bytes\"]+65536\n with urllib.request.urlopen(request,timeout=30) as response:\n  assert response.status==200 and response.geturl()==url\n  wire=response.read(cap+1)\n assert len(wire)<=cap,\"immutable metadata response cap exceeded\"\n value=json.loads(wire);assert value[\"sha\"]==pin[\"git\"] and value[\"size\"]==pin[\"bytes\"] and value[\"encoding\"]==\"base64\"\n raw=base64.b64decode(\"\".join(value[\"content\"].splitlines()),validate=True)\n assert digest(raw)=={k:pin[k] for k in (\"bytes\",\"git\",\"sha256\")},\"immutable metadata identity mismatch\"\n return raw\n\n"
+      },
+      {
+        "name": "git_metadata_observation",
+        "beforeCharacterOffset": 21941,
+        "afterCharacterOffset": 21941,
+        "identity": {
+          "git": "e608bbfbaea706fea75d16d5fb8da938d3e69e0e",
+          "bytes": 686,
+          "sha256": "97c69365b7c1a4a0afa639e30250580793639680f6a62082c2fecd0e56fbc56f"
+        },
+        "separatorBytes": 1,
+        "body": "def git_metadata_observation():\n assert (SRC/\".git\").is_dir() and not (SRC/\".git\").is_symlink()\n for rel in (\"commondir\",\"objects/info/alternates\",\"objects/info/http-alternates\",\"refs/replace\",\"index.lock\"):\n  assert not os.path.lexists(SRC/\".git\"/rel),\"unexpected Git common/alternate/replace/lock path\"\n result={}\n for rel in (\"HEAD\",\"index\",\"config\",\"config.worktree\",\"info/sparse-checkout\",\"shallow\"):\n  path=SRC/\".git\"/rel\n  if os.path.lexists(path):\n   value=bounded_identity(path,INDEX_LIMIT);assert \"capture\" not in value\n   result[rel]=value\n assert {\"HEAD\",\"index\",\"config\"}<=set(result)\n assert (SRC/\".git\"/\"HEAD\").read_bytes()==(SOURCE_COMMIT+\"\\n\").encode()\n return result\n\n"
+      },
+      {
+        "name": "source_inventory",
+        "beforeCharacterOffset": 22627,
+        "afterCharacterOffset": 22627,
+        "identity": {
+          "git": "706b7a80dd0d837b6a1ac5d7068a41a9081dad8f",
+          "bytes": 783,
+          "sha256": "d212d513e79643811ac5e49a1b5a1c62a3e5cce763fc57cef1f44d11c9f4a7f8"
+        },
+        "separatorBytes": 1,
+        "body": "def source_inventory():\n result=[]\n for parent,dirs,files in os.walk(SRC,followlinks=False):\n  if pathlib.Path(parent)==SRC:\n   assert \".git\" in dirs and \".git\" not in files;dirs.remove(\".git\")\n  for name in sorted(dirs+files):\n   p=pathlib.Path(parent)/name;s=p.lstat()\n   kind=\"symlink\" if stat.S_ISLNK(s.st_mode) else \"directory\" if stat.S_ISDIR(s.st_mode) else \"file\" if stat.S_ISREG(s.st_mode) else \"other\"\n   assert kind!=\"other\" and s.st_uid==UID\n   result.append({\"path\":p.relative_to(SRC).as_posix(),\"kind\":kind,\"mode\":oct(stat.S_IMODE(s.st_mode)),\"link\":os.readlink(p) if kind==\"symlink\" else None})\n assert len(json.dumps(result,separators=(\",\",\":\")).encode())<=INDEX_LIMIT,\"complete checkout membership byte bound exceeded\"\n return sorted(result,key=lambda x:x[\"path\"])\n\n"
+      },
+      {
+        "name": "capture_source",
+        "beforeCharacterOffset": 23410,
+        "afterCharacterOffset": 23410,
+        "identity": {
+          "git": "059fa05bc6b0aedf3e0e3c0917fe051fddeeb58c",
+          "bytes": 1044,
+          "sha256": "0b177351adcf75ff654bc78a4b60f60da611e62b38a9e06ae7259856f9f72ceb"
+        },
+        "separatorBytes": 1,
+        "body": "def capture_source(initial=False):\n result={}\n for number,row in enumerate(selected):\n  p=SRC/row[\"path\"]\n  for parent in [p.parent,*p.parent.parents]:\n   if parent==SRC.parent:break\n   directory_identity(parent)\n  value=bounded_identity(p,OUTPUT_LIMIT if row[\"path\"] in allowed_changes else row[\"bytes\"])\n  r[\"lastSelectedSourceObservation\"]={\"path\":row[\"path\"],\"value\":value}\n  assert \"capture\" not in value and value[\"uid\"]==UID and p.lstat().st_nlink==1\n  mode=\"100755\" if stat.S_IMODE(p.lstat().st_mode)&0o111 else \"100644\"\n  assert mode==row[\"mode\"]\n  if initial:assert {k:value[k] for k in (\"bytes\",\"git\",\"sha256\")}=={k:row[k] for k in (\"bytes\",\"git\",\"sha256\")},row[\"path\"]+\": actual checkout differs from original selection\"\n  elif row[\"path\"] not in allowed_changes:assert value==before[row[\"path\"]],row[\"path\"]+\": immutable selected source changed\"\n  else:assert all(value[k]==before[row[\"path\"]][k] for k in (\"dev\",\"uid\",\"gid\",\"mode\"))\n  result[row[\"path\"]]=value\n  if number%128==0:checkpoint(\"source-\"+str(number))\n return result\n\n"
+      },
+      {
+        "name": "verify_boundary",
+        "beforeCharacterOffset": 24454,
+        "afterCharacterOffset": 24454,
+        "identity": {
+          "git": "1de4f8c6b504c0d20300b5cf17496f0b2b62303e",
+          "bytes": 836,
+          "sha256": "819567c6c38ddaa768dcff52f9c58fbcb0033ae360bb3fc39fdc20cba891b43a"
+        },
+        "separatorBytes": 1,
+        "body": "def verify_boundary(label,permitted,reference):\n observed=capture_source()\n assert set(observed)==set(reference)==set(before)\n for path in observed:\n  if path not in permitted:assert observed[path]==reference[path],label+\": source/output outside original write scope changed: \"+path\n assert source_inventory()==members_before,label+\": checkout membership changed\"\n assert git_metadata_observation()==metadata_before,label+\": actual Git HEAD/index/config changed\"\n r[\"sourceCheckpoints\"].append({\"label\":label,\"at\":now(),\"selectedCount\":len(observed),\"immutableCount\":len(before)-len(allowed_changes),\"permittedWrites\":sorted(permitted),\"record\":digest((json.dumps(observed,sort_keys=True,separators=(\",\",\":\"))+\"\\n\").encode()),\"outputs\":{p:observed[p] for p in sorted(allowed_changes)}})\n checkpoint(\"boundary-\"+label)\n return observed\n\n"
+      },
+      {
+        "name": "compiler_observation",
+        "beforeCharacterOffset": 25290,
+        "afterCharacterOffset": 25290,
+        "identity": {
+          "git": "da96fc62fc2559bb039b80ec0ad1e7814bee4799",
+          "bytes": 1670,
+          "sha256": "1782143af01af4f851b956078883b343549c7d75a680dfda0e1fc8525af0962a"
+        },
+        "separatorBytes": 1,
+        "body": "def compiler_observation():\n found_files=set();found_links={}\n for parent,dirs,files in os.walk(COMPILER/\"node_modules\",followlinks=False):\n  for name in dirs+files:\n   p=pathlib.Path(parent)/name;rel=p.relative_to(COMPILER).as_posix()\n   if p.is_symlink():found_links[rel]=os.readlink(p)\n   elif p.is_file():found_files.add(rel)\n   else:assert p.is_dir()\n expected={x[\"path\"] for x in installed}\n assert found_files==expected|{\"node_modules/.package-lock.json\"},\"installed compiler distribution membership mismatch\"\n assert found_links=={\"node_modules/.bin/tsc\":\"../@typescript/old/bin/tsc\",\"node_modules/.bin/tsserver\":\"../@typescript/old/bin/tsserver\",\"node_modules/.bin/tsc6\":\"../typescript/bin/tsc6\"}\n result={}\n for row in installed:\n  raw,value=read_owned_payload(COMPILER/row[\"path\"],row[\"bytes\"],expected=row)\n  if row[\"archiveMode\"]==\"0o755\":assert os.access(COMPILER/row[\"path\"],os.X_OK)\n  result[row[\"path\"]]=value\n for name,key in ((\"package.json\",\"package\"),(\"package-lock.json\",\"lock\")):\n  raw,value=read_owned_payload(COMPILER/name,PINS[key][\"bytes\"],expected=PINS[key]);result[name]=value\n raw,value=read_owned_payload(COMPILER/\"node_modules/.package-lock.json\",MiB);result[\"node_modules/.package-lock.json\"]=value\n package=json.loads((COMPILER/\"node_modules/typescript/package.json\").read_bytes())\n real=json.loads((COMPILER/\"node_modules/@typescript/old/package.json\").read_bytes())\n assert (package[\"name\"],package[\"version\"],real[\"name\"],real[\"version\"])==(\"@typescript/typescript6\",\"6.0.2\",\"typescript\",\"6.0.3\")\n return {\"files\":result,\"links\":found_links,\"originalPackageFiles\":len(installed),\"physicalIdentitiesAreFreshHostedObservations\":True}\n\n"
+      },
+      {
+        "name": "python_oracle",
+        "beforeCharacterOffset": 26960,
+        "afterCharacterOffset": 26960,
+        "identity": {
+          "git": "43c5ae53198d6d2d8a70df42519ed5769d52b82c",
+          "bytes": 937,
+          "sha256": "2fe75d4821ff59c693c04d0625daddc1108c75702ffb8ff2244cc3087832a854"
+        },
+        "separatorBytes": 1,
+        "body": "def python_oracle(stdout,stderr):\n names=audit[\"fixtureOracle\"][\"python\"][\"methods\"]\n lines=stderr.decode(\"utf-8\").splitlines();observed=[]\n for line in lines:\n  match=re.fullmatch(r\"(test_[A-Za-z0-9_]+) \\(([^)]+)\\) \\.\\.\\. (.+)\",line)\n  if match:\n   name,owner,outcome=match.groups()\n   assert owner in (\"__main__.NativePresentationReachabilityTests.\"+name,\"__main__.NativePresentationReachabilityTests\")\n   assert outcome==\"ok\";observed.append(name)\n assert observed==names and len(names)==5 and len(set(names))==5\n assert len(re.findall(r\"(?m)^Ran 5 tests in [0-9.]+s$\",stderr.decode(\"utf-8\")))==1\n assert stderr.rstrip().endswith(b\"\\nOK\") and b\"FAILED (\" not in stderr and b\"... skipped\" not in stderr\n return {\"reportedMethods\":5,\"names\":observed,\"allReportedOk\":True,\"sourceDefinedNegativeSubtestCases\":13,\"subtestsAreNotAdditionalReportedMethods\":True,\"stdout\":digest(stdout),\"stderr\":digest(stderr),\"nativeAcceptance\":\"NOT_RUN\"}\n\n"
+      }
+    ]
+  },
+  "controls": {
+    "allOriginalLimits": {
+      "Node": "24.22.0",
+      "Python": "3.12.3",
+      "compiler": "typescript6.0.3 through the exact original alias/installed manifest",
+      "wholeSeconds": 600,
+      "closureReserveSeconds": 15,
+      "sampledControllerFamilyRSSBytes": 536870912,
+      "incrementalOwnedAllocationBytes": 134217728,
+      "receiptReserveBytes": 8388608,
+      "dependencyInstallSeconds": 180,
+      "productCommandSeconds": [
+        300,
+        300
+      ],
+      "stdoutDefaultBytes": 4194304,
+      "indexBytes": 8388608,
+      "runningRAMFloorBytes": 2684354560,
+      "entryRAMIncludingOwnBoundBytes": 3221225472,
+      "runningDiskFloorBytes": 2281701376,
+      "entryDiskIncludingOwnNEWBytes": 2415919104,
+      "sourceRows": 63,
+      "compilerRows": 149,
+      "commands": 2,
+      "selectedCases": 4,
+      "unselectedCases": 15
+    },
+    "unchangedInput": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+      "bytes": 56941,
+      "sha256": "e3c96a700bfab16e0aed945ca9bd33f9a02c17a1e714f729578c140ab94f655a"
+    },
+    "productCommands": [
+      {
+        "name": "original-freshness",
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "--check"
+        ],
+        "seconds": 300,
+        "role": "original-producer",
+        "allowedWrites": []
+      },
+      {
+        "name": "original-openui-four",
+        "argv": [
+          "/usr/local/bin/node",
+          "--test",
+          "--test-name-pattern",
+          "OpenUI|generated API inventory",
+          "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+        ],
+        "seconds": 300,
+        "role": "original-fixture",
+        "allowedWrites": []
+      }
+    ]
+  },
+  "scope": {
+    "newSemanticChanges": 0,
+    "newDirectories": 0,
+    "cleanupOperations": 0,
+    "versionChanges": 0,
+    "capChanges": 0,
+    "fixtureChanges": 0,
+    "controllerBodyExecution": 0,
+    "syntaxQualification": 0,
+    "hostCalls": 0,
+    "artifactPayloadGETs": 0,
+    "workflowDispatchPOSTs": 0,
+    "refsOrTreesOrCommitsChanged": 0
+  }
+}

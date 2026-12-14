@@ -1,0 +1,686 @@
+{
+  "schema": "PRESENTATION_SDK_INDEPENDENT_OPENUI_TEMP_BOUNDARY_FINDING_PEER_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/presentation_sdk",
+  "findingAuthor": "/root/shortcuts_source",
+  "operatorAndSuccessorAuthor": "/root",
+  "verdict": "CLEAR_FINDING_AND_EXACT_TWO_SITE_SOURCE_RECOMMENDATION_OLD_ACTUAL_FAIL_RETAINED",
+  "requiredCorrection": null,
+  "originalFinding": {
+    "git": "d291422085271359b3746a0d530b2d93ceed8048",
+    "bytes": 45352,
+    "sha256": "f8d51d26834a2d8b8ef5700539370ee8a48c9ecdd92ff95f7b6204f5ef103f33"
+  },
+  "reviewedActual": {
+    "receipt": {
+      "git": "026662fa14477355d2bfc2c279e4ade95d98db8b",
+      "bytes": 275572,
+      "sha256": "adab41a27515af8947bc3d817f5f47a3f214882fbceb698bcc5648ea91064c9c"
+    },
+    "fullJobLog": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "6ba02a0b926567ca8730db0e2db9664da32eeb56",
+      "bytes": 95642,
+      "sha256": "cea3590a749222a2c40c95058469b9b4472d0fd307f5bdabee886c3589751bd0"
+    },
+    "runID": "49351001543",
+    "attempt": "1",
+    "workflowCommit": "075a8eea64fb25a00577c46eac56accbdd831eb7",
+    "sourceCommit": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "sourceTree": "b81e38e6101338c34fb06da35c63d669f44d9979",
+    "workflow": {
+      "git": "14087e4bf36008a914973d56cfa7d27586449597",
+      "bytes": 100048,
+      "sha256": "ecb652bb1eceda7e7930272941d0b39962f738f51447b509d5d4a745e415e312"
+    },
+    "controller": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "a1811853ff053423797de1c4be80c572c1559502",
+      "bytes": 41941,
+      "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+    },
+    "input": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+      "bytes": 56941,
+      "sha256": "e3c96a700bfab16e0aed945ca9bd33f9a02c17a1e714f729578c140ab94f655a"
+    },
+    "installed": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "e131940125fda192906334dc43bf54a060b65e19",
+      "bytes": 43346,
+      "sha256": "dd4865919cd14e3a8eab3486578bdf912a41aebc80383758642fe3b9bfce3757"
+    },
+    "status": "FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_OPENUI_SERVICES",
+    "errors": [
+      "AssertionError: original temporary namespace is not empty before commands"
+    ],
+    "started": "2026-12-14T17:43:22.276352+00:00",
+    "finished": "2026-12-14T17:43:36.161893+00:00",
+    "elapsedSeconds": 13.885668624999994,
+    "independentDataJoins": {
+      "allChecks": 247,
+      "pass": true,
+      "sourceRows": 63,
+      "sourceBytes": 1190932,
+      "compilerInstalledRows": 149,
+      "compilerObservedFiles": 152,
+      "streamRows": 20,
+      "setupCommands": 10,
+      "productCommands": 0,
+      "selectedCasesNotRun": 4,
+      "unselectedCasesNotRun": 15,
+      "resourceChecks": 35,
+      "maximumAllocation": 39796736,
+      "maximumSampledRSS": 107147264,
+      "minimumRAM": 15173521408,
+      "minimumDisk": 88396926976,
+      "executedControllerEcho": {
+        "git": "a1811853ff053423797de1c4be80c572c1559502",
+        "bytes": 41941,
+        "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+      },
+      "knownReturn": "Ten child records each have two empty samples; final two recorded descendant samples empty. Receipt lock release/close true. No current host or global process assertion.",
+      "archiveBoundary": "Receipt and Source's prior published24-member archive proof joined. This reviewer did not reacquire or re-read the binary ZIP; Root/Source binary custody remains attributed."
+    },
+    "rawPrecision": {
+      "rawUnmodified": true,
+      "unsafeNumericIntegerTokens": 0,
+      "nanosecondFields": 974,
+      "allNanosecondValuesDecimalStrings": true,
+      "interpretation": "JSON.parse preserves all physical nanoseconds as exact strings; no value was converted to Number."
+    }
+  },
+  "observedCauseBoundary": {
+    "confirmed": "The original product temporary-directory emptiness assertion failed after ten successful setup/qualification commands and before the product loop. ROOT/tmp therefore was nonempty at that gate.",
+    "unobserved": [
+      "Actual leftover entry name",
+      "Entry type or contents",
+      "First writer/subprocess",
+      "Full installed npm lib/cli.js byte identity"
+    ],
+    "notClaimed": "Neither node-compile-cache as an actual artifact member nor a specific npm command as the first writer is established.",
+    "binaryArtifactCustody": "Source d291 retains its independent local full-ZIP24-member verification. This reviewer joined its published member identities to the raw receipt but did not reacquire or re-read the binary archive.",
+    "downloadAttribution": {
+      "sourceNewDownloadRequests": 0,
+      "sourceNewPayloadGETs": 0,
+      "sourceExtractionCalls": 0,
+      "rootReportedDownloadRequests": 2,
+      "rootSuccessfulByteCopies": 1,
+      "firstSignedURI": "Expired before local materialization; initial local HTTPError. Root reports GCP refusal occurred before mkdir/HTTP.",
+      "secondRequest": "Refreshed metadata for the same artifact followed by one successful local byte copy, exact hash and CRC verification.",
+      "workflowPOSTRepeats": 0,
+      "qualification": "Root's acquisition chronology is attributed, not an independently observed network trace. This peer independently read the already present complete ZIP bytes on shared scratch."
+    },
+    "archiveScope": "Only ROOT/evidence. The uploaded archive does not contain ROOT/tmp, npm-cache, compiler distribution file contents or checkout source contents; those last two are physically observed by the executed controller and retained as complete identities in result.json."
+  },
+  "primarySourceCorroboration": {
+    "matchingTagJoins": [
+      {
+        "url": "https://github.com/npm/cli/blob/v11.19.1/lib/cli.js",
+        "git": "00b4fc0bd7fb72c9c2f9717a62755b01e110b3ff",
+        "bytes": 407,
+        "sha256": "67666f06479f9b0bbc01412c198caadd4287d34d5ed74a02871ea78f186451e7",
+        "wholeTagPathAndBlobEqual": true
+      },
+      {
+        "url": "https://github.com/nodejs/node/blob/v24.22.0/doc/api/module.md",
+        "git": "91b3631883021274ab6c7e1eb947ebd776c7c97e",
+        "bytes": 77941,
+        "sha256": "94647ba08114b86f1b8845f00542ef697b715a16be8bd971ed0bb4504639f3e1",
+        "wholeTagPathAndBlobEqual": true
+      }
+    ],
+    "nodeOSTmpdir": {
+      "url": "https://github.com/nodejs/node/blob/v24.22.0/doc/api/os.md",
+      "repository": "nodejs/node",
+      "git": "a2592a2f20cc9dd9fc657a14ac45af5fdc191a9f",
+      "bytes": 37124,
+      "sha256": "00eafdab442c752c0edcc1375bbe226938efa5cb20670ee64591c4858573ab8d"
+    },
+    "interpretation": "npm11.19.1 upstream lib/cli.js enables Node's compile cache without specifying a directory. Node24.22.0 documents an os.tmpdir-based default absent NODE_COMPILE_CACHE; its non-Windows os.tmpdir chooses TMPDIR ahead ofTMP/TEMP. The original controller sets TMPDIR toROOT/tmp and refuses NODE_COMPILE_CACHE overrides. This supports the setup compile-cache explanation as an inference, not hosted-library byte attestation.",
+    "documentaryPrecision": "NODE_DISABLE_COMPILE_CACHE is another documented Node control; this review does not infer its absent/present value from an unrecorded environment. No disable flag or environment refusal is added.",
+    "primaryCodeExecuted": false
+  },
+  "sourceRecommendation": {
+    "groups": [
+      {
+        "label": "Owned setup commands use the already-created npm-cache temporary namespace",
+        "characterOffset": 31072,
+        "byteOffset": 31072,
+        "before": " env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"tmp\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n",
+        "after": " env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"npm-cache\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n",
+        "parent": {
+          "git": "a1811853ff053423797de1c4be80c572c1559502",
+          "bytes": 41941,
+          "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+        },
+        "postimage": {
+          "git": "dd8194a5b782b0428423c64d0aba74e763015239",
+          "bytes": 41947,
+          "sha256": "6f58d5dc8eda03d7d8c81af21a2b8bd45cd5d12dd067eb81b8485cda644f49c8"
+        }
+      },
+      {
+        "label": "Restore the original product TMPDIR immediately before the unchanged admission guard",
+        "characterOffset": 35365,
+        "byteOffset": 35365,
+        "before": "",
+        "after": " env[\"TMPDIR\"]=str(ROOT/\"tmp\")\n",
+        "parent": {
+          "git": "dd8194a5b782b0428423c64d0aba74e763015239",
+          "bytes": 41947,
+          "sha256": "6f58d5dc8eda03d7d8c81af21a2b8bd45cd5d12dd067eb81b8485cda644f49c8"
+        },
+        "postimage": {
+          "git": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+          "bytes": 41978,
+          "sha256": "46675d43d31df888d205be22edcc17a9776d12208b4e5cd200c2c89ba8215398"
+        }
+      }
+    ],
+    "strictPatch": "--- a/hosted-original-openui-controller.py\n+++ b/hosted-original-openui-controller.py\n@@ -423,7 +423,7 @@\n  r[\"originalCaseAcceptance\"]=\"NOT_RUN\";r[\"originalCommandsAttempted\"]=False\n  for key in audit[\"environmentRefusals\"]:assert not env.get(key),\"unqualified environment override: \"+key\n  assert not any(v for k,v in env.items() if k.startswith(\"GIT_TRACE\") or k==\"GIT_CURL_VERBOSE\")\n- env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"tmp\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n+ env.update({\"GIT_ALLOW_PROTOCOL\":\"\",\"GIT_ATTR_NOSYSTEM\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_TERMINAL_PROMPT\":\"0\",\"TMPDIR\":str(ROOT/\"npm-cache\"),\"PYTHONDONTWRITEBYTECODE\":\"1\",\"PYTHONUTF8\":\"1\",\"npm_config_cache\":str(ROOT/\"npm-cache\"),\"npm_config_audit\":\"false\",\"npm_config_fund\":\"false\"})\n  NODE=pathlib.Path(shutil.which(\"node\"));GIT=pathlib.Path(shutil.which(\"git\"));NPM=pathlib.Path(shutil.which(\"npm\"));PYTHON=pathlib.Path(sys.executable)\n  for p in (NODE,PYTHON,GIT,NPM):\n   resolved=p.resolve();s=resolved.stat();assert stat.S_ISREG(s.st_mode) and 0<s.st_size<=256*MiB\n@@ -474,7 +474,8 @@\n   [\"/usr/local/bin/node\",\"Scripts/MiniApps/generate-scriptwidget-service-types.mjs\",\"--check\"],\n   [\"/usr/local/bin/node\",\"--test\",\"--test-name-pattern\",\"OpenUI|generated API inventory\",\"Scripts/MiniApps/Tests/scriptwidget-services.test.mjs\"]]\n  env[\"HANLIN_AUTHORING_TYPESCRIPT\"]=(COMPILER/\"node_modules/@typescript/old/lib/typescript.js\").as_uri()\n+ env[\"TMPDIR\"]=str(ROOT/\"tmp\")\n  assert not any((ROOT/\"tmp\").iterdir()),\"original temporary namespace is not empty before commands\"\n  for command in inputs[\"commands\"]:\n   current=None\n   argv=[str(NODE),*command[\"argv\"][1:]]\n",
+    "strictPatchIdentity": {
+      "git": "0c9180d23f6dc2a0d4909e09275653c7706d91ef",
+      "bytes": 1839,
+      "sha256": "a2cfee23fc9206e08dc553cd89fea475a6c345121ee70e69f3ca31083168699b"
+    },
+    "strictReplay": {
+      "hunks": 2,
+      "added": 2,
+      "removed": 1
+    },
+    "wholeForwardAndInverse": true,
+    "oldController": {
+      "git": "a1811853ff053423797de1c4be80c572c1559502",
+      "bytes": 41941,
+      "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf"
+    },
+    "computedController": {
+      "git": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+      "bytes": 41978,
+      "sha256": "46675d43d31df888d205be22edcc17a9776d12208b4e5cd200c2c89ba8215398"
+    },
+    "oldWorkflow": {
+      "git": "14087e4bf36008a914973d56cfa7d27586449597",
+      "bytes": 100048,
+      "sha256": "ecb652bb1eceda7e7930272941d0b39962f738f51447b509d5d4a745e415e312"
+    },
+    "computedWorkflow": {
+      "git": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+      "bytes": 100095,
+      "sha256": "71b6e2d28c9956be704b5de55416f7f7dbe4342a444dc9f90b7017b393b8b051"
+    },
+    "all30RecordedDefinitionExtents": [
+      {
+        "name": "now",
+        "git": "ac519bd867eceaac2f6a4c2e0fe7eb112720d5f0",
+        "bytes": 75,
+        "sha256": "d0e9540e8d38e58b40684c5881d3ed1d1b954454a8582ea15be3d575448f497d",
+        "separatorBytes": 1
+      },
+      {
+        "name": "digest",
+        "git": "d071182be407777ea5bbc114d17bd0ebd00040c0",
+        "bytes": 153,
+        "sha256": "1cab930679e5fe70fa160f286570abec05132cba8a9ab22adb3dd66b20e26294",
+        "separatorBytes": 1
+      },
+      {
+        "name": "filehash",
+        "git": "a4d6d2bc16ec920596a54be1af7eb2b6df3c1072",
+        "bytes": 149,
+        "sha256": "04cb04159ab3fdc0b57d94f25c1a26c9d8eaa7f79434b0d5e7fc1909df0a4daf",
+        "separatorBytes": 1
+      },
+      {
+        "name": "bounded_identity",
+        "git": "e137620d4d321be8de9dc280015ce02fd05ea103",
+        "bytes": 1358,
+        "sha256": "f253b838f1c9b459c87ecbc61251fd23898c275dd7bc93345afbc59c07c19504",
+        "separatorBytes": 1
+      },
+      {
+        "name": "create",
+        "git": "aca53b9e94400459800ea9db70989ae7eb515087",
+        "bytes": 158,
+        "sha256": "49c9b3713b057ba856ce16076d1f5d1466e1967e74b2965f176452c528fc2d23",
+        "separatorBytes": 1
+      },
+      {
+        "name": "allocated",
+        "git": "8dc0ecfbab47630c35a085d624add4631f1f8e91",
+        "bytes": 361,
+        "sha256": "4a1d0a9d1c5255a6713dfed3a859263fd234a5496c2fbc8f09e34012b7e15455",
+        "separatorBytes": 1
+      },
+      {
+        "name": "family",
+        "git": "7a4ad9fbb463b5b83ba9bd5b451e3fa2d633847f",
+        "bytes": 403,
+        "sha256": "26b9381e99e72d416ed1ee99801ac83575a38ce9b247a7de96d35bbdf5eb0727",
+        "separatorBytes": 1
+      },
+      {
+        "name": "reap_adopted",
+        "git": "6770e76a914db0b26b7f79d6ee4e43af11e2806e",
+        "bytes": 206,
+        "sha256": "9262d85f589ff214af313b05e80b38a59b44f6a68e1950fcf5f0e6949eb5fd97",
+        "separatorBytes": 1
+      },
+      {
+        "name": "signal_owned",
+        "git": "af3e5c7a1e05febd7a0d400da687d136cdd26009",
+        "bytes": 240,
+        "sha256": "75a430025dc0d989775096d1c022e0994313ff1647f428f509ba05534c8b5e1f",
+        "separatorBytes": 1
+      },
+      {
+        "name": "process_memory",
+        "git": "ae68bc34cb503e850444a444b8e9bfee3423f8c4",
+        "bytes": 154,
+        "sha256": "14878d18a86908212e58303287780e85df54dc454dc89a0e28e5542a2b65b96e",
+        "separatorBytes": 1
+      },
+      {
+        "name": "closed_log",
+        "git": "ae4deac8d6f087b701c98b882ec2191186fdbde6",
+        "bytes": 363,
+        "sha256": "02a717abda2fdbae78cc120b26ae48a46a1907d51d962d587536bed5a089c6b9",
+        "separatorBytes": 1
+      },
+      {
+        "name": "safe_relative",
+        "git": "5adb6f3d8a89e32a9885d5dde0c79607606e9d40",
+        "bytes": 421,
+        "sha256": "f9deab3b36eee082e07405823998bdef6149db00546455f61eb49fdb509fc355",
+        "separatorBytes": 1
+      },
+      {
+        "name": "parse_index",
+        "git": "f6887cda8633c1227eba19e55ca2dc25d911365e",
+        "bytes": 524,
+        "sha256": "2571089bc5c938f97e077f6c9186d35c97bac74ac4fc943d46a5b1e2feb7d931",
+        "separatorBytes": 1
+      },
+      {
+        "name": "tool_observation",
+        "git": "e632128b834974a560325d172e7ce3b6d2948ecd",
+        "bytes": 743,
+        "sha256": "924485cc0511dd0cee67a9ba7bd249006a2cd67f2b8a560411b398095c3bbb79",
+        "separatorBytes": 1
+      },
+      {
+        "name": "generated_output_join",
+        "git": "fafe11aa3b107104bf56e4ac002bd9940958ee85",
+        "bytes": 2038,
+        "sha256": "fc7b525cdeed9e4257f377cef62958dc171f87fd9002f0389d0955aa20519392",
+        "separatorBytes": 1
+      },
+      {
+        "name": "stable_fields",
+        "git": "76c8a32cf96959e78fa46373ba5db88ed9316bf1",
+        "bytes": 89,
+        "sha256": "d46afb79fac668ca7416e36789889677108f252c5c72b95dbfea3dbec8cd1433",
+        "separatorBytes": 1
+      },
+      {
+        "name": "procrows",
+        "git": "6f16cd428e5fff729ba1959c54fb10e7c03339a0",
+        "bytes": 507,
+        "sha256": "ca024eeeeed81ae03922e930d3de7e7f3ba448995b43054830544173cde4488e",
+        "separatorBytes": 1
+      },
+      {
+        "name": "read_owned_payload",
+        "git": "a34eea7f2d62c63b926bbc0aaec270d2bf06cc0a",
+        "bytes": 1218,
+        "sha256": "653179e5b075551bf79912ac9fcfbd186009d5ad8f1fe37613f3bb8539550104",
+        "separatorBytes": 1
+      },
+      {
+        "name": "run_command",
+        "git": "0262e5278a8638b17c23f9791dc1de75363316ae",
+        "bytes": 3855,
+        "sha256": "a60f8310b9455cf73a6b3d0d949529d78d59ef9eabbfd9245eafd85f1a588889",
+        "separatorBytes": 2
+      },
+      {
+        "name": "directory_identity",
+        "git": "a7144010a508b7807f0f1262443944d6a1ce62a8",
+        "bytes": 241,
+        "sha256": "c9476f42b6471401d81c6e391b35db3a949d52123799fcd1682a870630eba19f",
+        "separatorBytes": 1
+      },
+      {
+        "name": "receipt_parent_is_owned",
+        "git": "81d12679b00b3f4a6b8a9ba905b39fb7646d0b91",
+        "bytes": 235,
+        "sha256": "f782579bb841fffb2356d6350bbc5c4edb90d7fc6389d111e83d84a058de5928",
+        "separatorBytes": 1
+      },
+      {
+        "name": "execution_allocation",
+        "git": "3f131043751c524dd66f48f08c846203d7cd0d56",
+        "bytes": 571,
+        "sha256": "ff8ada7052a313ee06cea3cfca3b5abb83b44bfcf1ab5da90a6b024e9f0e060e",
+        "separatorBytes": 1
+      },
+      {
+        "name": "checkpoint",
+        "git": "72081c987eff95461b29b740277a3856d3ac73ab",
+        "bytes": 1257,
+        "sha256": "b7236d5a9f0546a872def0aa389716325f017b15013508ed31c6aea18fd7960b",
+        "separatorBytes": 1
+      },
+      {
+        "name": "original_blob",
+        "git": "45fabca1329d6ba4300746d48c61520d46980cc7",
+        "bytes": 875,
+        "sha256": "32fb2e0b30fc28d50917dc7c420202691a5158f609ab7724c865e2076929ae68",
+        "separatorBytes": 1
+      },
+      {
+        "name": "git_metadata_observation",
+        "git": "e608bbfbaea706fea75d16d5fb8da938d3e69e0e",
+        "bytes": 686,
+        "sha256": "97c69365b7c1a4a0afa639e30250580793639680f6a62082c2fecd0e56fbc56f",
+        "separatorBytes": 1
+      },
+      {
+        "name": "source_inventory",
+        "git": "706b7a80dd0d837b6a1ac5d7068a41a9081dad8f",
+        "bytes": 783,
+        "sha256": "d212d513e79643811ac5e49a1b5a1c62a3e5cce763fc57cef1f44d11c9f4a7f8",
+        "separatorBytes": 1
+      },
+      {
+        "name": "capture_source",
+        "git": "059fa05bc6b0aedf3e0e3c0917fe051fddeeb58c",
+        "bytes": 1044,
+        "sha256": "0b177351adcf75ff654bc78a4b60f60da611e62b38a9e06ae7259856f9f72ceb",
+        "separatorBytes": 1
+      },
+      {
+        "name": "verify_boundary",
+        "git": "1de4f8c6b504c0d20300b5cf17496f0b2b62303e",
+        "bytes": 836,
+        "sha256": "819567c6c38ddaa768dcff52f9c58fbcb0033ae360bb3fc39fdc20cba891b43a",
+        "separatorBytes": 1
+      },
+      {
+        "name": "compiler_observation",
+        "git": "da96fc62fc2559bb039b80ec0ad1e7814bee4799",
+        "bytes": 1670,
+        "sha256": "1782143af01af4f851b956078883b343549c7d75a680dfda0e1fc8525af0962a",
+        "separatorBytes": 1
+      },
+      {
+        "name": "python_oracle",
+        "git": "43c5ae53198d6d2d8a70df42519ed5769d52b82c",
+        "bytes": 937,
+        "sha256": "2fe75d4821ff59c693c04d0625daddc1108c75702ffb8ff2244cc3087832a854",
+        "separatorBytes": 1
+      }
+    ],
+    "definitionExtentBytes": 22150,
+    "extentConvention": "Each recorded full function extent is verified against actual source through its recorded separator LF bytes. Reported22150 includes31 separator LF bytes; complete trimmed function bodies total22119 bytes. Both are whole-exact.",
+    "wholeWorkflowPrefix": {
+      "git": "64a0c557d56eb4f421dbc414d95f69e7d4dc17f6",
+      "bytes": 34719,
+      "sha256": "e656d740ed1cf9b1dd1318d25666ca334362fd1aa02e9b8473203b40bf7730de"
+    },
+    "wholeWorkflowSuffix": {
+      "git": "464b280b2e75b746aba642cf6545e3943d572f7e",
+      "bytes": 17608,
+      "sha256": "143a58e18647cf68c14a7817502139aa903a8c81c9e2f52bc173055b7db32a0f"
+    },
+    "outsideControllerBytes": 52327,
+    "onlyTwoTopLevelSites": true,
+    "controllerByteDelta": 37,
+    "workflowByteDelta": 47,
+    "inputUnchanged": true
+  },
+  "behavioralReview": {
+    "positions": {
+      "create": 28478,
+      "setupBinding": 31184,
+      "versions": 31816,
+      "install": 34445,
+      "restore": 35365,
+      "preGuard": 35396,
+      "productLoop": 35496,
+      "postGuard": 35924
+    },
+    "orderingVerified": true,
+    "restoreImmediatelyBeforeOriginalGuard": true,
+    "guards": [
+      {
+        "git": "7b26f0538674fe4b10c9c003a281fc74678f61c5",
+        "bytes": 100,
+        "sha256": "0eb8f277db877407f760ccc0e7c53276aadd6f7a04b75ca502261f1681480e1f",
+        "text": " assert not any((ROOT/\"tmp\").iterdir()),\"original temporary namespace is not empty before commands\"\n"
+      },
+      {
+        "git": "29375a8e112ebd047b328b4a11030c1a83d7b6fa",
+        "bytes": 85,
+        "sha256": "f5e6e4204f9de78535b784c7ecbd82176deebc8dbb825d9779c199c3fe630e25",
+        "text": "  assert not any((ROOT/\"tmp\").iterdir()),\"original command temporary outputs remain\"\n"
+      }
+    ],
+    "environmentDifference": "All setup/qualification children use the existing privateROOT/npm-cache as TMPDIR. Before the original product gate, TMPDIR is restored to the originalROOT/tmp. Product environment matches the old intended value.",
+    "noNewDirectoryOrDeleteOrVersionOrLimitEdits": true,
+    "operationCounts": [
+      {
+        "text": "ROOT.mkdir(mode=0o700);",
+        "before": 1,
+        "after": 1
+      },
+      {
+        "text": "(ROOT/\"tmp\").mkdir",
+        "before": 1,
+        "after": 1
+      },
+      {
+        "text": "(ROOT/\"npm-cache\").mkdir",
+        "before": 1,
+        "after": 1
+      },
+      {
+        "text": "os.unlink",
+        "before": 0,
+        "after": 0
+      },
+      {
+        "text": "shutil.rmtree",
+        "before": 0,
+        "after": 0
+      },
+      {
+        "text": "os.remove",
+        "before": 0,
+        "after": 0
+      },
+      {
+        "text": "os.chmod",
+        "before": 0,
+        "after": 0
+      },
+      {
+        "text": "fcntl.flock",
+        "before": 2,
+        "after": 2
+      },
+      {
+        "text": "signal_owned(",
+        "before": 3,
+        "after": 3
+      }
+    ],
+    "resourceAccounting": "Unchanged execution_allocation sums the entire owned ROOT, so retained setup cache remains inside the same128MiB incremental bound and8MiB receipt reserve.",
+    "causality": "Actual empty-temp assertion proves setup left the product temp path nonempty. Published receipt/archive omit actual leftover name/type/content and first writer. Matching-version npm enableCompileCache and Node default os.tmpdir behavior corroborate one mechanism; no installed lib/cli.js hash was captured.",
+    "primaryOS": {
+      "url": "https://github.com/nodejs/node/blob/v24.22.0/doc/api/os.md",
+      "repository": "nodejs/node",
+      "git": "a2592a2f20cc9dd9fc657a14ac45af5fdc191a9f",
+      "bytes": 37124,
+      "sha256": "00eafdab442c752c0edcc1375bbe226938efa5cb20670ee64591c4858573ab8d"
+    },
+    "future": "A corrected source or syntax pass cannot promote old49351001543FAIL or predict a future four-case result."
+  },
+  "preservedControls": {
+    "Node": "24.22.0",
+    "Python": "3.12.3",
+    "compiler": "typescript6.0.3 through the exact original alias/installed manifest",
+    "wholeSeconds": 600,
+    "closureReserveSeconds": 15,
+    "sampledControllerFamilyRSSBytes": 536870912,
+    "incrementalOwnedAllocationBytes": 134217728,
+    "receiptReserveBytes": 8388608,
+    "dependencyInstallSeconds": 180,
+    "productCommandSeconds": [
+      300,
+      300
+    ],
+    "stdoutDefaultBytes": 4194304,
+    "indexBytes": 8388608,
+    "runningRAMFloorBytes": 2684354560,
+    "entryRAMIncludingOwnBoundBytes": 3221225472,
+    "runningDiskFloorBytes": 2281701376,
+    "entryDiskIncludingOwnNEWBytes": 2415919104,
+    "sourceRows": 63,
+    "compilerRows": 149,
+    "commands": 2,
+    "selectedCases": 4,
+    "unselectedCases": 15
+  },
+  "preservedContract": {
+    "preGuard": "Whole-exact",
+    "postGuard": "Whole-exact",
+    "setupDirectories": "Original ROOT/tmp andROOT/npm-cache creation unchanged",
+    "allocation": "Entire ownedROOT remains counted; original128MiB cap and8MiB receipt reserve retained",
+    "commands": "Original version checks, Git/source qualification, npmci, generator--check and exact four-case Node command unchanged",
+    "environmentRefusals": "All existing refusals retained",
+    "childReturnAndLockClosure": "Original helpers and mainline closure unchanged",
+    "failureResult": "Historical failure and allNOT_RUN product fields retained",
+    "noNewDirectory": true,
+    "noDeletion": true,
+    "noFixtureChanges": true,
+    "noVersionChanges": true,
+    "noCapChanges": true,
+    "noNewRunnerOrHarness": true
+  },
+  "operatorHandoff": {
+    "computedRecommendationOnlyAtThisSeal": true,
+    "publishedExecutableCandidate": null,
+    "sourceCandidateRootReportedPending": true,
+    "oneReadOfComputedCandidateGitObjects": "At review time neither computed ed0a nor4d7 was positively retrievable as a published executable; no repeated polling occurred.",
+    "rootNext": "Materialize the exact computed controller/workflow and bind their actual immutable identities in the successor source packet. The whole source derivation here remains applicable only if every byte matches.",
+    "futureActualSyntax": null,
+    "futureWorkflowExecution": null,
+    "oldFailurePromoted": false,
+    "futureFourCasePassPredicted": false
+  },
+  "reviewActions": {
+    "immutableGitReads": true,
+    "matchingVersionPrimarySourceReads": true,
+    "inertTextSelectionDiffAndHashOnly": true,
+    "pythonASTOrCompileByReviewer": false,
+    "nodeOrNpmExecution": false,
+    "hostCalls": 0,
+    "workflowPOST": 0,
+    "artifactDownloadRequests": 0,
+    "archiveExtraction": 0,
+    "refCommitOrPRMutation": false
+  },
+  "completeReadset": {
+    "objects": [
+      {
+        "role": "finding",
+        "git": "d291422085271359b3746a0d530b2d93ceed8048",
+        "bytes": 45352,
+        "sha256": "f8d51d26834a2d8b8ef5700539370ee8a48c9ecdd92ff95f7b6204f5ef103f33",
+        "repository": "davidpovarsky/hanlin-ai",
+        "wholeRead": true
+      },
+      {
+        "role": "actual",
+        "git": "026662fa14477355d2bfc2c279e4ade95d98db8b",
+        "bytes": 275572,
+        "sha256": "adab41a27515af8947bc3d817f5f47a3f214882fbceb698bcc5648ea91064c9c",
+        "repository": "davidpovarsky/hanlin-ai",
+        "wholeRead": true
+      },
+      {
+        "role": "workflow",
+        "git": "14087e4bf36008a914973d56cfa7d27586449597",
+        "bytes": 100048,
+        "sha256": "ecb652bb1eceda7e7930272941d0b39962f738f51447b509d5d4a745e415e312",
+        "repository": "davidpovarsky/hanlin-ai",
+        "wholeRead": true
+      },
+      {
+        "role": "controller",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "a1811853ff053423797de1c4be80c572c1559502",
+        "bytes": 41941,
+        "sha256": "99b1e9287e3c21a17bd7b477d4021377dc82fdcfc8816ede4602f8ab486910bf",
+        "wholeRead": true
+      },
+      {
+        "role": "input",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "c8b4126c27b630ae62ea64471c7adbdcfa50e5b7",
+        "bytes": 56941,
+        "sha256": "e3c96a700bfab16e0aed945ca9bd33f9a02c17a1e714f729578c140ab94f655a",
+        "wholeRead": true
+      },
+      {
+        "role": "log",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "6ba02a0b926567ca8730db0e2db9664da32eeb56",
+        "bytes": 95642,
+        "sha256": "cea3590a749222a2c40c95058469b9b4472d0fd307f5bdabee886c3589751bd0",
+        "wholeRead": true
+      },
+      {
+        "role": "installed",
+        "repository": "davidpovarsky/hanlin-ai",
+        "git": "e131940125fda192906334dc43bf54a060b65e19",
+        "bytes": 43346,
+        "sha256": "dd4865919cd14e3a8eab3486578bdf912a41aebc80383758642fe3b9bfce3757",
+        "wholeRead": true
+      },
+      {
+        "role": "primary0",
+        "repository": "npm/cli",
+        "git": "00b4fc0bd7fb72c9c2f9717a62755b01e110b3ff",
+        "bytes": 407,
+        "sha256": "67666f06479f9b0bbc01412c198caadd4287d34d5ed74a02871ea78f186451e7",
+        "wholeRead": true
+      },
+      {
+        "role": "primary1",
+        "repository": "nodejs/node",
+        "git": "91b3631883021274ab6c7e1eb947ebd776c7c97e",
+        "bytes": 77941,
+        "sha256": "94647ba08114b86f1b8845f00542ef697b715a16be8bd971ed0bb4504639f3e1",
+        "wholeRead": true
+      },
+      {
+        "role": "primaryOS",
+        "repository": "nodejs/node",
+        "git": "a2592a2f20cc9dd9fc657a14ac45af5fdc191a9f",
+        "bytes": 37124,
+        "sha256": "00eafdab442c752c0edcc1375bbe226938efa5cb20670ee64591c4858573ab8d",
+        "wholeRead": true
+      }
+    ],
+    "totalBytes": 774314
+  },
+  "publication": {
+    "immutableBlobOnly": true,
+    "wholeReadbackRequired": true,
+    "externalActualSuccessorMembershipAddendumRequired": true
+  }
+}

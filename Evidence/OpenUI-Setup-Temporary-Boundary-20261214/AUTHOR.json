@@ -1,0 +1,117 @@
+{
+  "schema": "hanlin-openui-temporary-boundary-materialization-author-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/presentation_sdk",
+  "status": "EXACT_REVIEWED_PROPOSAL_MATERIALIZED_SOURCE_ONLY",
+  "delegation": "Root explicitly authorized immutable publication of the already independently reproduced two-site controller/workflow proposal and its exact reversible evidence.",
+  "independentlyReviewedFinding": {
+    "git": "d291422085271359b3746a0d530b2d93ceed8048",
+    "bytes": 45352,
+    "sha256": "f8d51d26834a2d8b8ef5700539370ee8a48c9ecdd92ff95f7b6204f5ef103f33"
+  },
+  "historicalPrepublicationPeer": {
+    "git": "d2e17eb3e7fa9b301357e19974251a9847c42238",
+    "bytes": 29595,
+    "sha256": "b0ab2f9df678a4c8b3f2df66b37ed95603b8984540c98db8e0b5bb7f6795942f"
+  },
+  "roleBoundary": "The prepublication peer was independent of the finding author. This agent is now the exact-byte materializer; this record is author evidence, not a new independent peer. Root owns independent publication review, current receiving composition and any later execution.",
+  "payloads": [
+    {
+      "role": "controller",
+      "git": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+      "bytes": 41978,
+      "sha256": "46675d43d31df888d205be22edcc17a9776d12208b4e5cd200c2c89ba8215398",
+      "freshWholeReadbackExact": true
+    },
+    {
+      "role": "workflow",
+      "git": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+      "bytes": 100095,
+      "sha256": "71b6e2d28c9956be704b5de55416f7f7dbe4342a444dc9f90b7017b393b8b051",
+      "freshWholeReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "git": "3beb66dedf6d69439f04070425f2ee4cbba2e3ee",
+      "bytes": 2015,
+      "sha256": "1a45154aa0bd212f281c3a4a9b7f71babd5a5e35fd8aca984a6f222f96368898",
+      "freshWholeReadbackExact": true
+    },
+    {
+      "role": "mechanics",
+      "git": "a4f1923bf6269b1575f023501201116f7fb27689",
+      "bytes": 52064,
+      "sha256": "591c8ba5e50ac8bfd1f40dc299b052a508d9defa8b5f8ee6f9126ae0c117beaa",
+      "freshWholeReadbackExact": true
+    },
+    {
+      "role": "source",
+      "git": "320bb1f933ac3456b3cb38a5e8d8b68e9d2c2058",
+      "bytes": 14604,
+      "sha256": "061c782ad05814d7a8d95bcee984072fec452905f4f6fc7dabf155fb06528f2f",
+      "freshWholeReadbackExact": true
+    }
+  ],
+  "fivePayloadsBytes": 210756,
+  "payloadObjects": 5,
+  "totalPacketObjectsIncludingAuthor": 6,
+  "verification": {
+    "exactControllerPostimage": "ed0a2797ba4ba78a308046c4f6275579fa9999d7",
+    "exactWorkflowPostimage": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+    "strictWorkflowPatchHunks": 2,
+    "addedLines": 2,
+    "removedLines": 1,
+    "controllerDeltaBytes": 37,
+    "workflowDeltaBytes": 47,
+    "wholeControllerForwardAndInverse": true,
+    "wholeWorkflowForwardAndInverse": true,
+    "unchangedDefinitions": 30,
+    "unchangedRecordedDefinitionExtentBytes": 22150,
+    "separatorLFBytesWithinDefinitionExtents": 31,
+    "unchangedWorkflowOutsideEmbeddedControllerBytes": 52327,
+    "guardLines": {
+      "controllerBefore": [
+        477,
+        486
+      ],
+      "controllerAfter": [
+        478,
+        487
+      ],
+      "workflowBefore": [
+        1276,
+        1285
+      ],
+      "workflowAfter": [
+        1277,
+        1286
+      ]
+    },
+    "targetBodyOrSyntaxExecution": false
+  },
+  "preservedActual": {
+    "run": 49351001543,
+    "status": "FAILED_OR_INCOMPLETE_HOSTED_ORIGINAL_OPENUI_SERVICES",
+    "originalProductCommandsEntered": 0,
+    "selectedFourCases": "NOT_RUN",
+    "leftoverNames": "UNKNOWN",
+    "firstWriter": "UNKNOWN",
+    "cause": "Primary-source-supported inference only.",
+    "artifactAcquisition": "Root-reported two download requests for one artifact, one successful byte copy; not repeated here."
+  },
+  "independentRootPublicationReview": "PENDING_AT_AUTHOR_CREATION",
+  "futureCorrectedSyntaxAndExecution": "NOT_RUN",
+  "actions": {
+    "immutableGitBlobPublication": true,
+    "hostCalls": 0,
+    "artifactGETs": 0,
+    "workflowDispatchPOSTs": 0,
+    "refs": 0,
+    "trees": 0,
+    "commits": 0,
+    "PRChanges": 0,
+    "cleanup": 0,
+    "newSemanticChangesBeyondReviewedProposal": 0
+  },
+  "additionalTaskStarted": false
+}

@@ -1,0 +1,20 @@
+--- a/.github/workflows/build-runtime-bundle.yml
++++ b/.github/workflows/build-runtime-bundle.yml
+@@ -1222,7 +1222,7 @@
+            r["originalCaseAcceptance"]="NOT_RUN";r["originalCommandsAttempted"]=False
+            for key in audit["environmentRefusals"]:assert not env.get(key),"unqualified environment override: "+key
+            assert not any(v for k,v in env.items() if k.startswith("GIT_TRACE") or k=="GIT_CURL_VERBOSE")
+-           env.update({"GIT_ALLOW_PROTOCOL":"","GIT_ATTR_NOSYSTEM":"1","GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0","TMPDIR":str(ROOT/"tmp"),"PYTHONDONTWRITEBYTECODE":"1","PYTHONUTF8":"1","npm_config_cache":str(ROOT/"npm-cache"),"npm_config_audit":"false","npm_config_fund":"false"})
++           env.update({"GIT_ALLOW_PROTOCOL":"","GIT_ATTR_NOSYSTEM":"1","GIT_OPTIONAL_LOCKS":"0","GIT_TERMINAL_PROMPT":"0","TMPDIR":str(ROOT/"npm-cache"),"PYTHONDONTWRITEBYTECODE":"1","PYTHONUTF8":"1","npm_config_cache":str(ROOT/"npm-cache"),"npm_config_audit":"false","npm_config_fund":"false"})
+            NODE=pathlib.Path(shutil.which("node"));GIT=pathlib.Path(shutil.which("git"));NPM=pathlib.Path(shutil.which("npm"));PYTHON=pathlib.Path(sys.executable)
+            for p in (NODE,PYTHON,GIT,NPM):
+             resolved=p.resolve();s=resolved.stat();assert stat.S_ISREG(s.st_mode) and 0<s.st_size<=256*MiB
+@@ -1273,7 +1273,8 @@
+             ["/usr/local/bin/node","Scripts/MiniApps/generate-scriptwidget-service-types.mjs","--check"],
+             ["/usr/local/bin/node","--test","--test-name-pattern","OpenUI|generated API inventory","Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"]]
+            env["HANLIN_AUTHORING_TYPESCRIPT"]=(COMPILER/"node_modules/@typescript/old/lib/typescript.js").as_uri()
++           env["TMPDIR"]=str(ROOT/"tmp")
+            assert not any((ROOT/"tmp").iterdir()),"original temporary namespace is not empty before commands"
+            for command in inputs["commands"]:
+             current=None
+             argv=[str(NODE),*command["argv"][1:]]
