@@ -1,0 +1,106 @@
+{
+  "schema": "hanlin.original-optional-share-owner-guard-restoration.author.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "shortcuts_source",
+  "status": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_PEER_AND_RECEIVING_INTEGRATION",
+  "members": [
+    {
+      "role": "operative",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+      "bytes": 27478,
+      "sha256": "3eee7fff804cb8cf6b51b5636a4388eae8759f11d314d109d8808378c0b513ef",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "3a0d80f0a9ee8abd51c291c5711364f28b2a850b",
+      "bytes": 1439,
+      "sha256": "b1008c1fe7db20b57ac3976ca123f6826f572b0371d73d8e0da4a80124087faa",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "source",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "37a067fb4325a71ff9d7c85670135e11e1022cd3",
+      "bytes": 167120,
+      "sha256": "c7f9e79e3b85a1cdb2c27e33efa039cb5102613ef6de4346fb447defdb8871d4",
+      "wholeReadbackExact": true
+    }
+  ],
+  "payloadCount": 3,
+  "payloadBytes": 196037,
+  "source": {
+    "git": "37a067fb4325a71ff9d7c85670135e11e1022cd3",
+    "bytes": 167120,
+    "sha256": "c7f9e79e3b85a1cdb2c27e33efa039cb5102613ef6de4346fb447defdb8871d4"
+  },
+  "operative": {
+    "git": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+    "bytes": 27478,
+    "sha256": "3eee7fff804cb8cf6b51b5636a4388eae8759f11d314d109d8808378c0b513ef"
+  },
+  "strictPatch": {
+    "git": "3a0d80f0a9ee8abd51c291c5711364f28b2a850b",
+    "bytes": 1439,
+    "sha256": "b1008c1fe7db20b57ac3976ca123f6826f572b0371d73d8e0da4a80124087faa"
+  },
+  "wholeReadbackSweepExact": true,
+  "change": {
+    "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+    "preimage": {
+      "git": "4c9f175b12098eb488ec23968073a28d89072d9c",
+      "bytes": 26577,
+      "sha256": "220b74fb2a866067c6427ac085612d9baa47cf741fd687078bd7f0fce0c8dcb6"
+    },
+    "postimage": {
+      "git": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+      "bytes": 27478,
+      "sha256": "3eee7fff804cb8cf6b51b5636a4388eae8759f11d314d109d8808378c0b513ef"
+    },
+    "originalDonor": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+    "donorCommit": "84a6273d42513e5bc43b9ca4d9c8a04bebafc5d1",
+    "groups": 1,
+    "hunks": 1,
+    "addedBytes": 901,
+    "addedLines": 13,
+    "deletedBytes": 0,
+    "allCurrentBytesPreserved": 26577,
+    "unchangedFunctions": 4,
+    "unchangedFunctionBytes": 20595,
+    "fixture": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+    "allFixtureBytesUnchanged": 79743
+  },
+  "proof": {
+    "completeForwardInverse": true,
+    "strictPatchForwardInverse": true,
+    "completeOriginalShippingFunctionExact": true,
+    "donorWholeFileNotCopied": true,
+    "donorBoundaryTrees": 7,
+    "currentWholeTreeInversePairs": 4,
+    "currentBase": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+    "currentRoot": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+    "computedOnlyRoot": "79e6918c9079cf82c67c7dd27f836befb3331ed8",
+    "actualTreesOrRefsCreated": false
+  },
+  "acceptance": {
+    "actualBaselinePeer": {
+      "git": "b1792bc80fd0e227401b984da6b37adad7b43086",
+      "bytes": 61108,
+      "sha256": "e8d007c6bb3c54bf873639895b32c051ea191667b2f5a7d48506f64e3e30ac05"
+    },
+    "actualBaseline": "17 methods ran;15 ok methods,2 failing methods,4 failure entries;failed result unchanged.",
+    "sourceReviewer": "presentation_sdk",
+    "independentPeer": "PENDING_AT_AUTHOR_SNAPSHOT",
+    "MainReceivingDisposition": "PENDING_EXACT_HUNK_REPLY",
+    "CoreDisposition": "ACTUAL_ROOT_H_M_B_NONE_MSG_1a8616d002e247ae8e3740c08208855a",
+    "candidateSyntax": "NOT_RUN",
+    "candidateOriginal17": "NOT_RUN",
+    "native": "NOT_RUN",
+    "receivingIntegration": "NOT_RUN"
+  },
+  "authority": "Root authorized this isolated immutable proposal within the existing Share repair lane. It is independently reviewable source evidence. Main's exact receiving reply remains pending; Root retains receiving integration, ref and dispatch ownership.",
+  "reviewLimits": "No selected Python import/execution, AST/compile, fixture, generator, PBX mutation, host/native action, workflow dispatch or ref mutation. No blanket whole-file ownership, new harness, altered oracle or future resource acceptance.",
+  "pendingAuthorCorrection": null
+}

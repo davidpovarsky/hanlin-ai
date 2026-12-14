@@ -1,0 +1,424 @@
+{
+  "schema": "hanlin-share4-original-archive-publisher-fixed-binding-source-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_BOUND_TO_GENUINE_TERMINAL_METADATA_ARCHIVE_NOT_READ",
+  "scope": "Four fixed metadata lines in the exact existing Share3 one-GET in-memory ZIP reader and member publisher. No new transport, parser, fixture or runtime.",
+  "plan": {
+    "git": "411672a928bc053da0ffef14d4f422d04b59347c",
+    "bytes": 22703,
+    "sha256": "baf5866030927f1ddf5d79669cb42abcc1ea58d17752774b622b34f7dce2ca3f"
+  },
+  "operative": {
+    "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+    "bytes": 2523,
+    "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+  },
+  "lineage": {
+    "parent": {
+      "git": "9e83b5523dd0173f05369cab2e13711c278b436f",
+      "bytes": 2523,
+      "sha256": "4a8855a5b8813156ddd956fcae0bb7221a1814419e30dca3443aa311d1e6770a"
+    },
+    "parentSource": {
+      "git": "c5b1071d1c92139c4f1419bb80774eb83d13f9f7",
+      "bytes": 7060,
+      "sha256": "125132002d63ac74a99d4df7578634a50ee0e83a5ebd70f7dc36d08ddbb389a2"
+    },
+    "parentAuthor": {
+      "git": "d316c7c18104b082ccbdc9a9880fecac055b80a6",
+      "bytes": 657,
+      "sha256": "0f5eb20d360cde77ed20d60da4b865e9c960fdac67948bf86af06a7c03e1344d"
+    },
+    "parentFinalSourcePeer": null,
+    "parentFinalSourcePeerStatus": "UNKNOWN_LOCATOR_NOT_RECOVERED",
+    "parentPeerBoundary": "Root's bounded checkpoint40/current41 search found no separate final9e83 source-peer locator. It remains UNKNOWN; this new binding requires its own current independent source peer.",
+    "parentActual": {
+      "git": "fb14acf27d0eac08998fe6920c0b5911916b69cf",
+      "bytes": 4567,
+      "sha256": "d5d383f2d88582b4abb6ee313c1fbe9b6c51b338cf0254f6eaa1d5e4d17da616"
+    },
+    "parentActualCapturedCustodyPeer": {
+      "git": "b1792bc80fd0e227401b984da6b37adad7b43086",
+      "bytes": 61108,
+      "sha256": "e8d007c6bb3c54bf873639895b32c051ea191667b2f5a7d48506f64e3e30ac05"
+    },
+    "earlierOriginalPublisher": {
+      "git": "3e106a10b55e8d5ea405c1e045f2e1a54da839a0",
+      "bytes": 2264,
+      "sha256": "01086b6aad98eff10f91c81d9287c405cc121688a4a5260082f16e880dc0c56e"
+    },
+    "earlierOriginalPlan": {
+      "git": "0201dafb1b8dec53c10658fd5ca89e20282d5183",
+      "bytes": 13245,
+      "sha256": "52ef138cb831646df5f163300065b7dd915e66d1a8e55ab9b4bfe138e521094f"
+    },
+    "earlierOriginalAuthor": {
+      "git": "11e68d3db03c1c9ad02a61386eb6b2122c1ba145",
+      "bytes": 3333,
+      "sha256": "d42e7dec458da13fab4a5c6de36c3c29b31a6948ef5ea9693d6e1924a1c140c4"
+    },
+    "knownParentPeer": {
+      "git": "8cf12a1dcf27118a38c3db3bc027dea71ee4bc5b",
+      "bytes": 10282,
+      "sha256": "55519cf8d243b999348be0b34e5dc3dd98d7d54030bfef8858942d1429e6ed2f"
+    },
+    "fullRecoveredLineageAlreadyReplayed": {
+      "originalToFirstGroups": 5,
+      "firstToSecondGroups": 3,
+      "secondToThirdGroups": 4,
+      "allWholeForwardAndReverse": true,
+      "latestOnlyFourPhysicalLines": [
+        {
+          "line": 7,
+          "before": "assert D[\"artifactID\"]==16706388494",
+          "after": "assert D[\"artifactID\"]==16710082143"
+        },
+        {
+          "line": 14,
+          "before": "assert len(payload)==1641783",
+          "after": "assert len(payload)==1648728"
+        },
+        {
+          "line": 15,
+          "before": "assert hashlib.sha256(payload).hexdigest()==\"83a8dd692c8c93e08c2feaf148761e48fd5ca7041fc0ed058abffbaab594c4d9\"",
+          "after": "assert hashlib.sha256(payload).hexdigest()==\"d0e11aa97663018ca49ae5d0d7ab5f90235ee9b76ea75db7d49ead038e0584e2\""
+        },
+        {
+          "line": 18,
+          "before": "assert len(rows)==18 and len({x.filename for x in rows})==18",
+          "after": "assert len(rows)==20 and len({x.filename for x in rows})==20"
+        }
+      ],
+      "allOtherLatestLineBytes": 2286,
+      "wholeOriginalTail": {
+        "git": "f6aa69d712b608030e80a1da9f8b51ad8856ffda",
+        "bytes": 1506,
+        "sha256": "b8d9613b0ef4faadc668cd49482f90dab980271043f1b1310a7bec39142eb351"
+      },
+      "tailExactOriginalThroughShare3": true,
+      "completeTranscriptMetadataJoin": true
+    },
+    "historicalAllThreeShareFailuresPreserved": true
+  },
+  "genuineTerminalBinding": {
+    "runID": 49205057149,
+    "attempt": 1,
+    "jobID": 151371299114,
+    "workflowID": 310046367,
+    "driverCommit": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "driverTree": "902af5162b7c98d5329b1ae98b56a0da4bbccf60",
+    "productCommit": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "productTree": "6be73077ce649e6bd179fe503441b7eb67cc98d9",
+    "workflow": "8c092e4e09c7896623d475e6c2a8407acf68e8fb",
+    "executedPython": "2ba0f4a14264bad8a709b46e649289588a241f77",
+    "input": "07fd816ff4540cc76f7ebb705495ed70ca4ef398",
+    "actualRunConclusion": "success",
+    "actualJobConclusion": "success",
+    "other30JobsSkipped": true,
+    "consoleSummary": {
+      "status": "HOSTED_ORIGINAL_SHARE17_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+      "errors": [],
+      "originalCommands": 1,
+      "reportedMethods": 17,
+      "nativeAcceptance": "NOT_RUN",
+      "originalAuditCommandsExecuted": false
+    },
+    "actualMetadata": {
+      "id": 16713864664,
+      "name": "original-share-system17-49205057149-1",
+      "size_in_bytes": 1650449,
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16713864664",
+      "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16713864664/zip",
+      "expired": false,
+      "created_at": "2026-12-14T03:25:27Z",
+      "expires_at": "2026-12-28T03:25:26Z",
+      "updated_at": "2026-12-14T03:25:27Z",
+      "digest": "sha256:d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5",
+      "workflow_run": {
+        "id": 49205057149,
+        "repository_id": 1295277723,
+        "head_repository_id": 1295277723,
+        "head_branch": "proposal/original-miniapp-audit-20261213-3be487f3",
+        "head_sha": "9f6a01f30e58d8282b3105c64d28a45ecd91f537"
+      }
+    },
+    "actualUploaderCount": 22,
+    "exactUploaderLines": {
+      "count": [
+        "With the provided path, there will be 22 files uploaded"
+      ],
+      "bytes": [
+        "Uploaded bytes 1650449"
+      ],
+      "digest": [
+        "SHA256 digest of uploaded artifact is d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5"
+      ],
+      "terminal": [
+        "Artifact original-share-system17-49205057149-1 has been successfully uploaded! Final size is 1650449 bytes. Artifact ID is 16713864664"
+      ]
+    },
+    "metadataAndUploaderArtifactNameIDSizeDigestRunHeadWholeJoined": true,
+    "observedCountFromUploaderNotHistoricalExpectedCount": true,
+    "actualArchiveRows": null,
+    "actualArchiveMemberCount": null,
+    "actualArchiveLogicalBytes": null,
+    "actualRawResult": null,
+    "actualOriginalFixtureStreams": null,
+    "independentOriginal17Acceptance": false,
+    "terminalPeer": {
+      "git": "4e217cc7bbac168911ada657ca8dfaebcf51ca6a",
+      "bytes": 17011,
+      "sha256": "e153659a59370a8647ae31e16a86c5f4a89e4f86f8531e1bcb3820800ce21f6d"
+    },
+    "rawTerminalRecords": [
+      {
+        "role": "run",
+        "git": "cb4d6564d58fc7b9c5581cd96cceb3ef7f9238c2",
+        "bytes": 15002,
+        "sha256": "9145a65b9a7a8a1881949f6c63f079f2bc44d8b6f4d1c42bd4715d23fc14628b",
+        "wholeReadback": true
+      },
+      {
+        "role": "jobs",
+        "git": "15458fc781e769e04e14c01e53a8d1ff3870c300",
+        "bytes": 32263,
+        "sha256": "756985273f33e638f083738ba97c6224e906cb929f22d45bab493408d772d74d",
+        "wholeReadback": true
+      },
+      {
+        "role": "log",
+        "git": "08592cbf008fe465f945e5344363ce0c731a59c1",
+        "bytes": 83457,
+        "sha256": "43436c6e645a571cb7c74dbbd775e25737990d1d3c20b5f1ce74d4fb95981140",
+        "wholeReadback": true
+      },
+      {
+        "role": "artifacts",
+        "git": "951c14e0bbae4f5da94205fb5c6c0d59a75c70a4",
+        "bytes": 892,
+        "sha256": "113dd380539fb974997d8fc6499a87fa47fe7caf2119e0e921426be6c71d84d8",
+        "wholeReadback": true
+      },
+      {
+        "role": "driverCommit",
+        "git": "a9ce27c15588606a442e0447320f82ebebce2f13",
+        "bytes": 1485,
+        "sha256": "16639c08a63f6f00d9a40d0b88584d91be31b9b2a5a50ed2854ae6712bf5f68d",
+        "wholeReadback": true
+      }
+    ]
+  },
+  "mechanics": {
+    "changedPhysicalLines": [
+      7,
+      14,
+      15,
+      18
+    ],
+    "groupCount": 4,
+    "groups": [
+      {
+        "label": "actualArtifactID",
+        "utf8Offset": 413,
+        "characterOffset": 413,
+        "before": "assert D[\"artifactID\"]==16710082143\n",
+        "after": "assert D[\"artifactID\"]==16713864664\n",
+        "beforeGit": "9e83b5523dd0173f05369cab2e13711c278b436f",
+        "afterGit": "a4db21e908a608e09c5796ff222a94da0e5c3648"
+      },
+      {
+        "label": "actualZIPBytes",
+        "utf8Offset": 759,
+        "characterOffset": 759,
+        "before": "assert len(payload)==1648728\n",
+        "after": "assert len(payload)==1650449\n",
+        "beforeGit": "a4db21e908a608e09c5796ff222a94da0e5c3648",
+        "afterGit": "ca470c5c8c0fc777a242ec37ae543fee414a5f1d"
+      },
+      {
+        "label": "actualWholeZIPSHA256",
+        "utf8Offset": 788,
+        "characterOffset": 788,
+        "before": "assert hashlib.sha256(payload).hexdigest()==\"d0e11aa97663018ca49ae5d0d7ab5f90235ee9b76ea75db7d49ead038e0584e2\"\n",
+        "after": "assert hashlib.sha256(payload).hexdigest()==\"d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5\"\n",
+        "beforeGit": "ca470c5c8c0fc777a242ec37ae543fee414a5f1d",
+        "afterGit": "013fa4119b0861c2f656ef0bf68af6dbe47db7fd"
+      },
+      {
+        "label": "actualUploaderReportedCountBothPredicates",
+        "utf8Offset": 956,
+        "characterOffset": 956,
+        "before": "assert len(rows)==20 and len({x.filename for x in rows})==20\n",
+        "after": "assert len(rows)==22 and len({x.filename for x in rows})==22\n",
+        "beforeGit": "013fa4119b0861c2f656ef0bf68af6dbe47db7fd",
+        "afterGit": "fb5978fcf3c7c3712db61f6b67bd2273ee654330"
+      }
+    ],
+    "before": {
+      "git": "9e83b5523dd0173f05369cab2e13711c278b436f",
+      "bytes": 2523,
+      "sha256": "4a8855a5b8813156ddd956fcae0bb7221a1814419e30dca3443aa311d1e6770a"
+    },
+    "after": {
+      "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+      "bytes": 2523,
+      "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+    },
+    "strictPatch": {
+      "git": "5a8224698e4cd6d5197ddbc3dd8c9bc6fceab02d",
+      "bytes": 2898,
+      "sha256": "21f465819f9dbd33d50a55b5ab9bc25a17feed433b65f05848ab42f61bc0a60f",
+      "text": "--- a/share3-original-artifact-reader.py\n+++ b/share4-original-artifact-reader.py\n@@ -1,34 +1,34 @@\n import sys,json,hashlib,urllib.request,urllib.parse,io,zipfile,stat,subprocess,time,datetime,base64,os\n started=time.monotonic()\n D=json.loads(sys.argv[1])\n m={k:int(v.split()[0])*1024 for k,v in (line.split(\":\",1) for line in open(\"/proc/meminfo\"))}\n v=os.statvfs(\"/mnt/development\")\n assert m[\"MemAvailable\"]>=6*1024**3 and v.f_bavail*v.f_frsize>=4*1024**3,\"Original conservative artifact transport resource floors\"\n-assert D[\"artifactID\"]==16710082143\n+assert D[\"artifactID\"]==16713864664\n assert urllib.parse.urlparse(D[\"url\"]).scheme==\"https\"\n g=\"/usr/bin/gh\"\n b=open(g,\"rb\").read()\n assert len(b)==41373856 and hashlib.sha256(b).hexdigest()==\"8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb\"\n del b\n with urllib.request.urlopen(D[\"url\"],timeout=20) as r: payload=r.read(4*1024*1024+1)\n-assert len(payload)==1648728\n+assert len(payload)==1650449\n-assert hashlib.sha256(payload).hexdigest()==\"d0e11aa97663018ca49ae5d0d7ab5f90235ee9b76ea75db7d49ead038e0584e2\"\n+assert hashlib.sha256(payload).hexdigest()==\"d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5\"\n z=zipfile.ZipFile(io.BytesIO(payload))\n rows=z.infolist()\n-assert len(rows)==20 and len({x.filename for x in rows})==20\n+assert len(rows)==22 and len({x.filename for x in rows})==22\n assert sum(x.file_size for x in rows)<=32*1024*1024\n for x in rows:\n  assert not x.is_dir() and not x.filename.startswith(\"/\") and \"..\" not in x.filename.split(\"/\") and \"\\\\\" not in x.filename\n  assert not stat.S_ISLNK(x.external_attr>>16)\n  assert x.file_size<=8*1024*1024\n print(json.dumps({\"kind\":\"archive\",\"artifactID\":D[\"artifactID\"],\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"bytes\":len(payload),\"sha256\":hashlib.sha256(payload).hexdigest(),\"files\":len(rows),\"uncompressed\":sum(x.file_size for x in rows),\"extracted\":False,\"sourceCommandsExecuted\":False}),flush=True)\n for x in rows:\n  assert time.monotonic()-started<100,\"transport budget exhausted\"\n  data=z.read(x)\n  expected=hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest()\n  inp=json.dumps({\"content\":base64.b64encode(data).decode(),\"encoding\":\"base64\"}).encode()\n  p=subprocess.run([g,\"api\",\"--method\",\"POST\",\"repos/davidpovarsky/hanlin-ai/git/blobs\",\"--input\",\"-\"],input=inp,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)\n  assert p.returncode==0, \"blob publication failed for \"+x.filename+\": \"+p.stderr[:800].decode(errors=\"replace\")\n  out=json.loads(p.stdout);assert out[\"sha\"]==expected\n  print(json.dumps({\"kind\":\"member\",\"path\":x.filename,\"bytes\":len(data),\"sha256\":hashlib.sha256(data).hexdigest(),\"git\":expected}),flush=True)\n print(json.dumps({\"kind\":\"complete\",\"elapsedSeconds\":time.monotonic()-started,\"files\":len(rows),\"sourceCommandsExecuted\":False,\"sourceFilesystemMutated\":False}),flush=True)\n",
+      "hunks": 1,
+      "addedLines": 4,
+      "removedLines": 4,
+      "beforeLines": 34,
+      "afterLines": 34,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    "wholeSequentialForward": true,
+    "wholeSequentialReverse": true,
+    "bothSources2523Bytes": true,
+    "wholeOtherLines": 30,
+    "wholeOtherLineBytes": 2286,
+    "originalTail": {
+      "offset": 1017,
+      "bytes": 1506,
+      "git": "f6aa69d712b608030e80a1da9f8b51ad8856ffda",
+      "sha256": "b8d9613b0ef4faadc668cd49482f90dab980271043f1b1310a7bec39142eb351",
+      "wholeExact": true,
+      "description": "Complete original logical/member/path/CRC/publication/terminal tail from the total logical-byte assertion to EOF."
+    },
+    "changesOnly": [
+      "artifactID",
+      "exact ZIP byte count",
+      "exact ZIP SHA256",
+      "actual uploader file count in both count/unique-name predicates"
+    ],
+    "noFunctionOrAlgorithmChange": true
+  },
+  "originalPreservedControls": {
+    "freshAvailableRAMFloor": 6442450944,
+    "freshFreeDiskFloor": 4294967296,
+    "diskPath": "/mnt/development",
+    "originalGateSource": "Exact three-line assertion already present in9e83, preserved without changing or importing another policy.",
+    "beforeGETPinnedGh": {
+      "path": "/usr/bin/gh",
+      "bytes": 41373856,
+      "sha256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+      "wholeRead": true
+    },
+    "input": "Root-supplied existing JSON argv[1], exact artifactID and authorized ephemeral signed HTTPS URL; URL is not embedded or acquired by this source packet.",
+    "oneURLopenPayloadGET": true,
+    "GETTimeoutSeconds": 20,
+    "readSentinelBytes": 4194305,
+    "nominalZIPCapBytes": 4194304,
+    "actualFixedZIPBytes": 1650449,
+    "wholeZIPExpectedSHA256": "d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5",
+    "exactRowsRequired": 22,
+    "exactUniqueNamesRequired": 22,
+    "totalLogicalBytesAtMost": 33554432,
+    "memberBytesAtMost": 8388608,
+    "preservedNameChecks": [
+      "not directory",
+      "no leading slash",
+      "no '..' components",
+      "no backslash",
+      "not symlink type"
+    ],
+    "everyCompleteMemberReadAndOriginalCRCCheck": true,
+    "noExtraction": true,
+    "noSourceCommands": true,
+    "destination": "repos/davidpovarsky/hanlin-ai/git/blobs",
+    "publicationMethod": "POST",
+    "publicationEncoding": "base64",
+    "perPOSTTimeoutSeconds": 15,
+    "eachReturnZeroAndReturnedGitEqualsFullMemberBlobHash": true,
+    "stderrExcerptBytes": 800,
+    "checkedPreIterationElapsedSeconds": 100,
+    "hundredSecondsIsNotWholeWatchdog": true,
+    "hardRSSLimit": "NOT_PRESENT",
+    "wholeOperationWatchdog": "NOT_PRESENT",
+    "noAutomaticRetryOrRollback": true,
+    "partialPublicationMustRemainPartial": true,
+    "exactRawBodyPreservationIncludesBOMNULAndJSONNumberTokens": true,
+    "originalArchiveMemberAndCompleteRecordsUnchanged": true,
+    "publisherOwnProcessFamilyInventory": "NOT_PRESENT",
+    "ghAfterSnapshot": "NOT_PRESENT",
+    "optimizedPythonRefusal": "Not separately present; Root must retain the original normal non-optimized Python invocation so all original asserts apply.",
+    "providerDeadline": null,
+    "providerAndOwnReturnSeparate": true
+  },
+  "remainingActual": {
+    "authorizedSignedURL": null,
+    "freshTransportAdmission": null,
+    "providerRequest": null,
+    "actualTransportTranscript": null,
+    "actualProvider": null,
+    "publisherOwnReturn": null,
+    "archiveCRCAndHashAcceptance": "NOT_RUN",
+    "fullMemberBodiesReadback": "NOT_RUN",
+    "rawResultAnd17MethodLogAcceptance": "PENDING",
+    "selectedSourcePhysicalIndexToolResourceProcessCustody": "PENDING_FULL_ARTIFACT",
+    "nativeAcceptance": "NOT_RUN",
+    "futureRunOrRetryAuthorized": false
+  },
+  "exactMembershipBoundary": {
+    "conditionalSuccessPathsFromPlan": [
+      "checkout-namespace-before.json",
+      "execution/logs/actual-full-tree.stderr",
+      "execution/logs/actual-full-tree.stdout",
+      "execution/logs/actual-head.stderr",
+      "execution/logs/actual-head.stdout",
+      "execution/logs/actual-stage-zero-index.stderr",
+      "execution/logs/actual-stage-zero-index.stdout",
+      "execution/logs/actual-tree.stderr",
+      "execution/logs/actual-tree.stdout",
+      "execution/logs/git-version.stderr",
+      "execution/logs/git-version.stdout",
+      "execution/logs/original-seventeen.stderr",
+      "execution/logs/original-seventeen.stdout",
+      "execution/logs/python-version.stderr",
+      "execution/logs/python-version.stdout",
+      "execution/logs/source-status-after.stderr",
+      "execution/logs/source-status-after.stdout",
+      "execution/logs/source-status-before.stderr",
+      "execution/logs/source-status-before.stdout",
+      "execution/run.lock",
+      "result.json",
+      "share17-inputs.json"
+    ],
+    "meaning": "The uploader actually reports22, which matches the existing complete success path. The source now checks exact22 unique archive rows; all actual names and bodies must still be joined to the immutable raw receipt and current source after one transport. Count22 alone gives no result acceptance.",
+    "noNewPathFilterAdded": true,
+    "emptyOrPartialArchiveNotPromoted": true,
+    "exceedingOriginalCapsStopsThisRoute": true
+  },
+  "validation": {
+    "original9e83CompleteBytesRead": true,
+    "fourGroupWholeForwardReverse": true,
+    "oneStrictHunkWholeForwardReverse": true,
+    "allOther2286BytesExact": true,
+    "all34PhysicalLinesRead": true,
+    "exactActualTerminalRunJobsWholeLogAndArtifactMetadataJoined": true,
+    "full514LineExecutedPythonWholeHashJoin": true,
+    "executableWholePublishedAndReadBack": true,
+    "PythonSyntaxOrExecutionInThisLane": false,
+    "independentCurrentSourcePeer": null
+  },
+  "actions": {
+    "authorHostCalls": 0,
+    "artifactURLRequests": 0,
+    "artifactPayloadGETs": 0,
+    "archiveReads": 0,
+    "sourceOrFixtureExecutions": 0,
+    "AST": 0,
+    "native": 0,
+    "dispatches": 0,
+    "retries": 0,
+    "treeCommitRefMutations": 0,
+    "immutableGitPublicationOnly": true
+  },
+  "next": "Current sole Source peer, then Root's separate fresh original admission and one authorized payload GET using this exact fixed source. Retain full raw transcript/provider and independently verify every published member before accepting original17 source/result/custody."
+}

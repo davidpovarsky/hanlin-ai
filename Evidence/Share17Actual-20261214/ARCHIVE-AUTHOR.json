@@ -1,0 +1,118 @@
+{
+  "schema": "hanlin-share4-original-archive-fixed-binding-author-v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_CURRENT_ARTIFACT_FIXED_BINDING_SEALED_ARCHIVE_NOT_READ",
+  "members": [
+    {
+      "role": "operative",
+      "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+      "bytes": 2523,
+      "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d",
+      "wholePublishedAndReadbackExact": true
+    },
+    {
+      "role": "source",
+      "git": "335d612074d6cfc192b4b57e009b4afd0de9b8b4",
+      "bytes": 20239,
+      "sha256": "4cf91ead60c7820789ceb089b3bbc894bb6bc6a9d2105fa068c428bf26795e64",
+      "wholePublishedAndReadbackExact": true
+    }
+  ],
+  "payloadCount": 2,
+  "payloadBytes": 22762,
+  "totalObjectsIncludingThisAuthor": 3,
+  "parent": {
+    "git": "9e83b5523dd0173f05369cab2e13711c278b436f",
+    "bytes": 2523,
+    "sha256": "4a8855a5b8813156ddd956fcae0bb7221a1814419e30dca3443aa311d1e6770a"
+  },
+  "parentFinalSourcePeerLocator": "UNKNOWN_NOT_RELABELED",
+  "inheritedActualFailure": "Share3 run49194959703 remains failed; its source/author/transcript/actualpeer remain immutable.",
+  "currentTerminalEvidence": {
+    "peer": {
+      "git": "4e217cc7bbac168911ada657ca8dfaebcf51ca6a",
+      "bytes": 17011,
+      "sha256": "e153659a59370a8647ae31e16a86c5f4a89e4f86f8531e1bcb3820800ce21f6d"
+    },
+    "run": {
+      "git": "cb4d6564d58fc7b9c5581cd96cceb3ef7f9238c2",
+      "bytes": 15002,
+      "sha256": "9145a65b9a7a8a1881949f6c63f079f2bc44d8b6f4d1c42bd4715d23fc14628b"
+    },
+    "jobs": {
+      "git": "15458fc781e769e04e14c01e53a8d1ff3870c300",
+      "bytes": 32263,
+      "sha256": "756985273f33e638f083738ba97c6224e906cb929f22d45bab493408d772d74d"
+    },
+    "fullJobLog": {
+      "git": "08592cbf008fe465f945e5344363ce0c731a59c1",
+      "bytes": 83457,
+      "sha256": "43436c6e645a571cb7c74dbbd775e25737990d1d3c20b5f1ce74d4fb95981140"
+    },
+    "officialArtifactMetadata": {
+      "git": "951c14e0bbae4f5da94205fb5c6c0d59a75c70a4",
+      "bytes": 892,
+      "sha256": "113dd380539fb974997d8fc6499a87fa47fe7caf2119e0e921426be6c71d84d8"
+    },
+    "exactArtifactID": 16713864664,
+    "exactZIPBytes": 1650449,
+    "exactZIPSHA256": "d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5",
+    "actualUploaderCount": 22,
+    "actualCRCReadMemberCount": null
+  },
+  "mechanics": {
+    "fullSequentialGroups": 4,
+    "strictHunks": 1,
+    "addedLines": 4,
+    "removedLines": 4,
+    "beforeAndAfterPhysicalLines": 34,
+    "beforeAndAfterBytes": 2523,
+    "otherWholeExactLines": 30,
+    "otherWholeExactBytes": 2286,
+    "originalEntireTailBytes": 1506,
+    "wholeForward": true,
+    "wholeReverse": true,
+    "allOriginalResourceByteCRCPublicationAndTimeChecksExact": true
+  },
+  "preservedControls": {
+    "freshRAMFloor": 6442450944,
+    "freshDiskFloor": 4294967296,
+    "nominalZIPBytes": 4194304,
+    "totalLogicalBytes": 33554432,
+    "memberBytes": 8388608,
+    "GETSeconds": 20,
+    "POSTSeconds": 15,
+    "preIterationCheckedSeconds": 100,
+    "hardWholeWatchdog": false,
+    "hardRSSLimiter": false,
+    "normalNonOptimizedPythonRequired": true
+  },
+  "acceptance": {
+    "newSourcePeer": null,
+    "sourcePeer": "/root/shortcuts_source",
+    "authorCorrectionPending": false,
+    "actualExecutor": "/root",
+    "artifactURL": null,
+    "freshAdmission": null,
+    "transportProvider": null,
+    "transportTranscript": null,
+    "publisherOwnReturn": null,
+    "archiveCustody": "NOT_RUN",
+    "independentOriginal17Acceptance": "PENDING_RAW_ARCHIVE_AND_LOGS",
+    "native": "NOT_RUN"
+  },
+  "authorActions": {
+    "immutableSourceReadsAndPublicationOnly": true,
+    "hostCalls": 0,
+    "artifactURLRequests": 0,
+    "archiveGETs": 0,
+    "archiveParsingOrExtraction": 0,
+    "sourceExecution": 0,
+    "tests": 0,
+    "native": 0,
+    "dispatches": 0,
+    "retries": 0,
+    "treeCommitRefMutations": 0
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "share17-original-profile-new-thin-client-binding-root-review.v1",
+  "reviewer": "/root",
+  "classification": "EXPLICIT_NEW_CLIENT_ADAPTATION_REUSED_WITH_FIXED_SHARE_PROFILE",
+  "originalFullClient": {
+    "git": "3326912690fdb7d30662661fac5980daeb022479",
+    "bytes": 6614,
+    "sha256": "34891d5d160dd89449454958c2f903b01c7c7cd76fde9a36e085ecdd02dcba64"
+  },
+  "originalClientSource": "822f42ac9deac30472b8295e85f44c0236a60473",
+  "originalRootIndependentSourceReview": "d2da8d1a13a641db72d786e9d1dc0ef17a7abb00",
+  "independentNewClientPeer": "2d5aa9b114bbcaff2a5354e3ba84f474801f9d49",
+  "bound": {
+    "git": "1074b4ca77b5774c2208f57f2e0116fd4ee336f2",
+    "bytes": 6754,
+    "sha256": "213f5c953272303835e79a484d8944716fe7264a865e21cab0e5b7c99062e7c8"
+  },
+  "binding": {
+    "profile": "share17",
+    "expectedHead": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "reviewedWorkflowGit": "8c092e4e09c7896623d475e6c2a8407acf68e8fb"
+  },
+  "completeOneLineInverse": true,
+  "fullOtherBytesExact": true,
+  "closedOriginalProfile": {
+    "workflow": 310046367,
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "ref": "proposal/original-miniapp-audit-20261213-3be487f3",
+    "inputs": {
+      "target_validation_group": "original_miniapp_audit",
+      "exact_test_selector": "HanlinMiniAppSharePortable17",
+      "testflight_upload": false
+    }
+  },
+  "publication": {
+    "commit": "9f6a01f30e58d8282b3105c64d28a45ecd91f537",
+    "tree": "902af5162b7c98d5329b1ae98b56a0da4bbccf60",
+    "parent": "361e0a376cdcb95f08c2c7d86b3bf91fd5df7706",
+    "trees": 5,
+    "evidence": 16,
+    "changedPaths": 17,
+    "allBoundaryTreesAndTwoRootBodiesReadback": true
+  },
+  "freshPRRefAndWorkflowActiveReadsExact": true,
+  "sourceAndSyntaxRoot": "98d36a5b5d8efb8284f6e6cb9ecb989f79da62c4",
+  "limits": [
+    "Historical dispatcher body remains UNKNOWN; this is the explicit new reviewed client.",
+    "One POST per invocation, no automaticretry; ref GET/POST non-atomic, actualrunhead must be read separately.",
+    "No syntax/17/native/release acceptance follows from dispatch."
+  ],
+  "actualDispatch": "NOT_ATTEMPTED"
+}

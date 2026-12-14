@@ -1,0 +1,624 @@
+{
+  "schema": "original-share-preparation-qa44-compatibility-source-only.v1",
+  "author": "/root/miniapps_share",
+  "status": "DEMONSTRATED_COMPLETE_PROFILE_AND_MAIN_BUNDLE_BINDING_GAP_NO_EXECUTION",
+  "repositories": {
+    "consumer": "davidpovarsky/hanlin-ai",
+    "sdk": "davidpovarsky/iTorahShortcutsKit"
+  },
+  "consumerBasis": {
+    "commit": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "tree": "6be73077ce649e6bd179fe503441b7eb67cc98d9",
+    "laterEvidenceOnlyReceivingParent": "TO_BE_BOUND_BY_ROOT",
+    "adapter": {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "mode": "100644",
+      "git": "16589f24b93299aef29c693d0ccc1cbe65d60118",
+      "bytes": 18393,
+      "sha256": "5907e484b1cae044ca5b626e45295b04d86504c2d58fb91e483134b559e3f740"
+    },
+    "fixture": {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "mode": "100644",
+      "git": "49154d2caeb9a4288d3cdfbb6f860deb6ab45320",
+      "bytes": 79743,
+      "sha256": "b761ad862d1e935aa18b0d04b9d5251e31f8de4a006f894c64bdb8a86696c0f5"
+    },
+    "currentActualPortable17Peer": {
+      "git": "f4aba8e93e733a699609ccd9b7b8b2e906daafc6",
+      "bytes": 80029,
+      "sha256": "e6a6c5d058044a68a067c0c00770d0ec276f12695ec56298b54b77be85842506"
+    },
+    "original171AssertionSitesAnd17Methods": "Preserved; current successful17 does not make either unsupported current QA profile accepted."
+  },
+  "currentGenuineSDKArms": [
+    {
+      "arm": "baseline",
+      "commit": "b867285c4dfdb9d3cb539f9db9cafb9280f91307",
+      "tree": "fc994067fa020cddcbdb192edcb8657c737448a9",
+      "branch": "qa/catalog-duplicate-baseline-20261214-3be487f3",
+      "soleParent": "6dc48f425f287f036c95bc9e6529a1278610de3f",
+      "fixture": "60ac4393d518e5ee519b1229429e8f6095b9bf2d",
+      "project": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+      "picker": "dc58bb5e440e7c5d6cc97eb7b7ea8e2703e0fcbb",
+      "sourceFiles": 44,
+      "sourceBytes": 339499
+    },
+    {
+      "arm": "candidate",
+      "commit": "6f3f6cd0a4ce92a7694e714c9dc8045354a1880d",
+      "tree": "e4727b3b7f21bc55d7c81911d5650ed13a0df41b",
+      "branch": "qa/catalog-duplicate-candidate-20261214-3be487f3",
+      "soleParent": "6dc48f425f287f036c95bc9e6529a1278610de3f",
+      "fixture": "60ac4393d518e5ee519b1229429e8f6095b9bf2d",
+      "project": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+      "picker": "fc2512790e99c780e11ccdca128ab4496a105189",
+      "sourceFiles": 44,
+      "sourceBytes": 339735
+    }
+  ],
+  "freshCommitReads": {
+    "baseline": {
+      "sha": "b867285c4dfdb9d3cb539f9db9cafb9280f91307",
+      "node_id": "C_kwDOWADT9doAKGI4NjcyODVjNGRmZGI5ZDNjYjUzOWY5ZGI5Y2FmYjkyODBmOTEzMDc",
+      "url": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit/git/commits/b867285c4dfdb9d3cb539f9db9cafb9280f91307",
+      "html_url": "https://github.com/davidpovarsky/iTorahShortcutsKit/commit/b867285c4dfdb9d3cb539f9db9cafb9280f91307",
+      "author": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-14T02:04:57Z"
+      },
+      "committer": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-14T02:04:57Z"
+      },
+      "tree": {
+        "sha": "fc994067fa020cddcbdb192edcb8657c737448a9",
+        "url": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit/git/trees/fc994067fa020cddcbdb192edcb8657c737448a9"
+      },
+      "message": "Bind genuine duplicate-ID baseline to the unchanged original QA host profile\n\nKeep the same final 60ac fixture and rich-kind guard. Remove only the duplicate-ID\nreader insertion for the negative baseline. Preserve all test oracles, Evidence,\nidentities and dependencies. Requires fresh original generation and both builds.",
+      "parents": [
+        {
+          "sha": "6dc48f425f287f036c95bc9e6529a1278610de3f",
+          "url": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit/git/commits/6dc48f425f287f036c95bc9e6529a1278610de3f",
+          "html_url": "https://github.com/davidpovarsky/iTorahShortcutsKit/commit/6dc48f425f287f036c95bc9e6529a1278610de3f"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "candidate": {
+      "sha": "6f3f6cd0a4ce92a7694e714c9dc8045354a1880d",
+      "node_id": "C_kwDOWADT9doAKDZmM2Y2Y2QwYTRjZTkyYTc2OTRlNzE0YzlkYzgwNDUzNTRhMTg4MGQ",
+      "url": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit/git/commits/6f3f6cd0a4ce92a7694e714c9dc8045354a1880d",
+      "html_url": "https://github.com/davidpovarsky/iTorahShortcutsKit/commit/6f3f6cd0a4ce92a7694e714c9dc8045354a1880d",
+      "author": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-14T02:05:00Z"
+      },
+      "committer": {
+        "name": "davidpovarsky",
+        "email": "davidpovarski1@gmail.com",
+        "date": "2026-12-14T02:05:00Z"
+      },
+      "tree": {
+        "sha": "e4727b3b7f21bc55d7c81911d5650ed13a0df41b",
+        "url": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit/git/trees/e4727b3b7f21bc55d7c81911d5650ed13a0df41b"
+      },
+      "message": "Bind duplicate-ID candidate to the unchanged original QA host profile\n\nKeep fc251 reader and the same final60ac fixture. Change only project.yml to the\noriginal4ede isolated QA profile. Preserve all oracles and source evidence.\nRequires fresh original generation and both builds; no old-product acceptance.",
+      "parents": [
+        {
+          "sha": "6dc48f425f287f036c95bc9e6529a1278610de3f",
+          "url": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit/git/commits/6dc48f425f287f036c95bc9e6529a1278610de3f",
+          "html_url": "https://github.com/davidpovarsky/iTorahShortcutsKit/commit/6dc48f425f287f036c95bc9e6529a1278610de3f"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "responseIdentities": {
+      "baseline": {
+        "git": "6f71acf3d0c0061419211dcefc3f19836dd03004",
+        "bytes": 1491,
+        "sha256": "d713542c9befd7da024c8bb9e6c59aad5aa5ee398cf3d20451b8f952f0369e94"
+      },
+      "candidate": {
+        "git": "74a63bf03cb1d1d138cde650bb30dc939d641854",
+        "bytes": 1475,
+        "sha256": "f2eb5c361d0bc99fb8268996e2cc35e11d2f89da5074875564882c7618930445"
+      }
+    },
+    "bothMatchPreviouslyQualifiedActual44VectorTrees": true
+  },
+  "cohortAuthorities": {
+    "currentWorkflowSource": {
+      "git": "2cd959b6ec3b748139d52608db808bdb94acf403",
+      "bytes": 96933,
+      "sha256": "5be0558b23809fb84dd5519c1fc18053bcaf0627afa092a6a9dd4704027cb8cb"
+    },
+    "originalQAPlan": {
+      "git": "b88601db7ffecc066b3b5c888f865b447d99ee8c",
+      "bytes": 95851,
+      "sha256": "31007a3445e69398a8ecd784798252c77369c031b3198ed783739938d11d2f41"
+    },
+    "priorSoleWorkflowPeer": "5247db15c1f4a3ec722c38717068a77d413e6552",
+    "baselineVector": {
+      "git": "9197d084204b686037307e1e061d47dc5d3fec3e",
+      "bytes": 7797,
+      "sha256": "89997790ef8090bfa18df3d1415b14baa3b4d45c40ae6cea7caf06f510e8b80f"
+    },
+    "candidateVector": {
+      "git": "f78c7f4a8b0c53bc4161c167dbd8a1b22f8d0487",
+      "bytes": 7797,
+      "sha256": "a31bfe637c68f5863eb58b65a9448117c19bb163f63b82aeffbbeb2869e4f2b7"
+    }
+  },
+  "fullReadset": [
+    {
+      "path": "Examples/ActionsLab/Group.entitlements",
+      "bytes": 296,
+      "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+      "git": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+      "mode": "100644"
+    },
+    {
+      "path": "Examples/ActionsLab/Info.plist",
+      "bytes": 1161,
+      "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "git": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+      "mode": "100644"
+    },
+    {
+      "path": "Examples/ActionsLab/Sources/ActionsChecks.swift",
+      "bytes": 81499,
+      "sha256": "0ae9b941717c5fe504f5f97d14bfbc7777ed4cab85c58a470c909e617fde8e47",
+      "git": "60ac4393d518e5ee519b1229429e8f6095b9bf2d",
+      "mode": "100644"
+    },
+    {
+      "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+      "bytes": 2237,
+      "sha256": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+      "git": "26023b366f0a96233b6b0f0140b1a874597d710d",
+      "mode": "100644"
+    },
+    {
+      "path": "Examples/ActionsLab/generate.py",
+      "bytes": 3869,
+      "sha256": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+      "git": "e26b0d39118a97f6a4f9d8283054a21ca5c814e6",
+      "mode": "100644"
+    },
+    {
+      "path": "Examples/ActionsLab/project.yml",
+      "bytes": 3899,
+      "sha256": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499",
+      "git": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+      "mode": "100644"
+    },
+    {
+      "path": "HostIntegration/install.py",
+      "bytes": 2119,
+      "sha256": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
+      "git": "d96dacfba0cbf2ff84b079a5cf5985a73bb4e4f4",
+      "mode": "100644"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 539,
+      "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "git": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+      "mode": "100644"
+    },
+    {
+      "path": "ACCEPTED_SDK4CF/Examples/ActionsLab/project.yml",
+      "git": "0ea71238540b91a18690c2fa2d7ba7af33489df4",
+      "bytes": 3747,
+      "sha256": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+      "mode": "100644"
+    }
+  ],
+  "wholeCurrentPreparationInputProfile": {
+    "files": 7,
+    "logicalBytes": 14120,
+    "identicalAcrossBothArms": true,
+    "rows": [
+      {
+        "path": "Package.swift",
+        "bytes": 539,
+        "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+        "git": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+        "mode": "100644",
+        "acceptedSDK4CF_SHA256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+        "matchesAcceptedSDK4CF": true
+      },
+      {
+        "path": "HostIntegration/install.py",
+        "bytes": 2119,
+        "sha256": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
+        "git": "d96dacfba0cbf2ff84b079a5cf5985a73bb4e4f4",
+        "mode": "100644",
+        "acceptedSDK4CF_SHA256": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
+        "matchesAcceptedSDK4CF": true
+      },
+      {
+        "path": "Examples/ActionsLab/generate.py",
+        "bytes": 3869,
+        "sha256": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+        "git": "e26b0d39118a97f6a4f9d8283054a21ca5c814e6",
+        "mode": "100644",
+        "acceptedSDK4CF_SHA256": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+        "matchesAcceptedSDK4CF": true
+      },
+      {
+        "path": "Examples/ActionsLab/project.yml",
+        "bytes": 3899,
+        "sha256": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499",
+        "git": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+        "mode": "100644",
+        "acceptedSDK4CF_SHA256": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+        "matchesAcceptedSDK4CF": false
+      },
+      {
+        "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+        "bytes": 2237,
+        "sha256": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+        "git": "26023b366f0a96233b6b0f0140b1a874597d710d",
+        "mode": "100644",
+        "acceptedSDK4CF_SHA256": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+        "matchesAcceptedSDK4CF": true
+      },
+      {
+        "path": "Examples/ActionsLab/Info.plist",
+        "bytes": 1161,
+        "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+        "git": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+        "mode": "100644",
+        "acceptedSDK4CF_SHA256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+        "matchesAcceptedSDK4CF": true
+      },
+      {
+        "path": "Examples/ActionsLab/Group.entitlements",
+        "bytes": 296,
+        "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+        "git": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+        "mode": "100644",
+        "acceptedSDK4CF_SHA256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+        "matchesAcceptedSDK4CF": true
+      }
+    ],
+    "allSevenWholeGitBytesAndSHA256IndependentlyRead": true,
+    "notASingleProjectHashAdmission": true
+  },
+  "originalAcceptedProfiles": {
+    "SDK_INPUTS": {
+      "Package.swift": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "HostIntegration/install.py": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+      "Examples/ActionsLab/generate.py": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+      "Examples/ActionsLab/project.yml": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+      "Examples/ActionsLab/Sources/ActionsLabApp.swift": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+      "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+    },
+    "SDK580": {
+      "Package.swift": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "HostIntegration/install.py": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+      "Examples/ActionsLab/generate.py": "94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b",
+      "Examples/ActionsLab/project.yml": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185",
+      "Examples/ActionsLab/Sources/ActionsLabApp.swift": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+      "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+    },
+    "SDK12_INPUTS": {
+      "Package.swift": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "HostIntegration/install.py": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+      "Examples/ActionsLab/generate.py": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+      "Examples/ActionsLab/project.yml": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+      "Examples/ActionsLab/Sources/ActionsLabApp.swift": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+      "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+    },
+    "SDK16_INPUTS": {
+      "Package.swift": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "HostIntegration/install.py": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+      "Examples/ActionsLab/generate.py": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+      "Examples/ActionsLab/project.yml": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+      "Examples/ActionsLab/Sources/ActionsLabApp.swift": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+      "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+    },
+    "SDK4CF_INPUTS": {
+      "Package.swift": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "HostIntegration/install.py": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d",
+      "Examples/ActionsLab/generate.py": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1",
+      "Examples/ActionsLab/project.yml": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+      "Examples/ActionsLab/Sources/ActionsLabApp.swift": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8",
+      "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+    }
+  },
+  "wholeProfileComparisons": [
+    {
+      "profile": "SDK_INPUTS",
+      "wholeProfileMatch": false,
+      "mismatches": [
+        {
+          "path": "HostIntegration/install.py",
+          "expected": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+          "actual": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d"
+        },
+        {
+          "path": "Examples/ActionsLab/generate.py",
+          "expected": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+          "actual": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1"
+        },
+        {
+          "path": "Examples/ActionsLab/project.yml",
+          "expected": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+          "actual": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"
+        },
+        {
+          "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+          "expected": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+          "actual": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8"
+        }
+      ]
+    },
+    {
+      "profile": "SDK580",
+      "wholeProfileMatch": false,
+      "mismatches": [
+        {
+          "path": "HostIntegration/install.py",
+          "expected": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+          "actual": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d"
+        },
+        {
+          "path": "Examples/ActionsLab/generate.py",
+          "expected": "94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b",
+          "actual": "0d38ae9e7dfebfe1a4dae5c5485b3eedca0c292a14ce88682ab2bc3a940ae4b1"
+        },
+        {
+          "path": "Examples/ActionsLab/project.yml",
+          "expected": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185",
+          "actual": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"
+        },
+        {
+          "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+          "expected": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+          "actual": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8"
+        }
+      ]
+    },
+    {
+      "profile": "SDK12_INPUTS",
+      "wholeProfileMatch": false,
+      "mismatches": [
+        {
+          "path": "HostIntegration/install.py",
+          "expected": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+          "actual": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d"
+        },
+        {
+          "path": "Examples/ActionsLab/project.yml",
+          "expected": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+          "actual": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"
+        },
+        {
+          "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+          "expected": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+          "actual": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8"
+        }
+      ]
+    },
+    {
+      "profile": "SDK16_INPUTS",
+      "wholeProfileMatch": false,
+      "mismatches": [
+        {
+          "path": "HostIntegration/install.py",
+          "expected": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+          "actual": "216574cc16d5be613a5c68bb843fcd29a297a9315d3b28aba43bfc592e4b536d"
+        },
+        {
+          "path": "Examples/ActionsLab/project.yml",
+          "expected": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+          "actual": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"
+        }
+      ]
+    },
+    {
+      "profile": "SDK4CF_INPUTS",
+      "wholeProfileMatch": false,
+      "mismatches": [
+        {
+          "path": "Examples/ActionsLab/project.yml",
+          "expected": "d94ac57394d00629fe38430c08f2d5b18866220cba3053400939952aee8a9f1b",
+          "actual": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"
+        }
+      ]
+    }
+  ],
+  "sourceOnlyControlFlowFinding": {
+    "bothCurrentArmsWouldRefuseAt": "Unsupported or incomplete original SDK input profile",
+    "where": "prepare_actions_lab: exact complete SDK_INPUT_PROFILES comparison after genuine checkout_inputs and before any preparation output mkdir/write",
+    "allFiveOriginalProfilesMismatch": true,
+    "nearestProfile": "SDK4CF_INPUTS",
+    "nearestMatches": 6,
+    "nearestMismatches": 1,
+    "mismatchingPath": "Examples/ActionsLab/project.yml",
+    "existingAcceptedProject": "0ea71238540b91a18690c2fa2d7ba7af33489df4",
+    "genuineCurrentProject": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+    "noActualPreparationAttempt": true
+  },
+  "requiredIdentityBinding": {
+    "actualCurrentProject": {
+      "git": "4ede047fb2e96363d173dcf94e491a4e84d5f5a1",
+      "bytes": 3899,
+      "sha256": "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499",
+      "mainBundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+      "secondBundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.second",
+      "mainHostNamespace": "spotlightcancel-s3be487f3-candidate-main",
+      "secondHostNamespace": "spotlightcancel-s3be487f3-candidate-second",
+      "appGroup": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+      "sameCandidateNamedProfileInBothArms": true
+    },
+    "existingSDK12Binding": {
+      "appBundleIdentifier": "il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+      "appGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3"
+    },
+    "simpleHashAdmissionIsInsufficient": "The existing SDK12/16/4cf QA branch uses SDK12_QA_BINDING for derived extension/UI bundle IDs and three test-app string replacements. A new complete QA4ede profile also needs its exact actual main bundle selected, while retaining the existing shared AppGroup and storage namespace.",
+    "canonicalUIFixture": {
+      "git": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+      "bytes": 20009,
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+      "oldLiteral": "\"com.itorah.shortcuts.kit.actionslab\"",
+      "exactOccurrences": 3,
+      "canonicalBodyMustRemainUnchanged": true
+    },
+    "derivedBindingsOnly": {
+      "shareExtensionSuffix": ".hanlinshare",
+      "shareUITestSuffix": ".shareuitests",
+      "storageNamespace": "SystemShareQA/3be487f3",
+      "originalDerivedUIReplacementMechanismReused": true,
+      "sourceProjectOrNativeFixtureRewriteRequired": false
+    }
+  },
+  "originalAppInsertionReuse": {
+    "app": {
+      "git": "26023b366f0a96233b6b0f0140b1a874597d710d",
+      "bytes": 2237,
+      "sha256": "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8"
+    },
+    "fullBodyIdenticalInBothQAArmsAndSDK4CF": true,
+    "originalSDK16Offsets": [
+      158,
+      199,
+      2227
+    ],
+    "originalClosingOffsetRemains2227": true,
+    "existingExpectedDerivedAppSHA256": "8d9f79f083f6c6cb1242e2b15221cd7564ef2addd746575274c01d1cec5db011",
+    "meaning": "Whole app bytes match the already-supported SDK16/4cf body. The same original insertion branch can be selected; this source analysis did not run the preparer or emit a generated app."
+  },
+  "originalFullInventoryAndFixture": {
+    "SDK_SELECTORS": [
+      "Package.swift",
+      "Sources",
+      "HostIntegration",
+      "Examples/ActionsLab"
+    ],
+    "genuineCheckoutRules": [
+      "Two separate exact checkout roots",
+      "Explicit full immutable revisions and actual HEAD equality",
+      "Original git ls-tree on the complete selectors",
+      "Regular tracked modes100644/100755, no symlink",
+      "Whole physical source bytes equal original Git blobs"
+    ],
+    "currentFixture60ac": {
+      "path": "Examples/ActionsLab/Sources/ActionsChecks.swift",
+      "git": "60ac4393d518e5ee519b1229429e8f6095b9bf2d",
+      "bytes": 81499,
+      "sha256": "0ae9b941717c5fe504f5f97d14bfbc7777ed4cab85c58a470c909e617fde8e47"
+    },
+    "sourceVectorOnlyDifference": [
+      {
+        "path": "Sources/iTorahShortcutsActions/PickerEngine.swift",
+        "baseline": [
+          "Sources/iTorahShortcutsActions/PickerEngine.swift",
+          8984,
+          "9261e73e8f30d957f16720063a6511c6db071538d4c411b369232ec982758a11",
+          "dc58bb5e440e7c5d6cc97eb7b7ea8e2703e0fcbb",
+          "100644"
+        ],
+        "candidate": [
+          "Sources/iTorahShortcutsActions/PickerEngine.swift",
+          9220,
+          "c1d83a6efcb3fe4fd607aa286f9a8cf1fa499072d24c534cbfa64c8242bad52f",
+          "fc2512790e99c780e11ccdca128ab4496a105189",
+          "100644"
+        ]
+      }
+    ],
+    "explanation": "The adapter inventories current ActionsChecks.swift and the actual PickerEngine as part of the complete selected checkout. Neither changes the seven preparation-entrypoint whitelist. The overlay preserves all original lab Sources except its derived app copy, so60ac remains in the app sources. No native34/1/2 or11-Share result follows from this inventory."
+  },
+  "reusedOriginalPreparationRoute": {
+    "entryPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+    "argumentShape": [
+      "--sdk-root",
+      "<genuine arm checkout>",
+      "--sdk-revision",
+      "<b867 or6f3f full commit>",
+      "--hanlin-root",
+      "<genuine qualified receiving checkout>",
+      "--hanlin-revision",
+      "<exact receiving commit>",
+      "--output",
+      "<sdk>/Examples/ActionsLab/Generated/HanlinShareSystemLab",
+      "--native-cache",
+      "<same output>/NativeArtifacts"
+    ],
+    "physicalBindings": null,
+    "defaultBehavior": "Prepare owned metadata/source copies only after all original validations. Both source checkouts remain canonical; output must be absent and separate.",
+    "generateFlag": "Explicit --generate alone delegates to the same four original commands; no new producer, installer, runner or native execution is authorized by this note.",
+    "originalCommands": [
+      "Hanlin Scripts/SDK/install.py with --cache and --source-cache",
+      "The same installer with --check",
+      "Original SDK Examples/ActionsLab/generate.py",
+      "Original xcodegen generate using the owned project.json and existing lab"
+    ],
+    "defaultArtifacts": [
+      "HanlinSDK.lock.json",
+      "ActionsLabApp.swift",
+      "Info.plist",
+      "project.json",
+      "HanlinMiniAppsQA-Info.plist",
+      "HanlinShareSystemTests.swift",
+      "PREPARATION.json"
+    ],
+    "futureGenerationAndNative": "NOT_RUN; original tool/source/resource/owner gates and native artifact prerequisites remain separate."
+  },
+  "minimalProposedExistingSourceScope": {
+    "adapter": [
+      "Add one complete inherited seven-input QA4ede profile; retain all five existing complete profiles.",
+      "Add the fixed actual QA4ede main-bundle binding, retaining the existing shared AppGroup.",
+      "Classify only that complete profile under the original SDK16 app insertion path.",
+      "Select the existing derived QA configuration/bundle replacement from the matched complete profile; retain old profile behavior."
+    ],
+    "fixture": [
+      "Add one exact QA4ede fixture dictionary based on the existing complete SDK4cf fixture and the full genuine project.yml body.",
+      "Add one positive method reusing the original real-temp-Git preparation fixture and all original4cf-style preservation/output/commands/bundle checks.",
+      "Add one negative method reusing the original fixture to reject incomplete, dirty and mixed inputs, including a loneQA project combined with older inputs."
+    ],
+    "existing17MethodsAnd171CallSites": "Whole unchanged.",
+    "noOtherTargets": [
+      "No SDK product or QA project change",
+      "No native fixture source change",
+      "No Git/checkout/input validation relaxation",
+      "No whole installer or project producer change",
+      "No branch/ref/host or runtime change"
+    ],
+    "ownership": "Root is coordinating the exact two existing paths/spans with original Main/Core. Source reports no overlapping prepare authoring; no new Main adoption is inferred."
+  },
+  "reviewerActions": {
+    "sourceReadsAndPureDataComparisonsOnly": true,
+    "codeExecuted": false,
+    "preparerInvoked": false,
+    "sourceFilesMutated": false,
+    "privateSourceCandidateAuthored": false,
+    "hostOrResourceAllocation": false,
+    "GitRefsOrPRsMutated": false,
+    "nativeAcceptance": "NOT_RUN"
+  }
+}
