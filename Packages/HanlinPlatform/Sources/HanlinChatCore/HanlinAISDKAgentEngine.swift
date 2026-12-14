@@ -270,6 +270,7 @@ public actor HanlinAISDKAgentEngine {
         requestApproval: ApprovalHandler? = nil,
         cacheScope: HanlinPromptCacheScope? = nil,
         transport: HanlinAISDKTurnTransport? = nil,
+        gatewayTransport: HanlinGatewayTurnTransport? = nil,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
         onStepInputAdmission: StepInputAdmission? = nil,
@@ -288,6 +289,7 @@ public actor HanlinAISDKAgentEngine {
             requestApproval: requestApproval,
             cacheScope: cacheScope,
             transport: transport,
+            gatewayTransport: gatewayTransport,
             fallback: fallback,
             onModelAttempt: onModelAttempt,
             onStepInputAdmission: onStepInputAdmission,
@@ -308,6 +310,7 @@ public actor HanlinAISDKAgentEngine {
         requestApproval: ApprovalHandler? = nil,
         cacheScope: HanlinPromptCacheScope? = nil,
         transport: HanlinAISDKTurnTransport? = nil,
+        gatewayTransport: HanlinGatewayTurnTransport? = nil,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
         onStepInputAdmission: StepInputAdmission? = nil,
@@ -326,6 +329,7 @@ public actor HanlinAISDKAgentEngine {
             requestApproval: requestApproval,
             cacheScope: cacheScope,
             transport: transport,
+            gatewayTransport: gatewayTransport,
             fallback: fallback,
             onModelAttempt: onModelAttempt,
             onStepInputAdmission: onStepInputAdmission,
@@ -346,6 +350,7 @@ public actor HanlinAISDKAgentEngine {
         requestApproval: ApprovalHandler? = nil,
         cacheScope: HanlinPromptCacheScope? = nil,
         transport: HanlinAISDKTurnTransport? = nil,
+        gatewayTransport: HanlinGatewayTurnTransport? = nil,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
         onStepInputAdmission: StepInputAdmission? = nil,
@@ -364,6 +369,7 @@ public actor HanlinAISDKAgentEngine {
             requestApproval: requestApproval,
             cacheScope: cacheScope,
             transport: transport,
+            gatewayTransport: gatewayTransport,
             runControl: nil,
             fallback: fallback,
             onModelAttempt: onModelAttempt,
@@ -386,12 +392,22 @@ public actor HanlinAISDKAgentEngine {
         requestApproval: ApprovalHandler? = nil,
         cacheScope: HanlinPromptCacheScope? = nil,
         transport: HanlinAISDKTurnTransport? = nil,
+        gatewayTransport: HanlinGatewayTurnTransport? = nil,
         runControl: HanlinAISDKRunControl?,
         fallback: HanlinAISDKFallbackResolver? = nil,
         onModelAttempt: HanlinAISDKModelAttemptObserver? = nil,
         onStepInputAdmission: StepInputAdmission? = nil,
         prepareStep: @escaping StepPreparation
     ) throws -> AsyncThrowingStream<HanlinAISDKStreamEvent, Error> {
+        if let gatewayTransport {
+            guard transport == nil, fallback == nil else {
+                throw HanlinGatewayTurnTransport.Failure.conflictingTransportOrFallback
+            }
+            try gatewayTransport.validateRequest(configuration: configuration, messages: messages,
+                hasTools: !definitions.isEmpty || dynamicTools != nil,
+                hasStructuredOutput: structuredResponse != nil || responseSchema != nil,
+                temperature: temperature, reasoningEffort: reasoningEffort)
+        }
         let primary = HanlinAISDKModelCandidate(configuration: configuration, resolvedProvider: resolvedProvider,
             resolvesProviderFromConfiguration: resolvesProviderFromConfiguration, providerDrain: providerDrain)
         guard structuredResponse == nil || responseSchema == nil else {
@@ -401,7 +417,8 @@ public actor HanlinAISDKAgentEngine {
             ?? responseSchema.map { try HanlinAISDKJSONOutput.specification(schemaData: $0) }
         let prepared = try Self.prepareCandidate(primary, messages: messages, baseSystemPrompt: baseSystemPrompt,
             definitions: definitions, dynamicTools: dynamicTools != nil, structuredResponse: structuredResponse,
-            cacheScope: cacheScope, transport: transport, temperature: temperature, reasoningEffort: reasoningEffort)
+            cacheScope: cacheScope, transport: transport, gatewayTransport: gatewayTransport,
+            temperature: temperature, reasoningEffort: reasoningEffort)
         let telemetry = self.telemetry
         let observesAcquisition = fallback != nil || onModelAttempt != nil
 
@@ -906,7 +923,8 @@ public actor HanlinAISDKAgentEngine {
     private static func prepareCandidate(_ candidate: HanlinAISDKModelCandidate,
         messages: [HanlinAISDKMessage], baseSystemPrompt: String?, definitions: [HanlinAISDKToolDefinition],
         dynamicTools: Bool, structuredResponse: HanlinNativeStructuredResponse?, cacheScope: HanlinPromptCacheScope?,
-        transport: HanlinAISDKTurnTransport? = nil, temperature: Double?, reasoningEffort: String?,
+        transport: HanlinAISDKTurnTransport? = nil, gatewayTransport: HanlinGatewayTurnTransport? = nil,
+        temperature: Double?, reasoningEffort: String?,
         fallbackRequirements: HanlinAISDKFallbackRequirements? = nil
     ) throws -> PreparedCandidate {
         let configuration = candidate.configuration
@@ -915,10 +933,11 @@ public actor HanlinAISDKAgentEngine {
         // only to this turn; old streams keep their original immutable callbacks.
         // An injected model owns its transport and must never be replaced by a
         // network provider because a caller supplied per-turn transport options.
-        guard transport == nil || resolvesProviderFromConfiguration else {
+        let effectiveTransport = gatewayTransport?.turnTransport() ?? transport
+        guard effectiveTransport == nil || resolvesProviderFromConfiguration else {
             throw HanlinAISDKError.invalidConversation("An injected provider owns its transport.")
         }
-        let resolvedProvider = try transport.map {
+        let resolvedProvider = try effectiveTransport.map {
             try HanlinAISDKProviderFactory.resolve(configuration: configuration, fetch: $0.fetch)
         } ?? candidate.resolvedProvider
         let baseProviderOptions = try resolvesProviderFromConfiguration
@@ -990,7 +1009,7 @@ public actor HanlinAISDKAgentEngine {
             topP: usesChatGPTPlan ? nil :
                 (configuration.topP == HanlinChatGenerationDefaults.topP
                     ? nil : configuration.topP),
-            maxRetries: usesChatGPTPlan ? 0 : 2
+            maxRetries: gatewayTransport != nil || usesChatGPTPlan ? 0 : 2
         )
 
         if let fallbackRequirements {
