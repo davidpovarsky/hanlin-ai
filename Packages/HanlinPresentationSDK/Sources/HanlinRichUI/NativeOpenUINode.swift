@@ -956,6 +956,7 @@ struct NativeOpenUINode: View {
             }
             .onChange(of:entries.map(\.url)) { _,_ in photoInspection=nil }
             .onChange(of:entries.map(\.alt)) { _,_ in photoInspection=nil }
+            .onChange(of:configuration.policy) { _,_ in photoInspection=nil }
             .onChange(of:configuration.mediaPolicy) { _,_ in photoInspection=nil }
         } else { Text("Preview unavailable",bundle:HanlinLocalization.bundle).foregroundStyle(.secondary) }
     }
