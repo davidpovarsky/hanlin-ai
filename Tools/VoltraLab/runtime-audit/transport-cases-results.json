@@ -1,0 +1,84 @@
+{
+  "scope": "offline original ScriptWidget compilation only; generic compression of exact Expo tree, not Lykta codec, actual Voltra wire or APNs delivery",
+  "scriptwidget": [
+    {
+      "id": "legacy-tsx",
+      "compile": "FAIL",
+      "message": "[BABEL] unknown: Preset /* your preset */ requires a filename to be set when babel is called directly,\n```\nbabel.transform(code, { filename: 'file.ts', presets: [/* your preset */] });\n```\nSee https://babeljs.io/docs/en/options#filename for more information."
+    },
+    {
+      "id": "module-tsx",
+      "compile": "PASS",
+      "sourceBytes": 247,
+      "compiledBytes": 1830
+    },
+    {
+      "id": "legacy-jsx",
+      "compile": "PASS",
+      "sourceBytes": 195,
+      "compiledBytes": 866
+    }
+  ],
+  "results": [
+    {
+      "rows": 1,
+      "rawBytes": 641,
+      "codec": "deflate-raw",
+      "compressedBytes": 221,
+      "stateBytes": 327,
+      "syntheticEnvelopeBytes": 565,
+      "roundTrip": true,
+      "voltraPinned8xCompatible": null
+    },
+    {
+      "rows": 1,
+      "rawBytes": 641,
+      "codec": "brotli-q2",
+      "compressedBytes": 253,
+      "stateBytes": 369,
+      "syntheticEnvelopeBytes": 607,
+      "roundTrip": true,
+      "voltraPinned8xCompatible": true
+    },
+    {
+      "rows": 6,
+      "rawBytes": 2356,
+      "codec": "deflate-raw",
+      "compressedBytes": 274,
+      "stateBytes": 399,
+      "syntheticEnvelopeBytes": 637,
+      "roundTrip": true,
+      "voltraPinned8xCompatible": null
+    },
+    {
+      "rows": 6,
+      "rawBytes": 2356,
+      "codec": "brotli-q2",
+      "compressedBytes": 311,
+      "stateBytes": 445,
+      "syntheticEnvelopeBytes": 683,
+      "roundTrip": true,
+      "voltraPinned8xCompatible": true
+    },
+    {
+      "rows": 24,
+      "rawBytes": 8574,
+      "codec": "deflate-raw",
+      "compressedBytes": 442,
+      "stateBytes": 623,
+      "syntheticEnvelopeBytes": 861,
+      "roundTrip": true,
+      "voltraPinned8xCompatible": null
+    },
+    {
+      "rows": 24,
+      "rawBytes": 8574,
+      "codec": "brotli-q2",
+      "compressedBytes": 500,
+      "stateBytes": 697,
+      "syntheticEnvelopeBytes": 935,
+      "roundTrip": true,
+      "voltraPinned8xCompatible": false
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "runtime": "v24.22.0",
+  "scope": "original pinned Hanlin compiler + Expo JS runtime in Node VM; trusted fixture, not Apple JavaScriptCore, SwiftUI, WidgetKit, app or network timing",
+  "results": [
+    {
+      "rows": 1,
+      "treeBytes": 641,
+      "renderSamples": 30,
+      "parseSamples": 1000,
+      "coldOriginalJS": {
+        "p50_ms": 10.01112999999998,
+        "p95_ms": 16.162836999999968
+      },
+      "preparedJSONParse": {
+        "p50_ms": 0.005544999999983702,
+        "p95_ms": 0.011279000000058659
+      }
+    },
+    {
+      "rows": 6,
+      "treeBytes": 2356,
+      "renderSamples": 30,
+      "parseSamples": 1000,
+      "coldOriginalJS": {
+        "p50_ms": 11.47742100000005,
+        "p95_ms": 13.727535999999986
+      },
+      "preparedJSONParse": {
+        "p50_ms": 0.02688100000000304,
+        "p95_ms": 0.051553999999896405
+      }
+    },
+    {
+      "rows": 24,
+      "treeBytes": 8574,
+      "renderSamples": 30,
+      "parseSamples": 1000,
+      "coldOriginalJS": {
+        "p50_ms": 10.395893000000115,
+        "p95_ms": 15.39560900000015
+      },
+      "preparedJSONParse": {
+        "p50_ms": 0.08461699999998018,
+        "p95_ms": 0.15214700000001358
+      }
+    }
+  ]
+}

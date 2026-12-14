@@ -1,0 +1,50 @@
+{
+  "results" : [
+    {
+      "coldJSCAndFoundationDecode" : {
+        "p50_ms" : 20.452041000000001,
+        "p95_ms" : 53.676333
+      },
+      "nodeTreeMatches" : true,
+      "parseSamples" : 1000,
+      "preparedFoundationDecode" : {
+        "p50_ms" : 0.0086250000000000007,
+        "p95_ms" : 0.029208000000000001
+      },
+      "renderSamples" : 30,
+      "rows" : 1,
+      "treeBytes" : 641
+    },
+    {
+      "coldJSCAndFoundationDecode" : {
+        "p50_ms" : 13.899165999999999,
+        "p95_ms" : 25.825541999999999
+      },
+      "nodeTreeMatches" : true,
+      "parseSamples" : 1000,
+      "preparedFoundationDecode" : {
+        "p50_ms" : 0.025916000000000002,
+        "p95_ms" : 0.052499999999999998
+      },
+      "renderSamples" : 30,
+      "rows" : 6,
+      "treeBytes" : 2356
+    },
+    {
+      "coldJSCAndFoundationDecode" : {
+        "p50_ms" : 12.903791,
+        "p95_ms" : 20.816416
+      },
+      "nodeTreeMatches" : true,
+      "parseSamples" : 1000,
+      "preparedFoundationDecode" : {
+        "p50_ms" : 0.088707999999999995,
+        "p95_ms" : 0.23491600000000001
+      },
+      "renderSamples" : 30,
+      "rows" : 24,
+      "treeBytes" : 8574
+    }
+  ],
+  "scope" : "macOS JavaScriptCore original verified Expo JS assets + standalone wrapper mirroring runtime call; not iOS\/WidgetKit\/SwiftUI render or package integration"
+}

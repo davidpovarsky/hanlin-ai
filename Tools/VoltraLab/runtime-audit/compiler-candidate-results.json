@@ -1,0 +1,21 @@
+{
+  "scope": "lab-only one-line candidate on pinned original compiler, original source unchanged; native execution NOT_RUN",
+  "change": "filename: input.entry in legacy ScriptWidget wrapped transform",
+  "tests": [
+    {
+      "id": "legacy-tsx",
+      "status": "PASS",
+      "compiledBytes": 866
+    },
+    {
+      "id": "module-tsx",
+      "status": "PASS",
+      "compiledBytes": 1830
+    },
+    {
+      "id": "legacy-jsx",
+      "status": "PASS",
+      "compiledBytes": 866
+    }
+  ]
+}
