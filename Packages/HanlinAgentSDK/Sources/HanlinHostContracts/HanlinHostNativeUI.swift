@@ -118,7 +118,9 @@ public struct HanlinHostNativeUIRequest: Sendable {
               invocation.providerCallID.utf8.count <= 512 else { throw HanlinHostError.invalidArguments }
     }
 
-    fileprivate func matches(_ other: Self) -> Bool {
+    /// Exact ephemeral presentation identity. Observers must not reuse a receipt
+    /// after a placement/schema/binding change, even within the same tool call.
+    public func matches(_ other: Self) -> Bool {
         invocation.session == other.invocation.session &&
         invocation.runID == other.invocation.runID && invocation.resultID == other.invocation.resultID &&
         invocation.step == other.invocation.step &&
