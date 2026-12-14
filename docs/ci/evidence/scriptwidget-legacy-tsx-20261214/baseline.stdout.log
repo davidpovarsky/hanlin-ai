@@ -1,0 +1,29 @@
+✖ ScriptWidget legacy TSX compiles and executes typed Hebrew source and actions (84.031469ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 681.330227
+
+✖ failing tests:
+
+test at Scripts/Widgets/Tests/compiler-and-actions.test.mjs:75:1
+✖ ScriptWidget legacy TSX compiles and executes typed Hebrew source and actions (84.031469ms)
+  Error: [BABEL] unknown: Preset /* your preset */ requires a filename to be set when babel is called directly,
+  ```
+  babel.transform(code, { filename: 'file.ts', presets: [/* your preset */] });
+  ```
+  See https://babeljs.io/docs/en/options#filename for more information.
+      at qO (evalmachine.<anonymous>:15:227573)
+      at evalmachine.<anonymous>:15:227974
+      at Array.forEach (<anonymous>)
+      at XO (evalmachine.<anonymous>:15:227943)
+      at evalmachine.<anonymous>:15:228197
+      at c (evalmachine.<anonymous>:2:1019534)
+      at Generator._invoke (evalmachine.<anonymous>:2:1019263)
+      at Generator.next (evalmachine.<anonymous>:2:1020051)
+      at c (evalmachine.<anonymous>:2:1019534)
+      at w (evalmachine.<anonymous>:2:1020947)

@@ -48,12 +48,34 @@
     "candidate-result.json": "7a557f644ca6bd9c0e4ce5cb8ae2b95b082d950d9aa80d26148bc34db7efc2bf",
     "candidate.stdout.log": "216a0c5999ffdda07775b0ee958197b69b573ea9ad22183ba35efb130002cd2b",
     "preparation01-scope.json": "a2c9c4feaa7bd101c63c9dc2adb54758369c8d109706271d64bf29b9bbd80a8d",
-    "verification.json": "c51162c6d9fc63bb8fc0bd785a694b0dab3e9355cc37289a86dbaba7b89d6e42"
+    "verification.json": "605ec804a6a9b7d328fffa7623a692ba4164f643a6290eeb79c4c7355eb7751d"
   },
   "evidenceBoundary": "Existing original Node24.22.0 compiler/generated-JS execution evidence, not a reviewer rerun or native JavaScriptCore/WidgetKit/physical-device/permissions/release acceptance.",
   "nativeAllocation": {
     "ramGiB": 0,
     "newDiskGiB": 0,
     "jobs": 0
-  }
+  },
+  "metadataReviewHistory": [
+    {
+      "file": "verification.json",
+      "initialReadSHA256": "c51162c6d9fc63bb8fc0bd785a694b0dab3e9355cc37289a86dbaba7b89d6e42",
+      "currentReadSHA256": "605ec804a6a9b7d328fffa7623a692ba4164f643a6290eeb79c4c7355eb7751d",
+      "originalIndependentReceiptSHA256": "7d10ef9d703c38d75176f7525002ef724dcef5e609a4dd36582ac137e973f5cc",
+      "changeAddedBy": "Parent Matan/root after Tal's first source review",
+      "exactJSONDelta": {
+        "added": {
+          "testSourceInverseExact": true
+        },
+        "removed": [],
+        "changed": []
+      },
+      "otherVerificationFieldsUnchanged": true,
+      "inputClosureMetadataUnchanged": true,
+      "assessment": "The added metadata records the exact test-source inverse already independently verified in the initial review. This addendum updates the evidence hash only and preserves the original hash provenance.",
+      "sourceOrTestsRereadForThisAddendum": false,
+      "testsExecutedForThisAddendum": 0,
+      "productOrTestFilesEdited": 0
+    }
+  ]
 }
