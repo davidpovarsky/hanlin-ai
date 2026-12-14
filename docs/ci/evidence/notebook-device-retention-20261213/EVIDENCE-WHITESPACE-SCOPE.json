@@ -1,0 +1,8 @@
+{
+  "originalEvidenceWhitespaceCheckExit": 2,
+  "onlyReportedFile": "WORKFLOW-SUCCESSOR.patch",
+  "cause": "Git unified diff context lines contain one required leading space; preserve exact original patch bytes. This is not a product whitespace failure.",
+  "originalProductDiffCheck": "PASS before source commit",
+  "rawPatchSHA256": "bb52c3227eb2486c54a55368b9c480a1fb341b4f9b02f60c5a6975996d1b94b9",
+  "authoredWhitespaceScope": "README and authored JSON only; raw source/log/patch bytes preserved"
+}

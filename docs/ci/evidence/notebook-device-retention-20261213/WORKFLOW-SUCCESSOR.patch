@@ -1,0 +1,43 @@
+diff --git a/.github/workflows/build-ios26-unsigned-ipa.yml b/.github/workflows/build-ios26-unsigned-ipa.yml
+index f5eda56..3398c70 100644
+--- a/.github/workflows/build-ios26-unsigned-ipa.yml
++++ b/.github/workflows/build-ios26-unsigned-ipa.yml
+@@ -1336,7 +1336,7 @@ jobs:
+     if: ${{ inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (needs.plan-affected-validation.outputs.run_device_build == 'true'))) ) }}
+     name: Build unsigned IPA with Xcode 26
+     runs-on: xcode-27
+-    timeout-minutes: 120
++    timeout-minutes: 150
+ 
+     env:
+       PROJECT_PATH: AI_HLY.xcodeproj
+@@ -2136,6 +2136,14 @@ jobs:
+           stat -f %z "$IPA_NAME" | tee "$LOG_DIR/09-ipa-size-bytes.txt"
+           shasum -a 256 "$IPA_NAME" | tee "$LOG_DIR/09-ipa-sha256.txt"
+ 
++      - name: Upload unsigned IPA artifact
++        uses: actions/upload-artifact@v7.0.2
++        with:
++          name: AI_Hanlin-iOS26-unsigned-ipa
++          path: AI_Hanlin-iOS26-unsigned.ipa
++          if-no-files-found: error
++          retention-days: 14
++
+       - name: Save successful incremental Xcode compiler state
+         if: ${{ success() && !inputs.force_clean_build && steps.app-deriveddata-cache.outputs.cache-hit != 'true' }}
+         uses: actions/cache/save@v6.1.0
+@@ -2217,14 +2225,6 @@ jobs:
+ 
+           cat "$SUMMARY_FILE"
+ 
+-      - name: Upload unsigned IPA artifact
+-        uses: actions/upload-artifact@v7.0.2
+-        with:
+-          name: AI_Hanlin-iOS26-unsigned-ipa
+-          path: AI_Hanlin-iOS26-unsigned.ipa
+-          if-no-files-found: error
+-          retention-days: 14
+-
+       - name: Upload build logs artifact
+         if: always()
+         uses: actions/upload-artifact@v7.0.2

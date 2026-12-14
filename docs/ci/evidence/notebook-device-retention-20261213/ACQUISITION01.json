@@ -1,0 +1,626 @@
+{
+  "RUN": {
+    "rc": 0,
+    "bytes": 14144,
+    "sha256": "2d0ab3fc2d9bf48dcdcefc9bc51426aa05723beb23866bdf68074725318b7f5d",
+    "err": ""
+  },
+  "JOB": {
+    "rc": 0,
+    "bytes": 9897,
+    "sha256": "628015831c63686e6edc76c873e7e165ec5c7ed3e2f8dec3a52aa7855ef2a99d",
+    "err": ""
+  },
+  "ARTIFACTS": {
+    "rc": 0,
+    "bytes": 3041,
+    "sha256": "383251fc27758642a1fb577c0cc459dde43f1e3f8f155556da6015b0f4ba6fb2",
+    "err": ""
+  },
+  "WORKFLOW": {
+    "rc": 0,
+    "bytes": 230967,
+    "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1",
+    "focus": [
+      {
+        "line": 149,
+        "text": "    timeout-minutes: 150"
+      },
+      {
+        "line": 182,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 206,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 214,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 230,
+        "text": "    timeout-minutes: 35"
+      },
+      {
+        "line": 234,
+        "text": "        timeout-minutes: 32"
+      },
+      {
+        "line": 241,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 252,
+        "text": "    timeout-minutes: 5"
+      },
+      {
+        "line": 260,
+        "text": "      - uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 271,
+        "text": "    timeout-minutes: 35"
+      },
+      {
+        "line": 279,
+        "text": "      - uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 290,
+        "text": "    timeout-minutes: 35"
+      },
+      {
+        "line": 297,
+        "text": "      - uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 308,
+        "text": "    timeout-minutes: 10"
+      },
+      {
+        "line": 319,
+        "text": "      - uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 330,
+        "text": "    timeout-minutes: 50"
+      },
+      {
+        "line": 341,
+        "text": "        timeout-minutes: 10"
+      },
+      {
+        "line": 348,
+        "text": "        timeout-minutes: 12"
+      },
+      {
+        "line": 351,
+        "text": "        timeout-minutes: 12"
+      },
+      {
+        "line": 374,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 385,
+        "text": "    timeout-minutes: 40"
+      },
+      {
+        "line": 389,
+        "text": "        timeout-minutes: 37"
+      },
+      {
+        "line": 396,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 407,
+        "text": "    timeout-minutes: 40"
+      },
+      {
+        "line": 417,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 428,
+        "text": "    timeout-minutes: 15"
+      },
+      {
+        "line": 437,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 448,
+        "text": "    timeout-minutes: 175"
+      },
+      {
+        "line": 456,
+        "text": "        timeout-minutes: 10"
+      },
+      {
+        "line": 461,
+        "text": "        timeout-minutes: 2"
+      },
+      {
+        "line": 478,
+        "text": "        timeout-minutes: 152"
+      },
+      {
+        "line": 487,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 488,
+        "text": "        timeout-minutes: 10"
+      },
+      {
+        "line": 499,
+        "text": "    timeout-minutes: ${{ matrix.outer_minutes }}"
+      },
+      {
+        "line": 516,
+        "text": "        timeout-minutes: 10"
+      },
+      {
+        "line": 521,
+        "text": "        timeout-minutes: 2"
+      },
+      {
+        "line": 534,
+        "text": "        timeout-minutes: ${{ matrix.controller_minutes }}"
+      },
+      {
+        "line": 543,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 544,
+        "text": "        timeout-minutes: 10"
+      },
+      {
+        "line": 559,
+        "text": "    timeout-minutes: 60"
+      },
+      {
+        "line": 575,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 586,
+        "text": "    timeout-minutes: 15"
+      },
+      {
+        "line": 595,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 606,
+        "text": "    timeout-minutes: 20"
+      },
+      {
+        "line": 613,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 627,
+        "text": "    timeout-minutes: 45"
+      },
+      {
+        "line": 634,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 645,
+        "text": "    timeout-minutes: ${{ inputs.target_validation_group == 'product_split_integration' && 60 || 30 }}"
+      },
+      {
+        "line": 671,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 682,
+        "text": "    timeout-minutes: 35"
+      },
+      {
+        "line": 691,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 702,
+        "text": "    timeout-minutes: 12"
+      },
+      {
+        "line": 725,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 740,
+        "text": "    timeout-minutes: 15"
+      },
+      {
+        "line": 777,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 857,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 871,
+        "text": "    timeout-minutes: 60"
+      },
+      {
+        "line": 886,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 997,
+        "text": "        uses: actions/cache/restore@v6.1.0"
+      },
+      {
+        "line": 1007,
+        "text": "        uses: actions/cache/restore@v6.1.0"
+      },
+      {
+        "line": 1020,
+        "text": "        uses: actions/cache/restore@v6.1.0"
+      },
+      {
+        "line": 1150,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 1164,
+        "text": "      - name: Save successful Phase 1 SwiftPM build cache"
+      },
+      {
+        "line": 1166,
+        "text": "        uses: actions/cache/save@v6.1.0"
+      },
+      {
+        "line": 1224,
+        "text": "      - name: Save successful Phase 1 simulator compiler cache"
+      },
+      {
+        "line": 1226,
+        "text": "        uses: actions/cache/save@v6.1.0"
+      },
+      {
+        "line": 1283,
+        "text": "      - name: Save successful Phase 1 device compiler cache"
+      },
+      {
+        "line": 1285,
+        "text": "        uses: actions/cache/save@v6.1.0"
+      },
+      {
+        "line": 1305,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 1314,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 1337,
+        "text": "    name: Build unsigned IPA with Xcode 26"
+      },
+      {
+        "line": 1339,
+        "text": "    timeout-minutes: 120"
+      },
+      {
+        "line": 1357,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 1443,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 1516,
+        "text": "        uses: actions/cache/restore@v6.1.0"
+      },
+      {
+        "line": 1523,
+        "text": "      - name: Restore compatible incremental Xcode compiler state"
+      },
+      {
+        "line": 1526,
+        "text": "        uses: actions/cache/restore@v6.1.0"
+      },
+      {
+        "line": 1683,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 1713,
+        "text": "          python3 -m unittest Scripts/Runtime/Tests/test_validate_app_dyld_closure.py -v 2>&1 | tee \"$LOG_DIR/04-dyld-scanner-tests.log\""
+      },
+      {
+        "line": 1816,
+        "text": "        uses: actions/cache/save@v6.1.0"
+      },
+      {
+        "line": 1867,
+        "text": "      - name: Build unsigned iOS 26 app"
+      },
+      {
+        "line": 2016,
+        "text": "            echo \"===== Complete Mach-O / dyld closure verification =====\""
+      },
+      {
+        "line": 2033,
+        "text": "            python3 Scripts/Runtime/validate-app-dyld-closure.py \\"
+      },
+      {
+        "line": 2036,
+        "text": "              --json-output \"$LOG_DIR/08-dyld-closure.json\" \\"
+      },
+      {
+        "line": 2037,
+        "text": "              --text-output \"$LOG_DIR/08-dyld-closure.txt\""
+      },
+      {
+        "line": 2062,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 2104,
+        "text": "      - name: Validate packaged IPA dyld closure"
+      },
+      {
+        "line": 2116,
+        "text": "          python3 Scripts/Runtime/validate-app-dyld-closure.py \\"
+      },
+      {
+        "line": 2119,
+        "text": "            --json-output \"$LOG_DIR/09-packaged-ipa-dyld-closure.json\" \\"
+      },
+      {
+        "line": 2120,
+        "text": "            --text-output \"$LOG_DIR/09-packaged-ipa-dyld-closure.txt\""
+      },
+      {
+        "line": 2139,
+        "text": "      - name: Save successful incremental Xcode compiler state"
+      },
+      {
+        "line": 2141,
+        "text": "        uses: actions/cache/save@v6.1.0"
+      },
+      {
+        "line": 2153,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 2221,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 2230,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 2243,
+        "text": "    timeout-minutes: 240"
+      },
+      {
+        "line": 2276,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 2295,
+        "text": "        timeout-minutes: 8"
+      },
+      {
+        "line": 2348,
+        "text": "        uses: actions/upload-artifact@v4"
+      },
+      {
+        "line": 2369,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 2428,
+        "text": "        uses: actions/cache/restore@v6.1.0"
+      },
+      {
+        "line": 2438,
+        "text": "        uses: actions/cache/restore@v6.1.0"
+      },
+      {
+        "line": 2542,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 2570,
+        "text": "        uses: actions/cache/save@v6.1.0"
+      },
+      {
+        "line": 2740,
+        "text": "          # application before validating its dyld closure and launching it."
+      },
+      {
+        "line": 2832,
+        "text": "      - name: Save successful simulator compiler state"
+      },
+      {
+        "line": 2834,
+        "text": "        uses: actions/cache/save@v6.1.0"
+      },
+      {
+        "line": 2892,
+        "text": "            python3 Scripts/Runtime/validate-app-dyld-closure.py \\"
+      },
+      {
+        "line": 2895,
+        "text": "              --json-output \"$LOG_DIR/07-simulator-dyld-closure.json\" \\"
+      },
+      {
+        "line": 2896,
+        "text": "              --text-output \"$LOG_DIR/07-simulator-dyld-closure.txt\""
+      },
+      {
+        "line": 2899,
+        "text": "              \"Skipped production dyld-closure validation for Debug / fast-path targeted validation.\" \\"
+      },
+      {
+        "line": 2900,
+        "text": "              > \"$LOG_DIR/07-simulator-dyld-closure-skipped.txt\""
+      },
+      {
+        "line": 2906,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 2999,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 3302,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 3311,
+        "text": "        timeout-minutes: 25"
+      },
+      {
+        "line": 3709,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 3718,
+        "text": "        timeout-minutes: 2"
+      },
+      {
+        "line": 3776,
+        "text": "        timeout-minutes: 2"
+      },
+      {
+        "line": 3824,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 3842,
+        "text": "    timeout-minutes: 15"
+      },
+      {
+        "line": 3848,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 3897,
+        "text": "        timeout-minutes: 1"
+      },
+      {
+        "line": 3906,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      },
+      {
+        "line": 3937,
+        "text": "        uses: actions/upload-artifact@v7.0.2"
+      }
+    ]
+  },
+  "rootEvidenceFiles": [
+    {
+      "path": "WATCHER-01-ENTRY.json",
+      "bytes": 643
+    },
+    {
+      "path": "JOBS.json",
+      "bytes": 49835
+    },
+    {
+      "path": "WATCHER-03.log",
+      "bytes": 288111
+    },
+    {
+      "path": "WATCHER-01-INDEPENDENT-RETURN-2232.json",
+      "bytes": 3448
+    },
+    {
+      "path": "WATCHER-01.log",
+      "bytes": 855302
+    },
+    {
+      "path": "RUN-ROOT-2312.json",
+      "bytes": 14139
+    },
+    {
+      "path": "ROOT-QUALIFICATION.json",
+      "bytes": 1814
+    },
+    {
+      "path": "WATCHER-02-ENTRY.json",
+      "bytes": 643
+    },
+    {
+      "path": "dispatch245f-request.json",
+      "bytes": 1108
+    },
+    {
+      "path": "RUNS-BEFORE.json",
+      "bytes": 46
+    },
+    {
+      "path": "WORKFLOW.json",
+      "bytes": 590
+    },
+    {
+      "path": "WATCHER-03-ENTRY.json",
+      "bytes": 643
+    },
+    {
+      "path": "WATCHER-02-INDEPENDENT-RETURN-2312.json",
+      "bytes": 831
+    },
+    {
+      "path": "DISPATCH-ENTRY.json",
+      "bytes": 489
+    },
+    {
+      "path": "WATCHER-01-RESULT.json",
+      "bytes": 975
+    },
+    {
+      "path": "WATCHER-03-RESULT.json",
+      "bytes": 941
+    },
+    {
+      "path": "WATCHER-02.log",
+      "bytes": 467430
+    },
+    {
+      "path": "DISPATCH-RESULT.json",
+      "bytes": 592
+    },
+    {
+      "path": "RUN.json",
+      "bytes": 15675
+    },
+    {
+      "path": "WATCHER-02-RESULT.json",
+      "bytes": 974
+    },
+    {
+      "path": "RUNS-AFTER.json",
+      "bytes": 46
+    },
+    {
+      "path": "PUBLISHER245-CONTROL-PREPARATION-2218.json",
+      "bytes": 9030
+    },
+    {
+      "path": "ROOT-RESULT.json",
+      "bytes": 2495
+    },
+    {
+      "path": "WATCHER-03-INDEPENDENT-RETURN-2351.json",
+      "bytes": 1101
+    }
+  ],
+  "at": "2026-12-13T23:52:31.303571+00:00"
+}

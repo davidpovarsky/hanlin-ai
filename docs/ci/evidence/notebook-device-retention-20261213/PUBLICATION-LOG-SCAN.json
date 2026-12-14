@@ -1,0 +1,11 @@
+{
+  "scope": "original job raw and all64 artifact entries",
+  "credentialPatterns": [
+    "githubToken",
+    "googleAPIKey",
+    "openAIKey",
+    "privateKey"
+  ],
+  "matches": [],
+  "claim": "limited pattern inspection only; no credential or environment lookup"
+}

@@ -1,0 +1,51 @@
+
+> hanlin-runtime-host@2.0.0 test:integration
+> node --test Tests/cablate-google-map.integration.mjs && node --test Tests/lifecycle.integration.mjs && node --test Tests/server-everything.integration.mjs && node --test Tests/mcp-server-regression.integration.mjs
+
+✔ pinned CabLate Google Maps MCP is judged by executed capabilities (26943.446916ms)
+ℹ {"packageName":"@cablate/mcp-google-map","packageVersion":"0.0.53","entryPoint":"dist/cli.js","runtimeProbePassed":true,"internalLoaderRetryCount":0,"requiresConfiguration":false,"childProcessImported":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27499.124958
+✔ HTTP host serializes MCP lifecycle and survives stress (28224.876083ms)
+▶ HTTP host joins worker finalization before stop and successor start
+  ✔ start waits for the previous cleanup (649.285667ms)
+  ✔ restart waits for the previous cleanup (573.709583ms)
+✔ HTTP host joins worker finalization before stop and successor start (1224.27275ms)
+ℹ {"successorAction":"start","stopFinished":false,"repeatedStopFinished":false,"successorFinished":false,"lifecycleDuringCleanup":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0,"activeByServer":{"22222222-2222-4222-8222-222222222222":{"generation":1,"state":"stopped","activeWorkerCount":0}},"byServer":{"22222222-2222-4222-8222-222222222222":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0}}}}
+ℹ {"successorAction":"restart","stopFinished":false,"repeatedStopFinished":false,"successorFinished":false,"lifecycleDuringCleanup":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0,"activeByServer":{"22222222-2222-4222-8222-222222222222":{"generation":1,"state":"stopped","activeWorkerCount":0}},"byServer":{"22222222-2222-4222-8222-222222222222":{"workerCreationCount":1,"activeWorkerCount":1,"maximumSimultaneousWorkers":1,"gracefulStopCount":1,"forcedTerminationCount":0,"finalizeCount":0}}}}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29541.429042
+✔ pinned server-everything follows only its stdio server execution path (11593.009666ms)
+ℹ {"entryPoint":"dist/index.js","treeFileCount":4441,"reachableModuleCount":0,"resolvedModuleCount":238,"runtimeProbeDuration":713,"runtimeProbeToolCount":13,"clientStdioLoaded":false,"crossSpawnLoaded":false,"childProcessResolved":false}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12178.53675
+✔ @modelcontextprotocol/server-sequential-thinking installs with canonical relocatable paths (12861.520833ms)
+ℹ {"packageName":"@modelcontextprotocol/server-sequential-thinking","version":"2026.7.4","entryPointRelativePath":"dist/index.js","toolCount":1}
+✔ @modelcontextprotocol/server-memory installs with canonical relocatable paths (10533.306625ms)
+ℹ {"packageName":"@modelcontextprotocol/server-memory","version":"2026.7.4","entryPointRelativePath":"dist/index.js","toolCount":9}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24151.326708

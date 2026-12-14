@@ -1,0 +1,453 @@
+{
+  "crcFailure": null,
+  "entries": [
+    {
+      "path": "00-prepare.log",
+      "bytes": 35,
+      "compressed": 37,
+      "crc": "55f9c8e2",
+      "mode": "0o100644"
+    },
+    {
+      "path": "00-summary.txt",
+      "bytes": 10493,
+      "compressed": 2664,
+      "crc": "979ccf5c",
+      "mode": "0o100644"
+    },
+    {
+      "path": "01-environment.log",
+      "bytes": 24680,
+      "compressed": 5160,
+      "crc": "28a20fdf",
+      "mode": "0o100644"
+    },
+    {
+      "path": "02-cache-mode.log",
+      "bytes": 160,
+      "compressed": 119,
+      "crc": "ad0eaa7c",
+      "mode": "0o100644"
+    },
+    {
+      "path": "02-select-xcode26.log",
+      "bytes": 1523,
+      "compressed": 382,
+      "crc": "c5741dd3",
+      "mode": "0o100644"
+    },
+    {
+      "path": "03-create-config-xcconfig.log",
+      "bytes": 2927,
+      "compressed": 642,
+      "crc": "1cc6b7c5",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-dyld-scanner-tests.log",
+      "bytes": 3439,
+      "compressed": 539,
+      "crc": "e37196b4",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-mcp-host-prepare.log",
+      "bytes": 877,
+      "compressed": 448,
+      "crc": "fb9325af",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-mcp-install-dedup.log",
+      "bytes": 63,
+      "compressed": 62,
+      "crc": "5b25c21d",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-mcp-server-everything-integration.log",
+      "bytes": 3392,
+      "compressed": 1047,
+      "crc": "7258792f",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-package-runtime-host.log",
+      "bytes": 877,
+      "compressed": 448,
+      "crc": "fb9325af",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-prepare-runtime-core.log",
+      "bytes": 37218,
+      "compressed": 13458,
+      "crc": "a1832ad4",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-production-compiler-acceptance.log",
+      "bytes": 6256,
+      "compressed": 1072,
+      "crc": "e301a6d8",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-runtime-preflight.log",
+      "bytes": 1736,
+      "compressed": 769,
+      "crc": "67ac4000",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-runtime-link-tests.log",
+      "bytes": 749,
+      "compressed": 377,
+      "crc": "f6c79f4f",
+      "mode": "0o100644"
+    },
+    {
+      "path": "04-validate-project.log",
+      "bytes": 13476,
+      "compressed": 2332,
+      "crc": "9d7d5962",
+      "mode": "0o100644"
+    },
+    {
+      "path": "05-build-settings-full.log",
+      "bytes": 54836,
+      "compressed": 11395,
+      "crc": "502c0076",
+      "mode": "0o100644"
+    },
+    {
+      "path": "05-inspect-project.log",
+      "bytes": 78157,
+      "compressed": 16528,
+      "crc": "958bcdb0",
+      "mode": "0o100644"
+    },
+    {
+      "path": "05-stage-modular-headers-duration-seconds.txt",
+      "bytes": 3,
+      "compressed": 5,
+      "crc": "d0444306",
+      "mode": "0o100644"
+    },
+    {
+      "path": "06-cache-input-capture.log",
+      "bytes": 103,
+      "compressed": 104,
+      "crc": "25ae1bfe",
+      "mode": "0o100644"
+    },
+    {
+      "path": "06-cache-input-restore.log",
+      "bytes": 46,
+      "compressed": 48,
+      "crc": "6e88cc7e",
+      "mode": "0o100644"
+    },
+    {
+      "path": "06-diagnostics-build-provenance.json",
+      "bytes": 7382,
+      "compressed": 1877,
+      "crc": "57c76c26",
+      "mode": "0o100644"
+    },
+    {
+      "path": "06-resolve-packages.log",
+      "bytes": 30061,
+      "compressed": 4607,
+      "crc": "62f8220a",
+      "mode": "0o100644"
+    },
+    {
+      "path": "07-app-compilation-duration-seconds.txt",
+      "bytes": 5,
+      "compressed": 7,
+      "crc": "a22ea50f",
+      "mode": "0o100644"
+    },
+    {
+      "path": "07-build-step-wrapper.log",
+      "bytes": 17177428,
+      "compressed": 871924,
+      "crc": "94708a9c",
+      "mode": "0o100644"
+    },
+    {
+      "path": "07-xcodebuild.raw.log",
+      "bytes": 17173654,
+      "compressed": 871503,
+      "crc": "e22cdda8",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-curl-ios-dependencies.txt",
+      "bytes": 820,
+      "compressed": 253,
+      "crc": "d33f906b",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-dyld-closure.json",
+      "bytes": 393097,
+      "compressed": 16794,
+      "crc": "27adacec",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-dyld-closure.txt",
+      "bytes": 141547,
+      "compressed": 8023,
+      "crc": "ec866357",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-found-apps.txt",
+      "bytes": 64,
+      "compressed": 63,
+      "crc": "93a0c5f7",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-ios-system-resources.json",
+      "bytes": 667,
+      "compressed": 357,
+      "crc": "0664a03d",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-libssh2-build-version.txt",
+      "bytes": 529,
+      "compressed": 210,
+      "crc": "1cc86f1a",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-locate-app.log",
+      "bytes": 211298,
+      "compressed": 17287,
+      "crc": "a10815cb",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-openssl-build-version.txt",
+      "bytes": 244,
+      "compressed": 179,
+      "crc": "bb9f8496",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-runtime-symbols.txt",
+      "bytes": 107,
+      "compressed": 69,
+      "crc": "4612471d",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-sdk-bundle-resources.json",
+      "bytes": 10259,
+      "compressed": 2592,
+      "crc": "4b92a048",
+      "mode": "0o100644"
+    },
+    {
+      "path": "08-sdk-localization.json",
+      "bytes": 1033,
+      "compressed": 289,
+      "crc": "b855647b",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-ipa-sha256.txt",
+      "bytes": 95,
+      "compressed": 91,
+      "crc": "d52b54e9",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-ipa-size-bytes.txt",
+      "bytes": 10,
+      "compressed": 12,
+      "crc": "1fe311ac",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-package-ipa.log",
+      "bytes": 47191,
+      "compressed": 5032,
+      "crc": "bb1ea550",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-packaged-ios-system-resources.json",
+      "bytes": 631,
+      "compressed": 343,
+      "crc": "f02d54be",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-packaged-ipa-dyld-closure.json",
+      "bytes": 383521,
+      "compressed": 16625,
+      "crc": "ae326139",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-packaged-ipa-dyld-closure.txt",
+      "bytes": 137335,
+      "compressed": 7886,
+      "crc": "e4ee60e5",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-packaged-sdk-bundle-resources.json",
+      "bytes": 10259,
+      "compressed": 2592,
+      "crc": "4b92a048",
+      "mode": "0o100644"
+    },
+    {
+      "path": "09-packaged-sdk-localization.json",
+      "bytes": 1033,
+      "compressed": 289,
+      "crc": "b855647b",
+      "mode": "0o100644"
+    },
+    {
+      "path": "BuildResult.xcresult/Data/data.0~DGWYmb-B_VdNVB1xzb8XsMvFnnD7djVcTlTPDYI87EbcTeLE_Cn9ZgH-USOFuf4cXIvcmq0Dts6eCvJITooPhA==",
+      "bytes": 292,
+      "compressed": 297,
+      "crc": "9814e923",
+      "mode": "0o100644"
+    },
+    {
+      "path": "BuildResult.xcresult/Data/data.0~dM0yceRG8c1aioL4ScVIa_6tkx0jmFuJx9j58ZcwaXu4Q-zxjBLVvNR2GMBLM-Mt2oIAULTkWNQENYsYoKIIjw==",
+      "bytes": 1270762,
+      "compressed": 1270900,
+      "crc": "9afe638e",
+      "mode": "0o100644"
+    },
+    {
+      "path": "BuildResult.xcresult/Data/data.0~imWmIgZvmb1rNo3--gb1l27VXnJDNNPI6Uj_E4YhwNLOAAaE4Dvp6EjsS8jVhjPsZsovbWqWeA-SfizflMaTUg==",
+      "bytes": 34975,
+      "compressed": 34990,
+      "crc": "79be587b",
+      "mode": "0o100644"
+    },
+    {
+      "path": "BuildResult.xcresult/Data/refs.0~DGWYmb-B_VdNVB1xzb8XsMvFnnD7djVcTlTPDYI87EbcTeLE_Cn9ZgH-USOFuf4cXIvcmq0Dts6eCvJITooPhA==",
+      "bytes": 1,
+      "compressed": 3,
+      "crc": "d202ef8d",
+      "mode": "0o100644"
+    },
+    {
+      "path": "BuildResult.xcresult/Data/refs.0~dM0yceRG8c1aioL4ScVIa_6tkx0jmFuJx9j58ZcwaXu4Q-zxjBLVvNR2GMBLM-Mt2oIAULTkWNQENYsYoKIIjw==",
+      "bytes": 1,
+      "compressed": 3,
+      "crc": "d202ef8d",
+      "mode": "0o100644"
+    },
+    {
+      "path": "BuildResult.xcresult/Data/refs.0~imWmIgZvmb1rNo3--gb1l27VXnJDNNPI6Uj_E4YhwNLOAAaE4Dvp6EjsS8jVhjPsZsovbWqWeA-SfizflMaTUg==",
+      "bytes": 133,
+      "compressed": 138,
+      "crc": "9c5dd2e1",
+      "mode": "0o100644"
+    },
+    {
+      "path": "BuildResult.xcresult/Info.plist",
+      "bytes": 776,
+      "compressed": 428,
+      "crc": "e318fbd2",
+      "mode": "0o100644"
+    },
+    {
+      "path": "a2ui-generation/compiler.log",
+      "bytes": 0,
+      "compressed": 2,
+      "crc": "00000000",
+      "mode": "0o100644"
+    },
+    {
+      "path": "a2ui-generation/result.json",
+      "bytes": 2614,
+      "compressed": 1168,
+      "crc": "0ff44246",
+      "mode": "0o100644"
+    },
+    {
+      "path": "app-path.txt",
+      "bytes": 64,
+      "compressed": 63,
+      "crc": "93a0c5f7",
+      "mode": "0o100644"
+    },
+    {
+      "path": "commandDictionary.plist",
+      "bytes": 3560,
+      "compressed": 758,
+      "crc": "110347eb",
+      "mode": "0o100644"
+    },
+    {
+      "path": "extraCommandsDictionary.plist",
+      "bytes": 181,
+      "compressed": 151,
+      "crc": "00debb83",
+      "mode": "0o100644"
+    },
+    {
+      "path": "miniapp-upstream-inputs.patch",
+      "bytes": 0,
+      "compressed": 2,
+      "crc": "00000000",
+      "mode": "0o100644"
+    },
+    {
+      "path": "miniapp-upstream-locked-after.json",
+      "bytes": 2010,
+      "compressed": 955,
+      "crc": "e7b5388e",
+      "mode": "0o100644"
+    },
+    {
+      "path": "miniapp-upstream-locked-before.json",
+      "bytes": 2010,
+      "compressed": 955,
+      "crc": "e7b5388e",
+      "mode": "0o100644"
+    },
+    {
+      "path": "miniapp-upstream-locked-catalog.json",
+      "bytes": 2010,
+      "compressed": 955,
+      "crc": "e7b5388e",
+      "mode": "0o100644"
+    },
+    {
+      "path": "sdk-native-export.log",
+      "bytes": 1539,
+      "compressed": 743,
+      "crc": "8ee79568",
+      "mode": "0o100644"
+    },
+    {
+      "path": "sdk-native-verify.log",
+      "bytes": 65,
+      "compressed": 64,
+      "crc": "53c03386",
+      "mode": "0o100644"
+    },
+    {
+      "path": "widget-native-mach-o.json",
+      "bytes": 65636,
+      "compressed": 8607,
+      "crc": "eb10e255",
+      "mode": "0o100644"
+    }
+  ]
+}

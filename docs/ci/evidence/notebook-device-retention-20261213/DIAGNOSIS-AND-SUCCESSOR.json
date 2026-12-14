@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-14T00:00:40.805559+00:00",
+  "author": "Daniel /root/daniel_documents_hanlin",
+  "conversation": "conv-3ebed39c804c4c5e8b9c540ddfb68003",
+  "original": {
+    "source": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+    "runID": 49166752302,
+    "attempt": 1,
+    "jobID": 151248166916,
+    "conclusion": "cancelled",
+    "officialFailureAnnotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/davidpovarsky/hanlin-ai/blob/245f16939b7eb95d1094e61eafdbcca6f7c01689/.github",
+        "start_line": 1,
+        "start_column": null,
+        "end_line": 1,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The job has exceeded the maximum execution time of 2h0m0s",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/davidpovarsky/hanlin-ai/blob/245f16939b7eb95d1094e61eafdbcca6f7c01689/.github",
+        "start_line": 24,
+        "start_column": null,
+        "end_line": 24,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "The operation was canceled.",
+        "raw_details": ""
+      }
+    ],
+    "workflowSHA256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1",
+    "deviceJobTimeoutMinutes": 120,
+    "elapsedToPackagedValidationSeconds": 7183,
+    "coldCompilationSeconds": 4436,
+    "sourcePackages": "saved original cache12066347927,2,825,109,725B on original245 branch",
+    "derivedData": "restore MISS; save interrupted during tar/zstd; absent in original-ref cache API result",
+    "IPA": {
+      "reportedBytes": 485544523,
+      "reportedSHA256": "62c10a3cb3fa2c68021261f366e25610e15b948afe21e09c62154f1d6ca80fa8",
+      "custody": "NOT_UPLOADED; log identity only, no retained IPA byte claim"
+    },
+    "packagedDyld": {
+      "result": "pass",
+      "machOCount": 99,
+      "frameworkCount": 94,
+      "executableBundleCount": 5,
+      "unresolvedDependencyCount": 0
+    },
+    "preparedSDKArtifact": {
+      "id": 16699527658,
+      "bytes": 291527590,
+      "digest": "8a8331fc97742cf165738d44e31dc098ed2d63de2e8200d6cc3352cb47c55d3f",
+      "status": "RETAINED_PROVIDER_METADATA; NOT_PUBLISHED_OR_ACCEPTED"
+    },
+    "rawJobSHA256": "3845c9c1c2b2330e46b418909f87dae8d2ab8fad1c153ee1f51847138758f85a",
+    "buildLogsArchiveSHA256": "ccf7d256eb668751d24d64baa224bd30140e5c2c661360ae580ec348bfb99337",
+    "artifact64CRCAndHashes": "PASS"
+  },
+  "successor": {
+    "source": "40955f28bec16f8e06ec5442dd2428b4744a69c1",
+    "parent": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+    "branch": "fix/notebook-hanlin-device-retention-daniel-20261213",
+    "workflowSHA256": "ba5fcce5cfea87be7d77aeb53724c1a188caf0d0c695867856ad34c3df82b9bd",
+    "changes": [
+      "device job timeout120 to150 minutes",
+      "move257-byte original Upload IPA step immediately after packaged validation, before compiler cache save"
+    ],
+    "originalFunctionalGates": "ALL_UNCHANGED",
+    "all46StepPayloads": "BYTE/STRUCTURE_PRESERVED",
+    "otherGitEntriesUnchanged": 22854,
+    "originalSDK27InputHashes": "ALL_MATCH",
+    "dispatch": "NOT_SENT",
+    "newRunnerAllocation": "NONE",
+    "runtimeValidation": "NOT_RUN"
+  },
+  "preparedDispatch": {
+    "path": "SUCCESSOR-DISPATCH-PREPARED.json",
+    "originalInputs": 25,
+    "changedBindings": [
+      "ref",
+      "inputs.compare_base_sha"
+    ],
+    "target": "sdk_native_locked_inputs",
+    "testflight_upload": false,
+    "runtime_publish_release": false,
+    "force_clean_build": false,
+    "full_validation": false,
+    "observedOriginalRunner": {
+      "label": "xcode-27",
+      "name": "GitHub Actions 1000033881",
+      "id": 1000033881,
+      "architecture": "arm64",
+      "xcode": "27.2",
+      "xcodeBuild": "27B52",
+      "iphoneosSDK": "27.2",
+      "node": "24.5.0",
+      "configuration": "Release",
+      "minimumDeployment": "27.0"
+    },
+    "coldBudgetAssumption": "Do not assume old branch cache will restore on new branch; no cache copy/key change or warmed-time guarantee."
+  },
+  "publisher": "UNMODIFIED and NOT_TRIGGERED; original whole-producer SUCCESS remains required"
+}

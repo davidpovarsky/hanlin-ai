@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-13T21:33:09.029699+00:00",
+  "source": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+  "proof": "e31412b262baea41c56336280f8cd150902ae771",
+  "status": "SOURCE_AND_LINUX_REGRESSION_ROOT_QUALIFIED",
+  "deliveryFiles": 37,
+  "indexRows": 36,
+  "proofGitModes": "original executable bit preserved; recorded origin POSIX modes remain in index",
+  "originalTestPrefixBytes": 15541,
+  "runtime": "Node24.5.0 Linux x64",
+  "baseline": "ACTUAL_EXPECTED_FAIL_BOTH_START_RESTART",
+  "candidate": "ORIGINAL_STRESS_AND_BOTH_REGRESSIONS_PASS",
+  "reportedTests": 4,
+  "reportedFailures": 0,
+  "reportedSkipped": 0,
+  "ownProcessAbsence": [
+    {
+      "at": "2026-12-13T21:33:10.095747+00:00",
+      "processes": [
+        {
+          "pid": 1301804,
+          "present": false
+        },
+        {
+          "pid": 1303885,
+          "present": false
+        },
+        {
+          "pid": 1304181,
+          "present": false
+        },
+        {
+          "pid": 1303902,
+          "present": false
+        },
+        {
+          "pid": 1304192,
+          "present": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T21:33:10.296195+00:00",
+      "processes": [
+        {
+          "pid": 1301804,
+          "present": false
+        },
+        {
+          "pid": 1303885,
+          "present": false
+        },
+        {
+          "pid": 1304181,
+          "present": false
+        },
+        {
+          "pid": 1303902,
+          "present": false
+        },
+        {
+          "pid": 1304192,
+          "present": false
+        }
+      ]
+    }
+  ],
+  "qualificationSHA256": "5ae9fdec0a31afe32057934744b8584da724b030b4fcd0ee2ab371936572216a",
+  "workflowSHA256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1",
+  "appleAcceptance": "NOT_RUN",
+  "fullSDKAcceptance": "NOT_RUN"
+}

@@ -1,0 +1,457 @@
+{
+  "artifactID": 16702299858,
+  "zipSHA256": "ccf7d256eb668751d24d64baa224bd30140e5c2c661360ae580ec348bfb99337",
+  "crc": "PASS",
+  "entryCount": 64,
+  "totalOriginalBytes": 37355945,
+  "rows": [
+    {
+      "path": "00-prepare.log",
+      "bytes": 35,
+      "sha256": "b830e3db7161590b38c184fb10793d5e36b2d5d9f7cdf4a89ce5f96e5d6ebeef",
+      "crc32": "55f9c8e2",
+      "mode": 33188
+    },
+    {
+      "path": "00-summary.txt",
+      "bytes": 10493,
+      "sha256": "b2751374f943a2abb6d3877f2c1e55ed42a360381478d558b539c238b6aa9756",
+      "crc32": "979ccf5c",
+      "mode": 33188
+    },
+    {
+      "path": "01-environment.log",
+      "bytes": 24680,
+      "sha256": "f8a0f47fd16bb6054f917105bb65271ecf3900dd8096ad706034b9845e9d5926",
+      "crc32": "28a20fdf",
+      "mode": 33188
+    },
+    {
+      "path": "02-cache-mode.log",
+      "bytes": 160,
+      "sha256": "22788e5f4516dd4afb15ff3341b342e8877df428a14fe769c274eebe9afb63d7",
+      "crc32": "ad0eaa7c",
+      "mode": 33188
+    },
+    {
+      "path": "02-select-xcode26.log",
+      "bytes": 1523,
+      "sha256": "6d4b983aabe332049a3950a76e0f0ac2419725cc504eac7b37a595f12d8002b1",
+      "crc32": "c5741dd3",
+      "mode": 33188
+    },
+    {
+      "path": "03-create-config-xcconfig.log",
+      "bytes": 2927,
+      "sha256": "c7c822a13e51ef60dd8e17498880ae8fec7606a53e7471aff9ebfde1ae11efe5",
+      "crc32": "1cc6b7c5",
+      "mode": 33188
+    },
+    {
+      "path": "04-dyld-scanner-tests.log",
+      "bytes": 3439,
+      "sha256": "c9a355d092028cf9cfde5b507e3a7f1198bebfa409ce7096ce4621463b7149db",
+      "crc32": "e37196b4",
+      "mode": 33188
+    },
+    {
+      "path": "04-mcp-host-prepare.log",
+      "bytes": 877,
+      "sha256": "e71b1b27ea82f7ceb2196194cbf257c15082b100d80a2dd62a2ff64107945284",
+      "crc32": "fb9325af",
+      "mode": 33188
+    },
+    {
+      "path": "04-mcp-install-dedup.log",
+      "bytes": 63,
+      "sha256": "270fc23d672c230337ccd4a85dc5c1539e399fa4cbb2973f808b0f617533988e",
+      "crc32": "5b25c21d",
+      "mode": 33188
+    },
+    {
+      "path": "04-mcp-server-everything-integration.log",
+      "bytes": 3392,
+      "sha256": "8a7247414903f0a6ad2f768a048a1fc86012e8a49d2355c09c078a142b18509d",
+      "crc32": "7258792f",
+      "mode": 33188
+    },
+    {
+      "path": "04-package-runtime-host.log",
+      "bytes": 877,
+      "sha256": "e71b1b27ea82f7ceb2196194cbf257c15082b100d80a2dd62a2ff64107945284",
+      "crc32": "fb9325af",
+      "mode": 33188
+    },
+    {
+      "path": "04-prepare-runtime-core.log",
+      "bytes": 37218,
+      "sha256": "a7e718a143159dfb5079be78ef0155d0816c8c7a8b7bf087d9bed18bb402802b",
+      "crc32": "a1832ad4",
+      "mode": 33188
+    },
+    {
+      "path": "04-production-compiler-acceptance.log",
+      "bytes": 6256,
+      "sha256": "e29b014bfcf8b61cf0b2dfd9ca4fa96c5dc46e697bb50f2fafd37041616d6a65",
+      "crc32": "e301a6d8",
+      "mode": 33188
+    },
+    {
+      "path": "04-runtime-preflight.log",
+      "bytes": 1736,
+      "sha256": "d48dc55d64afeeefbe94cf677e0e084a353317fefda2106ae0907ed442316f44",
+      "crc32": "67ac4000",
+      "mode": 33188
+    },
+    {
+      "path": "04-runtime-link-tests.log",
+      "bytes": 749,
+      "sha256": "8de74016ab1a774e4bf5f20fda59dde651d795acf39b8e2c2ec32f181e535128",
+      "crc32": "f6c79f4f",
+      "mode": 33188
+    },
+    {
+      "path": "04-validate-project.log",
+      "bytes": 13476,
+      "sha256": "86a71d2fefe7613918229b1ebaac6f5ba5e20236fc7a7de8d43749eb22aef34a",
+      "crc32": "9d7d5962",
+      "mode": 33188
+    },
+    {
+      "path": "05-build-settings-full.log",
+      "bytes": 54836,
+      "sha256": "56d405b582fb8ac364d1ad9ea326e9f4c7e5db1ede1d7dda95d5d943cbc64caa",
+      "crc32": "502c0076",
+      "mode": 33188
+    },
+    {
+      "path": "05-inspect-project.log",
+      "bytes": 78157,
+      "sha256": "443a2cb8ee4c5625bbca9c3ad5f90cbe6765b1d54e0a6acb7d9e5baed1f91a71",
+      "crc32": "958bcdb0",
+      "mode": 33188
+    },
+    {
+      "path": "05-stage-modular-headers-duration-seconds.txt",
+      "bytes": 3,
+      "sha256": "6f3e559bbd93fa2f9b25cbd9b5f348a4b20c902d8e6498de5c28d73df8e2f571",
+      "crc32": "d0444306",
+      "mode": 33188
+    },
+    {
+      "path": "06-cache-input-capture.log",
+      "bytes": 103,
+      "sha256": "dba37c2a1acac30dd5afe655b23c00874e1fea0daccd283599e958c7e39d7d94",
+      "crc32": "25ae1bfe",
+      "mode": 33188
+    },
+    {
+      "path": "06-cache-input-restore.log",
+      "bytes": 46,
+      "sha256": "11083745170de91dcbe17fa5b4e18d24f0cbc6923d8d241af153c25d718f94ef",
+      "crc32": "6e88cc7e",
+      "mode": 33188
+    },
+    {
+      "path": "06-diagnostics-build-provenance.json",
+      "bytes": 7382,
+      "sha256": "2710fd394e0d4acaa07043474b1707109dff89a9fcd9bed553d70acb09d0a645",
+      "crc32": "57c76c26",
+      "mode": 33188
+    },
+    {
+      "path": "06-resolve-packages.log",
+      "bytes": 30061,
+      "sha256": "8e65a5311fb7194402f9d63ad32ec184f4dcf12e50967f7c1d19eba1aa8d2fa8",
+      "crc32": "62f8220a",
+      "mode": 33188
+    },
+    {
+      "path": "07-app-compilation-duration-seconds.txt",
+      "bytes": 5,
+      "sha256": "a23e995661123db96ab63b818efea4cfb2dcba703a9dedf6acf95041de9feaa3",
+      "crc32": "a22ea50f",
+      "mode": 33188
+    },
+    {
+      "path": "07-build-step-wrapper.log",
+      "bytes": 17177428,
+      "sha256": "f11b805edc097eb4e78297f4974a371178999c87ebbd68abedf0bc5a6631f5d7",
+      "crc32": "94708a9c",
+      "mode": 33188
+    },
+    {
+      "path": "07-xcodebuild.raw.log",
+      "bytes": 17173654,
+      "sha256": "b5a57c7bb1e96c48da1835bfdb2b429a790408adf13a230a6fa7e1bb9ad3bdf0",
+      "crc32": "e22cdda8",
+      "mode": 33188
+    },
+    {
+      "path": "08-curl-ios-dependencies.txt",
+      "bytes": 820,
+      "sha256": "c4be7357e2a234cadfed30c5e19b75f0a7133da01bfd42096a6e242984a3c360",
+      "crc32": "d33f906b",
+      "mode": 33188
+    },
+    {
+      "path": "08-dyld-closure.json",
+      "bytes": 393097,
+      "sha256": "d44060234881ffc41fa49574f23be0e533287b365b8be286e45bda0e44bdc326",
+      "crc32": "27adacec",
+      "mode": 33188
+    },
+    {
+      "path": "08-dyld-closure.txt",
+      "bytes": 141547,
+      "sha256": "b6c43865c060f36095f3f63ed18058d43eb4e7058d297409c77ee7a905612704",
+      "crc32": "ec866357",
+      "mode": 33188
+    },
+    {
+      "path": "08-found-apps.txt",
+      "bytes": 64,
+      "sha256": "300f489b3ead1ee4971e4411232b40f2e255638201fc404b0b9effa00100ee6e",
+      "crc32": "93a0c5f7",
+      "mode": 33188
+    },
+    {
+      "path": "08-ios-system-resources.json",
+      "bytes": 667,
+      "sha256": "5554bae72b97ef1871cbb65440822b94d6ed54eb0ea3d51bebe9cb984cb6d192",
+      "crc32": "0664a03d",
+      "mode": 33188
+    },
+    {
+      "path": "08-libssh2-build-version.txt",
+      "bytes": 529,
+      "sha256": "7742766214b40838e716ffff78090190464b5ede3045cddd2e9ac4459df1a297",
+      "crc32": "1cc86f1a",
+      "mode": 33188
+    },
+    {
+      "path": "08-locate-app.log",
+      "bytes": 211298,
+      "sha256": "cc925b09a06d384261622cd9c90ec6c65b50d0cb77aca076b32fe869256c72d1",
+      "crc32": "a10815cb",
+      "mode": 33188
+    },
+    {
+      "path": "08-openssl-build-version.txt",
+      "bytes": 244,
+      "sha256": "a94eb5ac4005f808e8dc7566759f5bdf4c848d11e5477044fe15c624cacb68a7",
+      "crc32": "bb9f8496",
+      "mode": 33188
+    },
+    {
+      "path": "08-runtime-symbols.txt",
+      "bytes": 107,
+      "sha256": "1c6a6ae6e3ff636e48f6f511c8677e02f319ba3be1a981bcab1029c7ea9a54b4",
+      "crc32": "4612471d",
+      "mode": 33188
+    },
+    {
+      "path": "08-sdk-bundle-resources.json",
+      "bytes": 10259,
+      "sha256": "58e929b268bb49f579d15636c38475577d7fbb4fb58ea669fd9f3f1210ba9ee6",
+      "crc32": "4b92a048",
+      "mode": 33188
+    },
+    {
+      "path": "08-sdk-localization.json",
+      "bytes": 1033,
+      "sha256": "0c7e44f2f92ed44c47e6db2e4ad2be73e0f2c4a7785db0a503e5896befaacafd",
+      "crc32": "b855647b",
+      "mode": 33188
+    },
+    {
+      "path": "09-ipa-sha256.txt",
+      "bytes": 95,
+      "sha256": "3169fa38af8db1f26953fcda2618ffad1e3c7320370d1333dd6bd89899516ae8",
+      "crc32": "d52b54e9",
+      "mode": 33188
+    },
+    {
+      "path": "09-ipa-size-bytes.txt",
+      "bytes": 10,
+      "sha256": "0f29e85911c7756fcf6d342725c136795be603038af32851de881ba3812ea200",
+      "crc32": "1fe311ac",
+      "mode": 33188
+    },
+    {
+      "path": "09-package-ipa.log",
+      "bytes": 47191,
+      "sha256": "8d95eaec7a8c78ba9d89db71b28aad267aed3255f09c4450cd41c4ce040100ac",
+      "crc32": "bb1ea550",
+      "mode": 33188
+    },
+    {
+      "path": "09-packaged-ios-system-resources.json",
+      "bytes": 631,
+      "sha256": "6c2d9c9a8e8e4fb29dbd772be82bb4835bcb4d457452c8f714dd02dfccfe6c16",
+      "crc32": "f02d54be",
+      "mode": 33188
+    },
+    {
+      "path": "09-packaged-ipa-dyld-closure.json",
+      "bytes": 383521,
+      "sha256": "ae197961a56475c3216d1d80021492d963cc31c0b2222b23bf8fa5efbcdf9c59",
+      "crc32": "ae326139",
+      "mode": 33188
+    },
+    {
+      "path": "09-packaged-ipa-dyld-closure.txt",
+      "bytes": 137335,
+      "sha256": "9fd5b9198ab268b06e859a8ff8311f3ac06768a6d47047ed885e4eed143fe586",
+      "crc32": "e4ee60e5",
+      "mode": 33188
+    },
+    {
+      "path": "09-packaged-sdk-bundle-resources.json",
+      "bytes": 10259,
+      "sha256": "58e929b268bb49f579d15636c38475577d7fbb4fb58ea669fd9f3f1210ba9ee6",
+      "crc32": "4b92a048",
+      "mode": 33188
+    },
+    {
+      "path": "09-packaged-sdk-localization.json",
+      "bytes": 1033,
+      "sha256": "0c7e44f2f92ed44c47e6db2e4ad2be73e0f2c4a7785db0a503e5896befaacafd",
+      "crc32": "b855647b",
+      "mode": 33188
+    },
+    {
+      "path": "BuildResult.xcresult/Data/data.0~DGWYmb-B_VdNVB1xzb8XsMvFnnD7djVcTlTPDYI87EbcTeLE_Cn9ZgH-USOFuf4cXIvcmq0Dts6eCvJITooPhA==",
+      "bytes": 292,
+      "sha256": "2972e6f8d9a0faec3b6cf8e9af81e5736a9ee4469ccc1403e77c84f05f3f758e",
+      "crc32": "9814e923",
+      "mode": 33188
+    },
+    {
+      "path": "BuildResult.xcresult/Data/data.0~dM0yceRG8c1aioL4ScVIa_6tkx0jmFuJx9j58ZcwaXu4Q-zxjBLVvNR2GMBLM-Mt2oIAULTkWNQENYsYoKIIjw==",
+      "bytes": 1270762,
+      "sha256": "4b817ae41643c2fe1350f7e677feaf8689ec670970050ead7e9dc4704210a779",
+      "crc32": "9afe638e",
+      "mode": 33188
+    },
+    {
+      "path": "BuildResult.xcresult/Data/data.0~imWmIgZvmb1rNo3--gb1l27VXnJDNNPI6Uj_E4YhwNLOAAaE4Dvp6EjsS8jVhjPsZsovbWqWeA-SfizflMaTUg==",
+      "bytes": 34975,
+      "sha256": "b7bb1d20e470c6e8165be8707cc4528c80e110a4a7b7e65887a2bea8375a14f4",
+      "crc32": "79be587b",
+      "mode": 33188
+    },
+    {
+      "path": "BuildResult.xcresult/Data/refs.0~DGWYmb-B_VdNVB1xzb8XsMvFnnD7djVcTlTPDYI87EbcTeLE_Cn9ZgH-USOFuf4cXIvcmq0Dts6eCvJITooPhA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "crc32": "d202ef8d",
+      "mode": 33188
+    },
+    {
+      "path": "BuildResult.xcresult/Data/refs.0~dM0yceRG8c1aioL4ScVIa_6tkx0jmFuJx9j58ZcwaXu4Q-zxjBLVvNR2GMBLM-Mt2oIAULTkWNQENYsYoKIIjw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "crc32": "d202ef8d",
+      "mode": 33188
+    },
+    {
+      "path": "BuildResult.xcresult/Data/refs.0~imWmIgZvmb1rNo3--gb1l27VXnJDNNPI6Uj_E4YhwNLOAAaE4Dvp6EjsS8jVhjPsZsovbWqWeA-SfizflMaTUg==",
+      "bytes": 133,
+      "sha256": "9957f818290c66fb0481843690c5fa0df516ff02f189d04e6f6f680fd84f5045",
+      "crc32": "9c5dd2e1",
+      "mode": 33188
+    },
+    {
+      "path": "BuildResult.xcresult/Info.plist",
+      "bytes": 776,
+      "sha256": "81dbf91c858af5a4f48033bcce6829ec967fd669eb3a5af04605c984292af29c",
+      "crc32": "e318fbd2",
+      "mode": 33188
+    },
+    {
+      "path": "a2ui-generation/compiler.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "mode": 33188
+    },
+    {
+      "path": "a2ui-generation/result.json",
+      "bytes": 2614,
+      "sha256": "e2de2a0ced3872ef56618644c496ef6478dc7969d6ba0cb2343e3941dfe9d465",
+      "crc32": "0ff44246",
+      "mode": 33188
+    },
+    {
+      "path": "app-path.txt",
+      "bytes": 64,
+      "sha256": "300f489b3ead1ee4971e4411232b40f2e255638201fc404b0b9effa00100ee6e",
+      "crc32": "93a0c5f7",
+      "mode": 33188
+    },
+    {
+      "path": "commandDictionary.plist",
+      "bytes": 3560,
+      "sha256": "bc70ee9fce71b624c9f80c55be93d8a7c7d67bd06d48902ebe9fef32a906173b",
+      "crc32": "110347eb",
+      "mode": 33188
+    },
+    {
+      "path": "extraCommandsDictionary.plist",
+      "bytes": 181,
+      "sha256": "97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c",
+      "crc32": "00debb83",
+      "mode": 33188
+    },
+    {
+      "path": "miniapp-upstream-inputs.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crc32": "00000000",
+      "mode": 33188
+    },
+    {
+      "path": "miniapp-upstream-locked-after.json",
+      "bytes": 2010,
+      "sha256": "2ffede7fdf4c060ac7057484006a2a6fcdddc63b7118abe08a73f8ea1b9a8621",
+      "crc32": "e7b5388e",
+      "mode": 33188
+    },
+    {
+      "path": "miniapp-upstream-locked-before.json",
+      "bytes": 2010,
+      "sha256": "2ffede7fdf4c060ac7057484006a2a6fcdddc63b7118abe08a73f8ea1b9a8621",
+      "crc32": "e7b5388e",
+      "mode": 33188
+    },
+    {
+      "path": "miniapp-upstream-locked-catalog.json",
+      "bytes": 2010,
+      "sha256": "2ffede7fdf4c060ac7057484006a2a6fcdddc63b7118abe08a73f8ea1b9a8621",
+      "crc32": "e7b5388e",
+      "mode": 33188
+    },
+    {
+      "path": "sdk-native-export.log",
+      "bytes": 1539,
+      "sha256": "d805de2d0166c54deacdb49e4a8ff4d4d95856972d33b94eecff8cce7c61802c",
+      "crc32": "8ee79568",
+      "mode": 33188
+    },
+    {
+      "path": "sdk-native-verify.log",
+      "bytes": 65,
+      "sha256": "4c9d4a5204d1cbac0f74163fc660f12c97db3b8c023041f4855974835bff7a86",
+      "crc32": "53c03386",
+      "mode": 33188
+    },
+    {
+      "path": "widget-native-mach-o.json",
+      "bytes": 65636,
+      "sha256": "f8fe8e79faf9d8583450a624cb466a7044cfa22ea03940cbd00512afdcc8cb82",
+      "crc32": "eb10e255",
+      "mode": 33188
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+===== Build diagnostic summary =====
+Date: Sun Dec 13 23:33:55 UTC 2026
+Repository: davidpovarsky/hanlin-ai
+Commit: 245f16939b7eb95d1094e61eafdbcca6f7c01689
+Runner OS: macOS
+Runner name: GitHub Actions 1000033881
+
+===== Selected Xcode =====
+/Applications/Xcode_27.2.app/Contents/Developer
+Xcode 27.2
+Build version 27B52
+
+===== SDKs =====
+DriverKit SDKs:
+	DriverKit 27.2                	-sdk driverkit27.2
+
+iOS SDKs:
+	iOS 27.2                      	-sdk iphoneos27.2
+
+iOS Simulator SDKs:
+	Simulator - iOS 27.2          	-sdk iphonesimulator27.2
+
+macOS SDKs:
+	macOS 27.2                    	-sdk macosx27.2
+	macOS 27.2                    	-sdk macosx27.2
+
+tvOS SDKs:
+	tvOS 27.2                     	-sdk appletvos27.2
+
+tvOS Simulator SDKs:
+	Simulator - tvOS 27.2         	-sdk appletvsimulator27.2
+
+visionOS SDKs:
+	visionOS 27.2                 	-sdk xros27.2
+
+visionOS Simulator SDKs:
+	Simulator - visionOS 27.2     	-sdk xrsimulator27.2
+
+watchOS SDKs:
+	watchOS 27.2                  	-sdk watchos27.2
+
+watchOS Simulator SDKs:
+	Simulator - watchOS 27.2      	-sdk watchsimulator27.2
+
+
+===== Project =====
+PROJECT_PATH=AI_HLY.xcodeproj
+SCHEME_NAME=AI_HLY
+APP_NAME=AI_Hanlin
+CONFIGURATION=Release
+IOS_DEPLOYMENT_TARGET=27.0
+
+===== Incremental build evidence =====
+force_clean_build=false
+SourcePackages=miss
+DerivedData=miss
+build_mode=cold
+selected_xcode=27.2
+selected_xcode_build=27B52
+runner_arch=arm64
+iphoneos_sdk=27.2
+Compilation duration (seconds): 4436
+Build Timing Summary
+
+SwiftCompile (118 tasks) | 5771.030 seconds
+
+CompileAssetCatalogVariant (4 tasks) | 1117.142 seconds
+
+CompileC (164 tasks) | 772.617 seconds
+
+SwiftDriver (118 tasks) | 204.498 seconds
+
+GenerateDSYMFile (10 tasks) | 94.972 seconds
+
+GenerateAssetSymbols (4 tasks) | 50.337 seconds
+
+Ld (136 tasks) | 43.469 seconds
+
+PhaseScriptExecution (2 tasks) | 35.172 seconds
+
+Copy (556 tasks) | 34.233 seconds
+
+ExtractAppIntentsMetadata (115 tasks) | 30.151 seconds
+
+ValidateEmbeddedBinary (4 tasks) | 12.065 seconds
+
+ScanDependencies (85 tasks) | 9.371 seconds
+
+CompileStoryboard (1 task) | 6.579 seconds
+
+GenerateStringSymbols (70 tasks) | 5.632 seconds
+
+CpResource (222 tasks) | 4.503 seconds
+
+CompileXCStrings (71 tasks) | 3.957 seconds
+
+AppIntentsSSUTraining (5 tasks) | 2.686 seconds
+
+WriteAuxiliaryFile (1172 tasks) | 2.628 seconds
+
+CopySwiftLibs (1 task) | 2.216 seconds
+
+ProcessInfoPlistFile (40 tasks) | 1.811 seconds
+
+CopyStringsFile (204 tasks) | 0.933 seconds
+
+SwiftDriver Compilation Requirements (118 tasks) | 0.809 seconds
+
+RegisterExecutionPolicyException (42 tasks) | 0.597 seconds
+
+SwiftDriver Compilation (118 tasks) | 0.553 seconds
+
+AppExtensionPListGenerator (1 task) | 0.410 seconds
+
+Touch (40 tasks) | 0.355 seconds
+
+SwiftMergeGeneratedHeaders (115 tasks) | 0.288 seconds
+
+Strip (4 tasks) | 0.279 seconds
+
+CustomTask (2 tasks) | 0.267 seconds
+
+Validate (1 task) | 0.207 seconds
+
+GenerateTAPI (1 task) | 0.164 seconds
+
+LinkStoryboards (1 task) | 0.063 seconds
+
+LinkAssetCatalog (4 tasks) | 0.024 seconds
+
+CreateUniversalBinary (1 task) | 0.016 seconds
+
+ValidateDevelopmentAssets (1 task) | 0.001 seconds
+
+note: Run script build phase 'Generate NativeScript metadata' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'HanlinApp' from project 'AI_HLY')
+note: Run script build phase 'Process Python libraries' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'HanlinApp' from project 'AI_HLY')
+
+Result bundle written to path:
+	/Users/runner/work/hanlin-ai/hanlin-ai/build-logs/BuildResult.xcresult
+
+** BUILD SUCCEEDED **
+
+Resolve Package Graph
+
+===== IPA =====
+-rw-r--r--  1 runner  staff   463M Dec 13 23:32 AI_Hanlin-iOS26-unsigned.ipa
+Size (bytes): 485544523
+SHA-256: 62c10a3cb3fa2c68021261f366e25610e15b948afe21e09c62154f1d6ca80fa8  AI_Hanlin-iOS26-unsigned.ipa
+
+===== Found apps =====
+build/DerivedData/Build/Products/Release-iphoneos/AI_Hanlin.app
+
+===== Last 200 lines of raw xcodebuild log =====
+MessageUI (Clang): 6 variants
+Metal (Clang): 9 variants
+MetalKit (Clang): 6 variants
+MetalPerformanceShaders (Clang): 6 variants
+ModelIO (Clang): 6 variants
+MultipeerConnectivity (Clang): 6 variants
+NaturalLanguage (Clang): 6 variants
+Network (Clang): 9 variants
+OSLog (Clang): 9 variants
+ObjectiveC (Clang): 13 variants
+OpenGLES (Clang): 9 variants
+PDFKit (Clang): 6 variants
+Photos (Clang): 6 variants
+PhotosUI (Clang): 3 variants
+QuartzCore (Clang): 9 variants
+QuickLook (Clang): 3 variants
+QuickLookThumbnailing (Clang): 3 variants
+RCTDeprecation (Clang): 4 variants
+React (Clang): 3 variants
+ReactCommon (Clang): 4 variants
+React_RCTAppDelegate (Clang): 4 variants
+RealityCoreDeformation (Swift): 5 variants
+RealityCoreRenderer (Swift): 6 variants
+RealityCoreTextureProcessing (Clang): 6 variants
+RealityCoreTextureProcessing (Swift): 6 variants
+RealityFoundationCloth (Swift): 6 variants
+RelevanceKit (Clang): 9 variants
+ReplayKit (Clang): 6 variants
+RoomPlan (Clang): 6 variants
+SQLite3 (Clang): 5 variants
+SafariServices (Clang): 2 variants
+SceneKit (Clang): 6 variants
+ScreenCaptureKit (Clang): 6 variants
+Security (Clang): 13 variants
+ShaderGraph (Clang): 6 variants
+ShaderGraph (Swift): 6 variants
+ShazamKit (Clang): 6 variants
+SoundAnalysis (Clang): 6 variants
+Spatial (Clang): 9 variants
+Speech (Clang): 6 variants
+SpriteKit (Clang): 6 variants
+SwiftBridging (Clang): 4 variants
+SwiftShims (Clang): 13 variants
+SwiftUI (Clang): 9 variants
+SwiftUICore (Clang): 9 variants
+Symbols (Clang): 9 variants
+Translation (Clang): 6 variants
+TranslationUIProvider (Clang): 2 variants
+TreeSitter (Clang): 3 variants
+TreeSitterBash (Clang): 2 variants
+UIKit (Clang): 9 variants
+UIUtilities (Clang): 9 variants
+UniformTypeIdentifiers (Clang): 9 variants
+UserNotifications (Clang): 9 variants
+VideoToolbox (Clang): 8 variants
+Vision (Clang): 6 variants
+VisionKit (Clang): 6 variants
+WebKit (Clang): 5 variants
+WidgetKit (Clang): 9 variants
+XPC (Clang): 13 variants
+_AvailabilityInternal (Clang): 13 variants
+_Builtin_float (Clang): 13 variants
+_Builtin_intrinsics (Clang): 10 variants
+_Builtin_inttypes (Clang): 13 variants
+_Builtin_limits (Clang): 13 variants
+_Builtin_stdalign (Clang): 5 variants
+_Builtin_stdarg (Clang): 13 variants
+_Builtin_stdatomic (Clang): 5 variants
+_Builtin_stdbool (Clang): 13 variants
+_Builtin_stddef (Clang): 13 variants
+_Builtin_stdint (Clang): 13 variants
+_Builtin_tgmath (Clang): 4 variants
+_DarwinFoundation1 (Clang): 13 variants
+_DarwinFoundation2 (Clang): 13 variants
+_DarwinFoundation3 (Clang): 13 variants
+_LocationEssentials (Clang): 9 variants
+_SwiftConcurrencyShims (Clang): 13 variants
+_SwiftSyntaxCShims (Clang): 1 variant
+cmark_gfm (Clang): 4 variants
+cmark_gfm_extensions (Clang): 4 variants
+dnssd (Clang): 9 variants
+iosMath (Clang): 4 variants
+ios_system (Clang): 3 variants
+jsi (Clang): 4 variants
+launch (Clang): 3 variants
+libDER (Clang): 3 variants
+libkern (Clang): 3 variants
+llama (Clang): 3 variants
+os (Clang): 10 variants
+os_object (Clang): 13 variants
+os_workgroup (Clang): 13 variants
+ptrauth (Clang): 13 variants
+ptrcheck (Clang): 13 variants
+simd (Clang): 9 variants
+std (Clang): 5 variants
+std_core (Clang): 5 variants
+std_ctype_h (Clang): 5 variants
+std_errno_h (Clang): 5 variants
+std_fenv_h (Clang): 5 variants
+std_inttypes_h (Clang): 5 variants
+std_math_h (Clang): 5 variants
+std_private_mbstate_t (Clang): 5 variants
+std_stdint_h (Clang): 5 variants
+std_string_h (Clang): 5 variants
+std_uchar_h (Clang): 5 variants
+std_wctype_h (Clang): 5 variants
+string_h (Clang): 13 variants
+sys_types (Clang): 13 variants
+xlocale (Clang): 5 variants
+yoga (Clang): 4 variants
+zlib (Clang): 6 variants
+
+Full report written to '/Users/runner/work/hanlin-ai/hanlin-ai/build/DerivedData/Build/Intermediates.noindex/XCBuildData/swiftmodulesreport'
+PruneExplicitPrecompiledModules /Users/runner/work/hanlin-ai/hanlin-ai/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/hanlin-ai/hanlin-ai/build/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/hanlin-ai/hanlin-ai/build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+Build Timing Summary
+
+SwiftCompile (118 tasks) | 5771.030 seconds
+
+CompileAssetCatalogVariant (4 tasks) | 1117.142 seconds
+
+CompileC (164 tasks) | 772.617 seconds
+
+SwiftDriver (118 tasks) | 204.498 seconds
+
+GenerateDSYMFile (10 tasks) | 94.972 seconds
+
+GenerateAssetSymbols (4 tasks) | 50.337 seconds
+
+Ld (136 tasks) | 43.469 seconds
+
+PhaseScriptExecution (2 tasks) | 35.172 seconds
+
+Copy (556 tasks) | 34.233 seconds
+
+ExtractAppIntentsMetadata (115 tasks) | 30.151 seconds
+
+ValidateEmbeddedBinary (4 tasks) | 12.065 seconds
+
+ScanDependencies (85 tasks) | 9.371 seconds
+
+CompileStoryboard (1 task) | 6.579 seconds
+
+GenerateStringSymbols (70 tasks) | 5.632 seconds
+
+CpResource (222 tasks) | 4.503 seconds
+
+CompileXCStrings (71 tasks) | 3.957 seconds
+
+AppIntentsSSUTraining (5 tasks) | 2.686 seconds
+
+WriteAuxiliaryFile (1172 tasks) | 2.628 seconds
+
+CopySwiftLibs (1 task) | 2.216 seconds
+
+ProcessInfoPlistFile (40 tasks) | 1.811 seconds
+
+CopyStringsFile (204 tasks) | 0.933 seconds
+
+SwiftDriver Compilation Requirements (118 tasks) | 0.809 seconds
+
+RegisterExecutionPolicyException (42 tasks) | 0.597 seconds
+
+SwiftDriver Compilation (118 tasks) | 0.553 seconds
+
+AppExtensionPListGenerator (1 task) | 0.410 seconds
+
+Touch (40 tasks) | 0.355 seconds
+
+SwiftMergeGeneratedHeaders (115 tasks) | 0.288 seconds
+
+Strip (4 tasks) | 0.279 seconds
+
+CustomTask (2 tasks) | 0.267 seconds
+
+Validate (1 task) | 0.207 seconds
+
+GenerateTAPI (1 task) | 0.164 seconds
+
+LinkStoryboards (1 task) | 0.063 seconds
+
+LinkAssetCatalog (4 tasks) | 0.024 seconds
+
+CreateUniversalBinary (1 task) | 0.016 seconds
+
+ValidateDevelopmentAssets (1 task) | 0.001 seconds
+
+note: Run script build phase 'Generate NativeScript metadata' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'HanlinApp' from project 'AI_HLY')
+note: Run script build phase 'Process Python libraries' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'HanlinApp' from project 'AI_HLY')
+
+Result bundle written to path:
+	/Users/runner/work/hanlin-ai/hanlin-ai/build-logs/BuildResult.xcresult
+
+** BUILD SUCCEEDED **
+
+Resolve Package Graph
