@@ -364,18 +364,17 @@ struct MemoryArchiveView: View {
         guard !trimmedSearch.isEmpty else { return attributed }
 
         let lowerSearch = trimmedSearch.lowercased()
-        let lowerContent = content.lowercased()
         let pinyin = content.toPinyin().lowercased()
 
         var matchFound = false
 
-        var range = lowerContent.startIndex..<lowerContent.endIndex
-        while let found = lowerContent.range(of: lowerSearch, options: .caseInsensitive, range: range) {
+        var range = content.startIndex..<content.endIndex
+        while let found = content.range(of: lowerSearch, options: .caseInsensitive, range: range) {
             let nsRange = NSRange(found, in: content)
             if let attrRange = Range(nsRange, in: attributed) {
                 attributed[attrRange].foregroundColor = .hanlinHLBlue
             }
-            range = found.upperBound..<lowerContent.endIndex
+            range = found.upperBound..<content.endIndex
             matchFound = true
         }
 
