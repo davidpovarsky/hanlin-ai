@@ -56,7 +56,7 @@ struct HanlinAppleDeveloperPlaygroundView: View {
             }
             Section {
                 if catalog.isLoading { ProgressView(text("playground.loadingCatalog")) }
-                if !catalog.isLoading && catalog.visibleOperations.isEmpty {
+                if !catalog.isLoading, catalog.observedAt != nil, catalog.visibleOperations.isEmpty {
                     ContentUnavailableView(text("playground.noOperations"), systemImage: "magnifyingglass")
                 }
                 ForEach(catalog.visibleOperations, id: \.operationID) { operation in
@@ -105,6 +105,7 @@ struct HanlinAppleDeveloperPlaygroundView: View {
                             try ApplePlaygroundSource.json(catalog.operations)
                         }
                     }
+                    .disabled(catalog.observedAt == nil)
                     Button(text("playground.exportTypes"), systemImage: "curlybraces") {
                         export("apple-capabilities.d.ts", type: UTType(filenameExtension: "ts") ?? .sourceCode) {
                             try HanlinAppleCapabilityCatalog.typeScriptDeclarations()
