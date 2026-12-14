@@ -1,0 +1,22 @@
+{
+  "command": "sudo -n -u d_povarsky -H python3 /mnt/development/tooling/agent-skills/build-runner-router/scripts/route_probe.py --kind apple --urgency normal",
+  "exit_code": 0,
+  "timestamp": "2026-12-14T19:06:34.382531+00:00",
+  "read_only": true,
+  "kind": "apple",
+  "recommended_mac_host": "scaleway-mac-2",
+  "selected_runner": {
+    "online": true,
+    "macos_version": "27.0",
+    "xcode_version": "Xcode 27.0",
+    "xcode_build": "Build version 27A266a",
+    "logical_cpus": 10,
+    "ram_total_gb": 16,
+    "free_disk_gb": 25.52,
+    "load_1m": 6.55,
+    "active_apple_procs": 0,
+    "build_root": "~/builds",
+    "host": "scaleway-mac-2",
+    "signing_capable": true
+  }
+}

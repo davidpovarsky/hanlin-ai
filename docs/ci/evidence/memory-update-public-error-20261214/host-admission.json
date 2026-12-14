@@ -1,0 +1,29 @@
+{
+  "at_utc": "2026-12-14T19:08:01.748141+00:00",
+  "source_sha": "e4574294b9ef37dbf1c4d59e35e995415aa46890",
+  "host": "scaleway-mac-2",
+  "source_archive_bytes": 358400,
+  "source_archive_sha256": "4ef584bd5dd32841eab49703fb24a1108d06b5195b6f618c7a9f7c1648122e48",
+  "input_manifest": {
+    "AI_HLY/Services/ChatServices/APIManager.swift": {
+      "bytes": 328770,
+      "sha256": "54b1806602237d2a07c6b4dc93f8d05b6d70be90935ac5bf00d329bd275439ae"
+    },
+    "Scripts/Tests/Fixtures/MemoryUpdatePrivacy/MemoryUpdatePrivacyTests.swift": {
+      "bytes": 8179,
+      "sha256": "7625a3a46a2f99c3c34521dc386e365aea72501129ed4419a5c354215a9a5418"
+    },
+    "Scripts/Tests/run_memory_update_privacy_tests.py": {
+      "bytes": 4732,
+      "sha256": "950bb505900548c4865a9d5eb73f172676247feb8ca9c371e24af97e87232f64"
+    }
+  },
+  "disk_free": 25507147776,
+  "ram_bytes": 17179869184,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    15940.\nPages active:                                 297888.\nPages inactive:                               212667.\nPages speculative:                             17931.\nPages throttled:                                   0.\nPages wired down:                             273364.\nPages purgeable:                                5226.\n\"Translation faults\":                    12425766045.\nPages copy-on-write:                       505567317.\nPages zero filled:                        7249092157.\nPages reactivated:                         331097546.\nPages purged:                               23933694.\nFile-backed pages:                            268567.\nAnonymous pages:                              259919.\nPages stored in compressor:                   611185.\nPages occupied by compressor:                 197258.\nDecompressions:                            273964805.\nCompressions:                              410610392.\nPageins:                                   973205435.\nPageouts:                                     917485.\nSwapins:                                      856027.\nSwapouts:                                    1204879.\n",
+  "disk_forecast_bytes": 536870912,
+  "memory_forecast_bytes": 1073741824,
+  "source_only_original_method": true,
+  "simulator": false,
+  "signing": false
+}

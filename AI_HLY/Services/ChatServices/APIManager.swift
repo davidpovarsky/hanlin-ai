@@ -564,7 +564,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
             
         } catch {
             // 6. 错误处理
-            return "更新过程中出现错误：\(error.localizedDescription)"
+            return "更新过程中出现错误 / Error during memory update."
         }
     }
     
