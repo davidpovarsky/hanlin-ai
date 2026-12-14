@@ -34,18 +34,26 @@ private func command(_ runtime: LinuxRuntime, _ script: String) async throws -> 
     let reader = Task {
         for await chunk in terminal.output { await output.append(chunk) }
     }
-    let started = ContinuousClock.now
-    let process = try await runtime.spawn(.init(
-        executablePath: "/bin/sh",
-        arguments: ["-c", script],
-        environment: ["PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LANG": "C.UTF-8"],
-        standardOutput: .terminal(terminal), standardError: .terminal(terminal)
-    ))
-    let termination = await process.termination
-    try await Task.sleep(for: .milliseconds(100))
-    terminal.close()
-    await reader.value
-    return (termination, await output.text(), seconds(started))
+    do {
+        let started = ContinuousClock.now
+        let process = try await runtime.spawn(.init(
+            executablePath: "/bin/sh",
+            arguments: ["-c", script],
+            environment: ["PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/root", "LANG": "C.UTF-8"],
+            standardOutput: .terminal(terminal), standardError: .terminal(terminal)
+        ))
+        let termination = await process.termination
+        try await Task.sleep(for: .milliseconds(100))
+        terminal.close()
+        await reader.value
+        return (termination, await output.text(), seconds(started))
+    } catch {
+        // A failed spawn or cancelled drain still owns the terminal and reader.
+        terminal.close()
+        reader.cancel()
+        await reader.value
+        throw error
+    }
 }
 
 @main struct HanlinLinuxUpstreamPOC {
