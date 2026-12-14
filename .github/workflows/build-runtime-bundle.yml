@@ -664,7 +664,7 @@ jobs:
     needs: plan-runtime
     if: >-
       ${{ inputs.host_only || (github.event_name == 'push' && github.ref == 'refs/heads/integration/hanlin-ui-host-only-20261211-f0c3921f') || needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild }}
-    runs-on: ubuntu-latest
+    runs-on: "${{ inputs.openui_services_only && 'ubuntu-24.04' || 'ubuntu-latest' }}"
     timeout-minutes: 20
     steps:
       - name: Live Activity · refresh
