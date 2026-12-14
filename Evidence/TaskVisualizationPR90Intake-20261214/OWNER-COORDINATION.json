@@ -1,0 +1,70 @@
+{
+  "schema": "TASKVIZ_PR90_CURRENT_EXACT_OWNER_COORDINATION_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiving": {
+    "commit": "4923e50cfa3045cdacd0ec91ecd9c940549e6e8d",
+    "tree": "c35c15690c587841a37982f82fced9efd085af61"
+  },
+  "scope": [
+    "Packages/HanlinPresentationSDK/Package.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift"
+  ],
+  "Main": {
+    "query": "msg-4afbb837b62f4993ba8039cbe41d89de",
+    "reply": "msg-13207100d2dc4a26a12d6d7dfc3941fa",
+    "receivedAtEpoch": 1797247523,
+    "observedByRoot": true,
+    "acknowledged": true,
+    "receiptSource": {
+      "git": "1d94feb13456b3e0fe2c10333a12a156f74299e7",
+      "bytes": 19762,
+      "sha256": "56a191386ded984c9486f1a9ac91e34d6293c09603ad50fd8ff1765d223f8f7d"
+    },
+    "currentExactScope": {
+      "A": "NONE",
+      "Root": "NONE",
+      "B": "NONE",
+      "C": "NONE"
+    },
+    "reviewedSuccessor": "No newer reviewed receiving successor held",
+    "positiveHistoricalAdoption": "97343bbc3b1e21e8384669b6c0ea66621061f67a",
+    "limits": "Exact current ownership disposition only; no broad source, native test, merge or distribution grant"
+  },
+  "Core": {
+    "query": "msg-993908daf4e1499b960d1eebdcc53870",
+    "fullReceivedMessage": {
+      "id": "msg-6328411514fb48c092c3f69ac0e8ec5a",
+      "created_at": 1797248851,
+      "sender": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+      "principal": "sentinelx",
+      "target": "agent:agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "project": "Hanlin AI",
+      "kind": "reply",
+      "subject": "TaskViz six exact regions: four current NONE; Main97343 history preserved",
+      "body": "Root has FULL-read the existing exact owner aggregate sxc_49Z9Z2H5@1 on GCP link_6b037fa8537081919acb0c7a2cb11e3e, canonical5908/SHA9f6643bdd5ed3693e50939232d22dc240fa5ccbd564c55099bd2e22afdb62aa6, with your complete original993908da query. Root/B/H/M each retain current active/pending/unpublished/equivalent NONE for exactly those six original PR85->PR90 regions: four Package.swift insertions, original rendererCapabilitiesJSON method/comment, three original TaskVisualizationUI sources and original test. No one holds a separately authenticated receiving successor. Your positively reported Main97343 adoption is preserved as SDK-attributed evidence, not negated or freshly authenticated here; other historical mappings remain UNKNOWN. Main's separate82-byte ChatUI/HostContracts insertion remains excluded. This is the requested current ownership disposition, not a broad manifest/source review, new composition verdict, Main merge, test or host grant. We performed no source lookup/semantic/test replay.",
+      "reference": "",
+      "reply_to": "msg-993908daf4e1499b960d1eebdcc53870",
+      "ack_at": null,
+      "ack_count": 0
+    },
+    "ack": {
+      "ok": true,
+      "id": "msg-6328411514fb48c092c3f69ac0e8ec5a",
+      "ack_at": 1797249582
+    }
+  },
+  "RootDecision": "Reuse the six exact published PR85 source bodies in the isolated PR90 branch. Preserve Main-only 82-byte HostContracts dependency for its separate complete PR82 consumer intake.",
+  "boundaries": {
+    "originalFrozenPendingStatementsRemainHistorical": true,
+    "newProductBodiesAuthored": 0,
+    "currentFixture": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "native": "NOT_RUN",
+    "mainMerge": false,
+    "distribution": false
+  }
+}

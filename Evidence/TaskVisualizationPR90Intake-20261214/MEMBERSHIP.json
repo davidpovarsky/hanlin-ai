@@ -1,0 +1,717 @@
+{
+  "schema": "TASKVIZ_PR90_PUBLICATION_MEMBERSHIP_V1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parent": "4923e50cfa3045cdacd0ec91ecd9c940549e6e8d",
+  "parentRoot": "c35c15690c587841a37982f82fced9efd085af61",
+  "folder": "Evidence/TaskVisualizationPR90Intake-20261214",
+  "sourcePaths": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "mode": "100644",
+      "before": {
+        "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+        "bytes": 6639,
+        "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+      },
+      "after": {
+        "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+        "bytes": 7621,
+        "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+      },
+      "reuse": "Exact already-published PR85 postimage; no new product body"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "mode": "100644",
+      "before": {
+        "git": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      "after": {
+        "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "reuse": "Exact already-published PR85 postimage; no new product body"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+        "bytes": 7787,
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+      },
+      "reuse": "Exact already-published PR85 postimage; no new product body"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+        "bytes": 3283,
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+      },
+      "reuse": "Exact already-published PR85 postimage; no new product body"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+        "bytes": 2271,
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+      },
+      "reuse": "Exact already-published PR85 postimage; no new product body"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "mode": "100644",
+      "before": null,
+      "after": {
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "reuse": "Exact already-published PR85 postimage; no new product body"
+    }
+  ],
+  "sourceOnlyRoot": "b028e6059f189ba9dac9f7dc5e659c26ac0db6e3",
+  "sourcePackages": "da932bee41b3169956e2d3d5f52a07e0fc8f5cec",
+  "evidenceMembers": [
+    {
+      "path": "README.md",
+      "git": "8ac1ec6ef255fc13d9f7c61e2a77a59638c50fee",
+      "bytes": 2964,
+      "sha256": "0abc9f936b3047a6ddfb8fe3b5a7d8885ff3affd898c0d95b63d20f0849c9336"
+    },
+    {
+      "path": "SOURCE.json",
+      "git": "1ad64a0e843539c9d2bb72041861f2f78caf6d17",
+      "bytes": 71502,
+      "sha256": "ea68eeb3a12f3c4a11d4f6e4c81dfde3736e4e0d6efd14e242b1c8341d7096f1"
+    },
+    {
+      "path": "AUTHOR.json",
+      "git": "69f36db187a035bdccebf1e9f142d639acb533a6",
+      "bytes": 6442,
+      "sha256": "6885162843d83cbb9076750e4218a2fcff07866f4a22f52b4be18e9bbf93fbfc"
+    },
+    {
+      "path": "RECEIVING-PROOF.json",
+      "git": "9e91c3979c923512a8b7ff7f47347f307154bb0e",
+      "bytes": 152380,
+      "sha256": "5e569e6d724e99624c32d53a20dbd2b3e5382eaa5ea670bc93c5bca4f48b4d31"
+    },
+    {
+      "path": "SOURCE.patch",
+      "git": "e5ee47a6976e562fbcb5fef06ce4ea3f2b8beaa4",
+      "bytes": 50234,
+      "sha256": "47016e97cb53a0ddb84bcde9dabbf8597f5b3fbb8810a0d737cd1e5f88021840"
+    },
+    {
+      "path": "ROOT-REVIEW.json",
+      "git": "1d94feb13456b3e0fe2c10333a12a156f74299e7",
+      "bytes": 19762,
+      "sha256": "56a191386ded984c9486f1a9ac91e34d6293c09603ad50fd8ff1765d223f8f7d"
+    },
+    {
+      "path": "OWNER-COORDINATION.json",
+      "git": "d33309b48e09858458df7e0e7905b7b535c8172a",
+      "bytes": 3834,
+      "sha256": "8c189b96e824bd02239af2fdd9cd25e976f7d347f3d1a97597f7de3edcb09d46"
+    }
+  ],
+  "membershipSelfExcluded": true,
+  "actualEvidenceFilesIncludingThis": 8,
+  "preservation": {
+    "priorPRChangedFiles": 113,
+    "priorProductFiles": 29,
+    "priorEvidenceFiles": 84,
+    "priorFiles": [
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "sha": "855b00bd8e49a92cb74afaa86a1171ccb4851c0c",
+        "status": "modified"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "sha": "d8e711a8d846e2e6978c4c3b273c3bbac8bbc0bf",
+        "status": "modified"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "sha": "b8532a494b2bcee1ebcc0d677875038cf58ff0e1",
+        "status": "modified"
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+        "sha": "77161c5855c7699f01be76246ecc31f372874fdf",
+        "status": "modified"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/AUTHOR.json",
+        "sha": "3aae4dd9bb9ad220ad5bdea01d113e20eb315a77",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/CURRENT-RECEIVING.json",
+        "sha": "53b1ea4e03d2c7ead4c2ee9fed75cedecaa8ad29",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/HOST-PREFIX-AUTHOR.json",
+        "sha": "6379f71fc8f296584c1f12f8ace0c3ee3bf218e1",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/HOST-PREFIX-MECHANICS.json",
+        "sha": "36afd85aff71998c0487e0c2f4659cfd937ae1aa",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/HOST-PREFIX-ROOT-REVIEW.json",
+        "sha": "e0adc2e37f0a7ee582bab63799ce96e04cb940db",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/HOST-PREFIX-SOURCE.json",
+        "sha": "073d1aab1cded892b25cd92c2a035fd05414bac8",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/HOST-PREFIX.md",
+        "sha": "c301fff02e5ad8160470514ee27a49a74e3052be",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/HOST-PREFIX.patch",
+        "sha": "2f52bc1b1ca7028c5e0d88c4e23ca39f3c74246f",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/MECHANICS.json",
+        "sha": "6f14c7af01f9c5c371c2040f74c6c24ac9f69fc5",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/README.md",
+        "sha": "0b8012e933b30bd56d8245355265221e7b16fb23",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/ROOT-REVIEW.json",
+        "sha": "d291c0b01c5bb9f33edae16c581ae15be2a6eb6c",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/SOURCE.json",
+        "sha": "48cf2ba90e28733911e957857fb8b0f8dac6878e",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/ExpoOutputProtection-20261214/SOURCE.patch",
+        "sha": "d5fc293475dc52c84e9017e475b47d32c8a3b2ba",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/AUTHOR.json",
+        "sha": "d8f43aa024c2031677edf52875b80997598fc2b6",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/COORDINATION.json",
+        "sha": "740fa8ad8f74867ef229cf906ec0782a2715372a",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/HISTORICAL-ACTUAL.json",
+        "sha": "050942f723e56994083830c20614b60846620346",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/HISTORICAL-ROOT-ACCEPTANCE.json",
+        "sha": "388b4d16f4fd04402a7ce1f706e5445bad4913cd",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/MEMBERSHIP.json",
+        "sha": "1d606027fb5534e5d2e2033facc845fde49247a1",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/README.md",
+        "sha": "47e08d1b8e929b572879c8fb4649528d66f56d58",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/ROOT-PEER.json",
+        "sha": "340fb4d6df04c123b9094a8197453c971932d3c1",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/SOURCE.json",
+        "sha": "e25d631f9ae2c61a7a7a5622c5ddcc399fbd57ba",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeInsertRestore-20261214/SOURCE.patch",
+        "sha": "f599fe3325f7b28488f58a9b96a8429fd9f94374",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/AUTHOR.json",
+        "sha": "de4d22ba2c876f4c7e9a173c9eedbdf3554ce495",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/COORDINATION.json",
+        "sha": "8dc4873fe31454d7f07a05709f561798fff745d4",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/HISTORICAL-MEMBERS.json",
+        "sha": "1fabacaf30f20d7692c6004b99dd5f2e274b871d",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/HISTORICAL-ROOT.json",
+        "sha": "8cbed30d0ab2124df3bc2bddf5ff11a90d97e8b5",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/MEMBERSHIP.json",
+        "sha": "e1e8be601b8df6c524d5f02b8c2190c3ec2a2b03",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/README.md",
+        "sha": "fae0df1d141a826c611f7f9e10fda2affe2423f8",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/ROOT-REVIEW.json",
+        "sha": "949674ed3388d368e45943113ebc6c16f95bab2d",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/SOURCE.json",
+        "sha": "7a1aa464e3f19bb06402b6c444d90fd3d4bb265a",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalBridgeLocaleRestore-20261214/SOURCE.patch",
+        "sha": "80297a5de3fb2d902d0b12cc9e9f448712c12adf",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/AUTHOR.json",
+        "sha": "a836f5c59696aa41e51aa3868aa576decd55ca09",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/MECHANICS.json",
+        "sha": "5c6ef7daa7f453f26d3aff32871cf1a956b7bae4",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/MEMBERSHIP.json",
+        "sha": "56fc7e04415c5fded81604b0b33eb223ab79ffba",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/OWNER-COORDINATION.json",
+        "sha": "b06165761bf46ca5108a5975221a50d7e5d3ae08",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/PATCHES.json",
+        "sha": "40f43d714ce1ab6f25da0c853e13c9702ebb4324",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/README.md",
+        "sha": "48df614ca9eb3f020ddc7e9ffbc1810379c25024",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/ROOT-REVIEW.json",
+        "sha": "5e946f39340e7948014b6eba55884106210b81a5",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalOpenUIAuthoringRestore-20261214/SOURCE.json",
+        "sha": "ec2cc64db9dcaed8df232e05ce925bb8e83aec66",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/APPLY-FIRST-INSERTION.py",
+        "sha": "e69dfb64f36aff3d1afc9b0dc2d14cd016f3ccdc",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT01-PROVIDER.json",
+        "sha": "ed923980a7da06192619d4cce6db7303d58d472d",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT01.py",
+        "sha": "e8b592fe52dd441815a090d2ee64fcde319f2c11",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT02-BINDING.json",
+        "sha": "7f93866133318540c3235acf8c8f4f14568e1ea4",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT02-CARRIER.sh",
+        "sha": "01707bfba50948b6a4a239b58350d3653152ce2d",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT02-FRESH.json",
+        "sha": "d574d9883df306c31a070aa5cd7a47897658596b",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT02-PROVIDER.json",
+        "sha": "9934ecdfe4769b9a252cbe4df808c30ca2fdfa34",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT02-RAW.json",
+        "sha": "e82c81a20ee7cbc7f7a5a6845d0f628db17865d8",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/ATTEMPT02.py",
+        "sha": "68c87c86efb6ae0666338295b91b9702dff5b764",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/BASELINE-RAW.json",
+        "sha": "223709242006af875f46961903f46c7d96689c7c",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-ACTUAL-PEER.json",
+        "sha": "a9f0f5ff244fe0c5b94d6442099493c9985aa34e",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-INPUTS.json",
+        "sha": "88db28cd1f98bdbb7ba63f332e0a396fa7367a40",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-PROVIDER.json",
+        "sha": "7fc7a8fe022f2e8b39228834d5a39aea59a6d03f",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-RAW.json",
+        "sha": "bf1a8a5458487be743d9fc502aeef7780d1563e0",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-RETURN-CARRIER.sh",
+        "sha": "bc99e3305d3a404bbabe57f8ed22e9030cf4b607",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-RETURN-PROVIDER.json",
+        "sha": "554e334ff15d0f5395cf2527ffa3bfb55978f59f",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-RETURN-RAW.json",
+        "sha": "1e9b8dd5b80cbd08318462d20ac8c41521624649",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-RETURN.py",
+        "sha": "0451c5e4ebe4c9513ddfea4bc2bd9b1bbdd74997",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-SOURCE-PEER.json",
+        "sha": "bcff6cafe4da9d984f97dfff36a6a0bff3a21019",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER-SOURCE.json",
+        "sha": "b7cda1c51025321e11e1607754401ac7812103e5",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/FINAL-READER.py",
+        "sha": "adc5859e34280f9d3b506e806fda7f2db17e7a88",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/GENERATION-BINDING.json",
+        "sha": "2c2430789854eb8b519b2453e43e11459f626d0f",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/GENERATION-RAW.json",
+        "sha": "1488318c63474e8ca19e800f2756082d772e933d",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/GENERATION.log",
+        "sha": "5fcf1e7aa86436affd50d0ca0b7db98b8e114fbd",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/INSTALLER.log",
+        "sha": "39d0fea74c0de800bc6a438c5c7f1b8aa44ae9f7",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/MEMBERSHIP.json",
+        "sha": "f7d9f4585ea01c7e1c1cbea8312f52e0226be0a6",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/PRODUCT-MAP.json",
+        "sha": "6cc8551b5ff7e7a2a8535d57828c4f14b5dc22ca",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/PRODUCT-PEER.json",
+        "sha": "0634359f737f94ebc2ee2d0fc759071fb1c19064",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/RAW-FILE-COLLECTION.json",
+        "sha": "0d325baeb7f756ffc77a84e1285c04f12d8ab8bc",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/README.md",
+        "sha": "ad504192898b30dac68fe3a2a4683cb06b58b45e",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/RESOURCE-DIAGNOSIS.json",
+        "sha": "7eced93b9498644bf833fafa6e72e78aaccc27b5",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-PEER.json",
+        "sha": "967ed02b44cd2da89f470fedb8411409eb96ed43",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-PROVIDER.json",
+        "sha": "f4785d6a946c6872feaeedbf1385a27114b5761a",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-RAW.json",
+        "sha": "eb173ed1769610f55cbafa1d6e8b40fe2399b3e7",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-BINDING.json",
+        "sha": "a5a63cdf50bb1f4e28d2052c96424488cea8ce06",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-INPUTS.json",
+        "sha": "44d6474321c7c58583fb8b144ad8a2f1d8f11f47",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-PEER.json",
+        "sha": "a23a0cf9079a21ac9377526a5c986965ee100054",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-PROVIDER.json",
+        "sha": "4beb17f7814da4962b43fe3d526a2237cd1793dd",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-RAW.json",
+        "sha": "f4557d04ac0b094225a0390bd4a82d04e48d6cd8",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-RETURN-PROVIDER.json",
+        "sha": "bc78f52f769b19cb4277cc95e405024a321684c6",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-RETURN-RAW.json",
+        "sha": "e683fa462908f1c406cd1bd47bca50ff6511e569",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER-RETURN.py",
+        "sha": "66bb2c3c0496bed53cbb1f9105623db7a4b79226",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE-READER.py",
+        "sha": "0962744a6a635eb51d20bbd4042f8091de3fbccf",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/STAGE.py",
+        "sha": "24aa5aac65c8c1bb368f3272132c0b81d7c610ea",
+        "status": "added"
+      },
+      {
+        "path": "Evidence/OriginalSDKConsumer-20261214/TESTS.log",
+        "sha": "d2e76d264c7b2de39733bdffbe3092867d7892c5",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/Info.plist",
+        "sha": "9848c27081d2125812637da26fd585bb0dd68872",
+        "status": "modified"
+      },
+      {
+        "path": "HanlinMiniAppsApp/MiniAppsShortcutsNotificationPolicy.swift",
+        "sha": "78589a648f9bb47e4537b2c429f4e509b825b6c6",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+        "sha": "1b3c5eca205824b52f02c450ff603a97637eaad5",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+        "sha": "1d20fda04d3596b18c25be45f8069b10683cc21b",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+        "sha": "25025c00e20403f24e8d0545288a55b9f120735d",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+        "sha": "fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+        "sha": "a6fd096d7c9ef132394c3c496ac69518cd7e0e39",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+        "sha": "b615aa027c35f19877b67538a5359dadfd768a5c",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/en.lproj/InfoPlist.strings",
+        "sha": "5a6538cf1de4b8bf05ed0916c11b232b84bc8e65",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/he.lproj/InfoPlist.strings",
+        "sha": "f34d8222ede697a9f604916e945edfc08c67fcde",
+        "status": "added"
+      },
+      {
+        "path": "HanlinMiniAppsApp/he.lproj/Localizable.strings",
+        "sha": "5d9bcec12e80c5d566b3dfd134d1d7a7f64a02a0",
+        "status": "added"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "sha": "3012590cafa556107fe7ad830e39043b323d14cc",
+        "status": "modified"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+        "sha": "8cfb037614ae61303805bd4553d821a78afa13b5",
+        "status": "modified"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppBridgeExactPayloadTests.swift",
+        "sha": "1dc45110a679f621b4c157a9947aaab8ded2d85a",
+        "status": "modified"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Tests/HanlinMiniAppsBridgeTests/MiniAppCatalogLocaleIdentifierTests.swift",
+        "sha": "e8808ca06e6da94fb8608edc32f38f2e8c5eebf7",
+        "status": "added"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "sha": "cfd1b74d05567b0c024c05404b939aade351f62d",
+        "status": "modified"
+      },
+      {
+        "path": "Scripts/MiniApps/native-presentations.d.ts",
+        "sha": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+        "status": "modified"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "sha": "bf4cc26bf812f04877f270441e035fb357918d21",
+        "status": "modified"
+      },
+      {
+        "path": "Scripts/MiniApps/stage-sdk.mjs",
+        "sha": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+        "status": "modified"
+      },
+      {
+        "path": "Scripts/MiniApps/system-surfaces/package.json",
+        "sha": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+        "status": "modified"
+      },
+      {
+        "path": "Scripts/Runtime/prepare-runtime-host.sh",
+        "sha": "931e72cd806ddd1157bea6eeb813042c66920161",
+        "status": "modified"
+      },
+      {
+        "path": "Scripts/SDK/miniapps_shortcuts.json",
+        "sha": "ed4cdb8314e037a2506f681dca15bb123a977ba0",
+        "status": "added"
+      },
+      {
+        "path": "Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+        "sha": "e7f4948eddd49dad4b507735e1ac9ea7fde47006",
+        "status": "added"
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "sha": "45a4a7e51be5a2430050935e0458bd89c4842641",
+        "status": "modified"
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "sha": "76593b5c5581706a9332093a7f8931dae4ba201a",
+        "status": "modified"
+      }
+    ],
+    "unchangedPackagesEntries": 24,
+    "unchangedOriginalEvidenceChildren": 29,
+    "rootReplacements": [
+      "Packages",
+      "Evidence"
+    ]
+  },
+  "execution": {
+    "sourceReview": "PASS",
+    "currentTaskVizFixture": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "Swift": "NOT_RUN",
+    "native": "NOT_RUN",
+    "distribution": "NOT_RUN"
+  }
+}
