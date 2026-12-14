@@ -1,5 +1,5 @@
 'use strict';
-const {render}=require('./adapter.cjs');
+const {render}=require('./lab-renderer.cjs');
 const now=1800000000;
 const cases=[
 {id:'status',state:{revision:1,title:'משימת פיתוח',layout:'status',subtitle:'הושלם',symbol:'checkmark.circle'}},
