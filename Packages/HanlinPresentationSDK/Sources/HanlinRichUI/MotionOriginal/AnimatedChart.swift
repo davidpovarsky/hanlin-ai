@@ -96,6 +96,7 @@ public struct DrawingLineChart: View {
             reset.disablesAnimations = true
             withTransaction(reset) { progress = 0 }
             try? await Task.sleep(for: .milliseconds(16))
+            guard !Task.isCancelled else { return }
             withAnimation(reduceMotion ? .easeOut(duration: 0.3) : .easeInOut(duration: duration)) { progress = 1 }
         }
         .accessibilityElement()
