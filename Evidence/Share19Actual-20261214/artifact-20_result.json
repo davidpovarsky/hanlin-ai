@@ -1,0 +1,5276 @@
+{
+  "actualModifiedPaths": [],
+  "actualSeventeenTests": {
+    "actualMethodNames": [
+      "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+      "test_duplicate_adapter_declaration_is_rejected",
+      "test_optional_adapter_has_one_shipping_owner",
+      "test_original_extension_generator_is_idempotent",
+      "test_stale_plain_share_dependency_is_rejected",
+      "test_optional_preparation_accepts_complete_sdk580_profile",
+      "test_optional_preparation_binds_complete_sdk12_qa_profile",
+      "test_optional_preparation_binds_complete_sdk4cf_profile",
+      "test_optional_preparation_binds_complete_sdkqa44_profile",
+      "test_optional_preparation_binds_original_targets_storage_and_producers",
+      "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+      "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+      "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+      "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdkqa44_profile",
+      "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+      "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+    ],
+    "actualQualifiedMethodNames": [
+      "__main__.MiniAppShareAdapterTests.test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+      "__main__.MiniAppShareAdapterTests.test_duplicate_adapter_declaration_is_rejected",
+      "__main__.MiniAppShareAdapterTests.test_optional_adapter_has_one_shipping_owner",
+      "__main__.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent",
+      "__main__.MiniAppShareAdapterTests.test_stale_plain_share_dependency_is_rejected",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_accepts_complete_sdk580_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdk12_qa_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdk4cf_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_complete_sdkqa44_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_original_targets_storage_and_producers",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdkqa44_profile",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+      "__main__.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+    ],
+    "addedMethodCount": 2,
+    "allExactOkLines": true,
+    "count": 19,
+    "errors": 0,
+    "expectedFailures": 0,
+    "failures": 0,
+    "independentRawReview": "PENDING",
+    "oldMethodCount": 17,
+    "skips": 0,
+    "sourceDefinedAssertionSites": 199,
+    "stderr": {
+      "bytes": 3438,
+      "git": "4619f5b5ccb988974e8c26afd0aeb4eb70c5d946",
+      "sha256": "3b26cf36e452916739afd114f03101ebb5fc9be3eeca4ae380bc54dfc730f65c"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "subtestsAreNotAdditionalReportedMethods": true,
+    "summary": "Ran19/OK",
+    "unexpectedSuccesses": 0
+  },
+  "allOriginalCommandsReturnedZero": true,
+  "allocatedBytesBeforeReceipt": 12759040,
+  "allocationComponentsBeforeReceipt": {
+    "combinedBytes": 12759040,
+    "ownedRootBytes": 12759040,
+    "sourceOutputGrowthByPath": {},
+    "sourceOutputGrowthBytes": 0
+  },
+  "attempt": "1",
+  "checkoutNamespaceAfter": {
+    "bytes": 5221499,
+    "git": "5962a543d3cecc48da100dc38e00d341300b6b34",
+    "sha256": "95541ce4bd836064494fa8d2699f8492d1356e607eef5ac08752c82f52eaa326"
+  },
+  "checkoutNamespaceBefore": {
+    "bytes": 5221499,
+    "git": "5962a543d3cecc48da100dc38e00d341300b6b34",
+    "sha256": "95541ce4bd836064494fa8d2699f8492d1356e607eef5ac08752c82f52eaa326"
+  },
+  "checkoutNamespaceCount": 30921,
+  "commands": [
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.3/x64/bin/python3",
+        "--version"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:06.133494+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2303,
+        "pid": 2303,
+        "ppid": 2301,
+        "rssBytes": 3002368,
+        "sid": 2303,
+        "startTicks": 3500,
+        "state": "R"
+      },
+      "directPID": 2303,
+      "elapsedSeconds": 0.4110895710000051,
+      "finished": "2026-12-14T05:43:06.132117+00:00",
+      "label": "python-version",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:05.728031+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:05.930378+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 5,
+      "started": "2026-12-14T05:43:05.720964+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226985720341161",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776452,
+        "mode": "0o600",
+        "mtime_ns": "1797226985720341161",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/python-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226985720341161",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776452,
+        "mode": "0o600",
+        "mtime_ns": "1797226985720341161",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/python-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 4096,
+        "bytes": 14,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226985721341158",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "4e0cbc8df831391cb93cba378c5b05925a2a6898",
+        "inode": 4776451,
+        "mode": "0o600",
+        "mtime_ns": "1797226985721341158",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/python-version.stdout",
+        "sha256": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 4096,
+        "bytes": 14,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226985721341158",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "4e0cbc8df831391cb93cba378c5b05925a2a6898",
+        "inode": 4776451,
+        "mode": "0o600",
+        "mtime_ns": "1797226985721341158",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/python-version.stdout",
+        "sha256": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 4194304,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:06.551426+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2304,
+        "pid": 2304,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2304,
+        "startTicks": 3542,
+        "state": "R"
+      },
+      "directPID": 2304,
+      "elapsedSeconds": 0.41080863900000253,
+      "finished": "2026-12-14T05:43:06.550052+00:00",
+      "label": "git-version",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:06.146157+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:06.348414+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 5,
+      "started": "2026-12-14T05:43:06.139182+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986138339726",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776454,
+        "mode": "0o600",
+        "mtime_ns": "1797226986138339726",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/git-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986138339726",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776454,
+        "mode": "0o600",
+        "mtime_ns": "1797226986138339726",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/git-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 4096,
+        "bytes": 19,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986139339722",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "eeec1d5a23b1d1fbff5fc0b5e16d084870c8ad1c",
+        "inode": 4776453,
+        "mode": "0o600",
+        "mtime_ns": "1797226986139339722",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/git-version.stdout",
+        "sha256": "0eff67955296e123526d7f9b9146fff8d8dc8d6dbf4f49ba5f838923d2b4af71",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 4096,
+        "bytes": 19,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986139339722",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "eeec1d5a23b1d1fbff5fc0b5e16d084870c8ad1c",
+        "inode": 4776453,
+        "mode": "0o600",
+        "mtime_ns": "1797226986139339722",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/git-version.stdout",
+        "sha256": "0eff67955296e123526d7f9b9146fff8d8dc8d6dbf4f49ba5f838923d2b4af71",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 4194304,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:06.969047+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2305,
+        "pid": 2305,
+        "ppid": 2301,
+        "rssBytes": 3940352,
+        "sid": 2305,
+        "startTicks": 3584,
+        "state": "R"
+      },
+      "directPID": 2305,
+      "elapsedSeconds": 0.4109930540000022,
+      "finished": "2026-12-14T05:43:06.967659+00:00",
+      "label": "actual-head",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:06.563675+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:06.765984+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 20,
+      "started": "2026-12-14T05:43:06.556605+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986555338302",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776455,
+        "mode": "0o600",
+        "mtime_ns": "1797226986555338302",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986555338302",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776455,
+        "mode": "0o600",
+        "mtime_ns": "1797226986555338302",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 4096,
+        "bytes": 41,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986557338295",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e977f75c43d3176ada22e5ffd733c7bfb7a53ee9",
+        "inode": 4737492,
+        "mode": "0o600",
+        "mtime_ns": "1797226986557338295",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-head.stdout",
+        "sha256": "c0469d6d745b50ba1c3ea64c6940127c40c28ccdb615c65b349edd29957486bc",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 4096,
+        "bytes": 41,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986557338295",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e977f75c43d3176ada22e5ffd733c7bfb7a53ee9",
+        "inode": 4737492,
+        "mode": "0o600",
+        "mtime_ns": "1797226986557338295",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-head.stdout",
+        "sha256": "c0469d6d745b50ba1c3ea64c6940127c40c28ccdb615c65b349edd29957486bc",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 4194304,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:07.387037+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2307,
+        "pid": 2307,
+        "ppid": 2301,
+        "rssBytes": 3960832,
+        "sid": 2307,
+        "startTicks": 3626,
+        "state": "R"
+      },
+      "directPID": 2307,
+      "elapsedSeconds": 0.4114255849999964,
+      "finished": "2026-12-14T05:43:07.385599+00:00",
+      "label": "actual-tree",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:06.981648+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:07.183901+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 20,
+      "started": "2026-12-14T05:43:06.974111+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986973336874",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776457,
+        "mode": "0o600",
+        "mtime_ns": "1797226986973336874",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986973336874",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776457,
+        "mode": "0o600",
+        "mtime_ns": "1797226986973336874",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 4096,
+        "bytes": 41,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986975336868",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "bc1d373bc285ed1ac9ecb704c4ba76617061690d",
+        "inode": 4776456,
+        "mode": "0o600",
+        "mtime_ns": "1797226986975336868",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-tree.stdout",
+        "sha256": "e346b57a6aeca9e69cb18b3ee187895b112c16d69fcda811ff100e044fccf017",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 4096,
+        "bytes": 41,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226986975336868",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "bc1d373bc285ed1ac9ecb704c4ba76617061690d",
+        "inode": 4776456,
+        "mode": "0o600",
+        "mtime_ns": "1797226986975336868",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-tree.stdout",
+        "sha256": "e346b57a6aeca9e69cb18b3ee187895b112c16d69fcda811ff100e044fccf017",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 4194304,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "HEAD"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:08.024103+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2308,
+        "pid": 2308,
+        "ppid": 2301,
+        "rssBytes": 3825664,
+        "sid": 2308,
+        "startTicks": 3667,
+        "state": "R"
+      },
+      "directPID": 2308,
+      "elapsedSeconds": 0.6302574030000017,
+      "finished": "2026-12-14T05:43:08.022391+00:00",
+      "label": "actual-full-tree",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:07.601486+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:07.803660+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 20,
+      "started": "2026-12-14T05:43:07.392081+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226987391335451",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776459,
+        "mode": "0o600",
+        "mtime_ns": "1797226987391335451",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-full-tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226987391335451",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776459,
+        "mode": "0o600",
+        "mtime_ns": "1797226987391335451",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-full-tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 3768320,
+        "bytes": 3764670,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226987409702087",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "575292a47b645fadc1ceec1b1e455d551a83992c",
+        "inode": 4776458,
+        "mode": "0o600",
+        "mtime_ns": "1797226987409702087",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-full-tree.stdout",
+        "sha256": "be4fabb4d60f883af7abd7faefe228c14b7bc3131f5a82b0d93212925a4e341d",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 3768320,
+        "bytes": 3764670,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226987409702087",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "575292a47b645fadc1ceec1b1e455d551a83992c",
+        "inode": 4776458,
+        "mode": "0o600",
+        "mtime_ns": "1797226987409702087",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-full-tree.stdout",
+        "sha256": "be4fabb4d60f883af7abd7faefe228c14b7bc3131f5a82b0d93212925a4e341d",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 8388608,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:08.660603+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2309,
+        "pid": 2309,
+        "ppid": 2301,
+        "rssBytes": 3952640,
+        "sid": 2309,
+        "startTicks": 3731,
+        "state": "R"
+      },
+      "directPID": 2309,
+      "elapsedSeconds": 0.6296162780000003,
+      "finished": "2026-12-14T05:43:08.658872+00:00",
+      "label": "actual-stage-zero-index",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:08.238450+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:08.440722+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 20,
+      "started": "2026-12-14T05:43:08.029204+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988028333307",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776461,
+        "mode": "0o600",
+        "mtime_ns": "1797226988028333307",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-stage-zero-index.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988028333307",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776461,
+        "mode": "0o600",
+        "mtime_ns": "1797226988028333307",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-stage-zero-index.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 3694592,
+        "bytes": 3694059,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988039668383",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "01fc1254d6fba72fbb05328a3ba7ac93ba86b3c4",
+        "inode": 4776460,
+        "mode": "0o600",
+        "mtime_ns": "1797226988039668383",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-stage-zero-index.stdout",
+        "sha256": "eebea7866a13248935b1abeed3ce4c49d606e447c21feef03e00d3c35b9b26f0",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 3694592,
+        "bytes": 3694059,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988039668383",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "01fc1254d6fba72fbb05328a3ba7ac93ba86b3c4",
+        "inode": 4776460,
+        "mode": "0o600",
+        "mtime_ns": "1797226988039668383",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/actual-stage-zero-index.stdout",
+        "sha256": "eebea7866a13248935b1abeed3ce4c49d606e447c21feef03e00d3c35b9b26f0",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 8388608,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:10.147271+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2310,
+        "pid": 2310,
+        "ppid": 2301,
+        "rssBytes": 4067328,
+        "sid": 2310,
+        "startTicks": 3821,
+        "state": "R"
+      },
+      "directPID": 2310,
+      "elapsedSeconds": 1.2197490430000002,
+      "finished": "2026-12-14T05:43:10.145772+00:00",
+      "label": "source-status-before",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:09.741897+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:09.944136+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 20,
+      "started": "2026-12-14T05:43:08.925947+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988925330288",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776463,
+        "mode": "0o600",
+        "mtime_ns": "1797226988925330288",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988925330288",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776463,
+        "mode": "0o600",
+        "mtime_ns": "1797226988925330288",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988925330288",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776462,
+        "mode": "0o600",
+        "mtime_ns": "1797226988925330288",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-before.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226988925330288",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776462,
+        "mode": "0o600",
+        "mtime_ns": "1797226988925330288",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-before.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 8388608,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.3/x64/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "-v"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:20.033583+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 2335,
+        "pid": 2335,
+        "ppid": 2301,
+        "rssBytes": 3002368,
+        "sid": 2335,
+        "startTicks": 4316,
+        "state": "R"
+      },
+      "directPID": 2335,
+      "elapsedSeconds": 6.158255507,
+      "finished": "2026-12-14T05:43:20.032083+00:00",
+      "label": "original-seventeen",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:19.628055+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:19.830345+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "original-fixture",
+      "secondsLimit": 180,
+      "started": "2026-12-14T05:43:13.873737+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 4096,
+        "bytes": 3438,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226999514383965",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "4619f5b5ccb988974e8c26afd0aeb4eb70c5d946",
+        "inode": 4725591,
+        "mode": "0o600",
+        "mtime_ns": "1797226999514383965",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/original-seventeen.stderr",
+        "sha256": "3b26cf36e452916739afd114f03101ebb5fc9be3eeca4ae380bc54dfc730f65c",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 4096,
+        "bytes": 3438,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226999514383965",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "4619f5b5ccb988974e8c26afd0aeb4eb70c5d946",
+        "inode": 4725591,
+        "mode": "0o600",
+        "mtime_ns": "1797226999514383965",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/original-seventeen.stderr",
+        "sha256": "3b26cf36e452916739afd114f03101ebb5fc9be3eeca4ae380bc54dfc730f65c",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226993872402884",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4725590,
+        "mode": "0o600",
+        "mtime_ns": "1797226993872402884",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/original-seventeen.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797226993872402884",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4725590,
+        "mode": "0o600",
+        "mtime_ns": "1797226993872402884",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/original-seventeen.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 4194304,
+      "tracePacket": false
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "captureAttemptEnded": "2026-12-14T05:43:22.965766+00:00",
+      "cwd": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+      "directIdentity": {
+        "pgid": 4986,
+        "pid": 4986,
+        "ppid": 2301,
+        "rssBytes": 3969024,
+        "sid": 4986,
+        "startTicks": 5102,
+        "state": "R"
+      },
+      "directPID": 4986,
+      "elapsedSeconds": 1.220622303000006,
+      "finished": "2026-12-14T05:43:22.964277+00:00",
+      "label": "source-status-after",
+      "networkAllowed": false,
+      "returnSamples": [
+        {
+          "at": "2026-12-14T05:43:22.559778+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T05:43:22.762666+00:00",
+          "members": []
+        }
+      ],
+      "returncode": 0,
+      "role": "read-only-qualification",
+      "secondsLimit": 20,
+      "started": "2026-12-14T05:43:21.743572+00:00",
+      "status": "RETURNED_ZERO_COMPLETE_LOGS_OWNED_FAMILY_ABSENT",
+      "stderr": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797227001742470475",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776464,
+        "mode": "0o600",
+        "mtime_ns": "1797227001742470475",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797227001742470475",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4776464,
+        "mode": "0o600",
+        "mtime_ns": "1797227001742470475",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stderrLimitBytes": 4194304,
+      "stdout": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797227001742470475",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4725592,
+        "mode": "0o600",
+        "mtime_ns": "1797227001742470475",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-after.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stdoutAfter": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "capture": "COMPLETE_STABLE",
+        "ctime_ns": "1797227001742470475",
+        "dev": 66305,
+        "gid": 1001,
+        "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "inode": 4725592,
+        "mode": "0o600",
+        "mtime_ns": "1797227001742470475",
+        "path": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1/evidence/execution/logs/source-status-after.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1001
+      },
+      "stdoutLimitBytes": 8388608,
+      "tracePacket": false
+    }
+  ],
+  "controllerIdentity": {
+    "pgid": 1883,
+    "pid": 2301,
+    "ppid": 2300,
+    "rssBytes": 24670208,
+    "sid": 1883,
+    "startTicks": 3455,
+    "state": "R"
+  },
+  "controlsAfter": {
+    "checkoutNamespace": {
+      "allocatedBytes": 5222400,
+      "bytes": 5221499,
+      "ctime_ns": "1797226991891581386",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "5962a543d3cecc48da100dc38e00d341300b6b34",
+      "inode": 4725589,
+      "mode": "0o600",
+      "mtime_ns": "1797226991891581386",
+      "sha256": "95541ce4bd836064494fa8d2699f8492d1356e607eef5ac08752c82f52eaa326",
+      "uid": 1001
+    },
+    "share": {
+      "allocatedBytes": 32768,
+      "bytes": 32286,
+      "ctime_ns": "1797226985655505913",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "1506f8ab36fa23beb8ddb74f025cef58cba40f49",
+      "inode": 4737491,
+      "mode": "0o600",
+      "mtime_ns": "1797226985655505913",
+      "sha256": "982e4680e42c8fd25949ca9b218706e94dfe812cdcb8516337fbd249831889de",
+      "uid": 1001
+    }
+  },
+  "elapsedSeconds": 21.487515938,
+  "entry": {
+    "at": "2026-12-14T05:43:05.315541+00:00",
+    "controllerRAMBoundBytes": 67108864,
+    "descendantRAMBoundBytes": 201326592,
+    "executionRAMBoundBytes": 268435456,
+    "executionWholeOwnedBoundBytes": 134217728,
+    "freeBytes": 88948396032,
+    "memoryAvailableBytes": 15308894208,
+    "noInheritedMacOrGCPLease": true,
+    "receiptReserveBytes": 8388608
+  },
+  "errors": [],
+  "euid": 1001,
+  "evidenceIdentity": {
+    "dev": 66305,
+    "gid": 1001,
+    "inode": 4776446,
+    "mode": "0o700",
+    "uid": 1001
+  },
+  "finalOwnedFamilySamples": [
+    {
+      "at": "2026-12-14T05:43:22.966591+00:00",
+      "members": []
+    },
+    {
+      "at": "2026-12-14T05:43:23.168828+00:00",
+      "members": []
+    }
+  ],
+  "finished": "2026-12-14T05:43:26.802336+00:00",
+  "fixtureResidueDeletedByController": false,
+  "fullIndexEqualsActualHeadTree": true,
+  "fullStageZeroIndexEntries": 23537,
+  "gitMetadataAfter": {
+    "HEAD": {
+      "allocatedBytes": 4096,
+      "bytes": 41,
+      "ctime_ns": "1797226984874344181",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "e977f75c43d3176ada22e5ffd733c7bfb7a53ee9",
+      "inode": 4776436,
+      "mode": "0o644",
+      "mtime_ns": "1797226984781197854",
+      "sha256": "c0469d6d745b50ba1c3ea64c6940127c40c28ccdb615c65b349edd29957486bc",
+      "uid": 1001
+    },
+    "config": {
+      "allocatedBytes": 4096,
+      "bytes": 220,
+      "ctime_ns": "1797226985125343285",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "035122a96a501c93c0cd515aa7568917d579bd79",
+      "inode": 4737528,
+      "mode": "0o644",
+      "mtime_ns": "1797226985124343289",
+      "sha256": "b9645e3eddd84962a98af5def13de4f8997d6649e899a3ecd4c594286fce5ce5",
+      "uid": 1001
+    },
+    "config.worktree": {
+      "allocatedBytes": 4096,
+      "bytes": 83,
+      "ctime_ns": "1797226982335234734",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "82748328c22ada25bbedb9861c4ecf32a9accdbd",
+      "inode": 4737523,
+      "mode": "0o644",
+      "mtime_ns": "1797226982335234734",
+      "sha256": "443a5f645c23c3d0c0aa09f634b2ad111d46ef61946b598a2fb311678ab47454",
+      "uid": 1001
+    },
+    "index": {
+      "allocatedBytes": 4366336,
+      "bytes": 4362797,
+      "ctime_ns": "1797226984781104765",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "faf6107a5c79b62345d4754e2f932bac80ec0f10",
+      "inode": 4737527,
+      "mode": "0o644",
+      "mtime_ns": "1797226984780344517",
+      "sha256": "16eedd8d026ad7ce1de6b2fe83da397d2a4ec5c016f6101872898dbd9c876443",
+      "uid": 1001
+    },
+    "shallow": {
+      "allocatedBytes": 4096,
+      "bytes": 41,
+      "ctime_ns": "1797226982297028649",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "e977f75c43d3176ada22e5ffd733c7bfb7a53ee9",
+      "inode": 4726228,
+      "mode": "0o644",
+      "mtime_ns": "1797226975284052249",
+      "sha256": "c0469d6d745b50ba1c3ea64c6940127c40c28ccdb615c65b349edd29957486bc",
+      "uid": 1001
+    }
+  },
+  "gitMetadataBefore": {
+    "HEAD": {
+      "allocatedBytes": 4096,
+      "bytes": 41,
+      "ctime_ns": "1797226984874344181",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "e977f75c43d3176ada22e5ffd733c7bfb7a53ee9",
+      "inode": 4776436,
+      "mode": "0o644",
+      "mtime_ns": "1797226984781197854",
+      "sha256": "c0469d6d745b50ba1c3ea64c6940127c40c28ccdb615c65b349edd29957486bc",
+      "uid": 1001
+    },
+    "config": {
+      "allocatedBytes": 4096,
+      "bytes": 220,
+      "ctime_ns": "1797226985125343285",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "035122a96a501c93c0cd515aa7568917d579bd79",
+      "inode": 4737528,
+      "mode": "0o644",
+      "mtime_ns": "1797226985124343289",
+      "sha256": "b9645e3eddd84962a98af5def13de4f8997d6649e899a3ecd4c594286fce5ce5",
+      "uid": 1001
+    },
+    "config.worktree": {
+      "allocatedBytes": 4096,
+      "bytes": 83,
+      "ctime_ns": "1797226982335234734",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "82748328c22ada25bbedb9861c4ecf32a9accdbd",
+      "inode": 4737523,
+      "mode": "0o644",
+      "mtime_ns": "1797226982335234734",
+      "sha256": "443a5f645c23c3d0c0aa09f634b2ad111d46ef61946b598a2fb311678ab47454",
+      "uid": 1001
+    },
+    "index": {
+      "allocatedBytes": 4366336,
+      "bytes": 4362797,
+      "ctime_ns": "1797226984781104765",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "faf6107a5c79b62345d4754e2f932bac80ec0f10",
+      "inode": 4737527,
+      "mode": "0o644",
+      "mtime_ns": "1797226984780344517",
+      "sha256": "16eedd8d026ad7ce1de6b2fe83da397d2a4ec5c016f6101872898dbd9c876443",
+      "uid": 1001
+    },
+    "shallow": {
+      "allocatedBytes": 4096,
+      "bytes": 41,
+      "ctime_ns": "1797226982297028649",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "e977f75c43d3176ada22e5ffd733c7bfb7a53ee9",
+      "inode": 4726228,
+      "mode": "0o644",
+      "mtime_ns": "1797226975284052249",
+      "sha256": "c0469d6d745b50ba1c3ea64c6940127c40c28ccdb615c65b349edd29957486bc",
+      "uid": 1001
+    }
+  },
+  "hostedQualificationDoesNotInheritGCPPhysicalCustody": true,
+  "hostedToolsQualified": true,
+  "independentAcceptance": "PENDING_ROOT_RAW_LOG_ARTIFACT_AND_JOB_REVIEW",
+  "inlineWorkflowPythonHasNoSeparateKernelBodyHashAttestation": true,
+  "knownProcessIdentities": [
+    {
+      "last": {
+        "pgid": 2303,
+        "pid": 2303,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2303,
+        "startTicks": 3500,
+        "state": "Z"
+      },
+      "pid": 2303,
+      "startTicks": 3500
+    },
+    {
+      "last": {
+        "pgid": 2304,
+        "pid": 2304,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2304,
+        "startTicks": 3542,
+        "state": "Z"
+      },
+      "pid": 2304,
+      "startTicks": 3542
+    },
+    {
+      "last": {
+        "pgid": 2305,
+        "pid": 2305,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2305,
+        "startTicks": 3584,
+        "state": "Z"
+      },
+      "pid": 2305,
+      "startTicks": 3584
+    },
+    {
+      "last": {
+        "pgid": 2307,
+        "pid": 2307,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2307,
+        "startTicks": 3626,
+        "state": "Z"
+      },
+      "pid": 2307,
+      "startTicks": 3626
+    },
+    {
+      "last": {
+        "pgid": 2308,
+        "pid": 2308,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2308,
+        "startTicks": 3667,
+        "state": "Z"
+      },
+      "pid": 2308,
+      "startTicks": 3667
+    },
+    {
+      "last": {
+        "pgid": 2309,
+        "pid": 2309,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2309,
+        "startTicks": 3731,
+        "state": "Z"
+      },
+      "pid": 2309,
+      "startTicks": 3731
+    },
+    {
+      "last": {
+        "pgid": 2310,
+        "pid": 2310,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2310,
+        "startTicks": 3821,
+        "state": "Z"
+      },
+      "pid": 2310,
+      "startTicks": 3821
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 2335,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2335,
+        "startTicks": 4316,
+        "state": "Z"
+      },
+      "pid": 2335,
+      "startTicks": 4316
+    },
+    {
+      "last": {
+        "pgid": 2341,
+        "pid": 2341,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2341,
+        "startTicks": 4348,
+        "state": "Z"
+      },
+      "pid": 2341,
+      "startTicks": 4348
+    },
+    {
+      "last": {
+        "pgid": 2346,
+        "pid": 2346,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2346,
+        "startTicks": 4350,
+        "state": "Z"
+      },
+      "pid": 2346,
+      "startTicks": 4350
+    },
+    {
+      "last": {
+        "pgid": 2382,
+        "pid": 2382,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2382,
+        "startTicks": 4356,
+        "state": "Z"
+      },
+      "pid": 2382,
+      "startTicks": 4356
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 2383,
+        "ppid": 2335,
+        "rssBytes": 4542464,
+        "sid": 2335,
+        "startTicks": 4356,
+        "state": "R"
+      },
+      "pid": 2383,
+      "startTicks": 4356
+    },
+    {
+      "last": {
+        "pgid": 2352,
+        "pid": 2352,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2352,
+        "startTicks": 4351,
+        "state": "Z"
+      },
+      "pid": 2352,
+      "startTicks": 4351
+    },
+    {
+      "last": {
+        "pgid": 2464,
+        "pid": 2464,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2464,
+        "startTicks": 4371,
+        "state": "Z"
+      },
+      "pid": 2464,
+      "startTicks": 4371
+    },
+    {
+      "last": {
+        "pgid": 2434,
+        "pid": 2434,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2434,
+        "startTicks": 4366,
+        "state": "Z"
+      },
+      "pid": 2434,
+      "startTicks": 4366
+    },
+    {
+      "last": {
+        "pgid": 2469,
+        "pid": 2469,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2469,
+        "startTicks": 4373,
+        "state": "Z"
+      },
+      "pid": 2469,
+      "startTicks": 4373
+    },
+    {
+      "last": {
+        "pgid": 2475,
+        "pid": 2475,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2475,
+        "startTicks": 4374,
+        "state": "Z"
+      },
+      "pid": 2475,
+      "startTicks": 4374
+    },
+    {
+      "last": {
+        "pgid": 2387,
+        "pid": 2387,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2387,
+        "startTicks": 4357,
+        "state": "Z"
+      },
+      "pid": 2387,
+      "startTicks": 4357
+    },
+    {
+      "last": {
+        "pgid": 2423,
+        "pid": 2423,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2423,
+        "startTicks": 4364,
+        "state": "Z"
+      },
+      "pid": 2423,
+      "startTicks": 4364
+    },
+    {
+      "last": {
+        "pgid": 2393,
+        "pid": 2393,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2393,
+        "startTicks": 4358,
+        "state": "Z"
+      },
+      "pid": 2393,
+      "startTicks": 4358
+    },
+    {
+      "last": {
+        "pgid": 2428,
+        "pid": 2428,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2428,
+        "startTicks": 4365,
+        "state": "Z"
+      },
+      "pid": 2428,
+      "startTicks": 4365
+    },
+    {
+      "last": {
+        "pgid": 2589,
+        "pid": 2589,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2589,
+        "startTicks": 4396,
+        "state": "Z"
+      },
+      "pid": 2589,
+      "startTicks": 4396
+    },
+    {
+      "last": {
+        "pgid": 2505,
+        "pid": 2505,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2505,
+        "startTicks": 4379,
+        "state": "Z"
+      },
+      "pid": 2505,
+      "startTicks": 4379
+    },
+    {
+      "last": {
+        "pgid": 2537,
+        "pid": 2537,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2537,
+        "startTicks": 4385,
+        "state": "Z"
+      },
+      "pid": 2537,
+      "startTicks": 4385
+    },
+    {
+      "last": {
+        "pgid": 2510,
+        "pid": 2510,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2510,
+        "startTicks": 4380,
+        "state": "Z"
+      },
+      "pid": 2510,
+      "startTicks": 4380
+    },
+    {
+      "last": {
+        "pgid": 2542,
+        "pid": 2542,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2542,
+        "startTicks": 4387,
+        "state": "Z"
+      },
+      "pid": 2542,
+      "startTicks": 4387
+    },
+    {
+      "last": {
+        "pgid": 2578,
+        "pid": 2578,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2578,
+        "startTicks": 4393,
+        "state": "Z"
+      },
+      "pid": 2578,
+      "startTicks": 4393
+    },
+    {
+      "last": {
+        "pgid": 2548,
+        "pid": 2548,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2548,
+        "startTicks": 4388,
+        "state": "Z"
+      },
+      "pid": 2548,
+      "startTicks": 4388
+    },
+    {
+      "last": {
+        "pgid": 2583,
+        "pid": 2583,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2583,
+        "startTicks": 4395,
+        "state": "Z"
+      },
+      "pid": 2583,
+      "startTicks": 4395
+    },
+    {
+      "last": {
+        "pgid": 2624,
+        "pid": 2624,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2624,
+        "startTicks": 4402,
+        "state": "Z"
+      },
+      "pid": 2624,
+      "startTicks": 4402
+    },
+    {
+      "last": {
+        "pgid": 2660,
+        "pid": 2660,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2660,
+        "startTicks": 4408,
+        "state": "Z"
+      },
+      "pid": 2660,
+      "startTicks": 4408
+    },
+    {
+      "last": {
+        "pgid": 2630,
+        "pid": 2630,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2630,
+        "startTicks": 4403,
+        "state": "Z"
+      },
+      "pid": 2630,
+      "startTicks": 4403
+    },
+    {
+      "last": {
+        "pgid": 2665,
+        "pid": 2665,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2665,
+        "startTicks": 4409,
+        "state": "Z"
+      },
+      "pid": 2665,
+      "startTicks": 4409
+    },
+    {
+      "last": {
+        "pgid": 2671,
+        "pid": 2671,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2671,
+        "startTicks": 4410,
+        "state": "Z"
+      },
+      "pid": 2671,
+      "startTicks": 4410
+    },
+    {
+      "last": {
+        "pgid": 2619,
+        "pid": 2619,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2619,
+        "startTicks": 4401,
+        "state": "Z"
+      },
+      "pid": 2619,
+      "startTicks": 4401
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 2698,
+        "ppid": 2335,
+        "rssBytes": 5320704,
+        "sid": 2335,
+        "startTicks": 4417,
+        "state": "R"
+      },
+      "pid": 2698,
+      "startTicks": 4417
+    },
+    {
+      "last": {
+        "pgid": 2784,
+        "pid": 2784,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2784,
+        "startTicks": 4437,
+        "state": "Z"
+      },
+      "pid": 2784,
+      "startTicks": 4437
+    },
+    {
+      "last": {
+        "pgid": 2756,
+        "pid": 2756,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2756,
+        "startTicks": 4430,
+        "state": "Z"
+      },
+      "pid": 2756,
+      "startTicks": 4430
+    },
+    {
+      "last": {
+        "pgid": 2701,
+        "pid": 2701,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2701,
+        "startTicks": 4418,
+        "state": "Z"
+      },
+      "pid": 2701,
+      "startTicks": 4418
+    },
+    {
+      "last": {
+        "pgid": 2765,
+        "pid": 2765,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2765,
+        "startTicks": 4432,
+        "state": "Z"
+      },
+      "pid": 2765,
+      "startTicks": 4432
+    },
+    {
+      "last": {
+        "pgid": 2737,
+        "pid": 2737,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2737,
+        "startTicks": 4425,
+        "state": "Z"
+      },
+      "pid": 2737,
+      "startTicks": 4425
+    },
+    {
+      "last": {
+        "pgid": 2706,
+        "pid": 2706,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2706,
+        "startTicks": 4420,
+        "state": "Z"
+      },
+      "pid": 2706,
+      "startTicks": 4420
+    },
+    {
+      "last": {
+        "pgid": 2751,
+        "pid": 2751,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2751,
+        "startTicks": 4428,
+        "state": "Z"
+      },
+      "pid": 2751,
+      "startTicks": 4428
+    },
+    {
+      "last": {
+        "pgid": 2770,
+        "pid": 2770,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2770,
+        "startTicks": 4434,
+        "state": "Z"
+      },
+      "pid": 2770,
+      "startTicks": 4434
+    },
+    {
+      "last": {
+        "pgid": 2742,
+        "pid": 2742,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2742,
+        "startTicks": 4427,
+        "state": "Z"
+      },
+      "pid": 2742,
+      "startTicks": 4427
+    },
+    {
+      "last": {
+        "pgid": 2779,
+        "pid": 2779,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2779,
+        "startTicks": 4436,
+        "state": "Z"
+      },
+      "pid": 2779,
+      "startTicks": 4436
+    },
+    {
+      "last": {
+        "pgid": 2849,
+        "pid": 2849,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2849,
+        "startTicks": 4455,
+        "state": "Z"
+      },
+      "pid": 2849,
+      "startTicks": 4455
+    },
+    {
+      "last": {
+        "pgid": 2821,
+        "pid": 2821,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2821,
+        "startTicks": 4445,
+        "state": "Z"
+      },
+      "pid": 2821,
+      "startTicks": 4445
+    },
+    {
+      "last": {
+        "pgid": 2854,
+        "pid": 2854,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2854,
+        "startTicks": 4456,
+        "state": "Z"
+      },
+      "pid": 2854,
+      "startTicks": 4456
+    },
+    {
+      "last": {
+        "pgid": 2793,
+        "pid": 2793,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2793,
+        "startTicks": 4439,
+        "state": "Z"
+      },
+      "pid": 2793,
+      "startTicks": 4439
+    },
+    {
+      "last": {
+        "pgid": 2826,
+        "pid": 2826,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2826,
+        "startTicks": 4447,
+        "state": "Z"
+      },
+      "pid": 2826,
+      "startTicks": 4447
+    },
+    {
+      "last": {
+        "pgid": 2860,
+        "pid": 2860,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2860,
+        "startTicks": 4457,
+        "state": "Z"
+      },
+      "pid": 2860,
+      "startTicks": 4457
+    },
+    {
+      "last": {
+        "pgid": 2798,
+        "pid": 2798,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2798,
+        "startTicks": 4440,
+        "state": "Z"
+      },
+      "pid": 2798,
+      "startTicks": 4440
+    },
+    {
+      "last": {
+        "pgid": 2835,
+        "pid": 2835,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2835,
+        "startTicks": 4448,
+        "state": "Z"
+      },
+      "pid": 2835,
+      "startTicks": 4448
+    },
+    {
+      "last": {
+        "pgid": 2807,
+        "pid": 2807,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2807,
+        "startTicks": 4442,
+        "state": "Z"
+      },
+      "pid": 2807,
+      "startTicks": 4442
+    },
+    {
+      "last": {
+        "pgid": 2840,
+        "pid": 2840,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2840,
+        "startTicks": 4450,
+        "state": "Z"
+      },
+      "pid": 2840,
+      "startTicks": 4450
+    },
+    {
+      "last": {
+        "pgid": 2812,
+        "pid": 2812,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2812,
+        "startTicks": 4444,
+        "state": "Z"
+      },
+      "pid": 2812,
+      "startTicks": 4444
+    },
+    {
+      "last": {
+        "pgid": 2980,
+        "pid": 2980,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2980,
+        "startTicks": 4478,
+        "state": "Z"
+      },
+      "pid": 2980,
+      "startTicks": 4478
+    },
+    {
+      "last": {
+        "pgid": 2889,
+        "pid": 2889,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2889,
+        "startTicks": 4462,
+        "state": "Z"
+      },
+      "pid": 2889,
+      "startTicks": 4462
+    },
+    {
+      "last": {
+        "pgid": 2894,
+        "pid": 2894,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2894,
+        "startTicks": 4463,
+        "state": "Z"
+      },
+      "pid": 2894,
+      "startTicks": 4463
+    },
+    {
+      "last": {
+        "pgid": 2929,
+        "pid": 2929,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2929,
+        "startTicks": 4469,
+        "state": "Z"
+      },
+      "pid": 2929,
+      "startTicks": 4469
+    },
+    {
+      "last": {
+        "pgid": 2900,
+        "pid": 2900,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2900,
+        "startTicks": 4464,
+        "state": "Z"
+      },
+      "pid": 2900,
+      "startTicks": 4464
+    },
+    {
+      "last": {
+        "pgid": 2934,
+        "pid": 2934,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2934,
+        "startTicks": 4470,
+        "state": "Z"
+      },
+      "pid": 2934,
+      "startTicks": 4470
+    },
+    {
+      "last": {
+        "pgid": 2969,
+        "pid": 2969,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2969,
+        "startTicks": 4475,
+        "state": "Z"
+      },
+      "pid": 2969,
+      "startTicks": 4475
+    },
+    {
+      "last": {
+        "pgid": 2940,
+        "pid": 2940,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2940,
+        "startTicks": 4471,
+        "state": "Z"
+      },
+      "pid": 2940,
+      "startTicks": 4471
+    },
+    {
+      "last": {
+        "pgid": 2974,
+        "pid": 2974,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 2974,
+        "startTicks": 4477,
+        "state": "Z"
+      },
+      "pid": 2974,
+      "startTicks": 4477
+    },
+    {
+      "last": {
+        "pgid": 3009,
+        "pid": 3009,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3009,
+        "startTicks": 4483,
+        "state": "Z"
+      },
+      "pid": 3009,
+      "startTicks": 4483
+    },
+    {
+      "last": {
+        "pgid": 3014,
+        "pid": 3014,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3014,
+        "startTicks": 4484,
+        "state": "Z"
+      },
+      "pid": 3014,
+      "startTicks": 4484
+    },
+    {
+      "last": {
+        "pgid": 3049,
+        "pid": 3049,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3049,
+        "startTicks": 4489,
+        "state": "Z"
+      },
+      "pid": 3049,
+      "startTicks": 4489
+    },
+    {
+      "last": {
+        "pgid": 3020,
+        "pid": 3020,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3020,
+        "startTicks": 4485,
+        "state": "Z"
+      },
+      "pid": 3020,
+      "startTicks": 4485
+    },
+    {
+      "last": {
+        "pgid": 3054,
+        "pid": 3054,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3054,
+        "startTicks": 4491,
+        "state": "Z"
+      },
+      "pid": 3054,
+      "startTicks": 4491
+    },
+    {
+      "last": {
+        "pgid": 3089,
+        "pid": 3089,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3089,
+        "startTicks": 4496,
+        "state": "Z"
+      },
+      "pid": 3089,
+      "startTicks": 4496
+    },
+    {
+      "last": {
+        "pgid": 3060,
+        "pid": 3060,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3060,
+        "startTicks": 4492,
+        "state": "Z"
+      },
+      "pid": 3060,
+      "startTicks": 4492
+    },
+    {
+      "last": {
+        "pgid": 3094,
+        "pid": 3094,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3094,
+        "startTicks": 4498,
+        "state": "Z"
+      },
+      "pid": 3094,
+      "startTicks": 4498
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 3098,
+        "ppid": 2335,
+        "rssBytes": 5521408,
+        "sid": 2335,
+        "startTicks": 4498,
+        "state": "D"
+      },
+      "pid": 3098,
+      "startTicks": 4498
+    },
+    {
+      "last": {
+        "pgid": 3169,
+        "pid": 3169,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3169,
+        "startTicks": 4510,
+        "state": "Z"
+      },
+      "pid": 3169,
+      "startTicks": 4510
+    },
+    {
+      "last": {
+        "pgid": 3140,
+        "pid": 3140,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3140,
+        "startTicks": 4506,
+        "state": "Z"
+      },
+      "pid": 3140,
+      "startTicks": 4506
+    },
+    {
+      "last": {
+        "pgid": 3174,
+        "pid": 3174,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3174,
+        "startTicks": 4512,
+        "state": "Z"
+      },
+      "pid": 3174,
+      "startTicks": 4512
+    },
+    {
+      "last": {
+        "pgid": 3209,
+        "pid": 3209,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3209,
+        "startTicks": 4517,
+        "state": "Z"
+      },
+      "pid": 3209,
+      "startTicks": 4517
+    },
+    {
+      "last": {
+        "pgid": 3180,
+        "pid": 3180,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3180,
+        "startTicks": 4513,
+        "state": "Z"
+      },
+      "pid": 3180,
+      "startTicks": 4513
+    },
+    {
+      "last": {
+        "pgid": 3129,
+        "pid": 3129,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3129,
+        "startTicks": 4504,
+        "state": "Z"
+      },
+      "pid": 3129,
+      "startTicks": 4504
+    },
+    {
+      "last": {
+        "pgid": 3100,
+        "pid": 3100,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3100,
+        "startTicks": 4499,
+        "state": "Z"
+      },
+      "pid": 3100,
+      "startTicks": 4499
+    },
+    {
+      "last": {
+        "pgid": 3134,
+        "pid": 3134,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3134,
+        "startTicks": 4505,
+        "state": "Z"
+      },
+      "pid": 3134,
+      "startTicks": 4505
+    },
+    {
+      "last": {
+        "pgid": 3214,
+        "pid": 3214,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3214,
+        "startTicks": 4519,
+        "state": "Z"
+      },
+      "pid": 3214,
+      "startTicks": 4519
+    },
+    {
+      "last": {
+        "pgid": 3220,
+        "pid": 3220,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3220,
+        "startTicks": 4520,
+        "state": "Z"
+      },
+      "pid": 3220,
+      "startTicks": 4520
+    },
+    {
+      "last": {
+        "pgid": 3329,
+        "pid": 3329,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3329,
+        "startTicks": 4539,
+        "state": "Z"
+      },
+      "pid": 3329,
+      "startTicks": 4539
+    },
+    {
+      "last": {
+        "pgid": 3300,
+        "pid": 3300,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3300,
+        "startTicks": 4534,
+        "state": "Z"
+      },
+      "pid": 3300,
+      "startTicks": 4534
+    },
+    {
+      "last": {
+        "pgid": 3334,
+        "pid": 3334,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3334,
+        "startTicks": 4540,
+        "state": "Z"
+      },
+      "pid": 3334,
+      "startTicks": 4540
+    },
+    {
+      "last": {
+        "pgid": 3340,
+        "pid": 3340,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3340,
+        "startTicks": 4541,
+        "state": "Z"
+      },
+      "pid": 3340,
+      "startTicks": 4541
+    },
+    {
+      "last": {
+        "pgid": 3249,
+        "pid": 3249,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3249,
+        "startTicks": 4524,
+        "state": "Z"
+      },
+      "pid": 3249,
+      "startTicks": 4524
+    },
+    {
+      "last": {
+        "pgid": 3254,
+        "pid": 3254,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3254,
+        "startTicks": 4526,
+        "state": "Z"
+      },
+      "pid": 3254,
+      "startTicks": 4526
+    },
+    {
+      "last": {
+        "pgid": 3289,
+        "pid": 3289,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3289,
+        "startTicks": 4532,
+        "state": "Z"
+      },
+      "pid": 3289,
+      "startTicks": 4532
+    },
+    {
+      "last": {
+        "pgid": 3260,
+        "pid": 3260,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3260,
+        "startTicks": 4527,
+        "state": "Z"
+      },
+      "pid": 3260,
+      "startTicks": 4527
+    },
+    {
+      "last": {
+        "pgid": 3294,
+        "pid": 3294,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3294,
+        "startTicks": 4533,
+        "state": "Z"
+      },
+      "pid": 3294,
+      "startTicks": 4533
+    },
+    {
+      "last": {
+        "pgid": 3369,
+        "pid": 3369,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3369,
+        "startTicks": 4546,
+        "state": "Z"
+      },
+      "pid": 3369,
+      "startTicks": 4546
+    },
+    {
+      "last": {
+        "pgid": 3437,
+        "pid": 3437,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3437,
+        "startTicks": 4559,
+        "state": "Z"
+      },
+      "pid": 3437,
+      "startTicks": 4559
+    },
+    {
+      "last": {
+        "pgid": 3374,
+        "pid": 3374,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3374,
+        "startTicks": 4548,
+        "state": "Z"
+      },
+      "pid": 3374,
+      "startTicks": 4548
+    },
+    {
+      "last": {
+        "pgid": 3409,
+        "pid": 3409,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3409,
+        "startTicks": 4554,
+        "state": "Z"
+      },
+      "pid": 3409,
+      "startTicks": 4554
+    },
+    {
+      "last": {
+        "pgid": 3442,
+        "pid": 3442,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3442,
+        "startTicks": 4560,
+        "state": "Z"
+      },
+      "pid": 3442,
+      "startTicks": 4560
+    },
+    {
+      "last": {
+        "pgid": 3380,
+        "pid": 3380,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3380,
+        "startTicks": 4549,
+        "state": "Z"
+      },
+      "pid": 3380,
+      "startTicks": 4549
+    },
+    {
+      "last": {
+        "pgid": 3414,
+        "pid": 3414,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3414,
+        "startTicks": 4555,
+        "state": "Z"
+      },
+      "pid": 3414,
+      "startTicks": 4555
+    },
+    {
+      "last": {
+        "pgid": 3448,
+        "pid": 3448,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3448,
+        "startTicks": 4561,
+        "state": "Z"
+      },
+      "pid": 3448,
+      "startTicks": 4561
+    },
+    {
+      "last": {
+        "pgid": 3420,
+        "pid": 3420,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3420,
+        "startTicks": 4556,
+        "state": "Z"
+      },
+      "pid": 3420,
+      "startTicks": 4556
+    },
+    {
+      "last": {
+        "pgid": 3466,
+        "pid": 3466,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3466,
+        "startTicks": 4573,
+        "state": "Z"
+      },
+      "pid": 3466,
+      "startTicks": 4573
+    },
+    {
+      "last": {
+        "pgid": 3471,
+        "pid": 3471,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3471,
+        "startTicks": 4574,
+        "state": "Z"
+      },
+      "pid": 3471,
+      "startTicks": 4574
+    },
+    {
+      "last": {
+        "pgid": 3507,
+        "pid": 3507,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3507,
+        "startTicks": 4580,
+        "state": "Z"
+      },
+      "pid": 3507,
+      "startTicks": 4580
+    },
+    {
+      "last": {
+        "pgid": 3477,
+        "pid": 3477,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3477,
+        "startTicks": 4575,
+        "state": "Z"
+      },
+      "pid": 3477,
+      "startTicks": 4575
+    },
+    {
+      "last": {
+        "pgid": 3512,
+        "pid": 3512,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3512,
+        "startTicks": 4581,
+        "state": "Z"
+      },
+      "pid": 3512,
+      "startTicks": 4581
+    },
+    {
+      "last": {
+        "pgid": 3518,
+        "pid": 3518,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3518,
+        "startTicks": 4582,
+        "state": "Z"
+      },
+      "pid": 3518,
+      "startTicks": 4582
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 3524,
+        "ppid": 2335,
+        "rssBytes": 0,
+        "sid": 2335,
+        "startTicks": 4583,
+        "state": "R"
+      },
+      "pid": 3524,
+      "startTicks": 4583
+    },
+    {
+      "last": {
+        "pgid": 3553,
+        "pid": 3553,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3553,
+        "startTicks": 4588,
+        "state": "Z"
+      },
+      "pid": 3553,
+      "startTicks": 4588
+    },
+    {
+      "last": {
+        "pgid": 3589,
+        "pid": 3589,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3589,
+        "startTicks": 4595,
+        "state": "Z"
+      },
+      "pid": 3589,
+      "startTicks": 4595
+    },
+    {
+      "last": {
+        "pgid": 3559,
+        "pid": 3559,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3559,
+        "startTicks": 4589,
+        "state": "Z"
+      },
+      "pid": 3559,
+      "startTicks": 4589
+    },
+    {
+      "last": {
+        "pgid": 3594,
+        "pid": 3594,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3594,
+        "startTicks": 4596,
+        "state": "Z"
+      },
+      "pid": 3594,
+      "startTicks": 4596
+    },
+    {
+      "last": {
+        "pgid": 3630,
+        "pid": 3630,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3630,
+        "startTicks": 4602,
+        "state": "Z"
+      },
+      "pid": 3630,
+      "startTicks": 4602
+    },
+    {
+      "last": {
+        "pgid": 3600,
+        "pid": 3600,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3600,
+        "startTicks": 4597,
+        "state": "Z"
+      },
+      "pid": 3600,
+      "startTicks": 4597
+    },
+    {
+      "last": {
+        "pgid": 3635,
+        "pid": 3635,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3635,
+        "startTicks": 4603,
+        "state": "Z"
+      },
+      "pid": 3635,
+      "startTicks": 4603
+    },
+    {
+      "last": {
+        "pgid": 3548,
+        "pid": 3548,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3548,
+        "startTicks": 4587,
+        "state": "Z"
+      },
+      "pid": 3548,
+      "startTicks": 4587
+    },
+    {
+      "last": {
+        "pgid": 3681,
+        "pid": 3681,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3681,
+        "startTicks": 4612,
+        "state": "Z"
+      },
+      "pid": 3681,
+      "startTicks": 4612
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 3746,
+        "ppid": 2335,
+        "rssBytes": 4571136,
+        "sid": 2335,
+        "startTicks": 4623,
+        "state": "R"
+      },
+      "pid": 3746,
+      "startTicks": 4623
+    },
+    {
+      "last": {
+        "pgid": 3715,
+        "pid": 3715,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3715,
+        "startTicks": 4619,
+        "state": "Z"
+      },
+      "pid": 3715,
+      "startTicks": 4619
+    },
+    {
+      "last": {
+        "pgid": 3721,
+        "pid": 3721,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3721,
+        "startTicks": 4620,
+        "state": "Z"
+      },
+      "pid": 3721,
+      "startTicks": 4620
+    },
+    {
+      "last": {
+        "pgid": 3670,
+        "pid": 3670,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3670,
+        "startTicks": 4609,
+        "state": "Z"
+      },
+      "pid": 3670,
+      "startTicks": 4609
+    },
+    {
+      "last": {
+        "pgid": 3641,
+        "pid": 3641,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3641,
+        "startTicks": 4604,
+        "state": "Z"
+      },
+      "pid": 3641,
+      "startTicks": 4604
+    },
+    {
+      "last": {
+        "pgid": 3675,
+        "pid": 3675,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3675,
+        "startTicks": 4611,
+        "state": "Z"
+      },
+      "pid": 3675,
+      "startTicks": 4611
+    },
+    {
+      "last": {
+        "pgid": 3710,
+        "pid": 3710,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3710,
+        "startTicks": 4616,
+        "state": "Z"
+      },
+      "pid": 3710,
+      "startTicks": 4616
+    },
+    {
+      "last": {
+        "pgid": 3841,
+        "pid": 3841,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3841,
+        "startTicks": 4641,
+        "state": "Z"
+      },
+      "pid": 3841,
+      "startTicks": 4641
+    },
+    {
+      "last": {
+        "pgid": 3750,
+        "pid": 3750,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3750,
+        "startTicks": 4624,
+        "state": "Z"
+      },
+      "pid": 3750,
+      "startTicks": 4624
+    },
+    {
+      "last": {
+        "pgid": 3755,
+        "pid": 3755,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3755,
+        "startTicks": 4626,
+        "state": "Z"
+      },
+      "pid": 3755,
+      "startTicks": 4626
+    },
+    {
+      "last": {
+        "pgid": 3790,
+        "pid": 3790,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3790,
+        "startTicks": 4631,
+        "state": "Z"
+      },
+      "pid": 3790,
+      "startTicks": 4631
+    },
+    {
+      "last": {
+        "pgid": 3761,
+        "pid": 3761,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3761,
+        "startTicks": 4627,
+        "state": "Z"
+      },
+      "pid": 3761,
+      "startTicks": 4627
+    },
+    {
+      "last": {
+        "pgid": 3795,
+        "pid": 3795,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3795,
+        "startTicks": 4633,
+        "state": "Z"
+      },
+      "pid": 3795,
+      "startTicks": 4633
+    },
+    {
+      "last": {
+        "pgid": 3830,
+        "pid": 3830,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3830,
+        "startTicks": 4638,
+        "state": "Z"
+      },
+      "pid": 3830,
+      "startTicks": 4638
+    },
+    {
+      "last": {
+        "pgid": 3801,
+        "pid": 3801,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3801,
+        "startTicks": 4634,
+        "state": "Z"
+      },
+      "pid": 3801,
+      "startTicks": 4634
+    },
+    {
+      "last": {
+        "pgid": 3835,
+        "pid": 3835,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3835,
+        "startTicks": 4640,
+        "state": "Z"
+      },
+      "pid": 3835,
+      "startTicks": 4640
+    },
+    {
+      "last": {
+        "pgid": 3938,
+        "pid": 3938,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3938,
+        "startTicks": 4658,
+        "state": "Z"
+      },
+      "pid": 3938,
+      "startTicks": 4658
+    },
+    {
+      "last": {
+        "pgid": 3875,
+        "pid": 3875,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3875,
+        "startTicks": 4647,
+        "state": "Z"
+      },
+      "pid": 3875,
+      "startTicks": 4647
+    },
+    {
+      "last": {
+        "pgid": 3910,
+        "pid": 3910,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3910,
+        "startTicks": 4653,
+        "state": "Z"
+      },
+      "pid": 3910,
+      "startTicks": 4653
+    },
+    {
+      "last": {
+        "pgid": 3943,
+        "pid": 3943,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3943,
+        "startTicks": 4660,
+        "state": "Z"
+      },
+      "pid": 3943,
+      "startTicks": 4660
+    },
+    {
+      "last": {
+        "pgid": 3881,
+        "pid": 3881,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3881,
+        "startTicks": 4648,
+        "state": "Z"
+      },
+      "pid": 3881,
+      "startTicks": 4648
+    },
+    {
+      "last": {
+        "pgid": 3915,
+        "pid": 3915,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3915,
+        "startTicks": 4654,
+        "state": "Z"
+      },
+      "pid": 3915,
+      "startTicks": 4654
+    },
+    {
+      "last": {
+        "pgid": 3949,
+        "pid": 3949,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3949,
+        "startTicks": 4661,
+        "state": "Z"
+      },
+      "pid": 3949,
+      "startTicks": 4661
+    },
+    {
+      "last": {
+        "pgid": 3921,
+        "pid": 3921,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3921,
+        "startTicks": 4655,
+        "state": "Z"
+      },
+      "pid": 3921,
+      "startTicks": 4655
+    },
+    {
+      "last": {
+        "pgid": 3870,
+        "pid": 3870,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3870,
+        "startTicks": 4646,
+        "state": "Z"
+      },
+      "pid": 3870,
+      "startTicks": 4646
+    },
+    {
+      "last": {
+        "pgid": 3972,
+        "pid": 3972,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3972,
+        "startTicks": 4672,
+        "state": "Z"
+      },
+      "pid": 3972,
+      "startTicks": 4672
+    },
+    {
+      "last": {
+        "pgid": 4008,
+        "pid": 4008,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4008,
+        "startTicks": 4678,
+        "state": "Z"
+      },
+      "pid": 4008,
+      "startTicks": 4678
+    },
+    {
+      "last": {
+        "pgid": 3978,
+        "pid": 3978,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3978,
+        "startTicks": 4673,
+        "state": "Z"
+      },
+      "pid": 3978,
+      "startTicks": 4673
+    },
+    {
+      "last": {
+        "pgid": 4013,
+        "pid": 4013,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4013,
+        "startTicks": 4680,
+        "state": "Z"
+      },
+      "pid": 4013,
+      "startTicks": 4680
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 4045,
+        "ppid": 2335,
+        "rssBytes": 4341760,
+        "sid": 2335,
+        "startTicks": 4684,
+        "state": "D"
+      },
+      "pid": 4045,
+      "startTicks": 4684
+    },
+    {
+      "last": {
+        "pgid": 4019,
+        "pid": 4019,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4019,
+        "startTicks": 4681,
+        "state": "Z"
+      },
+      "pid": 4019,
+      "startTicks": 4681
+    },
+    {
+      "last": {
+        "pgid": 3967,
+        "pid": 3967,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 3967,
+        "startTicks": 4671,
+        "state": "Z"
+      },
+      "pid": 3967,
+      "startTicks": 4671
+    },
+    {
+      "last": {
+        "pgid": 4129,
+        "pid": 4129,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4129,
+        "startTicks": 4699,
+        "state": "Z"
+      },
+      "pid": 4129,
+      "startTicks": 4699
+    },
+    {
+      "last": {
+        "pgid": 4100,
+        "pid": 4100,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4100,
+        "startTicks": 4695,
+        "state": "Z"
+      },
+      "pid": 4100,
+      "startTicks": 4695
+    },
+    {
+      "last": {
+        "pgid": 4134,
+        "pid": 4134,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4134,
+        "startTicks": 4701,
+        "state": "Z"
+      },
+      "pid": 4134,
+      "startTicks": 4701
+    },
+    {
+      "last": {
+        "pgid": 4140,
+        "pid": 4140,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4140,
+        "startTicks": 4702,
+        "state": "Z"
+      },
+      "pid": 4140,
+      "startTicks": 4702
+    },
+    {
+      "last": {
+        "pgid": 4049,
+        "pid": 4049,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4049,
+        "startTicks": 4686,
+        "state": "Z"
+      },
+      "pid": 4049,
+      "startTicks": 4686
+    },
+    {
+      "last": {
+        "pgid": 4054,
+        "pid": 4054,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4054,
+        "startTicks": 4687,
+        "state": "Z"
+      },
+      "pid": 4054,
+      "startTicks": 4687
+    },
+    {
+      "last": {
+        "pgid": 4089,
+        "pid": 4089,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4089,
+        "startTicks": 4693,
+        "state": "Z"
+      },
+      "pid": 4089,
+      "startTicks": 4693
+    },
+    {
+      "last": {
+        "pgid": 4060,
+        "pid": 4060,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4060,
+        "startTicks": 4688,
+        "state": "Z"
+      },
+      "pid": 4060,
+      "startTicks": 4688
+    },
+    {
+      "last": {
+        "pgid": 4094,
+        "pid": 4094,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4094,
+        "startTicks": 4694,
+        "state": "Z"
+      },
+      "pid": 4094,
+      "startTicks": 4694
+    },
+    {
+      "last": {
+        "pgid": 4260,
+        "pid": 4260,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4260,
+        "startTicks": 4725,
+        "state": "Z"
+      },
+      "pid": 4260,
+      "startTicks": 4725
+    },
+    {
+      "last": {
+        "pgid": 4169,
+        "pid": 4169,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4169,
+        "startTicks": 4708,
+        "state": "Z"
+      },
+      "pid": 4169,
+      "startTicks": 4708
+    },
+    {
+      "last": {
+        "pgid": 4174,
+        "pid": 4174,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4174,
+        "startTicks": 4709,
+        "state": "Z"
+      },
+      "pid": 4174,
+      "startTicks": 4709
+    },
+    {
+      "last": {
+        "pgid": 4209,
+        "pid": 4209,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4209,
+        "startTicks": 4715,
+        "state": "Z"
+      },
+      "pid": 4209,
+      "startTicks": 4715
+    },
+    {
+      "last": {
+        "pgid": 4180,
+        "pid": 4180,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4180,
+        "startTicks": 4710,
+        "state": "Z"
+      },
+      "pid": 4180,
+      "startTicks": 4710
+    },
+    {
+      "last": {
+        "pgid": 4214,
+        "pid": 4214,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4214,
+        "startTicks": 4716,
+        "state": "Z"
+      },
+      "pid": 4214,
+      "startTicks": 4716
+    },
+    {
+      "last": {
+        "pgid": 4249,
+        "pid": 4249,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4249,
+        "startTicks": 4722,
+        "state": "Z"
+      },
+      "pid": 4249,
+      "startTicks": 4722
+    },
+    {
+      "last": {
+        "pgid": 4220,
+        "pid": 4220,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4220,
+        "startTicks": 4717,
+        "state": "Z"
+      },
+      "pid": 4220,
+      "startTicks": 4717
+    },
+    {
+      "last": {
+        "pgid": 4254,
+        "pid": 4254,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4254,
+        "startTicks": 4724,
+        "state": "Z"
+      },
+      "pid": 4254,
+      "startTicks": 4724
+    },
+    {
+      "last": {
+        "pgid": 4289,
+        "pid": 4289,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4289,
+        "startTicks": 4730,
+        "state": "Z"
+      },
+      "pid": 4289,
+      "startTicks": 4730
+    },
+    {
+      "last": {
+        "pgid": 4294,
+        "pid": 4294,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4294,
+        "startTicks": 4731,
+        "state": "Z"
+      },
+      "pid": 4294,
+      "startTicks": 4731
+    },
+    {
+      "last": {
+        "pgid": 4359,
+        "pid": 4359,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4359,
+        "startTicks": 4748,
+        "state": "Z"
+      },
+      "pid": 4359,
+      "startTicks": 4748
+    },
+    {
+      "last": {
+        "pgid": 4329,
+        "pid": 4329,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4329,
+        "startTicks": 4737,
+        "state": "Z"
+      },
+      "pid": 4329,
+      "startTicks": 4737
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 4361,
+        "ppid": 2335,
+        "rssBytes": 5500928,
+        "sid": 2335,
+        "startTicks": 4748,
+        "state": "R"
+      },
+      "pid": 4361,
+      "startTicks": 4748
+    },
+    {
+      "last": {
+        "pgid": 4300,
+        "pid": 4300,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4300,
+        "startTicks": 4732,
+        "state": "Z"
+      },
+      "pid": 4300,
+      "startTicks": 4732
+    },
+    {
+      "last": {
+        "pgid": 4334,
+        "pid": 4334,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4334,
+        "startTicks": 4738,
+        "state": "Z"
+      },
+      "pid": 4334,
+      "startTicks": 4738
+    },
+    {
+      "last": {
+        "pgid": 4340,
+        "pid": 4340,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4340,
+        "startTicks": 4739,
+        "state": "Z"
+      },
+      "pid": 4340,
+      "startTicks": 4739
+    },
+    {
+      "last": {
+        "pgid": 4452,
+        "pid": 4452,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4452,
+        "startTicks": 4765,
+        "state": "Z"
+      },
+      "pid": 4452,
+      "startTicks": 4765
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 4479,
+        "ppid": 2335,
+        "rssBytes": 0,
+        "sid": 2335,
+        "startTicks": 4768,
+        "state": "R"
+      },
+      "pid": 4479,
+      "startTicks": 4768
+    },
+    {
+      "last": {
+        "pgid": 4364,
+        "pid": 4364,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4364,
+        "startTicks": 4749,
+        "state": "Z"
+      },
+      "pid": 4364,
+      "startTicks": 4749
+    },
+    {
+      "last": {
+        "pgid": 4400,
+        "pid": 4400,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4400,
+        "startTicks": 4755,
+        "state": "Z"
+      },
+      "pid": 4400,
+      "startTicks": 4755
+    },
+    {
+      "last": {
+        "pgid": 4370,
+        "pid": 4370,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4370,
+        "startTicks": 4750,
+        "state": "Z"
+      },
+      "pid": 4370,
+      "startTicks": 4750
+    },
+    {
+      "last": {
+        "pgid": 4405,
+        "pid": 4405,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4405,
+        "startTicks": 4757,
+        "state": "Z"
+      },
+      "pid": 4405,
+      "startTicks": 4757
+    },
+    {
+      "last": {
+        "pgid": 4441,
+        "pid": 4441,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4441,
+        "startTicks": 4762,
+        "state": "Z"
+      },
+      "pid": 4441,
+      "startTicks": 4762
+    },
+    {
+      "last": {
+        "pgid": 4411,
+        "pid": 4411,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4411,
+        "startTicks": 4758,
+        "state": "Z"
+      },
+      "pid": 4411,
+      "startTicks": 4758
+    },
+    {
+      "last": {
+        "pgid": 4446,
+        "pid": 4446,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4446,
+        "startTicks": 4764,
+        "state": "Z"
+      },
+      "pid": 4446,
+      "startTicks": 4764
+    },
+    {
+      "last": {
+        "pgid": 4573,
+        "pid": 4573,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4573,
+        "startTicks": 4786,
+        "state": "Z"
+      },
+      "pid": 4573,
+      "startTicks": 4786
+    },
+    {
+      "last": {
+        "pgid": 4482,
+        "pid": 4482,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4482,
+        "startTicks": 4769,
+        "state": "Z"
+      },
+      "pid": 4482,
+      "startTicks": 4769
+    },
+    {
+      "last": {
+        "pgid": 4487,
+        "pid": 4487,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4487,
+        "startTicks": 4771,
+        "state": "Z"
+      },
+      "pid": 4487,
+      "startTicks": 4771
+    },
+    {
+      "last": {
+        "pgid": 4522,
+        "pid": 4522,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4522,
+        "startTicks": 4777,
+        "state": "Z"
+      },
+      "pid": 4522,
+      "startTicks": 4777
+    },
+    {
+      "last": {
+        "pgid": 4493,
+        "pid": 4493,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4493,
+        "startTicks": 4773,
+        "state": "Z"
+      },
+      "pid": 4493,
+      "startTicks": 4773
+    },
+    {
+      "last": {
+        "pgid": 4527,
+        "pid": 4527,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4527,
+        "startTicks": 4779,
+        "state": "Z"
+      },
+      "pid": 4527,
+      "startTicks": 4779
+    },
+    {
+      "last": {
+        "pgid": 4562,
+        "pid": 4562,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4562,
+        "startTicks": 4784,
+        "state": "Z"
+      },
+      "pid": 4562,
+      "startTicks": 4784
+    },
+    {
+      "last": {
+        "pgid": 4533,
+        "pid": 4533,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4533,
+        "startTicks": 4780,
+        "state": "Z"
+      },
+      "pid": 4533,
+      "startTicks": 4780
+    },
+    {
+      "last": {
+        "pgid": 4567,
+        "pid": 4567,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4567,
+        "startTicks": 4785,
+        "state": "Z"
+      },
+      "pid": 4567,
+      "startTicks": 4785
+    },
+    {
+      "last": {
+        "pgid": 2335,
+        "pid": 4591,
+        "ppid": 2335,
+        "rssBytes": 4694016,
+        "sid": 2335,
+        "startTicks": 4789,
+        "state": "R"
+      },
+      "pid": 4591,
+      "startTicks": 4789
+    },
+    {
+      "last": {
+        "pgid": 4642,
+        "pid": 4642,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4642,
+        "startTicks": 4798,
+        "state": "Z"
+      },
+      "pid": 4642,
+      "startTicks": 4798
+    },
+    {
+      "last": {
+        "pgid": 4613,
+        "pid": 4613,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4613,
+        "startTicks": 4794,
+        "state": "Z"
+      },
+      "pid": 4613,
+      "startTicks": 4794
+    },
+    {
+      "last": {
+        "pgid": 4647,
+        "pid": 4647,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4647,
+        "startTicks": 4800,
+        "state": "Z"
+      },
+      "pid": 4647,
+      "startTicks": 4800
+    },
+    {
+      "last": {
+        "pgid": 4682,
+        "pid": 4682,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4682,
+        "startTicks": 4805,
+        "state": "Z"
+      },
+      "pid": 4682,
+      "startTicks": 4805
+    },
+    {
+      "last": {
+        "pgid": 4653,
+        "pid": 4653,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4653,
+        "startTicks": 4801,
+        "state": "Z"
+      },
+      "pid": 4653,
+      "startTicks": 4801
+    },
+    {
+      "last": {
+        "pgid": 4687,
+        "pid": 4687,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4687,
+        "startTicks": 4808,
+        "state": "Z"
+      },
+      "pid": 4687,
+      "startTicks": 4808
+    },
+    {
+      "last": {
+        "pgid": 4693,
+        "pid": 4693,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4693,
+        "startTicks": 4809,
+        "state": "Z"
+      },
+      "pid": 4693,
+      "startTicks": 4809
+    },
+    {
+      "last": {
+        "pgid": 4602,
+        "pid": 4602,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4602,
+        "startTicks": 4791,
+        "state": "Z"
+      },
+      "pid": 4602,
+      "startTicks": 4791
+    },
+    {
+      "last": {
+        "pgid": 4607,
+        "pid": 4607,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4607,
+        "startTicks": 4793,
+        "state": "Z"
+      },
+      "pid": 4607,
+      "startTicks": 4793
+    },
+    {
+      "last": {
+        "pgid": 4733,
+        "pid": 4733,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4733,
+        "startTicks": 4824,
+        "state": "Z"
+      },
+      "pid": 4733,
+      "startTicks": 4824
+    },
+    {
+      "last": {
+        "pgid": 4767,
+        "pid": 4767,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4767,
+        "startTicks": 4829,
+        "state": "Z"
+      },
+      "pid": 4767,
+      "startTicks": 4829
+    },
+    {
+      "last": {
+        "pgid": 4722,
+        "pid": 4722,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4722,
+        "startTicks": 4813,
+        "state": "Z"
+      },
+      "pid": 4722,
+      "startTicks": 4813
+    },
+    {
+      "last": {
+        "pgid": 4727,
+        "pid": 4727,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4727,
+        "startTicks": 4816,
+        "state": "Z"
+      },
+      "pid": 4727,
+      "startTicks": 4816
+    },
+    {
+      "last": {
+        "pgid": 4762,
+        "pid": 4762,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4762,
+        "startTicks": 4828,
+        "state": "Z"
+      },
+      "pid": 4762,
+      "startTicks": 4828
+    },
+    {
+      "last": {
+        "pgid": 4833,
+        "pid": 4833,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4833,
+        "startTicks": 4848,
+        "state": "Z"
+      },
+      "pid": 4833,
+      "startTicks": 4848
+    },
+    {
+      "last": {
+        "pgid": 4803,
+        "pid": 4803,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4803,
+        "startTicks": 4844,
+        "state": "Z"
+      },
+      "pid": 4803,
+      "startTicks": 4844
+    },
+    {
+      "last": {
+        "pgid": 4773,
+        "pid": 4773,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4773,
+        "startTicks": 4831,
+        "state": "Z"
+      },
+      "pid": 4773,
+      "startTicks": 4831
+    },
+    {
+      "last": {
+        "pgid": 4792,
+        "pid": 4792,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4792,
+        "startTicks": 4841,
+        "state": "Z"
+      },
+      "pid": 4792,
+      "startTicks": 4841
+    },
+    {
+      "last": {
+        "pgid": 4797,
+        "pid": 4797,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4797,
+        "startTicks": 4843,
+        "state": "Z"
+      },
+      "pid": 4797,
+      "startTicks": 4843
+    },
+    {
+      "last": {
+        "pgid": 4838,
+        "pid": 4838,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4838,
+        "startTicks": 4850,
+        "state": "Z"
+      },
+      "pid": 4838,
+      "startTicks": 4850
+    },
+    {
+      "last": {
+        "pgid": 4896,
+        "pid": 4896,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4896,
+        "startTicks": 4861,
+        "state": "Z"
+      },
+      "pid": 4896,
+      "startTicks": 4861
+    },
+    {
+      "last": {
+        "pgid": 4928,
+        "pid": 4928,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4928,
+        "startTicks": 4867,
+        "state": "Z"
+      },
+      "pid": 4928,
+      "startTicks": 4867
+    },
+    {
+      "last": {
+        "pgid": 4901,
+        "pid": 4901,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4901,
+        "startTicks": 4862,
+        "state": "Z"
+      },
+      "pid": 4901,
+      "startTicks": 4862
+    },
+    {
+      "last": {
+        "pgid": 4933,
+        "pid": 4933,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4933,
+        "startTicks": 4869,
+        "state": "Z"
+      },
+      "pid": 4933,
+      "startTicks": 4869
+    },
+    {
+      "last": {
+        "pgid": 4874,
+        "pid": 4874,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4874,
+        "startTicks": 4856,
+        "state": "Z"
+      },
+      "pid": 4874,
+      "startTicks": 4856
+    },
+    {
+      "last": {
+        "pgid": 4844,
+        "pid": 4844,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4844,
+        "startTicks": 4851,
+        "state": "Z"
+      },
+      "pid": 4844,
+      "startTicks": 4851
+    },
+    {
+      "last": {
+        "pgid": 4910,
+        "pid": 4910,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4910,
+        "startTicks": 4864,
+        "state": "Z"
+      },
+      "pid": 4910,
+      "startTicks": 4864
+    },
+    {
+      "last": {
+        "pgid": 4879,
+        "pid": 4879,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4879,
+        "startTicks": 4858,
+        "state": "Z"
+      },
+      "pid": 4879,
+      "startTicks": 4858
+    },
+    {
+      "last": {
+        "pgid": 4915,
+        "pid": 4915,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4915,
+        "startTicks": 4865,
+        "state": "Z"
+      },
+      "pid": 4915,
+      "startTicks": 4865
+    },
+    {
+      "last": {
+        "pgid": 4964,
+        "pid": 4964,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4964,
+        "startTicks": 4874,
+        "state": "Z"
+      },
+      "pid": 4964,
+      "startTicks": 4874
+    },
+    {
+      "last": {
+        "pgid": 4953,
+        "pid": 4953,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4953,
+        "startTicks": 4872,
+        "state": "Z"
+      },
+      "pid": 4953,
+      "startTicks": 4872
+    },
+    {
+      "last": {
+        "pgid": 4958,
+        "pid": 4958,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4958,
+        "startTicks": 4874,
+        "state": "Z"
+      },
+      "pid": 4958,
+      "startTicks": 4874
+    },
+    {
+      "last": {
+        "pgid": 4986,
+        "pid": 4986,
+        "ppid": 2301,
+        "rssBytes": 0,
+        "sid": 4986,
+        "startTicks": 5102,
+        "state": "Z"
+      },
+      "pid": 4986,
+      "startTicks": 5102
+    }
+  ],
+  "lastSelectedSourceObservation": {
+    "path": "Scripts/SDK/update_project.py",
+    "value": {
+      "allocatedBytes": 45056,
+      "bytes": 43612,
+      "ctime_ns": "1797226983139025815",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "inode": 4755205,
+      "mode": "0o644",
+      "mtime_ns": "1797226983139025815",
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+      "uid": 1001
+    }
+  },
+  "lockDescriptorClosed": true,
+  "logDirectoryIdentity": {
+    "dev": 66305,
+    "gid": 1001,
+    "inode": 4776448,
+    "mode": "0o700",
+    "uid": 1001
+  },
+  "managedCheckoutAndSetupAreOutsideExecutionPhaseBudget": true,
+  "maxSampledControllerAndFamilyRSSBytes": 91537408,
+  "maximumObservedAllocatedBytes": 21733376,
+  "nativeAcceptance": "NOT_RUN",
+  "originalAuditCommandsExecuted": false,
+  "originalCommandCount": 1,
+  "originalSeventeenOutcome": "RETURNED_ZERO_FULL_LOG_REVIEW_PENDING",
+  "originalSourcePreservationComplete": true,
+  "ownLock": {
+    "allocatedBytes": 0,
+    "bytes": 0,
+    "ctime_ns": "1797226985314342611",
+    "dev": 66305,
+    "gid": 1001,
+    "git": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "inode": 4776450,
+    "mode": "0o600",
+    "mtime_ns": "1797226985314342611",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uid": 1001
+  },
+  "ownLockAcquired": true,
+  "ownLockReleased": true,
+  "ownedFamilyAbsent": true,
+  "phaseDirectoryIdentity": {
+    "dev": 66305,
+    "gid": 1001,
+    "inode": 4776447,
+    "mode": "0o700",
+    "uid": 1001
+  },
+  "processScope": "this controller and its exact observed descendants only",
+  "resourceCheckpoints": [
+    {
+      "allocatedBytes": 53248,
+      "allocationComponents": {
+        "combinedBytes": 53248,
+        "ownedRootBytes": 53248,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:05.716343+00:00",
+      "controllerAndFamilyRSSBytes": 28135424,
+      "elapsedSeconds": 0.4002695060000008,
+      "freeBytes": 88948359168,
+      "memoryAvailableBytes": 15309074432,
+      "stage": "before-python-version"
+    },
+    {
+      "allocatedBytes": 53248,
+      "allocationComponents": {
+        "combinedBytes": 53248,
+        "ownedRootBytes": 53248,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:05.723753+00:00",
+      "controllerAndFamilyRSSBytes": 28205056,
+      "elapsedSeconds": 0.40796936400000305,
+      "freeBytes": 88948359168,
+      "memoryAvailableBytes": 15309074432,
+      "stage": "python-version"
+    },
+    {
+      "allocatedBytes": 57344,
+      "allocationComponents": {
+        "combinedBytes": 57344,
+        "ownedRootBytes": 57344,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.133487+00:00",
+      "controllerAndFamilyRSSBytes": 28209152,
+      "elapsedSeconds": 0.8176686529999984,
+      "freeBytes": 88948355072,
+      "memoryAvailableBytes": 15317381120,
+      "stage": "after-python-version"
+    },
+    {
+      "allocatedBytes": 57344,
+      "allocationComponents": {
+        "combinedBytes": 57344,
+        "ownedRootBytes": 57344,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.134726+00:00",
+      "controllerAndFamilyRSSBytes": 28209152,
+      "elapsedSeconds": 0.818979296000002,
+      "freeBytes": 88948355072,
+      "memoryAvailableBytes": 15317381120,
+      "stage": "before-git-version"
+    },
+    {
+      "allocatedBytes": 61440,
+      "allocationComponents": {
+        "combinedBytes": 61440,
+        "ownedRootBytes": 61440,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.142049+00:00",
+      "controllerAndFamilyRSSBytes": 30175232,
+      "elapsedSeconds": 0.826260658999999,
+      "freeBytes": 88948350976,
+      "memoryAvailableBytes": 15317180416,
+      "stage": "git-version"
+    },
+    {
+      "allocatedBytes": 61440,
+      "allocationComponents": {
+        "combinedBytes": 61440,
+        "ownedRootBytes": 61440,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.551420+00:00",
+      "controllerAndFamilyRSSBytes": 30175232,
+      "elapsedSeconds": 1.235610813000001,
+      "freeBytes": 88948371456,
+      "memoryAvailableBytes": 15317102592,
+      "stage": "after-git-version"
+    },
+    {
+      "allocatedBytes": 61440,
+      "allocationComponents": {
+        "combinedBytes": 61440,
+        "ownedRootBytes": 61440,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.552846+00:00",
+      "controllerAndFamilyRSSBytes": 30179328,
+      "elapsedSeconds": 1.237111990999999,
+      "freeBytes": 88948371456,
+      "memoryAvailableBytes": 15317102592,
+      "stage": "before-actual-head"
+    },
+    {
+      "allocatedBytes": 65536,
+      "allocationComponents": {
+        "combinedBytes": 65536,
+        "ownedRootBytes": 65536,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.559579+00:00",
+      "controllerAndFamilyRSSBytes": 30195712,
+      "elapsedSeconds": 1.2437950380000018,
+      "freeBytes": 88948367360,
+      "memoryAvailableBytes": 15317102592,
+      "stage": "actual-head"
+    },
+    {
+      "allocatedBytes": 65536,
+      "allocationComponents": {
+        "combinedBytes": 65536,
+        "ownedRootBytes": 65536,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.969041+00:00",
+      "controllerAndFamilyRSSBytes": 30195712,
+      "elapsedSeconds": 1.6532497589999977,
+      "freeBytes": 88948367360,
+      "memoryAvailableBytes": 15350128640,
+      "stage": "after-actual-head"
+    },
+    {
+      "allocatedBytes": 65536,
+      "allocationComponents": {
+        "combinedBytes": 65536,
+        "ownedRootBytes": 65536,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.970310+00:00",
+      "controllerAndFamilyRSSBytes": 30195712,
+      "elapsedSeconds": 1.654559380000002,
+      "freeBytes": 88948367360,
+      "memoryAvailableBytes": 15350128640,
+      "stage": "before-actual-tree"
+    },
+    {
+      "allocatedBytes": 69632,
+      "allocationComponents": {
+        "combinedBytes": 69632,
+        "ownedRootBytes": 69632,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:06.977224+00:00",
+      "controllerAndFamilyRSSBytes": 30199808,
+      "elapsedSeconds": 1.6613304179999986,
+      "freeBytes": 88948363264,
+      "memoryAvailableBytes": 15350128640,
+      "stage": "actual-tree"
+    },
+    {
+      "allocatedBytes": 69632,
+      "allocationComponents": {
+        "combinedBytes": 69632,
+        "ownedRootBytes": 69632,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:07.387030+00:00",
+      "controllerAndFamilyRSSBytes": 30199808,
+      "elapsedSeconds": 2.0712196930000033,
+      "freeBytes": 88948363264,
+      "memoryAvailableBytes": 15350128640,
+      "stage": "after-actual-tree"
+    },
+    {
+      "allocatedBytes": 69632,
+      "allocationComponents": {
+        "combinedBytes": 69632,
+        "ownedRootBytes": 69632,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:07.388297+00:00",
+      "controllerAndFamilyRSSBytes": 30199808,
+      "elapsedSeconds": 2.072567101000004,
+      "freeBytes": 88948363264,
+      "memoryAvailableBytes": 15350128640,
+      "stage": "before-actual-full-tree"
+    },
+    {
+      "allocatedBytes": 69632,
+      "allocationComponents": {
+        "combinedBytes": 69632,
+        "ownedRootBytes": 69632,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:07.395029+00:00",
+      "controllerAndFamilyRSSBytes": 38600704,
+      "elapsedSeconds": 2.0792282250000014,
+      "freeBytes": 88948359168,
+      "memoryAvailableBytes": 15349927936,
+      "stage": "actual-full-tree"
+    },
+    {
+      "allocatedBytes": 3837952,
+      "allocationComponents": {
+        "combinedBytes": 3837952,
+        "ownedRootBytes": 3837952,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:08.024094+00:00",
+      "controllerAndFamilyRSSBytes": 35635200,
+      "elapsedSeconds": 2.7080773899999997,
+      "freeBytes": 88944594944,
+      "memoryAvailableBytes": 15370395648,
+      "stage": "after-actual-full-tree"
+    },
+    {
+      "allocatedBytes": 3837952,
+      "allocationComponents": {
+        "combinedBytes": 3837952,
+        "ownedRootBytes": 3837952,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:08.025439+00:00",
+      "controllerAndFamilyRSSBytes": 35635200,
+      "elapsedSeconds": 2.709665016999999,
+      "freeBytes": 88944594944,
+      "memoryAvailableBytes": 15370395648,
+      "stage": "before-actual-stage-zero-index"
+    },
+    {
+      "allocatedBytes": 3837952,
+      "allocationComponents": {
+        "combinedBytes": 3837952,
+        "ownedRootBytes": 3837952,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:08.032106+00:00",
+      "controllerAndFamilyRSSBytes": 45621248,
+      "elapsedSeconds": 2.7163306380000023,
+      "freeBytes": 88944594944,
+      "memoryAvailableBytes": 15370194944,
+      "stage": "actual-stage-zero-index"
+    },
+    {
+      "allocatedBytes": 7532544,
+      "allocationComponents": {
+        "combinedBytes": 7532544,
+        "ownedRootBytes": 7532544,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:08.660596+00:00",
+      "controllerAndFamilyRSSBytes": 39268352,
+      "elapsedSeconds": 3.3445812910000043,
+      "freeBytes": 88940900352,
+      "memoryAvailableBytes": 15380070400,
+      "stage": "after-actual-stage-zero-index"
+    },
+    {
+      "allocatedBytes": 7532544,
+      "allocationComponents": {
+        "combinedBytes": 7532544,
+        "ownedRootBytes": 7532544,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:08.922102+00:00",
+      "controllerAndFamilyRSSBytes": 61411328,
+      "elapsedSeconds": 3.606031698999999,
+      "freeBytes": 88940900352,
+      "memoryAvailableBytes": 15381635072,
+      "stage": "before-source-status-before"
+    },
+    {
+      "allocatedBytes": 7532544,
+      "allocationComponents": {
+        "combinedBytes": 7532544,
+        "ownedRootBytes": 7532544,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:08.928930+00:00",
+      "controllerAndFamilyRSSBytes": 72069120,
+      "elapsedSeconds": 3.6131348450000047,
+      "freeBytes": 88940900352,
+      "memoryAvailableBytes": 15381434368,
+      "stage": "source-status-before"
+    },
+    {
+      "allocatedBytes": 7532544,
+      "allocationComponents": {
+        "combinedBytes": 7532544,
+        "ownedRootBytes": 7532544,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:10.147264+00:00",
+      "controllerAndFamilyRSSBytes": 61411328,
+      "elapsedSeconds": 4.831431023,
+      "freeBytes": 88940900352,
+      "memoryAvailableBytes": 15401627648,
+      "stage": "after-source-status-before"
+    },
+    {
+      "allocatedBytes": 7532544,
+      "allocationComponents": {
+        "combinedBytes": 7532544,
+        "ownedRootBytes": 7532544,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:10.149091+00:00",
+      "controllerAndFamilyRSSBytes": 61411328,
+      "elapsedSeconds": 4.833357628000002,
+      "freeBytes": 88940900352,
+      "memoryAvailableBytes": 15401627648,
+      "stage": "source-0"
+    },
+    {
+      "allocatedBytes": 12754944,
+      "allocationComponents": {
+        "combinedBytes": 12754944,
+        "ownedRootBytes": 12754944,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:12.091260+00:00",
+      "controllerAndFamilyRSSBytes": 60936192,
+      "elapsedSeconds": 6.775262773999998,
+      "freeBytes": 88935694336,
+      "memoryAvailableBytes": 15424163840,
+      "stage": "source-0"
+    },
+    {
+      "allocatedBytes": 12754944,
+      "allocationComponents": {
+        "combinedBytes": 12754944,
+        "ownedRootBytes": 12754944,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:13.868431+00:00",
+      "controllerAndFamilyRSSBytes": 59932672,
+      "elapsedSeconds": 8.552382068,
+      "freeBytes": 88935694336,
+      "memoryAvailableBytes": 15454515200,
+      "stage": "boundary-before-original-seventeen"
+    },
+    {
+      "allocatedBytes": 12754944,
+      "allocationComponents": {
+        "combinedBytes": 12754944,
+        "ownedRootBytes": 12754944,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:13.869843+00:00",
+      "controllerAndFamilyRSSBytes": 59932672,
+      "elapsedSeconds": 8.554064217000004,
+      "freeBytes": 88935694336,
+      "memoryAvailableBytes": 15454515200,
+      "stage": "before-original-seventeen"
+    },
+    {
+      "allocatedBytes": 12754944,
+      "allocationComponents": {
+        "combinedBytes": 12754944,
+        "ownedRootBytes": 12754944,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:13.876992+00:00",
+      "controllerAndFamilyRSSBytes": 67268608,
+      "elapsedSeconds": 8.561072001,
+      "freeBytes": 88935694336,
+      "memoryAvailableBytes": 15454515200,
+      "stage": "original-seventeen"
+    },
+    {
+      "allocatedBytes": 21733376,
+      "allocationComponents": {
+        "combinedBytes": 21733376,
+        "ownedRootBytes": 21733376,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:15.940422+00:00",
+      "controllerAndFamilyRSSBytes": 91537408,
+      "elapsedSeconds": 10.623748176,
+      "freeBytes": 88926715904,
+      "memoryAvailableBytes": 15475220480,
+      "stage": "original-seventeen"
+    },
+    {
+      "allocatedBytes": 20271104,
+      "allocationComponents": {
+        "combinedBytes": 20271104,
+        "ownedRootBytes": 20271104,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:17.999734+00:00",
+      "controllerAndFamilyRSSBytes": 91537408,
+      "elapsedSeconds": 12.683375755,
+      "freeBytes": 88928178176,
+      "memoryAvailableBytes": 15501893632,
+      "stage": "original-seventeen"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:20.033577+00:00",
+      "controllerAndFamilyRSSBytes": 59932672,
+      "elapsedSeconds": 14.717780929,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15520985088,
+      "stage": "after-original-seventeen"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:20.035839+00:00",
+      "controllerAndFamilyRSSBytes": 59932672,
+      "elapsedSeconds": 14.720098704999998,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15520985088,
+      "stage": "source-0"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:21.738249+00:00",
+      "controllerAndFamilyRSSBytes": 59936768,
+      "elapsedSeconds": 16.422204421000004,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15529254912,
+      "stage": "boundary-after-original-seventeen"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:21.739775+00:00",
+      "controllerAndFamilyRSSBytes": 59936768,
+      "elapsedSeconds": 16.423914734,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15529254912,
+      "stage": "before-source-status-after"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:21.746708+00:00",
+      "controllerAndFamilyRSSBytes": 70971392,
+      "elapsedSeconds": 16.430894160999998,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15529254912,
+      "stage": "source-status-after"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:22.965759+00:00",
+      "controllerAndFamilyRSSBytes": 59936768,
+      "elapsedSeconds": 17.649982776,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15547822080,
+      "stage": "after-source-status-after"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:23.382237+00:00",
+      "controllerAndFamilyRSSBytes": 59936768,
+      "elapsedSeconds": 18.066268287,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15547822080,
+      "stage": "source-0"
+    },
+    {
+      "allocatedBytes": 12759040,
+      "allocationComponents": {
+        "combinedBytes": 12759040,
+        "ownedRootBytes": 12759040,
+        "sourceOutputGrowthByPath": {},
+        "sourceOutputGrowthBytes": 0
+      },
+      "at": "2026-12-14T05:43:26.801872+00:00",
+      "controllerAndFamilyRSSBytes": 59936768,
+      "elapsedSeconds": 21.48574861,
+      "freeBytes": 88935690240,
+      "memoryAvailableBytes": 15589150720,
+      "stage": "terminal-before-receipt"
+    }
+  ],
+  "root": "/home/runner/work/_temp/hanlin-original-share-system17-49221462347-1",
+  "rootIdentity": {
+    "dev": 66305,
+    "gid": 1001,
+    "inode": 4776445,
+    "mode": "0o700",
+    "uid": 1001
+  },
+  "runID": "49221462347",
+  "schema": "hanlin-hosted-original-share17.v1",
+  "source": "/home/runner/work/hanlin-ai/hanlin-ai/audit-source",
+  "sourceAfter": {
+    "AI_HLY.xcodeproj/project.pbxproj": {
+      "allocatedBytes": 294912,
+      "bytes": 292726,
+      "ctime_ns": "1797226982378028376",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+      "inode": 4737600,
+      "mode": "0o644",
+      "mtime_ns": "1797226982378028376",
+      "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift": {
+      "allocatedBytes": 8192,
+      "bytes": 7403,
+      "ctime_ns": "1797226982692182992",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+      "inode": 4748630,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692182992",
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist": {
+      "allocatedBytes": 4096,
+      "bytes": 1540,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "670a5714ca21df86605001138f080272e9b1cf51",
+      "inode": 4748631,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift": {
+      "allocatedBytes": 20480,
+      "bytes": 20009,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+      "inode": 4748633,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift": {
+      "allocatedBytes": 24576,
+      "bytes": 20612,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+      "inode": 4748634,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py": {
+      "allocatedBytes": 20480,
+      "bytes": 19002,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03",
+      "inode": 4748636,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "fe4de0f0829ae6da4fa5e0af6e1966a707b678b9df25db2f7a90bf6a4cf8a439",
+      "uid": 1001
+    },
+    "Scripts/CI/IntegrationValidation/project_graph.py": {
+      "allocatedBytes": 28672,
+      "bytes": 27478,
+      "ctime_ns": "1797226983072084750",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+      "inode": 4753972,
+      "mode": "0o644",
+      "mtime_ns": "1797226983072084750",
+      "sha256": "3eee7fff804cb8cf6b51b5636a4388eae8759f11d314d109d8808378c0b513ef",
+      "uid": 1001
+    },
+    "Scripts/ProductSplit/extension_inventory.py": {
+      "allocatedBytes": 8192,
+      "bytes": 4427,
+      "ctime_ns": "1797226983125323891",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "inode": 4754975,
+      "mode": "0o644",
+      "mtime_ns": "1797226983125323891",
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "uid": 1001
+    },
+    "Scripts/ProductSplit/miniapps_extensions.py": {
+      "allocatedBytes": 12288,
+      "bytes": 9346,
+      "ctime_ns": "1797226983125323891",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+      "inode": 4754977,
+      "mode": "0o644",
+      "mtime_ns": "1797226983125323891",
+      "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+      "uid": 1001
+    },
+    "Scripts/SDK/generate_manifest.py": {
+      "allocatedBytes": 28672,
+      "bytes": 27167,
+      "ctime_ns": "1797226983137742657",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "64082e5c9d42031335e609381aee48f329b3671c",
+      "inode": 4755182,
+      "mode": "0o644",
+      "mtime_ns": "1797226983137742657",
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+      "uid": 1001
+    },
+    "Scripts/SDK/install.py": {
+      "allocatedBytes": 28672,
+      "bytes": 28245,
+      "ctime_ns": "1797226983137742657",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "inode": 4755183,
+      "mode": "0o644",
+      "mtime_ns": "1797226983137742657",
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+      "uid": 1001
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "allocatedBytes": 61440,
+      "bytes": 57346,
+      "ctime_ns": "1797226983137742657",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "inode": 4755185,
+      "mode": "0o644",
+      "mtime_ns": "1797226983137742657",
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+      "uid": 1001
+    },
+    "Scripts/SDK/tests/test_miniapp_share_adapter.py": {
+      "allocatedBytes": 94208,
+      "bytes": 90912,
+      "ctime_ns": "1797226983138848282",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d",
+      "inode": 4755197,
+      "mode": "0o644",
+      "mtime_ns": "1797226983138848282",
+      "sha256": "c1b8e6882cd6518e65b19b045383fd1613aa34e4d28ea8f8b0231710855265e5",
+      "uid": 1001
+    },
+    "Scripts/SDK/update_project.py": {
+      "allocatedBytes": 45056,
+      "bytes": 43612,
+      "ctime_ns": "1797226983139025815",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "inode": 4755205,
+      "mode": "0o644",
+      "mtime_ns": "1797226983139025815",
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+      "uid": 1001
+    }
+  },
+  "sourceBefore": {
+    "AI_HLY.xcodeproj/project.pbxproj": {
+      "allocatedBytes": 294912,
+      "bytes": 292726,
+      "ctime_ns": "1797226982378028376",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+      "inode": 4737600,
+      "mode": "0o644",
+      "mtime_ns": "1797226982378028376",
+      "sha256": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift": {
+      "allocatedBytes": 8192,
+      "bytes": 7403,
+      "ctime_ns": "1797226982692182992",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+      "inode": 4748630,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692182992",
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist": {
+      "allocatedBytes": 4096,
+      "bytes": 1540,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "670a5714ca21df86605001138f080272e9b1cf51",
+      "inode": 4748631,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift": {
+      "allocatedBytes": 20480,
+      "bytes": 20009,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+      "inode": 4748633,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift": {
+      "allocatedBytes": 24576,
+      "bytes": 20612,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+      "inode": 4748634,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "uid": 1001
+    },
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py": {
+      "allocatedBytes": 20480,
+      "bytes": 19002,
+      "ctime_ns": "1797226982692246967",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03",
+      "inode": 4748636,
+      "mode": "0o644",
+      "mtime_ns": "1797226982692246967",
+      "sha256": "fe4de0f0829ae6da4fa5e0af6e1966a707b678b9df25db2f7a90bf6a4cf8a439",
+      "uid": 1001
+    },
+    "Scripts/CI/IntegrationValidation/project_graph.py": {
+      "allocatedBytes": 28672,
+      "bytes": 27478,
+      "ctime_ns": "1797226983072084750",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "ac1b665311ccfa391be78204a59c4b32d230ac6c",
+      "inode": 4753972,
+      "mode": "0o644",
+      "mtime_ns": "1797226983072084750",
+      "sha256": "3eee7fff804cb8cf6b51b5636a4388eae8759f11d314d109d8808378c0b513ef",
+      "uid": 1001
+    },
+    "Scripts/ProductSplit/extension_inventory.py": {
+      "allocatedBytes": 8192,
+      "bytes": 4427,
+      "ctime_ns": "1797226983125323891",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "inode": 4754975,
+      "mode": "0o644",
+      "mtime_ns": "1797226983125323891",
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "uid": 1001
+    },
+    "Scripts/ProductSplit/miniapps_extensions.py": {
+      "allocatedBytes": 12288,
+      "bytes": 9346,
+      "ctime_ns": "1797226983125323891",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+      "inode": 4754977,
+      "mode": "0o644",
+      "mtime_ns": "1797226983125323891",
+      "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+      "uid": 1001
+    },
+    "Scripts/SDK/generate_manifest.py": {
+      "allocatedBytes": 28672,
+      "bytes": 27167,
+      "ctime_ns": "1797226983137742657",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "64082e5c9d42031335e609381aee48f329b3671c",
+      "inode": 4755182,
+      "mode": "0o644",
+      "mtime_ns": "1797226983137742657",
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+      "uid": 1001
+    },
+    "Scripts/SDK/install.py": {
+      "allocatedBytes": 28672,
+      "bytes": 28245,
+      "ctime_ns": "1797226983137742657",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "591fc538e3718f4d13a7976aee41b5e5f20c2b44",
+      "inode": 4755183,
+      "mode": "0o644",
+      "mtime_ns": "1797226983137742657",
+      "sha256": "3b9a0fb22b96842b15a41e1dfae0caf1a3d3e6a944ce725112cf574945b8e6c7",
+      "uid": 1001
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "allocatedBytes": 61440,
+      "bytes": 57346,
+      "ctime_ns": "1797226983137742657",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "inode": 4755185,
+      "mode": "0o644",
+      "mtime_ns": "1797226983137742657",
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2",
+      "uid": 1001
+    },
+    "Scripts/SDK/tests/test_miniapp_share_adapter.py": {
+      "allocatedBytes": 94208,
+      "bytes": 90912,
+      "ctime_ns": "1797226983138848282",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d",
+      "inode": 4755197,
+      "mode": "0o644",
+      "mtime_ns": "1797226983138848282",
+      "sha256": "c1b8e6882cd6518e65b19b045383fd1613aa34e4d28ea8f8b0231710855265e5",
+      "uid": 1001
+    },
+    "Scripts/SDK/update_project.py": {
+      "allocatedBytes": 45056,
+      "bytes": 43612,
+      "ctime_ns": "1797226983139025815",
+      "dev": 66305,
+      "gid": 1001,
+      "git": "47db0d76467d53c62b8ba96d6d4decc3f5aeaf03",
+      "inode": 4755205,
+      "mode": "0o644",
+      "mtime_ns": "1797226983139025815",
+      "sha256": "c526b8a168a34d6ee0ee730ff64f373f97e0659f97952d3d9be0f5502dc2d56c",
+      "uid": 1001
+    }
+  },
+  "sourceCheckpoints": [
+    {
+      "at": "2026-12-14T05:43:13.866601+00:00",
+      "immutableCount": 14,
+      "label": "before-original-seventeen",
+      "outputs": {},
+      "permittedWrites": [],
+      "record": {
+        "bytes": 5072,
+        "git": "c579c269228e022c56d2202dee828a254664eea3",
+        "sha256": "78b05afa3f19659c4494c87fc6b5884032d61ffc14b626d350b8bba78c5f6b47"
+      },
+      "selectedCount": 14
+    },
+    {
+      "at": "2026-12-14T05:43:21.736422+00:00",
+      "immutableCount": 14,
+      "label": "after-original-seventeen",
+      "outputs": {},
+      "permittedWrites": [],
+      "record": {
+        "bytes": 5072,
+        "git": "c579c269228e022c56d2202dee828a254664eea3",
+        "sha256": "78b05afa3f19659c4494c87fc6b5884032d61ffc14b626d350b8bba78c5f6b47"
+      },
+      "selectedCount": 14
+    }
+  ],
+  "sourceCommit": "29210e76e578e9d6f75194ed558fe396950636f7",
+  "sourceTree": "b395a9918421b42699dcb37c117b53989afe9be8",
+  "started": "2026-12-14T05:43:05.314952+00:00",
+  "status": "HOSTED_ORIGINAL_SHARE17_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+  "subreaperVerified": true,
+  "temporaryEvidenceAfter": {
+    "deletedByController": false,
+    "entries": [],
+    "linksFollowed": false
+  },
+  "temporaryEvidenceAfterOriginal": {
+    "deletedByController": false,
+    "entries": [],
+    "linksFollowed": false
+  },
+  "terminalBudgetWithReceiptReservePassed": true,
+  "toolsAfter": [
+    {
+      "bytes": 17744,
+      "ctime_ns": "1797226969923917856",
+      "dev": 66305,
+      "gid": 1001,
+      "inode": 4736133,
+      "mode": "0o755",
+      "mtime_ns": "1797226969542258160",
+      "path": "/opt/hostedtoolcache/Python/3.12.3/x64/bin/python3",
+      "resolved": "/opt/hostedtoolcache/Python/3.12.3/x64/bin/python3.12",
+      "sha256": "2ce74da59bd24c1301a77e90b94abfe52bc14d54c0f79f565665b5a59d62734b",
+      "uid": 1001
+    },
+    {
+      "bytes": 4640384,
+      "ctime_ns": "1795987798823589446",
+      "dev": 66305,
+      "gid": 0,
+      "inode": 94569,
+      "mode": "0o755",
+      "mtime_ns": "1794354549000000000",
+      "path": "/usr/bin/git",
+      "resolved": "/usr/bin/git",
+      "sha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+      "uid": 0
+    }
+  ],
+  "toolsBefore": [
+    {
+      "bytes": 17744,
+      "ctime_ns": "1797226969923917856",
+      "dev": 66305,
+      "gid": 1001,
+      "inode": 4736133,
+      "mode": "0o755",
+      "mtime_ns": "1797226969542258160",
+      "path": "/opt/hostedtoolcache/Python/3.12.3/x64/bin/python3",
+      "resolved": "/opt/hostedtoolcache/Python/3.12.3/x64/bin/python3.12",
+      "sha256": "2ce74da59bd24c1301a77e90b94abfe52bc14d54c0f79f565665b5a59d62734b",
+      "uid": 1001
+    },
+    {
+      "bytes": 4640384,
+      "ctime_ns": "1795987798823589446",
+      "dev": 66305,
+      "gid": 0,
+      "inode": 94569,
+      "mode": "0o755",
+      "mtime_ns": "1794354549000000000",
+      "path": "/usr/bin/git",
+      "resolved": "/usr/bin/git",
+      "sha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+      "uid": 0
+    }
+  ],
+  "uid": 1001,
+  "workflowCommit": "b4a8a2490f9ddb64a6cb2d7a1e6f14ab4a15d9a8",
+  "workflowRef": "davidpovarsky/hanlin-ai/.github/workflows/build-ios26-unsigned-ipa.yml@refs/heads/proposal/original-miniapp-audit-20261213-3be487f3"
+}

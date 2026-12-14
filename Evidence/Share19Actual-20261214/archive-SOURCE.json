@@ -1,0 +1,162 @@
+{
+  "schema": "root-original-share22-archive-fixed-binding-source.v1",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "status": "SOURCE_ONLY_PAYLOAD_NOT_READ",
+  "operative": {
+    "git": "347b78897db4702faacf6d0c8c58dc3088d35e58",
+    "bytes": 2523,
+    "sha256": "ccf071e34d0827711e781d34df0e3cfc300f2805bfa1a1733f58f9e40dfa248c"
+  },
+  "original": {
+    "operative": {
+      "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+      "bytes": 2523,
+      "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+    },
+    "source": {
+      "git": "335d612074d6cfc192b4b57e009b4afd0de9b8b4",
+      "bytes": 20239,
+      "sha256": "4cf91ead60c7820789ceb089b3bbc894bb6bc6a9d2105fa068c428bf26795e64"
+    },
+    "author": "5820c0e5b5fbde81b02d062bae2ac964d37d62d8",
+    "independentSourcePeer": "a5bc890d34f8ab283b3410bb3e2b14e1c3390ebd",
+    "historicalActualArtifact": 16713864664,
+    "historicalAcceptanceTransferred": false
+  },
+  "fixed": {
+    "run": 49221462347,
+    "job": 151423829122,
+    "attempt": 1,
+    "driver": "b4a8a2490f9ddb64a6cb2d7a1e6f14ab4a15d9a8",
+    "workflow": "bac69803ede916a5d1883881bf35a85412dd58e4",
+    "product": "29210e76e578e9d6f75194ed558fe396950636f7",
+    "artifact": 16721330621,
+    "zipBytes": 1656318,
+    "zipSHA256": "67603ed1baff7da8eb6a535e33146230a1261e3cbb923940570a06229051be15",
+    "reportedMembers": 22
+  },
+  "terminalAuthorities": {
+    "artifacts": {
+      "git": "13868b7ef6168f5dbfc66a13eb65a780fc119d52",
+      "bytes": 789,
+      "sha256": "43c2060f6024b5bfe4380635b62905460141a7ae50cb1375e2e3e4dac887dc33"
+    },
+    "fullLog": {
+      "git": "519866a0775481663bd3370dfcb029b41458bbf2",
+      "bytes": 83861,
+      "sha256": "ea01b7773fbd6ce5e4e6e084d9ef3dbdba54fdaeea4cd65e2edd34426644b42e"
+    },
+    "fullRun": "aa3dae7da895353f258e6b101a9a217dd50b0fdd",
+    "fullJobs": "a7daee327c0de396f3515e8ed353bb8bd9896423",
+    "sourcePeer": "PENDING_P"
+  },
+  "mechanics": {
+    "groups": [
+      {
+        "before": "assert D[\"artifactID\"]==16713864664",
+        "after": "assert D[\"artifactID\"]==16721330621",
+        "offset": 413,
+        "wholeBefore": {
+          "git": "fb5978fcf3c7c3712db61f6b67bd2273ee654330",
+          "bytes": 2523,
+          "sha256": "46f43f23250a6bd8995617f25535deaf29d753c949b77bc34722501f1fc56a7d"
+        },
+        "wholeAfter": {
+          "git": "e23e088c991b54a87e06eed63a2253ddf6c129bb",
+          "bytes": 2523,
+          "sha256": "d347c521bd031da7986791fc24bf2a23c5175980229db00aa42a1f6449372da0"
+        }
+      },
+      {
+        "before": "assert len(payload)==1650449",
+        "after": "assert len(payload)==1656318",
+        "offset": 759,
+        "wholeBefore": {
+          "git": "e23e088c991b54a87e06eed63a2253ddf6c129bb",
+          "bytes": 2523,
+          "sha256": "d347c521bd031da7986791fc24bf2a23c5175980229db00aa42a1f6449372da0"
+        },
+        "wholeAfter": {
+          "git": "1caa5579b0618c9e2ccecc989aa0e7d493d18401",
+          "bytes": 2523,
+          "sha256": "2277be8768da5fa481789b69ac6f47cb707c811df92a59284cfabb74e7de7e90"
+        }
+      },
+      {
+        "before": "assert hashlib.sha256(payload).hexdigest()==\"d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5\"",
+        "after": "assert hashlib.sha256(payload).hexdigest()==\"67603ed1baff7da8eb6a535e33146230a1261e3cbb923940570a06229051be15\"",
+        "offset": 788,
+        "wholeBefore": {
+          "git": "1caa5579b0618c9e2ccecc989aa0e7d493d18401",
+          "bytes": 2523,
+          "sha256": "2277be8768da5fa481789b69ac6f47cb707c811df92a59284cfabb74e7de7e90"
+        },
+        "wholeAfter": {
+          "git": "347b78897db4702faacf6d0c8c58dc3088d35e58",
+          "bytes": 2523,
+          "sha256": "ccf071e34d0827711e781d34df0e3cfc300f2805bfa1a1733f58f9e40dfa248c"
+        }
+      }
+    ],
+    "patch": "--- a/original-share-artifact-publisher.py\n+++ b/original-share-artifact-publisher.py\n@@ -4,15 +4,15 @@\n m={k:int(v.split()[0])*1024 for k,v in (line.split(\":\",1) for line in open(\"/proc/meminfo\"))}\n v=os.statvfs(\"/mnt/development\")\n assert m[\"MemAvailable\"]>=6*1024**3 and v.f_bavail*v.f_frsize>=4*1024**3,\"Original conservative artifact transport resource floors\"\n-assert D[\"artifactID\"]==16713864664\n+assert D[\"artifactID\"]==16721330621\n assert urllib.parse.urlparse(D[\"url\"]).scheme==\"https\"\n g=\"/usr/bin/gh\"\n b=open(g,\"rb\").read()\n assert len(b)==41373856 and hashlib.sha256(b).hexdigest()==\"8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb\"\n del b\n with urllib.request.urlopen(D[\"url\"],timeout=20) as r: payload=r.read(4*1024*1024+1)\n-assert len(payload)==1650449\n+assert len(payload)==1656318\n-assert hashlib.sha256(payload).hexdigest()==\"d2740f35ab41fe4f7c683232343c35bbe6b56d2e2d8f168b2f6e14f2eae508f5\"\n+assert hashlib.sha256(payload).hexdigest()==\"67603ed1baff7da8eb6a535e33146230a1261e3cbb923940570a06229051be15\"\n z=zipfile.ZipFile(io.BytesIO(payload))\n rows=z.infolist()\n assert len(rows)==22 and len({x.filename for x in rows})==22\n",
+    "patchPin": {
+      "git": "f40b43e05fb8c109157959b5bfa372a0ceba4812",
+      "bytes": 1161,
+      "sha256": "6ecdb68f9061bba57a70cbd9470a0d3f7b28320e1e80204cda7b07cdd7aeacf5"
+    },
+    "hunks": 1,
+    "changedLines": [
+      7,
+      14,
+      15
+    ],
+    "unchangedLines": 31,
+    "unchangedBytes": 2347,
+    "forwardReverse": true
+  },
+  "unchangedContract": {
+    "freshRAMBytes": 6442450944,
+    "freshDiskBytes": 4294967296,
+    "diskRoot": "/mnt/development",
+    "httpsURL": true,
+    "pinnedGHBytes": 41373856,
+    "pinnedGHSHA256": "8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb",
+    "payloadReadBytes": 4194305,
+    "wholeExpandedBytes": 33554432,
+    "perMemberBytes": 8388608,
+    "GETTimeoutSeconds": 20,
+    "perPOSTTimeoutSeconds": 15,
+    "elapsedBeforeEachMemberSeconds": 100,
+    "independentWholeOperationWatchdog": false,
+    "automaticRetry": false,
+    "sourceExtraction": false,
+    "bodyExecution": false,
+    "eachWholeMemberGitSHA256Bytes": true,
+    "memberPublicationRepository": "davidpovarsky/hanlin-ai",
+    "exactUniqueNonDirectoryNonSymlinkMembers": 22,
+    "externalTypePrecision": "The original code excludes directory entries and symlink mode. It does not explicitly exclude every other external mode type; no entry is extracted."
+  },
+  "actual": {
+    "URLAcquired": false,
+    "payloadGETs": 0,
+    "archiveCRCAndBodies": "NOT_READ",
+    "reported19": "CONSOLE_ONLY_PENDING_ARCHIVE",
+    "native": "NOT_RUN"
+  },
+  "limits": [
+    "Only three literal data operands changed. No semantic/limit/oracle change.",
+    "Do not widen guards or truncate unexpected content; retain actual failure.",
+    "Uploader count and ZIP metadata do not prove current22 member contents or expanded fit.",
+    "The existing 100-second pre-member check is not a separate whole-operation watchdog.",
+    "Root owns one URL materialization and one actual payloadGET after independent source review and fresh entry floors."
+  ],
+  "metadataAmendment": {
+    "original": {
+      "git": "ef9ff9eb55bc74d134fdcf27eeefb758506e54b6",
+      "bytes": 6878,
+      "sha256": "561984999f250ff8e94f5dee81f56b02182a724f2ad9d5e42a8360b75f30ce15"
+    },
+    "reason": "Replace an overbroad regular-member label with the exact existing code predicates; operative and all limits unchanged."
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "hanlin-original-share-qa44-preparation-author-v1",
+  "author": "miniapps_share",
+  "status": "SEALED_SOURCE_ONLY_TWO_FILES_NINETEEN_METHODS_NOT_RUN",
+  "source": {
+    "git": "e7ac3e6d33b71bc723644ec60a4cf9c6b45223d8",
+    "bytes": 31602,
+    "sha256": "4cc666c5186a7c5590ef51c0cb9903ef0cf1689225e7d92882a4fb5328f0ff94"
+  },
+  "actualReceivingCommit": "4e228a82a4f146c64512c54d36f506661e8f0b3d",
+  "actualReceivingTree": "cce476f51cb9d0857baf3c28274d7e641d795b13",
+  "computedOnlyTwoSourceRoot": "308523ff6c86fa98cc6811a05916edc1fa4c7c28",
+  "computedTreeCreated": false,
+  "fixedOperatives": [
+    {
+      "role": "adapter",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03",
+      "bytes": 19002,
+      "sha256": "fe4de0f0829ae6da4fa5e0af6e1966a707b678b9df25db2f7a90bf6a4cf8a439",
+      "fullBodyFreshlyRefetched": true
+    },
+    {
+      "role": "fixture",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d",
+      "bytes": 90912,
+      "sha256": "c1b8e6882cd6518e65b19b045383fd1613aa34e4d28ea8f8b0231710855265e5",
+      "fullBodyFreshlyRefetched": true
+    }
+  ],
+  "allPayloads": [
+    {
+      "role": "adapter",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "1fddbd140e04810d98bc83ecb56a4bcce73bbb03",
+      "bytes": 19002,
+      "sha256": "fe4de0f0829ae6da4fa5e0af6e1966a707b678b9df25db2f7a90bf6a4cf8a439",
+      "fullBodyFreshlyRefetched": true
+    },
+    {
+      "role": "fixture",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "0b9ed6491cfd3ffc4f6ea8d5217b1b4f05f64f7d",
+      "bytes": 90912,
+      "sha256": "c1b8e6882cd6518e65b19b045383fd1613aa34e4d28ea8f8b0231710855265e5",
+      "fullBodyFreshlyRefetched": true
+    },
+    {
+      "role": "mechanics",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "e1f54c22daf32ca6dbdc18b92bd1ed003e048e23",
+      "bytes": 104534,
+      "sha256": "155eef583777f7eb2110252617071ba37c8e13da4b2a9763a41ce6d058854b58",
+      "fullBodyFreshlyRefetched": true
+    },
+    {
+      "role": "patch",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "0a5399098b2c6a15d35176a708c4a57a129ee39e",
+      "bytes": 14611,
+      "sha256": "c688611defc9d86b2fae0f2aa382d1093cbceb3a7c4587e27a6e723255df6e78",
+      "fullBodyFreshlyRefetched": true
+    },
+    {
+      "role": "source",
+      "repository": "davidpovarsky/hanlin-ai",
+      "git": "e7ac3e6d33b71bc723644ec60a4cf9c6b45223d8",
+      "bytes": 31602,
+      "sha256": "4cc666c5186a7c5590ef51c0cb9903ef0cf1689225e7d92882a4fb5328f0ff94",
+      "fullBodyFreshlyRefetched": true
+    }
+  ],
+  "payloadCount": 5,
+  "totalPayloadBytes": 260661,
+  "membershipIncludingThisAuthor": 6,
+  "verification": {
+    "fullFreshReadbackOfAllFivePayloads": true,
+    "fullEightGroupForwardAndReverse": true,
+    "strictSevenHunkForwardAndReverse": true,
+    "originalFourAdapterHelpersWholeExact": true,
+    "originalFullFixtureRestoredByOnlyTwoInsertionDeletions": true,
+    "original17MethodsAnd171SourceAssertionSitesPreserved": true,
+    "proposed19MethodsAnd199SourceAssertionSites": true,
+    "exactSevenGenuineQA44FixtureBodies": true,
+    "nineTreePairsRestoreActualReceivingRoot": true,
+    "evidenceSubtreePreserved": "ccb10913f0a1b7215cf1dc0b5d5ea427918b4f29"
+  },
+  "ownership": "Exact Main/Core/Root/Source/Presentation no-overlap dispositions are recorded in SOURCE. They are scope coordination, not execution or Main adoption.",
+  "sourcePeer": "PENDING",
+  "subsequentControllerPlan": "Separate data-only plan, not an included controller mutation.",
+  "actual": {
+    "pythonSyntax": "NOT_RUN",
+    "fullNineteen": "NOT_RUN",
+    "preparation": "NOT_RUN",
+    "generators": "NOT_RUN",
+    "nativeShareEleven": "NOT_RUN",
+    "hostActions": 0,
+    "refMutations": 0,
+    "testReruns": 0
+  },
+  "historicalActualSeventeen": {
+    "peer": "f4aba8e93e733a699609ccd9b7b8b2e906daafc6",
+    "unchanged": true
+  },
+  "noPendingAuthorCorrection": true
+}
