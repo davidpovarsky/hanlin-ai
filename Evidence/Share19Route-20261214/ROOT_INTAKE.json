@@ -1,0 +1,96 @@
+{
+  "schema": "root-share19-route-source-and-actual-syntax-intake.v1",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "product": {
+    "commit": "29210e76e578e9d6f75194ed558fe396950636f7",
+    "tree": "b395a9918421b42699dcb37c117b53989afe9be8",
+    "pr": 89
+  },
+  "receiving": {
+    "pr": 74,
+    "branch": "proposal/original-miniapp-audit-20261213-3be487f3",
+    "frozenHead": "9f6a01f30e58d8282b3105c64d28a45ecd91f537"
+  },
+  "sourcePeer": {
+    "git": "8a572f05f25ea91c8d8f8e649b448fc3665454ab",
+    "bytes": 22716,
+    "sha256": "452501ff32c7fc6f24a22f15674d32b40326909de9c9966132686b995b3118b8"
+  },
+  "strictRootWholeForwardReverse": [
+    {
+      "role": "input",
+      "hunks": 14,
+      "added": 133,
+      "removed": 37,
+      "forwardReverse": true
+    },
+    {
+      "role": "controller",
+      "hunks": 4,
+      "added": 12,
+      "removed": 12,
+      "forwardReverse": true
+    },
+    {
+      "role": "workflow",
+      "hunks": 7,
+      "added": 15,
+      "removed": 15,
+      "forwardReverse": true
+    }
+  ],
+  "fixedGroups": {
+    "input": 30,
+    "controller": 12,
+    "workflow": 15,
+    "total": 57
+  },
+  "sourceChange": "Only fixed source/input identities, nineteen exact outcomes and truthful labels; all original controller limits, original command and existing legacy selector preserved.",
+  "astSourceReview": {
+    "sourceOnly": true,
+    "fullSourceReviewed": true,
+    "literalAndStrictForwardReverse": true,
+    "unchangedBytes": 7283,
+    "independentPeer": {
+      "git": "34d08a403cd78aefe0684b3931a3e0982599e944",
+      "bytes": 21420,
+      "sha256": "192e519b016cd6da5f3ef3cc16eed27124be48961548203f8b4221f3587ecfcb"
+    }
+  },
+  "astOperative": {
+    "git": "463a7925c0b712f086cf370acbbe5c157e8b734f",
+    "bytes": 7531,
+    "sha256": "e43c9ab6f8fc658e9676a4dcea226fa6fb222c748c3ea8206399323b02c5bf7f"
+  },
+  "astStdout": {
+    "git": "afbe6c57de277a9b7f009ef246cd6f18fa4c1135",
+    "bytes": 2530,
+    "sha256": "3614022939d1a9afe7e765d6199780fb8ea638ba8b877f5dae85d48079451045"
+  },
+  "astProvider": {
+    "git": "c5b216dc416569eb4309757067e5cda0a738b2a4",
+    "bytes": 3088,
+    "sha256": "2cf208f234a4ba19ac89c0f08a3d63cb832c1ffb9ca6d575569253b2b2266101"
+  },
+  "actualSyntax": {
+    "time": "2026-12-14T05:31:22.217810Z",
+    "providerReturn": 0,
+    "seconds": 1.48,
+    "status": "PASS_SYNTAX_ONLY",
+    "bodyExecuted": false,
+    "ram": 8924422144,
+    "disk": 26628669440
+  },
+  "notRun": [
+    "19 original methods",
+    "Share native11",
+    "physical iPhone/iPad",
+    "Shortcuts Share roundtrip",
+    "signing/release"
+  ],
+  "legacyAccepted17": {
+    "source": "e74879a39226efa0771d54d2549c259b98c284a9",
+    "run": 49205057149,
+    "transferTo19": false
+  }
+}
