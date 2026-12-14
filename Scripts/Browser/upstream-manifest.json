@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "playwright": {
+    "package": "playwright-core",
+    "version": "1.66.0-alpha-2026-12-10",
+    "registryTarball": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0-alpha-2026-12-10.tgz",
+    "integrity": "sha512-JnQGegGauejK4UDCnAP1R9VtT9Mh5Rwl9g9G1DSyAk9Q/s+eAu9I2H70NHFZJBc8Hrhy+LbDcjjJcCI97FqJEg==",
+    "integrityVerified": true,
+    "archiveBytes": 3275941,
+    "unpackedBytes": 14151147,
+    "license": "Apache-2.0",
+    "licenseSHA256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb",
+    "noticeSHA256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+  },
+  "chromium": {
+    "revision": "1259",
+    "version": "160.0.8195.19",
+    "linuxCachedExecutableSHA256": "eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9",
+    "linuxArchiveIntegrity": "NOT_VERIFIED",
+    "macArm64Archive": {
+      "requestedURL": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/mac-arm64/chrome-mac-arm64.zip",
+      "finalURL": "https://storage.googleapis.com/chrome-for-testing-public/160.0.8195.19/mac-arm64/chrome-mac-arm64.zip",
+      "bytes": 201738660,
+      "sha256": "37691c711e0ed456563003c0cb073508ad9785b5f79b2485c0a83c0df98e0a0b",
+      "md5": "471bd418e12663be0d98ad60ab35cf13",
+      "sha512Base64": "/6NtkwsLMlIzcE/3mANoVa9b7Dgaug/PpwT1F+ONb63RvNV9+fdQJ03mPkbJa9xEhND4sQAGHsIC1vSOARqkwQ==",
+      "unpackedBytes": 393063362,
+      "entries": 642,
+      "symlinks": 5,
+      "upstreamMD5Verified": true
+    },
+    "macAppSignature": {
+      "command": "codesign --verify --deep --strict --verbose=2",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app: code has no resources but signature indicates they must be present\n"
+    },
+    "distributionAcceptance": "OPEN",
+    "notices": "Exact binary/third-party notices remain required before redistribution"
+  },
+  "source": {
+    "productParent": "3ef963d26b718128738a3d13817b4ca29a5dcf74",
+    "browserContractCommit": "acd21025e56c6404302dbb18df561605a6c97e06",
+    "browserContractBlob": "9c649a557729a6e724ae34321ff1747672f378fc",
+    "originalCoreTestCommit": "0abf247fceaa912123e13f018536ed7ee1fefabe"
+  }
+}
