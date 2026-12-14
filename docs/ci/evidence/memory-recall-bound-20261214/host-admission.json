@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "cmd": [
+        "hostname"
+      ],
+      "out": "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+    },
+    {
+      "cmd": [
+        "id",
+        "-u"
+      ],
+      "out": "501"
+    },
+    {
+      "cmd": [
+        "uname",
+        "-m"
+      ],
+      "out": "arm64"
+    },
+    {
+      "cmd": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "out": "17179869184"
+    },
+    {
+      "cmd": [
+        "sysctl",
+        "-n",
+        "hw.ncpu"
+      ],
+      "out": "10"
+    },
+    {
+      "cmd": [
+        "sw_vers"
+      ],
+      "out": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428"
+    },
+    {
+      "cmd": [
+        "xcodebuild",
+        "-version"
+      ],
+      "out": "Xcode 27.0\nBuild version 27A266a"
+    },
+    {
+      "cmd": [
+        "swiftc",
+        "--version"
+      ],
+      "out": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+    },
+    {
+      "cmd": [
+        "vm_stat"
+      ],
+      "out": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    40587.\nPages active:                                 240422.\nPages inactive:                               222407.\nPages speculative:                             17134.\nPages throttled:                                   0.\nPages wired down:                             279226.\nPages purgeable:                                3203.\n\"Translation faults\":                    12258244128.\nPages copy-on-write:                       501507826.\nPages zero filled:                        7144375903.\nPages reactivated:                         327842086.\nPages purged:                               23642451.\nFile-backed pages:                            267172.\nAnonymous pages:                              212791.\nPages stored in compressor:                   663426.\nPages occupied by compressor:                 215272.\nDecompressions:                            271124705.\nCompressions:                              406363892.\nPageins:                                   967570018.\nPageouts:                                     916266.\nSwapins:                                      854554.\nSwapouts:                                    1204879."
+    },
+    {
+      "cmd": [
+        "uptime"
+      ],
+      "out": "18:39  up 4 days,  1:23, 2 users, load averages: 76.11 69.20 35.27"
+    }
+  ],
+  "disk": {
+    "free": 27235569664,
+    "total": 494384795648,
+    "used": 467149225984
+  }
+}
