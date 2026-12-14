@@ -1,0 +1,24 @@
+test_unavailable_revision_preserves_installed_profile_and_sources (test_install_index_flags.SDKIndexFlagTests.test_unavailable_revision_preserves_installed_profile_and_sources) ... FAIL
+test_preparation_fetches_new_revision_then_resets_owned_profile (test_install_index_flags.SDKIndexFlagTests.test_preparation_fetches_new_revision_then_resets_owned_profile) ... ok
+
+======================================================================
+FAIL: test_unavailable_revision_preserves_installed_profile_and_sources (test_install_index_flags.SDKIndexFlagTests.test_unavailable_revision_preserves_installed_profile_and_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-matan-v5-4b467/Scripts/SDK/tests/test_install_index_flags.py", line 154, in test_unavailable_revision_preserves_installed_profile_and_sources
+    self.assertEqual(self.git("ls-files", "-v"), flags)
+AssertionError: 'H .g[40 chars]ift\nS Sources/Original/Value.swift\nH docs/ag[33 chars]json' != 'H .g[40 chars]ift\nH Sources/Original/Value.swift\nH docs/ag[33 chars]json'
+  H .gitattributes
+  H .gitignore
+  H Package.swift
+- S Sources/Original/Value.swift
+? ^
++ H Sources/Original/Value.swift
+? ^
+  H docs/agent-sdk/unified-package-manifest.json
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.359s
+
+FAILED (failures=1)
