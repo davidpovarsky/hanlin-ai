@@ -126,6 +126,25 @@ def extract_regular_zip(archive, target, expected_root=None):
     return {'members': len(members), 'expandedBytes': sum(m.file_size for m in members)}
 
 
+def _stop_owned_process(process):
+    """Stop only the child group created by invoke and confirm its direct reap."""
+    if process.poll() is not None:
+        return
+    try:
+        os.killpg(process.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        # The owned group may exit between poll and signal. Still reap the child.
+        pass
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.wait(timeout=5)
+
+
 def invoke(work, name, command, timeout, cwd=None, required=True):
     receipts = work / 'receipts'
     receipts.mkdir(parents=True, exist_ok=True)
@@ -142,26 +161,17 @@ def invoke(work, name, command, timeout, cwd=None, required=True):
                              start_new_session=True)
         record['ownedPID'] = p.pid
         record['ownedProcessGroup'] = p.pid
-        save(receipts / (name + '-running.json'), record)
         try:
+            # Receipt persistence can fail or be interrupted after Popen.
+            # Ownership begins at launch, so those failures must also drain it.
+            save(receipts / (name + '-running.json'), record)
             p.wait(timeout=timeout)
             record['timedOut'] = False
         except subprocess.TimeoutExpired:
             record['timedOut'] = True
-            os.killpg(p.pid, signal.SIGTERM)
-            try:
-                p.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(p.pid, signal.SIGKILL)
-                p.wait(timeout=5)
+            _stop_owned_process(p)
         except BaseException:
-            if p.poll() is None:
-                os.killpg(p.pid, signal.SIGTERM)
-                try:
-                    p.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    os.killpg(p.pid, signal.SIGKILL)
-                    p.wait(timeout=5)
+            _stop_owned_process(p)
             raise
     record.update(finishedAt=utc(), seconds=time.monotonic() - started, exitCode=p.returncode,
                   stdoutSHA256=sha(stdout), stderrSHA256=sha(stderr),

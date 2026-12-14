@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "scope": "Original coexistence Python invoke lifecycle; no native engine, Simulator or HOLD task execution",
+  "parent": "48089bc5e98065f0c9368df5976d5ea2a57ec097",
+  "reporter": {
+    "name": "Eyal",
+    "agent": "agent-085fc530b6e644f683eb74cd72ee417b",
+    "run": "chat-6811b48b16eb4a8382efd33a66dd133a",
+    "conversation": "conv-4b467304f2a443edb800c531ec62f34a"
+  },
+  "problem": "The running receipt was saved outside invoke's cleanup guard after Popen. Receipt write failure or interruption left the owned child alive. ProcessLookupError during a normal exit/signalling race also replaced the timeout receipt.",
+  "change": "Move receipt persistence inside the existing guard; stop and directly reap the owned process with bounded TERM/KILL, accepting an already-exited group only after direct child reaping.",
+  "files": [
+    "Scripts/Runtime/linux-poc/coexistence/run_coexistence.py",
+    "Scripts/Runtime/linux-poc/coexistence/test_process_lifecycle.py"
+  ],
+  "host": {
+    "id": "host_d9371d7904a92eba",
+    "name": "development-server",
+    "environment": "GCP Linux; Python3.12.3"
+  },
+  "baseline": {
+    "startUTC": "2026-12-14T16:58:00.106827+00:00",
+    "endUTC": "2026-12-14T16:58:00.527723+00:00",
+    "seconds": 0.42089149699313566,
+    "parent": "48089bc5e98065f0c9368df5976d5ea2a57ec097",
+    "sourceSHA256": "28efcb42aed4e57e9f211ec122df4b9bc2f57558ba5f182707733008ac9364ad",
+    "testSHA256": "2cb01658742788c331093dd502a6fc9412ce513b85825545411e00716c7286e5",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "command": [
+      "python3",
+      "test_process_lifecycle.py"
+    ],
+    "exit": 1,
+    "stdout": "{\"ownedChildren\": [{\"case\": \"controlled-exit-race\", \"finalReturnCode\": -15, \"harnessCleanupRequired\": false, \"pid\": 1879854, \"returnCodeAfterInvoke\": -15}, {\"case\": \"OSError\", \"finalReturnCode\": -9, \"harnessCleanupRequired\": true, \"pid\": 1879855, \"returnCodeAfterInvoke\": null}, {\"case\": \"KeyboardInterrupt\", \"finalReturnCode\": -9, \"harnessCleanupRequired\": true, \"pid\": 1879856, \"returnCodeAfterInvoke\": null}, {\"case\": \"success\", \"finalReturnCode\": 0, \"harnessCleanupRequired\": false, \"pid\": 1879857, \"returnCodeAfterInvoke\": 0}, {\"case\": \"timeout\", \"finalReturnCode\": -15, \"harnessCleanupRequired\": false, \"pid\": 1879858, \"returnCodeAfterInvoke\": -15}]}\n",
+    "stderr": "test_child_exit_during_termination_preserves_the_timeout_receipt (__main__.ProcessLifecycleTests.test_child_exit_during_termination_preserves_the_timeout_receipt) ... ERROR\ntest_receipt_write_failure_reaps_the_owned_child (__main__.ProcessLifecycleTests.test_receipt_write_failure_reaps_the_owned_child) ... \n  test_receipt_write_failure_reaps_the_owned_child (__main__.ProcessLifecycleTests.test_receipt_write_failure_reaps_the_owned_child) (failure='OSError') ... FAIL\n  test_receipt_write_failure_reaps_the_owned_child (__main__.ProcessLifecycleTests.test_receipt_write_failure_reaps_the_owned_child) (failure='KeyboardInterrupt') ... FAIL\ntest_successful_owned_command_keeps_exact_output_and_identity (__main__.ProcessLifecycleTests.test_successful_owned_command_keeps_exact_output_and_identity) ... ok\ntest_timeout_reaps_the_owned_child_and_retains_failure (__main__.ProcessLifecycleTests.test_timeout_reaps_the_owned_child_and_retains_failure) ... ok\n\n======================================================================\nERROR: test_child_exit_during_termination_preserves_the_timeout_receipt (__main__.ProcessLifecycleTests.test_child_exit_during_termination_preserves_the_timeout_receipt)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/linux-lifecycle/baseline/run_coexistence.py\", line 147, in invoke\n    p.wait(timeout=timeout)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1264, in wait\n    return self._wait(timeout=timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2045, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['/usr/bin/python3', '-c', 'import time; time.sleep(30)']' timed out after 0.05 seconds\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/linux-lifecycle/baseline/test_process_lifecycle.py\", line 96, in test_child_exit_during_termination_preserves_the_timeout_receipt\n    probe.invoke(work, 'exit-race',\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/linux-lifecycle/baseline/run_coexistence.py\", line 151, in invoke\n    os.killpg(p.pid, signal.SIGTERM)\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1134, in __call__\n    return self._mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1138, in _mock_call\n    return self._execute_mock_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/unittest/mock.py\", line 1199, in _execute_mock_call\n    result = effect(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/linux-lifecycle/baseline/test_process_lifecycle.py\", line 92, in exited_before_signal\n    raise ProcessLookupError('controlled already-exited child')\nProcessLookupError: controlled already-exited child\n\n======================================================================\nFAIL: test_receipt_write_failure_reaps_the_owned_child (__main__.ProcessLifecycleTests.test_receipt_write_failure_reaps_the_owned_child) (failure='OSError')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/linux-lifecycle/baseline/test_process_lifecycle.py\", line 56, in test_receipt_write_failure_reaps_the_owned_child\n    self.assertIsNotNone(children[0].poll(), 'invoke left its child running after receipt failure')\nAssertionError: unexpectedly None : invoke left its child running after receipt failure\n\n======================================================================\nFAIL: test_receipt_write_failure_reaps_the_owned_child (__main__.ProcessLifecycleTests.test_receipt_write_failure_reaps_the_owned_child) (failure='KeyboardInterrupt')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/linux-lifecycle/baseline/test_process_lifecycle.py\", line 56, in test_receipt_write_failure_reaps_the_owned_child\n    self.assertIsNotNone(children[0].poll(), 'invoke left its child running after receipt failure')\nAssertionError: unexpectedly None : invoke left its child running after receipt failure\n\n----------------------------------------------------------------------\nRan 4 tests in 0.172s\n\nFAILED (failures=2, errors=1)\n"
+  },
+  "candidate": {
+    "startUTC": "2026-12-14T16:58:30.883845+00:00",
+    "endUTC": "2026-12-14T16:58:31.207138+00:00",
+    "seconds": 0.32329658599337563,
+    "sourceSHA256": "faa8fdcaa84983dcafa7af5f6a081524baf2defe9487e205d2948d809abb047d",
+    "testSHA256": "2cb01658742788c331093dd502a6fc9412ce513b85825545411e00716c7286e5",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "command": [
+      "python3",
+      "test_process_lifecycle.py"
+    ],
+    "exit": 0,
+    "stdout": "{\"ownedChildren\": [{\"case\": \"controlled-exit-race\", \"finalReturnCode\": -15, \"harnessCleanupRequired\": false, \"pid\": 1880296, \"returnCodeAfterInvoke\": -15}, {\"case\": \"OSError\", \"finalReturnCode\": -15, \"harnessCleanupRequired\": false, \"pid\": 1880299, \"returnCodeAfterInvoke\": -15}, {\"case\": \"KeyboardInterrupt\", \"finalReturnCode\": -15, \"harnessCleanupRequired\": false, \"pid\": 1880300, \"returnCodeAfterInvoke\": -15}, {\"case\": \"success\", \"finalReturnCode\": 0, \"harnessCleanupRequired\": false, \"pid\": 1880301, \"returnCodeAfterInvoke\": 0}, {\"case\": \"timeout\", \"finalReturnCode\": -15, \"harnessCleanupRequired\": false, \"pid\": 1880302, \"returnCodeAfterInvoke\": -15}]}\n",
+    "stderr": "test_child_exit_during_termination_preserves_the_timeout_receipt (__main__.ProcessLifecycleTests.test_child_exit_during_termination_preserves_the_timeout_receipt) ... ok\ntest_receipt_write_failure_reaps_the_owned_child (__main__.ProcessLifecycleTests.test_receipt_write_failure_reaps_the_owned_child) ... ok\ntest_successful_owned_command_keeps_exact_output_and_identity (__main__.ProcessLifecycleTests.test_successful_owned_command_keeps_exact_output_and_identity) ... ok\ntest_timeout_reaps_the_owned_child_and_retains_failure (__main__.ProcessLifecycleTests.test_timeout_reaps_the_owned_child_and_retains_failure) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.152s\n\nOK\n"
+  },
+  "interpretation": {
+    "baselineMethodsRun": 4,
+    "baselinePassingMethods": 2,
+    "baselineSubtestFailures": 2,
+    "baselineErrors": 1,
+    "candidateMethodsPass": 4,
+    "candidateMethodsFail": 0,
+    "candidateErrors": 0,
+    "ownedChildrenPerRun": 5,
+    "baselineHarnessCleanup": 2,
+    "candidateHarnessCleanup": 0,
+    "allFixtureChildrenReaped": true,
+    "controlledSeams": [
+      "Running-receipt save raises OSError/KeyboardInterrupt",
+      "Exit before group signal is simulated; the actual finite owned child is terminated and reaped by the race fixture"
+    ],
+    "realChecks": [
+      "Five real child processes launched per run",
+      "Actual poll/wait return codes retained",
+      "Real timeout and successful-output control",
+      "Original output hash and direct child identity correlation"
+    ]
+  },
+  "preserved": [
+    "Original engines, package pins, resource budgets, timeout bounds, run_poc.py and all accepted native receipts",
+    "Original failure and raw traces",
+    "Existing destination/evidence overwrite refusal",
+    "Original G0/G1/G6 and physical/release gates remain OPEN"
+  ],
+  "reproduce": "python3 Scripts/Runtime/linux-poc/coexistence/test_process_lifecycle.py"
+}
