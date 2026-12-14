@@ -904,13 +904,25 @@ struct ChatViewBottom: View {
             || (showModelSuggestions && !filteredModels.isEmpty)
     }
 
+    private var usesCompactPanelEditor: Bool {
+        dynamicTypeSize.isAccessibilitySize && morphExpanded.wrappedValue && !inputExpanded
+    }
+
+    private var morphEditorNaturalHeight: CGFloat {
+        // Keep one full native line when the accessibility action page is open.
+        usesCompactPanelEditor
+            ? NativeMultilineTextEditor.minimumLineHeight(
+                surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
+            : compactEditorHeight
+    }
+
     private var morphLayout: HanlinMorphGeometry.Layout {
         HanlinMorphGeometry.layout(
             availableHeight: morphAvailableHeight,
             accessoryNaturalHeight: hasComposerAccessories
                 ? (measuredAttachmentPreviewHeight > 1 ? measuredAttachmentPreviewHeight : attachmentOverheadHeightEstimate) : 0,
             capabilitiesHeight: showsDetachedCapabilities && capabilitySideWidth == nil ? measuredCapabilitiesHeight : 0,
-            naturalEditorHeight: compactEditorHeight,
+            naturalEditorHeight: morphEditorNaturalHeight,
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: morphExpanded.wrappedValue,
             isEditorExpanded: inputExpanded,
@@ -1582,7 +1594,8 @@ struct ChatViewBottom: View {
     private var inputFieldSection: some View {
         let layout = morphLayout
         let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
-        let editorMaximum = inputExpanded ? layout.editorHeight : layout.editorMaximumHeight
+        let editorMaximum = inputExpanded || usesCompactPanelEditor
+            ? layout.editorHeight : layout.editorMaximumHeight
         let showsExpansionControl = !message.isEmpty
         #if targetEnvironment(simulator)
         let diagnosticLayout: [String: Double]?
@@ -1595,7 +1608,8 @@ struct ChatViewBottom: View {
                 "minimumLineHeight": Double(NativeMultilineTextEditor.minimumLineHeight(
                     surface: hostSurface, dynamicTypeSize: dynamicTypeSize)),
                 "capabilitiesHeight": Double(measuredCapabilitiesHeight),
-                "naturalEditorHeight": Double(compactEditorHeight),
+                "naturalEditorHeight": Double(morphEditorNaturalHeight),
+                "measuredCompactEditorHeight": Double(compactEditorHeight),
                 "editorHeight": Double(layout.editorHeight),
                 "editorMaximumHeight": Double(layout.editorMaximumHeight),
                 "nativeEditorMinimum": Double(editorMinimum),

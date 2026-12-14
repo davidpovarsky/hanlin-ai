@@ -139,6 +139,17 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         launcher.tap()
         let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
         waitUntilReachable(panel)
+        if category.isAccessibilityCategory {
+            let compact = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard let runtime = self.runtime(),
+                      let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
+                let fullLine = editor.fontLineHeight + editor.insetTop + editor.insetBottom
+                return editor.identity == editorIdentity && editor.frame.height >= fullLine - 2
+                    && editor.frame.height <= fullLine + 2
+            }, object: input)
+            XCTAssertEqual(XCTWaiter.wait(for: [compact], timeout: 15), .completed,
+                           "The open action page must keep one full native font line without a six-line draft consuming its viewport.")
+        }
         let panelReadback = try observed(input, category: category, swiftUICategory: swiftUICategory)
         XCTAssertEqual(panelReadback.editor.identity, editorIdentity,
                        "The original mounted editor must survive opening the original panel.")
@@ -148,6 +159,26 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         XCTAssertEqual(input.value as? String, draft)
         attach(panelReadback.runtime, name: "\(language)-\(swiftUICategory)-panel-runtime")
         capture("\(language)-\(swiftUICategory)-original-Morph-panel", isLandscape: false)
+
+        // Exercise a real action near the end of the original scroll content.
+        // An in-bounds outer panel and a reachable Close button are insufficient.
+        let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
+        tapCompleteRowInComposer(prompts)
+        let back = app.buttons["hanlin-general-subpage-back"].firstMatch
+        waitUntilReachable(back)
+        let detail = try observed(input, category: category, swiftUICategory: swiftUICategory)
+        XCTAssertEqual(detail.editor.identity, editorIdentity)
+        XCTAssertEqual(input.value as? String, draft)
+        capture("\(language)-\(swiftUICategory)-scrolled-Saved-Prompts", isLandscape: false)
+        back.tap()
+        XCTAssertTrue(back.waitForNonExistence(timeout: 10))
+        waitUntilReachable(panel)
+        let returned = try observed(input, category: category, swiftUICategory: swiftUICategory)
+        XCTAssertEqual(returned.editor.identity, editorIdentity,
+                       "Internal action navigation must retain the same original editor.")
+        XCTAssertEqual(input.value as? String, draft,
+                       "Scrolling, opening and returning from the original action must preserve the exact draft.")
+        capture("\(language)-\(swiftUICategory)-panel-home-after-scroll", isLandscape: false)
 
         let close = app.buttons["composer-toolbar-close"].firstMatch
         waitUntilReachable(close)
@@ -383,6 +414,33 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         }, object: keyboard)
         XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 10), .completed,
                        "A real visible software keyboard is required; hardware-only input is not acceptance.")
+    }
+
+    private func tapCompleteRowInComposer(_ element: XCUIElement) {
+        let viewport = app.scrollViews["hanlin-composer-page-scroll"].firstMatch
+        let window = app.windows.firstMatch
+        XCTAssertTrue(viewport.waitForExistence(timeout: 5))
+        for _ in 0..<10 {
+            let bounds = viewport.frame.intersection(window.frame)
+            XCTAssertFalse(bounds.isEmpty)
+            if element.exists {
+                let row = element.frame
+                if element.isEnabled, element.isHittable,
+                   bounds.insetBy(dx: -2, dy: -2).contains(row) {
+                    assertInside(row, window: bounds, name: "Complete original Saved Prompts action")
+                    element.tap()
+                    return
+                }
+                if row.midY < bounds.midY {
+                    viewport.swipeDown()
+                } else {
+                    viewport.swipeUp()
+                }
+            } else {
+                viewport.swipeUp()
+            }
+        }
+        XCTFail("Could not reach the complete original action: " + element.identifier)
     }
 
     private func waitUntilReachable(_ element: XCUIElement) {
