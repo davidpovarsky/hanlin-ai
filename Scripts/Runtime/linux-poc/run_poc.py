@@ -40,6 +40,34 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
+def stage_rootfs_archive(incoming, destination):
+    """Stage only the pinned rootfs, removing this call's partial file on failure."""
+    owned_destination = False
+    count = 0
+    try:
+        with destination.open("xb") as output:
+            owned_destination = True
+            while True:
+                # One extra byte distinguishes the exact pinned input from an
+                # oversized stream without writing anything beyond its bound.
+                chunk = incoming.read(min(64 * 1024, ROOTFS_BYTES - count + 1))
+                if not chunk:
+                    break
+                if len(chunk) > ROOTFS_BYTES - count:
+                    raise RuntimeError("Rootfs exceeds the audited upstream byte size")
+                output.write(chunk)
+                count += len(chunk)
+        actual_hash = digest(destination)
+        actual_size = destination.stat().st_size
+        if count != ROOTFS_BYTES or actual_size != ROOTFS_BYTES or actual_hash != ROOTFS_SHA256:
+            raise RuntimeError("Rootfs size or SHA256 differs from the audited upstream bytes")
+        return {"actual_sha256": actual_hash, "bytes": actual_size, "matches": True}
+    except BaseException:
+        if owned_destination:
+            destination.unlink(missing_ok=True)
+        raise
+
+
 def invoke(command, workspace, environment, timeout, stem, *, on_start=None):
     receipts = workspace / "receipts"
     started = utc_now()
@@ -347,17 +375,23 @@ def main():
         host[label] = {"command": command, "stdout": result.stdout, "stderr": result.stderr}
     write_json(receipts / "host-toolchain.json", host)
     rootfs = workspace / ROOTFS_NAME
-    if args.rootfs_archive:
-        shutil.copyfile(args.rootfs_archive.expanduser().resolve(), rootfs)
-    else:
-        request = urllib.request.Request(ROOTFS_URL, headers={"User-Agent": "Hanlin-Linux-Upstream-POC"})
-        with urllib.request.urlopen(request, timeout=60) as response, rootfs.open("xb") as output:
-            shutil.copyfileobj(response, output)
-    actual_hash = digest(rootfs)
-    actual_size = rootfs.stat().st_size
-    write_json(receipts / "rootfs.json", {"url": ROOTFS_URL, "expected_sha256": ROOTFS_SHA256, "actual_sha256": actual_hash, "bytes": actual_size, "signature_check_on_this_run": "not_run; audited detached-signature receipt in source evidence", "matches": actual_hash == ROOTFS_SHA256 and actual_size == ROOTFS_BYTES})
-    if actual_hash != ROOTFS_SHA256 or actual_size != ROOTFS_BYTES:
-        raise RuntimeError("Rootfs size or SHA256 differs from the audited upstream bytes")
+    rootfs_receipt = {"url": ROOTFS_URL, "expected_sha256": ROOTFS_SHA256,
+                      "expected_bytes": ROOTFS_BYTES, "actual_sha256": None,
+                      "bytes": None, "matches": False,
+                      "signature_check_on_this_run": "not_run; audited detached-signature receipt in source evidence"}
+    try:
+        if args.rootfs_archive:
+            with args.rootfs_archive.expanduser().resolve().open("rb") as incoming:
+                rootfs_receipt.update(stage_rootfs_archive(incoming, rootfs))
+        else:
+            request = urllib.request.Request(ROOTFS_URL, headers={"User-Agent": "Hanlin-Linux-Upstream-POC"})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                rootfs_receipt.update(stage_rootfs_archive(response, rootfs))
+    except BaseException as error:
+        rootfs_receipt["staging_error_type"] = type(error).__name__
+        raise
+    finally:
+        write_json(receipts / "rootfs.json", rootfs_receipt)
     fixture = workspace / "host-fixture"
     fixture.mkdir()
     (fixture / "allowed.txt").write_text("HANLIN_ALLOWED_FIXTURE\n")
