@@ -59,7 +59,7 @@ final class HanlinHostNativeUIMountTracker {
     private var generation = 0
     private var dismantled = false
     private var mounted: (configuration: HanlinHostNativeUIMountConfiguration, window: ObjectIdentifier)?
-    private var rejected: (resultID: UUID, error: HanlinHostError)?
+    private var rejected: (request: HanlinHostNativeUIRequest, error: HanlinHostError)?
 
     func update(_ configuration: HanlinHostNativeUIMountConfiguration, window: HanlinHostNativeUIWindow?) {
         guard !dismantled else { return }
@@ -74,7 +74,6 @@ final class HanlinHostNativeUIMountTracker {
 
     private func reconcile(_ configuration: HanlinHostNativeUIMountConfiguration,
                            window: HanlinHostNativeUIWindow?, generation expectedGeneration: Int) {
-        let resultID = configuration.request.invocation.resultID
         let identity = window.map(ObjectIdentifier.init)
         if let mounted, mounted.window != identity || !mounted.configuration.request.matches(configuration.request) {
             self.mounted = nil
@@ -108,8 +107,8 @@ final class HanlinHostNativeUIMountTracker {
             guard !dismantled, !Task.isCancelled, generation == expectedGeneration else { return }
             // Do not forward host error descriptions, which may contain sensitive context.
             let reason = (error as? HanlinHostError) ?? .denied
-            guard rejected?.resultID != resultID || rejected?.error != reason else { return }
-            rejected = (resultID, reason)
+            if let rejected, rejected.request.matches(configuration.request), rejected.error == reason { return }
+            rejected = (configuration.request, reason)
             configuration.onRejected(configuration.request, reason)
         }
     }

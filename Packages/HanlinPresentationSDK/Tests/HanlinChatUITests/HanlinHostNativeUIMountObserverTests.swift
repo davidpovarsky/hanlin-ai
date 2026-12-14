@@ -205,5 +205,39 @@ struct HanlinHostNativeUIMountObserverTests {
         _ = try HanlinHostNativeUIResult(request: inline, status: .completed, mount: f.receipts.last)
         tracker.dismantle()
     }
+
+    @Test func rejectionRebindsWhenPlacementChangesWithinOneCall() async throws {
+        let f = try Fixture(); defer { f.close() }
+        f.window.orderFrontRegardless()
+        try #require(f.window.isVisible)
+        f.allowed = false
+        let tracker = HanlinHostNativeUIMountTracker()
+        let original = f.configuration
+        tracker.update(original, window: f.window)
+        await drainMainActor()
+        tracker.update(original, window: f.window)
+        await drainMainActor()
+        #expect(f.rejections == [.denied])
+
+        let inline = try HanlinHostNativeUIRequest(invocation: f.request.invocation, tool: f.tool,
+                                                   placement: .inline, currentContext: f.context)
+        var rejectedPlacements: [HanlinHostNativeUIPlacement] = []
+        let changed = HanlinHostNativeUIMountConfiguration(request: inline,
+            currentContext: original.currentContext, isExpectedWindow: original.isExpectedWindow,
+            validateLiveAuthority: original.validateLiveAuthority,
+            onMounted: original.onMounted, onUnmounted: original.onUnmounted,
+            onRejected: { request, error in
+                rejectedPlacements.append(request.placement)
+                f.rejections.append(error)
+            })
+        tracker.update(changed, window: f.window)
+        await drainMainActor()
+        tracker.update(changed, window: f.window)
+        await drainMainActor()
+        #expect(f.receipts.isEmpty)
+        #expect(f.rejections == [.denied, .denied])
+        #expect(rejectedPlacements == [.inline])
+        tracker.dismantle()
+    }
 }
 #endif
