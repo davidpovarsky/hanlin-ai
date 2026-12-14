@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "HanlinAgentTestingUI", targets: ["HanlinAgentTestingUI"]),
         .library(name: "HanlinChatPresentation", targets: ["HanlinChatPresentation"]),
         .library(name: "HanlinA2UI", targets: ["HanlinA2UI"]),
+        .library(name: "HanlinTaskVisualizationUI", targets: ["HanlinTaskVisualizationUI"]),
         .library(name: "HanlinA2UIAgentPresentation", targets: ["HanlinA2UIAgentPresentation"]),
         .library(name: "HanlinMiniAppsUI", targets: ["HanlinMiniAppsUI"])
     ],
@@ -27,6 +28,8 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-markdown.git", exact: "0.7.3"),
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
+        .package(url: "https://github.com/davidpovarsky/task-visualization-kit",
+                 revision: "c26ea9b07345e0950d2849830bb6e8883016d626"),
         .package(url: "https://github.com/scinfu/SwiftSoup",
                  exact: "2.14.4"),
         .package(url: "https://github.com/e-suiss/uim-swift",
@@ -90,6 +93,18 @@ let package = Package(
             .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform")
+        ]),
+        .target(name: "HanlinTaskVisualizationUI", dependencies: [
+            "HanlinA2UI", "HanlinPresentationKit", "HanlinLocalization",
+            .product(name: "A2UISwiftCore", package: "a2ui"),
+            .product(name: "A2UISwiftUI", package: "a2ui"),
+            .product(name: "TaskVisualizationKit", package: "task-visualization-kit")
+        ]),
+        .testTarget(name: "HanlinTaskVisualizationUITests", dependencies: [
+            "HanlinTaskVisualizationUI", "HanlinA2UI", "HanlinPresentationKit",
+            .product(name: "A2UISwiftCore", package: "a2ui"),
+            .product(name: "A2UISwiftUI", package: "a2ui"),
+            .product(name: "TaskVisualizationKit", package: "task-visualization-kit")
         ]),
         .testTarget(name: "HanlinAgentActivityCoreTests",
                     dependencies: ["HanlinAgentActivityCore", "HanlinPresentationKit"]),

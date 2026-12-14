@@ -1,0 +1,398 @@
+{
+  "schema": "HANLIN_TASKVIZ_SIX_PATH_COMPLETE_SOURCE_INVERSE.v1",
+  "baseCommit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+  "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050",
+  "offsets": "Both character and UTF-8 byte offsets are explicit. Sequential group input/output identities qualify the coordinate space.",
+  "files": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+        "bytes": 6639,
+        "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+      },
+      "after": {
+        "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+        "bytes": 7621,
+        "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+      },
+      "groups": [
+        {
+          "name": "product",
+          "operation": "insert",
+          "beforeStartCharacter": 994,
+          "beforeStartByte": 994,
+          "afterStartCharacter": 994,
+          "afterStartByte": 994,
+          "before": "",
+          "after": "        .library(name: \"HanlinTaskVisualizationUI\", targets: [\"HanlinTaskVisualizationUI\"]),\n",
+          "anchor": {
+            "text": "        .library(name: \"HanlinA2UI\", targets: [\"HanlinA2UI\"]),\n",
+            "side": "after"
+          },
+          "input": {
+            "git": "c0e7dd3ccb68102040d047e736f75819bb253407",
+            "bytes": 6639,
+            "sha256": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c"
+          },
+          "output": {
+            "git": "5f7efa45ca87d169086e3dd46e7cd1336eca7263",
+            "bytes": 6732,
+            "sha256": "b14eaa47030267ef33b089c2b437f5606be2813690941b04dfa87afb96e9e16c"
+          },
+          "donor": {
+            "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+            "bytes": 6947,
+            "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+          },
+          "donorOffsetCharacter": 994,
+          "donorOffsetByte": 994,
+          "protectedPrefix": {
+            "git": "499d3a85d0b350603af01dc9199c02f325b4415c",
+            "bytes": 994,
+            "sha256": "3e7b102344c0bd01b427875d618d3094a9411edd00ea3158547d2915be8a3ba0"
+          },
+          "protectedSuffix": {
+            "git": "b743e37a42d46cd23671961079ab6811e755f9d0",
+            "bytes": 5645,
+            "sha256": "fba198e08956edd9ec3aa5b1835ce7a5c92107aff72989b49ab5980dd5815411"
+          }
+        },
+        {
+          "name": "dependency",
+          "operation": "insert",
+          "beforeStartCharacter": 1755,
+          "beforeStartByte": 1755,
+          "afterStartCharacter": 1755,
+          "afterStartByte": 1755,
+          "before": "",
+          "after": "        .package(url: \"https://github.com/davidpovarsky/task-visualization-kit\",\n                 revision: \"c26ea9b07345e0950d2849830bb6e8883016d626\"),\n",
+          "anchor": {
+            "text": "        .package(url: \"https://github.com/a2ui-project/a2ui\",\n                 revision: \"3ed9601862ecc78027e20ac80ad8b1b98a5d9079\"),\n",
+            "side": "after"
+          },
+          "input": {
+            "git": "5f7efa45ca87d169086e3dd46e7cd1336eca7263",
+            "bytes": 6732,
+            "sha256": "b14eaa47030267ef33b089c2b437f5606be2813690941b04dfa87afb96e9e16c"
+          },
+          "output": {
+            "git": "fccd103deca0c474dd1e7ca8420f548d26a63810",
+            "bytes": 6885,
+            "sha256": "4cb6f020f6e0f54e7689e50dac1ac0a1f7ca350f35cd60ba305b8dcf42cc7209"
+          },
+          "donor": {
+            "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+            "bytes": 6947,
+            "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+          },
+          "donorOffsetCharacter": 1568,
+          "donorOffsetByte": 1568,
+          "protectedPrefix": {
+            "git": "48d4bd99941c9a382b703b77df1f46300af496fa",
+            "bytes": 1755,
+            "sha256": "38aff5fbac0dd9d78ea74e759e230c5d963b3732badb1479c92cf2574c2a337e"
+          },
+          "protectedSuffix": {
+            "git": "c41222a09d736ebe971e043ef67ddac0a0cfbb55",
+            "bytes": 4977,
+            "sha256": "0c5938b074788dc0d154785d5dff34851ab07f1bd045a91c4c4854e932064250"
+          }
+        },
+        {
+          "name": "target",
+          "operation": "insert",
+          "beforeStartCharacter": 5825,
+          "beforeStartByte": 5825,
+          "afterStartCharacter": 5825,
+          "afterStartByte": 5825,
+          "before": "",
+          "after": "        .target(name: \"HanlinTaskVisualizationUI\", dependencies: [\n            \"HanlinA2UI\", \"HanlinPresentationKit\", \"HanlinLocalization\",\n            .product(name: \"A2UISwiftCore\", package: \"a2ui\"),\n            .product(name: \"A2UISwiftUI\", package: \"a2ui\"),\n            .product(name: \"TaskVisualizationKit\", package: \"task-visualization-kit\")\n        ]),\n",
+          "anchor": {
+            "text": "        .testTarget(name: \"HanlinAgentActivityCoreTests\",\n",
+            "side": "before"
+          },
+          "input": {
+            "git": "fccd103deca0c474dd1e7ca8420f548d26a63810",
+            "bytes": 6885,
+            "sha256": "4cb6f020f6e0f54e7689e50dac1ac0a1f7ca350f35cd60ba305b8dcf42cc7209"
+          },
+          "output": {
+            "git": "164a9800b798ac2bf2e041748031ee8850dad768",
+            "bytes": 7245,
+            "sha256": "3ee3a72294998d254eea3fa88badfa408c60ee74a99e772da6d4f91f6d097c92"
+          },
+          "donor": {
+            "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+            "bytes": 6947,
+            "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+          },
+          "donorOffsetCharacter": 5151,
+          "donorOffsetByte": 5151,
+          "protectedPrefix": {
+            "git": "99041717046a247e40913232f021e832e914867d",
+            "bytes": 5825,
+            "sha256": "e0bb7e4f38f6214c842034d7129170ebc2a4bc286ec4acee0148f6067809baac"
+          },
+          "protectedSuffix": {
+            "git": "9463a5e4be519aa0953d54fe6eb477d6a8656bfb",
+            "bytes": 1060,
+            "sha256": "a1774562801bfce527ccdd97e33c802190067906fe4edc8bccbfc90bf08b4e21"
+          }
+        },
+        {
+          "name": "testTarget",
+          "operation": "insert",
+          "beforeStartCharacter": 6185,
+          "beforeStartByte": 6185,
+          "afterStartCharacter": 6185,
+          "afterStartByte": 6185,
+          "before": "",
+          "after": "        .testTarget(name: \"HanlinTaskVisualizationUITests\", dependencies: [\n            \"HanlinTaskVisualizationUI\", \"HanlinA2UI\", \"HanlinPresentationKit\",\n            .product(name: \"A2UISwiftCore\", package: \"a2ui\"),\n            .product(name: \"A2UISwiftUI\", package: \"a2ui\"),\n            .product(name: \"TaskVisualizationKit\", package: \"task-visualization-kit\")\n        ]),\n",
+          "anchor": {
+            "text": "        .testTarget(name: \"HanlinAgentActivityCoreTests\",\n",
+            "side": "before"
+          },
+          "input": {
+            "git": "164a9800b798ac2bf2e041748031ee8850dad768",
+            "bytes": 7245,
+            "sha256": "3ee3a72294998d254eea3fa88badfa408c60ee74a99e772da6d4f91f6d097c92"
+          },
+          "output": {
+            "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+            "bytes": 7621,
+            "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+          },
+          "donor": {
+            "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+            "bytes": 6947,
+            "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586"
+          },
+          "donorOffsetCharacter": 5511,
+          "donorOffsetByte": 5511,
+          "protectedPrefix": {
+            "git": "a155a18be7c6afab2f438bb8aebb1332a0d21937",
+            "bytes": 6185,
+            "sha256": "ca379ede81c911e2a2f310d4694913e7552ff476bf37d7d4653f715c1baa3449"
+          },
+          "protectedSuffix": {
+            "git": "9463a5e4be519aa0953d54fe6eb477d6a8656bfb",
+            "bytes": 1060,
+            "sha256": "a1774562801bfce527ccdd97e33c802190067906fe4edc8bccbfc90bf08b4e21"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "git": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+      },
+      "after": {
+        "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+      },
+      "groups": [
+        {
+          "name": "rendererCapabilitiesJSON original method and comment",
+          "operation": "replace",
+          "beforeStartCharacter": 4551,
+          "beforeStartByte": 4551,
+          "afterStartCharacter": 4551,
+          "afterStartByte": 4551,
+          "before": "    /// Use the original capability serializer on an effect-free, disposable original processor.\n    /// Nothing installs a listener, starts a Host session, or registers model-visible instructions.\n    @MainActor\n    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\n        let scratch = HanlinA2UISession(catalogs: self, onEvent: { _ in })\n        defer { scratch.close() }\n        return try scratch.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n    }\n",
+          "after": "    /// Advertise the actual platform builders through the original capability serializer.\n    /// This disposable processor never receives content or installs an action handler/listener.\n    /// Legacy wire admission and history keep their original schema catalogs.\n    @MainActor\n    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\n        let scratch = MessageProcessor(catalogs: nativeCatalogs(locale: .current))\n        defer { scratch.dispose() }\n        let capabilities = try scratch.getRendererCapabilities(options: .init(\n            protocolVersion: .v10, includeInlineCatalogs: includeInlineCatalogs\n        ))\n        return try JSONEncoder().encode(capabilities)\n    }\n",
+          "input": {
+            "git": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+            "bytes": 5858,
+            "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8"
+          },
+          "output": {
+            "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+            "bytes": 6063,
+            "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+          },
+          "protectedPrefix": {
+            "git": "cc91fcc8f1edab6ca81a276d43b7311d004569ed",
+            "bytes": 4551,
+            "sha256": "782f5d75d49d799d70cc102900e1d64d4ef4b6e75a17937ed7366612d8243a0e"
+          },
+          "protectedSuffix": {
+            "git": "47c594fa7d06f6e2038034395348716db5818a3c",
+            "bytes": 786,
+            "sha256": "7b18bcfde685e2d64eae892ee9ec9df6d3d29d12dd9055744f8d113571982c2e"
+          },
+          "donor": {
+            "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+            "bytes": 6063,
+            "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254"
+          }
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+        "bytes": 7787,
+        "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+      },
+      "groups": [
+        {
+          "name": "whole exact original file",
+          "operation": "create_absent_only",
+          "before": null,
+          "after": "import A2UICore\nimport HanlinLocalization\nimport HanlinPresentationKit\nimport Observation\nimport OrderedJSON\nimport SwiftUI\nimport TaskVisualizationKit\n\n/// Reads the original resolved Node and writes only its original mode binding.\n/// Task snapshots and commands remain typed values owned by the host.\n@MainActor\nstruct HanlinA2UITaskWorkspaceContent {\n    let nodeIdentity: ObjectIdentifier\n    let workspaceID: String\n    let presentationPath: String\n    let presentation: TaskWorkspacePresentation\n\n    init?(node: Node) {\n        guard node.state == .resolved, node.type == \"TaskWorkspace\",\n              let workspaceID = ResolvedDictionary(node.properties).string(for: \"workspaceID\"),\n              !workspaceID.isEmpty, workspaceID.count <= 128,\n              workspaceID == workspaceID.trimmingCharacters(in: .whitespacesAndNewlines),\n              let binding = node.dataBinding(for: \"presentation\") as DataBinding<JSONValue>?,\n              case let .path(path) = binding.identity,\n              case let .string(value)? = binding.value,\n              let presentation = TaskWorkspacePresentation(rawValue: value) else { return nil }\n        nodeIdentity = node.identity\n        self.workspaceID = workspaceID\n        presentationPath = path\n        self.presentation = presentation\n    }\n\n    func presentationBinding(\n        node: Node,\n        source: HanlinTaskWorkspaceSource,\n        resolveWorkspace: @escaping HanlinTaskWorkspaceCatalog.WorkspaceResolver,\n        canInteract: @escaping @MainActor () -> Bool\n    ) -> Binding<TaskWorkspacePresentation> {\n        Binding(\n            get: {\n                guard node.identity == nodeIdentity,\n                      let current = Self(node: node),\n                      current.workspaceID == workspaceID,\n                      current.presentationPath == presentationPath else { return presentation }\n                return current.presentation\n            },\n            set: { value in\n                guard canInteract(),\n                      currentSource(in: node, source: source, resolveWorkspace: resolveWorkspace) != nil,\n                      let binding = node.dataBinding(for: \"presentation\") as DataBinding<JSONValue>?\n                else { return }\n                guard binding.value != .string(value.rawValue) else { return }\n                binding.set(.string(value.rawValue))\n            })\n    }\n\n    func presentationStateBinding(\n        node: Node,\n        source: HanlinTaskWorkspaceSource,\n        resolveWorkspace: @escaping HanlinTaskWorkspaceCatalog.WorkspaceResolver,\n        canInteract: @escaping @MainActor () -> Bool\n    ) -> Binding<TaskWorkspacePresentationState>? {\n        guard let original = source.presentationState else { return nil }\n        let displayedState = original.wrappedValue\n        return Binding(\n            get: {\n                guard canInteract(),\n                      let current = currentSource(in: node, source: source, resolveWorkspace: resolveWorkspace),\n                      let binding = current.presentationState else { return displayedState }\n                return binding.wrappedValue\n            },\n            set: { value in\n                guard canInteract(),\n                      let current = currentSource(in: node, source: source, resolveWorkspace: resolveWorkspace),\n                      let binding = current.presentationState else { return }\n                binding.wrappedValue = value\n            })\n    }\n\n    func perform(\n        _ action: TaskWorkspaceAction,\n        node: Node,\n        source: HanlinTaskWorkspaceSource,\n        resolveWorkspace: HanlinTaskWorkspaceCatalog.WorkspaceResolver,\n        canInteract: @MainActor () -> Bool\n    ) async throws {\n        try Task.checkCancellation()\n        guard canInteract(),\n              let current = currentSource(in: node, source: source, resolveWorkspace: resolveWorkspace),\n              current.snapshot == source.snapshot else { throw HanlinTaskWorkspaceError.unavailable }\n        // No original A2UI void action trigger is used as an async acknowledgment.\n        try await current.perform(action)\n    }\n\n    private func currentSource(\n        in node: Node,\n        source: HanlinTaskWorkspaceSource,\n        resolveWorkspace: HanlinTaskWorkspaceCatalog.WorkspaceResolver\n    ) -> HanlinTaskWorkspaceSource? {\n        guard node.identity == nodeIdentity,\n              let current = Self(node: node),\n              current.workspaceID == workspaceID,\n              current.presentationPath == presentationPath,\n              source.isActive,\n              let resolved = resolveWorkspace(workspaceID), resolved.isActive,\n              resolved.identity == source.identity else { return nil }\n        return resolved\n    }\n}\n\n/// A lease is local to one mounted/enabled interval. Retaining a callback cannot\n/// revive it when SwiftUI later reuses this same view and mount object.\n@MainActor @Observable\nfinal class HanlinTaskWorkspaceMount {\n    @MainActor final class Lease { }\n\n    private(set) var lease: Lease?\n    private var isMounted = false\n    private var isEnabled = false\n\n    func appear(enabled: Bool) {\n        isMounted = true\n        isEnabled = enabled\n        lease = enabled ? Lease() : nil\n    }\n\n    func setEnabled(_ enabled: Bool) {\n        guard isEnabled != enabled else { return }\n        isEnabled = enabled\n        lease = isMounted && enabled ? Lease() : nil\n    }\n\n    func disappear() {\n        isMounted = false\n        lease = nil\n    }\n\n    func canInteract(_ captured: Lease?) -> Bool {\n        guard isMounted, isEnabled, let captured else { return false }\n        return lease === captured\n    }\n}\n\n@MainActor\nstruct HanlinA2UITaskWorkspaceView: View {\n    let node: Node\n    let resolveWorkspace: HanlinTaskWorkspaceCatalog.WorkspaceResolver\n    @Environment(\\.isEnabled) private var isEnabled\n    @State private var mount = HanlinTaskWorkspaceMount()\n\n    private struct WorkspaceIdentity: Hashable {\n        let owner: PresentationMessageIdentity\n        let workspaceID: String\n    }\n\n    var body: some View {\n        let lease = mount.lease\n        Group {\n            if let content = HanlinA2UITaskWorkspaceContent(node: node),\n               let source = resolveWorkspace(content.workspaceID) {\n                TaskWorkspaceView(\n                    snapshot: source.snapshot,\n                    presentation: content.presentationBinding(\n                        node: node, source: source, resolveWorkspace: resolveWorkspace,\n                        canInteract: { mount.canInteract(lease) }),\n                    presentationState: content.presentationStateBinding(\n                        node: node, source: source, resolveWorkspace: resolveWorkspace,\n                        canInteract: { mount.canInteract(lease) }),\n                    graphBottomOverlayExclusionFrame: source.graphBottomOverlayExclusionFrame\n                ) { action in\n                    try await content.perform(\n                        action, node: node, source: source, resolveWorkspace: resolveWorkspace,\n                        canInteract: { mount.canInteract(lease) })\n                }\n                .id(WorkspaceIdentity(owner: source.identity, workspaceID: content.workspaceID))\n                .disabled(!source.isActive)\n            } else {\n                Text(\"Preview unavailable\", tableName: \"AgentPresentation\",\n                     bundle: HanlinLocalization.bundle)\n                    .foregroundStyle(.secondary)\n                    .accessibilityIdentifier(\"hanlin-a2ui-task-workspace-unavailable\")\n            }\n        }\n        .onAppear { mount.appear(enabled: isEnabled) }\n        .onChange(of: isEnabled) { _, enabled in mount.setEnabled(enabled) }\n        .onDisappear { mount.disappear() }\n    }\n}\n",
+          "beforeStartCharacter": 0,
+          "beforeStartByte": 0,
+          "afterStartCharacter": 0,
+          "afterStartByte": 0,
+          "input": null,
+          "output": {
+            "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+            "bytes": 7787,
+            "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+          },
+          "donor": {
+            "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+            "bytes": 7787,
+            "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c"
+          },
+          "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+        "bytes": 3283,
+        "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+      },
+      "groups": [
+        {
+          "name": "whole exact original file",
+          "operation": "create_absent_only",
+          "before": null,
+          "after": "import A2UICore\nimport A2UIJSON\nimport A2UISwiftUI\nimport HanlinA2UI\nimport HanlinPresentationKit\nimport SwiftUI\n\n/// Optional native installation through the original A2UI catalog configuration.\n/// The same component supplies its original validator schema and SwiftUI builder.\n@MainActor\npublic enum HanlinTaskWorkspaceCatalog {\n    public typealias WorkspaceResolver = @MainActor (String) -> HanlinTaskWorkspaceSource?\n\n    public static let catalogID = \"https://hanlin.ai/a2ui/catalogs/task-workspace/v1\"\n    public static let reference = PresentationReference(\"hanlin.a2ui.task-workspace\", version: 1)\n\n    public static let modelGuidance = \"\"\"\n    Use TaskWorkspace only when https://hanlin.ai/a2ui/catalogs/task-workspace/v1 is explicitly installed by this host.\n    workspaceID must be an exact identifier supplied by the host for an authorized existing workspace. Do not invent task records, identifiers, callbacks, tool permissions or another task store.\n    presentation must be an original @path binding initialized to graph, board, timeline, network or table. The original picker writes that same value; model updates to that path select the existing native view. A presentation change is not a task operation.\n    Task records, display preferences and domain operations come from the host's original TaskVisualizationKit source. Domain changes are handled only by its scoped async action handler and are complete only when that handler acknowledges the actual commit. An A2UI event dispatch is not a commit acknowledgment.\n    The host installs the same immutable configuration for capability serialization, input validation and native rendering. Unknown workspace IDs or invalid bound values are unavailable. History and sealed/closed sessions cannot perform actions.\n    This optional native workspace owns scrolling and requires a suitably sized host surface. Installation does not advertise React, JavaScript, Shortcuts Snippet or Share Extension support.\n    \"\"\"\n\n    public static func makeExtension(\n        resolveWorkspace: @escaping WorkspaceResolver\n    ) throws -> HanlinA2UICatalogExtension {\n        let api = try AnyComponentAPI(name: \"TaskWorkspace\", schema: .init(\n            instance: schema, remoteSchemas: A2UICommonSchema.allSchemas))\n        let implementation = ComponentImplementation(api: api) { node in\n            HanlinA2UITaskWorkspaceView(node: node, resolveWorkspace: resolveWorkspace)\n                .id(node.identity)\n        }\n        return try HanlinA2UICatalogExtension(\n            reference: reference, catalogID: catalogID, components: [implementation])\n    }\n\n    private static let schema = \"\"\"\n    {\n      \"type\":\"object\",\n      \"allOf\":[{\"$ref\":\"https://a2ui.org/specification/v1_0/common_types.json#/$defs/ComponentCommon\"}],\n      \"properties\":{\n        \"component\":{\"const\":\"TaskWorkspace\"},\n        \"workspaceID\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":128},\n        \"presentation\":{\"allOf\":[\n          {\"$ref\":\"https://a2ui.org/specification/v1_0/common_types.json#/$defs/DynamicValue\"},\n          {\"$ref\":\"https://a2ui.org/specification/v1_0/common_types.json#/$defs/DataBinding\"}\n        ]}\n      },\n      \"required\":[\"component\",\"workspaceID\",\"presentation\"],\n      \"unevaluatedProperties\":false\n    }\n    \"\"\"\n}\n",
+          "beforeStartCharacter": 0,
+          "beforeStartByte": 0,
+          "afterStartCharacter": 0,
+          "afterStartByte": 0,
+          "input": null,
+          "output": {
+            "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+            "bytes": 3283,
+            "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+          },
+          "donor": {
+            "git": "8d5176203537940ab16c15b520334cc01316d4d5",
+            "bytes": 3283,
+            "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8"
+          },
+          "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+        "bytes": 2271,
+        "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+      },
+      "groups": [
+        {
+          "name": "whole exact original file",
+          "operation": "create_absent_only",
+          "before": null,
+          "after": "import Foundation\nimport HanlinLocalization\nimport HanlinPresentationKit\nimport SwiftUI\nimport TaskVisualizationKit\n\n/// A value supplied by the existing host, never by model JSON. This adapter\n/// owns no tasks, persistence, event queue or permission broker.\n@MainActor\npublic struct HanlinTaskWorkspaceSource {\n    public let identity: PresentationMessageIdentity\n    public let snapshot: TaskWorkspaceSnapshot\n    public let presentationState: Binding<TaskWorkspacePresentationState>?\n    public let graphBottomOverlayExclusionFrame: CGRect?\n    private let active: @MainActor () -> Bool\n    private let action: @MainActor (TaskWorkspaceAction) async throws -> Void\n\n    /// isActive must read the original session/host authority on every call,\n    /// including sealing, cancellation, account replacement and disposal.\n    /// onAction must revalidate against current canonical data and return only\n    /// after its original commit acknowledgment. A queued event is not success.\n    public init(\n        identity: PresentationMessageIdentity,\n        snapshot: TaskWorkspaceSnapshot,\n        presentationState: Binding<TaskWorkspacePresentationState>? = nil,\n        graphBottomOverlayExclusionFrame: CGRect? = nil,\n        isActive: @escaping @MainActor () -> Bool,\n        onAction: @escaping @MainActor (TaskWorkspaceAction) async throws -> Void\n    ) {\n        self.identity = identity\n        self.snapshot = snapshot\n        self.presentationState = presentationState\n        self.graphBottomOverlayExclusionFrame = graphBottomOverlayExclusionFrame\n        active = isActive\n        action = onAction\n    }\n\n    var isActive: Bool { active() }\n\n    func perform(_ value: TaskWorkspaceAction) async throws {\n        try Task.checkCancellation()\n        guard isActive else { throw HanlinTaskWorkspaceError.unavailable }\n        try await action(value)\n        // The original handler's successful durable outcome wins. A late\n        // retirement/cancellation must not turn that committed result into failure.\n    }\n}\n\nenum HanlinTaskWorkspaceError: LocalizedError {\n    case unavailable\n\n    var errorDescription: String? {\n        String(localized: \"Content unavailable\", table: \"AgentPresentation\",\n               bundle: HanlinLocalization.bundle)\n    }\n}\n",
+          "beforeStartCharacter": 0,
+          "beforeStartByte": 0,
+          "afterStartCharacter": 0,
+          "afterStartByte": 0,
+          "input": null,
+          "output": {
+            "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+            "bytes": 2271,
+            "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+          },
+          "donor": {
+            "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+            "bytes": 2271,
+            "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01"
+          },
+          "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "before": null,
+      "after": {
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+      },
+      "groups": [
+        {
+          "name": "whole exact original file",
+          "operation": "create_absent_only",
+          "before": null,
+          "after": "import A2UICore\nimport A2UISwiftUI\nimport Foundation\nimport HanlinPresentationKit\nimport Observation\nimport SwiftUI\nimport Synchronization\nimport TaskVisualizationKit\nimport Testing\n@testable import HanlinA2UI\n@testable import HanlinTaskVisualizationUI\n\n/// Executes the original processor, schema, Node and data model. The host action\n/// closure is an explicit test boundary; these tests do not claim app persistence.\n@Suite(\"Original A2UI TaskWorkspace adapter\", .serialized)\n@MainActor\nstruct HanlinTaskWorkspaceCatalogTests {\n    @Test func originalSchemaAndNativeBuilderRequireExplicitInstallation() throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let capabilities = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\n        let root = try #require(try JSONSerialization.jsonObject(with: capabilities) as? [String: Any])\n        let version = try #require(root[\"1.0\"] as? [String: Any])\n        let catalogs = try #require(version[\"inlineCatalogs\"] as? [[String: Any]])\n        let workspace = try #require(catalogs.first {\n            $0[\"catalogId\"] as? String == HanlinTaskWorkspaceCatalog.catalogID\n        })\n        #expect((workspace[\"components\"] as? [String: Any])?.keys.sorted() == [\"TaskWorkspace\"])\n        // Original v1 capability serialization omits reserved system functions.\n        // The empty function union must reject arbitrary host/domain calls.\n        #expect(workspace[\"functions\"] == nil)\n        let definitions = try #require(workspace[\"$defs\"] as? [String: Any])\n        let functions = try #require(definitions[\"anyFunction\"] as? [String: Any])\n        #expect(functions.keys.sorted() == [\"not\"])\n        let rejectedValues = try #require(functions[\"not\"] as? [String: Any])\n        #expect(rejectedValues.isEmpty)\n        let standard = HanlinA2UISession(onEvent: { _ in })\n        defer { standard.close() }\n        guard case let .failure(rejection) = standard.receive(Fixture.createSurface) else {\n            Issue.record(\"An uninstalled workspace catalog bypassed original admission.\"); return\n        }\n        #expect(rejection.failure == .unsupportedCatalog && standard.surfaceIDs.isEmpty)\n\n        let node = try fixture.node()\n        let native = Dictionary(uniqueKeysWithValues:\n            fixture.configuration.nativeCatalogs(locale: Locale(identifier: \"en\")).map { ($0.id, $0) })\n        let originalCatalog = try #require(native[HanlinTaskWorkspaceCatalog.catalogID])\n        #expect(originalCatalog.functions.keys.sorted() == [\"@index\"])\n        #expect(Surface.implementation(for: node, using: native)?.name == \"TaskWorkspace\")\n        #expect(Surface.render(node: node, using: native) != nil)\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    @Test func advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved() throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let expected = fixture.configuration.nativeCatalogs(locale: Locale(identifier: \"en\")).map(\\.id).sorted()\n        for includeInlineCatalogs in [false, true] {\n            let bytes = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n            let root = try #require(try JSONSerialization.jsonObject(with: bytes) as? [String: Any])\n            let version = try #require(root[\"1.0\"] as? [String: Any])\n            #expect(version[\"supportedCatalogIds\"] as? [String] == expected)\n\n            let originalBytes = try fixture.session.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n            let originalRoot = try #require(try JSONSerialization.jsonObject(with: originalBytes) as? [String: Any])\n            let originalVersion = try #require(originalRoot[\"1.0\"] as? [String: Any])\n            #expect(originalVersion[\"supportedCatalogIds\"] as? [String] == fixture.configuration.catalogIDs.sorted())\n            if includeInlineCatalogs {\n                let inline = try #require(version[\"inlineCatalogs\"] as? [[String: Any]])\n                let originalInline = try #require(originalVersion[\"inlineCatalogs\"] as? [[String: Any]])\n                #expect(inline.compactMap { $0[\"catalogId\"] as? String }.sorted() == expected)\n                for catalog in inline {\n                    let id = try #require(catalog[\"catalogId\"] as? String)\n                    let original = try #require(originalInline.first { $0[\"catalogId\"] as? String == id })\n                    #expect(NSDictionary(dictionary: catalog).isEqual(to: original))\n                }\n            } else {\n                #expect(version[\"inlineCatalogs\"] == nil)\n            }\n        }\n        #if os(iOS)\n        #expect(expected.contains(HanlinA2UIIngress.mediaCatalogID))\n        #else\n        #expect(!expected.contains(HanlinA2UIIngress.mediaCatalogID))\n        #endif\n        let legacyMedia = #\"{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"legacy-media\",\"catalogId\":\"https://hanlin.ai/a2ui/catalogs/media/v1\"}}\"#\n        let inspected = try HanlinA2UIIngress.inspect(Data(legacyMedia.utf8))\n        #expect(inspected.surfaceID == \"legacy-media\")\n        try fixture.session.receive(legacyMedia).get()\n        #expect(fixture.session.surface(\"legacy-media\") != nil)\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    enum InvalidShape: CaseIterable { case missingMode, literalMode, taskRecords, callback, numericID, longID }\n\n    @Test(arguments: InvalidShape.allCases)\n    func originalValidatorRejectsUndeclaredShapes(_ invalid: InvalidShape) throws {\n        let fixture = try Fixture(load: false)\n        defer { fixture.session.close() }\n        try fixture.session.receive(Fixture.createSurface).get()\n        var component = Fixture.component()\n        switch invalid {\n        case .missingMode: component.removeValue(forKey: \"presentation\")\n        case .literalMode: component[\"presentation\"] = \"board\"\n        case .taskRecords: component[\"tasks\"] = [[\"id\": \"invented\", \"title\": \"Not host data\"]]\n        case .callback: component[\"onAction\"] = [\"event\": [\"name\": \"invented_commit\"]]\n        case .numericID: component[\"workspaceID\"] = 7\n        case .longID: component[\"workspaceID\"] = String(repeating: \"a\", count: 129)\n        }\n        guard case let .failure(rejection) = try fixture.replaceResult(component) else {\n            Issue.record(\"The original schema admitted an undeclared workspace shape.\"); return\n        }\n        #expect(rejection.failure == .sdkValidation)\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    @Test func originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents() throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let node = try fixture.node(), identity = node.identity\n        let content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let source = try #require(fixture.host.resolve(\"tasks\"))\n        let binding = content.presentationBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve, canInteract: { true })\n        #expect(binding.wrappedValue == .board)\n        for mode in TaskWorkspacePresentation.allCases {\n            binding.wrappedValue = mode\n            #expect(fixture.session.surface(\"workspace\")?.dataModel.get(\"/mode\")?.stringValue == mode.rawValue)\n            #expect(binding.wrappedValue == mode)\n            #expect(node.identity == identity)\n        }\n        try fixture.update(path: \"/mode\", value: \"timeline\")\n        #expect(binding.wrappedValue == .timeline && node.identity == identity)\n        fixture.host.snapshot.title = \"A newer canonical snapshot\"\n        #expect(fixture.host.resolve(\"tasks\")?.snapshot.title == \"A newer canonical snapshot\")\n        binding.wrappedValue = .network\n        #expect(binding.wrappedValue == .network && node.identity == identity)\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    @Test func invalidResolvedValuesAndUnknownWorkspacesCannotDispatch() async throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let node = try fixture.node()\n        let invalidValues: [Any] = [false, 3, NSNull(), [\"private\": \"must-not-coerce\"], [\"board\"], \"unknown\"]\n        for value in invalidValues {\n            try fixture.update(path: \"/mode\", value: value)\n            #expect(HanlinA2UITaskWorkspaceContent(node: node) == nil)\n        }\n        try fixture.update(path: \"/mode\", value: \"board\")\n        var unknown = Fixture.component()\n        unknown[\"workspaceID\"] = \"not-issued-by-host\"\n        try fixture.replace(unknown)\n        let content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        #expect(fixture.host.resolve(content.workspaceID) == nil)\n        let originalSource = try #require(fixture.host.resolve(\"tasks\"))\n        await expectUnavailable {\n            try await content.perform(.createTask, node: node, source: originalSource,\n                                      resolveWorkspace: fixture.host.resolve, canInteract: { true })\n        }\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    enum StaleChange: CaseIterable { case workspace, bindingPath, owner, snapshot, unmounted, disabled }\n\n    @Test(arguments: StaleChange.allCases)\n    func retainedActionCannotAdoptAnotherSourceOrLeaf(_ change: StaleChange) async throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let node = try fixture.node()\n        let content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let source = try #require(fixture.host.resolve(\"tasks\"))\n        let context = HanlinTaskWorkspaceMount()\n        context.appear(enabled: true)\n        let lease = context.lease\n        let resolvedDisplay = content.presentationStateBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve,\n            canInteract: { context.canInteract(lease) })\n        let display = try #require(resolvedDisplay)\n        let originalDisplay = fixture.host.displayState\n        var component = Fixture.component()\n        switch change {\n        case .workspace:\n            component[\"workspaceID\"] = \"other\"; try fixture.replace(component)\n        case .bindingPath:\n            component[\"presentation\"] = [\"@path\": \"/otherMode\"]; try fixture.replace(component)\n        case .owner:\n            fixture.host.identity = .init(appID: \"test.host\", conversationID: UUID(), messageID: UUID())\n        case .snapshot:\n            fixture.host.snapshot.tasks[0].title = \"Changed canonical task\"\n        case .unmounted: context.disappear()\n        case .disabled: context.setEnabled(false)\n        }\n        var attemptedDisplay = originalDisplay\n        attemptedDisplay.collapsedLaneIDs = [\"todo\"]\n        display.wrappedValue = attemptedDisplay\n        if change == .snapshot {\n            #expect(fixture.host.displayState == attemptedDisplay)\n        } else {\n            #expect(fixture.host.displayState == originalDisplay)\n        }\n        await expectUnavailable {\n            try await content.perform(.setCompleted(taskID: \"one\", completed: true), node: node,\n                source: source, resolveWorkspace: fixture.host.resolve, canInteract: { context.canInteract(lease) })\n        }\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    @Test func retainedBindingCannotWriteAfterPathOrWorkspaceReplacement() throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let node = try fixture.node()\n        let initial = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let source = try #require(fixture.host.resolve(\"tasks\"))\n        let stale = initial.presentationBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve, canInteract: { true })\n        var component = Fixture.component()\n        component[\"presentation\"] = [\"@path\": \"/otherMode\"]\n        try fixture.replace(component)\n        #expect(stale.wrappedValue == .board)\n        stale.wrappedValue = .network\n        #expect(fixture.session.surface(\"workspace\")?.dataModel.get(\"/otherMode\")?.stringValue == \"graph\")\n        let rebound = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let beforeWorkspaceChange = rebound.presentationBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve, canInteract: { true })\n        component[\"workspaceID\"] = \"other\"\n        try fixture.replace(component)\n        beforeWorkspaceChange.wrappedValue = .table\n        #expect(fixture.session.surface(\"workspace\")?.dataModel.get(\"/otherMode\")?.stringValue == \"graph\")\n        #expect(fixture.host.actionCount == 0)\n    }\n\n    enum Retirement: CaseIterable { case sealed, closed, hostRevoked }\n\n    @Test(arguments: Retirement.allCases)\n    func originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated(_ retirement: Retirement) async throws {\n        let first = try Fixture(), second = try Fixture()\n        defer { first.session.close(); second.session.close() }\n        let node = try first.node(), replacement = try second.node()\n        let content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let source = try #require(first.host.resolve(\"tasks\"))\n        let model = try #require(first.session.surface(\"workspace\")).dataModel\n        let binding = content.presentationBinding(\n            node: node, source: source, resolveWorkspace: first.host.resolve, canInteract: { true })\n        let resolvedDisplay = content.presentationStateBinding(\n            node: node, source: source, resolveWorkspace: first.host.resolve, canInteract: { true })\n        let display = try #require(resolvedDisplay)\n        let originalDisplay = first.host.displayState\n        switch retirement {\n        case .sealed: first.session.seal()\n        case .closed: first.session.close()\n        case .hostRevoked: first.host.authorized = false\n        }\n        binding.wrappedValue = .network\n        var attemptedDisplay = originalDisplay\n        attemptedDisplay.collapsedLaneIDs = [\"stale-callback\"]\n        display.wrappedValue = attemptedDisplay\n        #expect(first.host.displayState == originalDisplay)\n        #expect(second.host.displayState.collapsedLaneIDs.isEmpty)\n        #expect(model.get(\"/mode\")?.stringValue == \"board\")\n        await expectUnavailable {\n            try await content.perform(.createTask, node: node, source: source,\n                                      resolveWorkspace: first.host.resolve, canInteract: { true })\n        }\n        await expectUnavailable {\n            try await content.perform(.createTask, node: replacement,\n                source: try #require(second.host.resolve(\"tasks\")),\n                resolveWorkspace: second.host.resolve, canInteract: { true })\n        }\n        #expect(replacement.id == node.id && replacement.identity != node.identity)\n        #expect(second.session.surface(\"workspace\")?.dataModel.get(\"/mode\")?.stringValue == \"board\")\n        #expect(first.host.actionCount == 0 && second.host.actionCount == 0)\n    }\n\n    @Test func originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh() throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let node = try fixture.node(), content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let source = try #require(fixture.host.resolve(\"tasks\"))\n        let mount = HanlinTaskWorkspaceMount()\n        mount.appear(enabled: true)\n        let lease = mount.lease\n        let resolvedBinding = content.presentationStateBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve,\n            canInteract: { mount.canInteract(lease) })\n        let binding = try #require(resolvedBinding)\n        fixture.host.displayState.collapsedLaneIDs = [\"absent-lane\"]\n        #expect(binding.wrappedValue.collapsedLaneIDs == [\"absent-lane\"])\n        fixture.host.snapshot.title = \"Fresh canonical snapshot\"\n        var changed = binding.wrappedValue\n        changed.collapsedLaneIDs.insert(\"todo\")\n        binding.wrappedValue = changed\n        #expect(fixture.host.displayState == changed)\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    enum MountCycle: CaseIterable { case remount, reenable }\n\n    @Test(arguments: MountCycle.allCases)\n    func retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks(_ cycle: MountCycle) async throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let node = try fixture.node(), content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let source = try #require(fixture.host.resolve(\"tasks\"))\n        let mount = HanlinTaskWorkspaceMount()\n        mount.appear(enabled: true)\n        let retired = mount.lease\n        let oldMode = content.presentationBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve,\n            canInteract: { mount.canInteract(retired) })\n        let resolvedOldDisplay = content.presentationStateBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve,\n            canInteract: { mount.canInteract(retired) })\n        let oldDisplay = try #require(resolvedOldDisplay)\n        let originalState = fixture.host.displayState\n        switch cycle {\n        case .remount:\n            mount.disappear()\n            mount.appear(enabled: true)\n        case .reenable:\n            mount.setEnabled(false)\n            mount.setEnabled(true)\n        }\n        oldMode.wrappedValue = .network\n        var staleState = oldDisplay.wrappedValue\n        staleState.collapsedLaneIDs = [\"stale-callback\"]\n        oldDisplay.wrappedValue = staleState\n        await expectUnavailable {\n            try await content.perform(.createTask, node: node, source: source,\n                resolveWorkspace: fixture.host.resolve, canInteract: { mount.canInteract(retired) })\n        }\n        #expect(fixture.session.surface(\"workspace\")?.dataModel.get(\"/mode\")?.stringValue == \"board\")\n        #expect(fixture.host.displayState == originalState && fixture.host.actionCount == 0)\n\n        let current = mount.lease\n        let freshMode = content.presentationBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve,\n            canInteract: { mount.canInteract(current) })\n        let resolvedFreshDisplay = content.presentationStateBinding(\n            node: node, source: source, resolveWorkspace: fixture.host.resolve,\n            canInteract: { mount.canInteract(current) })\n        let freshDisplay = try #require(resolvedFreshDisplay)\n        freshMode.wrappedValue = .table\n        var currentState = freshDisplay.wrappedValue\n        currentState.collapsedLaneIDs = [\"todo\"]\n        freshDisplay.wrappedValue = currentState\n        try await content.perform(.createTask, node: node, source: source,\n            resolveWorkspace: fixture.host.resolve, canInteract: { mount.canInteract(current) })\n        #expect(fixture.session.surface(\"workspace\")?.dataModel.get(\"/mode\")?.stringValue == \"table\")\n        #expect(fixture.host.displayState == currentState && fixture.host.actionCount == 1)\n        #expect(fixture.host.returned && fixture.eventCount == 0)\n        #expect(oldDisplay.wrappedValue == originalState)\n    }\n\n    @Test func nativeActionWaitsForTheOriginalHostCommitAcknowledgment() async throws {\n        let fixture = try Fixture(), gate = CommitGate()\n        defer { fixture.session.close(); gate.finish(.failure(CancellationError())) }\n        fixture.host.handler = { _ in try await gate.run() }\n        let call = try fixture.actionTask()\n        try await eventually { gate.entered }\n        #expect(fixture.host.actionCount == 1 && !gate.committed && !fixture.host.returned)\n        gate.finish(.success(()))\n        try await call.value\n        #expect(gate.committed && fixture.host.returned && fixture.eventCount == 0)\n    }\n\n    @Test func actualHostFailureIsPropagatedWithoutReportingACommit() async throws {\n        let fixture = try Fixture(), gate = CommitGate()\n        defer { fixture.session.close(); gate.finish(.failure(CancellationError())) }\n        fixture.host.handler = { _ in try await gate.run() }\n        let call = try fixture.actionTask()\n        try await eventually { gate.entered }\n        gate.finish(.failure(HostFailure.denied))\n        do { try await call.value; Issue.record(\"A failed host action returned success.\") }\n        catch let error as HostFailure { #expect(error == .denied) }\n        #expect(!gate.committed && !fixture.host.returned)\n        #expect(fixture.host.actionCount == 1 && fixture.eventCount == 0)\n    }\n\n    @Test func cancellationPropagatesToTheWaitingHostAndPreventsFutureWork() async throws {\n        let fixture = try Fixture(), gate = CommitGate()\n        defer { fixture.session.close(); gate.finish(.failure(CancellationError())) }\n        fixture.host.handler = { _ in try await gate.run() }\n        let call = try fixture.actionTask()\n        try await eventually { gate.entered }\n        call.cancel()\n        do { try await call.value; Issue.record(\"Cancelled host work returned success before committing.\") }\n        catch is CancellationError { }\n        #expect(!gate.committed && !fixture.host.returned)\n        fixture.session.seal()\n        let future = try fixture.actionTask()\n        do { try await future.value; Issue.record(\"A sealed original session began new work.\") }\n        catch is HanlinTaskWorkspaceError { }\n        #expect(fixture.host.actionCount == 1)\n    }\n\n    @Test func acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation() async throws {\n        let fixture = try Fixture(), gate = CommitGate()\n        defer { fixture.session.close(); gate.finish(.failure(CancellationError())) }\n        gate.commitBeforeWait = true\n        fixture.host.handler = { _ in try await gate.run() }\n        let call = try fixture.actionTask()\n        try await eventually { gate.entered && gate.committed }\n        fixture.session.close()\n        call.cancel()\n        gate.finish(.success(()))\n        try await call.value\n        #expect(fixture.host.returned && gate.committed && fixture.host.actionCount == 1)\n        #expect(fixture.eventCount == 0)\n    }\n\n    @Test func alreadyCancelledCallerNeverEntersTheOriginalHandler() async throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let node = try fixture.node(), content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n        let source = try #require(fixture.host.resolve(\"tasks\"))\n        let call = Task { @MainActor in\n            try await content.perform(.createTask, node: node, source: source,\n                                      resolveWorkspace: fixture.host.resolve, canInteract: { true })\n        }\n        call.cancel()\n        do { try await call.value; Issue.record(\"An already-cancelled caller started work.\") }\n        catch is CancellationError { }\n        #expect(fixture.host.actionCount == 0)\n    }\n\n    private enum HostFailure: Error, Equatable { case denied, deadline }\n\n    private func expectUnavailable(_ operation: @MainActor () async throws -> Void) async {\n        do { try await operation(); Issue.record(\"An unavailable workspace action executed.\") }\n        catch is HanlinTaskWorkspaceError { }\n        catch { Issue.record(\"Unexpected error: \\(error)\") }\n    }\n\n    private func eventually(_ predicate: @MainActor () -> Bool) async throws {\n        let deadline = ContinuousClock.now.advanced(by: .seconds(2))\n        while !predicate(), ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }\n        guard predicate() else { throw HostFailure.deadline }\n    }\n\n    @MainActor\n    private final class CommitGate {\n        var entered = false\n        var committed = false\n        var commitBeforeWait = false\n        private var continuation: CheckedContinuation<Void, any Error>?\n\n        func run() async throws {\n            if commitBeforeWait {\n                committed = true\n                try await suspend()\n            } else {\n                try await withTaskCancellationHandler {\n                    try Task.checkCancellation()\n                    try await suspend()\n                } onCancel: {\n                    Task { @MainActor in self.finish(.failure(CancellationError())) }\n                }\n                try Task.checkCancellation()\n                committed = true\n            }\n        }\n\n        private func suspend() async throws {\n            try await withCheckedThrowingContinuation { continuation in\n                self.continuation = continuation\n                entered = true\n            }\n        }\n\n        func finish(_ result: Result<Void, any Error>) {\n            guard let continuation else { return }\n            self.continuation = nil\n            continuation.resume(with: result)\n        }\n    }\n\n    @MainActor @Observable\n    fileprivate final class Host {\n        var identity = PresentationMessageIdentity(appID: \"test.host\", conversationID: UUID(), messageID: UUID())\n        var snapshot = TaskWorkspaceSnapshot(title: \"Original host tasks\", tasks: [\n            VisualTask(id: \"one\", title: \"Existing task\", laneID: \"todo\")\n        ], lanes: [VisualTaskLane(id: \"todo\", title: \"To do\")])\n        var displayState = TaskWorkspacePresentationState()\n        var authorized = true\n        var actionCount = 0\n        var returned = false\n        @ObservationIgnored weak var session: HanlinA2UISession?\n        @ObservationIgnored var handler: @MainActor (TaskWorkspaceAction) async throws -> Void = { _ in }\n\n        func resolve(_ workspaceID: String) -> HanlinTaskWorkspaceSource? {\n            guard workspaceID == \"tasks\" || workspaceID == \"other\", let session else { return nil }\n            let issuedIdentity = identity\n            return HanlinTaskWorkspaceSource(\n                identity: identity, snapshot: snapshot,\n                presentationState: Binding(get: { self.displayState }, set: { self.displayState = $0 }),\n                isActive: { [weak self, weak session] in\n                    guard let self, let session else { return false }\n                    return authorized && identity == issuedIdentity && !session.isInputSealed && !session.isClosed\n                }\n            ) { [weak self] action in\n                guard let self else { throw HanlinTaskWorkspaceError.unavailable }\n                actionCount += 1\n                try await handler(action)\n                returned = true\n            }\n        }\n    }\n\n    private final class EventLog: Sendable {\n        private let values = Mutex<[RendererToAgentMessage]>([])\n        var count: Int { values.withLock { $0.count } }\n        func append(_ event: RendererToAgentMessage) { values.withLock { $0.append(event) } }\n    }\n\n    @MainActor\n    private struct Fixture {\n        let host: Host\n        let configuration: HanlinA2UICatalogConfiguration\n        let session: HanlinA2UISession\n        private let events: EventLog\n\n        var eventCount: Int { events.count }\n\n        init(load: Bool = true) throws {\n            let host = Host(), events = EventLog()\n            self.host = host\n            self.events = events\n            configuration = try HanlinA2UICatalogConfiguration(extensions: [\n                HanlinTaskWorkspaceCatalog.makeExtension { [weak host] id in host?.resolve(id) }\n            ])\n            session = HanlinA2UISession(catalogs: configuration) { event in\n                events.append(event)\n            }\n            host.session = session\n            if load {\n                try session.receive(Self.createSurface).get()\n                try update(path: \"/\", value: [\"mode\": \"board\", \"otherMode\": \"graph\"])\n                try replace(Self.component())\n                try session.validateCompleteGraphs()\n            }\n        }\n\n        func node() throws -> Node { try #require(session.surface(\"workspace\")?.rootNode) }\n\n        func update(path: String, value: Any) throws {\n            try session.receive(Self.encode([\"version\": \"1.0\", \"updateDataModel\": [\n                \"surfaceId\": \"workspace\", \"path\": path, \"value\": value]])).get()\n        }\n\n        func replaceResult(_ component: [String: Any]) throws -> Result<Void, HanlinA2UIIngress.Rejection> {\n            session.receive(try Self.encode([\"version\": \"1.0\", \"updateComponents\": [\n                \"surfaceId\": \"workspace\", \"components\": [component]]]))\n        }\n\n        func replace(_ component: [String: Any]) throws { try replaceResult(component).get() }\n\n        func actionTask() throws -> Task<Void, any Error> {\n            let node = try node(), content = try #require(HanlinA2UITaskWorkspaceContent(node: node))\n            let source = try #require(host.resolve(\"tasks\"))\n            return Task { @MainActor in\n                try await content.perform(.setCompleted(taskID: \"one\", completed: true), node: node,\n                    source: source, resolveWorkspace: host.resolve, canInteract: { true })\n            }\n        }\n\n        static let createSurface = #\"{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"workspace\",\"catalogId\":\"https://hanlin.ai/a2ui/catalogs/task-workspace/v1\"}}\"#\n\n        static func component() -> [String: Any] {\n            [\"id\": \"root\", \"component\": \"TaskWorkspace\", \"workspaceID\": \"tasks\",\n             \"presentation\": [\"@path\": \"/mode\"]]\n        }\n\n        static func encode(_ frame: [String: Any]) throws -> String {\n            String(decoding: try JSONSerialization.data(withJSONObject: frame, options: [.sortedKeys]), as: UTF8.self)\n        }\n    }\n}\n",
+          "beforeStartCharacter": 0,
+          "beforeStartByte": 0,
+          "afterStartCharacter": 0,
+          "afterStartByte": 0,
+          "input": null,
+          "output": {
+            "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+            "bytes": 29838,
+            "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+          },
+          "donor": {
+            "git": "afdfb43af9376056918b8ddc598ca723037e2509",
+            "bytes": 29838,
+            "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2"
+          },
+          "donorCommit": "48f747530cf03290b1a72fce9a4b0ecbbb940050"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "groups": 9,
+    "files": 6,
+    "strictHunks": 8,
+    "completeForwardAndReverse": true,
+    "exactWholeDonorFiles": 4,
+    "modifiedCurrentFiles": 2,
+    "currentPackageBytesPreserved": 6639,
+    "catalogOutsideBytesPreserved": 5337,
+    "allOtherSourcePathsPreserved": true,
+    "noSourceExecution": true
+  },
+  "patch": {
+    "git": "e5ee47a6976e562fbcb5fef06ce4ea3f2b8beaa4",
+    "bytes": 50234,
+    "sha256": "47016e97cb53a0ddb84bcde9dabbf8597f5b3fbb8810a0d737cd1e5f88021840"
+  }
+}

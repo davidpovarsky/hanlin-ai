@@ -1,0 +1,1382 @@
+{
+  "schema": "HANLIN_TASKVIZ_ORIGINAL_MANIFEST_DATA_BINDING_PLAN.v1",
+  "status": "DATA_PLAN_PREPARED_ORIGINAL_STAGER_POINTER_AND_PHYSICAL_ENTRY_BINDINGS_PENDING",
+  "author": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "taskScope": "Prepare the original Manifest staging/controller data substitutions for the frozen six-path candidate. No replacement materializer, controller, producer, workflow or harness is authored.",
+  "candidate": {
+    "source": {
+      "git": "babff6da0848c4c50a68adf242626ec8ca5de8b7",
+      "bytes": 59832,
+      "sha256": "67d370fbf47d9cd5786209d60ce64cd903e4d2e0b8b55aa9836a5db9cccb0895"
+    },
+    "author": {
+      "git": "2069b879ab643c2c3efa6120cdebab74b29e3422",
+      "bytes": 8491,
+      "sha256": "9c3368aa0f5075f5abc39e5ab73821152d639f84ca3d8eee504cf65d564132c7"
+    },
+    "manifest": {
+      "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+      "bytes": 7621,
+      "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+    },
+    "sourceOnlyComputedTree": "9ed6144446e4382e63b9c2e01f1c1c49e585a7e4",
+    "baseCommit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+    "finalReceivingCommit": null,
+    "finalReceivingTree": null,
+    "sourcePeer": "Pending /root/shortcuts_source; apply any required correction before binding any run."
+  },
+  "inputs": {
+    "producer834": {
+      "git": "4ca066c42363d8f27b99f7dcc40ecc0e8753a1c7",
+      "bytes": 128556,
+      "sha256": "9fcb717cc1c17d13fa8b5bb9b622170b9b2e5bb2a2e1205ac8b6d09863877487"
+    },
+    "complete836": {
+      "git": "12d753fbc28da071641253f9763e8fa04b21ee9a",
+      "bytes": 128795,
+      "sha256": "91662f5476a6394d66ddf92be07eb73b9a162c4c35f00adffc4f33947ab578c6"
+    },
+    "format": "Compact JSON [{path,mode,git,bytes},...] plus LF, original834 order followed by the two original output-preimage paths.",
+    "files": 836,
+    "logicalBytes": 10762006,
+    "copies": 831,
+    "copyLogicalBytes": 10225178,
+    "GitPaths": 5,
+    "GitUnique": 5,
+    "GitBytes": 536828,
+    "sourceDirectories": 160,
+    "nonrootMembers": 996,
+    "outputPreimages": [
+      {
+        "path": "Package.swift",
+        "git": "6db48c23d6799f833f97e76697d43a293d283052",
+        "bytes": 105651,
+        "sha256": "0acf36dd3ff3256df319a3143f61d4e83303cb6daa7c85f7f95a10a28586a200"
+      },
+      {
+        "path": "docs/agent-sdk/unified-package-manifest.json",
+        "git": "95e8ce9e64906b1ca021c792e4febdf0afe46cc3",
+        "bytes": 7411,
+        "sha256": "92ad532a1723fc36b8818b335e63697e8049b7d9f860830731d1517786d4aa22"
+      }
+    ],
+    "sourceLogicalModes": "All100644",
+    "physicalCopyMode": "Original stage emitted regular0600 files; retain its exact creation behavior after the authentic source is recovered. Future actual tuples remain unknown.",
+    "sourcePresence": "Genuine complete files only; no empty placeholders, symlinks, fabricated checkout/index or rewritten provenance."
+  },
+  "copyAndDelivery": {
+    "inputSourceVector": {
+      "git": "4ca066c42363d8f27b99f7dcc40ecc0e8753a1c7",
+      "bytes": 128556,
+      "sha256": "9fcb717cc1c17d13fa8b5bb9b622170b9b2e5bb2a2e1205ac8b6d09863877487"
+    },
+    "all836": {
+      "git": "12d753fbc28da071641253f9763e8fa04b21ee9a",
+      "bytes": 128795,
+      "sha256": "91662f5476a6394d66ddf92be07eb73b9a162c4c35f00adffc4f33947ab578c6"
+    },
+    "retainedReceipt": {
+      "git": "3bfce3fd097d701d269877569a75534a8681ef0d",
+      "bytes": 1588747,
+      "sha256": "aae68f7638d411ee12c8c3e763370e6e29342e4cef08ffc516047151dd757254"
+    },
+    "retainedReturn": {
+      "git": "8caf0277d41f684eec8213e2e5cf8ce7094fbd5a",
+      "bytes": 1436,
+      "sha256": "28f9c90aa7810d6400e718273425bae1af892e495f1fc620ad7eb31e091eb233"
+    },
+    "retainedMaterialization": {
+      "git": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+      "bytes": 1455607,
+      "sha256": "f21baed1ea55c1c2c07dc911708aa44d0c201e9bbe464314e278a3ff9a11b77d"
+    },
+    "retainedRoot": "/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01/source",
+    "selectedReceiptMember": "after[path]",
+    "selection": "For every fixed836 row in order, copy iff the complete retained after[path] has the same Git identity and byte count; five explicitly listed mismatches use immutable Git. Copy is neither hardlink nor mutation. Revalidate the actual source complete tuple against the retained final tuple immediately before/after each copy. On drift, refuse; no substitution or stale fallback.",
+    "copies": 831,
+    "copyBytes": 10225178,
+    "gitRows": [
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "mode": "100644",
+        "git": "f8b85a27b995bd8aebd2560f95725a25cd4195bc",
+        "bytes": 292726,
+        "role": "original-producer-input"
+      },
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "mode": "100644",
+        "git": "6a461028a26706e67961a235f4c4cc7678762e39",
+        "bytes": 187516,
+        "role": "original-producer-input"
+      },
+      {
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "mode": "100644",
+        "git": "7e8fb1688ec568d49b27e76030eba5ac898c16ce",
+        "bytes": 22388,
+        "role": "original-producer-input"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "mode": "100644",
+        "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+        "bytes": 7621,
+        "role": "original-producer-input"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "mode": "100644",
+        "git": "4c9f175b12098eb488ec23968073a28d89072d9c",
+        "bytes": 26577,
+        "role": "original-producer-input"
+      }
+    ],
+    "gitPaths": 5,
+    "gitUnique": 5,
+    "gitBytes": 536828,
+    "oldDirectoryTupleHistoricalStatus": "Not present in the original Manifest receipt. A future original owner must establish complete fresh directory/parent identities and observe stability; no historical inode is invented.",
+    "newRoot": null,
+    "newRootCollisionObservation": null,
+    "currentOldRootCopyObservation": null,
+    "currentOwnerAuthorization": {
+      "authority": "Root in the current parent instruction",
+      "scope": "Preparation of read-only reuse of this conversation's closed Manifest3bfce source, subject to fresh whole source/mode/identity checks.",
+      "hostActionGrantedToAuthor": false
+    }
+  },
+  "originalStage": {
+    "actualReceipt": {
+      "git": "e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7",
+      "bytes": 1455607,
+      "sha256": "f21baed1ea55c1c2c07dc911708aa44d0c201e9bbe464314e278a3ff9a11b77d"
+    },
+    "exactFields": {
+      "schema": "manifest-exact836-materialization.v1",
+      "sourceCommit": "0c7e2eaef37f6e3e675a5fc0a8ae063812433885",
+      "sourceTree": "1204ff24d1e8c0cb53932a64358f2c466e92b22b",
+      "sourceRoot": "/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01/source",
+      "map": "d01f5bf43936b611335ef43980a90b05f45c6d84",
+      "started": "2026-12-13T07:12:40.309367+00:00",
+      "finished": "2026-12-13T07:13:00.345679+00:00",
+      "elapsedSeconds": 20.036263880996557,
+      "uid": 999,
+      "gid": 991,
+      "status": "EXACT836_MATERIALIZED_ORIGINAL_SWIFT_GENERATOR_NOT_RUN",
+      "oldSourceFiles": 836,
+      "oldLogicalBytes": 10754569,
+      "oldCopyRows": 793,
+      "oldGitRows": 43
+    },
+    "sourceBody": null,
+    "sourceIdentity": null,
+    "providerOrJob": null,
+    "missingPointer": "The complete committed Manifest evidence folder and e411 receipt expose no staging source hash/body, provider/job, controller PID or root-directory tuple. The per-file gh command records prove those deliveries, not the enclosing original stager identity.",
+    "recoveryOwner": "Root will recover only the bounded original source/provider pointer; no replacement stager is authorized by this plan.",
+    "historicalStageForecast": {
+      "RAMBytes": 134217728,
+      "NEWBytes": 67108864,
+      "notCurrentAdmission": true,
+      "exactStageThresholdAndTimeoutSource": "Unqualified until the authentic original stager body is recovered."
+    },
+    "requestedDataChangesOnceRecovered": [
+      "new actual receiving source commit/tree",
+      "candidate834 vector and the same two current output preimages",
+      "new collision-observed owned root, keeping original relative layout",
+      "read-only source map to831 exact final Manifest tuples",
+      "five fixed immutable Git delivery rows",
+      "current source-bound receipt metadata; no change to the stage's original helpers, protocol or limits"
+    ],
+    "oldReceiptGIDPrecision": "The stage's process GID was991, while its actual copied file tuples record GID1003. Preserve complete actual tuples; do not substitute process GID as file ownership."
+  },
+  "execution": {
+    "originalController": {
+      "git": "453098eec2c45ce04d804e423004a0da7e7fa9fb",
+      "bytes": 18585,
+      "sha256": "825ecf4762c464b69e96acad837f332e8e1fbfc778acb89f3368a0dff6f490fd"
+    },
+    "sourcePeer": {
+      "git": "ad645c59dcfc88a3261c4c22d5c28e68eaae2dec",
+      "bytes": 8164,
+      "sha256": "c4263a19fc7553e4cd262e4f6a473352cbdc46d86e3e3833cf2073052adbc318"
+    },
+    "historicalExecution": {
+      "git": "3bfce3fd097d701d269877569a75534a8681ef0d",
+      "bytes": 1588747,
+      "sha256": "aae68f7638d411ee12c8c3e763370e6e29342e4cef08ffc516047151dd757254"
+    },
+    "historicalReturn": {
+      "git": "8caf0277d41f684eec8213e2e5cf8ce7094fbd5a",
+      "bytes": 1436,
+      "sha256": "28f9c90aa7810d6400e718273425bae1af892e495f1fc620ad7eb31e091eb233"
+    },
+    "controllerPostimage": null,
+    "requiredLiteralBindings": [
+      {
+        "name": "ROOT",
+        "oldLine": "ROOT=pathlib.Path(\"/mnt/development/projects/worktrees/hanlin-manifest-original65-uid999-3be487f3-01\")",
+        "newValue": null,
+        "when": "Only after Root observes a genuinely absent selected namespace and qualifies its parent/source/evidence custody. This also derives all original cache/config/tmp/log/receipt paths."
+      },
+      {
+        "name": "materialization digest",
+        "oldLine": "assert digest(mraw)=={\"bytes\":1455607,\"git\":\"e411fdb71e6f3d2a00c507bbf7b6a241e2fdebc7\",\"sha256\":\"f21baed1ea55c1c2c07dc911708aa44d0c201e9bbe464314e278a3ff9a11b77d\"}",
+        "newValue": null,
+        "when": "Only the complete actual fresh836 materialization bytes/Git/SHA256 can replace this guard. Never the predicted map or old e411."
+      },
+      {
+        "name": "manifestSourceEffects metadata",
+        "oldValue": "463de8318e3f5b17add2f0b07be16a3e79e70d33",
+        "newValue": "The final immutable identity of this candidate effects/data-binding plan, or its separately reviewed exact effects successor.",
+        "when": "Source-only additive qualification of all26 candidate manifests; the historical463de remains explicitly linked below."
+      }
+    ],
+    "unchangedBindings": [
+      "SRC/EVID/RESULT remain derived from ROOT",
+      "PHASE generation-check-01 can remain exact in the new observed-absent root",
+      "TOOLROOT remains the originally qualified Maya Swift633 path if fresh whole identities match",
+      "all836/834 counts",
+      "the exact original producer64082 guard",
+      "environmentSource1d862e14adbbbb5fa45ead318feb82cd3341a813",
+      "three original command argv and20/300/180 limits",
+      "all source preservation/output comparison, logs, process family and finalizer behavior"
+    ],
+    "immutableHelperDefinitionSpans": [
+      {
+        "name": "now",
+        "indent": 0,
+        "startLine": 9,
+        "endLine": 9,
+        "bytes": 74,
+        "sha256": "2970bfe9e0cd8a324d96e47dc9bf3d6f3c58e89aab4e04bb7588c9011f45afa9"
+      },
+      {
+        "name": "digest",
+        "indent": 0,
+        "startLine": 10,
+        "endLine": 10,
+        "bytes": 152,
+        "sha256": "922aaea6b734fa45d7a9d4794cf2e0546b30ce19fed2ef608fb016fb814d9d71"
+      },
+      {
+        "name": "filehash",
+        "indent": 0,
+        "startLine": 11,
+        "endLine": 15,
+        "bytes": 148,
+        "sha256": "f7f67c470ee46acd43832ea90b7371fbca4cddc594ce67b8f600d595b4671e4d"
+      },
+      {
+        "name": "identity",
+        "indent": 0,
+        "startLine": 16,
+        "endLine": 18,
+        "bytes": 310,
+        "sha256": "94e9d35debc52502a3eb9a5d92c1da1740e113f908313fcbf2a206ed12d94aae"
+      },
+      {
+        "name": "bounded_identity",
+        "indent": 0,
+        "startLine": 19,
+        "endLine": 34,
+        "bytes": 1357,
+        "sha256": "061b37b582f29ff88a4e129e3ff09ef383b5dcb0adc714806931e6c1355d3f5c"
+      },
+      {
+        "name": "stable_tuple",
+        "indent": 2,
+        "startLine": 24,
+        "endLine": 24,
+        "bytes": 127,
+        "sha256": "3ac336386f87d91863acdc7eb69cc2c9e9d0c26bea4b98ed6989552947eb4c0d"
+      },
+      {
+        "name": "create",
+        "indent": 0,
+        "startLine": 35,
+        "endLine": 37,
+        "bytes": 157,
+        "sha256": "79532ec73a4e696baab87ab5b7c53178fb39753f66b4a40890726f820ce12522"
+      },
+      {
+        "name": "allocated",
+        "indent": 0,
+        "startLine": 38,
+        "endLine": 47,
+        "bytes": 360,
+        "sha256": "874338ae1c6eb35d52e3e886ff98f504cb917ca4724d7a18e7bcd7cff0e9a2c1"
+      },
+      {
+        "name": "procrows",
+        "indent": 0,
+        "startLine": 48,
+        "endLine": 57,
+        "bytes": 506,
+        "sha256": "d92c1517e0b990ff013ed08c9a40c60df13dffab0bbaa9a5977e7e1b102e8cd2"
+      },
+      {
+        "name": "family",
+        "indent": 0,
+        "startLine": 59,
+        "endLine": 70,
+        "bytes": 402,
+        "sha256": "18eee56878342404a0029376af83aff561a5b6e27df402b8703695a956afad9a"
+      },
+      {
+        "name": "reap_adopted",
+        "indent": 0,
+        "startLine": 71,
+        "endLine": 75,
+        "bytes": 205,
+        "sha256": "f058867d5b3dc3013043f8e5f0a8cd7f0cc38e0eb74b0bcfbd63dd15bdbe65eb"
+      },
+      {
+        "name": "signal_owned",
+        "indent": 0,
+        "startLine": 76,
+        "endLine": 82,
+        "bytes": 239,
+        "sha256": "7c0c14d434c614cb2a2d178a2d698b757f0599b54793447fb77d1017ba959800"
+      },
+      {
+        "name": "observe_source",
+        "indent": 0,
+        "startLine": 122,
+        "endLine": 123,
+        "bytes": 141,
+        "sha256": "f7761f911c5d7fb796ade7719dcc5336bebf05c20067a5473e3e3a05759ec591"
+      },
+      {
+        "name": "source_preserved",
+        "indent": 0,
+        "startLine": 124,
+        "endLine": 125,
+        "bytes": 98,
+        "sha256": "55bdc33450983414756e8de53acd9af081daee65a274e3fb404903eb18beba7d"
+      },
+      {
+        "name": "log_capture",
+        "indent": 0,
+        "startLine": 126,
+        "endLine": 131,
+        "bytes": 322,
+        "sha256": "962a1666523a90f0a47b544e98c931de1fe73a8bac11810621fd2d3852bc3e28"
+      },
+      {
+        "name": "run_command",
+        "indent": 0,
+        "startLine": 132,
+        "endLine": 167,
+        "bytes": 2245,
+        "sha256": "91f063665117251305177bc4fa56d6d26a240e2246c164798667e77de2806bc6"
+      },
+      {
+        "name": "error",
+        "indent": 1,
+        "startLine": 200,
+        "endLine": 200,
+        "bytes": 86,
+        "sha256": "23ce0ba89b21e762a000225bd3c681567db41db4ce9e07f9e819f221f4b532c0"
+      }
+    ],
+    "helperMapScope": "Static complete def spans of original453098 only, 17 definitions (15 column-zero plus stable_tuple and error). No Python import, parse, bytecode or function execution by this author.",
+    "allHelperBodiesMustStayWholeExact": true,
+    "originalCommands": [
+      {
+        "label": "swift-version",
+        "argv": [
+          "<original qualified Swift633 bin>/swift",
+          "--version"
+        ],
+        "originalOuterSeconds": 20
+      },
+      {
+        "label": "generate",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "Scripts/SDK/generate_manifest.py"
+        ],
+        "originalOuterSeconds": 300
+      },
+      {
+        "label": "check",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "Scripts/SDK/generate_manifest.py",
+          "--check"
+        ],
+        "originalOuterSeconds": 180
+      }
+    ],
+    "originalEnvelope": {
+      "entryMemoryAvailableBytes": 10737418240,
+      "descendantSampledRSSAbortBytes": 2147483648,
+      "incrementalNamespaceNEWBytes": 2147483648,
+      "receiptReserveWithinNEWBytes": 8388608,
+      "freeDiskGateBytes": 6442450944,
+      "diskMarginBytes": 4294967296,
+      "prospectivePhaseSeconds": 550,
+      "commandSeconds": [
+        20,
+        300,
+        180
+      ],
+      "mergedLogCapPerCommandBytes": 16777216
+    },
+    "originalEnvelopeLimits": [
+      "RSS excludes the Python controller; Root must retain a separate current controller/provider allowance.",
+      "NEW is allocated(ROOT)-start_alloc plus the final8MiB receipt reserve, not a full namespace quota. The materialized source itself is retained separately.",
+      "The550s decision clock begins after preparation/tool hashing; it is not an all-path hard deadline. The original children have no timeout argument.",
+      "No count-based process admission cap exists in this original controller; PID/birth lineage, subreaper and bounded original cleanup remain.",
+      "Original historical named-peer forecasts are not current owner allocations; Root must refresh aggregate admission without silently lowering the10GiB entry floor.",
+      "Only source-generation/check custody is accepted by the controller. Semantic output review and independent process/lock return are separate.",
+      "The retained original stage had128MiB RAM/64MiB NEW forecast; those are historical, not a newly granted stage allocation."
+    ],
+    "forecastMetadata": "The controller's original named Notebook/P2/Ariel/Tamar forecast fields are historical source metadata, not current owner reservations. Root must retain a separately qualified current aggregate admission and controller/provider allowance; neither this plan nor unchanged old numeric fields certify it.",
+    "noAutomaticBaselineOrRetry": true
+  },
+  "candidateManifestEffects": {
+    "originalWholeQualification": {
+      "git": "463de8318e3f5b17add2f0b07be16a3e79e70d33",
+      "bytes": 35993,
+      "sha256": "5441d9f2aa940e4b7a570b314928e5e327f8c72cd82eeadfb68b97c49821a8ec"
+    },
+    "originalManifestBytes": 63229,
+    "candidateManifestBytes": 64211,
+    "manifests": 26,
+    "topLevel": 21,
+    "nested": 5,
+    "changedManifestOnly": "Packages/HanlinPresentationSDK/Package.swift",
+    "changedManifest": {
+      "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+      "bytes": 7621,
+      "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa"
+    },
+    "inverseToOldManifest": "Remove exactly the four donor insertion groups in8f0a7148a6224cf37660eede52d7066975d9c6fb; all6639 old bytes remain.",
+    "newSourceTextEffect": "The four insertions construct a fixed product, fixed revision package dependency, target and testTarget descriptor using the existing PackageDescription import. They introduce no explicit process launch, dynamic environment/path query, file-content read/write or network call in the manifest's source body.",
+    "inferredNotExecuted": true,
+    "perFile": [
+      {
+        "path": "Packages/HanlinAgentSDK/Package.swift",
+        "git": "c4d326dea298a087184c2c636ecbdc7312546171",
+        "bytes": 3866,
+        "sha256": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "git": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+        "git": "208c283a036b8ae6312089a7946416f78de0c5c9",
+        "bytes": 1018,
+        "sha256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": true,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": [
+          {
+            "line": 5,
+            "text": "let packageRoot = Context.packageDirectory"
+          },
+          {
+            "line": 26,
+            "text": "                    \"-F\\(packageRoot)/../HanlinExpoRuntime/Artifacts/ModularFrameworks\","
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Package.swift",
+        "git": "1c9df26718e8430f70f337569f381da515032f49",
+        "bytes": 10403,
+        "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": true,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": [
+          {
+            "line": 5,
+            "text": "let packageRoot = Context.packageDirectory"
+          },
+          {
+            "line": 59,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include\","
+          },
+          {
+            "line": 60,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge\","
+          },
+          {
+            "line": 61,
+            "text": "                    \"-Xcc\", \"-F\\(packageRoot)/Artifacts/ModularFrameworks\","
+          },
+          {
+            "line": 65,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ReactModularHeaders\","
+          },
+          {
+            "line": 69,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ModularFrameworks/react.framework/Headers\","
+          },
+          {
+            "line": 73,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ModularFrameworks/react.framework/Headers/react\","
+          },
+          {
+            "line": 77,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ReactNativeDependencies.xcframework/Headers\","
+          },
+          {
+            "line": 120,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include\","
+          },
+          {
+            "line": 121,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge\","
+          },
+          {
+            "line": 122,
+            "text": "                    \"-Xcc\", \"-F\\(packageRoot)/Artifacts/ModularFrameworks\","
+          },
+          {
+            "line": 126,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ReactModularHeaders\","
+          },
+          {
+            "line": 130,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ModularFrameworks/react.framework/Headers\","
+          },
+          {
+            "line": 134,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ModularFrameworks/react.framework/Headers/react\","
+          },
+          {
+            "line": 138,
+            "text": "                    \"-Xcc\", \"-I\\(packageRoot)/Artifacts/ReactNativeDependencies.xcframework/Headers\","
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+        "git": "05204c9073a8055af74e591fc1ecfa59f3e822af",
+        "bytes": 381,
+        "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinExternalBridge/Package.swift",
+        "git": "d512c70bac2bf8f442dc1914155af3cada763b8a",
+        "bytes": 1364,
+        "sha256": "077e203d5d653c73dea2a9208f68672480afb7f4dae341fabce5e38405f0df67",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+        "git": "927b2801029268b21f42b663452ee4a9f6f2876b",
+        "bytes": 711,
+        "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+        "git": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+        "bytes": 1217,
+        "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinParityMiniApp/Package.swift",
+        "git": "f386bbb65ce30d87148590515b3f089b9b72480c",
+        "bytes": 865,
+        "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.swift",
+        "git": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "git": "80d49665da71d6b9f9b9b6512ccd6a2bc056e919",
+        "bytes": 7621,
+        "sha256": "324081ce0fdc527b61b51a07212ab6874f81697a6a5e4c109fb8e13df86fa5aa",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinProductSplit/Package.swift",
+        "git": "7370c6ac9985a9d742f3480ba625e1bc357114a1",
+        "bytes": 1161,
+        "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinQuickJS/Package.swift",
+        "git": "6a990d95667d48623345b71c2d264ce134cb565f",
+        "bytes": 624,
+        "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+        "git": "a5f480efe99f6391169adc2143d37d15d02ae3ee",
+        "bytes": 794,
+        "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinSkillFormat/Package.swift",
+        "git": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7",
+        "bytes": 662,
+        "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+        "git": "daea340da811a55e1562077f0da7be130a09b231",
+        "bytes": 812,
+        "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinTorahTools/Package.swift",
+        "git": "1388ecd98e8bf29d26543b1a85b8d8d60074197c",
+        "bytes": 1727,
+        "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import Foundation",
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [
+          "TORAH_INSPECTOR_KIT_PATH"
+        ],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "environmentConditionalSwiftCode": true,
+        "localURLConstructorOnlyInStrippedBranch": true,
+        "interestingLines": [
+          {
+            "line": 7,
+            "text": "if let local = ProcessInfo.processInfo.environment[\"TORAH_INSPECTOR_KIT_PATH\"], !local.isEmpty {"
+          },
+          {
+            "line": 9,
+            "text": "    kitIdentity = URL(fileURLWithPath: local).lastPathComponent"
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK/Package.swift",
+        "git": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b",
+        "bytes": 1591,
+        "sha256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": [
+          {
+            "line": 6,
+            "text": "let widgetExtensionSettings: [SwiftSetting] = [.unsafeFlags([\"-application-extension\"])]"
+          },
+          {
+            "line": 19,
+            "text": "                swiftSettings: widgetExtensionSettings),"
+          },
+          {
+            "line": 29,
+            "text": "        ], swiftSettings: widgetExtensionSettings)"
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+        "git": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1",
+        "bytes": 806,
+        "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/IOSSystemLite/Package.swift",
+        "git": "892476c3903394cc69a26d7c2e088cd5757a8125",
+        "bytes": 2350,
+        "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/TorahLibraryKit/Package.swift",
+        "git": "87c22b244c378b1ad2583875f1e86a9ba7ad2412",
+        "bytes": 654,
+        "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+        "evaluation": "top_level_get_manifests_key_removed",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+        "git": "ec5dbc65e9628a2b34e060d76cb4359157f2f185",
+        "bytes": 882,
+        "sha256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+        "evaluation": "retained_nested_read_manifest_inherits_environment",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+        "git": "5b34d004d29c07bb5e54e274d5ac6e950a92d26e",
+        "bytes": 316,
+        "sha256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+        "evaluation": "retained_nested_read_manifest_inherits_environment",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+        "git": "36b77ae20959666bf2b714a08284e9fa3ce35a31",
+        "bytes": 6428,
+        "sha256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+        "evaluation": "retained_nested_read_manifest_inherits_environment",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": true,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": [
+          {
+            "line": 5,
+            "text": "let packageRoot = Context.packageDirectory"
+          },
+          {
+            "line": 38,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/include\","
+          },
+          {
+            "line": 39,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/Common/cpp\","
+          },
+          {
+            "line": 40,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/apple\","
+          },
+          {
+            "line": 41,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/generated\","
+          },
+          {
+            "line": 42,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/generated/rnworklets\","
+          },
+          {
+            "line": 43,
+            "text": "                    \"-F\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks\","
+          },
+          {
+            "line": 44,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders\","
+          },
+          {
+            "line": 45,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers\","
+          },
+          {
+            "line": 46,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react\","
+          },
+          {
+            "line": 47,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers\""
+          },
+          {
+            "line": 55,
+            "text": "                    \"-F\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks\","
+          },
+          {
+            "line": 82,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64/ExpoModulesCore.framework/Headers\","
+          },
+          {
+            "line": 89,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/include\","
+          },
+          {
+            "line": 90,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/bridge\","
+          },
+          {
+            "line": 91,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript\","
+          },
+          {
+            "line": 92,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript/ios\","
+          },
+          {
+            "line": 93,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript/native-api\","
+          },
+          {
+            "line": 94,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/hermes\","
+          },
+          {
+            "line": 95,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared\","
+          },
+          {
+            "line": 96,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge\","
+          },
+          {
+            "line": 97,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript/native-api/metadata/include\","
+          },
+          {
+            "line": 98,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/nativescript/ios/vendor/libffi/include\","
+          },
+          {
+            "line": 99,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/generated\","
+          },
+          {
+            "line": 100,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoNativeAPICore/generated/NativeScriptNativeApiSpec\","
+          },
+          {
+            "line": 101,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/include\","
+          },
+          {
+            "line": 102,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/Common/cpp\","
+          },
+          {
+            "line": 103,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/apple\","
+          },
+          {
+            "line": 104,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/generated\","
+          },
+          {
+            "line": 105,
+            "text": "                    \"-I\\(packageRoot)/HanlinExpoWorklets/generated/rnworklets\","
+          },
+          {
+            "line": 106,
+            "text": "                    \"-F\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks\","
+          },
+          {
+            "line": 107,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders\","
+          },
+          {
+            "line": 108,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers\","
+          },
+          {
+            "line": 109,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react\","
+          },
+          {
+            "line": 110,
+            "text": "                    \"-I\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers\""
+          },
+          {
+            "line": 118,
+            "text": "                    \"-F\\(packageRoot)/../../HanlinExpoRuntime/Artifacts/ModularFrameworks\","
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+        "git": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+        "bytes": 1439,
+        "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+        "evaluation": "retained_nested_read_manifest_inherits_environment",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      },
+      {
+        "path": "Vendor/NodeMobile/Package.swift",
+        "git": "698aeb439b713d6184c85c1f69f2d228aeba7e6f",
+        "bytes": 342,
+        "sha256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+        "evaluation": "retained_nested_read_manifest_inherits_environment",
+        "imports": [
+          "import PackageDescription"
+        ],
+        "explicitEnvironmentKeys": [],
+        "packageDirectoryRead": false,
+        "explicitFileContentRead": false,
+        "explicitFileWrite": false,
+        "explicitProcessLaunch": false,
+        "explicitNetworkCall": false,
+        "pluginDeclaration": false,
+        "platformOrFilesystemConditionalSwiftCode": false,
+        "interestingLines": []
+      }
+    ],
+    "existingExternalStateFindingsUnchanged": {
+      "explicitExternalState": {
+        "environmentKeyCount": 1,
+        "environmentBranchManifests": 1,
+        "packageDirectoryContextManifests": 3
+      },
+      "noExplicitCallsInTheseSourceBodies": [
+        "Process or shell launch",
+        "network client / socket call",
+        "file-content read",
+        "file write",
+        "FileManager existence/enumeration branch",
+        "custom plugin or build-tool execution",
+        "random/time-dependent graph branch"
+      ],
+      "constantConstructionOnlyOtherManifestCount": 22,
+      "widgetConstant": "HanlinWidgetSDK additionally binds a literal [SwiftSetting] array; it does not query host state.",
+      "futureBuildDescriptors": "Resource .process/.copy, .executable/.executableTarget, .binaryTarget, .package(url:), platform conditions and compiler/linker flags are descriptor construction in these source bodies. They are not explicit child process/file/network operations in this code.",
+      "builtInBoundary": "This is a review of the exact26 manifest source bodies, not a claim that SwiftPM or PackageDescription themselves perform no I/O. Source owns the separate actual SwiftPM6.3.3 cache/config/tmp/command qualification; no sandbox behavior or network absence is invented here."
+    },
+    "builtInBoundary": "Genuine Swift/SwiftPM still compiles/evaluates manifests and can perform its original cache/config/tmp/Git/HOME .netrc reads. The fixed Kit declaration is not a claimed full dependency resolution or clone, and no OS sandbox/network-isolation promise is added.",
+    "originalToolchainAndEnvironment": {
+      "ownerAtHistoricalReceipt": "Maya; Root-relayed read-only authorization",
+      "toolRoot": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04",
+      "version": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+      "tools": [
+        {
+          "name": "swift",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+          "link": "swift-driver",
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "resolvedBytes": 36934880,
+          "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+        },
+        {
+          "name": "swiftc",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "link": "swift-driver",
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "resolvedBytes": 36934880,
+          "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+        },
+        {
+          "name": "swift-driver",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "link": null,
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "resolvedBytes": 36934880,
+          "resolvedSHA256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea"
+        },
+        {
+          "name": "swift-package",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+          "link": null,
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+          "resolvedBytes": 261872752,
+          "resolvedSHA256": "1383375aab25d305f0a0f4caba4a1d9437fa4afe7b9d8c55ac5b0d5c6ceeeabc"
+        },
+        {
+          "name": "swift-frontend",
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+          "link": null,
+          "resolved": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+          "resolvedBytes": 210559312,
+          "resolvedSHA256": "c5f39b9b571ec3772ab7da8b7023451a2fd0ba56062b7b56143e499c069d7d2d"
+        }
+      ],
+      "writeIntoToolchain": false,
+      "currentAvailability": "NOT_OBSERVED"
+    },
+    "originalEnvironmentAuthority": {
+      "git": "1d862e14adbbbb5fa45ead318feb82cd3341a813",
+      "bytes": 36475,
+      "sha256": "33cc61508aae8c48440c6057815d93b0c4ed6865f41e5be87d361f8d6fb7631a"
+    },
+    "HOMEUnmodified": true
+  },
+  "freshBindings": {
+    "ownedRoot": null,
+    "observedAbsentRoot": null,
+    "rootParentTuple": null,
+    "sourceDirectoryTuple": null,
+    "evidenceDirectoryTuple": null,
+    "oldManifestRootFirstCurrentDirectoryTuples": null,
+    "oldManifestSourceFreshTupleChecks": null,
+    "originalStagerSource": null,
+    "actualStageReceipt": null,
+    "actualSourceCommit": null,
+    "actualSourceTree": null,
+    "currentSwiftToolObservation": null,
+    "currentAggregateAdmission": null,
+    "currentControllerProviderAllowance": null,
+    "providerExecution": null
+  },
+  "rootClarifications": {
+    "closedManifestCopy": "Root explicitly confirmed this conversation's Manifest3bfce is closed evidence and may be prepared for read-only reuse, subject to fresh whole source/mode/identity checks. No overwrite and no execution in the old namespace.",
+    "swift": "Root confirmed Maya Swift633 remains the originally qualified tool, with complete current identities to be rechecked before use.",
+    "namespace": "No fresh namespace collision observation or allocation has been supplied. No concrete new root path is bound by this plan.",
+    "allocation": "No current stage/generator allocation or controller allowance has been granted.",
+    "latestRootReportedMemory": {
+      "at": "00:34 UTC, as reported by Root",
+      "availableBytes": 9250435072,
+      "unchangedGeneratorFloorBytes": 10737418240,
+      "shortfallBytes": 1486983168,
+      "admission": false,
+      "independentlyObservedByAuthor": false
+    },
+    "foreignForecast": "The separately reported foreign3GiB future envelope is not treated as returned or released."
+  },
+  "futureAcceptance": {
+    "stage": [
+      "full exact836 rows and expected map; all831 copied complete final tuples and five Git bodies",
+      "no stale-source fallback, missing files or substitutions",
+      "source/parent stability and original stager command/result/custody evidence",
+      "fresh complete materialization receipt, full publication, independent stage/own return"
+    ],
+    "generation": [
+      "original Swift633 actual version; original generation and --check both0",
+      "complete three raw logs; all834 inputs preserved",
+      "check leaves every after-generation836 physical tuple unchanged",
+      "both output whole bodies reviewed against the actual candidate's original producer",
+      "fresh selected tool identity equality and independent controller/birth/group/lock return"
+    ],
+    "outputPreimages": [
+      {
+        "path": "Package.swift",
+        "git": "6db48c23d6799f833f97e76697d43a293d283052",
+        "bytes": 105651,
+        "sha256": "0acf36dd3ff3256df319a3143f61d4e83303cb6daa7c85f7f95a10a28586a200"
+      },
+      {
+        "path": "docs/agent-sdk/unified-package-manifest.json",
+        "git": "95e8ce9e64906b1ca021c792e4febdf0afe46cc3",
+        "bytes": 7411,
+        "sha256": "92ad532a1723fc36b8818b335e63697e8049b7d9f860830731d1517786d4aa22"
+      }
+    ],
+    "futureOutputPostimages": null,
+    "semanticForecast": [
+      "Add the HanlinTaskVisualizationUI product",
+      "Add its original target and original HanlinTaskVisualizationUITests target",
+      "Add the fixed TaskVisualizationKit c26ea9b07345e0950d2849830bb6e8883016d626 dependency",
+      "Update only the Presentation manifest input digest in provenance, subject to full actual output review"
+    ],
+    "sourceCountForecast": {
+      "productsBefore": 60,
+      "productsAfter": 61,
+      "targetsBefore": 132,
+      "targetsAfter": 134,
+      "applicationSources": 766,
+      "retainedNestedPackages": 5
+    },
+    "noManualGeneratedOutput": true,
+    "noLockRewrite": true,
+    "noNativeAcceptance": true
+  },
+  "nextStep": "Root recovers the authentic original stager source, Source closes the six-path peer, and Root supplies the receiving commit plus collision/tool/owner facts when available. Then author only the finite original data substitutions and exact whole inverse. Actual staging/execution stays Root-owned under separate fresh original admission.",
+  "operations": {
+    "dataPlanAndImmutableBlobPublicationOnly": true,
+    "host": false,
+    "resourcePoll": false,
+    "newNamespace": false,
+    "oldRootWrite": false,
+    "sourceOrCompilerExecution": false,
+    "stagerOrControllerAuthored": false,
+    "newHarness": false,
+    "workflowOrRefMutation": false
+  },
+  "documentarySuccessor": {
+    "priorPlan": {
+      "git": "032dc298a200d51862d0c35091d171da087e1507",
+      "bytes": 57282,
+      "sha256": "b8f0ba258479ae54aa61e1b049f345c2d0fb7ed39c953aa646c8c951e633a62d"
+    },
+    "prior836Vector": {
+      "git": "e083c7412bfab976a235322c556d6ff0cfdf2896",
+      "bytes": 128795,
+      "sha256": "c96605e5a41a75f7773e923acedf4ea98ffabec7d58aa00128ddd5e21dd4309a"
+    },
+    "reason": "Bind the TaskViz source packet's corrected tree-SHA256 documentation membership. Normalize the final two output-preimage JSON record key orders to the original path/mode/git/bytes convention; all836 path/mode/Git/byte values and all834 original input rows remain unchanged.",
+    "sourceOperativeChange": false,
+    "rootOwnerClarificationRecorded": true
+  }
+}
