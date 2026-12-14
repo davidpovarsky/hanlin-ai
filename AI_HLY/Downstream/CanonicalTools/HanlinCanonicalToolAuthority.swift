@@ -2,6 +2,7 @@ import CryptoKit
 
 import Foundation
 
+import HanlinHostContracts
 import HanlinPlatformContracts
 
 /// The process-local backend route selected by the canonical catalog.
@@ -50,6 +51,17 @@ struct HanlinCanonicalToolBackendTarget: Hashable, Sendable {
   let presentationProfile: ToolPresentationProfile
   let resultTitle: String?
   let toolPresentation: HanlinToolPresentationDescriptor
+  let nativeUI: HanlinHostNativeUIComponent?
+
+  init(backend: HanlinCanonicalToolBackendRoute, presentationProfile: ToolPresentationProfile,
+       resultTitle: String?, toolPresentation: HanlinToolPresentationDescriptor,
+       nativeUI: HanlinHostNativeUIComponent? = nil) {
+    self.backend = backend
+    self.presentationProfile = presentationProfile
+    self.resultTitle = resultTitle
+    self.toolPresentation = toolPresentation
+    self.nativeUI = nativeUI
+  }
 }
 struct HanlinCanonicalToolBackendRecord: Hashable, Sendable {
   let logicalToolID: HanlinLogicalToolID
@@ -177,6 +189,18 @@ struct HanlinCanonicalToolAuthority {
     let presentationProfile: ToolPresentationProfile
     let resultTitle: String?
     let toolPresentation: HanlinToolPresentationDescriptor
+    let nativeUI: HanlinHostNativeUIComponent?
+
+    init(route: HanlinToolRoute, backend: HanlinCanonicalToolBackendRoute,
+         presentationProfile: ToolPresentationProfile, resultTitle: String?,
+         toolPresentation: HanlinToolPresentationDescriptor, nativeUI: HanlinHostNativeUIComponent? = nil) {
+      self.route = route
+      self.backend = backend
+      self.presentationProfile = presentationProfile
+      self.resultTitle = resultTitle
+      self.toolPresentation = toolPresentation
+      self.nativeUI = nativeUI
+    }
   }
 
   struct BackendRouteEntry: Hashable, Sendable {
@@ -212,7 +236,8 @@ struct HanlinCanonicalToolAuthority {
       backend: target.backend,
       presentationProfile: target.presentationProfile,
       resultTitle: target.resultTitle,
-      toolPresentation: target.toolPresentation
+      toolPresentation: target.toolPresentation,
+      nativeUI: target.nativeUI
     )
   }
 
@@ -325,7 +350,8 @@ struct HanlinCanonicalToolAuthority {
           presentationProfile: profile,
           resultTitle: nil,
           precedence: 0,
-          discriminator: source.entry.name
+          discriminator: source.entry.name,
+          nativeUI: source.entry.nativeUI
         ))
     }
 
@@ -366,7 +392,8 @@ struct HanlinCanonicalToolAuthority {
           presentationProfile: profile,
           resultTitle: tool.title ?? tool.originalName,
           precedence: 1,
-          discriminator: discriminator
+          discriminator: discriminator,
+          nativeUI: nil
         ))
     }
 
@@ -397,7 +424,8 @@ struct HanlinCanonicalToolAuthority {
           resultTitle: source.resultTitle,
           precedence: 2,
           discriminator: "\(logicalID.providerInstanceID.rawValue):"
-            + logicalID.localToolID.rawValue
+            + logicalID.localToolID.rawValue,
+          nativeUI: nil
         ))
     }
 
@@ -419,7 +447,8 @@ struct HanlinCanonicalToolAuthority {
           presentationProfile: profile,
           resultTitle: source.resultTitle,
           precedence: 3,
-          discriminator: discriminator
+          discriminator: discriminator,
+          nativeUI: nil
         )
       )
     }
@@ -476,7 +505,8 @@ struct HanlinCanonicalToolAuthority {
             backend: $0.candidate.backend,
             presentationProfile: $0.candidate.presentationProfile,
             resultTitle: $0.candidate.resultTitle,
-            toolPresentation: $0.candidate.descriptor.presentation
+            toolPresentation: $0.candidate.descriptor.presentation,
+            nativeUI: $0.candidate.nativeUI
           )
         )
       }
@@ -518,6 +548,7 @@ struct HanlinCanonicalToolAuthority {
     let resultTitle: String?
     let precedence: Int
     let discriminator: String
+    let nativeUI: HanlinHostNativeUIComponent?
 
     static func precedes(_ left: Self, _ right: Self) -> Bool {
       if left.precedence != right.precedence {
@@ -642,6 +673,13 @@ struct HanlinCanonicalToolAuthority {
           options: [.sortedKeys]
         ))
       material.append(0)
+      // Preserve the exact legacy hash material when no native component is declared.
+      if let nativeUI = candidate.candidate.nativeUI {
+        material.append(Data("nativeUI".utf8))
+        material.append(0)
+        material.append(try encoder.encode(nativeUI))
+        material.append(0)
+      }
     }
     var value: UInt64 = 0
     for byte in SHA256.hash(data: material).prefix(8) {

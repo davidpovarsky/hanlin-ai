@@ -15,6 +15,7 @@ enum HanlinOriginalToolCatalog {
         let available = try source?.allToolDefinitions().sorted { $0.name < $1.name } ?? []
         guard Set(available.map(\.name)).count == available.count else { throw HanlinHostError.duplicateAlias }
         var tools = try available.map { definition -> HanlinHostTool in
+            let nativeUI = source?.nativeUI(for: definition.name)
             let source = source?.descriptor(for: definition.name)
             let isMeta = [LoadSkillTool.toolName, ReadSkillResourceTool.toolName, ToolSearchTool.toolName,
                 ReadToolResultTool.toolName, ToolSchemaDecorator.reportProgressName].contains(definition.name)
@@ -40,7 +41,7 @@ enum HanlinOriginalToolCatalog {
                 && ["get_miniapp_sdk", "validate_miniapp"].contains(logical.localToolID.rawValue)
             return .init(route: .init(alias: definition.name, logicalToolID: logical, descriptorRevision: revision),
                 descriptor: descriptor, writeGuarantee: (isMeta || isMiniAppRead) ? .readOnly : .hostManagedMutation,
-                originalInputSchemaJSON: definition.inputSchemaData)
+                originalInputSchemaJSON: definition.inputSchemaData, nativeUI: nativeUI)
         }
         tools.append(contentsOf: additionalTools)
         guard Set(tools.map { $0.route.alias }).count == tools.count else { throw HanlinHostError.duplicateAlias }
