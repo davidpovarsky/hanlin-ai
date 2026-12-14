@@ -1,0 +1,30 @@
+{
+  "base_commit": "30dbbfbd750e5b6ef368148fc1c889e6b4d6f70a",
+  "author": {
+    "agent_id": "agent-085fc530b6e644f683eb74cd72ee417b",
+    "run_id": "chat-6811b48b16eb4a8382efd33a66dd133a",
+    "conversation_id": "conv-4b467304f2a443edb800c531ec62f34a"
+  },
+  "prospective_executor": {
+    "agent_id": "agent-b6562cca10d2470c9eb0cdc5f7869345",
+    "run_id": "chat-057b600ca1704d278b116df1055b4796",
+    "conversation_id": "conv-4b467304f2a443edb800c531ec62f34a",
+    "identity_source": "https://app.asana.com/0/0/1221455979220192/f#1221488335408068"
+  },
+  "originals": {
+    "darwin": {
+      "ref": "caf8d52a8322a2dc3c3488b1152771a0aa33a37a",
+      "path": "docs/runtime/linux/darwin7-current-owner-binding-20261213/matan_darwin_supervisor.py",
+      "blob": "bd0c140d99c7c38ab03451decb2561c36b870fb6"
+    },
+    "ish": {
+      "ref": "897dfb954a7687c14e4e510785201e835a5cf58a",
+      "path": "docs/runtime/linux/ish8-current-owner-binding-20261213/supervisor.py",
+      "blob": "c0ebed3e9c5a97bf3c9176129f2b1e344b92b5ab"
+    }
+  },
+  "prior_identity": "agent-f4bcc40c29a04d2999c95cd08307291b",
+  "current_identity": "agent-b6562cca10d2470c9eb0cdc5f7869345",
+  "operation_executed": false,
+  "root_grant_issued": false
+}
