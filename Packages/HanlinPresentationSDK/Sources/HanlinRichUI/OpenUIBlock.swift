@@ -728,8 +728,25 @@ private struct OpenUIWebRuntime {
                     if tree != .null || (parent.part.isComplete &&
                         body["updateSequence"] as? Int == updateSequence && body["complete"] as? Bool == true) {
                         let next: PresentationValue? = tree == .null ? nil : tree
-                        if parent.runtime.tree != next {
-                            parent.runtime.tree = next
+                        let needsExactComparison = parent.runtime.tree == next
+                        let treeChanged: Bool
+                        if !needsExactComparison {
+                            treeChanged = true
+                        } else {
+                            // Swift equates canonical Unicode spellings; original JS IDs do not.
+                            let encoder = JSONEncoder()
+                            encoder.outputFormatting = [.sortedKeys]
+                            treeChanged = try encoder.encode(parent.runtime.tree) != encoder.encode(next)
+                        }
+                        if treeChanged {
+                            if needsExactComparison {
+                                // The existing Observable setter also uses Swift equality.
+                                parent.runtime.withMutation(keyPath: \.tree) {
+                                    parent.runtime.tree = next
+                                }
+                            } else {
+                                parent.runtime.tree = next
+                            }
                             parent.runtime.treePart = parent.part
                             parent.runtime.treeOwner = ObjectIdentifier(parent.state)
                             parent.runtime.treePolicy = parent.configuration.policy
