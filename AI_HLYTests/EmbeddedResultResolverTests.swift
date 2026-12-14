@@ -868,6 +868,108 @@ struct EmbeddedResultResolverTests {
     }
 
     @MainActor
+    @Test("Public native app embedding mounts only routes addressed to its factory", arguments: [true, false])
+    func publicNativeAppViewRequiresItsOwnInitialRoute(matchingRoute: Bool) async throws {
+        let application = try #require(HanlinApplicationContextRegistry.soleContext(),
+            "The original application test host must supply its existing context")
+        let appID = "nativeapp.textstudio"
+        try #require(NativeAppRegistry.shared.module(id: appID) != nil)
+        let route = NativeAppRoute(appID: matchingRoute ? appID : "nativeapp.wikipedia",
+            screen: "editor", payload: .dictionary(["text": "NativeUI03 route ownership"]))
+        let request = NativeAppLaunchRequest(appID: appID, presentationStyle: .fullScreen,
+            initialRoute: route)
+
+        let scene = try #require(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive }))
+        let previous = scene.windows.first(where: { $0.isKeyWindow })
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+
+        let conversationID = UUID()
+        let context = HanlinHostContext(namespace: try application.configuration.namespace(
+            conversationID: conversationID, temporary: true), sceneID: UUID(), generation: UUID())
+        let logical = HanlinLogicalToolID(providerInstanceID: try .init(validating: "nativeui03"),
+            localToolID: try .init(validating: "original-route-screen"))
+        let revision = try HanlinDescriptorRevision(1)
+        let schema = try HanlinHostNativeUIComponent.credentialInputSchema
+        let descriptor = try HanlinToolDescriptor(logicalID: logical, descriptorRevision: revision, owner: .system,
+            title: .init(["en": "Original native app"]), summary: .init(["en": "Host-owned original factory"]),
+            inputSchema: schema, outputSchema: schema, risk: .read, presentation: .init())
+        let tool = HanlinHostTool(route: .init(alias: "original_route_screen", logicalToolID: logical,
+            descriptorRevision: revision), descriptor: descriptor, writeGuarantee: .readOnly,
+            nativeUI: .init(kind: .screen, placements: [.fullScreen]))
+        let call = try HanlinToolInvocationRequest(id: .init(validating: UUID().uuidString.lowercased()),
+            logicalToolID: logical, aliasUsed: tool.route.alias, descriptorRevision: revision,
+            routingTableRevision: .init(1), arguments: .object([:]), origin: .assistantModel,
+            deadline: .now.addingTimeInterval(60), limits: .init(maximumOutputBytes: 4096))
+        let invocation = HanlinHostInvocation(request: call,
+            session: .init(conversationID: conversationID, context: context), runID: UUID(), step: 0,
+            providerCallID: "original-native-app-route-mount", writeGuarantee: .readOnly)
+        let nativeRequest = try HanlinHostNativeUIRequest(invocation: invocation, tool: tool,
+            placement: .fullScreen, currentContext: context)
+        var mount: HanlinHostNativeUIMount?
+        var mountCount = 0
+        var unmountCount = 0
+        var authorityChecks = 0
+        var rejections: [HanlinHostError] = []
+        var closeCount = 0
+        let observer = HanlinHostNativeUIMountObserver(request: nativeRequest, currentContext: { context },
+            isExpectedWindow: { [weak window] candidate in candidate === window },
+            validateLiveAuthority: { candidate in
+                authorityChecks += 1
+                // The route admission must be enforced by the original container itself.
+                guard candidate.matches(nativeRequest),
+                      NativeAppRegistry.shared.module(id: appID) != nil else { throw HanlinHostError.denied }
+            },
+            onMounted: { mount = $0; mountCount += 1 },
+            onUnmounted: { candidate in
+                #expect(candidate.matches(nativeRequest))
+                mount = nil
+                unmountCount += 1
+            },
+            onRejected: { _, error in rejections.append(error) })
+        let controller = UIHostingController(rootView: HanlinNativeAppView(context: application,
+            request: request, mountObserver: observer, onClose: { closeCount += 1 }))
+        defer {
+            controller.view.endEditing(true)
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        controller.view.layoutIfNeeded()
+        try #require(controller.view.window === window && !window.isHidden)
+        try await eventuallyNativeApp {
+            matchingRoute
+                ? findNativeAppElement(identifier: "miniapps.textstudio.editor", in: controller.view) != nil
+                : findNativeAppElement(label: appID, in: controller.view) != nil
+        }
+        if matchingRoute {
+            try await eventuallyNativeApp { mount != nil }
+            #expect(mountCount == 1 && authorityChecks > 0)
+        } else {
+            for _ in 0..<8 { await Task.yield() }
+            #expect(findNativeAppElement(identifier: "miniapps.textstudio.editor", in: controller.view) == nil)
+            #expect(mount == nil && mountCount == 0 && authorityChecks == 0 && unmountCount == 0)
+        }
+        #expect(rejections.isEmpty)
+
+        let close = try #require(findNativeAppElement(identifier: "hanlin-native-app-close",
+            button: true, in: controller.view))
+        #expect(close.accessibilityActivate())
+        #expect(closeCount == 1)
+        if matchingRoute {
+            try await eventuallyNativeApp { mount == nil && unmountCount == 1 }
+        } else {
+            for _ in 0..<8 { await Task.yield() }
+            #expect(mount == nil && mountCount == 0 && authorityChecks == 0 && unmountCount == 0)
+        }
+        #expect(controller.view.window === window && !window.isHidden)
+    }
+
+    @MainActor
     private func nativeAppAccessibilityIdentifier(of object: NSObject) -> String? {
         if let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier {
             return identifier

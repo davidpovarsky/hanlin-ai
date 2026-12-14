@@ -51,7 +51,9 @@ struct NativeAppSessionContainerView: View {
 
     var body: some View {
         Group {
-            if let module = NativeAppRegistry.shared.module(id: request.appID) {
+            // A mounted module cannot acknowledge a route addressed to another app.
+            if request.initialRoute.map({ $0.appID == request.appID }) ?? true,
+               let module = NativeAppRegistry.shared.module(id: request.appID) {
                 NavigationStack {
                     module.makeRootView(context: context, route: request.initialRoute)
                         .background {
