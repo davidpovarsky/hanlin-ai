@@ -6,13 +6,13 @@ The companion pilot is restricted to the committed synthetic fixture. This is a 
 
 ## Source and dependencies
 
-- Product parent: `3ef963d26b718128738a3d13817b4ca29a5dcf74`.
+- Original adapter parent: `3ef963d26b718128738a3d13817b4ca29a5dcf74`; the V5 product adoption preserves this adapter history.
 - Original Core contract: [acd21025](https://github.com/davidpovarsky/hanlin-ai/commit/acd21025e56c6404302dbb18df561605a6c97e06), `Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinBrowserContracts.swift`, blob `9c649a557729a6e724ae34321ff1747672f378fc`.
-- That contract is a separate original-owner dependency; it is not present in the product parent and is not copied or changed here. Core's test successor is `0abf247fceaa912123e13f018536ed7ee1fefabe`.
+- V5 adopts that original contract, byte for byte, into `HanlinHostContracts`. It also adopts the unchanged original contract fixtures from `0abf247fceaa912123e13f018536ed7ee1fefabe`, blob `d0b43927b5cce0ba9dbeeaf0887fd2795097c207`. The original adapter parent did not contain these two files.
 - Pilot: `playwright-core@1.66.0-alpha-2026-12-10`, the exact dependency from the earlier MCP 0.0.87 review. Chromium revision 1259 / version 160.0.8195.19. See `upstream-manifest.json`.
 - Unit tests use Node's built-in test runner and require no Playwright installation. They were run with Node 24.24.0.
 
-No Swift, Runtime, renderer, Safari route, package resolution, build workflow, signing configuration, or release ref is changed.
+The contract adoption adds value types to the existing Swift module. It does not register an available Browser tool or bind the JavaScript callbacks to the Host. Runtime, renderer, Safari routing, package pins, build workflows and signing configuration remain unchanged.
 
 ## Boundary offered to the original Host
 
@@ -88,6 +88,14 @@ On Node 24.22.0, the four new cases first produced **2 FAIL / 2 PASS** on unchan
 
 A separate finite codec probe compiled the **unmodified original** Core03 `acd21025` Browser and HostContext sources with their original HanlinPlatformContracts closure on the new Mac1 (M4, Swift 6.4 / Xcode 27.0). All **8/8 assertions passed**: two malformed baseline outputs were rejected by the actual `HanlinBrowserActionResult` decoder, two valid baseline controls and all four repaired outputs decoded with exact text/label UTF-8 bytes, request/scope correlation and the original canonical output limit. This is native codec evidence, not a connected Host transport, Chromium run or application acceptance. The raw Node/native results, exact original closure hashes, synthetic wire cases and finite probe sources are retained in `Evidence/2026-12-14-unicode.json`.
 
+### Original Core03 contract adoption (V5)
+
+The original contract and its original fixtures now live in the canonical `Packages/HanlinAgentSDK` source/test directories. Both files retain their upstream Git blob identities. No new dispatcher, registration, permission store, browser producer, transport or launch policy is added.
+
+The original fixtures passed **11/11 test methods, covering 37 invocations**, on Mac2 with Swift 6.4 / Xcode 27.0. The isolated SwiftPM source closure included all 19 current `HanlinHostContracts` source files, all 34 `HanlinPlatformContracts` source files and its schema resource from product `aeba9183`, plus the two original Browser files. All 56 source/resource blobs were verified on both staging and execution hosts. The subsequent product changes through `6e631518` leave this complete closure byte-identical, so the same evidence applies without replay.
+
+This checks versioned envelopes, original session/context correlation, exact encoded bytes, URL shape, unique element identities, cancellation intent and encoded-size bounds against the current canonical module. It does not exercise the full application package graph, a running browser, consent enforcement or physical cancellation. The test process exited 0 in 17.35 seconds; the isolated workspace occupied about 140 MiB. The source closure, actual command, harness manifest, complete test output and post-run verification are retained in `Evidence/2026-12-14-contract-adoption.json`.
+
 The optional runner requires an existing exact core package and existing executable; it has no download/install fallback:
 
 ```sh
@@ -111,6 +119,6 @@ The nine real-browser checks cover opening/reading the fixture, a denied click, 
 - **Mac fixture pilot: 9/9 PASS**, `PASS_OWNED_FIXTURE_ONLY`, on commit `9cbdc190` before the cancellation successor. Runner duration 1,855 ms; observed wrapper duration 2,318 ms. Peak sampled aggregate RSS was 817,760 KiB (about 0.78 GiB); this is a short observation, not a performance acceptance or reservation. The browser closed and all nine observed owned PIDs were absent afterward. Launch options explicitly enabled the Chromium sandbox and the actual upstream launch line contained no `--no-sandbox` flag.
 - The first Mac runtime attempt passed four checks and then failed: a settled stale-target refusal incorrectly called the fixture Host's cancellation and closed its page. The successor distinguishes settled pre-dispatch refusals from unfinished work or dispatched effects, with a regression test. `Evidence/mac-pilot01-failed.json` preserves that failure; `Evidence/mac-pilot02-passed.json` records the successful successor. No failed receipt is overwritten.
 - **Mac distribution signing remains unaccepted.** The original pinned arm64 ZIP matched the official byte count and MD5; its SHA-256 is recorded. The unchanged app failed `codesign --verify --deep --strict`; the original archive itself has no CodeResources entries and the executable displays an ad-hoc linker signature. This is an upstream packaging observation, not evidence of extraction damage. The original pilot criteria did not require a release signature. Gatekeeper remained enabled, quarantine attributes were absent without modification, and the unchanged executable's `--version` and development fixture launch succeeded. No signing, quarantine, Gatekeeper, or OS setting was changed. GPU/sandbox-extension warnings were retained in the raw logs despite the fixture passing.
-- Production Host binding, original Core03 integration, Browser04 authority, stable-target enforcement, end-to-end Browser/Native UI, physical devices, performance acceptance, and release acceptance remain open.
+- Production Host binding, Browser04 authority, stable-target enforcement, end-to-end Browser/Native UI, physical devices, performance acceptance, and release acceptance remain open. The original Core03 value types and fixtures are now adopted; this does not establish live Host integration.
 
 The original Playwright LICENSE/NOTICE and Chromium third-party notices must accompany any later redistribution. This source change redistributes neither package nor binary. A version/MD5 match alone is not full Chromium provenance or distribution-license acceptance.

@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original Browser03 value-contract adoption into existing canonical HostContracts; no live Host transport",
+  "conversationID": "conv-4b467304f2a443edb800c531ec62f34a",
+  "reporter": "agent-085fc530b6e644f683eb74cd72ee417b",
+  "originalContract": {
+    "commit": "acd21025e56c6404302dbb18df561605a6c97e06",
+    "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinBrowserContracts.swift",
+    "blob": "9c649a557729a6e724ae34321ff1747672f378fc",
+    "byteIdentical": true
+  },
+  "originalFixtures": {
+    "commit": "0abf247fceaa912123e13f018536ed7ee1fefabe",
+    "path": "Packages/HanlinAgentSDK/Tests/HanlinHostContractsTests/HanlinBrowserContractsTests.swift",
+    "blob": "d0b43927b5cce0ba9dbeeaf0887fd2795097c207",
+    "byteIdentical": true,
+    "priorRecordedState": "AUTHORED_NOT_RUN in original Browser03 source handoff",
+    "observedMethods": 11,
+    "observedInvocations": 37
+  },
+  "currentProduct": {
+    "testClosureRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+    "adoptionParent": "6e6315186e7774cd82c4d213dc49c3afb4df2eca",
+    "completeSourceClosureUnchanged": true,
+    "comparisonChangedFiles": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostNativeUIMountObserver.swift",
+        "sha": "23be6283d5457d99dc675928c5b05dd832b53e1b"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinHostNativeUIMountObserverTests.swift",
+        "sha": "a67e96ea634b26dfe75e11108ee6028cc607fa17"
+      },
+      {
+        "path": "Scripts/Tests/run_native_ui_mount_tests.py",
+        "sha": "c60b5e8ba96cbea17ed0343c5e1c3f6c37d57bb0"
+      },
+      {
+        "path": "docs/ci/evidence/native-ui-rejection-20261214/README.md",
+        "sha": "2fd5b161d94334be4074db70448db179739196bb"
+      },
+      {
+        "path": "docs/ci/evidence/native-ui-rejection-20261214/baseline/native-test.log",
+        "sha": "eaae6669d08b5c933c552054c5c35c7180fba173"
+      },
+      {
+        "path": "docs/ci/evidence/native-ui-rejection-20261214/baseline/receipt.json",
+        "sha": "5746f1acd0137551c1d888e05feb24112b18badc"
+      },
+      {
+        "path": "docs/ci/evidence/native-ui-rejection-20261214/fixed/native-test.log",
+        "sha": "fc4045aa8ce48df8f48ae0cbb5dfff7e39ed97e6"
+      },
+      {
+        "path": "docs/ci/evidence/native-ui-rejection-20261214/fixed/receipt.json",
+        "sha": "25218fa2f2236e943567ea9bf01a16934359f777"
+      },
+      {
+        "path": "docs/ci/evidence/native-ui-rejection-20261214/fixture-compile-failure/native-test.log",
+        "sha": "a61376dc886a59a13c128ac2ff1df39032b0b684"
+      },
+      {
+        "path": "docs/ci/evidence/native-ui-rejection-20261214/fixture-compile-failure/receipt.json",
+        "sha": "e7cc58f238d2ff2109a31412fee2d370e48bcc85"
+      }
+    ],
+    "method": "GitHub compare has 3 commits and 10 files; none is in the complete tested HostContracts/PlatformContracts closure"
+  },
+  "routeProbe": {
+    "timestamp": "2026-12-14T17:23:25.421157+00:00",
+    "kind": "apple",
+    "readOnly": true,
+    "recommendation": "DUAL_SCALEWAY_MAC_PARALLEL",
+    "recommendedMac": "scaleway-mac-2",
+    "macs": [
+      {
+        "online": true,
+        "macos_version": "27.2.1",
+        "xcode_version": "Xcode 27.0",
+        "xcode_build": "Build version 27A266a",
+        "logical_cpus": 10,
+        "ram_total_gb": 32,
+        "free_disk_gb": 838.71,
+        "load_1m": 268.37,
+        "active_apple_procs": 7,
+        "build_root": "~/builds",
+        "host": "scaleway-mac",
+        "signing_capable": true
+      },
+      {
+        "online": true,
+        "macos_version": "27.0",
+        "xcode_version": "Xcode 27.0",
+        "xcode_build": "Build version 27A266a",
+        "logical_cpus": 10,
+        "ram_total_gb": 16,
+        "free_disk_gb": 30.29,
+        "load_1m": 4.65,
+        "active_apple_procs": 0,
+        "build_root": "~/builds",
+        "host": "scaleway-mac-2",
+        "signing_capable": true
+      }
+    ]
+  },
+  "preflight": {
+    "observedUTC": "2026-12-14T17:24:45.404761+00:00",
+    "diskFree": 30221176832,
+    "user": {
+      "exit": 0,
+      "stdout": "m1",
+      "stderr": ""
+    },
+    "arch": {
+      "exit": 0,
+      "stdout": "arm64",
+      "stderr": ""
+    },
+    "ram": {
+      "exit": 0,
+      "stdout": "17179869184",
+      "stderr": ""
+    },
+    "pressure": {
+      "exit": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 56%",
+      "stderr": ""
+    },
+    "swap": {
+      "exit": 0,
+      "stdout": "vm.swapusage: total = 4096.00M  used = 2870.94M  free = 1225.06M  (encrypted)",
+      "stderr": ""
+    },
+    "swift": {
+      "exit": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "stderr": "swift-driver version: 1.168.6"
+    },
+    "xcode": {
+      "exit": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a",
+      "stderr": ""
+    },
+    "df": {
+      "exit": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 406238452  29512864    94% 8982374 295128640    3%   /System/Volumes/Data",
+      "stderr": ""
+    },
+    "vm": {
+      "exit": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4139.\nPages active:                                 286626.\nPages inactive:                               284442.\nPages speculative:                               802.\nPages throttled:                                   0.\nPages wired down:                             274108.\nPages purgeable:                                4296.\n\"Translation faults\":                    12225458091.\nPages copy-on-write:                       500741301.\nPages zero filled:                        7123884924.\nPages reactivated:                         326574644.\nPages purged:                               23571007.\nFile-backed pages:                            236553.\nAnonymous pages:                              335317.\nPages stored in compressor:                   563983.\nPages occupied by compressor:                 164926.\nDecompressions:                            270104584.\nCompressions:                              404575454.\nPageins:                                   966099782.\nPageouts:                                     915067.\nSwapins:                                      854033.\nSwapouts:                                    1204879.",
+      "stderr": ""
+    },
+    "appleProcesses": []
+  },
+  "sourceClosure": {
+    "observedUTC": "2026-12-14T17:25:38.568658+00:00",
+    "files": [
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentAuthoring.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentAuthoring.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "81449390236fa781190fef1d16a7eb85fb847c3f",
+        "sha256": "fc1e5814aeb3c6c590f9f5cc57657b69a948303de51cf35ee4bc76821cf0effb",
+        "bytes": 14096
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentHomeState.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentHomeState.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "769a984c9b75363680f1b7381a13c325077bba80",
+        "sha256": "700bd63bd1e7dc5a5f862d28f12faac1dbd79c196515fab68ca204c1e7f8d134",
+        "bytes": 2111
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentIntervention.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentIntervention.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "3282efd8e88e28e6e7ceab8ebc04e1888b17e4d3",
+        "sha256": "79c98a335b6885d83a6036e21bab2b49a0807a8615ac23be3fa78c5351a478b2",
+        "bytes": 6022
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentProfile.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentProfile.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "a4e5888e3edb2f22a44cd72dc7c8f0b5a1b09fea",
+        "sha256": "360c64d9176bd9bb4f687c59c261a00ffc7a3020f673fa696ae5ec6610e6ff0b",
+        "bytes": 17301
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentProfileHistory.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentProfileHistory.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "3039ed511d6d48649308d43b314d0c2a53c0c66f",
+        "sha256": "073feb0a946c4c1d63a2bb392fa56cf1d6788bb8083b2ccdbacc3d03b15dc3b5",
+        "bytes": 12008
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentRunLineage.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentRunLineage.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "73df84b380b356c1fed62a62f38f925e4c8687ae",
+        "sha256": "ba744969e443ae671af1ea085df3175e490ded62211d393f3b88169e896c7d1d",
+        "bytes": 773
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentTeam.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTeam.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "a2d5c230557f47df079c7a433fdee01ee74a7e08",
+        "sha256": "b1d46dc155266c73fc955dc12fbdee7da9b6f6994092fc34ec5d3ea287cbdea8",
+        "bytes": 10765
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentToolScope.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentToolScope.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "10fc6c224ffa19df4048b413ec0ff94d0e4dbc35",
+        "sha256": "596f7a106cd42a47ec9665b990ccc1d5be46e5dd991bd0ea58f75b4adeb36eb3",
+        "bytes": 2435
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentTrigger.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTrigger.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "2ce332483268078a5aac9e5ae2f65d921ceead72",
+        "sha256": "6696cff00c84820950dd4e2a9c5398d78a46956e86ab9500d4c651ab6fd2e853",
+        "bytes": 22155
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinAgentWorkflow.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentWorkflow.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "2a19b42a3c75ec27855f7c1c8f8f6551d6577cb0",
+        "sha256": "9e4d76ab9b834db7f4f6df6f8f7b1b11130b13aad1515b58229544c98ef0053f",
+        "bytes": 22668
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinConversationStore.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinConversationStore.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "d54d9201fffb81e5c91ffddd0e7c96ed249778fa",
+        "sha256": "576b273a782f80170ab7c32b9e02af3b269da5ce30c4affdc23e0a751127280d",
+        "bytes": 10936
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinHostContext.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "dc60a928ae154e14d42971db824228902576476c",
+        "sha256": "405dd5390342834793f3065d6bde417c4f99f1be6405fbbb7882ccec3cee32ea",
+        "bytes": 9192
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinHostEvents.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostEvents.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "eb0f2ff80be6f7c999cf9a40fcc327e94ba4b5a8",
+        "sha256": "1bd20a915332012ea2156260f062b138d519c1ecd6eabe0a7338587f6e8eba2b",
+        "bytes": 1989
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "a43fab2862f70897a69372cd6a1eb103dd70723d",
+        "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+        "bytes": 9826
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinHostInteraction.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostInteraction.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "572635d8aaa858c8e72a0cb9c30086c9da957ec8",
+        "sha256": "067a6e3e0a8099e14345d2d67ca24b706bd352f4e28ce84aea6caa8360f627c5",
+        "bytes": 1621
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinHostNativeUI.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNativeUI.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "b7d11d4393f0e25134839850cb436ecc4b0f9f8b",
+        "sha256": "6f795a28ee4094b3424468ca99ce132eadcc3ecc7f6474453264e349947b464e",
+        "bytes": 11314
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "05d524c01119976113b7741f55641754375c57c7",
+        "sha256": "4800f100ff21fd3ea3a4b8f6dde016f5e17eb7a07b328cf689d39ca9a86e2ea3",
+        "bytes": 3084
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinSharedConversation.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversation.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "441fc029b637997103f42a05af296e9ab549d1d9",
+        "sha256": "f622475356d29baaaace0b2875795e83a1c21996a1d72eeac18194d7eeeb2cd0",
+        "bytes": 9742
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinSharedConversationStore.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversationStore.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "961c688f52bc3a7e54b794d10ccbda4ca3d50503",
+        "sha256": "a55006a9f4754e555aa73c422a008aecd2ac2a766bf8d9f48f7625392939912f",
+        "bytes": 2917
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "c58b2d91569df853c0cc51a5fb89fa92a53cd7b1",
+        "sha256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+        "bytes": 2897
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "c31b1de6b371dbcdf8e792aa6fa24049f72bd247",
+        "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+        "bytes": 5839
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "7c2ecc107f600362a2ddbc761b408d48e3300bd3",
+        "sha256": "c2e7d99680eae1616d6170833b6eca2f5ac4177f77919b1189dda2b2d5e8a966",
+        "bytes": 6978
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "9526fe7c52589500dd7baa6cbef12fbc037baf4c",
+        "sha256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+        "bytes": 9413
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "e5b10543c2fe174934c17a328ec38db58fa71a82",
+        "sha256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+        "bytes": 3784
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "2d531a3305dd26654679ed08972e9ff8d211d7df",
+        "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+        "bytes": 15251
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "095923f53e9c86c8a546b707c81a3c28802cee5b",
+        "sha256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+        "bytes": 6030
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinContractError.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "1ba95599146746e21dc29d48fcf6437d2cd8a3e1",
+        "sha256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+        "bytes": 5423
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "13c2f7bf9c3672ab7ced6629d68792d55c06355f",
+        "sha256": "0361871be9ee96a8c35cab4e69b19d6385969feb4892b9fa066efbc585ee9d9a",
+        "bytes": 45402
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "0aea0d29247271384d2b4cbb084d7ecf5d2aacbc",
+        "sha256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+        "bytes": 21909
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "21850d5a3d5282e54debdc11cf008dc5b6dd4f5d",
+        "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+        "bytes": 16108
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "2e1fe2d9c7704334cdebda127d3bd2c7e1dcc347",
+        "sha256": "559d81f64b491d08a5e40a4a8f4a8feba35125614a666a6be33d807711f1037c",
+        "bytes": 5670
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "4fb40198f65397841da584e6d7520bfe9c026014",
+        "sha256": "ebf50ac1114b9f7c3d2264ab2ef86dadb7b3b720c5e4201901a7cbcc30a64e72",
+        "bytes": 3308
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "0f46e4f63e5f6a42e081b693b955767dc4a5d5ad",
+        "sha256": "c1dd837d01913bc58b72d62cf47a9a21ef4bf1f23a1b3ccdaf93858e987c4d23",
+        "bytes": 565
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "a73f006bef1744d5a9a82738d99abd3e1328d0b9",
+        "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+        "bytes": 5169
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "0224586d26cd2dc5b1f9f4618c61ba493093c917",
+        "sha256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+        "bytes": 6472
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinModelAttempt.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "51d584589806e3a248901928d9abc0336d38142f",
+        "sha256": "f6575497334b398e1822fac3620ae1a8c7bcd66147ea547853b98e1291b6e4bc",
+        "bytes": 2058
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "20ba19dcda2fda7b886124ba51c623f6e75d3080",
+        "sha256": "702dc8262423afd43c3a6edd8ee3602f1c402d20d1b5a068eda9287e02339a85",
+        "bytes": 1842
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "3f7819721750b12326c6b8c5c37dce89eb9eb197",
+        "sha256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+        "bytes": 8912
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "34c86b40cd1741240ef4553f8dc4862a9a1e0e27",
+        "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+        "bytes": 1806
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "77fc5f4932300b4d96c97510320a545fcb77fb87",
+        "sha256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+        "bytes": 12525
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "583adfd86eef1311d149f8258aaeda3406817113",
+        "sha256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+        "bytes": 5825
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "067bf52abf36d99c01d9cd209c66b1eaf19ae845",
+        "sha256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+        "bytes": 32209
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "89d5d8be6916d7024efeb8d548dba719d5ac9657",
+        "sha256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+        "bytes": 6805
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "0e0128cfb0fa21dcce9385af20c5937a280336a8",
+        "sha256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+        "bytes": 881
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "80787261c28bebc1da8fb28ca157c388143aea87",
+        "sha256": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605",
+        "bytes": 2577
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "8a796f3329ee2f04da1bb74e1fa03ecd96e08170",
+        "sha256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+        "bytes": 3494
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "512b38ccdd73737f4449ec8943ada3b76f3fae38",
+        "sha256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+        "bytes": 523
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "2c725546d8bca3fa6188a5bd1a0f1052869ec191",
+        "sha256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+        "bytes": 2265
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "35c9d07d1ad921e9cc8256a790df0d7f23608ffe",
+        "sha256": "2f472acac6ae2c88be79a0b96489efa286c309a92167468479197fa0c737ce6d",
+        "bytes": 8939
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolIconSet.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "077b414b3894629f2e02e4685842f4247b354d00",
+        "sha256": "2aa2a0e4f1e686ad146bfe914350cb87df271903312667a2e66cfbb7c579f350",
+        "bytes": 9250
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinValue.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "54c6240e836d3b69712069bab130cc94f8a4d18b",
+        "sha256": "ee9976e8f249971878670fd57cc207db59fdc331757ab7783e192826638b52b7",
+        "bytes": 57818
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinVersions.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "a369ab1b4ebbbb21e89c80164700a9db63b8e6c1",
+        "sha256": "45c1343d9a5021119deabca2dd7255fae522db8d2573a86674c3bf4f59520bed",
+        "bytes": 16332
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "1de464fa8ce1371b3496fabd860754cffae24e92",
+        "sha256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+        "bytes": 6725
+      },
+      {
+        "path": "Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+        "repositoryPath": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+        "sourceRef": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+        "sha": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+        "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+        "bytes": 26766
+      },
+      {
+        "path": "Sources/HanlinHostContracts/HanlinBrowserContracts.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinBrowserContracts.swift",
+        "sourceRef": "acd21025e56c6404302dbb18df561605a6c97e06",
+        "sha": "9c649a557729a6e724ae34321ff1747672f378fc",
+        "sha256": "0278f730d8e2d6dd7454d08257b120ef94eb23a954c3cdb142d064f49e7d0373",
+        "bytes": 8169
+      },
+      {
+        "path": "Tests/HanlinHostContractsTests/HanlinBrowserContractsTests.swift",
+        "repositoryPath": "Packages/HanlinAgentSDK/Tests/HanlinHostContractsTests/HanlinBrowserContractsTests.swift",
+        "sourceRef": "0abf247fceaa912123e13f018536ed7ee1fefabe",
+        "sha": "d0b43927b5cce0ba9dbeeaf0887fd2795097c207",
+        "sha256": "c55a1b3f43de5a22e2431c5a7e4f7e5cfb190994db1d3acf403fee8fd45758a8",
+        "bytes": 18906
+      }
+    ],
+    "fileCount": 56,
+    "sourceBytes": 565800,
+    "manifestSHA256": "c742c2e64c4d391989f141754101a3f48d42b4709ab3317996e54c68a560a83a"
+  },
+  "transfer": {
+    "archiveSHA256": "5b8dfb284fc09e0221c493458fe5829d86bb9dbf4334388325ad53b691a0d6ac",
+    "sourceBytes": 565800,
+    "allStagingGitBlobsVerified": true,
+    "executionArchiveHashMatched": true
+  },
+  "harness": {
+    "description": "Isolated SwiftPM projection containing every current source file in both original contract targets and the original resource; only the original Browser fixture suite. The full application and external AgentCore dependency graph are not built.",
+    "manifest": "// swift-tools-version: 6.2\nimport PackageDescription\nlet package = Package(\n    name: \"HanlinBrowserCurrentContracts\",\n    platforms: [.macOS(.v26)],\n    targets: [\n        .target(name: \"HanlinPlatformContracts\", resources: [.process(\"Resources\")]),\n        .target(name: \"HanlinHostContracts\", dependencies: [\"HanlinPlatformContracts\"]),\n        .testTarget(name: \"HanlinHostContractsTests\", dependencies: [\"HanlinHostContracts\"])\n    ],\n    swiftLanguageModes: [.v6]\n)\n",
+    "finiteRunner": "import subprocess,pathlib,json,datetime,time,os,signal,shutil\nroot=pathlib.Path(__file__).resolve().parent\nstart=datetime.datetime.now(datetime.timezone.utc).isoformat()\nbefore=shutil.disk_usage('/System/Volumes/Data').free\ncmd=['/usr/bin/time','-l','/usr/bin/xcrun','swift','test','--jobs','2','--scratch-path',str(root/'.build-contracts'),'--filter','HanlinBrowserContractsTests']\np=subprocess.Popen(cmd,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,start_new_session=True)\ntimed_out=False\nbegan=time.monotonic()\ntry:\n output,_=p.communicate(timeout=180)\nexcept subprocess.TimeoutExpired:\n timed_out=True\n try:os.killpg(p.pid,signal.SIGTERM)\n except ProcessLookupError:pass\n try:output,_=p.communicate(timeout=5)\n except subprocess.TimeoutExpired:\n  try:os.killpg(p.pid,signal.SIGKILL)\n  except ProcessLookupError:pass\n  output,_=p.communicate(timeout=5)\n(root/'swift-test.log').write_text(output)\nr={'startedUTC':start,'finishedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'command':cmd,'cwd':str(root),'returncode':p.returncode,'timedOut':timed_out,'elapsedSeconds':time.monotonic()-began,'diskFreeBefore':before,'diskFreeAfter':shutil.disk_usage('/System/Volumes/Data').free,'log':output}\ntemporary=root/'result.json.pending'\ntemporary.write_text(json.dumps(r,indent=2))\ntemporary.replace(root/'result.json')\n",
+    "signing": "Not applicable to this development-only macOS command-line test; no signing configuration touched",
+    "simulatorsStarted": 0,
+    "browserSessionsStarted": 0,
+    "networkDependenciesAdded": 0
+  },
+  "result": {
+    "startedUTC": "2026-12-14T17:26:20.587033+00:00",
+    "finishedUTC": "2026-12-14T17:26:37.937097+00:00",
+    "command": [
+      "/usr/bin/time",
+      "-l",
+      "/usr/bin/xcrun",
+      "swift",
+      "test",
+      "--jobs",
+      "2",
+      "--scratch-path",
+      "/Users/m1/builds/hanlin-eyal-v5-browser-contracts-4b467304/.build-contracts",
+      "--filter",
+      "HanlinBrowserContractsTests"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-eyal-v5-browser-contracts-4b467304",
+    "returncode": 0,
+    "timedOut": false,
+    "elapsedSeconds": 17.348227916,
+    "diskFreeBefore": 30526054400,
+    "diskFreeAfter": 30377984000,
+    "log": "Building for debugging...\n[Pre-planning 1 / 124]\n[Planning deferred tasks]\n[47 / 79]\n[48 / 80] HanlinPlatformContracts\n[53 / 128]\n[57 / 128]\n[60 / 128]\n[65 / 128]\n[67 / 128]\n[68 / 128]\n[71 / 128]\n[73 / 128]\n[75 / 128]\n[78 / 128]\n[81 / 128]\n[83 / 128]\n[84 / 128]\n[88 / 128] HanlinPlatformContracts\n[90 / 128] HanlinPlatformContracts\n[96 / 128] HanlinPlatformContracts\n[98 / 128] HanlinPlatformContracts\n[100 / 128] HanlinPlatformContracts\n[101 / 128] HanlinPlatformContracts\n[102 / 128] HanlinPlatformContracts\n[102 / 128] HanlinHostContracts\n[103 / 129]\n[105 / 140] HanlinHostContracts\n[115 / 140] HanlinHostContracts\n[117 / 140] HanlinHostContractsTests-product\n[119 / 140] HanlinHostContracts\n[120 / 140] HanlinHostContracts\n[121 / 140] HanlinHostContracts\n[122 / 140] HanlinHostContracts\n[122 / 140]\n[124 / 140] HanlinHostContracts\n[130 / 141] HanlinHostContractsTests-product\n[131 / 146]\n[135 / 146] HanlinHostContractsTests-product\n[140 / 146] HanlinHostContractsTests-product\n[142 / 146] HanlinHostContractsTests-product\nBuild complete! (15,64 secs)\n◇ Test run started.\n↳ Testing Library Version: 2084\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite \"Browser value contracts preserve original identity without dispatch\" started.\n◇ Test observationElementIdentityMustBeUniqueEvenWhenLabelsDiffer(change:) started.\n◇ Test malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test unsupportedVersionsRejectAtEveryEnvelopeBoundary(version:) started.\n◇ Test canonicalBytesDistinguishSameIDChangesAndUnicodeEquivalentValues() started.\n◇ Test ordinaryActionsRoundTripOriginalScopeAndExactPayload(kind:) started.\n◇ Test resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test validAbsoluteURLsPreserveTheirOriginalStringBytes(url:) started.\n◇ Test encodedByteLimitsApplyToRequestResultAndCancellation() started.\n◇ Test case passing 1 argument change → \"same-label\" to observationElementIdentityMustBeUniqueEvenWhenLabelsDiffer(change:) started.\n◇ Test case passing 1 argument change → \"different-label\" to observationElementIdentityMustBeUniqueEvenWhenLabelsDiffer(change:) started.\n◇ Test unknownActionNamesCannotEnterThroughSynthesizedDecoding() started.\n◇ Test case passing 1 argument version → -1 to unsupportedVersionsRejectAtEveryEnvelopeBoundary(version:) started.\n◇ Test case passing 1 argument url → \"/relative\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument url → \"\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument version → 0 to unsupportedVersionsRejectAtEveryEnvelopeBoundary(version:) started.\n◇ Test resultAndCancellationMustMatchTheOriginalActionRequestID() started.\n◇ Test deadlineValidationIsPositiveShapeOnly(invalidDeadline:) started.\n◇ Test case passing 1 argument url → \"https://\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument version → 2 to unsupportedVersionsRejectAtEveryEnvelopeBoundary(version:) started.\n◇ Test case passing 1 argument url → \"https:///missing-host\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument kind → \"read\" to ordinaryActionsRoundTripOriginalScopeAndExactPayload(kind:) started.\n◇ Test case passing 1 argument kind → \"navigate\" to ordinaryActionsRoundTripOriginalScopeAndExactPayload(kind:) started.\n◇ Test case passing 1 argument kind → \"select\" to ordinaryActionsRoundTripOriginalScopeAndExactPayload(kind:) started.\n◇ Test case passing 1 argument kind → \"scroll\" to ordinaryActionsRoundTripOriginalScopeAndExactPayload(kind:) started.\n◇ Test case passing 1 argument kind → \"fill\" to ordinaryActionsRoundTripOriginalScopeAndExactPayload(kind:) started.\n◇ Test case passing 1 argument change → \"session\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument change → \"conversation\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument change → \"run\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument url → \"http://example.test:8080/\" to validAbsoluteURLsPreserveTheirOriginalStringBytes(url:) started.\n◇ Test case passing 1 argument change → \"account\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument url → \"https://example.test:8443/a%2Fb?value=one%20two#section\" to validAbsoluteURLsPreserveTheirOriginalStringBytes(url:) started.\n◇ Test case passing 1 argument url → \"https://example.test:bad\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument url → \"HTTPS://EXAMPLE.test/page?text=%D7%A9%D7%9C%D7%95%D7%9D\" to validAbsoluteURLsPreserveTheirOriginalStringBytes(url:) started.\n◇ Test case passing 1 argument change → \"generation\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument change → \"selection\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument change → \"sourceRevision\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument url → \"https://fixture-user@example.test/\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument url → \"https://fixture-user:fixture-password@example.test/\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument url → \"file:///tmp/fixture\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument url → \"javascript:void(0)\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument url → \"data:text/plain,fixture\" to malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) started.\n◇ Test case passing 1 argument change → \"scene\" to resultsAndCancellationRejectReboundOriginalScopes(change:) started.\n◇ Test case passing 1 argument invalidDeadline → 0 to deadlineValidationIsPositiveShapeOnly(invalidDeadline:) started.\n◇ Test case passing 1 argument invalidDeadline → -1 to deadlineValidationIsPositiveShapeOnly(invalidDeadline:) started.\n✔ Test observationElementIdentityMustBeUniqueEvenWhenLabelsDiffer(change:) with 2 test cases passed after 0.002 seconds.\n✔ Test validAbsoluteURLsPreserveTheirOriginalStringBytes(url:) with 3 test cases passed after 0.002 seconds.\n✔ Test unsupportedVersionsRejectAtEveryEnvelopeBoundary(version:) with 3 test cases passed after 0.002 seconds.\n✔ Test deadlineValidationIsPositiveShapeOnly(invalidDeadline:) with 2 test cases passed after 0.002 seconds.\n✔ Test canonicalBytesDistinguishSameIDChangesAndUnicodeEquivalentValues() passed after 0.002 seconds.\n✔ Test resultsAndCancellationRejectReboundOriginalScopes(change:) with 8 test cases passed after 0.002 seconds.\n✔ Test ordinaryActionsRoundTripOriginalScopeAndExactPayload(kind:) with 5 test cases passed after 0.002 seconds.\n✔ Test malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url:) with 10 test cases passed after 0.002 seconds.\n✔ Test resultAndCancellationMustMatchTheOriginalActionRequestID() passed after 0.002 seconds.\n✔ Test encodedByteLimitsApplyToRequestResultAndCancellation() passed after 0.002 seconds.\n✔ Test unknownActionNamesCannotEnterThroughSynthesizedDecoding() passed after 0.004 seconds.\n✔ Suite \"Browser value contracts preserve original identity without dispatch\" passed after 0.005 seconds.\n✔ Test run with 11 tests in 1 suite passed after 0.005 seconds.\n       17.34 real        23.70 user         3.97 sys\n           380190720  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              637009  page reclaims\n               12233  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   2  messages sent\n                   0  messages received\n                   0  signals received\n                6020  voluntary context switches\n               45533  involuntary context switches\n         24593358523  instructions retired\n          9709437461  cycles elapsed\n           202900512  peak memory footprint\n"
+  },
+  "postRunVerification": {
+    "observedUTC": "2026-12-14T17:29:16.471288+00:00",
+    "fileCount": 56,
+    "mismatches": [],
+    "workspaceDuKiB": "143116\t/Users/m1/builds/hanlin-eyal-v5-browser-contracts-4b467304",
+    "diskFree": 30374498304
+  },
+  "originalHostInspection": {
+    "ref": "aeba9183e58b1e6b571740514e3b730c997ce3c3",
+    "sources": [
+      {
+        "path": "AI_HLY/NativeAgentExtensions/ChatIntegration/NativeToolBridge.swift",
+        "blob": "3e0ec8ab38c4066cba28e62d4fe4ad5669754528"
+      },
+      {
+        "path": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalog.swift",
+        "blob": "8a881b04d6ed13ad0a7bd8f1c9d67284969693b6"
+      },
+      {
+        "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift",
+        "blob": "3a30448660c0bf8a888a6b8e5aa954ee8403d979"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/RuntimeCommandDispatcher.swift",
+        "blob": "d741be0e3d1493925b799b7fcfcfe64684df29f3"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+        "blob": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428"
+      }
+    ],
+    "finding": "The existing catalog, native bridge, RuntimeCommandDispatcher and HostServicesBroker remain authoritative. The inspected broker has apple.*, files.* and agent.workspace routes, with no Browser operation. No owned Playwright Page producer/descriptor/callback binding was verified in these inspected original sources. This is a scoped source finding, not a whole-repository absence claim."
+  },
+  "remaining": [
+    "Original owned Page producer and Host binding",
+    "Original current session/site/action/target one-use consent",
+    "Exclusive manual-control acknowledgement",
+    "Stable DOM target during full action dispatch",
+    "Browser sandbox and live remote session acceptance",
+    "Full application, physical device and release acceptance"
+  ],
+  "notReplayed": [
+    "25 original adapter unit tests",
+    "10 original cancellation adapter tests",
+    "9 accepted Chromium fixtures",
+    "8 earlier original-codec assertions",
+    "7 Linux lifecycle test methods"
+  ]
+}
