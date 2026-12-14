@@ -1,0 +1,161 @@
+{
+  "scope": "original pinned Babel adapter on Node, fixture element stub; not native runtime or OS",
+  "runtime": "v24.22.0",
+  "baselineFailures": 5,
+  "candidatePass": 10,
+  "unchangedOutput": 5,
+  "results": [
+    {
+      "id": "legacy-typed-text",
+      "baseline": "FAIL_FILENAME",
+      "candidate": "PASS",
+      "unchangedOutput": null,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "שלום"
+        ]
+      }
+    },
+    {
+      "id": "legacy-typed-loop",
+      "baseline": "FAIL_FILENAME",
+      "candidate": "PASS",
+      "unchangedOutput": null,
+      "recordedTree": {
+        "tag": "vstack",
+        "props": {},
+        "children": [
+          [
+            {
+              "tag": "text",
+              "props": {},
+              "children": [
+                1
+              ]
+            },
+            {
+              "tag": "text",
+              "props": {},
+              "children": [
+                2
+              ]
+            },
+            {
+              "tag": "text",
+              "props": {},
+              "children": [
+                3
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "legacy-typed-component",
+      "baseline": "FAIL_FILENAME",
+      "candidate": "PASS",
+      "unchangedOutput": null,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "בדיקות"
+        ]
+      }
+    },
+    {
+      "id": "legacy-typed-conditional",
+      "baseline": "FAIL_FILENAME",
+      "candidate": "PASS",
+      "unchangedOutput": null,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "פעיל"
+        ]
+      }
+    },
+    {
+      "id": "legacy-jsx-control",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "unchangedOutput": true,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "שלום"
+        ]
+      }
+    },
+    {
+      "id": "legacy-js-control",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "unchangedOutput": true,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "שלום"
+        ]
+      }
+    },
+    {
+      "id": "module-tsx-control",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "unchangedOutput": true,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "שלום"
+        ]
+      }
+    },
+    {
+      "id": "module-jsx-control",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "unchangedOutput": true,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "שלום"
+        ]
+      }
+    },
+    {
+      "id": "module-with-import",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "unchangedOutput": true,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          "שלום"
+        ]
+      }
+    },
+    {
+      "id": "legacy-typed-handler",
+      "baseline": "FAIL_FILENAME",
+      "candidate": "PASS",
+      "unchangedOutput": null,
+      "recordedTree": {
+        "tag": "text",
+        "props": {},
+        "children": [
+          2
+        ]
+      }
+    }
+  ]
+}
