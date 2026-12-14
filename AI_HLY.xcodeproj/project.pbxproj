@@ -947,6 +947,10 @@
 			isa = PBXBuildFile;
 			fileRef = AC1900000000000000000122;
 		};
+		AC1CBCE8BF7239E87B694123 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C6D38EFB90DAF3BF6250C;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1853,6 +1857,12 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C6D38EFB90DAF3BF6250C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -3310,6 +3320,7 @@
 				"AC1C66E1108C1E670D216E7A" ,
 				"AC1C730C079EA94BD6887991" ,
 				"AC1CDE04D87A479237C05C8E" ,
+				"AC1C6D38EFB90DAF3BF6250C" ,
 			);
 			"name" = "MiniApps Shared Implementation";
 			"sourceTree" = "<group>";
@@ -4331,6 +4342,7 @@
 				"AC1CB6208C586041AF6D4ABF" ,
 				"AC1CF7732DE6B950FC597415" ,
 				"AC1C77737A671B2C338F1C07" ,
+				"AC1CBCE8BF7239E87B694123" ,
 			);
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
