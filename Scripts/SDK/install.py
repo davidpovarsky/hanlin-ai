@@ -10,6 +10,7 @@ import os
 from pathlib import Path, PurePosixPath
 import platform
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -103,9 +104,57 @@ def native_artifact_tools():
     return module
 
 
+def flagged_source_changes(root: Path) -> list[str]:
+    """Inspect materialized index entries that Git status deliberately omits.
+
+    Do not clear index flags: absent skip-worktree entries are the installer's
+    normal sparse checkout, and the host owns any assume-unchanged settings.
+    Hash regular files through Git's existing attributes to preserve clean EOL
+    conversions; symbolic links are compared by their target, never followed.
+    """
+    changes = []
+    filemode = git(root, "config", "--bool", "--default", "true", "--get", "core.filemode") == "true"
+    symlinks = git(root, "config", "--bool", "--default", "true", "--get", "core.symlinks") == "true"
+    for record in git(root, "ls-files", "--stage", "-v", "-z").split("\0"):
+        if not record:
+            continue
+        metadata, name = record.split("\t", 1)
+        flag, mode, expected, stage = metadata.split()
+        if flag != "S" and not flag.islower():
+            continue
+        path = root / name
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            if flag.upper() != "S":
+                changes.append(name)
+            continue
+        actual = None
+        actual_mode = None
+        if stat.S_ISLNK(info.st_mode):
+            actual_mode = "120000"
+            actual = run(["git", "-C", str(root), "hash-object", "--stdin"],
+                         input_text=os.readlink(path))
+        elif stat.S_ISREG(info.st_mode):
+            actual_mode = "100755" if info.st_mode & 0o111 else "100644"
+            if not filemode and mode in {"100644", "100755"}:
+                actual_mode = mode
+            if mode == "120000" and not symlinks:
+                # Git represents a symlink as its raw target text on hosts
+                # configured without filesystem symlink support.
+                actual_mode = mode
+                actual = git(root, "hash-object", "--no-filters", "--", name)
+            else:
+                actual = git(root, "hash-object", "--path=" + name, "--", name)
+        if stage != "0" or actual_mode != mode or actual != expected:
+            changes.append(name)
+    return changes
+
+
 def verify_owned_changes(root: Path, receipt: dict | None) -> None:
     """Only unchanged installer-generated output may be reset during an upgrade."""
     records = git(root, "status", "--porcelain=v1", "-z", "--untracked-files=normal").split("\0")
+    records += [" M " + path for path in flagged_source_changes(root)]
     native_owned = None
     for record in records:
         if not record:
@@ -120,7 +169,8 @@ def verify_owned_changes(root: Path, receipt: dict | None) -> None:
                 continue
             raise ValueError(f"SDK checkout has an actual source edit; preserve it before installing: {path}")
         expected = (receipt or {}).get("generatedSHA256", {}).get(path)
-        if not expected or not (root / path).is_file() or sha256(root / path) != expected:
+        if (not expected or (root / path).is_symlink() or not (root / path).is_file()
+                or sha256(root / path) != expected):
             raise ValueError(f"Generated SDK file was edited outside the installer: {path}")
 
 
@@ -131,8 +181,8 @@ def reset_generated(root: Path) -> None:
         tracked = subprocess.run(["git", "-C", str(root), "ls-files", "--error-unmatch", "--", name],
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
         if tracked:
-            extra = ["--ignore-skip-worktree-bits"] if name in owned else []
-            git(root, "restore", "--source=HEAD", "--staged", "--worktree", *extra, "--", name)
+            git(root, "restore", "--source=HEAD", "--staged", "--worktree",
+                "--ignore-skip-worktree-bits", "--", name)
         elif (root / name).is_file():
             (root / name).unlink()
     if owned:
