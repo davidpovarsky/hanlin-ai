@@ -280,6 +280,17 @@ extension HanlinStoredPackageSnapshot: HanlinMiniAppRegistration {
                     let inputSchema = try Self.actionSchema(actionObj["inputSchema"])
                         ?? HanlinJSONSchemaDocument(dialect: .draft2020_12, root: .object([:]))
                     let outputSchema = try Self.actionSchema(actionObj["outputSchema"])
+                    let risk: HanlinRiskLevel
+                    if let declaredRisk = actionObj["risk"] {
+                        guard case let .string(rawRisk) = declaredRisk,
+                              let parsedRisk = HanlinRiskLevel(rawValue: rawRisk) else {
+                            throw HanlinContractError.invalidSchema(
+                                reason: "Action \(actionIDStr) declares an invalid risk level.")
+                        }
+                        risk = parsedRisk
+                    } else {
+                        risk = .read
+                    }
                     packageActions.append(HanlinActionDescriptor(
                         id: actionID,
                         title: titleVal,
@@ -287,7 +298,7 @@ extension HanlinStoredPackageSnapshot: HanlinMiniAppRegistration {
                         outputSchema: outputSchema,
                         capabilities: [capID],
                         handler: handler,
-                        risk: .read
+                        risk: risk
                     ))
                 }
             }
