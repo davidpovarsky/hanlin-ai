@@ -304,6 +304,7 @@ private struct HanlinWorkspaceArtifactExportView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button(text("workspace.export")) {
                     exporting = true
+                    error = nil
                     let selectedName = fileName, originalPresentation = presentationID
                     Task { @MainActor in
                         defer { if presentationID == originalPresentation { exporting = false } }
