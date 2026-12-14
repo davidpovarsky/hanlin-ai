@@ -1,0 +1,120 @@
+{
+  "schema": "hanlin-hosted-original-share17-author.v1",
+  "author": "/root/miniapps_share",
+  "scope": "One existing workflow path; fixed Share17 selection and no other source mutation.",
+  "source": {
+    "git": "66531f2773057a6f2659e0ad1ca6c63e0b428865",
+    "bytes": 78957,
+    "sha256": "b98d901a04eee23b11ae57806e834f711d4fbe32be52d230adf60b2241611ebc"
+  },
+  "payloads": [
+    {
+      "key": "workflow",
+      "git": "d5605083a3ca881f513279bc124fa83b4d4aac9e",
+      "bytes": 325429,
+      "sha256": "b4327d16f5e5abf4f25bad77e748af46817ca81e976868a1bfc3d514cd7d9acc",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "python",
+      "git": "7958ff07656b17b3445ecbd0074c55895f1d9bbf",
+      "bytes": 34743,
+      "sha256": "bd8f56bdee542db9c416c26b1a65ea173e2b871262fb4c27868cd381c12b3d55",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "MECHANICS",
+      "git": "431b20339214091a2c61582eb0fb33d9276299e4",
+      "bytes": 116554,
+      "sha256": "5a9978cbf6a85d8633375db906f8176325a3f235d3d669f4dba557a4a71babdf",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "README",
+      "git": "a4163363ca82a484a6ac6af079b0d1c3be2a7278",
+      "bytes": 7273,
+      "sha256": "383e91e5da7c47782fad222811f8918b3ce6f5544e6fdacfced6fb8e04811487",
+      "wholeReadbackExact": true
+    },
+    {
+      "key": "SOURCE",
+      "git": "66531f2773057a6f2659e0ad1ca6c63e0b428865",
+      "bytes": 78957,
+      "sha256": "b98d901a04eee23b11ae57806e834f711d4fbe32be52d230adf60b2241611ebc",
+      "wholeReadbackExact": true
+    }
+  ],
+  "payloadCount": 5,
+  "payloadBytes": 562956,
+  "allPayloadsFreshWholeGitBytesSHA256Readback": true,
+  "operativeWorkflow": {
+    "git": "d5605083a3ca881f513279bc124fa83b4d4aac9e",
+    "bytes": 325429,
+    "sha256": "b4327d16f5e5abf4f25bad77e748af46817ca81e976868a1bfc3d514cd7d9acc"
+  },
+  "extractedAnalysisPython": {
+    "git": "7958ff07656b17b3445ecbd0074c55895f1d9bbf",
+    "bytes": 34743,
+    "sha256": "bd8f56bdee542db9c416c26b1a65ea173e2b871262fb4c27868cd381c12b3d55"
+  },
+  "mechanics": {
+    "git": "431b20339214091a2c61582eb0fb33d9276299e4",
+    "bytes": 116554,
+    "sha256": "5a9978cbf6a85d8633375db906f8176325a3f235d3d669f4dba557a4a71babdf"
+  },
+  "receivingParentCommit": "5a4a4e786b00136ca74b114cf36302732b067f9c",
+  "productSourceCommit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+  "computedTree": "c965362fcdd1aa86ec1b2d329acc8046c177c1cd",
+  "computedOnlyTree": true,
+  "findings": [
+    {
+      "kind": "OPERATIVE_STATUS_METADATA",
+      "status": "RESOLVED_BEFORE_ANY_EXECUTION",
+      "historicalWorkflow": "357ea9042398730e169d19f064f7d71a713a4228",
+      "historicalPython": "171ab59ed4171ece41321c13555465d88f3bd618",
+      "correction": "Exactly two original-fixture attempted outcome assignments; original commands/oracles/guards/cleanup unchanged."
+    },
+    {
+      "kind": "PROOF_DONOR_EXTENT_METADATA",
+      "status": "RESOLVED_WITHOUT_OPERATIVE_CHANGE",
+      "historicalMechanics": "f7534a54790ddde5d48ae6d56e1fee7afee7afbc",
+      "historicalSource": "137264be053652ede01ce4df8970bc0aa529868e",
+      "correction": "Real temporary_capture donor676 bytes; candidate677-byte extent includes its existing separator LF."
+    }
+  ],
+  "independentPeer": {
+    "agent": "/root/shortcuts_source",
+    "status": "FINAL_SOURCE_PACKET_REVIEW_PENDING_AT_AUTHOR_SEAL",
+    "operativeReview": "Clear after exact status correction; donor extent proof-only correction delivered."
+  },
+  "rootResponsibilities": [
+    "Independent final source and inert YAML/Python syntax review",
+    "Fresh driver ref/source check and sole publication",
+    "Any actual fixed-selector dispatch",
+    "Full job/log/artifact/own-return acceptance"
+  ],
+  "actionsByAuthor": {
+    "readOnlySourceAndGitAPIs": true,
+    "pureJavaScriptMechanicalAnalysis": true,
+    "immutableGitBlobPublication": true,
+    "hostCommands": false,
+    "PythonASTOrBytecode": false,
+    "fixtureExecution": false,
+    "nativeExecution": false,
+    "workflowDispatch": false,
+    "treeCreation": false,
+    "commitCreation": false,
+    "refMutation": false,
+    "cleanup": false
+  },
+  "actual": {
+    "runID": null,
+    "result": null,
+    "original17": "NOT_RUN",
+    "native11": "NOT_RUN",
+    "hostAdmission": null,
+    "physicalCustody": null,
+    "ownReturn": null
+  },
+  "noAcceptanceFromSourceExpectedCounts": true
+}

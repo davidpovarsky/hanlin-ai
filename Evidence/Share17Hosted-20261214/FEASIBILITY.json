@@ -1,0 +1,241 @@
+{
+  "schema": "hanlin-original-share17-existing-hosted-route-feasibility.v1",
+  "status": "SOURCE_ONLY_EXISTING_ROUTE_NOT_YET_SHARE17_CAPABLE_MINIMAL_EXTENSION_PROPOSED",
+  "scope": "Read-only feasibility; no workflow body authored, no tree/ref, dispatch, host command, test or artifact download.",
+  "actualRead": {
+    "workflow": {
+      "id": 310046367,
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "registryState": "active"
+    },
+    "successfulOriginalAuditRun": {
+      "id": 49146053921,
+      "attempt": 1,
+      "driverCommit": "5a4a4e786b00136ca74b114cf36302732b067f9c",
+      "driverBranch": "proposal/original-miniapp-audit-20261213-3be487f3",
+      "status": "completed",
+      "conclusion": "success",
+      "productCommit": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+      "selectedJob": 151181873361,
+      "selectedJobConclusion": "success",
+      "otherJobCount": 30,
+      "allOtherJobsSkipped": true
+    },
+    "driverPR": {
+      "number": 74,
+      "state": "open",
+      "draft": true,
+      "head": "5a4a4e786b00136ca74b114cf36302732b067f9c",
+      "ref": "proposal/original-miniapp-audit-20261213-3be487f3",
+      "base": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+      "merged": false
+    },
+    "driverWorkflow": {
+      "git": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+      "bytes": 284104,
+      "sha256": "a176221c8792554ce43a906b8634d6bbb01567a7e7933a1ca0bbb0ba558f8881"
+    },
+    "receiving": {
+      "commit": "f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+      "tree": "b98f80ade2cac6ebbe1830c5bb5d18470d51b35c",
+      "workflow": {
+        "git": "f5eda56fac4e34508889bb11cf889fffef5d1c65",
+        "bytes": 230967,
+        "sha256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1"
+      }
+    },
+    "methods": "Complete exact immutable workflow bodies fetched, hash-joined, selector/job/setup/custody/finalizer regions read. Fresh run, registration, PR and 31 terminal job records read; old raw logs/artifacts were not downloaded again."
+  },
+  "noUnchangedDispatch": {
+    "currentF87HasOriginal30JobWorkflow": true,
+    "currentF87HasHostedAuditOrShare17Job": false,
+    "currentDriverHasShare17SelectorOrCommand": false,
+    "originalAuditJobHardPins930AndFiveCommands": true,
+    "noSafeUnchangedShare17DispatchExists": true
+  },
+  "minimalProposedExtension": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "parentBlob": "d55aa7db392ffeae3a37c39239b34ce33450d7b0",
+    "scope": "Existing original-miniapp-audit Linux job only; retain all 25 dispatch input definitions and all 30 prior job conditions/bodies, top-level native gates, existing isolated concurrency and non-cancellation unchanged.",
+    "dispatchInputs": {
+      "target_validation_group": "original_miniapp_audit",
+      "exact_test_selector": "HanlinMiniAppSharePortable17"
+    },
+    "closedSelection": [
+      {
+        "exact_test_selector": "",
+        "case": "Original Audit4/Python5 on 930; complete existing execution step unchanged"
+      },
+      {
+        "exact_test_selector": "HanlinMiniAppSharePortable17",
+        "case": "Original full Share17 module on fixed f87"
+      }
+    ],
+    "unknownSelectors": "Refuse before product commands. No arbitrary command or ref input.",
+    "necessaryHunks": [
+      "Guard existing Node setup and original Audit execution step to the original empty-selector case.",
+      "Reuse existing Python3.12.3 setup and normal checkout; the checkout expression selects only literal 930 or literal f87 by the closed fixed selector.",
+      "Add one mutually exclusive Share17 execution step inside the same Linux job, reusing existing hosted identity/hash/custody/process/subreaper/resource/finalizer helpers and the accepted Share17 data/oracle; no copied test or producer logic.",
+      "Give the Share17 case an exclusive run/attempt evidence namespace and corresponding conditional artifact path/name while preserving the original Audit path/name for its empty-selector case."
+    ],
+    "absentChanges": [
+      "new workflow",
+      "new job",
+      "new test harness",
+      "new renderer or runtime",
+      "new dispatch input",
+      "paid/self-hosted runner",
+      "source/test bytes",
+      "native/signing/upload job behavior",
+      "non-Audit concurrency behavior",
+      "GCP capacity policy"
+    ],
+    "linuxLabel": "ubuntu-24.04",
+    "pythonVersion": "3.12.3",
+    "command": {
+      "semanticArgv": [
+        "python3",
+        "-B",
+        "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "-v"
+      ],
+      "cwd": "genuine checkout of f87cc63cf37aa206e78cefdfa48214bf4c850f9c",
+      "interpreterBinding": "Exact hosted setup-python executable observed and hashed before/after; this is an explicit venue path substitution, not a claim of /usr/bin/python3 GCP identity."
+    }
+  },
+  "sourceAndOutcomeContract": {
+    "authority": {
+      "inputs": {
+        "git": "203a3a5a0d32021439a8b629b911586fb7ef9f17",
+        "bytes": 27785,
+        "sha256": "a475380b1e5ea5079bdf9580b27e093474051b66ae2589a7dc0c30122162e0d1"
+      },
+      "intake": {
+        "git": "a52ca1cb094d7182bad7fea63cbd1bc62ea5dc96",
+        "bytes": 23369,
+        "sha256": "b0db5a0914d88c9531a777a188c5e94a2b4b882cc849b18a7863ffdd1cf0fd7b"
+      },
+      "controlsPeer": "5f2231b1c0b4c9112505a411bf6c17009b582ddd",
+      "restorationPeer": "692f03c3069ba007493d5323fc6498edc2174793"
+    },
+    "exactSourceFiles": 14,
+    "exactSourceBytes": 637146,
+    "allSourceModes": "100644",
+    "embeddedSDKDataCommit": "4cf4a56d3967c422bf33d8108b0344dc471a817b",
+    "externalSDKCheckoutRequired": false,
+    "genuineGit": "Fresh checkout HEAD and tree must equal fixed f87/b98f80. Full actual ls-tree and stage-zero index must agree; all14 source rows join their immutable hashes/modes; before/after Git metadata and complete source namespace/status remain unchanged.",
+    "originalsUnmodified": true,
+    "fixtureMainUnchanged": true,
+    "oracle": {
+      "classes": [
+        {
+          "name": "MiniAppShareAdapterTests",
+          "methods": [
+            "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+            "test_duplicate_adapter_declaration_is_rejected",
+            "test_optional_adapter_has_one_shipping_owner",
+            "test_original_extension_generator_is_idempotent",
+            "test_stale_plain_share_dependency_is_rejected"
+          ]
+        },
+        {
+          "name": "OptionalSystemSharePreparationTests",
+          "methods": [
+            "test_optional_preparation_accepts_complete_sdk580_profile",
+            "test_optional_preparation_binds_complete_sdk12_qa_profile",
+            "test_optional_preparation_binds_complete_sdk4cf_profile",
+            "test_optional_preparation_binds_original_targets_storage_and_producers",
+            "test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects",
+            "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+            "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+            "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles",
+            "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk12_profile",
+            "test_optional_preparation_rejects_mixed_incomplete_or_dirty_sdk4cf_profile",
+            "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+            "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+          ]
+        }
+      ],
+      "printedOrder": "Normal unittest class/name sorting; retain the complete original stdout/stderr and require exactly these class-qualified methods.",
+      "totalMethods": 17,
+      "oldMethods": 15,
+      "newMethods": 2,
+      "oldAssertionCallSites": 143,
+      "addedAssertionCallSites": 28,
+      "totalAssertionCallSites": 171,
+      "newNegativeSubtests": {
+        "count": 10,
+        "enumeration": [
+          "SDK580 generator mixed into SDK4cf",
+          "SDK580 project mixed into SDK4cf",
+          "Missing Package.swift",
+          "Missing HostIntegration/install.py",
+          "Missing Examples/ActionsLab/generate.py",
+          "Missing Examples/ActionsLab/project.yml",
+          "Missing Examples/ActionsLab/Sources/ActionsLabApp.swift",
+          "Missing Examples/ActionsLab/Info.plist",
+          "Missing Examples/ActionsLab/Group.entitlements",
+          "Uncommitted SDK4cf installer bytes"
+        ],
+        "successLineCountClaim": false
+      },
+      "terminal": {
+        "returnCode": 0,
+        "summaryTests": 17,
+        "summary": "OK",
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expectedFailures": 0,
+        "unexpectedSuccesses": 0
+      },
+      "noSuccessFromExpectedCounts": true,
+      "actual": null
+    },
+    "sideEffects": "Only original temporary Git fixture pairs and generated files under owned TMPDIR; retain original cleanup behavior, require empty temp directory on success, preserve failure residue. No original adapter --generate or native tools execute.",
+    "sourceDerivedFixturePairs": 63,
+    "maximumWithinOneMethod": 16,
+    "noTypeScriptInstall": true,
+    "noNode17Replay": true,
+    "noAuditProducerReplay": true,
+    "noNativeAcceptance": true
+  },
+  "proposedHostedBounds": {
+    "independentVenue": true,
+    "noInheritedGCPPhysicalTuplesOrLease": true,
+    "combinedControllerAndDescendantRAMBytes": 268435456,
+    "descendantAllowanceBytes": 201326592,
+    "controllerAllowanceBytes": 67108864,
+    "wholeOwnedExecutionNamespaceBytes": 134217728,
+    "receiptReserveBytes": 8388608,
+    "combinedOriginalCommandLogBytes": 4194304,
+    "commandOuterSeconds": 180,
+    "checkedWholeSeconds": 210,
+    "executionStepCeilingSeconds": 240,
+    "residualRAMBytes": 2147483648,
+    "ordinaryRAMMarginBytes": 536870912,
+    "residualDiskBytes": 2147483648,
+    "ordinaryDiskMarginBytes": 134217728,
+    "preserveFreshEntryAndDuringRunChecks": true,
+    "managedCheckoutAndSetup": "Separate normal managed workflow phases, explicitly outside this execution bound; no false whole-VM or full-checkout 128MiB claim.",
+    "artifactAndOwnReturn": "Full receipt and original stdout/stderr, source/index/control/tool snapshots, own observed birth/PG/SID closure and released phase lock. Actual job/step terminal status and artifact bytes receive independent review; expected17 does not establish a result.",
+    "status": "Prospective source proposal only. Root must approve the concrete derivative and complete new hosted admission; existing GCP guards remain blocked and unchanged."
+  },
+  "ownerBoundary": {
+    "currentSourceOwner": "Root-owned PR74 proposal plus P-authored/this-lane-reviewed original job",
+    "requestedFocusedJoin": "Any active/pending/unpublished/equivalent writer in original-miniapp-audit job's closed selector, fixed checkout, exclusive original execution steps and artifact selection? Main/native jobs and all non-Audit conditions excluded.",
+    "newMainOwnershipGrant": false,
+    "PCurrentWriterReply": "PENDING",
+    "publicationAndDispatchOwner": "Root only, after exact source review and fresh current registration/branch/ownership check.",
+    "originalFailureAndHistory": "All earlier native/GCP failures, unrun Share17 and frozen GCP control packets remain unchanged."
+  },
+  "actual": {
+    "workflowDerivative": null,
+    "sourcePeer": null,
+    "dispatch": null,
+    "testResult": null,
+    "artifact": null,
+    "independentReturn": null
+  }
+}
