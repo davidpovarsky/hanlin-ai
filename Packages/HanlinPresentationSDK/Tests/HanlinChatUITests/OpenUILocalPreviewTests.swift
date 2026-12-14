@@ -278,6 +278,27 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test(arguments: [false, true])
+    func publicNeedleGaugePreservesAccessibleProgressWithCustomCaption(_ customCaption: Bool) async throws {
+        let caption: String? = customCaption ? "Upload progress" : nil
+        let expectedLabel = customCaption ? "Upload progress" : "Gauge"
+        func component(_ progress: Double) -> some View {
+            NeedleGauge(value: progress, label: caption)
+                .frame(width: 220, height: 180)
+                .environment(\.accessibilityReduceMotion, true)
+        }
+        try await withHost(component(0.25)) { host in
+            for (progress, expectedValue) in [(0.25, "25 percent"), (0.75, "75 percent")] {
+                host.rootView = component(progress)
+                host.view.layoutIfNeeded()
+                try await eventually {
+                    guard let gauge = findGalleryElement(label: expectedLabel, in: host.view) else { return false }
+                    return gauge.accessibilityValue == expectedValue
+                }
+            }
+        }
+    }
+
     @Test func publicMorphingTextRetainsSelectionAcrossWordListShrink() async throws {
         let firstWords = ["First word", "Second word", "Chosen third word"]
         let remainingWords = ["Remaining word"]

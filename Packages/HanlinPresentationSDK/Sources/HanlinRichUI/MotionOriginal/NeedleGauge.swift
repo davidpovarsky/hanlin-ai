@@ -62,8 +62,8 @@ public struct NeedleGauge: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement()
-        .accessibilityLabel("Gauge")
-        .accessibilityValue(label ?? "\(Int((value * 100).rounded())) percent")
+        .accessibilityLabel(label.flatMap { $0.isEmpty ? nil : $0 } ?? "Gauge")
+        .accessibilityValue("\(Int((value * 100).rounded())) percent")
     }
 
     /// The arc from the left end to `fraction` of the sweep.
