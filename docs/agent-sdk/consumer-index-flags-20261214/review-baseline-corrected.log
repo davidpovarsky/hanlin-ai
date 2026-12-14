@@ -1,0 +1,131 @@
+test_hidden_owner_execute_removal_is_refused (test_install_index_flags.SDKIndexFlagTests.test_hidden_owner_execute_removal_is_refused) ... 
+  test_hidden_owner_execute_removal_is_refused (test_install_index_flags.SDKIndexFlagTests.test_hidden_owner_execute_removal_is_refused) (flag='assume-unchanged') ... FAIL
+  test_hidden_owner_execute_removal_is_refused (test_install_index_flags.SDKIndexFlagTests.test_hidden_owner_execute_removal_is_refused) (flag='skip-worktree') ... FAIL
+test_nonowner_execute_bits_follow_git_filemode_semantics (test_install_index_flags.SDKIndexFlagTests.test_nonowner_execute_bits_follow_git_filemode_semantics) ... 
+  test_nonowner_execute_bits_follow_git_filemode_semantics (test_install_index_flags.SDKIndexFlagTests.test_nonowner_execute_bits_follow_git_filemode_semantics) (flag='assume-unchanged') ... ERROR
+  test_nonowner_execute_bits_follow_git_filemode_semantics (test_install_index_flags.SDKIndexFlagTests.test_nonowner_execute_bits_follow_git_filemode_semantics) (flag='skip-worktree') ... ERROR
+test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) ... 
+  test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag=None, kind='clean', driver='sdk-test') ... FAIL
+  test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag='assume-unchanged', kind='clean', driver='sdk-test') ... FAIL
+  test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag='skip-worktree', kind='process', driver='sdk-test') ... FAIL
+  test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag='skip-worktree', kind='clean', driver='unspecified') ... FAIL
+test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) ... 
+  test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='assume-unchanged', separator="'\\r'") ... ERROR
+  test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='assume-unchanged', separator="'\\r\\n'") ... ERROR
+  test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='skip-worktree', separator="'\\r'") ... FAIL
+  test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='skip-worktree', separator="'\\r\\n'") ... FAIL
+
+======================================================================
+ERROR: test_nonowner_execute_bits_follow_git_filemode_semantics (test_install_index_flags.SDKIndexFlagTests.test_nonowner_execute_bits_follow_git_filemode_semantics) (flag='assume-unchanged')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 197, in test_nonowner_execute_bits_follow_git_filemode_semantics
+    installer.verify_owned_changes(self.root, self.receipt)
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/review-evidence/baseline-input/install.py", line 170, in verify_owned_changes
+    raise ValueError(f"SDK checkout has an actual source edit; preserve it before installing: {path}")
+ValueError: SDK checkout has an actual source edit; preserve it before installing: Sources/Original/Value.swift
+
+======================================================================
+ERROR: test_nonowner_execute_bits_follow_git_filemode_semantics (test_install_index_flags.SDKIndexFlagTests.test_nonowner_execute_bits_follow_git_filemode_semantics) (flag='skip-worktree')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 197, in test_nonowner_execute_bits_follow_git_filemode_semantics
+    installer.verify_owned_changes(self.root, self.receipt)
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/review-evidence/baseline-input/install.py", line 170, in verify_owned_changes
+    raise ValueError(f"SDK checkout has an actual source edit; preserve it before installing: {path}")
+ValueError: SDK checkout has an actual source edit; preserve it before installing: Sources/Original/Value.swift
+
+======================================================================
+ERROR: test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='assume-unchanged', separator="'\\r'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 251, in test_cr_filenames_keep_materialized_hidden_edits_visible
+    installer.verify_owned_changes(self.root, self.receipt)
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/review-evidence/baseline-input/install.py", line 170, in verify_owned_changes
+    raise ValueError(f"SDK checkout has an actual source edit; preserve it before installing: {path}")
+ValueError: SDK checkout has an actual source edit; preserve it before installing: Sources/Original/Value
+Name.swift
+
+======================================================================
+ERROR: test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='assume-unchanged', separator="'\\r\\n'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 251, in test_cr_filenames_keep_materialized_hidden_edits_visible
+    installer.verify_owned_changes(self.root, self.receipt)
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/review-evidence/baseline-input/install.py", line 170, in verify_owned_changes
+    raise ValueError(f"SDK checkout has an actual source edit; preserve it before installing: {path}")
+ValueError: SDK checkout has an actual source edit; preserve it before installing: Sources/Original/Value
+Name.swift
+
+======================================================================
+FAIL: test_hidden_owner_execute_removal_is_refused (test_install_index_flags.SDKIndexFlagTests.test_hidden_owner_execute_removal_is_refused) (flag='assume-unchanged')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 183, in test_hidden_owner_execute_removal_is_refused
+    with self.assertRaisesRegex(ValueError, "actual source edit"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_hidden_owner_execute_removal_is_refused (test_install_index_flags.SDKIndexFlagTests.test_hidden_owner_execute_removal_is_refused) (flag='skip-worktree')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 183, in test_hidden_owner_execute_removal_is_refused
+    with self.assertRaisesRegex(ValueError, "actual source edit"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag=None, kind='clean', driver='sdk-test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 236, in test_external_filters_are_refused_before_status_or_hashing
+    self.assertIn("external Git filter", str(error))
+AssertionError: 'external Git filter' not found in 'SDK checkout has an actual source edit; preserve it before installing: Sources/Original/Value.swift'
+
+======================================================================
+FAIL: test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag='assume-unchanged', kind='clean', driver='sdk-test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 234, in test_external_filters_are_refused_before_status_or_hashing
+    self.assertFalse(marker.exists(), "The edit guard must not execute the filter")
+AssertionError: True is not false : The edit guard must not execute the filter
+
+======================================================================
+FAIL: test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag='skip-worktree', kind='process', driver='sdk-test')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 234, in test_external_filters_are_refused_before_status_or_hashing
+    self.assertFalse(marker.exists(), "The edit guard must not execute the filter")
+AssertionError: True is not false : The edit guard must not execute the filter
+
+======================================================================
+FAIL: test_external_filters_are_refused_before_status_or_hashing (test_install_index_flags.SDKIndexFlagTests.test_external_filters_are_refused_before_status_or_hashing) (flag='skip-worktree', kind='clean', driver='unspecified')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 234, in test_external_filters_are_refused_before_status_or_hashing
+    self.assertFalse(marker.exists(), "The edit guard must not execute the filter")
+AssertionError: True is not false : The edit guard must not execute the filter
+
+======================================================================
+FAIL: test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='skip-worktree', separator="'\\r'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 255, in test_cr_filenames_keep_materialized_hidden_edits_visible
+    with self.assertRaisesRegex(ValueError, "actual source edit"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_cr_filenames_keep_materialized_hidden_edits_visible (test_install_index_flags.SDKIndexFlagTests.test_cr_filenames_keep_materialized_hidden_edits_visible) (flag='skip-worktree', separator="'\\r\\n'")
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/30b7eebebda3/naama-sdk/Scripts/SDK/tests/test_install_index_flags.py", line 255, in test_cr_filenames_keep_materialized_hidden_edits_visible
+    with self.assertRaisesRegex(ValueError, "actual source edit"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.430s
+
+FAILED (failures=8, errors=4)
