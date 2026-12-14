@@ -1,0 +1,36 @@
+{
+  "observedUTC": "2026-12-14T17:44:15.787490+00:00",
+  "readOnly": true,
+  "paths": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/ninja",
+      "expectedSHA256": "3cb5650ea4621c9420a411ce812c58f39010c119fb25df6f0a168bbffb08be72",
+      "exists": true,
+      "isSymlink": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/python/ninja-1.11.1.4.data/scripts/ninja",
+      "bytes": 613352,
+      "sha256": "3cb5650ea4621c9420a411ce812c58f39010c119fb25df6f0a168bbffb08be72",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/pkgconfig/sqlite3.pc",
+      "expectedSHA256": "0566c3775783c30f534d4284776e664934d7b47b75bcb3c22342ec99fa17a4a7",
+      "exists": true,
+      "isSymlink": false,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/pkgconfig/sqlite3.pc",
+      "bytes": 89,
+      "sha256": "0566c3775783c30f534d4284776e664934d7b47b75bcb3c22342ec99fa17a4a7",
+      "exact": true
+    },
+    {
+      "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sqlite3.h",
+      "expectedSHA256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+      "exists": true,
+      "isSymlink": false,
+      "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sqlite3.h",
+      "bytes": 582825,
+      "sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+      "exact": true
+    }
+  ]
+}

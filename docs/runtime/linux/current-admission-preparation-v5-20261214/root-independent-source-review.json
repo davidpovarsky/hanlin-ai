@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-12-14T18:05:16.957346+00:00",
+  "reviewer": {
+    "name": "Matan",
+    "agent_id": "agent-b6562cca10d2470c9eb0cdc5f7869345",
+    "conversation_id": "conv-4b467304f2a443edb800c531ec62f34a",
+    "run_id": "chat-057b600ca1704d278b116df1055b4796",
+    "task": "/root"
+  },
+  "source_base": "30dbbfbd750e5b6ef368148fc1c889e6b4d6f70a",
+  "scope": "Independent source-only review of one owner identity literal in each original supervisor. All other bytes are identical to the source inputs.",
+  "checks": [
+    {
+      "component": "darwin",
+      "original_sha256": "93a95514242237914c659de7c3803c495b807ea3d46cb265b84e5171506d0723",
+      "successor_sha256": "29917cb47e5cbee8a5f1096a25462a3340634272aacc428462690ba491c6a1d7",
+      "old_identity_count": 1,
+      "new_identity_count": 1,
+      "inverse_identity_replacement_byte_exact": true,
+      "ast_parses": true
+    },
+    {
+      "component": "ish",
+      "original_sha256": "1c53f86dcbd7abb656a84b5e5cd35e1aedbdcbd2453c6df03c823ee1185b2e1b",
+      "successor_sha256": "a39b352f0e797cb4f66ecaa190632d674a54c94a145418fa343a0507600458bd",
+      "old_identity_count": 1,
+      "new_identity_count": 1,
+      "inverse_identity_replacement_byte_exact": true,
+      "ast_parses": true
+    }
+  ],
+  "source_successor_review": "ACCEPTED_FOR_SOURCE_HANDOFF_ONLY",
+  "native_admission": false,
+  "engine_execution": false,
+  "hold_activation": false,
+  "capacity_authority_supplied": false,
+  "reserves_changed": false,
+  "peer_join_accepted": false,
+  "tests_executed": false
+}

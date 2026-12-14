@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-14T18:06:09.549371+00:00",
+  "archive_sha256": "9e6d545a49ce6f330e6a3f47b8e056fbfafa305bf96e500e11eeb03bbd85045c",
+  "archive_git_blob": "f02c5ce6fa36b183afa21d7377c34397f272106b",
+  "archive_commit": "086614d4f9872b2bf072db88a623531a2010bc53",
+  "payloads": {
+    "darwin": {
+      "archive_entry": "guy_darwin_supervisor_fix/payload.json",
+      "file_bytes": 221035,
+      "file_sha256": "453ac20ed2d5da925d4006907a8a76f342ca01d1dce6cb153058fb4770f834e2",
+      "canonical_bytes": 221034,
+      "canonical_sha256": "90924bfe9d9021d723930db8a324ac7a8c31bc29cb8fb2e81d60d440df3bc88e",
+      "files": [
+        {
+          "path": "darwin-execution-plan.json",
+          "bytes": 1720,
+          "sha256": "104d0c118c30f1edeccbd97266550878a8784f392d062deebdb1def952e641c5"
+        },
+        {
+          "path": "darwin-observer-controls.py",
+          "bytes": 3818,
+          "sha256": "58056198eba4bb81dc8c0561c45b57ab96d5320f2bfcfd8cad1145acca7331ae"
+        },
+        {
+          "path": "darwin-source-manifest.json",
+          "bytes": 3794,
+          "sha256": "17d1b74ce6cb771635c08173a4627c3226a0e5e6539a89ab3e0116afd1231be9"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/candidate_identity.py",
+          "bytes": 11363,
+          "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+          "bytes": 18624,
+          "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/run_poc.py",
+          "bytes": 25117,
+          "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+          "bytes": 48873,
+          "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/test_vmm.py",
+          "bytes": 48846,
+          "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/vmm_driver.py",
+          "bytes": 48665,
+          "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+        }
+      ],
+      "body_bytes": 210820,
+      "status": "ORIGINAL_ARCHIVE_IDENTITIES_EXACT",
+      "supervisor_or_binder_executed": false
+    },
+    "ish": {
+      "archive_entry": "guy_ish_native_supervisor/payload.json",
+      "file_bytes": 266533,
+      "file_sha256": "2cfc9a91e6cf0c2677556531866ade194b1a8ff197392bcbfc9fb9f5599bad1b",
+      "canonical_bytes": 266532,
+      "canonical_sha256": "13727308dd910b237dbdda6749f697804a79521188e870268c71756a9c08fb30",
+      "files": [
+        {
+          "path": "native-entry.bound.py",
+          "bytes": 40443,
+          "sha256": "bff7b11b0b9599497f1885e93fb75f6386989beee32da3b9f4abb744a60661d7"
+        },
+        {
+          "path": "native-request.json",
+          "bytes": 13818,
+          "sha256": "8a6aa7318d163a4e5ebd3a10ef3569211740575002de8b4583a1e75191556f56"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/candidate_identity.py",
+          "bytes": 11363,
+          "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/rehearsal_driver.py",
+          "bytes": 18624,
+          "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/run_poc.py",
+          "bytes": 25117,
+          "sha256": "f31902c6a899044a44b84ca577600c4d165985c1ca5756f29ff74ead34bb1935"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+          "bytes": 48873,
+          "sha256": "595b6595a51e4d26a0a17be64be2f2addfd99b90ad7051f60f6a19125ed5955f"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/test_vmm.py",
+          "bytes": 48846,
+          "sha256": "2c9564cc4179c5f9c25859b69c58db5d463bf898b1f61eacb8b9b04367fd6e66"
+        },
+        {
+          "path": "source/Scripts/Runtime/linux-poc/vmm_driver.py",
+          "bytes": 48665,
+          "sha256": "91e331310e850cfc8be3a8859f37af8fb52aa135962c25b3b7480937bc697a03"
+        }
+      ],
+      "body_bytes": 255749,
+      "status": "ORIGINAL_ARCHIVE_IDENTITIES_EXACT",
+      "supervisor_or_binder_executed": false
+    }
+  }
+}

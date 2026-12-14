@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-14T17:56:10.986756+00:00",
+  "host_id": "host_a7a5c99a2800101b",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "machine": "arm64",
+  "uid": 501,
+  "interpreter": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+  "interpreter_resolved": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+  "interpreter_is_regular": true,
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "optimization": 0,
+  "roots": [
+    {
+      "path": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24",
+      "lexists": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1",
+      "lexists": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-cli-exit-37f1ec24-r1",
+      "lexists": false
+    }
+  ],
+  "parent": {
+    "path": "/Users/m1/builds",
+    "is_dir": true,
+    "is_symlink": false,
+    "uid": 501,
+    "device": 16777233
+  },
+  "filesystem": {
+    "DeviceIdentifier": "disk3s5",
+    "FilesystemType": "apfs",
+    "MountPoint": "/System/Volumes/Data"
+  },
+  "free_disk_bytes": 26529038336,
+  "memory_pressure": {
+    "returncode": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 53%\n",
+    "stderr": ""
+  },
+  "physical_memory": {
+    "returncode": 0,
+    "stdout": "17179869184\n",
+    "stderr": ""
+  },
+  "pressure_level": {
+    "returncode": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  "scope": "Read-only technical preparation; no wrapper, engine, native build or simulator run; capacity is an observation, not a reservation"
+}

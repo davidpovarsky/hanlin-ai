@@ -1,0 +1,241 @@
+{
+  "observedUTC": "2026-12-14T17:43:15.370723+00:00",
+  "readOnly": true,
+  "operations": "stat, realpath, SHA256 and Git metadata only; no imported source, builds, engine, test or wrapper",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "user": "m1",
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "paths": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/kernel/exit.c",
+      "originalPath": "source/kernel/exit.c",
+      "expectedBytes": 32376,
+      "expectedSHA256": "a87357de094a48c1fe224636af171323f34dfa9c1e6b839510aa2722f2c1f0af",
+      "exists": true,
+      "bytes": 32376,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/kernel/exit.c",
+      "sha256": "a87357de094a48c1fe224636af171323f34dfa9c1e6b839510aa2722f2c1f0af",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/main.c",
+      "originalPath": "source/main.c",
+      "expectedBytes": 20639,
+      "expectedSHA256": "36ab63d2c5df304a5b6844190efae90c0af5513177195f460d21866a7abc1bc9",
+      "exists": true,
+      "bytes": 20639,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source/main.c",
+      "sha256": "36ab63d2c5df304a5b6844190efae90c0af5513177195f460d21866a7abc1bc9",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "originalPath": "build/ish",
+      "expectedBytes": 786816,
+      "expectedSHA256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+      "exists": true,
+      "bytes": 786816,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "sha256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify",
+      "originalPath": "build/tools/fakefsify",
+      "expectedBytes": 56696,
+      "expectedSHA256": "c3b10bd4e3943d0ab4a2e7f7256e6b74b6792aed5ca6dd07e3361aa54cd22eb9",
+      "exists": true,
+      "bytes": 56696,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify",
+      "sha256": "c3b10bd4e3943d0ab4a2e7f7256e6b74b6792aed5ca6dd07e3361aa54cd22eb9",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/vdso/arm64/libvdso.so.elf",
+      "originalPath": "build/vdso/arm64/libvdso.so.elf",
+      "expectedBytes": 3056,
+      "expectedSHA256": "d13f98fd1f7c143b6f26c04cd205103b4fe7f4e7356b610c795d04985974613c",
+      "exists": true,
+      "bytes": 3056,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/vdso/arm64/libvdso.so.elf",
+      "sha256": "d13f98fd1f7c143b6f26c04cd205103b4fe7f4e7356b610c795d04985974613c",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a",
+      "originalPath": "build/libish.a",
+      "expectedBytes": 598944,
+      "expectedSHA256": "9065ae04409532b02eceef63d7ab9dd0c0839844675fde9b2f36489a5d59de07",
+      "exists": true,
+      "bytes": 598944,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a",
+      "sha256": "9065ae04409532b02eceef63d7ab9dd0c0839844675fde9b2f36489a5d59de07",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish_emu.a",
+      "originalPath": "build/libish_emu.a",
+      "expectedBytes": 477304,
+      "expectedSHA256": "effe4eb5fa9898ed957adb6823e37a69838b66af3562f43b20ddcb47123ee428",
+      "exists": true,
+      "bytes": 477304,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish_emu.a",
+      "sha256": "effe4eb5fa9898ed957adb6823e37a69838b66af3562f43b20ddcb47123ee428",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libfakefs.a",
+      "originalPath": "build/libfakefs.a",
+      "expectedBytes": 23912,
+      "expectedSHA256": "13f0ca4666b69e37b0155a937223895e2acc6d05e09879dd3bc232aa4cdfd72c",
+      "exists": true,
+      "bytes": 23912,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libfakefs.a",
+      "sha256": "13f0ca4666b69e37b0155a937223895e2acc6d05e09879dd3bc232aa4cdfd72c",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish.p/main.c.o",
+      "originalPath": "build/ish.p/main.c.o",
+      "expectedBytes": 16056,
+      "expectedSHA256": "47fdcb919988b7e5f55bb007b76a802c438b26b45ed496dc1bb45c8fbcd3c3db",
+      "exists": true,
+      "bytes": 16056,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish.p/main.c.o",
+      "sha256": "47fdcb919988b7e5f55bb007b76a802c438b26b45ed496dc1bb45c8fbcd3c3db",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a.p/kernel_exit.c.o",
+      "originalPath": "build/libish.a.p/kernel_exit.c.o",
+      "expectedBytes": 12600,
+      "expectedSHA256": "6f25e2b4aacf49a8df94a61f128fd7d17a5cef63c151e4c0652c95231f9f63da",
+      "exists": true,
+      "bytes": 12600,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/libish.a.p/kernel_exit.c.o",
+      "sha256": "6f25e2b4aacf49a8df94a61f128fd7d17a5cef63c151e4c0652c95231f9f63da",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/compile_commands.json",
+      "originalPath": "build/compile_commands.json",
+      "expectedBytes": 55946,
+      "expectedSHA256": "3d9af42fe76b450f1ddc254dc2f626330414fd25019f92777e661e56bf090e36",
+      "exists": true,
+      "bytes": 55946,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/compile_commands.json",
+      "sha256": "3d9af42fe76b450f1ddc254dc2f626330414fd25019f92777e661e56bf090e36",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/build.ninja",
+      "originalPath": "build/build.ninja",
+      "expectedBytes": 52955,
+      "expectedSHA256": "ddf5211eb8721edd4cc33b4a791800398a51ec659d39df27d1e7757e5f3d3917",
+      "exists": true,
+      "bytes": 52955,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/build.ninja",
+      "sha256": "ddf5211eb8721edd4cc33b4a791800398a51ec659d39df27d1e7757e5f3d3917",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-buildoptions.json",
+      "originalPath": "build/meson-info/intro-buildoptions.json",
+      "expectedBytes": 17073,
+      "expectedSHA256": "a9d0263a1a0745c3be32c7d735bdfa4b468afccb83f309bfb2361a4316073663",
+      "exists": true,
+      "bytes": 17073,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-buildoptions.json",
+      "sha256": "a9d0263a1a0745c3be32c7d735bdfa4b468afccb83f309bfb2361a4316073663",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-compilers.json",
+      "originalPath": "build/meson-info/intro-compilers.json",
+      "expectedBytes": 691,
+      "expectedSHA256": "0b26c28b9c71378879188ab3fce9855ca3bbb042f9c36c73dd1fa60389d3c6e2",
+      "exists": true,
+      "bytes": 691,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/meson-info/intro-compilers.json",
+      "sha256": "0b26c28b9c71378879188ab3fce9855ca3bbb042f9c36c73dd1fa60389d3c6e2",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "originalPath": "downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "expectedBytes": 4043683,
+      "expectedSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "exists": true,
+      "bytes": 4043683,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/python/ninja-1.11.1.4.data/scripts/ninja",
+      "originalPath": "tools/bin/ninja",
+      "expectedBytes": 613352,
+      "expectedSHA256": "3cb5650ea4621c9420a411ce812c58f39010c119fb25df6f0a168bbffb08be72",
+      "exists": true,
+      "bytes": 613352,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/python/ninja-1.11.1.4.data/scripts/ninja",
+      "sha256": "3cb5650ea4621c9420a411ce812c58f39010c119fb25df6f0a168bbffb08be72",
+      "exact": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libarchive.13.dylib",
+      "originalPath": "tools/lib/libarchive.13.dylib",
+      "expectedBytes": 854608,
+      "expectedSHA256": "a6b16f7d0ce223b267fb97f288425dacdd8ef67ee73fd47e3fb55f1e7f424d1e",
+      "exists": true,
+      "bytes": 854608,
+      "regular": true,
+      "resolved": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libarchive.13.dylib",
+      "sha256": "a6b16f7d0ce223b267fb97f288425dacdd8ef67ee73fd47e3fb55f1e7f424d1e",
+      "exact": true
+    }
+  ],
+  "roots": [
+    {
+      "path": "/Users/m1/builds/hanlin-matan-ish-native-control-37f1ec24-r1",
+      "lexists": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-ish-cli-exit-37f1ec24-r1",
+      "lexists": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-matan-source-controls-37f1ec24",
+      "lexists": false
+    }
+  ],
+  "head": {
+    "exit": 0,
+    "output": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+    "error": ""
+  },
+  "dirty": {
+    "exit": 0,
+    "output": "",
+    "error": ""
+  },
+  "hostMatchesOriginalRequest": true,
+  "matchingHistoricalInputs": 17,
+  "totalHistoricalInputs": 17
+}
