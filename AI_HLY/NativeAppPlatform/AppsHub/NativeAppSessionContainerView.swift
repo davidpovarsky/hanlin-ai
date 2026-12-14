@@ -1,9 +1,12 @@
+import HanlinChatUI
 import HanlinLocalization
 import SwiftData
 import SwiftUI
 
 struct NativeAppSessionContainerView: View {
     let request: NativeAppLaunchRequest
+    private let mountObserver: HanlinHostNativeUIMountObserver?
+    private let onClose: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -11,8 +14,11 @@ struct NativeAppSessionContainerView: View {
 
     @StateObject private var session: NativeAppSession
 
-    init(request: NativeAppLaunchRequest) {
+    init(request: NativeAppLaunchRequest, mountObserver: HanlinHostNativeUIMountObserver? = nil,
+         onClose: (() -> Void)? = nil) {
         self.request = request
+        self.mountObserver = mountObserver
+        self.onClose = onClose
         _session = StateObject(
             wrappedValue: NativeAppSession(
                 id: request.id,
@@ -32,17 +38,35 @@ struct NativeAppSessionContainerView: View {
         )
     }
 
+    @MainActor
+    private func close() {
+        guard !session.isClosed else { return }
+        session.close()
+        if let onClose {
+            onClose()
+        } else {
+            dismiss()
+        }
+    }
+
     var body: some View {
         Group {
-            if let module = NativeAppRegistry.shared.module(id: request.appID) {
+            // A mounted module cannot acknowledge a route addressed to another app.
+            if request.initialRoute.map({ $0.appID == request.appID }) ?? true,
+               let module = NativeAppRegistry.shared.module(id: request.appID) {
                 NavigationStack {
                     module.makeRootView(context: context, route: request.initialRoute)
+                        .background {
+                            if !session.isClosed, let mountObserver {
+                                mountObserver
+                            }
+                        }
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button(hanlin: "Close") {
-                                    session.close()
-                                    dismiss()
+                                    close()
                                 }
+                                .accessibilityIdentifier("hanlin-native-app-close")
                             }
                         }
                 }
@@ -57,9 +81,9 @@ struct NativeAppSessionContainerView: View {
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button(hanlin: "Close") {
-                                session.close()
-                                dismiss()
+                                close()
                             }
+                            .accessibilityIdentifier("hanlin-native-app-close")
                         }
                     }
                 }

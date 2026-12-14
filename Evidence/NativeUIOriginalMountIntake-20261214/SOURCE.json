@@ -1,0 +1,1617 @@
+{
+  "schema": "hanlin.original-nativeui-mount-lifecycle-source.v1",
+  "status": "PRIVATE_ORIGINAL_FOUR_PATH_RECEIVING_SOURCE_READY_FOR_ROOT_REVIEW_OWNER_REPLIES_PENDING_NATIVE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": {
+    "agent": "/root/presentation_sdk",
+    "executionMode": "SUBAGENT",
+    "parent": "/root",
+    "role": "Scoped original-source author",
+    "independentReviewer": "/root",
+    "independentReviewAtSeal": "PENDING"
+  },
+  "README": {
+    "problem": "The current app-side public source cannot pass the already-restored original NativeUI mount observer into an original registered native app. Its session owner also lacks the earlier original closed/late-work ordering repair already present in the canonical mounting donor.",
+    "change": "Reuse the three exact final original production bodies after strict original before/after equality proof. Build the existing fixture from current1e603 by adding only the original five methods, four UIKit helpers and original imports; all20 old methods and old assertions remain byte-exact.",
+    "result": "A host may embed the original registered factory using its original application context and request, pass its existing observer, and receive original once-only Close behavior. Attachment is only beneath an installed factory, while open, with nil-compatible same-app route admission. The existing session remains the only task owner.",
+    "lifecyclePrecision": "The earlier7cd repair is not a new type/API dependency required to name the wrapper. It preserves the original donor's session lifecycle semantics: closed is set before invoking cancellation handlers, late registrations are cancelled, and task ownership is detached before callbacks. Carrying this already-written original fix avoids silently combining the later mounting handoff with the older current cancellation behavior.",
+    "scope": "Four existing Swift files. No new file, target, Package.swift edit, generated output, runtime engine, renderer, catalog, store, dispatch helper or test harness.",
+    "evidence": "20 complete historical original-hunk groups replay and reverse. The receiving patch is10 strict hunks487+/12−,net24,720 bytes. Eight full canonical before/after tree pairs reverse to actual0314486/rootb81e. Original history totals489+/14− because intermediate changes are collapsed in the final strict patch.",
+    "fixture": "20 original methods preserved;5 reused methods add8 declared invocations. Existing107 #expect and6 #require sites remain; the exact original additions add41 #expect and16 #require sites. The four original helpers include the original local recursive find.",
+    "acceptance": "No Swift syntax/compiler/test/native/host invocation. Existing historical Main passes and PR82 observer tests are not relabeled as current app mounting acceptance. Full business-result acknowledgment and original HostIntegration completion/resume remain OPEN.",
+    "ownership": "Root authorized this private receiving proposal while exact current Main/Core questions remain pending. Publication and current conflict reconciliation stay with Root; no source receiving commit, branch or ref was created by this lane."
+  },
+  "receiving": {
+    "commit": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "tree": "b81e38e6101338c34fb06da35c63d669f44d9979",
+    "soleParent": "c75354dd6b48d1bcb423bbe46e6b8ff214afeb06",
+    "pullRequest": 90,
+    "branch": "fix/expo-resource-output-20261214-3be487f3",
+    "actualFourPreimageReadback": true,
+    "computedSourceOnlyRoot": "2b374115691e60fcd4d7b9cdfe0b635a128b89e3",
+    "actualReceivingAfterCommit": null
+  },
+  "files": [
+    {
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+      "mode": "100644",
+      "before": {
+        "git": "0d63896e5d5a3dae65b08e323dbf4fff964a99c4",
+        "bytes": 1416,
+        "sha256": "fca6c57e2da95a0075ff9e91628a62db7d43868c41594cb54d471c4d45bd1240"
+      },
+      "after": {
+        "git": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e",
+        "bytes": 1672,
+        "sha256": "9bccb2f9b9046302a75c67ccf76301c378b2f22e5b76a966408092f3f93e05aa"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "wholeOriginalDonor": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+      "mode": "100644",
+      "before": {
+        "git": "5213804782130829090f855292491e85ff5f586b",
+        "bytes": 11843,
+        "sha256": "1cc06db34d359a1dbe3923ad4ede2f50a31e96302b11fb3b33bc83b210ea4e4d"
+      },
+      "after": {
+        "git": "ffdbf837e33e46326728f074abb1ddd1de04351f",
+        "bytes": 13398,
+        "sha256": "5d37c0ec510f170abf4b0e1d862407d26a65ff70492a84966a2c507bc03c3b59"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "wholeOriginalDonor": true
+    },
+    {
+      "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+      "mode": "100644",
+      "before": {
+        "git": "82df3e2b882ee256efcbcc4e87ed400e87a2b648",
+        "bytes": 2365,
+        "sha256": "71aa467b75536b33d151eaef9cc411e92464e555ad6b82659a4dde29e889880c"
+      },
+      "after": {
+        "git": "b82fc074682202620330da6f13363ae0c5865004",
+        "bytes": 3308,
+        "sha256": "1665d2afe406efa8c93bcd0293866bf971c687d80aecfe89f0b0412156344072"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "wholeOriginalDonor": true
+    },
+    {
+      "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+      "mode": "100644",
+      "before": {
+        "git": "1e60386a68ca4094e699bc3ead875e4c00346a95",
+        "bytes": 23879,
+        "sha256": "79afa8b2f937014162f93254f864c9bb3c6a6d9c208bd76994827fe954bed316"
+      },
+      "after": {
+        "git": "726d9aa4f51dd7b25d49cf4045366c43bef948aa",
+        "bytes": 45845,
+        "sha256": "cd87c926f0422251d91878a050a454c96892048fbbcfb60e4b234e4d68bca02e"
+      },
+      "wholeForward": true,
+      "wholeInverse": true,
+      "wholeOriginalDonor": false
+    }
+  ],
+  "originalAuthority": {
+    "discovery": "Original NativeUI03 mounting and session-lifecycle intake: four-path coordination scope",
+    "scopeMemo": {
+      "git": "9acc2beb35914a8574da5bac20126d703af33662",
+      "bytes": 24991,
+      "sha256": "5ac7863b866bea839fb72b54e82b008d9da1e9b845d8964dd2f70da55de4741e"
+    },
+    "task": {
+      "gid": "1221445813467647",
+      "name": "[NATIVE-UI-03][P0] הצגת רכיבי Native אמיתיים",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221445813467647",
+      "modified_at": "2026-12-14T11:23:16.179Z"
+    },
+    "master": {
+      "gid": "1221445857060829",
+      "name": "[MASTER][P0][HANLIN-NATIVE-UI-BRIDGE] רכיבים ומסכים מקוריים לסוכן בכל אפליקציות iTorah",
+      "url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221445857060829",
+      "modified_at": "2026-12-14T03:02:23.499Z"
+    },
+    "originalPresentationOwner": "UI/SDK Main/B, conv-f0c3921f61a54a17bf01be2393d744fa",
+    "originalHostReleaseRoot": "PRO03 conv-654f38d98b684c9d992f9866ade046d5",
+    "commits": [
+      {
+        "commit": "7cd3872bfd9ffd943fff232ce9e245ea34d3dcc9",
+        "parents": [
+          "8dfe454a7739f08ddab159f3be076718382596c8"
+        ],
+        "tree": "deabdfbee33570b7b8315616fc19b413442808a3",
+        "files": [
+          {
+            "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+            "originalAfterGit": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e",
+            "additions": 11,
+            "deletions": 6,
+            "hunks": 2
+          },
+          {
+            "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+            "originalAfterGit": "a9e749f74a2378b6b4904cc57191ad3e46fba723",
+            "additions": 59,
+            "deletions": 0,
+            "hunks": 1
+          }
+        ]
+      },
+      {
+        "commit": "d382afc40475cb32ecc016831f8fa21a547d1186",
+        "parents": [
+          "b3f55049f19e6b87755c829d8d506fd78a0018d5",
+          "e85a62c27402b16bf9bbff7603cde2a9a3e8a0d3"
+        ],
+        "tree": "0e0b82013b766861397c9faccd22a3043cccccec",
+        "files": [
+          {
+            "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+            "originalAfterGit": "04b8b1d9248c930073bf79f003ce4f04eda52145",
+            "additions": 28,
+            "deletions": 0,
+            "hunks": 2
+          },
+          {
+            "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+            "originalAfterGit": "b587b40e32fd4c32d12cd94729a77273f3297dcd",
+            "additions": 18,
+            "deletions": 5,
+            "hunks": 4
+          },
+          {
+            "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+            "originalAfterGit": "2a30441969efba74ef6c9f310cd80c88ccd6c81f",
+            "additions": 117,
+            "deletions": 0,
+            "hunks": 2
+          }
+        ]
+      },
+      {
+        "commit": "77c7eb1312fb827c2799017452bd454b60408183",
+        "parents": [
+          "d382afc40475cb32ecc016831f8fa21a547d1186"
+        ],
+        "tree": "ed426f4174133cba4ec7d2b2764d45394d45cb02",
+        "files": [
+          {
+            "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+            "originalAfterGit": "ffdbf837e33e46326728f074abb1ddd1de04351f",
+            "additions": 8,
+            "deletions": 1,
+            "hunks": 2
+          },
+          {
+            "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+            "originalAfterGit": "73f885961ca8345805da505093e31dd2bccb6546",
+            "additions": 10,
+            "deletions": 1,
+            "hunks": 3
+          },
+          {
+            "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+            "originalAfterGit": "47176b7a3271756d296dfd4991078404e359f7ef",
+            "additions": 133,
+            "deletions": 0,
+            "hunks": 2
+          }
+        ]
+      },
+      {
+        "commit": "33f57a7947e46643ed20374899560b1c4292ee32",
+        "parents": [
+          "77c7eb1312fb827c2799017452bd454b60408183"
+        ],
+        "tree": "4b1bd8ee696565782341b3a3a89e3251b827837c",
+        "files": [
+          {
+            "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+            "originalAfterGit": "b82fc074682202620330da6f13363ae0c5865004",
+            "additions": 3,
+            "deletions": 1,
+            "hunks": 1
+          },
+          {
+            "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+            "originalAfterGit": "7efb7c2f464b2bdf5fbbb02f3b2724814d585b42",
+            "additions": 102,
+            "deletions": 0,
+            "hunks": 1
+          }
+        ]
+      }
+    ],
+    "exactOriginalProductionPostimages": [
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "git": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e",
+        "bytes": 1672,
+        "sha256": "9bccb2f9b9046302a75c67ccf76301c378b2f22e5b76a966408092f3f93e05aa"
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "git": "ffdbf837e33e46326728f074abb1ddd1de04351f",
+        "bytes": 13398,
+        "sha256": "5d37c0ec510f170abf4b0e1d862407d26a65ff70492a84966a2c507bc03c3b59"
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "git": "b82fc074682202620330da6f13363ae0c5865004",
+        "bytes": 3308,
+        "sha256": "1665d2afe406efa8c93bcd0293866bf971c687d80aecfe89f0b0412156344072"
+      }
+    ],
+    "originalFixtureFinal": {
+      "git": "7efb7c2f464b2bdf5fbbb02f3b2724814d585b42",
+      "bytes": 49899,
+      "sha256": "17a1e71f19bd732e16b46b2fdd987fb2f75d518ce8a285e4f7f091080661e3f3"
+    },
+    "fixtureWholeDonorReplacement": false,
+    "originalFixtureParentBefore7cd": {
+      "git": "0b9675edbef99940da36758d8e73099e4185b68a",
+      "bytes": 27933,
+      "sha256": "cf9897b019f09b0f40be7501830742edbf60e67657f44da8042ba15adfdf8dea"
+    },
+    "originalFixtureParentVersusCurrentExtraBytes4054": "The original parent contains c110 bridge route-conversion changes. Those4054 bytes are not copied; the current20-method fixture remains the receiving base.",
+    "historicalIntermediateIdentities": [
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "commit": "7cd3872bfd9ffd943fff232ce9e245ea34d3dcc9",
+        "before": {
+          "git": "0d63896e5d5a3dae65b08e323dbf4fff964a99c4",
+          "bytes": 1416,
+          "sha256": "fca6c57e2da95a0075ff9e91628a62db7d43868c41594cb54d471c4d45bd1240"
+        },
+        "after": {
+          "git": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e",
+          "bytes": 1672,
+          "sha256": "9bccb2f9b9046302a75c67ccf76301c378b2f22e5b76a966408092f3f93e05aa"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "commit": "d382afc40475cb32ecc016831f8fa21a547d1186",
+        "before": {
+          "git": "5213804782130829090f855292491e85ff5f586b",
+          "bytes": 11843,
+          "sha256": "1cc06db34d359a1dbe3923ad4ede2f50a31e96302b11fb3b33bc83b210ea4e4d"
+        },
+        "after": {
+          "git": "04b8b1d9248c930073bf79f003ce4f04eda52145",
+          "bytes": 12978,
+          "sha256": "1d9a6355b6414a203c06710c28f443774661b73396d88cbd364cf17b437ed2fe"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "commit": "77c7eb1312fb827c2799017452bd454b60408183",
+        "before": {
+          "git": "04b8b1d9248c930073bf79f003ce4f04eda52145",
+          "bytes": 12978,
+          "sha256": "1d9a6355b6414a203c06710c28f443774661b73396d88cbd364cf17b437ed2fe"
+        },
+        "after": {
+          "git": "ffdbf837e33e46326728f074abb1ddd1de04351f",
+          "bytes": 13398,
+          "sha256": "5d37c0ec510f170abf4b0e1d862407d26a65ff70492a84966a2c507bc03c3b59"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "commit": "d382afc40475cb32ecc016831f8fa21a547d1186",
+        "before": {
+          "git": "82df3e2b882ee256efcbcc4e87ed400e87a2b648",
+          "bytes": 2365,
+          "sha256": "71aa467b75536b33d151eaef9cc411e92464e555ad6b82659a4dde29e889880c"
+        },
+        "after": {
+          "git": "b587b40e32fd4c32d12cd94729a77273f3297dcd",
+          "bytes": 2742,
+          "sha256": "1e531e66ac1e99968c4e0a584437f8f7f8281d28fe8b9d39bc1dbe92fc81e74d"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "commit": "77c7eb1312fb827c2799017452bd454b60408183",
+        "before": {
+          "git": "b587b40e32fd4c32d12cd94729a77273f3297dcd",
+          "bytes": 2742,
+          "sha256": "1e531e66ac1e99968c4e0a584437f8f7f8281d28fe8b9d39bc1dbe92fc81e74d"
+        },
+        "after": {
+          "git": "73f885961ca8345805da505093e31dd2bccb6546",
+          "bytes": 3143,
+          "sha256": "1442ce01cd5bf31c1f84a132cc51b692f883c269c5d33630e32afcd8419bafa3"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "commit": "33f57a7947e46643ed20374899560b1c4292ee32",
+        "before": {
+          "git": "73f885961ca8345805da505093e31dd2bccb6546",
+          "bytes": 3143,
+          "sha256": "1442ce01cd5bf31c1f84a132cc51b692f883c269c5d33630e32afcd8419bafa3"
+        },
+        "after": {
+          "git": "b82fc074682202620330da6f13363ae0c5865004",
+          "bytes": 3308,
+          "sha256": "1665d2afe406efa8c93bcd0293866bf971c687d80aecfe89f0b0412156344072"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "commit": "7cd3872bfd9ffd943fff232ce9e245ea34d3dcc9",
+        "before": {
+          "git": "0b9675edbef99940da36758d8e73099e4185b68a",
+          "bytes": 27933,
+          "sha256": "cf9897b019f09b0f40be7501830742edbf60e67657f44da8042ba15adfdf8dea"
+        },
+        "after": {
+          "git": "a9e749f74a2378b6b4904cc57191ad3e46fba723",
+          "bytes": 30024,
+          "sha256": "560378afa21f6058096547a0c5011ecf8f1eadfa260eea12f510fefdba391f34"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "commit": "d382afc40475cb32ecc016831f8fa21a547d1186",
+        "before": {
+          "git": "a9e749f74a2378b6b4904cc57191ad3e46fba723",
+          "bytes": 30024,
+          "sha256": "560378afa21f6058096547a0c5011ecf8f1eadfa260eea12f510fefdba391f34"
+        },
+        "after": {
+          "git": "2a30441969efba74ef6c9f310cd80c88ccd6c81f",
+          "bytes": 35927,
+          "sha256": "e83b055d0ce76dc8bd2d7aa2e9ed08e9ce4ef4fd9fb543e8702db4e6e8cdd4c5"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "commit": "77c7eb1312fb827c2799017452bd454b60408183",
+        "before": {
+          "git": "2a30441969efba74ef6c9f310cd80c88ccd6c81f",
+          "bytes": 35927,
+          "sha256": "e83b055d0ce76dc8bd2d7aa2e9ed08e9ce4ef4fd9fb543e8702db4e6e8cdd4c5"
+        },
+        "after": {
+          "git": "47176b7a3271756d296dfd4991078404e359f7ef",
+          "bytes": 43883,
+          "sha256": "51b7d7cd8b9d8ff79c4469d47387512dc1923b8790f19f990b059f935acf25ed"
+        },
+        "strictForwardAndReverse": true
+      },
+      {
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "commit": "33f57a7947e46643ed20374899560b1c4292ee32",
+        "before": {
+          "git": "47176b7a3271756d296dfd4991078404e359f7ef",
+          "bytes": 43883,
+          "sha256": "51b7d7cd8b9d8ff79c4469d47387512dc1923b8790f19f990b059f935acf25ed"
+        },
+        "after": {
+          "git": "7efb7c2f464b2bdf5fbbb02f3b2724814d585b42",
+          "bytes": 49899,
+          "sha256": "17a1e71f19bd732e16b46b2fdd987fb2f75d518ce8a285e4f7f091080661e3f3"
+        },
+        "strictForwardAndReverse": true
+      }
+    ]
+  },
+  "mechanics": {
+    "git": "5ca8f62ab4381d176c202526e5fa2b7b222648b5",
+    "bytes": 365545,
+    "sha256": "41782e56c676665653340084618c4d2ca058b6e2544495847c464601c3942c88"
+  },
+  "strictPatch": {
+    "git": "9b10345296eac1da9b2bdc9df1859ce986e638cc",
+    "bytes": 29125,
+    "sha256": "471125aada4a271c735bd07194cb89494755b98f93d0af13765a42c74f62c06c",
+    "sections": [
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "hunks": 2,
+        "addedLines": 11,
+        "removedLines": 6,
+        "patch": {
+          "git": "f25a7cc5d44ade4d5b2520fbb330809c835ee663",
+          "bytes": 1166,
+          "sha256": "c2d340568a368f8d4d19a51e44bfcf11ed52da2316d0f3eec8ea8ecff433144e"
+        },
+        "inverse": {
+          "git": "cf9110f19497b945c577a95ace84ae62547c7543",
+          "bytes": 1165,
+          "sha256": "cf305951e5aff54abf8dc7f590d01c4666512b9096395b0bd638d33f2c37a879"
+        }
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "hunks": 2,
+        "addedLines": 35,
+        "removedLines": 0,
+        "patch": {
+          "git": "c2e4689b2b7f04f866f6b44a04a08634adc552a1",
+          "bytes": 2049,
+          "sha256": "4911a6ad9f190e2ae25c831866b711a3d6d4d49da7716b7e2b7959c806eeb60d"
+        },
+        "inverse": {
+          "git": "b4f927f830d68f68d4bb6a1d4271b86fda3d96c9",
+          "bytes": 2049,
+          "sha256": "3e3f6ae4818176899c0f8af464591d1c728ac3de538683c663913173bc7dbbb9"
+        }
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "hunks": 4,
+        "addedLines": 30,
+        "removedLines": 6,
+        "patch": {
+          "git": "b44c964063fe7001873bce6dd41667665c49d479",
+          "bytes": 3011,
+          "sha256": "efa0802ed2989cf7ad5f0e06d45c209b0bb348ad96e361e2ad05c31c9d208946"
+        },
+        "inverse": {
+          "git": "876ea70c3cf1db8d98536d51520551ebc7bca91d",
+          "bytes": 3011,
+          "sha256": "7853a4da09de67cc9f37ea8cf0b8f5ecda9e3759ed86eb8a9e8eb9af21eb4b0d"
+        }
+      },
+      {
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "hunks": 2,
+        "addedLines": 411,
+        "removedLines": 0,
+        "patch": {
+          "git": "6b8e956d370a39fc0890252dc584deddc851fadb",
+          "bytes": 22899,
+          "sha256": "70aaaf69d34b2b42b71e4e4e659899bf453491f1aec3a0ee3b7fa8f31635da46"
+        },
+        "inverse": {
+          "git": "04a1708d13da61b35160408a7f512fbd928a4a9f",
+          "bytes": 22899,
+          "sha256": "3bb9ba262bc2b4acfabea9c2bf073b9f08cefe83e1afde7406bf551d87bc6c76"
+        }
+      }
+    ],
+    "strictTotalHunks": 10,
+    "addedLines": 487,
+    "removedLines": 12,
+    "completeForwardPatch": "Published four-file patch object",
+    "completeExplicitInverse": "Embedded in mechanics5ca8f62ab4381d176c202526e5fa2b7b222648b5",
+    "allWholeForwardReverse": true
+  },
+  "groups": {
+    "count": 20,
+    "fullOriginalBeforeAfterTextAndStepLocalOffsets": "Embedded in mechanics",
+    "offsetConvention": "Both step-local JavaScript character offsets and raw UTF-8 byte offsets are recorded. They are not conflated.",
+    "exactUniqueContextOnly": true,
+    "noFuzzOrApproximation": true,
+    "wholeSourceInverse": true
+  },
+  "fixture": {
+    "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+    "originalAdditions": [
+      {
+        "name": "closedNativeLaunchRejectsLateWork",
+        "commit": "7cd3872bfd9ffd943fff232ce9e245ea34d3dcc9",
+        "rows": 1
+      },
+      {
+        "name": "nativeTaskCancellationPreservesCompletedAndFutureWork",
+        "commit": "7cd3872bfd9ffd943fff232ce9e245ea34d3dcc9",
+        "rows": 1
+      },
+      {
+        "name": "publicNativeAppViewUsesOriginalFactoryAndClosesOnce",
+        "commit": "d382afc40475cb32ecc016831f8fa21a547d1186",
+        "rows": 2
+      },
+      {
+        "name": "publicNativeAppViewAcknowledgesOnlyMountedOriginalFactories",
+        "commit": "77c7eb1312fb827c2799017452bd454b60408183",
+        "rows": 2
+      },
+      {
+        "name": "publicNativeAppViewRequiresItsOwnInitialRoute",
+        "commit": "33f57a7947e46643ed20374899560b1c4292ee32",
+        "rows": 2
+      }
+    ],
+    "originalHelpers": [
+      "nativeAppAccessibilityIdentifier(of:)",
+      "findNativeAppElement(identifier:label:button:in:) including its original local recursive find",
+      "withNativeAppHost(_:operation:)",
+      "eventuallyNativeApp(_:)"
+    ],
+    "originalImports": [
+      "HanlinAgentCore",
+      "HanlinChatUI",
+      "HanlinHostContracts",
+      "#if canImport(UIKit) / import UIKit / #endif"
+    ],
+    "currentMethodCount": 20,
+    "currentMethodNames": [
+      "resolverDispatchesToSwift",
+      "resolverDispatchesToScriptingEngines",
+      "resolverFallbackOnUnknown",
+      "sessionLifecycleTearDown",
+      "payloadPreservation",
+      "boundedResultStoreCapacity",
+      "boundedResultStoreHardBoundRejection",
+      "resultStoreUnicodePagination",
+      "resultStoreSessionCleanup",
+      "swiftAdapterStrictResolution",
+      "scriptingAdaptersStrictResolution",
+      "resolverOwnerIdentityRouting",
+      "chatPresentationBridgeMultiExpansions",
+      "contentActionsAndLaunchRequestStructure",
+      "contentActionsPipelineAndDispatch",
+      "scriptUIEmbeddedInputContext",
+      "readOnlyProbeDoesNotCallEngineFactories",
+      "lifecycleCreatesOnceAndReopensAfterDisappearance",
+      "reentrantCloseCannotInstallLateRenderer",
+      "unavailableRendererDoesNotRetryOnBodyEvaluation"
+    ],
+    "afterTestMethodCount": 25,
+    "newDeclaredInvocations": 8,
+    "totalFunctionDeclarationsIncludingFourHelpersAndLocalFind": 30,
+    "all23879CurrentBytesPreserved": true,
+    "oldExpectCalls": 107,
+    "afterExpectCalls": 148,
+    "oldRequireCalls": 6,
+    "afterRequireCalls": 22,
+    "preservedWholeMethodDefinitions": [
+      {
+        "name": "resolverDispatchesToSwift",
+        "bytes": 1268,
+        "git": "f769bd24617ea77647f52831b55bdd7765651362",
+        "sha256": "e93736cbce0e92eec0a426598ceaa5c8116b5fef5999eb8d0c0c095c8f71d597",
+        "beforeOffsetJavaScriptCharacters": 323,
+        "afterOffsetJavaScriptCharacters": 434,
+        "wholeExact": true
+      },
+      {
+        "name": "resolverDispatchesToScriptingEngines",
+        "bytes": 1689,
+        "git": "555bed0abfb2d22940db8610e1badf026abf4324",
+        "sha256": "ebffa749d1c9a955df9d3fafc49289e5558739074850633c57f106a7253fe297",
+        "beforeOffsetJavaScriptCharacters": 1697,
+        "afterOffsetJavaScriptCharacters": 1808,
+        "wholeExact": true
+      },
+      {
+        "name": "resolverFallbackOnUnknown",
+        "bytes": 299,
+        "git": "587b17c570c3be82f2a4f76100d7a24f40a6bfc4",
+        "sha256": "a5852e3b2e90a81579f7ce74a34e93434f0ece78fbc5542197421a5e5f29a1ca",
+        "beforeOffsetJavaScriptCharacters": 3474,
+        "afterOffsetJavaScriptCharacters": 3585,
+        "wholeExact": true
+      },
+      {
+        "name": "sessionLifecycleTearDown",
+        "bytes": 445,
+        "git": "a9f0f2d1f30ec1934ca2c6612f1a39e57142b348",
+        "sha256": "c8d04ea9d38e065447b8624fd25f85c321431268042dc2620891eb5ac5446837",
+        "beforeOffsetJavaScriptCharacters": 3858,
+        "afterOffsetJavaScriptCharacters": 3969,
+        "wholeExact": true
+      },
+      {
+        "name": "payloadPreservation",
+        "bytes": 659,
+        "git": "5d284e251a3c74813b7ff7c3e83619e17391d2b2",
+        "sha256": "f27d4cf4bfc97f4a286d868f5d8ad3015c6dfa1c6de95012e0ad6e71eb47bf6b",
+        "beforeOffsetJavaScriptCharacters": 4404,
+        "afterOffsetJavaScriptCharacters": 4515,
+        "wholeExact": true
+      },
+      {
+        "name": "boundedResultStoreCapacity",
+        "bytes": 1421,
+        "git": "1bb5b896371de9462ce588c4167f5b1026fea9a0",
+        "sha256": "16bc8e9791ff57aab78d0c8d86af71619713b8eec115eff02b10aacf5a05cdd6",
+        "beforeOffsetJavaScriptCharacters": 5160,
+        "afterOffsetJavaScriptCharacters": 5271,
+        "wholeExact": true
+      },
+      {
+        "name": "boundedResultStoreHardBoundRejection",
+        "bytes": 844,
+        "git": "eafdfbbe72e5d750f12b2aa412c432d11254a7b7",
+        "sha256": "60d624bfdbe275ecec9598cad224dd8b03e0ae88df98e16492955d0a8791ca85",
+        "beforeOffsetJavaScriptCharacters": 6694,
+        "afterOffsetJavaScriptCharacters": 6805,
+        "wholeExact": true
+      },
+      {
+        "name": "resultStoreUnicodePagination",
+        "bytes": 902,
+        "git": "2978f52c960feff04ea8af6479223ca562c4bdd1",
+        "sha256": "d8a41ad3e1cba994e53ef3183c46bf26e77622cabd7f746a63c93c8f4137a05e",
+        "beforeOffsetJavaScriptCharacters": 7654,
+        "afterOffsetJavaScriptCharacters": 7765,
+        "wholeExact": true
+      },
+      {
+        "name": "resultStoreSessionCleanup",
+        "bytes": 834,
+        "git": "4435812c666b1f98a0f0e2db238e073140987541",
+        "sha256": "cbe028d8fd6bbfc06e887ffbc0a57000739e7832535a86f53b2e65b8f3835a3d",
+        "beforeOffsetJavaScriptCharacters": 8623,
+        "afterOffsetJavaScriptCharacters": 8734,
+        "wholeExact": true
+      },
+      {
+        "name": "swiftAdapterStrictResolution",
+        "bytes": 590,
+        "git": "9972a79a4532aa11b6337483ee6c3189ef35016c",
+        "sha256": "8157ccb46300a7e0d5b4123e5ffcfc6b5aa9402b7232fd3ddd781352c746e400",
+        "beforeOffsetJavaScriptCharacters": 9565,
+        "afterOffsetJavaScriptCharacters": 9676,
+        "wholeExact": true
+      },
+      {
+        "name": "scriptingAdaptersStrictResolution",
+        "bytes": 798,
+        "git": "046d9d5431047507b9d04b931b3d05e6f827b505",
+        "sha256": "72c05c123de440485ef3e671ebe9ae886142e037c54532c2beff7272d8b62f37",
+        "beforeOffsetJavaScriptCharacters": 10260,
+        "afterOffsetJavaScriptCharacters": 10371,
+        "wholeExact": true
+      },
+      {
+        "name": "resolverOwnerIdentityRouting",
+        "bytes": 1478,
+        "git": "5ed22c0a5083e5ed5c9840d5b8d5d9baa9915431",
+        "sha256": "e359a89bb5bedb7b2323b6bdf2232636d3e2d264a512865c6d7afe22c53b22c3",
+        "beforeOffsetJavaScriptCharacters": 11167,
+        "afterOffsetJavaScriptCharacters": 11278,
+        "wholeExact": true
+      },
+      {
+        "name": "chatPresentationBridgeMultiExpansions",
+        "bytes": 1872,
+        "git": "7618c1cda0b3d002fefbdcc5b56ca06a6c0d1fd9",
+        "sha256": "e3db737eb5835b823b82ace3d202f5104bbea3c7b45a2a42bfc6cdf9d9a09d07",
+        "beforeOffsetJavaScriptCharacters": 12760,
+        "afterOffsetJavaScriptCharacters": 12871,
+        "wholeExact": true
+      },
+      {
+        "name": "contentActionsAndLaunchRequestStructure",
+        "bytes": 1335,
+        "git": "0b971ac438d40459d5ac22f8a32a591a3f0b101e",
+        "sha256": "fa8c23557163f01cf518de668ac5eabf3c680a17779f1bbd20e2eab5a3adfb61",
+        "beforeOffsetJavaScriptCharacters": 14742,
+        "afterOffsetJavaScriptCharacters": 14853,
+        "wholeExact": true
+      },
+      {
+        "name": "contentActionsPipelineAndDispatch",
+        "bytes": 2199,
+        "git": "dc6ff2d1a675a3f82ae59f8a1e907d807f875ddf",
+        "sha256": "94e103236d08582d75e73061fe92311d04b51368a501ea796f9296c89b31b008",
+        "beforeOffsetJavaScriptCharacters": 16223,
+        "afterOffsetJavaScriptCharacters": 16334,
+        "wholeExact": true
+      },
+      {
+        "name": "scriptUIEmbeddedInputContext",
+        "bytes": 1340,
+        "git": "24ea87008a00d6d1077c6ebc1310d900f0844b6f",
+        "sha256": "24b25334e05104e8d8a19c7f98f8f1ed7aa029b3d63ec0932d5c0b92c91605c0",
+        "beforeOffsetJavaScriptCharacters": 18555,
+        "afterOffsetJavaScriptCharacters": 18666,
+        "wholeExact": true
+      },
+      {
+        "name": "readOnlyProbeDoesNotCallEngineFactories",
+        "bytes": 1291,
+        "git": "e61bd783429606d23b3e5094c351113303f7b7e9",
+        "sha256": "ce89ba68f60b12820aea7abe4ae018ddcd9b6bb518279c91d53644ed7b96a575",
+        "beforeOffsetJavaScriptCharacters": 19974,
+        "afterOffsetJavaScriptCharacters": 20085,
+        "wholeExact": true
+      },
+      {
+        "name": "lifecycleCreatesOnceAndReopensAfterDisappearance",
+        "bytes": 1133,
+        "git": "f1935a25283c6a4f6a3ff71c0615436a6250025e",
+        "sha256": "718c86238178506201df55c9cc9189254856279b48af1eeecc0d8404dbc0f091",
+        "beforeOffsetJavaScriptCharacters": 21357,
+        "afterOffsetJavaScriptCharacters": 21468,
+        "wholeExact": true
+      },
+      {
+        "name": "reentrantCloseCannotInstallLateRenderer",
+        "bytes": 507,
+        "git": "c042ecb5959222a33d94d8c9f3ce8b484bff9bc6",
+        "sha256": "0f67da15b50abf72d1d64bdd6d45863b7169d17be50d5e46d6877b21ccfe46c2",
+        "beforeOffsetJavaScriptCharacters": 22593,
+        "afterOffsetJavaScriptCharacters": 22704,
+        "wholeExact": true
+      },
+      {
+        "name": "unavailableRendererDoesNotRetryOnBodyEvaluation",
+        "bytes": 625,
+        "git": "f1977908ae694706734036e3342e509c74879111",
+        "sha256": "05b76b23851f97594b4021e82806f5de883f791046e085f571566b079abefd2e",
+        "beforeOffsetJavaScriptCharacters": 23211,
+        "afterOffsetJavaScriptCharacters": 45177,
+        "wholeExact": true
+      }
+    ],
+    "reusedWholeOriginalDefinitions": [
+      {
+        "name": "closedNativeLaunchRejectsLateWork",
+        "git": "6f3d71fb3ece7a188d1bccb3e43ebcc3b879a271",
+        "bytes": 753,
+        "sha256": "52d74893a266a061fdb89a9a9ed1eeefd5d53fa05b7bad3622322a0c82c22c08",
+        "donorOffsetJavaScriptCharacters": 27341,
+        "receivingOffsetJavaScriptCharacters": 23309,
+        "wholeExact": true
+      },
+      {
+        "name": "nativeTaskCancellationPreservesCompletedAndFutureWork",
+        "git": "419f45cfc4034d09c4004ff5b28f00bd1e833775",
+        "bytes": 1141,
+        "sha256": "5e874e4bc3021e9422c6425f192164229206da959f55db7b667f1e49507cccbc",
+        "donorOffsetJavaScriptCharacters": 28193,
+        "receivingOffsetJavaScriptCharacters": 24161,
+        "wholeExact": true
+      },
+      {
+        "name": "publicNativeAppViewUsesOriginalFactoryAndClosesOnce",
+        "git": "5e7d4c6f31b8b45d6728220111fa9508fe97c1e7",
+        "bytes": 1525,
+        "sha256": "95e58eca732d8a5fa59157b08989479dc2c5fb6b2a8df385caa6db1d32bfb2a9",
+        "donorOffsetJavaScriptCharacters": 29484,
+        "receivingOffsetJavaScriptCharacters": 25452,
+        "wholeExact": true
+      },
+      {
+        "name": "publicNativeAppViewAcknowledgesOnlyMountedOriginalFactories",
+        "git": "bb823b2e7afd445e3135a37449d445bf1d52ad43",
+        "bytes": 7756,
+        "sha256": "ee0557adcdd35b2c5c6d717878d15e8e35b7f48bd850e9d21004397113f481f2",
+        "donorOffsetJavaScriptCharacters": 31139,
+        "receivingOffsetJavaScriptCharacters": 27107,
+        "wholeExact": true
+      },
+      {
+        "name": "publicNativeAppViewRequiresItsOwnInitialRoute",
+        "git": "6f995ad6bc539468516afb21345cab1dd8764b40",
+        "bytes": 5889,
+        "sha256": "30074bebe05bc875223dcecfddc54f72ded4205269ef370e66ea8d682234f8d8",
+        "donorOffsetJavaScriptCharacters": 39022,
+        "receivingOffsetJavaScriptCharacters": 34990,
+        "wholeExact": true
+      },
+      {
+        "name": "nativeAppAccessibilityIdentifier",
+        "git": "6fa61884fcaaee3efd38f3bc3cddce2bf4b85b47",
+        "bytes": 635,
+        "sha256": "2a5097a13a8d326c030295797515e12c3f61a65d416d5e83b699f604729f8975",
+        "donorOffsetJavaScriptCharacters": 44927,
+        "receivingOffsetJavaScriptCharacters": 40895,
+        "wholeExact": true
+      },
+      {
+        "name": "findNativeAppElement",
+        "git": "f1d672a5493efd64d34a29fce135370c9c1a16f7",
+        "bytes": 1956,
+        "sha256": "88336ce2fc50243570b0261f70a3a02a99ca5b507ea411d8d1e86b5bb91f1d2b",
+        "donorOffsetJavaScriptCharacters": 45578,
+        "receivingOffsetJavaScriptCharacters": 41546,
+        "wholeExact": true
+      },
+      {
+        "name": "withNativeAppHost",
+        "git": "07cca0b2a75c6793e5a32b7682919240d5363b32",
+        "bytes": 1116,
+        "sha256": "89ead71e4c24e87c4961eebc94f746623c1be3125a0039987ef18e640c71bcfd",
+        "donorOffsetJavaScriptCharacters": 47550,
+        "receivingOffsetJavaScriptCharacters": 43518,
+        "wholeExact": true
+      },
+      {
+        "name": "eventuallyNativeApp",
+        "git": "6b4b5ebbacab148c6b93c5610eb7b1baedc9c793",
+        "bytes": 405,
+        "sha256": "d22fc40eaaa234b5bbc7b13b936e128c25e8e820ae1066512d8736b21e85b122",
+        "donorOffsetJavaScriptCharacters": 48682,
+        "receivingOffsetJavaScriptCharacters": 44650,
+        "wholeExact": true
+      }
+    ],
+    "definitionExtentConvention": "Top-level member function signature through its final four-space closing-brace line including LF; excludes preceding attributes and separator blank lines. Nested helper find remains inside original findNativeAppElement extent.",
+    "donorBridgeMethodsExcluded": [
+      "launchBridgePreservesAbsentAndEmptyRoutes",
+      "launchBridgeRejectsLossyLegacyRoutes"
+    ],
+    "execution": "NOT_RUN"
+  },
+  "currentAPIClosure": {
+    "originalFactoryContextRegistry": [
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppContext.swift",
+        "current": "da2826537ebb5eae1c849d42f3a2cec03fc4acd7",
+        "donor": "da2826537ebb5eae1c849d42f3a2cec03fc4acd7"
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppModule.swift",
+        "current": "bad0d62262220b38d0d6fefc3025246099a17da4",
+        "donor": "bad0d62262220b38d0d6fefc3025246099a17da4"
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppRegistry.swift",
+        "current": "4a374c6b9150ec83b73823b77d606d0fa42e77e9",
+        "donor": "4a374c6b9150ec83b73823b77d606d0fa42e77e9"
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "current": "0d63896e5d5a3dae65b08e323dbf4fff964a99c4",
+        "donor": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e"
+      }
+    ],
+    "currentOriginalObserver": {
+      "git": "24bfa117a3dd3a824aa74cb8cd5ebb6e3d532bdf",
+      "bytes": 10149,
+      "sha256": "67aea91ca237d09d1ad50649d6f32771b2cd647c73b0e3016f3b37744f7d4134"
+    },
+    "publicNativeUIContract": "b7d11d4393f0e25134839850cb436ecc4b0f9f8b",
+    "installedPresentationPackage": "adbd96e2bc268ab9be3c2bc0b833f47738ed9207",
+    "originalContextRegistryAndNamespace": {
+      "git": "08f9bceab82beb68e489eee4382f399c54727b0d",
+      "bytes": 13913,
+      "sha256": "29bcc1a6042d6a1e03d6b70dbb7a82f1758528d78af6d4f07b447c82c96a7d5b"
+    },
+    "originalApplicationContext": {
+      "git": "63298b881b4985231547e1300e2e054b7d6d2183",
+      "bytes": 26561,
+      "sha256": "a653b5171b0dc71754846b107cc9783fa96d0774debc712334db6ad64d07c5a7"
+    },
+    "preservesOriginalAppFactoryAndStore": true,
+    "newProducerOrLiveAuthorityFabricated": false,
+    "compilerOrTargetVerification": "NOT_RUN",
+    "evidenceMeaning": "Exact source definitions exist and original donor methods are reused. This is source compatibility reasoning, not SDK/target acceptance."
+  },
+  "trees": {
+    "canonicalConvention": "Every full immediate directory is sorted in raw Git path order, directory names compared with a trailing slash. Body is UTF-8(mode without the leading zero for 040000, space, name), NUL, raw20byteSHA1. Git SHA1 uses tree+space+body length+NUL prefix; canonicalBodySHA256 hashes the raw tree body bytes, never decimal array text.",
+    "completePairsInMechanics": true,
+    "pairs": [
+      {
+        "path": "AI_HLY/Downstream/SDK",
+        "before": {
+          "git": "30784a2e7b08b15b52c42fd4d16aaad96aaf73a2",
+          "canonicalBodyBytes": 1904,
+          "canonicalBodySHA256": "4c22761e2d67884faec44c165037c3791122f811dc07a193ee21381fc30d27b9"
+        },
+        "after": {
+          "git": "18775f376e0e32c85925ca04b9f6327b4ca97ee3",
+          "canonicalBodyBytes": 1904,
+          "canonicalBodySHA256": "72c68ab063475410f8cea4f4360910171b8fcddd1a5c813c6310eb9689777cdf"
+        },
+        "changes": [
+          {
+            "name": "HanlinApplicationComponents.swift",
+            "mode": "100644",
+            "type": "blob",
+            "before": "5213804782130829090f855292491e85ff5f586b",
+            "after": "ffdbf837e33e46326728f074abb1ddd1de04351f"
+          }
+        ],
+        "unchangedEntries": 30,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub",
+        "before": {
+          "git": "44fe89b691919388bdbc62c05bebfca749c183d7",
+          "canonicalBodyBytes": 374,
+          "canonicalBodySHA256": "b4d59247093004e18391c8ed8cbc5949418039f2fc84adadd7449f29a84ffc1c"
+        },
+        "after": {
+          "git": "16be360aa46066c7426fdd6f9423520258929d1e",
+          "canonicalBodyBytes": 374,
+          "canonicalBodySHA256": "913a18ddb3472b6845484078e73789fe5b002ab3fa4df47efe235c40af5e076c"
+        },
+        "changes": [
+          {
+            "name": "NativeAppSessionContainerView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "before": "82df3e2b882ee256efcbcc4e87ed400e87a2b648",
+            "after": "b82fc074682202620330da6f13363ae0c5865004"
+          }
+        ],
+        "unchangedEntries": 6,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core",
+        "before": {
+          "git": "ee8a3b367e508f5622df2e4f6cff8366a4a2c8bc",
+          "canonicalBodyBytes": 590,
+          "canonicalBodySHA256": "7640ac6ea5f2c1d28c0c3197ae35fd72f9cda7b3d3fc58324afa53e90b3114e7"
+        },
+        "after": {
+          "git": "9c44bc22daf73ded080d679317d217a7fad98f2e",
+          "canonicalBodyBytes": 590,
+          "canonicalBodySHA256": "7d588e5b5db514d7b1c428230dc3ee762e7ea35ff6b6a115354c711d7a011864"
+        },
+        "changes": [
+          {
+            "name": "NativeAppSession.swift",
+            "mode": "100644",
+            "type": "blob",
+            "before": "0d63896e5d5a3dae65b08e323dbf4fff964a99c4",
+            "after": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e"
+          }
+        ],
+        "unchangedEntries": 10,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": {
+          "git": "8106179ebf75fa2f37d755d17031a06265694cc3",
+          "canonicalBodyBytes": 985,
+          "canonicalBodySHA256": "cb9425590e4f10df0ae223771355ca74c2c63b3048b95156b5ba59e6143330bd"
+        },
+        "after": {
+          "git": "6e738b3d28f1d669e4a90da665358cb81ae276c5",
+          "canonicalBodyBytes": 985,
+          "canonicalBodySHA256": "e1c3625b9d4020a292a4e38c339d651b7673ed8a80f6c60d332227de1ad4eae6"
+        },
+        "changes": [
+          {
+            "name": "SDK",
+            "mode": "040000",
+            "type": "tree",
+            "before": "30784a2e7b08b15b52c42fd4d16aaad96aaf73a2",
+            "after": "18775f376e0e32c85925ca04b9f6327b4ca97ee3"
+          }
+        ],
+        "unchangedEntries": 24,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform",
+        "before": {
+          "git": "925cc563ec317079ded3094021e868118ffcb22c",
+          "canonicalBodyBytes": 279,
+          "canonicalBodySHA256": "7e62098ba9d65f67a02ef3fd3a7928d082e56cae9a1685f96fb0c36b66d360e8"
+        },
+        "after": {
+          "git": "595bf57bb14199d5c0566033cbcd7a2999c02e71",
+          "canonicalBodyBytes": 279,
+          "canonicalBodySHA256": "9f27c788b869b21d33b1920f8ef68092a0d3e0783c4c43a41483ebe8f936b7af"
+        },
+        "changes": [
+          {
+            "name": "AppsHub",
+            "mode": "040000",
+            "type": "tree",
+            "before": "44fe89b691919388bdbc62c05bebfca749c183d7",
+            "after": "16be360aa46066c7426fdd6f9423520258929d1e"
+          },
+          {
+            "name": "Core",
+            "mode": "040000",
+            "type": "tree",
+            "before": "ee8a3b367e508f5622df2e4f6cff8366a4a2c8bc",
+            "after": "9c44bc22daf73ded080d679317d217a7fad98f2e"
+          }
+        ],
+        "unchangedEntries": 6,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLY",
+        "before": {
+          "git": "979f35bb1dd6fdc24c68e5c2e405869ba625d8b5",
+          "canonicalBodyBytes": 935,
+          "canonicalBodySHA256": "e0f89972f47de0e743ecc898a1c63dc0b32414a092ecbe9ea8136b4136ca4726"
+        },
+        "after": {
+          "git": "651439bf755db806a93d38ef7967a94489b6fe82",
+          "canonicalBodyBytes": 935,
+          "canonicalBodySHA256": "5a2217cacc33a7d47ad07be9254559da67878e9850526e9c3e47a091bdf36d9e"
+        },
+        "changes": [
+          {
+            "name": "Downstream",
+            "mode": "040000",
+            "type": "tree",
+            "before": "8106179ebf75fa2f37d755d17031a06265694cc3",
+            "after": "6e738b3d28f1d669e4a90da665358cb81ae276c5"
+          },
+          {
+            "name": "NativeAppPlatform",
+            "mode": "040000",
+            "type": "tree",
+            "before": "925cc563ec317079ded3094021e868118ffcb22c",
+            "after": "595bf57bb14199d5c0566033cbcd7a2999c02e71"
+          }
+        ],
+        "unchangedEntries": 21,
+        "wholeInverse": true
+      },
+      {
+        "path": "AI_HLYTests",
+        "before": {
+          "git": "27027d0b01258a45cf60c7c58fb5960909919e11",
+          "canonicalBodyBytes": 19772,
+          "canonicalBodySHA256": "6ba8bee2d752dec43994d9d7fc0b529f3dc0ec1e39ff7280199d58c9f36b7d0d"
+        },
+        "after": {
+          "git": "e0dcd290bf870bead271b69d73c7daa57c46911c",
+          "canonicalBodyBytes": 19772,
+          "canonicalBodySHA256": "40b559a51e855a1e916c9d5077dc03c75c21062411ec1943fa0a79f75f1b8307"
+        },
+        "changes": [
+          {
+            "name": "EmbeddedResultResolverTests.swift",
+            "mode": "100644",
+            "type": "blob",
+            "before": "1e60386a68ca4094e699bc3ead875e4c00346a95",
+            "after": "726d9aa4f51dd7b25d49cf4045366c43bef948aa"
+          }
+        ],
+        "unchangedEntries": 300,
+        "wholeInverse": true
+      },
+      {
+        "path": "",
+        "before": {
+          "git": "b81e38e6101338c34fb06da35c63d669f44d9979",
+          "canonicalBodyBytes": 2208,
+          "canonicalBodySHA256": "83d67d58bdc04d6dc8280cb0c2d430e99316f1bf5a6508db53ceb74bfcbd8edf"
+        },
+        "after": {
+          "git": "2b374115691e60fcd4d7b9cdfe0b635a128b89e3",
+          "canonicalBodyBytes": 2208,
+          "canonicalBodySHA256": "b7a0c479a7d42e7040fbc1b6a2679d3dd3a46512e419e36146cdbe325eb1efd3"
+        },
+        "changes": [
+          {
+            "name": "AI_HLY",
+            "mode": "040000",
+            "type": "tree",
+            "before": "979f35bb1dd6fdc24c68e5c2e405869ba625d8b5",
+            "after": "651439bf755db806a93d38ef7967a94489b6fe82"
+          },
+          {
+            "name": "AI_HLYTests",
+            "mode": "040000",
+            "type": "tree",
+            "before": "27027d0b01258a45cf60c7c58fb5960909919e11",
+            "after": "e0dcd290bf870bead271b69d73c7daa57c46911c"
+          }
+        ],
+        "unchangedEntries": 51,
+        "wholeInverse": true
+      }
+    ],
+    "unchangedRootPaths": [
+      {
+        "path": ".agents",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c6f38c80b3ce339aa8604ac7d35432b718514d37"
+      },
+      {
+        "path": ".codex",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "656c1b2bf45bc4740f0b19ccdace63dc5f6a7ae4"
+      },
+      {
+        "path": ".gitattributes",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9bba26d0d1ac7513117d4ec7abb09372eb13c4c"
+      },
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "71d22d16d4e80e50236ab918f85edd6fbecc53da"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+      },
+      {
+        "path": ".renovaterc.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1497486fa45e2684ad3287d94be17fffcd1ca76d"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+      },
+      {
+        "path": "AI-HLY-Info.plist",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a9465099427f52fd1bffc98aa734f852ccef07f"
+      },
+      {
+        "path": "AI_HLY.xcodeproj",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c6e44d998b9a7289fa80d5b1847db35263c3a483"
+      },
+      {
+        "path": "AI_HLYUITests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e476ea02c8939092fba92f02df9bbced4e2511bb"
+      },
+      {
+        "path": "CLAUDE (2).md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2c941b51825e2a0a8f894cd01fc6d0102ad90360"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "437a4bd7d2d3f355e6870df3846e94b6e62050ba"
+      },
+      {
+        "path": "ChavrusaChatNotificationService",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "78e17ad05e75e2f4c035fa685be8bfa50f9b9e7a"
+      },
+      {
+        "path": "ChavrusaChatShare",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "faa84354b6b56c36c324e67369e8b1067a2244f3"
+      },
+      {
+        "path": "ChavrusaChatTranslationProvider",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d1754c172a5ffe2d986cdbb4d4855103a8d7e4ec"
+      },
+      {
+        "path": "Config.xcconfig.template",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c89a3f1be72f9bdab882ff671039b4c77d418d44"
+      },
+      {
+        "path": "DemoMiniApps",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "7ee19c2560398e525b680e9b77431ffad3107f4d"
+      },
+      {
+        "path": "Evidence",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "6c6f4ebab66db2001ffa857762710f7f66fa6d6f"
+      },
+      {
+        "path": "Examples",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f0cfd1c9c00a46659a8be3afd81bc16b700c2f7a"
+      },
+      {
+        "path": "Fixtures",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "04cc6e01bfbeeefb4b72e37ea5e28de2bd505061"
+      },
+      {
+        "path": "GEMINI.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0361798d1e0bff6cb853202b38b9339e3268b9db"
+      },
+      {
+        "path": "Generated",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "de7fb8a6ecc6fa6a225fe3b21802fa4fb893eb45"
+      },
+      {
+        "path": "HanlinMiniAppsApp",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "608a58f2543d0c99a4da8e7a911fa1edefdd886e"
+      },
+      {
+        "path": "HanlinMiniAppsExtensions",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e6b4d2c39ca8196db30e78d311a53ea69c2d1691"
+      },
+      {
+        "path": "HanlinMiniAppsTests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4beeb4757c9a2f2f7316ce56ed9f953b9062e36d"
+      },
+      {
+        "path": "HanlinMiniAppsUITests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1422c98263c3d128a3509af11b8b6d5facebe6c9"
+      },
+      {
+        "path": "HanlinScriptingWidgets",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "731bf710a66b1c80a519ba89c7d20d03566581fb"
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "086a5d9b1c58dff46fd273bf5c8248dc3da07a69"
+      },
+      {
+        "path": "PROJECT_AGENT_GUIDANCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+      },
+      {
+        "path": "PROJECT_BOARD.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5cc830fddee2ca2e001e8ee29084a45e93922492"
+      },
+      {
+        "path": "Package.swift",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6db48c23d6799f833f97e76697d43a293d283052"
+      },
+      {
+        "path": "Packages",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "67230f2b750e9b66c6d386026e8cb5f01a364210"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "047ec1020f3b476a7b5ee18e01dc0b3fbe5bc716"
+      },
+      {
+        "path": "README_CN.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d8367a8aba2b101d1065781458cc9d11f1d9cd3"
+      },
+      {
+        "path": "Reference",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "8563d9faef00691a3248f7029cbab69e3c46fed6"
+      },
+      {
+        "path": "RuntimeDependencies.lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+      },
+      {
+        "path": "Scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2e44b312ca212b8ce25751f4338ae4b710412b66"
+      },
+      {
+        "path": "Services",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "159952af71a66f004af4c425bd28bfa8a1b88d82"
+      },
+      {
+        "path": "Skills",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "d916567dbee703f455e4f3718637a1817dc0b4e7"
+      },
+      {
+        "path": "Tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "2fb945c88706c1ebd1eb2bfb6a359b447f433894"
+      },
+      {
+        "path": "Tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "65a99baa78f5a793e655a59c006890433f58404f"
+      },
+      {
+        "path": "Vendor",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "49cdee4fd929bcd7306bb8a99a83bc9c75fd3248"
+      },
+      {
+        "path": "capability-invariants.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d985ba0fe1d0c8e9b230d2b813fc0fd04cdb5a83"
+      },
+      {
+        "path": "capability-invariants.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44dc76ce3c1c2ee187e1e3dd05433c83c7ef9dac"
+      },
+      {
+        "path": "cherry_icon.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0c37c6053ca14b4c79caf0f0b45d73100b9de05"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3e1a0f2ef0f12f8fe450f8e2d99ca52130529dc6"
+      },
+      {
+        "path": "logo_3_0.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "25c87a2cf6d4e5b806cdf1ebeba4710a1927ba64"
+      },
+      {
+        "path": "package-lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+      },
+      {
+        "path": "provider-conformance-summary.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "860cea85b1c2646f889ac1e6bb7c51b872bb2c44"
+      },
+      {
+        "path": "recovery-state-before.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd3bb7c7416fca9c6911a41387278a2e6be97f2d"
+      },
+      {
+        "path": "test-results.jsonl",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee9794fa4d2155386ff520e74633f587f06c263b"
+      }
+    ],
+    "currentEvidenceTree": "6c6f4ebab66db2001ffa857762710f7f66fa6d6f",
+    "currentPackagesTree": "67230f2b750e9b66c6d386026e8cb5f01a364210",
+    "currentXcodeProjectTree": "c6e44d998b9a7289fa80d5b1847db35263c3a483",
+    "treeOrCommitAPICreation": false
+  },
+  "excluded": {
+    "canonicalLegacyRouteConversions": {
+      "commit": "c11065fd304c3bb0231846a524b7c9573aa104ed",
+      "path": "AI_HLY/Downstream/ChatPresentation/ChatPresentationBridge.swift",
+      "currentUnchanged": "d5ab10f7a498ef45e5421710ee78431842ffd5fb",
+      "originalExcluded": "2b513d100f1d8b5f8a517114c64e59b261089caf"
+    },
+    "MainProducerInvocationDeclarationsAndCatalog": [
+      "Main active composer/producer regions",
+      "NativeTool/adapter originalHostInvocation propagation",
+      "catalog outputSchema/nativeUI declarations and fingerprint work",
+      "credential storage, HostIntegration business-effect completion, resume and cancellation producer",
+      "TaskViz host-domain store/action callback implementation",
+      "new registry, renderer, dispatcher, result store or engine"
+    ],
+    "otherSourceAndTestBodies": true,
+    "originalTaskVizSourceFixtureKitPinAndCurrentURLPair": true
+  },
+  "currentReadset": [
+    {
+      "key": "currentSession",
+      "git": "0d63896e5d5a3dae65b08e323dbf4fff964a99c4",
+      "bytes": 1416,
+      "sha256": "fca6c57e2da95a0075ff9e91628a62db7d43868c41594cb54d471c4d45bd1240",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentComponents",
+      "git": "5213804782130829090f855292491e85ff5f586b",
+      "bytes": 11843,
+      "sha256": "1cc06db34d359a1dbe3923ad4ede2f50a31e96302b11fb3b33bc83b210ea4e4d",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentContainer",
+      "git": "82df3e2b882ee256efcbcc4e87ed400e87a2b648",
+      "bytes": 2365,
+      "sha256": "71aa467b75536b33d151eaef9cc411e92464e555ad6b82659a4dde29e889880c",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentTests",
+      "git": "1e60386a68ca4094e699bc3ead875e4c00346a95",
+      "bytes": 23879,
+      "sha256": "79afa8b2f937014162f93254f864c9bb3c6a6d9c208bd76994827fe954bed316",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "donorSession",
+      "git": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e",
+      "bytes": 1672,
+      "sha256": "9bccb2f9b9046302a75c67ccf76301c378b2f22e5b76a966408092f3f93e05aa",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "donorComponents",
+      "git": "ffdbf837e33e46326728f074abb1ddd1de04351f",
+      "bytes": 13398,
+      "sha256": "5d37c0ec510f170abf4b0e1d862407d26a65ff70492a84966a2c507bc03c3b59",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "donorContainer",
+      "git": "b82fc074682202620330da6f13363ae0c5865004",
+      "bytes": 3308,
+      "sha256": "1665d2afe406efa8c93bcd0293866bf971c687d80aecfe89f0b0412156344072",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "donorTests",
+      "git": "7efb7c2f464b2bdf5fbbb02f3b2724814d585b42",
+      "bytes": 49899,
+      "sha256": "17a1e71f19bd732e16b46b2fdd987fb2f75d518ce8a285e4f7f091080661e3f3",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "originalEmbeddingParentTests",
+      "git": "a9e749f74a2378b6b4904cc57191ad3e46fba723",
+      "bytes": 30024,
+      "sha256": "560378afa21f6058096547a0c5011ecf8f1eadfa260eea12f510fefdba391f34",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentContext",
+      "git": "da2826537ebb5eae1c849d42f3a2cec03fc4acd7",
+      "bytes": 1760,
+      "sha256": "46b6a23f373e2e1d2064062d87da89371247aab89c301fb0fec219b047bc648e",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentRegistry",
+      "git": "4a374c6b9150ec83b73823b77d606d0fa42e77e9",
+      "bytes": 3248,
+      "sha256": "9432ee404e7fcb1397facfe0051b50d6dda9360bd6ed589be30a964d367479da",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentModule",
+      "git": "bad0d62262220b38d0d6fefc3025246099a17da4",
+      "bytes": 2227,
+      "sha256": "36180b986fcffea1f559c56eaddcafe628e5e4d0e879a227810bcac898277719",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentApplicationContext",
+      "git": "63298b881b4985231547e1300e2e054b7d6d2183",
+      "bytes": 26561,
+      "sha256": "a653b5171b0dc71754846b107cc9783fa96d0774debc712334db6ad64d07c5a7",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentApplicationConfiguration",
+      "git": "08f9bceab82beb68e489eee4382f399c54727b0d",
+      "bytes": 13913,
+      "sha256": "29bcc1a6042d6a1e03d6b70dbb7a82f1758528d78af6d4f07b447c82c96a7d5b",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentMountObserver",
+      "git": "24bfa117a3dd3a824aa74cb8cd5ebb6e3d532bdf",
+      "bytes": 10149,
+      "sha256": "67aea91ca237d09d1ad50649d6f32771b2cd647c73b0e3016f3b37744f7d4134",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "currentBridge",
+      "git": "d5ab10f7a498ef45e5421710ee78431842ffd5fb",
+      "bytes": 15860,
+      "sha256": "6c5e0c7e61ace843d9918d38b9fdf6390bf7328b9375dacd462ca3e1c6b0e62a",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "originalBridge",
+      "git": "2b513d100f1d8b5f8a517114c64e59b261089caf",
+      "bytes": 17146,
+      "sha256": "5e8a1a9fcf6a71db9924c770db93309e5e41aaecf4d65a0e38cd68083271efda",
+      "wholeSourceRead": true
+    },
+    {
+      "key": "sessionOriginalParentTests",
+      "git": "0b9675edbef99940da36758d8e73099e4185b68a",
+      "bytes": 27933,
+      "sha256": "cf9897b019f09b0f40be7501830742edbf60e67657f44da8042ba15adfdf8dea",
+      "wholeSourceRead": true
+    }
+  ],
+  "validation": {
+    "completePublishedOriginalBodiesRead": true,
+    "originalProductionPreimagesEqualCurrent": true,
+    "originalProductionFinalsExact": true,
+    "originalFixtureHunksAdditiveAndExact": true,
+    "all20CurrentMethodsPreserved": true,
+    "allOriginalDonorIntermediateHashesAndInversesMatch": true,
+    "fullReceivingHunkReplayAndInverse": true,
+    "all8RawCanonicalTreePairsAndInverse": true,
+    "allOther459DirectoryEntriesHandledExactly": "8 full directories total459 entries,11 changed leaf/intermediate entries,448 unchanged entries; no recursive whole-repository audit is claimed.",
+    "authorSelfChecksOnly": true,
+    "independentRootReview": "PENDING",
+    "SwiftSyntax": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "fullNativeUIBusinessCompletion": "OPEN"
+  },
+  "coordination": {
+    "status": "MAIN_AND_CORE_EXACT_FOUR_REGION_REPLIES_PENDING_AT_SEAL",
+    "RootReportedQueryPrefixes": [
+      "76cd",
+      "7cfe"
+    ],
+    "RootReportedSentTime": "13:05",
+    "expandedQueryIDsNotInvented": true,
+    "historicalOwnerHandoffsStayHistorical": true,
+    "authorshipAuthorized": "Root NEW_TASK explicitly authorized original-only private receiving source on0314486.",
+    "futureReplies": "Record additively after this frozen snapshot; do not rewrite creation-time pending fields.",
+    "publicationOwner": "/root"
+  },
+  "sourceExecutionBoundary": {
+    "executedSourceBodies": false,
+    "SwiftOrPythonOrShellValidation": false,
+    "tests": false,
+    "host": false,
+    "networkArtifactPayloadDownloads": false,
+    "externalCoordinationOrAsanaWrites": false,
+    "commitRefPRMutations": false,
+    "onlyGitSourceReadsAndUnreferencedImmutableBlobs": true
+  },
+  "nextStep": "Root independently reviews the complete original/source/fixture/tree inverse, records current exact ownership replies, and composes source plus evidence on the then-current receiving branch. Any later native execution uses original owner/platform/test-host controls and records actual results separately."
+}

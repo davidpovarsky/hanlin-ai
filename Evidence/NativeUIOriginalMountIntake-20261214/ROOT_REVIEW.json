@@ -1,0 +1,576 @@
+{
+  "schema": "ROOT_NATIVEUI03_ORIGINAL_MOUNT_RECEIVING_REVIEW",
+  "at": "2026-12-14 13:41:51 UTC",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "verdict": "CLEAR_FOR_ISOLATED_SOURCE_INTAKE_NATIVE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "receiving": {
+    "commit": "0314486abb46e489a2f11cce285bfbc80403ac8e",
+    "tree": "b81e38e6101338c34fb06da35c63d669f44d9979",
+    "PR": 90,
+    "branch": "fix/expo-resource-output-20261214-3be487f3",
+    "priorFileCount": 150
+  },
+  "packet": [
+    {
+      "role": "Source",
+      "git": "1ccf7d7840413dcc49a447cc1017c92ea5e16281",
+      "bytes": 61219,
+      "sha256": "7018c3ef119d9daf6bed8d21b1eb05dc55c7397353ad926662e4ae7bdcc752d7"
+    },
+    {
+      "role": "Author",
+      "git": "eabca58fb7bc783f7a71017f8158ead382b59bc2",
+      "bytes": 5678,
+      "sha256": "60ad228d2327d11506abb76d545d50aff3deaa2e4286e858c6ca0fb3c42cf3e0"
+    },
+    {
+      "role": "Mechanics",
+      "git": "5ca8f62ab4381d176c202526e5fa2b7b222648b5",
+      "bytes": 365545,
+      "sha256": "41782e56c676665653340084618c4d2ca058b6e2544495847c464601c3942c88"
+    },
+    {
+      "role": "Patch",
+      "git": "9b10345296eac1da9b2bdc9df1859ce986e638cc",
+      "bytes": 29125,
+      "sha256": "471125aada4a271c735bd07194cb89494755b98f93d0af13765a42c74f62c06c"
+    }
+  ],
+  "mechanics": {
+    "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "sourceOnly": true,
+    "groups": [
+      {
+        "group": 1,
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "before": "0d63896e5d5a3dae65b08e323dbf4fff964a99c4",
+        "after": "f340fb362621b069607c811982081ce90af26ab8",
+        "exact": true
+      },
+      {
+        "group": 2,
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "before": "f340fb362621b069607c811982081ce90af26ab8",
+        "after": "ff88891cdf4538b1c525699b54a7f1b7af6ee25e",
+        "exact": true
+      },
+      {
+        "group": 3,
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "before": "5213804782130829090f855292491e85ff5f586b",
+        "after": "9aa09b15022541299581fc940dcac136629f0b52",
+        "exact": true
+      },
+      {
+        "group": 4,
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "before": "9aa09b15022541299581fc940dcac136629f0b52",
+        "after": "04b8b1d9248c930073bf79f003ce4f04eda52145",
+        "exact": true
+      },
+      {
+        "group": 5,
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "before": "04b8b1d9248c930073bf79f003ce4f04eda52145",
+        "after": "2d602b578b2dc9665e992be032a88eff275429a9",
+        "exact": true
+      },
+      {
+        "group": 6,
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "before": "2d602b578b2dc9665e992be032a88eff275429a9",
+        "after": "ffdbf837e33e46326728f074abb1ddd1de04351f",
+        "exact": true
+      },
+      {
+        "group": 7,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "82df3e2b882ee256efcbcc4e87ed400e87a2b648",
+        "after": "561a479c14544c05cae3daad1a1b06a882836eb2",
+        "exact": true
+      },
+      {
+        "group": 8,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "561a479c14544c05cae3daad1a1b06a882836eb2",
+        "after": "033a504f590ca371b1eeb52cf98f6cc6733eae89",
+        "exact": true
+      },
+      {
+        "group": 9,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "033a504f590ca371b1eeb52cf98f6cc6733eae89",
+        "after": "c07c735e1abe34c8b662febdf3f23976c252b0af",
+        "exact": true
+      },
+      {
+        "group": 10,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "c07c735e1abe34c8b662febdf3f23976c252b0af",
+        "after": "b587b40e32fd4c32d12cd94729a77273f3297dcd",
+        "exact": true
+      },
+      {
+        "group": 11,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "b587b40e32fd4c32d12cd94729a77273f3297dcd",
+        "after": "609ef4a044c89605c19595474941880b27b90ee7",
+        "exact": true
+      },
+      {
+        "group": 12,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "609ef4a044c89605c19595474941880b27b90ee7",
+        "after": "fae7862bb7c72ccb18755031ad530f8249d92598",
+        "exact": true
+      },
+      {
+        "group": 13,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "fae7862bb7c72ccb18755031ad530f8249d92598",
+        "after": "73f885961ca8345805da505093e31dd2bccb6546",
+        "exact": true
+      },
+      {
+        "group": 14,
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "before": "73f885961ca8345805da505093e31dd2bccb6546",
+        "after": "b82fc074682202620330da6f13363ae0c5865004",
+        "exact": true
+      },
+      {
+        "group": 15,
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "before": "1e60386a68ca4094e699bc3ead875e4c00346a95",
+        "after": "13606fbcc524d41ea06f3f6a926522c09bca8efd",
+        "exact": true
+      },
+      {
+        "group": 16,
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "before": "13606fbcc524d41ea06f3f6a926522c09bca8efd",
+        "after": "825a428c40cf042eb5641f11a8501a630e8543f8",
+        "exact": true
+      },
+      {
+        "group": 17,
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "before": "825a428c40cf042eb5641f11a8501a630e8543f8",
+        "after": "44d4363e58ea93a17f3534a87652965fdab7674e",
+        "exact": true
+      },
+      {
+        "group": 18,
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "before": "44d4363e58ea93a17f3534a87652965fdab7674e",
+        "after": "50860324a484e90603a9423d41b1123ec2c0f2c6",
+        "exact": true
+      },
+      {
+        "group": 19,
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "before": "50860324a484e90603a9423d41b1123ec2c0f2c6",
+        "after": "a32d6ea617d0d0419e04cc6c7eede55ce6b930ae",
+        "exact": true
+      },
+      {
+        "group": 20,
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "before": "a32d6ea617d0d0419e04cc6c7eede55ce6b930ae",
+        "after": "726d9aa4f51dd7b25d49cf4045366c43bef948aa",
+        "exact": true
+      }
+    ],
+    "strict": [
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+        "hunks": 2,
+        "added": 11,
+        "removed": 6,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "hunks": 2,
+        "added": 35,
+        "removed": 0,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+        "hunks": 4,
+        "added": 30,
+        "removed": 6,
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "path": "AI_HLYTests/EmbeddedResultResolverTests.swift",
+        "hunks": 2,
+        "added": 411,
+        "removed": 0,
+        "forward": true,
+        "inverse": true
+      }
+    ],
+    "trees": [
+      {
+        "path": "AI_HLY/Downstream/SDK",
+        "before": "30784a2e7b08b15b52c42fd4d16aaad96aaf73a2",
+        "after": "18775f376e0e32c85925ca04b9f6327b4ca97ee3",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 30
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/AppsHub",
+        "before": "44fe89b691919388bdbc62c05bebfca749c183d7",
+        "after": "16be360aa46066c7426fdd6f9423520258929d1e",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 6
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform/Core",
+        "before": "ee8a3b367e508f5622df2e4f6cff8366a4a2c8bc",
+        "after": "9c44bc22daf73ded080d679317d217a7fad98f2e",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 10
+      },
+      {
+        "path": "AI_HLY/Downstream",
+        "before": "8106179ebf75fa2f37d755d17031a06265694cc3",
+        "after": "6e738b3d28f1d669e4a90da665358cb81ae276c5",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 24
+      },
+      {
+        "path": "AI_HLY/NativeAppPlatform",
+        "before": "925cc563ec317079ded3094021e868118ffcb22c",
+        "after": "595bf57bb14199d5c0566033cbcd7a2999c02e71",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 6
+      },
+      {
+        "path": "AI_HLY",
+        "before": "979f35bb1dd6fdc24c68e5c2e405869ba625d8b5",
+        "after": "651439bf755db806a93d38ef7967a94489b6fe82",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 21
+      },
+      {
+        "path": "AI_HLYTests",
+        "before": "27027d0b01258a45cf60c7c58fb5960909919e11",
+        "after": "e0dcd290bf870bead271b69d73c7daa57c46911c",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 300
+      },
+      {
+        "path": "",
+        "before": "b81e38e6101338c34fb06da35c63d669f44d9979",
+        "after": "2b374115691e60fcd4d7b9cdfe0b635a128b89e3",
+        "forward": true,
+        "inverse": true,
+        "unchangedEntries": 51
+      }
+    ],
+    "netBytes": {
+      "current": 39503,
+      "candidate": 64223,
+      "net": 24720
+    },
+    "computedSourceOnlyRoot": "2b374115691e60fcd4d7b9cdfe0b635a128b89e3",
+    "inverseRoot": "b81e38e6101338c34fb06da35c63d669f44d9979",
+    "actualNewCommit": null,
+    "assertionCounts": {
+      "beforeExpect": 107,
+      "afterExpect": 148,
+      "beforeRequire": 6,
+      "afterRequire": 22
+    },
+    "noSwiftExecution": true
+  },
+  "semanticReview": [
+    "NativeAppSession marks closure before cancellation, rejects late tasks by cancelling them, removes a selected task before its cancellation callback and detaches the current active set before cancelAllTasks. Successful finishTask release remains unchanged. No parallel session/task store is introduced.",
+    "The original HanlinNativeAppView embeds the original NativeAppSessionContainerView, carries original HanlinAgentActivityCore.NativeAppLaunchRequest, binds request.id and existing HanlinApplicationContext identity, and uses the existing model-container/lifecycle modifier.",
+    "The container admits only a registered original factory and a nil or same-app initial route. It attaches the original observer to the actual factory view only while its original session is open. Missing factories and another app's route receive the original unavailable view, without a mount observer.",
+    "Both original Close buttons share an idempotent helper: close session first, then one host onClose callback or the existing dismiss action. Disappearance closes the original session. OnClose does not itself complete a business invocation.",
+    "The existing observer checks exact invocation/context/placement/schema identity, current host authority and actual foreground-window attachment; its generation bookkeeping protects against stale callbacks. This intake reuses its existing PR82 implementation and does not recreate it.",
+    "The five original tests exercise closed-session late work, completed/future work versus cancelled work, installed/missing factories, once-only Close, no pre-mount receipt, exact resultID binding, and same-app versus foreign route. Synthetic result construction in a fixture is not production same-call result delivery.",
+    "UIKit methods use the existing original application context, actual foreground UIWindowScene, original TextStudio registration and real UIHostingController/accessibility actions. Original bounded eventual assertions remain unchanged; no skip or assertion weakening."
+  ],
+  "currentAPI": [
+    {
+      "role": "nativeMountContext",
+      "git": "da2826537ebb5eae1c849d42f3a2cec03fc4acd7",
+      "bytes": 1760,
+      "sha256": "46b6a23f373e2e1d2064062d87da89371247aab89c301fb0fec219b047bc648e"
+    },
+    {
+      "role": "nativeMountModule",
+      "git": "bad0d62262220b38d0d6fefc3025246099a17da4",
+      "bytes": 2227,
+      "sha256": "36180b986fcffea1f559c56eaddcafe628e5e4d0e879a227810bcac898277719"
+    },
+    {
+      "role": "nativeMountRegistry",
+      "git": "4a374c6b9150ec83b73823b77d606d0fa42e77e9",
+      "bytes": 3248,
+      "sha256": "9432ee404e7fcb1397facfe0051b50d6dda9360bd6ed589be30a964d367479da"
+    },
+    {
+      "role": "nativeMountObserver",
+      "git": "24bfa117a3dd3a824aa74cb8cd5ebb6e3d532bdf",
+      "bytes": 10149,
+      "sha256": "67aea91ca237d09d1ad50649d6f32771b2cd647c73b0e3016f3b37744f7d4134"
+    },
+    {
+      "role": "nativeMountContract",
+      "git": "b7d11d4393f0e25134839850cb436ecc4b0f9f8b",
+      "bytes": 11314,
+      "sha256": "6f795a28ee4094b3424468ca99ce132eadcc3ecc7f6474453264e349947b464e"
+    }
+  ],
+  "fixture": {
+    "oldMethods": [
+      {
+        "name": "resolverDispatchesToSwift",
+        "git": "f769bd24617ea77647f52831b55bdd7765651362",
+        "bytes": 1268,
+        "preserved": true
+      },
+      {
+        "name": "resolverDispatchesToScriptingEngines",
+        "git": "555bed0abfb2d22940db8610e1badf026abf4324",
+        "bytes": 1689,
+        "preserved": true
+      },
+      {
+        "name": "resolverFallbackOnUnknown",
+        "git": "587b17c570c3be82f2a4f76100d7a24f40a6bfc4",
+        "bytes": 299,
+        "preserved": true
+      },
+      {
+        "name": "sessionLifecycleTearDown",
+        "git": "a9f0f2d1f30ec1934ca2c6612f1a39e57142b348",
+        "bytes": 445,
+        "preserved": true
+      },
+      {
+        "name": "payloadPreservation",
+        "git": "5d284e251a3c74813b7ff7c3e83619e17391d2b2",
+        "bytes": 659,
+        "preserved": true
+      },
+      {
+        "name": "boundedResultStoreCapacity",
+        "git": "1bb5b896371de9462ce588c4167f5b1026fea9a0",
+        "bytes": 1421,
+        "preserved": true
+      },
+      {
+        "name": "boundedResultStoreHardBoundRejection",
+        "git": "eafdfbbe72e5d750f12b2aa412c432d11254a7b7",
+        "bytes": 844,
+        "preserved": true
+      },
+      {
+        "name": "resultStoreUnicodePagination",
+        "git": "2978f52c960feff04ea8af6479223ca562c4bdd1",
+        "bytes": 902,
+        "preserved": true
+      },
+      {
+        "name": "resultStoreSessionCleanup",
+        "git": "4435812c666b1f98a0f0e2db238e073140987541",
+        "bytes": 834,
+        "preserved": true
+      },
+      {
+        "name": "swiftAdapterStrictResolution",
+        "git": "9972a79a4532aa11b6337483ee6c3189ef35016c",
+        "bytes": 590,
+        "preserved": true
+      },
+      {
+        "name": "scriptingAdaptersStrictResolution",
+        "git": "046d9d5431047507b9d04b931b3d05e6f827b505",
+        "bytes": 798,
+        "preserved": true
+      },
+      {
+        "name": "resolverOwnerIdentityRouting",
+        "git": "5ed22c0a5083e5ed5c9840d5b8d5d9baa9915431",
+        "bytes": 1478,
+        "preserved": true
+      },
+      {
+        "name": "chatPresentationBridgeMultiExpansions",
+        "git": "7618c1cda0b3d002fefbdcc5b56ca06a6c0d1fd9",
+        "bytes": 1872,
+        "preserved": true
+      },
+      {
+        "name": "contentActionsAndLaunchRequestStructure",
+        "git": "0b971ac438d40459d5ac22f8a32a591a3f0b101e",
+        "bytes": 1335,
+        "preserved": true
+      },
+      {
+        "name": "contentActionsPipelineAndDispatch",
+        "git": "dc6ff2d1a675a3f82ae59f8a1e907d807f875ddf",
+        "bytes": 2199,
+        "preserved": true
+      },
+      {
+        "name": "scriptUIEmbeddedInputContext",
+        "git": "24ea87008a00d6d1077c6ebc1310d900f0844b6f",
+        "bytes": 1340,
+        "preserved": true
+      },
+      {
+        "name": "readOnlyProbeDoesNotCallEngineFactories",
+        "git": "e61bd783429606d23b3e5094c351113303f7b7e9",
+        "bytes": 1291,
+        "preserved": true
+      },
+      {
+        "name": "lifecycleCreatesOnceAndReopensAfterDisappearance",
+        "git": "f1935a25283c6a4f6a3ff71c0615436a6250025e",
+        "bytes": 1133,
+        "preserved": true
+      },
+      {
+        "name": "reentrantCloseCannotInstallLateRenderer",
+        "git": "c042ecb5959222a33d94d8c9f3ce8b484bff9bc6",
+        "bytes": 507,
+        "preserved": true
+      },
+      {
+        "name": "unavailableRendererDoesNotRetryOnBodyEvaluation",
+        "git": "f1977908ae694706734036e3342e509c74879111",
+        "bytes": 625,
+        "preserved": true
+      }
+    ],
+    "originalAddedDefinitions": [
+      {
+        "name": "closedNativeLaunchRejectsLateWork",
+        "git": "6f3d71fb3ece7a188d1bccb3e43ebcc3b879a271",
+        "bytes": 753,
+        "sha256": "52d74893a266a061fdb89a9a9ed1eeefd5d53fa05b7bad3622322a0c82c22c08",
+        "originalExact": true
+      },
+      {
+        "name": "nativeTaskCancellationPreservesCompletedAndFutureWork",
+        "git": "419f45cfc4034d09c4004ff5b28f00bd1e833775",
+        "bytes": 1141,
+        "sha256": "5e874e4bc3021e9422c6425f192164229206da959f55db7b667f1e49507cccbc",
+        "originalExact": true
+      },
+      {
+        "name": "publicNativeAppViewUsesOriginalFactoryAndClosesOnce",
+        "git": "5e7d4c6f31b8b45d6728220111fa9508fe97c1e7",
+        "bytes": 1525,
+        "sha256": "95e58eca732d8a5fa59157b08989479dc2c5fb6b2a8df385caa6db1d32bfb2a9",
+        "originalExact": true
+      },
+      {
+        "name": "publicNativeAppViewAcknowledgesOnlyMountedOriginalFactories",
+        "git": "bb823b2e7afd445e3135a37449d445bf1d52ad43",
+        "bytes": 7756,
+        "sha256": "ee0557adcdd35b2c5c6d717878d15e8e35b7f48bd850e9d21004397113f481f2",
+        "originalExact": true
+      },
+      {
+        "name": "publicNativeAppViewRequiresItsOwnInitialRoute",
+        "git": "6f995ad6bc539468516afb21345cab1dd8764b40",
+        "bytes": 5889,
+        "sha256": "30074bebe05bc875223dcecfddc54f72ded4205269ef370e66ea8d682234f8d8",
+        "originalExact": true
+      },
+      {
+        "name": "nativeAppAccessibilityIdentifier",
+        "git": "6fa61884fcaaee3efd38f3bc3cddce2bf4b85b47",
+        "bytes": 635,
+        "sha256": "2a5097a13a8d326c030295797515e12c3f61a65d416d5e83b699f604729f8975",
+        "originalExact": true
+      },
+      {
+        "name": "findNativeAppElement",
+        "git": "f1d672a5493efd64d34a29fce135370c9c1a16f7",
+        "bytes": 1956,
+        "sha256": "88336ce2fc50243570b0261f70a3a02a99ca5b507ea411d8d1e86b5bb91f1d2b",
+        "originalExact": true
+      },
+      {
+        "name": "withNativeAppHost",
+        "git": "07cca0b2a75c6793e5a32b7682919240d5363b32",
+        "bytes": 1116,
+        "sha256": "89ead71e4c24e87c4961eebc94f746623c1be3125a0039987ef18e640c71bcfd",
+        "originalExact": true
+      },
+      {
+        "name": "eventuallyNativeApp",
+        "git": "6b4b5ebbacab148c6b93c5610eb7b1baedc9c793",
+        "bytes": 405,
+        "sha256": "d22fc40eaaa234b5bbc7b13b936e128c25e8e820ae1066512d8736b21e85b122",
+        "originalExact": true
+      }
+    ],
+    "oldMethodCount": 20,
+    "newTestMethods": 5,
+    "newTestCasesDeclared": 8,
+    "newHelpers": 4,
+    "assertionCounts": {
+      "beforeExpect": 107,
+      "afterExpect": 148,
+      "beforeRequire": 6,
+      "afterRequire": 22
+    },
+    "all23879OldBytesPreserved": true,
+    "fixtureAdds21966Bytes": true
+  },
+  "sourceOnlyHostRoute": {
+    "memo": {
+      "git": "a75b708931b551d1a9d30440bbc9a02515bc0e32",
+      "bytes": 21499,
+      "sha256": "6fa7415128bf4ace0402ea833975571fb74ded39accf06ed385d435f47379e92"
+    },
+    "scheme": "AI_HLY",
+    "testBundle": "AI_HLYTests",
+    "testHost": "AI_Hanlin.app/AI_Hanlin",
+    "realCompiledDiscovery": "NOT_RUN",
+    "allEightCases": "NOT_RUN",
+    "parameterRowCompleteness": "Actual result review still required; existing method-level verifier alone does not prove all parameter rows."
+  },
+  "remaining": [
+    "Original root Package.swift generator must incorporate canonical HostContracts dependency and optional TaskViz target before coherent current app build acceptance.",
+    "Original URL fixture still needs existing updater/PBX source membership projection; owner query msg-643dda1923a04b77aca7edf9ec12dce7 is separate.",
+    "Compilation, UIKit runs, Snippet/Share real Shortcuts, physical iPhone/iPad and same-invocation production business-result completion remain NOT_RUN/OPEN."
+  ],
+  "preserved": [
+    "Packages tree67230f2b750e9b66c6d386026e8cb5f01a364210",
+    "All current source except these exactfourpaths",
+    "All prior Evidence entries; this publication appends one Evidence folder",
+    "All current generatedmanifest/project/locks/workflow unchanged in this intake"
+  ],
+  "ownership": {
+    "Main": "msg-9b6c8132f7174dc0a6356a3f10ec3246",
+    "Core": "msg-44f1cde284104bd6af69fc7fc6e11751"
+  },
+  "actualHostCallsForThisReview": 0,
+  "swiftParserOrCompiler": false,
+  "testsExecuted": false,
+  "newRendererOrCatalogOrStore": false
+}
