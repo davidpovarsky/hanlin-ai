@@ -15,6 +15,7 @@ import subprocess
 parser = argparse.ArgumentParser()
 parser.add_argument("--output", type=Path, required=True)
 parser.add_argument("--source-sha", help="Exact Git revision of an exported source closure")
+parser.add_argument("--case-prefix", default="", help="Run only cases with this name prefix")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 output = args.output.resolve()
@@ -52,6 +53,7 @@ receipt = {
     "sourceSHA": args.source_sha,
     "sourceStatus": source_status,
     "inputs": inputs,
+    "casePrefix": args.case_prefix,
     "formatterSHA256": hashlib.sha256(formatter.encode()).hexdigest(),
     "generatedHarnessSHA256": hashlib.sha256(generated.encode()).hexdigest(),
     "platform": platform.platform(),
@@ -65,7 +67,7 @@ compiled = subprocess.run(receipt["compileCommand"], stdout=subprocess.PIPE, std
 receipt["compileExitCode"] = compiled.returncode
 receipt["testExitCode"] = None
 if compiled.returncode == 0:
-    tested = subprocess.run([str(output / "formatter-tests")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    tested = subprocess.run([str(output / "formatter-tests"), args.case_prefix], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     (output / "tests.log").write_text(tested.stdout)
     receipt["testExitCode"] = tested.returncode
     for line in tested.stdout.splitlines():
