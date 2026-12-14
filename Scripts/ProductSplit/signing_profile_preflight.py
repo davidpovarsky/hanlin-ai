@@ -87,7 +87,7 @@ _CMS_DIAGNOSTIC_SOURCE = r"""
 
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
-        if (argc < 2 || argc > 7) return 64;
+        if (argc < 2 || argc > 9) return 64;
         NSMutableArray *records = [NSMutableArray array];
         for (int index = 1; index < argc; index++) {
             NSData *data = [NSData dataWithContentsOfFile:@(argv[index])];

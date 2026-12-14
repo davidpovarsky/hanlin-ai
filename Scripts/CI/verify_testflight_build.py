@@ -77,9 +77,21 @@ def main(argv=None):
     parser.add_argument("build_number")
     parser.add_argument("--reuse-internal-audience-from", dest="audience_source")
     parser.add_argument("--source-sha", help="Actual committed source; required outside genuine GitHub Actions")
+    parser.add_argument("--product", choices=("main", "miniapps"), default="main")
+    parser.add_argument("--marketing-version", help="Exact MiniApps marketing version")
+    parser.add_argument("--pre-release-version-id", help="Exact MiniApps App Store Connect version train")
     args = parser.parse_args(argv)
     if not args.build_number.isdigit() or (args.audience_source is not None and not args.audience_source.isdigit()):
         parser.error("Exact numeric build numbers are required")
+    if args.product == "miniapps":
+        if not re.fullmatch(r"[0-9]{1,20}", os.environ.get("HANLIN_EXPECTED_ASC_APP_ID", "")):
+            parser.error("MiniApps verification requires an exact HANLIN_EXPECTED_ASC_APP_ID")
+        if not args.marketing_version or not re.fullmatch(r"[0-9]{1,9}(?:\.[0-9]{1,9}){0,2}", args.marketing_version):
+            parser.error("MiniApps verification requires a bounded numeric --marketing-version")
+        if not args.pre_release_version_id or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,127}", args.pre_release_version_id):
+            parser.error("MiniApps verification requires an exact --pre-release-version-id")
+    elif args.marketing_version is not None or args.pre_release_version_id is not None:
+        parser.error("Version-train options require --product miniapps")
     try:
         source_sha = validated_source_sha(Path.cwd(), args.source_sha)
     except (ValueError, subprocess.CalledProcessError) as error:
@@ -88,27 +100,48 @@ def main(argv=None):
     audience_source = args.audience_source
     expected_build_id = os.environ.get("HANLIN_EXPECTED_ASC_BUILD_ID")
     expected_app_id = os.environ.get("HANLIN_EXPECTED_ASC_APP_ID")
-    app_query = urllib.parse.urlencode({"filter[bundleId]": BUNDLE_ID, "limit": 1})
+    bundle_id = "com.itorah.hanlinminiapps" if args.product == "miniapps" else BUNDLE_ID
+    app_query = urllib.parse.urlencode({"filter[bundleId]": bundle_id, "limit": 1})
     apps = get(f"/v1/apps?{app_query}").get("data", [])
     if len(apps) != 1:
-        raise SystemExit(f"Expected one App Store Connect app for {BUNDLE_ID}")
+        raise SystemExit(f"Expected one App Store Connect app for {bundle_id}")
     if expected_app_id and apps[0]["id"] != expected_app_id:
         raise SystemExit("App Store Connect app ID differs from authenticated UI release proof")
+    if args.product == "miniapps":
+        if apps[0].get("attributes", {}).get("bundleId") != bundle_id:
+            raise SystemExit("App Store Connect bundle ID differs from the selected MiniApps product")
+        train_query = urllib.parse.urlencode({"fields[preReleaseVersions]": "version,platform,app", "include": "app"})
+        train = get(f"/v1/preReleaseVersions/{args.pre_release_version_id}?{train_query}").get("data") or {}
+        train_attributes = train.get("attributes") or {}
+        train_app = ((train.get("relationships") or {}).get("app") or {}).get("data") or {}
+        if (train.get("id") != args.pre_release_version_id
+                or train_attributes.get("version") != args.marketing_version
+                or train_attributes.get("platform") != "IOS"
+                or train_app.get("id") != apps[0]["id"]):
+            raise SystemExit("App Store Connect version train differs from the selected MiniApps release")
 
     query = urllib.parse.urlencode(
         {
             "filter[app]": apps[0]["id"],
             "filter[version]": build_number,
-            "fields[builds]": "version,processingState,uploadedDate,expired",
+            "fields[builds]": "version,processingState,uploadedDate,expired" + (",preReleaseVersion" if args.product == "miniapps" else ""),
             "limit": 5,
         }
     )
+    if args.product == "miniapps":
+        query += "&" + urllib.parse.urlencode({"filter[preReleaseVersion]": args.pre_release_version_id,
+                                           "include": "preReleaseVersion"})
     audience_groups = None
     for _ in range(40):
         builds = get(f"/v1/builds?{query}").get("data", [])
         if builds:
             if len(builds) != 1:
                 raise SystemExit("Ambiguous App Store Connect build number; refusing distribution")
+            if args.product == "miniapps":
+                build_train = ((builds[0].get("relationships") or {}).get("preReleaseVersion") or {}).get("data") or {}
+                if (builds[0].get("attributes", {}).get("version") != build_number
+                        or build_train.get("id") != args.pre_release_version_id):
+                    raise SystemExit("App Store Connect build differs from the selected MiniApps version train")
             if expected_build_id and builds[0]["id"] != expected_build_id:
                 raise SystemExit("App Store Connect build ID differs from authenticated UI release proof")
             state = builds[0]["attributes"]["processingState"]
@@ -150,6 +183,11 @@ def main(argv=None):
                                 "internalBuildState": internal,
                                 "externalBuildState": detail.get("externalBuildState"),
                                 "sourceSHA": source_sha}
+                    if args.product == "miniapps":
+                        evidence.update({"bundleID": bundle_id,
+                                         "marketingVersion": train_attributes["version"],
+                                         "platform": train_attributes["platform"],
+                                         "preReleaseVersionID": train["id"]})
                     if audience_source:
                         print(f"Confirmed {len(audience_groups)} existing internal groups from build {audience_source}")
                         evidence["verificationSHA"] = evidence.pop("sourceSHA")
