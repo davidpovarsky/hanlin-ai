@@ -1,0 +1,102 @@
+{
+  "process": {
+    "atUTC": "2026-12-14T00:38:24.755617+00:00",
+    "command": [
+      "/opt/homebrew/bin/node",
+      "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/Scripts/Browser/run-fixture-pilot.mjs",
+      "--playwright-module=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/package",
+      "--chromium=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "--evidence=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/evidence01"
+    ],
+    "diskFreeBefore": 23390236672,
+    "peakSampledAggregateRSSKiB": 821872,
+    "observedOwnedPIDs": [
+      8725,
+      8730,
+      8736,
+      8742,
+      8743,
+      8745,
+      8746,
+      8751,
+      8754,
+      8755
+    ],
+    "nodePID": 8725,
+    "exitCode": 1,
+    "durationMilliseconds": 3712,
+    "ownedPIDsStillPresentAfter": [],
+    "diskFreeAfter": 23400685568
+  },
+  "result": {
+    "schemaVersion": 1,
+    "atUTC": "2026-12-14T00:38:25.291Z",
+    "status": "FAILED",
+    "scope": "Owned in-memory fixture only; no production Host/Native/iPad acceptance",
+    "node": "v22.23.5",
+    "platform": "darwin",
+    "arch": "arm64",
+    "playwright": {
+      "name": "playwright-core",
+      "version": "1.66.0-alpha-2026-12-10"
+    },
+    "chromium": {
+      "executable": "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "sha256": "8ea845f35af88a28249d24ec69fd0822a9d1cba79a6f351ae4e26d16dab7e7cb",
+      "upstreamArchiveIntegrity": "NOT_VERIFIED",
+      "version": "160.0.8195.19"
+    },
+    "source": {
+      "adapterSHA256": "e88b49250e1070e36249b16c579d1ea7727ffe7e64d95635c62e645dc258b5e3",
+      "runnerSHA256": "ba95774a2499e780d17d2a2640eb6d469b9d2687653dff98bb4d53d30b7f3d44",
+      "fixtureSHA256": "bcc82e7731c1bf0075279ef03fd647e27f05a261371fadd6fa34b4fbc4760ed4"
+    },
+    "launchOptions": {
+      "headless": true,
+      "chromiumSandbox": true,
+      "executablePath": "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "timeout": 15000
+    },
+    "contextOptions": {
+      "acceptDownloads": false,
+      "serviceWorkers": "block",
+      "permissions": []
+    },
+    "fixtureOrigin": "http://hanlin-browser-fixture.invalid",
+    "network": {
+      "scope": "Page routes only; browser-wide networking is not measured",
+      "fulfilledFixtureRequests": 2,
+      "blockedRequests": 0,
+      "externalFixtureHTTPRequestsForwarded": 0
+    },
+    "tests": [
+      {
+        "name": "open_owned_fixture",
+        "status": "PASS"
+      },
+      {
+        "name": "read_text_and_elements_without_sensitive_values",
+        "status": "PASS"
+      },
+      {
+        "name": "unapproved_click_denied_without_effect",
+        "status": "PASS"
+      },
+      {
+        "name": "approved_input_click_and_real_dom_status_result",
+        "status": "PASS"
+      }
+    ],
+    "browserClosed": true,
+    "hostIntegrated": false,
+    "physicalDevice": "NOT_RUN",
+    "failure": {
+      "name": "Error",
+      "code": null,
+      "message": "locator.innerText: Target page, context or browser has been closed"
+    },
+    "durationMilliseconds": 2841
+  },
+  "stdout": "{\"status\":\"FAILED\",\"tests\":[{\"name\":\"open_owned_fixture\",\"status\":\"PASS\"},{\"name\":\"read_text_and_elements_without_sensitive_values\",\"status\":\"PASS\"},{\"name\":\"unapproved_click_denied_without_effect\",\"status\":\"PASS\"},{\"name\":\"approved_input_click_and_real_dom_status_result\",\"status\":\"PASS\"}],\"durationMilliseconds\":2841,\"browserClosed\":true,\"evidenceDirectory\":\"/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/evidence01\",\"failure\":{\"name\":\"Error\",\"code\":null}}\n",
+  "stderrTail": "64] Invalid mailbox.\n2026-12-14T00:38:28.051Z pw:browser [pid=8730][err] [8742:19454243:1214/013828.050074:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:421] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n2026-12-14T00:38:28.051Z pw:browser [pid=8730][err] [8742:19454243:1214/013828.050075:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:264] Invalid mailbox.\n2026-12-14T00:38:28.051Z pw:browser [pid=8730][err] [8742:19454243:1214/013828.051215:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:421] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n2026-12-14T00:38:28.051Z pw:browser [pid=8730][err] [8742:19454243:1214/013828.051223:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:264] Invalid mailbox.\n2026-12-14T00:38:28.054Z pw:browser [pid=8730][err] [8742:19454243:1214/013828.054533:ERROR:gpu/command_buffer/service/shared_image/shared_image_manager.cc:421] SharedImageManager::ProduceOverlay: Trying to Produce a Overlay representation from a non-existent mailbox.\n2026-12-14T00:38:28.054Z pw:browser [pid=8730][err] [8742:19454243:1214/013828.054582:ERROR:components/viz/service/display_embedder/skia_output_device_buffer_queue.cc:264] Invalid mailbox.\n2026-12-14T00:38:28.075Z pw:browser [pid=8730] <gracefully close start>\n2026-12-14T00:38:28.116Z pw:browser [pid=8730] <process did exit: exitCode=0, signal=null>\n2026-12-14T00:38:28.117Z pw:browser [pid=8730] starting temporary directories cleanup\n2026-12-14T00:38:28.132Z pw:browser [pid=8730] finished temporary directories cleanup\n2026-12-14T00:38:28.132Z pw:browser [pid=8730] <gracefully close end>\n"
+}
