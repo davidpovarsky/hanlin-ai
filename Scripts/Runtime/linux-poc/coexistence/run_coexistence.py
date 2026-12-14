@@ -32,10 +32,24 @@ def utc():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
 
-def sha(path):
+def bounded_chunks(stream, maximum):
+    remaining = maximum
+    while True:
+        data = stream.read(min(1024 * 1024, remaining + 1))
+        if not data:
+            return
+        if len(data) > remaining:
+            raise ValueError('Original input exceeds the byte budget while reading')
+        remaining -= len(data)
+        yield data
+
+
+def sha(path, maximum=None):
     h = hashlib.sha256()
     with Path(path).open('rb') as stream:
-        for data in iter(lambda: stream.read(1024 * 1024), b''):
+        chunks = (bounded_chunks(stream, maximum) if maximum is not None else
+                  iter(lambda: stream.read(1024 * 1024), b''))
+        for data in chunks:
             h.update(data)
     return h.hexdigest()
 
@@ -54,18 +68,26 @@ def identity(path):
 
 def checked_copy(source, target, expected, maximum):
     before = identity(source)
-    if before[2] > maximum or sha(source) != expected:
+    if before[2] > maximum or sha(source, maximum) != expected:
         raise ValueError('Original input hash/size mismatch: ' + str(source))
     target = Path(target)
     if target.exists():
         raise FileExistsError(target)
     target.parent.mkdir(parents=True, exist_ok=True)
-    with Path(source).open('rb') as src, target.open('xb') as dst:
-        shutil.copyfileobj(src, dst, 1024 * 1024)
-    if identity(source) != before or sha(target) != expected:
-        raise ValueError('Original input changed while copying: ' + str(source))
-    return {'source': str(source), 'retained': str(target), 'sha256': expected,
-            'bytes': before[2], 'sourceIdentity': before}
+    created = False
+    try:
+        with Path(source).open('rb') as src, target.open('xb') as dst:
+            created = True
+            for data in bounded_chunks(src, maximum):
+                dst.write(data)
+        if identity(source) != before or sha(target, maximum) != expected:
+            raise ValueError('Original input changed while copying: ' + str(source))
+        return {'source': str(source), 'retained': str(target), 'sha256': expected,
+                'bytes': before[2], 'sourceIdentity': before}
+    except BaseException:
+        if created:
+            target.unlink(missing_ok=True)
+        raise
 
 
 def extract_regular_zip(archive, target, expected_root=None):
@@ -104,6 +126,25 @@ def extract_regular_zip(archive, target, expected_root=None):
     return {'members': len(members), 'expandedBytes': sum(m.file_size for m in members)}
 
 
+def _stop_owned_process(process):
+    """Stop only the child group created by invoke and confirm its direct reap."""
+    if process.poll() is not None:
+        return
+    try:
+        os.killpg(process.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        # The owned group may exit between poll and signal. Still reap the child.
+        pass
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.wait(timeout=5)
+
+
 def invoke(work, name, command, timeout, cwd=None, required=True):
     receipts = work / 'receipts'
     receipts.mkdir(parents=True, exist_ok=True)
@@ -120,26 +161,17 @@ def invoke(work, name, command, timeout, cwd=None, required=True):
                              start_new_session=True)
         record['ownedPID'] = p.pid
         record['ownedProcessGroup'] = p.pid
-        save(receipts / (name + '-running.json'), record)
         try:
+            # Receipt persistence can fail or be interrupted after Popen.
+            # Ownership begins at launch, so those failures must also drain it.
+            save(receipts / (name + '-running.json'), record)
             p.wait(timeout=timeout)
             record['timedOut'] = False
         except subprocess.TimeoutExpired:
             record['timedOut'] = True
-            os.killpg(p.pid, signal.SIGTERM)
-            try:
-                p.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(p.pid, signal.SIGKILL)
-                p.wait(timeout=5)
+            _stop_owned_process(p)
         except BaseException:
-            if p.poll() is None:
-                os.killpg(p.pid, signal.SIGTERM)
-                try:
-                    p.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    os.killpg(p.pid, signal.SIGKILL)
-                    p.wait(timeout=5)
+            _stop_owned_process(p)
             raise
     record.update(finishedAt=utc(), seconds=time.monotonic() - started, exitCode=p.returncode,
                   stdoutSHA256=sha(stdout), stderrSHA256=sha(stderr),
@@ -277,9 +309,9 @@ def run_test(work, attempt):
     name = 'Hanlin-Coexistence-' + uuid.uuid4().hex[:10]
     udid = invoke(work, prefix + 'create-owned-simulator', ['xcrun', 'simctl', 'create', name, device_type['identifier'], runtime['identifier']], 30).strip()
     uuid.UUID(udid)
-    save(work / 'receipts' / (prefix + 'simulator-owner.json'), {'name': name, 'udid': udid, 'runtime': runtime,
-        'deviceType': device_type, 'owner': '/root/quality_upstream', 'createdAt': utc()})
     try:
+        save(work / 'receipts' / (prefix + 'simulator-owner.json'), {'name': name, 'udid': udid, 'runtime': runtime,
+            'deviceType': device_type, 'owner': '/root/quality_upstream', 'createdAt': utc()})
         invoke(work, prefix + 'test', ['xcodebuild', 'test', '-scheme', SCHEME,
             '-destination', 'platform=iOS Simulator,id=' + udid, '-destination-timeout', '120',
             '-derivedDataPath', str(work / 'DerivedData'), '-clonedSourcePackagesDirPath', str(work / 'SourcePackages'),

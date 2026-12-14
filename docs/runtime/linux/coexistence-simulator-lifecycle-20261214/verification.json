@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "Control-flow-only proof for the original run_test ownership-receipt boundary",
+  "parent": "871154de34f02a0c567713dfeb944942906c99b8",
+  "reporter": {
+    "name": "Eyal",
+    "agent": "agent-085fc530b6e644f683eb74cd72ee417b",
+    "conversation": "conv-4b467304f2a443edb800c531ec62f34a"
+  },
+  "change": "Move simulator-owner receipt persistence inside the existing try/finally after UUID validation. Any write error or interruption now schedules shutdown for only the exact created UUID. Preserve test failure and invalid-identity refusal.",
+  "baseline": {
+    "startUTC": "2026-12-14T17:10:10.992463+00:00",
+    "endUTC": "2026-12-14T17:10:11.279666+00:00",
+    "seconds": 0.28719948601792566,
+    "parent": "871154de34f02a0c567713dfeb944942906c99b8",
+    "sourceSHA256": "faa8fdcaa84983dcafa7af5f6a081524baf2defe9487e205d2948d809abb047d",
+    "testSHA256": "e8d58866031decf3b3553d6afa0974a772c14ca183aa470bce49bbc4e8cadd3b",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "command": [
+      "python3",
+      "test_simulator_lifecycle.py"
+    ],
+    "exit": 1,
+    "stdout": "{\"nativeOperationsExecuted\": 0, \"sourceControls\": [{\"case\": \"test-failure\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-abbf999e7d\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}, {\"command\": [\"xcodebuild\", \"test\", \"-scheme\", \"HanlinLinuxCoexistencePOC-Package\", \"-destination\", \"platform=iOS Simulator,id=12345678-1234-4234-8234-123456789abc\", \"-destination-timeout\", \"120\", \"-derivedDataPath\", \"/tmp/tmpth1jvu96/DerivedData\", \"-clonedSourcePackagesDirPath\", \"/tmp/tmpth1jvu96/SourcePackages\", \"-packageCachePath\", \"/tmp/tmpth1jvu96/PackageCache\", \"-disableAutomaticPackageResolution\", \"-jobs\", \"2\", \"-parallel-testing-enabled\", \"NO\", \"-maximum-concurrent-test-simulator-destinations\", \"1\", \"-only-testing:CoexistenceTests/OriginalEngineCoexistenceTests/testOriginalNodeAndSwiptermSameProcess\", \"-test-timeouts-enabled\", \"YES\", \"-default-test-execution-time-allowance\", \"120\", \"-maximum-test-execution-time-allowance\", \"120\", \"-resultBundlePath\", \"/tmp/tmpth1jvu96/Coexistence.xcresult\"], \"name\": \"test\", \"required\": true}, {\"command\": [\"xcrun\", \"simctl\", \"shutdown\", \"12345678-1234-4234-8234-123456789abc\"], \"name\": \"shutdown-owned-simulator\", \"required\": false}]}, {\"case\": \"invalid-identity\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-96922e97ae\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}]}, {\"case\": \"OSError\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-8963c8d552\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}]}, {\"case\": \"KeyboardInterrupt\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-4b4e4b1870\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}]}]}\n",
+    "stderr": "test_failed_test_preserves_its_error_after_owned_shutdown (__main__.SimulatorLifecycleTests.test_failed_test_preserves_its_error_after_owned_shutdown) ... ok\ntest_invalid_created_identity_never_dispatches_shutdown (__main__.SimulatorLifecycleTests.test_invalid_created_identity_never_dispatches_shutdown) ... ok\ntest_owner_receipt_failure_returns_only_the_created_simulator (__main__.SimulatorLifecycleTests.test_owner_receipt_failure_returns_only_the_created_simulator) ... \n  test_owner_receipt_failure_returns_only_the_created_simulator (__main__.SimulatorLifecycleTests.test_owner_receipt_failure_returns_only_the_created_simulator) (failure='OSError') ... FAIL\n  test_owner_receipt_failure_returns_only_the_created_simulator (__main__.SimulatorLifecycleTests.test_owner_receipt_failure_returns_only_the_created_simulator) (failure='KeyboardInterrupt') ... FAIL\n\n======================================================================\nFAIL: test_owner_receipt_failure_returns_only_the_created_simulator (__main__.SimulatorLifecycleTests.test_owner_receipt_failure_returns_only_the_created_simulator) (failure='OSError')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/simulator-lifecycle/baseline/test_simulator_lifecycle.py\", line 65, in test_owner_receipt_failure_returns_only_the_created_simulator\n    self.assertEqual([c['name'] for c in calls], ['create-owned-simulator', 'shutdown-owned-simulator'])\nAssertionError: Lists differ: ['create-owned-simulator'] != ['create-owned-simulator', 'shutdown-owned-simulator']\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n'shutdown-owned-simulator'\n\n- ['create-owned-simulator']\n+ ['create-owned-simulator', 'shutdown-owned-simulator']\n\n======================================================================\nFAIL: test_owner_receipt_failure_returns_only_the_created_simulator (__main__.SimulatorLifecycleTests.test_owner_receipt_failure_returns_only_the_created_simulator) (failure='KeyboardInterrupt')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-eyal-v5-4b467304/simulator-lifecycle/baseline/test_simulator_lifecycle.py\", line 65, in test_owner_receipt_failure_returns_only_the_created_simulator\n    self.assertEqual([c['name'] for c in calls], ['create-owned-simulator', 'shutdown-owned-simulator'])\nAssertionError: Lists differ: ['create-owned-simulator'] != ['create-owned-simulator', 'shutdown-owned-simulator']\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n'shutdown-owned-simulator'\n\n- ['create-owned-simulator']\n+ ['create-owned-simulator', 'shutdown-owned-simulator']\n\n----------------------------------------------------------------------\nRan 3 tests in 0.019s\n\nFAILED (failures=2)\n",
+    "nativeOperationsExecuted": 0
+  },
+  "candidate": {
+    "startUTC": "2026-12-14T17:10:35.422791+00:00",
+    "endUTC": "2026-12-14T17:10:36.025250+00:00",
+    "seconds": 0.6024456979939714,
+    "sourceSHA256": "10a7b15b4f63b2d1170d90c3ec9d4f748de3141dcaba45bef9f52f14573fd10d",
+    "testSHA256": "e8d58866031decf3b3553d6afa0974a772c14ca183aa470bce49bbc4e8cadd3b",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "command": [
+      "python3",
+      "test_simulator_lifecycle.py"
+    ],
+    "exit": 0,
+    "stdout": "{\"nativeOperationsExecuted\": 0, \"sourceControls\": [{\"case\": \"test-failure\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-5c0ddbad79\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}, {\"command\": [\"xcodebuild\", \"test\", \"-scheme\", \"HanlinLinuxCoexistencePOC-Package\", \"-destination\", \"platform=iOS Simulator,id=12345678-1234-4234-8234-123456789abc\", \"-destination-timeout\", \"120\", \"-derivedDataPath\", \"/tmp/tmp8ml_5z2k/DerivedData\", \"-clonedSourcePackagesDirPath\", \"/tmp/tmp8ml_5z2k/SourcePackages\", \"-packageCachePath\", \"/tmp/tmp8ml_5z2k/PackageCache\", \"-disableAutomaticPackageResolution\", \"-jobs\", \"2\", \"-parallel-testing-enabled\", \"NO\", \"-maximum-concurrent-test-simulator-destinations\", \"1\", \"-only-testing:CoexistenceTests/OriginalEngineCoexistenceTests/testOriginalNodeAndSwiptermSameProcess\", \"-test-timeouts-enabled\", \"YES\", \"-default-test-execution-time-allowance\", \"120\", \"-maximum-test-execution-time-allowance\", \"120\", \"-resultBundlePath\", \"/tmp/tmp8ml_5z2k/Coexistence.xcresult\"], \"name\": \"test\", \"required\": true}, {\"command\": [\"xcrun\", \"simctl\", \"shutdown\", \"12345678-1234-4234-8234-123456789abc\"], \"name\": \"shutdown-owned-simulator\", \"required\": false}]}, {\"case\": \"invalid-identity\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-c0ac9dc9a5\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}]}, {\"case\": \"OSError\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-7ba2a97d24\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}, {\"command\": [\"xcrun\", \"simctl\", \"shutdown\", \"12345678-1234-4234-8234-123456789abc\"], \"name\": \"shutdown-owned-simulator\", \"required\": false}]}, {\"case\": \"KeyboardInterrupt\", \"mockedCalls\": [{\"command\": [\"xcrun\", \"simctl\", \"create\", \"Hanlin-Coexistence-911522b60c\", \"fixture.device\", \"fixture.runtime\"], \"name\": \"create-owned-simulator\", \"required\": true}, {\"command\": [\"xcrun\", \"simctl\", \"shutdown\", \"12345678-1234-4234-8234-123456789abc\"], \"name\": \"shutdown-owned-simulator\", \"required\": false}]}]}\n",
+    "stderr": "test_failed_test_preserves_its_error_after_owned_shutdown (__main__.SimulatorLifecycleTests.test_failed_test_preserves_its_error_after_owned_shutdown) ... ok\ntest_invalid_created_identity_never_dispatches_shutdown (__main__.SimulatorLifecycleTests.test_invalid_created_identity_never_dispatches_shutdown) ... ok\ntest_owner_receipt_failure_returns_only_the_created_simulator (__main__.SimulatorLifecycleTests.test_owner_receipt_failure_returns_only_the_created_simulator) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.024s\n\nOK\n",
+    "unchangedOtherFunctions": {
+      "utc": true,
+      "bounded_chunks": true,
+      "sha": true,
+      "save": true,
+      "identity": true,
+      "checked_copy": true,
+      "extract_regular_zip": true,
+      "_stop_owned_process": true,
+      "invoke": true,
+      "git_blob": true,
+      "prepare": true,
+      "resolve": true,
+      "main": true
+    },
+    "nativeOperationsExecuted": 0
+  },
+  "interpretation": {
+    "baselineMethods": 3,
+    "baselinePassingMethods": 2,
+    "baselineFailedSubcases": 2,
+    "candidateMethodsPass": 3,
+    "candidateMethodsFail": 0,
+    "nativeOperationsExecuted": 0,
+    "simulatorsCreated": 0,
+    "enginesExecuted": 0,
+    "scope": "simctl and xcodebuild are fully mocked. This proves Python control flow only, not native Simulator resource closure. All other 13 source functions match their prior AST; their accepted focused proofs were not replayed."
+  },
+  "reproduce": "python3 Scripts/Runtime/linux-poc/coexistence/test_simulator_lifecycle.py",
+  "remaining": [
+    "Original native coexistence and readiness acceptance",
+    "Darwin/iSH original supervisor admission under current host/identity",
+    "G0/G1/G6, licenses, source custody, physical and release acceptance"
+  ]
+}
