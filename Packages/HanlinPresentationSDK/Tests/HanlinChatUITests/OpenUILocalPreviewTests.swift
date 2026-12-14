@@ -253,6 +253,31 @@ struct OpenUILocalPreviewTests {
         }
     }
 
+    @Test(arguments: [false, true])
+    func publicFlipCardShowsOnlyTheCurrentFaceToAccessibility(_ reduceMotion: Bool) async throws {
+        let front = "Original front face", back = "Original back face"
+        func component(_ flipped: Bool) -> some View {
+            FlipCard(isFlipped: flipped) {
+                Text(verbatim: front)
+            } back: {
+                Text(verbatim: back)
+            }
+            .frame(width: 220, height: 180)
+            .environment(\.accessibilityReduceMotion, reduceMotion)
+        }
+        try await withHost(component(false)) { host in
+            for flipped in [false, true, false] {
+                host.rootView = component(flipped)
+                host.view.layoutIfNeeded()
+                let visible = flipped ? back : front, hidden = flipped ? front : back
+                try await eventually {
+                    findGalleryElement(label: visible, in: host.view) != nil &&
+                    findGalleryElement(label: hidden, in: host.view) == nil
+                }
+            }
+        }
+    }
+
     @Test func publicMorphingTextRetainsSelectionAcrossWordListShrink() async throws {
         let firstWords = ["First word", "Second word", "Chosen third word"]
         let remainingWords = ["Remaining word"]

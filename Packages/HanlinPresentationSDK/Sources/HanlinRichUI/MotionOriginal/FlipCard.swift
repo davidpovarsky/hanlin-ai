@@ -31,7 +31,9 @@ public struct FlipCard<Front: View, Back: View>: View {
             // Cross-fade instead of turning.
             ZStack {
                 front.opacity(isFlipped ? 0 : 1)
+                    .accessibilityHidden(isFlipped)
                 back.opacity(isFlipped ? 1 : 0)
+                    .accessibilityHidden(!isFlipped)
             }
             .animation(.easeInOut(duration: 0.3), value: isFlipped)
         } else {
