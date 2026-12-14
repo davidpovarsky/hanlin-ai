@@ -30,7 +30,7 @@ class OriginalViewportCohortsTests(unittest.TestCase):
         self.assertEqual(value["requested_selectors"], ui)
         wide, compact = value["cohorts"]
         self.assertEqual((wide["family"], compact["family"]), ("iPad", "iPhone"))
-        self.assertEqual((len(wide["selectors"]), len(compact["selectors"])), (14, 8))
+        self.assertEqual((len(wide["selectors"]), len(compact["selectors"])), (18, 9))
         self.assertFalse(set(wide["selectors"]) & set(compact["selectors"]))
         self.assertEqual(set(wide["selectors"] + compact["selectors"]), set(value["expanded_selectors"]))
         self.assertEqual(family_for_selectors(",".join(compact["selectors"])), "iPhone")
@@ -62,7 +62,7 @@ class OriginalViewportCohortsTests(unittest.TestCase):
         wide, compact = value["cohorts"]
         self.assertEqual(wide["selectors"], ["AI_HLYUITests"])
         self.assertEqual(wide["skip_selectors"], compact["selectors"])
-        self.assertEqual(len(compact["selectors"]), 8)
+        self.assertEqual(len(compact["selectors"]), 9)
         self.assertEqual(value["requested_selectors"], ["AI_HLYUITests"])
 
     def test_missing_or_skipped_compact_cases_cannot_be_hidden_by_a_wide_pass(self):
@@ -80,9 +80,9 @@ class OriginalViewportCohortsTests(unittest.TestCase):
             "compact": nodes(compact["selectors"])})
         self.assertEqual(result["status"], "FAILED_TESTS")
         self.assertFalse(result["union_missing"])
-        self.assertEqual(len(result["failed_cases"]), 6)
+        self.assertEqual(len(result["failed_cases"]), 10)
 
-    def test_original_selector_union_requires_all14_viewport_methods(self):
+    def test_original_selector_union_requires_all19_viewport_methods(self):
         value = cohorts.plan(MORPH + "," + SIDEBAR)
         documents = {c["id"]: nodes(c["selectors"]) for c in value["cohorts"]}
         self.assertEqual(cohorts.verify_union(value, documents)["status"], "EXECUTED_COVERAGE")
