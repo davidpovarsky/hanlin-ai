@@ -157,6 +157,7 @@ final class MiniAppsStudioProject {
         let current = try workspace.read(path)
         document = current
         text = current.text
+        report = nil
         try MiniAppsStudioDraft.remove(draftID)
         conflict = false
         version += 1
