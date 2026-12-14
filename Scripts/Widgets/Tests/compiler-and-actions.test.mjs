@@ -72,6 +72,40 @@ test('P3-03/P3-24: ScriptWidget source functions preserve typed state', async ()
   values.backup=true; const tree=JSON.stringify(await run('')); assert.match(tree,/"on":true/);
   values.backup=false; assert.match(JSON.stringify(await run('')),/"on":false/);
 });
+test('ScriptWidget legacy TSX compiles and executes typed Hebrew source and actions', async () => {
+  const entry = 'legacy-widget.tsx';
+  const source = [
+    'const title: string = "שלום";',
+    'const value: number = Number($storage.get("value") ?? 0);',
+    'function increment(event: { delta: number }): void { $storage.set("value", value + event.delta); }',
+    '$render(<text>{title + " " + value}</text>);'
+  ].join('\n');
+  const program = compiler.__hanlinCompileWidget({
+    engine: 'scriptwidget', format: 'tsx', entry, files: { [entry]: source },
+    actions: [{ id: 'increment', handler: 'increment' }]
+  });
+  const values = {};
+  let guards = 0;
+  const run = async action => {
+    let rendered;
+    const context = vm.createContext({
+      __scriptWidgetCheckExecution: () => { guards += 1; },
+      __hanlinAction: action, __hanlinEvent: { delta: 7 },
+      $element: { createElement: (tag, props, children) => ({ tag, props, children }) },
+      $render: node => { rendered = node; }, $error: error => { throw Error(error); },
+      $storage: { get: key => values[key], set: (key, value) => { values[key] = value; return true; } }
+    });
+    vm.runInContext(fs.readFileSync(path.join(root,
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/support.bundle/util.js'), 'utf8'), context);
+    vm.runInContext(program, context);
+    await context.$main();
+    return JSON.stringify(rendered);
+  };
+  assert.match(await run('increment'), /שלום 0/);
+  assert.equal(values.value, 7);
+  assert.match(await run(''), /שלום 7/);
+  assert.ok(guards >= 3, 'The original entry and source function execution checks still run');
+});
 test('ScriptWidget starts an independent original compile budget for every Babel operation', () => {
   // Observe the real compiler's lifecycle without replacing Babel, advancing a
   // clock, sleeping, or claiming this VM proves Apple execution-time behavior.
