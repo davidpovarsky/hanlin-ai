@@ -4,6 +4,7 @@ import SwiftUI
 
 struct NativeAppSessionContainerView: View {
     let request: NativeAppLaunchRequest
+    private let onClose: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -11,8 +12,9 @@ struct NativeAppSessionContainerView: View {
 
     @StateObject private var session: NativeAppSession
 
-    init(request: NativeAppLaunchRequest) {
+    init(request: NativeAppLaunchRequest, onClose: (() -> Void)? = nil) {
         self.request = request
+        self.onClose = onClose
         _session = StateObject(
             wrappedValue: NativeAppSession(
                 id: request.id,
@@ -32,6 +34,17 @@ struct NativeAppSessionContainerView: View {
         )
     }
 
+    @MainActor
+    private func close() {
+        guard !session.isClosed else { return }
+        session.close()
+        if let onClose {
+            onClose()
+        } else {
+            dismiss()
+        }
+    }
+
     var body: some View {
         Group {
             if let module = NativeAppRegistry.shared.module(id: request.appID) {
@@ -40,9 +53,9 @@ struct NativeAppSessionContainerView: View {
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button(hanlin: "Close") {
-                                    session.close()
-                                    dismiss()
+                                    close()
                                 }
+                                .accessibilityIdentifier("hanlin-native-app-close")
                             }
                         }
                 }
@@ -57,9 +70,9 @@ struct NativeAppSessionContainerView: View {
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button(hanlin: "Close") {
-                                session.close()
-                                dismiss()
+                                close()
                             }
+                            .accessibilityIdentifier("hanlin-native-app-close")
                         }
                     }
                 }
