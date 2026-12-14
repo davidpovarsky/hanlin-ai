@@ -403,6 +403,7 @@ public struct HanlinModelCapsuleLabel<Icon: View>: View {
         HStack(spacing: 5) {
             if let modelTitle {
                 icon
+                    .fixedSize(horizontal: true, vertical: true)
                 Text(modelTitle)
                     .font(HanlinTypography.caption.weight(.medium))
                     .foregroundStyle(accent)
@@ -426,6 +427,7 @@ public struct HanlinModelCapsuleLabel<Icon: View>: View {
             Image(systemName: "chevron.up.chevron.down")
                 .font(HanlinTypography.fixed(size: 9, weight: .bold))
                 .foregroundStyle(accent.opacity(0.75))
+                .fixedSize(horizontal: true, vertical: true)
         }
         .padding(.horizontal, 7)
         .padding(.vertical, 5)

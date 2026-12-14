@@ -43,7 +43,6 @@ struct VisionView: View {
     @State private var outPutFeedBackEnabled: Bool = true // 读取用户是否开启了振动反馈
     @State private var showSaveToast = false // 控制保存成功的提示
     @State private var isTextSelectionSheetPresented: Bool = false // 文本选择
-    @State private var isCameraReady = false
     @State private var pulseEffect: Bool = false
 
     @State private var visionErrorMessage: String? = nil
@@ -115,21 +114,14 @@ struct VisionView: View {
             // 隐藏TabView
             NotificationCenter.default.post(name: .hideTabBar, object: true)
             
-            DispatchQueue.global(qos: .userInitiated).async {
-                cameraManager.startSession()
-                outPutFeedBackEnabled = (try? context.fetch(FetchDescriptor<UserInfo>()).first?.outPutFeedBack) ?? true
-                
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                    isCameraReady = true
-                }
-            }
+            cameraManager.startSession()
+            outPutFeedBackEnabled = (try? context.fetch(FetchDescriptor<UserInfo>()).first?.outPutFeedBack) ?? true
         }
         .onDisappear {
             // 显示TabView
             NotificationCenter.default.post(name: .hideTabBar, object: false)
             
             cameraManager.stopSession()
-            isCameraReady = false
         }
         .background(
             ZStack {
