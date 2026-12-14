@@ -203,6 +203,7 @@ private struct AgentDiagnosticsSessionView: View {
                 Button {
                     let input = file.jsonURL
                     isExporting = true
+                    exportError = nil
                     exportTask = Task {
                         defer { isExporting = false }
                         do {
