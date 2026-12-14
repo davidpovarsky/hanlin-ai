@@ -1,0 +1,27 @@
+{
+  "sourceBase": "3ef963d26b718128738a3d13817b4ca29a5dcf74",
+  "originalGitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+  "candidateSHA256": "fa76aeec5c675be7bca58de205a28ff17c9a8ae7c122e92581ce8f3540c76ad1",
+  "testSHA256": "204be359e4e6db17b3a2fa06c7bf52664dedee44d9bb2f920425682cf61ac384",
+  "atUTC": "2026-12-14T00:14:12.009560+00:00",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "git": "git version 2.56.1",
+  "baseline": {
+    "exit": 1,
+    "rawSHA256": "c6f28ff85fb40875d028d168a25749bd9cb648e81c575521fd8086572f649ab0",
+    "tests": 11,
+    "failed": 6,
+    "errors": 2,
+    "note": "The immutable baseline ran the first 11 methods. Two later cases cover core.symlinks=false and preservation of a generated-file symlink; they are included only in the final 13-method candidate result."
+  },
+  "candidate": {
+    "exit": 0,
+    "tests": 13,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "rawSHA256": "1393a79ba6d911da8e82fb0548fa28356dbeb876337ad55991ad5333c92858c9"
+  },
+  "scope": "Local synthetic repositories using original Git, installer edit guard and preparation path; no Swift, native host, full SDK install, CI or release acceptance."
+}
