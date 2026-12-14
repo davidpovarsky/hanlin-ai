@@ -1,0 +1,33 @@
+✔ reads the original Swift wire envelope and returns the same call/scope (25.485509ms)
+✔ scope UUID spelling matches Swift UUID identity without normalizing namespace strings (2.793089ms)
+✔ missing host admission never executes a page operation (1.851485ms)
+✔ host admission cannot be inferred from an asynchronous current-state answer (2.591591ms)
+✔ rejects unknown actions, selectors, script input, malformed JSON and oversized input (2.490392ms)
+✔ rejects future schemas, credential URLs and non-HTTP navigation (1.394948ms)
+✔ ambiguous duplicate JSON keys and excessive nesting cannot cross the Swift/JS boundary (2.627024ms)
+✔ default origins deny and an unapproved origin is not dispatched (2.469682ms)
+✔ all non-read operations require original consent correlation (5.026551ms)
+✔ input/click uses only an observed exact node and reports an uncertain effect (5.292216ms)
+✔ sensitive and oversized targets never appear in an observation (4.310268ms)
+✔ labels cannot expose sensitive descendants or sensitive associated label text (7.032366ms)
+✔ same URL navigation invalidates old element IDs (2.019273ms)
+✔ changed or detached targets cannot be retargeted by a locator (1.083827ms)
+✔ permission revocation between asynchronous target inspection and dispatch prevents effects (1.908129ms)
+✔ a target changing during actionability checks cannot receive an approved action (1.832497ms)
+✔ expired or already cancelled calls never enter the host (0.987533ms)
+✔ duplicate host dispatch is not repeated and raw host errors are never exposed (0.669132ms)
+✔ a host that returns before its operation cannot release ownership early (23.215975ms)
+✔ an unused host callback cannot dispatch after its invocation has returned (0.806585ms)
+✔ cancel after dispatch joins the original owner and preserves uncertainty (3.199838ms)
+✔ read revalidates after the host returns and before releasing its data (1.357872ms)
+✔ revocation during final cleanup cannot release observations or successful action results (2.296975ms)
+✔ observation collection and serialization obey explicit host bounds (2.552684ms)
+✔ read failure releases any acquired handle and dispose does not close the host page (1.63243ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354.746486

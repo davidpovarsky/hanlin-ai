@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "utcDate": "2026-12-14",
+  "sourceHashes": {
+    "Scripts/Browser/Fixtures/owned-form.html": "bcc82e7731c1bf0075279ef03fd647e27f05a261371fadd6fa34b4fbc4760ed4",
+    "Scripts/Browser/Tests/page-adapter.test.mjs": "e5573f324d66d8b10588d61a6b969e0afe91f4bb4e388aae065a51a8a997dab7",
+    "Scripts/Browser/hanlin-playwright-page-adapter.mjs": "b7f036b89fcac391929aa8e636294f25f9a6163f98c50f2265a22e7a48d78768",
+    "Scripts/Browser/run-fixture-pilot.mjs": "ba95774a2499e780d17d2a2640eb6d469b9d2687653dff98bb4d53d30b7f3d44"
+  },
+  "unitTests": {
+    "status": "PASS_SOURCE_ONLY",
+    "node": "v24.24.0",
+    "command": "node --test Scripts/Browser/Tests/page-adapter.test.mjs",
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMilliseconds": 354.746486,
+    "log": "unit-tests.txt"
+  },
+  "linuxPilot": {
+    "atUTC": "2026-12-14T00:21:13.592Z",
+    "status": "BLOCKED_BROWSER_LAUNCH",
+    "node": "v24.22.0",
+    "platform": "linux",
+    "arch": "x64",
+    "playwright": {
+      "name": "playwright-core",
+      "version": "1.66.0-alpha-2026-12-10"
+    },
+    "chromium": {
+      "executable": "/opt/sentinelx-cloud-core/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome",
+      "sha256": "eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9",
+      "upstreamArchiveIntegrity": "NOT_VERIFIED",
+      "versionRead": "Google Chrome for Testing 160.0.8195.19"
+    },
+    "source": {
+      "adapterSHA256": "ed3e3ff943241f360fb85b85747a4c611f616c1d15cafe11770e3a0e7984e31c",
+      "runnerSHA256": "678be676589e21a2954c955e36be78a2f15dc80f69c5601eacea030be090ebec",
+      "fixtureSHA256": "b324766dd73291053d2c7ea1706d645b30b79aef1aea1bc2b9b8cdf41caba801"
+    },
+    "sourceBinding": "Earlier pre-review source; later unit-tested source hashes above were not rerun in Chromium",
+    "launchOptions": {
+      "headless": true,
+      "chromiumSandbox": true,
+      "executablePath": "/opt/sentinelx-cloud-core/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome",
+      "timeout": 15000
+    },
+    "upstreamLaunchCommand": "- <launching> /opt/sentinelx-cloud-core/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --user-data-dir=/tmp/playwright_chromiumdev_profile-p5FC2Y --remote-debugging-pipe --no-startup-window",
+    "contextOptions": {
+      "acceptDownloads": false,
+      "serviceWorkers": "block",
+      "permissions": []
+    },
+    "network": {
+      "fulfilledFixtureRequests": 0,
+      "blockedRequests": 0,
+      "externalRequestsDispatched": 0
+    },
+    "fixtureTestsRun": 0,
+    "tests": [],
+    "failure": "No usable sandbox!",
+    "durationMilliseconds": 4414,
+    "browserHandleAcquired": false,
+    "processExit": "SIGABRT; original Playwright cleanup completed",
+    "failedLaunchPID1437991PresentAtLaterRead": false,
+    "rawReceiptLocation": "GCP /tmp/hanlin-browser-pilot-cbd5a77e-ron/evidence01/RESULT.json",
+    "sandboxChanged": false
+  },
+  "macAcquisition": {
+    "originalAcquisitionReceipt": {
+      "atUTC": "2026-12-14T00:33:01.202881+00:00",
+      "status": "BLOCKED_ACQUISITION",
+      "chromiumArchive": {
+        "requestedURL": "https://cdn.playwright.dev/builds/cft/160.0.8195.19/mac-arm64/chrome-mac-arm64.zip",
+        "finalURL": "https://storage.googleapis.com/chrome-for-testing-public/160.0.8195.19/mac-arm64/chrome-mac-arm64.zip",
+        "bytes": 201738660,
+        "sha256": "37691c711e0ed456563003c0cb073508ad9785b5f79b2485c0a83c0df98e0a0b",
+        "md5": "471bd418e12663be0d98ad60ab35cf13",
+        "sha512Base64": "/6NtkwsLMlIzcE/3mANoVa9b7Dgaug/PpwT1F+ONb63RvNV9+fdQJ03mPkbJa9xEhND4sQAGHsIC1vSOARqkwQ==",
+        "unpackedBytes": 393063362,
+        "entries": 642,
+        "symlinks": 5,
+        "upstreamMD5Verified": true
+      },
+      "signature": {
+        "command": "codesign --verify --deep --strict --verbose=2",
+        "exitCode": 1,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app: code has no resources but signature indicates they must be present\n"
+      },
+      "error": "Original app signature did not verify",
+      "signatureInspection": {
+        "signatureInventory": [],
+        "signatureEntryCount": 0,
+        "appSignatureDisplay": {
+          "exitCode": 0,
+          "stderr": "Executable=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\nIdentifier=Google Chrome for Testing\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=408 flags=0x20002(adhoc,linker-signed) hashes=9+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1769984\nHash type=sha256 size=32\nCandidateCDHash sha256=34f3a3b172deec2426608c0cf909d98d0dcb45b3\nCandidateCDHashFull sha256=34f3a3b172deec2426608c0cf909d98d0dcb45b3706068dd227af3c9a63e5f5e\nHash choices=sha256\nCMSDigest=34f3a3b172deec2426608c0cf909d98d0dcb45b3706068dd227af3c9a63e5f5e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=34f3a3b172deec2426608c0cf909d98d0dcb45b3\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+        }
+      },
+      "workspace": "Mac2 /Users/m1/builds/matan-browser-pilot-cbd5a77e-ron",
+      "browserLaunches": 0,
+      "fixtureTestsRun": 0,
+      "osSignatureOrQuarantineChanged": false
+    },
+    "decisionClarification": "Original development pilot criteria do not require release signing. Unchanged original bundle may execute if the OS permits, without changes to signatures, quarantine, Gatekeeper or sandbox.",
+    "policyRead": {
+      "atUTC": "2026-12-14T00:36:14.755243+00:00",
+      "checks": {
+        "gatekeeperStatus": {
+          "exitCode": 0,
+          "stdout": "assessments enabled\n",
+          "stderr": ""
+        },
+        "quarantineApp": {
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "xattr: /Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app: No such xattr: com.apple.quarantine\n"
+        },
+        "quarantineExecutable": {
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "xattr: /Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing: No such xattr: com.apple.quarantine\n"
+        },
+        "machOVerify": {
+          "exitCode": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing: code has no resources but signature indicates they must be present\n"
+        },
+        "machODisplay": {
+          "exitCode": 0,
+          "stdout": "",
+          "stderr": "Executable=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\nIdentifier=Google Chrome for Testing\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=408 flags=0x20002(adhoc,linker-signed) hashes=9+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1769984\nHash type=sha256 size=32\nCandidateCDHash sha256=34f3a3b172deec2426608c0cf909d98d0dcb45b3\nCandidateCDHashFull sha256=34f3a3b172deec2426608c0cf909d98d0dcb45b3706068dd227af3c9a63e5f5e\nHash choices=sha256\nCMSDigest=34f3a3b172deec2426608c0cf909d98d0dcb45b3706068dd227af3c9a63e5f5e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=34f3a3b172deec2426608c0cf909d98d0dcb45b3\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+        }
+      }
+    },
+    "versionProbe": {
+      "atUTC": "2026-12-14T00:36:26.242598+00:00",
+      "command": [
+        "originalPinnedChromium",
+        "--version"
+      ],
+      "sha256": "8ea845f35af88a28249d24ec69fd0822a9d1cba79a6f351ae4e26d16dab7e7cb",
+      "exitCode": 0,
+      "stdout": "Google Chrome for Testing 160.0.8195.19 \n",
+      "stderr": ""
+    },
+    "coreAcquisition": {
+      "atUTC": "2026-12-14T00:37:36.522638+00:00",
+      "package": "playwright-core",
+      "version": "1.66.0-alpha-2026-12-10",
+      "archiveBytes": 3275941,
+      "integrity": "sha512-JnQGegGauejK4UDCnAP1R9VtT9Mh5Rwl9g9G1DSyAk9Q/s+eAu9I2H70NHFZJBc8Hrhy+LbDcjjJcCI97FqJEg==",
+      "integrityVerified": true
+    },
+    "status": "ACQUIRED_ORIGINAL_BUNDLE_DEVELOPMENT_ONLY",
+    "releaseSignatureAcceptance": "OPEN"
+  },
+  "acceptance": {
+    "hostIntegrated": false,
+    "originalCoreContractIntegrated": false,
+    "stableDOMTargetEnforcement": "REQUIRED_FROM_ORIGINAL_HOST",
+    "realBrowserPilot": "PASS_OWNED_FIXTURE_ONLY_ON_MAC",
+    "nativeUI": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "release": "NOT_RUN",
+    "linuxBrowserPilot": "BLOCKED_NO_USABLE_SANDBOX",
+    "performance": "OBSERVED_SHORT_RUN_ONLY",
+    "macReleaseSigning": "OPEN"
+  },
+  "macPilots": {
+    "first": {
+      "receipt": "mac-pilot01-failed.json",
+      "status": "FAILED",
+      "passedChecks": 4,
+      "reason": "Settled pre-dispatch stale-target refusal unnecessarily cancelled the fixture Host page"
+    },
+    "successor": {
+      "receipt": "mac-pilot02-passed.json",
+      "status": "PASS_OWNED_FIXTURE_ONLY",
+      "passedChecks": 9,
+      "source": {
+        "adapterSHA256": "b7f036b89fcac391929aa8e636294f25f9a6163f98c50f2265a22e7a48d78768",
+        "runnerSHA256": "ba95774a2499e780d17d2a2640eb6d469b9d2687653dff98bb4d53d30b7f3d44",
+        "fixtureSHA256": "bcc82e7731c1bf0075279ef03fd647e27f05a261371fadd6fa34b4fbc4760ed4"
+      },
+      "process": {
+        "atUTC": "2026-12-14T00:40:35.665623+00:00",
+        "command": [
+          "/opt/homebrew/bin/node",
+          "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/source02/Scripts/Browser/run-fixture-pilot.mjs",
+          "--playwright-module=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/package",
+          "--chromium=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+          "--evidence=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/evidence02"
+        ],
+        "diskFreeBefore": 23632822272,
+        "peakSampledAggregateRSSKiB": 817760,
+        "nodePID": 9199,
+        "exitCode": 0,
+        "durationMilliseconds": 2318,
+        "observedOwnedPIDs": [
+          9199,
+          9204,
+          9209,
+          9215,
+          9216,
+          9218,
+          9223,
+          9225,
+          9226
+        ],
+        "ownedPIDsStillPresentAfter": [],
+        "diskFreeAfter": 23632752640
+      },
+      "chromiumSandbox": true,
+      "noSandboxFlagObserved": false,
+      "hostIntegrated": false
+    },
+    "upstreamArchiveReceiptNote": "Runner's NOT_VERIFIED field means the runner itself does not verify an archive; the separate acquisition receipt verifies exact upstream archive bytes/MD5 and records SHA-256."
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "process": {
+    "atUTC": "2026-12-14T00:40:35.665623+00:00",
+    "command": [
+      "/opt/homebrew/bin/node",
+      "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/source02/Scripts/Browser/run-fixture-pilot.mjs",
+      "--playwright-module=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/package",
+      "--chromium=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "--evidence=/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/evidence02"
+    ],
+    "diskFreeBefore": 23632822272,
+    "peakSampledAggregateRSSKiB": 817760,
+    "nodePID": 9199,
+    "exitCode": 0,
+    "durationMilliseconds": 2318,
+    "observedOwnedPIDs": [
+      9199,
+      9204,
+      9209,
+      9215,
+      9216,
+      9218,
+      9223,
+      9225,
+      9226
+    ],
+    "ownedPIDsStillPresentAfter": [],
+    "diskFreeAfter": 23632752640
+  },
+  "result": {
+    "schemaVersion": 1,
+    "atUTC": "2026-12-14T00:40:36.053Z",
+    "status": "PASS_OWNED_FIXTURE_ONLY",
+    "scope": "Owned in-memory fixture only; no production Host/Native/iPad acceptance",
+    "node": "v22.23.5",
+    "platform": "darwin",
+    "arch": "arm64",
+    "playwright": {
+      "name": "playwright-core",
+      "version": "1.66.0-alpha-2026-12-10"
+    },
+    "chromium": {
+      "executable": "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "sha256": "8ea845f35af88a28249d24ec69fd0822a9d1cba79a6f351ae4e26d16dab7e7cb",
+      "upstreamArchiveIntegrity": "NOT_VERIFIED",
+      "version": "160.0.8195.19"
+    },
+    "source": {
+      "adapterSHA256": "b7f036b89fcac391929aa8e636294f25f9a6163f98c50f2265a22e7a48d78768",
+      "runnerSHA256": "ba95774a2499e780d17d2a2640eb6d469b9d2687653dff98bb4d53d30b7f3d44",
+      "fixtureSHA256": "bcc82e7731c1bf0075279ef03fd647e27f05a261371fadd6fa34b4fbc4760ed4"
+    },
+    "launchOptions": {
+      "headless": true,
+      "chromiumSandbox": true,
+      "executablePath": "/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+      "timeout": 15000
+    },
+    "contextOptions": {
+      "acceptDownloads": false,
+      "serviceWorkers": "block",
+      "permissions": []
+    },
+    "fixtureOrigin": "http://hanlin-browser-fixture.invalid",
+    "network": {
+      "scope": "Page routes only; browser-wide networking is not measured",
+      "fulfilledFixtureRequests": 2,
+      "blockedRequests": 0,
+      "externalFixtureHTTPRequestsForwarded": 0
+    },
+    "tests": [
+      {
+        "name": "open_owned_fixture",
+        "status": "PASS"
+      },
+      {
+        "name": "read_text_and_elements_without_sensitive_values",
+        "status": "PASS"
+      },
+      {
+        "name": "unapproved_click_denied_without_effect",
+        "status": "PASS"
+      },
+      {
+        "name": "approved_input_click_and_real_dom_status_result",
+        "status": "PASS"
+      },
+      {
+        "name": "navigation_invalidates_prior_document_elements",
+        "status": "PASS"
+      },
+      {
+        "name": "unapproved_origin_never_navigated",
+        "status": "PASS"
+      },
+      {
+        "name": "manual_control_disables_agent_dispatch",
+        "status": "PASS"
+      },
+      {
+        "name": "different_account_cannot_read_fixture",
+        "status": "PASS"
+      },
+      {
+        "name": "cancel_dispatched_navigation_awaits_original_page_close",
+        "status": "PASS"
+      }
+    ],
+    "browserClosed": true,
+    "hostIntegrated": false,
+    "physicalDevice": "NOT_RUN",
+    "durationMilliseconds": 1855
+  },
+  "upstreamLaunchLines": [
+    "2026-12-14T00:40:36.068Z pw:browser <launching> /Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --user-data-dir=/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/playwright_chromiumdev_profile-QlJBmA --remote-debugging-pipe --no-startup-window"
+  ],
+  "noSandboxFlagObserved": false,
+  "stdout": "{\"status\":\"PASS_OWNED_FIXTURE_ONLY\",\"tests\":[{\"name\":\"open_owned_fixture\",\"status\":\"PASS\"},{\"name\":\"read_text_and_elements_without_sensitive_values\",\"status\":\"PASS\"},{\"name\":\"unapproved_click_denied_without_effect\",\"status\":\"PASS\"},{\"name\":\"approved_input_click_and_real_dom_status_result\",\"status\":\"PASS\"},{\"name\":\"navigation_invalidates_prior_document_elements\",\"status\":\"PASS\"},{\"name\":\"unapproved_origin_never_navigated\",\"status\":\"PASS\"},{\"name\":\"manual_control_disables_agent_dispatch\",\"status\":\"PASS\"},{\"name\":\"different_account_cannot_read_fixture\",\"status\":\"PASS\"},{\"name\":\"cancel_dispatched_navigation_awaits_original_page_close\",\"status\":\"PASS\"}],\"durationMilliseconds\":1855,\"browserClosed\":true,\"evidenceDirectory\":\"/Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/evidence02\",\"failure\":null}\n",
+  "stderrTail": "idated: 0\n2026-12-14T00:40:37.351Z pw:browser [pid=9204][err] sandbox_extension_issue_file failed for /Users/m1/builds/matan-browser-pilot-cbd5a77e-ron/browser/chrome-mac-arm64/Google Chrome for Testing.app/Contents/Frameworks/Google Chrome for Testing Framework.framework/Versions/160.0.8195.19/Helpers/Google Chrome for Testing Helper (GPU).app/Contents/Resources: 1 (Operation not permitted)\n2026-12-14T00:40:37.849Z pw:browser [pid=9204] <gracefully close start>\n2026-12-14T00:40:37.893Z pw:browser [pid=9204] <process did exit: exitCode=0, signal=null>\n2026-12-14T00:40:37.894Z pw:browser [pid=9204] starting temporary directories cleanup\n2026-12-14T00:40:37.908Z pw:browser [pid=9204] finished temporary directories cleanup\n2026-12-14T00:40:37.908Z pw:browser [pid=9204] <gracefully close end>\n"
+}

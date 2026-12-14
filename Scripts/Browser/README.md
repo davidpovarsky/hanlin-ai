@@ -1,0 +1,84 @@
+# Hanlin Browser page adapter candidate
+
+This directory adds a small Node adapter for a **page already owned by the original Hanlin Host**. It consumes the original Browser03 request bytes and emits its result envelope. It starts no browser, service, agent, dispatcher, persistent session store, or permission store.
+
+The companion pilot is restricted to the committed synthetic fixture. This is a development candidate: the JavaScript callback boundary is **not yet connected to the Swift Host**, and no production Browser or Native UI acceptance is claimed.
+
+## Source and dependencies
+
+- Product parent: `3ef963d26b718128738a3d13817b4ca29a5dcf74`.
+- Original Core contract: [acd21025](https://github.com/davidpovarsky/hanlin-ai/commit/acd21025e56c6404302dbb18df561605a6c97e06), `Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinBrowserContracts.swift`, blob `9c649a557729a6e724ae34321ff1747672f378fc`.
+- That contract is a separate original-owner dependency; it is not present in the product parent and is not copied or changed here. Core's test successor is `0abf247fceaa912123e13f018536ed7ee1fefabe`.
+- Pilot: `playwright-core@1.66.0-alpha-2026-12-10`, the exact dependency from the earlier MCP 0.0.87 review. Chromium revision 1259 / version 160.0.8195.19. See `upstream-manifest.json`.
+- Unit tests use Node's built-in test runner and require no Playwright installation. They were run with Node 24.24.0.
+
+No Swift, Runtime, renderer, Safari route, package resolution, build workflow, signing configuration, or release ref is changed.
+
+## Boundary offered to the original Host
+
+Construct `HanlinPlaywrightPageAdapter` with an existing Playwright `Page`, the trusted Browser scope, exact allowed origins, and a trusted binding with three callbacks:
+
+| Callback | Required responsibility |
+| --- | --- |
+| `withInvocation(request, originalBytes, environment, perform)` | Atomically reserve the original invocation and validate one-use, exact-action consent before calling `perform` at most once. Await it and retain the original owner's reservation through cancellation and drain. Returning without admission is denial. The callback is closed when the invocation returns. |
+| `isCurrent(environment)` | Return synchronous `true` only while the exact session, run, account, workspace, scene, generation, and agent-control authority are current. A Promise does not confer authority. |
+| `cancel(request, environment)` | Cancel the original owned operation, stop only its owned resources as required, and resolve after cancellation has drained. Do not release an uncertain invocation early. |
+
+These callback names are a **new JavaScript integration seam**, not existing Swift SDK methods. The production binding still needs implementation by the original Host/Runtime path. The fixture's in-memory authority is private test scaffolding and must not be used as a production authorization service.
+
+Call `execute(originalUTF8Bytes, { signal })`; it returns `{ result, wire, effectState }`. `wire` is the existing Browser03 result shape. `effectState` is a local sidecar for the original Host's reconciliation; it is not an added Browser03 wire field. A completed click/fill/navigation/scroll remains `uncertain`, because Playwright completion cannot prove a downstream write committed exactly once.
+
+The caller must handle a thrown `BrowserAdapterError` for undecodable/oversized input, conflicting execution, or an envelope that cannot fit the output bound. Once a valid admitted envelope exists, operation failures use the original typed failure shape. Raw exception text is not returned.
+
+## Admission and data boundaries
+
+The parser accepts only schema 1 and the original `read`, `navigate`, `select`, `scroll`, and `fill` shapes. Unknown keys, arbitrary code, caller-provided selectors, duplicate JSON keys, excessive nesting, unsafe integer deadlines, and non-HTTP(S)/credential-bearing URLs are refused. UUID spelling is normalized only for identity comparisons; namespace and object strings remain byte exact.
+
+All non-read actions need original consent correlation and Host admission. Origin admission defaults to deny. Reads revalidate authority after asynchronous operations and again immediately before result serialization. Navigations invalidate observed element references, even when the URL is unchanged. Actions retain concrete element handles, compare target metadata after actionability checks, and refuse changed or detached nodes.
+
+The fixed observation program omits form values, contenteditable areas, marked sensitive regions, known password/credential/OTP/payment hints, and labels containing sensitive descendants or sensitive associated-label text. It imposes explicit input, output, text, label, node, element, and step bounds.
+
+**This is not a general secret classifier or a network sandbox.** Unmarked text can contain sensitive information; labels and URLs can contain private information. The original Host must admit only an appropriate nonsensitive page context. Login, MFA, passwords, tokens, and other secrets stay in trusted host UI/native storage. No credentials, cookies, stored profiles, downloads, uploads, or file APIs are exposed by this adapter.
+
+An origin list does not isolate subresources, redirects, popups, workers, or all browser networking. The Host must supply the original network boundary and prevent external effects before handing in the page. The fixture runner fulfills only its own fixed pages in memory and aborts other page requests.
+
+There is also a **remaining target-stability requirement**: Playwright's action can auto-wait after the adapter's final target inspection. A page script could mutate that same node inside this interval. The original Host must ensure the consent target/DOM remains stable for the entire dispatch, or reject that context. This candidate must not be enabled for arbitrary dynamic third-party pages on the strength of the metadata checks alone.
+
+`dispose()` releases adapter handles/listeners only. Browser/context/page ownership remains with the original Host. Cancellation never means rollback. In-flight work and original cancellation are joined before the adapter reports completion; a broken Host cancellation implementation can therefore block completion rather than falsely release ownership.
+
+## Focused checks
+
+From the repository root:
+
+```sh
+node --test Scripts/Browser/Tests/page-adapter.test.mjs
+```
+
+The 25 tests cover wire compatibility in the supported subset, default denial, scope identity, consent correlation, hostile/ambiguous envelopes, sensitive labels, stale references, changing targets, asynchronous revocation, late/duplicate admission callbacks, cancellation/drain, effect uncertainty, bounds, and handle ownership. They use Page/Element doubles; they do **not** prove a real Chromium session or Swift integration.
+
+The optional runner requires an existing exact core package and existing executable; it has no download/install fallback:
+
+```sh
+node Scripts/Browser/run-fixture-pilot.mjs \
+  --playwright-module=/absolute/path/to/playwright-core-package \
+  --chromium=/absolute/path/to/original/chromium-executable \
+  --evidence=/absolute/path/to/new-evidence-directory
+```
+
+It always requests `chromiumSandbox: true`, a fresh nonpersistent context, denied downloads, blocked service workers, no permissions, and the fixed synthetic fixture origin. It accepts no arbitrary website URL. There are no custom sandbox-disabling launch flags or changes to an installed user profile. Playwright's documented [launch option](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-option-chromium-sandbox) is explicit because its default is false.
+
+The nine real-browser checks cover opening/reading the fixture, a denied click, consented input/click/status/result, navigation invalidation, denied origin, manual-control denial, foreign-account denial, and cancellation of held local navigation. All nine passed on the unchanged pinned Mac arm64 browser. This demonstrates the owned fixture only, with a test Host binding.
+
+## Observed validation and remaining gates
+
+`Evidence/2026-12-14-validation.json` records source hashes, exact upstream inputs, and the distinction below. `Evidence/unit-tests.txt` is the observed final source-test output.
+
+- **Source: 25/25 PASS**, no skipped tests.
+- **Linux real-browser pilot: BLOCKED_BROWSER_LAUNCH**, zero fixture tests. Exact pinned core integrity passed; original cached Chromium reports 160.0.8195.19. Sandbox-enabled launch failed with `No usable sandbox!`. The failed process exited and was absent at a later read. No OS/sandbox setting was changed.
+- The Linux attempt used the earlier source hashes recorded in its receipt. The later review fixes are unit-tested successors; the blocked launch is not relabeled a runtime test of those successors.
+- **Mac fixture pilot: 9/9 PASS**, `PASS_OWNED_FIXTURE_ONLY`, on the final source hashes. Runner duration 1,855 ms; observed wrapper duration 2,318 ms. Peak sampled aggregate RSS was 817,760 KiB (about 0.78 GiB); this is a short observation, not a performance acceptance or reservation. The browser closed and all nine observed owned PIDs were absent afterward. Launch options explicitly enabled the Chromium sandbox and the actual upstream launch line contained no `--no-sandbox` flag.
+- The first Mac runtime attempt passed four checks and then failed: a settled stale-target refusal incorrectly called the fixture Host's cancellation and closed its page. The successor distinguishes settled pre-dispatch refusals from unfinished work or dispatched effects, with a regression test. `Evidence/mac-pilot01-failed.json` preserves that failure; `Evidence/mac-pilot02-passed.json` records the successful successor. No failed receipt is overwritten.
+- **Mac distribution signing remains unaccepted.** The original pinned arm64 ZIP matched the official byte count and MD5; its SHA-256 is recorded. The unchanged app failed `codesign --verify --deep --strict`; the original archive itself has no CodeResources entries and the executable displays an ad-hoc linker signature. This is an upstream packaging observation, not evidence of extraction damage. The original pilot criteria did not require a release signature. Gatekeeper remained enabled, quarantine attributes were absent without modification, and the unchanged executable's `--version` and development fixture launch succeeded. No signing, quarantine, Gatekeeper, or OS setting was changed. GPU/sandbox-extension warnings were retained in the raw logs despite the fixture passing.
+- Production Host binding, original Core03 integration, Browser04 authority, stable-target enforcement, end-to-end Browser/Native UI, physical devices, performance acceptance, and release acceptance remain open.
+
+The original Playwright LICENSE/NOTICE and Chromium third-party notices must accompany any later redistribution. This source change redistributes neither package nor binary. A version/MD5 match alone is not full Chromium provenance or distribution-license acceptance.
