@@ -1,0 +1,18 @@
+✔ original Core03 cancellation joins the exact current operation and Host drain (16.906317ms)
+✔ every original scope field and a foreign action ID reject without affecting current work (6.712958ms)
+✔ UUID spelling and optional nil values retain the original Swift scope identity (8.661387ms)
+✔ repeated matching cancellation intents share one original cancel and drain (9.760279ms)
+✔ late cancellation cannot follow a newer invocation on the same adapter (3.615091ms)
+✔ a request refused at initial scope admission exposes no cancellation target (4.843059ms)
+✔ original-scope cancellation joins after revocation without authorizing new page work (20.902328ms)
+✔ malformed, oversized, unknown-version and ambiguous cancellation bytes never cancel (8.415844ms)
+✔ failed original drain reports unresolvedWrite to both callers and fences adapter reuse (6.737444ms)
+✔ cancellation during retired-handle disposal joins the final delayed Host drain (12.01099ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.795771

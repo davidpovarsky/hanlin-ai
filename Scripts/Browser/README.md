@@ -28,6 +28,16 @@ These callback names are a **new JavaScript integration seam**, not existing Swi
 
 Call `execute(originalUTF8Bytes, { signal })`; it returns `{ result, wire, effectState }`. `wire` is the existing Browser03 result shape. `effectState` is a local sidecar for the original Host's reconciliation; it is not an added Browser03 wire field. A completed click/fill/navigation/scroll remains `uncertain`, because Playwright completion cannot prove a downstream write committed exactly once.
 
+### Original cancellation envelope
+
+The trusted Host can call `await adapter.cancel(originalCancellationUTF8Bytes)` using exactly Core03's `HanlinBrowserCancellationRequest`: `schemaVersion`, `id`, `scope`, and `actionRequestID`. This adds no endpoint, transport, registry, permission grant, or cancellation acknowledgement wire. The envelope is intent and correlation; only the original Host may expose or call this boundary under its existing authority.
+
+The method binds the full original scope and action ID to the adapter's one currently active operation, after initial scope admission. UUID spelling follows Swift UUID identity; other identity strings remain byte exact. Foreign, idle, initially refused and late requests fail with `resultMismatch` before Host cancellation. A cancellation cannot follow a later operation on the same adapter. Repeated matching intents admitted before final input closure and the existing AbortSignal path share one original `host.cancel` call and wait for that same operation and its cancellation to finish. Original-scope cancellation remains usable after live authority has been revoked; it grants no new page authority.
+
+Retired handles are released while cancellation is still accepted. The adapter then synchronously detaches the typed cancellation target, timeout and AbortSignal listener, waits for the final original Host cancellation promise, and only then releases the active operation and its admitted cancellation callers. New intents after this input closure are rejected even if the existing drain is still pending.
+
+If original Host cancellation throws or rejects, `cancel()` rejects with `unresolvedWrite`, and `execute()` also returns an `unresolvedWrite` failure. A dispatched effect stays `uncertain`. The instance is fenced against further execution and must be retired/reconciled by the original Host. The adapter does not close, replace, or claim clean physical closure of Host-owned resources. Its `dispose()` still detaches only adapter resources.
+
 The caller must handle a thrown `BrowserAdapterError` for undecodable/oversized input, conflicting execution, or an envelope that cannot fit the output bound. Once a valid admitted envelope exists, operation failures use the original typed failure shape. Raw exception text is not returned.
 
 ## Admission and data boundaries
@@ -54,7 +64,15 @@ From the repository root:
 node --test Scripts/Browser/Tests/page-adapter.test.mjs
 ```
 
-The 25 tests cover wire compatibility in the supported subset, default denial, scope identity, consent correlation, hostile/ambiguous envelopes, sensitive labels, stale references, changing targets, asynchronous revocation, late/duplicate admission callbacks, cancellation/drain, effect uncertainty, bounds, and handle ownership. They use Page/Element doubles; they do **not** prove a real Chromium session or Swift integration.
+The 25 baseline tests cover wire compatibility in the supported subset, default denial, scope identity, consent correlation, hostile/ambiguous envelopes, sensitive labels, stale references, changing targets, asynchronous revocation, late/duplicate admission callbacks, cancellation/drain, effect uncertainty, bounds, and handle ownership. Their recorded PASS belongs to commit `9cbdc19068afc087171bce94bba8b75fe533e5f2`. They use Page/Element doubles; they do **not** prove a real Chromium session or Swift integration.
+
+The cancellation successor has a separate focused command:
+
+```sh
+node --test Scripts/Browser/Tests/cancellation-adapter.test.mjs
+```
+
+All 10 new tests passed. They exercise the original envelope, complete scope binding, duplicate/late cancellation, initial refusal, revocation, drain joining and failed-drain fencing, including cancellation during delayed handle disposal, using controlled Host/Page doubles. See `Evidence/2026-12-14-cancellation.json` and `Evidence/cancellation-tests.txt`. The baseline 25 tests and 9 accepted Chromium fixtures were not replayed: their exact original receipts, source/test/runner/fixture hashes and limitations remain preserved. This successor adds no browser operation or launch change and does not promote the prior runtime result to proof of the new cancellation entry point.
 
 The optional runner requires an existing exact core package and existing executable; it has no download/install fallback:
 
@@ -76,7 +94,7 @@ The nine real-browser checks cover opening/reading the fixture, a denied click, 
 - **Source: 25/25 PASS**, no skipped tests.
 - **Linux real-browser pilot: BLOCKED_BROWSER_LAUNCH**, zero fixture tests. Exact pinned core integrity passed; original cached Chromium reports 160.0.8195.19. Sandbox-enabled launch failed with `No usable sandbox!`. The failed process exited and was absent at a later read. No OS/sandbox setting was changed.
 - The Linux attempt used the earlier source hashes recorded in its receipt. The later review fixes are unit-tested successors; the blocked launch is not relabeled a runtime test of those successors.
-- **Mac fixture pilot: 9/9 PASS**, `PASS_OWNED_FIXTURE_ONLY`, on the final source hashes. Runner duration 1,855 ms; observed wrapper duration 2,318 ms. Peak sampled aggregate RSS was 817,760 KiB (about 0.78 GiB); this is a short observation, not a performance acceptance or reservation. The browser closed and all nine observed owned PIDs were absent afterward. Launch options explicitly enabled the Chromium sandbox and the actual upstream launch line contained no `--no-sandbox` flag.
+- **Mac fixture pilot: 9/9 PASS**, `PASS_OWNED_FIXTURE_ONLY`, on commit `9cbdc190` before the cancellation successor. Runner duration 1,855 ms; observed wrapper duration 2,318 ms. Peak sampled aggregate RSS was 817,760 KiB (about 0.78 GiB); this is a short observation, not a performance acceptance or reservation. The browser closed and all nine observed owned PIDs were absent afterward. Launch options explicitly enabled the Chromium sandbox and the actual upstream launch line contained no `--no-sandbox` flag.
 - The first Mac runtime attempt passed four checks and then failed: a settled stale-target refusal incorrectly called the fixture Host's cancellation and closed its page. The successor distinguishes settled pre-dispatch refusals from unfinished work or dispatched effects, with a regression test. `Evidence/mac-pilot01-failed.json` preserves that failure; `Evidence/mac-pilot02-passed.json` records the successful successor. No failed receipt is overwritten.
 - **Mac distribution signing remains unaccepted.** The original pinned arm64 ZIP matched the official byte count and MD5; its SHA-256 is recorded. The unchanged app failed `codesign --verify --deep --strict`; the original archive itself has no CodeResources entries and the executable displays an ad-hoc linker signature. This is an upstream packaging observation, not evidence of extraction damage. The original pilot criteria did not require a release signature. Gatekeeper remained enabled, quarantine attributes were absent without modification, and the unchanged executable's `--version` and development fixture launch succeeded. No signing, quarantine, Gatekeeper, or OS setting was changed. GPU/sandbox-extension warnings were retained in the raw logs despite the fixture passing.
 - Production Host binding, original Core03 integration, Browser04 authority, stable-target enforcement, end-to-end Browser/Native UI, physical devices, performance acceptance, and release acceptance remain open.
