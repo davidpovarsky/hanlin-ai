@@ -1,9 +1,11 @@
+import HanlinChatUI
 import HanlinLocalization
 import SwiftData
 import SwiftUI
 
 struct NativeAppSessionContainerView: View {
     let request: NativeAppLaunchRequest
+    private let mountObserver: HanlinHostNativeUIMountObserver?
     private let onClose: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
@@ -12,8 +14,10 @@ struct NativeAppSessionContainerView: View {
 
     @StateObject private var session: NativeAppSession
 
-    init(request: NativeAppLaunchRequest, onClose: (() -> Void)? = nil) {
+    init(request: NativeAppLaunchRequest, mountObserver: HanlinHostNativeUIMountObserver? = nil,
+         onClose: (() -> Void)? = nil) {
         self.request = request
+        self.mountObserver = mountObserver
         self.onClose = onClose
         _session = StateObject(
             wrappedValue: NativeAppSession(
@@ -50,6 +54,11 @@ struct NativeAppSessionContainerView: View {
             if let module = NativeAppRegistry.shared.module(id: request.appID) {
                 NavigationStack {
                     module.makeRootView(context: context, route: request.initialRoute)
+                        .background {
+                            if !session.isClosed, let mountObserver {
+                                mountObserver
+                            }
+                        }
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Button(hanlin: "Close") {

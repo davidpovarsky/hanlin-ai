@@ -1,4 +1,7 @@
 import Foundation
+import HanlinAgentCore
+import HanlinChatUI
+import HanlinHostContracts
 import HanlinMiniAppCore
 import HanlinPlatformContracts
 import SwiftUI
@@ -732,6 +735,136 @@ struct EmbeddedResultResolverTests {
             #expect(secondActivation)
             #expect(closeCount == 1)
         }
+    }
+
+    @MainActor
+    @Test("Public native app embedding acknowledges only its mounted original factory", arguments: [true, false])
+    func publicNativeAppViewAcknowledgesOnlyMountedOriginalFactories(installed: Bool) async throws {
+        let application = try #require(HanlinApplicationContextRegistry.soleContext(),
+            "The original application test host must supply its existing context")
+        let appID = installed ? "nativeapp.textstudio" : "test.nativeui03.missing"
+        #expect((NativeAppRegistry.shared.module(id: appID) != nil) == installed)
+        let scene = try #require(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive }))
+        let previous = scene.windows.first(where: { $0.isKeyWindow })
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+
+        let conversationID = UUID()
+        let context = HanlinHostContext(namespace: try application.configuration.namespace(
+            conversationID: conversationID, temporary: true), sceneID: UUID(), generation: UUID())
+        let logical = HanlinLogicalToolID(providerInstanceID: try .init(validating: "nativeui03"),
+            localToolID: try .init(validating: "original-screen"))
+        let revision = try HanlinDescriptorRevision(1)
+        let outputJSON = Data(#"{"type":"object","properties":{"appID":{"type":"string"}},"required":["appID"],"additionalProperties":false}"#.utf8)
+        let outputSchema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(outputJSON, defaultDialect: .draft2020_12)
+        let outputValidator = try HanlinHostSchemaValidation(schemaJSON: outputJSON)
+        let descriptor = try HanlinToolDescriptor(logicalID: logical, descriptorRevision: revision, owner: .system,
+            title: .init(["en": "Original native app"]), summary: .init(["en": "Host-owned original factory"]),
+            inputSchema: HanlinHostNativeUIComponent.credentialInputSchema, outputSchema: outputSchema,
+            risk: .read, presentation: .init())
+        let tool = HanlinHostTool(route: .init(alias: "original_screen", logicalToolID: logical,
+            descriptorRevision: revision), descriptor: descriptor, writeGuarantee: .readOnly,
+            nativeUI: .init(kind: .screen, placements: [.fullScreen]))
+        let call = try HanlinToolInvocationRequest(id: .init(validating: UUID().uuidString.lowercased()),
+            logicalToolID: logical, aliasUsed: tool.route.alias, descriptorRevision: revision,
+            routingTableRevision: .init(1), arguments: .object([:]), origin: .assistantModel,
+            deadline: .now.addingTimeInterval(60), limits: .init(maximumOutputBytes: 4096))
+        let invocation = HanlinHostInvocation(request: call,
+            session: .init(conversationID: conversationID, context: context), runID: UUID(), step: 0,
+            providerCallID: "original-native-app-mount", writeGuarantee: .readOnly)
+        let nativeRequest = try HanlinHostNativeUIRequest(invocation: invocation, tool: tool,
+            placement: .fullScreen, currentContext: context)
+        let payload: HanlinJSONValue = .object(["appID": .string(appID)])
+        var mount: HanlinHostNativeUIMount?
+        var mountCount = 0
+        var unmounted: [UUID] = []
+        var rejections: [HanlinHostError] = []
+        var authorityChecks = 0
+        var closeCount = 0
+        let observer = HanlinHostNativeUIMountObserver(request: nativeRequest, currentContext: { context },
+            isExpectedWindow: { [weak window] candidate in candidate === window },
+            validateLiveAuthority: { request in
+                authorityChecks += 1
+                guard request.matches(nativeRequest),
+                      NativeAppRegistry.shared.module(id: appID) != nil else { throw HanlinHostError.denied }
+            },
+            onMounted: { mount = $0; mountCount += 1 },
+            onUnmounted: { request in
+                #expect(request.matches(nativeRequest))
+                mount = nil
+                unmounted.append(request.invocation.resultID)
+            },
+            onRejected: { request, error in
+                #expect(request.matches(nativeRequest))
+                rejections.append(error)
+            })
+        let request = NativeAppLaunchRequest(appID: appID, presentationStyle: .fullScreen)
+        let controller = UIHostingController(rootView: HanlinNativeAppView(context: application,
+            request: request, mountObserver: observer, onClose: { closeCount += 1 }))
+        defer {
+            controller.view.endEditing(true)
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        controller.loadViewIfNeeded()
+        controller.view.layoutIfNeeded()
+        for _ in 0..<8 { await Task.yield() }
+        #expect(controller.view.window == nil && mount == nil && mountCount == 0)
+        #expect(throws: HanlinHostError.resultMismatch) {
+            try HanlinHostNativeUIResult(request: nativeRequest, status: .completed, payload: payload, mount: mount)
+        }
+
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        controller.view.layoutIfNeeded()
+        try #require(controller.view.window === window && !window.isHidden)
+        try await eventuallyNativeApp {
+            installed
+                ? findNativeAppElement(identifier: "miniapps.textstudio.editor", in: controller.view) != nil
+                : findNativeAppElement(label: appID, in: controller.view) != nil
+        }
+        if !installed {
+            for _ in 0..<8 { await Task.yield() }
+            #expect(mount == nil && mountCount == 0 && authorityChecks == 0)
+            #expect(unmounted.isEmpty && rejections.isEmpty)
+            #expect(throws: HanlinHostError.resultMismatch) {
+                try HanlinHostNativeUIResult(request: nativeRequest, status: .completed, payload: payload, mount: mount)
+            }
+            return
+        }
+
+        try await eventuallyNativeApp { mount != nil }
+        let receipt = try #require(mount)
+        #expect(mountCount == 1 && authorityChecks > 0 && rejections.isEmpty)
+        // The host exercises the original result contract; the view never completes a tool call.
+        let completed = try HanlinHostNativeUIResult(request: nativeRequest, status: .completed,
+            payload: payload, mount: receipt)
+        let output = try completed.modelValue(for: nativeRequest, currentContext: context) { value, schema in
+            #expect(schema == outputSchema)
+            try outputValidator.validate(argumentsJSON: value.canonicalJSONData())
+        }
+        #expect(output == payload)
+        let otherInvocation = HanlinHostInvocation(request: call, session: invocation.session,
+            runID: invocation.runID, step: invocation.step, providerCallID: invocation.providerCallID,
+            writeGuarantee: invocation.writeGuarantee, resultID: UUID())
+        let otherRequest = try HanlinHostNativeUIRequest(invocation: otherInvocation, tool: tool,
+            placement: .fullScreen, currentContext: context)
+        #expect(throws: HanlinHostError.resultMismatch) {
+            try HanlinHostNativeUIResult(request: otherRequest, status: .completed, payload: payload, mount: receipt)
+        }
+
+        let close = try #require(findNativeAppElement(identifier: "hanlin-native-app-close",
+            button: true, in: controller.view))
+        #expect(close.accessibilityActivate())
+        #expect(closeCount == 1)
+        try await eventuallyNativeApp { mount == nil && unmounted.count == 1 }
+        #expect(unmounted == [invocation.resultID])
+        #expect(controller.view.window === window && !window.isHidden)
+        for _ in 0..<8 { await Task.yield() }
+        #expect(mountCount == 1)
     }
 
     @MainActor

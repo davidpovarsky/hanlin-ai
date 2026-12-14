@@ -1,4 +1,5 @@
 import HanlinAgentActivityCore
+import HanlinChatUI
 import HanlinLocalization
 import SwiftData
 import SwiftUI
@@ -141,22 +142,28 @@ public struct HanlinLibraryView: View {
 /// shared with Hanlin's full application. The host chooses the presentation and
 /// can handle its Close action without creating another app session.
 /// Rendering this view alone does not acknowledge a tool mount or result.
+/// Supply the original observer to report actual module/window attachment;
+/// the host still owns exact request binding, live authority and completion.
 @MainActor
 public struct HanlinNativeAppView: View {
     private let context: HanlinApplicationContext
     private let request: HanlinAgentActivityCore.NativeAppLaunchRequest
+    private let mountObserver: HanlinHostNativeUIMountObserver?
     private let onClose: (() -> Void)?
 
     public init(context: HanlinApplicationContext,
                 request: HanlinAgentActivityCore.NativeAppLaunchRequest,
+                mountObserver: HanlinHostNativeUIMountObserver? = nil,
                 onClose: (() -> Void)? = nil) {
         self.context = context
         self.request = request
+        self.mountObserver = mountObserver
         self.onClose = onClose
     }
 
     public var body: some View {
-        NativeAppSessionContainerView(request: request, onClose: onClose)
+        NativeAppSessionContainerView(request: request, mountObserver: mountObserver,
+                                      onClose: onClose)
             .id(request.id)
             .hanlinApplicationContext(context)
             .id(ObjectIdentifier(context))
