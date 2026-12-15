@@ -427,10 +427,11 @@ struct HanlinCompactChatWorkspace: View {
     private func navigationRoot(availableHeight: CGFloat) -> some View {
         // NavigationStack can report its top exclusion in both the content origin
         // and safe-area inset. Reserve that boundary once in the dock's coordinate space.
-        NavigationStack(path: guardedPath) {
+        let showsRoot = path.isEmpty
+        return NavigationStack(path: guardedPath) {
             compactHomeScreen(availableHeight: availableHeight)
                 .onGeometryChange(for: CGFloat.self) { proxy in
-                    path.isEmpty
+                    showsRoot
                         ? max(proxy.frame(in: .global).minY, proxy.safeAreaInsets.top)
                         : 0
                 } action: { top in
@@ -466,9 +467,10 @@ struct HanlinCompactChatWorkspace: View {
                     }
                 }
                 .navigationDestination(for: HanlinCompactWorkspaceRoute.self) { route in
+                    let isTopRoute = path.last == route
                     destinationView(for: route)
                         .onGeometryChange(for: CGFloat.self) { proxy in
-                            path.last == route
+                            isTopRoute
                                 ? max(proxy.frame(in: .global).minY, proxy.safeAreaInsets.top)
                                 : 0
                         } action: { top in
@@ -933,6 +935,7 @@ struct HanlinPrimaryChatEdgePop: UIViewControllerRepresentable {
         var preparesLeave = false
         var shouldPrepareLeave: (() -> Bool)?
         var onGuardedBack: (() -> Void)?
+        @MainActor
         private final class GestureLease {
             weak var recognizer: UIGestureRecognizer?
             weak var previous: (any UIGestureRecognizerDelegate)?
