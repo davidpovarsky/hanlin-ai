@@ -274,7 +274,11 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
             XCTAssertEqual(cohort, language, "The selected case must match its actual locale cohort")
         }
         let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
-        XCTAssertTrue(launcher.waitForExistence(timeout: 5))
+        let launcherExists = launcher.waitForExistence(timeout: 5)
+        if !launcherExists {
+            attachComposerControlState("placement-launcher-missing", launcher: launcher, input: input)
+        }
+        XCTAssertTrue(launcherExists)
         let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             guard launcher.exists, input.exists, launcher.isHittable, input.isHittable else { return false }
             let launcherFrame = launcher.frame
@@ -287,8 +291,30 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
                 ? launcherFrame.midX > inputFrame.midX
                 : launcherFrame.midX < inputFrame.midX
         }, object: launcher)
-        XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 10), .completed,
-                       "Observed \(language) launcher \(launcher.frame) and editor \(input.frame) must follow the locale direction")
+        let result = XCTWaiter.wait(for: [settled], timeout: 10)
+        if result != .completed {
+            attachComposerControlState("placement-unsettled", launcher: launcher, input: input)
+        }
+        XCTAssertEqual(result, .completed,
+                       "The launcher and editor must both be reachable and follow the \(language) layout direction")
+    }
+
+    private func attachComposerControlState(_ stage: String, launcher: XCUIElement, input: XCUIElement? = nil) {
+        func state(_ role: String, _ control: XCUIElement) -> String {
+            guard control.exists else { return "\(role) exists=false" }
+            return "\(role) exists=true enabled=\(control.isEnabled) hittable=\(control.isHittable) frame=\(control.frame)"
+        }
+
+        let window = app.windows.firstMatch
+        let windowFrame = window.exists ? String(describing: window.frame) : "unavailable"
+        var lines = ["stage=\(stage)", "window=\(windowFrame)", state("launcher", launcher)]
+        if let input {
+            lines.append(state("editor", input))
+        }
+        let details = XCTAttachment(string: lines.joined(separator: "\n"))
+        details.name = "composer-controls-\(stage)"
+        details.lifetime = .keepAlways
+        add(details)
     }
 
     func testMentionAndSlashPreserveHebrewTextAtTheRealCaretAndInsertTheSameIdentity() throws {
@@ -604,7 +630,11 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
 
     private func openBubble() {
         let plus = app.buttons["hanlin-composer-general-menu"].firstMatch
-        XCTAssertTrue(plus.waitForExistence(timeout: 5))
+        let launcherExists = plus.waitForExistence(timeout: 5)
+        if !launcherExists {
+            attachComposerControlState("open-launcher-missing", launcher: plus)
+        }
+        XCTAssertTrue(launcherExists)
         plus.tap()
         XCTAssertTrue(element("morphing-action-panel").waitForExistence(timeout: 5))
     }
