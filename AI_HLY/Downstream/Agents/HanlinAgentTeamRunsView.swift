@@ -322,7 +322,14 @@ private struct HanlinTeamConversationActivity: View {
             } catch { self.error = error.localizedDescription }
         }
         .refreshable {
-            do { if let controller, !controller.isRunning { try controller.refreshHistory() }; center.refreshHistory() }
+            do {
+                let value = try controller ?? center.controllers[conversationID]
+                    ?? center.application.conversationController(conversationID)
+                if !value.isRunning { try value.refreshHistory() }
+                controller = value
+                error = nil
+                center.refreshHistory()
+            }
             catch { self.error = error.localizedDescription }
         }
     }
