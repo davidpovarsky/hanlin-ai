@@ -5,6 +5,23 @@ import Testing
 @MainActor
 @Suite("Skill execution selection lifetime", .serialized, .timeLimit(.minutes(1)))
 struct SkillExecutionPlanSelectionTests {
+    @Test("Live logs defer split UTF-8 scalars without dropping the completed text")
+    func liveOutputKeepsCompleteScalars() {
+        var prefix = ""
+        for scalar in "Aש€🌍👩🏽‍💻".unicodeScalars {
+            let bytes = Array(String(scalar).utf8)
+            for count in 0..<bytes.count {
+                let snapshot = Data(prefix.utf8) + Data(bytes.prefix(count))
+                #expect(SkillExecutionPlanSelection.livePreview(snapshot) == prefix)
+            }
+            prefix.unicodeScalars.append(scalar)
+            #expect(SkillExecutionPlanSelection.livePreview(Data(prefix.utf8)) == prefix)
+        }
+        for malformed in [Data([0xFF, 65]), Data([0xED, 0xA0]), Data([0xF4, 0x90, 0x80])] {
+            #expect(SkillExecutionPlanSelection.livePreview(malformed) == String(decoding: malformed, as: UTF8.self))
+        }
+    }
+
     @Test("A plan and policy are published together after both asynchronous lookups finish")
     func publishesOnlyAfterPolicyCompletes() async throws {
         let policy = SuspendedValue<String>()

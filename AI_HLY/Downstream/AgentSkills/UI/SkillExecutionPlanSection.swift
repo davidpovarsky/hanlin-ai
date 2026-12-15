@@ -7,6 +7,33 @@ import SwiftUI
 /// Lookups may finish after cancellation, so publication is checked after each await.
 @MainActor
 enum SkillExecutionPlanSelection {
+    // A progress snapshot can end halfway through a writer's UTF-8 scalar.
+    // Only defer that tail. The next snapshot reads the complete file again.
+    static func livePreview(_ bytes: Data) -> String {
+        let tail = bytes.suffix(3)
+        if let start = tail.lastIndex(where: { $0 & 0xC0 != 0x80 }) {
+            let length: Int
+            switch bytes[start] {
+            case 0xC2...0xDF: length = 2
+            case 0xE0...0xEF: length = 3
+            case 0xF0...0xF4: length = 4
+            default: length = 1
+            }
+            if bytes.endIndex - start < length {
+                if bytes.endIndex - start > 1 {
+                    // Invalid prefixes cannot become a scalar on the next write.
+                    switch (bytes[start], bytes[start + 1]) {
+                    case (0xE0, ..<0xA0), (0xED, 0xA0...), (0xF0, ..<0x90), (0xF4, 0x90...):
+                        return String(decoding: bytes, as: UTF8.self)
+                    default: break
+                    }
+                }
+                return String(decoding: bytes[..<start], as: UTF8.self)
+            }
+        }
+        return String(decoding: bytes, as: UTF8.self)
+    }
+
     static func refresh<Plan, Policy>(
         loadPlan: @MainActor () async throws -> Plan,
         loadPolicy: @MainActor () async -> Policy,
@@ -301,7 +328,7 @@ struct SkillExecutionPlanSection: View {
                         guard isCurrent(), job.stdoutBytes > 0 else { return }
                         let file = AppRuntimeCore.shared.jobs.directory(id: job.executionID, kind: selectedEngine).appending(path: "stdout.log")
                         if let bytes = try? Data(contentsOf: file, options: .mappedIfSafe), bytes.count <= 1_048_576 {
-                            output = String(decoding: bytes, as: UTF8.self)
+                            output = SkillExecutionPlanSelection.livePreview(bytes)
                         }
                     }) {
                         await SkillRuntimeAuthorization.$invocationSource.withValue(.user) {
