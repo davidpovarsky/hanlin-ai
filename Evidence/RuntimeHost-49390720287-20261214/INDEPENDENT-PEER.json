@@ -1,0 +1,2978 @@
+{
+  "schema": "D14_INDEPENDENT_ACTUAL_HOST_AND_GENERATED_DOCS_PEER_V1",
+  "status": "CLEAR_FOR_EXACT_TESTED_FOUR_DOC_AFTERIMAGES_AND_ACTUAL_HOST_EVIDENCE_INTAKE",
+  "atUTC": "2026-12-14T21:42:55.136421+00:00",
+  "reviewer": {
+    "agent": "agent-696834c3923641ec9055db7d52a52f34",
+    "task": "/root/share_binding_resume",
+    "run": "chat-2efeb062c616476c9d168a65908adcda",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "repository": "davidpovarsky/hanlin-ai",
+  "workflowRun": 49390720287,
+  "attempt": 1,
+  "testedSourceCommit": "172c9d339346ecc449c67eee991ade0cd24f9f64",
+  "scope": "Independent read-only review of already acquired actual logs, original artifact ZIPs, complete pinned source input and four captured generated-document afterimages. No private Share/adapter source is included.",
+  "actualHostTests": {
+    "command": "node --test Tests/*.test.mjs",
+    "selectedOriginalFiles": 42,
+    "summary": {
+      "tests": 331,
+      "suites": 0,
+      "pass": 330,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 199827.597039
+    },
+    "independentlyEnumeratedPasses": 330,
+    "independentlyEnumeratedSkips": [
+      {
+        "line": 161,
+        "name": "actual Node job crosses 300 seconds with no hidden deadline",
+        "duration_ms": 0.095578
+      }
+    ],
+    "duplicateTestNames": [],
+    "completePrepareLogEqualsOneContiguousJobLogBlock": true,
+    "rootDraftCompletePassSkipAndAuthoringListsExactlyMatchRawLog": true,
+    "jobLogBlockFirstLine": 244,
+    "jobLogBlockLineCount": 452,
+    "authoring": {
+      "declaredCurrent": 32,
+      "previous": 28,
+      "new": [
+        "OpenUI authoring preserves its exact program without a widget SDK or TypeScript parse",
+        "OpenUI metadata rejects invalid profiles, result keys, versions and entrypoint paths before packaging",
+        "OpenUI source validation retains the original UTF-8 and canonical-string envelope",
+        "native presentation discriminators preserve legacy widget defaults and reject null or unknown values"
+      ],
+      "eachCurrentCasePassedExactlyOnce": true,
+      "results": [
+        {
+          "line": 232,
+          "name": "real TypeScript reports semantic errors with original source locations",
+          "duration_ms": 1795.917555
+        },
+        {
+          "line": 233,
+          "name": "validation uses actual original package declarations from the supplied SDK",
+          "duration_ms": 1625.279526
+        },
+        {
+          "line": 234,
+          "name": "NativeScript package emits a runnable ESM graph and retains exact editable sources",
+          "duration_ms": 2440.810511
+        },
+        {
+          "line": 235,
+          "name": "NativeScript preserves authored CommonJS JavaScript and its source-map mode",
+          "duration_ms": 1952.080076
+        },
+        {
+          "line": 236,
+          "name": "import rechecks retained source and ignores a stale successful report",
+          "duration_ms": 2888.453316
+        },
+        {
+          "line": 237,
+          "name": "ScriptWidget keeps original source and its explicit ABI declaration",
+          "duration_ms": 949.888027
+        },
+        {
+          "line": 238,
+          "name": "failed typecheck emits no package",
+          "duration_ms": 955.322423
+        },
+        {
+          "line": 239,
+          "name": "a requested existing output directory is preserved",
+          "duration_ms": 1386.014022
+        },
+        {
+          "line": 240,
+          "name": "SDK discovery reads its real manifest and requested documentation",
+          "duration_ms": 9.573271
+        },
+        {
+          "line": 241,
+          "name": "bundle-only imports do not receive a fabricated source typecheck pass",
+          "duration_ms": 7.246879
+        },
+        {
+          "line": 242,
+          "name": "modified compiled output is rejected even when retained TypeScript is still valid",
+          "duration_ms": 3002.937463
+        },
+        {
+          "line": 243,
+          "name": "the real CLI archives and revalidates retained source, diagnostics and output identity",
+          "duration_ms": 7562.980892
+        },
+        {
+          "line": 244,
+          "name": "compiler-used sources named build or dist survive source retention and archive revalidation",
+          "duration_ms": 4128.644562
+        },
+        {
+          "line": 245,
+          "name": "NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import",
+          "duration_ms": 4574.301835
+        },
+        {
+          "line": 246,
+          "name": "dedicated assistant build preserves the app entry without executing it and validates named exports",
+          "duration_ms": 4107.474663
+        },
+        {
+          "line": 247,
+          "name": "widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build",
+          "duration_ms": 11242.082969
+        },
+        {
+          "line": 248,
+          "name": "invalid widget Host declarations return structured diagnostics and never create a package",
+          "duration_ms": 19860.939365
+        },
+        {
+          "line": 249,
+          "name": "the exported system-surface declaration is checked by the real TypeScript compiler",
+          "duration_ms": 5307.609413
+        },
+        {
+          "line": 250,
+          "name": "prepared capture and Spotlight actions validate against each containing app engine",
+          "duration_ms": 2976.952325
+        },
+        {
+          "line": 251,
+          "name": "invalid prepared capture actions stop packaging with actionable source diagnostics",
+          "duration_ms": 7061.003945
+        },
+        {
+          "line": 252,
+          "name": "system native presentations require keyboard and notification source declarations",
+          "duration_ms": 1007.048052
+        },
+        {
+          "line": 253,
+          "name": "custom output inside the source project is excluded from retained authoring sources",
+          "duration_ms": 3966.402365
+        },
+        {
+          "line": 254,
+          "name": "retained source rejects a link outside the authored project and cleans only its new output",
+          "duration_ms": 1271.498802
+        },
+        {
+          "line": 255,
+          "name": "retained source materializes internal relative links without collecting aliased build output",
+          "duration_ms": 2501.538315
+        },
+        {
+          "line": 256,
+          "name": "resource selection excludes the whole canonical package output from source and runtime resources",
+          "duration_ms": 2891.750452
+        },
+        {
+          "line": 257,
+          "name": "authoring build receipt failure cannot publish success or keep its partial package",
+          "duration_ms": 1423.508882
+        },
+        {
+          "line": 258,
+          "name": "authoring build receipt success agrees with the returned package and survives revalidation",
+          "duration_ms": 2626.018165
+        },
+        {
+          "line": 259,
+          "name": "Expo resources cannot replace generated bundles or source maps",
+          "duration_ms": 6248.3181
+        },
+        {
+          "line": 260,
+          "name": "OpenUI authoring preserves its exact program without a widget SDK or TypeScript parse",
+          "duration_ms": 5530.544704
+        },
+        {
+          "line": 261,
+          "name": "OpenUI metadata rejects invalid profiles, result keys, versions and entrypoint paths before packaging",
+          "duration_ms": 18992.282988
+        },
+        {
+          "line": 262,
+          "name": "OpenUI source validation retains the original UTF-8 and canonical-string envelope",
+          "duration_ms": 12525.732636
+        },
+        {
+          "line": 263,
+          "name": "native presentation discriminators preserve legacy widget defaults and reject null or unknown values",
+          "duration_ms": 8719.27625
+        }
+      ]
+    },
+    "skipPolicy": {
+      "source": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+      "git": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+      "currentAndParentSame": true,
+      "actualGate": "test('actual Node job crosses 300 seconds with no hidden deadline', { skip: process.env.HANLIN_RUN_LONG_JOBS !== '1' }, async t => {",
+      "disposition": "Original opt-in >300-second case was SKIP, not PASS; no weakening or new exception by this work."
+    },
+    "allPassResults": [
+      {
+        "line": 102,
+        "name": "original compiler accepts the real custom runtime import and retains typed output",
+        "duration_ms": 3945.572229
+      },
+      {
+        "line": 103,
+        "name": "original strict diagnostics still reject incompatible native parameters and results",
+        "duration_ms": 1457.52816
+      },
+      {
+        "line": 104,
+        "name": "type overlays are virtual, content-addressed and tied to the actual SDK module",
+        "duration_ms": 2.225162
+      },
+      {
+        "line": 105,
+        "name": "JavaScriptCore type overlay preserves synchronous native results",
+        "duration_ms": 0.356437
+      },
+      {
+        "line": 106,
+        "name": "real archive inventory exceeds former file/size caps with bounded I/O and preserves caller budgets",
+        "duration_ms": 5088.438943
+      },
+      {
+        "line": 107,
+        "name": "actual CLI Worker resolves extensionless scripts and directory mains using Node resolution",
+        "duration_ms": 156.075968
+      },
+      {
+        "line": 108,
+        "name": "runtime probe retries opaque Worker exits and loader diagnostics from stderr",
+        "duration_ms": 2.294356
+      },
+      {
+        "line": 109,
+        "name": "unused client stdio and cross-spawn code do not reject the selected server path",
+        "duration_ms": 177.667819
+      },
+      {
+        "line": 110,
+        "name": "direct-blocked may import child_process without executing it",
+        "duration_ms": 116.609216
+      },
+      {
+        "line": 111,
+        "name": "esm-import-only may import child_process without executing it",
+        "duration_ms": 114.203129
+      },
+      {
+        "line": 112,
+        "name": "transitive-blocked may import child_process without executing it",
+        "duration_ms": 65.692356
+      },
+      {
+        "line": 113,
+        "name": "commonjs-blocked may import child_process without executing it",
+        "duration_ms": 69.13406
+      },
+      {
+        "line": 114,
+        "name": "dynamic-blocked may import child_process without executing it",
+        "duration_ms": 58.963869
+      },
+      {
+        "line": 115,
+        "name": "get-builtin-blocked may import child_process without executing it",
+        "duration_ms": 71.085976
+      },
+      {
+        "line": 116,
+        "name": "spawn-call is rejected when subprocess execution is attempted",
+        "duration_ms": 55.112839
+      },
+      {
+        "line": 117,
+        "name": "exec-call is rejected when subprocess execution is attempted",
+        "duration_ms": 65.336602
+      },
+      {
+        "line": 118,
+        "name": "exec-file-call is rejected when subprocess execution is attempted",
+        "duration_ms": 59.454771
+      },
+      {
+        "line": 119,
+        "name": "fork-call is rejected when subprocess execution is attempted",
+        "duration_ms": 94.303947
+      },
+      {
+        "line": 120,
+        "name": "spawn-sync-call is rejected when subprocess execution is attempted",
+        "duration_ms": 60.414759
+      },
+      {
+        "line": 121,
+        "name": "exec-sync-call is rejected when subprocess execution is attempted",
+        "duration_ms": 50.502591
+      },
+      {
+        "line": 122,
+        "name": "exec-file-sync-call is rejected when subprocess execution is attempted",
+        "duration_ms": 53.93849
+      },
+      {
+        "line": 123,
+        "name": "child-process-bypass is rejected when subprocess execution is attempted",
+        "duration_ms": 56.431042
+      },
+      {
+        "line": 124,
+        "name": "fork-child-call is rejected when subprocess execution is attempted",
+        "duration_ms": 51.974536
+      },
+      {
+        "line": 125,
+        "name": "commonjs-spawn-call is rejected when subprocess execution is attempted",
+        "duration_ms": 71.769271
+      },
+      {
+        "line": 126,
+        "name": "get-builtin-call is rejected when subprocess execution is attempted",
+        "duration_ms": 74.373943
+      },
+      {
+        "line": 127,
+        "name": "transitive-call is rejected when subprocess execution is attempted",
+        "duration_ms": 65.734755
+      },
+      {
+        "line": 128,
+        "name": "cluster-blocked is rejected by the Worker runtime policy",
+        "duration_ms": 84.870146
+      },
+      {
+        "line": 129,
+        "name": "binding-blocked is rejected by the Worker runtime policy",
+        "duration_ms": 89.769151
+      },
+      {
+        "line": 130,
+        "name": "process-wrap-blocked is rejected by the Worker runtime policy",
+        "duration_ms": 71.095929
+      },
+      {
+        "line": 131,
+        "name": "unreachable native build material is inventory, not an execution-path rejection",
+        "duration_ms": 79.859603
+      },
+      {
+        "line": 132,
+        "name": "bounded concurrent archive scanning preserves serial safety results",
+        "duration_ms": 8.882164
+      },
+      {
+        "line": 133,
+        "name": "only the selected reachable TypeScript entry is compiled by the Worker loader",
+        "duration_ms": 453.412559
+      },
+      {
+        "line": 134,
+        "name": "a native addon actually resolved by the selected entry is rejected",
+        "duration_ms": 71.935972
+      },
+      {
+        "line": 135,
+        "name": "archive safety rejects a symlink that escapes packageRoot",
+        "duration_ms": 6.564881
+      },
+      {
+        "line": 136,
+        "name": "canonical parent aliases do not make a contained entry point appear to escape",
+        "duration_ms": 115.117303
+      },
+      {
+        "line": 137,
+        "name": "execution-path analysis requires an explicit selected entry point",
+        "duration_ms": 6.06289
+      },
+      {
+        "line": 138,
+        "name": "runtime probe bounds forced shutdown after MCP protocol success",
+        "duration_ms": 1059.451813
+      },
+      {
+        "line": 139,
+        "name": "the production installer rejects executed child_process and preserves the prior package",
+        "duration_ms": 547.900146
+      },
+      {
+        "line": 140,
+        "name": "MCP probe forwards explicitly supplied paths and credentials after bootstrap without argv caps",
+        "duration_ms": 154.928956
+      },
+      {
+        "line": 141,
+        "name": "owned UTF-8 input remains strict without ICU TextDecoder, including scalar splits and BOM",
+        "duration_ms": 65.117409
+      },
+      {
+        "line": 142,
+        "name": "actual authenticated HTTP control executes >32MiB Unicode input with exact durable hashes and no replay",
+        "duration_ms": 1975.797605
+      },
+      {
+        "line": 143,
+        "name": "wrong digest, size, identity and invalid UTF8 preserve failed input without executing its source",
+        "duration_ms": 21.0643
+      },
+      {
+        "line": 144,
+        "name": "interruption during claimed input preparation settles the original ID without a Worker or later replay",
+        "duration_ms": 95.971531
+      },
+      {
+        "line": 145,
+        "name": "never-started receipts and nonregular inbox paths cannot be claimed as fresh execution",
+        "duration_ms": 9.558679
+      },
+      {
+        "line": 146,
+        "name": "actual process termination during preflight recovers the claimed input as interrupted without source replay",
+        "duration_ms": 93.314935
+      },
+      {
+        "line": 147,
+        "name": "ordinary cancellation before POST persists the first cause and prevents delayed file or Host operation side effects",
+        "duration_ms": 8.580838
+      },
+      {
+        "line": 148,
+        "name": "cancelling an unregistered pre-existing journal never overwrites or classifies its history as never-started",
+        "duration_ms": 7.516258
+      },
+      {
+        "line": 149,
+        "name": "Host-generated child job identity reaches input validation and its durable receipt",
+        "duration_ms": 81.257365
+      },
+      {
+        "line": 150,
+        "name": "actual Worker interruption retains its cause and full output through reopen",
+        "duration_ms": 78.43255
+      },
+      {
+        "line": 151,
+        "name": "late Host operation completion cannot erase an already requested system interruption",
+        "duration_ms": 72.786473
+      },
+      {
+        "line": 152,
+        "name": "interruption before POST or during journal creation cannot start or replay side effects",
+        "duration_ms": 21.606399
+      },
+      {
+        "line": 153,
+        "name": "esm resolves workspace modules and local exports before pinned global packages",
+        "duration_ms": 118.569089
+      },
+      {
+        "line": 154,
+        "name": "commonjs resolves workspace modules and local exports before pinned global packages",
+        "duration_ms": 119.952787
+      },
+      {
+        "line": 155,
+        "name": "managed CLI preload does not configure or leak its private bootstrap into nested Workers",
+        "duration_ms": 88.466919
+      },
+      {
+        "line": 156,
+        "name": "Host command wait wakes for actual requests and aborts without cancelling the execution",
+        "duration_ms": 361.75028
+      },
+      {
+        "line": 157,
+        "name": "full stdout and stderr survive preview limits and store reopen with verified hashes",
+        "duration_ms": 1471.263741
+      },
+      {
+        "line": 158,
+        "name": "ordinary event-loop work finishes after module evaluation without being terminated early",
+        "duration_ms": 183.414438
+      },
+      {
+        "line": 159,
+        "name": "explicit timeout retains partial output and is distinct from user cancellation",
+        "duration_ms": 1504.90888
+      },
+      {
+        "line": 160,
+        "name": "explicit cancellation terminates the actual worker and retains partial output",
+        "duration_ms": 57.908456
+      },
+      {
+        "line": 162,
+        "name": "a later nonzero exit cannot be hidden by an earlier successful module export",
+        "duration_ms": 48.031295
+      },
+      {
+        "line": 163,
+        "name": "user worker messages cannot hide the final module result",
+        "duration_ms": 54.679623
+      },
+      {
+        "line": 164,
+        "name": "a restored job with no opened streams has an empty lossless output page",
+        "duration_ms": 7.64573
+      },
+      {
+        "line": 165,
+        "name": "actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout",
+        "duration_ms": 280.201089
+      },
+      {
+        "line": 166,
+        "name": "actual ESM CLI errors and exit status are retained without interpreting user messages as results",
+        "duration_ms": 99.048991
+      },
+      {
+        "line": 167,
+        "name": "CLI cancellation stops the actual main and retains partial output; launch environment is frozen",
+        "duration_ms": 59.216561
+      },
+      {
+        "line": 168,
+        "name": "user PATH HOME and NODE_OPTIONS apply to the job without reconfiguring Worker bootstrap",
+        "duration_ms": 187.869331
+      },
+      {
+        "line": 169,
+        "name": "approved Skill job does not inherit host secrets and keeps its explicit environment",
+        "duration_ms": 52.895881
+      },
+      {
+        "line": 170,
+        "name": "Fetch transport follows actual WebAssembly availability",
+        "duration_ms": 1.148538
+      },
+      {
+        "line": 171,
+        "name": "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort",
+        "duration_ms": 306.350553
+      },
+      {
+        "line": 172,
+        "name": "native Fetch reference proves TLS, SRI and actual controlled Proxy routing",
+        "duration_ms": 495.809708
+      },
+      {
+        "line": 173,
+        "name": "Host readiness and unauthorized requests do not initialize optional package or shell modules",
+        "duration_ms": 237.824775
+      },
+      {
+        "line": 174,
+        "name": "A delayed package import leaves health responsive and then runs original package and capability routes",
+        "duration_ms": 1676.841299
+      },
+      {
+        "line": 175,
+        "name": "A durable install is admitted and cancellable while its original package module is still loading",
+        "duration_ms": 513.53349
+      },
+      {
+        "line": 176,
+        "name": "An optional module initialization failure settles its admitted job and preserves the ready Host",
+        "duration_ms": 141.015448
+      },
+      {
+        "line": 177,
+        "name": "Install HTTP progress uses the admitted journal identity: generated",
+        "duration_ms": 147.573967
+      },
+      {
+        "line": 178,
+        "name": "Install HTTP progress uses the admitted journal identity: uppercase",
+        "duration_ms": 129.118808
+      },
+      {
+        "line": 179,
+        "name": "Execution HTTP requires a declared workspace: omitted",
+        "duration_ms": 148.051981
+      },
+      {
+        "line": 180,
+        "name": "Execution HTTP requires a declared workspace: empty",
+        "duration_ms": 131.474636
+      },
+      {
+        "line": 181,
+        "name": "Execution HTTP requires a declared workspace: null",
+        "duration_ms": 151.375538
+      },
+      {
+        "line": 182,
+        "name": "Execution HTTP requires a declared workspace: array",
+        "duration_ms": 192.889039
+      },
+      {
+        "line": 183,
+        "name": "Execution HTTP keeps explicit external, relative and linked workspaces available",
+        "duration_ms": 351.409675
+      },
+      {
+        "line": 184,
+        "name": "actual published Yarn patch is idempotent and refuses changed bytes or versions",
+        "duration_ms": 168.329012
+      },
+      {
+        "line": 185,
+        "name": "Host operation survives observer loss and retains complete progress, UTF8 previews, digests and reopen",
+        "duration_ms": 21.935856
+      },
+      {
+        "line": 186,
+        "name": "Host cancellation stays requested until the real asynchronous operation drains",
+        "duration_ms": 9.443712
+      },
+      {
+        "line": 187,
+        "name": "a real Host journal failure aborts extraction and exposes failed in-memory status with partial output",
+        "duration_ms": 8.484848
+      },
+      {
+        "line": 188,
+        "name": "Host operation claims real oversized owned inputs before invoking the existing callback and never replays",
+        "duration_ms": 260.646025
+      },
+      {
+        "line": 189,
+        "name": "Host operation ingress rejects changed input identity without executing its callback and retains the real bytes",
+        "duration_ms": 4.816959
+      },
+      {
+        "line": 190,
+        "name": "Host operation callback receives its reserved journal identity: generated",
+        "duration_ms": 6.825987
+      },
+      {
+        "line": 191,
+        "name": "Host operation callback receives its reserved journal identity: uppercase",
+        "duration_ms": 6.016876
+      },
+      {
+        "line": 192,
+        "name": "Host operation callback receives its reserved journal identity: artifact",
+        "duration_ms": 8.243798
+      },
+      {
+        "line": 193,
+        "name": "worker stdin and stdout remain isolated for multiple servers",
+        "duration_ms": 66.548568
+      },
+      {
+        "line": 194,
+        "name": "lifecycle scripts retain native execution metadata while incompatible engines remain rejected",
+        "duration_ms": 1.187911
+      },
+      {
+        "line": 195,
+        "name": "integrity mismatch fails closed",
+        "duration_ms": 1.457115
+      },
+      {
+        "line": 196,
+        "name": "install cancellation aborts work",
+        "duration_ms": 0.376895
+      },
+      {
+        "line": 197,
+        "name": "multiple package bins are listed and an explicit path preserves its bin name",
+        "duration_ms": 1.048832
+      },
+      {
+        "line": 198,
+        "name": "unknown legacy transactions preserve both the installed package and its backup",
+        "duration_ms": 9.934881
+      },
+      {
+        "line": 199,
+        "name": "host redirects npm state before preview and install modules initialize",
+        "duration_ms": 12205.618136
+      },
+      {
+        "line": 200,
+        "name": "worker terminal status is observable only after its actual atomic journal rename",
+        "duration_ms": 83.435159
+      },
+      {
+        "line": 201,
+        "name": "operation terminal status is observable only after its actual atomic journal rename",
+        "duration_ms": 15.690514
+      },
+      {
+        "line": 202,
+        "name": "a real Host POST header alone does not order an unentered stdin job before a later cancellation",
+        "duration_ms": 424.211462
+      },
+      {
+        "line": 203,
+        "name": "joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation",
+        "duration_ms": 343.259665
+      },
+      {
+        "line": 204,
+        "name": "joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation",
+        "duration_ms": 355.244888
+      },
+      {
+        "line": 205,
+        "name": "false original cancellation ACK is resolved by the exact already-completed terminal journal",
+        "duration_ms": 517.959927
+      },
+      {
+        "line": 206,
+        "name": "an unknown status and failed original cancellation persistence do not create a usable terminal receipt",
+        "duration_ms": 651.837967
+      },
+      {
+        "line": 207,
+        "name": "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal",
+        "duration_ms": 254.023408
+      },
+      {
+        "line": 209,
+        "name": "pending MCP attachment preserves older spool before the next frame in the same Worker batch",
+        "duration_ms": 203.810564
+      },
+      {
+        "line": 211,
+        "name": "actual MCP installation executes lifecycle before initialize/tools-list and preserves the prior server after failure",
+        "duration_ms": 3773.738201
+      },
+      {
+        "line": 212,
+        "name": "actual MCP tools/list above the former one-MiB probe cap passes by default",
+        "duration_ms": 184.822519
+      },
+      {
+        "line": 213,
+        "name": "ordinary installation probes a real >one-MiB schema after the former thirty-second deadline and journals exact output",
+        "duration_ms": 31545.761671
+      },
+      {
+        "line": 214,
+        "name": "a stopped probe cancels its actual Worker without waiting for a protocol timeout",
+        "duration_ms": 1166.92024
+      },
+      {
+        "line": 215,
+        "name": "exit zero without a protocol response fails promptly instead of waiting forever",
+        "duration_ms": 71.256077
+      },
+      {
+        "line": 216,
+        "name": "complete protocol reply immediately followed by exit zero remains a valid probe",
+        "duration_ms": 64.670316
+      },
+      {
+        "line": 217,
+        "name": "a caller-selected probe byte budget is honored without a hidden minimum",
+        "duration_ms": 67.039237
+      },
+      {
+        "line": 218,
+        "name": "real MCP HTTP transport retains >eight-MiB disconnected frames, accepts owned >ten-MiB input, and binds generation",
+        "duration_ms": 2486.666547
+      },
+      {
+        "line": 219,
+        "name": "cancelling an actual pending MCP startup settles the managed job and permits a clean later generation",
+        "duration_ms": 3318.758986
+      },
+      {
+        "line": 220,
+        "name": "MCP generations retain actual late Worker imports across commit, rollback and process-style reopen",
+        "duration_ms": 59.438531
+      },
+      {
+        "line": 221,
+        "name": "both engines require dedicated source declarations and a real optional renderer ID",
+        "duration_ms": 2.837457
+      },
+      {
+        "line": 222,
+        "name": "malformed IDs, action schemas and renderer metadata cannot become attachable capabilities",
+        "duration_ms": 0.760312
+      },
+      {
+        "line": 223,
+        "name": "case-distinct assistant action IDs dispatch separately through both generated wrappers",
+        "duration_ms": 20.259743
+      },
+      {
+        "line": 224,
+        "name": "configuration validates nested catalogs, unique keys and geographic bounds",
+        "duration_ms": 0.463707
+      },
+      {
+        "line": 225,
+        "name": "generated NativeScript wrapper registers only declared actions and preserves separate configuration",
+        "duration_ms": 3.975436
+      },
+      {
+        "line": 226,
+        "name": "missing exports remain error handlers and non-JSON output is rejected",
+        "duration_ms": 3.130496
+      },
+      {
+        "line": 227,
+        "name": "public and canonical JSON schemas share the exact assistant configuration contract",
+        "duration_ms": 1.901917
+      },
+      {
+        "line": 228,
+        "name": "native temporal composer defaults survive both engine declarations without timezone normalization",
+        "duration_ms": 0.909321
+      },
+      {
+        "line": 229,
+        "name": "temporal inputs reject invalid dates, hidden suffixes, missing zones and reversed ranges",
+        "duration_ms": 0.633915
+      },
+      {
+        "line": 230,
+        "name": "duration preserves caller bounds without a product maximum",
+        "duration_ms": 0.296785
+      },
+      {
+        "line": 231,
+        "name": "Swift, authoring types and both published schemas expose the same temporal kinds",
+        "duration_ms": 3.225072
+      },
+      {
+        "line": 232,
+        "name": "real TypeScript reports semantic errors with original source locations",
+        "duration_ms": 1795.917555
+      },
+      {
+        "line": 233,
+        "name": "validation uses actual original package declarations from the supplied SDK",
+        "duration_ms": 1625.279526
+      },
+      {
+        "line": 234,
+        "name": "NativeScript package emits a runnable ESM graph and retains exact editable sources",
+        "duration_ms": 2440.810511
+      },
+      {
+        "line": 235,
+        "name": "NativeScript preserves authored CommonJS JavaScript and its source-map mode",
+        "duration_ms": 1952.080076
+      },
+      {
+        "line": 236,
+        "name": "import rechecks retained source and ignores a stale successful report",
+        "duration_ms": 2888.453316
+      },
+      {
+        "line": 237,
+        "name": "ScriptWidget keeps original source and its explicit ABI declaration",
+        "duration_ms": 949.888027
+      },
+      {
+        "line": 238,
+        "name": "failed typecheck emits no package",
+        "duration_ms": 955.322423
+      },
+      {
+        "line": 239,
+        "name": "a requested existing output directory is preserved",
+        "duration_ms": 1386.014022
+      },
+      {
+        "line": 240,
+        "name": "SDK discovery reads its real manifest and requested documentation",
+        "duration_ms": 9.573271
+      },
+      {
+        "line": 241,
+        "name": "bundle-only imports do not receive a fabricated source typecheck pass",
+        "duration_ms": 7.246879
+      },
+      {
+        "line": 242,
+        "name": "modified compiled output is rejected even when retained TypeScript is still valid",
+        "duration_ms": 3002.937463
+      },
+      {
+        "line": 243,
+        "name": "the real CLI archives and revalidates retained source, diagnostics and output identity",
+        "duration_ms": 7562.980892
+      },
+      {
+        "line": 244,
+        "name": "compiler-used sources named build or dist survive source retention and archive revalidation",
+        "duration_ms": 4128.644562
+      },
+      {
+        "line": 245,
+        "name": "NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import",
+        "duration_ms": 4574.301835
+      },
+      {
+        "line": 246,
+        "name": "dedicated assistant build preserves the app entry without executing it and validates named exports",
+        "duration_ms": 4107.474663
+      },
+      {
+        "line": 247,
+        "name": "widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build",
+        "duration_ms": 11242.082969
+      },
+      {
+        "line": 248,
+        "name": "invalid widget Host declarations return structured diagnostics and never create a package",
+        "duration_ms": 19860.939365
+      },
+      {
+        "line": 249,
+        "name": "the exported system-surface declaration is checked by the real TypeScript compiler",
+        "duration_ms": 5307.609413
+      },
+      {
+        "line": 250,
+        "name": "prepared capture and Spotlight actions validate against each containing app engine",
+        "duration_ms": 2976.952325
+      },
+      {
+        "line": 251,
+        "name": "invalid prepared capture actions stop packaging with actionable source diagnostics",
+        "duration_ms": 7061.003945
+      },
+      {
+        "line": 252,
+        "name": "system native presentations require keyboard and notification source declarations",
+        "duration_ms": 1007.048052
+      },
+      {
+        "line": 253,
+        "name": "custom output inside the source project is excluded from retained authoring sources",
+        "duration_ms": 3966.402365
+      },
+      {
+        "line": 254,
+        "name": "retained source rejects a link outside the authored project and cleans only its new output",
+        "duration_ms": 1271.498802
+      },
+      {
+        "line": 255,
+        "name": "retained source materializes internal relative links without collecting aliased build output",
+        "duration_ms": 2501.538315
+      },
+      {
+        "line": 256,
+        "name": "resource selection excludes the whole canonical package output from source and runtime resources",
+        "duration_ms": 2891.750452
+      },
+      {
+        "line": 257,
+        "name": "authoring build receipt failure cannot publish success or keep its partial package",
+        "duration_ms": 1423.508882
+      },
+      {
+        "line": 258,
+        "name": "authoring build receipt success agrees with the returned package and survives revalidation",
+        "duration_ms": 2626.018165
+      },
+      {
+        "line": 259,
+        "name": "Expo resources cannot replace generated bundles or source maps",
+        "duration_ms": 6248.3181
+      },
+      {
+        "line": 260,
+        "name": "OpenUI authoring preserves its exact program without a widget SDK or TypeScript parse",
+        "duration_ms": 5530.544704
+      },
+      {
+        "line": 261,
+        "name": "OpenUI metadata rejects invalid profiles, result keys, versions and entrypoint paths before packaging",
+        "duration_ms": 18992.282988
+      },
+      {
+        "line": 262,
+        "name": "OpenUI source validation retains the original UTF-8 and canonical-string envelope",
+        "duration_ms": 12525.732636
+      },
+      {
+        "line": 263,
+        "name": "native presentation discriminators preserve legacy widget defaults and reject null or unknown values",
+        "duration_ms": 8719.27625
+      },
+      {
+        "line": 264,
+        "name": "outline navigates nested original components without evaluating source",
+        "duration_ms": 3447.675369
+      },
+      {
+        "line": 265,
+        "name": "outline retains verified descendants when a local wrapper is not from the SDK",
+        "duration_ms": 507.300279
+      },
+      {
+        "line": 266,
+        "name": "outline delegates spread and callback eligibility to original visual authority",
+        "duration_ms": 588.009706
+      },
+      {
+        "line": 267,
+        "name": "outline NativeScript assignments preserve original read-only properties",
+        "duration_ms": 508.611407
+      },
+      {
+        "line": 268,
+        "name": "outline source IDs and caret ranges preserve exact Unicode bytes and UTF-16",
+        "duration_ms": 921.4833
+      },
+      {
+        "line": 269,
+        "name": "outline does not accept absent SDK package-version provenance",
+        "duration_ms": 447.331812
+      },
+      {
+        "line": 270,
+        "name": "outline is opt-in and runtime source never claims MiniApp component support",
+        "duration_ms": 979.734833
+      },
+      {
+        "line": 271,
+        "name": "outline rejects malformed opt-in instead of silently treating it as a request",
+        "duration_ms": 5.309383
+      },
+      {
+        "line": 272,
+        "name": "outline authenticates every repeated component and records query cost",
+        "duration_ms": 468.971012
+      },
+      {
+        "line": 274,
+        "name": "outline omits incomplete original inspections while preserving valid descendants",
+        "duration_ms": 781.82879
+      },
+      {
+        "line": 275,
+        "name": "original TypeScript supplies member completion and declaration documentation",
+        "duration_ms": 961.746994
+      },
+      {
+        "line": 276,
+        "name": "original TypeScript provides active parameter hints and UTF-16 positions",
+        "duration_ms": 556.82556
+      },
+      {
+        "line": 277,
+        "name": "unsaved overlay diagnostics use canonical strict compiler and never rewrite source",
+        "duration_ms": 473.952175
+      },
+      {
+        "line": 278,
+        "name": "editor refuses cursor and project path escapes, including symlinks",
+        "duration_ms": 6.90994
+      },
+      {
+        "line": 279,
+        "name": "original runtime editor completes catalog operation IDs, parameters and results",
+        "duration_ms": 251.783168
+      },
+      {
+        "line": 280,
+        "name": "original MiniApp facade receives generated native parameter and result help",
+        "duration_ms": 427.390472
+      },
+      {
+        "line": 281,
+        "name": "same source revision receives fresh completions when native catalog bytes change",
+        "duration_ms": 202.401471
+      },
+      {
+        "line": 282,
+        "name": "JavaScriptCore completion follows the existing synchronous Apple global",
+        "duration_ms": 122.763521
+      },
+      {
+        "line": 283,
+        "name": "visual Expo literals come from the original checker and exact SDK declaration",
+        "duration_ms": 171.671192
+      },
+      {
+        "line": 284,
+        "name": "visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler",
+        "duration_ms": 616.768412
+      },
+      {
+        "line": 285,
+        "name": "visual NativeScript assignment uses its actual class and round-trips a numeric setter",
+        "duration_ms": 487.252198
+      },
+      {
+        "line": 286,
+        "name": "visual original literal enum rejects values that are absent from its declaration",
+        "duration_ms": 885.417694
+      },
+      {
+        "line": 287,
+        "name": "visual edit rejects stale source versions and equal-version changed bytes",
+        "duration_ms": 524.867291
+      },
+      {
+        "line": 288,
+        "name": "visual edit rejects changed original SDK and native declaration identities",
+        "duration_ms": 393.56341
+      },
+      {
+        "line": 289,
+        "name": "visual JSX spreads and dynamic callbacks never authorize literal rewrites",
+        "duration_ms": 249.706854
+      },
+      {
+        "line": 290,
+        "name": "visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes",
+        "duration_ms": 507.509485
+      },
+      {
+        "line": 291,
+        "name": "visual local components cannot impersonate this engine original SDK declarations",
+        "duration_ms": 102.029254
+      },
+      {
+        "line": 292,
+        "name": "visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors",
+        "duration_ms": 403.778163
+      },
+      {
+        "line": 293,
+        "name": "visual requests cannot supply their own spans or nonfinite numeric values",
+        "duration_ms": 459.007416
+      },
+      {
+        "line": 294,
+        "name": "visual declaration revision changes retire old property identities without a fabricated edit",
+        "duration_ms": 200.505671
+      },
+      {
+        "line": 295,
+        "name": "visual declaration symlinks outside the original SDK never expose editable provenance",
+        "duration_ms": 100.084945
+      },
+      {
+        "line": 296,
+        "name": "visual provenance rejects both missing version authority",
+        "duration_ms": 103.595623
+      },
+      {
+        "line": 297,
+        "name": "visual provenance rejects empty version authority",
+        "duration_ms": 78.924388
+      },
+      {
+        "line": 298,
+        "name": "visual provenance rejects whitespace version authority",
+        "duration_ms": 128.626146
+      },
+      {
+        "line": 299,
+        "name": "visual provenance rejects padded version authority",
+        "duration_ms": 132.221062
+      },
+      {
+        "line": 300,
+        "name": "visual provenance rejects missing manifest entry version authority",
+        "duration_ms": 128.87348
+      },
+      {
+        "line": 301,
+        "name": "visual provenance rejects inherited manifest entry version authority",
+        "duration_ms": 205.004241
+      },
+      {
+        "line": 302,
+        "name": "visual provenance rejects inherited package field version authority",
+        "duration_ms": 182.410185
+      },
+      {
+        "line": 303,
+        "name": "canonical module and type references use the supplied SDK while retaining its nested dependency",
+        "duration_ms": 1770.093757
+      },
+      {
+        "line": 304,
+        "name": "NativeScript emission and copied bodies agree with canonical types and preserve project aliases and extra dependencies",
+        "duration_ms": 2628.598932
+      },
+      {
+        "line": 305,
+        "name": "missing canonical exports, configs and SDK dependencies never resolve from ancestor packages",
+        "duration_ms": 3613.51045
+      },
+      {
+        "line": 306,
+        "name": "bindings use original concrete types for values and event handlers",
+        "duration_ms": 1433.807822
+      },
+      {
+        "line": 307,
+        "name": "bindings exclude any, unknown, nested any, type-only imports and unsafe lexical values",
+        "duration_ms": 937.824076
+      },
+      {
+        "line": 308,
+        "name": "bindings accept destructured state and current dynamic references without declaring state",
+        "duration_ms": 835.051232
+      },
+      {
+        "line": 309,
+        "name": "binding proposal preserves UTF16 bytes, unrelated diagnostics, original snapshot and saved source",
+        "duration_ms": 4057.469337
+      },
+      {
+        "line": 310,
+        "name": "binding proposal rejects new identical errors at a different original compiler span",
+        "duration_ms": 3698.651064
+      },
+      {
+        "line": 311,
+        "name": "binding proposal reauthenticates source revision, SDK manifest and Apple types",
+        "duration_ms": 3239.484676
+      },
+      {
+        "line": 312,
+        "name": "binding proposal rechecks an imported project value when its type changes on disk",
+        "duration_ms": 1277.291413
+      },
+      {
+        "line": 313,
+        "name": "NativeScript bindings retain original writable-property policy and assignment printer",
+        "duration_ms": 4688.30435
+      },
+      {
+        "line": 314,
+        "name": "binding inspection preserves spread, duplicate and non-MiniApp rejection",
+        "duration_ms": 1123.714548
+      },
+      {
+        "line": 315,
+        "name": "binding candidate IDs reject arbitrary code and malformed or combined edit requests",
+        "duration_ms": 1850.276441
+      },
+      {
+        "line": 316,
+        "name": "binding collection is opt-in and component outline never enumerates binding candidates",
+        "duration_ms": 1071.597625
+      },
+      {
+        "line": 317,
+        "name": "a failed original proposal analysis restores source and snapshot generation before disposal",
+        "duration_ms": 2208.895187
+      },
+      {
+        "line": 318,
+        "name": "catalog and import enumeration are opt-in and use original public JSX exports only",
+        "duration_ms": 2388.571287
+      },
+      {
+        "line": 319,
+        "name": "original import producer and JSX factory compose a typed Unicode child without writing the project",
+        "duration_ms": 5008.253256
+      },
+      {
+        "line": 320,
+        "name": "existing aliases and namespaces preserve nested children and require no import mutation",
+        "duration_ms": 7192.802667
+      },
+      {
+        "line": 321,
+        "name": "original import actions can add a public SDK module and can edit imports following the selected parent",
+        "duration_ms": 7437.650043
+      },
+      {
+        "line": 322,
+        "name": "required handlers and objects use safe original bindings including imported project values",
+        "duration_ms": 3418.155053
+      },
+      {
+        "line": 323,
+        "name": "required text children are explicit and unsupported required values remain unavailable",
+        "duration_ms": 6623.393679
+      },
+      {
+        "line": 324,
+        "name": "void, explicit, spread, duplicate, incomplete and foreign parents cannot accept a child edit",
+        "duration_ms": 4068.70366
+      },
+      {
+        "line": 325,
+        "name": "name collisions, type-only imports and foreign original import edits cannot introduce unrelated code",
+        "duration_ms": 5881.297366
+      },
+      {
+        "line": 326,
+        "name": "composition rejects malformed, stale and incomplete requests before proposing source",
+        "duration_ms": 8745.61331
+      },
+      {
+        "line": 327,
+        "name": "combined import and child edits preserve shifted diagnostics and reject newly unused expect-error directives",
+        "duration_ms": 7944.569211
+      },
+      {
+        "line": 328,
+        "name": "temporary import and proposal programs restore source and versions on success and compiler failure",
+        "duration_ms": 5376.602111
+      },
+      {
+        "line": 329,
+        "name": "composition remains unavailable for non-JSX original runtimes without creating a substitute runtime",
+        "duration_ms": 612.5712
+      },
+      {
+        "line": 330,
+        "name": "missing properties come from original props and omit existing attributes, children and unresolved types",
+        "duration_ms": 1311.297316
+      },
+      {
+        "line": 331,
+        "name": "literal insertion uses the original attribute factory for Unicode strings, numbers, booleans and enums",
+        "duration_ms": 12391.351858
+      },
+      {
+        "line": 332,
+        "name": "named property insertion reuses imported aliases, handler assignability and safe lexical candidates",
+        "duration_ms": 7231.516737
+      },
+      {
+        "line": 333,
+        "name": "one zero-length attribute insertion preserves both JSX forms, whitespace and child content",
+        "duration_ms": 9808.895903
+      },
+      {
+        "line": 334,
+        "name": "missing required property can be explicitly added and original diagnostics are restored after analysis",
+        "duration_ms": 3027.3839
+      },
+      {
+        "line": 335,
+        "name": "property creation preserves rejection for spreads, duplicate attributes, incomplete JSX and local components",
+        "duration_ms": 2235.355449
+      },
+      {
+        "line": 336,
+        "name": "property insertion rejects malformed requests, unsupported values and arbitrary candidate source",
+        "duration_ms": 4166.281259
+      },
+      {
+        "line": 337,
+        "name": "insertion reauthenticates source revision, exact bytes, SDK and still-missing property identity",
+        "duration_ms": 5009.48409
+      },
+      {
+        "line": 338,
+        "name": "zero-span proposals preserve unrelated shifted diagnostics and reject a new identical error at another span",
+        "duration_ms": 6515.320414
+      },
+      {
+        "line": 339,
+        "name": "insertion restores original source and snapshot generation when original proposal analysis fails",
+        "duration_ms": 2413.025115
+      },
+      {
+        "line": 340,
+        "name": "missing-property enumeration is opt-in, absent from outline, and unavailable for NativeScript",
+        "duration_ms": 1742.387433
+      },
+      {
+        "line": 341,
+        "name": "structure is opt-in and shares exactly one original canonical outline per explicit request",
+        "duration_ms": 2972.611934
+      },
+      {
+        "line": 342,
+        "name": "move up and down preserve exact Unicode child bytes, bindings, separators and surrounding source",
+        "duration_ms": 7217.291885
+      },
+      {
+        "line": 343,
+        "name": "removal deletes only the authenticated direct child and never evaluates or saves project source",
+        "duration_ms": 3211.848981
+      },
+      {
+        "line": 344,
+        "name": "comments, dynamic expressions, fragments, text and unverified components are visible direct-child barriers",
+        "duration_ms": 1488.728869
+      },
+      {
+        "line": 345,
+        "name": "ambiguous, incomplete, void and unresolved original parents do not expose structural actions",
+        "duration_ms": 4516.382321
+      },
+      {
+        "line": 346,
+        "name": "empty parents and direct-child boundaries remain truthful while each existing child can be removed",
+        "duration_ms": 4523.434964
+      },
+      {
+        "line": 347,
+        "name": "source, SDK, canonical identities, action and adjacent-neighbor request guards reject stale or forged edits",
+        "duration_ms": 7281.768418
+      },
+      {
+        "line": 348,
+        "name": "the original compiler rejects removal of a required last child and identical-source swaps are not reported as edits",
+        "duration_ms": 4713.395132
+      },
+      {
+        "line": 349,
+        "name": "whole-program diagnostics preserve shifted identical errors and reject a newly duplicated unused directive",
+        "duration_ms": 7246.607403
+      },
+      {
+        "line": 350,
+        "name": "the same original service restores its opening source and revision after a proposal or compiler exception",
+        "duration_ms": 4535.372386
+      },
+      {
+        "line": 351,
+        "name": "existing alias and namespace components retain original identities when reordered without import changes",
+        "duration_ms": 5924.611221
+      },
+      {
+        "line": 352,
+        "name": "request exclusivity and original runtime boundaries remain enforced before any structural action",
+        "duration_ms": 449.784995
+      },
+      {
+        "line": 353,
+        "name": "original schemas expose mixed scalar kinds, optional opaque branches and exact source member order",
+        "duration_ms": 1385.416585
+      },
+      {
+        "line": 354,
+        "name": "array record edits preserve number versus string, Unicode and every byte outside the original JSX span",
+        "duration_ms": 5005.371432
+      },
+      {
+        "line": 355,
+        "name": "missing arrays and records are inserted as one original attribute with explicit typed values",
+        "duration_ms": 10384.419847
+      },
+      {
+        "line": 356,
+        "name": "bound values, calls, spreads, accessors and nonliteral members are preserved as read-only",
+        "duration_ms": 5552.781594
+      },
+      {
+        "line": 357,
+        "name": "unsupported original shapes and exact row, depth, member and byte budgets decline visibly",
+        "duration_ms": 6125.795464
+      },
+      {
+        "line": 358,
+        "name": "ordered input rejects exact and canonical duplicate keys, prototype names, missing fields and invalid scalar kinds",
+        "duration_ms": 8283.1234
+      },
+      {
+        "line": 359,
+        "name": "record enum choices, unchanged values and unknown targets cannot introduce source",
+        "duration_ms": 3810.225198
+      },
+      {
+        "line": 360,
+        "name": "exact source revisions and original SDK revisions are reauthenticated at Apply",
+        "duration_ms": 4855.058882
+      },
+      {
+        "line": 361,
+        "name": "original component authentication rejects spreads, duplicate attributes, incomplete JSX and local components",
+        "duration_ms": 2363.821615
+      },
+      {
+        "line": 362,
+        "name": "original factory keeps comments for value edits and declines structural changes in commented literals",
+        "duration_ms": 5088.04894
+      },
+      {
+        "line": 363,
+        "name": "required structured creation preserves original diagnostic multiplicity and restores source after a proposal",
+        "duration_ms": 6555.91577
+      },
+      {
+        "line": 364,
+        "name": "the same original service restores exact source and revision after proposal-analysis failure",
+        "duration_ms": 2218.20048
+      },
+      {
+        "line": 365,
+        "name": "structured enumeration is opt-in, does not collect bindings and never evaluates the authored source",
+        "duration_ms": 1682.235691
+      },
+      {
+        "line": 366,
+        "name": "explicit esm native command module executes a real CLI and retains complete binary streams",
+        "duration_ms": 576.487282
+      },
+      {
+        "line": 367,
+        "name": "explicit commonjs native command module executes a real CLI and retains complete binary streams",
+        "duration_ms": 595.415179
+      },
+      {
+        "line": 368,
+        "name": "an unattached context never fabricates an execution, PID or successful empty output",
+        "duration_ms": 1.056236
+      },
+      {
+        "line": 369,
+        "name": "actual persistent MCP Worker can inspect the module but cannot inherit a chat command owner",
+        "duration_ms": 46.513132
+      },
+      {
+        "line": 370,
+        "name": "Apple API esm transport keeps simultaneous owners and native error receipts distinct",
+        "duration_ms": 238.497921
+      },
+      {
+        "line": 371,
+        "name": "Apple API commonjs transport keeps simultaneous owners and native error receipts distinct",
+        "duration_ms": 241.234112
+      },
+      {
+        "line": 372,
+        "name": "Apple transport validates payloads and never invents an unattached native result",
+        "duration_ms": 1.177634
+      },
+      {
+        "line": 373,
+        "name": "Apple wire rejects nonfinite values before enqueue so invalid schedules cannot become immediate",
+        "duration_ms": 0.565249
+      },
+      {
+        "line": 374,
+        "name": "workspace esm uses owned command ports and preserves an acknowledged result after receipt failure",
+        "duration_ms": 182.795952
+      },
+      {
+        "line": 375,
+        "name": "workspace commonjs uses owned command ports and preserves an acknowledged result after receipt failure",
+        "duration_ms": 125.423827
+      },
+      {
+        "line": 376,
+        "name": "workspace rejects lossy JSON and has no ambient owner outside an original execution",
+        "duration_ms": 0.495356
+      },
+      {
+        "line": 377,
+        "name": "network diagnostics preserve bounded cyclic AggregateError cause codes",
+        "duration_ms": 1.478186
+      },
+      {
+        "line": 378,
+        "name": "the HTTPS diagnostic never disables TLS or accepts credential-bearing echo URLs",
+        "duration_ms": 0.98908
+      },
+      {
+        "line": 379,
+        "name": "real TLS handshake failures remain failures for both fetch and node:https GET/POST",
+        "duration_ms": 57.37461
+      },
+      {
+        "line": 380,
+        "name": "actual optional failure prunes its required ancestor and cyclic private deps, preserving required/shared builds and journals",
+        "duration_ms": 1533.067619
+      },
+      {
+        "line": 381,
+        "name": "required failures and forged optional flags cannot erase required packages",
+        "duration_ms": 1063.850391
+      },
+      {
+        "line": 382,
+        "name": "aborted optional work never becomes an optional success or omission",
+        "duration_ms": 30.411645
+      },
+      {
+        "line": 383,
+        "name": "malformed optional shell syntax is a real journaled build failure, while required syntax remains rejected",
+        "duration_ms": 1319.704555
+      },
+      {
+        "line": 384,
+        "name": "actual registry reify retries previously omitted hooks after an unrelated root version update",
+        "duration_ms": 912.631288
+      },
+      {
+        "line": 385,
+        "name": "actual Arborist tree plans dependency phases, root project phases and skips unchanged build products",
+        "duration_ms": 100.535448
+      },
+      {
+        "line": 386,
+        "name": "immutable package generations preserve old files, reject conflicting commits and retain published generations",
+        "duration_ms": 27.838144
+      },
+      {
+        "line": 387,
+        "name": "root aliases expose the same physical legacy and published generation without mutating reads",
+        "duration_ms": 19.405191
+      },
+      {
+        "line": 388,
+        "name": "competing commits through host root aliases preserve conflict rejection",
+        "duration_ms": 19.653568
+      },
+      {
+        "line": 389,
+        "name": "reading a missing legacy host does not create directories or introduce a missing-path error",
+        "duration_ms": 1.870861
+      },
+      {
+        "line": 390,
+        "name": "npm lifecycle environment retains user values and flattens RFC183 package metadata",
+        "duration_ms": 9.727362
+      },
+      {
+        "line": 391,
+        "name": "actual registry extraction and Arborist dependency hooks publish atomically and preserve unchanged builds",
+        "duration_ms": 1664.36633
+      },
+      {
+        "line": 392,
+        "name": "command-only package validation hashes actual entries without executing invented CLI arguments",
+        "duration_ms": 167.19091
+      },
+      {
+        "line": 393,
+        "name": "actual Worker loads import and require-only public roots from the staged package generation",
+        "duration_ms": 175.924231
+      },
+      {
+        "line": 394,
+        "name": "an actual root dependency failure is not hidden by CLI or require fallback",
+        "duration_ms": 91.191208
+      },
+      {
+        "line": 395,
+        "name": "subpath metadata does not pretend a nonexistent root was imported; invalid bin targets still fail",
+        "duration_ms": 80.963178
+      },
+      {
+        "line": 396,
+        "name": "source execution preserves explicit positional arguments through the original parser",
+        "duration_ms": 12.704454
+      },
+      {
+        "line": 397,
+        "name": "actual Yarn language preserves quoting, Unicode argv, environment and cwd across command adapters",
+        "duration_ms": 4.619004
+      },
+      {
+        "line": 398,
+        "name": "original multiline shell source retains file redirection and stdout-to-stderr duplication",
+        "duration_ms": 9.871223
+      },
+      {
+        "line": 399,
+        "name": "grammar newline boundaries preserve quoted text, comments, CRLF and continued commands",
+        "duration_ms": 6.991032
+      },
+      {
+        "line": 400,
+        "name": "real interpreter pipes stdin and redirects output while retaining exact failing exit status",
+        "duration_ms": 4.569521
+      },
+      {
+        "line": 401,
+        "name": "dynamic command names and command substitutions always reach adapters, never OS spawn",
+        "duration_ms": 6.009977
+      },
+      {
+        "line": 402,
+        "name": "globs, groups and logical short-circuiting use the actual parser/interpreter",
+        "duration_ms": 17.310193
+      },
+      {
+        "line": 403,
+        "name": "missing adapters fail truthfully and can be handled with shell control flow",
+        "duration_ms": 2.499926
+      },
+      {
+        "line": 404,
+        "name": "capability facts identify the actual Node process and its actual built-in namespace",
+        "duration_ms": 1.587441
+      },
+      {
+        "line": 405,
+        "name": "real parent Worker spools a >10MiB Unicode pipeline through actual CLI jobs without output loss",
+        "duration_ms": 1349.753426
+      },
+      {
+        "line": 406,
+        "name": "npm run uses actual pre/main/post CLI jobs, lifecycle environment and stops at real exit23",
+        "duration_ms": 1309.439802
+      },
+      {
+        "line": 407,
+        "name": "durable completion receipt is idempotent across lost/reordered acknowledgements and rejects conflicts",
+        "duration_ms": 12.888418
+      },
+      {
+        "line": 408,
+        "name": "parent cancellation remains pending until the actual linked-command receipt arrives",
+        "duration_ms": 415.409579
+      },
+      {
+        "line": 409,
+        "name": "actual journal write failure returns a failed in-memory status and retains partial output",
+        "duration_ms": 85.764952
+      },
+      {
+        "line": 410,
+        "name": "manifest compatibility uses the actual Node version, OS and architecture",
+        "duration_ms": 3.972875
+      },
+      {
+        "line": 411,
+        "name": "an iOS target is not substituted with Darwin and CPU constraints remain effective",
+        "duration_ms": 0.510645
+      },
+      {
+        "line": 412,
+        "name": "actual registry preview and global install use the running interpreter target",
+        "duration_ms": 167.924237
+      },
+      {
+        "line": 413,
+        "name": "MCP candidate selection uses the actual interpreter against supplied registry metadata",
+        "duration_ms": 5.167851
+      },
+      {
+        "line": 414,
+        "name": "actual global installation retains and executes a package beyond fifty thousand files",
+        "duration_ms": 22769.462673
+      },
+      {
+        "line": 415,
+        "name": "npm requirement observations preserve absent and unpublished paths without installing",
+        "duration_ms": 9.039156
+      },
+      {
+        "line": 423,
+        "name": "npm requirement observations follow the original isolated lifecycle without executing package code",
+        "duration_ms": 82.697041
+      },
+      {
+        "line": 424,
+        "name": "commonjs waits for an exported asynchronous network operation before worker teardown",
+        "duration_ms": 177.32368
+      },
+      {
+        "line": 425,
+        "name": "esm waits for an exported asynchronous network operation before worker teardown",
+        "duration_ms": 162.551416
+      },
+      {
+        "line": 426,
+        "name": "generic ESM execution captures Hebrew output and a structured value",
+        "duration_ms": 93.958004
+      },
+      {
+        "line": 427,
+        "name": "generic CommonJS execution returns module.exports",
+        "duration_ms": 94.031343
+      },
+      {
+        "line": 428,
+        "name": "TypeScript 6 compiler emits JavaScript and source maps",
+        "duration_ms": 79.74004
+      },
+      {
+        "line": 429,
+        "name": "execution output is capped without splitting the worker protocol",
+        "duration_ms": 91.749423
+      },
+      {
+        "line": 430,
+        "name": "UTF-8 output budgets never split Hebrew or emoji",
+        "duration_ms": 601.581905
+      },
+      {
+        "line": 431,
+        "name": "lifecycle planner preserves original portable shell source and rejects malformed syntax",
+        "duration_ms": 14.725814
+      },
+      {
+        "line": 432,
+        "name": "failed executions preserve aggregate HTTPS cause codes",
+        "duration_ms": 66.491378
+      },
+      {
+        "line": 433,
+        "name": "console errors preserve cyclic causes within the output budget",
+        "duration_ms": 60.196865
+      },
+      {
+        "line": 434,
+        "name": "actual compiler Worker accepts >10MiB durable source and retains full typed output/hash/reopen",
+        "duration_ms": 4714.104038
+      },
+      {
+        "line": 435,
+        "name": "actual project compiler preserves >128 argv values, emits files and reports locked compiler identity",
+        "duration_ms": 1312.281869
+      },
+      {
+        "line": 436,
+        "name": "compiler diagnostics are preserved with actual failing exit and no emitted JavaScript",
+        "duration_ms": 1296.283258
+      },
+      {
+        "line": 437,
+        "name": "virtual source does not replace an installed dependency with the same basename",
+        "duration_ms": 1315.204697
+      },
+      {
+        "line": 438,
+        "name": "actual compiler job cancellation retains entered Worker output and does not block another job",
+        "duration_ms": 394.31432
+      },
+      {
+        "line": 439,
+        "name": "warning tracing is scoped, reference counted and idempotent",
+        "duration_ms": 1.183024
+      },
+      {
+        "line": 440,
+        "name": "diagnostic execution retains the actual warning stack and worker identity",
+        "duration_ms": 69.081811
+      },
+      {
+        "line": 441,
+        "name": "named fs and fs/promises imports use the execution workspace",
+        "duration_ms": 89.481439
+      },
+      {
+        "line": 442,
+        "name": "relative copy and rename destinations plus native realpath stay in the execution workspace",
+        "duration_ms": 67.930338
+      }
+    ],
+    "sourceFilePins": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+        "bytes": 4207,
+        "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766",
+        "git": "f48db1573820738e91cb56c2ec035ff3ad7a01a1",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/archive-resources.test.mjs",
+        "bytes": 1757,
+        "sha256": "ef0caf9c8e714e3d943f0f14845c731f3a183c782bae055d9886a2b2a62b8712",
+        "git": "4e82dff44027038a0c3672bd58acc48cbbc6c961",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+        "bytes": 1726,
+        "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+        "git": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/compatibility.test.mjs",
+        "bytes": 16080,
+        "sha256": "f2abaa0927107ca4ed1761637077381967127c48ca4ae4613b83d21ab91e6cce",
+        "git": "f56c606244632a79670126519b59f5d42013f6ee",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-input.test.mjs",
+        "bytes": 14443,
+        "sha256": "36da4dac42aefe9c0d08e46d8146e848ed642c12618c0fb9aad4ebad4054affb",
+        "git": "cd8ae33f66b8f0b0c4aa4ebe04dc8149617a310c",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+        "bytes": 23830,
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+        "git": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+        "bytes": 1048,
+        "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5",
+        "git": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+        "bytes": 1549,
+        "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe",
+        "git": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+        "bytes": 16549,
+        "sha256": "ca82e0de42518863b2275fd613c3fc04bb78f049989d1c0787b1ed726697e9a2",
+        "git": "355e2bb0031b4147919db9bdedec5779ad0b3963",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-dependency-patches.test.mjs",
+        "bytes": 4424,
+        "sha256": "404fb0ad2f3fca8597e03aaa48b6d4ffc98938ec71774806baaf2bbe3118718a",
+        "git": "02f91f0c4cf6b8c6795c289b538cf00983818459",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+        "bytes": 7766,
+        "sha256": "d83cacb3e3ce67dbee05d44637067f78a32ef48c991698cdd603b4842ef94f02",
+        "git": "23318ad396b57f6d2733528df7ced62dfbef3c29",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host.test.mjs",
+        "bytes": 23804,
+        "sha256": "9ebc3c45ab85b11f66b3d31d6bf8fc92c40772a05b2035d3092b631f130ee42e",
+        "git": "9c73a5edc778fc7c1a95fc3e9098a715e7fd9c28",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/job-terminal-publication.test.mjs",
+        "bytes": 2407,
+        "sha256": "0b01e02fa3c3792e78ed0c8e79817176c62256e732c925438ec2340ffaa25acf",
+        "git": "706dd58c3923e59b8e69ce3df9e1dc16d8f56d5d",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+        "bytes": 17905,
+        "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+        "git": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+        "bytes": 11584,
+        "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+        "git": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-install-lifecycle.test.mjs",
+        "bytes": 4248,
+        "sha256": "2b9b60e58bb374daaa4650c9e3907545f13dea699139b0ec0fb117200cffe2e8",
+        "git": "8dd6c99c919df9e6fc67d260aaf1e400d1415c23",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-probe.test.mjs",
+        "bytes": 4881,
+        "sha256": "a3ebc3f8f39167dc48825a6c6c41bf41dcea071ffbe788d3c775828c90f50df2",
+        "git": "cfb9691bc9a0485b4162dc4832beef12f695776c",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-transport.test.mjs",
+        "bytes": 7580,
+        "sha256": "f3ea855dabb03883ae87db7a06acae4936a6be01a13e344bd1f974e762cf5b7b",
+        "git": "3d6efbcb2bc35cc11f799ff712f0e45b6fdf03f7",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-package-generations.test.mjs",
+        "bytes": 3499,
+        "sha256": "96ea36d1338f056e0bff77adef5c0bbd60cca586af5d37c3c87436eecdc341dc",
+        "git": "edd9daef6870c54337e70cf99e426ae3cd93852b",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+        "bytes": 17504,
+        "sha256": "b8f86abaa554036ee22b12cbd25f0b61fad536432b98d9ad583dc3bc455c9cda",
+        "git": "58b839646c4da7b7745d1297d16a767bd89faa64",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+        "bytes": 50847,
+        "sha256": "f700bc79bdd11d6464f2180446cf88842141955b03077c8474d898a1f0d12f24",
+        "git": "dcd2318b8775df2855bb3e1eb58946f794019c23",
+        "unchangedFromParent": false
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+        "bytes": 11514,
+        "sha256": "40c24d0e5ca1e2f2236f8e9ec722ccfd39830a2cae6c5b18327b9ea0e0f4ad0c",
+        "git": "af6a771c9ef092f68d433a18bde37596c7d21564",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+        "bytes": 27580,
+        "sha256": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f",
+        "git": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-sdk-resolution.test.mjs",
+        "bytes": 9062,
+        "sha256": "5feff98ed62727330f2a64abedff0d4a3af9f71d5a8b1f7c8e39396c90e7d65f",
+        "git": "dc0526867889fc7a5a0e69aa526f5b00bd15cd22",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+        "bytes": 17424,
+        "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1",
+        "git": "8350db153556decfa002d3008b1335e460152c61",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+        "bytes": 23543,
+        "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5",
+        "git": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+        "bytes": 19113,
+        "sha256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3",
+        "git": "9108ca9a61d0182cc8540670cee2b1660ad93d08",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+        "bytes": 20955,
+        "sha256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee",
+        "git": "00fec37799276caf12fd742349ff60f37712ab9b",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+        "bytes": 22547,
+        "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564",
+        "git": "08f2c251ba3f5cfd2cf439b3564de617bfe0c850",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/native-commands.test.mjs",
+        "bytes": 17520,
+        "sha256": "499815fe8fefeac546c6ef2b494f064ed7e9e5d388c5ebddf374a15b3f0524cd",
+        "git": "bcdcd3535f505be040a67c5b4f8302e35379d15f",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+        "bytes": 2160,
+        "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5",
+        "git": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/optional-lifecycle.test.mjs",
+        "bytes": 11245,
+        "sha256": "54d1ed12d8f044fda90e1ab5a81af5f7b33d306aa6c97a29479835912353f0b7",
+        "git": "a67a14b6940e8335e6106415fbd3ae876908802a",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-lifecycle.test.mjs",
+        "bytes": 16334,
+        "sha256": "c7d0fb58af6b07e61bfd235e01bdb9d11483254ed0601d4f9363b375c2e0f2f9",
+        "git": "4a8d94fafd3425a969c29b570edb7edd9d44c326",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-validation.test.mjs",
+        "bytes": 5143,
+        "sha256": "6cfec074c956d98500c6c840f83970d2ec6ee076e1abb9024701af2dc34dc2df",
+        "git": "4ae2d3c5e195cc11372081f082f3618e962ae470",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+        "bytes": 6081,
+        "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a",
+        "git": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-capabilities.test.mjs",
+        "bytes": 750,
+        "sha256": "2c8fd6849c15517c1af5eb347533a174ab76f4c2d7cd50bc6881f7a7aa51d0ae",
+        "git": "4c9b462446b60a02a4f322447212e27ae9aaff40",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-command-broker.test.mjs",
+        "bytes": 9794,
+        "sha256": "31d9ba300648b0c13c558d49e99956aa6f6dbde8b833327cad7501ef5778b383",
+        "git": "aed9b023af051eb9404841e3bfbc7efaaf3b1589",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-package-target.test.mjs",
+        "bytes": 11905,
+        "sha256": "4ec582aa39ccbcb236e5b225f007b84a02127544adbc92c4a3096a349e4f64e0",
+        "git": "a8c35ecc14ecb66baaeb01e6de3caad8f7649efb",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime.test.mjs",
+        "bytes": 9258,
+        "sha256": "cbd84f7ef1d192ec3ba171982f6597aafea72e7efa4be14f69e207b9dbfee320",
+        "git": "8e742f0b2a81c9bb1c5704511c59988600a2ab9d",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+        "bytes": 7594,
+        "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+        "git": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+        "bytes": 2148,
+        "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1",
+        "git": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+        "unchangedFromParent": true
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+        "bytes": 3020,
+        "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2",
+        "git": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+        "unchangedFromParent": true
+      }
+    ]
+  },
+  "environmentAndInputs": {
+    "actualProducerEnvironment": {
+      "versions": {
+        "node": "24.5.0",
+        "acorn": "8.15.0",
+        "ada": "3.2.6",
+        "amaro": "1.1.1",
+        "ares": "1.34.5",
+        "brotli": "1.1.0",
+        "cjs_module_lexer": "2.1.0",
+        "cldr": "47.0",
+        "icu": "77.1",
+        "llhttp": "9.3.0",
+        "modules": "137",
+        "napi": "10",
+        "nbytes": "0.1.1",
+        "ncrypto": "0.0.1",
+        "nghttp2": "1.66.0",
+        "openssl": "3.5.1",
+        "simdjson": "3.13.0",
+        "simdutf": "6.4.0",
+        "sqlite": "3.50.3",
+        "tz": "2025b",
+        "undici": "7.12.0",
+        "unicode": "16.0",
+        "uv": "1.51.0",
+        "uvwasi": "0.0.21",
+        "v8": "13.6.233.10-node.21",
+        "zlib": "1.3.1-470d3a2",
+        "zstd": "1.5.7"
+      },
+      "platform": "linux",
+      "arch": "x64",
+      "runId": "49390720287",
+      "runAttempt": "1",
+      "sourceCommit": "172c9d339346ecc449c67eee991ade0cd24f9f64"
+    },
+    "actualHostMetadata": {
+      "nodeVersion": "v24.5.0",
+      "archiveSha256": "5a519993da9f790363e914dbae469314abb03de08e5e520b7eb3adfc0edbd542",
+      "sourceInputsHash": "e8e8657e6933332567f3658bce18a462bd611a2b06f4f34cb584970dfbee74d8",
+      "jitlessArchiveSmoke": "passed",
+      "npmInstall": "npm ci --omit=dev --ignore-scripts --workspaces=false --no-audit --no-fund",
+      "tests": "passed"
+    },
+    "actualNode": "24.5.0",
+    "actualNPM": "11.5.1",
+    "recordedInputHashesRecomputed": {
+      "RuntimeDependencies.lock.json": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "Scripts/Runtime/prepare-runtime-host.sh": "d4328bba81ca1c117f3515d689b3b31b9eb484e65838799ac5b4f033a89cfb91"
+    },
+    "sourceCommitFileExact": true,
+    "sourceCheckoutInBothActualJobLogs": true
+  },
+  "actualArtifacts": [
+    {
+      "artifact": 16809366603,
+      "zipBytes": 15166,
+      "zipSHA256": "e8d5d6dfb37f522d68574590c2217e154d87e54aadced4126a72d67f64e4d42f",
+      "members": [
+        {
+          "name": "disk-usage.txt",
+          "bytes": 784,
+          "sha256": "5729234150456ce6dde49ae45dc701b64a97c6a6e5bc4abaf211767b8ae4e0bc",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "node-version.txt",
+          "bytes": 8,
+          "sha256": "2f30156cd7f9137514ea68d53554f583cf6541fd107dbc8ae8a19253379a735a",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "input-hashes.txt",
+          "bytes": 202,
+          "sha256": "8ad1d926a1308808b0a2e1a4ca674ce9964c47d0ccd852a433a5799c3c0c703a",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "npm-version.txt",
+          "bytes": 7,
+          "sha256": "de447ac4c8bf38f124eddc999aadf58b462d85c19d94fa6ba493249f9aaca53b",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "prepare-host.log",
+          "bytes": 41273,
+          "sha256": "3b6ef03b3ce79fcbfa7aac07121976243aca8468df6541354640eb55fd68e9be",
+          "localMatchesOriginalMember": true
+        }
+      ],
+      "actualJobUploadIDAndSizeMatch": true,
+      "originalAcquisitionRequests": 1,
+      "reviewerDownloads": 0
+    },
+    {
+      "artifact": 16809076850,
+      "zipBytes": 84587543,
+      "zipSHA256": "e68e428179d9dd7be2e77ab4592a916292bb73ca10ecc28f8b00fd06163fb433",
+      "members": [
+        {
+          "name": "RuntimeHostResources.zip",
+          "bytes": 84531002,
+          "sha256": "5a519993da9f790363e914dbae469314abb03de08e5e520b7eb3adfc0edbd542",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "host-metadata.json",
+          "bytes": 358,
+          "sha256": "2112c4b52b08f8ff42bec5f5c54b040b9841c11dda1d28911cc4678cf9007d30",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "producer-environment.json",
+          "bytes": 802,
+          "sha256": "afa95a02f992dd3472b9f97dc9b2b2a543155ce61b2567d6537ada1fdb49f55d",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "runtime-host.sha256",
+          "bytes": 91,
+          "sha256": "6987feed6ae4af5725bcdd8fadd83092ef8536a5d292e3d1c7064c4ca2ac93ed",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "source-commit.txt",
+          "bytes": 41,
+          "sha256": "a4bad631581e53a36cac7cfdb4431c4b141097c8bcceed4a432bcb388781403e",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "source-output.patch",
+          "bytes": 54115,
+          "sha256": "e63a94b513000a6148a1f7475de1a8e5e3a49e5fb5fa7b29d4190e9520ee611a",
+          "localMatchesOriginalMember": true
+        },
+        {
+          "name": "source-status.porcelain",
+          "bytes": 178,
+          "sha256": "aa4a15209d90c83f11d05ade9c719715ada2bf5e1eebe6d0e8e217b7dcd6b73e",
+          "localMatchesOriginalMember": true
+        }
+      ],
+      "actualJobUploadIDAndSizeMatch": true,
+      "originalAcquisitionRequests": 1,
+      "reviewerDownloads": 0
+    }
+  ],
+  "packedHost": {
+    "archiveSHA256": "5a519993da9f790363e914dbae469314abb03de08e5e520b7eb3adfc0edbd542",
+    "bytes": 84531002,
+    "authoring": {
+      "bytes": 99735,
+      "sha256": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815",
+      "git": "5370d2ed6845bc4d0cec6f4655e8423e241d51aa"
+    },
+    "authoringWholeBytesEqualPinnedTestedProduct": true,
+    "packageWholeBytesEqualPinnedSource": true,
+    "testFilesAbsentAfterOriginalPreparationRemovedThem": true,
+    "actualPackedPayloadJITlessSmoke": {
+      "passed": true,
+      "fetchImplementation": "node-fetch@3.3.2+native-web-api",
+      "webAssemblyAvailable": false,
+      "nonce": "8a2bd440-3793-47c7-a5ae-5de93b939b38",
+      "contracts": [
+        "GET",
+        "Request POST Unicode",
+        "redirect",
+        "HTTP error",
+        "ReadableStream",
+        "clone",
+        "gzip",
+        "multipart File",
+        "abort",
+        "HEAD",
+        "204"
+      ]
+    },
+    "smokeCommandVerifiedInPinnedOriginalPreparer": true
+  },
+  "planAndReuse": {
+    "actualPrecheckOutput": [
+      "Ran 13 tests in 0.021s",
+      "OK",
+      "Ran 22 tests in 0.127s",
+      "OK",
+      "✔ one tracked Worker owns 128 real UTF-8 descriptor read/close cycles (75.080636ms)",
+      "ℹ tests 1",
+      "ℹ pass 1",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ],
+    "actualExistingReleaseNotice": "Verified existing immutable release runtime-core-v1-c314b28a5a15c7c48fa9ad492e29e4fef3c8b4e235e6b7cd52703f458c86af95. Expensive jobs will be skipped unless force_rebuild is true.",
+    "hostOnly": true,
+    "openUIServicesOnly": false,
+    "publishRelease": false,
+    "reuseArtifactsRunID": "",
+    "freshHostPreparationObserved": true,
+    "hostArchiveReuseObserved": false,
+    "meaning": "Plan recognized an existing immutable native release. The actual Host job independently ran original installation/full suite and packed-payload smoke. This is not new native build/release acceptance."
+  },
+  "generatedDocs": {
+    "sourceStatusExactFourTrackedDocs": [
+      " M docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      " M docs/miniapp-sdk/extension-reachability.json",
+      " M docs/miniapp-sdk/extension-reachability.md",
+      " M docs/miniapp-sdk/source-inventory.json"
+    ],
+    "paths": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "before": {
+          "bytes": 151512,
+          "sha256": "4f587bcb654f920fa9fece60763a8135106b08a0adf31e3b50f248200b91838c",
+          "git": "82dacebffeb38f56f46260c02315785a6246cc3c"
+        },
+        "after": {
+          "bytes": 151520,
+          "sha256": "5182e0ca4a5ca898763f117b0e0e8433be3ab44b2a4e26ec4f296c21f23423dd",
+          "git": "b03ca084f2f607eb3e0e996a8c041ba908d95b77"
+        },
+        "packedAfterimageExact": true,
+        "forwardPatchExact": true,
+        "reversePatchExact": true,
+        "semanticBoundary": "Whole Markdown equal after replacing only the observed authoring/source-link line anchors and old/new source commit."
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "before": {
+          "bytes": 242863,
+          "sha256": "8968940bd51ec5101042a04e857c28cfa2054ddce5389669c9b653517b9a0f95",
+          "git": "457ebf146a3b751f1fa4ee3470b75460192942cc"
+        },
+        "after": {
+          "bytes": 242863,
+          "sha256": "3980068390c18f80c2685da5159b0a4932228c5738348be71eda9c90054fc519",
+          "git": "e119e4c96bf62dffc95fd4622d3d24b8898b66a9"
+        },
+        "packedAfterimageExact": true,
+        "forwardPatchExact": true,
+        "reversePatchExact": true,
+        "semanticBoundary": "Exact recursive key/list-shape identity; every changed scalar is an allowed source hash, source line or sourceCommit."
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "before": {
+          "bytes": 55811,
+          "sha256": "6c7345611d13abb55a8f3797451e3926eb5c72e36d08392a1ac48c3b3aba0733",
+          "git": "c7c6cb6eda577c577576cf5ba881d90f14068939"
+        },
+        "after": {
+          "bytes": 55811,
+          "sha256": "c1446f4232bd990a32f910babd72e851212f430d3cd9ece6ecdaf020501c0010",
+          "git": "497e4cab46e58ba209831d0d348f61b113dc417a"
+        },
+        "packedAfterimageExact": true,
+        "forwardPatchExact": true,
+        "reversePatchExact": true,
+        "semanticBoundary": "Whole Markdown equal after replacing only the observed authoring/source-link line anchors and old/new source commit."
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "before": {
+          "bytes": 604817,
+          "sha256": "08f90cc2f0dc0825f9fed8b5cc434413e6486013e22c9da24cd617c16ec0060d",
+          "git": "5ba4a81b55c609e89b68bbfb3ab8c51acda417d3"
+        },
+        "after": {
+          "bytes": 604825,
+          "sha256": "8d21246856792bbf31968c1eac195e184e8f801f4c4277568ec783b90ec550d0",
+          "git": "fd9ded856c2eef6997fa52a9d3760fe9b2b59083"
+        },
+        "packedAfterimageExact": true,
+        "forwardPatchExact": true,
+        "reversePatchExact": true,
+        "semanticBoundary": "Exact recursive key/list-shape identity; every changed scalar is an allowed source hash, source line or sourceCommit."
+      }
+    ],
+    "jsonScalarChanges": {
+      "docs/miniapp-sdk/extension-reachability.json": [
+        {
+          "path": "$/sdkSources/10/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/sourceCommit",
+          "before": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+          "after": "172c9d339346ecc449c67eee991ade0cd24f9f64"
+        },
+        {
+          "path": "$/sourceRefs/nativeSurfaceAuthoring/sha256",
+          "before": "05a265ca6c667171bb30cb0ff2ba6608820a56c95c61460ce9c99c9a03951951",
+          "after": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b"
+        },
+        {
+          "path": "$/sourceRefs/notificationHostDelegate/sha256",
+          "before": "c35de120b19cf611ae68dbf2422485fe9d6b1daa5a7284385535c767921f56cd",
+          "after": "f36fbed680c79d73c7bcadfceb9a626dac6f205ccbc79dc36a6ef3b1c1af1e26"
+        },
+        {
+          "path": "$/sourceRefs/projectTargets/line",
+          "before": 3347,
+          "after": 3357
+        },
+        {
+          "path": "$/sourceRefs/projectTargets/sha256",
+          "before": "9df8ddf4419df71b8eef31e29fa399b907324c025cfdb5c8ec6791187c9687d8",
+          "after": "d7c48f02c03042886b30f1b12d0aa15e7fef928c07454c332dc9806ffe89f822"
+        },
+        {
+          "path": "$/sourceRefs/shareReview/sha256",
+          "before": "de2ec54c55bad2233cf5e43150069f962641fe979e67545b14440f42c79148b2",
+          "after": "05819dfec8aa5e29ddea79e6727c3b1375aae59bdb45a123bcc406b21f01e296"
+        },
+        {
+          "path": "$/sourceRefs/shareSDKFacade/line",
+          "before": 222,
+          "after": 257
+        },
+        {
+          "path": "$/sourceRefs/shareSDKFacade/sha256",
+          "before": "1cc06db34d359a1dbe3923ad4ede2f50a31e96302b11fb3b33bc83b210ea4e4d",
+          "after": "5d37c0ec510f170abf4b0e1d862407d26a65ff70492a84966a2c507bc03c3b59"
+        }
+      ],
+      "docs/miniapp-sdk/source-inventory.json": [
+        {
+          "path": "$/manifests/1/fields/0/sources/0/line",
+          "before": 761,
+          "after": 812
+        },
+        {
+          "path": "$/manifests/1/fields/0/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/1/fields/13/sources/0/line",
+          "before": 763,
+          "after": 814
+        },
+        {
+          "path": "$/manifests/1/fields/13/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/2/fields/0/sources/0/line",
+          "before": 875,
+          "after": 937
+        },
+        {
+          "path": "$/manifests/2/fields/0/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/2/fields/9/sources/0/line",
+          "before": 872,
+          "after": 934
+        },
+        {
+          "path": "$/manifests/2/fields/9/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/2/fields/10/sources/0/line",
+          "before": 872,
+          "after": 934
+        },
+        {
+          "path": "$/manifests/2/fields/10/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/2/fields/11/sources/0/line",
+          "before": 872,
+          "after": 934
+        },
+        {
+          "path": "$/manifests/2/fields/11/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/1/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/2/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/3/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/4/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/5/sources/0/line",
+          "before": 560,
+          "after": 611
+        },
+        {
+          "path": "$/manifests/3/fields/5/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/6/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/7/sources/0/line",
+          "before": 993,
+          "after": 1055
+        },
+        {
+          "path": "$/manifests/3/fields/7/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/7/sources/1/line",
+          "before": 950,
+          "after": 1012
+        },
+        {
+          "path": "$/manifests/3/fields/7/sources/1/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/8/sources/0/line",
+          "before": 993,
+          "after": 1055
+        },
+        {
+          "path": "$/manifests/3/fields/8/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/8/sources/1/line",
+          "before": 950,
+          "after": 1012
+        },
+        {
+          "path": "$/manifests/3/fields/8/sources/1/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/9/sources/0/line",
+          "before": 993,
+          "after": 1055
+        },
+        {
+          "path": "$/manifests/3/fields/9/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/9/sources/1/line",
+          "before": 950,
+          "after": 1012
+        },
+        {
+          "path": "$/manifests/3/fields/9/sources/1/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/10/sources/0/line",
+          "before": 993,
+          "after": 1055
+        },
+        {
+          "path": "$/manifests/3/fields/10/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/10/sources/1/line",
+          "before": 950,
+          "after": 1012
+        },
+        {
+          "path": "$/manifests/3/fields/10/sources/1/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/11/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/12/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/13/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/3/fields/14/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/0/sources/0/line",
+          "before": 673,
+          "after": 724
+        },
+        {
+          "path": "$/manifests/4/fields/0/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/1/sources/0/line",
+          "before": 673,
+          "after": 724
+        },
+        {
+          "path": "$/manifests/4/fields/1/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/2/sources/0/line",
+          "before": 666,
+          "after": 717
+        },
+        {
+          "path": "$/manifests/4/fields/2/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/3/sources/0/line",
+          "before": 666,
+          "after": 717
+        },
+        {
+          "path": "$/manifests/4/fields/3/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/4/sources/0/line",
+          "before": 666,
+          "after": 717
+        },
+        {
+          "path": "$/manifests/4/fields/4/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/5/sources/0/line",
+          "before": 674,
+          "after": 725
+        },
+        {
+          "path": "$/manifests/4/fields/5/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/6/sources/0/line",
+          "before": 674,
+          "after": 725
+        },
+        {
+          "path": "$/manifests/4/fields/6/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/7/sources/0/line",
+          "before": 673,
+          "after": 724
+        },
+        {
+          "path": "$/manifests/4/fields/7/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/8/sources/0/line",
+          "before": 673,
+          "after": 724
+        },
+        {
+          "path": "$/manifests/4/fields/8/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/9/sources/0/line",
+          "before": 675,
+          "after": 726
+        },
+        {
+          "path": "$/manifests/4/fields/9/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/10/sources/0/line",
+          "before": 676,
+          "after": 727
+        },
+        {
+          "path": "$/manifests/4/fields/10/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/manifests/4/fields/11/sources/0/line",
+          "before": 665,
+          "after": 716
+        },
+        {
+          "path": "$/manifests/4/fields/11/sources/0/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        },
+        {
+          "path": "$/sourceCommit",
+          "before": "9308600a2b55ea5a11a40263f65e6ae44e751155",
+          "after": "172c9d339346ecc449c67eee991ade0cd24f9f64"
+        },
+        {
+          "path": "$/sources/10/sha256",
+          "before": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967",
+          "after": "03fbcfa033235dab7552e198c566053a4164e5ba75c3280bc1123523c4b71815"
+        }
+      ]
+    },
+    "changedSourceReferencesIndependentlyJoined": [
+      {
+        "index": 0,
+        "sha": "7e8fb1688ec568d49b27e76030eba5ac898c16ce",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "title": "ChavrusaShareInboxView.swift",
+        "bytes": 22388,
+        "sha256": "05819dfec8aa5e29ddea79e6727c3b1375aae59bdb45a123bcc406b21f01e296",
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "reference": "shareReview",
+        "line": 9,
+        "anchor": "struct ChavrusaShareInboxView",
+        "actualLine": "struct ChavrusaShareInboxView: View {",
+        "wholeHashAndAnchorExact": true
+      },
+      {
+        "index": 1,
+        "sha": "77161c5855c7699f01be76246ecc31f372874fdf",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+        "title": "HanlinNotificationApplicationDelegate.swift",
+        "bytes": 9234,
+        "sha256": "f36fbed680c79d73c7bcadfceb9a626dac6f205ccbc79dc36a6ef3b1c1af1e26",
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+        "reference": "notificationHostDelegate",
+        "line": 14,
+        "anchor": "public final class HanlinNotificationApplicationDelegate",
+        "actualLine": "public final class HanlinNotificationApplicationDelegate: NSObject, UIApplicationDelegate {",
+        "wholeHashAndAnchorExact": true
+      },
+      {
+        "index": 2,
+        "sha": "855b00bd8e49a92cb74afaa86a1171ccb4851c0c",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/AI_HLY.xcodeproj/project.pbxproj",
+        "title": "project.pbxproj",
+        "bytes": 293815,
+        "sha256": "d7c48f02c03042886b30f1b12d0aa15e7fef928c07454c332dc9806ffe89f822",
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "reference": "projectTargets",
+        "line": 3357,
+        "anchor": "/* Begin PBXNativeTarget section */",
+        "actualLine": "/* Begin PBXNativeTarget section */",
+        "wholeHashAndAnchorExact": true
+      },
+      {
+        "index": 3,
+        "sha": "ffdbf837e33e46326728f074abb1ddd1de04351f",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "title": "HanlinApplicationComponents.swift",
+        "bytes": 13398,
+        "sha256": "5d37c0ec510f170abf4b0e1d862407d26a65ff70492a84966a2c507bc03c3b59",
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        "reference": "shareSDKFacade",
+        "line": 257,
+        "anchor": "func prepareSharedDraft(",
+        "actualLine": "    func prepareSharedDraft(batchID: UUID, availableFileSlots: Int) async throws -> HanlinSharedDraft {",
+        "wholeHashAndAnchorExact": true
+      },
+      {
+        "reference": "nativeSurfaceAuthoring",
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "bytes": 29195,
+        "sha256": "c9941e4d9e487493fdf29c034b5d879d4dbdf76651f84d2fa209c8e27a54087b",
+        "git": "76593b5c5581706a9332093a7f8931dae4ba201a",
+        "line": 60,
+        "anchor": "## Confirmed native Snippet and interactive Share",
+        "packedOriginalSourceHashAndAnchorExact": true
+      }
+    ],
+    "baseBlobReferencesIndependentlyReadAtTestedHead": [
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "git": "82dacebffeb38f56f46260c02315785a6246cc3c",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/docs/miniapp-sdk/MANIFEST_REFERENCE.md"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "git": "457ebf146a3b751f1fa4ee3470b75460192942cc",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/docs/miniapp-sdk/extension-reachability.json"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "git": "c7c6cb6eda577c577576cf5ba881d90f14068939",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/docs/miniapp-sdk/extension-reachability.md"
+      },
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "git": "5ba4a81b55c609e89b68bbfb3ab8c51acda417d3",
+        "url": "https://github.com/davidpovarsky/hanlin-ai/blob/172c9d339346ecc449c67eee991ade0cd24f9f64/docs/miniapp-sdk/source-inventory.json"
+      }
+    ],
+    "wholeForwardAndReversePatchInMemoryExact": true,
+    "sourcePatchFileSetExact": true,
+    "newCapabilityOrPermissionGrant": false,
+    "schemaOrCatalogEntriesChanged": false,
+    "materialization": "Root may materialize only these exact four packed afterimages plus evidence in its own PR106 through fresh-head CAS. Keep product, fixture, workflow and dependency-lock bytes unchanged. Preserve generated sourceCommit172c as the actual tested source; do not regenerate to invent a new test result."
+  },
+  "inputEvidencePins": {
+    "HOST-ACCEPTANCE-DRAFT.json": {
+      "bytes": 61780,
+      "sha256": "b31c02fc674fddff89b2f015eee54fe7cfbe54da7d9e2596e79d68fceeba2786",
+      "git": "db4086876aa666227d77bc12bfc9552509611e15"
+    },
+    "GENERATED-DOCS-REVIEW.json": {
+      "bytes": 37767,
+      "sha256": "aa560e8800e844830af691c6761f4d275b61d8ded3b8225fc89dd478e879456f",
+      "git": "aa44ec1bc0b56aee332f08ae64fc83d477f53f17"
+    },
+    "host-job.log": {
+      "bytes": 83852,
+      "sha256": "6d7da10fdd68b7d0ea1c59648f12122635fb3cbd9c719457dfae39964c444adf",
+      "git": "7e922ac500f72fb1d1d0e41be510180eda8ed176"
+    },
+    "plan-job.log": {
+      "bytes": 29748,
+      "sha256": "22be555a8961bb55fe480eac79b0b09ead0cfeb79bb81a2c7353e475b531fa9e",
+      "git": "e6deb77c09cdbd2877035497c3b8d16429f854ff"
+    },
+    "artifact-16809366603/prepare-host.log": {
+      "bytes": 41273,
+      "sha256": "3b6ef03b3ce79fcbfa7aac07121976243aca8468df6541354640eb55fd68e9be",
+      "git": "2207e985da5cafd1bfb91b294928a19f81c600e4"
+    },
+    "artifact-16809076850/source-output.patch": {
+      "bytes": 54115,
+      "sha256": "e63a94b513000a6148a1f7475de1a8e5e3a49e5fb5fa7b29d4190e9520ee611a",
+      "git": "551555a79f5b0cab8e19a876f64518d0a3e2167d"
+    },
+    "artifact-16809076850/source-status.porcelain": {
+      "bytes": 178,
+      "sha256": "aa4a15209d90c83f11d05ade9c719715ada2bf5e1eebe6d0e8e217b7dcd6b73e",
+      "git": "0a1661cbf45ce072693efe4cd7d580486924c0d5"
+    }
+  },
+  "limits": [
+    "330 PASS plus one original SKIP; never331PASS.",
+    "The original42-file glob excludes *.integration.mjs; no unselected integration acceptance.",
+    "No old four-OpenUI/GCP pair acceptance transferred to this exact-head Host run.",
+    "Native Node/Python build, assembly and release jobs were skipped; no new native build, distribution or physical Apple acceptance.",
+    "Future product/workflow/dependency changes are outside this evidence; documentation-only intake does not certify unrelated source.",
+    "No private R5/Share source, factory, Session association, reader or Apple runtime acceptance is claimed."
+  ],
+  "operationsByReviewer": {
+    "artifactDownloads": 0,
+    "workflowPOSTs": 0,
+    "watchers": 0,
+    "productTestsRun": 0,
+    "nativeBuilds": 0,
+    "sourceGenerationRuns": 0,
+    "originalSourceMutations": 0,
+    "sourceBranchChanges": 0,
+    "publicImmutableSourceGETs": 8,
+    "existingArtifactReadsAndInMemoryVerificationOnly": true
+  }
+}
