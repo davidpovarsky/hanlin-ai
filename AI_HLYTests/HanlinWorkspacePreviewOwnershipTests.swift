@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UIKit
 @testable import AI_Hanlin
 
 /// Real original preview-file ownership. No workspace authority, registry or
@@ -63,6 +64,27 @@ struct HanlinWorkspacePreviewOwnershipTests {
         #expect(try manager.destinationOfSymbolicLink(atPath: directory.path) == other.path)
         #expect(try Data(contentsOf: otherFile) == independent)
         #expect(try Data(contentsOf: moved.appendingPathComponent(url.lastPathComponent)) == bytes)
+    }
+
+    @Test func nativeShareHandoffsRetainOnlyTheirOwnCleanupOwnersUntilCompletion() {
+        final class SyntheticOwner {}
+        var first: SyntheticOwner? = SyntheticOwner()
+        var second: SyntheticOwner? = SyntheticOwner()
+        weak let firstOwner = first
+        weak let secondOwner = second
+        // Synthetic text keeps this check independent of a file or recipient.
+        let firstController = ActivityViewController(activityItems: ["First fixture"], retainedOwner: first)
+            .makeActivityController()
+        let secondController = ActivityViewController(activityItems: ["Second fixture"], retainedOwner: second)
+            .makeActivityController()
+        first = nil
+        second = nil
+
+        #expect(firstOwner != nil && secondOwner != nil)
+        firstController.completionWithItemsHandler?(nil, false, nil, nil)
+        #expect(firstOwner == nil && secondOwner != nil)
+        secondController.completionWithItemsHandler?(nil, true, nil, nil)
+        #expect(secondOwner == nil)
     }
 
     private func makeCopy(_ bytes: Data) async throws -> HanlinWorkspacePreviewCopy {
