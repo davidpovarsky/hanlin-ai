@@ -26,6 +26,20 @@ struct HanlinPolishTests {
         #expect(try await receive([token, "data: [DONE]"]) == "corrected")
     }
 
+    @Test func partialReplacementCannotSurviveRefusalOrMalformedFrame() async throws {
+        for frame in [
+            #"data: {"choices":[{"delta":{"refusal":"declined"},"finish_reason":"stop"}]}"#,
+            #"data: {"choices":[{"delta":{"content":["missing"]}}]}"#,
+            #"data: {"choices":[{"delta":42}]}"#,
+            #"data: {"choices":[{"finish_reason":false}]}"#
+        ] {
+            await #expect(throws: URLError.self) { try await receive([token, frame, "data: [DONE]"]) }
+        }
+        let role = #"data: {"choices":[{"delta":{"role":"assistant","content":null},"finish_reason":null}]}"#
+        let end = #"data: {"choices":[{"delta":{"content":"!","refusal":null},"finish_reason":"stop"}]}"#
+        #expect(try await receive([role, token, end]) == "corrected!")
+    }
+
     @Test func cancellingConsumerTerminatesProducer() async {
         let (input, writer) = AsyncStream<String>.makeStream()
         let (events, signal) = AsyncStream<Bool>.makeStream()

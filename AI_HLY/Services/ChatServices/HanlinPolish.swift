@@ -75,11 +75,24 @@ enum HanlinPolish {
                             throw URLError(.cannotParseResponse)
                         }
                         guard let choice = choices.first else { continue }
-                        if let delta = choice["delta"] as? [String: Any], let text = delta["content"] as? String {
-                            continuation.yield(text)
+                        // A later stop or [DONE] cannot repair a missing fragment or a refusal.
+                        if let raw = choice["delta"], !(raw is NSNull) {
+                            guard let delta = raw as? [String: Any] else {
+                                throw URLError(.cannotParseResponse)
+                            }
+                            if let refusal = delta["refusal"], !(refusal is NSNull),
+                               (refusal as? String) != "" {
+                                throw URLError(.badServerResponse)
+                            }
+                            if let content = delta["content"], !(content is NSNull) {
+                                guard let text = content as? String else {
+                                    throw URLError(.cannotParseResponse)
+                                }
+                                continuation.yield(text)
+                            }
                         }
-                        if let reason = choice["finish_reason"] as? String {
-                            guard reason == "stop" else { throw URLError(.badServerResponse) }
+                        if let reason = choice["finish_reason"], !(reason is NSNull) {
+                            guard (reason as? String) == "stop" else { throw URLError(.badServerResponse) }
                             continuation.finish()
                             return
                         }
