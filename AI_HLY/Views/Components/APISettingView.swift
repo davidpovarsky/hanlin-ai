@@ -187,184 +187,74 @@ private struct EditKeyContent: View {
     }
 
     var body: some View {
-            Form {
-                Section {
-                    VStack(alignment: .center) {
-                        // 自定义供应商使用 defaultIcon
-                        if key.from == .custom {
-                            Image(hanlinAsset: "defaultIcon")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 50, height: 50)
-                                .padding()
-                        } else {
-                            Image(hanlinAsset: getCompanyIcon(for: key.company ?? "Unknown"))
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 50, height: 50)
-                                .padding()
-                        }
-
-                        Text("设置 \(getCompanyName(for: key)) API密钥，以启用该厂商的模型", bundle: HanlinLocalization.bundle)
-                            .font(HanlinTypography.footnote)
-                            .multilineTextAlignment(.center)
-
-                        // 自定义供应商不显示获取API密钥的链接
-                        if key.from != .custom {
-                            if let url = URL(string: key.help) {
-                            Link(String(format: String(localized: "🔗 点此获取 %@ API密钥", bundle: HanlinLocalization.bundle), getCompanyName(for: key)), destination: url)
-                                    .font(HanlinTypography.footnote)
-                                    .multilineTextAlignment(.center)
-                                    .padding(.bottom)
-                            } else {
-                                // 当 URL 无效时可以提供一个备用视图
-                                Text(String(localized: "建议进入其开放平台获取API密钥", bundle: HanlinLocalization.bundle))
-                                    .font(HanlinTypography.footnote)
-                                    .multilineTextAlignment(.center)
-                                    .padding(.bottom)
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .center)
-                }
-                Section(header: Text("API Key", bundle: HanlinLocalization.bundle)) {
-                    SecureField(String(localized: "请输入密钥", bundle: HanlinLocalization.bundle), text: Binding(
-                        get: { credentialDraft.text },
-                        set: { credentialDraft.replaceText($0); compactPublicationNeedsRetry = false }
-                    ))
-                    ProviderCredentialStorageNotice(canMigrate: credentialDraft.canMigrate(key)) {
-                        saveOrRetryCompactPublication(migrate: true)
-                    }
-                }
-                // 自定义供应商或LAN供应商显示请求地址设置
-                if key.company == "LAN" || key.from == .custom {
-                    Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle))) {
-                        Text(verbatim: String(localized: "例如：http://127.0.0.1:1234/v1/chat/completions", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption)
-                        TextField(String(localized: "请输入请求地址", bundle: HanlinLocalization.bundle), text: Binding(
-                            get: { key.requestURL ?? "" },
-                            set: { key.requestURL = $0; compactPublicationNeedsRetry = false }
-                        ))
-                        .keyboardType(.URL)
-                        .autocapitalization(.none)
-                        .autocorrectionDisabled()
-                    }
-                }
-                // 测试 API 按钮及状态显示（局域网模型和自定义供应商不显示）
-                if key.company != "LAN" && key.from != .custom {
-                    Section(header: Text(String(localized: "API 测试", bundle: HanlinLocalization.bundle))) {
-                        // 模型选择器（如果有可测试的模型）
-                        if !testableModels.isEmpty {
-                            Picker(String(localized: "测试模型", bundle: HanlinLocalization.bundle), selection: $selectedTestModelName) {
-                                ForEach(testableModels, id: \.name) { model in
-                                    Text(model.displayName ?? model.name ?? String(localized: "未知模型", bundle: HanlinLocalization.bundle))
-                                        .tag(model.name ?? "")
-                                }
-                            }
-                        }
-                        
-                        // 测试按钮
-                        HStack {
-                            Button(String(localized: "测试 API", bundle: HanlinLocalization.bundle)) {
-                                testAPI(for: key)
-                            }
-                            .disabled(isTesting || testableModels.isEmpty)
-                            Spacer()
-                            if isTesting {
-                                ProgressView()
-                            } else if let result = testResult {
-                                Text(result ? String(localized: "测试通过", bundle: HanlinLocalization.bundle) : String(localized: "测试失败", bundle: HanlinLocalization.bundle))
-                                    .foregroundColor(result ? .green : .red)
-                            } else if testableModels.isEmpty {
-                                Text(String(localized: "无可用模型", bundle: HanlinLocalization.bundle))
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                        if let errorMessage = testErrorMessage, !errorMessage.isEmpty {
-                            Text(errorMessage)
-                                .font(HanlinTypography.caption)
-                                .foregroundColor(.hanlinHLOrange)
-                        }
-                    }
-                }
-                if key.company == "DEEPSEEK" || key.company == "SILICONCLOUD" {
-                    // 余额查询及状态显示
-                    Section {
-                        HStack {
-                            Button(String(localized: "查询 API 余额", bundle: HanlinLocalization.bundle)) {
-                                queryBalance(for: key)
-                            }
-                            .disabled(isInquiring)
-                            Spacer()
-                            if isInquiring {
-                                ProgressView()
-                            } else if let result = inquiryResult {
-                                Text(result == -999 ? String(localized: "该厂商暂未支持", bundle: HanlinLocalization.bundle) : "¥\(result)")
-                                    .foregroundColor(result < 10 ? .red : .green)
-                            }
-                        }
-                    }
-                }
-                // 刷新模型列表按钮和已添加模型展示（仅对支持的厂商显示）
-                if shouldShowModelRefresh(for: key) {
-                    Section(header: Text(String(localized: "模型管理", bundle: HanlinLocalization.bundle))) {
-                        // 刷新模型列表按钮
-                        Button {
-                            showModelManagement = true
-                        } label: {
-                            HStack(spacing: 6) {
-                                Image(systemName: "arrow.triangle.2.circlepath")
-                                    .foregroundColor(.hanlinHLBluefont)
-                                Text(String(localized: "刷新模型列表", bundle: HanlinLocalization.bundle))
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                        .buttonStyle(PlainButtonStyle())
-                    }
-                }
-
-                Section {
-                    Text(String(localized: "⚠️ 注意：配置API后，厂商将自动开启，如需修改，可以在菜单中关闭厂商", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                }
+        HanlinProviderKeyEditor(
+            providerName: getCompanyName(for: key),
+            iconAssetName: key.from == .custom ? nil : getCompanyIcon(for: key.company ?? "Unknown"),
+            helpURL: key.from == .custom ? nil : URL(string: key.help),
+            credential: Binding(
+                get: { credentialDraft.text },
+                set: { credentialDraft.replaceText($0); compactPublicationNeedsRetry = false }
+            ),
+            requestURL: requestURLBinding,
+            apiTest: apiTest,
+            balanceInquiry: balanceInquiry,
+            canSave: credentialDraft.isReadyToSave,
+            needsPublicationRetry: compactPublicationNeedsRetry,
+            onCancel: { selectedKey = nil },
+            onSave: { saveOrRetryCompactPublication() },
+            onManageModels: shouldShowModelRefresh(for: key) ? { showModelManagement = true } : nil
+        ) {
+            ProviderCredentialStorageNotice(canMigrate: credentialDraft.canMigrate(key)) {
+                saveOrRetryCompactPublication(migrate: true)
             }
-            .navigationTitle(String(localized: "编辑密钥", bundle: HanlinLocalization.bundle))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(compactPublicationNeedsRetry ? String(localized: "Close", bundle: HanlinLocalization.bundle) : String(localized: "取消", bundle: HanlinLocalization.bundle)) {
-                        selectedKey = nil
-                    }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(compactPublicationNeedsRetry ? String(localized: "Retry extension update", bundle: HanlinLocalization.bundle) : String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                        saveOrRetryCompactPublication()
-                    }
-                    .disabled(!credentialDraft.isReadyToSave)
-                }
+        }
+        .credentialSaveAlert($credentialError)
+        .onAppear {
+            if credentialDraft.recordID != key.persistentModelID {
+                do { try credentialDraft.load(key) }
+                catch { credentialError = HanlinAppProviderCredentials.userMessage(for: error) }
             }
-            .credentialSaveAlert($credentialError)
-            .onAppear {
-                if credentialDraft.recordID != key.persistentModelID {
-                    do { try credentialDraft.load(key) }
-                    catch { credentialError = HanlinAppProviderCredentials.userMessage(for: error) }
-                }
+            testResult = nil
+            testErrorMessage = nil
+            if selectedTestModelName.isEmpty, let firstModel = testableModels.first {
+                selectedTestModelName = firstModel.name ?? ""
             }
-            .onAppear {
-                testResult = nil
-                testErrorMessage = nil
-                // 初始化选中的测试模型为第一个可用模型
-                if selectedTestModelName.isEmpty, let firstModel = testableModels.first {
-                    selectedTestModelName = firstModel.name ?? ""
-                }
-            }
-            .sheet(isPresented: $showModelManagement) {
-                ModelManagementView(apiKey: key, configurationOverride: .init(provider: key, credential: credentialDraft.text))
-            }
+        }
+        .sheet(isPresented: $showModelManagement) {
+            ModelManagementView(apiKey: key, configurationOverride: .init(provider: key, credential: credentialDraft.text))
+        }
     }
-    
+
+    private var requestURLBinding: Binding<String>? {
+        guard key.company == "LAN" || key.from == .custom else { return nil }
+        return Binding(
+            get: { key.requestURL ?? "" },
+            set: { key.requestURL = $0; compactPublicationNeedsRetry = false }
+        )
+    }
+
+    private var apiTest: HanlinProviderKeyEditor<ProviderCredentialStorageNotice>.APITest? {
+        guard key.company != "LAN", key.from != .custom else { return nil }
+        return .init(
+            models: testableModels.map { model in
+                .init(
+                    id: model.name,
+                    displayName: model.displayName ?? model.name ?? String(localized: "未知模型", bundle: HanlinLocalization.bundle)
+                )
+            },
+            selection: $selectedTestModelName,
+            isRunning: isTesting,
+            result: testResult,
+            message: testErrorMessage,
+            perform: { testAPI(for: key) }
+        )
+    }
+
+    private var balanceInquiry: HanlinProviderKeyEditor<ProviderCredentialStorageNotice>.BalanceInquiry? {
+        guard key.company == "DEEPSEEK" || key.company == "SILICONCLOUD" else { return nil }
+        return .init(isRunning: isInquiring, result: inquiryResult) { queryBalance(for: key) }
+    }
+
     private func saveOrRetryCompactPublication(migrate: Bool = false) {
         let publish = {
             try HanlinScriptingPlatformAIIntegration(modelContext: modelContext).publishCompactAgentConfig()
@@ -433,11 +323,22 @@ private struct EditKeyContent: View {
                 modelName: modelToTest
             )
             testResult = result.0
-            testErrorMessage = result.1
+            testErrorMessage = testHTTPStatus(from: result.1)
             isTesting = false
         }
     }
     
+    private func testHTTPStatus(from diagnostic: String?) -> String? {
+        // The original transport prefixes the HTTP status before the response
+        // body. Only display that status because providers can echo credentials.
+        guard let diagnostic,
+              let prefix = ["Request failed (HTTP ", "请求错误（HTTP "].first(where: diagnostic.hasPrefix)
+        else { return nil }
+        let digits = diagnostic.dropFirst(prefix.count).prefix(while: { $0.isASCII && $0.isNumber })
+        guard digits.count == 3, let code = Int(digits), (100...599).contains(code) else { return nil }
+        return "HTTP \(code)"
+    }
+
     /// 点击查询 API 余额时调用
     private func queryBalance(for key: APIKeys) {
         isInquiring = true
@@ -456,7 +357,6 @@ private struct EditKeyContent: View {
                     inquiryResult = -999
                 }
             } catch {
-                print("余额查询失败：\(error)")
                 inquiryResult = nil
             }
         }
