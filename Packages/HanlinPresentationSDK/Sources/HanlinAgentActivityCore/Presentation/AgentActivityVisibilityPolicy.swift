@@ -7,8 +7,27 @@ public enum AgentActivityVisibilityPolicy {
         "load_skill", "read_skill_resource", "tool_search", "read_tool_result", "report_progress"
     ]
 
-    public static func isInternalTool(_ name: String) -> Bool {
+    public static func isInternalTool(_ name: String, profile: ToolPresentationProfile? = nil) -> Bool {
         internalToolNames.contains(name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
+            || isBuiltInMemory(name, profile: profile)
+    }
+
+    private static func isBuiltInMemory(_ name: String, profile: ToolPresentationProfile?) -> Bool {
+        // Only the original legacy adapter owns this identity. External tools
+        // can share both the alias and the visual family.
+        guard let profile, profile.identity == "legacy.\(name)" else { return false }
+        switch (name, profile.canonicalExecutionPresentation?.familyID) {
+        case ("save_memory", .memorySave), ("retrieve_memory", .memoryRecall),
+             ("update_memory", .memoryUpdate): return true
+        default: return false
+        }
+    }
+
+    public static func hidesRoutineMemory(_ step: AgentActivityStep) -> Bool {
+        (step.kind == .toolCall || step.kind == .toolExecution)
+            && (step.status == .running || step.status == .completed)
+            && step.errorDescription == nil
+            && isBuiltInMemory(step.subtitle ?? "", profile: step.presentationProfile)
     }
 
     public static func showsActivity(kind: String, toolName: String?, hasIdentity: Bool) -> Bool {

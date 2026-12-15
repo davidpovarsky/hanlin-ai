@@ -37,6 +37,13 @@ public final class HanlinPromptEditorAnchor {
         }
     }
 
+    public func selection(in draft: String) -> NSRange? {
+        guard let editor, editor.markedTextRange == nil,
+              let shown = editor.text, shown.utf8.elementsEqual(draft.utf8),
+              Range(editor.selectedRange, in: draft) != nil else { return nil }
+        return editor.selectedRange
+    }
+
     public func inserting(_ content: String, into draft: String) -> (text: String, selection: NSRange)? {
         guard !content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         guard editor?.markedTextRange == nil else { return nil }

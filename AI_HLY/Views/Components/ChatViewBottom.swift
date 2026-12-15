@@ -327,6 +327,7 @@ struct ChatViewBottom: View {
     var onModelPopoverPresentationChange: (@MainActor (UUID, Bool) -> Void)? = nil
     /// Synchronous read from the same owner written by the message Binding.
     var readCurrentMessageState: (() -> NativeMultilineTextEditor.TextState?)? = nil
+    var validatePolishOwner: (() throws -> Void)? = nil
     /// The same draft consumed by send; choosing a capability never changes catalog settings.
     var capabilityDraft: HanlinComposerDraft? = nil
     var composerCapabilities: [HanlinComposerCapabilityDescriptor] = []
@@ -348,6 +349,7 @@ struct ChatViewBottom: View {
     @State private var canvasPresentation: HanlinCanvasPresentation?
     @State private var toolsManagementDestination: HanlinToolsManagementDestination?
     @State private var inputExpanded = false
+    @State private var polishRequest: HanlinPolish.Request?
     @State private var showModelMenuSheet = false
     @State private var voiceExpanded = false
     @State private var showImagePicker = false
@@ -496,6 +498,21 @@ struct ChatViewBottom: View {
                 model: presentation.model
             )
         }
+        .sheet(item: $polishRequest) { request in
+            PolishView(initialText: request.input) { replacement in
+                try validatePolishOwner?()
+                guard polishRequest?.id == request.id, !isResponding, !isWorkspaceObscured,
+                      let current = readCurrentMessageState?(),
+                      current.text.utf8.elementsEqual(request.text.utf8),
+                      let edit = request.edit(replacement, context: effectiveDockContextKey,
+                          owner: current.ownerID, revision: current.revision) else {
+                    throw HanlinComposerInputCommitError.replaced
+                }
+                polishRequest = nil
+                message = edit.text
+                capabilitySelectionRequest = .init(text: edit.text, range: edit.selection, ownerID: current.ownerID)
+            }
+        }
         .sheet(isPresented: $voiceExpanded) {
             VoiceInputView(message: $message, voiceExpanded: $voiceExpanded)
                 .presentationDetents([.medium, .large])
@@ -594,6 +611,7 @@ struct ChatViewBottom: View {
             }
         }
         .onChange(of: effectiveDockContextKey) { _, newKey in
+            polishRequest = nil
             documentPreview = nil
             showShareInbox = false
             shareDraftContext = nil
@@ -610,6 +628,7 @@ struct ChatViewBottom: View {
             popupCoordinator.closeAll()
         }
         .onChange(of: capabilityDraft?.snapshot.ownerID) { _, _ in
+            polishRequest = nil
             editingCapabilityID = nil
             capabilityQuery = nil
             capabilitySelectionRequest = nil
@@ -1778,6 +1797,14 @@ struct ChatViewBottom: View {
         return String(localized: key, bundle: HanlinLocalization.bundle, locale: thinkingLocale)
     }
 
+    private func beginPolish() {
+        guard !isResponding, !isWorkspaceObscured, polishRequest == nil,
+              let current = readCurrentMessageState?(),
+              let selection = promptEditor.selection(in: current.text) else { return }
+        polishRequest = .init(context: effectiveDockContextKey, owner: current.ownerID,
+                              revision: current.revision, text: current.text, selection: selection)
+    }
+
     private var composerExpandEditorControl: some View {
         Button {
             isFeedBack.toggle()
@@ -1792,6 +1819,13 @@ struct ChatViewBottom: View {
         .buttonStyle(.plain)
         .accessibilityLabel(inputExpanded ? String(localized: "Collapse", bundle: HanlinLocalization.bundle) : String(localized: "Expand Long Text Editor", bundle: HanlinLocalization.bundle))
         .accessibilityIdentifier("hanlin-composer-expand-editor")
+        .contextMenu {
+            Button(String(localized: "即时润色", bundle: HanlinLocalization.bundle),
+                   systemImage: "wand.and.stars", action: beginPolish)
+                .disabled(isResponding)
+                .accessibilityIdentifier("hanlin-composer-polish")
+        }
+        .accessibilityAction(named: Text("即时润色", bundle: HanlinLocalization.bundle), beginPolish)
         .hanlinFeedback(.impact, trigger: isFeedBack)
     }
 
@@ -2201,4 +2235,3 @@ struct ChatViewBottom: View {
         }
     }
 }
-

@@ -528,41 +528,31 @@ struct ChatBubbleView: View {
         }
     }
 
-    // MARK: 头部：头像 + 模型名
+    // MARK: 原始助手身份：仅保留真实代理头像
     @ViewBuilder
     private func assistantHeader() -> some View {
-        if splitMarker {
-            HStack(alignment: .center, spacing: 6) {
-                if modelIdentity == "model" {
-                    Image(hanlinAsset: getCompanyIcon(for: modelCompany))
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
-                } else {
-                    Image(systemName: modelIcon)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: size_24, height: size_24)
-                        .clipShape(Circle())
-                        .overlay(
-                            gradient(for: 0)
-                                .mask(
-                                    Image(systemName: modelIcon)
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(width: size_24, height: size_24)
-                                )
+        if splitMarker, modelIdentity == "agent" {
+            Image(systemName: modelIcon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: size_24, height: size_24)
+                .clipShape(Circle())
+                .overlay(
+                    gradient(for: 0)
+                        .mask(
+                            Image(systemName: modelIcon)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: size_24, height: size_24)
                         )
+                )
+                .accessibilityLabel(Text("Agent", tableName: "AgentProfiles",
+                    bundle: HanlinLocalization.bundle))
+                .accessibilityIdentifier("hanlin-assistant-agent-icon")
+                .padding(.top, 6)
+                .chatMessagePreviewSource { source, point in
+                    presentMessagePreview(from: source, at: point)
                 }
-                Text(HanlinModelDisplayName.messageLabel(model))
-                    .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
-            }
-            .padding(.top, 6)
-            .chatMessagePreviewSource { source, point in
-                presentMessagePreview(from: source, at: point)
-            }
         }
     }
 
@@ -576,6 +566,19 @@ struct ChatBubbleView: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .animation(.spring(response: 0.5, dampingFraction: 0.8),
                            value: images)
+            if text.isEmpty && !(splitMarker && modelIdentity == "agent") {
+                HanlinImageMessagePreviewButton { source, point in
+                    HanlinMessagePreviewPresenter.present(from: source, at: point,
+                        preferredWidth: effectiveContainerWidth - 32,
+                        style: .init(locale: previewLocale, layoutDirection: previewLayoutDirection,
+                            colorScheme: previewColorScheme, dynamicTypeSize: previewDynamicTypeSize),
+                        actions: messagePreviewActions) {
+                            ForEach(images.indices, id: \.self) { index in
+                                Image(uiImage: images[index]).resizable().scaledToFit()
+                            }
+                        }
+                }
+            }
         }
     }
 

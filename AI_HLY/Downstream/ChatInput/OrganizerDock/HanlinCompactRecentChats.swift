@@ -11,6 +11,7 @@ import HanlinLocalization
 
 import SwiftUI
 import SwiftData
+import HanlinChatUI
 
 @MainActor
 struct HanlinCompactRecentChats: View {
@@ -151,6 +152,9 @@ struct HanlinCompactRecentChats: View {
 struct HanlinRecentConversationRow: View {
     let record: ChatRecords
 
+    private var hasDraft: Bool { HanlinConversationHistory.hasSavedDraft(for: record) }
+    private var draftLabel: String { String(localized: "Draft", bundle: HanlinLocalization.bundle) }
+
     private var titleText: String {
         let raw = (record.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         return raw.isEmpty ? String(localized: "Untitled Chat", bundle: HanlinLocalization.bundle) : raw
@@ -186,11 +190,14 @@ struct HanlinRecentConversationRow: View {
                     .font(HanlinTypography.fixed(size: 11, weight: .semibold))
                     .foregroundStyle(Color.hanlinHLBluefont.opacity(0.75))
             }
+            HanlinConversationDraftIndicator(hasDraft: hasDraft, label: draftLabel)
+                .accessibilityHidden(true)
         }
         .frame(height: 54)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(titleText)
+        .accessibilityValue(Text(verbatim: hasDraft ? draftLabel : ""))
         .accessibilityIdentifier("hanlin-chat-row-\(record.name ?? "")")
     }
 }

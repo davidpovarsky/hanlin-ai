@@ -48,6 +48,30 @@ private struct HanlinMessagePreviewSource: ViewModifier {
     }
 }
 
+/// A separate anchor leaves the image's tap and context menu in control of the attachment.
+public struct HanlinImageMessagePreviewButton: View {
+    @State private var anchor = HanlinMessagePreviewAnchorReference()
+    private let action: @MainActor (UIView, CGPoint) -> Void
+
+    public init(action: @escaping @MainActor (UIView, CGPoint) -> Void) {
+        self.action = action
+    }
+
+    public var body: some View {
+        Button {
+            guard let view = anchor.view, view.window != nil else { return }
+            action(view, CGPoint(x: view.bounds.midX, y: view.bounds.midY))
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .background { HanlinMessagePreviewAnchor(reference: anchor) }
+        .accessibilityLabel(Text("Message actions", bundle: HanlinLocalization.bundle))
+        .accessibilityIdentifier("hanlin-image-message-actions")
+    }
+}
+
 public extension View {
     /// Apply only to a nonselectable header; text uses UITextView's own routing.
     func chatMessagePreviewSource(_ action: @escaping @MainActor (UIView, CGPoint) -> Void) -> some View {

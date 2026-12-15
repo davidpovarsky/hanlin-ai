@@ -225,8 +225,9 @@ func polishTextAPI(input: String,
     // 本地模型处理分支
     if apiKey.uppercased() == "LOCAL" || requestURL.uppercased() == "LOCAL" {
         return AsyncThrowingStream<String, Error> { continuation in
-            Task(priority: .userInitiated) {
+            let producer = Task(priority: .userInitiated) {
                 do {
+                    try Task.checkCancellation()
                     // 获取本地模型路径
                     guard let modelPath = getLocalModelPath(for: modelInfo.name ?? "Unknown") else {
                         throw NSError(domain: "LocalModelError", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到本地模型路径"])
@@ -245,6 +246,7 @@ func polishTextAPI(input: String,
                     
                     // 调用本地模型流式接口，传入翻译提示
                     await LocalLLMStreamingAdapter.consume(llm, prompt: optimizationPrompt) { delta in
+                            if Task.isCancelled { llm.stop(); return false }
                             accumulatedOutput += delta
                             // 输出本地模型返回的 token
                             continuation.yield(delta)
@@ -257,11 +259,13 @@ func polishTextAPI(input: String,
                             return true
                     }
                     
+                    try Task.checkCancellation()
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: error)
                 }
             }
+            continuation.onTermination = { _ in producer.cancel() }
         }
     }
     
@@ -313,31 +317,7 @@ func polishTextAPI(input: String,
         throw NSError(domain: "NetworkError", code: -1, userInfo: [NSLocalizedDescriptionKey: "请求错误: HTTP 状态码 \((response as? HTTPURLResponse)?.statusCode ?? -1)"])
     }
     
-    return AsyncThrowingStream<String, Error> { continuation in
-        Task {
-            do {
-                for try await line in result.lines {
-                    if line.hasPrefix("data: ") {
-                        let jsonString = line.replacingOccurrences(of: "data: ", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
-                        guard let jsonData = jsonString.data(using: .utf8),
-                              let jsonObject = try? JSONSerialization.jsonObject(with: jsonData, options: []) as? [String: Any],
-                              let choices = jsonObject["choices"] as? [[String: Any]],
-                              let delta = choices.first?["delta"] as? [String: Any],
-                              let token = delta["content"] as? String else {
-                            continue
-                        }
-                        continuation.yield(token)
-                        if choices.first?["finish_reason"] is String {
-                            break
-                        }
-                    }
-                }
-                continuation.finish()
-            } catch {
-                continuation.finish(throwing: error)
-            }
-        }
-    }
+    return HanlinPolish.stream(result.lines)
 }
 
 

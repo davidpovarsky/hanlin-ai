@@ -2,6 +2,7 @@ import Foundation
 
 public enum AgentActivityCompositionPolicy {
     public static func isVisibleActivity(_ step: AgentActivityStep) -> Bool {
+        if AgentActivityVisibilityPolicy.hidesRoutineMemory(step) { return false }
         if step.kind == .progress || step.kind == .planning {
             return AgentActivityTitleBuilder.semanticSummary(for: step) != nil
         }

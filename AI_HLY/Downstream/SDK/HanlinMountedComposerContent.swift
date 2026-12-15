@@ -61,6 +61,7 @@ struct HanlinMountedComposerContent: View {
             dockContextKey: endpoint.sessionID.uuidString,
             availableWorkspaceSize: availableWorkspaceSize,
             readCurrentMessageState: endpoint.readCurrentMessageState,
+            validatePolishOwner: endpoint.validateInputOwner,
             capabilityDraft: endpoint.capabilityDraft,
             composerCapabilities: HanlinComposerCapabilities.catalog(agentModels: capabilityModels)
         )

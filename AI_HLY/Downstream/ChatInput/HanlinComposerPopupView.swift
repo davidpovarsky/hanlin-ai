@@ -94,6 +94,7 @@ struct HanlinComposerGeneralActionsView: View {
     var enabledCapabilities: [HanlinDetachedCapability] = []
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Namespace private var zoomNamespace
 
     private let compactSize = CGSize(width: 318, height: 420)
@@ -212,6 +213,12 @@ struct HanlinComposerGeneralActionsView: View {
 
     // MARK: - Root Page
 
+    private var morphAttachmentLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 9))
+            : AnyLayout(HStackLayout(spacing: 9))
+    }
+
     /// The approved Morph home's hierarchy, backed by production actions.
     /// The older Organizer page below remains available to its own host; its
     /// prompt gallery, duplicated toggles and inner padding are not this page.
@@ -232,7 +239,7 @@ struct HanlinComposerGeneralActionsView: View {
             Text(String(localized: "Add Content", bundle: HanlinLocalization.bundle))
                 .font(HanlinTypography.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
-            HStack(spacing: 9) {
+            morphAttachmentLayout {
                 if !capability.isLocal {
                     attachmentTile(title: String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera.fill",
                                    identifier: "hanlin-general-camera", disabled: isResponding || selectedImages.count >= 5) {
@@ -843,7 +850,8 @@ struct HanlinComposerGeneralActionsView: View {
                                 HStack(spacing: 10) {
                                     Image(systemName: "text.quote")
                                         .foregroundStyle(accentColor)
-                                        .frame(width: 24, height: 24)
+                                        .fixedSize(horizontal: true, vertical: true)
+                                        .frame(minWidth: 24, minHeight: 24)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(item.presentation().name)
                                             .font(HanlinTypography.subheadline.weight(.medium))
@@ -1043,7 +1051,7 @@ struct HanlinComposerGeneralActionsView: View {
                 Text(title)
                     .font(HanlinTypography.subheadline.weight(.medium))
                     .foregroundStyle(disabled ? .secondary : .primary)
-                    .lineLimit(1)
+                    .lineLimit(embeddedInMorph && dynamicTypeSize.isAccessibilitySize ? nil : 1)
             }
             .frame(maxWidth: .infinity, minHeight: HanlinMorphStyle.attachmentMinimumHeight)
             .padding(.horizontal, 3)
