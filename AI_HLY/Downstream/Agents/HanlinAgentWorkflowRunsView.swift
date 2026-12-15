@@ -291,7 +291,9 @@ private struct HanlinWorkflowRunDetailView: View {
         }
         .sheet(isPresented: $intervening) {
             if let entry = center.entry(entryID) {
-                NavigationStack { HanlinWorkflowInterventionView(center: center, entry: entry) }
+                NavigationStack {
+                    HanlinWorkflowInterventionView(center: center, entry: entry).id(entry.id)
+                }
             }
         }
         .sheet(item: $copying) { review in
@@ -534,6 +536,60 @@ private struct HanlinWorkflowRecordedCopyView: View {
     }
 }
 
+struct HanlinWorkflowInterventionSubmissionState {
+    struct Request {
+        let id: UUID
+        let variables: [String: HanlinJSONValue]
+        let inputs: HanlinJSONValue?
+    }
+
+    private enum Phase {
+        case ready
+        case submitting(UUID)
+        case retired
+    }
+
+    private var phase = Phase.ready
+
+    var canSubmit: Bool {
+        if case .ready = phase { return true }
+        return false
+    }
+
+    mutating func admit(
+        variables: [String: HanlinJSONValue],
+        updatesInputs: Bool,
+        inputPatch: HanlinJSONValue?,
+        hasInvalidFields: Bool,
+        canRepairInputs: Bool
+    ) throws -> Request? {
+        guard canSubmit, !hasInvalidFields else { return nil }
+        if updatesInputs {
+            guard canRepairInputs, let inputPatch, case .object = inputPatch else {
+                throw HanlinHostError.staleContext
+            }
+        }
+        let request = Request(id: UUID(), variables: variables, inputs: updatesInputs ? inputPatch : nil)
+        phase = .submitting(request.id)
+        return request
+    }
+
+    func owns(_ request: Request) -> Bool {
+        guard case .submitting(let id) = phase else { return false }
+        return id == request.id
+    }
+
+    mutating func finish(_ request: Request, allowsRetry: Bool) -> Bool {
+        guard owns(request) else { return false }
+        phase = allowsRetry ? .ready : .retired
+        return true
+    }
+
+    mutating func retire() {
+        phase = .retired
+    }
+}
+
 @MainActor
 private struct HanlinWorkflowInterventionView: View {
     let center: HanlinWorkflowRunCenter
@@ -543,7 +599,7 @@ private struct HanlinWorkflowInterventionView: View {
     @State private var updatesInputs = false
     @State private var inputPatch: HanlinJSONValue? = .object([:])
     @State private var invalid: Set<String> = []
-    @State private var submitting = false
+    @State private var submission = HanlinWorkflowInterventionSubmissionState()
     @State private var error: String?
     private func text(_ key: String) -> String { HanlinWorkflowRunText.value(key) }
 
@@ -578,25 +634,48 @@ private struct HanlinWorkflowInterventionView: View {
         }
         .navigationTitle(text("workflow.run.intervene"))
         .navigationBarTitleDisplayMode(.inline)
+        .onDisappear { submission.retire() }
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button(text("workflow.run.dismiss")) { dismiss() } }
+            ToolbarItem(placement: .cancellationAction) {
+                Button(text("workflow.run.dismiss")) {
+                    submission.retire()
+                    dismiss()
+                }
+            }
             ToolbarItem(placement: .confirmationAction) {
-                Button(text("workflow.run.apply")) {
-                    submitting = true
-                    Task { @MainActor in
-                        defer { submitting = false }
-                        do {
-                            if updatesInputs {
-                                guard canRepairInputs, let inputPatch, case .object = inputPatch else {
-                                    throw HanlinHostError.staleContext
-                                }
-                            }
-                            try await center.control(.intervene, entry: entry, variables: patch,
-                                inputs: updatesInputs ? inputPatch : nil)
-                            patch = [:]; inputPatch = .object([:]); dismiss()
-                        } catch { self.error = error.localizedDescription }
-                    }
-                }.disabled(!invalid.isEmpty || submitting || (updatesInputs && !canRepairInputs))
+                Button(text("workflow.run.apply")) { apply() }
+                    .disabled(!invalid.isEmpty || !submission.canSubmit || (updatesInputs && !canRepairInputs))
+            }
+        }
+    }
+
+    private func apply() {
+        let request: HanlinWorkflowInterventionSubmissionState.Request
+        do {
+            guard let admitted = try submission.admit(
+                variables: patch, updatesInputs: updatesInputs, inputPatch: inputPatch,
+                hasInvalidFields: !invalid.isEmpty, canRepairInputs: updatesInputs && canRepairInputs
+            ) else { return }
+            request = admitted
+        } catch {
+            self.error = error.localizedDescription
+            return
+        }
+
+        Task { @MainActor in
+            guard submission.owns(request) else { return }
+            do {
+                if request.inputs != nil, !canRepairInputs {
+                    throw HanlinHostError.staleContext
+                }
+                try await center.control(.intervene, entry: entry, variables: request.variables, inputs: request.inputs)
+                guard submission.finish(request, allowsRetry: false) else { return }
+                patch = [:]
+                inputPatch = .object([:])
+                dismiss()
+            } catch {
+                guard submission.finish(request, allowsRetry: true) else { return }
+                self.error = error.localizedDescription
             }
         }
     }
