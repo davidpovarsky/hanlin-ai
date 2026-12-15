@@ -467,7 +467,9 @@ private struct SkillCenterSkillRow: View {
                 ProgressView().controlSize(.mini)
                     .accessibilityLabel(SkillL10n.string("Check compatibility"))
             }
-            Toggle(hanlin: "", isOn: Binding(get: { isEnabled }, set: setEnabled))
+            Toggle(hanlin: "", isOn: Binding(get: { isEnabled }, set: { newValue in
+                setEnabled(newValue)
+            }))
                 .labelsHidden()
                 .accessibilityLabel(SkillL10n.string("Enabled") + " · " + descriptor.composerDisplayTitle)
                 .accessibilityIdentifier("hanlin-skill-center-toggle-\(skillID.rawValue)")
