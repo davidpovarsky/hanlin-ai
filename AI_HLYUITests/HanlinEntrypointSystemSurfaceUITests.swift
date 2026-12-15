@@ -1003,7 +1003,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             record["addWidgetTappedAt"] = widgetStateTimestamp()
             record["unboundPlacementCreated"] = true
             if springboard.buttons["Done"].firstMatch.exists { try tap(springboard.buttons["Done"].firstMatch, "Finish the actual placement.") }
-            let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Choose a widget instance"))
+            let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Set Up Widget"))
             try require(wait(25) { self.widgetFamilyVisible(placeholders).count == 1 },
                         "The new configuration placeholder is missing or ambiguous.")
             let placeholder = try XCTUnwrap(widgetFamilyVisible(placeholders).first)
@@ -1310,7 +1310,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             record["addWidgetTappedAt"] = widgetStateTimestamp()
             record["unboundPlacementCreated"] = true
             if springboard.buttons["Done"].firstMatch.exists { try tap(springboard.buttons["Done"].firstMatch, "Finish the actual Home Screen placement.") }
-            let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Choose a widget instance"))
+            let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Set Up Widget"))
             try require(wait(25) { self.widgetFamilyVisible(placeholders).count == 1 },
                         "The newly added, previously absent configuration placeholder is missing or ambiguous.")
             let placeholder = try XCTUnwrap(widgetFamilyVisible(placeholders).first)
@@ -1607,7 +1607,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
             record["addWidgetTappedAt"] = widgetStateTimestamp()
             record["unboundPlacementCreated"] = true
             if springboard.buttons["Done"].firstMatch.exists { try tap(springboard.buttons["Done"].firstMatch, "Finish the actual Home Screen placement.") }
-            let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Choose a widget instance"))
+            let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Set Up Widget"))
             try require(wait(25) { self.widgetFamilyVisible(placeholders).count == 1 },
                         "The newly added, previously absent configuration placeholder is missing or ambiguous.")
             let placeholder = try XCTUnwrap(widgetFamilyVisible(placeholders).first)
@@ -1908,7 +1908,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
     private func openWidgetFamilyGallery(sizeLabel: String) throws {
         let selectedIcon = try widgetHomeScreenIcon()
         _ = try XCTUnwrap(selectedIcon, "The installed MiniApps Home Screen icon is absent.")
-        let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Choose a widget instance"))
+        let placeholders = springboard.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Set Up Widget"))
         try require(widgetFamilyMarkerCount() == 0 && widgetFamilyVisible(placeholders).isEmpty,
                     "This placement page already has an unowned Matrix or placeholder; do not reuse or remove it.")
         record["prePlacement"] = ["visibleMatrixCount": 0, "visiblePlaceholderCount": 0,
@@ -2428,7 +2428,7 @@ final class HanlinEntrypointSystemSurfaceUITests: XCTestCase {
         try tap(add, "Place the requested medium widget using the real gallery.")
         if springboard.buttons["Done"].firstMatch.exists { springboard.buttons["Done"].firstMatch.tap() }
         let placeholder = springboard.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS %@", "Choose a widget instance")).firstMatch
+            NSPredicate(format: "label CONTAINS %@", "Set Up Widget")).firstMatch
         try require(placeholder.waitForExistence(timeout: bounded(25)),
                     "The new placed widget did not expose its original configuration placeholder.")
         placeholder.press(forDuration: 1.5)

@@ -73,12 +73,20 @@ public struct HanlinOriginalExpoWidgetEntry: TimelineEntry {
     public let original: WidgetsTimelineEntry?
     public let unavailableMessage: String?
     public let configuration: [String: HanlinValue]
+    fileprivate var setupFamily: WidgetFamily? = nil
+    fileprivate var setupMode: HanlinWidgetSetupView.Mode = .choose
     public init(date: Date = .now, original: WidgetsTimelineEntry? = nil, unavailableMessage: String? = nil,
                 configuration: [String: HanlinValue] = [:]) {
         self.date = date
         self.original = original
         self.unavailableMessage = unavailableMessage
         self.configuration = configuration
+    }
+
+    fileprivate init(setupFamily: WidgetFamily, mode: HanlinWidgetSetupView.Mode) {
+        self.init()
+        self.setupFamily = setupFamily
+        self.setupMode = mode
     }
 }
 
@@ -89,7 +97,7 @@ public struct HanlinOriginalExpoWidgetProvider: AppIntentTimelineProvider {
             let entry = HanlinExpoWidgetsIntegration.placeholder(named: name)
             return .init(date: entry.date, original: entry)
         }
-        return .init(unavailableMessage: String(localized: "Choose an Expo widget registered by a MiniApp.", bundle: HanlinLocalization.bundle))
+        return .init(setupFamily: context.family, mode: .install)
     }
     public func snapshot(for configuration: HanlinOriginalExpoWidgetConfiguration, in context: Context) async -> HanlinOriginalExpoWidgetEntry {
         let scheduled = await timeline(for: configuration, in: context)
@@ -97,8 +105,12 @@ public struct HanlinOriginalExpoWidgetProvider: AppIntentTimelineProvider {
             .init(unavailableMessage: String(localized: "This Expo widget has no timeline.", bundle: HanlinLocalization.bundle))
     }
     public func timeline(for configuration: HanlinOriginalExpoWidgetConfiguration, in context: Context) async -> Timeline<HanlinOriginalExpoWidgetEntry> {
-        guard let selected = configuration.widget,
-              HanlinExpoWidgetsIntegration.registeredWidgetNames().contains(selected.id) else {
+        let registered = HanlinExpoWidgetsIntegration.registeredWidgetNames()
+        guard let selected = configuration.widget else {
+            return Timeline(entries: [.init(setupFamily: context.family,
+                mode: registered.isEmpty ? .install : .choose)], policy: .never)
+        }
+        guard registered.contains(selected.id) else {
             return Timeline(entries: [.init(unavailableMessage: String(localized: "Choose a current Expo widget from this app.", bundle: HanlinLocalization.bundle))], policy: .never)
         }
         let values: [String: HanlinValue]
@@ -122,6 +134,9 @@ public struct HanlinOriginalExpoWidget: Widget {
             intent: HanlinOriginalExpoWidgetConfiguration.self, provider: HanlinOriginalExpoWidgetProvider()) { entry in
             if let original = entry.original {
                 WidgetsEntryView(entry: original, configuration: entry.configuration.mapValues { $0.toAny() })
+            } else if let family = entry.setupFamily {
+                HanlinWidgetSetupView(family: family, mode: entry.setupMode)
+                    .containerBackground(.background, for: .widget)
             } else {
                 Text(entry.unavailableMessage ?? String(localized: "Expo widget unavailable", bundle: HanlinLocalization.bundle))
                     .multilineTextAlignment(.center)

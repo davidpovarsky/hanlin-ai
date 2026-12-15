@@ -99,17 +99,21 @@ public struct HanlinWidgetEntry: TimelineEntry {
     public init(date: Date, presentation: HanlinPreparedWidget) {
         self.date = date; self.presentation = presentation
         self.unconfiguredFamily = nil
+        self.setupMode = .choose
     }
 
-    fileprivate init(date: Date, unconfiguredFamily: WidgetFamily) {
+    fileprivate init(date: Date, unconfiguredFamily: WidgetFamily,
+                     setupMode: HanlinWidgetSetupView.Mode = .choose) {
         self.date = date
         self.presentation = .failure("Choose a widget instance")
         self.unconfiguredFamily = unconfiguredFamily
+        self.setupMode = setupMode
     }
 
     public let date: Date
     public let presentation: HanlinPreparedWidget
     fileprivate let unconfiguredFamily: WidgetFamily?
+    fileprivate let setupMode: HanlinWidgetSetupView.Mode
 }
 public struct HanlinWidgetTimelineProvider: AppIntentTimelineProvider {
     public init() {}
@@ -121,7 +125,16 @@ public struct HanlinWidgetTimelineProvider: AppIntentTimelineProvider {
         return Timeline(entries: [entry], policy: .after(entry.date.addingTimeInterval(900)))
     }
     private func prepare(_ configuration: HanlinWidgetConfigurationIntent, family: WidgetFamily) async -> HanlinWidgetEntry {
-        guard let id = configuration.package?.id else { return .init(date: .now, unconfiguredFamily: family) }
+        guard let id = configuration.package?.id else {
+            do {
+                let snapshot = try HanlinScriptExtensionStore().load()
+                let available = snapshot?.selectableWidgetEntities() ?? []
+                return .init(date: .now, unconfiguredFamily: family,
+                             setupMode: available.isEmpty ? .install : .choose)
+            } catch {
+                return .init(date: .now, presentation: .failure("Widget storage failed"))
+            }
+        }
         let familyName: String
         switch family {
         case .systemSmall: familyName = "systemSmall"
@@ -184,33 +197,9 @@ public struct HanlinScriptingWidget: Widget {
 private struct HanlinWidgetEntryView: View {
     let entry: HanlinWidgetEntry
 
-    private var unconfiguredFamily: (identifier: String, name: LocalizedStringKey)? {
-        guard let family = entry.unconfiguredFamily else { return nil }
-        switch family {
-        case .systemSmall: return ("systemSmall", "Small")
-        case .systemMedium: return ("systemMedium", "Medium")
-        case .systemLarge: return ("systemLarge", "Large")
-        case .systemExtraLarge: return ("systemExtraLarge", "Extra Large")
-        case .systemExtraLargePortrait: return ("systemExtraLargePortrait", "Extra Large Portrait")
-        case .accessoryCircular: return ("accessoryCircular", "Circular")
-        case .accessoryRectangular: return ("accessoryRectangular", "Rectangular")
-        case .accessoryInline: return ("accessoryInline", "Inline")
-        default: return nil
-        }
-    }
-
     @ViewBuilder var body: some View {
-        if let family = unconfiguredFamily {
-            ContentUnavailableView {
-                Label(hanlin: "Hanlin Widget", systemImage: "exclamationmark.triangle")
-            } description: {
-                Text("Choose a widget instance", bundle: HanlinLocalization.bundle)
-                Text(family.name, bundle: HanlinLocalization.bundle)
-            } actions: {
-                EmptyView()
-            }
-            .accessibilityValue(Text(family.name, bundle: HanlinLocalization.bundle))
-            .accessibilityIdentifier("hanlin-widget-placeholder-family." + family.identifier)
+        if let family = entry.unconfiguredFamily {
+            HanlinWidgetSetupView(family: family, mode: entry.setupMode)
         } else {
             HanlinExtensionSnapshotView(presentation: entry.presentation, usesWidgetContainerBackground: true)
         }
