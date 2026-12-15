@@ -135,7 +135,7 @@ struct HanlinLocalCancellationTests {
         var secondStops = 0
         var firstCallback: (@Sendable (String?) -> Void)?
         let consumer = Task {
-            let first = canvasLocalStream(prompt: "first") {
+            let first = localToolTextStream(prompt: "first") {
                 LocalLLMStreamDriver(setUpdate: { firstCallback = $0 }, respond: { _ in
                     await withCheckedContinuation {
                         release = $0
@@ -161,7 +161,7 @@ struct HanlinLocalCancellationTests {
         watchdog.cancel()
         defer { release?.resume() }
         var secondCallback: (@Sendable (String?) -> Void)?
-        let second = canvasLocalStream(prompt: "second") {
+        let second = localToolTextStream(prompt: "second") {
             LocalLLMStreamDriver(setUpdate: { secondCallback = $0 }, respond: { prompt in
                 secondCallback?(prompt + " <b/> שלום<|im_")
                 secondCallback?("end|>discard")
@@ -181,7 +181,7 @@ struct HanlinLocalCancellationTests {
 
     @Test func canvasPreservesLiteralPartialMarkerAtEOF() async throws {
         var callback: (@Sendable (String?) -> Void)?
-        let stream = canvasLocalStream(prompt: "literal") {
+        let stream = localToolTextStream(prompt: "literal") {
             LocalLLMStreamDriver(setUpdate: { callback = $0 }, respond: { _ in
                 callback?("literal im_end <|im_")
             }, stop: { Issue.record("Stopped on literal text") })
@@ -189,5 +189,24 @@ struct HanlinLocalCancellationTests {
         var output = ""
         for try await chunk in stream { output += chunk }
         #expect(output == "literal im_end <|im_")
+    }
+
+    @Test func localToolsPreserveMarkupAndSuppressEveryChatMLBoundarySplit() async throws {
+        for marker in ["<|im_end|>", "<|im_start|>"] {
+            for offset in 0...marker.count {
+                var callback: (@Sendable (String?) -> Void)?
+                var stops = 0
+                let stream = localToolTextStream(prompt: "translate") {
+                    LocalLLMStreamDriver(setUpdate: { callback = $0 }, respond: { _ in
+                        callback?("שלום <br/> " + String(marker.prefix(offset)))
+                        callback?(String(marker.dropFirst(offset)) + "discard")
+                    }, stop: { stops += 1 })
+                }
+                var text = ""
+                for try await part in stream { text += part }
+                #expect(text == "שלום <br/> ")
+                #expect(stops == 1)
+            }
+        }
     }
 }

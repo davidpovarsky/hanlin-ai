@@ -100,6 +100,59 @@ enum LocalLLMStreamingAdapter {
 }
 
 
+@MainActor
+func makeLocalTextDriver(modelName: String, systemInfo: String, temperature: Float) throws -> LocalLLMStreamDriver {
+    guard let modelPath = getLocalModelPath(for: modelName) else {
+        throw NSError(domain: "LocalModelError", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到本地模型路径"])
+    }
+    guard let llm = LLM(from: URL(fileURLWithPath: modelPath), template: .chatML(systemInfo), temp: temperature) else {
+        throw NSError(domain: "LocalLLMInit", code: -1, userInfo: [NSLocalizedDescriptionKey: "本地 LLM 初始化失败"])
+    }
+    return LocalLLMStreamDriver(llm)
+}
+
+/// Local text tools and Canvas own one fresh driver per prompt. Only the
+/// adapter stops it and waits for its response to drain.
+@MainActor
+func localToolTextStream(
+    prompt: String,
+    makeDriver: @escaping @MainActor () throws -> LocalLLMStreamDriver
+) -> AsyncThrowingStream<String, Error> {
+    AsyncThrowingStream { continuation in
+        let producer = Task(priority: .userInitiated) { @MainActor in
+            do {
+                try Task.checkCancellation()
+                let driver = try makeDriver()
+                // Local replies may contain literal markup. Only strip complete ChatML
+                // boundaries, withholding possible partial markers until resolved.
+                let markers = ["<|im_end|>", "<|im_start|>"]
+                var pending = ""
+                await LocalLLMStreamingAdapter.consume(driver: driver, prompt: prompt) { delta in
+                    let text = pending + delta
+                    if let stop = markers.compactMap({ text.range(of: $0)?.lowerBound }).min() {
+                        if stop != text.startIndex { continuation.yield(String(text[..<stop])) }
+                        pending = ""
+                        return false
+                    }
+                    let overlap = markers.map { marker in
+                        (1..<marker.count).reversed().first { text.hasSuffix(marker.prefix($0)) } ?? 0
+                    }.max() ?? 0
+                    pending = String(text.suffix(overlap))
+                    let visible = text.dropLast(overlap)
+                    if !visible.isEmpty { continuation.yield(String(visible)) }
+                    return true
+                }
+                try Task.checkCancellation()
+                if !pending.isEmpty { continuation.yield(pending) }
+                continuation.finish()
+            } catch {
+                continuation.finish(throwing: error)
+            }
+        }
+        continuation.onTermination = { _ in producer.cancel() }
+    }
+}
+
 /// The original LocalLLM text/reasoning/stop-marker projection. Both application
 /// entrypoints use this same state machine; it grants no tool-call authority.
 struct HanlinLocalOutputProjection {
