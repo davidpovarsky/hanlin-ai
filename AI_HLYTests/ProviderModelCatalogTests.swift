@@ -178,6 +178,43 @@ extension ProviderModelCatalogTests {
     }
 
     @Test @MainActor
+    func localOutputPreservesAnswerAcrossPrefixChunkBoundaries() {
+        for marker in ["im_end", "im_start"] {
+            var stopped = HanlinLocalOutputProjection(supportsReasoning: false)
+            var output = ""
+            let started = stopped.consume("<|im_", onText: { output += $0 }, onReasoning: { _ in })
+            let continued = stopped.consume(String(marker.dropFirst(3)), onText: { output += $0 }, onReasoning: { _ in })
+            #expect(started)
+            #expect(!continued)
+            #expect(output.isEmpty)
+            #expect(stopped.finish() == nil)
+        }
+
+        for (input, expected) in [
+            ("<prefix/>שלום world", "שלום world"),
+            ("<prefix/>  answer", "  answer"),
+            ("1 < 2", "1 < 2"),
+            ("<b>שלום</b>", "<b>שלום</b>"),
+            ("<3", "<3"),
+            ("<prefix/>", "")
+        ] {
+            for split in 0...input.count {
+                var projection = HanlinLocalOutputProjection(supportsReasoning: false)
+                var output = ""
+                for chunk in [String(input.prefix(split)), String(input.dropFirst(split))] {
+                    let more = projection.consume(chunk, onText: { output += $0 },
+                                                  onReasoning: { _ in Issue.record("Unexpected reasoning") })
+                    #expect(more)
+                }
+                output += projection.finish() ?? ""
+                #expect(output == expected)
+                #expect(projection.finish() == nil)
+                #expect(projection.accumulatedOutput == input)
+            }
+        }
+    }
+
+    @Test @MainActor
     func localFileGenerationChangeDoesNotMasqueradeAsOriginalModel() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("hanlin-local-identity-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)

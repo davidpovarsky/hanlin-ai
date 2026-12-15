@@ -89,36 +89,44 @@ struct HanlinLocalOutputProjection {
             if accumulatedOutput.contains(reasoningFlag) {
                 isReasoning = false
                 let afterClose = accumulatedOutput.components(separatedBy: "</think>").last ?? ""
+                prefixStripped = !afterClose.isEmpty
                 onText(afterClose)
             }
+        } else if prefixStripped {
+            onText(delta)
         } else {
-            if !prefixStripped {
-                let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)
-                if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
+            // A callback can contain both a self-closing prefix and part of the
+            // answer. Only inspect a leading tag, never markup later in prose.
+            buffer += delta
+            let candidate = buffer.drop(while: { $0.isWhitespace })
+            if !candidate.isEmpty {
+                if candidate.first != "<" || candidate.dropFirst().first?.isWhitespace == true {
                     prefixStripped = true
-                    onText(delta)
-                } else {
-                    buffer += deltaContent
-                    if buffer.contains("/>") {
-                        prefixStripped = true
-                        buffer = ""
-                    }
+                    onText(buffer)
+                    buffer = ""
+                } else if let close = candidate.firstIndex(of: ">") {
+                    prefixStripped = true
+                    let answer = candidate[..<close].hasSuffix("/")
+                        ? String(candidate[candidate.index(after: close)...])
+                        : buffer
+                    if !answer.isEmpty { onText(answer) }
+                    buffer = ""
                 }
-            } else {
-                onText(delta)
             }
         }
-        
-        // 检测累积输出中是否出现停止标记
-        if accumulatedOutput.contains("im_end") {
-            // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
-            return false
-        }
-        if accumulatedOutput.contains("im_start") {
-            // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
+
+        if accumulatedOutput.contains("im_end") || accumulatedOutput.contains("im_start") {
+            // A split stop token must not become literal output at EOF.
+            buffer = ""
             return false
         }
         return true
+    }
+
+    /// An unterminated leading "<" can be literal text, e.g. "<3".
+    mutating func finish() -> String? {
+        defer { buffer = "" }
+        return buffer.isEmpty ? nil : buffer
     }
 }
 
@@ -212,5 +220,8 @@ final class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {
         if let failure { throw failure }
         try Task.checkCancellation()
         try requireCurrent()
+        if let tail = projection.finish() {
+            try onDelta(.text(tail))
+        }
     }
 }
