@@ -358,8 +358,12 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                       let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
                 return editor.firstResponder && editor.allSelected
             }, object: input)
-            XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 10), .completed,
-                           "UIKit must select the entire original draft before replacement.")
+            guard XCTWaiter.wait(for: [selected], timeout: 10) == .completed else {
+                capture("Native full selection unavailable")
+                attachRawRuntime(name: "Native selection before draft replacement")
+                XCTFail("UIKit must select the entire original draft before replacement.")
+                return
+            }
         }
         input.typeText(draft.isEmpty ? XCUIKeyboardKey.delete.rawValue : draft)
         let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
@@ -381,13 +385,33 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         // Next/More button can accidentally activate a composer control.
         let moreLabels = NSPredicate(format: "label IN %@", ["Show more items", "הצגת פריטים נוספים"])
         let nextPages = [app.menuItems.matching(moreLabels).firstMatch, app.buttons.matching(moreLabels).firstMatch]
+        let selectLabel = NSPredicate(format: "label IN %@", ["Select", "בחירה"])
+        let pasteLabel = NSPredicate(format: "label IN %@", ["Paste", "הדבקה"])
+        let selectWord = [app.menuItems.matching(selectLabel).firstMatch,
+                          app.buttons.matching(selectLabel).firstMatch]
+        let paste = [app.menuItems.matching(pasteLabel).firstMatch,
+                     app.buttons.matching(pasteLabel).firstMatch]
+        var openedWordSelection = false
         for _ in 0..<4 {
             if let action = actions.first(where: { $0.exists && $0.isHittable }) {
                 action.tap()
                 return true
             }
-            guard let next = nextPages.first(where: { $0.exists && $0.isHittable }) else { return false }
-            next.tap()
+            if let next = nextPages.first(where: { $0.exists && $0.isHittable }) {
+                next.tap()
+                continue
+            }
+            // At a caret, UIKit can show Select and Paste while intercepting
+            // Command-A. Ask the native edit menu to select a word first.
+            guard !openedWordSelection,
+                  paste.contains(where: { $0.exists && $0.isHittable }),
+                  let select = selectWord.first(where: { $0.exists && $0.isHittable }) else { return false }
+            openedWordSelection = true
+            select.tap()
+            let updated = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                (actions + nextPages).contains { $0.exists && $0.isHittable }
+            }, object: app)
+            guard XCTWaiter.wait(for: [updated], timeout: 3) == .completed else { return false }
         }
         return false
     }
