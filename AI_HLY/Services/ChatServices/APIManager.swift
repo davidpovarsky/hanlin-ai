@@ -1725,8 +1725,9 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                                    isObservation: Bool,
     ) async throws -> AsyncThrowingStream<StreamData, Error> {
         
+        let epoch = requestAdmissionEpoch
         return AsyncThrowingStream<StreamData, Error> { continuation in
-            Task(priority: .userInitiated) {
+            let producer = Task(priority: .userInitiated) {
                 var diagnosticsRoundID: UUID?
                 do {
                     let isChinese = currentLanguage.hasPrefix("zh")
@@ -1829,8 +1830,12 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         }
                         driver = LocalLLMStreamDriver(llm)
                     }
+                    try Task.checkCancellation()
+                    guard self.requestAdmissionEpoch == epoch, !self.isCancelled else { throw CancellationError() }
                     self.activeLocalLLMDriver = driver
-                    defer { self.activeLocalLLMDriver = nil }
+                    defer {
+                        if self.activeLocalLLMDriver === driver { self.activeLocalLLMDriver = nil }
+                    }
                     
                     // 输出状态：等待模型响应
                     continuation.yield(StreamData(operationalState: isChinese ? "等待模型响应" : "Waiting for model response"))
@@ -1838,11 +1843,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     var visibleOutput = ""
                     var projection = HanlinLocalOutputProjection(supportsReasoning: modelInfo.supportsReasoning)
                     await LocalLLMStreamingAdapter.consume(driver: driver, prompt: currentInput) { delta in
-                        if self.isCancelled {
-                            continuation.finish()
-                            self.isCancelled = false
-                            return false
-                        }
+                        guard self.requestAdmissionEpoch == epoch, self.activeLocalLLMDriver === driver,
+                              !self.isCancelled else { return false }
                         return projection.consume(
                             delta,
                             onText: {
@@ -1852,7 +1854,8 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                             onReasoning: { continuation.yield(StreamData(reasoning: $0)) }
                         )
                     }
-                    if !Task.isCancelled, !self.isCancelled,
+                    if self.requestAdmissionEpoch == epoch, self.activeLocalLLMDriver === driver,
+                       !Task.isCancelled, !self.isCancelled,
                        let tail = projection.finish(onReasoning: { continuation.yield(StreamData(reasoning: $0)) }) {
                         visibleOutput += tail
                         continuation.yield(StreamData(content: tail))
@@ -1887,6 +1890,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     
                 }
             }
+            continuation.onTermination = { _ in producer.cancel() }
         }
     }
     

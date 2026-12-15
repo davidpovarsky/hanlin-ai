@@ -2,10 +2,25 @@ import Foundation
 @preconcurrency import LLM
 
 @MainActor
-struct LocalLLMStreamDriver {
+final class LocalLLMStreamDriver {
     let setUpdate: (@escaping @Sendable (String?) -> Void) -> Void
     let respond: @MainActor (String) async -> Void
-    let stop: @MainActor () -> Void
+    private let stopGeneration: @MainActor () -> Void
+    private(set) var stopped = false
+    private var drained = false
+
+    // One driver per generation. Explicit owner stops, a rejected delta and
+    // task cancellation can race, but must reach LLM.stop() only once.
+    func stop() {
+        guard !stopped, !drained else { return }
+        stopped = true
+        stopGeneration()
+    }
+
+    fileprivate func finish() {
+        drained = true
+        setUpdate { _ in }
+    }
 
     init(_ llm: LLM) {
         self.setUpdate = { callback in
@@ -14,7 +29,7 @@ struct LocalLLMStreamDriver {
         self.respond = { prompt in
             await llm.respond(to: prompt)
         }
-        self.stop = {
+        self.stopGeneration = {
             llm.stop()
         }
     }
@@ -26,7 +41,7 @@ struct LocalLLMStreamDriver {
     ) {
         self.setUpdate = setUpdate
         self.respond = respond
-        self.stop = stop
+        self.stopGeneration = stop
     }
 }
 
@@ -47,6 +62,7 @@ enum LocalLLMStreamingAdapter {
         prompt: String,
         onDelta: (String) -> Bool
     ) async {
+        guard !Task.isCancelled, !driver.stopped else { return }
         let (stream, continuation) = AsyncStream.makeStream(of: String.self)
         driver.setUpdate { @Sendable delta in
             if let delta {
@@ -55,17 +71,31 @@ enum LocalLLMStreamingAdapter {
                 continuation.finish()
             }
         }
+        defer {
+            continuation.finish()
+            driver.finish()
+        }
 
         let generation = Task { @MainActor in
+            defer { continuation.finish() }
+            guard !Task.isCancelled, !driver.stopped else { return }
             await driver.respond(prompt)
-            continuation.finish()
         }
-        for await delta in stream where !onDelta(delta) {
-            driver.stop()
-            break
+        await withTaskCancellationHandler {
+            for await delta in stream {
+                guard !Task.isCancelled, !driver.stopped, onDelta(delta) else {
+                    driver.stop()
+                    break
+                }
+            }
+            if Task.isCancelled { driver.stop() }
+            // A stop request is not a drain. Await the original response even
+            // if the stream ended or the consumer was cancelled first.
+            await generation.value
+        } onCancel: {
+            generation.cancel()
+            Task { @MainActor in driver.stop() }
         }
-        await generation.value
-        driver.setUpdate { _ in }
     }
 }
 
@@ -219,34 +249,28 @@ final class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {
         defer { driver = nil }
         var projection = HanlinLocalOutputProjection(supportsReasoning: supportsReasoning)
         var failure: (any Error)?
-        await withTaskCancellationHandler {
-            await LocalLLMStreamingAdapter.consume(driver: current, prompt: request.input) { delta in
-                do {
-                    try Task.checkCancellation()
-                    try requireCurrent()
-                    var deliveryFailure: (any Error)?
-                    let keepGoing = projection.consume(delta,
-                        onText: { text in
-                            guard deliveryFailure == nil else { return }
-                            do { try onDelta(.text(text)) } catch { deliveryFailure = error }
-                        },
-                        onReasoning: { text in
-                            guard deliveryFailure == nil else { return }
-                            do { try onDelta(.reasoning(text)) } catch { deliveryFailure = error }
-                        })
-                    if let deliveryFailure { throw deliveryFailure }
-                    return keepGoing
-                } catch { failure = error; return false }
-            }
-        } onCancel: {
-            // stop is a request. The original consume still awaits respond;
-            // the session's providerDrain cannot complete before it returns.
-            Task { @MainActor in current.stop() }
+        await LocalLLMStreamingAdapter.consume(driver: current, prompt: request.input) { delta in
+            do {
+                try Task.checkCancellation()
+                try requireCurrent()
+                var deliveryFailure: (any Error)?
+                let keepGoing = projection.consume(delta,
+                    onText: { text in
+                        guard deliveryFailure == nil, !current.stopped, !Task.isCancelled else { return }
+                        do { try onDelta(.text(text)) } catch { deliveryFailure = error }
+                    },
+                    onReasoning: { text in
+                        guard deliveryFailure == nil, !current.stopped, !Task.isCancelled else { return }
+                        do { try onDelta(.reasoning(text)) } catch { deliveryFailure = error }
+                    })
+                if let deliveryFailure { throw deliveryFailure }
+                return keepGoing
+            } catch { failure = error; return false }
         }
         if let failure { throw failure }
         try Task.checkCancellation()
         try requireCurrent()
-        if let tail = try projection.finish(onReasoning: { try onDelta(.reasoning($0)) }) {
+        if !current.stopped, let tail = try projection.finish(onReasoning: { try onDelta(.reasoning($0)) }) {
             try onDelta(.text(tail))
         }
     }

@@ -56,8 +56,9 @@ func translateTextAPI(
     // 本地模型处理分支
     if apiKey.uppercased() == "LOCAL" || requestURL.uppercased() == "LOCAL" {
         return AsyncThrowingStream<String, Error> { continuation in
-            Task(priority: .userInitiated) {
+            let producer = Task(priority: .userInitiated) {
                 do {
+                    try Task.checkCancellation()
                     // 获取本地模型路径
                     guard let modelPath = getLocalModelPath(for: modelInfo.name ?? "Unknown") else {
                         throw NSError(domain: "LocalModelError", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到本地模型路径"])
@@ -82,17 +83,18 @@ func translateTextAPI(
                             
                             // 检测输出中是否出现停止标记，提前结束生成
                             if accumulatedOutput.contains("<|im_end|>") || accumulatedOutput.contains("<|im_start|>") {
-                                llm.stop()
                                 return false
                             }
                             return true
                     }
-                    
+
+                    try Task.checkCancellation()
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: error)
                 }
             }
+            continuation.onTermination = { _ in producer.cancel() }
         }
     }
     
@@ -246,14 +248,12 @@ func polishTextAPI(input: String,
                     
                     // 调用本地模型流式接口，传入翻译提示
                     await LocalLLMStreamingAdapter.consume(llm, prompt: optimizationPrompt) { delta in
-                            if Task.isCancelled { llm.stop(); return false }
                             accumulatedOutput += delta
                             // 输出本地模型返回的 token
                             continuation.yield(delta)
                             
                             // 检测输出中是否出现停止标记，提前结束生成
                             if accumulatedOutput.contains("<|im_end|>") || accumulatedOutput.contains("<|im_start|>") {
-                                llm.stop()
                                 return false
                             }
                             return true
@@ -355,8 +355,9 @@ func generateSummaryAPI(input: String,
     // 本地模型处理分支
     if apiKey.uppercased() == "LOCAL" || requestURL.uppercased() == "LOCAL" {
         return AsyncThrowingStream<String, Error> { continuation in
-            Task(priority: .userInitiated) {
+            let producer = Task(priority: .userInitiated) {
                 do {
+                    try Task.checkCancellation()
                     // 获取本地模型路径
                     guard let modelPath = getLocalModelPath(for: modelInfo.name ?? "Unknown") else {
                         throw NSError(domain: "LocalModelError", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到本地模型路径"])
@@ -381,17 +382,18 @@ func generateSummaryAPI(input: String,
                             
                             // 检测输出中是否出现停止标记，提前结束生成
                             if accumulatedOutput.contains("<|im_end|>") || accumulatedOutput.contains("<|im_start|>") {
-                                llm.stop()
                                 return false
                             }
                             return true
                     }
-                    
+
+                    try Task.checkCancellation()
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: error)
                 }
             }
+            continuation.onTermination = { _ in producer.cancel() }
         }
     }
     
