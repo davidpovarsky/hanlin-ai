@@ -1,5 +1,6 @@
 import HanlinLocalization
 import HanlinChatCore
+import HanlinChatUI
 import HanlinHostContracts
 //
 //  ModelsViewComponents.swift
@@ -15,7 +16,7 @@ import UniformTypeIdentifiers
 struct AddOnlineModelView: View {
     @Binding var isPresented: Bool
     @Environment(\.modelContext) private var context
-    
+
     @Query(filter: #Predicate<APIKeys> {
         $0.company != nil &&
         $0.company != "LOCAL" &&
@@ -23,312 +24,72 @@ struct AddOnlineModelView: View {
         $0.company != "HANLIN_OPEN" &&
         $0.isHidden == false
     })
-    var apiKeys: [APIKeys]
-    
-    @Query var allModels: [AllModels]
-    
-    @State private var name: String = ""
-    @State private var displayName: String = ""
-    @State private var icon: String = "airplane.circle"
-    @State private var price: Int16 = 0
-    @State private var isHidden: Bool = false
-    @State private var supportsTextGen: Bool = true
-    @State private var supportsMultimodal: Bool = false
-    @State private var supportsReasoning: Bool = false
-    @State private var supportsReasoningChange: Bool = false
-    @State private var supportsToolUse: Bool = false
-    @State private var supportsImageGen: Bool = false
-    @State private var selectedCompany: String = ""
-    @State private var showAlert = false
-    @State private var alertMessage = ""
-    @State private var showProbeSheet = false
+    private var apiKeys: [APIKeys]
+    @Query private var allModels: [AllModels]
     @State private var probeItems: [CapabilityProbeItem] = []
-    @State private var isProbing = false
-    
-    let availableIcons = getIconList()
-    
+
     var body: some View {
-        NavigationStack {
-            Form {
-                Section(header: Text(String(localized: "基本信息", bundle: HanlinLocalization.bundle))) {
-                    TextField(String(localized: "系统名称（用于API请求，参考官方API）", bundle: HanlinLocalization.bundle), text: $name)
-                    TextField(String(localized: "显示名称（自定义）", bundle: HanlinLocalization.bundle), text: $displayName)
-                    
-                    HStack(spacing: 10) {
-                        Image(systemName: "building.2")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-
-                        Picker(String(localized: "模型厂商", bundle: HanlinLocalization.bundle), selection: $selectedCompany) {
-                            ForEach(apiKeys, id: \.company) { apiKey in
-                                Text(getCompanyName(for: apiKey))
-                                    .tag(apiKey.company ?? "Unknown")
-                            }
-                        }
-                        .pickerStyle(.menu)
-                    }
-                }
-                
-                Section(header: Text(String(localized: "价格", bundle: HanlinLocalization.bundle))) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "yensign")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Picker(String(localized: "价格", bundle: HanlinLocalization.bundle), selection: $price) {
-                            Text(String(localized: "免费", bundle: HanlinLocalization.bundle)).tag(Int16(0))
-                            Text(String(localized: "廉价 (≤0.001/千tokens)", bundle: HanlinLocalization.bundle)).tag(Int16(1))
-                            Text(String(localized: "适中 (0.001-0.006/千tokens)", bundle: HanlinLocalization.bundle)).tag(Int16(2))
-                            Text(String(localized: "昂贵 (≥0.006/千tokens)", bundle: HanlinLocalization.bundle)).tag(Int16(3))
-                        }
-                        .pickerStyle(.menu)
-                    }
-                }
-                
-                Section(header: Text(String(localized: "功能支持", bundle: HanlinLocalization.bundle))) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "eye.slash")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Toggle(String(localized: "默认隐藏模型", bundle: HanlinLocalization.bundle), isOn: $isHidden)
-                    }
-                    
-                    // 自动模型能力探测按钮
-                    Button {
-                        Task {
-                            await startProbe()
-                        }
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "wand.and.stars")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 20, height: 20)
-                            Text(String(localized: "自动模型能力探测", bundle: HanlinLocalization.bundle))
-                            Spacer()
-                            if isProbing {
-                                ProgressView()
-                                    .scaleEffect(0.8)
-                            } else {
-                                Image(systemName: "chevron.right")
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                    }
-                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || selectedCompany.isEmpty || isProbing)
-                    
-                    Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.caption)
-                        .foregroundColor(.secondary)
-                    
-                    HStack(spacing: 10) {
-                        Image(systemName: "character")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Toggle(String(localized: "支持文本生成", bundle: HanlinLocalization.bundle), isOn: $supportsTextGen)
-                    }
-                    HStack(spacing: 10) {
-                        Image(systemName: "photo.on.rectangle.angled")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Toggle(String(localized: "支持视觉理解", bundle: HanlinLocalization.bundle), isOn: $supportsMultimodal)
-                    }
-                    HStack(spacing: 10) {
-                        Image(systemName: "atom")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Toggle(String(localized: "支持深度思考", bundle: HanlinLocalization.bundle), isOn: $supportsReasoning)
-                    }
-                    HStack(spacing: 10) {
-                        Image(systemName: "lightbulb")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Toggle(String(localized: "思考模式可控", bundle: HanlinLocalization.bundle), isOn: $supportsReasoningChange)
-                    }
-                    HStack(spacing: 10) {
-                        Image(systemName: "hammer")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Toggle(String(localized: "支持工具使用", bundle: HanlinLocalization.bundle), isOn: $supportsToolUse)
-                    }
-                    HStack(spacing: 10) {
-                        Image(systemName: "camera.aperture")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 20, height: 20)
-                            .foregroundColor(.hanlinHLBluefont)
-                        Toggle(String(localized: "图像生成模型", bundle: HanlinLocalization.bundle), isOn: $supportsImageGen)
-                    }
-                }
-                .tint(.hanlinHLBlue)
-            }
-            .navigationTitle(String(localized: "添加在线模型", bundle: HanlinLocalization.bundle))
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button(String(localized: "取消", bundle: HanlinLocalization.bundle)) {
-                        isPresented = false
-                    }
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                        saveModel()
-                    }
-                }
-            }
-            .alert(String(localized: "错误", bundle: HanlinLocalization.bundle), isPresented: $showAlert) {
-                Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) {}
-            } message: {
-                Text(alertMessage)
-            }
-            .sheet(isPresented: $showProbeSheet) {
-                CapabilityProbeSheet(
-                    items: probeItems,
-                    onClose: { showProbeSheet = false }
-                )
-            }
+        HanlinAddOnlineModelView(
+            isPresented: $isPresented,
+            providers: apiKeys.compactMap { key in
+                guard let identifier = key.company else { return nil }
+                return HanlinOnlineModelProvider(id: identifier, title: getCompanyName(for: key))
+            },
+            onSave: save,
+            onProbe: probe
+        ) { presentation in
+            CapabilityProbeSheet(items: probeItems, onClose: { presentation.wrappedValue = false })
         }
     }
-    
-    /// 获取当前最大 position 并 +1
-    private var nextPosition: Int {
-        return (allModels.map { $0.position ?? 999 }.max() ?? 0) + 1
-    }
-    
-    /// 开始自动探测
-    private func startProbe() async {
-        let baseName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !baseName.isEmpty, !selectedCompany.isEmpty else { return }
-        
-        // 初始化探测项
-        probeItems = ModelCapabilityProbeStep.allCases.map { step in
-            CapabilityProbeItem(step: step, status: .pending, message: nil)
-        }
-        
-        isProbing = true
-        showProbeSheet = true
-        
-        do {
-            let summary = try await ModelRefreshService.probeModelCapabilities(
-                modelId: baseName,
-                company: selectedCompany,
-                context: context
-            ) { step, status, message in
-                // 更新探测状态
-                Task { @MainActor in
-                    if let index = probeItems.firstIndex(where: { $0.step == step }) {
-                        probeItems[index].status = status
-                        probeItems[index].message = message
-                    }
-                }
-            }
-            
-            // 根据探测结果更新开关
-            await MainActor.run {
-                supportsTextGen = summary.capabilities.supportsTextGen
-                supportsMultimodal = summary.capabilities.supportsMultimodal
-                supportsReasoning = summary.capabilities.supportsReasoning
-                supportsReasoningChange = summary.capabilities.supportReasoningChange
-                supportsToolUse = summary.capabilities.supportsToolUse
-                supportsImageGen = summary.capabilities.supportsImageGen
-                isProbing = false
-            }
-        } catch {
-            await MainActor.run {
-                alertMessage = "探测失败: \(error.localizedDescription)"
-                showAlert = true
-                isProbing = false
-            }
-        }
-    }
-    
-    private func saveModel() {
-        // 清除前后空格
-        let baseName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let baseDisplayName = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
 
-        // 系统语言（简单检测，只识别前缀 "zh"）
-        let isChinese = Locale.current.language.languageCode?.identifier == "zh"
-
-        // 必填项校验
-        guard !baseName.isEmpty else {
-            alertMessage = isChinese ? "请填写系统名称！" : "Please enter the system name!"
-            showAlert = true
-            return
-        }
-
-        guard !baseDisplayName.isEmpty else {
-            alertMessage = isChinese ? "请填写显示名称！" : "Please enter the display name!"
-            showAlert = true
-            return
-        }
-
-        guard !selectedCompany.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            alertMessage = isChinese ? "请选择模型厂商！" : "Please select a model vendor!"
-            showAlert = true
-            return
-        }
-
-        // Keep the routing identifier unique; the display name is the user's label.
-        let uniqueUUID = UUID().uuidString
-        let trimmedName = baseName + "_repeat_\(uniqueUUID)"
-        let trimmedDisplayName = baseDisplayName
-        
-        // 设置厂商信息
-        let finalCompany: String = {
-            if selectedCompany.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                return apiKeys.first?.company ?? "Unknown"
-            }
-            return selectedCompany
-        }()
-        
-        let finalIdentity = "model"
-        
-        // 创建新模型
+    private func save(_ draft: HanlinOnlineModelDraft) throws {
+        let capabilities = draft.capabilities
         let newModel = AllModels(
-            name: trimmedName,
-            displayName: trimmedDisplayName,
-            identity: finalIdentity,
-            position: nextPosition,
-            company: finalCompany,
-            price: price,
-            isHidden: isHidden,
+            name: draft.modelID + "_repeat_\(UUID().uuidString)",
+            displayName: draft.displayName,
+            identity: "model",
+            position: (allModels.map { $0.position ?? 999 }.max() ?? 0) + 1,
+            company: draft.providerID,
+            price: draft.price,
+            isHidden: draft.isHidden,
             supportsSearch: true,
-            supportsTextGen: supportsTextGen,
-            supportsMultimodal: supportsMultimodal,
-            supportsReasoning: supportsReasoning,
-            supportReasoningChange: supportsReasoningChange,
-            supportsImageGen: supportsImageGen,
-            supportsToolUse: supportsToolUse,
+            supportsTextGen: capabilities.text,
+            supportsMultimodal: capabilities.imageInput,
+            supportsReasoning: capabilities.reasoning,
+            supportReasoningChange: capabilities.adjustableReasoning,
+            supportsImageGen: capabilities.imageGeneration,
+            supportsToolUse: capabilities.tools,
             systemProvision: false
         )
-        
         context.insert(newModel)
-        
         do {
             try context.save()
         } catch {
-            alertMessage = isChinese ? "保存失败: \(error.localizedDescription)" : "Failed to save: \(error.localizedDescription)"
-            showAlert = true
-            return
+            context.delete(newModel)
+            throw error
         }
-        
-        isPresented = false
+    }
+
+    private func probe(modelID: String, providerID: String) async throws -> HanlinOnlineModelCapabilities {
+        probeItems = ModelCapabilityProbeStep.allCases.map {
+            CapabilityProbeItem(step: $0, status: .pending, message: nil)
+        }
+        let result = try await ModelRefreshService.probeModelCapabilities(
+            modelId: modelID, company: providerID, context: context
+        ) { step, status, message in
+            Task { @MainActor in
+                guard let index = probeItems.firstIndex(where: { $0.step == step }) else { return }
+                probeItems[index].status = status
+                probeItems[index].message = message
+            }
+        }
+        let capabilities = result.capabilities
+        return .init(text: capabilities.supportsTextGen,
+                     imageInput: capabilities.supportsMultimodal,
+                     reasoning: capabilities.supportsReasoning,
+                     adjustableReasoning: capabilities.supportReasoningChange,
+                     tools: capabilities.supportsToolUse,
+                     imageGeneration: capabilities.supportsImageGen)
     }
 }
 
@@ -1319,13 +1080,7 @@ struct EditModelSheetView: View {
     private var autoFilling: Bool { promptAutofill.isRunning }
     private var autoFilled: Bool { promptAutofill.canUndo(for: promptAutofillSnapshot) }
 
-    // 功能支持状态
-    @State private var editedSupportsTextGen: Bool
-    @State private var editedSupportsMultimodal: Bool
-    @State private var editedSupportsReasoning: Bool
-    @State private var editedSupportsReasoningChange: Bool
-    @State private var editedSupportsToolUse: Bool
-    @State private var editedSupportsImageGen: Bool
+    @State private var editedCapabilities: HanlinOnlineModelCapabilities
 
     init(model: AllModels) {
         self.model = model
@@ -1338,35 +1093,29 @@ struct EditModelSheetView: View {
         _editedDisplayName = State(initialValue: HanlinModelDisplayName.clean(model.displayName ?? ""))
         _editedBriefDescription = State(initialValue: model.briefDescription ?? "")
         _editedCharacterDesign = State(initialValue: model.characterDesign ?? "")
-        _editedSupportsTextGen = State(initialValue: model.supportsTextGen)
-        _editedSupportsMultimodal = State(initialValue: model.supportsMultimodal)
-        _editedSupportsReasoning = State(initialValue: model.supportsReasoning)
-        _editedSupportsReasoningChange = State(initialValue: model.supportReasoningChange)
-        _editedSupportsToolUse = State(initialValue: model.supportsToolUse)
-        _editedSupportsImageGen = State(initialValue: model.supportsImageGen)
+        _editedCapabilities = State(initialValue: HanlinOnlineModelCapabilities(
+            text: model.supportsTextGen,
+            imageInput: model.supportsMultimodal,
+            reasoning: model.supportsReasoning,
+            adjustableReasoning: model.supportReasoningChange,
+            tools: model.supportsToolUse,
+            imageGeneration: model.supportsImageGen
+        ))
+    }
+
+    private var canEditModelCapabilities: Bool {
+        model.identity?.lowercased() == "model" && model.systemProvision == false && model.company != "LOCAL"
     }
 
     var body: some View {
         NavigationStack {
             Form {
-                // 名称编辑
-                Section(header: Text(model.identity == "agent" ? String(localized: "编辑智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "编辑模型名称", bundle: HanlinLocalization.bundle))) {
-                    TextField(model.identity == "agent" ? String(localized: "智能体名称", bundle: HanlinLocalization.bundle) : String(localized: "模型名称", bundle: HanlinLocalization.bundle), text: $editedDisplayName)
-                }
+                HanlinModelEditorFields(
+                    displayName: $editedDisplayName,
+                    isAgent: model.identity == "agent",
+                    capabilities: canEditModelCapabilities ? $editedCapabilities : nil
+                )
 
-                // 功能支持开关（模型专用）
-                if model.identity?.lowercased() == "model", model.systemProvision == false, model.company != "LOCAL" {
-                    Section(header: Text(String(localized: "功能支持", bundle: HanlinLocalization.bundle))) {
-                        Toggle(String(localized: "支持文本生成", bundle: HanlinLocalization.bundle), isOn: $editedSupportsTextGen).iconLabel("character")
-                        Toggle(String(localized: "支持视觉理解", bundle: HanlinLocalization.bundle), isOn: $editedSupportsMultimodal).iconLabel("photo.on.rectangle.angled")
-                        Toggle(String(localized: "支持深度思考", bundle: HanlinLocalization.bundle), isOn: $editedSupportsReasoning).iconLabel("atom")
-                        Toggle(String(localized: "思考模式可控", bundle: HanlinLocalization.bundle), isOn: $editedSupportsReasoningChange).iconLabel("lightbulb")
-                        Toggle(String(localized: "支持工具使用", bundle: HanlinLocalization.bundle), isOn: $editedSupportsToolUse).iconLabel("hammer")
-                        Toggle(String(localized: "图像生成模型", bundle: HanlinLocalization.bundle), isOn: $editedSupportsImageGen).iconLabel("camera.aperture")
-                    }
-                    .tint(.hanlinHLBlue)
-                }
-                
                 if showsPromptCacheSettings {
                     promptCacheSettingsSection
                 }
@@ -1556,12 +1305,12 @@ struct EditModelSheetView: View {
                         }
                         model.displayName = editedDisplayName
                         if model.identity == "model", model.company != "LOCAL" {
-                            model.supportsTextGen = editedSupportsTextGen
-                            model.supportsMultimodal = editedSupportsMultimodal
-                            model.supportsReasoning = editedSupportsReasoning
-                            model.supportReasoningChange = editedSupportsReasoningChange
-                            model.supportsToolUse = editedSupportsToolUse
-                            model.supportsImageGen = editedSupportsImageGen
+                            model.supportsTextGen = editedCapabilities.text
+                            model.supportsMultimodal = editedCapabilities.imageInput
+                            model.supportsReasoning = editedCapabilities.reasoning
+                            model.supportReasoningChange = editedCapabilities.adjustableReasoning
+                            model.supportsToolUse = editedCapabilities.tools
+                            model.supportsImageGen = editedCapabilities.imageGeneration
                         }
                         do {
                             try modelContext.save()
@@ -1692,7 +1441,7 @@ struct EditModelSheetView: View {
 
     private var showsPromptCacheSettings: Bool {
         guard model.identity?.lowercased() == "model" || isEditableCacheAgent else { return false }
-        let supportsText = isEditableCacheAgent ? cacheSettingsModel.supportsTextGen : editedSupportsTextGen
+        let supportsText = isEditableCacheAgent ? cacheSettingsModel.supportsTextGen : editedCapabilities.text
         // Keep a pending selection visible after a provider change so an
         // unsupported choice can be replaced with inheritance or preservation.
         return supportsText && (!availableCachePresets.isEmpty || explicitCacheSelection != nil)
@@ -1898,20 +1647,6 @@ struct EditModelSheetView: View {
             }
             .buttonStyle(.plain)
             .hanlinFeedback(.impact, trigger: isFeedBack)
-        }
-    }
-}
-
-// MARK: - Toggle Row Label 辅助扩展
-private extension View {
-    func iconLabel(_ systemName: String) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: systemName)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 20, height: 20)
-                .foregroundColor(.hanlinHLBluefont)
-            self
         }
     }
 }

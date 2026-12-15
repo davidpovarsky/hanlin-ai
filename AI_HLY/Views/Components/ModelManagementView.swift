@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinChatUI
 //
 //  ModelManagementView.swift
 //  AI_HLY
@@ -22,13 +23,11 @@ struct ModelManagementView: View {
     @State private var isLoading = false
     @State private var errorMessage: String?
     @State private var showError = false
-    @State private var searchText = ""
     @ScaledMetric(relativeTo: .body) private var size_30: CGFloat = 30
     @State private var showAPIKeyError = false
     @State private var apiKeyErrorMessage = ""
     @State private var showProbeSheet = false
     @State private var probeItems: [CapabilityProbeItem] = []
-    @State private var isAddedModelsExpanded = true  // 已添加模型折叠状态
 
     // 获取该厂商已添加的模型
     private var companyModels: [AllModels] {
@@ -36,34 +35,6 @@ struct ModelManagementView: View {
             model.company == apiKey.company &&
             model.identity?.lowercased() == "model"
         }
-    }
-
-    // 过滤后的 API 模型列表
-    private var filteredAPIModels: [APIModelResponse] {
-        if searchText.isEmpty {
-            return apiModels
-        }
-        return apiModels.filter { model in
-            model.id.localizedCaseInsensitiveContains(searchText)
-        }
-    }
-    
-    // 过滤后的已添加模型列表
-    private var filteredCompanyModels: [AllModels] {
-        if searchText.isEmpty {
-            return companyModels
-        }
-        return companyModels.filter { model in
-            let displayName = model.displayName ?? model.name ?? ""
-            let name = model.name ?? ""
-            return displayName.localizedCaseInsensitiveContains(searchText) ||
-                   name.localizedCaseInsensitiveContains(searchText)
-        }
-    }
-    
-    // 总模型数量（用于判断是否显示搜索栏）
-    private var totalModelCount: Int {
-        companyModels.count + apiModels.count
     }
 
     // 检查模型是否已添加
@@ -112,175 +83,51 @@ struct ModelManagementView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            VStack {
-                if isLoading {
-                    // 加载状态
-                    VStack(spacing: 20) {
-                        ProgressView()
-                            .scaleEffect(1.5)
-                        Text(String(localized: "正在获取模型列表...", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.headline)
-                            .foregroundColor(.secondary)
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else if apiModels.isEmpty {
-                    // 空状态
-                    VStack(spacing: 20) {
-                        Image(systemName: "list.bullet.rectangle")
-                            .font(HanlinTypography.fixed(size: 60))
-                            .foregroundColor(.secondary)
-                        Text(String(localized: "暂无可用模型", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.headline)
-                            .foregroundColor(.secondary)
-                        Button(String(localized: "刷新模型列表", bundle: HanlinLocalization.bundle)) {
-                            Task {
-                                await fetchModels()
-                            }
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.hanlinHLBlue)
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    // 模型列表
-                    List {
-                        Section(footer: Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle))) {
-                            Toggle(String(localized: "自动模型能力探测", bundle: HanlinLocalization.bundle), isOn: Binding(
-                                get: { apiKey.autoProbeCapabilities },
-                                set: { newValue in
-                                    apiKey.autoProbeCapabilities = newValue
-                                    saveChanges()
-                                }
-                            ))
-                            .tint(.hanlinHLBlue)
-                        }
-
-                        // 已添加的模型（支持折叠）
-                        if !filteredCompanyModels.isEmpty || (!searchText.isEmpty && !companyModels.isEmpty) {
-                            Section(header: 
-                                HStack {
-                                    Text("已添加的模型 (\(filteredCompanyModels.count))", bundle: HanlinLocalization.bundle)
-                                    Spacer()
-                                    Button {
-                                        withAnimation(.easeInOut(duration: 0.2)) {
-                                            isAddedModelsExpanded.toggle()
-                                        }
-                                    } label: {
-                                        Image(systemName: isAddedModelsExpanded ? "chevron.up" : "chevron.down")
-                                            .foregroundColor(.secondary)
-                                            .font(HanlinTypography.caption)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            ) {
-                                if isAddedModelsExpanded {
-                                    ForEach(filteredCompanyModels, id: \.id) { model in
-                                        ModelRowView(
-                                            model: model,
-                                            size_30: size_30,
-                                            highlightDisplayName: highlightDisplayName(for:),
-                                            priceText: priceText(for:),
-                                            priceColor: priceColor(for:),
-                                            hasValidAPIKey: hasValidAPIKey(for:),
-                                            saveChanges: { saveChanges() },
-                                            onDelete: {
-                                                removeModel(model)
-                                            },
-                                            showAPIKeyError: $showAPIKeyError,
-                                            errorMessage: $apiKeyErrorMessage
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        // 可添加的模型
-                        Section(header: Text("可用模型 (\(filteredAPIModels.count))", bundle: HanlinLocalization.bundle)) {
-                            ForEach(filteredAPIModels, id: \.id) { model in
-                                let providerName = (model.owned_by?.isEmpty == false)
-                                    ? model.owned_by ?? ""
-                                    : getCompanyName(for: apiKey)
-                                let iconName = apiKey.from == .custom
-                                    ? "defaultIcon"
-                                    : getCompanyIcon(for: apiKey.company ?? "Unknown")
-
-                                HStack(spacing: 12) {
-                                    Image(hanlinAsset: iconName)
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(width: size_30, height: size_30)
-
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        ScrollView(.horizontal, showsIndicators: false) {
-                                            Text(model.id)
-                                                .font(HanlinTypography.subheadline)
-                                        }
-                                        Text("提供者: \(providerName)", bundle: HanlinLocalization.bundle)
-                                            .font(HanlinTypography.caption)
-                                            .foregroundColor(.secondary)
-                                    }
-                                    Spacer()
-
-                                    if isModelAdded(model.id) {
-                                        // 已添加状态
-                                        HStack(spacing: 8) {
-                                            Image(systemName: "checkmark.circle.fill")
-                                                .foregroundColor(.green)
-                                            Button {
-                                                if let modelName = getAddedModelName(model.id) {
-                                                    removeModelByName(modelName)
-                                                }
-                                            } label: {
-                                                Text(String(localized: "删除", bundle: HanlinLocalization.bundle))
-                                                    .foregroundColor(.red)
-                                                    .font(HanlinTypography.caption)
-                                            }
-                                            .buttonStyle(.bordered)
-                                        }
-                                    } else {
-                                        // 可添加状态
-                                        Button {
-                                            Task {
-                                                await addModel(model)
-                                            }
-                                        } label: {
-                                            HStack(spacing: 4) {
-                                                Image(systemName: "plus.circle")
-                                                Text(String(localized: "添加", bundle: HanlinLocalization.bundle))
-                                            }
-                                            .font(HanlinTypography.caption)
-                                        }
-                                        .buttonStyle(.borderedProminent)
-                                        .tint(.hanlinHLBlue)
-                                    }
-                                }
-                                .padding(.vertical, 4)
-                            }
-                        }
-                    }
-                    .listStyle(.insetGrouped)
+        HanlinProviderModelManagementView(
+            autoProbeCapabilities: Binding(
+                get: { apiKey.autoProbeCapabilities },
+                set: {
+                    apiKey.autoProbeCapabilities = $0
+                    saveChanges()
                 }
-            }
-            .searchable(text: $searchText, prompt: String(localized: "搜索模型...", bundle: HanlinLocalization.bundle))
-            .navigationTitle(String(localized: "模型管理", bundle: HanlinLocalization.bundle))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button(String(localized: "关闭", bundle: HanlinLocalization.bundle)) {
-                        dismiss()
-                    }
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        Task {
-                            await fetchModels()
-                        }
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .disabled(isLoading)
-                }
+            ),
+            discoveredModels: apiModels.map { model in
+                HanlinDiscoveredProviderModel(
+                    id: model.id,
+                    providerTitle: model.owned_by.flatMap { $0.isEmpty ? nil : $0 } ?? getCompanyName(for: apiKey),
+                    isAdded: isModelAdded(model.id)
+                )
+            },
+            addedModels: companyModels.map { model in
+                HanlinAddedProviderModel(id: model.id, name: model.name ?? "",
+                                         displayName: model.displayName ?? model.name ?? "")
+            },
+            providerIcon: apiKey.from == .custom ? "defaultIcon" : getCompanyIcon(for: apiKey.company ?? "Unknown"),
+            isLoading: isLoading,
+            refresh: fetchModels,
+            addModel: { identifier in
+                guard let model = apiModels.first(where: { $0.id == identifier }) else { return }
+                await addModel(model)
+            },
+            removeDiscoveredModel: { identifier in
+                guard let modelName = getAddedModelName(identifier) else { return }
+                removeModelByName(modelName)
+            },
+            close: { dismiss() }
+        ) { identifier in
+            if let model = companyModels.first(where: { $0.id == identifier }) {
+                ModelRowView(
+                    model: model,
+                    size_30: size_30,
+                    highlightDisplayName: highlightDisplayName(for:),
+                    priceText: priceText(for:),
+                    priceColor: priceColor(for:),
+                    hasValidAPIKey: hasValidAPIKey(for:),
+                    saveChanges: { saveChanges() },
+                    onDelete: { removeModel(model) },
+                    showAPIKeyError: $showAPIKeyError,
+                    errorMessage: $apiKeyErrorMessage
+                )
             }
         }
         .alert(String(localized: "错误", bundle: HanlinLocalization.bundle), isPresented: $showError) {
@@ -510,61 +357,30 @@ struct CapabilityProbeSheet: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            Text(String(localized: "模型能力自动探测", bundle: HanlinLocalization.bundle))
-                .font(HanlinTypography.headline)
-                .padding(.top, 16)
-
-            VStack(spacing: 12) {
-                ForEach(items) { item in
-                    HStack(alignment: .top, spacing: 12) {
-                        statusView(for: item.status)
-                            .frame(width: 20, height: 20)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(item.step.title)
-                                .font(HanlinTypography.subheadline)
-                            if let message = item.message, !message.isEmpty {
-                                Text(message)
-                                    .font(HanlinTypography.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                        Spacer()
-                    }
-                    .padding(.vertical, 6)
-                }
-            }
-            .padding(.horizontal)
-
-            Button(String(localized: "完成", bundle: HanlinLocalization.bundle)) {
-                onClose()
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(.hanlinHLBlue)
-            .padding(.bottom, 12)
-        }
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.hidden)
+        HanlinCapabilityProbeSheet(items: items.map { item in
+            HanlinCapabilityProbeRow(id: item.step.id, title: title(item.step),
+                                     status: phase(item.status), message: item.message)
+        }, onClose: onClose)
     }
 
-    @ViewBuilder
-    private func statusView(for status: ModelCapabilityProbeStatus) -> some View {
+    private func title(_ step: ModelCapabilityProbeStep) -> String {
+        switch step {
+        case .textGen: String(localized: "文本生成", bundle: HanlinLocalization.bundle)
+        case .vision: String(localized: "视觉理解", bundle: HanlinLocalization.bundle)
+        case .reasoning: String(localized: "深度思考", bundle: HanlinLocalization.bundle)
+        case .reasoningControl: String(localized: "思考模式可控", bundle: HanlinLocalization.bundle)
+        case .toolUse: String(localized: "工具使用", bundle: HanlinLocalization.bundle)
+        case .imageGen: String(localized: "图像生成", bundle: HanlinLocalization.bundle)
+        case .voiceGen: String(localized: "语音生成", bundle: HanlinLocalization.bundle)
+        }
+    }
+
+    private func phase(_ status: ModelCapabilityProbeStatus) -> HanlinCapabilityProbePhase {
         switch status {
-        case .pending:
-            Image(systemName: "circle")
-                .foregroundColor(.secondary)
-                .font(HanlinTypography.fixed(size: 16, weight: .semibold))
-        case .running:
-            ProgressView()
-                .scaleEffect(0.8)
-        case .success:
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundColor(.green)
-                .font(HanlinTypography.fixed(size: 16, weight: .semibold))
-        case .failure:
-            Image(systemName: "xmark.circle.fill")
-                .foregroundColor(.red)
-                .font(HanlinTypography.fixed(size: 16, weight: .semibold))
+        case .pending: .pending
+        case .running: .running
+        case .success: .success
+        case .failure: .failure
         }
     }
 }
