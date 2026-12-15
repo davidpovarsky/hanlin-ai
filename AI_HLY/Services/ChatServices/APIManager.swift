@@ -5317,8 +5317,8 @@ extension APIManager {
                     guard acceptsLiveCallback() else { return }
                     switch event {
                     case .toolExecutionStarted(let execution):
-                        if !AgentActivityVisibilityPolicy.isInternalTool(execution.name) {
-                            let profile = prepared.presentationProfile(for: execution.name)
+                        let profile = prepared.presentationProfile(for: execution.name)
+                        if !AgentActivityVisibilityPolicy.isInternalTool(execution.name, profile: profile) {
                             let title = ToolPresentationRegistry.presentation(for: execution.name, profile: profile).runningDescription
                             userOperation?.beginTool(id: execution.id, title: title)
                         }

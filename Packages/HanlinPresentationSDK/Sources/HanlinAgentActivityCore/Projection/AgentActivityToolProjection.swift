@@ -60,6 +60,8 @@ public enum AgentActivityToolProjection {
         for step in toolSteps {
             guard step.status == .completed || step.status == .failed || step.status == .running || step.status == .cancelled else { continue }
             let rawCallID = step.toolCallID ?? step.externalID ?? step.id.uuidString
+            if AgentActivityVisibilityPolicy.hidesRoutineMemory(step),
+               statusByCallID[rawCallID] != .failed { continue }
             let stepTitle = step.title.trimmingCharacters(in: .whitespacesAndNewlines)
             let canonicalToolName = toolNameByCallID[rawCallID]
                 ?? step.subtitle
