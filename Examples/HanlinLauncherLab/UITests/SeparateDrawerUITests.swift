@@ -1,5 +1,6 @@
 import XCTest
 
+@MainActor
 final class SeparateDrawerUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
@@ -52,7 +53,6 @@ final class SeparateDrawerUITests: XCTestCase {
         XCTAssertTrue(rear.intersects(front), file: file, line: line)
     }
 
-    @MainActor
     func testCleanComposerAndExactSkillEdit() throws {
         let app = XCUIApplication()
         app.launch()
@@ -121,7 +121,6 @@ final class SeparateDrawerUITests: XCTestCase {
         capture("12-library-retained", app)
     }
 
-    @MainActor
     func testMeasuredDrawerDragAndMediaPreview() throws {
         let app = XCUIApplication()
         app.launch()
