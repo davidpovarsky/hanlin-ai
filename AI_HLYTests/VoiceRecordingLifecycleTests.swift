@@ -9,6 +9,7 @@ import XCTest
 import Speech
 import AVFoundation
 import SwiftUI
+import UIKit
 @testable import AI_Hanlin
 
 // MARK: - Thread-Safe Test Probe Box (Swift 6 Strict Concurrency Compliant)
@@ -603,6 +604,237 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
         // 模拟关闭
         voiceExpanded = false
         XCTAssertFalse(voiceExpanded)
+    }
+
+    func testVoiceSheetReturningToDictationDoesNotRestartRecording() async throws {
+        let fixture = VoiceSheetFixture()
+        try await withVoiceSheet(fixture) { window in
+            let delayedPermission = try await prepareVoiceSheet(fixture, in: window)
+            let attemptBeforeSend = fixture.recognizer.currentAttemptId
+
+            try await activateVoiceButton("hanlin-voice-send-read", in: window)
+            try await waitForVoiceSheet("The admitted response stayed mounted") {
+                self.voiceButton("hanlin-voice-end", in: window) != nil
+            }
+            let observation = try XCTUnwrap(fixture.observations.first)
+            XCTAssertEqual(fixture.submissions, ["Read this reply"])
+            XCTAssertTrue(fixture.recognizer.isVisible)
+            XCTAssertEqual(fixture.recognizer.currentAttemptId, attemptBeforeSend)
+            XCTAssertTrue(observation.finish(groupID: fixture.groupID, outcome: .failed))
+
+            try await activateVoiceButton("Back to dictation", in: window)
+            try await waitForVoiceSheet("Dictation returns within the same presentation") {
+                self.voiceButton("hanlin-voice-send-read", in: window) != nil &&
+                    self.voiceButton("hanlin-voice-end", in: window) == nil
+            }
+            delayedPermission(true)
+            // Give the original asynchronous permission callback a main-actor turn.
+            try await Task.sleep(for: .milliseconds(50))
+
+            XCTAssertTrue(fixture.isPresented)
+            XCTAssertTrue(fixture.recognizer.isVisible)
+            XCTAssertEqual(fixture.recognizer.phase, .idle)
+            XCTAssertEqual(fixture.recognizer.currentAttemptId, attemptBeforeSend)
+            XCTAssertEqual(fixture.microphoneRequests.current.count, 1)
+            XCTAssertEqual(fixture.audioActivations.current, 0)
+            XCTAssertFalse(fixture.recognizer.tapInstalled)
+            XCTAssertTrue(fixture.cancelledGroups.isEmpty)
+        }
+    }
+
+    func testDismissingVoiceSheetRetiresItsObserverBeforeReopening() async throws {
+        let fixture = VoiceSheetFixture()
+        try await withVoiceSheet(fixture) { window in
+            let delayedPermission = try await prepareVoiceSheet(fixture, in: window)
+            try await activateVoiceButton("hanlin-voice-send-read", in: window)
+            try await waitForVoiceSheet("The first reply is waiting in voice mode") {
+                self.voiceButton("hanlin-voice-end", in: window) != nil
+            }
+            let oldObservation = try XCTUnwrap(fixture.observations.first)
+
+            fixture.isPresented = false
+            try await waitForVoiceSheet("Dismissal releases the recognizer and removes the voice controls") {
+                !fixture.recognizer.isVisible && window.rootViewController?.presentedViewController == nil
+            }
+
+            let nextGroup = UUID()
+            fixture.groupID = nextGroup
+            fixture.draft = "Read the next reply"
+            fixture.microphonePermission.set(.undetermined)
+            fixture.isPresented = true
+            try await waitForVoiceSheet("Reopening requests permission for a fresh recording attempt") {
+                fixture.recognizer.isVisible && fixture.microphoneRequests.current.count == 2
+            }
+            let reopenedAttempt = fixture.recognizer.currentAttemptId
+            delayedPermission(true)
+            try await Task.sleep(for: .milliseconds(50))
+
+            XCTAssertEqual(fixture.recognizer.phase, .authorizing(attemptId: reopenedAttempt))
+            XCTAssertEqual(fixture.audioActivations.current, 0)
+            XCTAssertTrue(fixture.cancelledGroups.isEmpty, "Passive dismissal leaves the original conversation turn running")
+            let originalGroup = try XCTUnwrap(oldObservation.admittedGroupID)
+            XCTAssertFalse(oldObservation.finish(groupID: originalGroup, outcome: .failed))
+            XCTAssertNil(self.voiceButton("Back to dictation", in: window),
+                         "A late outcome cannot bring back the retired voice view")
+        }
+    }
+
+    @MainActor
+    private final class VoiceSheetFixture: ObservableObject {
+        typealias MicrophoneReply = @Sendable (Bool) -> Void
+
+        @Published var isPresented = false
+        @Published var phase: ScenePhase = .active
+        @Published var draft = "Read this reply"
+        var groupID = UUID()
+        var submissions: [String] = []
+        var observations: [HanlinConversationTurnEvents] = []
+        var cancelledGroups: [UUID] = []
+
+        let recognizer: SpeechRecognizer
+        let microphonePermission: SendableBox<AudioRecordPermission>
+        let microphoneRequests: SendableBox<[MicrophoneReply]>
+        let audioActivations: SendableBox<Int>
+
+        init() {
+            let microphonePermission = SendableBox<AudioRecordPermission>(.undetermined)
+            let microphoneRequests = SendableBox<[MicrophoneReply]>([])
+            let audioActivations = SendableBox(0)
+            self.microphonePermission = microphonePermission
+            self.microphoneRequests = microphoneRequests
+            self.audioActivations = audioActivations
+            recognizer = SpeechRecognizer(
+                speechAuthChecker: { .authorized },
+                speechAuthRequester: { _ in },
+                micAuthChecker: { microphonePermission.current },
+                micAuthRequester: { reply in microphoneRequests.mutate { $0.append(reply) } },
+                audioSessionConfigurator: { _, _, _ in },
+                audioSessionActivator: { active, _ in
+                    if active { audioActivations.mutate { $0 += 1 } }
+                },
+                audioSessionCategoryProvider: { .record },
+                audioInputUIDsProvider: { [] },
+                audioFormatProvider: { nil },
+                audioTapInstaller: { _, _ in },
+                audioTapRemover: {},
+                audioEngineStarter: {},
+                audioEngineStopper: {},
+                recognitionTaskStarter: { _, _, _ in nil }
+            )
+        }
+    }
+
+    @MainActor
+    private struct VoiceSheetHost: View {
+        @ObservedObject var fixture: VoiceSheetFixture
+
+        var body: some View {
+            Color.clear.sheet(isPresented: $fixture.isPresented) {
+                VoiceInputView(message: $fixture.draft, voiceExpanded: $fixture.isPresented,
+                    onVoiceSend: { text, observation in
+                        fixture.submissions.append(text)
+                        fixture.observations.append(observation)
+                        XCTAssertTrue(observation.admit(groupID: fixture.groupID))
+                    },
+                    onVoiceCancel: { fixture.cancelledGroups.append($0) },
+                    speechRecognizer: fixture.recognizer
+                )
+                .environment(\.scenePhase, fixture.phase)
+                .environment(\.locale, Locale(identifier: "en"))
+                .environment(\.accessibilityEnabled, true)
+                .presentationDetents([.large])
+            }
+        }
+    }
+
+    private func withVoiceSheet(
+        _ fixture: VoiceSheetFixture,
+        _ operation: @MainActor (UIWindow) async throws -> Void
+    ) async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive }))
+        let previous = scene.windows.first(where: \.isKeyWindow)
+        let window = UIWindow(windowScene: scene)
+        let host = UIHostingController(rootView: VoiceSheetHost(fixture: fixture))
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer {
+            fixture.isPresented = false
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        host.loadViewIfNeeded()
+        window.layoutIfNeeded()
+        XCTAssertTrue(host.view.window === window && window.isKeyWindow)
+        try await operation(window)
+    }
+
+    private func prepareVoiceSheet(_ fixture: VoiceSheetFixture, in window: UIWindow) async throws
+        -> VoiceSheetFixture.MicrophoneReply {
+        fixture.isPresented = true
+        try await waitForVoiceSheet("Opening the sheet starts the injected permission attempt") {
+            window.layoutIfNeeded()
+            return fixture.recognizer.isVisible && fixture.microphoneRequests.current.count == 1
+        }
+        let delayedReply = try XCTUnwrap(fixture.microphoneRequests.current.first)
+        fixture.phase = .inactive
+        try await waitForVoiceSheet("Inactive scene retires the waiting permission attempt") {
+            fixture.recognizer.phase == .idle
+        }
+        fixture.microphonePermission.set(.granted)
+        fixture.phase = .active
+        try await waitForVoiceSheet("Returning to the scene checks permissions without starting the microphone") {
+            fixture.recognizer.permissionStatus == .authorized
+        }
+        return delayedReply
+    }
+
+    private func activateVoiceButton(_ identifierOrLabel: String, in window: UIWindow) async throws {
+        try await waitForVoiceSheet("Enabled button '\(identifierOrLabel)'") {
+            guard let button = self.voiceButton(identifierOrLabel, in: window) else { return false }
+            return !button.accessibilityTraits.contains(.notEnabled)
+        }
+        let button = try XCTUnwrap(voiceButton(identifierOrLabel, in: window))
+        XCTAssertTrue(button.accessibilityActivate())
+    }
+
+    private func voiceButton(_ identifierOrLabel: String, in window: UIWindow) -> NSObject? {
+        window.layoutIfNeeded()
+        var visited: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject) -> NSObject? {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+            let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            if (identifier == identifierOrLabel || object.accessibilityLabel == identifierOrLabel),
+               object.accessibilityTraits.contains(.button) {
+                return object
+            }
+            if let view = object as? UIView {
+                for child in view.subviews { if let result = find(child) { return result } }
+            }
+            for value in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = value as? NSObject, let result = find(child) { return result }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject,
+                       let result = find(child) { return result }
+                }
+            }
+            return nil
+        }
+        return find(window)
+    }
+
+    private func waitForVoiceSheet(
+        _ description: String, until condition: @MainActor () -> Bool
+    ) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while !condition() && ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        _ = try XCTUnwrap(condition() ? true : nil, description)
     }
 
     // MARK: - VR-17: Rapid start/stop stress test (50 iterations)
