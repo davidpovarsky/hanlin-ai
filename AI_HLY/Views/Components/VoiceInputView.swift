@@ -18,6 +18,7 @@ import HanlinScriptDeviceServices
 struct VoiceInputView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
     @Binding var message: String
     @Binding var voiceExpanded: Bool
     var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
@@ -47,6 +48,7 @@ struct VoiceInputView: View {
     @State private var optimizedMessage: String = ""
     @State private var isFeedBack: Bool = false
     @State private var original: String = ""
+    @State private var settingsUnavailable = false
     @State private var showErrorAlert: Bool = false
     @State private var errorMessage: String = ""
 
@@ -131,6 +133,12 @@ struct VoiceInputView: View {
         // when its content switches between dictation and an admitted turn.
         VStack(spacing: 0) {
             if observer != nil { voiceTurn } else { dictation }
+        }
+        .alert(label("Unable to open Settings", "לא ניתן לפתוח את ההגדרות"), isPresented: $settingsUnavailable) {
+            Button(label("OK", "אישור"), role: .cancel) {}
+        } message: {
+            Text(label("Open Settings, choose Apps, then Hanlin to review microphone and speech recognition permissions.",
+                       "יש לפתוח את ההגדרות, לבחור ביישומים ואז ב־Hanlin כדי לבדוק את הרשאות המיקרופון וזיהוי הדיבור."))
         }
         .onAppear { [draft = $message, presentation = $voiceExpanded] in
             speechRecognizer.viewDidAppear { text in
@@ -229,6 +237,7 @@ struct VoiceInputView: View {
                             .fontWeight(.medium)
                             .foregroundColor(.hanlinHLBluefont)
                     }
+                    .accessibilityIdentifier("hanlin-voice-open-settings")
                 }
                 .padding(.horizontal)
             } else if case .restricted = speechRecognizer.permissionStatus {
@@ -245,6 +254,7 @@ struct VoiceInputView: View {
                             .fontWeight(.medium)
                             .foregroundColor(.hanlinHLBluefont)
                     }
+                    .accessibilityIdentifier("hanlin-voice-open-settings")
                 }
                 .padding(.horizontal)
             }
@@ -385,11 +395,14 @@ struct VoiceInputView: View {
     }
 
     private func openSettings() {
-        guard let url = URL(string: UIApplication.openSettingsURLString),
-              UIApplication.shared.canOpenURL(url) else {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else {
+            settingsUnavailable = true
             return
         }
-        UIApplication.shared.open(url)
+        openURL(url) { accepted in
+            guard voiceExpanded, !accepted else { return }
+            settingsUnavailable = true
+        }
     }
 
     // 文本优化
