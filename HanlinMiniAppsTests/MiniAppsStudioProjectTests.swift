@@ -100,6 +100,41 @@ struct MiniAppsStudioProjectTests {
         try project.save()
     }
 
+    private enum ConflictCleanupFailure: Error { case failed }
+
+    @Test(arguments: [false, true])
+    func conflictReloadAdvancesTheSourceVersionEvenIfDraftCleanupFails(cleanupFails: Bool) throws {
+        let workspace = try temporary()
+        defer { try? FileManager.default.removeItem(at: workspace.root) }
+        try workspace.createFile("hanlin.authoring.json",
+            text: #"{"schemaVersion":1,"engine":"nativescript","entry":"index.ts"}"#)
+        try workspace.createFile("index.ts", text: "export const value = 1;")
+        let project = try MiniAppsStudioProject(project: workspace.root)
+        let initialVersion = project.version
+        let replacement = "export const value = 2;"
+        let file = try workspace.url(for: "index.ts")
+
+        try Data(replacement.utf8).write(to: file, options: .atomic)
+        #expect(throws: MiniAppsDeveloperWorkspace.Failure.changedOnDisk) { try project.save() }
+        #expect(project.conflict)
+
+        var cleanupAttempts = 0
+        do {
+            try project.reloadAfterConflict { _ in
+                cleanupAttempts += 1
+                if cleanupFails { throw ConflictCleanupFailure.failed }
+            }
+            #expect(!cleanupFails)
+        } catch ConflictCleanupFailure.failed {
+            #expect(cleanupFails)
+        }
+
+        #expect(cleanupAttempts == 1)
+        #expect(project.text == replacement && project.document?.original == Data(replacement.utf8))
+        #expect(project.version == initialVersion + 1)
+        #expect(project.conflict == cleanupFails)
+    }
+
     private func temporary() throws -> MiniAppsDeveloperWorkspace {
         try .init(root: FileManager.default.temporaryDirectory.appending(path: "MiniApps-Studio-Lifecycle-" + UUID().uuidString))
     }

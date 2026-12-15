@@ -152,14 +152,15 @@ final class MiniAppsStudioProject {
         }
     }
 
-    func reloadAfterConflict() throws {
+    func reloadAfterConflict(removeDraft: @MainActor (UUID) throws -> Void = MiniAppsStudioDraft.remove) throws {
         guard let path = document?.path else { return }
         let current = try workspace.read(path)
         document = current
         text = current.text
-        try MiniAppsStudioDraft.remove(draftID)
-        conflict = false
+        report = nil
         version += 1
+        try removeDraft(draftID)
+        conflict = false
     }
 
     func saveConflictCopy() throws {
