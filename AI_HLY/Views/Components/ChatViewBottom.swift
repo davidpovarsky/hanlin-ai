@@ -904,6 +904,12 @@ struct ChatViewBottom: View {
         !morphExpanded.wrappedValue && !detachedCapabilities.isEmpty
     }
 
+    private var minimumComposerLineHeight: CGFloat {
+        NativeMultilineTextEditor.minimumLineHeight(surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
+    }
+
+    private var composerFixedControlCount: Int { showsQuickThinking ? 4 : 3 }
+
     private var capabilitySideWidth: CGFloat? {
         guard showsDetachedCapabilities else { return nil }
         return HanlinMorphGeometry.capabilitySideWidth(
@@ -911,9 +917,21 @@ struct ChatViewBottom: View {
             availableHeight: morphAvailableHeight,
             capabilitiesHeight: measuredCapabilitiesHeight,
             capabilityCount: detachedCapabilities.count,
-            minimumLineHeight: NativeMultilineTextEditor.minimumLineHeight(
-                surface: hostSurface, dynamicTypeSize: dynamicTypeSize),
-            fixedControlCount: showsQuickThinking ? 4 : 3)
+            minimumLineHeight: minimumComposerLineHeight,
+            fixedControlCount: composerFixedControlCount)
+    }
+
+    private var controlsSideWidth: CGFloat? {
+        guard !morphExpanded.wrappedValue else { return nil }
+        let capWidth = capabilitySideWidth
+        let capabilityWidth = capWidth.map { $0 + HanlinMorphStyle.hostSpacing } ?? 0
+        let stackedChips = showsDetachedCapabilities && capWidth == nil
+        let capabilityHeight = stackedChips ? measuredCapabilitiesHeight + HanlinMorphStyle.hostSpacing : 0
+        return HanlinMorphGeometry.controlsSideWidth(
+            availableWidth: availableWorkspaceSize.width - capabilityWidth,
+            availableHeight: morphAvailableHeight - capabilityHeight,
+            minimumLineHeight: minimumComposerLineHeight,
+            fixedControlCount: composerFixedControlCount)
     }
 
     private var hasComposerAccessories: Bool {
@@ -930,8 +948,7 @@ struct ChatViewBottom: View {
     private var morphEditorNaturalHeight: CGFloat {
         // Keep one full native line when the accessibility action page is open.
         usesCompactPanelEditor
-            ? NativeMultilineTextEditor.minimumLineHeight(
-                surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
+            ? minimumComposerLineHeight
             : compactEditorHeight
     }
 
@@ -945,8 +962,8 @@ struct ChatViewBottom: View {
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: morphExpanded.wrappedValue,
             isEditorExpanded: inputExpanded,
-            minimumLineHeight: NativeMultilineTextEditor.minimumLineHeight(
-                surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
+            minimumLineHeight: minimumComposerLineHeight,
+            controlsBesideEditor: controlsSideWidth != nil
         )
     }
 
@@ -1612,6 +1629,10 @@ struct ChatViewBottom: View {
     // MARK: - 输入栏及底部按钮区域
     private var inputFieldSection: some View {
         let layout = morphLayout
+        let sideWidth = controlsSideWidth
+        let inputArrangement = sideWidth == nil
+            ? AnyLayout(VStackLayout(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale))
+            : AnyLayout(HStackLayout(alignment: .bottom, spacing: HanlinMorphStyle.inputControlsSpacing))
         let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
         let editorMaximum = inputExpanded || usesCompactPanelEditor
             ? layout.editorHeight : layout.editorMaximumHeight
@@ -1637,13 +1658,14 @@ struct ChatViewBottom: View {
                 "inputSpacingScale": Double(layout.inputSpacingScale),
                 "hostOverhead": Double(layout.hostOverhead),
                 "accessoryHeight": Double(layout.accessoryHeight),
-                "isEditorExpanded": inputExpanded ? 1 : 0
+                "isEditorExpanded": inputExpanded ? 1 : 0,
+                "controlsBesideEditor": sideWidth == nil ? 0 : 1
             ]
         } else {
             diagnosticLayout = nil
         }
         #endif
-        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale) {
+        return inputArrangement {
             NativeMultilineTextEditor(
                 text: $message,
                 textHeight: $textEditorHeight,
@@ -1699,7 +1721,7 @@ struct ChatViewBottom: View {
             .accessibilityHidden(isWorkspaceObscured)
             // The corner button never intercepts the native selection/caret area.
             .padding(.trailing, showsExpansionControl ? HanlinMorphStyle.inputControlHitSize : 0)
-            .padding(.horizontal, 11)
+            .padding(.horizontal, HanlinMorphStyle.inputEditorHorizontalInset)
             .padding(.top, HanlinMorphStyle.inputTopInset * layout.inputSpacingScale)
             .overlay(alignment: .topTrailing) {
                 if showsExpansionControl {
@@ -1734,6 +1756,7 @@ struct ChatViewBottom: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
             }
             composerInputControls(spacingScale: layout.inputSpacingScale)
+                .frame(width: sideWidth)
         }
         .frame(minHeight: HanlinMorphStyle.launcherSize)
         .accessibilityElement(children: .contain)
