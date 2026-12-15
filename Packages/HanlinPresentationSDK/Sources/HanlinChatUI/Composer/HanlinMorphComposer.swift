@@ -907,6 +907,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("hanlin-organizer-input-body")
         }
+        // The row spans both glass surfaces. Deriving its AX bounds from the
+        // launcher alone can put the native editor outside its parent.
+        .contentShape(.accessibility, Rectangle())
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-organizer-foreground-row")
     }

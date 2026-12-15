@@ -63,6 +63,11 @@ final class SeparateDrawerUITests: XCTestCase {
         XCTAssertFalse(app.buttons["lab-model-settings"].exists)
         XCTAssertTrue(foreground(app).waitForExistence(timeout: 8))
         let baseline = geometry(app)
+        let rowBounds = baseline[0].insetBy(dx: -1.5, dy: -1.5)
+        for control in baseline.dropFirst() {
+            XCTAssertFalse(control.isEmpty)
+            XCTAssertTrue(rowBounds.contains(control), "The accessible row must contain both launcher and send controls")
+        }
         capture("12-empty-foreground", app)
         launcher.tap()
         let hub = app.buttons["inline-plugins-home"]
