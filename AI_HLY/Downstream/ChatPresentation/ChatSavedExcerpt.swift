@@ -91,9 +91,16 @@ final class ChatSavedExcerpt {
         let candidates = try context.fetch(FetchDescriptor<ChatSavedExcerpt>(predicate: #Predicate {
             $0.chatRecordID == chatID && $0.messageID == messageID && $0.sourceDigest == digest && $0.quote == quote
         }))
+        // Swift String equality folds canonical equivalents. Rendered offsets
+        // belong to the exact UTF-16 snapshot, even after a streaming update.
+        func sameSnapshot(_ lhs: String?, _ rhs: String?) -> Bool {
+            guard let lhs, let rhs else { return lhs == nil && rhs == nil }
+            return lhs.utf16.elementsEqual(rhs.utf16)
+        }
         if let existing = candidates.first(where: {
             $0.sourceBlockID == selection?.sourceBlockID && $0.renderedLocation == selection?.range.location
-                && $0.renderedLength == selection?.range.length && $0.renderedText == selection?.renderedText
+                && $0.renderedLength == selection?.range.length && sameSnapshot($0.renderedText, selection?.renderedText)
+                && $0.quote.utf16.elementsEqual(quote.utf16)
         }) { return existing }
         let excerpt = ChatSavedExcerpt(source: source, markdown: markdown, quote: quote, selection: selection)
         context.insert(excerpt)
