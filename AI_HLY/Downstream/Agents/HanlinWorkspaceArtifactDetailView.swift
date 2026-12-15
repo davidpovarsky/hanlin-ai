@@ -90,6 +90,12 @@ struct HanlinWorkspaceArtifactDetailView: View {
         }
     }
 
+    private struct PayloadIdentity: Hashable {
+        let center: ObjectIdentifier
+        let handle: ObjectIdentifier
+        let artifact: HanlinAgentArtifactDescriptor
+    }
+
     private func detail(_ artifact: HanlinAgentArtifactDescriptor) -> some View {
         List {
             Section {
@@ -97,6 +103,8 @@ struct HanlinWorkspaceArtifactDetailView: View {
                     HanlinWorkspaceArtifactSummary(artifact: artifact)
                     if artifact.removedAt == nil {
                         HanlinWorkspaceTextPreview(center: center, artifact: artifact)
+                            .id(PayloadIdentity(center: ObjectIdentifier(center),
+                                                handle: ObjectIdentifier(center.handle), artifact: artifact))
                     }
                 }
                 LabeledContent(text("workspace.created")) { Text(artifact.createdAt, format: .dateTime) }
@@ -126,6 +134,8 @@ struct HanlinWorkspaceArtifactDetailView: View {
                                 .workspace(center.handle, artifactReference: artifact.referenceID))
                     } else if artifact.source.kind == .toolResult {
                         HanlinWorkspacePayloadActions(center: center, artifact: artifact)
+                            .id(PayloadIdentity(center: ObjectIdentifier(center),
+                                                handle: ObjectIdentifier(center.handle), artifact: artifact))
                     }
                 }
                 Section {
@@ -196,6 +206,32 @@ struct HanlinWorkspaceArtifactDetailView: View {
     }
 }
 
+enum HanlinArtifactTextPreview {
+    // Only an unfinished final scalar can be deferred to the next range.
+    static func decode(_ data: Data, hasMore: Bool) -> String? {
+        if let value = String(validating: data, as: UTF8.self) {
+            return hasMore ? value + "…" : value
+        }
+        guard hasMore, let start = data.suffix(3).lastIndex(where: { $0 & 0xC0 != 0x80 }) else { return nil }
+        let width: Int
+        switch data[start] {
+        case 0xC2...0xDF: width = 2
+        case 0xE0...0xEF: width = 3
+        case 0xF0...0xF4: width = 4
+        default: return nil
+        }
+        let count = data.endIndex - start
+        guard count < width else { return nil }
+        if count > 1 {
+            switch (data[start], data[start + 1]) {
+            case (0xE0, ..<0xA0), (0xED, 0xA0...), (0xF0, ..<0x90), (0xF4, 0x90...): return nil
+            default: break
+            }
+        }
+        return String(validating: data[..<start], as: UTF8.self).map { $0 + "…" }
+    }
+}
+
 @MainActor
 private struct HanlinWorkspaceTextPreview: View {
     let center: HanlinWorkspaceArtifactCenter
@@ -215,16 +251,7 @@ private struct HanlinWorkspaceTextPreview: View {
             guard artifact.mimeType.hasPrefix("text/") || type?.conforms(to: .text) == true ||
                   type?.conforms(to: .json) == true || type?.conforms(to: .xml) == true else { return }
             guard let slice = try? await center.read(artifact, offset: 0, limit: 4096), !Task.isCancelled else { return }
-            // A bounded preview may end inside a multibyte UTF-8 scalar.
-            var bytes = slice.data
-            for _ in 0...3 {
-                if let text = String(data: bytes, encoding: .utf8) {
-                    preview = text + (slice.hasMore ? "…" : "")
-                    return
-                }
-                guard slice.hasMore, !bytes.isEmpty else { return }
-                bytes.removeLast()
-            }
+            preview = HanlinArtifactTextPreview.decode(slice.data, hasMore: slice.hasMore)
         }
     }
 }
@@ -411,7 +438,7 @@ struct HanlinWorkspaceArtifactReadView: View {
             guard !Task.isCancelled else { return nil }
             let value: String? = asBase64
                 ? data.base64EncodedString()
-                : String(data: data, encoding: .utf8)
+                : String(validating: data, as: UTF8.self)
             return Task.isCancelled ? nil : value
         }
         let value = await withTaskCancellationHandler {
