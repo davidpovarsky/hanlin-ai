@@ -185,6 +185,8 @@ struct HanlinBrowserContractsTests {
     @Test(arguments: ["", "/relative", "https://", "https:///missing-host",
                       "https://example.test:bad", "https://fixture-user@example.test/",
                       "https://fixture-user:fixture-password@example.test/",
+                      "https://example.test/page one", "https://example.test/a\\b",
+                      "https://example.test/a\tb", "https://example.test/a\u{7F}b",
                       "file:///tmp/fixture", "javascript:void(0)", "data:text/plain,fixture"])
     func malformedCredentialAndUnsupportedURLsRejectAtAllURLBoundaries(url: String) throws {
         let original = try scope()
@@ -206,6 +208,7 @@ struct HanlinBrowserContractsTests {
 
     @Test(arguments: ["http://example.test:8080/",
                       "https://example.test:8443/a%2Fb?value=one%20two#section",
+                      "https://example.test/page%20one%5Ctwo",
                       "HTTPS://EXAMPLE.test/page?text=%D7%A9%D7%9C%D7%95%D7%9D"])
     func validAbsoluteURLsPreserveTheirOriginalStringBytes(url: String) throws {
         let original = try scope()

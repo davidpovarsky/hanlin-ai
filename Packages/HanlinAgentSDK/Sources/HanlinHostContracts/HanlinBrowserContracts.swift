@@ -165,7 +165,9 @@ public struct HanlinBrowserCancellationRequest: Codable, Sendable, Identifiable 
 /// embedded credentials. This is syntax validation, never network/site permission.
 /// Preserve the original string bytes; do not normalize an identity into another.
 private func hanlinValidateBrowserURL(_ value: String) throws {
-    guard let components = URLComponents(string: value),
+    // Match the page adapter before Foundation can silently escape raw URL bytes.
+    guard !value.utf8.contains(where: { $0 <= 0x20 || $0 == 0x5C || $0 == 0x7F }),
+          let components = URLComponents(string: value),
           let scheme = components.scheme?.lowercased(),
           ["http", "https"].contains(scheme),
           components.host?.isEmpty == false,
