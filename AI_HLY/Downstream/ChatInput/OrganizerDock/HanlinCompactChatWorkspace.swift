@@ -839,6 +839,7 @@ struct HanlinCompactChatWorkspace: View {
                 if let endpoint { return endpoint.readCurrentMessageState?() }
                 return sessionBridge.homeDraft.snapshot
             },
+            validatePolishOwner: endpoint?.validateInputOwner,
             capabilityDraft: endpoint?.capabilityDraft ?? sessionBridge.homeDraft,
             composerCapabilities: HanlinComposerCapabilities.catalog(agentModels: allModels)
         )

@@ -446,7 +446,12 @@ struct TranslationView: View {
 
 //MARK: 润色工具
 struct PolishView: View {
-    init(initialText: String = "") {
+    /// Optional host-owned return path. The host must validate its captured
+    /// conversation and draft revision before accepting the replacement.
+    private let onApply: (@MainActor (String) throws -> Void)?
+
+    init(initialText: String = "", onApply: (@MainActor (String) throws -> Void)? = nil) {
+        self.onApply = onApply
         _inputText = State(initialValue: initialText)
     }
 
@@ -465,9 +470,12 @@ struct PolishView: View {
     
     @State private var inputText: String = ""
     @State private var polishedText: String = ""
+    @State private var review = HanlinPolish.Review()
+    @State private var polishTask: Task<Void, Never>?
+    @State private var applyError: String?
     @State private var selectedFormats: [[String: String]] = []
     @State private var selectedModel: AllModels? = nil // 默认值设为 nil
-    @State private var isPolish: Bool = false
+    private var isPolish: Bool { review.generation != nil }
     @State private var showCopySuccess: Bool = false
     @State private var isCopy: Bool = false
     @State private var isFeedBack: Bool = false
@@ -621,6 +629,7 @@ struct PolishView: View {
                             .background(Color(.hanlinHLGreen).opacity(0.1))
                             .clipShape(Circle())
                             .buttonStyle(.plain)
+                            .disabled(isPolish)
                             .hanlinFeedback(.impact, trigger: isFeedBack)
                         }
                     }
@@ -706,6 +715,29 @@ struct PolishView: View {
                     .contentShape(Rectangle())
                     .allowsHitTesting(true)
                     .padding(.top)
+
+                    if let onApply {
+                        Button {
+                            do {
+                                try review.apply { result in
+                                    try onApply(result)
+                                    dismiss()
+                                }
+                            } catch {
+                                applyError = error.localizedDescription
+                            }
+                        } label: {
+                            Label(String(localized: "Apply", table: "AgentProfiles",
+                                         bundle: HanlinLocalization.bundle), systemImage: "checkmark")
+                        }
+                        .disabled(review.result == nil)
+                        .accessibilityIdentifier("hanlin-polish-apply-to-draft")
+                        if let applyError {
+                            Text(applyError)
+                                .font(HanlinTypography.caption)
+                                .foregroundStyle(.red)
+                        }
+                    }
                 }
                 .padding()
                 .background(
@@ -727,6 +759,11 @@ struct PolishView: View {
             .padding()
             .tint(.hanlinHLGreen)
         }
+        .onChange(of: inputText) { invalidatePolish() }
+        .onChange(of: formatText) { invalidatePolish() }
+        .onChange(of: selectedFormats) { invalidatePolish() }
+        .onChange(of: selectedModel?.id) { invalidatePolish() }
+        .onDisappear { invalidatePolish() }
         .onAppear {
             polishOptions = loadPolishOptions()
             if selectedModel == nil, let firstModel = filteredModels.first {
@@ -736,17 +773,25 @@ struct PolishView: View {
     }
     
     // polishText()（流式输出版）
-    private func polishText() {
-        guard !inputText.isEmpty, let selectedModel = selectedModel else { return }
-
-        isPolish = true
+    private func invalidatePolish() {
+        review.invalidate()
+        polishTask?.cancel()
+        polishTask = nil
         polishedText = ""
+        applyError = nil
+    }
+
+    private func polishText() {
+        guard !inputText.isEmpty, let selectedModel, let generation = review.begin() else { return }
+        let requestText = inputText
+        polishedText = ""
+        applyError = nil
         
         // 关闭键盘焦点，避免焦点竞争
         isInputActive = false
         isFormatActive = false
 
-        Task {
+        polishTask = Task { @MainActor in
             do {
                 // 获取模型信息
                 guard let apiInfo = allApiKeys.first(where: { $0.company == selectedModel.company }) else {
@@ -761,7 +806,7 @@ struct PolishView: View {
                 
                 // 调用润色 API（流式）
                 let stream = try await polishTextAPI(
-                    input: inputText,
+                    input: requestText,
                     modelInfo: selectedModel,
                     prompts: selectedPrompts,
                     apiKey: try HanlinAppProviderCredentials.shared.resolve(apiInfo) ?? "",
@@ -770,19 +815,21 @@ struct PolishView: View {
                 
                 // 遍历流数据，实时更新润色文本
                 for try await token in stream {
-                    await MainActor.run {
-                        polishedText.append(token)
-                    }
+                    try Task.checkCancellation()
+                    guard review.generation == generation else { return }
+                    polishedText.append(token)
                 }
-                
-                await MainActor.run {
-                    isPolish = false
-                }
+                try Task.checkCancellation()
+                guard review.generation == generation else { return }
+                review.complete(generation, output: polishedText)
+                polishTask = nil
             } catch {
-                await MainActor.run {
+                guard review.generation == generation else { return }
+                review.invalidate()
+                if !Task.isCancelled {
                     polishedText = ComposerTemplateCopy.text("quick.polish.error")
-                    isPolish = false
                 }
+                polishTask = nil
             }
         }
     }
