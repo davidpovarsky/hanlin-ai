@@ -121,12 +121,23 @@ struct ChatAssistantHeaderTests {
                     abs($0.minY - agentTop) < 1
                 } == true
         }
+        control.identity = "model"
+        control.imageOnly = true
+        mount()
+        try await settle(host: host, window: window) {
+            agentIcons(in: host.view).isEmpty && !containsModelName(in: host.view)
+                && nativeObjects(in: host.view).contains {
+                    nativeIdentifier(of: $0) == "hanlin-image-message-actions"
+                        && $0.isAccessibilityElement && $0.accessibilityTraits.contains(.button)
+                }
+        }
     }
 
     @MainActor @Observable
     private final class HeaderInputs {
         let messageID = UUID()
         var identity = "model"
+        var imageOnly = false
         var splitMarker = false
         var isResponding = false
     }
@@ -139,8 +150,9 @@ struct ChatAssistantHeaderTests {
         var body: some View {
             ChatBubbleView(
                 temporaryRecord: false, containerWidth: 0, id: control.messageID,
-                text: "Original answer body שלום", saveTranlatedText: nil,
-                images: nil, imagesText: nil, reasoning: "", reasoningTime: nil,
+                text: control.imageOnly ? "" : "Original answer body שלום", saveTranlatedText: nil,
+                images: control.imageOnly ? [UIImage(systemName: "photo")!] : nil,
+                imagesText: nil, reasoning: "", reasoningTime: nil,
                 isReasoningExpanded: .constant(false), toolContent: "", toolName: "",
                 isToolContentExpanded: .constant(false), uploadDocument: nil,
                 documentText: nil, resources: nil, prompts: nil, locations: nil,

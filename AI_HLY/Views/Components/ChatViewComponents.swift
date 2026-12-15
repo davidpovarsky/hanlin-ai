@@ -566,6 +566,19 @@ struct ChatBubbleView: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .animation(.spring(response: 0.5, dampingFraction: 0.8),
                            value: images)
+            if text.isEmpty && !(splitMarker && modelIdentity == "agent") {
+                HanlinImageMessagePreviewButton { source, point in
+                    HanlinMessagePreviewPresenter.present(from: source, at: point,
+                        preferredWidth: effectiveContainerWidth - 32,
+                        style: .init(locale: previewLocale, layoutDirection: previewLayoutDirection,
+                            colorScheme: previewColorScheme, dynamicTypeSize: previewDynamicTypeSize),
+                        actions: messagePreviewActions) {
+                            ForEach(images.indices, id: \.self) { index in
+                                Image(uiImage: images[index]).resizable().scaledToFit()
+                            }
+                        }
+                }
+            }
         }
     }
 
