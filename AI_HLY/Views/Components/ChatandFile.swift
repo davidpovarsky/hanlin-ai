@@ -67,10 +67,24 @@ struct ImageURLItem: Codable {
 struct ActivityViewController: UIViewControllerRepresentable {
     let activityItems: [Any]
     let applicationActivities: [UIActivity]? = nil
-    
+    var retainedOwner: AnyObject? = nil
+
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: activityItems, applicationActivities: applicationActivities)
+        makeActivityController()
     }
-    
+
+    func makeActivityController() -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: applicationActivities)
+        if let retainedOwner {
+            // The native session can outlive the SwiftUI item that owns a temporary file.
+            controller.completionWithItemsHandler = { [weak controller] _, _, _, _ in
+                withExtendedLifetime(retainedOwner) {
+                    controller?.completionWithItemsHandler = nil
+                }
+            }
+        }
+        return controller
+    }
+
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

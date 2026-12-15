@@ -278,7 +278,9 @@ private struct HanlinWorkspacePayloadActions: View {
             Label(NativeResultText.value("nativeResults.shareFile"), systemImage: "square.and.arrow.up")
         }
         .disabled(request != nil)
-        .sheet(item: $share) { copy in ActivityViewController(activityItems: [copy.url]) }
+        .sheet(item: $share) { copy in
+            ActivityViewController(activityItems: [copy.url], retainedOwner: copy)
+        }
         .onDisappear { request?.cancel() }
         if request != nil { ProgressView() }
     }
