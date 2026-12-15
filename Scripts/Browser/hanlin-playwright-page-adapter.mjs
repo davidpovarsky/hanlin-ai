@@ -238,8 +238,7 @@ export class HanlinPlaywrightPageAdapter {
         this.#onNavigation = (frame) => {
             if (frame !== page.mainFrame()) return;
             this.#documentID = randomUUID();
-            this.#retired.push(...Array.from(this.#elements.values(), (e) => e.handle));
-            this.#elements.clear();
+            this.#retireElements();
         };
         page.on('framenavigated', this.#onNavigation);
     }
@@ -271,14 +270,18 @@ export class HanlinPlaywrightPageAdapter {
         return Math.max(1, Math.min(remaining, this.#limits.stepMilliseconds));
     }
 
-    async #releaseRetired() {
-        const retired = this.#retired.splice(0);
-        await Promise.allSettled(retired.map((handle) => handle.dispose()));
+    #retireElements(elements = this.#elements) {
+        this.#retired.push(...Array.from(elements.values(), (entry) => entry.handle));
+        elements.clear();
     }
 
-    async #read(request, environment) {
-        this.#retired.push(...Array.from(this.#elements.values(), (entry) => entry.handle));
-        this.#elements.clear();
+    async #releaseRetired() {
+        const retired = this.#retired.splice(0);
+        await Promise.allSettled(retired.map(async (handle) => handle.dispose()));
+    }
+
+    async #read(request, environment, observationElements) {
+        this.#retireElements();
         await this.#releaseRetired();
         this.#check(request, environment);
         const text = await this.#page.evaluate(readTextExcerpt, {
@@ -298,7 +301,7 @@ export class HanlinPlaywrightPageAdapter {
                 this.#check(request, environment);
                 if (!metadata.connected || isSensitive(metadata)) continue;
                 const id = randomUUID();
-                this.#elements.set(id, { handle, metadata: stable(metadata), documentID: this.#documentID });
+                observationElements.set(id, { handle, metadata: stable(metadata), documentID: this.#documentID });
                 retained = true;
                 elements.push({ id, label: utf8Prefix(metadata.label, this.#limits.labelBytes) });
             } finally {
@@ -360,6 +363,7 @@ export class HanlinPlaywrightPageAdapter {
         this.#active = true;
         const controller = new AbortController();
         const environment = this.#environment(request, action, controller.signal);
+        const observationElements = action === 'read' ? new Map() : undefined;
         let invoked = false;
         let admissionOpen = true;
         let dispatched = false;
@@ -399,7 +403,7 @@ export class HanlinPlaywrightPageAdapter {
                 work = (async () => {
                 this.#check(request, environment);
                 if (action === 'read') {
-                    outcome = await this.#read(request, environment);
+                    outcome = await this.#read(request, environment, observationElements);
                     return;
                 }
                 let element;
@@ -440,6 +444,9 @@ export class HanlinPlaywrightPageAdapter {
         } finally {
             admissionOpen = false;
             await work?.catch(() => undefined);
+            if (observationElements && (failureCode || controller.signal.aborted)) {
+                this.#retireElements(observationElements);
+            }
             // Cancellation can arrive while a retired handle is being disposed.
             // Finish that await before sealing every cancellation input; only then
             // is the captured original Host cancellation promise final.
@@ -455,29 +462,36 @@ export class HanlinPlaywrightPageAdapter {
                 this.#unresolvedCancellation = true;
                 this.#closed = true;
             }
+        }
+        try {
+            // Cleanup itself awaits work. Revalidate before publishing the observation.
+            if (!failureCode) {
+                try {
+                    if (action === 'read') this.#check(request, environment);
+                    else this.#checkOwner(request, this.#environment(request, action, controller.signal));
+                } catch (error) {
+                    failureCode = ERRORS.has(error?.code) ? error.code : 'invalidRecord';
+                }
+            }
+            if (failureCode) outcome = { failed: { code: failureCode } };
+            const result = { schemaVersion: 1, id: request.id, scope: request.scope, outcome };
+            let wire = Buffer.from(JSON.stringify(result));
+            if (wire.length > this.#limits.outputBytes) {
+                result.outcome = { failed: { code: 'outputLimitExceeded' } };
+                wire = Buffer.from(JSON.stringify(result));
+                if (wire.length > this.#limits.outputBytes) fail('outputLimitExceeded');
+            }
+            if (result.outcome.observation) this.#elements = observationElements;
+            return Object.freeze({ result, wire, effectState: dispatched ? 'uncertain'
+                : outcome.failed ? 'notDispatched' : 'confirmedNoEffect' });
+        } finally {
+            if (observationElements?.size && this.#elements !== observationElements) {
+                this.#retireElements(observationElements);
+                await this.#releaseRetired();
+            }
             this.#active = false;
             resolveDrained();
         }
-        // Cleanup itself awaits work. Revalidate after those awaits, with no further
-        // suspension before the result is serialized and released to the caller.
-        if (!failureCode) {
-            try {
-                if (action === 'read') this.#check(request, environment);
-                else this.#checkOwner(request, this.#environment(request, action, controller.signal));
-            } catch (error) {
-                failureCode = ERRORS.has(error?.code) ? error.code : 'invalidRecord';
-            }
-        }
-        if (failureCode) outcome = { failed: { code: failureCode } };
-        const result = { schemaVersion: 1, id: request.id, scope: request.scope, outcome };
-        let wire = Buffer.from(JSON.stringify(result));
-        if (wire.length > this.#limits.outputBytes) {
-            result.outcome = { failed: { code: 'outputLimitExceeded' } };
-            wire = Buffer.from(JSON.stringify(result));
-            if (wire.length > this.#limits.outputBytes) fail('outputLimitExceeded');
-        }
-        return Object.freeze({ result, wire, effectState: dispatched ? 'uncertain'
-            : outcome.failed ? 'notDispatched' : 'confirmedNoEffect' });
     }
 
     /** Detaches only this adapter. The original Host retains browser/page ownership. */
@@ -485,8 +499,7 @@ export class HanlinPlaywrightPageAdapter {
         if (this.#active) fail('unresolvedWrite');
         this.#closed = true;
         this.#page.off('framenavigated', this.#onNavigation);
-        this.#retired.push(...Array.from(this.#elements.values(), (entry) => entry.handle));
-        this.#elements.clear();
+        this.#retireElements();
         await this.#releaseRetired();
     }
 }

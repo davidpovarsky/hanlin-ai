@@ -311,6 +311,84 @@ test('read failure releases any acquired handle and dispose does not close the h
     await f.adapter.dispose(); assert.equal(f.page.closed, false); assert.equal(f.page.listenerCount('framenavigated'), 0);
 });
 
+test('unpublished reads release their handles before settling', async (t) => {
+    for (const failure of ['partial collection', 'late refusal', 'cancelled', 'oversized', 'envelope too small']) {
+        await t.test(failure, async (caseTest) => {
+            const outputBytes = failure === 'oversized' ? 700 : failure === 'envelope too small' ? 100 : 65536;
+            const f = setup({ limits: { outputBytes } });
+            caseTest.after(() => f.adapter.dispose());
+            const collected = f.page.elements[0];
+            const controller = new AbortController();
+            let expected;
+            if (failure === 'partial collection') {
+                const next = new Element();
+                next.evaluate = async () => { throw new Error('fixture'); };
+                f.page.elements.push(next);
+                expected = 'invalidRecord';
+            } else if (failure === 'late refusal' || failure === 'cancelled') {
+                f.host.withInvocation = async (_r, _b, _e, perform) => {
+                    await perform();
+                    if (failure === 'late refusal') f.revoke();
+                    else controller.abort();
+                };
+                expected = failure === 'late refusal' ? 'denied' : 'cancelled';
+            } else {
+                f.page.text = 'fixture'.repeat(256);
+                expected = 'outputLimitExceeded';
+            }
+            const execution = f.adapter.execute(encode(f.request()), { signal: controller.signal });
+            if (failure === 'envelope too small') await assert.rejects(execution, { code: expected });
+            else assert.equal((await execution).result.outcome.failed.code, expected);
+            assert.ok(f.page.elements.every((element) => element.disposed === 1));
+            await f.adapter.dispose();
+            assert.equal(collected.disposed, 1);
+            assert.equal(f.page.listenerCount('framenavigated'), 0);
+        });
+    }
+    await t.test('an admitted stop waits for unpublished handles', async () => {
+        const f = setup();
+        const request = f.request();
+        const collected = f.page.elements[0];
+        let entered; let release; let stop; let stopped = false;
+        const enteredDispose = new Promise((resolve) => { entered = resolve; });
+        const releaseDispose = new Promise((resolve) => { release = resolve; });
+        const dispose = collected.dispose.bind(collected);
+        collected.dispose = async () => { entered(); await releaseDispose; await dispose(); };
+        f.host.withInvocation = async (_r, _b, _e, perform) => {
+            await perform();
+            stop = f.adapter.cancel(encode({ schemaVersion: 1, id: randomUUID(), scope: request.scope,
+                actionRequestID: request.id })).then(() => { stopped = true; });
+        };
+        const execution = f.adapter.execute(encode(request));
+        try {
+            assert.equal(await Promise.race([enteredDispose.then(() => true), execution.then(() => false)]), true);
+            assert.equal(stopped, false);
+            await assert.rejects(f.adapter.dispose(), { code: 'unresolvedWrite' });
+        } finally {
+            release();
+            await execution;
+            await stop;
+            await f.adapter.dispose();
+        }
+        assert.equal((await execution).result.outcome.failed.code, 'cancelled');
+        assert.equal(collected.disposed, 1);
+        assert.deepEqual(f.cancellations, [request.id]);
+    });
+    await t.test('a refusal before observation preserves a published handle', async () => {
+        const f = setup();
+        t.after(() => f.adapter.dispose());
+        const collected = f.page.elements[0];
+        const first = await f.adapter.execute(encode(f.request()));
+        assert.equal(first.result.outcome.observation.elements.length, 1);
+        f.deny();
+        const refused = await f.adapter.execute(encode(f.request()));
+        assert.equal(refused.result.outcome.failed.code, 'denied');
+        assert.equal(collected.disposed, 0);
+        await f.adapter.dispose();
+        assert.equal(collected.disposed, 1);
+    });
+});
+
 test('unicode observations normalize lone UTF-16 surrogates into valid scalar text', async () => {
     const f = setup();
     f.page.text = 'אב\uD800ג\uDC00 😀';
