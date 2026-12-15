@@ -7,8 +7,9 @@ import HanlinPlatformContracts
 ///
 /// Legacy sources: `NativeToolCatalogEntry`, `NativeTool.openAIToolSchema()`.
 /// Canonical targets: `HanlinToolDescriptor` and `HanlinToolCatalogSnapshot`.
-/// Missing/malformed function schemas fail; output schemas and rich presentation
-/// profiles are reported as findings, never fabricated. Delete after native tools
+/// Missing/malformed function schemas fail. Optional output schemas come from the
+/// original catalog entry; missing schemas and rich presentation profiles remain
+/// findings, never fabricated. Delete after native tools
 /// publish canonical descriptors directly.
 struct NativeToolCanonicalShadowProjection: Sendable {
   let descriptor: HanlinToolDescriptor
@@ -91,19 +92,20 @@ enum NativeToolCanonicalShadowAdapter {
       root: root,
       sourceProviderInstanceID: providerInstanceID
     )
-    let findings: [HanlinShadowFinding] = [
-      .init(
+    var findings: [HanlinShadowFinding] = []
+    if entry.outputSchema == nil {
+      findings.append(.init(
         severity: .information,
         path: "tools/\(entry.name)/outputSchema",
         message: "NativeTool has no declared output schema; no output schema was synthesized."
-      ),
-      .init(
-        severity: .information,
-        path: "tools/\(entry.name)/presentation",
-        message:
-          "The live ToolPresentationProfile remains authoritative and is represented only as an automatic hint."
-      ),
-    ]
+      ))
+    }
+    findings.append(.init(
+      severity: .information,
+      path: "tools/\(entry.name)/presentation",
+      message:
+        "The live ToolPresentationProfile remains authoritative and is represented only as an automatic hint."
+    ))
     let descriptor = HanlinToolDescriptor(
       logicalID: HanlinLogicalToolID(
         providerInstanceID: providerInstanceID,
@@ -114,7 +116,7 @@ enum NativeToolCanonicalShadowAdapter {
       title: try LocalizedValue(["en": entry.title]),
       summary: try LocalizedValue(["en": entry.summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? entry.title : entry.summary]),
       inputSchema: document,
-      outputSchema: nil,
+      outputSchema: entry.outputSchema,
       capabilities: try entry.requiredCapabilities.map { try HanlinCapabilityID(validating: $0) },
       risk: entry.isSensitive ? .sensitiveRead : .read,
       presentation: .init(

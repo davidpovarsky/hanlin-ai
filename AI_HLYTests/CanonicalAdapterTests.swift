@@ -386,6 +386,32 @@ struct CanonicalAdapterTests {
         }
     }
 
+    @MainActor
+    @Test("Native output schemas come only from the original explicit declaration")
+    func nativeToolDeclaredOutputSchema() throws {
+        let tool = QuickCalculateTool()
+        let revision = try HanlinDescriptorRevision(1)
+        let originalEntry = tool.catalogEntry
+        let legacy = try NativeToolCanonicalShadowAdapter.project(
+            tool: tool, entry: originalEntry, descriptorRevision: revision)
+        let output = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"object","properties":{"value":{"type":"number"}},"required":["value"],"additionalProperties":false}"#.utf8),
+            defaultDialect: .draft2020_12)
+        var declaredEntry = originalEntry
+        declaredEntry.outputSchema = output
+        let declared = try NativeToolCanonicalShadowAdapter.project(
+            tool: tool, entry: declaredEntry, descriptorRevision: revision)
+
+        #expect(originalEntry.outputSchema == nil && originalEntry.nativeUI == nil)
+        #expect(legacy.descriptor.outputSchema == nil && legacy.findings.count == 2)
+        #expect(declared.descriptor.outputSchema == output)
+        #expect(declared.descriptor.logicalID == legacy.descriptor.logicalID)
+        #expect(declared.descriptor.descriptorRevision == legacy.descriptor.descriptorRevision)
+        #expect(declared.descriptor.inputSchema == legacy.descriptor.inputSchema)
+        #expect(declared.descriptor.presentation == legacy.descriptor.presentation)
+        #expect(declared.findings.map(\.path) == legacy.findings.map(\.path).filter { !$0.hasSuffix("/outputSchema") })
+    }
+
     @Test("MCP projections preserve provider, tool, schema, alias, and runtime state")
     func mcpProjection() throws {
         let server = TestFixtures.mcpServer()

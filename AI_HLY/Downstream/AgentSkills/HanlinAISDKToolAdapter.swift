@@ -809,6 +809,14 @@ final class HanlinAISDKToolAdapter {
         } else {
             attachmentFileResolver = nil
         }
+        let originalInvocation: HanlinHostInvocation?
+        if let original = Self.originalHostInvocation,
+           original.request.aliasUsed == alias,
+           sourceResultID(for: callID) == original.resultID {
+            originalInvocation = original
+        } else {
+            originalInvocation = nil
+        }
         let nativeContext = NativeToolExecutionContext(
             localeIdentifier: currentLanguage,
             modelContext: modelContext,
@@ -830,7 +838,8 @@ final class HanlinAISDKToolAdapter {
                 guard let self, !self.completedCallIDs.contains(callID) else { return }
                 self.callbacks.onAgentEvent?(.toolExecutionProgress(id: "\(callID):execution", message: message))
                 self.sdkProgressHandlers[callID]?(message)
-            }
+            },
+            originalHostInvocation: originalInvocation
         )
 
         // The SDK Host verifies exact business input and original context after the preceding
