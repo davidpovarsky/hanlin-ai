@@ -1,4 +1,5 @@
 import HanlinLocalization
+import HanlinChatUI
 //
 //  VoiceInputView.swift
 //  AI_Hanlin
@@ -165,21 +166,15 @@ struct VoiceInputView: View {
                 Spacer()
 
                 if speechRecognizer.isRecording {
-                    // 柱状波形可视化
-                    ScrollView(.horizontal) {
-                        HStack(alignment: .center) {
-                            WaveformBarsView(currentLevel: $speechRecognizer.audioLevel)
-                                .frame(
-                                    minWidth: UIScreen.main.bounds.width * 0.8,
-                                    minHeight: 40,
-                                    alignment: .center
-                                )
-                        }
-                        .frame(minHeight: 40, alignment: .center)
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 40, alignment: .center)
-                    .defaultScrollAnchor(.trailing)
-                    .accessibilityHidden(true)
+                    // Shared Hanlin presentation driven by the original AVAudioEngine RMS.
+                    // Preserve the capture lifecycle, insertion and composer ownership.
+                    HanlinVoiceOrb(
+                        phase: .listening,
+                        level: Double(speechRecognizer.audioLevel) * 35,
+                        tint: .hanlinHLBluefont
+                    )
+                    .frame(width: 68, height: 68)
+                    .frame(maxWidth: .infinity)
                 }
 
                 Spacer()
