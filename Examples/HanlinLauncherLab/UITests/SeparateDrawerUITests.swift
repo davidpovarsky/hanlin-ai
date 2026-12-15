@@ -43,8 +43,17 @@ final class SeparateDrawerUITests: XCTestCase {
     private func assertConnected(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         let drawer = app.descendants(matching: .any).matching(identifier: "hanlin-organizer-drawer").firstMatch
         XCTAssertTrue(drawer.waitForExistence(timeout: 8), "SDK rear layer missing", file: file, line: line)
-        let rear = drawer.frame
+        // The accessible drawer is the content viewport. Only the glass
+        // behind it extends under the foreground editor.
+        let handle = app.buttons["lab-drawer-handle"]
         let front = foreground(app).frame
+        let content = drawer.frame
+        XCTAssertLessThanOrEqual(content.maxY, front.minY + 2, file: file, line: line)
+        guard let rear = handle.measuredDrawerMaterial else {
+            XCTFail("Missing measured drawer material", file: file, line: line)
+            return
+        }
+        XCTAssertEqual(rear.minY, content.minY, accuracy: 1.5, file: file, line: line)
         XCTAssertLessThan(rear.minY, front.minY, "Drawer must rise from behind composer", file: file, line: line)
         XCTAssertGreaterThan(rear.maxY, front.minY + 8, "No attached rear overlap", file: file, line: line)
         XCTAssertLessThan(rear.maxY, front.maxY - 8, "Rear surface must stop before foreground silhouette", file: file, line: line)
@@ -55,6 +64,7 @@ final class SeparateDrawerUITests: XCTestCase {
 
     func testCleanComposerAndExactSkillEdit() throws {
         let app = XCUIApplication()
+        app.launchArguments = ["-LabDrawerGeometryQA"]
         app.launch()
         let launcher = app.buttons["hanlin-composer-general-menu"]
         XCTAssertTrue(launcher.waitForExistence(timeout: 25))
@@ -127,7 +137,7 @@ final class SeparateDrawerUITests: XCTestCase {
         XCTAssertTrue(foreground(app).waitForExistence(timeout: 25))
         let baseline = geometry(app)
         app.terminate()
-        app.launchArguments = ["-LabDrawerFixture"]
+        app.launchArguments = ["-LabDrawerFixture", "-LabDrawerGeometryQA"]
         app.launch()
         let handle = app.buttons["lab-drawer-handle"]
         XCTAssertTrue(handle.waitForExistence(timeout: 25))
@@ -157,5 +167,20 @@ final class SeparateDrawerUITests: XCTestCase {
         file.tap()
         XCTAssertTrue(app.staticTexts["Report.pdf"].waitForExistence(timeout: 8) || app.navigationBars["Report.pdf"].exists)
         capture("12-file-preview", app)
+    }
+}
+
+private extension XCUIElement {
+    @MainActor
+    var measuredDrawerMaterial: CGRect? {
+        guard let value = value as? String else { return nil }
+        let samples = value.split(separator: "|", omittingEmptySubsequences: false)
+        guard samples.count == 4 else { return nil }
+        let fields = samples[1].split(separator: ",", omittingEmptySubsequences: false)
+        guard fields.count == 4, let x = Double(fields[0]), let y = Double(fields[1]),
+              let width = Double(fields[2]), let height = Double(fields[3]),
+              x.isFinite, y.isFinite, width.isFinite, height.isFinite,
+              width > 0, height > 0 else { return nil }
+        return CGRect(x: x, y: y, width: width, height: height)
     }
 }
