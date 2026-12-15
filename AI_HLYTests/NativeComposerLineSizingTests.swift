@@ -1173,6 +1173,60 @@ struct NativeComposerLineSizingTests {
             minimumLineHeight: normalLine, fixedControlCount: 4) == nil)
     }
 
+    @Test("Landscape dock budget keeps original chips and controls below the navigation bar")
+    func landscapeDockUsesItsActualVisibleBottom() throws {
+        // The recorded iPhone Large-text rotation reported a 191-point
+        // workspace, a navigation bar ending at y=65, and a keyboard at y=178.
+        let height = HanlinCompactChatWorkspace.composerViewportHeight(
+            bottom: 178, navigationTop: 65, safeAreaTop: 0)
+        #expect(height == 113)
+        #expect(HanlinCompactChatWorkspace.composerViewportHeight(
+            bottom: 178, navigationTop: 0, safeAreaTop: 65) == height)
+        #expect(HanlinCompactChatWorkspace.composerViewportHeight(
+            bottom: 60, navigationTop: 65, safeAreaTop: 0) == 0)
+        let width: CGFloat = 750
+        let hit = HanlinMorphStyle.inputControlHitSize
+        let spacing = HanlinMorphStyle.hostSpacing
+        let outer = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+        let line = NativeMultilineTextEditor.minimumLineHeight(
+            surface: .original, dynamicTypeSize: .large)
+        #expect(HanlinMorphGeometry.capabilitySideWidth(
+            availableWidth: width, availableHeight: 191 - 65, capabilitiesHeight: 36,
+            capabilityCount: 3, minimumLineHeight: line, fixedControlCount: 4) == nil)
+        _ = try #require(HanlinMorphGeometry.capabilitySideWidth(
+            availableWidth: width, availableHeight: height, capabilitiesHeight: 36,
+            capabilityCount: 3, minimumLineHeight: line, fixedControlCount: 4))
+
+        // The largest editor may also need to share its row with the quick bar.
+        let accessibleLine = NativeMultilineTextEditor.minimumLineHeight(
+            surface: .original, dynamicTypeSize: .accessibility5)
+        let tightHeight = min(height, accessibleLine + hit - 1)
+        let side = try #require(HanlinMorphGeometry.capabilitySideWidth(
+            availableWidth: width, availableHeight: tightHeight, capabilitiesHeight: 36,
+            capabilityCount: 7, minimumLineHeight: accessibleLine, fixedControlCount: 4))
+        #expect(side <= width / 3)
+        #expect(side >= hit + HanlinMorphStyle.capabilityHorizontalInset * 2)
+        let composerWidth = width - side - spacing
+        let controlWidth = try #require(HanlinMorphGeometry.controlsSideWidth(
+            availableWidth: composerWidth, availableHeight: tightHeight,
+            minimumLineHeight: accessibleLine, fixedControlCount: 4))
+        let controlBudget = HanlinMorphGeometry.controlRowBudget(
+            width: controlWidth - HanlinMorphStyle.inputControlsInset * 2,
+            fixedControlCount: 4, spacing: HanlinMorphStyle.inputControlsSpacing)
+        #expect(controlBudget.controlWidth == hit)
+        #expect(controlBudget.modelMaximumWidth >= hit * 2)
+        let accessible = HanlinMorphGeometry.layout(
+            availableHeight: tightHeight, accessoryNaturalHeight: 0,
+            capabilitiesHeight: 0, naturalEditorHeight: 400, toolbarHeight: hit,
+            isPanelExpanded: false, isEditorExpanded: false, minimumLineHeight: accessibleLine,
+            controlsBesideEditor: true)
+        #expect(accessible.editorHeight >= accessibleLine)
+        #expect(accessible.inputHeight + outer * accessible.inputSpacingScale <= tightHeight + 0.001)
+        #expect(HanlinMorphGeometry.controlsSideWidth(
+            availableWidth: 320, availableHeight: tightHeight,
+            minimumLineHeight: accessibleLine, fixedControlCount: 4) == nil)
+    }
+
     @Test("Empty, accessibility font, and constrained viewport use current font metrics")
     func fontAndViewport() {
         let view = UITextView()

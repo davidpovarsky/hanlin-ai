@@ -97,8 +97,8 @@ struct HanlinCompactChatWorkspace: View {
     @Environment(\.modelContext) private var modelContext
 
     @Namespace private var libraryZoom
-    @Namespace private var workspaceCoordinates
     @State private var dockHeight: CGFloat = 176
+    @State private var composerViewportBottom: CGFloat?
     @State private var workspaceSize: CGSize = .zero
     @State private var navigationContentTop: CGFloat = 0
     @State private var keyboardOwner = HanlinCompactKeyboardOwner()
@@ -312,7 +312,6 @@ struct HanlinCompactChatWorkspace: View {
             thinkingLength: endpoint?.thinkingLength ?? $sessionBridge.homeThinkingLength,
             allowsInteraction: composerVisible && (activeChatID == nil || endpoint != nil)
                 && !(isCompact && showsHistory) && !busy && !multiSelect))
-        .coordinateSpace(name: workspaceCoordinates)
         // Both flexible slots accept the same keyboard-time proposal. The
         // outer effect keeps this exact subtree mounted while revealing History.
         .onGeometryChange(for: CGSize.self) { proxy in
@@ -324,17 +323,23 @@ struct HanlinCompactChatWorkspace: View {
         .animation(.spring(response: 0.36, dampingFraction: 0.88), value: composerVisible)
     }
 
+    static func composerViewportHeight(bottom: CGFloat, navigationTop: CGFloat, safeAreaTop: CGFloat) -> CGFloat {
+        max(0, bottom - max(navigationTop, safeAreaTop))
+    }
+
     @ViewBuilder
     private func persistentComposer(insets: EdgeInsets) -> some View {
         if composerVisible {
             // The persistent dock is a sibling of NavigationStack. Reserve the
             // active content's actual native navigation boundary, including its
             // safe area, so a large-font draft cannot consume the bar's space.
-            // Keyboard avoidance is already reflected in the measured workspace.
-            // Protect the controls beside a landscape camera cutout too.
+            // The keyboard-adjusted dock can end above the workspace's
+            // nominal height when safe areas change during rotation.
             anchoredComposer(availableSize: CGSize(
                 width: max(0, workspaceSize.width - insets.leading - insets.trailing),
-                height: max(0, workspaceSize.height - max(insets.top, navigationContentTop))),
+                height: Self.composerViewportHeight(
+                    bottom: composerViewportBottom ?? workspaceSize.height,
+                    navigationTop: navigationContentTop, safeAreaTop: insets.top)),
                 workspaceInsets: insets)
                 .padding(.leading, insets.leading)
                 .padding(.trailing, insets.trailing)
@@ -351,6 +356,12 @@ struct HanlinCompactChatWorkspace: View {
                 .onDisappear { isComposerPanelInputFocused = false }
                 .compactWorkspaceGeometryProbe("composer")
                 .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    proxy.frame(in: .global).maxY
+                } action: { bottom in
+                    guard bottom.isFinite, composerViewportBottom != bottom else { return }
+                    composerViewportBottom = bottom
+                }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }
@@ -415,12 +426,12 @@ struct HanlinCompactChatWorkspace: View {
 
     private func navigationRoot(availableHeight: CGFloat) -> some View {
         // NavigationStack can report its top exclusion in both the content origin
-        // and safe-area inset. Reserve that boundary once in workspace coordinates.
+        // and safe-area inset. Reserve that boundary once in the dock's coordinate space.
         NavigationStack(path: guardedPath) {
             compactHomeScreen(availableHeight: availableHeight)
                 .onGeometryChange(for: CGFloat.self) { proxy in
                     path.isEmpty
-                        ? max(proxy.frame(in: .named(workspaceCoordinates)).minY, proxy.safeAreaInsets.top)
+                        ? max(proxy.frame(in: .global).minY, proxy.safeAreaInsets.top)
                         : 0
                 } action: { top in
                     if path.isEmpty { observeNavigationContentTop(top) }
@@ -458,7 +469,7 @@ struct HanlinCompactChatWorkspace: View {
                     destinationView(for: route)
                         .onGeometryChange(for: CGFloat.self) { proxy in
                             path.last == route
-                                ? max(proxy.frame(in: .named(workspaceCoordinates)).minY, proxy.safeAreaInsets.top)
+                                ? max(proxy.frame(in: .global).minY, proxy.safeAreaInsets.top)
                                 : 0
                         } action: { top in
                             if path.last == route { observeNavigationContentTop(top) }
@@ -749,7 +760,8 @@ struct HanlinCompactChatWorkspace: View {
                 "keyboardOverlap": Double(keyboardOverlap),
                 "composerAvailableWidth": Double(availableSize.width),
                 "composerAvailableHeight": Double(availableSize.height),
-                "dockHeight": Double(dockHeight)
+                "dockHeight": Double(dockHeight),
+                "composerViewportBottom": Double(composerViewportBottom ?? workspaceSize.height)
             ]
         } else {
             diagnosticWorkspace = nil

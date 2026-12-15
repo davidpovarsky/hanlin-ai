@@ -80,29 +80,54 @@ public enum HanlinMorphGeometry {
         let line = max(HanlinMorphStyle.editorMinimumHeight, finiteHeight(minimumLineHeight))
         let controls = HanlinMorphStyle.inputControlHitSize
         guard capabilityCount > 0, capabilities > 1,
-              height < line + controls + capabilities + HanlinMorphStyle.hostSpacing,
-              height >= line + controls else { return nil }
+              height < line + controls + capabilities + HanlinMorphStyle.hostSpacing else { return nil }
 
         let chipInsets = HanlinMorphStyle.capabilityHorizontalInset * 2
         let naturalWidth = CGFloat(capabilityCount) * controls
             + CGFloat(capabilityCount - 1) * HanlinMorphStyle.hostSpacing + chipInsets
-        let column = min(naturalWidth, width / 3)
-        // Reserve every fixed native action plus two action widths for the
-        // existing compressible model source; keep the original shell insets.
+        let composerMinimum = composerShellWidth + controlStripWidth(fixedControlCount: fixedControlCount)
+        // In the shortest viewports, leave room for the editor and its actions
+        // to share one row. Additional chips keep their horizontal scroll.
+        let editorWidth = height < line + controls ? inlineEditorMinimumWidth : 0
+        let column = min(naturalWidth, width / 3,
+                         width - composerMinimum - editorWidth - HanlinMorphStyle.hostSpacing)
+        return column >= controls + chipInsets ? column : nil
+    }
+
+    // The model label may compress to two action widths. Leave a further three
+    // target widths for the editor, including its trailing expand button.
+    private static var inlineEditorMinimumWidth: CGFloat {
+        HanlinMorphStyle.inputControlHitSize * 3 + HanlinMorphStyle.inputEditorHorizontalInset * 2
+            + HanlinMorphStyle.inputControlsSpacing
+    }
+
+    private static var composerShellWidth: CGFloat {
+        HanlinMorphStyle.horizontalInset * 2 + HanlinMorphStyle.launcherSize
+            + HanlinMorphStyle.launcherInputSpacing
+    }
+
+    private static func controlStripWidth(fixedControlCount: Int) -> CGFloat {
         let count = CGFloat(max(0, fixedControlCount))
-        let composerMinimum = HanlinMorphStyle.horizontalInset * 2
-            + HanlinMorphStyle.launcherSize + HanlinMorphStyle.launcherInputSpacing
-            + (count + 2) * controls + count * HanlinMorphStyle.inputControlsSpacing
-            + HanlinMorphStyle.inputControlsInset * 2
-        guard column >= controls + chipInsets,
-              width - column - HanlinMorphStyle.hostSpacing >= composerMinimum else { return nil }
-        return column
+        return (count + 2) * HanlinMorphStyle.inputControlHitSize
+            + count * HanlinMorphStyle.inputControlsSpacing + HanlinMorphStyle.inputControlsInset * 2
+    }
+
+    public static func controlsSideWidth(availableWidth: CGFloat, availableHeight: CGFloat,
+                                         minimumLineHeight: CGFloat, fixedControlCount: Int) -> CGFloat? {
+        let line = max(HanlinMorphStyle.editorMinimumHeight, finiteHeight(minimumLineHeight))
+        let height = finiteHeight(availableHeight)
+        let controls = HanlinMorphStyle.inputControlHitSize
+        let width = controlStripWidth(fixedControlCount: fixedControlCount)
+        guard height > 0, height < line + controls,
+              finiteHeight(availableWidth) >= composerShellWidth + width + inlineEditorMinimumWidth else { return nil }
+        return width
     }
 
     public static func layout(availableHeight: CGFloat, accessoryNaturalHeight: CGFloat,
                               capabilitiesHeight: CGFloat, naturalEditorHeight: CGFloat,
                               toolbarHeight: CGFloat, isPanelExpanded: Bool,
-                              isEditorExpanded: Bool, minimumLineHeight: CGFloat = 0) -> Layout {
+                              isEditorExpanded: Bool, minimumLineHeight: CGFloat = 0,
+                              controlsBesideEditor: Bool = false) -> Layout {
         let available = finiteHeight(availableHeight)
         let capabilities = finiteHeight(capabilitiesHeight)
         let capabilityOverhead = capabilities > 1 ? capabilities + HanlinMorphStyle.hostSpacing : 0
@@ -113,23 +138,29 @@ public enum HanlinMorphGeometry {
         // In a short keyboard viewport, spend decorative padding before
         // clipping the native editor's first line. Keep the action row intact.
         let outer = HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
-        let inner = HanlinMorphStyle.inputChromeHeight - HanlinMorphStyle.inputControlHitSize
-        let fixed = capabilityOverhead + panelMinimum + HanlinMorphStyle.inputControlHitSize
-        let line = finiteHeight(minimumLineHeight)
+        let controls = HanlinMorphStyle.inputControlHitSize
+        let controlRow = controlsBesideEditor ? 0 : controls
+        let inner = controlsBesideEditor ? max(HanlinMorphStyle.inputTopInset, HanlinMorphStyle.inputControlsInset)
+            : HanlinMorphStyle.inputChromeHeight - controls
+        let fixed = capabilityOverhead + panelMinimum + controlRow
+        let editorMinimum = controlsBesideEditor ? max(HanlinMorphStyle.editorMinimumHeight, controls)
+            : HanlinMorphStyle.editorMinimumHeight
+        let measuredLine = finiteHeight(minimumLineHeight)
+        let line = measuredLine > 0 ? max(editorMinimum, measuredLine) : 0
         let scale: CGFloat = isPanelExpanded || line == 0 ? 1
             : min(1, max(0, (available - fixed - line) / (outer + inner)))
         let editorAndAccessories = max(0, available - fixed - (outer + inner) * scale)
         let desiredEditor = isEditorExpanded
             ? max(HanlinMorphStyle.expandedEditorMinimumHeight, available * HanlinMorphStyle.expandedEditorFraction)
             : max(HanlinMorphStyle.editorMinimumHeight, finiteHeight(naturalEditorHeight))
-        let editorHeight = max(HanlinMorphStyle.editorMinimumHeight, min(max(line, desiredEditor), editorAndAccessories))
+        let editorHeight = max(editorMinimum, min(max(line, desiredEditor), editorAndAccessories))
         let accessoryLimit = max(0, editorAndAccessories - editorHeight - HanlinMorphStyle.hostSpacing)
         let measuredAccessory = min(finiteHeight(accessoryNaturalHeight), accessoryLimit)
         let accessoryHeight = measuredAccessory > 1 ? measuredAccessory : 0
         let accessoryOverhead = accessoryHeight > 0 ? accessoryHeight + HanlinMorphStyle.hostSpacing : 0
         return Layout(editorHeight: editorHeight,
-            editorMaximumHeight: max(HanlinMorphStyle.editorMinimumHeight, editorAndAccessories - accessoryOverhead),
-            inputHeight: editorHeight + HanlinMorphStyle.inputControlHitSize + inner * scale,
+            editorMaximumHeight: max(editorMinimum, editorAndAccessories - accessoryOverhead),
+            inputHeight: editorHeight + controlRow + inner * scale,
             accessoryHeight: accessoryHeight,
             hostOverhead: capabilityOverhead + accessoryOverhead, inputSpacingScale: scale)
     }

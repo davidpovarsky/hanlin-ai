@@ -92,6 +92,7 @@ public enum HanlinMorphStyle {
     public static let sendButtonInset: CGFloat = 9
     public static let editorMinimumHeight: CGFloat = 38
     public static let inputTopInset: CGFloat = 8
+    public static let inputEditorHorizontalInset: CGFloat = 11
     public static let inputControlsInset: CGFloat = 8
     public static let inputControlsSpacing: CGFloat = 4
     public static let inputControlHitSize: CGFloat = 44
