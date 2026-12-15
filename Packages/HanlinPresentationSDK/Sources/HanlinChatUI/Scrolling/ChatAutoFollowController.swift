@@ -247,7 +247,9 @@ public final class ChatAutoFollowController {
     }
 
     public func runEnded() {
-        state.isUserInteracting = false
+        // Response finalization can relayout the transcript during a touch.
+        // The scroll view's idle transition owns the end of that interaction.
+        if state.isUserInteracting { cancelPendingScroll() }
     }
 
     private func trace(_ event: String, fields: [String: Any] = [:]) {
