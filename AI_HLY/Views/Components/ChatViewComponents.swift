@@ -4954,27 +4954,32 @@ struct AudioMessageView: View {
     }
 
     // 播放 / 暂停 切换
+    @MainActor
     private func togglePlayPause() {
         guard let p = player else { return }
         meterTimer?.invalidate()
+        meterTimer = nil
 
         if p.isPlaying {
             p.pause()
             isPlaying = false
         } else {
-            p.play()
-            isPlaying = true
+            isPlaying = p.play()
+            guard isPlaying else { return }
 
-            // 定时更新播放进度，闭包运行在主线程，可以直接修改 @State
-            meterTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
-                guard let p = player else {
-                    meterTimer?.invalidate()
-                    return
+            let timer = Timer(timeInterval: 0.05, repeats: true) { _ in
+                // The timer is registered exclusively on the main run loop.
+                MainActor.assumeIsolated {
+                    guard let p = player else {
+                        meterTimer?.invalidate()
+                        meterTimer = nil
+                        return
+                    }
+                    progress = p.duration > 0 ? p.currentTime / p.duration : 0
                 }
-                // 计算进度并赋值
-                let newProgress = p.duration > 0 ? p.currentTime / p.duration : 0
-                self.progress = newProgress
             }
+            meterTimer = timer
+            RunLoop.main.add(timer, forMode: .default)
         }
     }
 
