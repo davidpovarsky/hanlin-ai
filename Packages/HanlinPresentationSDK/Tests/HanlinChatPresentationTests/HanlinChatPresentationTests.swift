@@ -1,7 +1,28 @@
+#if os(iOS) && canImport(SwiftUI)
+import SwiftUI
+#endif
 import XCTest
 @testable import HanlinChatPresentation
 
 final class HanlinChatPresentationTests: XCTestCase {
+    #if os(iOS) && canImport(SwiftUI)
+    func testRegularSheetDefaultsToSemanticTrailingPlacement() {
+        let configuration = HanlinChatPresentationConfiguration()
+
+        XCTAssertEqual(configuration.placement, .trailing)
+        XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: true), .trailing)
+    }
+
+    func testExplicitSheetPlacementAppliesOnlyAtRegularWidth() {
+        for placement in HanlinSheetPlacement.allCases {
+            let configuration = HanlinChatPresentationConfiguration(placement: placement)
+
+            XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: true), placement.systemValue)
+            XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: false), .automatic)
+        }
+    }
+    #endif
+
     func testClosedAndInactivePanelsDoNotMountContent() {
         for mode in HanlinChatPresentationMode.allCases {
             var state = HanlinChatPresentationState()

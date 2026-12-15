@@ -22,6 +22,7 @@ public enum HanlinSheetPlacement: String, CaseIterable, Hashable, Sendable {
 public struct HanlinChatPresentationConfiguration {
     public var policy: HanlinChatPresentationPolicy
     public var sheetAppearance: HanlinSheetAppearance
+    /// Semantic edge for regular-width sheets.
     public var placement: HanlinSheetPlacement
     public var detents: Set<PresentationDetent>
     public var initialDetent: PresentationDetent
@@ -33,7 +34,7 @@ public struct HanlinChatPresentationConfiguration {
     public init(modes: Set<HanlinChatPresentationMode> = [.sheet, .inspector],
                 initialMode: HanlinChatPresentationMode = .sheet,
                 sheetAppearance: HanlinSheetAppearance = .clearGlass,
-                placement: HanlinSheetPlacement = .leading,
+                placement: HanlinSheetPlacement = .trailing,
                 detents: Set<PresentationDetent> = [.height(240), .medium, .large],
                 initialDetent: PresentationDetent = .medium,
                 backgroundInteraction: PresentationBackgroundInteraction = .enabled(upThrough: .medium),
@@ -54,6 +55,10 @@ public struct HanlinChatPresentationConfiguration {
         self.inspectorMinimumWidth = low
         self.inspectorMaximumWidth = high
         self.inspectorIdealWidth = min(high, max(low, ideal))
+    }
+
+    func sheetPlacement(forRegularWidth isRegular: Bool) -> PresentationPlacement {
+        isRegular ? placement.systemValue : .automatic
     }
 }
 
@@ -241,11 +246,9 @@ private struct HanlinPresentationModifier<Chat: View, Header: View>: ViewModifie
                 get: { controller.detent }, set: { controller.detent = $0 }))
             .presentationDragIndicator(.visible)
             .presentationContentInteraction(.scrolls)
-            // Compact sheets are modal: background interaction and an explicit
-            // leading placement can overlap the host's navigation controls,
-            // especially in RTL when the keyboard expands the sheet.
+            // A compact sheet uses native placement and modal background behavior.
             .presentationBackgroundInteraction(hostAllowsInspector ? config.backgroundInteraction : .disabled)
-            .presentationPlacement(hostAllowsInspector ? config.placement.systemValue : .automatic)
+            .presentationPlacement(config.sheetPlacement(forRegularWidth: hostAllowsInspector))
         let decorated = base.modifier(HanlinSheetSurface(appearance: config.sheetAppearance))
         if let transition {
             decorated.navigationTransition(.zoom(sourceID: transition.sourceID, in: transition.namespace))
