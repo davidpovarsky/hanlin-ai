@@ -191,6 +191,8 @@ def prepare(args):
     if work.exists():
         raise FileExistsError('Use a new owned workspace')
     work.mkdir(parents=True)
+    # Only a successful exclusive mkdir gives this invocation a place for receipts.
+    args.created_workspace = True
     save(work / '.storage-pin', {'owner': '/root/quality_upstream', 'conversationID': args.conversation,
                                 'scope': 'Original two-engine Simulator coexistence only', 'createdAt': utc()})
     free = shutil.disk_usage(work).free
@@ -357,6 +359,7 @@ def main():
     p.add_argument('--attempt', type=int, choices=range(1, 100), default=1)
     args = p.parse_args()
     work = Path(args.workspace).resolve()
+    args.created_workspace = False
     try:
         if args.phase == 'prepare':
             if not all([args.repository, args.conversation, args.node_archive, args.host_archive, args.rootfs, args.swipterm_archives]):
@@ -367,7 +370,7 @@ def main():
         else:
             run_test(work, args.attempt)
     except BaseException as error:
-        if work.exists():
+        if (args.phase != 'prepare' or args.created_workspace) and work.exists():
             prefix = '' if args.attempt == 1 else 'attempt' + str(args.attempt) + '-'
             path = work / 'receipts' / (prefix + args.phase + '-failure.json')
             if not path.exists():

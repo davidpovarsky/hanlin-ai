@@ -12,6 +12,30 @@ spec.loader.exec_module(probe)
 
 
 class InputStagingTests(unittest.TestCase):
+    def test_prepare_refusal_does_not_write_to_an_existing_workspace(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            argv = ["probe", "--phase", "prepare", "--workspace", directory]
+            for option in ("repository", "conversation", "node-archive", "host-archive",
+                           "rootfs", "swipterm-archives"):
+                argv.extend(["--" + option, "fixture"])
+            with mock.patch("sys.argv", argv), self.assertRaises(FileExistsError):
+                probe.main()
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_failure_after_creation_retains_a_local_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "new"
+            argv = ["probe", "--phase", "prepare", "--workspace", str(root)]
+            for option in ("repository", "conversation", "node-archive", "host-archive",
+                           "rootfs", "swipterm-archives"):
+                argv.extend(["--" + option, "fixture"])
+            with mock.patch("sys.argv", argv), mock.patch.object(
+                    probe.shutil, "disk_usage", side_effect=OSError("disk unavailable")
+            ), self.assertRaises(OSError):
+                probe.main()
+            self.assertTrue((root / "receipts/prepare-failure.json").is_file())
+
     def test_qualified_regular_archive_preserves_exact_bytes_and_mode(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
