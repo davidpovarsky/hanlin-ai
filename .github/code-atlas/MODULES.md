@@ -1,0 +1,17 @@
+# Hanlin · שיחות וסוכנים · מפת תיקיות מימוש
+
+[חזרה למדריך](../../CODE_ATLAS.md)
+
+טבלה לפי תיקיות שמכילות קוד ישיר. תחומי הקוד משוערים לפי שמות. קישור בדיקה מציין התאמת שם בלבד. כמות הקבצים מתייחסת לרמה הנוכחית בעץ.
+
+| תיקייה | מספר | תחומים | דוגמה | בדיקה בשם תואם |
+|---|---:|---|---|---|
+| [`AI_HLY`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY) | 9 | מסכים ותצוגה · מימוש נוסף · ניווט ופעולות | [`AI_HLY/AI_HLY.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/AI_HLY.swift) | — |
+| [`AI_HLY/Model`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Model) | 12 | מודלים וחוזים | [`AI_HLY/Model/APIKeys.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Model/APIKeys.swift) | — |
+| [`AI_HLY/Services/APIServices`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/APIServices) | 2 | שירותים וגישור | [`AI_HLY/Services/APIServices/APIBalance.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/APIServices/APIBalance.swift) | — |
+| [`AI_HLY/Services/ChatServices`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/ChatServices) | 14 | שירותים וגישור | [`AI_HLY/Services/ChatServices/ToolsAPI.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/ChatServices/ToolsAPI.swift) | — |
+| [`AI_HLY/Services/DataServices`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/DataServices) | 2 | שירותים וגישור | [`AI_HLY/Services/DataServices/PreLoad.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/DataServices/PreLoad.swift) | — |
+| [`AI_HLY/Services/KnowledgeServices`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/KnowledgeServices) | 1 | שירותים וגישור | [`AI_HLY/Services/KnowledgeServices/KnowledgeAPI.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/KnowledgeServices/KnowledgeAPI.swift) | — |
+| [`AI_HLY/Services/ModelServices`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/ModelServices) | 2 | שירותים וגישור | [`AI_HLY/Services/ModelServices/ModelDown.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/ModelServices/ModelDown.swift) | — |
+| [`AI_HLY/Services/VisionServices`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/VisionServices) | 1 | שירותים וגישור | [`AI_HLY/Services/VisionServices/VisionAPI.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Services/VisionServices/VisionAPI.swift) | — |
+| [`AI_HLY/Views/Components`](https://github.com/davidpovarsky/hanlin-ai/tree/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Views/Components) | 16 | מסכים ותצוגה · רכיבי ממשק | [`AI_HLY/Views/Components/ChatandFile.swift`](https://github.com/davidpovarsky/hanlin-ai/blob/1900ede53a731848c2984ba8affa5ce2b2035e57/AI_HLY/Views/Components/ChatandFile.swift) | — |

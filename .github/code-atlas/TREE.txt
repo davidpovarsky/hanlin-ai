@@ -1,0 +1,561 @@
+hanlin-ai @ 1900ede53a731848c2984ba8affa5ce2b2035e57
+.agents/
+  agents/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  roles/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  rules/
+    ai-team-router.md
+  skills/
+    asana-team-coordination/
+      SKILL.md
+.codex/
+  agents/
+    dana.toml
+    eitan.toml
+    maya.toml
+    noam.toml
+    roni.toml
+    tomer.toml
+    yael.toml
+.github/
+  workflows/
+    build-ios26-unsigned-ipa.yml
+    check-runtime-dependency-updates.yml
+    h6-original-sdk-generation.yml
+    live-activity-bridge.yml
+    lorvex-apple-account-preflight.yml
+    lorvex-apple-provision-profiles.yml
+    lorvex-apple-register-identifiers.yml
+    lorvex-beta-internal.yml
+    lorvex-secure-secret-transfer.yml
+    lorvex-signed-testflight.yml
+    lorvex-tester-account-probe.yml
+    upstream-candidate-proof.yml
+    validate-original-agent-adapters.yml
+    validate-original-application-models.yml
+AI_HLY/
+  Assets.xcassets/
+    AccentColor.colorset/
+      Contents.json
+    ai302.imageset/
+      ai302-color 1.png
+      ai302-color 2.png
+      ai302-color.png
+      Contents.json
+    aihubmix.imageset/
+      aihubmix-color 1.png
+      aihubmix-color 2.png
+      aihubmix-color.png
+      Contents.json
+    amap.imageset/
+      c28b713232a745b497a3d136b38e15c7 1.png
+      c28b713232a745b497a3d136b38e15c7 2.png
+      c28b713232a745b497a3d136b38e15c7.png
+      Contents.json
+    AppIcon.appiconset/
+      Contents.json
+      logo_3_0 1.png
+      logo_origanal.jpg
+      logo_white.png
+    applemap.imageset/
+      Contents.json
+      footer_icon__pr1hkqvdj7e6_large_2x 1.png
+      footer_icon__pr1hkqvdj7e6_large_2x 2.png
+      footer_icon__pr1hkqvdj7e6_large_2x.png
+    applogo.imageset/
+      Contents.json
+      logo_3_0 1.png
+      logo_3_0 2.png
+      logo_3_0.png
+    arxiv.imageset/
+      arxiv-logomark-small@2x 1.png
+      arxiv-logomark-small@2x 2.png
+      arxiv-logomark-small@2x.png
+      Contents.json
+    assistant.imageset/
+      Contents.json
+      cpu 1.png
+      cpu 2.png
+      cpu.png
+    baidumap.imageset/
+      baidu-copy 1.png
+      baidu-copy 2.png
+      baidu-copy.png
+      Contents.json
+    bing.imageset/
+      bing-color 1.png
+      bing-color 2.png
+      bing-color.png
+      Contents.json
+    bochaai.imageset/
+      Contents.json
+      icon 1.png
+      icon 2.png
+      icon.png
+    brave.imageset/
+      brave 1.png
+      brave 2.png
+      brave.png
+      Contents.json
+    cherry.imageset/
+      cherry_in 1.png
+      cherry_in 2.png
+      cherry_in.png
+      Contents.json
+    claude.imageset/
+      claude-color 1.png
+      claude-color 2.png
+      claude-color.png
+      Contents.json
+    deepseek.imageset/
+      Contents.json
+      deepseek 1.svg
+      deepseek 2.svg
+      deepseek.svg
+    defaultIcon.imageset/
+      Contents.json
+      sparkles 1.png
+      sparkles 2.png
+      sparkles.png
+    doubao.imageset/
+      Contents.json
+      doubao-color 1.png
+      doubao-color 2.png
+      doubao-color.png
+    exa.imageset/
+      Contents.json
+      light 1.png
+      light 2.png
+      light.png
+    gitee.imageset/
+      Contents.json
+      giteeai 1.png
+      giteeai 2.png
+      giteeai.png
+    gitee_dark.imageset/
+      Contents.json
+      giteeai-2 1.png
+      giteeai-2 2.png
+      giteeai-2.png
+    github.imageset/
+      Contents.json
+      github-2 1.png
+      github-2 2.png
+      github-2.png
+    github_dark.imageset/
+      Contents.json
+      github 1.png
+      github 2.png
+      github.png
+    google.imageset/
+      Contents.json
+      gemini-color 1.png
+      gemini-color 2.png
+      gemini-color.png
+    google_search.imageset/
+      Contents.json
+      google-color 1.png
+      google-color 2.png
+      google-color.png
+    googlemap.imageset/
+      a-GoogleMaps 1.png
+      a-GoogleMaps 2.png
+      a-GoogleMaps.png
+      Contents.json
+    hanlin.imageset/
+      Contents.json
+      h 1.png
+      h 2.png
+      h.png
+    HLAutumn.colorset/
+      Contents.json
+    HLAzure.colorset/
+      Contents.json
+    HLBlue.colorset/
+      Contents.json
+    HLBluefont.colorset/
+      Contents.json
+    HLBrown.colorset/
+      Contents.json
+    HLCyanite.colorset/
+      Contents.json
+    HLGray.colorset/
+      Contents.json
+    HLGreen.colorset/
+      Contents.json
+    HLIndigo.colorset/
+      Contents.json
+    HLNavy.colorset/
+      Contents.json
+    HLOrange.colorset/
+      Contents.json
+    HLPink.colorset/
+      Contents.json
+    HLPlum.colorset/
+      Contents.json
+    HLPurple.colorset/
+      Contents.json
+    HLRed.colorset/
+      Contents.json
+    HLSpring.colorset/
+      Contents.json
+    HLTeal.colorset/
+      Contents.json
+    HLYellow.colorset/
+      Contents.json
+    huggingface.imageset/
+      Contents.json
+      huggingface-color 1.png
+      huggingface-color 2.png
+      huggingface-color.png
+    hunyuan.imageset/
+      a-yemian1 1.png
+      a-yemian1 2.png
+      a-yemian1.png
+      Contents.json
+    iflow.imageset/
+      Contents.json
+      O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 1.svg
+      O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 2.svg
+      O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32.svg
+    kimi.imageset/
+      Contents.json
+      kimi-color-2 1.png
+      kimi-color-2 2.png
+      kimi-color-2.png
+    kimi_dark.imageset/
+      Contents.json
+      kimi-color 1.png
+      kimi-color 2.png
+      kimi-color.png
+    knowledge_bag.imageset/
+      Contents.json
+      know_bag 1.png
+      know_bag 2.png
+      know_bag.png
+    langsearch.imageset/
+      Contents.json
+      unnamed 1.png
+      unnamed 2.png
+      unnamed.png
+    lm_studio.imageset/
+      Contents.json
+      lmstudio 1.png
+      lmstudio 2.png
+      lmstudio.png
+    lm_studio_dark.imageset/
+      Contents.json
+      lmstudio-2 1.png
+      lmstudio-2 2.png
+      lmstudio-2.png
+    longcat.imageset/
+      Contents.json
+      longcat-color (1) 1.png
+      longcat-color (1) 2.png
+      longcat-color (1).png
+    longcat_dark.imageset/
+      Contents.json
+      longcat-color 1.png
+      longcat-color 2.png
+      longcat-color.png
+    meta.imageset/
+      Contents.json
+      meta-color 1.png
+      meta-color 2.png
+      meta-color.png
+    mimo.imageset/
+      Contents.json
+      xiaomimimo (1) 1.png
+      xiaomimimo (1) 2.png
+      xiaomimimo (1).png
+    mimo_dark.imageset/
+      Contents.json
+      xiaomimimo 1.png
+      xiaomimimo 2.png
+      xiaomimimo.png
+    minimax.imageset/
+      Contents.json
+      minimax-color 1.png
+      minimax-color 2.png
+      minimax-color.png
+    modelscope.imageset/
+      Contents.json
+      modelscope-color 1.png
+      modelscope-color 2.png
+      modelscope-color.png
+    n1n.imageset/
+      Contents.json
+      n1n 1.png
+      n1n 2.png
+      n1n.png
+    openai.imageset/
+      Contents.json
+      openai-2 1.png
+      openai-2 2.png
+      openai-2.png
+    openai_dark.imageset/
+      Contents.json
+      openai 1.png
+      openai 2.png
+      openai.png
+    openrouter.imageset/
+      Contents.json
+      openrouter-2 1.png
+      openrouter-2 2.png
+      openrouter-2.png
+    openrouter_dark.imageset/
+      Contents.json
+      openrouter 1.png
+      openrouter 2.png
+      openrouter.png
+    openweather.imageset/
+      1743227 1.png
+      1743227 2.png
+      1743227.png
+      Contents.json
+    perplexity.imageset/
+      Contents.json
+      perplexity-color 1.png
+      perplexity-color 2.png
+      perplexity-color.png
+    poe.imageset/
+      Contents.json
+      poe-color 1.png
+      poe-color 2.png
+      poe-color.png
+    poe_dark.imageset/
+      Contents.json
+      poe-color (1) 1.png
+      poe-color (1) 2.png
+      poe-color (1).png
+    prompt.imageset/
+      Contents.json
+      prompt 1.png
+      prompt 2.png
+      prompt.png
+    qweather.imageset/
+      Contents.json
+      qweather 1.png
+      qweather 2.png
+      qweather.png
+    qweather_dark.imageset/
+      Contents.json
+      qweather (1) 1.png
+      qweather (1) 2.png
+      qweather (1).png
+    qwen.imageset/
+      Contents.json
+      qwen 1.svg
+      qwen 2.svg
+      qwen.svg
+    siliconflow.imageset/
+      Contents.json
+      siliconcloud-color 1.png
+      siliconcloud-color 2.png
+      siliconcloud-color.png
+    siri.imageset/
+      Contents.json
+      siri 1.png
+      siri 2.png
+      siri.png
+    spark.imageset/
+      Contents.json
+      spark-color 1.png
+      spark-color 2.png
+      spark-color.png
+    step.imageset/
+      Contents.json
+      stepfun-color 1.png
+      stepfun-color 2.png
+      stepfun-color.png
+    tavily.imageset/
+      Contents.json
+      tavily 1.png
+      tavily 2.png
+      tavily.png
+    tiangong.imageset/
+      Contents.json
+      tiangong-color 1.png
+      tiangong-color 2.png
+      tiangong-color.png
+    translate.imageset/
+      Contents.json
+      translate-bold-svgrepo-com 1.svg
+      translate-bold-svgrepo-com 2.svg
+      translate-bold-svgrepo-com.svg
+    translate_circle.imageset/
+      Contents.json
+      svg-6 1.svg
+      svg-6 2.svg
+      svg-6.svg
+    webreader.imageset/
+      Contents.json
+      web 1.png
+      web 2.png
+      web.png
+    wenxin.imageset/
+      Contents.json
+      wenxin-color 1.png
+      wenxin-color 2.png
+      wenxin-color.png
+    xai.imageset/
+      Contents.json
+      grok-2 1.png
+      grok-2 2.png
+      grok-2.png
+    xai_dark.imageset/
+      Contents.json
+      grok 1.png
+      grok 2.png
+      grok.png
+    yi.imageset/
+      Contents.json
+      yi-color-2 1.png
+      yi-color-2 2.png
+      yi-color-2.png
+    yi_dark.imageset/
+      Contents.json
+      yi-color 1.png
+      yi-color 2.png
+      yi-color.png
+    zhipuai.imageset/
+      Contents.json
+      zai (1) 1.png
+      zai (1) 2.png
+      zai (1).png
+    zhipuai_dark.imageset/
+      Contents.json
+      zai 1.png
+      zai 2.png
+      zai.png
+    Contents.json
+  Base.lproj/
+    Launch Screen.storyboard
+  Model/
+    AllModels.swift
+    APIKeys.swift
+    ChatMessages.swift
+    ChatRecords.swift
+    KnowledgeChunk.swift
+    KnowledgeRecords.swift
+    MemoryArchive.swift
+    PromptRepo.swift
+    SearchKeys.swift
+    ToolKeys.swift
+    TranslationDic.swift
+    UserInfo.swift
+  mul.lproj/
+    Launch Screen.xcstrings
+  Resource/
+    Localizable.xcstrings
+    Refinement.json
+    UpdateNotes.json
+  Services/
+    APIServices/
+      APIBalance.swift
+      APITest.swift
+      ModelRefreshService.swift
+    ChatServices/
+      APIManager.swift
+      CalendarService.swift
+      CanvasServices.swift
+      ChatTools.swift
+      CodeServices.swift
+      FileContentExtraction.swift
+      HealthServices.swift
+      MapServices.swift
+      SystemOptimizer.swift
+      TextToSpeech.swift
+      ToolsAPI.swift
+      WeatherServices.swift
+      WebReadTool.swift
+      WebSearchTool.swift
+    DataServices/
+      InfoServices.swift
+      PreLoad.swift
+    KnowledgeServices/
+      KnowledgeAPI.swift
+    ModelServices/
+      ModelDown.swift
+      ModelServices.swift
+    VisionServices/
+      VisionAPI.swift
+  Views/
+    Components/
+      APISettingView.swift
+      ChatandFile.swift
+      ChatViewBottom.swift
+      ChatViewComponents.swift
+      DocumentPicker.swift
+      ImagePicker.swift
+      KnowledgeWritingView.swift
+      ListViewComponents.swift
+      MemoryArchiveView.swift
+      ModelManagementView.swift
+      ModelsViewComponents.swift
+      PromptRepoView.swift
+      QuickToolsView.swift
+      SettingsViewComponents.swift
+      TranslationDicView.swift
+      VoiceInputView.swift
+  AI_HLY.entitlements
+  AI_HLY.swift
+  ChatView.swift
+  KnowledgeListView.swift
+  ListView.swift
+  MainTabView.swift
+  ModelsView.swift
+  SettingsView.swift
+  VisionIntent.swift
+  VisionView.swift
+AI_HLY.xcodeproj/
+  project.xcworkspace/
+    xcshareddata/
+      swiftpm/
+        Package.resolved
+      WorkspaceSettings.xcsettings
+    contents.xcworkspacedata
+  xcshareddata/
+    xcschemes/
+      AI_HLY.xcscheme
+  project.pbxproj
+docs/
+  ai-team/
+    ASANA_POLICY.md
+    BRANCH_INTEGRATION.md
+    PLATFORMS.md
+    PROJECT_ASSIGNMENTS.md
+    TASK_HANDOFF_TEMPLATE.md
+    TEAM.md
+    VALIDATION.md
+scripts/
+  validate-project-board.sh
+tools/
+  ai-team/
+    ensure-team.ps1
+.gitignore
+AGENTS.md
+AI-HLY-Info.plist
+cherry_icon.png
+CLAUDE.md
+Config.xcconfig.template
+GEMINI.md
+LICENSE
+logo_3_0.png
+package-lock.json
+PROJECT_BOARD.md
+README.md
+README_CN.md
