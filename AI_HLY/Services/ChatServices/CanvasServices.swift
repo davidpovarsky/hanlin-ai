@@ -176,6 +176,59 @@ class CanvasServices {
     }
 }
 
+@MainActor
+private func makeCanvasDriver(modelName: String, systemInfo: String, temperature: Float) throws -> LocalLLMStreamDriver {
+    guard let modelPath = getLocalModelPath(for: modelName) else {
+        throw NSError(domain: "LocalModelError", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到本地模型路径"])
+    }
+    guard let llm = LLM(from: URL(fileURLWithPath: modelPath), template: .chatML(systemInfo), temp: temperature) else {
+        throw NSError(domain: "LocalLLMInit", code: -1, userInfo: [NSLocalizedDescriptionKey: "本地 LLM 初始化失败"])
+    }
+    return LocalLLMStreamDriver(llm)
+}
+
+/// Both local Canvas commands own one fresh driver per prompt. Only the
+/// adapter stops it and waits for its response to drain.
+@MainActor
+func canvasLocalStream(
+    prompt: String,
+    makeDriver: @escaping @MainActor () throws -> LocalLLMStreamDriver
+) -> AsyncThrowingStream<String, Error> {
+    AsyncThrowingStream { continuation in
+        let producer = Task(priority: .userInitiated) { @MainActor in
+            do {
+                try Task.checkCancellation()
+                let driver = try makeDriver()
+                // Canvas may contain literal markup. Only strip complete ChatML
+                // boundaries, withholding possible partial markers until resolved.
+                let markers = ["<|im_end|>", "<|im_start|>"]
+                var pending = ""
+                await LocalLLMStreamingAdapter.consume(driver: driver, prompt: prompt) { delta in
+                    let text = pending + delta
+                    if let stop = markers.compactMap({ text.range(of: $0)?.lowerBound }).min() {
+                        if stop != text.startIndex { continuation.yield(String(text[..<stop])) }
+                        pending = ""
+                        return false
+                    }
+                    let overlap = markers.map { marker in
+                        (1..<marker.count).reversed().first { text.hasSuffix(marker.prefix($0)) } ?? 0
+                    }.max() ?? 0
+                    pending = String(text.suffix(overlap))
+                    let visible = text.dropLast(overlap)
+                    if !visible.isEmpty { continuation.yield(String(visible)) }
+                    return true
+                }
+                try Task.checkCancellation()
+                if !pending.isEmpty { continuation.yield(pending) }
+                continuation.finish()
+            } catch {
+                continuation.finish(throwing: error)
+            }
+        }
+        continuation.onTermination = { _ in producer.cancel() }
+    }
+}
+
 // MARK: 后端流式接口
 @MainActor
 func editCanvasAPI(
@@ -227,44 +280,8 @@ func editCanvasAPI(
     
     // 本地模型处理分支
     if apiKey.uppercased() == "LOCAL" || requestURL.uppercased() == "LOCAL" {
-        return AsyncThrowingStream<String, Error> { continuation in
-            Task(priority: .userInitiated) {
-                do {
-                    // 获取本地模型路径
-                    guard let modelPath = getLocalModelPath(for: modelInfo.name ?? "Unknown") else {
-                        throw NSError(domain: "LocalModelError", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到本地模型路径"])
-                    }
-                    
-                    // 初始化本地 LLM
-                    guard let llm = LLM(
-                        from: URL(fileURLWithPath: modelPath),
-                        template: .chatML(systemInfo),
-                        temp: 0.3
-                    ) else {
-                        throw NSError(domain: "LocalLLMInit", code: -1, userInfo: [NSLocalizedDescriptionKey: "本地 LLM 初始化失败"])
-                    }
-                    
-                    var accumulatedOutput = ""
-                    
-                    // 调用本地模型流式接口，传入翻译提示
-                    await LocalLLMStreamingAdapter.consume(llm, prompt: userPrompt) { delta in
-                            accumulatedOutput += delta
-                            // 输出本地模型返回的 token
-                            continuation.yield(delta)
-                            
-                            // 检测输出中是否出现停止标记，提前结束生成
-                            if accumulatedOutput.contains("<|im_end|>") || accumulatedOutput.contains("<|im_start|>") {
-                                llm.stop()
-                                return false
-                            }
-                            return true
-                    }
-                    
-                    continuation.finish()
-                } catch {
-                    continuation.finish(throwing: error)
-                }
-            }
+        return canvasLocalStream(prompt: userPrompt) {
+            try makeCanvasDriver(modelName: modelInfo.name ?? "Unknown", systemInfo: systemInfo, temperature: 0.3)
         }
     }
     
@@ -390,34 +407,8 @@ func refineSelectedTextAPI(
     
     // —— 本地模型分支 ——
     if apiKey.uppercased() == "LOCAL" || requestURL.uppercased() == "LOCAL" {
-        return AsyncThrowingStream<String, Error> { continuation in
-            Task(priority: .userInitiated) {
-                do {
-                    guard let modelPath = getLocalModelPath(for: modelInfo.name ?? "Unknown") else {
-                        throw NSError(domain: "LocalModelError", code: -1, userInfo: [NSLocalizedDescriptionKey: "未找到本地模型路径"])
-                    }
-                    guard let llm = LLM(
-                        from: URL(fileURLWithPath: modelPath),
-                        template: .chatML(systemInfo),
-                        temp: 0.2
-                    ) else {
-                        throw NSError(domain: "LocalLLMInit", code: -1, userInfo: [NSLocalizedDescriptionKey: "本地 LLM 初始化失败"])
-                    }
-                    var accumulatedOutput = ""
-                    await LocalLLMStreamingAdapter.consume(llm, prompt: userPrompt) { delta in
-                            accumulatedOutput += delta
-                            continuation.yield(delta)
-                            if accumulatedOutput.contains("<|im_end|>") || accumulatedOutput.contains("<|im_start|>") {
-                                llm.stop()
-                                return false
-                            }
-                            return true
-                    }
-                    continuation.finish()
-                } catch {
-                    continuation.finish(throwing: error)
-                }
-            }
+        return canvasLocalStream(prompt: userPrompt) {
+            try makeCanvasDriver(modelName: modelInfo.name ?? "Unknown", systemInfo: systemInfo, temperature: 0.2)
         }
     }
     

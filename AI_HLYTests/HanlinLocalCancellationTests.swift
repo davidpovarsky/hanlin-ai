@@ -125,4 +125,69 @@ struct HanlinLocalCancellationTests {
         consumer.cancel()
         await consumer.value
     }
+
+    @Test func canvasCancelsFirstPromptWithoutStoppingTheNextOne() async throws {
+        let (started, start) = AsyncStream<Void>.makeStream()
+        let (stopped, stopSignal) = AsyncStream<Void>.makeStream()
+        let (drained, drainSignal) = AsyncStream<Void>.makeStream()
+        var release: CheckedContinuation<Void, Never>?
+        var firstStops = 0
+        var secondStops = 0
+        var firstCallback: (@Sendable (String?) -> Void)?
+        let consumer = Task {
+            let first = canvasLocalStream(prompt: "first") {
+                LocalLLMStreamDriver(setUpdate: { firstCallback = $0 }, respond: { _ in
+                    await withCheckedContinuation {
+                        release = $0
+                        start.finish()
+                    }
+                    firstCallback?("late")
+                    drainSignal.finish()
+                }, stop: {
+                    firstStops += 1
+                    stopSignal.finish()
+                })
+            }
+            for try await _ in first { Issue.record("Unexpected cancelled output") }
+        }
+        for await _ in started {}
+        consumer.cancel()
+        let watchdog = Task {
+            try await Task.sleep(for: .seconds(2))
+            Issue.record("Canvas did not stop the cancelled producer")
+            stopSignal.finish()
+        }
+        for await _ in stopped {}
+        watchdog.cancel()
+        defer { release?.resume() }
+        var secondCallback: (@Sendable (String?) -> Void)?
+        let second = canvasLocalStream(prompt: "second") {
+            LocalLLMStreamDriver(setUpdate: { secondCallback = $0 }, respond: { prompt in
+                secondCallback?(prompt + " <b/> שלום<|im_")
+                secondCallback?("end|>discard")
+                secondCallback?("ignored")
+            }, stop: { secondStops += 1 })
+        }
+        var output = ""
+        for try await chunk in second { output += chunk }
+        release?.resume()
+        release = nil
+        for await _ in drained {}
+        _ = await consumer.result
+        #expect(output == "second <b/> שלום")
+        #expect(firstStops == 1)
+        #expect(secondStops == 1)
+    }
+
+    @Test func canvasPreservesLiteralPartialMarkerAtEOF() async throws {
+        var callback: (@Sendable (String?) -> Void)?
+        let stream = canvasLocalStream(prompt: "literal") {
+            LocalLLMStreamDriver(setUpdate: { callback = $0 }, respond: { _ in
+                callback?("literal im_end <|im_")
+            }, stop: { Issue.record("Stopped on literal text") })
+        }
+        var output = ""
+        for try await chunk in stream { output += chunk }
+        #expect(output == "literal im_end <|im_")
+    }
 }
