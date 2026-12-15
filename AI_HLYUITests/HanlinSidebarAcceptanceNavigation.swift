@@ -26,9 +26,9 @@ struct HanlinSidebarAcceptanceNavigation {
         XCTAssertEqual(result, .completed, "Original sidebar navigation is unavailable.", file: file, line: line)
         guard result == .completed else { return }
         if vision.exists && vision.isHittable { return }
-        if history.exists && history.isHittable { tap(history, file: file, line: line) }
-        else { tap(show, file: file, line: line) }
-        waitUntilReachable(vision, timeout: 10, file: file, line: line)
+        if history.exists && history.isHittable { tap(history, named: "hanlin-history-open", file: file, line: line) }
+        else { tap(show, named: "Show Sidebar", file: file, line: line) }
+        waitUntilReachable(vision, named: "hanlin-vision-tab", timeout: 10, file: file, line: line)
     }
 
     @discardableResult
@@ -39,58 +39,62 @@ struct HanlinSidebarAcceptanceNavigation {
             "hanlin-compact-recent-row-", name
         )).firstMatch
         if recent.exists && recent.isHittable {
-            tap(recent, file: file, line: line)
+            tap(recent, named: "recent conversation", file: file, line: line)
         } else {
             revealSidebar(file: file, line: line)
             let row = app.descendants(matching: .any)["hanlin-chat-row-" + name].firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 15),
                           "The exact original seeded conversation must be present.", file: file, line: line)
-            tap(row, file: file, line: line)
+            tap(row, named: "seeded conversation", file: file, line: line)
         }
         let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
         XCTAssertTrue(transcript.waitForExistence(timeout: 15), file: file, line: line)
         let historyDone = app.buttons["hanlin-history-done"].firstMatch
         if historyDone.exists && historyDone.isHittable {
-            tap(historyDone, file: file, line: line)
+            tap(historyDone, named: "hanlin-history-done", file: file, line: line)
             XCTAssertTrue(historyDone.waitForNonExistence(timeout: 10), file: file, line: line)
         }
-        waitUntilReachable(editor, timeout: 15, file: file, line: line)
+        waitUntilReachable(editor, named: "chat editor", timeout: 15, file: file, line: line)
         return editor
     }
 
     @discardableResult
     func openSettings(file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         revealSidebar(file: file, line: line)
-        tap(app.buttons["hanlin-settings-tab"].firstMatch, file: file, line: line)
+        tap(app.buttons["hanlin-settings-tab"].firstMatch, named: "hanlin-settings-tab", file: file, line: line)
         let settings = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
         // The collection is a layout container. Its center can be covered by
         // one of its own rows. Require the actual row and dismissal controls.
         XCTAssertTrue(settings.waitForExistence(timeout: 10), file: file, line: line)
-        waitUntilReachable(settings.buttons.firstMatch, timeout: 10, file: file, line: line)
-        waitUntilReachable(app.buttons["hanlin-profile-done"].firstMatch,
+        waitUntilReachable(settings.buttons.firstMatch, named: "Settings row", timeout: 10, file: file, line: line)
+        waitUntilReachable(app.buttons["hanlin-profile-done"].firstMatch, named: "hanlin-profile-done",
                            timeout: 10, file: file, line: line)
         return settings
     }
 
     func dismissSettings(file: StaticString = #filePath, line: UInt = #line) {
-        tap(app.buttons["hanlin-profile-done"].firstMatch, file: file, line: line)
+        tap(app.buttons["hanlin-profile-done"].firstMatch, named: "hanlin-profile-done", file: file, line: line)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
             .waitForNonExistence(timeout: 10), file: file, line: line)
     }
 
-    private func tap(_ element: XCUIElement, file: StaticString, line: UInt) {
-        waitUntilReachable(element, timeout: 10, file: file, line: line)
+    private func tap(_ element: XCUIElement, named name: String, file: StaticString, line: UInt) {
+        guard waitUntilReachable(element, named: name, timeout: 10, file: file, line: line) else { return }
         guard element.exists && element.isHittable && element.isEnabled else { return }
         element.tap()
     }
 
-    private func waitUntilReachable(_ element: XCUIElement, timeout: TimeInterval,
-                                    file: StaticString, line: UInt) {
+    @discardableResult
+    private func waitUntilReachable(_ element: XCUIElement, named name: String,
+                                    timeout: TimeInterval, file: StaticString, line: UInt) -> Bool {
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == true AND hittable == true AND enabled == true"),
             object: element)
-        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: timeout), .completed,
-                       "Original control must be reachable: " + element.identifier,
+        // Querying an absent element's identifier starts another AX lookup
+        // after the timeout and can stall the remaining acceptance cases.
+        let result = XCTWaiter.wait(for: [ready], timeout: timeout)
+        XCTAssertEqual(result, .completed, "Original control must be reachable: " + name,
                        file: file, line: line)
+        return result == .completed
     }
 }
