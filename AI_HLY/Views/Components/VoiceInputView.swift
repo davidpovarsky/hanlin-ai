@@ -120,6 +120,7 @@ struct VoiceInputView: View {
             }
             if pendingGroup == nil {
                 Button(label("Back to dictation", "חזרה להכתבה")) { leaveTurn() }
+                    .accessibilityIdentifier("hanlin-voice-dictation")
                     .buttonStyle(.bordered)
             }
         }

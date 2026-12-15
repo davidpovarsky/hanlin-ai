@@ -622,7 +622,7 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
             XCTAssertEqual(fixture.recognizer.currentAttemptId, attemptBeforeSend)
             XCTAssertTrue(observation.finish(groupID: fixture.groupID, outcome: .failed))
 
-            try await activateVoiceButton("Back to dictation", in: window)
+            try await activateVoiceButton("hanlin-voice-dictation", in: window)
             try await waitForVoiceSheet("Dictation returns within the same presentation") {
                 self.voiceButton("hanlin-voice-send-read", in: window) != nil &&
                     self.voiceButton("hanlin-voice-end", in: window) == nil
@@ -674,7 +674,7 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
             XCTAssertTrue(fixture.cancelledGroups.isEmpty, "Passive dismissal leaves the original conversation turn running")
             let originalGroup = try XCTUnwrap(oldObservation.admittedGroupID)
             XCTAssertFalse(oldObservation.finish(groupID: originalGroup, outcome: .failed))
-            XCTAssertNil(self.voiceButton("Back to dictation", in: window),
+            XCTAssertNil(self.voiceButton("hanlin-voice-dictation", in: window),
                          "A late outcome cannot bring back the retired voice view")
         }
     }
