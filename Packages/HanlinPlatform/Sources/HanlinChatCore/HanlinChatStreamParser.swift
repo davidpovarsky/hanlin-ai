@@ -282,10 +282,19 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         )
     }
 
+    private static let utf8BOM = Data([0xEF, 0xBB, 0xBF])
+    private static let jsonUnicodeEscape = Data([0x5C, 0x75])
+
     /// Keep Foundation's original number, Boolean, null and container decoding,
     /// while protecting every JSON string from leading-BOM interpretation.
     /// All callers supply UTF-8 made from the already-framed SSE payload.
     private static func jsonObjectPreservingStrings(from data: Data) throws -> [String: Any]? {
+        // Most chunks contain neither a literal BOM nor a JSON Unicode escape.
+        // Foundation can decode those directly without rewriting every token.
+        guard data.range(of: utf8BOM) != nil || data.range(of: jsonUnicodeEscape) != nil else {
+            return try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        }
+
         // Insert one ASCII byte inside each string token, including keys. This
         // places an original U+FEFF after a real character even when its wire
         // spelling is a JSON escape. Escaped quotes are not token boundaries.
