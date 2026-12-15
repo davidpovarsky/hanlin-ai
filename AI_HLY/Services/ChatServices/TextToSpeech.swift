@@ -41,7 +41,7 @@ final class TextToSpeech: NSObject, ObservableObject {
     var isAsking: Bool { playbackState == .asking }
     var isSpeaking: Bool { playbackState == .speaking }
 
-    private var selectedModel: String
+    private(set) var selectedModel: String
     private var messageId: UUID?
     private var context: ModelContext?
     private var activeRequest: SpeechRequest?
@@ -90,8 +90,12 @@ final class TextToSpeech: NSObject, ObservableObject {
     }
 
     func updateSelectedModel() {
-        guard let model = (try? context?.fetch(FetchDescriptor<UserInfo>()).first)?.textToSpeechModel,
-              model != selectedModel else { return }
+        // A missing settings row or failed fetch must not reuse a previously
+        // selected remote service for the next message.
+        let preference = (try? context?.fetch(FetchDescriptor<UserInfo>()).first)?.textToSpeechModel
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let model = preference.isEmpty ? "Siri" : preference
+        guard model != selectedModel else { return }
         stopSpeech()
         selectedModel = model
     }

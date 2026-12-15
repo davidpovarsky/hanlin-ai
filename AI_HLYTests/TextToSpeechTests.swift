@@ -6,6 +6,21 @@ import Testing
 @MainActor
 @Suite("Text-to-speech request ownership", .timeLimit(.minutes(1)))
 struct TextToSpeechTests {
+    @Test func missingPreferenceRevokesPreviousRemoteSelection() async throws {
+        let fixture = Fixture()
+        var requests = fixture.transport.requests.makeAsyncIterator()
+        fixture.speech.speak(text: "First")
+        let previous = try #require(fixture.speech.providerTask)
+        _ = await requests.next()
+        fixture.speech.updateSelectedModel()
+        #expect(fixture.speech.selectedModel == "Siri")
+        #expect(previous.isCancelled)
+        await fixture.transport.completeNext(with: Data([1]))
+        await previous.value
+        #expect(fixture.speech.playbackState == .idle)
+        #expect(fixture.playerInputs.isEmpty)
+    }
+
     @Test func stoppingWhilePreparingCancelsProviderAndLetsNextRequestPlay() async throws {
         let fixture = Fixture()
         var requests = fixture.transport.requests.makeAsyncIterator()
