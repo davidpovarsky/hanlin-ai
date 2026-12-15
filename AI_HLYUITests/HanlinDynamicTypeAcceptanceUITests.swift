@@ -135,10 +135,10 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                                      name: "\(language)-\(swiftUICategory)-portrait-return")
 
         let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
-        waitUntilReachable(launcher)
+        waitUntilReachable(launcher, named: "hanlin-composer-general-menu")
         launcher.tap()
         let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
-        waitUntilReachable(panel)
+        waitUntilReachable(panel, named: "morphing-action-panel")
         if category.isAccessibilityCategory {
             let compact = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
                 guard let runtime = self.runtime(),
@@ -165,14 +165,14 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
         tapCompleteRowInComposer(prompts)
         let back = app.buttons["hanlin-general-subpage-back"].firstMatch
-        waitUntilReachable(back)
+        waitUntilReachable(back, named: "hanlin-general-subpage-back")
         let detail = try observed(input, category: category, swiftUICategory: swiftUICategory)
         XCTAssertEqual(detail.editor.identity, editorIdentity)
         XCTAssertEqual(input.value as? String, draft)
         capture("\(language)-\(swiftUICategory)-scrolled-Saved-Prompts", isLandscape: false)
         back.tap()
         XCTAssertTrue(back.waitForNonExistence(timeout: 10))
-        waitUntilReachable(panel)
+        waitUntilReachable(panel, named: "morphing-action-panel")
         let returned = try observed(input, category: category, swiftUICategory: swiftUICategory)
         XCTAssertEqual(returned.editor.identity, editorIdentity,
                        "Internal action navigation must retain the same original editor.")
@@ -181,7 +181,7 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         capture("\(language)-\(swiftUICategory)-panel-home-after-scroll", isLandscape: false)
 
         let close = app.buttons["composer-toolbar-close"].firstMatch
-        waitUntilReachable(close)
+        waitUntilReachable(close, named: "composer-toolbar-close")
         close.tap()
         XCTAssertTrue(panel.waitForNonExistence(timeout: 10))
         XCTAssertEqual(input.value as? String, draft, "The exact long draft must survive the original panel.")
@@ -251,7 +251,7 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         assertSameFrame(value.editor.frame.rect, value.editor.visibleFrame.rect,
                         name: "The original editor must not be clipped by an ancestor")
         let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
-        waitUntilReachable(launcher)
+        waitUntilReachable(launcher, named: "hanlin-composer-general-menu")
         assertInside(launcher.frame, window: value.runtime.windowFrame.rect, name: "Original action launcher")
         let navigationBottom = try observedNavigationBottom(value)
         XCTAssertGreaterThanOrEqual(value.editor.frame.y, navigationBottom - 2,
@@ -330,7 +330,7 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
     }
 
     private func replaceDraft(_ draft: String, in input: XCUIElement) throws {
-        waitUntilReachable(input)
+        waitUntilReachable(input, named: "native editor")
         input.tap()
         let focused = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             guard let runtime = self.runtime(),
@@ -443,11 +443,21 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         XCTFail("Could not reach the complete original action: " + element.identifier)
     }
 
-    private func waitUntilReachable(_ element: XCUIElement) {
+    private func waitUntilReachable(_ element: XCUIElement, named name: String,
+                                    file: StaticString = #filePath, line: UInt = #line) {
         let ready = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == true AND hittable == true AND enabled == true"), object: element)
-        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 15), .completed,
-                       "Original control must be reachable: " + element.identifier)
+        let result = XCTWaiter.wait(for: [ready], timeout: 15)
+        guard result != .completed else { return }
+        // An absent element cannot provide its identifier. Preserve the failure
+        // at the call site and capture panel state before teardown restores focus.
+        capture("Unreachable " + name)
+        attachRawRuntime(name: "Runtime before teardown for " + name)
+        let controls = ["hanlin-composer-general-menu", "composer-toolbar-close",
+                        "hanlin-general-prompts-button", "hanlin-general-subpage-back"]
+        let visible = controls.filter { app.buttons[$0].firstMatch.exists }
+        XCTFail("Unreachable \(name) (\(result)), exists=\(element.exists), buttons=\(visible), keyboard=\(app.keyboards.firstMatch.exists)",
+                file: file, line: line)
     }
 
     private func sameFrame(_ first: CGRect, _ second: CGRect) -> Bool {
