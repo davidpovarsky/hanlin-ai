@@ -37,24 +37,6 @@ struct ModelManagementView: View {
         }
     }
 
-    // 检查模型是否已添加
-    private func isModelAdded(_ modelId: String) -> Bool {
-        let fullName = modelId + "_repeat_" + (apiKey.company ?? "")
-        let normalizedId = restoreBaseModelName(from: modelId)
-        return allModels.contains { model in
-            guard model.company == apiKey.company else { return false }
-            guard model.identity?.lowercased() == "model" else { return false }
-            let modelName = model.name ?? ""
-            let displayName = model.displayName ?? modelName
-            if modelName == fullName {
-                return true
-            }
-            let normalizedModelName = restoreBaseModelName(from: modelName)
-            let normalizedDisplayName = restoreBaseModelName(from: displayName)
-            return normalizedModelName == normalizedId || normalizedDisplayName == normalizedId
-        }
-    }
-
     // 获取已添加模型的完整名称
     private func getAddedModelName(_ modelId: String) -> String? {
         let fullName = modelId + "_repeat_" + (apiKey.company ?? "")
@@ -83,6 +65,13 @@ struct ModelManagementView: View {
     }
 
     var body: some View {
+        let storedModels = companyModels
+        let storedNames = Set(storedModels.compactMap(\.name))
+        let normalizedNames = Set(storedModels.flatMap { model in
+            let originalName = model.name ?? ""
+            return [restoreBaseModelName(from: originalName),
+                    restoreBaseModelName(from: model.displayName ?? originalName)]
+        })
         HanlinProviderModelManagementView(
             autoProbeCapabilities: Binding(
                 get: { apiKey.autoProbeCapabilities },
@@ -95,10 +84,11 @@ struct ModelManagementView: View {
                 HanlinDiscoveredProviderModel(
                     id: model.id,
                     providerTitle: model.owned_by.flatMap { $0.isEmpty ? nil : $0 } ?? getCompanyName(for: apiKey),
-                    isAdded: isModelAdded(model.id)
+                    isAdded: storedNames.contains(model.id + "_repeat_" + (apiKey.company ?? "")) ||
+                        normalizedNames.contains(restoreBaseModelName(from: model.id))
                 )
             },
-            addedModels: companyModels.map { model in
+            addedModels: storedModels.map { model in
                 HanlinAddedProviderModel(id: model.id, name: model.name ?? "",
                                          displayName: model.displayName ?? model.name ?? "")
             },
@@ -115,7 +105,7 @@ struct ModelManagementView: View {
             },
             close: { dismiss() }
         ) { identifier in
-            if let model = companyModels.first(where: { $0.id == identifier }) {
+            if let model = storedModels.first(where: { $0.id == identifier }) {
                 ModelRowView(
                     model: model,
                     size_30: size_30,

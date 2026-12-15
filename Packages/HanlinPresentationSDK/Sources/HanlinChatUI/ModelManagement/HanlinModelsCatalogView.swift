@@ -354,7 +354,7 @@ public struct HanlinModelsCatalogRow<Title: View, Editor: View>: View {
             Spacer()
             Toggle(hanlin: "", isOn: Binding(get: { isVisible }, set: onVisibilityChange))
                 .labelsHidden()
-                .accessibilityLabel(Text(name ?? String(localized: "Model", bundle: HanlinLocalization.bundle)))
+                .accessibilityLabel(Text(name ?? String(localized: "模型", bundle: HanlinLocalization.bundle)))
                 .accessibilityIdentifier("hanlin-model-visibility-\(accessibilityID)")
                 .tint(hostSurface.accent ?? .hanlinHLBlue)
         }
