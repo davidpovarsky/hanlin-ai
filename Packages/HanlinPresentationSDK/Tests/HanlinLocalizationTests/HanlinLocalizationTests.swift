@@ -20,6 +20,26 @@ struct HanlinLocalizationTests {
         #expect(String(localized: resource) == "התגובה נעצרה")
     }
 
+    @Test(arguments: ["en", "he"])
+    func modelManagementUsesTheOriginalPackageTable(locale: String) throws {
+        let languageURL = try #require(HanlinLocalization.bundle.url(
+            forResource: locale, withExtension: "lproj"))
+        let language = try #require(Bundle(url: languageURL))
+        let expected: [(String, String, String)] = [
+            ("基本信息", "Basic Information", "מידע בסיסי"),
+            ("价格", "Price", "מחיר"),
+            ("功能支持", "Feature Support", "יכולות נתמכות"),
+            ("新增自定义供应商", "Add Custom Supplier", "הוספת ספק מותאם אישית"),
+            ("Testing sends a request to the selected provider and may incur charges.",
+             "Testing sends a request to the selected provider and may incur charges.",
+             "הבדיקה שולחת בקשה לספק שנבחר ועשויה להיות כרוכה בתשלום.")
+        ]
+        for (key, english, hebrew) in expected {
+            #expect(language.localizedString(forKey: key, value: nil, table: "Localizable")
+                    == (locale == "he" ? hebrew : english))
+        }
+    }
+
     @Test(arguments: ["en", "he", "zh-Hans"])
     func originalTranslationTablesRemainAvailable(locale: String) throws {
         let languageURL = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
