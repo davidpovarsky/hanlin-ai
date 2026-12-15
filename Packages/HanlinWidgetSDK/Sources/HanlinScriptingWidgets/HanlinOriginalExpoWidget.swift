@@ -92,12 +92,20 @@ public struct HanlinOriginalExpoWidgetEntry: TimelineEntry {
 
 public struct HanlinOriginalExpoWidgetProvider: AppIntentTimelineProvider {
     public init() {}
+    private func emptyRegistryEntry(family: WidgetFamily) -> HanlinOriginalExpoWidgetEntry {
+        guard let group = WidgetsStorage.appGroupIdentifier, !group.isEmpty,
+              FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) != nil else {
+            return .init(unavailableMessage: HanlinWidgetSetupView.storageFailure)
+        }
+        return .init(setupFamily: family, mode: .install)
+    }
+
     public func placeholder(in context: Context) -> HanlinOriginalExpoWidgetEntry {
         if let name = HanlinExpoWidgetsIntegration.registeredWidgetNames().first {
             let entry = HanlinExpoWidgetsIntegration.placeholder(named: name)
             return .init(date: entry.date, original: entry)
         }
-        return .init(setupFamily: context.family, mode: .install)
+        return emptyRegistryEntry(family: context.family)
     }
     public func snapshot(for configuration: HanlinOriginalExpoWidgetConfiguration, in context: Context) async -> HanlinOriginalExpoWidgetEntry {
         let scheduled = await timeline(for: configuration, in: context)
@@ -107,8 +115,10 @@ public struct HanlinOriginalExpoWidgetProvider: AppIntentTimelineProvider {
     public func timeline(for configuration: HanlinOriginalExpoWidgetConfiguration, in context: Context) async -> Timeline<HanlinOriginalExpoWidgetEntry> {
         let registered = HanlinExpoWidgetsIntegration.registeredWidgetNames()
         guard let selected = configuration.widget else {
-            return Timeline(entries: [.init(setupFamily: context.family,
-                mode: registered.isEmpty ? .install : .choose)], policy: .never)
+            let entry = registered.isEmpty
+                ? emptyRegistryEntry(family: context.family)
+                : HanlinOriginalExpoWidgetEntry(setupFamily: context.family, mode: .choose)
+            return Timeline(entries: [entry], policy: .never)
         }
         guard registered.contains(selected.id) else {
             return Timeline(entries: [.init(unavailableMessage: String(localized: "Choose a current Expo widget from this app.", bundle: HanlinLocalization.bundle))], policy: .never)

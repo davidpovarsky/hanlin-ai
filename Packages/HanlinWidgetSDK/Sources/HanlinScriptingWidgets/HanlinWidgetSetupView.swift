@@ -9,6 +9,11 @@ struct HanlinWidgetSetupView: View {
         case choose, install
     }
 
+    nonisolated static var storageFailure: String {
+        String(localized: "Widget storage is unavailable. Open Hanlin and try again.",
+               table: "WidgetSetup", bundle: HanlinLocalization.bundle)
+    }
+
     let family: WidgetFamily
     var mode: Mode = .choose
 
@@ -145,13 +150,15 @@ struct HanlinWidgetSetupView: View {
     var body: some View {
         switch family {
         case .accessoryInline:
-            title
+            title.accessibilityHint(copy(message))
         case .accessoryCircular:
             VStack(spacing: 3) {
-                Image(systemName: "hand.tap").accessibilityHidden(true)
+                Image(systemName: isInstall ? "square.grid.2x2" : "hand.tap").accessibilityHidden(true)
                 copy("Set Up").font(.caption2)
             }
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(copy("Set Up Widget"))
+            .accessibilityHint(copy(message))
             .accessibilityIdentifier("hanlin-widget-placeholder-family." + familyName.id)
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 3) {

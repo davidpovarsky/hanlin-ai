@@ -132,7 +132,7 @@ public struct HanlinWidgetTimelineProvider: AppIntentTimelineProvider {
                 return .init(date: .now, unconfiguredFamily: family,
                              setupMode: available.isEmpty ? .install : .choose)
             } catch {
-                return .init(date: .now, presentation: .failure("Widget storage failed"))
+                return .init(date: .now, presentation: .failure(HanlinWidgetSetupView.storageFailure))
             }
         }
         let familyName: String
@@ -159,7 +159,7 @@ public struct HanlinWidgetTimelineProvider: AppIntentTimelineProvider {
                 if let diag = HanlinScriptExtensionStore.latestDiagnostic {
                     return HanlinPreparedWidget.failure("\(diag.userFacingHeadline) (\(diag.correlationID))")
                 }
-                return HanlinPreparedWidget.failure("Widget storage failed")
+                return HanlinPreparedWidget.failure(HanlinWidgetSetupView.storageFailure)
             }
         }.value
         return .init(date: .now, presentation: presentation)
