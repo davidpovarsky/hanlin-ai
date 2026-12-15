@@ -30,6 +30,7 @@ public struct HanlinDiscoveredProviderModel: Identifiable, Sendable {
 
 /// Original per-provider catalogue UI. The host retains discovery, matching and
 /// persistence authority, and supplies the row for an already-added model.
+/// The add callback receives whether the user explicitly approved a capability probe.
 @MainActor
 public struct HanlinProviderModelManagementView<AddedRow: View>: View {
     @Binding private var autoProbeCapabilities: Bool
@@ -44,8 +45,9 @@ public struct HanlinProviderModelManagementView<AddedRow: View>: View {
     private let addedModels: [HanlinAddedProviderModel]
     private let providerIcon: String
     private let isLoading: Bool
+    private let willProbeOnAdd: Bool
     private let refresh: () async -> Void
-    private let addModel: (String) async -> Void
+    private let addModel: (String, Bool) async -> Void
     private let removeDiscoveredModel: (String) -> Void
     private let close: () -> Void
     private let addedRow: (UUID) -> AddedRow
@@ -56,8 +58,9 @@ public struct HanlinProviderModelManagementView<AddedRow: View>: View {
         addedModels: [HanlinAddedProviderModel],
         providerIcon: String,
         isLoading: Bool,
+        willProbeOnAdd: Bool,
         refresh: @escaping () async -> Void,
-        addModel: @escaping (String) async -> Void,
+        addModel: @escaping (String, Bool) async -> Void,
         removeDiscoveredModel: @escaping (String) -> Void,
         close: @escaping () -> Void,
         @ViewBuilder addedRow: @escaping (UUID) -> AddedRow
@@ -67,6 +70,7 @@ public struct HanlinProviderModelManagementView<AddedRow: View>: View {
         self.addedModels = addedModels
         self.providerIcon = providerIcon
         self.isLoading = isLoading
+        self.willProbeOnAdd = willProbeOnAdd
         self.refresh = refresh
         self.addModel = addModel
         self.removeDiscoveredModel = removeDiscoveredModel
@@ -189,11 +193,11 @@ public struct HanlinProviderModelManagementView<AddedRow: View>: View {
                                     } else {
                                         // 可添加状态
                                         Button {
-                                            if autoProbeCapabilities {
+                                            if willProbeOnAdd {
                                                 pendingModel = model.id
                                                 showsProbeConfirmation = true
                                             } else {
-                                                Task { await addModel(model.id) }
+                                                Task { await addModel(model.id, false) }
                                             }
                                         } label: {
                                             HStack(spacing: 4) {
@@ -245,7 +249,7 @@ public struct HanlinProviderModelManagementView<AddedRow: View>: View {
             presenting: pendingModel
         ) { identifier in
             Button(String(localized: "Continue", bundle: HanlinLocalization.bundle)) {
-                Task { await addModel(identifier) }
+                Task { await addModel(identifier, true) }
             }
             Button(String(localized: "取消", bundle: HanlinLocalization.bundle), role: .cancel) {}
         } message: { _ in

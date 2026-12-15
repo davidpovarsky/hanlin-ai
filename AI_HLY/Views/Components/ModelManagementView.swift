@@ -64,6 +64,11 @@ struct ModelManagementView: View {
         return restoreBaseModelName(from: displayName)
     }
 
+    private var willProbeOnAdd: Bool {
+        guard let company = apiKey.company else { return false }
+        return apiKey.autoProbeCapabilities && company.uppercased() != "OPENROUTER"
+    }
+
     var body: some View {
         let storedModels = companyModels
         let storedNames = Set(storedModels.compactMap(\.name))
@@ -94,10 +99,11 @@ struct ModelManagementView: View {
             },
             providerIcon: apiKey.from == .custom ? "defaultIcon" : getCompanyIcon(for: apiKey.company ?? "Unknown"),
             isLoading: isLoading,
+            willProbeOnAdd: willProbeOnAdd,
             refresh: fetchModels,
-            addModel: { identifier in
+            addModel: { identifier, probeApproved in
                 guard let model = apiModels.first(where: { $0.id == identifier }) else { return }
-                await addModel(model)
+                await addModel(model, probeApproved: probeApproved)
             },
             removeDiscoveredModel: { identifier in
                 guard let modelName = getAddedModelName(identifier) else { return }
@@ -234,14 +240,14 @@ struct ModelManagementView: View {
     }
 
     // MARK: - 添加模型
-    private func addModel(_ model: APIModelResponse) async {
+    private func addModel(_ model: APIModelResponse, probeApproved: Bool) async {
         guard let company = apiKey.company else {
             errorMessage = "添加失败: 无效的厂商"
             showError = true
             return
         }
 
-        if apiKey.autoProbeCapabilities && company.uppercased() != "OPENROUTER" {
+        if probeApproved && willProbeOnAdd {
             showProbeSheet = true
             probeItems = ModelCapabilityProbeStep.allCases.map { step in
                 CapabilityProbeItem(step: step, status: .pending, message: nil)
