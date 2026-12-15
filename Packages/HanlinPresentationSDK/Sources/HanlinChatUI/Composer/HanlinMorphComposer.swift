@@ -827,41 +827,42 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         if !open { onReturnToDrawer?() }
     }
 
+    private func composerLauncher(progress: CGFloat) -> some View {
+        Button(action: toggleLauncher) {
+            Circle().fill(.clear)
+                .overlay {
+                    Image(systemName: "plus")
+                        .font(HanlinTypography.fixed(size: 21, weight: .semibold))
+                        .rotationEffect(.degrees(launcherRotation(at: progress)))
+                }
+                .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+                .contentShape(.interaction, Circle())
+        }
+        .buttonStyle(.plain)
+        .contentShape(.accessibility, Circle())
+        .accessibilityLabel(renderedIsExpanded
+            ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
+            : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
+        .accessibilityIdentifier("hanlin-composer-general-menu")
+        .background {
+            // The original button owns the full circle. The merging material
+            // stays in the same glass container without taking its hit target.
+            Circle().fill(.clear)
+                .glassEffect(.regular.interactive(), in: Circle())
+                .glassEffectID("composer-launcher", in: glassNamespace)
+                .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8) }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+            if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaLauncherFrame = frame }
+        }
+        .disabled(!isEnabled)
+    }
+
     private func composerRow(progress: CGFloat) -> some View {
         HStack(alignment: .bottom, spacing: HanlinMorphStyle.launcherInputSpacing) {
-            Button(action: toggleLauncher) {
-                Image(systemName: "plus")
-                    .font(HanlinTypography.fixed(size: 21, weight: .semibold))
-                    .rotationEffect(.degrees(launcherRotation(at: progress)))
-                    .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-                    .contentShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: Circle())
-            .glassEffectID("composer-launcher", in: glassNamespace)
-            .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8).allowsHitTesting(false) }
-            // After a keyboard/drawer transition, the merged glass
-            // can expose the entire composer as the launcher's frame.
-            // Scope VoiceOver to this circle and the same button action.
-            .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
-                if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaLauncherFrame = frame }
-            }
-            .accessibilityRepresentation {
-                Button(action: toggleLauncher) {
-                    // AX measures the rendered label, so a padded SF
-                    // Symbol exposes just its glyph. This nonvisual
-                    // representation fills the actual circular target.
-                    Circle().fill(.primary)
-                        .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(renderedIsExpanded
-                    ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
-                    : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
-                .accessibilityIdentifier("hanlin-composer-general-menu")
-            }
-            .disabled(!isEnabled)
+            composerLauncher(progress: progress)
 
             // The host supplies the actual editor and send/stop controls.
             input()
