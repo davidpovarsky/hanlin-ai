@@ -112,6 +112,7 @@ struct ModelsView: View {
         } label: {
             Label(String(localized: "添加在线模型", bundle: HanlinLocalization.bundle), systemImage: "link.badge.plus")
         }
+        .accessibilityIdentifier("hanlin-models-add-online-model")
         Button {
             showLocalModelDownloadView = true
         } label: {
