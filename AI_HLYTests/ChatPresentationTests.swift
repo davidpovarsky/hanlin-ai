@@ -384,6 +384,29 @@ struct ChatPresentationTests {
         #expect(a.utf16Location == nil)
     }
 
+    @Test func savedQuotesPreserveExactMixedDirectionRenderedSnapshot() throws {
+        let container = try ModelContainer(for: ChatSavedExcerpt.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let source = ChatExcerptSource(chatRecordID: UUID(), messageID: UUID(), groupID: nil, runID: nil, title: "Source")
+        let quote = "שלום 👋🏽"
+        let markdown = "**\(quote)** Café"
+        let composed = ChatTextQuote(text: quote, renderedText: "\(quote) Caf\u{e9}",
+            range: NSRange(location: 0, length: quote.utf16.count), sourceBlockID: "0")
+        let decomposed = ChatTextQuote(text: quote, renderedText: "\(quote) Cafe\u{301}",
+            range: composed.range, sourceBlockID: "0")
+        #expect(composed.isExactRenderedRange && decomposed.isExactRenderedRange)
+        #expect(composed.renderedText == decomposed.renderedText)
+        let first = try ChatSavedExcerpt.save(source: source, markdown: markdown, quote: quote,
+            selection: composed, in: container.mainContext)
+        let second = try ChatSavedExcerpt.save(source: source, markdown: markdown, quote: quote,
+            selection: decomposed, in: container.mainContext)
+        let repeated = try ChatSavedExcerpt.save(source: source, markdown: markdown, quote: quote,
+            selection: decomposed, in: container.mainContext)
+        #expect(first.id != second.id)
+        #expect(second.id == repeated.id)
+        #expect(second.renderedText?.utf16.elementsEqual(decomposed.renderedText.utf16) == true)
+    }
+
     @Test func internalBrowserAcceptsOnlyRealWebURLs() throws {
         for value in ["https://example.com/path", "http://example.com", "HTTPS://example.com/path"] {
             let url = try #require(URL(string: value))
