@@ -1,0 +1,58 @@
+{
+  "clock" : 1800000000000,
+  "labels" : [
+    "פתיחה 📖",
+    "סעיף ② – é"
+  ],
+  "pageError" : "סינתטי בלבד 🧪",
+  "pageText" : "שָׁלוֹם 🌍\nCafé / café",
+  "pageURL" : "http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page",
+  "vectors" : [
+    {
+      "name" : "read with context metadata",
+      "requestUTF8" : "{\"action\":{\"read\":{}},\"deadlineEpochMilliseconds\":1800000005000,\"expectedURL\":\"http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page\",\"id\":\"DA7A0000-0000-4000-8000-000000000010\",\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "resultUTF8" : "{\"id\":\"DA7A0000-0000-4000-8000-000000000010\",\"outcome\":{\"observation\":{\"elements\":[{\"id\":\"DA7A0000-0000-4000-8000-000000000060\",\"label\":\"פתיחה 📖\"},{\"id\":\"DA7A0000-0000-4000-8000-000000000061\",\"label\":\"סעיף ② – é\"}],\"text\":\"שָׁלוֹם 🌍\\nCafé / café\",\"url\":\"http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page\"}},\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}"
+    },
+    {
+      "name" : "scroll up",
+      "requestUTF8" : "{\"action\":{\"scroll\":{\"direction\":\"up\"}},\"consentRequestID\":\"DA7A0000-0000-4000-8000-000000000031\",\"deadlineEpochMilliseconds\":1800000005000,\"expectedURL\":\"http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page\",\"id\":\"DA7A0000-0000-4000-8000-000000000011\",\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "resultUTF8" : "{\"id\":\"DA7A0000-0000-4000-8000-000000000011\",\"outcome\":{\"completed\":{}},\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "wheel" : [
+        0,
+        -480
+      ]
+    },
+    {
+      "name" : "scroll down",
+      "requestUTF8" : "{\"action\":{\"scroll\":{\"direction\":\"down\"}},\"consentRequestID\":\"DA7A0000-0000-4000-8000-000000000032\",\"deadlineEpochMilliseconds\":1800000005000,\"expectedURL\":\"http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page\",\"id\":\"DA7A0000-0000-4000-8000-000000000012\",\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "resultUTF8" : "{\"id\":\"DA7A0000-0000-4000-8000-000000000012\",\"outcome\":{\"completed\":{}},\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "wheel" : [
+        0,
+        480
+      ]
+    },
+    {
+      "name" : "scroll left",
+      "requestUTF8" : "{\"action\":{\"scroll\":{\"direction\":\"left\"}},\"consentRequestID\":\"DA7A0000-0000-4000-8000-000000000033\",\"deadlineEpochMilliseconds\":1800000005000,\"expectedURL\":\"http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page\",\"id\":\"DA7A0000-0000-4000-8000-000000000013\",\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "resultUTF8" : "{\"id\":\"DA7A0000-0000-4000-8000-000000000013\",\"outcome\":{\"completed\":{}},\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "wheel" : [
+        -480,
+        0
+      ]
+    },
+    {
+      "name" : "scroll right",
+      "requestUTF8" : "{\"action\":{\"scroll\":{\"direction\":\"right\"}},\"consentRequestID\":\"DA7A0000-0000-4000-8000-000000000034\",\"deadlineEpochMilliseconds\":1800000005000,\"expectedURL\":\"http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page\",\"id\":\"DA7A0000-0000-4000-8000-000000000014\",\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "resultUTF8" : "{\"id\":\"DA7A0000-0000-4000-8000-000000000014\",\"outcome\":{\"completed\":{}},\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"objectReference\":\"דף/📖\",\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[\"קטע 🧪\",\"é\",\"é\"],\"sourceRevision\":\"עדכון / é\"},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "wheel" : [
+        480,
+        0
+      ]
+    },
+    {
+      "name" : "read failure with omitted optional metadata",
+      "requestUTF8" : "{\"action\":{\"read\":{}},\"deadlineEpochMilliseconds\":1800000005000,\"expectedURL\":\"http://hanlin-browser-fixture.invalid/reading?q=%D7%A9%D7%9C%D7%95%D7%9D#page\",\"id\":\"DA7A0000-0000-4000-8000-000000000015\",\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[]},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}",
+      "resultUTF8" : "{\"id\":\"DA7A0000-0000-4000-8000-000000000015\",\"outcome\":{\"failed\":{\"code\":\"invalidRecord\"}},\"schemaVersion\":1,\"scope\":{\"runID\":\"DA7A0000-0000-4000-8000-000000000005\",\"session\":{\"context\":{\"generation\":\"DA7A0000-0000-4000-8000-000000000002\",\"localeIdentifier\":\"he-IL\",\"namespace\":{\"account\":\"קורא 🧪\",\"app\":\"Hanlin/ערך\",\"space\":\"מקום 🌍\",\"workspace\":\"café\"},\"sceneID\":\"DA7A0000-0000-4000-8000-000000000001\",\"selectionReferences\":[]},\"conversationID\":\"DA7A0000-0000-4000-8000-000000000004\",\"id\":\"DA7A0000-0000-4000-8000-000000000003\"}}}"
+    }
+  ]
+}

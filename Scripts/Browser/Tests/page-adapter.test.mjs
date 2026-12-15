@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
+import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import { BrowserAdapterError, HanlinPlaywrightPageAdapter } from '../hanlin-playwright-page-adapter.mjs';
@@ -367,3 +368,47 @@ test('unicode multibyte excerpts remain bounded at the normal observation size',
     assert.equal(Buffer.byteLength(observation.elements[0].label, 'utf8'), 256);
     await f.adapter.dispose();
 });
+
+// Each inner envelope is the verbatim canonical UTF-8 emitted by the Swift
+// Browser03 value types. Only the adapter's per-observation element IDs vary.
+const swiftValues = JSON.parse(readFileSync(
+    new URL('./Fixtures/browser03-swift-values.json', import.meta.url), 'utf8'
+));
+
+for (const vector of swiftValues.vectors) {
+    test(`Swift Browser03 values round trip through the page adapter: ${vector.name}`, async (t) => {
+        const bytes = Buffer.from(vector.requestUTF8, 'utf8');
+        const request = JSON.parse(vector.requestUTF8);
+        const expected = JSON.parse(vector.resultUTF8);
+        const f = setup({ scope: request.scope, now: () => swiftValues.clock });
+        t.after(() => f.adapter.dispose());
+        f.page.currentURL = swiftValues.pageURL;
+        f.page.text = swiftValues.pageText;
+        f.page.elements = swiftValues.labels.map((label) => new Element({ label }));
+        if (expected.outcome.failed) {
+            f.page.evaluate = async () => { throw new Error(swiftValues.pageError); };
+        }
+
+        const response = await f.adapter.execute(bytes);
+        const returned = JSON.parse(response.wire);
+        assert.deepEqual(returned, response.result);
+        assert.equal(f.invocations.length, 1);
+        assert.deepEqual(f.invocations[0].bytes, bytes);
+        assert.deepEqual(f.invocations[0].request, request);
+
+        if (expected.outcome.observation) {
+            const elements = returned.outcome.observation?.elements;
+            assert.equal(elements?.length, expected.outcome.observation.elements.length);
+            const elementIDs = elements.map(({ id }) => id);
+            for (const id of elementIDs) {
+                assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu);
+            }
+            assert.equal(new Set(elementIDs).size, elements.length);
+            expected.outcome.observation.elements.forEach((element, index) => {
+                element.id = elementIDs[index];
+            });
+        }
+        assert.deepEqual(returned, expected);
+        assert.deepEqual(f.page.effects, vector.wheel ? [['wheel', ...vector.wheel]] : []);
+    });
+}
