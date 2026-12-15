@@ -31,7 +31,7 @@ The only change in `Scripts/SDK/install.py` is the three-line call to this share
 
 Before execution ran three new methods/seven cases and recorded all seven failures in 0.432 seconds. After execution ran four new methods/eight cases and passed in 1.212 seconds. The one existing directly affected download-selection method was given the newly required pinned source/valid Host ZIP fixture and passed in 0.184 seconds. Its original assertions still require exactly NodeMobile plus its Host support, with no Python or Expo download.
 
-No unaffected existing test, native runtime build, Apple test, UI gate or producer workflow was replayed. Raw logs and before/after traces are retained in `Docs/SDK/NativeArtifactProvenanceEvidence20261123`.
+No unaffected existing test, native runtime build, Apple test, UI gate or producer workflow was replayed. Raw logs and before/after traces are retained in `docs/SDK/NativeArtifactProvenanceEvidence20261123`.
 
 ## Producer compatibility and remaining acceptance
 

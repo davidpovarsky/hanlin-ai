@@ -43,13 +43,13 @@ struct MCPDiagnosticsView: View {
 
 struct MCPServerDiagnosticsView: View {
     @State private var provider = MCPRuntimeProvider.shared
-    @State private var preloadOnLaunch: Bool
+    @State private var isSavingPreload = false
+    @State private var preloadFailure: (serverID: UUID, message: String)?
 
     let server: MCPServerDescriptor
 
     init(server: MCPServerDescriptor) {
         self.server = server
-        _preloadOnLaunch = State(initialValue: server.preloadOnLaunch)
     }
 
     var body: some View {
@@ -124,18 +124,48 @@ struct MCPServerDiagnosticsView: View {
                 )
             }
             Section {
-                Toggle(MCPL10n.string("Preload when the app opens"), isOn: $preloadOnLaunch)
-                    .onChange(of: preloadOnLaunch) { _, value in
-                        var updated = server
-                        updated.preloadOnLaunch = value
-                        Task { await provider.update(updated) }
-                    }
-                Text(MCPL10n.string("Preloading shortens the first-use wait. It is not required to use the server in a chat."))
-                    .font(HanlinTypography.caption)
-                    .foregroundStyle(.secondary)
+                if let current = provider.servers.first(where: { $0.id == server.id }),
+                   current.remoteConfiguration == nil {
+                    Toggle(MCPL10n.string("Preload when the app opens"), isOn: Binding(
+                        get: { current.preloadOnLaunch },
+                        set: savePreload
+                    ))
+                    .disabled(isSavingPreload || provider.isPerformingAdministration
+                        || provider.persistentLoadState != .loaded)
+                    Text(MCPL10n.string("Preloading shortens the first-use wait. It is not required to use the server in a chat."))
+                        .font(HanlinTypography.caption)
+                        .foregroundStyle(.secondary)
+                }
+                if let preloadFailure, preloadFailure.serverID == server.id {
+                    Text(preloadFailure.message).foregroundStyle(.red)
+                }
             }
         }
         .navigationTitle(server.displayName)
+    }
+
+    private func savePreload(_ value: Bool) {
+        guard !isSavingPreload, !provider.isPerformingAdministration,
+              provider.persistentLoadState == .loaded else { return }
+        let selectedServerID = server.id
+        isSavingPreload = true
+        preloadFailure = nil
+        Task { @MainActor in
+            defer { isSavingPreload = false }
+            do {
+                // Resolve the current row; the navigation descriptor may be stale.
+                guard var current = provider.servers.first(where: { $0.id == selectedServerID }) else {
+                    throw MCPError.serverNotFound
+                }
+                guard current.remoteConfiguration == nil else {
+                    throw MCPRemoteServerError.installedPackageRequired
+                }
+                current.preloadOnLaunch = value
+                _ = try await provider.updateSettingsReporting(.init(server: current), for: selectedServerID)
+            } catch {
+                preloadFailure = (selectedServerID, error.localizedDescription)
+            }
+        }
     }
 
     private var status: MCPServerStatus {

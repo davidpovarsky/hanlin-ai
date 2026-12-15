@@ -39,7 +39,7 @@ The search intake checked98/98 payload entries,12/12 handoff receipts, the retai
 
 The original app intake checked both10/10 and19/19 evidence manifests,29 unique discovered test IDs and the full retained xcresult. Source was clean before and after. Original dependency/preparation reuse is explicitly attributed to the verified earlier preparation inputs.
 
-Public source index: [HanlinSharedConversationsNative-20261202.json](../../Docs/SDK/Evidence/HanlinSharedConversationsNative-20261202.json). The store counting rule is21 new in native03, three additional unique in04, and only repeats in05. Five pre-existing passes retain their native02 attribution.
+Public source index: [HanlinSharedConversationsNative-20261202.json](../../docs/SDK/Evidence/HanlinSharedConversationsNative-20261202.json). The store counting rule is21 new in native03, three additional unique in04, and only repeats in05. Five pre-existing passes retain their native02 attribution.
 
 Store and earlier presentation offload/restore succeeded. Final app10 and search12 encrypted uploads returned Drive403 RATE_LIMIT_EXCEEDED. Their verified originals and Google mirrors are retained; no successful remote archive/restore or cleanup is inferred.
 

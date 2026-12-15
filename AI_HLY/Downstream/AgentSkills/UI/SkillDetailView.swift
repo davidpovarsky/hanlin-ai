@@ -23,6 +23,8 @@ struct SkillDetailView: View {
     @State private var showDeleteConfirm: Bool = false
     @State private var resourceToDelete: String? = nil
     @State private var previewResource: SkillResourceFile?
+    @State private var resourcePreviewLoadID = UUID()
+    @State private var resourcePreviewResult: (id: UUID, revision: UInt64, text: String?)?
     @State private var resourceDraftRequest: SkillResourceDraft.Request?
     @State private var resourceDraftError: String?
     @State private var presentedResourceSkillID: String?
@@ -90,6 +92,9 @@ struct SkillDetailView: View {
             // Shared State lets a suspended callback from an older View value
             // observe a real rebind before it accepts bytes or saves a draft.
             presentedResourceSkillID = current
+            previewResource = nil
+            resourcePreviewLoadID = UUID()
+            resourcePreviewResult = nil
             resourceImportRequest = nil
         }
         .task(id: instructionLoadID) {
@@ -106,7 +111,10 @@ struct SkillDetailView: View {
         .sheet(isPresented: $showEditor) {
             editorSheet
         }
-        .sheet(item: $previewResource) { res in
+        .sheet(item: $previewResource, onDismiss: {
+            resourcePreviewLoadID = UUID()
+            resourcePreviewResult = nil
+        }) { res in
             resourcePreviewSheet(res)
         }
         .sheet(item: $resourceDraftRequest) { request in
@@ -315,6 +323,8 @@ struct SkillDetailView: View {
 
                         if !res.isBinary {
                             Button(hanlin: "View") {
+                                resourcePreviewLoadID = UUID()
+                                resourcePreviewResult = nil
                                 previewResource = res
                             }
                             .buttonStyle(.bordered)
@@ -479,17 +489,25 @@ struct SkillDetailView: View {
     }
 
     private func resourcePreviewSheet(_ res: SkillResourceFile) -> some View {
-        NavigationStack {
+        let loadID = resourcePreviewLoadID
+        let revision = SkillStore.shared.revision
+        return NavigationStack {
             ScrollView {
-                if let url = SkillStore.shared.safeResourceURL(for: skillID, relativePath: res.relativePath),
-                   let text = try? String(contentsOf: url, encoding: .utf8) {
-                    Text(text)
-                        .font(HanlinTypography.caption.monospaced())
-                        .padding()
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                if let result = resourcePreviewResult,
+                   result.id == loadID, result.revision == revision,
+                   isCurrentResourcePreview(res, loadID: loadID, revision: revision) {
+                    if let text = result.text {
+                        Text(text)
+                            .font(HanlinTypography.caption.monospaced())
+                            .padding()
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        Text("Unable to load resource.", bundle: HanlinLocalization.bundle)
+                            .foregroundColor(.secondary)
+                            .padding()
+                    }
                 } else {
-                    Text("Unable to load resource.", bundle: HanlinLocalization.bundle)
-                        .foregroundColor(.secondary)
+                    ProgressView()
                         .padding()
                 }
             }
@@ -502,6 +520,80 @@ struct SkillDetailView: View {
                     }
                 }
             }
+        }
+        .task(id: revision) {
+            await loadResourcePreview(res, loadID: loadID, revision: revision)
+        }
+        .id(loadID)
+    }
+
+    private func isCurrentResourcePreview(_ res: SkillResourceFile, loadID: UUID,
+                                          revision: UInt64) -> Bool {
+        resourcePreviewLoadID == loadID
+            && SkillStore.shared.revision == revision
+            && previewResource?.relativePath.utf8.elementsEqual(res.relativePath.utf8) == true
+            && presentedResourceSkillID?.utf8.elementsEqual(skillID.rawValue.utf8) == true
+    }
+
+    private func loadResourcePreview(_ res: SkillResourceFile, loadID: UUID,
+                                     revision: UInt64) async {
+        guard !Task.isCancelled,
+              isCurrentResourcePreview(res, loadID: loadID, revision: revision) else { return }
+        resourcePreviewResult = nil
+        do {
+            let source = try resourceSourceIdentity()
+            guard let authorizedURL = SkillStore.shared.safeResourceURL(
+                for: skillID, relativePath: res.relativePath
+            ) else { throw SkillResourceDraft.Failure.unavailableSource }
+            let url = authorizedURL.standardizedFileURL.resolvingSymlinksInPath()
+            let original = try FileManager.default.attributesOfItem(atPath: url.path)
+            guard original[.type] as? FileAttributeType == .typeRegular else {
+                throw SkillResourceDraft.Failure.unavailableSource
+            }
+
+            // Match the original UTF-8 reader, using the editor's existing
+            // detached-read/cancellation pattern. Cancellation retires the
+            // result; it does not abort Foundation's in-progress file read.
+            let worker = Task.detached(priority: .userInitiated) {
+                try Task.checkCancellation()
+                let text = try String(contentsOf: url, encoding: .utf8)
+                try Task.checkCancellation()
+                return text
+            }
+            let text = try await withTaskCancellationHandler {
+                let value = try await worker.value
+                try Task.checkCancellation()
+                return value
+            } onCancel: {
+                worker.cancel()
+            }
+
+            guard !Task.isCancelled,
+                  isCurrentResourcePreview(res, loadID: loadID, revision: revision) else { return }
+            try SkillResourceDraft.requireSource(source, current: resourceSourceIdentity())
+            guard let currentURL = SkillStore.shared.safeResourceURL(
+                for: skillID, relativePath: res.relativePath
+            ) else { throw SkillResourceDraft.Failure.changedSource }
+            let resolved = currentURL.standardizedFileURL.resolvingSymlinksInPath()
+            guard resolved.absoluteString.utf8.elementsEqual(url.absoluteString.utf8) else {
+                throw SkillResourceDraft.Failure.changedSource
+            }
+            let current = try FileManager.default.attributesOfItem(atPath: resolved.path)
+            guard current[.type] as? FileAttributeType == .typeRegular else {
+                throw SkillResourceDraft.Failure.changedSource
+            }
+            let identityKeys: [FileAttributeKey] = [
+                .systemNumber, .systemFileNumber, .size, .modificationDate
+            ]
+            guard identityKeys.allSatisfy({ key in
+                guard let old = original[key] as? NSObject, let new = current[key] as? NSObject else { return false }
+                return old.isEqual(new)
+            }) else { throw SkillResourceDraft.Failure.changedSource }
+            resourcePreviewResult = (loadID, revision, text)
+        } catch {
+            guard !Task.isCancelled,
+                  isCurrentResourcePreview(res, loadID: loadID, revision: revision) else { return }
+            resourcePreviewResult = (loadID, revision, nil)
         }
     }
 
