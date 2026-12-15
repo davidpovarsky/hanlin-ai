@@ -207,6 +207,8 @@ final class HanlinActiveComposerSessionBridge {
         // Live callbacks into the mounted ChatView's authoritative production methods
         var onSelectModel: (Int) -> Void
         var onSendUser: () -> Void
+        var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
+        var onVoiceCancel: (@MainActor (UUID) -> Void)? = nil
         var onSendObserve: () -> Void
         var onCancel: () -> Void
         var validateSendAcceptance: (() -> Bool)? = nil

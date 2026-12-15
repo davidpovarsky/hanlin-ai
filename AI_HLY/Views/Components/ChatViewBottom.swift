@@ -270,6 +270,8 @@ struct ChatViewBottom: View {
     let respondIndex: Int
     let onSelectModel: (Int) -> Void
     let onSendUser: () -> Void
+    var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
+    var onVoiceCancel: (@MainActor (UUID) -> Void)? = nil
     let onSendObserve: () -> Void
     let onCancel: () -> Void
 
@@ -514,7 +516,11 @@ struct ChatViewBottom: View {
             }
         }
         .sheet(isPresented: $voiceExpanded) {
-            VoiceInputView(message: $message, voiceExpanded: $voiceExpanded)
+            VoiceInputView(message: $message, voiceExpanded: $voiceExpanded,
+                onVoiceSend: isMultiSelectMode || isResponding || !capabilityConfigurationsAreValid ||
+                    !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedPrompts.isEmpty ||
+                    !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true) ? nil : onVoiceSend,
+                onVoiceCancel: onVoiceCancel)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }

@@ -19,6 +19,8 @@ struct HanlinMountedComposerContent: View {
             respondIndex: endpoint.respondIndex,
             onSelectModel: endpoint.onSelectModel,
             onSendUser: endpoint.requestSendUser,
+            onVoiceSend: endpoint.requiresInputCommit || !endpoint.isReadyToSend ? nil : endpoint.onVoiceSend,
+            onVoiceCancel: endpoint.onVoiceCancel,
             onSendObserve: endpoint.requestSendObserve,
             onCancel: endpoint.onCancel,
             selectedModelIndex: endpoint.selectedModelIndex,

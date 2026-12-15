@@ -81,6 +81,19 @@ struct HanlinConversationProjectionTests {
 @MainActor
 @Suite("Exact conversation turn events")
 struct HanlinConversationTurnEventsTests {
+    @Test
+    func speakingRequiresTheCurrentSuccessfulPersistedReply() {
+        typealias Outcome = HanlinConversationTurnOutcome
+        let reply = "תשובה 42 – Hello"
+        #expect(Outcome.resolve(persistedReply: reply, status: "completed", stillCurrent: true) == .completed(text: reply))
+        #expect(Outcome.resolve(persistedReply: reply, status: "completed", stillCurrent: false) == .cancelled)
+        #expect(Outcome.resolve(persistedReply: reply, status: "cancelled", stillCurrent: true) == .cancelled)
+        #expect(Outcome.resolve(persistedReply: nil, status: "completed", stillCurrent: true) == .failed)
+        #expect(Outcome.resolve(persistedReply: "  ", status: "completed", stillCurrent: true) == .failed)
+        #expect(Outcome.resolve(persistedReply: reply, status: "failed", stillCurrent: true) == .failed)
+        #expect(Outcome.resolve(persistedReply: reply, status: nil, stillCurrent: true) == .failed)
+    }
+
     @Test(arguments: [HanlinConversationTurnOutcome.completed(text: "Final reply"), .failed, .cancelled])
     func deliversOneTerminalForOnlyTheAdmittedGroup(outcome: HanlinConversationTurnOutcome) {
         let groupID = UUID()

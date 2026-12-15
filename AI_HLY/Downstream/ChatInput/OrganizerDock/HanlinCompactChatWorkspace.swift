@@ -786,6 +786,8 @@ struct HanlinCompactChatWorkspace: View {
                     sendHomeDraft()
                 }
             },
+            onVoiceSend: endpoint?.requiresInputCommit == false && endpoint?.isReadyToSend == true ? endpoint?.onVoiceSend : nil,
+            onVoiceCancel: endpoint?.onVoiceCancel,
             onSendObserve: {
                 if let activeID = activeChatID {
                     sessionBridge.requestSendObserve(expectedSessionID: activeID)

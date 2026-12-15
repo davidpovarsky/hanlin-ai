@@ -20,6 +20,15 @@ struct VoiceInputView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Binding var message: String
     @Binding var voiceExpanded: Bool
+    var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
+    var onVoiceCancel: (@MainActor (UUID) -> Void)? = nil
+    @Environment(\.locale) private var locale
+    @StateObject private var reader = TextToSpeech()
+    @State private var observer: HanlinConversationTurnEvents?
+    @State private var pendingGroup: UUID?
+    @State private var transcript: [HanlinVoiceTranscript] = []
+    @State private var turnFailed = false
+    @State private var admissionFailed = false
     @StateObject private var speechRecognizer = SpeechRecognizer()
 
     @State private var isOptimizing: Bool = false
@@ -30,7 +39,101 @@ struct VoiceInputView: View {
     @State private var showErrorAlert: Bool = false
     @State private var errorMessage: String = ""
 
+    private func label(_ english: String, _ hebrew: String) -> String {
+        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    }
+
+    private func sendAndRead() {
+        guard let onVoiceSend, observer == nil, scenePhase == .active,
+              speechRecognizer.phase == .idle, !isOptimizing else { return }
+        let draft = message
+        let events = HanlinConversationTurnEvents { event in
+            switch event {
+            case .admitted(let groupID):
+                pendingGroup = groupID
+                admissionFailed = false
+                turnFailed = false
+                original = ""
+                optimized = false
+                transcript = [.init(id: "user", speaker: .user, text: draft, isFinal: true)]
+            case .finished(let groupID, let outcome):
+                guard pendingGroup == groupID else { return }
+                pendingGroup = nil
+                guard scenePhase == .active, voiceExpanded else { return }
+                switch outcome {
+                case .completed(let text):
+                    transcript.append(.init(id: "agent", speaker: .agent, text: text, isFinal: true))
+                    reader.setContextIfNeeded(modelContext)
+                    reader.updateSelectedModel()
+                    reader.speak(text: text)
+                case .cancelled:
+                    leaveTurn()
+                case .failed:
+                    turnFailed = true
+                }
+            }
+        }
+        onVoiceSend(draft, events)
+        if events.admittedGroupID != nil {
+            observer = events
+        } else {
+            events.invalidate()
+            admissionFailed = true
+        }
+    }
+
+    private func leaveTurn(cancel: Bool = false) {
+        guard let observer else { return }
+        observer.invalidate()
+        self.observer = nil
+        reader.stopSpeech()
+        if cancel, let pendingGroup { onVoiceCancel?(pendingGroup) }
+        pendingGroup = nil
+        transcript = []
+    }
+
+    private var voiceTurn: some View {
+        let failed = turnFailed || reader.playbackState == .failed
+        let activity: HanlinVoiceActivity = pendingGroup != nil ? .thinking :
+            (reader.playbackState == .speaking ? .speaking : .waiting)
+        return VStack {
+            HanlinVoiceUI(snapshot: .init(connection: failed ? .failed : .connected,
+                activity: activity, transcript: transcript,
+                errorMessage: failed ? label("No spoken reply available", "אין תשובה זמינה להקראה") : nil),
+                actions: .init(interrupt: { reader.stopSpeech() }, end: {
+                    leaveTurn(cancel: true)
+                    voiceExpanded = false
+                }))
+            if reader.playbackState == .asking {
+                ProgressView(label("Preparing audio", "מכין שמע"))
+            }
+            if pendingGroup == nil {
+                Button(label("Back to dictation", "חזרה להכתבה")) { leaveTurn() }
+                    .buttonStyle(.bordered)
+            }
+        }
+    }
+
     var body: some View {
+        Group {
+            if observer != nil { voiceTurn } else { dictation }
+        }
+        .onAppear { speechRecognizer.viewDidAppear() }
+        .onDisappear {
+            leaveTurn()
+            speechRecognizer.viewDidDisappear()
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                speechRecognizer.recheckPermissionsOnForeground()
+            } else {
+                leaveTurn()
+                speechRecognizer.handleAppInactive()
+            }
+        }
+    }
+
+    private var dictation: some View {
         VStack(spacing: 12) {
             // 实时识别的文字展示
             VStack(alignment: .leading) {
@@ -246,23 +349,25 @@ struct VoiceInputView: View {
             .padding(.horizontal)
             .hanlinFeedback(.impact, trigger: isFeedBack)
 
+            if onVoiceSend != nil, speechRecognizer.phase == .idle,
+               !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Button(label("Send and read reply aloud", "שליחה והקראת התשובה"), action: sendAndRead)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(isOptimizing)
+                    .accessibilityIdentifier("hanlin-voice-send-read")
+                Text(label("The selected speech provider may receive the reply.",
+                           "התשובה עשויה להישלח לספק ההקראה שנבחר."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if admissionFailed {
+                    Text(label("Message not sent. Check the chat and try again.",
+                               "ההודעה לא נשלחה. כדאי לבדוק את השיחה ולנסות שוב."))
+                }
+            }
             Spacer()
         }
         .padding(12)
         .background(Color(.systemGray6))
-        .onAppear {
-            speechRecognizer.viewDidAppear()
-        }
-        .onDisappear {
-            speechRecognizer.viewDidDisappear()
-        }
-        .onChange(of: scenePhase) { _, newPhase in
-            if newPhase == .active {
-                speechRecognizer.recheckPermissionsOnForeground()
-            } else {
-                speechRecognizer.handleAppInactive()
-            }
-        }
     }
 
     private func openSettings() {

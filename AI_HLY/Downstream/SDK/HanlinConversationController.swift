@@ -174,6 +174,13 @@ enum HanlinConversationTurnOutcome: Equatable, Sendable {
     case completed(text: String)
     case failed
     case cancelled
+
+    static func resolve(persistedReply: String?, status: String?, stillCurrent: Bool) -> Self {
+        guard stillCurrent, status != "cancelled" else { return .cancelled }
+        guard status == "completed", let persistedReply,
+              !persistedReply.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .failed }
+        return .completed(text: persistedReply)
+    }
 }
 
 enum HanlinConversationTurnEvent: Equatable, Sendable {

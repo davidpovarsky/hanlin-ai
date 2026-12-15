@@ -597,6 +597,29 @@ struct ChatView: View {
             imageReversePrompt: $imageReversePrompt,
             onSelectModel: selectModel,
             onSendUser: { handleMessageSending(ifObservingMode: false) },
+            onVoiceSend: { draft, events in
+                guard ownsCurrentMutationOrigin, !loadHistoryMessages, !isResponding,
+                      !isRetry, !isObserving, !isMultiSelectMode, currentInput.wrappedValue == nil,
+                      draft == message, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                      selectedImages.isEmpty, selectedDocumentURLs.isEmpty, selectedPrompts.isEmpty,
+                      composerDraft.capabilitySnapshot.isEmpty, composerDraft.quotes.isEmpty else { return }
+                do { try requireCurrentRegistration() } catch { return }
+                if let bridge {
+                    guard let live = bridge.activeEndpoint, live.sessionID == conversationID,
+                          live.registrationToken == registration, live.isReadyToSend,
+                          !live.requiresInputCommit else { return }
+                }
+                handleMessageSending(ifObservingMode: false, voiceEvents: events)
+                if events.admittedGroupID != nil, let live = bridge?.activeEndpoint,
+                   live.registrationToken == registration, live.sessionID == conversationID {
+                    bridge?.snapshotDraft(from: live)
+                }
+            },
+            onVoiceCancel: { groupID in
+                guard ownsCurrentMutationOrigin, isResponding, activeAgentRun?.groupID == groupID else { return }
+                do { try requireCurrentRegistration() } catch { return }
+                handleCancellation()
+            },
             onSendObserve: { handleMessageSending(ifObservingMode: true) },
             onCancel: {
                 guard ownsCurrentMutationOrigin else { return }
@@ -2780,7 +2803,8 @@ struct ChatView: View {
         }
     }
 
-    private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
+    private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil,
+                                      voiceEvents: HanlinConversationTurnEvents? = nil) {
         guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene else {
             inputPreparationError = executionSceneUnavailableMessage
@@ -2930,6 +2954,7 @@ struct ChatView: View {
             return
         }
 
+        voiceEvents?.admit(groupID: thisGroupID)
         // Admission completed before publishing the original composer/run state.
         // Keep the existing batched stream persistence; do not add a startup save.
         isFeedBack.toggle()
@@ -3010,6 +3035,7 @@ struct ChatView: View {
 
         startOriginalDisplayedTask {
             defer { turnLease.release() }
+            var voiceReply: String?
             var diagnostic: (status: String, error: (any Error)?)?
             @MainActor
             func consumeOriginalResponse() async {
@@ -3099,6 +3125,10 @@ struct ChatView: View {
                         do {
                             turnProjection.messages = chatTemps
                             try turnProjection.finish(hasCanonicalParts: canonical, hasStructuredContent: structured)
+                            if voiceEvents != nil, turnProjection.completionStatus == "completed",
+                               agentCoordinator.run.status == .completed, !turnLease.isRevoked {
+                                voiceReply = turnProjection.assistantMessage.text
+                            }
                             if turnProjection.completionStatus == "completed", outPutFeedBackEnabled { isOutPut.toggle() }
                         } catch {
                             turnProjection.appendPersistenceError(error)
@@ -3154,10 +3184,22 @@ struct ChatView: View {
                 await requestAPIManager.completeAgentDiagnostics(status: "cancelled")
             }
             do { try turnProjection.requireNoPersistenceFailure() }
-            catch { conversationLifetime?.rememberWriteFailure(error) }
+            catch {
+                voiceReply = nil
+                conversationLifetime?.rememberWriteFailure(error)
+            }
+            if let voiceEvents {
+                let current = !Task.isCancelled && !isCancelled && activeAgentRun?.groupID == thisGroupID &&
+                    admitsCurrentExecutionScene && observedMutationOrigin == originalOrigin &&
+                    currentMutationOrigin == originalOrigin && agentSessionOwner === originalOwner &&
+                    (sessionBridge == nil || sessionBridge?.expectedActiveSessionID == originalConversationID)
+                let outcome = HanlinConversationTurnOutcome.resolve(persistedReply: voiceReply,
+                    status: diagnostic?.status, stillCurrent: current)
+                voiceEvents.finish(groupID: thisGroupID, outcome: outcome)
+            }
         }
     }
-    
+
     // 打断操作
     private func handleCancellation() {
         agentSessionOwner.cancel()
