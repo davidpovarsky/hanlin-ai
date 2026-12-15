@@ -93,10 +93,16 @@ extension AssistantCapabilitySession {
                 throw HanlinComposerCapabilityError.unavailable(selection.attachment.title)
             }
             try requireCurrentCapabilitySkill(skill.id)
+            guard catalog.isCurrentEnabledSkill(skill, store: store) else {
+                throw HanlinComposerCapabilityError.unavailable(selection.attachment.title)
+            }
             if !isSkillLoaded(skill.id) {
                 let text = await catalog.loadInstructions(for: skill)
                 try Task.checkCancellation()
                 try requireCurrentCapabilitySkill(skill.id)
+                guard catalog.isCurrentEnabledSkill(skill, store: store) else {
+                    throw HanlinComposerCapabilityError.unavailable(selection.attachment.title)
+                }
                 recordSkillLoaded(id: skill.id, instructionText: text,
                     preferredToolIDs: skill.preferredToolIDs.filter(permitsToolAlias))
             }
