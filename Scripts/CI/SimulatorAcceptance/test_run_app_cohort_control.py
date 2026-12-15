@@ -172,7 +172,8 @@ class CohortControlTests(unittest.TestCase):
                 runtime = "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
                 device = "11111111-1111-4111-8111-111111111111"
                 inventory = {"runtimes": [{"identifier": runtime, "version": "27.0", "isAvailable": True}],
-                             "devicetypes": [{"name": "iPad Control", "identifier": "synthetic-ipad-control"}],
+                             "devicetypes": [{"name": "iPad Control", "identifier": "synthetic-ipad-control"},
+                                             {"name": "iPhone Control", "identifier": "synthetic-iphone-control"}],
                              "devices": {runtime: []}}
                 events = []
                 def command(argv, **kwargs):
