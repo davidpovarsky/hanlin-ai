@@ -708,6 +708,20 @@ struct ChatComposerSessionBridgeTests {
         )
     }
 
+    @Test("Only the current compact conversation registration may release focus after admission")
+    func admittedSendFocusRequiresCurrentRegistration() {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let chat = UUID(), token = UUID()
+        bridge.expectedActiveSessionID = chat
+        #expect(!bridge.ownsAdmittedComposer(sessionID: chat, token: token))
+        bridge.register(endpoint: Self.makeTestEndpoint(sessionID: chat, token: token, message: .constant("text")))
+        #expect(bridge.ownsAdmittedComposer(sessionID: chat, token: token))
+        #expect(!bridge.ownsAdmittedComposer(sessionID: chat, token: UUID()))
+        #expect(!bridge.ownsAdmittedComposer(sessionID: UUID(), token: token))
+        bridge.expectedActiveSessionID = UUID()
+        #expect(!bridge.ownsAdmittedComposer(sessionID: chat, token: token))
+    }
+
     @Test("5.1 Registers, dispatches send/observe/cancel, and guards against stale unregister from previous ChatView")
     func endpointRegistrationAndStaleUnregisterGuard() {
         let bridge = HanlinActiveComposerSessionBridge()

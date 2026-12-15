@@ -398,6 +398,7 @@ struct ChatView: View {
     @Environment(\.hanlinExternalDockHeight) private var externalDockHeight
     @Environment(\.hanlinComposerSessionBridge) private var sessionBridge
 
+    @Environment(\.hanlinCompactSendFocus) private var releaseCompactSendFocus
     @State private var composerRegistrationToken = UUID()
     @State private var composerInputCommit: HanlinComposerInputCommit?
     @State private var inputPreparationError: String?
@@ -2971,6 +2972,11 @@ struct ChatView: View {
                 selectedImages.removeAll()
                 selectedDocumentURLs = []
                 isInputActive = false
+                // The compact editor belongs to the sibling dock. Release it
+                // only after the original plain user turn was actually admitted.
+                if nativeInteraction == nil {
+                    releaseCompactSendFocus?(originalConversationID, composerRegistrationToken)
+                }
             }
         } else {
             message = ""

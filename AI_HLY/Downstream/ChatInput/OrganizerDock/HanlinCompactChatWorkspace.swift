@@ -534,6 +534,15 @@ struct HanlinCompactChatWorkspace: View {
                 .environment(\.hanlinExternalCompactComposerHost, true)
                 .environment(\.hanlinExternalDockHeight, 0)
                 .environment(\.hanlinComposerSessionBridge, sessionBridge)
+                .environment(\.hanlinCompactSendFocus, { sessionID, token in
+                    guard sessionID == id, activeChatID == id, !showsHistory,
+                          sessionBridge.ownsAdmittedComposer(sessionID: sessionID, token: token)
+                    else { return }
+                    isCompactComposerInputActive = false
+                    if let editor = keyboardOwner.editor, editor.isFirstResponder {
+                        editor.resignFirstResponder()
+                    }
+                })
                 .environment(\.hanlinStartNewConversation, {
                     // Same admitted navigation and creation transaction as Home.
                     // A retained toolbar from another destination cannot act.

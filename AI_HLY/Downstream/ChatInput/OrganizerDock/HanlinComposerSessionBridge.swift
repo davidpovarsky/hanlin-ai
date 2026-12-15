@@ -35,11 +35,20 @@ private struct HanlinStartNewConversationKey: EnvironmentKey {
     static let defaultValue: (@MainActor @Sendable () -> Void)? = nil
 }
 
+private struct HanlinCompactSendFocusKey: EnvironmentKey {
+    static let defaultValue: (@MainActor @Sendable (UUID, UUID) -> Void)? = nil
+}
+
 private struct HanlinComposerSessionBridgeKey: EnvironmentKey {
     static let defaultValue: HanlinActiveComposerSessionBridge? = nil
 }
 
 extension EnvironmentValues {
+    var hanlinCompactSendFocus: (@MainActor @Sendable (UUID, UUID) -> Void)? {
+        get { self[HanlinCompactSendFocusKey.self] }
+        set { self[HanlinCompactSendFocusKey.self] = newValue }
+    }
+
     var hanlinStartNewConversation: (@MainActor @Sendable () -> Void)? {
         get { self[HanlinStartNewConversationKey.self] }
         set { self[HanlinStartNewConversationKey.self] = newValue }
@@ -368,6 +377,11 @@ final class HanlinActiveComposerSessionBridge {
 
     /// Currently mounted chat endpoint (`nil` when on Home or Library).
     private(set) var activeEndpoint: Endpoint?
+
+    func ownsAdmittedComposer(sessionID: UUID, token: UUID) -> Bool {
+        guard expectedActiveSessionID == sessionID, let endpoint = activeEndpoint else { return false }
+        return endpoint.sessionID == sessionID && endpoint.registrationToken == token
+    }
 
     /// Optional authoritative active session ID set by the workspace router to reject out-of-order registrations.
     var expectedActiveSessionID: UUID?
