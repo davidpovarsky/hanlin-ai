@@ -29,7 +29,18 @@ struct VoiceInputView: View {
     @State private var transcript: [HanlinVoiceTranscript] = []
     @State private var turnFailed = false
     @State private var admissionFailed = false
-    @StateObject private var speechRecognizer = SpeechRecognizer()
+    @StateObject private var speechRecognizer: SpeechRecognizer
+
+    init(message: Binding<String>, voiceExpanded: Binding<Bool>,
+         onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil,
+         onVoiceCancel: (@MainActor (UUID) -> Void)? = nil,
+         speechRecognizer: @autoclosure @escaping () -> SpeechRecognizer = SpeechRecognizer()) {
+        _message = message
+        _voiceExpanded = voiceExpanded
+        self.onVoiceSend = onVoiceSend
+        self.onVoiceCancel = onVoiceCancel
+        _speechRecognizer = StateObject(wrappedValue: speechRecognizer())
+    }
 
     @State private var isOptimizing: Bool = false
     @State private var optimized: Bool = false
@@ -115,7 +126,9 @@ struct VoiceInputView: View {
     }
 
     var body: some View {
-        Group {
+        // Keep recording and playback lifetime attached to the sheet, even
+        // when its content switches between dictation and an admitted turn.
+        VStack(spacing: 0) {
             if observer != nil { voiceTurn } else { dictation }
         }
         .onAppear { speechRecognizer.viewDidAppear() }
