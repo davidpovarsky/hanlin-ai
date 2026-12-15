@@ -1,0 +1,35 @@
+name: Evidence Hygiene Guard
+
+# Code repositories hold product code, tests and real documentation only.
+# Agent evidence, validation captures and run logs belong in the evidence archive
+# (see EVIDENCE_ARCHIVE.md). This guard rejects newly added files of those kinds.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-hygiene:
+    name: Reject evidence, logs and run artifacts in code repo
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Check newly added paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          added="$(git diff --name-only --diff-filter=A "$BASE_SHA"...HEAD || true)"
+          bad="$(printf '%s\n' "$added" \
+            | grep -E '(^|/)(evidence|Evidence|Verification|artifacts|reports)/|^docs/(.*/)?(validation|Validation)/|^Documentation/(Validation|QA)/|\.(log|stdout|stderr|ips)$|\.xcresult/' \
+            | grep -Ev '(^|/)(Tests|tests|Fixtures|fixtures|testdata|test-data)/' || true)"
+          if [ -n "$bad" ]; then
+            echo "::error::Evidence, validation captures and run logs must be stored outside the code repository (see EVIDENCE_ARCHIVE.md):"
+            printf '%s\n' "$bad"
+            exit 1
+          fi
+          echo "Evidence hygiene: OK"
