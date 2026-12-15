@@ -14,7 +14,7 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         executionTimeAllowance = 180
     }
 
-    override func tearDownWithError() throws {
+    override func tearDown() async throws {
         if let app, app.state == .runningForeground {
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.name = name + "-composer"
