@@ -126,6 +126,10 @@ public struct HanlinApplicationModel: Identifiable, Sendable {
     public let capabilities: HanlinApplicationModelCapabilities
     public let displayName: String
     public let provider: String
+    /// The original model catalog tier. Negative values indicate an unknown
+    /// price, zero means free and positive values indicate a paid tier.
+    /// OpenRouter tiers require fresh metadata for the exact model.
+    public let catalogPriceTier: Int16
     public let isHidden: Bool
     public let supportsTools: Bool
     public let supportsSearch: Bool
@@ -146,6 +150,7 @@ public struct HanlinApplicationModel: Identifiable, Sendable {
         capabilities = .init(model)
         displayName = model.presentationName
         provider = model.company ?? ""
+        catalogPriceTier = model.catalogPriceTier
         isHidden = model.isHidden
         supportsTools = model.supportsToolUse
         supportsSearch = model.supportsSearch

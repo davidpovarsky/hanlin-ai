@@ -53,6 +53,27 @@ import SwiftData
 
 extension ProviderModelCatalogTests {
     @Test @MainActor
+    func applicationModelSnapshotCarriesTheOriginalPriceTier() throws {
+        let model = AllModels(name: "test-model", displayName: "Test model", position: 0,
+                              company: "OPENROUTER", price: 1)
+        let source = "https://openrouter.ai/api/v1/models"
+        let rates = ["prompt": "0.000001", "completion": "0.000002"]
+
+        func storeQuote(verifiedAt: Date) throws {
+            let metadata = ProviderModelCatalogMetadata(modelID: "test-model", source: source,
+                verifiedAt: verifiedAt, pricing: rates, architecture: nil, parameters: nil)
+            model.catalogMetadataJSON = String(decoding: try JSONEncoder().encode(metadata), as: UTF8.self)
+        }
+
+        try storeQuote(verifiedAt: .now)
+        #expect(HanlinApplicationModel(model).catalogPriceTier == 4)
+        try storeQuote(verifiedAt: .now.addingTimeInterval(-90_000))
+        #expect(HanlinApplicationModel(model).catalogPriceTier == -1)
+        model.company = "CUSTOM_FIXTURE"
+        #expect(HanlinApplicationModel(model).catalogPriceTier == 1)
+    }
+
+    @Test @MainActor
     func originalHostModelAdmissionRefusesAChangedDurableProvider() throws {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true,
             groupContainer: .none, cloudKitDatabase: .none)
