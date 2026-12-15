@@ -241,8 +241,11 @@ struct SkillOpenClawPolicyTests {
         #expect(session.loadedSkillIDs.isEmpty && session.loadedSkillInstructions.isEmpty && session.activeSkillToolHints.isEmpty)
     }
 
-    @Test(arguments: [false, true])
-    func suspendedInstructionLoadRequiresCurrentEnablement(disableBeforeCompletion: Bool) async throws {
+    enum SuspendedChange: CaseIterable, Sendable { case unchanged, disabled, replaced }
+
+    @Test(arguments: SuspendedChange.allCases)
+    func suspendedInstructionLoadRequiresCurrentEnablement(change: SuspendedChange) async throws {
+        let disableBeforeCompletion = change == .disabled
         let root = FileManager.default.temporaryDirectory.appending(path: "suspended-skill-load-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
@@ -298,12 +301,22 @@ struct SkillOpenClawPolicyTests {
             throw error
         }
         #expect(store.isSkillEnabled(id: id) == !disableBeforeCompletion)
-        #expect(catalog.resolve(id: id) != nil, "This case isolates Store disablement.")
+        if change == .replaced {
+            let replacement = try HanlinSkillDescriptor(id: id, title: "Replacement Skill",
+                summary: "Same ID, different instructions", instructions: .inline("Replacement"))
+            catalog.register(descriptor: replacement)
+            #expect(catalog.resolve(id: id) == replacement)
+        } else {
+            #expect(catalog.resolve(id: id) == descriptor)
+        }
         release.continuation.yield(())
         release.continuation.finish()
         let response = await operation.value
-        if disableBeforeCompletion {
-            #expect(response == "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center.")
+        if change != .unchanged {
+            let expected = change == .replaced
+                ? "Error: The original Skill selection is no longer current."
+                : "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center."
+            #expect(response == expected)
             #expect(session.loadedSkillIDs.isEmpty && session.loadedSkillInstructions.isEmpty)
             #expect(session.activeSkillToolHints.isEmpty)
             #expect(session.exposedToolAliases == originalAliases)

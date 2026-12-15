@@ -75,6 +75,13 @@ public enum LoadSkillTool {
             return "Error: Could not evaluate this Skill's current invocation policy. Recheck it in Skill Center."
         }
 
+        func currentSelectionError() -> String? {
+            guard let current = catalog.resolve(id: descriptor.id), store.isSkillEnabled(id: descriptor.id) else {
+                return "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center."
+            }
+            return current == descriptor ? nil : "Error: The original Skill selection is no longer current."
+        }
+        if let error = currentSelectionError() { return error }
         let candidateAliases: [String]
         let unavailableAliases: [String]
         if let available = availableAliases {
@@ -115,9 +122,7 @@ public enum LoadSkillTool {
         let instructions = await catalog.loadInstructions(for: descriptor)
         do { try session.requireCurrentCapabilitySkill(descriptor.id) }
         catch { return "Error: The original Skill selection is no longer current." }
-        guard catalog.resolve(id: descriptor.id) != nil, store.isSkillEnabled(id: descriptor.id) else {
-            return "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center."
-        }
+        if let error = currentSelectionError() { return error }
         session.recordSkillLoaded(
             id: descriptor.id,
             instructionText: instructions,
