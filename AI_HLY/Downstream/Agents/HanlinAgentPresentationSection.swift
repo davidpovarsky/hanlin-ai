@@ -35,6 +35,14 @@ struct HanlinAgentPresentationSection: View {
 
     private func title(for profile: PresentationProfile) -> String {
         switch profile.reference {
+        case PresentationReference("hanlin.standard", version: 1):
+            return HanlinAgentPresentationText.string("Standard conversation")
+        case PresentationReference("hanlin.research", version: 1):
+            return HanlinAgentPresentationText.string("Research conversation")
+        case OpenUICatalogs.nativeRichProfileReference:
+            return HanlinAgentPresentationText.string("Rich content")
+        case OpenUICatalogs.nativeRichMapsProfileReference:
+            return HanlinAgentPresentationText.string("Rich content with maps")
         case OpenUICatalogs.motionV2ProfileReference:
             return HanlinAgentPresentationText.string("Interactive conversation")
         case OpenUICatalogs.motionProfileReference:

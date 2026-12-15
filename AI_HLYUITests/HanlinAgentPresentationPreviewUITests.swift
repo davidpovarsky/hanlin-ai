@@ -34,7 +34,14 @@ final class HanlinAgentPresentationPreviewUITests: XCTestCase {
         case research
 
         var suffix: String { self == .standard ? "standard" : "research" }
-        var title: String { self == .standard ? "Hanlin" : "Research" }
+        func pickerTitle(in language: Language) -> String {
+            switch (self, language) {
+            case (.standard, .english): "Standard conversation"
+            case (.standard, .hebrew): "שיחה רגילה"
+            case (.research, .english): "Research conversation"
+            case (.research, .hebrew): "שיחת מחקר"
+            }
+        }
     }
 
     @MainActor
@@ -92,7 +99,7 @@ final class HanlinAgentPresentationPreviewUITests: XCTestCase {
         let picker = item("hanlin-agent-presentation-picker")
         reveal(picker, in: "hanlin-agent-configuration-form")
         tap(picker)
-        tap(app.buttons[shell.title].firstMatch)
+        tap(app.buttons[shell.pickerTitle(in: language)].firstMatch)
         openPreview(shell: shell, language: language)
 
         let editor = previewEditor()
