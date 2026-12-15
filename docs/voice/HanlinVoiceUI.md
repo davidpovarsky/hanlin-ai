@@ -70,3 +70,12 @@ full app, SDK export fingerprint, accessibility, simulator screenshots,
 physical microphone/route, live AI or LiveKit transport, native consumer
 integration, signing or TestFlight. The release owner coordinates these
 gates on the current integrated candidate.
+
+## Coordinated source handoff
+
+Hanlin PR #120 contains the shared UI and dictation integration. Maktabah PR
+#147 publishes the two default-nil accessory hooks against e288d65; it does
+not change the current SDK pin or mount the unqualified consumer proposal.
+The host patch is recorded in communication-proposal/ and must not be applied
+before the owners join the actual compatible app and SDK dependencies. Both
+PRs are draft; full integration and release remain open.

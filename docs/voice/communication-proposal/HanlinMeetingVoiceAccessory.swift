@@ -1,5 +1,5 @@
 // Proposed consumer composition only. Build in a native host which ALREADY
-// depends on a compatible HanlinVoiceUI product and iTorahCommunicationKit.
+// depends on a compatible HanlinChatUI product and iTorahCommunicationKit.
 // Do not add HanlinSDK itself to iTorahCommunicationKit.
 import SwiftUI
 import HanlinChatUI

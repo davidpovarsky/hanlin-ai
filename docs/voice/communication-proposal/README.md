@@ -46,5 +46,32 @@ Integration gates: check accepted host package pin and ownership with
 Orly and Matan, review and apply patch to the actual latest source, compile
 on each target deployment, test default no-accessory behavior, join/leave,
 reconnect, microphone enable/mute/denial, HE/EN/RTL, compact Dynamic Type,
-actual live voice/meter updates on an approved room. No media transmitted,
-simulators started, builds, repo edits, or pushes were performed here.
+actual live voice/meter updates on an approved room. No media was transmitted, no simulator was started, and no native consumer build was performed. The two default-nil hooks were published as a separate draft in Maktabah PR #147 (head b14e5e60d1b4c7a616dd962c644691abfdf1b92d); the host patch is NOT applied.
+
+## Additional source-only forwarding and host patches
+
+- `communication-room-panel.patch`: first optional hook, unchanged.
+- `meeting-invitation-forwarding.patch`: forwards the same optional factory
+  through MeetingInvitationPanel while preserving the default old initializer.
+  Base MeetingInvitationPanel.swift blob d866e11f918bbf32c088352a97c58c80fc35fc6a.
+  The first two hooks may be proposed together independently of Hanlin pin changes.
+- `otzaria-host-after-sdk-pin.patch`: **do not apply before coordinated SDK pin
+  and product linking**. Adds the host-side adapter as a private type in the
+  existing registered OtzariaStudyCallReaderPanel.swift, so no extra Xcode
+  source-file membership is introduced. Base blob
+  489ed7298220063ab9d52daa7c669f222c3243fb. It imports HanlinChatUI and LiveKit.
+  The Maktabah host must already link compatible package products (including
+  the accessible LiveKit module) and preserve the approved dependency graph;
+  do not apply this patch alone to the old Meetings project.
+  The standalone HanlinMeetingVoiceAccessory.swift file is a proposal
+  reference, not another source to compile alongside this patch.
+
+Both newly added patches and the initial patch passed one combined
+`git apply --check` against exact GitHub-fetched e288d65 source files.
+Read-only local verification /mnt/development/projects/meetings-aviv-v5-0357ceb2:
+HEAD and live `git ls-remote --heads origin refs/heads/feature/meetings-v5-aviv-20261214`
+e288d65c6898ee435f0faa5ecda078333bd37859;
+tree c9762a0d49878184d61527db05767002ee437a62.
+No compilation or runtime acceptance asserted.
+
+Original owner links: https://github.com/davidpovarsky/Maktabah/pull/147 and https://github.com/davidpovarsky/hanlin-ai/pull/120. The current Otzaria branch has an existing HanlinSDK gitlink at 284b54803ab9708526cb19afcd5b89f36b72b141 but does not yet include the Meetings branch. The Meetings branch has no HanlinChatUI product linked. Preserve the current consumer pin until the owners qualify and coordinate its replacement.
