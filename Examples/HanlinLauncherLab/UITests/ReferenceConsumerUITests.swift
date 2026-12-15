@@ -359,6 +359,13 @@ final class SelectedComponentsUITests: XCTestCase {
             XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 8))
             contained()
             capture(ltr ? "compact-keyboard-ltr" : "compact-keyboard-rtl", app)
+            let draft = editor.value as? String
+            XCTAssertTrue(plus.isHittable)
+            XCTAssertFalse(plus.frame.intersects(editor.frame))
+            plus.tap()
+            XCTAssertTrue(parameters.waitForExistence(timeout: 10))
+            XCTAssertEqual(editor.value as? String, draft)
+            capture(ltr ? "launcher-after-keyboard-ltr" : "launcher-after-keyboard-rtl", app)
             app.terminate()
         }
     }
