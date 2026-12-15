@@ -164,7 +164,7 @@ extension ProviderModelCatalogTests {
         #expect(consumedReasoning)
         let consumedAnswer = reasoning.consume("</think>Answer", onText: { text += $0 }, onReasoning: { thought += $0 })
         #expect(consumedAnswer)
-        #expect(text == "Answer" && thought == "<think>reason</think>Answer")
+        #expect(text == "Answer" && thought == "<think>reason</think>")
         var plain = HanlinLocalOutputProjection(supportsReasoning: false)
         var projected = ""
         for chunk in ["<prefix", "/>", "שלום", " world"] {
@@ -174,6 +174,7 @@ extension ProviderModelCatalogTests {
         #expect(projected == "שלום world")
         let keepGoing = plain.consume("im_end", onText: { projected += $0 }, onReasoning: { _ in })
         #expect(!keepGoing)
+        #expect(projected == "שלום world")
         #expect(plain.accumulatedOutput == "<prefix/>שלום worldim_end")
     }
 
@@ -190,7 +191,25 @@ extension ProviderModelCatalogTests {
             #expect(stopped.finish() == nil)
         }
 
+        for marker in ["im_end", "im_start", "<|im_end|>", "<|im_start|>"] {
+            let input = "<think>reason</think>שלום world" + marker + "discard"
+            for split in 0...input.count {
+                var projection = HanlinLocalOutputProjection(supportsReasoning: true)
+                var output = "", thought = ""
+                var more = true
+                for chunk in [String(input.prefix(split)), String(input.dropFirst(split))] where more {
+                    more = projection.consume(chunk, onText: { output += $0 }, onReasoning: { thought += $0 })
+                }
+                output += projection.finish(onReasoning: { thought += $0 }) ?? ""
+                #expect(!more)
+                #expect(output == "שלום world")
+                #expect(thought == "<think>reason</think>")
+            }
+        }
+
         for (input, expected) in [
+            ("literal <|im_en", "literal <|im_en"),
+            ("literal im_stuff", "literal im_stuff"),
             ("<prefix/>שלום world", "שלום world"),
             ("<prefix/>  answer", "  answer"),
             ("1 < 2", "1 < 2"),

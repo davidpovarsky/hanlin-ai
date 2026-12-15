@@ -1835,6 +1835,7 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     // 输出状态：等待模型响应
                     continuation.yield(StreamData(operationalState: isChinese ? "等待模型响应" : "Waiting for model response"))
                     
+                    var visibleOutput = ""
                     var projection = HanlinLocalOutputProjection(supportsReasoning: modelInfo.supportsReasoning)
                     await LocalLLMStreamingAdapter.consume(driver: driver, prompt: currentInput) { delta in
                         if self.isCancelled {
@@ -1844,18 +1845,23 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                         }
                         return projection.consume(
                             delta,
-                            onText: { continuation.yield(StreamData(content: $0)) },
+                            onText: {
+                                visibleOutput += $0
+                                continuation.yield(StreamData(content: $0))
+                            },
                             onReasoning: { continuation.yield(StreamData(reasoning: $0)) }
                         )
                     }
-                    if !Task.isCancelled, !self.isCancelled, let tail = projection.finish() {
+                    if !Task.isCancelled, !self.isCancelled,
+                       let tail = projection.finish(onReasoning: { continuation.yield(StreamData(reasoning: $0)) }) {
+                        visibleOutput += tail
                         continuation.yield(StreamData(content: tail))
                     }
 
                     if let recorder = self.agentDiagnosticsRecorder, let diagnosticsRoundID {
                         await recorder.recordStreamEvent(
                             roundID: diagnosticsRoundID,
-                            visibleContent: projection.accumulatedOutput,
+                            visibleContent: visibleOutput,
                             visibleReasoningSummary: nil
                         )
                         await recorder.finishRound(
