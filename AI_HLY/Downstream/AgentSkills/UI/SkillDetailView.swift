@@ -451,7 +451,7 @@ struct SkillDetailView: View {
                 text = SkillL10n.string("Custom")
                 color = .purple
             case .imported:
-                text = "Imported"
+                text = String(localized: "Imported", table: "SkillSourceLabels", bundle: HanlinLocalization.bundle)
                 color = .blue
             case .builtin:
                 text = SkillL10n.string("System")
