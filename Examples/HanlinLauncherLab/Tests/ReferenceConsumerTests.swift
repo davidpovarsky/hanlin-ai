@@ -2,10 +2,43 @@ import Foundation
 import Testing
 import HanlinAgentActivityCore
 import HanlinChatUI
+import HanlinPresentationKit
+import SwiftStreamingMarkdown
 @testable import HanlinLauncherLab
 
 @MainActor @Suite("Lab reference consumer", .serialized)
 struct ReferenceConsumerTests {
+    @Test func quoteNavigationKeepsTheExactRepeatedSelectionOnItsSourceSurface() throws {
+        let conversation = UUID()
+        let message = UUID()
+        let excerpt = "שָׁלוֹם 👩🏽‍💻"
+        let rendered = "ראשון \(excerpt)\nשני \(excerpt)"
+        let text = rendered as NSString
+        let first = text.range(of: excerpt)
+        let second = text.range(of: excerpt, options: .backwards)
+        let selection = MarkdownTextSelection(attributedText: NSAttributedString(string: rendered),
+            selectedRange: second, sourceBlockID: "block-2")
+        let copied = HanlinRenderedMessageClipboard.selection(selection.text)
+        #expect(copied.plainText.utf16.elementsEqual(excerpt.utf16))
+        let selected = try #require(HanlinMessageQuote(conversationID: conversation, messageID: message,
+            selection: selection))
+        let highlight = try #require(selected.selectionHighlight)
+        #expect(highlight.sourceBlockID == "block-2")
+        #expect(highlight.range == second && highlight.range != first)
+        #expect(highlight.renderedText.utf16.elementsEqual(rendered.utf16))
+        #expect(LabQuoteDestination(selected, conversationID: conversation, messageID: message) == .selectionSheet)
+        #expect(LabQuoteDestination(selected, conversationID: conversation, messageID: UUID()) == nil)
+        #expect(LabQuoteDestination(selected, conversationID: UUID(), messageID: message) == nil)
+
+        let inline = try #require(HanlinMessageQuote(conversationID: conversation, messageID: message,
+            text: excerpt, sourceBlockID: "block-2", sourcePartID: "markdown-2", renderedText: rendered, range: second))
+        #expect(LabQuoteDestination(inline, conversationID: conversation, messageID: message) == .part("markdown-2"))
+        let whole = try #require(HanlinMessageQuote(conversationID: conversation, messageID: message, text: rendered))
+        #expect(LabQuoteDestination(whole, conversationID: conversation, messageID: message) == .message)
+
+        #expect(LabQuoteNavigation(quote: selected).id != LabQuoteNavigation(quote: selected).id)
+    }
+
     @Test func compactComposerReservesTrailingControlsBeforeModel() {
         for width in [CGFloat(190), 210, 240, 280, 320, 760] {
             for count in [1, 2, 3] {

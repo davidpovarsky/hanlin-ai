@@ -80,6 +80,7 @@ public struct HanlinMessageSelectionView<Document: View>: View {
                         .clipShape(Circle())
                         .shadow(color: .hanlinHLBlue, radius: 1)
                 )
+                .accessibilityIdentifier("hanlin-text-selection-select-all")
                 .modifier(HanlinFeedbackModifier(.success, trigger: shouldSelectAll))
 
                 // 存为知识按钮：点击后图标从“backpack.circle”切换到“checkmark.circle”

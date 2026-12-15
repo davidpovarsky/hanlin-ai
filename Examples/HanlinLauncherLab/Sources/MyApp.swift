@@ -43,12 +43,36 @@ struct LabMessage: Identifiable {
     @MainActor var copyFeedback: Bool { messageCopyFeedback.feedbackPulse }
 }
 
+enum LabQuoteDestination: Equatable {
+    case message
+    case part(String)
+    case selectionSheet
+
+    init?(_ quote: HanlinMessageQuote, conversationID: UUID, messageID: UUID) {
+        guard quote.conversationID == conversationID, quote.messageID == messageID else { return nil }
+        guard quote.sourceBlockID != nil, quote.hasExactRenderedRange else {
+            self = .message
+            return
+        }
+        if let partID = quote.sourcePartID {
+            self = .part(partID)
+        } else {
+            self = .selectionSheet
+        }
+    }
+}
+
+struct LabQuoteNavigation: Identifiable {
+    let id = UUID()
+    let quote: HanlinMessageQuote
+}
+
 /// Deliberately offline, deterministic fixture. All visible chat chrome is
 /// the original Hanlin SDK; this host only owns transcript, draft and replies.
 @MainActor @Observable
 final class LabSession {
     let draft = HanlinComposerDraft()
-    var highlightedQuote: HanlinMessageQuote?
+    var quoteNavigation: LabQuoteNavigation?
     let plugins = LabPluginStore()
     static let photoLimit = 10
     var images: [LabImageAttachment] = []
@@ -1251,9 +1275,9 @@ private struct LabChat: View {
     }
 
     private func navigateToQuote(_ quote: HanlinMessageQuote) {
-        guard quote.conversationID == session.conversationID,
-              session.messages.contains(where: { $0.id == quote.messageID }) else { return }
-        session.highlightedQuote = quote
+        guard flightID == nil, quote.conversationID == session.conversationID,
+              session.messages.contains(where: { $0.id == quote.messageID && !$0.isUser }) else { return }
+        session.quoteNavigation = LabQuoteNavigation(quote: quote)
         navigateToMessage(quote.messageID)
     }
 
@@ -2169,12 +2193,26 @@ private struct LabMessageRow: View {
             conversationID: session.conversationID, messageID: message.id)
     }
 
-    private var markdownParts: [(id: String, text: String)] {
+    private var selectionDocument: String {
         OpenUIInlineParts.split(message.text, identity: identity, catalogs: [], isStreaming: session.isCurrent(message.id))
-            .compactMap { part in
-                if case .markdown(let text) = part.payload { return (message.activityState == nil ? "answer" : part.id, text) }
+            .compactMap { part -> String? in
+                if case .markdown(let text) = part.payload { return text }
                 return nil
             }
+            .joined(separator: "\n\n")
+    }
+
+    private var quoteSource: (navigation: LabQuoteNavigation, destination: LabQuoteDestination)? {
+        guard let navigation = session.quoteNavigation,
+              let destination = LabQuoteDestination(navigation.quote, conversationID: session.conversationID,
+                messageID: message.id) else { return nil }
+        return (navigation, destination)
+    }
+
+    private func openSelection() {
+        selectedQuote = nil
+        selectAll = false
+        isSelecting = true
     }
 
     private var quoteMenuItems: [TextContextMenuItem] {
@@ -2182,10 +2220,10 @@ private struct LabMessageRow: View {
         return [.init(id: "hanlin.quote", title: HanlinQuoteCopyStrings.quote, image: UIImage(systemName: "quote.bubble"))]
     }
 
-    private func quoteSelection(_ selection: MarkdownTextSelection, part: String?) {
-        guard let quote = HanlinMessageQuote(conversationID: session.conversationID,
-            messageID: message.id, selection: selection, sourcePartID: part) else { return }
-        session.addQuote(quote)
+    private func selectionQuote(_ selection: MarkdownTextSelection, part: String? = nil) -> HanlinMessageQuote? {
+        // The joined selection document has its own renderer and source IDs.
+        HanlinMessageQuote(conversationID: session.conversationID,
+            messageID: message.id, selection: selection, sourcePartID: part)
     }
 
     private func clipboardPayload() async -> HanlinRenderedClipboardPayload {
@@ -2227,10 +2265,12 @@ private struct LabMessageRow: View {
         HanlinMessageMarkdownView(text: projection.markdown, citationGroups: projection.groups,
             contextMenuItems: quoteMenuItems,
             onSelectionAction: { id, selection in
-                if id == "hanlin.quote" { quoteSelection(selection, part: namespace) }
+                if id == "hanlin.quote", let quote = selectionQuote(selection, part: namespace) {
+                    session.addQuote(quote)
+                }
             },
-            highlight: session.highlightedQuote.flatMap { quote in
-                quote.messageID == message.id && quote.sourcePartID == namespace ? quote.selectionHighlight : nil
+            highlight: quoteSource.flatMap { source in
+                source.destination == .part(namespace) ? source.navigation.quote.selectionHighlight : nil
             },
             isStreaming: !complete && session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
             isLiveResponse: !complete && session.isCurrent(message.id) && !message.isThinking,
@@ -2265,7 +2305,7 @@ private struct LabMessageRow: View {
 
     private var actions: HanlinMessageActions {
         var result = HanlinMessageActions(copy: { copyFullMessage() },
-            select: { selectedQuote = nil; isSelecting = true },
+            select: openSelection,
             delete: { session.deleteMessage(message.id) })
         if !message.isUser {
             result.quote = { quoteFullMessage() }
@@ -2385,20 +2425,21 @@ private struct LabMessageRow: View {
                     openURL(url)
                 }
         }
-        .task(id: session.highlightedQuote?.id) {
-            guard let quote = session.highlightedQuote, quote.messageID == message.id else { return }
+        .onChange(of: quoteSource?.navigation.id, initial: true) {
+            if quoteSource?.destination == .selectionSheet { openSelection() }
+        }
+        .task(id: quoteSource?.navigation.id) {
+            guard let id = quoteSource?.navigation.id else { return }
             try? await Task.sleep(for: .seconds(4))
-            if !Task.isCancelled && session.highlightedQuote?.id == quote.id { session.highlightedQuote = nil }
+            if !Task.isCancelled && session.quoteNavigation?.id == id { session.quoteNavigation = nil }
         }
         .background {
-            if let quote = session.highlightedQuote, quote.messageID == message.id,
-               quote.selectionHighlight == nil {
+            if quoteSource?.destination == .message {
                 RoundedRectangle(cornerRadius: 10).fill(Color.accentColor.opacity(0.08))
             }
         }
         .sheet(isPresented: $isSelecting) {
-            let parts = markdownParts
-            let source = parts.map(\.text).joined(separator: "\n\n")
+            let source = selectionDocument
             HanlinMessageSelectionView(text: source, shouldSelectAll: $selectAll,
                 isCopied: message.isCopied, copy: {
                     if let selection = selectedQuote {
@@ -2410,15 +2451,14 @@ private struct LabMessageRow: View {
                 HanlinMessageMarkdownView(text: source,
                     contextMenuItems: quoteMenuItems,
                     onSelectionAction: { id, selection in
-                        if id == "hanlin.quote" {
-                            quoteSelection(selection, part: parts.count == 1 ? parts.first?.id : nil)
+                        if id == "hanlin.quote", let quote = selectionQuote(selection) {
+                            session.addQuote(quote)
                             isSelecting = false
                         }
                     },
-                    onSelectionChanged: { selection in
-                        selectedQuote = HanlinMessageQuote(conversationID: session.conversationID,
-                            messageID: message.id, selection: selection,
-                            sourcePartID: parts.count == 1 ? parts.first?.id : nil)
+                    onSelectionChanged: { selection in selectedQuote = selectionQuote(selection) },
+                    highlight: quoteSource.flatMap { source in
+                        source.destination == .selectionSheet ? source.navigation.quote.selectionHighlight : nil
                     }, documentSelectionMode: true, selectAllRequest: $selectAll)
             }
         }
