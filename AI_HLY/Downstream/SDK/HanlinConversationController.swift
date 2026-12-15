@@ -170,6 +170,51 @@ public enum HanlinConversationUpdate: Sendable {
     case approval(HanlinConversationApproval?)
 }
 
+enum HanlinConversationTurnOutcome: Equatable, Sendable {
+    case completed(text: String)
+    case failed
+    case cancelled
+}
+
+enum HanlinConversationTurnEvent: Equatable, Sendable {
+    case admitted(groupID: UUID)
+    case finished(groupID: UUID, outcome: HanlinConversationTurnOutcome)
+}
+
+/// Observes one submission on the original ChatView send path. The host
+/// publishes only after its real admission and terminal projection steps.
+@MainActor
+final class HanlinConversationTurnEvents {
+    private(set) var admittedGroupID: UUID?
+    private var onEvent: (@MainActor (HanlinConversationTurnEvent) -> Void)?
+
+    init(onEvent: @escaping @MainActor (HanlinConversationTurnEvent) -> Void) {
+        self.onEvent = onEvent
+    }
+
+    @discardableResult
+    func admit(groupID: UUID) -> Bool {
+        guard admittedGroupID == nil, let onEvent else { return false }
+        admittedGroupID = groupID
+        onEvent(.admitted(groupID: groupID))
+        return true
+    }
+
+    @discardableResult
+    func finish(groupID: UUID, outcome: HanlinConversationTurnOutcome) -> Bool {
+        guard admittedGroupID == groupID, let onEvent else { return false }
+        // Close before calling the host so reentrant or late work cannot emit twice.
+        self.onEvent = nil
+        onEvent(.finished(groupID: groupID, outcome: outcome))
+        return true
+    }
+
+    /// Close observation without cancelling or otherwise altering the original turn.
+    func invalidate() {
+        onEvent = nil
+    }
+}
+
 public enum HanlinConversationControllerError: LocalizedError {
     case invalidImage, unavailableModel, emptyResponse
 

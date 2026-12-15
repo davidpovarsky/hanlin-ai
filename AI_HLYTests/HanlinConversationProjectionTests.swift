@@ -77,3 +77,67 @@ struct HanlinConversationProjectionTests {
         }
     }
 }
+
+@MainActor
+@Suite("Exact conversation turn events")
+struct HanlinConversationTurnEventsTests {
+    @Test(arguments: [HanlinConversationTurnOutcome.completed(text: "Final reply"), .failed, .cancelled])
+    func deliversOneTerminalForOnlyTheAdmittedGroup(outcome: HanlinConversationTurnOutcome) {
+        let groupID = UUID()
+        let otherGroupID = UUID()
+        var events: [HanlinConversationTurnEvent] = []
+        let turn = HanlinConversationTurnEvents { events.append($0) }
+
+        #expect(turn.admittedGroupID == nil)
+        #expect(!turn.finish(groupID: groupID, outcome: outcome))
+        #expect(turn.admit(groupID: groupID))
+        #expect(turn.admittedGroupID == groupID)
+        #expect(!turn.admit(groupID: groupID))
+        #expect(!turn.admit(groupID: otherGroupID))
+        #expect(!turn.finish(groupID: otherGroupID, outcome: outcome))
+        #expect(turn.finish(groupID: groupID, outcome: outcome))
+        #expect(!turn.finish(groupID: groupID, outcome: .cancelled))
+        #expect(!turn.admit(groupID: otherGroupID))
+        #expect(events == [.admitted(groupID: groupID), .finished(groupID: groupID, outcome: outcome)])
+    }
+
+    @Test
+    func invalidationSilencesBothAnUnadmittedAndAnAdmittedSubmission() {
+        let groupID = UUID()
+        var events: [HanlinConversationTurnEvent] = []
+        let beforeAdmission = HanlinConversationTurnEvents { events.append($0) }
+        beforeAdmission.invalidate()
+        #expect(!beforeAdmission.admit(groupID: groupID))
+        #expect(beforeAdmission.admittedGroupID == nil)
+        #expect(events.isEmpty)
+
+        let afterAdmission = HanlinConversationTurnEvents { events.append($0) }
+        #expect(afterAdmission.admit(groupID: groupID))
+        afterAdmission.invalidate()
+        #expect(afterAdmission.admittedGroupID == groupID)
+        #expect(!afterAdmission.finish(groupID: groupID, outcome: .completed(text: "Late reply")))
+        #expect(events == [.admitted(groupID: groupID)])
+    }
+
+    @Test
+    func synchronousReadbackAndReentrantTerminalObserveClosedState() {
+        let groupID = UUID()
+        var readback: UUID?
+        var repeatedTerminal: Bool?
+        var turn: HanlinConversationTurnEvents?
+        let observation = HanlinConversationTurnEvents { event in
+            switch event {
+            case .admitted:
+                readback = turn?.admittedGroupID
+            case .finished:
+                repeatedTerminal = turn?.finish(groupID: groupID, outcome: .failed)
+            }
+        }
+        turn = observation
+
+        #expect(observation.admit(groupID: groupID))
+        #expect(readback == groupID)
+        #expect(observation.finish(groupID: groupID, outcome: .cancelled))
+        #expect(repeatedTerminal == false)
+    }
+}
