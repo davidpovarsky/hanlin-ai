@@ -420,7 +420,10 @@ public final class ToolResultStore: @unchecked Sendable {
             }
             for record in expired { try removeRecord(record) }
             // Retry only owned payload deletion; retain the original tombstone and result identifiers.
-            for record in removedCache { try removeRecord(record) }
+            for record in removedCache {
+                guard (try? validateScopedFile(payloadURL(record.referenceID))) != nil else { continue }
+                try removeRecord(record)
+            }
             return expired.map(\.referenceID)
         }
     }

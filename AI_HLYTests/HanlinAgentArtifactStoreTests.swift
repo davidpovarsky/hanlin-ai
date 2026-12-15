@@ -206,6 +206,29 @@ struct HanlinAgentArtifactStoreTests {
         #expect(try reopened.cleanUpExpiredCache(at: now).isEmpty)
     }
 
+    @Test func cleanupKeepsNonregularExpiredCachePayloads() throws {
+        let context = try self.context(), owner = try #require(context.agentWorkspace)
+        let store = ToolResultStore(workspace: owner)
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let now = Date(timeIntervalSince1970: 2_000_000_000)
+        let data = Data("fixture marker".utf8)
+        let expired = try store.storeArtifact(data, title: "Expired", mimeType: "text/plain",
+            retention: .init(kind: .cache, expiresAt: now.addingTimeInterval(-1)))
+        try store.removeArtifact(reference: expired.referenceID, expectedMetadataRevision: expired.metadataRevision)
+        let metadataURL = store.directory.appending(path: expired.referenceID + ".json")
+        let metadata = try Data(contentsOf: metadataURL)
+
+        let invalidPayload = store.directory.appending(path: expired.referenceID + ".payload", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: invalidPayload, withIntermediateDirectories: false)
+        let marker = invalidPayload.appending(path: "untouched")
+        try data.write(to: marker, options: .atomic)
+
+        let reopened = ToolResultStore(workspace: owner)
+        #expect(try reopened.cleanUpExpiredCache(at: now).isEmpty)
+        #expect(FileManager.default.fileExists(atPath: marker.path))
+        #expect(try Data(contentsOf: metadataURL) == metadata)
+    }
+
     @Test func copiedForeignIndexRecordIsRejectedBeforeReadingPayload() throws {
         let firstContext = try self.context(), secondContext = try self.context()
         let firstOwner = try #require(firstContext.agentWorkspace), secondOwner = try #require(secondContext.agentWorkspace)
