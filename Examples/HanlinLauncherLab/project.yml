@@ -62,6 +62,7 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
+      - path: ../../Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HanlinMessageQuoteTests.swift
       - path: Tests/ReferenceConsumerTests.swift
       - path: Tests/LabRichConversationTests.swift
       - path: Tests/LabOpenUIContinuityTests.swift
@@ -87,6 +88,8 @@ targets:
         product: HanlinChatUI
       - package: HanlinSDK
         product: HanlinChatPresentation
+      - package: HanlinStreamingMarkdown
+        product: SwiftStreamingMarkdown
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.davidpovarsky.HanlinLauncherLabTests
@@ -101,6 +104,7 @@ targets:
     platform: iOS
     sources:
       - path: UITests/ResponseMotionUITests.swift
+      - path: UITests/SeparateDrawerUITests.swift
       - path: UITests/ReferenceConsumerUITests.swift
       - path: UITests/SentAttachmentsUITests.swift
     dependencies:
