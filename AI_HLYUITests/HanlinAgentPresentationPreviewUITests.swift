@@ -37,7 +37,8 @@ final class HanlinAgentPresentationPreviewUITests: XCTestCase {
         var title: String { self == .standard ? "Hanlin" : "Research" }
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         let orientation = XCUIDevice.shared.orientation
         if [.portrait, .portraitUpsideDown, .landscapeLeft, .landscapeRight].contains(orientation) {
@@ -46,7 +47,8 @@ final class HanlinAgentPresentationPreviewUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         app.terminate()
         if let originalOrientation { XCUIDevice.shared.orientation = originalOrientation }
     }

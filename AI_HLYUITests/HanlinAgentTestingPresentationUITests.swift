@@ -23,13 +23,15 @@ final class HanlinAgentTestingPresentationUITests: XCTestCase {
         var agents: String { self == .english ? "Agent" : "סוכן" }
     }
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         orientation = XCUIDevice.shared.orientation
         XCUIDevice.shared.orientation = .portrait
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "final-original-agent-testing-state"
         attachment.lifetime = .keepAlways

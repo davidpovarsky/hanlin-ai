@@ -6,12 +6,14 @@ import XCTest
 final class HanlinSimulatorAcceptanceUITests: XCTestCase {
     private let app = XCUIApplication()
 
-    override func setUpWithError() throws {
+    @MainActor
+    override func setUp() async throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         let capture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         capture.name = "Final application screen"
         capture.lifetime = .keepAlways
