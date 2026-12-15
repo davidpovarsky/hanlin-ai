@@ -17,14 +17,16 @@ guard in-flight commands, generation changes and teardown.
   The existing recording interface uses the shared orb with its established
   RMS normalization. Recording, authorization, stop, insertion, optimized
   draft and cancellation owners are unchanged.
-- **AI voice conversation (open):** the current composer submits through
-  `ChatView.handleMessageSending` under existing owner/lease and projection.
-  An exact successful completion must be associated with the admitted group
-  identifier; `respondIndex == 0` also occurs on failure or cancellation.
-  Do not infer a successful reply from it. The current TTS provider path
-  does not expose a genuine level, and pending provider playback requires the
-  existing owner to guarantee cancellation before advertising interruption.
-  No new full-duplex engine or pretend conversation is introduced.
+- **Hanlin turn-based voice:** in an active chat, stop dictation and
+  review the text. “Send and read reply aloud” uses the registered composer
+  with a plain text draft. Forms, attachments, quotes and home drafts keep
+  their existing send paths. Only the successful, persisted answer of the
+  admitted group can reach the chosen speech provider. The sheet uses no
+  message audio cache. Speech activity follows actual playback, with no
+  simulated speaker level. Interrupt stops speech. End cancels only the
+  matching live turn and closes the sheet. Dismissal and backgrounding
+  detach the observer and stop playback while preserving the chat.
+  Returning to dictation requires a new tap to record.
 - **CommunicationKit / Meetings:** current Kit owns `CommunicationSession.room`,
   joining/leaving, participant observation and microphone opt-in. Bind room
   connection state, actual participant speaking/levels, and the existing
