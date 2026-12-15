@@ -197,4 +197,74 @@ struct HanlinTranslationProviderSessionTests {
         #expect(!probe.ids.isEmpty && Set(probe.ids) == [runID])
     }
 }
+
+@Suite("Translation product catalog ownership")
+struct HanlinTranslationProductCatalogTests {
+    private func app(_ name: String, generation: UInt64 = 1, native: Bool = true) throws -> HanlinScriptTranslationUISnapshot {
+        let identity = HanlinScriptExtensionIdentity(
+            installedPackageID: try .init(validating: "install-" + name),
+            packageID: try .init(validating: name), generation: generation, entrypointID: "translation")
+        return .init(identity: identity, appID: name, displayName: name, entrypointID: "translation",
+            nativePresentation: native ? .init(engine: .scriptwidget,
+                programRef: "program.json", programSHA256: String(repeating: "a", count: 64)) : nil)
+    }
+
+    @Test func discoveryPreservesProductOwnershipAndSuppressesDuplicateOrInactiveEntries() throws {
+        let own = try app("fixture.own")
+        let same = try app("fixture.own", generation: 2)
+        let sibling = try app("fixture.sibling")
+        let inactive = try app("fixture.inactive")
+        let legacy = try app("fixture.legacy", native: false)
+        let primary = HanlinScriptExtensionSnapshot(generatedAt: .now, translationApps: [own])
+        let companion = HanlinScriptExtensionSnapshot(generatedAt: .now,
+            translationApps: [same, sibling, inactive, legacy],
+            inactiveWidgetInstallations: [inactive.identity.installedPackageID.rawValue])
+        let entries = HanlinTranslationHostServices.catalog(primary: primary, companion: companion)
+        #expect(entries == [
+            .init(source: .primary, app: own), .init(source: .companion, app: sibling)
+        ])
+        #expect(HanlinTranslationHostServices.catalog(primary: nil, companion: companion) ==
+            [.init(source: .companion, app: same), .init(source: .companion, app: sibling)])
+    }
+
+    @Test func nativeLookupUsesExplicitOwnerStoreAndDoesNotFallBack() throws {
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let primary = HanlinScriptExtensionStore(root: root.appending(path: "primary"))
+        let companion = HanlinScriptExtensionStore(root: root.appending(path: "companion"))
+        let primaryApp = try app("fixture.primary")
+        let companionApp = try app("fixture.companion")
+        try primary.save(.init(generatedAt: .now, translationApps: [primaryApp]))
+        try companion.save(.init(generatedAt: .now, translationApps: [companionApp]))
+
+        let client = HanlinCompactAgentClient(configurationLoader: { nil })
+        let services = HanlinTranslationHostServices(agentClient: client, loadSnapshot: { try primary.load() },
+            loadStore: { primary }, companionStore: { companion })
+        let entries = services.availableApps()
+        try #require(entries == [.init(source: .primary, app: primaryApp), .init(source: .companion, app: companionApp)])
+        #expect(try services.store(for: entries[0].source).root == primary.root)
+        #expect(try services.store(for: entries[1].source).root == companion.root)
+        for entry in entries {
+            let request = HanlinNativePresentationRequest(identity: entry.app.identity, kind: .translationUI)
+            let store = try services.store(for: entry.source)
+            let snapshot = try #require(try store.loadReadOnly())
+            let descriptor = try #require(entry.app.nativePresentation)
+            #expect(try HanlinNativePresentationExecutor.descriptor(for: request, in: snapshot) == descriptor)
+        }
+
+        let onlyPrimary = HanlinTranslationHostServices(agentClient: client,
+            loadSnapshot: { try primary.load() }, loadStore: { primary })
+        #expect(onlyPrimary.availableApps() == [.init(source: .primary, app: primaryApp)])
+        #expect(throws: HanlinScriptExtensionStoreError.appGroupUnavailable) {
+            try onlyPrimary.store(for: .companion)
+        }
+        let unavailablePrimary = HanlinTranslationHostServices(agentClient: client,
+            loadSnapshot: { throw HanlinScriptExtensionStoreError.storageBusy },
+            loadStore: { throw HanlinScriptExtensionStoreError.storageBusy }, companionStore: { companion })
+        #expect(unavailablePrimary.availableApps() == [.init(source: .companion, app: companionApp)])
+        #expect(throws: HanlinScriptExtensionStoreError.storageBusy) {
+            try unavailablePrimary.store(for: .primary)
+        }
+    }
+}
 #endif

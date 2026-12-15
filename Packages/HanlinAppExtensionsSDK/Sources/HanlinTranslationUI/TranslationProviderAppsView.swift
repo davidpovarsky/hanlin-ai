@@ -9,7 +9,7 @@ import SwiftUI
 
 public struct TranslationProviderAppsView: View {
     @Bindable public var session: TranslationProviderSession
-    @State private var apps: [HanlinScriptTranslationUISnapshot] = []
+    @State private var apps: [HanlinTranslationCatalogEntry] = []
     @State private var isLoading: Bool = true
 
     private let columns = [
@@ -32,9 +32,10 @@ public struct TranslationProviderAppsView: View {
                 .padding(.top, 40)
             } else {
                 LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(apps) { app in
+                    ForEach(apps) { entry in
+                        let app = entry.app
                         Button {
-                            session.path.append(.miniApp(app))
+                            session.path.append(.catalogApp(entry))
                         } label: {
                             HanlinMiniAppCardView(
                                 title: app.displayName,
@@ -61,9 +62,7 @@ public struct TranslationProviderAppsView: View {
     private func loadApps() {
         isLoading = true
         defer { isLoading = false }
-        if let snapshot = try? session.services.loadSnapshot() {
-            apps = snapshot.translationApps
-        }
+        apps = session.services.availableApps()
     }
 }
 

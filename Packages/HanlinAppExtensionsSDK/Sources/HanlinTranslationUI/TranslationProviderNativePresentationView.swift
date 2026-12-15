@@ -10,13 +10,16 @@ import SwiftUI
 struct TranslationProviderNativePresentationView: View {
     @Bindable var session: TranslationProviderSession
     let app: HanlinScriptTranslationUISnapshot
+    let source: HanlinTranslationCatalogSource
     @State private var draft: String
     @State private var submitted: String
     @State private var sessionID = UUID()
 
-    init(session: TranslationProviderSession, app: HanlinScriptTranslationUISnapshot) {
+    init(session: TranslationProviderSession, app: HanlinScriptTranslationUISnapshot,
+         source: HanlinTranslationCatalogSource = .primary) {
         self.session = session
         self.app = app
+        self.source = source
         _draft = State(initialValue: session.sourceText)
         _submitted = State(initialValue: session.sourceText)
     }
@@ -36,7 +39,7 @@ struct TranslationProviderNativePresentationView: View {
                             .accessibilityIdentifier("hanlin.nativePresentation.submit")
                     }
                 }
-                if let store = try? session.services.loadStore() {
+                if let store = try? session.services.store(for: source) {
                     HanlinNativePresentationContentView(request: request, store: store) { effect in
                         if effect.expandsSheet { session.context.expandSheet() }
                         if effect.finishRequested {

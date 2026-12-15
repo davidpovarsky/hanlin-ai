@@ -11,17 +11,22 @@ import SwiftUI
 public struct TranslationProviderMiniAppView: View {
     @Bindable public var session: TranslationProviderSession
     public let app: HanlinScriptTranslationUISnapshot
+    public let source: HanlinTranslationCatalogSource
 
-    public init(session: TranslationProviderSession, app: HanlinScriptTranslationUISnapshot) {
+    public init(session: TranslationProviderSession, app: HanlinScriptTranslationUISnapshot,
+                source: HanlinTranslationCatalogSource = .primary) {
         self.session = session
         self.app = app
+        self.source = source
     }
 
     @ViewBuilder public var body: some View {
         if app.nativePresentation != nil {
-            TranslationProviderNativePresentationView(session: session, app: app)
-        } else {
+            TranslationProviderNativePresentationView(session: session, app: app, source: source)
+        } else if source == .primary {
             legacyBody
+        } else {
+            ContentUnavailableView(hanlin: "No UI Defined", systemImage: "exclamationmark.triangle")
         }
     }
 
