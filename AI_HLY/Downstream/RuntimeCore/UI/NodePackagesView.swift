@@ -14,30 +14,60 @@ private final class NodePackagesModel {
     var isBusy = false
     private var operation: Task<Void, Never>?
 
+    @ObservationIgnored private var refreshID = UUID()
+
     func reload() async {
+        guard !isBusy else { return }
         message = nil
+        do { try await refreshInstalled() }
+        catch is CancellationError { return }
+        catch { message = error.localizedDescription }
+    }
+
+    private func refreshInstalled() async throws {
+        let id = UUID()
+        refreshID = id
         do {
-            installed = try await AppRuntimeCore.shared.nodePackages.installed()
+            let packages = try await AppRuntimeCore.shared.nodePackages.installed()
+            guard refreshID == id, !Task.isCancelled else { throw CancellationError() }
+            installed = packages
             installedLoadFailed = false
         } catch {
+            guard refreshID == id, !Task.isCancelled, !(error is CancellationError) else {
+                throw CancellationError()
+            }
             installedLoadFailed = true
-            message = error.localizedDescription
+            throw error
         }
     }
 
-    func inspect() { run { self.preview = try await AppRuntimeCore.shared.nodePackages.preview(name: self.packageName, version: self.version.nilIfEmpty) } }
+    func inspect() {
+        run {
+            let item = try await AppRuntimeCore.shared.nodePackages.preview(name: self.packageName, version: self.version.nilIfEmpty)
+            try Task.checkCancellation()
+            self.preview = item
+        }
+    }
     func install() {
         run {
-            self.preview = try await AppRuntimeCore.shared.nodePackages.install(name: self.packageName, version: self.version.nilIfEmpty)
-            self.installed = try await AppRuntimeCore.shared.nodePackages.installed()
-            self.installedLoadFailed = false
+            let item = try await AppRuntimeCore.shared.nodePackages.install(name: self.packageName, version: self.version.nilIfEmpty)
+            try Task.checkCancellation()
+            self.preview = item
+            try await self.refreshInstalled()
         }
     }
     func update(_ item: NodePackageDetails) { packageName = item.name; version = ""; install() }
-    func uninstall(_ item: NodePackageDetails) { run { try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name); self.installed = try await AppRuntimeCore.shared.nodePackages.installed(); self.installedLoadFailed = false } }
+    func uninstall(_ item: NodePackageDetails) {
+        run {
+            try await AppRuntimeCore.shared.nodePackages.uninstall(name: item.name)
+            try Task.checkCancellation()
+            try await self.refreshInstalled()
+        }
+    }
     func probe(_ item: NodePackageDetails) {
         run {
             let result = try await AppRuntimeCore.shared.nodePackages.probe(item)
+            try Task.checkCancellation()
             self.probeOutput = result.stdout + result.stderr
             if result.wasCancelled { throw CancellationError() }
             if result.didTimeOut { throw RuntimeCoreError.executionTimedOut }
@@ -50,6 +80,7 @@ private final class NodePackagesModel {
 
     private func run(markCompleted: Bool = true, _ body: @escaping @MainActor () async throws -> Void) {
         operation?.cancel()
+        refreshID = UUID()
         isBusy = true
         message = nil
         operation = Task {
