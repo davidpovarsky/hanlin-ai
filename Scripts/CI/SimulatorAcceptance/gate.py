@@ -130,6 +130,25 @@ def test_identity(node):
     return "/".join(str(raw).rstrip("/").split("/")[-2:]).removesuffix("()")
 
 
+def process_failure_detail(folder: Path):
+    """Retain process diagnostics when xcresulttool cannot export test nodes."""
+    try:
+        code = read(folder / "context.json")["xcodebuild_exit_code"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if type(code) is not int or code == 0:
+        return None
+    if code == 124:
+        try:
+            receipt = read(folder / "test.log.process.json")
+            seconds = receipt["deadline_seconds"]
+            if receipt["timed_out"] is True and type(seconds) is int and seconds > 0:
+                return f"UI process timed out after {seconds}s (exit {code})"
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return f"UI process exited {code}"
+
+
 def summarize(root: Path, plan, policy):
     """Recompute results from raw xcresult exports, never trust a caller's counts."""
     cases = []
@@ -175,6 +194,8 @@ def summarize(root: Path, plan, policy):
                     require(image_header == b"\x89PNG\r\n\x1a\n" or image_header.startswith(b"\xff\xd8"), "Screenshot is not PNG/JPEG data")
             records = {test_identity(node): node for node in actual}
         except (OSError, ValueError, KeyError, TypeError) as error:
+            if not actual and (detail := process_failure_detail(folder)):
+                errors.append(f"{variant['id']}: {detail}")
             errors.append(f"{variant['id']}: {error}")
         for identity in expected:
             node = records.get(identity)

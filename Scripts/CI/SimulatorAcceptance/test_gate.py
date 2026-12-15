@@ -58,6 +58,27 @@ class GateTests(unittest.TestCase):
         change(value)
         gate.write(path, value)
 
+    def test_timeout_survives_unreadable_result_export(self):
+        folder = self.evidence / "iPad-en"
+        self.mutate("iPad-en/context.json", lambda data: data.update(xcodebuild_exit_code=124))
+        (folder / "tests.json").write_text("xcresulttool: no test results")
+        gate.write(folder / "test.log.process.json", {"timed_out": True, "deadline_seconds": 1200})
+        summary = gate.summarize(self.evidence, self.plan, self.policy)
+        self.assertEqual(summary["status"], "BLOCKED")
+        self.assertEqual(summary["counts"]["NOT_RUN"], 1)
+        self.assertIn("iPad-en: UI process timed out after 1200s (exit 124)", summary["errors"])
+        self.assertTrue(any("Expecting value" in error for error in summary["errors"]))
+
+    def test_incomplete_timeout_receipt_does_not_invent_a_deadline(self):
+        folder = self.evidence / "iPad-en"
+        self.mutate("iPad-en/context.json", lambda data: data.update(xcodebuild_exit_code=124))
+        (folder / "tests.json").write_text("")
+        (folder / "test.log.process.json").write_text("{")
+        summary = gate.summarize(self.evidence, self.plan, self.policy)
+        self.assertEqual(summary["status"], "BLOCKED")
+        self.assertIn("iPad-en: UI process exited 124", summary["errors"])
+        self.assertFalse(any("timed out" in error for error in summary["errors"]))
+
     def test_complete_synthetic_matrix_is_counted_from_raw_nodes(self):
         self.assertEqual(self.verify()["counts"]["EXECUTED_PASS"], 4)
 
