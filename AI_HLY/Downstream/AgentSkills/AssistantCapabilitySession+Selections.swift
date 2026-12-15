@@ -48,10 +48,16 @@ extension AssistantCapabilitySession {
                 }
                 try Task.checkCancellation()
                 try requireCurrentCapabilitySkill(skill.id)
+                guard catalog.isCurrentEnabledSkill(skill, store: store) else {
+                    throw HanlinComposerCapabilityError.unavailable(attachment.title)
+                }
                 if !isSkillLoaded(skill.id) {
                     let instructions = await catalog.loadInstructions(for: skill)
                     try Task.checkCancellation()
                     try requireCurrentCapabilitySkill(skill.id)
+                    guard catalog.isCurrentEnabledSkill(skill, store: store) else {
+                        throw HanlinComposerCapabilityError.unavailable(attachment.title)
+                    }
                     recordSkillLoaded(id: skill.id, instructionText: instructions,
                                       preferredToolIDs: skill.preferredToolIDs)
                 }
