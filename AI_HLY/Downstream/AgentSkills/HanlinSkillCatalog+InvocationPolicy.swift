@@ -52,7 +52,7 @@ extension HanlinSkillCatalog {
 
     func permitsInvocation(_ id: HanlinSkillID, source: SkillInvocationSource,
                            store: SkillStore = .shared) async throws -> Bool {
-        guard resolve(id: id) != nil, store.isSkillEnabled(id: id) else { return false }
+        guard let skill = resolve(id: id), store.isSkillEnabled(id: id) else { return false }
         guard let document = markdownDocument(for: id) else { return true }
         guard document.findings.isEmpty else { return false }
         // Ordinary instructions have no original-policy dependency. An unrelated
@@ -60,6 +60,9 @@ extension HanlinSkillCatalog {
         guard SkillRuntimeOpenClaw.requiresPolicy(document)
                 || SkillRuntimeOpenClaw.hasInvocationMetadata(document) else { return true }
         try await refreshInvocationPolicies(store: store)
+        try Task.checkCancellation()
+        guard isCurrentEnabledSkill(skill, store: store),
+              markdownDocument(for: id)?.originalSource == document.originalSource else { return false }
         return cachedInvocationPermitted(id, source: source)
     }
 

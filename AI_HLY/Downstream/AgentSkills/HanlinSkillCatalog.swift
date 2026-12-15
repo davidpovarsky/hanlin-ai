@@ -490,6 +490,11 @@ public final class HanlinSkillCatalog {
         skillEntries[id]?.descriptor
     }
 
+    /// Recheck the descriptor selected before a suspension, even when its ID still exists.
+    func isCurrentEnabledSkill(_ skill: HanlinSkillDescriptor, store: SkillStore) -> Bool {
+        resolve(id: skill.id) == skill && store.isSkillEnabled(id: skill.id)
+    }
+
     /// Metadata belongs to the selected source, sharing the same precedence/disabled filtering.
     /// No fallback to a shadowed same-ID document and no derived execution/readiness policy.
     public func markdownDocument(for id: HanlinSkillID) -> SkillMarkdownDocument? {

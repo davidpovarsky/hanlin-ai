@@ -322,6 +322,9 @@ struct SkillExecutionPlanSection: View {
                     let instructions = await HanlinSkillCatalog.shared.loadInstructions(for: descriptor)
                     try Task.checkCancellation()
                     guard isCurrent() else { return }
+                    guard HanlinSkillCatalog.shared.isCurrentEnabledSkill(descriptor, store: .shared) else {
+                        throw HanlinComposerCapabilityError.unavailable(descriptor.title.preferredValue())
+                    }
                     session.recordSkillLoaded(id: selectedSkillID, instructionText: instructions)
                     let args = try selectedID.argumentsJSON()
                     let result = await RuntimeJobProgress.$reporter.withValue({ job in
@@ -336,6 +339,9 @@ struct SkillExecutionPlanSection: View {
                                 await SkillResourceExecutor().execute(argumentsJSON: args, session: session,
                                     beforeDispatch: {
                                         guard isCurrent() else { throw CancellationError() }
+                                        guard HanlinSkillCatalog.shared.isCurrentEnabledSkill(descriptor, store: .shared) else {
+                                            throw HanlinComposerCapabilityError.unavailable(descriptor.title.preferredValue())
+                                        }
                                     })
                             }
                         }

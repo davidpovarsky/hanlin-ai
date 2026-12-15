@@ -309,6 +309,7 @@ struct SkillOpenClawPolicyTests {
         } else {
             #expect(catalog.resolve(id: id) == descriptor)
         }
+        #expect(catalog.isCurrentEnabledSkill(descriptor, store: store) == (change == .unchanged))
         release.continuation.yield(())
         release.continuation.finish()
         let response = await operation.value
