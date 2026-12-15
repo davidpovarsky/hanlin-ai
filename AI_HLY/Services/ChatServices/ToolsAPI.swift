@@ -111,9 +111,10 @@ func translateTextAPI(
     
     // 解析远程返回的流式数据
     return AsyncThrowingStream<String, Error> { continuation in
-        Task {
+        let producer = Task {
             do {
                 for try await line in result.lines {
+                    try Task.checkCancellation()
                     // 根据 OpenAI 等 API 返回格式：以 "data: " 开头
                     if line.hasPrefix("data: ") {
                         let jsonString = line.replacingOccurrences(of: "data: ", with: "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -137,6 +138,7 @@ func translateTextAPI(
                 continuation.finish(throwing: error)
             }
         }
+        continuation.onTermination = { _ in producer.cancel() }
     }
 }
 

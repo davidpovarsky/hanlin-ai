@@ -14,6 +14,7 @@ import HanlinScriptDeviceServices
 import SwiftData
 import MarkdownUI
 import Foundation
+import Observation
 
 //MARK: 翻译工具
 struct TranslationView: View {
@@ -36,11 +37,11 @@ struct TranslationView: View {
     @FocusState private var isInputActive: Bool
 
     @State private var inputText: String = ""
-    @State private var translatedText: String = ""
+    @State private var translation = QuickTranslationRun()
+    private var translatedText: String { translation.text }
     @State private var sourceLanguage: String = Locale.preferredLanguages.first?.hasPrefix("zh") ?? true ? "自动检测" : "Auto Detect"
     @State private var targetLanguage: String = Locale.preferredLanguages.first?.hasPrefix("zh") ?? true ? "自动检测" : "Auto Detect"
     @State private var selectedModel: AllModels? = nil // 默认值设为 nil
-    @State private var isTranslating: Bool = false
     @State private var showCopySuccess: Bool = false
     @State private var isCopy: Bool = false
     @State private var isFeedBack: Bool = false
@@ -108,7 +109,9 @@ struct TranslationView: View {
                         .background(Color(.systemBackground))
                         .cornerRadius(20)
                         .focused($isInputActive)
-                        .onChange(of: inputText) {
+                        .onChange(of: Data(inputText.utf8)) {
+                            translation.cancel()
+                            translation.text = ""
                             if !inputText.isEmpty {
                                 detectLanguage(for: inputText)
                             } else {
@@ -146,7 +149,7 @@ struct TranslationView: View {
                             isFeedBack.toggle()
                             translateText()
                         }) {
-                            if isTranslating {
+                            if translation.isBusy {
                                 ProgressView()
                                     .frame(width: 32, height: 32)
                                     .padding(8)
@@ -301,6 +304,7 @@ struct TranslationView: View {
         .onChange(of: filteredModels) {
             updateSelectedModel()
         }
+        .onDisappear { translation.cancel() }
     }
     
     private func updateSelectedModel() {
@@ -311,80 +315,66 @@ struct TranslationView: View {
     
     // 翻译函数（流式输出版）
     private func translateText() {
-        guard !inputText.isEmpty, let selectedModel = selectedModel else {
-            translatedText = "请选择一个翻译模型"
+        guard !inputText.isEmpty, let selectedModel else {
+            translation.cancel()
+            translation.text = "请选择一个翻译模型"
             return
         }
-        
-        isTranslating = true
-        translatedText = ""
+
+        let requestText = inputText
+        let requestSourceLanguage = sourceLanguage
+        let requestTargetLanguage = targetLanguage
+        let apiInfo = allApiKeys.first { $0.company == selectedModel.company }
+        let glossary = translationDictionary
         isInputActive = false
 
-        Task {
-            do {
-                // 1. 获取模型信息
-                guard let apiInfo = allApiKeys.first(where: { $0.company == selectedModel.company }) else {
-                    throw NSError(domain: "TranslationView", code: 404, userInfo: [NSLocalizedDescriptionKey: "无法获取 API Key"])
+        translation.start(failureText: ComposerTemplateCopy.text("quick.translate.error")) {
+            // 1. 获取模型信息
+            guard let apiInfo else {
+                throw NSError(domain: "TranslationView", code: 404, userInfo: [NSLocalizedDescriptionKey: "无法获取 API Key"])
+            }
+
+            // 检索翻译词典（逻辑保持不变）
+            let isChinese = Locale.preferredLanguages.first?.hasPrefix("zh") ?? true
+            let matchedItems = glossary.compactMap { entry -> String? in
+                guard let one = entry.contentOne?.trimmingCharacters(in: .whitespacesAndNewlines),
+                      let two = entry.contentTwo?.trimmingCharacters(in: .whitespacesAndNewlines),
+                      !one.isEmpty, !two.isEmpty else {
+                    return nil
                 }
-                
-                // 检索翻译词典（逻辑保持不变）
-                let isChinese = Locale.preferredLanguages.first?.hasPrefix("zh") ?? true
-                let matchedItems = translationDictionary.compactMap { entry -> String? in
-                    guard let one = entry.contentOne?.trimmingCharacters(in: .whitespacesAndNewlines),
-                          let two = entry.contentTwo?.trimmingCharacters(in: .whitespacesAndNewlines),
-                          !one.isEmpty, !two.isEmpty else {
-                        return nil
-                    }
-                    
-                    let lowerInput = inputText.lowercased()
-                    let oneLower = one.lowercased()
-                    let twoLower = two.lowercased()
-                    
-                    if lowerInput.contains(oneLower) {
-                        return isChinese ? "\"\(one)\" 应翻译为 \"\(two)\"" : "\"\(one)\" should be translated as \"\(two)\""
-                    } else if lowerInput.contains(twoLower) {
-                        return isChinese ? "\"\(two)\" 应翻译为 \"\(one)\"" : "\"\(two)\" should be translated as \"\(one)\""
-                    } else {
-                        return nil
-                    }
-                }
-                
-                let translationMatters = matchedItems.isEmpty
-                    ? ""
-                    : (isChinese
-                        ? "\n请严格遵循以下翻译规则：" + matchedItems.joined(separator: "；")
-                        : "\nPlease follow the translation rules: " + matchedItems.joined(separator: "; "))
-                
-                // 2. 调用流式翻译 API
-                let stream = try await translateTextAPI(
-                    input: inputText,
-                    sourceLanguage: sourceLanguage,
-                    modelInfo: selectedModel,
-                    targetLanguage: targetLanguage,
-                    translationMatters: translationMatters,
-                    apiKey: try HanlinAppProviderCredentials.shared.resolve(apiInfo) ?? "Unknown",
-                    requestURL: apiInfo.requestURL ?? "Unknown"
-                )
-                
-                // 3. 遍历流式输出，实时更新翻译内容
-                for try await token in stream {
-                    await MainActor.run {
-                        translatedText.append(token)
-                    }
-                }
-                
-                await MainActor.run {
-                    isTranslating = false
-                }
-            } catch {
-                await MainActor.run {
-                    translatedText = ComposerTemplateCopy.text("quick.translate.error")
-                    isTranslating = false
+
+                let lowerInput = requestText.lowercased()
+                let oneLower = one.lowercased()
+                let twoLower = two.lowercased()
+
+                if lowerInput.contains(oneLower) {
+                    return isChinese ? "\"\(one)\" 应翻译为 \"\(two)\"" : "\"\(one)\" should be translated as \"\(two)\""
+                } else if lowerInput.contains(twoLower) {
+                    return isChinese ? "\"\(two)\" 应翻译为 \"\(one)\"" : "\"\(two)\" should be translated as \"\(one)\""
+                } else {
+                    return nil
                 }
             }
+
+            let translationMatters = matchedItems.isEmpty
+                ? ""
+                : (isChinese
+                    ? "\n请严格遵循以下翻译规则：" + matchedItems.joined(separator: "；")
+                    : "\nPlease follow the translation rules: " + matchedItems.joined(separator: "; "))
+
+            // 2. 调用流式翻译 API
+            return try await translateTextAPI(
+                input: requestText,
+                sourceLanguage: requestSourceLanguage,
+                modelInfo: selectedModel,
+                targetLanguage: requestTargetLanguage,
+                translationMatters: translationMatters,
+                apiKey: try HanlinAppProviderCredentials.shared.resolve(apiInfo) ?? "Unknown",
+                requestURL: apiInfo.requestURL ?? "Unknown"
+            )
         }
     }
-    
+
     // 复制
     private func copyToClipboard() {
         guard !translatedText.isEmpty else { return }
@@ -442,6 +432,55 @@ struct TranslationView: View {
         debounceTask = task
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: task) // 500ms debounce
     }
+}
+
+@MainActor
+@Observable
+final class QuickTranslationRun {
+    var text = ""
+    var isBusy: Bool { generation != nil }
+
+    private var generation: UUID?
+    @ObservationIgnored private var task: Task<Void, Never>?
+
+    @discardableResult
+    func start(failureText: String,
+               openStream: @escaping @MainActor () async throws -> AsyncThrowingStream<String, Error>) -> Task<Void, Never> {
+        cancel()
+        text = ""
+        let id = UUID()
+        generation = id
+        let next = Task { @MainActor [weak self] in
+            defer {
+                if let self, self.generation == id {
+                    self.generation = nil
+                    self.task = nil
+                }
+            }
+            do {
+                try Task.checkCancellation()
+                let stream = try await openStream()
+                for try await token in stream {
+                    guard !Task.isCancelled, let self, self.generation == id else { return }
+                    self.text.append(token)
+                }
+            } catch {
+                guard !Task.isCancelled, !(error is CancellationError),
+                      let self, self.generation == id else { return }
+                self.text = failureText
+            }
+        }
+        task = next
+        return next
+    }
+
+    func cancel() {
+        generation = nil
+        task?.cancel()
+        task = nil
+    }
+
+    deinit { task?.cancel() }
 }
 
 //MARK: 润色工具

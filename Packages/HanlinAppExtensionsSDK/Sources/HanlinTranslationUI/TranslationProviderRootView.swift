@@ -4,6 +4,7 @@ import HanlinChatUI
 // TranslationProviderRootView.swift
 // ChavrusaChatTranslationProvider
 
+import Foundation
 import HanlinPlatformContracts
 import HanlinScriptExtensions
 import SwiftUI
@@ -46,7 +47,7 @@ public struct TranslationProviderRootView: View {
         .onAppear {
             session.updateSourceTextIfNeeded(currentSourceText)
         }
-        .task(id: currentSourceText) {
+        .task(id: Data(currentSourceText.utf8)) {
             session.updateSourceTextIfNeeded(currentSourceText)
         }
     }

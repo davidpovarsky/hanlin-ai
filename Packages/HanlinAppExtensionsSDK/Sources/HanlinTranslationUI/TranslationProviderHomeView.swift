@@ -3,6 +3,7 @@ import HanlinLocalization
 // TranslationProviderHomeView.swift
 // ChavrusaChatTranslationProvider
 
+import Foundation
 import HanlinPlatformContracts
 import HanlinScriptExtensions
 import SwiftUI
@@ -11,12 +12,14 @@ import SwiftUI
 
 public struct TranslationProviderHomeView: View {
     @Bindable public var session: TranslationProviderSession
+    @State private var configuration = TranslationSession.Configuration(source: nil, target: nil)
 
     public init(session: TranslationProviderSession) {
         self.session = session
     }
 
     public var body: some View {
+        let input = session.sourceText
         Form {
             Section(hanlin: "Selected text") {
                 Text(session.sourceText.isEmpty ? String(localized: "No text selected", bundle: HanlinLocalization.bundle) : session.sourceText)
@@ -74,10 +77,11 @@ public struct TranslationProviderHomeView: View {
                 .disabled(session.translatedText.isEmpty)
             }
         }
-        .translationTask(source: nil, target: nil) { translationSession in
-            guard !session.sourceText.isEmpty else { return }
-            if let response = try? await translationSession.translate(session.sourceText) {
-                session.translatedText = response.targetText
+        .onChange(of: Data(input.utf8)) { configuration.invalidate() }
+        .onDisappear { session.cancelTranslation() }
+        .translationTask(configuration) { @MainActor translationSession in
+            await session.translateSelection(input) {
+                try await translationSession.translate($0).targetText
             }
         }
     }

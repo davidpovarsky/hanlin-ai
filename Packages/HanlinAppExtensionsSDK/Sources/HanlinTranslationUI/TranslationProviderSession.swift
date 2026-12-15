@@ -18,6 +18,7 @@ public final class TranslationProviderSession {
     public var path: [TranslationRoute] = []
     public var translatedText: String = ""
     public var isTranslating: Bool = false
+    @ObservationIgnored private var translationID: UUID?
     public var quickQuery: String = ""
 
     // Mini Chat State
@@ -51,15 +52,37 @@ public final class TranslationProviderSession {
             return ""
         }
         set {
+            let previous = sourceText
             explicitSourceText = newValue
+            if !previous.utf8.elementsEqual(sourceText.utf8) {
+                cancelTranslation()
+                translatedText = ""
+            }
         }
     }
 
     public func updateSourceTextIfNeeded(_ text: String) {
-        guard !text.isEmpty else { return }
-        if explicitSourceText != text {
-            explicitSourceText = text
+        guard !text.isEmpty, explicitSourceText?.utf8.elementsEqual(text.utf8) != true else { return }
+        sourceText = text
+    }
+
+    func translateSelection(_ input: String, using translate: @MainActor (String) async throws -> String) async {
+        guard !Task.isCancelled, !input.isEmpty, input.utf8.elementsEqual(sourceText.utf8) else { return }
+        let id = UUID()
+        translationID = id
+        isTranslating = true
+        defer {
+            if translationID == id { cancelTranslation() }
         }
+
+        guard let result = try? await translate(input),
+              !Task.isCancelled, translationID == id, input.utf8.elementsEqual(sourceText.utf8) else { return }
+        translatedText = result
+    }
+
+    func cancelTranslation() {
+        translationID = nil
+        isTranslating = false
     }
 
     public init(context: any TranslationUIProviderContext, services: HanlinTranslationHostServices) {
@@ -80,6 +103,7 @@ public final class TranslationProviderSession {
     }
 
     public func finish(with text: String? = nil) {
+        cancelTranslation()
         cancelChat()
         let textToUse = text ?? translatedText
         let finalAttributed = textToUse.isEmpty ? nil : AttributedString(textToUse)
