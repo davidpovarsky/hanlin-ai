@@ -8,12 +8,22 @@ import HanlinLocalization
 
 import SwiftUI
 import SwiftData
+import HanlinChatUI
+import HanlinPlatformContracts
 
 
 /// One section projection shared by wide and compact history. Pinned records
 /// occur once; date buckets use the user's calendar rather than 24-hour offsets.
 @MainActor
 enum HanlinConversationHistory {
+    static func hasSavedDraft(for record: ChatRecords) -> Bool {
+        // Validate legacy payloads rather than treating arbitrary Data as a draft.
+        let hasCapabilities = record.capabilityDraftData.flatMap {
+            try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
+        }?.isEmpty == false
+        return HanlinConversationDraftStatus.hasContent(text: record.input, hasAttachments: hasCapabilities)
+    }
+
     static func searchText(for message: ChatMessages) -> String? {
         guard let text = message.text, message.role == "search",
               let parts = AgentActivityComposer.searchDisplayParts(text) else { return message.text }
@@ -163,10 +173,14 @@ struct ChatRowView: View {
                     .lineLimit(nil)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-                conversationDate
-                    .lineLimit(nil)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline) {
+                    conversationDate
+                        .lineLimit(nil)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    draftIndicator
+                }
             }
         } else {
             HStack {
@@ -177,8 +191,15 @@ struct ChatRowView: View {
                 conversationDate
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
+                draftIndicator
             }
         }
+    }
+
+    private var draftIndicator: some View {
+        HanlinConversationDraftIndicator(
+            hasDraft: HanlinConversationHistory.hasSavedDraft(for: record),
+            label: String(localized: "Draft", bundle: HanlinLocalization.bundle))
     }
 
     private var conversationTitle: some View {
