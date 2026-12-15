@@ -49,22 +49,19 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             predicate: NSPredicate(format: "hittable == true AND enabled == true"), object: element)
         let result = XCTWaiter.wait(for: [ready], timeout: 10)
         if result != .completed {
+            let header = "Interaction unavailable: \(identifier), waiter=\(result.rawValue)"
+            FileHandle.standardError.write(Data((header + "\n").utf8))
             let matches = app.buttons.matching(identifier: identifier).allElementsBoundByIndex
-            let controls = matches.enumerated().map { index, control in
-                "\(index): enabled=\(control.isEnabled), hittable=\(control.isHittable), frame=\(control.frame)"
-            }.joined(separator: "\n")
-            let context = """
-            Requested control: \(identifier)
-            Matching controls: \(matches.count)
-            \(controls)
-            Window: \(app.windows.firstMatch.frame)
-            Selected element:
-            \(element.debugDescription)
-            Application:
-            \(app.debugDescription)
-            """
-            let diagnostic = XCTAttachment(string: context)
-            diagnostic.name = "interaction-unavailable-\(identifier)-hierarchy"
+            var details = [header, "Matching controls: \(matches.count)"]
+            for (index, control) in matches.prefix(8).enumerated() {
+                let enabled = control.isEnabled
+                let hittable = control.isHittable
+                let line = "\(index): enabled=\(enabled), hittable=\(hittable), frame=\(control.frame)"
+                details.append(line)
+                FileHandle.standardError.write(Data((line + "\n").utf8))
+            }
+            let diagnostic = XCTAttachment(string: details.joined(separator: "\n"))
+            diagnostic.name = "interaction-unavailable-\(identifier)-controls"
             diagnostic.lifetime = .keepAlways
             add(diagnostic)
             attach("interaction-unavailable-\(identifier)")
