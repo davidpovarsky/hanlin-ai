@@ -99,6 +99,51 @@ final class ReferenceConsumerUITests: XCTestCase {
         return app
     }
 
+    func testQuoteAcrossMarkdownPartsReopensTheNativeSelectionSheet() {
+        continueAfterFailure = false
+        let app = runPresentationFixture("-LabOpenUIFixture=openUIStudy")
+        let select = app.buttons["hanlin-action-select"].firstMatch
+        XCTAssertTrue(select.waitForExistence(timeout: 10), app.debugDescription)
+        let transcript = app.scrollViews["lab-transcript-scroll"].firstMatch
+        for _ in 0..<4 where !select.isHittable { transcript.swipeUp() }
+        XCTAssertTrue(select.isHittable, app.debugDescription)
+        select.tap()
+
+        let done = app.buttons["hanlin-text-selection-done"]
+        let selectAll = app.buttons["hanlin-text-selection-select-all"]
+        let quote = app.buttons["hanlin-text-selection-quote"]
+        XCTAssertTrue(selectAll.waitForExistence(timeout: 8), app.debugDescription)
+        selectAll.tap()
+        func waitForQuote() {
+            let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: quote)
+            XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 8), .completed, app.debugDescription)
+        }
+        waitForQuote()
+        let copy = app.buttons["hanlin-text-selection-copy"]
+        XCTAssertTrue(copy.isHittable, app.debugDescription)
+        copy.tap()
+        let copied = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard let feedback = copy.value as? String else { return false }
+            return !feedback.isEmpty
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [copied], timeout: 3), .completed, app.debugDescription)
+        if !quote.isEnabled { selectAll.tap() }
+        waitForQuote()
+        quote.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 8), app.debugDescription)
+
+        let source = app.buttons["hanlin-quote-source"].firstMatch
+        XCTAssertTrue(source.waitForExistence(timeout: 8) && source.isHittable, app.debugDescription)
+        XCTAssertTrue(source.label.contains("Study guide") && source.label.contains("בחן את עצמך"), source.label)
+        source.tap()
+        XCTAssertTrue(done.waitForExistence(timeout: 8), "The quote must reopen the joined document")
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(source.isHittable)
+        source.tap()
+        XCTAssertTrue(done.waitForExistence(timeout: 8), "The same quote must reopen again")
+    }
+
     func testToolFreePublicReasoningHistory() {
         continueAfterFailure = false
         let app = runPresentationFixture("-LabReasoningOnlyFixture")
