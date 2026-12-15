@@ -199,7 +199,7 @@ class HostLinkOwnershipTests(unittest.TestCase):
                      if item["identity"] == "hanlin-streaming-markdown"]
         self.assertEqual(len(streaming), 1)
         self.assertEqual(streaming[0]["requirement"],
-                         {"revision": ["104aebfa14f30c6e516fff446e39d4e9d5ebd04b"]})
+                         {"revision": ["5522271f3bed0a97224733077b97358aec9bae6b"]})
         self.assertFalse(any(obj.get("isa") == "XCRemoteSwiftPackageReference"
                              and obj.get("repositoryURL", "").rstrip("/").removesuffix(".git")
                                  == "https://github.com/davidpovarsky/hanlin-streaming-markdown"
