@@ -1035,6 +1035,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(final.waitForExistence(timeout: 30))
         let bubble = app.descendants(matching: .any)["hanlin-user-bubble"].firstMatch
         XCTAssertTrue(bubble.waitForExistence(timeout: 5))
+        attachScreenshot("Hebrew-user-bubble-before-native-lift", in: app)
         bubble.press(forDuration: 1.2)
         let copy = app.buttons["העתקת תוכן"].firstMatch
         let select = app.buttons["בחירת טקסט"].firstMatch
@@ -3619,6 +3620,21 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             let hittable = XCTNSPredicateExpectation(
                 predicate: NSPredicate(format: "hittable == true"), object: input)
             let ready = XCTWaiter.wait(for: [hittable], timeout: 10)
+            if ready != .completed {
+                attachScreenshot("selected-chat-editor-unreachable", in: app)
+                // Keep geometry and identity without retaining the draft or unrelated labels.
+                let editors = app.textViews.matching(NSPredicate(
+                    format: "identifier IN %@", ["hanlin-chat-input", "hanlin-composer-surface"]
+                )).allElementsBoundByIndex
+                let rows = editors.enumerated().map { index, editor in
+                    guard editor.exists else { return "editor[\(index)] detached" }
+                    return "editor[\(index)] id=\(editor.identifier) frame=\(editor.frame) enabled=\(editor.isEnabled)"
+                }
+                let details = XCTAttachment(string: (["app=\(app.frame)"] + rows).joined(separator: "\n"))
+                details.name = "selected-chat-editor-geometry"
+                details.lifetime = .keepAlways
+                add(details)
+            }
             XCTAssertEqual(ready, .completed, "The selected conversation editor must be reachable",
                            file: file, line: line)
             XCTAssertTrue(input.isEnabled, "The selected conversation editor must be enabled",
