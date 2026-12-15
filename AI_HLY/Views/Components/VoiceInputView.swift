@@ -118,7 +118,15 @@ struct VoiceInputView: View {
                     voiceExpanded = false
                 }))
             if reader.playbackState == .asking {
-                ProgressView(label("Preparing audio", "מכין שמע"))
+                Button { reader.stopSpeech() } label: {
+                    HStack {
+                        ProgressView()
+                            .accessibilityHidden(true)
+                        Text(label("Cancel audio preparation", "ביטול הכנת השמע"))
+                    }
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("hanlin-voice-cancel-audio-preparation")
             }
             if pendingGroup == nil {
                 Button(label("Back to dictation", "חזרה להכתבה")) { leaveTurn() }
