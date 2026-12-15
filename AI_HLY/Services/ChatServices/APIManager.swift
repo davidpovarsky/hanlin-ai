@@ -1835,67 +1835,27 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
                     // 输出状态：等待模型响应
                     continuation.yield(StreamData(operationalState: isChinese ? "等待模型响应" : "Waiting for model response"))
                     
-                    // 定义累积输出的变量，用于检测停止标记（例如 chatML 模板中的 "<|im_end|>"）
-                    var accumulatedOutput = ""
-                    let reasoningFlag = "</think>"
-                    var isReasoning = modelInfo.supportsReasoning
-                    var prefixStripped = false
-                    var buffer = ""
-                    // 调用流式接口逐 token 返回结果
+                    var projection = HanlinLocalOutputProjection(supportsReasoning: modelInfo.supportsReasoning)
                     await LocalLLMStreamingAdapter.consume(driver: driver, prompt: currentInput) { delta in
-                            
-                            if self.isCancelled {
-                                driver.stop()
-                                continuation.finish()
-                                self.isCancelled = false
-                                return false
-                            }
-                            
-                            accumulatedOutput += delta
-                            
-                            if isReasoning {
-                                continuation.yield(StreamData(reasoning: delta))
-                                if accumulatedOutput.contains(reasoningFlag) {
-                                    isReasoning = false
-                                    let afterClose = accumulatedOutput.components(separatedBy: "</think>").last ?? ""
-                                    continuation.yield(StreamData(content: afterClose))
-                                }
-                            } else {
-                                if !prefixStripped {
-                                    let deltaContent = delta.trimmingCharacters(in: .whitespacesAndNewlines)
-                                    if buffer.isEmpty && !deltaContent.contains("<") && !deltaContent.isEmpty {
-                                        prefixStripped = true
-                                        continuation.yield(StreamData(content: delta))
-                                    } else {
-                                        buffer += deltaContent
-                                        if buffer.contains("/>") {
-                                            prefixStripped = true
-                                            buffer = ""
-                                        }
-                                    }
-                                } else {
-                                    continuation.yield(StreamData(content: delta))
-                                }
-                            }
-                            
-                            // 检测累积输出中是否出现停止标记
-                            if accumulatedOutput.contains("im_end") {
-                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
-                                driver.stop()
-                                return false
-                            }
-                            if accumulatedOutput.contains("im_start") {
-                                // 检测到停止标记后调用停止方法，让底层模型尽快结束生成
-                                driver.stop()
-                                return false
-                            }
-                            return true
+                        if self.isCancelled {
+                            continuation.finish()
+                            self.isCancelled = false
+                            return false
+                        }
+                        return projection.consume(
+                            delta,
+                            onText: { continuation.yield(StreamData(content: $0)) },
+                            onReasoning: { continuation.yield(StreamData(reasoning: $0)) }
+                        )
+                    }
+                    if !Task.isCancelled, !self.isCancelled, let tail = projection.finish() {
+                        continuation.yield(StreamData(content: tail))
                     }
 
                     if let recorder = self.agentDiagnosticsRecorder, let diagnosticsRoundID {
                         await recorder.recordStreamEvent(
                             roundID: diagnosticsRoundID,
-                            visibleContent: accumulatedOutput,
+                            visibleContent: projection.accumulatedOutput,
                             visibleReasoningSummary: nil
                         )
                         await recorder.finishRound(
