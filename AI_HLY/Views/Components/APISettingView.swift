@@ -62,89 +62,33 @@ struct APIKeysView: View {
     }
     
     var body: some View {
-        List {
-            Section {
-                VStack(alignment: .center) {
-                    Image(systemName: "key.2.on.ring")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-                    
-                    Text(String(localized: "点击名称或钥匙设置厂商密钥，并打开厂商开关以使用该厂商的模型", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-            }
-            ForEach(sortedCompanies, id: \.company) { company, key in
-                HStack {
-                    // 按钮部分：只有允许配置 API 的才可点击进入编辑界面
-                    Button {
-                        // 仅当允许设置 API 时响应点击
-                        if isAPISettingAllowed(for: key) {
-                            // 重置相关状态并进入编辑界面
-                            inquiryResult = nil
-                            testResult = nil
-                            isTesting = false
-                            isInquiring = false
-                            selectedKey = key
-                        }
-                    } label: {
-                        HStack {
-                            // 自定义供应商使用 defaultIcon，系统供应商使用资源图片
-                            if key.from == .custom {
-                                Image(hanlinAsset: "defaultIcon")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 24, height: 24)
-                            } else {
-                                Image(hanlinAsset: getCompanyIcon(for: company))
-                                    .resizable()
-                                    .frame(width: 24, height: 24)
-                            }
-
-                            // 使用重载函数自动处理自定义供应商名称
-                            Text(getCompanyName(for: key))
-                            Spacer()
-                            if isAPISettingAllowed(for: key) {
-                                Image(systemName: "key")
-                                    .foregroundColor(.hanlinHLBluefont)
-                            }
-                        }
-                    }
-                    .buttonStyle(PlainButtonStyle())
-                    
-                    // Toggle 控件：如果当前厂商正在加载，则显示加载动画
-                    if loadingCompany == company {
-                        ProgressView()
-                    } else {
-                        Toggle(hanlin: "", isOn: Binding(
-                            get: { !key.isHidden },
-                            set: { newValue in
-                                toggleVendor(key: key, company: company, newValue: newValue)
-                            }
-                        ))
-                        .labelsHidden()
-                        .tint(.hanlinHLBlue)
-                        // 当 API Key 无效时，不允许通过 Toggle 开启厂商
-                        .disabled(!hasValidAPIKey(for: key))
-                    }
-                }
-            }
-        }
-        .navigationTitle(String(localized: "模型厂商", bundle: HanlinLocalization.bundle))
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    showAddCustomProvider = true
-                } label: {
-                    Image(systemName: "plus")
-                        .foregroundColor(.hanlinHLBluefont)
-                }
-            }
-        }
+        let companies = sortedCompanies
+        HanlinProviderSettingsList(
+            providers: companies.map { company, key in
+                HanlinProviderSettingsRow(
+                    id: company,
+                    displayName: getCompanyName(for: key),
+                    iconAssetName: key.from == .custom ? nil : getCompanyIcon(for: company),
+                    isEditable: isAPISettingAllowed(for: key),
+                    isEnabled: !key.isHidden,
+                    isToggleEnabled: hasValidAPIKey(for: key),
+                    isUpdating: loadingCompany == company
+                )
+            },
+            onEdit: { company in
+                guard let key = companies.first(where: { $0.company == company })?.key else { return }
+                inquiryResult = nil
+                testResult = nil
+                isTesting = false
+                isInquiring = false
+                selectedKey = key
+            },
+            onToggle: { company, enabled in
+                guard let key = companies.first(where: { $0.company == company })?.key else { return }
+                toggleVendor(key: key, company: company, newValue: enabled)
+            },
+            onAdd: { showAddCustomProvider = true }
+        )
         .sheet(item: $selectedKey) { key in
             editKeyView(for: key)
         }
@@ -597,156 +541,22 @@ extension APIKeysView {
     @ViewBuilder
     private func addCustomProviderView() -> some View {
         NavigationView {
-            AddCustomProviderForm(modelContext: modelContext, isPresented: $showAddCustomProvider)
-        }
-    }
-}
-
-// MARK: - 新增自定义供应商表单视图
-struct AddCustomProviderForm: View {
-    let modelContext: ModelContext
-    @Binding var isPresented: Bool
-
-    @State private var providerName: String = ""
-    @State private var apiKey: String = ""
-    @State private var requestURL: String = ""
-    @State private var showValidationError = false
-    @State private var validationMessage = ""
-
-    var body: some View {
-        Form {
-            Section {
-                VStack(alignment: .center) {
-                    Image(hanlinAsset: "defaultIcon")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 50, height: 50)
-                        .padding()
-
-                    Text(String(localized: "添加自定义 API 供应商，使用兼容 OpenAI 格式的 API 服务", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
-            }
-
-            Section(header: Text(String(localized: "供应商名称", bundle: HanlinLocalization.bundle))) {
-                TextField(String(localized: "请输入供应商名称", bundle: HanlinLocalization.bundle), text: $providerName)
-            }
-
-            Section(header: Text("API Key", bundle: HanlinLocalization.bundle)) {
-                SecureField(String(localized: "请输入 API 密钥", bundle: HanlinLocalization.bundle), text: $apiKey)
+            HanlinAddCustomProviderForm(
+                isPresented: $showAddCustomProvider,
+                saveProvider: saveCustomProvider
+            ) {
                 ProviderCredentialStorageNotice(canMigrate: false, performMigration: {})
             }
-
-            Section(header: Text(String(localized: "请求地址（URL）", bundle: HanlinLocalization.bundle))) {
-                Text(String(localized: "例如：https://api.example.com/v1/chat/completions", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
-
-                TextField(String(localized: "请输入请求地址", bundle: HanlinLocalization.bundle), text: $requestURL)
-                    .keyboardType(.URL)
-                    .autocapitalization(.none)
-                    .autocorrectionDisabled()
-
-                if !requestURL.isEmpty && !requestURL.hasSuffix("/v1/chat/completions") {
-                    Button(String(localized: "补全 /v1/chat/completions", bundle: HanlinLocalization.bundle)) {
-                        completeURL()
-                    }
-                    .font(HanlinTypography.caption)
-                    .foregroundColor(.hanlinHLBluefont)
-                }
-            }
-
-            Section {
-                Text(String(localized: "💡 提示：此功能适用于兼容 OpenAI API 格式的服务，如 LocalAI、Ollama 等本地部署服务，或其他第三方 API 服务", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
-            }
-        }
-        .navigationTitle(String(localized: "新增自定义供应商", bundle: HanlinLocalization.bundle))
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button(String(localized: "取消", bundle: HanlinLocalization.bundle)) {
-                    isPresented = false
-                }
-            }
-            ToolbarItem(placement: .confirmationAction) {
-                Button(String(localized: "保存", bundle: HanlinLocalization.bundle)) {
-                    saveCustomProvider()
-                }
-                .disabled(!isFormValid)
-            }
-        }
-        .alert(String(localized: "验证失败", bundle: HanlinLocalization.bundle), isPresented: $showValidationError) {
-            Button(String(localized: "确定", bundle: HanlinLocalization.bundle), role: .cancel) {}
-        } message: {
-            Text(validationMessage)
         }
     }
 
-    private var isFormValid: Bool {
-        !providerName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        !requestURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-        (requestURL.hasPrefix("http://") || requestURL.hasPrefix("https://"))
-    }
-
-    private func completeURL() {
-        var trimmedURL = requestURL.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        // 移除末尾的斜杠
-        while trimmedURL.hasSuffix("/") {
-            trimmedURL.removeLast()
-        }
-
-        // 补全标准路径
-        if !trimmedURL.hasSuffix("/v1/chat/completions") {
-            trimmedURL += "/v1/chat/completions"
-        }
-
-        requestURL = trimmedURL
-    }
-
-    private func saveCustomProvider() {
-        let trimmedName = providerName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let trimmedKey = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
-        let trimmedURL = requestURL.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        // 验证
-        guard !trimmedName.isEmpty else {
-                validationMessage = String(localized: "供应商名称不能为空", bundle: HanlinLocalization.bundle)
-            showValidationError = true
-            return
-        }
-
-        guard !trimmedKey.isEmpty else {
-                validationMessage = String(localized: "API Key 不能为空", bundle: HanlinLocalization.bundle)
-            showValidationError = true
-            return
-        }
-
-        guard !trimmedURL.isEmpty else {
-                validationMessage = String(localized: "请求地址不能为空", bundle: HanlinLocalization.bundle)
-            showValidationError = true
-            return
-        }
-
-        guard trimmedURL.hasPrefix("http://") || trimmedURL.hasPrefix("https://") else {
-                validationMessage = String(localized: "请求地址必须以 http:// 或 https:// 开头", bundle: HanlinLocalization.bundle)
-            showValidationError = true
-            return
-        }
-
-        // 创建自定义供应商
+    private func saveCustomProvider(name: String, apiKey: String, requestURL: String) -> String? {
         let customProvider = APIKeys(
-            name: trimmedName,
-            company: "CUSTOM_\(UUID().uuidString.prefix(8).uppercased())", // 使用唯一标识避免冲突
+            name: name,
+            company: "CUSTOM_\(UUID().uuidString.prefix(8).uppercased())",
             key: "",
-            requestURL: trimmedURL,
-            isHidden: false, // 默认启用
+            requestURL: requestURL,
+            isHidden: false,
             help: "自定义 API 供应商",
             apiType: .openAI,
             from: .custom,
@@ -754,12 +564,11 @@ struct AddCustomProviderForm: View {
         )
 
         do {
-            try HanlinAppProviderCredentials.shared.insert(customProvider, value: trimmedKey, in: modelContext)
+            try HanlinAppProviderCredentials.shared.insert(customProvider, value: apiKey, in: modelContext)
             // The next host activation republishes the selected compact configuration.
-            isPresented = false
+            return nil
         } catch {
-            validationMessage = HanlinAppProviderCredentials.userMessage(for: error)
-            showValidationError = true
+            return HanlinAppProviderCredentials.userMessage(for: error)
         }
     }
 }
