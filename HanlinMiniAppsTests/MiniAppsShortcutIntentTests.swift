@@ -149,6 +149,10 @@ struct MiniAppsShortcutIntentTests {
         intent.numberItems = [.infinity] // Unselected native inputs cannot reject legacy text.
         #expect(try intent.decodedInputValue() == .string("{}"))
         intent.inputType = .json
+        intent.input = "null"
+        #expect(throws: HanlinShortcutValueCodec.InputError.dictionaryOrListRequired) {
+            try intent.decodedInputValue()
+        }
         intent.input = #"{"עברית":[true,7,null,{"nested":[]}]}"#
         let expected = HanlinValue.object(["עברית": .array([.bool(true), .integer(7), .null, .object(["nested": .array([])])])])
         #expect(try intent.decodedInputValue() == expected)
@@ -158,6 +162,25 @@ struct MiniAppsShortcutIntentTests {
         #expect(throws: MiniAppsShortcutError.self) { try intent.decodedInputValue() }
         intent.jsonFile = IntentFile(data: Data(intent.input.utf8), filename: "input.json", type: .json)
         #expect(try intent.decodedInputValue() == expected)
+    }
+
+    @Test(arguments: [
+        HanlinValue.null, .bool(false), .integer(9_007_199_254_740_993),
+        .number(1.25), .number(-0.0), .object([:]), .array([]),
+        .object(["\u{05E9}\u{05DC}\u{05D5}\u{05DD}": .array([
+            .string("e\u{301}"), .string(""), .object([:]), .array([]), .null
+        ])])
+    ])
+    func jsonResultFilesCanBeUsedAsInputForTheNextAction(value: HanlinValue) throws {
+        let data = try HanlinShortcutValueCodec.encodeJSON(value)
+        var intent = HanlinRunMiniAppShortcutIntent()
+        intent.inputType = .jsonFile
+        intent.input = "unselected input is ignored"
+        intent.jsonFile = IntentFile(data: data, filename: "MiniApp Result.json", type: .json)
+
+        let decoded = try intent.decodedInputValue()
+        #expect(decoded == value)
+        #expect(try HanlinShortcutValueCodec.encodeJSON(decoded) == data)
     }
 
     @Test(arguments: ["en", "he", "zh-Hans"])
