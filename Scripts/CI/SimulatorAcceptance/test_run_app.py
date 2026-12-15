@@ -20,6 +20,40 @@ import run_app
 from _owned_process_test_fixture import OwnedGroupModel, SIGNED_UID_PROCESS_TABLE
 
 
+class ScreenshotIdentityTests(unittest.TestCase):
+    def mapped(self, **overrides):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            images = folder / "screenshots"
+            images.mkdir()
+            (images / "actual.png").touch()
+            gate.write(folder / "context.json", {"device_udid": "AB-CD"})
+            record = {"testIdentifier": "OriginalUI/testChat()",
+                      "testIdentifierURL": "test://host/target/OriginalUI/testChat",
+                      "attachments": [{"exportedFileName": "actual.png", "deviceId": "abcd"}]}
+            record.update(overrides)
+            gate.write(images / "manifest.json", [record])
+            run_app.map_attachments(folder, ["OriginalUI/testChat"])
+            return gate.read(folder / "case-attachments.json")
+
+    def test_exact_qualified_export_is_mapped(self):
+        self.assertEqual(self.mapped(), {"OriginalUI/testChat": ["screenshots/actual.png"]})
+
+    def test_prefix_or_different_suite_cannot_supply_a_screenshot(self):
+        for marker in ("OriginalUI/testChatOther()", "NotOriginalUI/testChat()", "testChat()"):
+            with self.subTest(marker=marker):
+                self.assertEqual(self.mapped(testIdentifier=marker, testIdentifierURL=None), {})
+
+    def test_conflicting_url_is_not_accepted(self):
+        self.assertEqual(self.mapped(testIdentifierURL="test://host/target/Other/testChat"), {})
+
+    def test_metadata_and_other_devices_cannot_supply_an_image(self):
+        for attachment in ({"exportedFileName": "log.txt", "suggestedHumanReadableName": "actual.png"},
+                           {"exportedFileName": "actual.png", "deviceId": "foreign"}):
+            with self.subTest(attachment=attachment):
+                self.assertEqual(self.mapped(attachments=[attachment]), {})
+
+
 class ProductionConfigurationTests(unittest.TestCase):
     def setUp(self):
         self.policy = {"app_bundle_id": "com.itorah.chavrusachat", "project": "AI_HLY.xcodeproj",

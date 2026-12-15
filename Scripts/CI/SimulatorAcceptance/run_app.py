@@ -319,21 +319,32 @@ def map_attachments(folder: Path, expected):
     """
     manifest = folder / "screenshots/manifest.json"
     data = gate.read(manifest)
+    device = gate.read(folder / "context.json")["device_udid"].replace("-", "").lower()
     result = {}
     for record in gate.nodes(data):
-        markers = [value for key, value in record.items() if key in {"testName", "testIdentifier", "testIdentifierString"} and isinstance(value, str)]
-        matches = [identity for identity in expected if any(identity in marker or marker.removesuffix("()") == identity.rsplit("/", 1)[-1] for marker in markers)]
-        if len(matches) != 1:
+        identifiers = {gate.test_identity({"nodeIdentifier": marker})
+                       for key in ("testIdentifier", "testIdentifierString", "testIdentifierURL", "testName")
+                       if isinstance(marker := record.get(key), str) and "/" in marker}
+        if len(identifiers) != 1:
+            continue
+        identity = identifiers.pop()
+        attachments = record.get("attachments")
+        if identity not in expected or not isinstance(attachments, list):
             continue
         files = []
-        for child in gate.nodes(record):
-            for value in child.values():
-                if isinstance(value, str) and value.lower().endswith((".png", ".jpg", ".jpeg")):
-                    path = gate.safe_path(folder / "screenshots", value)
-                    if path.is_file():
-                        files.append(path.relative_to(folder).as_posix())
+        for child in attachments:
+            if not isinstance(child, dict):
+                continue
+            source = child.get("deviceId")
+            if not device or not isinstance(source, str) or source.replace("-", "").lower() != device:
+                continue
+            value = child.get("exportedFileName")
+            if isinstance(value, str) and value.lower().endswith((".png", ".jpg", ".jpeg")):
+                path = gate.safe_path(folder / "screenshots", value)
+                if path.is_file():
+                    files.append(path.relative_to(folder).as_posix())
         if files:
-            result.setdefault(matches[0], []).extend(sorted(set(files)))
+            result.setdefault(identity, []).extend(sorted(set(files)))
     gate.write(folder / "case-attachments.json", result)
 
 

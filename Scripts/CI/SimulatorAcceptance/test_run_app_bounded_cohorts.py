@@ -131,7 +131,8 @@ class BoundedCohortTests(unittest.TestCase):
             (folder / "synthetic.png").write_bytes(b"\x89PNG\r\n\x1a\nSYNTHETIC")
             gate.write(folder / "manifest.json",
                        [{"testIdentifier": selector.split("/", 1)[1] + "()",
-                         "attachments": [{"fileName": "synthetic.png"}]}
+                         "attachments": [{"exportedFileName": "synthetic.png",
+                                          "deviceId": gate.read(folder.parent / "context.json")["device_udid"]}]}
                         for selector in variant["selectors"]])
         return code
 
