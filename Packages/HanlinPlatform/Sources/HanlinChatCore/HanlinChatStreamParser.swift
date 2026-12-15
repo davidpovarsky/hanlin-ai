@@ -510,16 +510,19 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         if !buffer.isEmpty {
             let delimiter = inThinkTag ? "</think>" : "<think>"
             let combined = buffer + text
-            if combined != delimiter && delimiter.hasPrefix(combined) {
+            // An adjacent Unicode scalar can share a grapheme with the final ">".
+            let delimiterBytes = delimiter.utf8
+            let combinedBytes = combined.utf8
+            if combinedBytes.count < delimiterBytes.count && delimiterBytes.starts(with: combinedBytes) {
                 buffer = combined
                 if inThinkTag { appendPendingReasoning(text, isDelimiter: true) }
                 return (nil, nil)
             }
-            if combined.hasPrefix(delimiter) {
+            if combinedBytes.starts(with: delimiterBytes) {
                 if inThinkTag {
                     reasoningResult += drainPendingReasoning(keepingDelimiter: false)
                 }
-                let end = combined.utf8.index(combined.utf8.startIndex, offsetBy: delimiter.utf8.count)
+                let end = combinedBytes.index(combinedBytes.startIndex, offsetBy: delimiterBytes.count)
                 remaining = combined[end...]
                 inThinkTag.toggle()
             } else {
@@ -534,7 +537,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
         while !remaining.isEmpty {
             let delimiter = inThinkTag ? "</think>" : "<think>"
-            if let range = remaining.range(of: delimiter) {
+            if let range = remaining.range(of: delimiter, options: .literal) {
                 if inThinkTag {
                     reasoningResult += remaining[..<range.lowerBound]
                 } else {

@@ -47,6 +47,32 @@ struct HanlinChatInlineThinkingBoundaryTests {
         }
     }
 
+    @Test(arguments: ["\u{0301}", "\u{FE0F}", "\u{200D}"])
+    func delimiterMatchingIsIndependentOfTheFollowingUnicodeScalar(_ scalar: String) throws {
+        let reasoning = scalar + "Reason"
+        let visible = scalar + "After"
+        let wireText = "Before<think>" + reasoning + "</think>" + visible
+        let partitions = [
+            [wireText],
+            ["Before<th", "ink>" + reasoning + "</th", "ink>" + visible],
+            wireText.unicodeScalars.map { String($0) },
+        ]
+        for chunks in partitions {
+            let parser = HanlinChatStreamParser()
+            var output = Output()
+            for chunk in chunks {
+                let line = try Self.line(content: chunk)
+                let event = try parser.parseLive(line: line)
+                output.append(try #require(event))
+            }
+            if let tail = parser.finishLive() { output.append(tail) }
+
+            #expect(output.content.utf8.elementsEqual(("Before" + visible).utf8))
+            #expect(output.reasoning.utf8.elementsEqual(reasoning.utf8))
+            #expect(!output.done && output.finishReasons.isEmpty)
+        }
+    }
+
     @Test func consecutiveSegmentsAndLiteralNearPrefixesKeepTheirOriginalOrder() throws {
         let parser = HanlinChatStreamParser()
         var output = Output()
