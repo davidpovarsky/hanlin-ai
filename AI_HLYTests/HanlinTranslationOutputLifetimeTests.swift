@@ -105,6 +105,25 @@ struct HanlinTranslationOutputLifetimeTests {
     }
 
     @Test
+    func clearingSelectionRetiresResultAndCannotReplaceWithPreviousText() async {
+        let context = LocalTranslationContext()
+        let session = makeProviderSession(context)
+        let gate = TranslationResultGate<String>()
+        let input = session.sourceText
+        session.translatedText = "Previous translation"
+        let work = Task { await session.translateSelection(input) { _ in try await gate.wait() } }
+        await gate.waitUntilStarted()
+        context.inputText = nil
+        session.updateSourceTextIfNeeded("")
+        #expect(session.sourceText.isEmpty && session.translatedText.isEmpty && !session.isTranslating)
+        gate.resolve(.success("Obsolete result"))
+        await work.value
+        session.finish()
+        #expect(context.finished.count == 1)
+        #expect(context.finished.first.flatMap { $0 } == nil)
+    }
+
+    @Test
     func finishingProviderSessionRetiresSuspendedResult() async {
         let context = LocalTranslationContext()
         let session = makeProviderSession(context)

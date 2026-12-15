@@ -42,7 +42,7 @@ public final class TranslationProviderSession {
 
     public var sourceText: String {
         get {
-            if let explicit = explicitSourceText, !explicit.isEmpty {
+            if let explicit = explicitSourceText {
                 return explicit
             }
             let live = context.inputText.map { String($0.characters) } ?? ""
@@ -62,7 +62,8 @@ public final class TranslationProviderSession {
     }
 
     public func updateSourceTextIfNeeded(_ text: String) {
-        guard !text.isEmpty, explicitSourceText?.utf8.elementsEqual(text.utf8) != true else { return }
+        // An empty selection also retires the previous translation and its Replace action.
+        guard explicitSourceText?.utf8.elementsEqual(text.utf8) != true else { return }
         sourceText = text
     }
 

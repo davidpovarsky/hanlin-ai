@@ -44,11 +44,8 @@ public struct TranslationProviderRootView: View {
                     }
                 }
         }
-        .onAppear {
-            session.updateSourceTextIfNeeded(currentSourceText)
-        }
-        .task(id: Data(currentSourceText.utf8)) {
-            session.updateSourceTextIfNeeded(currentSourceText)
+        .onChange(of: Data(currentSourceText.utf8), initial: true) { _, bytes in
+            session.updateSourceTextIfNeeded(String(decoding: bytes, as: UTF8.self))
         }
     }
 }
