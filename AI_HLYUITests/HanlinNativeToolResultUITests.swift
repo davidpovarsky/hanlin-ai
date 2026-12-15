@@ -100,7 +100,9 @@ final class HanlinNativeToolResultUITests: XCTestCase {
 
     private func openOriginalChat(in app: XCUIApplication) {
         let field = app.textFields["hanlin-chat-input"].firstMatch
-        let editor = app.textViews["hanlin-chat-input"].firstMatch
+        let editor = app.textViews.matching(NSPredicate(
+            format: "identifier IN %@", ["hanlin-chat-input", "hanlin-composer-surface"]
+        )).firstMatch
         if !field.exists && !editor.exists {
             let chat = app.staticTexts["Agent Acceptance Chat"].firstMatch
             XCTAssertTrue(chat.waitForExistence(timeout: 20))
@@ -121,6 +123,9 @@ final class HanlinNativeToolResultUITests: XCTestCase {
         XCTAssertEqual(matches.count, 1, "The assertion must bind the exact historical error card")
         let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
         XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+        let transcriptCards = transcript.descendants(matching: .any)
+            .matching(identifier: "hanlin-native-error-card-" + resultBlockID)
+        XCTAssertEqual(transcriptCards.count, 1, "The standalone result must appear inside the original transcript")
         reveal(card, byScrolling: transcript, in: app)
         XCTAssertTrue(card.staticTexts[resultTitle].exists)
         return card
