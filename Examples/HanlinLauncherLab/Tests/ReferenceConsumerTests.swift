@@ -63,7 +63,10 @@ struct ReferenceConsumerTests {
                 #expect(geometry.trailingInset == HanlinMorphGeometry.panelTrailingInset)
                 #expect(geometry.trailingInset > 0)
             }
-            #expect(HanlinMorphGeometry.launcherPanelGap(inputHeight: height) == 13)
+            // The 13 pt content spacing is filled by the panel material.
+            let launcherOffset = 13 + max(0, height - 52)
+            #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: height) == launcherOffset)
+            #expect(HanlinMorphGeometry.launcherPanelGap(inputHeight: height) == 0)
         }
     }
 
