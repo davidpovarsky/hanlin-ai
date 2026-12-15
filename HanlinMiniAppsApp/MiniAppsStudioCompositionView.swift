@@ -206,7 +206,7 @@ private struct MiniAppsStudioCompositionEditor: View {
                 }
                 Text(studioCompositionText("Optional properties can be added after insertion."))
                     .font(.callout).foregroundStyle(.secondary)
-                Button(studioCompositionText("Apply and save")) { editRequest = UUID() }
+                Button(studioCompositionText("Apply and save")) { editRequest = UUID(); failure = nil }
                     .disabled(isWorking || values == nil)
                     .accessibilityIdentifier("miniapps-composition-apply")
             }
