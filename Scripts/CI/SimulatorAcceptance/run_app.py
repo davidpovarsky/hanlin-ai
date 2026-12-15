@@ -517,6 +517,40 @@ def save_cohort_boundary(evidence, invocation, plan, policy, variants, record,
     return completed
 
 
+def simulator_runtime(inventory, major, requested=None, original=None):
+    if requested is not None and original is not None:
+        gate.require(requested == original, "Original simulator runtime changed")
+    target = requested if requested is not None else original
+    prefix = "com.apple.CoreSimulator.SimRuntime.iOS-"
+    choices = [runtime for runtime in inventory["runtimes"]
+               if runtime.get("isAvailable") is True
+               and runtime["identifier"].startswith(prefix)
+               and runtime["version"].split(".")[0] == str(major)
+               and (target is None or runtime["identifier"] == target)]
+    gate.require(bool(choices), f"No available iOS {major} simulator runtime matches {target or 'the coverage contract'}")
+    gate.require(target is None or len(choices) == 1, "Simulator runtime identifier is ambiguous")
+    if requested is not None:
+        gate.require(bool(choices[0].get("supportedDeviceTypes")), "Selected simulator runtime did not report compatible device types")
+    return choices[0]
+
+
+def simulator_device_type(inventory, runtime, family, reference_runtime=None):
+    supported = runtime.get("supportedDeviceTypes")
+    allowed = None if supported is None else {entry["identifier"] for entry in supported}
+    types = {entry["name"]: entry["identifier"] for entry in inventory["devicetypes"]
+             if entry["name"].startswith(family) and (allowed is None or entry["identifier"] in allowed)}
+    gate.require(bool(types), f"Runtime {runtime['identifier']} cannot run the required {family} cohort")
+    available = inventory["devices"].get(runtime["identifier"], [])
+    if reference_runtime is not None and reference_runtime != runtime["identifier"]:
+        # Change the runtime while keeping the usual device model when supported.
+        available = inventory["devices"].get(reference_runtime, []) + available
+    for device in available:
+        identifier = device.get("deviceTypeIdentifier") or types.get(device["name"])
+        if device.get("isAvailable") and device["name"].startswith(family) and identifier in types.values():
+            return identifier
+    return next(reversed(types.values()))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--derived-data", type=Path, help="Existing managed production-profile DerivedData; never a unit-host profile")
@@ -529,6 +563,7 @@ def main(argv=None):
     parser.add_argument("--managed-need-gib", type=float, help="Measured incremental build disk need for original storage admission")
     parser.add_argument("--managed-margin-gib", type=float, help="Explicit storage margin for the same admission")
     parser.add_argument("--cohort-order", help="Exact comma-separated permutation of all frozen cohort IDs; no case selection")
+    parser.add_argument("--simulator-runtime", help="Exact installed iOS runtime identifier for every cohort")
     parser.add_argument("--fail-fast-cohorts", action="store_true", help="Stop after a nonpassing cohort; remaining obligations stay NOT_RUN")
     parser.add_argument("--cohorts-per-invocation", type=int, help="Pause only after this many complete passing cohorts; exit 2 never grants release")
     parser.add_argument("--resume-cohorts", action="store_true", help="Continue an authenticated closed boundary of this exact source, inputs and products")
@@ -544,6 +579,9 @@ def main(argv=None):
     gate.require(not args.resume_cohorts or bounded, "Resuming requires an explicit finite cohort count")
     gate.require(not bounded or (1 <= args.cohorts_per_invocation <= len(variants) and args.fail_fast_cohorts),
                  "Bounded invocation requires a valid cohort count and original fail-fast behavior")
+    if not args.resume_cohorts:
+        gate.require(not any((evidence / path).exists() for path in ("toolchain.json", "cohort-execution.json")),
+                     "Refusing to overwrite previous execution evidence; use a new evidence directory")
     boundary = None
     invocation = evidence
     if bounded:
@@ -569,7 +607,13 @@ def main(argv=None):
     gate.write(probe_evidence / "toolchain.json", toolchain)
     inventory = json.loads(command(["xcrun", "simctl", "list", "-j"]))
     gate.write(probe_evidence / "simulators-before.json", inventory)
-    runtime = next(r["identifier"] for r in inventory["runtimes"] if r.get("isAvailable") and r["version"].split(".")[0] == "27" and "iOS" in r["identifier"])
+    runtime_record = simulator_runtime(inventory, policy["runtime_major"], args.simulator_runtime,
+                                       boundary["runtime_identifier"] if boundary else None)
+    runtime = runtime_record["identifier"]
+    reference_runtime = simulator_runtime(inventory, policy["runtime_major"])["identifier"]
+    families = dict.fromkeys(variant["family"] for variant in variants)
+    device_types = {family: simulator_device_type(inventory, runtime_record, family, reference_runtime)
+                    for family in families}
     wrapper, managed_plan = managed_execution(args, repo, probe_evidence)
     if managed_plan is not None:
         derived, packages, package_cache = (Path(managed_plan[k]) for k in ("derived", "sources", "packages"))
@@ -585,12 +629,13 @@ def main(argv=None):
                "cloned_source_packages": str(packages) if packages else None,
                "package_cache": str(package_cache) if package_cache else None, "common_arguments": common,
                "managed_wrapper": wrapper, "managed_plan": managed_plan,
+               "simulator_runtime": runtime, "simulator_device_types": device_types,
                "prepared_inputs": initial_inputs,
                "prepared_identity_sha256": hashlib.sha256(json.dumps(initial_inputs, sort_keys=True).encode()).hexdigest()}
     if args.resume_cohorts:
         gate.require(execution_inputs == gate.read(evidence / "execution-inputs.json")
                      and initial_inputs == gate.read(evidence / "prepared-inputs.json"),
-                     "Continuation source, prepared inputs, arguments or managed paths changed")
+                     "Continuation source, prepared inputs, arguments, simulator or managed paths changed")
         gate.require(runtime == boundary["runtime_identifier"], "Original simulator runtime changed")
         original_products = boundary["products_manifest"]
         gate.require(file_manifest(derived / "Build/Products") == original_products,
@@ -631,9 +676,7 @@ def main(argv=None):
             folder = evidence / variant["id"]
             folder.mkdir(exist_ok=False)
             family = variant["family"]
-            types = [t for t in inventory["devicetypes"] if t["name"].startswith(family)]
-            available = [d for d in inventory["devices"].get(runtime, []) if d.get("isAvailable") and d["name"].startswith(family)]
-            kind = next((d.get("deviceTypeIdentifier") or next(t["identifier"] for t in types if t["name"] == d["name"]) for d in available), types[-1]["identifier"])
+            kind = device_types[family]
             device = command(["xcrun", "simctl", "create", "Hanlin-App-Acceptance-" + variant["id"], kind, runtime])
             original_ids = {d["udid"] for items in inventory["devices"].values() for d in items}
             gate.require(device not in original_ids, "Refusing an existing/personal simulator")

@@ -61,9 +61,13 @@ class BoundedCohortTests(unittest.TestCase):
                        "source_tree": self.plan["candidate_tree"],
                        "prepared_sha256": {"synthetic-resource": "a" * 64}}
         self.runtime = "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+        self.alternate_runtime = "com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+        self.alternate_families = ("iPhone", "iPad", "iPadMini")
+        self.created_device_types = []
         self.xcode = "Xcode 27.2\nBuild version SYNTHETIC"
         self.events = []
         self.failed = False
+        self.pretest_abort = False
         self.next_device = 0
         self.verifications = 0
 
@@ -80,12 +84,23 @@ class BoundedCohortTests(unittest.TestCase):
         if argv == ["xcrun", "swift", "--version"]: return "SYNTHETIC SWIFT"
         if argv == ["sw_vers"]: return "SYNTHETIC MACOS"
         if argv == ["xcrun", "simctl", "list", "-j"]:
-            return json.dumps({"runtimes": [{"identifier": self.runtime, "version": "27.0",
-                                            "isAvailable": True}],
-                               "devicetypes": [{"name": family + " Synthetic", "identifier": family}
-                                               for family in ("iPhone", "iPad")],
-                               "devices": {self.runtime: []}})
+            return json.dumps({"runtimes": [
+                {"identifier": self.runtime, "version": "27.0", "isAvailable": True},
+                {"identifier": self.alternate_runtime, "version": "27.2", "isAvailable": True,
+                 "supportedDeviceTypes": [{"identifier": family} for family in self.alternate_families]}],
+                "devicetypes": [{"name": "iPhone Synthetic", "identifier": "iPhone"},
+                                {"name": "iPad Synthetic", "identifier": "iPad"},
+                                {"name": "iPad Mini Synthetic", "identifier": "iPadMini"}],
+                "devices": {
+                    self.runtime: [
+                        {"name": "iPad Synthetic", "deviceTypeIdentifier": "iPad", "isAvailable": True,
+                         "udid": "00000000-0000-4000-8000-500000000001"}],
+                    self.alternate_runtime: [
+                        {"name": "iPad Mini Synthetic", "deviceTypeIdentifier": "iPadMini", "isAvailable": True,
+                         "udid": "00000000-0000-4000-8000-500000000002"}]
+                }})
         if argv[:3] == ["xcrun", "simctl", "create"]:
+            self.created_device_types.append(tuple(argv[-2:]))
             self.next_device += 1
             return f"00000000-0000-4000-8000-{self.next_device:012d}"
         self.fail("Unexpected external command: " + repr(argv))
@@ -99,7 +114,7 @@ class BoundedCohortTests(unittest.TestCase):
         self.events.append(list(argv))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("SYNTHETIC CONTROLLER FIXTURE ONLY\n")
-        code = 65 if "test-without-building" in argv and self.failed else 0
+        code = 65 if "test-without-building" in argv and (self.failed or self.pretest_abort) else 0
         gate.write(path.with_suffix(path.suffix + ".process.json"), self.receipt(code))
         if "build-for-testing" in argv or "test-without-building" in argv:
             result = Path(argv[argv.index("-resultBundlePath") + 1])
@@ -108,6 +123,9 @@ class BoundedCohortTests(unittest.TestCase):
         if argv[:4] == ["xcrun", "xcresulttool", "export", "attachments"]:
             folder = Path(argv[argv.index("--output-path") + 1])
             folder.mkdir()
+            if self.pretest_abort:
+                gate.write(folder / "manifest.json", [])
+                return code
             variant = next(v for v in self.plan["variants"] if v["id"] == folder.parent.name)
             (folder / "synthetic.png").write_bytes(b"\x89PNG\r\n\x1a\nSYNTHETIC")
             gate.write(folder / "manifest.json",
@@ -121,12 +139,18 @@ class BoundedCohortTests(unittest.TestCase):
         folder = Path(argv[argv.index("--path") + 1]).parent
         variant = next(v for v in self.plan["variants"] if v["id"] == folder.name)
         context = gate.read(folder / "context.json")
-        json.dump({"devices": [{"osVersion": "27.0", "modelName": variant["family"] + " Synthetic",
-                               "deviceId": context["device_udid"]}],
-                   "testNodes": [{"nodeType": "Test Case", "nodeIdentifier": selector.split("/", 1)[1],
-                                  "result": "Failed" if self.failed and i == 0 else "Passed"}
-                                 for i, selector in enumerate(variant["selectors"])]},
-                  kwargs["stdout"])
+        version = "27.2" if context["runtime_identifier"] == self.alternate_runtime else "27.0"
+        if self.pretest_abort:
+            nodes = [{"nodeType": "Test Suite", "name": "System Failures", "result": "Failed", "children": [
+                {"nodeType": "Test Case", "nodeIdentifier": "AI_HLYUITests-Runner (123) encountered an error",
+                 "result": "Failed", "children": [
+                     {"nodeType": "Failure Message", "name": "Test crashed with signal abrt while preparing to run tests."}]}]}]
+        else:
+            nodes = [{"nodeType": "Test Case", "nodeIdentifier": selector.split("/", 1)[1],
+                      "result": "Failed" if self.failed and i == 0 else "Passed"}
+                     for i, selector in enumerate(variant["selectors"])]
+        json.dump({"devices": [{"osVersion": version, "modelName": variant["family"] + " Synthetic",
+                               "deviceId": context["device_udid"]}], "testNodes": nodes}, kwargs["stdout"])
         return subprocess.CompletedProcess(argv, 0)
 
     def recording(self, device, folder):
@@ -143,7 +167,7 @@ class BoundedCohortTests(unittest.TestCase):
                 gate.write(folder / "screen-recording.json", record)
         return SyntheticRecording()
 
-    def invoke(self, *, resume=False, limit=1, closed_parent=True):
+    def invoke(self, *, resume=False, limit=1, closed_parent=True, runtime=None):
         original_verify = gate.verify
         def verify(*args):
             self.verifications += 1
@@ -169,6 +193,8 @@ class BoundedCohortTests(unittest.TestCase):
             args = ["--derived-data", str(self.derived), "--fail-fast-cohorts",
                     "--cohorts-per-invocation", str(limit)]
             if resume: args.append("--resume-cohorts")
+            if runtime is not None:
+                args.extend(["--simulator-runtime", runtime])
             return run_app.main(args)
 
     def first_boundary(self):
@@ -202,6 +228,52 @@ class BoundedCohortTests(unittest.TestCase):
         with self.assertRaisesRegex(gate.GateError, "active, failed or incomplete"):
             self.invoke(resume=True)
         self.assertEqual(sum("test-without-building" in args for args in self.events), 1)
+
+    def test_explicit_runtime_creates_fresh_devices_and_is_retained_across_resume(self):
+        self.assertEqual(self.invoke(runtime=self.alternate_runtime), 2)
+        inputs = gate.read(self.evidence / "execution-inputs.json")
+        self.assertEqual(inputs["simulator_runtime"], self.alternate_runtime)
+        self.assertEqual(inputs["simulator_device_types"]["iPad"], "iPad")
+        self.assertEqual(self.invoke(resume=True), 2)
+        self.assertEqual(self.created_device_types,
+                         [("iPhone", self.alternate_runtime), ("iPhone", self.alternate_runtime)])
+        for cohort in ("iPhone-en", "iPhone-he"):
+            folder = self.evidence / cohort
+            self.assertEqual(gate.read(folder / "context.json")["runtime_identifier"], self.alternate_runtime)
+            self.assertTrue(gate.read(folder / "device-creation.json")["created_by_this_run"])
+
+    def test_explicit_runtime_cannot_switch_a_resumed_run(self):
+        self.first_boundary()
+        with self.assertRaisesRegex(gate.GateError, "Original simulator runtime changed"):
+            self.invoke(resume=True, runtime=self.alternate_runtime)
+        self.assertEqual(self.created_device_types, [("iPhone", self.runtime)])
+
+    def test_missing_or_incompatible_runtime_fails_before_build_or_device_creation(self):
+        inventory = json.loads(self.command(["xcrun", "simctl", "list", "-j"]))
+        with self.assertRaisesRegex(gate.GateError, "No available iOS 27 simulator runtime"):
+            run_app.simulator_runtime(inventory, 27, requested="")
+        with self.assertRaisesRegex(gate.GateError, "No available iOS 27 simulator runtime"):
+            self.invoke(runtime="com.apple.CoreSimulator.SimRuntime.iOS-28-0")
+        self.assertFalse(self.events)
+        self.assertFalse(self.created_device_types)
+
+    def test_single_family_runtime_cannot_start_a_full_coverage_run(self):
+        self.alternate_families = ("iPhone",)
+        with self.assertRaisesRegex(gate.GateError, "cannot run the required iPad cohort"):
+            self.invoke(runtime=self.alternate_runtime)
+        self.assertFalse(self.events)
+        self.assertFalse(self.created_device_types)
+
+    def test_recovery_keeps_existing_pretest_abort_evidence_untouched(self):
+        self.pretest_abort = True
+        with self.assertRaises(gate.GateError):
+            self.invoke()
+        self.assertEqual(gate.read(self.evidence / "summary.json")["counts"]["EXECUTED_PASS"], 0)
+        before = {str(path): path.read_bytes() for path in self.evidence.rglob("*") if path.is_file()}
+        with self.assertRaisesRegex(gate.GateError, "new evidence directory"):
+            self.invoke(runtime=self.alternate_runtime)
+        self.assertEqual(before, {str(path): path.read_bytes() for path in self.evidence.rglob("*") if path.is_file()})
+        self.assertEqual(self.created_device_types, [("iPhone", self.runtime)])
 
     def test_changed_product_bytes_reject_continuation_before_another_test(self):
         self.first_boundary()
