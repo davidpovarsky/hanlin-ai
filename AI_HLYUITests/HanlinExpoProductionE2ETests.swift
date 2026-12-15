@@ -208,7 +208,7 @@ final class HanlinExpoProductionE2ETests: XCTestCase {
         add.tap()
         let done = springboard.buttons["Done"].firstMatch
         if done.waitForExistence(timeout: 5) { done.tap() }
-        let unconfigured = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Choose a widget instance'")).firstMatch
+        let unconfigured = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Set Up Widget'")).firstMatch
         XCTAssertTrue(unconfigured.waitForExistence(timeout: 20), "New native widget did not show its configuration placeholder")
         unconfigured.press(forDuration: 2)
         let editWidget = springboard.buttons["Edit Widget"].firstMatch
