@@ -143,6 +143,10 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                         "isAccessibilityCategory": editor.traitCollection.preferredContentSizeCategory.isAccessibilityCategory,
                         "adjustsFont": editor.adjustsFontForContentSizeCategory,
                         "firstResponder": editor.isFirstResponder,
+                        "nativeInteractionEnabled": editor.isUserInteractionEnabled,
+                        "nativeEditable": editor.isEditable,
+                        "nativeAccessibilityElement": editor.isAccessibilityElement,
+                        "nativeAccessibilityElementsHidden": editor.accessibilityElementsHidden,
                         "allSelected": editor.selectedRange.location == 0 && editor.selectedRange.length > 0
                             && editor.selectedRange.length == editor.textStorage.length,
                         "scrollEnabled": editor.isScrollEnabled,
@@ -150,6 +154,22 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                         "insetTop": Double(editor.textContainerInset.top),
                         "insetBottom": Double(editor.textContainerInset.bottom)
                     ]
+                    var ancestor = editor.superview
+                    var depth = 1
+                    var ancestorGates = [[String: Any]]()
+                    while let current = ancestor, depth <= 64 {
+                        if !current.isUserInteractionEnabled || current.accessibilityElementsHidden {
+                            ancestorGates.append([
+                                "depth": depth,
+                                "type": String(describing: type(of: current)),
+                                "interactionEnabled": current.isUserInteractionEnabled,
+                                "accessibilityElementsHidden": current.accessibilityElementsHidden
+                            ])
+                        }
+                        ancestor = current.superview
+                        depth += 1
+                    }
+                    fields["ancestorGates"] = ancestorGates
                     if let layout = HanlinDynamicTypeAcceptanceProbe.composerLayout(for: editor) {
                         fields["composerLayout"] = layout
                         fields["composerLayoutObservationPhase"] = "last-attached-render-inputs"

@@ -522,6 +522,9 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+        // XCTest may time out in another case before sealing its result bundle.
+        // Keep the same text-free UIKit readback in the runner log.
+        FileHandle.standardError.write(Data("HANLIN_DYNAMIC_TYPE_READBACK \(value)\n".utf8))
     }
 
     private func capture(_ name: String, isLandscape: Bool? = nil) {
