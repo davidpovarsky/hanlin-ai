@@ -115,6 +115,9 @@ public enum LoadSkillTool {
         let instructions = await catalog.loadInstructions(for: descriptor)
         do { try session.requireCurrentCapabilitySkill(descriptor.id) }
         catch { return "Error: The original Skill selection is no longer current." }
+        guard catalog.resolve(id: descriptor.id) != nil, store.isSkillEnabled(id: descriptor.id) else {
+            return "Error: This Skill is disabled for model invocation or its declared requirements are not available. Review it in Skill Center."
+        }
         session.recordSkillLoaded(
             id: descriptor.id,
             instructionText: instructions,
