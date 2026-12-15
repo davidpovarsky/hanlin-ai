@@ -143,6 +143,8 @@ KEYS += ('Tool Mode', 'Off', 'App Defaults', 'Selected Only')
 # Temporary Ask storage uses the original canonical host-localized table.
 KEYS += ('Conversation Storage', 'Saved Conversation', 'Temporary Conversation', 'Temporary conversations stay in memory while Hanlin is running. Reuse their ID with Temporary Conversation. Finish closes them.')
 
+KEYS += ("Widget parameter",)
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}
