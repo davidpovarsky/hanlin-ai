@@ -1,0 +1,79 @@
+{
+  "schema": "HANLIN_INSTALLED_PRESENTATION_DECLARED_RISK_AUTHOR_V1",
+  "author": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "PRIVATE_SOURCE_ONLY_NOT_ADOPTED_NOT_EXECUTED",
+  "source": {
+    "git": "50ba385cfbdc1dcbc8ef2b73cbe3e0e7f5c7e5dc",
+    "bytes": 49188,
+    "sha256": "a0648ca6ef0bd7dd2e5a60321c3ca29d8c03351de16c1e19b63e629de1d2c864"
+  },
+  "members": [
+    {
+      "role": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalogEntry.swift",
+      "git": "75b0203cb2112d784678ed33b3fea8ef09d4705b",
+      "bytes": 2884,
+      "sha256": "c70a1d1aa162e6e338748e487d5f06a0b80d03b72c2946775fc618f59dfe581d",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "AI_HLY/Downstream/CanonicalAdapters/NativeToolCanonicalShadowAdapter.swift",
+      "git": "0b80a766d62ee3a7bf3ae129a384bc510ca1838c",
+      "bytes": 5255,
+      "sha256": "f84064ec1fc8ba8562adfc4c28909e4695e181b6cf9120efcfac31dd465759ad",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "AI_HLYTests/CanonicalToolAuthorityTests.swift",
+      "git": "c72fa93e81d6fb288861f7d8695a10529d50a3f5",
+      "bytes": 22981,
+      "sha256": "d50a384e575fe658912136cfe4aa4ff73a9d5dcf47a72c99068ae0e14c0d6908",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "mechanics",
+      "git": "1a19c9372f44a7d9522c3c728dcac8dd548fde0c",
+      "bytes": 187088,
+      "sha256": "e8ab13dbc11b4e6d44cc9867666644390ceda131e9ad203a3dfe0bda6abfcb92",
+      "wholeReadbackExact": true
+    },
+    {
+      "role": "SOURCE",
+      "git": "50ba385cfbdc1dcbc8ef2b73cbe3e0e7f5c7e5dc",
+      "bytes": 49188,
+      "sha256": "a0648ca6ef0bd7dd2e5a60321c3ca29d8c03351de16c1e19b63e629de1d2c864",
+      "wholeReadbackExact": true
+    }
+  ],
+  "payloadCount": 5,
+  "payloadBytes": 267396,
+  "scope": "Exactly three proposed file postimages: optional declaredRisk with nil default, one canonical shadow expression and one additive existing-fixture method. Complete mechanics includes strict forward/reverse patches and all seven tree pairs. Generic UI producer remains pending exact Main B source-body binding; no callable is fabricated.",
+  "basis": {
+    "commit": "075a8eea64fb25a00577c46eac56accbdd831eb7",
+    "tree": "dd360c232f624546a47b6a6d534ec971dd3ef37d",
+    "computedOnlyRoot": "cdec8e999ac7a6aedbe0db2bc60d746803c4e8ea"
+  },
+  "mechanics": {
+    "groups": 5,
+    "hunks": 5,
+    "added": 46,
+    "removed": 2
+  },
+  "validation": {
+    "allWholeReadbacksExact": true,
+    "sourceComparisonAndCanonicalHashOnly": true,
+    "syntax": "NOT_RUN",
+    "fixture": "NOT_RUN",
+    "native": "NOT_RUN",
+    "refMutation": false,
+    "host": false
+  },
+  "ownership": {
+    "MainAndCoreGenericAdvance": "Root relayed explicit Main52a869/Core908d authorization under Core6704; no renewed survey",
+    "MainB": "Sole owner of private presenter/NativeAppModule/scene callable; not edited here",
+    "localPeers": "Exact scoped NONE, no semantic/whole-file grant",
+    "independentSourcePeer": "PENDING_ROOT_ASSIGNMENT"
+  },
+  "inverse": "Every full postimage reverses to its declared original using mechanics; computed trees are not repository commits.",
+  "priorStage14Review": "29d4b9fdc1e5964a4275600983d9fc42e16397db remains independent and grants no execution or adoption credit to this proposal."
+}

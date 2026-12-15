@@ -1,0 +1,149 @@
+{
+  "schema": "ROOT_INSTALLED_PRESENTATION_DECLARED_RISK_INTAKE_REVIEW_V1",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "atUTC": "2026-12-14 19:17:28 UTC",
+  "classification": "SOURCE_REVIEW_CLEAR_RUNTIME_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "basis": {
+    "at": {
+      "current_time": "2026-12-14 19:12:44 UTC"
+    },
+    "checks": [
+      {
+        "path": "AI_HLY/NativeAgentExtensions/ToolCatalog/NativeToolCatalogEntry.swift",
+        "before": {
+          "git": "11337d484768eb70e3b0f994fb583e2964f6836f",
+          "bytes": 2669,
+          "sha256": "b5456dcff293ea173d07420646f4283fe06e49c9760eac0dce09a060ba5c1022"
+        },
+        "after": {
+          "git": "75b0203cb2112d784678ed33b3fea8ef09d4705b",
+          "bytes": 2884,
+          "sha256": "c70a1d1aa162e6e338748e487d5f06a0b80d03b72c2946775fc618f59dfe581d"
+        },
+        "forwardExact": true,
+        "reverseExact": true,
+        "hunks": 3,
+        "added": 5,
+        "removed": 1
+      },
+      {
+        "path": "AI_HLY/Downstream/CanonicalAdapters/NativeToolCanonicalShadowAdapter.swift",
+        "before": {
+          "git": "9f606a3ad58efb416f0ee05b4a4b8cdd47df75e6",
+          "bytes": 5231,
+          "sha256": "487564c0f146295cb67d40f68360c90a0b7fffad26710d8bbca72b326d40c624"
+        },
+        "after": {
+          "git": "0b80a766d62ee3a7bf3ae129a384bc510ca1838c",
+          "bytes": 5255,
+          "sha256": "f84064ec1fc8ba8562adfc4c28909e4695e181b6cf9120efcfac31dd465759ad"
+        },
+        "forwardExact": true,
+        "reverseExact": true,
+        "hunks": 1,
+        "added": 1,
+        "removed": 1
+      },
+      {
+        "path": "AI_HLYTests/CanonicalToolAuthorityTests.swift",
+        "before": {
+          "git": "ebefd047a23c7553597a45e9b197e2cd229731e4",
+          "bytes": 20802,
+          "sha256": "2a54a4764eea2dd9c1c8d6580a22171309b28b8a23b1fc204fca5f5439915acf"
+        },
+        "after": {
+          "git": "c72fa93e81d6fb288861f7d8695a10529d50a3f5",
+          "bytes": 22981,
+          "sha256": "d50a384e575fe658912136cfe4aa4ff73a9d5dcf47a72c99068ae0e14c0d6908"
+        },
+        "forwardExact": true,
+        "reverseExact": true,
+        "hunks": 1,
+        "added": 40,
+        "removed": 0
+      }
+    ],
+    "currentHead": "6bc467df9a86dbaea43845974c25e1402700e9c7",
+    "currentRoot": "7d1cf7b993c466cd794f532a6e9571717a5f7c64",
+    "allSixCurrentTreeIdentitiesExact": true,
+    "currentOpenUIWorkflowAndEvidencePreserved": true,
+    "fixtureRuntime": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "packet": {
+    "source": {
+      "git": "50ba385cfbdc1dcbc8ef2b73cbe3e0e7f5c7e5dc",
+      "bytes": 49188,
+      "sha256": "a0648ca6ef0bd7dd2e5a60321c3ca29d8c03351de16c1e19b63e629de1d2c864"
+    },
+    "author": {
+      "git": "fad1f8c0b233b538de2a763a4040f2c9ca179693",
+      "bytes": 3304,
+      "sha256": "35cc73b92e7ba66650f9b3ce0f41a556b413fc1ae42d2e153ecdb121e11da79c"
+    },
+    "mechanics": {
+      "git": "1a19c9372f44a7d9522c3c728dcac8dd548fde0c",
+      "bytes": 187088,
+      "sha256": "e8ab13dbc11b4e6d44cc9867666644390ceda131e9ad203a3dfe0bda6abfcb92"
+    },
+    "independentPeer": {
+      "git": "800eb8a8befdd35ad3744b3e49085268abdb3167",
+      "bytes": 39056,
+      "sha256": "77fe55c81f2255d26c024a7456f38736f4075466166e31294e77a0fad8f05062"
+    },
+    "peerVerdict": "CLEAR_SOURCE_ONLY_NO_CORRECTION_REQUIRED"
+  },
+  "decision": {
+    "reason": "Original installed actions can declare six HanlinRiskLevel values; the existing NativeToolCatalogEntry only conveyed the legacy isSensitive bool. Preserve original declared risk through the existing canonical adapter before adding the original request-scoped installed action projection.",
+    "changes": "Optional HanlinRiskLevel declaredRisk with trailing nil initializer default; one original canonical shadow expression; one additive fixture method.",
+    "legacy": "All callers omitting declaredRisk evaluate the exact old sensitiveRead/read expression. NativeToolCatalogEntry remains Identifiable/Hashable and is not Codable. Existing canonical descriptor serialization, revision algorithm and consent/write policy are not changed.",
+    "reuse": "Original NativeToolCatalogEntry, NativeToolCanonicalShadowAdapter, HanlinCanonicalToolAuthority and CanonicalToolAuthorityTests only. No registry, engine, store, UI presenter, module, scene or execution path is introduced.",
+    "policy": "The original hostManagedMutation policy is unchanged. A low risk declaration does not imply read-only effects or prove an action ran. Existing output-schema and Native UI credential checks remain.",
+    "privateBoundary": "This public prerequisite contains no private Main B callable body or derivative. The installed module/context/scene production binding is a separate pending dependency."
+  },
+  "fixture": {
+    "beforeTestAttributes": 11,
+    "afterTestAttributes": 12,
+    "beforeExpectSites": 68,
+    "afterExpectSites": 76,
+    "allOriginalBytesPreserved": true,
+    "expectedMatrix": "Two legacy sensitive values x all six existing risk values; same logical ID and model schema; equal effective risk preserves revision and differing risk changes it.",
+    "testsExecuted": false
+  },
+  "ownership": {
+    "core": {
+      "git": "6704f200ea732b75049f1f9864a8f953ba8af4cb",
+      "bytes": 7270,
+      "sha256": "24102ed893a7bd988f552e340f13da980067d9b2eca44105a57259da199d5bd0"
+    },
+    "coreMessage": "msg-d956a898e6184280bf43f1d701aecda9",
+    "newOwnerHandoff": {
+      "source": "Root's authenticated owner relay in this lane; complete private B source remains requested by Root",
+      "main": "msg-52a869962875420e96dfd6b8500f2e5e",
+      "core": "msg-908d0f71727c4e2e8215982ad671c9e0",
+      "authority": "Advance the original thin adapter under Core6704/d956; no renewed ownership survey. B retains private presenter/NativeAppModule and actual scene callbacks."
+    }
+  },
+  "publicationPlan": {
+    "isolatedBranch": "feature/installed-presentation-risk-20261214-3be487f3",
+    "baseBranch": "fix/expo-resource-output-20261214-3be487f3",
+    "baseHead": "6bc467df9a86dbaea43845974c25e1402700e9c7",
+    "baseRoot": "7d1cf7b993c466cd794f532a6e9571717a5f7c64",
+    "sourceFiles": 3,
+    "preserveOriginalBaseRef": true,
+    "preserveWorkflow": "4d7ac696e15def632d82c81a18a543b29861e5a6",
+    "preserveAllExistingEvidenceEntries": 37,
+    "merged": false
+  },
+  "acceptance": {
+    "strictWholeForwardReverse": "PASS_SOURCE_COMPARISON",
+    "sixCurrentSubtreeIdentities": "PASS_SOURCE_COMPARISON",
+    "compile": "NOT_RUN",
+    "fixture": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "productionBinding": "NOT_SUPPLIED_BY_THIS_PR",
+    "release": "NOT_RUN"
+  }
+}

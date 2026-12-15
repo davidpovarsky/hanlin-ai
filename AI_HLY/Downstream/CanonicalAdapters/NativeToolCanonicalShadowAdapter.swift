@@ -118,7 +118,7 @@ enum NativeToolCanonicalShadowAdapter {
       inputSchema: document,
       outputSchema: entry.outputSchema,
       capabilities: try entry.requiredCapabilities.map { try HanlinCapabilityID(validating: $0) },
-      risk: entry.isSensitive ? .sensitiveRead : .read,
+      risk: entry.declaredRisk ?? (entry.isSensitive ? .sensitiveRead : .read),
       presentation: .init(
         compactStyle: .automatic,
         executionPresentation: entry.presentationProfile.resolvedExecutionPresentation,

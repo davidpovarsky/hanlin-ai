@@ -29,6 +29,8 @@ struct NativeToolCatalogEntry: Identifiable, Hashable {
     var outputSchema: HanlinJSONSchemaDocument?
     /// Describes an installed host component; this is not permission or a UI result.
     var nativeUI: HanlinHostNativeUIComponent?
+    /// Exact risk declared by the original action owner; nil retains legacy projection.
+    var declaredRisk: HanlinRiskLevel?
 
     init(
         name: String,
@@ -48,7 +50,8 @@ struct NativeToolCatalogEntry: Identifiable, Hashable {
         presentationProfile: ToolPresentationProfile,
         composerConfiguration: HanlinComposerConfiguration? = nil,
         outputSchema: HanlinJSONSchemaDocument? = nil,
-        nativeUI: HanlinHostNativeUIComponent? = nil
+        nativeUI: HanlinHostNativeUIComponent? = nil,
+        declaredRisk: HanlinRiskLevel? = nil
     ) {
         self.name = name
         self.title = title
@@ -70,5 +73,6 @@ struct NativeToolCatalogEntry: Identifiable, Hashable {
         self.composerConfiguration = composerConfiguration
         self.outputSchema = outputSchema
         self.nativeUI = nativeUI
+        self.declaredRisk = declaredRisk
     }
 }

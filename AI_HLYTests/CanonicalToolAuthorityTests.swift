@@ -485,6 +485,46 @@ struct CanonicalToolAuthorityTests {
     }
 
     @MainActor
+    @Test("Declared native action risk survives canonical projection and revision")
+    func declaredNativeRiskPreservesLegacyDefaultsAndCatalogIdentity() throws {
+        let original = nativeSource(name: "declared_native_risk")
+        for sensitive in [false, true] {
+            var legacyEntry = original.entry
+            legacyEntry.isSensitive = sensitive
+            #expect(legacyEntry.declaredRisk == nil)
+            let legacy = try HanlinCanonicalToolAuthority.build(
+                nativeSources: [.init(entry: legacyEntry,
+                    canonicalSchema: original.canonicalSchema, modelSchema: original.modelSchema)],
+                mcpTools: []
+            )
+            let legacyRisk: HanlinRiskLevel = sensitive ? .sensitiveRead : .read
+            #expect(legacy.catalog.entries.first?.descriptor.risk == legacyRisk)
+            for risk in HanlinRiskLevel.allCases {
+                let entry = NativeToolCatalogEntry(
+                    name: legacyEntry.name, title: legacyEntry.title, summary: legacyEntry.summary,
+                    isSensitive: sensitive, presentationProfile: legacyEntry.presentationProfile,
+                    declaredRisk: risk
+                )
+                let declared = try HanlinCanonicalToolAuthority.build(
+                    nativeSources: [.init(entry: entry,
+                        canonicalSchema: original.canonicalSchema, modelSchema: original.modelSchema)],
+                    mcpTools: []
+                )
+                #expect(declared.catalog.entries.first?.descriptor.risk == risk)
+                #expect(declared.catalog.entries.first?.descriptor.logicalID
+                    == legacy.catalog.entries.first?.descriptor.logicalID)
+                #expect(declared.modelSchemas.count == 1)
+                #expect(try canonicalJSON(declared.modelSchemas[0]) == canonicalJSON(legacy.modelSchemas[0]))
+                if risk == legacyRisk {
+                    #expect(declared.catalog.revision == legacy.catalog.revision)
+                } else {
+                    #expect(declared.catalog.revision != legacy.catalog.revision)
+                }
+            }
+        }
+    }
+
+    @MainActor
     private func nativeSource(
         name: String,
         preferredAlias: String? = nil

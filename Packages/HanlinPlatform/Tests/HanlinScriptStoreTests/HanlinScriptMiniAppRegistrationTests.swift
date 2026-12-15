@@ -894,6 +894,64 @@ struct HanlinScriptMiniAppRegistrationTests {
         }
     }
 
+    @Test("Declared action risk survives manifest decoding, registration and the original catalog",
+          arguments: [HanlinRuntimeProfile.scriptingJSC, .hanlinExpo, .hanlinNativeScript])
+    func preparedActionRiskRemainsExact(runtime: HanlinRuntimeProfile) async throws {
+        let risks: [HanlinRiskLevel] = [.passive, .read, .sensitiveRead, .write, .destructive, .privileged]
+        let declarations: [HanlinJSONValue] = risks.enumerated().map { index, risk in
+            .object(["id": .string("riskAction\(index)"), "risk": .string(risk.rawValue),
+                     "handler": .string("bundle.js"), "capability": .string("inter-app.share")])
+        } + [.object(["id": .string("legacyAction"), "handler": .string("bundle.js"),
+                      "capability": .string("inter-app.share")])]
+        let original = try preparedActionSnapshot(entrypoints: [], runtime: runtime, actions: declarations)
+        let manifest = try #require(original.manifest)
+        let restoredManifest = try JSONDecoder().decode(
+            HanlinScriptingManifest.self, from: JSONEncoder().encode(manifest))
+        #expect(restoredManifest.unknownFields == manifest.unknownFields)
+        let snapshot = HanlinStoredPackageSnapshot(
+            record: original.record, entrypoints: original.entrypoints, enabled: true,
+            availableGenerations: [1], grantedCapabilities: original.grantedCapabilities,
+            manifest: restoredManifest)
+        let descriptor = try snapshot.appDescriptor()
+        let catalog = HanlinCanonicalMiniAppCatalog(
+            discovery: HanlinScriptPackageDiscovery(snapshots: [snapshot]))
+        let items = try await catalog.items()
+        let catalogItem = try #require(items.first)
+        #expect(items.count == 1)
+        let restored = try HanlinAppDescriptor.decodeAndValidate(descriptor.canonicalJSONData())
+        let expectedIDs = risks.indices.map { "riskAction\($0)" } + ["legacyAction"]
+        for actions in [descriptor.actions, catalogItem.descriptor.actions, restored.actions] {
+            #expect(actions.map(\.id.rawValue) == expectedIDs)
+            #expect(actions.map(\.risk) == risks + [.read])
+            #expect(actions.allSatisfy { $0.handler == "bundle.js" })
+            #expect(actions.allSatisfy { $0.capabilities == original.grantedCapabilities })
+        }
+    }
+
+    @Test("A present malformed action risk fails registration and cannot enter the catalog",
+          arguments: ["null", "true", "1", "[]", "{}", #""unknown""#, #""READ""#, #"" read ""#])
+    func malformedPreparedActionRiskIsRejected(json: String) async throws {
+        let value = try HanlinJSONValue.decodeCanonicalJSON(Data(json.utf8))
+        let snapshot = try preparedActionSnapshot(entrypoints: [], actions: [
+            .object(["id": .string("validAction"), "risk": .string("read")]),
+            .object(["id": .string("invalidAction"), "risk": value])
+        ])
+        do {
+            _ = try snapshot.appDescriptor()
+            Issue.record("A present malformed risk must fail the original registration")
+        } catch HanlinContractError.invalidSchema {
+            // The original manifest contract rejects the declaration.
+        }
+        let catalog = HanlinCanonicalMiniAppCatalog(
+            discovery: HanlinScriptPackageDiscovery(snapshots: [snapshot]))
+        do {
+            _ = try await catalog.items()
+            Issue.record("An invalid action must not publish a partially accepted catalog row")
+        } catch HanlinContractError.invalidSchema {
+            // Discovery must preserve the registration failure.
+        }
+    }
+
     private func preparedActionSnapshot(
         entrypoints: [HanlinPackageEntrypointDescriptor],
         runtime: HanlinRuntimeProfile = .hanlinExpo,
