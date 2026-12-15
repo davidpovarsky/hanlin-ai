@@ -232,3 +232,5 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 Made with ❤️ by the Hylic.AI team
 
 </div>
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
