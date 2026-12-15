@@ -26,6 +26,11 @@ struct HanlinComposerCapabilityIntegrationTests {
         let profiles = try rows.compactMap { try $0.agentProfileSnapshot() }
         let expected = HanlinAgentAssistantToolExports.descriptors(profiles: profiles)
         let catalog = HanlinComposerCapabilities.catalog(agentModels: rows)
+        let legacyOrder = (HanlinComposerCapabilities.catalog() + expected).sorted {
+            let order = $0.title.localizedStandardCompare($1.title)
+            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+        }
+        #expect(catalog == legacyOrder, "Combining all live capabilities must retain the original order and metadata")
         #expect(Set(expected.map(\.id)).isSubset(of: Set(catalog.map(\.id))))
         for descriptor in expected {
             #expect(catalog.first { $0.id == descriptor.id } == descriptor,

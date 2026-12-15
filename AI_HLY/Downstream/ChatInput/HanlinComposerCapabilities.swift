@@ -74,6 +74,11 @@ enum HanlinComposerCapabilities {
     }
 
     static func catalog() -> [HanlinComposerCapabilityDescriptor] {
+        sortedCatalog(hostEntries())
+    }
+
+    // Build from live declarations each time, but sort only the final combined list.
+    private static func hostEntries() -> [HanlinComposerCapabilityDescriptor] {
         var result = toolCatalog()
         for group in NativeToolCatalog.shared.settingsGroups() {
             result.append(.init(reference: .init(kind: .miniApp, sourceID: group.id, capabilityID: "assistantTools"),
@@ -82,7 +87,7 @@ enum HanlinComposerCapabilities {
                 configuration: group.toolEntries.compactMap(\.composerConfiguration).first))
         }
         result += HanlinMiniAppAssistantToolExports.descriptors()
-        result += assistantCatalog()
+        result += assistantEntries()
         #if DEBUG || HANLIN_TESTING
         if ProcessInfo.processInfo.environment["HANLIN_COMPOSER_CAPABILITY_UI_FIXTURES"] == "1" {
             // UI-only data for real control gestures. No executor, network call,
@@ -103,10 +108,7 @@ enum HanlinComposerCapabilities {
                 ])))
         }
         #endif
-        return result.sorted {
-            let order = $0.title.localizedStandardCompare($1.title)
-            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
-        }
+        return result
     }
 
     /// The mounted composer reads the original live host rows. Agent and
@@ -116,10 +118,7 @@ enum HanlinComposerCapabilities {
         let profiles = agentModels.filter {
             $0.identity == "agent" && !$0.isDeleted && $0.modelContext != nil
         }.compactMap { try? $0.agentProfileSnapshot() }
-        return (catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)).sorted {
-            let order = $0.title.localizedStandardCompare($1.title)
-            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
-        }
+        return sortedCatalog(hostEntries() + HanlinAgentAssistantToolExports.descriptors(profiles: profiles))
     }
 
     /// Resolve admission from this application's live store, using the same
@@ -148,15 +147,26 @@ enum HanlinComposerCapabilities {
         }
     }
 
+    private static func sortedCatalog(_ result: [HanlinComposerCapabilityDescriptor]) -> [HanlinComposerCapabilityDescriptor] {
+        return result.sorted {
+            let order = $0.title.localizedStandardCompare($1.title)
+            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+        }
+    }
+
     /// Original Skills and MCP metadata; no runtime or tool is started here.
     static func assistantCatalog() -> [HanlinComposerCapabilityDescriptor] {
+        sortedCatalog(assistantEntries())
+    }
+
+    private static func assistantEntries() -> [HanlinComposerCapabilityDescriptor] {
         var result: [HanlinComposerCapabilityDescriptor] = []
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
         let skills = HanlinSkillCatalog.shared
         for skill in skills.allSkills() where SkillStore.shared.isSkillEnabled(id: skill.id) {
             // A changed installed skill must be reselected instead of silently
             // replacing the instructions the user chose for an unsent draft.
-            let encoder = JSONEncoder()
-            encoder.outputFormatting = [.sortedKeys]
             var bytes = (try? encoder.encode(skill)) ?? Data(skill.id.rawValue.utf8)
             if let document = skills.markdownDocument(for: skill.id) { bytes.append(document.originalSource) }
             let revision = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
@@ -173,10 +183,7 @@ enum HanlinComposerCapabilities {
                     presentationIcons: mcp.presentationIcons(for: server.id)))
             }
         }
-        return result.sorted {
-            let order = $0.title.localizedStandardCompare($1.title)
-            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
-        }
+        return result
     }
 
     /// Validate the value snapshot against current declarations, before admitting
