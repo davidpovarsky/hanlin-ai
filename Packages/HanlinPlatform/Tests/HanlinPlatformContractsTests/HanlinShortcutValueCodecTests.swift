@@ -30,6 +30,26 @@ func shortcutJSONAcceptsScalarValuesWithoutDoubleEncoding(_ input: String) throw
     }
 }
 
+@Test(arguments: ["\u{FEFF}\u{05E9}\u{05DC}\u{05D5}\u{05DD}", "first\n\u{FEFF}second", "\u{FEFF}\u{FEFF}",
+                  "e\u{301}\t\u{FEFF}\u{1F600}"])
+func shortcutJSONScalarStringPreservesLeadingAndInteriorUnicodeMarkers(_ text: String) throws {
+    let encoded = try HanlinShortcutValueCodec.encodeJSON(.string(text))
+    let decoded = try HanlinShortcutValueCodec.decode(String(decoding: encoded, as: UTF8.self), as: .json)
+    guard case .string(let actual) = decoded else { Issue.record("Expected a scalar string"); return }
+    #expect(actual.utf8.elementsEqual(text.utf8))
+    #expect(try HanlinShortcutValueCodec.encodeJSON(decoded) == encoded)
+}
+
+@Test
+func shortcutJSONStillRejectsAPayloadBOMAndInvalidUTF8() {
+    #expect(throws: HanlinContractError.self) {
+        try HanlinShortcutValueCodec.decode("\u{FEFF}\"text\"", as: .json)
+    }
+    #expect(throws: HanlinContractError.self) {
+        try HanlinJSONValue.decodeCanonicalJSON(Data([0x22, 0xff, 0x22]))
+    }
+}
+
 @Test(arguments: ["", "[", #"{"duplicate":1,"duplicate":2}"#, "9223372036854775808", "NaN"])
 func shortcutJSONRejectsMalformedOrLossyInput(_ input: String) {
     #expect(throws: (any Error).self) {

@@ -1182,7 +1182,8 @@ private struct HanlinJSONParser {
 
         func flushSegment() throws {
             guard !segment.isEmpty else { return }
-            guard let decoded = String(bytes: segment, encoding: .utf8) else {
+            // U+FEFF is string content here, even at the start of a segment.
+            guard let decoded = String(validating: segment, as: UTF8.self) else {
                 throw failure("string contains invalid UTF-8")
             }
             result += decoded
