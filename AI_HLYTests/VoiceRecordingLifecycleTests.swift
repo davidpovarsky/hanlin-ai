@@ -679,6 +679,66 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
         }
     }
 
+    func testVoiceSheetCommitsNativeFinalAndExplicitStopExactlyOnce() async throws {
+        let fixture = VoiceSheetFixture(allowsSyntheticRecording: true)
+        fixture.draft = "Typed first. "
+        try await withVoiceSheet(fixture) { window in
+            _ = try await prepareVoiceSheet(fixture, in: window)
+            let recognizer = fixture.recognizer
+            try await activateVoiceButton("hanlin-voice-record", in: window)
+            try await waitForVoiceSheet("The first injected recognition is running") { recognizer.isRecording }
+            let first = recognizer.currentGeneration
+
+            recognizer.receiveRecognitionUpdate("Fir", isFinal: false, hasError: false, generation: first)
+            XCTAssertEqual(fixture.draft, "Typed first. ")
+            recognizer.receiveRecognitionUpdate("First dictated sentence.", isFinal: true, hasError: false, generation: first)
+            XCTAssertFalse(recognizer.isRecording)
+            XCTAssertEqual(fixture.draft, "Typed first. First dictated sentence.")
+
+            try await activateVoiceButton("hanlin-voice-record", in: window)
+            try await waitForVoiceSheet("The next injected recognition is running") { recognizer.isRecording }
+            let second = recognizer.currentGeneration
+            recognizer.receiveRecognitionUpdate("Duplicate", isFinal: true, hasError: false, generation: first)
+            XCTAssertTrue(recognizer.isRecording, "A retired recognition cannot stop or overwrite its successor")
+
+            recognizer.receiveRecognitionUpdate(" Second sentence.", isFinal: false, hasError: false, generation: second)
+            try await activateVoiceButton("hanlin-voice-record", in: window)
+            try await waitForVoiceSheet("Explicit stop ends the second recording") { !recognizer.isRecording }
+            recognizer.receiveRecognitionUpdate("Duplicate", isFinal: true, hasError: false, generation: second)
+            XCTAssertEqual(fixture.draft, "Typed first. First dictated sentence. Second sentence.")
+        }
+    }
+
+    func testVoiceSheetDiscardsInterruptedDictationAndLateFinalsAfterDismissal() async throws {
+        let fixture = VoiceSheetFixture(allowsSyntheticRecording: true)
+        try await withVoiceSheet(fixture) { window in
+            _ = try await prepareVoiceSheet(fixture, in: window)
+            let recognizer = fixture.recognizer
+            let originalDraft = fixture.draft
+            try await activateVoiceButton("hanlin-voice-record", in: window)
+            try await waitForVoiceSheet("Injected recognition is running") { recognizer.isRecording }
+            let first = recognizer.currentGeneration
+            recognizer.receiveRecognitionUpdate("Unconfirmed words", isFinal: false, hasError: false, generation: first)
+
+            fixture.phase = .inactive
+            try await waitForVoiceSheet("Leaving the active scene stops the recording") { !recognizer.isRecording }
+            recognizer.receiveRecognitionUpdate("Late result", isFinal: true, hasError: false, generation: first)
+            XCTAssertEqual(fixture.draft, originalDraft)
+
+            fixture.phase = .active
+            try await activateVoiceButton("hanlin-voice-record", in: window)
+            try await waitForVoiceSheet("A new explicit request starts recording") { recognizer.isRecording }
+            let second = recognizer.currentGeneration
+            recognizer.receiveRecognitionUpdate("Another interim result", isFinal: false, hasError: false, generation: second)
+            fixture.isPresented = false
+            // Deliver before SwiftUI's disappearance callback so the captured
+            // presentation binding must reject the closing sheet itself.
+            recognizer.receiveRecognitionUpdate("Final for the closing sheet", isFinal: true, hasError: false, generation: second)
+            try await waitForVoiceSheet("The sheet and its recording owner are dismissed") { !recognizer.isVisible }
+            XCTAssertEqual(fixture.draft, originalDraft)
+        }
+    }
+
     @MainActor
     private final class VoiceSheetFixture: ObservableObject {
         typealias MicrophoneReply = @Sendable (Bool) -> Void
@@ -696,7 +756,7 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
         let microphoneRequests: SendableBox<[MicrophoneReply]>
         let audioActivations: SendableBox<Int>
 
-        init() {
+        init(allowsSyntheticRecording: Bool = false) {
             let microphonePermission = SendableBox<AudioRecordPermission>(.undetermined)
             let microphoneRequests = SendableBox<[MicrophoneReply]>([])
             let audioActivations = SendableBox(0)
@@ -714,7 +774,9 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
                 },
                 audioSessionCategoryProvider: { .record },
                 audioInputUIDsProvider: { [] },
-                audioFormatProvider: { nil },
+                audioFormatProvider: {
+                    allowsSyntheticRecording ? VoiceRecordingLifecycleTests.makeSyntheticAudioFormat() : nil
+                },
                 audioTapInstaller: { _, _ in },
                 audioTapRemover: {},
                 audioEngineStarter: {},

@@ -132,7 +132,12 @@ struct VoiceInputView: View {
         VStack(spacing: 0) {
             if observer != nil { voiceTurn } else { dictation }
         }
-        .onAppear { speechRecognizer.viewDidAppear() }
+        .onAppear { [draft = $message, presentation = $voiceExpanded] in
+            speechRecognizer.viewDidAppear { text in
+                guard presentation.wrappedValue else { return }
+                draft.wrappedValue += text
+            }
+        }
         .onDisappear {
             leaveTurn()
             speechRecognizer.viewDidDisappear()
@@ -159,7 +164,7 @@ struct VoiceInputView: View {
                     .frame(maxWidth: .infinity, minHeight: 100, alignment: .topLeading)
                 Spacer()
                 ScrollView(.horizontal) {
-                    Text(speechRecognizer.recognizedText)
+                    Text(speechRecognizer.isRecording ? speechRecognizer.recognizedText : "")
                         .lineLimit(1)
                         .foregroundColor(.hanlinHLBluefont)
                         .padding(12)
@@ -250,10 +255,7 @@ struct VoiceInputView: View {
                     isFeedBack.toggle()
                     if speechRecognizer.isRecording {
                         // 停止录音
-                        speechRecognizer.stopRecording()
-                        if !speechRecognizer.recognizedText.isEmpty {
-                            message += speechRecognizer.recognizedText
-                        }
+                        speechRecognizer.stopRecording(commitTranscription: true)
                         if let url = speechRecognizer.recordedAudioURL {
                             print("录音文件存储在：\(url)")
                         }
@@ -278,6 +280,7 @@ struct VoiceInputView: View {
                     .padding(12)
                 }
                 .disabled(isOptimizing)
+                .accessibilityIdentifier("hanlin-voice-record")
                 .accessibilityLabel(speechRecognizer.isRecording ? String(localized: "停止录音", bundle: HanlinLocalization.bundle) : String(localized: "开始录音", bundle: HanlinLocalization.bundle))
 
                 Spacer()
@@ -337,10 +340,7 @@ struct VoiceInputView: View {
                 Button(action: {
                     isFeedBack.toggle()
                     if speechRecognizer.isRecording {
-                        speechRecognizer.stopRecording()
-                        if !speechRecognizer.recognizedText.isEmpty {
-                            message += speechRecognizer.recognizedText
-                        }
+                        speechRecognizer.stopRecording(commitTranscription: true)
                     }
                     voiceExpanded = false
                 }) {
@@ -537,6 +537,7 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
     private(set) var isVisible: Bool = false
     private(set) var currentAttemptId: UInt64 = 0
     private(set) var currentGeneration: Int = 0
+    private var onCommittedTranscription: (@MainActor (String) -> Void)?
 
     // 资源归属标志（用于精确安全回滚）
     private(set) var audioSessionActivated: Bool = false
@@ -709,13 +710,15 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
     }
 
     // MARK: - 视图与前后台生命周期
-    func viewDidAppear() {
+    func viewDidAppear(onCommittedTranscription: (@MainActor (String) -> Void)? = nil) {
+        self.onCommittedTranscription = onCommittedTranscription
         isVisible = true
         requestPermissionsAndStartIfAuthorized()
     }
 
     func viewDidDisappear() {
         isVisible = false
+        onCommittedTranscription = nil
         currentAttemptId += 1
         stopRecording()
     }
@@ -1020,19 +1023,21 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
             let hasError = error != nil
 
             Task { @MainActor [weak self] in
-                guard let self, self.currentGeneration == generation else { return }
-                if let text {
-                    self.recognizedText = text
-                }
-                if hasError || isFinal {
-                    self.stopRecording()
-                }
+                self?.receiveRecognitionUpdate(text, isFinal: isFinal, hasError: hasError, generation: generation)
             }
         }
         self.recognitionTask = task
 
         isRecording = true
         phase = .running(attemptId: attemptId)
+    }
+
+    func receiveRecognitionUpdate(_ text: String?, isFinal: Bool, hasError: Bool, generation: Int) {
+        guard isRecording, currentGeneration == generation else { return }
+        if let text { recognizedText = text }
+        if hasError || isFinal {
+            stopRecording(commitTranscription: isFinal && !hasError)
+        }
     }
 
     private func rollbackPartialStart(attemptId: UInt64, reason: String) {
@@ -1048,8 +1053,11 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
         }
     }
 
-    /// 停止录音和语音识别（幂等安全，不丢失已有识别文字）
-    func stopRecording() {
+    /// Deliver text only for an explicit stop or a confirmed native final.
+    /// Passive teardown always releases recording without editing the draft.
+    func stopRecording(commitTranscription: Bool = false) {
+        let completion = commitTranscription && isVisible && isRecording ? onCommittedTranscription : nil
+        let transcription = recognizedText
         currentAttemptId += 1
         cleanupOwnedResources()
         isRecording = false
@@ -1061,6 +1069,7 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
         } else if case .preparing = phase {
             phase = .idle
         }
+        if !transcription.isEmpty { completion?(transcription) }
     }
 
     private func cleanupOwnedResources() {
