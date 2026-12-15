@@ -50,6 +50,32 @@ struct ChatAutoFollowTests {
         continuation.finish()
     }
 
+    @Test(arguments: [true, false])
+    func runCompletionKeepsAnActiveTouchUntilTheViewportSettles(nearBottom: Bool) async {
+        let controller = ChatAutoFollowController(waitBeforeScroll: {})
+        controller.updateLayout(Self.longLayout)
+        controller.beginRun()
+        controller.userInteractionBegan()
+        controller.updateNearBottom(nearBottom)
+        controller.runEnded()
+
+        #expect(controller.state.isUserInteracting)
+        let whileHeld = controller.scheduleScroll(animated: false) { _ in
+            Issue.record("Response completion must not reposition the transcript during a touch")
+        }
+        #expect(whileHeld == nil)
+        await whileHeld?.value
+
+        controller.userInteractionEnded()
+
+        #expect(!controller.state.isUserInteracting)
+        #expect(controller.mode == (nearBottom ? .following : .pausedByUser))
+        var scrolls = 0
+        let afterRelease = controller.scheduleScroll(animated: false) { _ in scrolls += 1 }
+        await afterRelease?.value
+        #expect(scrolls == (nearBottom ? 1 : 0))
+    }
+
     @Test func selectionPauseRejectsLayoutWorkUntilAnExplicitResume() async {
         let gate = Gate()
         let controller = ChatAutoFollowController(waitBeforeScroll: { await gate.wait() })

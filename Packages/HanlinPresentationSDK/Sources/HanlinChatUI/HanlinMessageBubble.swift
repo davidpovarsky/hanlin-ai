@@ -76,17 +76,17 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
         .foregroundColor(temporaryRecord
             ? (appearance.temporaryMessageForeground ?? Color(.systemBackground))
             : (appearance.userMessageForeground ?? .white))
-        // The lifted snapshot must already have the bubble's contour on the
-        // first long-press frame, before UIKit presents the menu.
+        // Keep the first lift frame, hit area, and accessibility target on
+        // the visible bubble before giving it an aligned transcript frame.
         .clipShape(bubbleShape)
-        .contentShape(.contextMenuPreview, bubbleShape)
+        .contentShape([.interaction, .contextMenuPreview], bubbleShape)
         .contextMenu { menu }
         .fixedSize(horizontal: false, vertical: true)
         .hanlinSendFrame(sendFrameKey, store: sendFrameStore)
-        .frame(maxWidth: containerWidth * 0.75, alignment: physicalRight && direction == .rightToLeft ? .leading : .trailing)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(text)
         .accessibilityIdentifier("hanlin-user-bubble")
+        .frame(maxWidth: containerWidth * 0.75, alignment: physicalRight && direction == .rightToLeft ? .leading : .trailing)
         .transition(sendFrameKey == nil ? .move(edge: .trailing).combined(with: .opacity) : .identity)
         .animation(.spring(response: 0.5, dampingFraction: 0.7, blendDuration: 0.4), value: text.isEmpty)
     }
