@@ -10,7 +10,7 @@
           "range": "^19.1.1"
         },
         {
-          "source": "expo@58.1.2 devDependencies",
+          "source": "expo@58.1.3 devDependencies",
           "range": "~19.3.0"
         }
       ]
@@ -32,48 +32,48 @@
   },
   "versions": {
     "expo": {
-      "expo": "58.1.2",
-      "@expo/ui": "58.1.1",
+      "expo": "58.1.3",
+      "@expo/ui": "58.1.2",
       "expo-brownfield": "58.0.20",
       "react": "19.3.0",
       "react-native": "0.88.2",
       "react-native-worklets": "0.13.0",
-      "expo-modules-core": "58.2.1",
+      "expo-modules-core": "58.2.2",
       "expo-asset": "58.0.21",
       "expo-modules-jsi": "58.0.24",
-      "expo-widgets": "58.0.32",
+      "expo-widgets": "58.0.33",
       "@nativescript/react-native": "9.1.2",
-      "@types/react": "19.3.3",
+      "@types/react": "19.3.4",
       "@react-native/codegen": "0.88.2",
       "@react-native/metro-config": "0.88.2",
-      "babel-preset-expo": "58.0.29"
+      "babel-preset-expo": "58.0.30"
     },
     "nativescript": {
       "@nativescript/core": "9.1.4",
       "@nativescript/ios": "9.1.1",
       "@nativescript/swift-ui": "4.0.2",
-      "@nativescript/types": "9.1.4",
+      "@nativescript/types": "9.2.0",
       "@nativescript/vite": "8.0.24"
     },
     "scriptwidget": {
-      "revision": "e033a4962e9dff2e131f8a68a86798cfac31a1ea"
+      "revision": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b"
     }
   },
   "hermesVersion": "260318099.0.5",
   "originals": {
     "expo": {
       "package": "expo",
-      "version": "58.1.2",
-      "tarball": "https://registry.npmjs.org/expo/-/expo-58.1.2.tgz",
-      "integrity": "sha512-zun8n8D56MR683MG+Pa79aqEXCgXBYSlnuzXQ27/plcyFXUo6zeRl8It2azjlyb3igpFBVpFTVOfFXRtI6rlHw==",
-      "sha256": "ace5f0dcf4ac572fc207296b3d8fffa5de7c76f73b096374f720a3163fa8d0b7"
+      "version": "58.1.3",
+      "tarball": "https://registry.npmjs.org/expo/-/expo-58.1.3.tgz",
+      "integrity": "sha512-PPxJMkmJGXoS4CdKCkrkMWwQQSGiP5tvh77/CLf4EofjJD3la1+1h77iAve2kMFBMqo72xNKnofuzrKuT6/rkw==",
+      "sha256": "d421712ce7d4671642718b9fedd1e54835f09d37b19e5b8c18370a34d0d8f837"
     },
     "@expo/ui": {
       "package": "@expo/ui",
-      "version": "58.1.1",
-      "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.1.1.tgz",
-      "integrity": "sha512-MkGQafj5syIMpDLrRwILX3FdBXbxDzF0x3xrRpOhLq2zng5HfNLrCvZPeShddm33tLj6Sv2DrCVTNPg8+g9nhw==",
-      "sha256": "3472b5a24078a3247dfb563bcf6b8086ec996b6b79187a0439ac9ba97523a073"
+      "version": "58.1.2",
+      "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.1.2.tgz",
+      "integrity": "sha512-NVtopj3sn39QH9DudfdEw2EZ+jXcl1az+Zn05W8VfZAWJdAbpVy7FWmR9kRvClM99XTcD14ag0kteI75LgvfnA==",
+      "sha256": "e9c64dad2538db23c71a720e9f6f2ff832c7e13d134c9944ef27c25e6faaa367"
     },
     "expo-asset": {
       "package": "expo-asset",
@@ -91,10 +91,10 @@
     },
     "expo-modules-core": {
       "package": "expo-modules-core",
-      "version": "58.2.1",
-      "tarball": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.2.1.tgz",
-      "integrity": "sha512-OxjaJ0/v+PbnAY0UDNa5MY2WOSt+y/ma1ctQZYxJIGnAEi5AJahZ353mlLoblCNbJDENbcxEwFRkXcqal5qGkw==",
-      "sha256": "73df5cd87903493d1a7ac0415b95c9c0e3d98198c50af958e679cf0d1c9f6468"
+      "version": "58.2.2",
+      "tarball": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.2.2.tgz",
+      "integrity": "sha512-Co2Z5Z1cltmUrI1Qa1UkfpZt6SWml4BGPDSxcf7RnEgdG9BC04lfCAch2dwDWbQC2uBf8/wvVEuV2tJlN7p+wg==",
+      "sha256": "14a55a0839de1b9beb48050857448f9c81c84e854ebf99ecbcc192466256aeb4"
     },
     "expo-modules-jsi": {
       "package": "expo-modules-jsi",
@@ -105,10 +105,10 @@
     },
     "expo-widgets": {
       "package": "expo-widgets",
-      "version": "58.0.32",
-      "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.32.tgz",
-      "integrity": "sha512-JXq2/DQRqSp7nB2g5/y03v7mni/hQsE+XTWzwM+dN0AwnOUF5ibo2FNm85ZYBi2jGZC0uB0PrgU1QaSIIlafVg==",
-      "sha256": "fc02394c9e72d5bdf0f5f470627982ee43e0202e5ae49b177de1eede1cfe751b"
+      "version": "58.0.33",
+      "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.33.tgz",
+      "integrity": "sha512-qWzsx28yR9HFC8slIN2/8sq51NlRKi5hc0mJ+BRggKjem+8kFFbmqrF9rJ6XYNYfh2zxpbU85f96s3AK4GuggQ==",
+      "sha256": "8c4ae6e46dc11d4ade72af8d77effd6cd544d20965fed33863214ca8a80d8bdf"
     },
     "react-native": {
       "package": "react-native",
@@ -145,88 +145,30 @@
     "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a"
   },
   "sourceUpdates": {
-    "scriptWidgetCommit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
+    "scriptWidgetCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
     "changedNativeSources": [
       {
-        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/ViewModifierRegistry.swift",
-        "originalBeforeSHA256": "4cb49138695127b562e79727299068b0652172ba50d0752e35e281a6a4cd914b",
-        "originalAfterSHA256": "e0b5855ae893c4629bcffe9154927f58e69b34b9b91687971f6d676722392a68",
-        "adapted": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
-        "originalBeforeSHA256": "e80883a22b65045b35941b73dc190650ca63a11469ddd6b9c77f8da6f1d4b71a",
-        "originalAfterSHA256": "4d0b3af1846b7771a4d8ab1420b617f6c051ea65cc09dcf6725789eb78d12315",
-        "adapted": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
-        "originalBeforeSHA256": "9881cb0bab5bb255eb78d0fdce46ad79014a112af25f953d92850da7532aff35",
-        "originalAfterSHA256": "e860b4d54bbc1cd653a83b917155dfeb8bc37dfe7469b70475ca4d01ccdc31e6",
+        "path": "Scripts/Widgets/vendor/expo-widgets/bundle/decorator.ts",
+        "originalBeforeSHA256": "ed1164cb0588fa8a54d28f213da77c38ca1580770d4b884a2a780c7eacf4cd77",
+        "originalAfterSHA256": "f1a00b24487a08aec620b4840aef546af02a96faccb60fd5d8e57cdf8ef86ddd",
         "adapted": false
       },
       {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
-        "originalBeforeSHA256": "d79aa9ea1a3d8493a8dace899c782a1f9a56e4e4b82abafffe04438682ec11d4",
-        "originalAfterSHA256": "25222c101f6793f96a6b6fa46ac8e448c7e26b0068c0d8aa53e4b611a94ec8d4",
-        "adapted": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
-        "originalBeforeSHA256": "bc517f2f6621c32d0c52d68ff779bc797aa3529f7e62c02a0debbe35d8df8686",
-        "originalAfterSHA256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
-        "adapted": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
-        "originalBeforeSHA256": "27dada0499f2d5d3299bc4a8c7131f066ba148c4b89be6d5a48ce24224120075",
-        "originalAfterSHA256": "32029d80339ee98a645ef8b8e0e8c377350194ffd10a24a8a0b9d9bbcb9a022a",
-        "adapted": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
-        "originalBeforeSHA256": "28c1619ce827b3a2ee0645550fcee427c497378b5891af54b41d428be56905f3",
-        "originalAfterSHA256": "f08cbd01c135f1af8f7475bfae4bb6dcba860516e4dd72910c49df273ae6517e",
-        "adapted": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift",
-        "originalBeforeSHA256": "03846662abc0079d4f605c9b6780d490eb906593c9183554b7018d2be8b08428",
-        "originalAfterSHA256": "95ffe693a80adb14c1af98b19fb68f022121ff37a016f13f4b97191d5780bfc4",
-        "adapted": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift",
-        "originalBeforeSHA256": "a0caeb5028f04651e9a9b632827a04cde8bcbcafbf8182b5d37c741ad82bf59d",
-        "originalAfterSHA256": "c68303b43000c1d960a3af3531a4c683cfde454ef5f7de3a1841ba643f4b537d",
+        "path": "Scripts/Widgets/vendor/expo-widgets/bundle/index.ts",
+        "originalBeforeSHA256": "de00004c39274f4f079d0b87d831b610d89199e6a25c3d65f465582048bffca6",
+        "originalAfterSHA256": "9b70934f467da338ba5df71bcc747f65ed68f3d44570603eafb254e22d36fdd6",
         "adapted": false
-      },
-      {
-        "path": "Packages/HanlinExpoWidgetSubset/Sources/HanlinExpoWidgetSubset/ExpoUI/Modifiers/RenderingModeModifier.swift",
-        "originalAfterSHA256": "201600e59ef77b44b3d6f471ee68f5a6d4bdbbe5cb02478a0235806a59565932",
-        "added": true,
-        "requiredType": "RenderingModeModifier"
       },
       {
         "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetSettingsView.swift",
-        "originalAfterSHA256": "ca0aec25fc1af5ca277bca13a0ce11c0caa735a1950a5293126292d594687a7c",
-        "added": true
+        "originalBeforeSHA256": "ca0aec25fc1af5ca277bca13a0ce11c0caa735a1950a5293126292d594687a7c",
+        "originalAfterSHA256": "8f5148ef2a6c8b39ba0bbad07aca5ee5d311a7e2beff06d91b203ebaa376ce46",
+        "adapted": false
       },
       {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
-        "originalAfterSHA256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetRecordStore.swift",
+        "originalAfterSHA256": "12cd0ea72632cba9adc243973de74c6fb2bc7d0cfe36d07aaf929ab7db0112aa",
         "added": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
-        "originalAfterSHA256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41",
-        "added": true
-      },
-      {
-        "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetWeatherCity.swift",
-        "originalAfterSHA256": "182365c17e9e6d8753d051beacf960cb990fd82a00da3ba6cdb6ce80f1e6be79",
-        "added": true,
-        "requiredType": "ScriptWidgetWeatherCity"
       }
     ],
     "adapterContracts": [
@@ -235,7 +177,7 @@
         "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
         "identity": {
           "repository": "everettjf/scriptwidget",
-          "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
+          "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
           "path": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift"
         },
         "originalSHA256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
@@ -248,12 +190,12 @@
         "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
         "identity": {
           "repository": "everettjf/scriptwidget",
-          "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
+          "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
           "path": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift"
         },
         "originalSHA256": "e124476df1ef145d80ca09ec876f8248b7e52a38c0d794775738da3ee1ba1e3f",
         "changed": true,
-        "hostSHA256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+        "hostSHA256": "10bf3844639748b4139f773755726def75992950076c76e0147cacdbb939bb53",
         "implementation": "Hanlin host adapter; original renderer source and original app service coverage are separate"
       },
       {
@@ -261,9 +203,9 @@
         "upstream": "packages/expo-widgets/ios/Widgets/Buttons.swift",
         "identity": {
           "package": "expo-widgets",
-          "version": "58.0.32",
-          "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.32.tgz",
-          "sha256": "fc02394c9e72d5bdf0f5f470627982ee43e0202e5ae49b177de1eede1cfe751b",
+          "version": "58.0.33",
+          "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.33.tgz",
+          "sha256": "8c4ae6e46dc11d4ade72af8d77effd6cd544d20965fed33863214ca8a80d8bdf",
           "path": "ios/Widgets/Buttons.swift"
         },
         "originalSHA256": "ed7d8d4b0091aacab0a60fa88466497b4fa3f12b0c741551b96d084d18e81903",
@@ -276,9 +218,9 @@
         "upstream": "packages/expo-widgets/ios/WidgetsContext.swift",
         "identity": {
           "package": "expo-widgets",
-          "version": "58.0.32",
-          "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.32.tgz",
-          "sha256": "fc02394c9e72d5bdf0f5f470627982ee43e0202e5ae49b177de1eede1cfe751b",
+          "version": "58.0.33",
+          "tarball": "https://registry.npmjs.org/expo-widgets/-/expo-widgets-58.0.33.tgz",
+          "sha256": "8c4ae6e46dc11d4ade72af8d77effd6cd544d20965fed33863214ca8a80d8bdf",
           "path": "ios/WidgetsContext.swift"
         },
         "originalSHA256": "aa9f9ad9f00e2afac731ea6ce5dc8d8e68230d20de6b2627a0d55b0aa8596722",
@@ -287,21 +229,21 @@
         "implementation": "Hanlin host adapter; original renderer source and original app service coverage are separate"
       }
     ],
-    "manifestSHA256": "6705e0b9c42857baba697315642df2b5535c0a58af4c8c98a82f4cb86a905bf3",
-    "catalogSHA256": "2d5296b4caac0f51e71b1a97cc6e1c8af87eec0450d18843e12e392a616f1248"
+    "manifestSHA256": "83e9ba0ad1c8413d952aa36cf05215a2fe7b007335cbcea02f075619c3882dbd",
+    "catalogSHA256": "477b66bf79264b0d58cf593695ed53e9e6bbff1e992a80f43fb4487e629f44d0"
   },
   "nativeArtifacts": [
     {
       "name": "ExpoUI",
       "source": "npm-source",
       "package": "@expo/ui",
-      "version": "58.1.1",
-      "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.1.1.tgz",
-      "sha256": "3472b5a24078a3247dfb563bcf6b8086ec996b6b79187a0439ac9ba97523a073",
+      "version": "58.1.2",
+      "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.1.2.tgz",
+      "sha256": "e9c64dad2538db23c71a720e9f6f2ff832c7e13d134c9944ef27c25e6faaa367",
       "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework",
       "sourceBuild": {
         "producer": "original-cocoapods",
-        "packageIntegrity": "sha512-MkGQafj5syIMpDLrRwILX3FdBXbxDzF0x3xrRpOhLq2zng5HfNLrCvZPeShddm33tLj6Sv2DrCVTNPg8+g9nhw=="
+        "packageIntegrity": "sha512-NVtopj3sn39QH9DudfdEw2EZ+jXcl1az+Zn05W8VfZAWJdAbpVy7FWmR9kRvClM99XTcD14ag0kteI75LgvfnA=="
       }
     },
     {
@@ -334,9 +276,9 @@
       "name": "ExpoModulesCore",
       "source": "npm",
       "package": "expo-modules-core",
-      "version": "58.2.1",
-      "tarball": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.2.1.tgz",
-      "sha256": "73df5cd87903493d1a7ac0415b95c9c0e3d98198c50af958e679cf0d1c9f6468",
+      "version": "58.2.2",
+      "tarball": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.2.2.tgz",
+      "sha256": "14a55a0839de1b9beb48050857448f9c81c84e854ebf99ecbcc192466256aeb4",
       "subpath": "package/prebuilds/output/release/xcframeworks/ExpoModulesCore.tar.gz",
       "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework"
     },
@@ -344,9 +286,9 @@
       "name": "ExpoModulesWorklets",
       "source": "npm",
       "package": "expo-modules-core",
-      "version": "58.2.1",
-      "tarball": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.2.1.tgz",
-      "sha256": "73df5cd87903493d1a7ac0415b95c9c0e3d98198c50af958e679cf0d1c9f6468",
+      "version": "58.2.2",
+      "tarball": "https://registry.npmjs.org/expo-modules-core/-/expo-modules-core-58.2.2.tgz",
+      "sha256": "14a55a0839de1b9beb48050857448f9c81c84e854ebf99ecbcc192466256aeb4",
       "subpath": "package/prebuilds/output/release/xcframeworks/ExpoModulesWorklets.tar.gz",
       "target": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework"
     },

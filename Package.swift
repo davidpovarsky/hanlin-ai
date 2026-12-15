@@ -52,6 +52,7 @@ let package = Package(
         .library(name: "HanlinAgentTestingUI", targets: ["HanlinAgentTestingUI"]),
         .library(name: "HanlinChatPresentation", targets: ["HanlinChatPresentation"]),
         .library(name: "HanlinA2UI", targets: ["HanlinA2UI"]),
+        .library(name: "HanlinTaskVisualizationUI", targets: ["HanlinTaskVisualizationUI"]),
         .library(name: "HanlinA2UIAgentPresentation", targets: ["HanlinA2UIAgentPresentation"]),
         .library(name: "HanlinMiniAppsUI", targets: ["HanlinMiniAppsUI"]),
         .library(name: "HanlinProductSplit", targets: ["HanlinProductSplit"]),
@@ -86,6 +87,7 @@ let package = Package(
         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", revision: "08ef81eb8620617b55b08868126707ad72bf754f"),
         .package(url: "https://github.com/scinfu/SwiftSoup", exact: "2.14.4"),
         .package(url: "https://github.com/SwiftyJSON/SwiftyJSON.git", exact: "5.0.1"),
+        .package(url: "https://github.com/davidpovarsky/task-visualization-kit", revision: "c26ea9b07345e0950d2849830bb6e8883016d626"),
         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git", revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"),
         .package(url: "https://github.com/tree-sitter/tree-sitter", revision: "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"),
         .package(url: "https://github.com/tree-sitter/tree-sitter-bash", revision: "a06c2e4415e9bc0346c6b86d401879ffb44058f7"),
@@ -534,7 +536,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinChatUI",
-            dependencies: [.target(name: "HanlinPresentationKit"), .target(name: "HanlinRichUI"), .target(name: "HanlinLocalization"), .target(name: "HanlinPlatformContracts"), .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS, .macCatalyst])), .product(name: "Markdown", package: "swift-markdown", condition: .when(platforms: [.iOS, .macCatalyst]))],
+            dependencies: [.target(name: "HanlinPresentationKit"), .target(name: "HanlinRichUI"), .target(name: "HanlinLocalization"), .target(name: "HanlinHostContracts"), .target(name: "HanlinPlatformContracts"), .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS, .macCatalyst])), .product(name: "Markdown", package: "swift-markdown", condition: .when(platforms: [.iOS, .macCatalyst]))],
             path: "Packages/HanlinPresentationSDK/Sources/HanlinChatUI",
             resources: [.copy("CodeFences/Resources/HanlinCodeFenceAssets.json"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.css"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js.LEGAL.txt"), .copy("CodeFences/Resources/HanlinCodeFenceThirdPartyLicenses.txt")]
         ),
@@ -547,6 +549,16 @@ let package = Package(
             name: "HanlinA2UIAgentPresentation",
             dependencies: [.target(name: "HanlinA2UI"), .product(name: "A2UISwiftCore", package: "a2ui"), .target(name: "HanlinAgentCore"), .target(name: "HanlinHostContracts"), .target(name: "HanlinPlatformContracts")],
             path: "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation"
+        ),
+        .target(
+            name: "HanlinTaskVisualizationUI",
+            dependencies: [.target(name: "HanlinA2UI"), .target(name: "HanlinPresentationKit"), .target(name: "HanlinLocalization"), .product(name: "A2UISwiftCore", package: "a2ui"), .product(name: "A2UISwiftUI", package: "a2ui"), .product(name: "TaskVisualizationKit", package: "task-visualization-kit")],
+            path: "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI"
+        ),
+        .testTarget(
+            name: "HanlinTaskVisualizationUITests",
+            dependencies: [.target(name: "HanlinTaskVisualizationUI"), .target(name: "HanlinA2UI"), .target(name: "HanlinPresentationKit"), .product(name: "A2UISwiftCore", package: "a2ui"), .product(name: "A2UISwiftUI", package: "a2ui"), .product(name: "TaskVisualizationKit", package: "task-visualization-kit")],
+            path: "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests"
         ),
         .testTarget(
             name: "HanlinAgentActivityCoreTests",

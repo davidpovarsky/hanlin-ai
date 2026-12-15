@@ -1,5 +1,5 @@
 {
-  "originHash" : "9218fe4d68df6920f863f3cbfe528375dcfbb1fe727e04f53e25cf6ce1eb9690",
+  "originHash" : "d276b31f31164c0eb0b2845a1a02d519129d23d75318f5ce060bc12f84829e9a",
   "pins" : [
     {
       "identity" : "a2ui",
@@ -7,6 +7,14 @@
       "location" : "https://github.com/a2ui-project/a2ui",
       "state" : {
         "revision" : "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+      }
+    },
+    {
+      "identity" : "advancedkanban",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/NerdSnipe-Inc/AdvancedKanban.git",
+      "state" : {
+        "revision" : "17c093670ca6198c9b86ed22cf9c7b0d5f527df9"
       }
     },
     {
@@ -42,6 +50,14 @@
       "state" : {
         "revision" : "e83f076811f32757305b8bf69ac92d05626ffdd7",
         "version" : "1.1.0"
+      }
+    },
+    {
+      "identity" : "forcegraph",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ianleon/ForceGraph.git",
+      "state" : {
+        "revision" : "55354c76d179a3ebbe58199544442d5f5f10765c"
       }
     },
     {
@@ -294,6 +310,14 @@
       }
     },
     {
+      "identity" : "swiftflow",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/SwiftFlow.git",
+      "state" : {
+        "revision" : "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280"
+      }
+    },
+    {
       "identity" : "swiftsoup",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/scinfu/SwiftSoup",
@@ -318,6 +342,14 @@
       "state" : {
         "revision" : "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
         "version" : "5.0.1"
+      }
+    },
+    {
+      "identity" : "task-visualization-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/task-visualization-kit",
+      "state" : {
+        "revision" : "c26ea9b07345e0950d2849830bb6e8883016d626"
       }
     },
     {
