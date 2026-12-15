@@ -237,6 +237,7 @@ struct VoiceInputView: View {
                             .fontWeight(.medium)
                             .foregroundColor(.hanlinHLBluefont)
                     }
+                    .accessibilityIdentifier("hanlin-voice-open-settings")
                 }
                 .padding(.horizontal)
             } else if case .restricted = speechRecognizer.permissionStatus {
@@ -253,6 +254,7 @@ struct VoiceInputView: View {
                             .fontWeight(.medium)
                             .foregroundColor(.hanlinHLBluefont)
                     }
+                    .accessibilityIdentifier("hanlin-voice-open-settings")
                 }
                 .padding(.horizontal)
             }

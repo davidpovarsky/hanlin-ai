@@ -606,6 +606,24 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
         XCTAssertFalse(voiceExpanded)
     }
 
+    func testDeniedMicrophoneAndUnavailableSettingsPreserveTheDraft() async throws {
+        let fixture = VoiceSheetFixture()
+        fixture.microphonePermission.set(.denied)
+        let original = fixture.draft
+        try await withVoiceSheet(fixture) { window in
+            fixture.isPresented = true
+            try await activateVoiceButton("hanlin-voice-open-settings", in: window)
+            try await waitForVoiceSheet("A rejected Settings request shows recovery instructions") {
+                self.voiceButton("OK", in: window) != nil
+            }
+            XCTAssertEqual(fixture.openedURLs.current.map { $0.absoluteString }, [UIApplication.openSettingsURLString])
+            XCTAssertEqual(fixture.draft, original)
+            XCTAssertTrue(fixture.microphoneRequests.current.isEmpty)
+            XCTAssertEqual(fixture.audioActivations.current, 0)
+            XCTAssertTrue(fixture.submissions.isEmpty)
+        }
+    }
+
     func testVoiceSheetReturningToDictationDoesNotRestartRecording() async throws {
         let fixture = VoiceSheetFixture()
         try await withVoiceSheet(fixture) { window in
@@ -752,6 +770,7 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
         var cancelledGroups: [UUID] = []
 
         let recognizer: SpeechRecognizer
+        let openedURLs = SendableBox<[URL]>([])
         let microphonePermission: SendableBox<AudioRecordPermission>
         let microphoneRequests: SendableBox<[MicrophoneReply]>
         let audioActivations: SendableBox<Int>
@@ -803,6 +822,10 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
                 )
                 .environment(\.scenePhase, fixture.phase)
                 .environment(\.locale, Locale(identifier: "en"))
+                .environment(\.openURL, OpenURLAction { [urls = fixture.openedURLs] url in
+                    urls.mutate { $0.append(url) }
+                    return .discarded
+                })
                 .environment(\.accessibilityEnabled, true)
                 .presentationDetents([.large])
             }
