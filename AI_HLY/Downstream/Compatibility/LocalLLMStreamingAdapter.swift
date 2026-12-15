@@ -74,7 +74,9 @@ enum LocalLLMStreamingAdapter {
 /// entrypoints use this same state machine; it grants no tool-call authority.
 struct HanlinLocalOutputProjection {
     private(set) var accumulatedOutput = ""
+    private static let stopMarkers = ["<|im_end", "<|im_start", "im_end", "im_start"]
     private let reasoningFlag = "</think>"
+    private var pending = ""
     private var isReasoning: Bool
     private var prefixStripped = false
     private var buffer = ""
@@ -83,21 +85,38 @@ struct HanlinLocalOutputProjection {
     mutating func consume(_ delta: String, onText: (String) -> Void,
                           onReasoning: (String) -> Void) -> Bool {
         accumulatedOutput += delta
-        
+        var chunk = pending + delta
+        pending = ""
+
+        // Never emit a partial stop token. The driver stops as soon as the
+        // original bare marker completes, even before a closing "|>" arrives.
+        let stop = Self.stopMarkers.compactMap { chunk.range(of: $0)?.lowerBound }.min()
+        if let stop {
+            chunk = String(chunk[..<stop])
+        } else {
+            let markers = isReasoning ? Self.stopMarkers + [reasoningFlag] : Self.stopMarkers
+            let overlap = markers.map { marker in
+                (1..<marker.count).reversed().first { chunk.hasSuffix(marker.prefix($0)) } ?? 0
+            }.max() ?? 0
+            pending = String(chunk.suffix(overlap))
+            chunk = String(chunk.dropLast(overlap))
+        }
+
         if isReasoning {
-            onReasoning(delta)
-            if accumulatedOutput.contains(reasoningFlag) {
-                isReasoning = false
-                let afterClose = accumulatedOutput.components(separatedBy: "</think>").last ?? ""
-                prefixStripped = !afterClose.isEmpty
-                onText(afterClose)
+            guard let close = chunk.range(of: reasoningFlag) else {
+                if !chunk.isEmpty { onReasoning(chunk) }
+                return stop == nil
             }
-        } else if prefixStripped {
-            onText(delta)
+            isReasoning = false
+            onReasoning(String(chunk[..<close.upperBound]))
+            chunk = String(chunk[close.upperBound...])
+        }
+        if prefixStripped {
+            if !chunk.isEmpty { onText(chunk) }
         } else {
             // A callback can contain both a self-closing prefix and part of the
             // answer. Only inspect a leading tag, never markup later in prose.
-            buffer += delta
+            buffer += chunk
             let candidate = buffer.drop(while: { $0.isWhitespace })
             if !candidate.isEmpty {
                 if candidate.first != "<" || candidate.dropFirst().first?.isWhitespace == true {
@@ -115,18 +134,25 @@ struct HanlinLocalOutputProjection {
             }
         }
 
-        if accumulatedOutput.contains("im_end") || accumulatedOutput.contains("im_start") {
-            // A split stop token must not become literal output at EOF.
-            buffer = ""
-            return false
-        }
-        return true
+        return stop == nil
     }
 
-    /// An unterminated leading "<" can be literal text, e.g. "<3".
+    /// An incomplete marker at EOF is literal text on its original channel.
     mutating func finish() -> String? {
-        defer { buffer = "" }
-        return buffer.isEmpty ? nil : buffer
+        finish(onReasoning: { _ in })
+    }
+
+    mutating func finish(onReasoning: (String) throws -> Void) rethrows -> String? {
+        defer {
+            buffer = ""
+            pending = ""
+        }
+        if isReasoning {
+            if !pending.isEmpty { try onReasoning(pending) }
+            return nil
+        }
+        let tail = buffer + pending
+        return tail.isEmpty ? nil : tail
     }
 }
 
@@ -220,7 +246,7 @@ final class HanlinApplicationLocalTextBackend: HanlinLocalTextBackend {
         if let failure { throw failure }
         try Task.checkCancellation()
         try requireCurrent()
-        if let tail = projection.finish() {
+        if let tail = try projection.finish(onReasoning: { try onDelta(.reasoning($0)) }) {
             try onDelta(.text(tail))
         }
     }
