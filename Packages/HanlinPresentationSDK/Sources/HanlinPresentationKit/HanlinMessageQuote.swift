@@ -18,7 +18,7 @@ public struct HanlinMessageQuote: Codable, Hashable, Identifiable, Sendable {
         guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         if let range {
             guard let renderedText,
-                  Self.isValid(range, in: renderedText) else { return nil }
+                  Self.isValid(range, in: renderedText as NSString) else { return nil }
         }
         self.id = id
         self.conversationID = conversationID
@@ -30,22 +30,34 @@ public struct HanlinMessageQuote: Codable, Hashable, Identifiable, Sendable {
         self.range = range
     }
 
+    /// A highlight is safe only when the captured UTF-16 range reproduces the excerpt.
+    /// Expanded attachment text can still be quoted even without a literal highlight.
     public var hasExactRenderedRange: Bool {
         guard let renderedText, let range else { return false }
-        return Self.isValid(range, in: renderedText)
+        let source = renderedText as NSString
+        guard Self.isValid(range, in: source) else { return false }
+        return source.substring(with: range).utf16.elementsEqual(text.utf16)
     }
 
-    private static func isValid(_ range: NSRange, in text: String) -> Bool {
-        let source = text as NSString
+    private static func isValid(_ range: NSRange, in source: NSString) -> Bool {
         guard range.location != NSNotFound, range.location >= 0, range.length > 0,
               range.location <= source.length, range.length <= source.length - range.location else { return false }
         return source.rangeOfComposedCharacterSequences(for: range) == range
     }
 
     public func sameSelection(as other: Self) -> Bool {
-        conversationID == other.conversationID && messageID == other.messageID
-        && text == other.text && sourceBlockID == other.sourceBlockID && sourcePartID == other.sourcePartID
-        && renderedText == other.renderedText && range == other.range
+        guard conversationID == other.conversationID, messageID == other.messageID,
+              text == other.text, sourceBlockID == other.sourceBlockID, sourcePartID == other.sourcePartID,
+              range == other.range else { return false }
+        switch (renderedText, other.renderedText) {
+        case let (left?, right?):
+            // Canonically equivalent strings can assign different UTF-16 offsets.
+            return left.utf16.elementsEqual(right.utf16)
+        case (nil, nil):
+            return true
+        default:
+            return false
+        }
     }
 
     /// Only selected excerpts, never hidden model/tool data or complete rendered
