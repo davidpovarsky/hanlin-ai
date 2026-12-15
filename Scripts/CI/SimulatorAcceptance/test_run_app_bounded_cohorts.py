@@ -68,6 +68,7 @@ class BoundedCohortTests(unittest.TestCase):
         self.events = []
         self.failed = False
         self.pretest_abort = False
+        self.freshness_error = None
         self.next_device = 0
         self.verifications = 0
 
@@ -184,7 +185,8 @@ class BoundedCohortTests(unittest.TestCase):
             stack.enter_context(mock.patch.object(run_app, "snapshot", side_effect=lambda _: copy.deepcopy(self.inputs)))
             stack.enter_context(mock.patch.object(run_app, "capture_settings", side_effect=self.capture_settings))
             stack.enter_context(mock.patch.object(run_app, "logged", side_effect=self.logged))
-            stack.enter_context(mock.patch.object(run_app, "require_fresh_app_container"))
+            stack.enter_context(mock.patch.object(run_app, "require_fresh_app_container",
+                                                  side_effect=self.freshness_error))
             stack.enter_context(mock.patch.object(run_app, "Recording", side_effect=self.recording))
             stack.enter_context(mock.patch.object(run_app.subprocess, "run", side_effect=self.export))
             stack.enter_context(mock.patch.object(gate, "verify", side_effect=verify))
@@ -263,6 +265,19 @@ class BoundedCohortTests(unittest.TestCase):
             self.invoke(runtime=self.alternate_runtime)
         self.assertFalse(self.events)
         self.assertFalse(self.created_device_types)
+
+    def test_catalog_failure_shuts_down_the_owned_device_without_starting_xctest(self):
+        self.freshness_error = gate.GateError("LaunchServices did not return its application catalog")
+        with self.assertRaisesRegex(gate.GateError, "LaunchServices"):
+            self.invoke()
+
+        folder = self.evidence / "iPhone-en"
+        context = gate.read(folder / "context.json")
+        self.assertIsNone(context["xcodebuild_exit_code"])
+        self.assertIn(["xcrun", "simctl", "shutdown", context["device_udid"]], self.events)
+        self.assertFalse(any("test-without-building" in command for command in self.events))
+        self.assertFalse((folder / "Tests.xcresult").exists())
+        self.assertEqual(gate.read(self.evidence / "summary.json")["counts"]["EXECUTED_PASS"], 0)
 
     def test_recovery_keeps_existing_pretest_abort_evidence_untouched(self):
         self.pretest_abort = True

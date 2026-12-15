@@ -546,22 +546,49 @@ class FreshSimulatorReadinessTests(unittest.TestCase):
                 return calls, error
         return calls, None
 
-    def readiness(self, catalog=None):
+    def catalog_round_trip(self, catalog=None):
         if catalog is None:
             catalog = self.catalog
-        return [self.reply(124, "partial first probe", "service not ready", timeout=True),
-                self.reply(), self.reply(stdout=self.openstep),
-                self.reply(stdout=json.dumps(catalog))]
+        return [self.reply(stdout=self.openstep), self.reply(stdout=json.dumps(catalog))]
 
-    def test_first_qualified_enoent_advances_without_retry_and_keeps_receipt(self):
-        calls, error = self.invoke([self.reply(2, stderr=self.enoent)])
+    def readiness(self, catalog=None):
+        return [self.reply(124, "partial first probe", "service not ready", timeout=True),
+                self.reply(), *self.catalog_round_trip(catalog)]
+
+    def test_first_qualified_enoent_checks_positive_catalog_without_reboot_or_retry(self):
+        calls, error = self.invoke([self.reply(2, stderr=self.enoent), *self.catalog_round_trip()])
         self.assertIsNone(error)
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(calls[0][1], 30)
-        self.assertEqual(calls[0][0], ["xcrun", "simctl", "get_app_container", self.device, self.bundle, "data"])
+        self.assertEqual(calls, [
+            (["xcrun", "simctl", "get_app_container", self.device, self.bundle, "data"], 30),
+            (["xcrun", "simctl", "listapps", self.device], 30),
+            (["/usr/bin/plutil", "-convert", "json", "-o", "-",
+              str(self.folder / "freshness-readiness-apps.stdout")], 30),
+        ])
+        self.assertEqual((self.folder / "freshness-readiness-apps.stdout").read_text(), self.openstep)
         proof = json.loads((self.folder / "freshness-verification.json").read_text())
         self.assertEqual(proof["qualified_probe_attempt"], 1)
         self.assertFalse(proof["first_probe_was_timeout"])
+        self.assertEqual(proof["launch_services_catalog_entries"], len(self.catalog))
+
+    def test_first_negative_probe_cannot_admit_an_unresponsive_or_preexisting_catalog(self):
+        scenarios = [
+            [self.reply(1, stderr="listapps failed")],
+            [self.reply(124, "partial catalog", timeout=True)],
+            [self.reply(stdout=self.openstep, closed=False)],
+            [self.reply(stdout=self.openstep), self.reply(stdout="invalid JSON")],
+            self.catalog_round_trip({}),
+            self.catalog_round_trip({self.bundle: {"CFBundleIdentifier": self.bundle}}),
+        ]
+        for index, replies in enumerate(scenarios):
+            with self.subTest(index=index), tempfile.TemporaryDirectory() as folder:
+                self.folder = Path(folder)
+                calls, error = self.invoke([self.reply(2, stderr=self.enoent), *replies])
+                self.assertIsInstance(error, gate.GateError)
+                self.assertEqual(len(calls), len(replies) + 1)
+                self.assertTrue((self.folder / "freshness-probe-01.process.json").exists())
+                self.assertTrue((self.folder / "freshness-readiness-apps.process.json").exists())
+                self.assertFalse((self.folder / "freshness-probe-02.process.json").exists())
+                self.assertFalse((self.folder / "freshness-verification.json").exists())
 
     def test_terminal_errors_existing_data_wrong_errno_and_bad_lifecycle_never_retry(self):
         bad = [self.reply(stdout="/existing/app/data"), self.reply(1, stderr="transport failed"),

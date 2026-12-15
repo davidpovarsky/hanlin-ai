@@ -68,12 +68,37 @@ def qualified_app_absence(result, receipt):
             and "(domain=NSPOSIXErrorDomain, code=2)" in result.stderr)
 
 
+def require_fresh_launch_services_catalog(device, bundle_id, folder):
+    """Verify an actual installed-app catalog without launching or installing anything."""
+    apps, apps_receipt = recorded_freshness_probe(
+        ["xcrun", "simctl", "listapps", device], folder, "freshness-readiness-apps", 30)
+    gate.require(freshness_completed(apps, apps_receipt, 0), "LaunchServices did not return its application catalog")
+    # simctl emits an OpenStep property list. The native converter also
+    # accepts XML/binary plists and JSON without evaluating any shell text.
+    converted, converted_receipt = recorded_freshness_probe(
+        ["/usr/bin/plutil", "-convert", "json", "-o", "-",
+         str(folder / "freshness-readiness-apps.stdout")],
+        folder, "freshness-readiness-catalog", 30)
+    gate.require(freshness_completed(converted, converted_receipt, 0),
+                 "LaunchServices catalog is not a valid property list")
+    try:
+        catalog = json.loads(converted.stdout)
+    except (TypeError, ValueError) as error:
+        raise gate.GateError("LaunchServices catalog conversion did not return JSON") from error
+    gate.require(isinstance(catalog, dict) and bool(catalog)
+                 and all(isinstance(key, str) and isinstance(value, dict)
+                         and value.get("CFBundleIdentifier") == key for key, value in catalog.items()),
+                 "LaunchServices catalog is not a nonempty application dictionary")
+    gate.require(bundle_id not in catalog, "Refusing an already installed acceptance app")
+    return len(catalog)
+
+
 def require_fresh_app_container(device, bundle_id, folder):
-    """At most two original 30-second absence probes, separated by real readiness."""
+    """Require both app-data absence and a responsive installed-app catalog."""
     probe = ["xcrun", "simctl", "get_app_container", device, bundle_id, "data"]
     first, first_receipt = recorded_freshness_probe(probe, folder, "freshness-probe-01", 30)
-    qualified_attempt = 1
-    if not qualified_app_absence(first, first_receipt):
+    first_absent = qualified_app_absence(first, first_receipt)
+    if not first_absent:
         gate.require(first.returncode == 124 and first_receipt.get("timed_out") is True
                      and freshness_group_closed(first_receipt),
                      "App absence was not observed; preexisting data, terminal error or unresolved cleanup blocks execution")
@@ -82,26 +107,10 @@ def require_fresh_app_container(device, bundle_id, folder):
         boot, boot_receipt = recorded_freshness_probe(
             ["xcrun", "simctl", "bootstatus", device, "-b"], folder, "freshness-readiness-boot", 120)
         gate.require(freshness_completed(boot, boot_receipt, 0), "Simulator readiness did not complete")
-        apps, apps_receipt = recorded_freshness_probe(
-            ["xcrun", "simctl", "listapps", device], folder, "freshness-readiness-apps", 30)
-        gate.require(freshness_completed(apps, apps_receipt, 0), "LaunchServices did not return its application catalog")
-        # simctl emits an OpenStep property list. The native converter also
-        # accepts XML/binary plists and JSON without evaluating any shell text.
-        converted, converted_receipt = recorded_freshness_probe(
-            ["/usr/bin/plutil", "-convert", "json", "-o", "-",
-             str(folder / "freshness-readiness-apps.stdout")],
-            folder, "freshness-readiness-catalog", 30)
-        gate.require(freshness_completed(converted, converted_receipt, 0),
-                     "LaunchServices catalog is not a valid property list")
-        try:
-            catalog = json.loads(converted.stdout)
-        except (TypeError, ValueError) as error:
-            raise gate.GateError("LaunchServices catalog conversion did not return JSON") from error
-        gate.require(isinstance(catalog, dict) and bool(catalog)
-                     and all(isinstance(key, str) and isinstance(value, dict)
-                             and value.get("CFBundleIdentifier") == key for key, value in catalog.items()),
-                     "LaunchServices catalog is not a nonempty application dictionary")
-        gate.require(bundle_id not in catalog, "Refusing an already installed acceptance app")
+    # A negative container query alone does not witness a responsive app catalog.
+    catalog_entries = require_fresh_launch_services_catalog(device, bundle_id, folder)
+    qualified_attempt = 1
+    if not first_absent:
         second, second_receipt = recorded_freshness_probe(probe, folder, "freshness-probe-02", 30)
         gate.require(qualified_app_absence(second, second_receipt),
                      "Second bounded probe did not establish app-data absence")
@@ -110,7 +119,8 @@ def require_fresh_app_container(device, bundle_id, folder):
                {"device_udid": device, "bundle_id": bundle_id, "status": "VERIFIED_ABSENT",
                 "qualified_probe_attempt": qualified_attempt, "probe_deadline_seconds": 30,
                 "first_probe_was_timeout": qualified_attempt == 2,
-                "first_timeout_is_absence_evidence": False})
+                "first_timeout_is_absence_evidence": False,
+                "launch_services_catalog_entries": catalog_entries})
 
 
 def production_import_settings(repo: Path):
