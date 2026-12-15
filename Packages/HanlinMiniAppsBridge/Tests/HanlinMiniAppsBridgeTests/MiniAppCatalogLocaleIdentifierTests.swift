@@ -64,3 +64,31 @@ struct MiniAppCatalogLocaleIdentifierTests {
         #expect(item.subtitle(locale: locale) == "Original exact subtitle")
     }
 }
+
+extension MiniAppCatalogLocaleIdentifierTests {
+    @Test func calendarPreferencesDoNotHideRegionalLabels() {
+        let item = MiniAppCatalogItem(
+            id: "localized.calendar",
+            title: "Fallback",
+            localizedTitles: ["he-IL": "Regional", "he": "Language"],
+            localizedSubtitles: ["he-IL": "Regional subtitle", "he": "Language subtitle"]
+        )
+        let locale = Locale(identifier: "he_IL@calendar=hebrew")
+        #expect(item.title(locale: locale) == "Regional")
+        #expect(item.subtitle(locale: locale) == "Regional subtitle")
+    }
+
+    @Test func explicitScriptWinsOverLanguageWhenRegionIsUnavailable() {
+        let item = MiniAppCatalogItem(
+            id: "localized.script",
+            title: "Fallback",
+            localizedTitles: ["zh-Hant": "Traditional", "zh": "Language"],
+            localizedSubtitles: ["zh": "Language subtitle"]
+        )
+        let locale = Locale(identifier: "zh_Hant_TW")
+        #expect(item.title(locale: locale) == "Traditional")
+        #expect(item.subtitle(locale: locale) == "Language subtitle")
+        #expect(item.title(locale: Locale(identifier: "zh_Hans_CN")) == "Language")
+        #expect(item.subtitle(locale: Locale(identifier: "en_GB")) == nil)
+    }
+}

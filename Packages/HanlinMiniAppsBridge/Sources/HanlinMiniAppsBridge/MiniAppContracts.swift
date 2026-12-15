@@ -27,15 +27,33 @@ public struct MiniAppCatalogItem: Codable, Hashable, Identifiable, Sendable {
     }
 
     public func title(locale: Locale) -> String {
-        localizedTitles[locale.identifier] ??
-        localizedTitles[locale.identifier.replacingOccurrences(of: "_", with: "-")] ??
-        localizedTitles[locale.language.languageCode?.identifier ?? ""] ?? title
+        localized(localizedTitles, for: locale) ?? title
     }
 
     public func subtitle(locale: Locale) -> String? {
-        localizedSubtitles?[locale.identifier] ??
-        localizedSubtitles?[locale.identifier.replacingOccurrences(of: "_", with: "-")] ??
-        localizedSubtitles?[locale.language.languageCode?.identifier ?? ""] ?? subtitle
+        localized(localizedSubtitles, for: locale) ?? subtitle
+    }
+
+    private func localized(_ values: [String: String]?, for locale: Locale) -> String? {
+        guard let values, !values.isEmpty else { return nil }
+        if let exact = values[locale.identifier] { return exact }
+        let identifier = locale.identifier.replacingOccurrences(of: "_", with: "-")
+        if let alias = values[identifier] { return alias }
+
+        // Ignore calendar and numbering preferences when matching regional labels.
+        let tag = identifier.prefix { $0 != "@" }
+        if tag != identifier, let regional = values[String(tag)] { return regional }
+        guard let language = locale.language.languageCode?.identifier else { return nil }
+
+        // Foundation can shorten zh-Hant-TW to zh_TW. Recover the script before
+        // falling back to a generic label which may use another writing system.
+        if let script = locale.language.script?.identifier {
+            let scripted = "\(language)-\(script)"
+            if let region = locale.region?.identifier,
+               let match = values["\(scripted)-\(region)"] { return match }
+            if let match = values[scripted] { return match }
+        }
+        return values[language]
     }
 
     public func accepts(_ inputs: [MiniAppContent]) -> Bool {
