@@ -1176,8 +1176,10 @@ final class HanlinCompactKeyboardOwner {
                 editorAccessibilityBeforeHistory = (
                     editor.isAccessibilityElement, editor.accessibilityElementsHidden)
             }
-            editor.isAccessibilityElement = false
-            editor.accessibilityElementsHidden = true
+            // Native attachment reports can repeat during layout and composition.
+            // Avoid sending UIKit an accessibility mutation for an unchanged value.
+            if editor.isAccessibilityElement { editor.isAccessibilityElement = false }
+            if !editor.accessibilityElementsHidden { editor.accessibilityElementsHidden = true }
         } else {
             restoreEditorAccessibility()
         }
@@ -1185,8 +1187,14 @@ final class HanlinCompactKeyboardOwner {
 
     private func restoreEditorAccessibility() {
         guard let original = editorAccessibilityBeforeHistory else { return }
-        editor?.isAccessibilityElement = original.isElement
-        editor?.accessibilityElementsHidden = original.elementsHidden
+        if let editor {
+            if editor.isAccessibilityElement != original.isElement {
+                editor.isAccessibilityElement = original.isElement
+            }
+            if editor.accessibilityElementsHidden != original.elementsHidden {
+                editor.accessibilityElementsHidden = original.elementsHidden
+            }
+        }
         editorAccessibilityBeforeHistory = nil
     }
 

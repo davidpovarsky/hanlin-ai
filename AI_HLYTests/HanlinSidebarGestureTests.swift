@@ -162,6 +162,48 @@ struct HanlinSidebarGestureTests {
 @MainActor
 @Suite("Sidebar native accessibility ownership")
 struct HanlinSidebarAccessibilityOwnershipTests {
+    private final class EditorWithAccessibilityWriteCounts: UITextView {
+        var elementWrites = 0
+        var hiddenWrites = 0
+
+        override var isAccessibilityElement: Bool {
+            didSet { elementWrites += 1 }
+        }
+
+        override var accessibilityElementsHidden: Bool {
+            didSet { hiddenWrites += 1 }
+        }
+    }
+
+    @Test("Repeated native attachment does not rewrite the editor accessibility gate")
+    func repeatedAttachmentSkipsUnchangedAccessibility() {
+        let owner = HanlinCompactKeyboardOwner()
+        let editor = EditorWithAccessibilityWriteCounts()
+        editor.isAccessibilityElement = true
+        editor.accessibilityElementsHidden = false
+        owner.observe(editor, event: .attached)
+
+        owner.setHistoryPresented(true)
+        let elementWrites = editor.elementWrites
+        let hiddenWrites = editor.hiddenWrites
+        owner.observe(editor, event: .attached)
+        owner.setHistoryPresented(true)
+        #expect(editor.elementWrites == elementWrites)
+        #expect(editor.hiddenWrites == hiddenWrites)
+
+        // UIKit can re-expose one accessibility property on a native update.
+        // Repair that value without rewriting its still-hidden descendants.
+        editor.isAccessibilityElement = true
+        owner.observe(editor, event: .attached)
+        #expect(!editor.isAccessibilityElement)
+        #expect(editor.elementWrites == elementWrites + 2)
+        #expect(editor.hiddenWrites == hiddenWrites)
+
+        owner.setHistoryPresented(false)
+        #expect(editor.isAccessibilityElement)
+        #expect(!editor.accessibilityElementsHidden)
+    }
+
     @Test("History temporarily owns editor accessibility without changing editing state")
     func historyTemporarilyOwnsEditorAccessibility() {
         let owner = HanlinCompactKeyboardOwner()
