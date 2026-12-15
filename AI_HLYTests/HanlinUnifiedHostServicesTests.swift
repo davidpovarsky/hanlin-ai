@@ -726,6 +726,25 @@ struct HanlinUnifiedHostServicesTests {
         var latest: RuntimeJobSnapshot?
     }
 
+    @Test(arguments: [
+        ("-9223372036854775808", Int64.min as Int64?),
+        ("-9223372036854775807", (Int64.min + 1) as Int64?),
+        ("-9223372036854775809", nil as Int64?),
+        ("-9223372036854775808.1", nil as Int64?),
+        ("9223372036854775806.9", nil as Int64?),
+        ("9007199254740992.5", nil as Int64?)
+    ])
+    func expoWidgetDecimalRequiresAnExactSignedInteger(token: String, integer: Int64?) throws {
+        let decimal = NSDecimalNumber(string: token, locale: Locale(identifier: "en_US_POSIX"))
+        let actual = try ExpoHostServicesAdapter.toHanlinValue(decimal)
+        if let integer {
+            #expect(actual == .integer(integer))
+        } else {
+            let expected = try HanlinValue.finiteNumber(decimal.doubleValue)
+            #expect(actual == expected)
+        }
+    }
+
     // Exercise the real JSON-to-widget-node consumer without preboxing the token.
     @Test(arguments: [
         ("9223372036854775807", Int64.max as Int64?),

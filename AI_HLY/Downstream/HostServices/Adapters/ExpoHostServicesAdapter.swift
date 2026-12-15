@@ -368,6 +368,16 @@ extension ExpoHostServicesAdapter {
             guard !dbl.isNaN, !dbl.isInfinite else {
                 throw HanlinHostServiceError.invalidRequest("NaN and Infinity are not valid Hanlin numeric values")
             }
+            // A decimal can round to an integral Double even outside the signed range.
+            // Check the original value before asking NSNumber for a signed integer.
+            if let decimal = n as? NSDecimalNumber {
+                let exact = decimal.decimalValue
+                if exact >= Decimal(Int64.min), exact <= Decimal(Int64.max) {
+                    let integer = decimal.int64Value
+                    if Decimal(integer) == exact { return .integer(integer) }
+                }
+                return try HanlinValue.finiteNumber(dbl)
+            }
             if floor(dbl) == dbl && dbl >= Double(Int64.min) && dbl <= Double(Int64.max),
                dbl < Double(Int64.max) || n.uint64Value <= UInt64(Int64.max) {
                 return .integer(n.int64Value)
