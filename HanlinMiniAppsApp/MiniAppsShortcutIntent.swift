@@ -95,7 +95,8 @@ struct HanlinRunMiniAppShortcutIntent: LongRunningIntent, CancellableIntent {
             guard let text = String(data: jsonFile.data, encoding: .utf8) else {
                 throw MiniAppsShortcutError.invalidUTF8
             }
-            inputValue = try HanlinShortcutValueCodec.decode(text, as: .dictionaryOrList)
+            // Result files can carry any JSON value, including null and scalars.
+            inputValue = try HanlinShortcutValueCodec.decode(text, as: .json)
         case .textList:
             inputValue = try HanlinShortcutValueCodec.decodeNativeList(.text(textItems ?? []))
         case .integerList:
