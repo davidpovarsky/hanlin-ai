@@ -953,7 +953,7 @@ private struct LabReader: View {
 
     private func reconfigure() {
         presentation.configure(.init(modes: modes.modes, initialMode: initialMode,
-                                     sheetAppearance: .clearGlass, placement: .leading))
+                                     sheetAppearance: .clearGlass))
     }
 }
 
