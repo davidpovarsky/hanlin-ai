@@ -582,11 +582,13 @@ struct ChatBubbleView: View {
         }
     }
 
-    private var embeddedInteractiveItems: [AgentTranscriptItem] {
+    // The run's approved tool results belong to the first assistant row.
+    var transcriptToolResultItems: [AgentTranscriptItem] {
         guard showsAgentActivitySummary, let run = agentRun else { return [] }
         return run.transcriptItems.filter { item in
             guard item.kind == .userVisibleToolResult else { return false }
             if item.embeddedResultPayload != nil || item.canonicalEmbeddedPresentation != nil { return true }
+            if item.resultRendererKind == .modernNative && !item.nativeUIBlocks.isEmpty { return true }
             #if HANLIN_A2UI_POC
             return a2uiProjectionSource?.projection(runID: run.id, resultID: item.id, callID: item.callID) != nil
             #else
@@ -608,7 +610,7 @@ struct ChatBubbleView: View {
             || locations?.isEmpty == false
             || routes?.isEmpty == false
             || !nativeUIBlocks.isEmpty
-            || !embeddedInteractiveItems.isEmpty
+            || !transcriptToolResultItems.isEmpty
             || audioAssets?.isEmpty == false
             || !resolvedResourcesForDisplay.isEmpty
     }
@@ -662,13 +664,13 @@ struct ChatBubbleView: View {
                     mapBubble(for: locations ?? [], routes: routes ?? [])
                         .transition(chatMotion.resultTransition)
                 }
-                // 新型交互式小程序 / NativeScript / 脚本界面内嵌宿主
-                if !embeddedInteractiveItems.isEmpty {
+                let resultItems = transcriptToolResultItems
+                if !resultItems.isEmpty {
                     let profiles = Dictionary((agentRun?.steps ?? []).compactMap { step -> (String, ToolPresentationProfile)? in
                         guard let id = step.toolCallID, let profile = step.presentationProfile else { return nil }
                         return (id, profile)
                     }, uniquingKeysWith: { first, _ in first })
-                    ForEach(embeddedInteractiveItems) { item in
+                    ForEach(resultItems) { item in
                         #if HANLIN_A2UI_POC
                         AgentTranscriptToolResultView(
                             item: item,

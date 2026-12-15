@@ -420,7 +420,7 @@ struct ClassicChatRestorationTests {
             finalAnswer: "The result of 6 * 7 is **42**."
         )
 
-        let bubble = ChatBubbleView(
+        var bubble = ChatBubbleView(
             temporaryRecord: false,
             id: UUID(),
             text: "The result of 6 * 7 is **42**.",
@@ -473,7 +473,27 @@ struct ClassicChatRestorationTests {
         #expect(bubble.showsAgentActivitySummary)
         #expect(bubble.isAgentTranscriptOwner)
         #expect(bubble.text.contains("42"))
-        #expect(bubble.agentRun?.transcriptItems.contains(where: { $0.kind == .userVisibleToolResult }) == true)
+        #expect(bubble.transcriptToolResultItems.map(\.id) == [toolResultItem.id])
+
+        let embeddedResult = AgentTranscriptItem(sequence: 3, kind: .userVisibleToolResult,
+            resultRendererKind: .modernNative, status: .completed,
+            nativeUIBlocks: [.init(type: .text, body: "Original embedded fallback")],
+            visibilityAfterCompletion: .remainInChat,
+            canonicalEmbeddedPresentation: .init(handler: "fixture.original:result"))
+        let activity = AgentTranscriptItem(sequence: 4, kind: .toolActivity,
+            resultRendererKind: .modernNative, status: .completed, text: "Raw tool activity",
+            nativeUIBlocks: toolResultItem.nativeUIBlocks, visibilityAfterCompletion: .collapseIntoThinking)
+        let textOnlyResult = AgentTranscriptItem(sequence: 5, kind: .userVisibleToolResult,
+            resultRendererKind: .modernNative, status: .completed, text: "Raw tool text",
+            visibilityAfterCompletion: .remainInChat)
+        let legacyResult = AgentTranscriptItem(sequence: 6, kind: .userVisibleToolResult,
+            resultRendererKind: .legacyExisting, status: .completed,
+            nativeUIBlocks: toolResultItem.nativeUIBlocks, visibilityAfterCompletion: .remainInChat)
+        bubble.agentRun?.transcriptItems.append(contentsOf: [embeddedResult, activity, textOnlyResult, legacyResult])
+        #expect(bubble.transcriptToolResultItems.map(\.id) == [toolResultItem.id, embeddedResult.id])
+
+        bubble.showsAgentActivitySummary = false
+        #expect(bubble.transcriptToolResultItems.isEmpty)
     }
 
     // MARK: - 7. classicActionButtonsDirectVisibilityAndStates
