@@ -216,6 +216,42 @@ final class ReferenceConsumerUITests: XCTestCase {
         let returned = XCTAttachment(screenshot: app.screenshot())
         returned.name = "Completed rich row on return"; returned.lifetime = .keepAlways; add(returned)
     }
+
+    func testAssistantHasNoSyntheticHeaderAndKeepsOriginalPreviewAndModelPicker() {
+        continueAfterFailure = false
+        for leftToRight in [false, true] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-LabModelControlFixture"]
+            if leftToRight { app.launchArguments.append("-LabSentLTR") }
+            app.launch()
+            defer { app.terminate() }
+
+            let modelPicker = app.buttons["lab-model-picker-button"].firstMatch
+            XCTAssertTrue(modelPicker.waitForExistence(timeout: 12), app.debugDescription)
+            let bubble = app.descendants(matching: .any)["hanlin-assistant-bubble"].firstMatch
+            XCTAssertTrue(bubble.waitForExistence(timeout: 8), app.debugDescription)
+            XCTAssertFalse(bubble.staticTexts["Hanlin"].exists, app.debugDescription)
+            XCTAssertFalse(bubble.descendants(matching: .any)["hanlin-assistant-agent-icon"].exists,
+                "The original Lab catalog contains models, not agent identities.")
+            let answer = bubble.descendants(matching: .any)
+                .matching(NSPredicate(format: "label CONTAINS %@", "שלום! איך אפשר לעזור?")).firstMatch
+            XCTAssertTrue(answer.waitForExistence(timeout: 8), app.debugDescription)
+            answer.press(forDuration: 1.2)
+            let preview = app.descendants(matching: .any)["hanlin-message-preview"].firstMatch
+            XCTAssertTrue(preview.waitForExistence(timeout: 8), app.debugDescription)
+            let copy = app.buttons["hanlin-message-menu-copy"].firstMatch
+            XCTAssertTrue(copy.waitForExistence(timeout: 5), app.debugDescription)
+            copy.tap()
+            XCTAssertTrue(preview.waitForNonExistence(timeout: 5), app.debugDescription)
+            XCTAssertTrue(modelPicker.exists)
+            XCTAssertTrue(answer.exists)
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = leftToRight ? "Assistant without header LTR" : "Assistant without header RTL"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+        }
+    }
+
 }
 
 @MainActor

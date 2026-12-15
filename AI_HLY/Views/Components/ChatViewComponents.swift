@@ -528,41 +528,31 @@ struct ChatBubbleView: View {
         }
     }
 
-    // MARK: 头部：头像 + 模型名
+    // MARK: 原始助手身份：仅保留真实代理头像
     @ViewBuilder
     private func assistantHeader() -> some View {
-        if splitMarker {
-            HStack(alignment: .center, spacing: 6) {
-                if modelIdentity == "model" {
-                    Image(hanlinAsset: getCompanyIcon(for: modelCompany))
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: size_24, height: size_24)
-                        .foregroundColor(.secondary)
-                } else {
-                    Image(systemName: modelIcon)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: size_24, height: size_24)
-                        .clipShape(Circle())
-                        .overlay(
-                            gradient(for: 0)
-                                .mask(
-                                    Image(systemName: modelIcon)
-                                        .resizable()
-                                        .scaledToFit()
-                                        .frame(width: size_24, height: size_24)
-                                )
+        if splitMarker, modelIdentity == "agent" {
+            Image(systemName: modelIcon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: size_24, height: size_24)
+                .clipShape(Circle())
+                .overlay(
+                    gradient(for: 0)
+                        .mask(
+                            Image(systemName: modelIcon)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: size_24, height: size_24)
                         )
+                )
+                .accessibilityLabel(Text("Agent", tableName: "AgentProfiles",
+                    bundle: HanlinLocalization.bundle))
+                .accessibilityIdentifier("hanlin-assistant-agent-icon")
+                .padding(.top, 6)
+                .chatMessagePreviewSource { source, point in
+                    presentMessagePreview(from: source, at: point)
                 }
-                Text(HanlinModelDisplayName.messageLabel(model))
-                    .font(HanlinTypography.caption)
-                    .foregroundColor(.secondary)
-            }
-            .padding(.top, 6)
-            .chatMessagePreviewSource { source, point in
-                presentMessagePreview(from: source, at: point)
-            }
         }
     }
 

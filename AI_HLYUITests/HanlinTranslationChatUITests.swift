@@ -104,6 +104,8 @@ final class HanlinTranslationChatUITests: XCTestCase {
         XCTAssertTrue(partial.waitForExistence(timeout: 30),
             "The original engine must deliver rendered partial content before Stop is exercised.")
         XCTAssertTrue(partial.frame.intersects(transcript.frame))
+        XCTAssertFalse(transcript.staticTexts["Hanlin"].exists,
+            "The original translation transcript must not inject an assistant brand header.")
         let draft = "טיוטה חדשה בזמן הזרמה English 👋 — מחיר $5 ונוסחה $x^2$"
         XCTAssertFalse(draft.contains(partialMarker))
         editor.tap()
@@ -123,6 +125,8 @@ final class HanlinTranslationChatUITests: XCTestCase {
         XCTAssertFalse(safari.descendants(matching: .any)["hanlin-translation-chat-error"].exists,
             "User cancellation must not become a provider failure.")
         capture(safari, "translation-original-stopped-partial-and-draft")
+        XCTAssertFalse(transcript.staticTexts["Hanlin"].exists,
+            "The original translation transcript must not inject an assistant brand header.")
 
         let launcher = safari.buttons["hanlin-composer-general-menu"].firstMatch
         XCTAssertTrue(launcher.waitForExistence(timeout: 5))
@@ -138,6 +142,8 @@ final class HanlinTranslationChatUITests: XCTestCase {
         XCTAssertTrue(send.exists && send.isEnabled)
         XCTAssertFalse(stop.exists)
         capture(safari, "translation-stopped-response-after-home-round-trip")
+        XCTAssertFalse(transcript.staticTexts["Hanlin"].exists,
+            "The original translation transcript must not inject an assistant brand header.")
     }
 
     private func openOriginalTranslationSheet() throws -> (app: XCUIApplication, sourceText: String) {
