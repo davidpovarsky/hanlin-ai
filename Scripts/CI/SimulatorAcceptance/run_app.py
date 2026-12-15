@@ -63,6 +63,33 @@ def freshness_completed(result, receipt, code):
             and receipt["termination"].get("forced_kill") is False)
 
 
+def boot_created_device(device, runtime, folder):
+    """Retry one confirmed launchd_sim bind failure before any installation."""
+    args = ["xcrun", "simctl", "boot", device]
+    log = folder / "boot-command.log"
+    code = logged(args, log)
+    if code == 0:
+        return
+    gate.require(code == 60, "Simulator boot command failed")
+    receipt = gate.read(folder / "boot-command.log.process.json")
+    message = log.read_text()
+    gate.require(receipt.get("argv") == args and receipt.get("process_exit_code") == 60
+                 and receipt.get("timed_out") is False and freshness_group_closed(receipt)
+                 and receipt["termination"].get("forced_kill") is False
+                 and "(domain=NSPOSIXErrorDomain, code=60)" in message
+                 and "(domain=com.apple.SimLaunchHostService.RequestError, code=4)" in message
+                 and "Failed to start launchd_sim: could not bind to session" in message,
+                 "Simulator boot failed without a closed launchd_sim bind error")
+    inventory, probe = recorded_freshness_probe(
+        ["xcrun", "simctl", "list", "devices", "--json"], folder, "boot-retry-state", 30)
+    gate.require(freshness_completed(inventory, probe, 0), "Unable to confirm simulator shutdown")
+    entries = json.loads(inventory.stdout)["devices"].get(runtime, [])
+    matches = [entry for entry in entries if entry.get("udid") == device]
+    gate.require(len(matches) == 1 and matches[0].get("state") == "Shutdown"
+                 and matches[0].get("isAvailable") is True, "Refusing to reboot an unconfirmed device")
+    gate.require(logged(args, folder / "boot-retry.log") == 0, "Simulator boot retry failed")
+
+
 def qualified_app_absence(result, receipt):
     return (freshness_completed(result, receipt, 2) and not result.stdout.strip()
             and "(domain=NSPOSIXErrorDomain, code=2)" in result.stderr)
@@ -693,7 +720,7 @@ def main(argv=None):
             context = {"source_sha": plan["candidate_source_sha"], "build_number": build_number, "bundle_id": info["CFBundleIdentifier"], "configuration": policy["configuration"], "family": family, "locale": variant["locale"], "device_udid": device, "runtime_identifier": runtime, "sdk_version": sdk, "xcode_version": xcode, "runner_os": platform.system(), "xcodebuild_exit_code": None}
             gate.write(folder / "context.json", context)
             try:
-                gate.require(logged(["xcrun", "simctl", "boot", device], folder / "boot-command.log") == 0, "Simulator boot command failed")
+                boot_created_device(device, runtime, folder)
                 gate.require(logged(["xcrun", "simctl", "bootstatus", device, "-b"], folder / "boot.log") == 0, "Simulator did not boot")
                 require_fresh_app_container(device, policy["app_bundle_id"], folder)
                 gate.write(folder / "device-creation.json", {"device_udid": device, "created_by_this_run": True, "was_in_original_inventory": False, "preexisting_app_container": False, "fixture_reseeds_each_launch": True, "relaunch_persistence_coverage": False})

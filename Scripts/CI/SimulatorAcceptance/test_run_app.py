@@ -546,6 +546,38 @@ class FreshSimulatorReadinessTests(unittest.TestCase):
                 return calls, error
         return calls, None
 
+    def boot_after_bind_error(self, *, state="Shutdown", closed=True, second=0):
+        args = ["xcrun", "simctl", "boot", self.device]
+        (self.folder / "boot-command.log").write_text(
+            "(domain=NSPOSIXErrorDomain, code=60) (domain=com.apple.SimLaunchHostService.RequestError, code=4) "
+            "Failed to start launchd_sim: could not bind to session")
+        receipt = self.reply(60, closed=closed)[1]
+        gate.write(self.folder / "boot-command.log.process.json", dict(receipt, argv=args))
+        inventory = {"devices": {"runtime": [{"udid": self.device, "state": state, "isAvailable": True}]}}
+        with mock.patch.object(run_app, "logged", side_effect=[60, second]) as calls, mock.patch.object(
+                run_app, "captured", return_value=self.reply(stdout=json.dumps(inventory))):
+            run_app.boot_created_device(self.device, "runtime", self.folder)
+        return calls.call_args_list
+
+    def test_boot_retry_only_after_closed_bind_error_and_confirmed_shutdown(self):
+        calls = self.boot_after_bind_error()
+        self.assertEqual([call.args[1].name for call in calls], ["boot-command.log", "boot-retry.log"])
+        self.assertEqual(calls[0].args[0], calls[1].args[0])
+        self.assertTrue((self.folder / "boot-retry-state.process.json").is_file())
+
+    def test_boot_retry_rejects_uncertain_ownership_or_live_device(self):
+        for options in (dict(state="Booted"), dict(closed=False), dict(second=60)):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as folder:
+                self.folder = Path(folder)
+                with self.assertRaises(gate.GateError):
+                    self.boot_after_bind_error(**options)
+
+    def test_other_boot_failures_never_retry(self):
+        with mock.patch.object(run_app, "logged", return_value=124) as boot:
+            with self.assertRaises(gate.GateError):
+                run_app.boot_created_device(self.device, "runtime", self.folder)
+            boot.assert_called_once()
+
     def catalog_round_trip(self, catalog=None):
         if catalog is None:
             catalog = self.catalog
