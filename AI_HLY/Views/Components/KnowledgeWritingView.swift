@@ -591,7 +591,7 @@ struct KnowledgeWritingView: View {
                     .foregroundColor(Color(.systemGray))
             }
         }
-        .disabled(isOptimizing || isTranslating)
+        .disabled(isDocument || isOptimizing || isTranslating)
         .frame(width: size_30, height: size_30)
         .sheet(isPresented: $showDocumentPicker, onDismiss: {
             // 文件选择器关闭时若 selectedDocumentURL 不为 nil 且未处理则调用处理函数
@@ -699,11 +699,7 @@ struct KnowledgeWritingView: View {
         let selectedURL = selectedDocumentURL
         isDocument = true
         Task {
-            defer {
-                Task { @MainActor in
-                    isDocument = false
-                }
-            }
+            defer { isDocument = false }
 
             guard let fileURL = selectedURL else {
                 await MainActor.run {
