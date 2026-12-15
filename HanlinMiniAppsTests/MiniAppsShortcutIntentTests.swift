@@ -183,6 +183,23 @@ struct MiniAppsShortcutIntentTests {
         #expect(try HanlinShortcutValueCodec.encodeJSON(decoded) == data)
     }
 
+    @Test func jsonFileScalarStringPreservesUnicodeAfterReencoding() throws {
+        let text = "\u{FEFF}first\n\u{FEFF}e\u{301}"
+        let escaped = Data(#""\uFEFFfirst\n\uFefFe\u0301""#.utf8)
+        var intent = HanlinRunMiniAppShortcutIntent()
+        intent.inputType = .jsonFile
+        intent.jsonFile = IntentFile(data: escaped, filename: "input.json", type: .json)
+        let escapedValue = try intent.decodedInputValue()
+        guard case .string(let escapedText) = escapedValue else { Issue.record("Expected a scalar string"); return }
+        #expect(escapedText.utf8.elementsEqual(text.utf8))
+
+        let encoded = try HanlinShortcutValueCodec.encodeJSON(escapedValue)
+        intent.jsonFile = IntentFile(data: encoded, filename: "reencoded.json", type: .json)
+        let rawValue = try intent.decodedInputValue()
+        guard case .string(let rawText) = rawValue else { Issue.record("Expected a scalar string"); return }
+        #expect(rawText.utf8.elementsEqual(text.utf8))
+    }
+
     @Test(arguments: ["en", "he", "zh-Hans"])
     func nativeListLabelsLoadActualHostTranslations(language: String) throws {
         let keys = ["Text List", "Integer List", "Number List", "Boolean List"]
