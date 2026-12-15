@@ -55,19 +55,40 @@ public struct HanlinNativePresentationContentView: View {
     public let store: HanlinScriptExtensionStore
     public let storage: HanlinNativePresentationStorage
     public let onEffect: (HanlinNativePresentationEffect) -> Void
+    /// Called after the original executor acknowledges the persisted revision.
+    public let onExecution: (HanlinNativePresentationExecution) -> Void
+    /// Clear any prior confirmation candidate when true; only onExecution
+    /// supplies a new acknowledged candidate. Failures do not publish one.
+    public let onLoadingChanged: (Bool) -> Void
     @State private var prepared: HanlinPreparedWidget?
     @State private var isLoading = false
     @State private var executingRequest: HanlinNativePresentationRequest?
     @State private var executionID: UUID?
+    @State private var lifetimeID: UUID?
+    @State private var actionTask: Task<Void, Never>?
     @State private var error: String?
 
+    /// Preserves the original trailing-closure API for all existing surfaces.
     public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,
                 storage: HanlinNativePresentationStorage = .shared,
+                onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {
+        self.init(request: request, store: store, storage: storage,
+                  onExecution: { _ in }, onLoadingChanged: { _ in }, onEffect: onEffect)
+    }
+
+    /// Hosts that commit results must explicitly observe both acknowledgement
+    /// and loading transitions; optional closures would change legacy binding.
+    public init(request: HanlinNativePresentationRequest, store: HanlinScriptExtensionStore,
+                storage: HanlinNativePresentationStorage = .shared,
+                onExecution: @escaping (HanlinNativePresentationExecution) -> Void,
+                onLoadingChanged: @escaping (Bool) -> Void,
                 onEffect: @escaping (HanlinNativePresentationEffect) -> Void = { _ in }) {
         self.request = request
         self.store = store
         self.storage = storage
         self.onEffect = onEffect
+        self.onExecution = onExecution
+        self.onLoadingChanged = onLoadingChanged
     }
 
     public var body: some View {
@@ -78,7 +99,7 @@ public struct HanlinNativePresentationContentView: View {
             if let error {
                 Text(error).foregroundStyle(.red)
                     .accessibilityIdentifier("hanlin.nativePresentation.error")
-                Button("Try again") { Task { await execute() } }
+                Button("Try again") { startAction() }
                     .disabled(isLoading)
             }
             if let prepared {
@@ -87,13 +108,13 @@ public struct HanlinNativePresentationContentView: View {
                         return AnyView(Toggle(isOn: Binding(get: { !desired }, set: { value in
                             var update = command
                             update.desiredValue = value
-                            Task { await execute(update) }
+                            startAction(update)
                         })) { label }
                         .disabled(isLoading)
                         .accessibilityIdentifier("hanlin.nativePresentation.action." + command.actionID))
                     }
                     return AnyView(Button(role: role) {
-                        Task { await execute(command) }
+                        startAction(command)
                     } label: { label }
                     .disabled(isLoading)
                     .accessibilityIdentifier("hanlin.nativePresentation.action." + command.actionID))
@@ -101,10 +122,41 @@ public struct HanlinNativePresentationContentView: View {
                 .accessibilityIdentifier("hanlin.nativePresentation.content")
             }
         }
-        .task(id: request) { await execute() }
+        .task(id: request) {
+            guard !Task.isCancelled else { return }
+            retireExecution()
+            let currentLifetime = UUID()
+            lifetimeID = currentLifetime
+            defer {
+                if Task.isCancelled, lifetimeID == currentLifetime {
+                    retireExecution()
+                }
+            }
+            await execute(in: currentLifetime)
+        }
+        .onDisappear { retireExecution() }
     }
 
-    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil) async {
+    @MainActor private func startAction(_ command: HanlinWidgetActionCommand? = nil) {
+        guard let currentLifetime = lifetimeID, !isLoading else { return }
+        actionTask?.cancel()
+        actionTask = Task { await execute(command, in: currentLifetime) }
+    }
+
+    @MainActor private func retireExecution() {
+        // Invalidate publication before requesting cancellation: original work
+        // may finish after the view has disappeared or its request was replaced.
+        lifetimeID = nil
+        executionID = nil
+        executingRequest = nil
+        isLoading = false
+        actionTask?.cancel()
+        actionTask = nil
+    }
+
+    @MainActor private func execute(_ command: HanlinWidgetActionCommand? = nil,
+                                    in currentLifetime: UUID) async {
+        guard !Task.isCancelled, lifetimeID == currentLifetime else { return }
         let currentRequest = request
         // A new .task(id:) must replace an in-flight older request. Blocking it
         // on a shared loading flag otherwise drops the user's new input.
@@ -116,12 +168,17 @@ public struct HanlinNativePresentationContentView: View {
         error = nil
         if command == nil { prepared = nil }
         defer {
-            if executionID == currentExecution {
+            if lifetimeID == currentLifetime, executionID == currentExecution {
                 executionID = nil
                 executingRequest = nil
                 isLoading = false
+                actionTask = nil
+                onLoadingChanged(false)
             }
         }
+        onLoadingChanged(true)
+        guard !Task.isCancelled, lifetimeID == currentLifetime,
+              executionID == currentExecution else { return }
         let currentStore = store
         let currentStorage = storage
         let worker = Task.detached(priority: .userInitiated) {
@@ -135,13 +192,17 @@ public struct HanlinNativePresentationContentView: View {
                 worker.cancel()
             }
             try Task.checkCancellation()
-            guard executionID == currentExecution else { return }
+            guard lifetimeID == currentLifetime, executionID == currentExecution else { return }
             prepared = result.prepared
+            onExecution(result)
+            guard !Task.isCancelled, lifetimeID == currentLifetime,
+                  executionID == currentExecution else { return }
             onEffect(result.effect)
         } catch is CancellationError {
             return
         } catch {
-            guard !Task.isCancelled, executionID == currentExecution else { return }
+            guard !Task.isCancelled, lifetimeID == currentLifetime,
+                  executionID == currentExecution else { return }
             self.error = error.localizedDescription
         }
     }

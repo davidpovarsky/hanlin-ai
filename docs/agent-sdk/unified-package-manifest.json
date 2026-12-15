@@ -5,10 +5,12 @@
   "applicationSourceCount": 766,
   "selectedProducts": null,
   "products": [
+    "HanlinSchemaValidation",
     "HanlinHostContracts",
     "HanlinAgentCore",
     "HanlinPersistenceAdapters",
     "HanlinShareExtensionUI",
+    "HanlinMiniAppShareUI",
     "HanlinNotificationExtension",
     "HanlinTranslationUI",
     "HanlinKeyboardUI",
@@ -50,6 +52,7 @@
     "HanlinAgentTestingUI",
     "HanlinChatPresentation",
     "HanlinA2UI",
+    "HanlinTaskVisualizationUI",
     "HanlinA2UIAgentPresentation",
     "HanlinMiniAppsUI",
     "HanlinProductSplit",
@@ -64,7 +67,7 @@
     "TorahLibraryKit",
     "HanlinApplication"
   ],
-  "targets": 128,
+  "targets": 134,
   "localPackageEdgesRemaining": 3,
   "localPackageEdgesInClosure": 5,
   "retainedPackages": [
@@ -140,8 +143,8 @@
     }
   ],
   "inputs": {
-    "Packages/HanlinAgentSDK/Package.swift": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
-    "Packages/HanlinAppExtensionsSDK/Package.swift": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+    "Packages/HanlinAgentSDK/Package.swift": "cbe316fc6ebb5a8bbafdbc9933c75bf7edb30d86147214f9b72812b23dc29ca6",
+    "Packages/HanlinAppExtensionsSDK/Package.swift": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
     "Packages/HanlinExpoNativeAPI/Package.swift": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
     "Packages/HanlinExpoRuntime/Package.swift": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
     "Packages/HanlinExpoWidgetSubset/Package.swift": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
@@ -150,7 +153,7 @@
     "Packages/HanlinNativeScriptRuntime/Package.swift": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
     "Packages/HanlinParityMiniApp/Package.swift": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
     "Packages/HanlinPlatform/Package.swift": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
-    "Packages/HanlinPresentationSDK/Package.swift": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+    "Packages/HanlinPresentationSDK/Package.swift": "4c81c3fa687277f85cf4c4794970b27b66a00ab80f8786f4088f527ac3d4993c",
     "Packages/HanlinProductSplit/Package.swift": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
     "Packages/HanlinQuickJS/Package.swift": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
     "Packages/HanlinSefariaMiniApp/Package.swift": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
@@ -166,6 +169,6 @@
     "Packages/HanlinExpoNativeAPI/Sources/Package.swift": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
     "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
     "Vendor/NodeMobile/Package.swift": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
-    "Scripts/SDK/application_products.json": "4b6456ae89317c0802fe3d3768c01955b4b03cec2edf711312e17c5bbf4eeb25"
+    "Scripts/SDK/application_products.json": "4c5dc2414072d8da0ffde487e71631923ff23f533a0d5a485f0b82d263f3c5ba"
   }
 }

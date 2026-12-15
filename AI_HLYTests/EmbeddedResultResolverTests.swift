@@ -4,6 +4,7 @@ import HanlinChatUI
 import HanlinHostContracts
 import HanlinMiniAppCore
 import HanlinPlatformContracts
+import HanlinScriptExtensions
 import SwiftUI
 import Testing
 #if canImport(UIKit)
@@ -1016,6 +1017,56 @@ struct EmbeddedResultResolverTests {
             return nil
         }
         return find(view)
+    }
+
+    @MainActor
+    @Test("A MiniApp result factory refuses a missing, closed or differently addressed scene", arguments: [0, 1, 2, 3, 4])
+    func nativeResultFactoryRequiresItsOriginalOpenScene(scenario: Int) async throws {
+        let appID = "nativeapp.textstudio"
+        let module = try #require(NativeAppRegistry.shared.module(id: appID))
+        let owner = NativeAppSession(appID: scenario == 3 ? "nativeapp.wikipedia" : appID,
+            presentationStyle: .largeSheet)
+        if scenario == 1 { owner.close() }
+        defer { owner.close() }
+        let context = NativeAppContext(session: scenario == 0 ? nil : owner,
+            initialRoute: scenario == 2 ? NativeAppRoute(appID: "nativeapp.wikipedia", screen: "home", payload: .empty) : nil)
+        let root = FileManager.default.temporaryDirectory
+            .appending(path: "hanlin-native-result-admission-" + UUID().uuidString)
+            .resolvingSymlinksInPath()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root)
+        let identity = HanlinScriptExtensionIdentity(
+            installedPackageID: try .init(validating: "installed.native.result.admission"),
+            packageID: try .init(validating: "package.native.result.admission"),
+            generation: 1, entrypointID: "panel")
+        let request = HanlinNativePresentationRequest(identity: identity, kind: .share,
+            actionName: "present", requiresConfirmation: true)
+        // A real original catalog row prevents a missing store from masking
+        // a removed scene guard. The authority sentinel stops before rendering.
+        try store.save(.init(schemaVersion: 2, generatedAt: .now,
+            intentEntities: [.init(identity: identity, id: "present",
+                displayName: "Native result scene admission",
+                appID: try HanlinAppID(validating: appID))]))
+        var callbackCount = 0
+
+        do {
+            _ = try await module.presentNativePresentation(
+                request: request, store: store, context: context,
+                mountObserver: {
+                    callbackCount += 1
+                    throw HanlinNativePresentationError.unavailable
+                },
+                validateCurrent: {
+                    callbackCount += 1
+                    throw HanlinNativePresentationError.unavailable
+                },
+                presenting: { _ in callbackCount += 1 },
+                endingInput: { callbackCount += 1 }
+            )
+            Issue.record("A result callable admitted an unavailable or differently addressed native scene.")
+        } catch HanlinNativePresentationError.unavailable {}
+        #expect(callbackCount == (scenario == 4 ? 1 : 0))
+        #expect(owner.isClosed == (scenario == 1))
     }
 
     @MainActor

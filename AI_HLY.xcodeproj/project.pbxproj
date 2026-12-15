@@ -959,6 +959,26 @@
 			isa = PBXBuildFile;
 			fileRef = AC1C6D38EFB90DAF3BF6250C;
 		};
+		AC1CDE880C5BF45699D31DEA = {
+			isa = PBXBuildFile;
+			fileRef = AC1CE3F59DA15C311868FE9F;
+		};
+		AC1C9A3C904DC768C30DAB01 = {
+			isa = PBXBuildFile;
+			fileRef = AC1CC516AED1FAE3CACF001F;
+		};
+		AC1CA1C76A29BCCAEFC30C48 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C2D2FD5C8A8437AF10AEA;
+		};
+		AC1C2DBC53B73D4A59EDABAE = {
+			isa = PBXBuildFile;
+			fileRef = AC1C3B8A025CE72A36F2D982;
+		};
+		AC1C5CCB221C5677297DE247 = {
+			isa = PBXBuildFile;
+			fileRef = AC1C320F29862ADF9A644A96;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1883,6 +1903,36 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CE3F59DA15C311868FE9F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1CC516AED1FAE3CACF001F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C2D2FD5C8A8437AF10AEA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C3B8A025CE72A36F2D982 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareProviderTests.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC1C320F29862ADF9A644A96 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -4233,6 +4283,11 @@
 			files = (
 				"AC1900000000000000000121" ,
 				"AC1900000000000000000123" ,
+				"AC1CDE880C5BF45699D31DEA" ,
+				"AC1C9A3C904DC768C30DAB01" ,
+				"AC1CA1C76A29BCCAEFC30C48" ,
+				"AC1C2DBC53B73D4A59EDABAE" ,
+				"AC1C5CCB221C5677297DE247" ,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

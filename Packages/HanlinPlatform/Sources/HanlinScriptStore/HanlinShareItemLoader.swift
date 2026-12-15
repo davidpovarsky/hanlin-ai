@@ -94,12 +94,13 @@ public enum HanlinShareItemLoader {
             }
         }
         if provider.hasItemConformingToTypeIdentifier(UTType.url.identifier) {
+            let name = provider.suggestedName
             return provider.loadObject(ofClass: URL.self) { url, error in
                 guard error == nil, let url else {
                     completion(.rejected(ordinal: ordinal, typeIdentifier: UTType.url.identifier, failure: .providerFailed)); return
                 }
                 if url.isFileURL {
-                    copy(url, store: store, batchID: batchID, ordinal: ordinal, type: UTType.fileURL.identifier, name: nil,
+                    copy(url, store: store, batchID: batchID, ordinal: ordinal, type: UTType.fileURL.identifier, name: name,
                          checkingCancellation: checkingCancellation, completion: completion)
                 } else {
                     completion(.text(url.absoluteString, ordinal: ordinal, typeIdentifier: UTType.url.identifier, isURL: true))
