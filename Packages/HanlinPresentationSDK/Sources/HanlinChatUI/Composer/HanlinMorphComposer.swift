@@ -828,36 +828,36 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private func composerLauncher(progress: CGFloat) -> some View {
-        Button(action: toggleLauncher) {
+        ZStack {
+            // Keep the glass participating in the morph while the button's
+            // symbol renders in front of the material.
             Circle().fill(.clear)
-                .overlay {
-                    Image(systemName: "plus")
-                        .font(HanlinTypography.fixed(size: 21, weight: .semibold))
-                        .rotationEffect(.degrees(launcherRotation(at: progress)))
-                }
                 .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
-                .contentShape(.interaction, Circle())
-        }
-        .buttonStyle(.plain)
-        .contentShape(.accessibility, Circle())
-        .accessibilityLabel(renderedIsExpanded
-            ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
-            : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
-        .accessibilityIdentifier("hanlin-composer-general-menu")
-        .background {
-            // The original button owns the full circle. The merging material
-            // stays in the same glass container without taking its hit target.
-            Circle().fill(.clear)
-                .glassEffect(.regular.interactive(), in: Circle())
+                .glassEffect(.regular, in: Circle())
                 .glassEffectID("composer-launcher", in: glassNamespace)
                 .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8) }
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
+
+            Button(action: toggleLauncher) {
+                Image(systemName: "plus")
+                    .font(HanlinTypography.fixed(size: 21, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .rotationEffect(.degrees(launcherRotation(at: progress)))
+                    .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
+                    .contentShape(.interaction, Circle())
+            }
+            .buttonStyle(.plain)
+            .contentShape(.accessibility, Circle())
+            .accessibilityLabel(renderedIsExpanded
+                ? String(localized: "Close action center", bundle: HanlinLocalization.bundle)
+                : String(localized: "Open action center", bundle: HanlinLocalization.bundle))
+            .accessibilityIdentifier("hanlin-composer-general-menu")
+            .disabled(!isEnabled)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
             if drawerGeometryQA && drawerProgress == 0 && drawerDrag == nil { qaLauncherFrame = frame }
         }
-        .disabled(!isEnabled)
     }
 
     private func composerRow(progress: CGFloat) -> some View {
