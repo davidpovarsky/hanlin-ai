@@ -198,10 +198,75 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     "windowFrame": rectangle(screenFrame(of: window, in: window)),
                     "keyboardFrame": rectangle(keyboardFrame),
                     "navigationBars": navigationBars,
+                    "historyFooter": historyFooterReadback(in: mountedViews, window: window),
                     "editors": editors
                 ])
             }
             set { /* Observation cannot replace the original editor's AX value. */ }
+        }
+
+        private func historyFooterReadback(in mountedViews: [UIView], window: UIWindow) -> [String: [String: Any]] {
+            let identifiers = ["hanlin-vision-tab", "hanlin-settings-tab"]
+            var buttonsByIdentifier: [String: [UIButton]] = [:]
+            for case let button as UIButton in mountedViews {
+                guard button.window === window,
+                      let identifier = button.accessibilityIdentifier,
+                      identifiers.contains(identifier) else { continue }
+                buttonsByIdentifier[identifier, default: []].append(button)
+            }
+
+            var readback: [String: [String: Any]] = [:]
+            for identifier in identifiers {
+                let buttons = buttonsByIdentifier[identifier] ?? []
+                readback[identifier] = [
+                    "attachedCount": buttons.count,
+                    // Record the total while limiting detailed duplicate samples.
+                    "buttons": buttons.prefix(2).map { historyFooterButtonReadback($0, in: window) }
+                ]
+            }
+            return readback
+        }
+
+        private func historyFooterButtonReadback(_ button: UIButton, in window: UIWindow) -> [String: Any] {
+            var ancestor = button.superview
+            var depth = 1
+            var gates = [[String: Any]]()
+            while let current = ancestor, depth <= 64, gates.count < 8 {
+                let transparent = current.alpha <= 0.01
+                if current.isHidden || transparent || current.clipsToBounds
+                    || !current.isUserInteractionEnabled || current.accessibilityElementsHidden {
+                    gates.append([
+                        "depth": depth,
+                        "type": String(describing: type(of: current)),
+                        "isHidden": current.isHidden,
+                        "isTransparent": transparent,
+                        "clipsToBounds": current.clipsToBounds,
+                        "isUserInteractionEnabled": current.isUserInteractionEnabled,
+                        "accessibilityElementsHidden": current.accessibilityElementsHidden
+                    ])
+                }
+                ancestor = current.superview
+                depth += 1
+            }
+            return [
+                "frame": diagnosticRectangle(screenFrame(of: button, in: window)),
+                "visibleFrame": diagnosticRectangle(visibleFrame(of: button, in: window)),
+                "isHidden": button.isHidden,
+                "isTransparent": button.alpha <= 0.01,
+                "isEnabled": button.isEnabled,
+                "isUserInteractionEnabled": button.isUserInteractionEnabled,
+                "isAccessibilityElement": button.isAccessibilityElement,
+                "accessibilityElementsHidden": button.accessibilityElementsHidden,
+                "ancestorGates": gates,
+                "ancestorScanTruncated": ancestor != nil
+            ]
+        }
+
+        private func diagnosticRectangle(_ frame: CGRect?) -> Any {
+            guard let frame else { return NSNull() }
+            let values = rectangle(frame)
+            guard values.values.allSatisfy(\.isFinite) else { return NSNull() }
+            return values
         }
 
         private func descendants(of view: UIView) -> [UIView] {
