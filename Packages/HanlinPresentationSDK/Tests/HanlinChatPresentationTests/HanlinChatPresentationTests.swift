@@ -17,8 +17,21 @@ final class HanlinChatPresentationTests: XCTestCase {
         for placement in HanlinSheetPlacement.allCases {
             let configuration = HanlinChatPresentationConfiguration(placement: placement)
 
-            XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: true), placement.systemValue)
-            XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: false), .automatic)
+            XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: true, layoutDirection: .leftToRight),
+                           placement.systemValue)
+
+            let expectedRTL: PresentationPlacement
+            switch placement {
+            case .leading: expectedRTL = .trailing
+            case .trailing: expectedRTL = .leading
+            case .center, .automatic: expectedRTL = placement.systemValue
+            }
+            XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: true, layoutDirection: .rightToLeft),
+                           expectedRTL)
+            for direction in [LayoutDirection.leftToRight, .rightToLeft] {
+                XCTAssertEqual(configuration.sheetPlacement(forRegularWidth: false, layoutDirection: direction),
+                               .automatic)
+            }
         }
     }
     #endif

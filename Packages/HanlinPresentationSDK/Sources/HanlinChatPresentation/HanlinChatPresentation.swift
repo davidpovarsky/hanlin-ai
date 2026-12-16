@@ -57,8 +57,16 @@ public struct HanlinChatPresentationConfiguration {
         self.inspectorIdealWidth = min(high, max(low, ideal))
     }
 
-    func sheetPlacement(forRegularWidth isRegular: Bool) -> PresentationPlacement {
-        isRegular ? placement.systemValue : .automatic
+    func sheetPlacement(forRegularWidth isRegular: Bool,
+                        layoutDirection: LayoutDirection = .leftToRight) -> PresentationPlacement {
+        guard isRegular else { return .automatic }
+        // The native sheet edge stays physical under the host's SwiftUI RTL
+        // override. Translate semantic placement before passing it to the sheet.
+        switch (placement, layoutDirection) {
+        case (.leading, .rightToLeft): return .trailing
+        case (.trailing, .rightToLeft): return .leading
+        default: return placement.systemValue
+        }
     }
 }
 
@@ -190,6 +198,7 @@ private struct HanlinPresentationModifier<Chat: View, Header: View>: ViewModifie
     // Read the environment of the host owning both presentations, not the
     // potentially compact content inside an already presented panel.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.layoutDirection) private var layoutDirection
 
     private var hostAllowsInspector: Bool { horizontalSizeClass == .regular }
 
@@ -248,7 +257,8 @@ private struct HanlinPresentationModifier<Chat: View, Header: View>: ViewModifie
             .presentationContentInteraction(.scrolls)
             // A compact sheet uses native placement and modal background behavior.
             .presentationBackgroundInteraction(hostAllowsInspector ? config.backgroundInteraction : .disabled)
-            .presentationPlacement(config.sheetPlacement(forRegularWidth: hostAllowsInspector))
+            .presentationPlacement(config.sheetPlacement(forRegularWidth: hostAllowsInspector,
+                                                         layoutDirection: layoutDirection))
         let decorated = base.modifier(HanlinSheetSurface(appearance: config.sheetAppearance))
         if let transition {
             decorated.navigationTransition(.zoom(sourceID: transition.sourceID, in: transition.namespace))
