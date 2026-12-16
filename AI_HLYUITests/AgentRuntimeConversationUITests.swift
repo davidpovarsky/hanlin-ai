@@ -1026,7 +1026,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     /// The runner executes this in light and dark mode on iPad.
     func testHebrewNewChatAndNativeMessageActions() throws {
         continueAfterFailure = false
-        let app = launchAcceptanceApp(language: "he", locale: "he_IL", isolatedStore: true)
+        let app = launchAcceptanceApp(language: "he", locale: "he_IL", isolatedStore: true,
+                                      observeNativeEditor: true)
         defer { app.terminate() }
         openChat(in: app)
         sendPrompt("PROMPT_UI02_CLASSIC_BUBBLES", in: app)
@@ -3203,13 +3204,14 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
     private func launchAcceptanceApp(language: String = "en", locale: String = "en_US",
                                      isolatedStore: Bool = false, retryWitness: Bool = false,
-                                     activityCheckpoint: String? = nil) -> XCUIApplication {
+                                     activityCheckpoint: String? = nil, observeNativeEditor: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
         app.launchEnvironment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] = "1"
         app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        if observeNativeEditor { app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] = "1" }
         if retryWitness { app.launchEnvironment["HANLIN_RETRY_REQUEST_WITNESS"] = "1" }
         if let activityCheckpoint {
             app.launchEnvironment["HANLIN_ACTIVITY_FIXTURE_CHECKPOINT"] = activityCheckpoint
@@ -3262,9 +3264,19 @@ final class AgentRuntimeConversationUITests: XCTestCase {
               newConversationIsSelected(), editors.count == 1,
               input.exists, input.isEnabled, input.isHittable else {
             attachScreenshot("new-chat-editor-unreachable", in: app)
+            if app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] == "1" {
+                let native = app.descendants(matching: .any)["hanlin-dynamic-type-runtime"].firstMatch
+                if native.exists, let readback = native.value as? String {
+                    let attachment = XCTAttachment(string: readback)
+                    attachment.name = "new-chat-native-editor-readback"
+                    attachment.lifetime = .keepAlways
+                    add(attachment)
+                    FileHandle.standardError.write(Data("HANLIN_NEW_CHAT_NATIVE_EDITOR \(readback)\n".utf8))
+                }
+            }
             let editorCount = editors.count
             let editorPresent = editorCount > 0 && input.exists
-            let diagnostic = XCTAttachment(string: """
+            let state = """
                 selectedTitleExists=\(title.exists)
                 transcriptExists=\(transcript.exists)
                 userBubbleExists=\(userBubble.exists)
@@ -3275,7 +3287,12 @@ final class AgentRuntimeConversationUITests: XCTestCase {
                 editorEnabled=\(editorPresent && input.isEnabled)
                 editorHittable=\(editorPresent && input.isHittable)
                 editorFrame=\(editorPresent ? input.frame : .null)
-                """)
+                """
+            let diagnostic = XCTAttachment(string: state)
+            if app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] == "1" {
+                let line = state.split(separator: "\n").joined(separator: " ")
+                FileHandle.standardError.write(Data("HANLIN_NEW_CHAT_AX_STATE \(line)\n".utf8))
+            }
             diagnostic.name = "new-chat-editor-and-destination-state"
             diagnostic.lifetime = .keepAlways
             add(diagnostic)
