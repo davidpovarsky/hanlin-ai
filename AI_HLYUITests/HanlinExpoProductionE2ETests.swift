@@ -529,6 +529,15 @@ final class HanlinExpoProductionE2ETests: XCTestCase {
         }
         XCTAssertTrue(uninstallButton.waitForExistence(timeout: 10), "Uninstall button missing in package details")
         uninstallButton.tap()
+        let cancel = app.buttons["hanlin-cancel-package-uninstall"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 10), "The uninstall confirmation must offer Cancel")
+        cancel.tap()
+        XCTAssertTrue(uninstallButton.waitForExistence(timeout: 10), "Cancel must retain the installed package")
+
+        uninstallButton.tap()
+        let confirm = app.buttons["hanlin-confirm-package-uninstall"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), "The uninstall confirmation must offer Delete")
+        confirm.tap()
 
         _ = waitUntil(timeout: 10) { !self.hasPackageCard(named: self.probeAPackageName) }
         XCTAssertFalse(hasPackageCard(named: probeAPackageName), "Uninstalled Expo package remained visible")

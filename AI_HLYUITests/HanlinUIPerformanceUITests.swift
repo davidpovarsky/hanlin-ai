@@ -604,10 +604,9 @@ final class HanlinUIPerformanceUITests: XCTestCase {
             let uninstallButton = app.buttons["Uninstall"].firstMatch
             if uninstallButton.waitForExistence(timeout: 5) && uninstallButton.isHittable {
                 uninstallButton.tap()
-                let confirm = app.alerts.buttons["Uninstall"].firstMatch
-                if confirm.waitForExistence(timeout: 2) && confirm.isHittable {
-                    confirm.tap()
-                }
+                let confirm = app.buttons["hanlin-confirm-package-uninstall"].firstMatch
+                XCTAssertTrue(confirm.waitForExistence(timeout: 10), "Package uninstall requires confirmation")
+                if confirm.exists && confirm.isHittable { confirm.tap() }
                 _ = waitUntil(timeout: 10) { !findPackageCard(named: packageName).exists }
             } else {
                 closeDetails()

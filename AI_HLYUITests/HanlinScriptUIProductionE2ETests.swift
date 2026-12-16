@@ -119,7 +119,7 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
         openPackageDetails(named: validPackageName)
         let uninstallButton = app.buttons["Uninstall"].firstMatch
         XCTAssertTrue(uninstallButton.waitForExistence(timeout: 10), "Uninstall button missing")
-        uninstallButton.tap()
+        confirmUninstall(using: uninstallButton)
 
         _ = waitUntil(timeout: 10) { !findPackageCard(named: validPackageName).exists }
         XCTAssertFalse(findPackageCard(named: validPackageName).exists, "Uninstalled package remained visible")
@@ -450,13 +450,20 @@ final class HanlinScriptUIProductionE2ETests: XCTestCase {
 
     }
 
+    private func confirmUninstall(using uninstallButton: XCUIElement) {
+        uninstallButton.tap()
+        let confirm = app.buttons["hanlin-confirm-package-uninstall"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), "Package uninstall requires confirmation")
+        if confirm.exists { confirm.tap() }
+    }
+
     private func ensurePackageUninstalled(named packageName: String) {
         let card = findPackageCard(named: packageName)
         if card.waitForExistence(timeout: 2) {
             openPackageDetails(named: packageName)
             let uninstallButton = app.buttons["Uninstall"].firstMatch
             if uninstallButton.waitForExistence(timeout: 5) {
-                uninstallButton.tap()
+                confirmUninstall(using: uninstallButton)
                 _ = waitUntil(timeout: 10) { !findPackageCard(named: packageName).exists }
             } else {
                 closeDetails()
