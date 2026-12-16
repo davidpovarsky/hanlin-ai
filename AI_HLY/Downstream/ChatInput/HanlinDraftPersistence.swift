@@ -104,11 +104,21 @@ struct HanlinDraftPersistence: View {
         private weak var originalRecord: ChatRecords?
         private weak var originalContext: ModelContext?
         private let scope: HanlinApplicationLegacyWriteAuthority.MutationScope
-        private var pendingID: UUID?
+        private struct DelayedWrite {
+            let pending: Pending
+            var isFlushing = false
+        }
+
+        private var delayedWrite: DelayedWrite?
         private var mounted = false
         private(set) var isRetired = false
         private(set) var failure: (any Error)?
-        var hasPendingWrite: Bool { pendingID != nil }
+        var hasPendingWrite: Bool { pendingForSave != nil }
+
+        private var pendingForSave: Pending? {
+            guard let delayedWrite, !delayedWrite.isFlushing else { return nil }
+            return delayedWrite.pending
+        }
 
         init(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
              origin: ChatTurnStateOperations.MutationOrigin,
@@ -130,8 +140,8 @@ struct HanlinDraftPersistence: View {
             mounted = true
         }
 
-        func pause() { mounted = false; pendingID = nil }
-        func invalidatePending() { pendingID = nil }
+        func pause() { mounted = false; invalidatePending() }
+        func invalidatePending() { delayedWrite = nil }
 
         func retire() {
             isRetired = true
@@ -158,7 +168,7 @@ struct HanlinDraftPersistence: View {
                 let pending = Pending(writerID: id, revision: snapshot.revision, text: snapshot.text,
                     attachments: attachments, capabilityBytes: try HanlinDraftPersistence.capabilityData(for: attachments),
                     temporary: temporary)
-                pendingID = pending.id
+                delayedWrite = .init(pending: pending)
                 return pending
             } catch { throw remember(error) }
         }
@@ -168,16 +178,13 @@ struct HanlinDraftPersistence: View {
                   origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool,
                   temporary: Bool) throws -> Bool {
             // A finished/paused/superseded callback has no model access or error ownership.
-            guard pending.writerID == id, pendingID == pending.id,
+            guard pending.writerID == id, pendingForSave?.id == pending.id,
                   acceptsCallbacks(draft: draft, record: record, context: context,
                       origin: origin, sceneAdmitted: sceneAdmitted) else { return false }
             do {
                 try requireBinding(draft: draft, record: record, context: context,
                                    origin: origin, sceneAdmitted: sceneAdmitted)
-                guard temporary == pending.temporary, !temporary,
-                      draft.snapshot.revision == pending.revision,
-                      try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot) == pending.capabilityBytes
-                else { return false }
+                guard try matchesSnapshot(pending, draft: draft, temporary: temporary) else { return false }
                 let changed = try HanlinDraftPersistence.persistOriginalDraft(
                     text: pending.text, attachments: pending.attachments,
                     record: record, in: context, scope: scope, temporary: temporary)
@@ -188,18 +195,24 @@ struct HanlinDraftPersistence: View {
         }
 
         func finish(_ pending: Pending) {
-            if pending.writerID == id, pendingID == pending.id { pendingID = nil }
+            if pending.writerID == id, delayedWrite?.pending.id == pending.id { delayedWrite = nil }
         }
 
-        /// Invalidate the delayed snapshot, then synchronously persist the latest
-        /// ORIGINAL draft, including edits made before SwiftUI starts its next task.
-        /// A route selecting another conversation does not change this old binding.
+        /// Suspend the delayed snapshot while saving the latest original draft.
+        /// An unrelated pending write can block this attempt without invalidating
+        /// the still-matching delayed save. A route cannot change its binding.
         @discardableResult
         func flushLatest(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
                          origin: ChatTurnStateOperations.MutationOrigin, sceneAdmitted: Bool,
                          temporary: Bool, preview: String? = nil,
                          commitPendingConversationChanges: Bool = false) throws -> Bool {
-            pendingID = nil
+            let pending = pendingForSave
+            delayedWrite = pending.map { DelayedWrite(pending: $0, isFlushing: true) }
+            defer {
+                if let pending, delayedWrite?.isFlushing == true, delayedWrite?.pending.id == pending.id {
+                    delayedWrite = nil
+                }
+            }
             do {
                 try requireBinding(draft: draft, record: record, context: context,
                                    origin: origin, sceneAdmitted: sceneAdmitted)
@@ -214,7 +227,22 @@ struct HanlinDraftPersistence: View {
                 }
                 failure = nil
                 return changed
-            } catch { throw remember(error) }
+            } catch {
+                if error as? HanlinHostError == .unresolvedWrite,
+                   let pending, delayedWrite?.isFlushing == true, delayedWrite?.pending.id == pending.id,
+                   acceptsCallbacks(draft: draft, record: record, context: context,
+                       origin: origin, sceneAdmitted: sceneAdmitted),
+                   (try? matchesSnapshot(pending, draft: draft, temporary: temporary)) == true {
+                    delayedWrite = .init(pending: pending)
+                }
+                throw remember(error)
+            }
+        }
+
+        private func matchesSnapshot(_ pending: Pending, draft: HanlinComposerDraft, temporary: Bool) throws -> Bool {
+            guard !temporary, temporary == pending.temporary,
+                  draft.snapshot.revision == pending.revision else { return false }
+            return try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot) == pending.capabilityBytes
         }
 
         private func requireBinding(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,

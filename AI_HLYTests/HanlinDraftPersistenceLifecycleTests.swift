@@ -86,15 +86,17 @@ struct HanlinDraftPersistenceLifecycleTests {
                 scope: authority.capturedScope(for: record, in: context))
         }
 
-        func persistedText() throws -> String? {
+        func persistedDraft() throws -> (text: String?, capabilities: Data?) {
             let reader = ModelContext(container)
             reader.autosaveEnabled = false
             let id = record.id
             let rows = try reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
             let stored = try #require(rows.count == 1 ? rows.first : nil)
             try #require(stored.persistentModelID == record.persistentModelID)
-            return withExtendedLifetime(reader) { stored.input }
+            return withExtendedLifetime(reader) { (stored.input, stored.capabilityDraftData) }
         }
+
+        func persistedText() throws -> String? { try persistedDraft().text }
 
         func close() {
             onNextValidation = nil
@@ -184,6 +186,63 @@ struct HanlinDraftPersistenceLifecycleTests {
             #expect(!fixture.context.hasChanges && !writer.hasPendingWrite)
             #expect(writer.failure == nil && probe.failures.isEmpty)
         }
+    }
+
+    @Test(arguments: [false, true])
+    func aBlockedBackgroundFlushKeepsOnlyTheMatchingDelayedCapabilityDraft(_ editsCapability: Bool) async throws {
+        let fixture = try Fixture(text: "")
+        defer { fixture.close() }
+        fixture.record.input = ""
+        let foreign = ChatRecords(name: "Other conversation", type: "chat")
+        fixture.context.insert(foreign)
+        try fixture.context.save()
+        try await fixture.admit()
+        let writer = fixture.writer()
+        let origin = fixture.origin
+        try writer.resume(draft: fixture.draft, record: fixture.record, context: fixture.context,
+            origin: origin, sceneAdmitted: true)
+
+        let attachment = HanlinCapabilityAttachment(
+            reference: .init(kind: .tool, sourceID: "draft-lifecycle", capabilityID: "inspect", revision: "1"),
+            title: "Draft capability", configuration: .object(["query": .string("Original fixture value")]))
+        fixture.draft.attach(attachment)
+        let pending = try #require(try writer.begin(draft: fixture.draft, record: fixture.record,
+            context: fixture.context, origin: origin, sceneAdmitted: true, temporary: false))
+        let revision = fixture.draft.snapshot.revision
+        if editsCapability {
+            var edited = attachment
+            edited.setValue(.string("New fixture value"), forKey: "query")
+            fixture.draft.updateCapability(edited)
+        }
+        #expect(fixture.draft.snapshot.revision == revision)
+
+        // The real authority refuses to flush an unrelated pending conversation.
+        foreign.name = "Independent pending edit"
+        #expect(throws: HanlinHostError.unresolvedWrite) {
+            try writer.flushLatest(draft: fixture.draft, record: fixture.record, context: fixture.context,
+                origin: origin, sceneAdmitted: true, temporary: false)
+        }
+        #expect(try fixture.persistedDraft().capabilities == nil)
+        #expect(writer.hasPendingWrite == !editsCapability)
+        let changed = fixture.context.changedModelsArray
+        try #require(changed.count == 1 && changed.first.map { ObjectIdentifier($0) } == ObjectIdentifier(foreign))
+        // Only the fixture's independent owner settles its pending edit.
+        try fixture.context.save()
+
+        let saved = try writer.save(pending, draft: fixture.draft, record: fixture.record, context: fixture.context,
+            origin: origin, sceneAdmitted: true, temporary: false)
+        writer.finish(pending)
+        #expect(saved == !editsCapability)
+        let stored = try fixture.persistedDraft()
+        #expect(stored.text == "")
+        if editsCapability {
+            #expect(stored.capabilities == nil)
+        } else {
+            let bytes = try #require(stored.capabilities)
+            #expect(try JSONDecoder().decode([HanlinCapabilityAttachment].self, from: bytes) == [attachment])
+            #expect(writer.failure == nil)
+        }
+        #expect(!writer.hasPendingWrite)
     }
 
     @Test(arguments: ObsoleteEntry.allCases)
