@@ -1579,44 +1579,55 @@ struct ChatViewBottom: View {
 
     // MARK: - Caret-aware capability and model suggestions
     private var modelSuggestionSection: some View {
-        Group {
-            if !filteredCapabilitySuggestions.isEmpty || (showModelSuggestions && !filteredModels.isEmpty) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(filteredCapabilitySuggestions) { capability in
-                            Button {
-                                attachCapability(capability, actionID: nil, replacing: capabilityQuery)
-                            } label: {
-                                Label {
-                                    Text(capability.composerDisplayName)
-                                } icon: {
-                                    HanlinToolIdentityIcon(capability: capability, size: 18)
-                                }
-                                    .font(.footnote)
-                            }
-                            .buttonStyle(.bordered)
-                            .accessibilityIdentifier("hanlin-capability-suggestion-\(capability.id)")
-                        }
-                        if showModelSuggestions {
-                            ForEach(filteredModels, id: \.id) { model in
-                                Button {
-                                    replaceComposerQuery(with: "@\(model.presentationName) ")
-                                    showModelSuggestions = false
-                                    isFeedBack.toggle()
-                                } label: {
-                                    Label(model.presentationName, systemImage: "brain")
-                                        .font(.footnote)
-                                }
-                                .buttonStyle(.bordered)
-                                .accessibilityIdentifier("hanlin-model-mention-\(model.presentationName)")
-                            }
-                        }
+        let capabilities = filteredCapabilitySuggestions
+        let models = showModelSuggestions ? filteredModels : []
+        return Group {
+            if !capabilities.isEmpty || !models.isEmpty {
+                // A fitting row already has room for every native target.
+                // Only overflow needs a second scroll view inside the accessories.
+                ViewThatFits(in: .horizontal) {
+                    suggestionRow(capabilities: capabilities, models: models)
+                        .fixedSize(horizontal: true, vertical: false)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        suggestionRow(capabilities: capabilities, models: models)
                     }
-                    .padding(.horizontal, 12)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("hanlin-composer-capability-suggestions")
             }
         }
+    }
+
+    private func suggestionRow(capabilities: [HanlinComposerCapabilityDescriptor], models: [AllModels]) -> some View {
+        HStack(spacing: 8) {
+            ForEach(capabilities) { capability in
+                Button {
+                    attachCapability(capability, actionID: nil, replacing: capabilityQuery)
+                } label: {
+                    Label {
+                        Text(capability.composerDisplayName)
+                    } icon: {
+                        HanlinToolIdentityIcon(capability: capability, size: 18)
+                    }
+                    .font(.footnote)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("hanlin-capability-suggestion-\(capability.id)")
+            }
+            ForEach(models, id: \.id) { model in
+                Button {
+                    replaceComposerQuery(with: "@\(model.presentationName) ")
+                    showModelSuggestions = false
+                    isFeedBack.toggle()
+                } label: {
+                    Label(model.presentationName, systemImage: "brain")
+                        .font(.footnote)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("hanlin-model-mention-\(model.presentationName)")
+            }
+        }
+        .padding(.horizontal, 12)
     }
 
     // MARK: - 输入栏及底部按钮区域
