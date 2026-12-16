@@ -906,39 +906,11 @@ struct ChatViewBottom: View {
         availableWorkspaceSize.height.isFinite ? max(0, availableWorkspaceSize.height) : 0
     }
 
-    private var showsDetachedCapabilities: Bool {
-        !morphExpanded.wrappedValue && !detachedCapabilities.isEmpty
-    }
-
     private var minimumComposerLineHeight: CGFloat {
         NativeMultilineTextEditor.minimumLineHeight(surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
     }
 
     private var composerFixedControlCount: Int { showsQuickThinking ? 4 : 3 }
-
-    private var capabilitySideWidth: CGFloat? {
-        guard showsDetachedCapabilities else { return nil }
-        return HanlinMorphGeometry.capabilitySideWidth(
-            availableWidth: availableWorkspaceSize.width,
-            availableHeight: morphAvailableHeight,
-            capabilitiesHeight: measuredCapabilitiesHeight,
-            capabilityCount: detachedCapabilities.count,
-            minimumLineHeight: minimumComposerLineHeight,
-            fixedControlCount: composerFixedControlCount)
-    }
-
-    private var controlsSideWidth: CGFloat? {
-        guard !morphExpanded.wrappedValue else { return nil }
-        let capWidth = capabilitySideWidth
-        let capabilityWidth = capWidth.map { $0 + HanlinMorphStyle.hostSpacing } ?? 0
-        let stackedChips = showsDetachedCapabilities && capWidth == nil
-        let capabilityHeight = stackedChips ? measuredCapabilitiesHeight + HanlinMorphStyle.hostSpacing : 0
-        return HanlinMorphGeometry.controlsSideWidth(
-            availableWidth: availableWorkspaceSize.width - capabilityWidth,
-            availableHeight: morphAvailableHeight - capabilityHeight,
-            minimumLineHeight: minimumComposerLineHeight,
-            fixedControlCount: composerFixedControlCount)
-    }
 
     private var hasComposerAccessories: Bool {
         !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
@@ -947,41 +919,49 @@ struct ChatViewBottom: View {
             || (showModelSuggestions && !filteredModels.isEmpty)
     }
 
-    private var usesCompactPanelEditor: Bool {
-        dynamicTypeSize.isAccessibilitySize && morphExpanded.wrappedValue && !inputExpanded
-    }
-
-    private var morphEditorNaturalHeight: CGFloat {
-        // Keep one full native line when the accessibility action page is open.
-        usesCompactPanelEditor
-            ? minimumComposerLineHeight
-            : compactEditorHeight
-    }
-
-    private var morphLayout: HanlinMorphGeometry.Layout {
-        HanlinMorphGeometry.layout(
-            availableHeight: morphAvailableHeight,
-            accessoryNaturalHeight: hasComposerAccessories
-                ? (measuredAttachmentPreviewHeight > 1 ? measuredAttachmentPreviewHeight : attachmentOverheadHeightEstimate) : 0,
-            capabilitiesHeight: showsDetachedCapabilities && capabilitySideWidth == nil ? measuredCapabilitiesHeight : 0,
-            naturalEditorHeight: morphEditorNaturalHeight,
-            toolbarHeight: measuredMorphToolbarHeight,
-            isPanelExpanded: morphExpanded.wrappedValue,
-            isEditorExpanded: inputExpanded,
-            minimumLineHeight: minimumComposerLineHeight,
-            controlsBesideEditor: controlsSideWidth != nil
-        )
-    }
-
     private var morphComposer: some View {
         let presentation = HanlinMorphPresentation(
             isExpanded: popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools,
             activePage: popupCoordinator.morphRoute)
+        // Resolve the live capability catalog once for this render. All three
+        // placements and their existing children use the same inputs.
+        let model = currentModelSnapshot
+        let visibleCapabilities = detachedCapabilities(for: model)
+        let showCapabilities = !presentation.isExpanded && !visibleCapabilities.isEmpty
         let availableHeight = morphAvailableHeight
-        let layout = morphLayout
-        let visibleCapabilities = detachedCapabilities
-        let showCapabilities = showsDetachedCapabilities
-        let sideWidth = capabilitySideWidth
+        let minimumLineHeight = minimumComposerLineHeight
+        let fixedControlCount = composerFixedControlCount
+        let sideWidth = showCapabilities ? HanlinMorphGeometry.capabilitySideWidth(
+            availableWidth: availableWorkspaceSize.width,
+            availableHeight: availableHeight,
+            capabilitiesHeight: measuredCapabilitiesHeight,
+            capabilityCount: visibleCapabilities.count,
+            minimumLineHeight: minimumLineHeight,
+            fixedControlCount: fixedControlCount) : nil
+        let stackedCapabilities = showCapabilities && sideWidth == nil
+        let sideCapabilityWidth = sideWidth.map { $0 + HanlinMorphStyle.hostSpacing } ?? 0
+        let stackedCapabilityHeight = stackedCapabilities
+            ? measuredCapabilitiesHeight + HanlinMorphStyle.hostSpacing : 0
+        let controlWidth = presentation.isExpanded ? nil : HanlinMorphGeometry.controlsSideWidth(
+            availableWidth: availableWorkspaceSize.width - sideCapabilityWidth,
+            availableHeight: availableHeight - stackedCapabilityHeight,
+            minimumLineHeight: minimumLineHeight,
+            fixedControlCount: fixedControlCount)
+        // Keep one full native line when the accessibility action page is open.
+        let usesCompactPanelEditor = dynamicTypeSize.isAccessibilitySize && presentation.isExpanded && !inputExpanded
+        let naturalEditorHeight = usesCompactPanelEditor ? minimumLineHeight : compactEditorHeight
+        let hasAccessories = hasComposerAccessories
+        let layout = HanlinMorphGeometry.layout(
+            availableHeight: availableHeight,
+            accessoryNaturalHeight: hasAccessories
+                ? (measuredAttachmentPreviewHeight > 1 ? measuredAttachmentPreviewHeight : attachmentOverheadHeightEstimate) : 0,
+            capabilitiesHeight: stackedCapabilities ? measuredCapabilitiesHeight : 0,
+            naturalEditorHeight: naturalEditorHeight,
+            toolbarHeight: measuredMorphToolbarHeight,
+            isPanelExpanded: presentation.isExpanded,
+            isEditorExpanded: inputExpanded,
+            minimumLineHeight: minimumLineHeight,
+            controlsBesideEditor: controlWidth != nil)
         // Keep both original children in one structural location while changing
         // their arrangement. Rotation must retain the native editor and its caret.
         let arrangement = sideWidth == nil
@@ -989,7 +969,7 @@ struct ChatViewBottom: View {
             : AnyLayout(HStackLayout(alignment: .bottom, spacing: HanlinMorphStyle.hostSpacing))
         let visibleAccessoryHeight = layout.accessoryHeight
         return VStack(spacing: HanlinMorphStyle.hostSpacing) {
-            if hasComposerAccessories, visibleAccessoryHeight > 1 {
+            if hasAccessories, visibleAccessoryHeight > 1 {
                 ScrollView(.vertical, showsIndicators: measuredAttachmentPreviewHeight > visibleAccessoryHeight) {
                     composerInputAccessories
                 }
@@ -1059,14 +1039,18 @@ struct ChatViewBottom: View {
                     },
                     isEnabled: true,
                     capabilityConfirmation: capabilityConfirmation,
-                    home: { generalDrawerView(morphHomeOnly: true) },
+                    home: { generalDrawerView(model: model, enabledCapabilities: visibleCapabilities, morphHomeOnly: true) },
                     detail: { route in
                         switch route {
-                        case .general: generalDrawerView()
-                        case .tools: toolsDrawerView
+                        case .general: generalDrawerView(model: model, enabledCapabilities: visibleCapabilities)
+                        case .tools: toolsDrawerView(model: model, enabledCapabilities: visibleCapabilities)
                         }
                     },
-                    input: { inputFieldSection }
+                    input: {
+                        inputFieldSection(layout: layout, sideWidth: controlWidth,
+                                          usesCompactPanelEditor: usesCompactPanelEditor,
+                                          minimumLineHeight: minimumLineHeight, naturalEditorHeight: naturalEditorHeight)
+                    }
                 )
                 .frame(minWidth: 0, maxWidth: .infinity)
                 .animation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86), value: inputExpanded)
@@ -1110,10 +1094,12 @@ struct ChatViewBottom: View {
         return overhead
     }
 
-    private func generalDrawerView(morphHomeOnly: Bool = false) -> some View {
+    private func generalDrawerView(model: HanlinComposerActionBridge.ModelCapabilitySnapshot,
+                                   enabledCapabilities: [HanlinDetachedCapability],
+                                   morphHomeOnly: Bool = false) -> some View {
         HanlinComposerGeneralActionsView(
             coordinator: popupCoordinator,
-            capability: currentModelSnapshot,
+            capability: model,
             temporaryRecord: TemporaryRecord,
             isResponding: isResponding,
             canObserve: canObserveCurrentChat,
@@ -1164,21 +1150,22 @@ struct ChatViewBottom: View {
             embeddedInDrawer: true,
             embeddedInMorph: true,
             morphHomeOnly: morphHomeOnly,
-            enabledCapabilities: detachedCapabilities
+            enabledCapabilities: enabledCapabilities
         )
         .environment(\.hanlinCapabilityCustomPanelProvider, capabilityCustomPanels)
     }
 
-    private var toolsDrawerView: some View {
+    private func toolsDrawerView(model: HanlinComposerActionBridge.ModelCapabilitySnapshot,
+                                 enabledCapabilities: [HanlinDetachedCapability]) -> some View {
         HanlinComposerToolsRootView(
             coordinator: popupCoordinator,
             chatID: effectiveMCPChatID,
             temporaryRecord: TemporaryRecord,
-            capability: currentModelSnapshot,
+            capability: model,
             ifToolUse: $ifToolUse,
             embeddedInDrawer: true,
             embeddedInMorph: true,
-            enabledCapabilities: detachedCapabilities,
+            enabledCapabilities: enabledCapabilities,
             capabilityDraft: capabilityDraft,
             composerCapabilities: composerCapabilities,
             onAttachCapability: { attachCapability($0, actionID: $1) },
@@ -1227,9 +1214,9 @@ struct ChatViewBottom: View {
         return HanlinComposerActionBridge.capabilitySnapshot(for: model)
     }
 
-    private var activeChips: [HanlinComposerActiveChip] {
+    private func activeChips(for model: HanlinComposerActionBridge.ModelCapabilitySnapshot) -> [HanlinComposerActiveChip] {
         HanlinComposerActionBridge.activeModeChips(
-            capability: currentModelSnapshot,
+            capability: model,
             ifSearch: ifSearch,
             ifKnowledge: ifKnowledge,
             ifThink: ifThink,
@@ -1242,15 +1229,15 @@ struct ChatViewBottom: View {
         )
     }
 
-    private var detachedCapabilities: [HanlinDetachedCapability] {
+    private func detachedCapabilities(for model: HanlinComposerActionBridge.ModelCapabilitySnapshot) -> [HanlinDetachedCapability] {
         let catalog = NativeToolCatalog.shared
         let enabledEntries = toolCatalogReady ? catalog.allEntries().filter { catalog.isEffectivelyEnabled($0) } : []
         let eligibleSkills = HanlinSkillCatalog.shared.allSkills().contains { SkillStore.shared.isSkillEnabled(id: $0.id) }
         let eligibleRuntimes = enabledEntries.contains { $0.categories.contains("runtime") && $0.categories.contains("code") }
         return HanlinDetachedCapability.enabled(
-            from: activeChips, mcpEnabled: capabilityMCPProvider.configuration.isEnabled,
-            hasModel: currentModelSnapshot.hasModel,
-            toolUseEnabled: ifToolUse && currentModelSnapshot.supportsToolUse,
+            from: activeChips(for: model), mcpEnabled: capabilityMCPProvider.configuration.isEnabled,
+            hasModel: model.hasModel,
+            toolUseEnabled: ifToolUse && model.supportsToolUse,
             toolsEligible: !enabledEntries.isEmpty, skillsEligible: eligibleSkills, runtimesEligible: eligibleRuntimes
         )
     }
@@ -1274,7 +1261,7 @@ struct ChatViewBottom: View {
     }
 
     private func canDisableCapability(_ capability: HanlinDetachedCapability) -> Bool {
-        capability.canDisable(from: activeChips)
+        capability.canDisable(from: activeChips(for: currentModelSnapshot))
     }
 
     private func capabilityActionTitle(_ capability: HanlinDetachedCapability) -> String {
@@ -1633,9 +1620,9 @@ struct ChatViewBottom: View {
     }
 
     // MARK: - 输入栏及底部按钮区域
-    private var inputFieldSection: some View {
-        let layout = morphLayout
-        let sideWidth = controlsSideWidth
+    private func inputFieldSection(layout: HanlinMorphGeometry.Layout, sideWidth: CGFloat?,
+                                   usesCompactPanelEditor: Bool, minimumLineHeight: CGFloat,
+                                   naturalEditorHeight: CGFloat) -> some View {
         let inputArrangement = sideWidth == nil
             ? AnyLayout(VStackLayout(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale))
             : AnyLayout(HStackLayout(alignment: .bottom, spacing: HanlinMorphStyle.inputControlsSpacing))
@@ -1647,14 +1634,13 @@ struct ChatViewBottom: View {
         let diagnosticLayout: [String: Double]?
         if HanlinDynamicTypeAcceptanceProbe.isEnabled {
             // Capture the exact local values used below, before UIKit calls back.
-            // Do not re-enter capability validation or recompute morphLayout.
+            // Use the same layout values as the rendered composer.
             diagnosticLayout = [
                 "availableWidth": Double(availableWorkspaceSize.width),
                 "availableHeight": Double(morphAvailableHeight),
-                "minimumLineHeight": Double(NativeMultilineTextEditor.minimumLineHeight(
-                    surface: hostSurface, dynamicTypeSize: dynamicTypeSize)),
+                "minimumLineHeight": Double(minimumLineHeight),
                 "capabilitiesHeight": Double(measuredCapabilitiesHeight),
-                "naturalEditorHeight": Double(morphEditorNaturalHeight),
+                "naturalEditorHeight": Double(naturalEditorHeight),
                 "measuredCompactEditorHeight": Double(compactEditorHeight),
                 "editorHeight": Double(layout.editorHeight),
                 "editorMaximumHeight": Double(layout.editorMaximumHeight),
