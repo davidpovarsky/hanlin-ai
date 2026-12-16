@@ -346,19 +346,23 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let current = editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
         if current == draft { return }
         if !current.isEmpty {
-            // A second tap can open the native edit menu. At accessibility5,
-            // Select All can be on a later page while Paste fills the first.
-            // Use that menu before sending a shortcut which it can intercept.
+            let selectionOwner = editor.identity
+            // Use UIKit's edit menu first if it is already showing.
             if !tapNativeSelectAll() {
                 input.typeKey("a", modifierFlags: .command)
-                if let current = runtime(), correlatedEditor(in: current, input: input)?.allSelected == false {
-                    _ = tapNativeSelectAll()
-                }
+            }
+            if let observed = runtime().flatMap({ correlatedEditor(in: $0, input: input) }),
+               observed.identity == selectionOwner, observed.firstResponder, !observed.allSelected,
+               !tapNativeSelectAll(), !current.contains(where: \.isNewline),
+               input.exists && input.isEnabled && input.isHittable {
+                // UIKit's native paragraph gesture can also select this single
+                // paragraph. Wrapped display lines are not paragraph breaks.
+                input.tap(withNumberOfTaps: 3, numberOfTouches: 1)
             }
             let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
                 guard let runtime = self.runtime(),
                       let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
-                return editor.firstResponder && editor.allSelected
+                return editor.identity == selectionOwner && editor.firstResponder && editor.allSelected
             }, object: input)
             guard XCTWaiter.wait(for: [selected], timeout: 10) == .completed else {
                 capture("Native full selection unavailable")
