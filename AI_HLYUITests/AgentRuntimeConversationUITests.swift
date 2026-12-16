@@ -3235,18 +3235,38 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     private func assertEmptyComposer(in app: XCUIApplication, conversationTitle: String,
                                      fallbackPlaceholder: String,
                                      file: StaticString = #filePath, line: UInt = #line) {
-        // Home retains an editor too. Prove the intended destination before
-        // interpreting the native editor's accessibility value.
         let title = app.navigationBars.descendants(matching: .any).matching(
             NSPredicate(format: "label == %@", conversationTitle)).firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 10),
                       "The new conversation destination must be selected", file: file, line: line)
         guard title.exists else { return }
-        let input = chatInputElement(in: app)
-        XCTAssertTrue(input.waitForExistence(timeout: 10), file: file, line: line)
-        guard input.exists else { return }
-        XCTAssertTrue(input.isEnabled && input.isHittable,
-                      "The selected conversation editor must be reachable", file: file, line: line)
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        let userBubble = app.descendants(matching: .any)["hanlin-user-bubble"].firstMatch
+        let historyDone = app.buttons["hanlin-history-done"].firstMatch
+        let compactHome = app.buttons["hanlin-compact-view-all-button"].firstMatch
+        let editors = app.textViews.matching(NSPredicate(format: "identifier == %@", "hanlin-chat-input"))
+        let input = editors.firstMatch
+
+        func newConversationIsSelected() -> Bool {
+            title.exists && transcript.exists && !userBubble.exists
+                && !historyDone.exists && !compactHome.exists
+        }
+
+        // The persistent editor is shared across destinations. Wait for the
+        // new transcript and the exact native field after History closes.
+        let reachable = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            newConversationIsSelected() && editors.count == 1
+                && input.exists && input.isEnabled && input.isHittable
+        }, object: nil)
+        guard XCTWaiter.wait(for: [reachable], timeout: 10) == .completed,
+              newConversationIsSelected(), editors.count == 1,
+              input.exists, input.isEnabled, input.isHittable else {
+            attachScreenshot("new-chat-editor-unreachable", in: app)
+            XCTFail("The newly selected conversation must expose one enabled, hittable native editor",
+                    file: file, line: line)
+            return
+        }
+
         // The original native editor displays its placeholder in UITextView.text
         // while unfocused. XCTest may therefore expose that exact text as value.
         let placeholder = input.placeholderValue.flatMap { $0.isEmpty ? nil : $0 }
@@ -3255,6 +3275,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             XCTFail("The native editor must expose a readable text value", file: file, line: line)
             return
         }
+        XCTAssertTrue(newConversationIsSelected(),
+                      "The editor value must belong to the new conversation", file: file, line: line)
         XCTAssertTrue(value.isEmpty || value == placeholder,
                       "Expected an empty composer or its exact placeholder, got: '\(value)'",
                       file: file, line: line)
