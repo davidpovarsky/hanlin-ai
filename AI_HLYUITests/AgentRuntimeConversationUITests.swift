@@ -3260,9 +3260,10 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             newConversationIsSelected() && editors.count == 1
                 && input.exists && input.isEnabled && input.isHittable
         }, object: nil)
-        guard XCTWaiter.wait(for: [reachable], timeout: 10) == .completed,
-              newConversationIsSelected(), editors.count == 1,
-              input.exists, input.isEnabled, input.isHittable else {
+        let accessibilityPointWasReachable = XCTWaiter.wait(for: [reachable], timeout: 10) == .completed
+            && input.isHittable
+        guard newConversationIsSelected(), editors.count == 1, input.exists, input.isEnabled,
+              accessibilityPointWasReachable || verifyNewChatEditorTouch(in: app, input: input) else {
             attachScreenshot("new-chat-editor-unreachable", in: app)
             if app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] == "1" {
                 let native = app.descendants(matching: .any)["hanlin-dynamic-type-runtime"].firstMatch
@@ -3314,6 +3315,50 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(value.isEmpty || value == placeholder,
                       "Expected an empty composer or its exact placeholder, got: '\(value)'",
                       file: file, line: line)
+    }
+
+    private func verifyNewChatEditorTouch(in app: XCUIApplication, input: XCUIElement) -> Bool {
+        guard app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] == "1" else { return false }
+        let probe = app.descendants(matching: .any)["hanlin-dynamic-type-runtime"].firstMatch
+        let fieldFrame = input.frame
+        let windowFrame = app.frame
+        guard !fieldFrame.isEmpty, windowFrame.contains(fieldFrame) else { return false }
+
+        func nativeEditor() -> (identity: String, firstResponder: Bool)? {
+            guard probe.exists, let value = probe.value as? String,
+                  let readback = try? JSONSerialization.jsonObject(with: Data(value.utf8)) as? [String: Any],
+                  let editors = readback["editors"] as? [[String: Any]],
+                  editors.count == 1, let editor = editors.first,
+                  editor["identifier"] as? String == "hanlin-chat-input",
+                  editor["nativeEditable"] as? Bool == true,
+                  editor["nativeInteractionEnabled"] as? Bool == true,
+                  editor["nativeAccessibilityElement"] as? Bool == true,
+                  editor["nativeAccessibilityElementsHidden"] as? Bool == false,
+                  let gates = editor["ancestorGates"] as? [[String: Any]], gates.isEmpty,
+                  let frame = editor["visibleFrame"] as? [String: Double],
+                  let x = frame["x"], let y = frame["y"],
+                  let width = frame["width"], let height = frame["height"],
+                  abs(x - fieldFrame.minX) < 1, abs(y - fieldFrame.minY) < 1,
+                  abs(width - fieldFrame.width) < 1, abs(height - fieldFrame.height) < 1,
+                  let identity = editor["identity"] as? String,
+                  let firstResponder = editor["firstResponder"] as? Bool else { return nil }
+            return (identity, firstResponder)
+        }
+
+        // XCTest can omit an accessibility hit point for a visible, interactive
+        // native field. Require the real touch to focus the same UIKit instance.
+        guard let before = nativeEditor(), !before.firstResponder else { return false }
+        let center = CGVector(dx: fieldFrame.midX - windowFrame.minX,
+                              dy: fieldFrame.midY - windowFrame.minY)
+        app.coordinate(withNormalizedOffset: .zero).withOffset(center).tap()
+        let focused = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard let editor = nativeEditor() else { return false }
+            return editor.identity == before.identity && editor.firstResponder
+        }, object: nil)
+        guard XCTWaiter.wait(for: [focused], timeout: 5) == .completed,
+              input.exists, input.isEnabled else { return false }
+        FileHandle.standardError.write(Data("HANLIN_NEW_CHAT_NATIVE_TOUCH_VERIFIED\n".utf8))
+        return true
     }
 
     private func sendPrompt(_ text: String, in app: XCUIApplication,
