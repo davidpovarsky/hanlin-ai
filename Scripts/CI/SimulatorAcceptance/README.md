@@ -98,11 +98,13 @@ retained alongside case-associated screenshots and xcresults. A recording is
 labelled `CAPTURED_REQUIRES_VISUAL_REVIEW`; capture never establishes a visual
 acceptance pass. Missing or invalid recordings block release.
 
-Build/test deadlines are 1,800/1,200 seconds; utility calls remain 120 seconds.
-The complete nine-case iPhone cohort measured 842.94 seconds before its Stop
-journey could complete, and iPad adds an actual OS window-resize journey. The
-1,200-second cohort budget accommodates these required cases without changing
-assertions or selectors. Each bounded subprocess
+Build calls have a 1,800-second deadline and utility calls have 120 seconds.
+Simulator test calls start at 1,200 seconds for cohorts with up to nine
+explicit selectors and add 120 seconds for each additional selector. The
+nine-case baseline took 842.94 seconds before its Stop journey could complete.
+Newer cohorts have up to thirteen selectors, including larger Dynamic Type
+and window-resize journeys. This process budget leaves the original
+assertions and selectors in place. Each bounded subprocess
 owns a process group; a timeout terminates that group and retains an explicit
 timeout receipt and raw output. A killed manager may not have recorded its
 normal final lease status. The queue owner must reconcile the actual owned

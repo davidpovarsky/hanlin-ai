@@ -31,10 +31,16 @@ def write(path: Path, value):
 
 
 def deadline(args):
-    # The current full app matrix includes real OS window-resize and large-text
-    # journeys. Nine iPhone cases measured 842.94s; iPad adds another journey.
-    # Keep each complete cohort bounded while preserving build/utility limits.
-    return 1800 if "build-for-testing" in args else 1200 if "test-without-building" in args else 120
+    if "build-for-testing" in args:
+        return 1800
+    if "test-without-building" in args:
+        # The original 20-minute budget was measured with nine test methods.
+        # Current cohorts select as many as thirteen. Give each additional
+        # method time for a native launch and interaction while keeping the
+        # overall process bounded. Individual XCTest assertions are unchanged.
+        selected = sum(str(arg).startswith("-only-testing:") for arg in args)
+        return 1200 + 120 * max(0, selected - 9)
+    return 120
 
 
 def _observe_darwin_group(group, *, until):

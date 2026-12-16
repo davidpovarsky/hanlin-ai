@@ -407,7 +407,12 @@ class OwnedExecutionTests(unittest.TestCase):
 
     def test_complete_cohort_budget_preserves_build_and_utility_limits(self):
         self.assertEqual(execution.deadline(["xcodebuild", "build-for-testing"]), 1800)
-        self.assertEqual(execution.deadline(["xcodebuild", "test-without-building"]), 1200)
+        ui_command = ["xcodebuild", "test-without-building"]
+        self.assertEqual(execution.deadline(ui_command), 1200)
+        selectors = [f"-only-testing:AI_HLYUITests/Suite/test{index}" for index in range(13)]
+        self.assertEqual(execution.deadline(ui_command + selectors[:9]), 1200)
+        self.assertEqual(execution.deadline(ui_command + selectors[:10]), 1320)
+        self.assertEqual(execution.deadline(ui_command + selectors), 1680)
         self.assertEqual(execution.deadline(["xcrun", "simctl", "boot"]), 120)
 
     def test_refuses_foreign_process_group(self):
