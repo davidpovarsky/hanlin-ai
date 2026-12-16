@@ -12,18 +12,18 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     let onPrimaryBack: (() -> Void)?
     let isEnabled: Binding<Bool>
     private var enabled: Bool { isEnabled.wrappedValue }
-    let sidebar: Sidebar
+    let sidebar: () -> Sidebar
     let content: (EdgeInsets) -> Content
 
     init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
          onPrimaryBack: (() -> Void)? = nil, isEnabled: Binding<Bool> = .constant(true),
-         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder content: @escaping (EdgeInsets) -> Content) {
+         @ViewBuilder sidebar: @escaping () -> Sidebar, @ViewBuilder content: @escaping (EdgeInsets) -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
         self.aboveDockedKeyboard = aboveDockedKeyboard
         self.onPrimaryBack = onPrimaryBack
         self.isEnabled = isEnabled
-        self.sidebar = sidebar()
+        self.sidebar = sidebar
         self.content = content
     }
 
@@ -69,7 +69,8 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 // front of live chat controls even when its SwiftUI subtree is
                 // disabled. The removal transition completes the closing motion.
                 if presented || progress > 0 {
-                    sidebar
+                    // Build the native stack only while History participates in the reveal.
+                    sidebar()
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
                         .accessibilityElement(children: .contain)
