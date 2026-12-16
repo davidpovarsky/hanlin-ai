@@ -984,7 +984,16 @@ public final class MultilineInnerTextView: UITextView {
         )
         shiftReturnCommand.wantsPriorityOverSystemBehavior = true
 
-        return [returnCommand, shiftReturnCommand]
+        // Keep the standard native selection action reachable from hardware
+        // keyboards while this editor owns Return and Shift-Return.
+        let selectAllCommand = UIKeyCommand(
+            input: "a",
+            modifierFlags: .command,
+            action: #selector(selectAll(_:))
+        )
+        selectAllCommand.wantsPriorityOverSystemBehavior = true
+
+        return [returnCommand, shiftReturnCommand, selectAllCommand]
     }
 
     @objc private func handleHardwareReturn() {

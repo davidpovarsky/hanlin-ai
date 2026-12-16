@@ -331,7 +331,9 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
 
     private func replaceDraft(_ draft: String, in input: XCUIElement) throws {
         waitUntilReachable(input, named: "native editor")
-        input.tap()
+        // Retapping an already focused editor can open its caret menu.
+        let alreadyFocused = runtime().flatMap { correlatedEditor(in: $0, input: input) }?.firstResponder == true
+        if !alreadyFocused { input.tap() }
         let focused = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             guard let runtime = self.runtime(),
                   let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
