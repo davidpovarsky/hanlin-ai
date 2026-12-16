@@ -46,13 +46,14 @@ public struct MiniAppPicker: View {
     private let onError: (Error) -> Void
     private let chrome: MiniAppPickerChrome?
     private let includesDeveloperTools: Bool
-    private let closeHost: () -> Void
+    private let closeHost: (@escaping () -> Void) -> Void
     private let authorize: () throws -> Void
 
     public init(store: MiniAppBridgeStore, source: MiniAppSourceContext, inputs: [MiniAppContent],
                 operation: MiniAppOperation = .display, callbacks: MiniAppCallbacks = .init(),
                 chrome: MiniAppPickerChrome? = nil, includesDeveloperTools: Bool = false,
-                closeHost: @escaping () -> Void = {}, authorize: @escaping () throws -> Void = {},
+                closeHost: @escaping (@escaping () -> Void) -> Void = { $0() },
+                authorize: @escaping () throws -> Void = {},
                 onOpen: @escaping (URL) -> Void, onError: @escaping (Error) -> Void = { _ in }) {
         storage = MiniAppPickerStorage(store: store)
         self.source = source; self.inputs = inputs; self.operation = operation
@@ -76,7 +77,7 @@ public struct MiniAppPicker: View {
         VStack(spacing: 0) {
             chrome.header(MiniAppPickerText.string(showsPreferences ? "Apps" : "MiniApps"), showsPreferences) {
                 if showsPreferences { showsPreferences = false }
-                else { closeHost() }
+                else { closeHost({}) }
             }
             if showsPreferences {
                 MiniAppPickerEditor(catalog: availableCatalog, preferences: $preferences,
@@ -221,7 +222,10 @@ public struct MiniAppPicker: View {
             do {
                 let current = try await storage.currentPreferences()
                 try authorize()
-                let acceptedOperation = item.supportedOperations.contains(operation) ? operation : .display
+                // Search displays results. Other tools retain the source's
+                // original operation contract, including custom file returns.
+                let acceptedOperation: MiniAppOperation = item.actionID == "search" &&
+                    item.supportedOperations.contains(.display) ? .display : operation
                 let request = MiniAppInvocation(appID: item.id, actionID: item.actionID,
                     source: source, inputs: inputs, operation: acceptedOperation, callbacks: callbacks,
                     opensInNewWindow: current.opensInNewWindow)
@@ -235,9 +239,12 @@ public struct MiniAppPicker: View {
     private func open(_ url: URL) {
         do { try authorize() }
         catch { report(error); return }
-        if chrome != nil { closeHost() }
-        else { dismiss() }
-        onOpen(url)
+        if chrome != nil {
+            closeHost { onOpen(url) }
+        } else {
+            dismiss()
+            onOpen(url)
+        }
     }
 
     private func change(_ change: MiniAppPickerChange) async throws -> MiniAppPreferences {
