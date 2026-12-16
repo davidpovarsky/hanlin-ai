@@ -91,6 +91,39 @@ struct HanlinCompactChatWorkspace: View {
     private var isCompact: Bool { compactPresentation.wrappedValue }
     @State private var showsHistory = false
     @State private var navigationEpoch = UUID()
+    #if targetEnvironment(simulator)
+    private static let navigationReadback = HanlinDynamicTypeAcceptanceProbe.isEnabled ? NavigationReadback() : nil
+
+    @MainActor
+    private final class NavigationReadback {
+        private var remaining = 24
+        private var active = false
+
+        func begin(current: [HanlinCompactWorkspaceRoute]) {
+            active = true
+            record("view-all-request", from: current, to: current + [.allConversations])
+        }
+
+        func record(_ event: String, from: [HanlinCompactWorkspaceRoute], to: [HanlinCompactWorkspaceRoute]) {
+            guard active, remaining > 0 else { return }
+            remaining -= 1
+            NSLog("HANLIN_COMPACT_NAVIGATION_READBACK %@ %@ -> %@ same=%@",
+                  event, Self.shape(from), Self.shape(to), from == to ? "true" : "false")
+        }
+
+        private static func shape(_ path: [HanlinCompactWorkspaceRoute]) -> String {
+            if path.isEmpty { return "home" }
+            return path.map { route in
+                switch route {
+                case .allConversations: "all"
+                case .chat: "chat"
+                case .appHistory: "app-history"
+                case .sharedConversation: "shared-chat"
+                }
+            }.joined(separator: "/")
+        }
+    }
+    #endif
     @State private var hasInitializedHomeModel = false
     @Query private var apiKeys: [APIKeys]
     @Environment(\.hanlinSharedHistoryCoordinator) private var sharedHistory
@@ -218,8 +251,16 @@ struct HanlinCompactChatWorkspace: View {
 
     private var guardedPath: Binding<[HanlinCompactWorkspaceRoute]> {
         Binding(get: { path }, set: { proposed in
+            #if targetEnvironment(simulator)
+            Self.navigationReadback?.record("native-proposed", from: path, to: proposed)
+            #endif
             guard proposed != path else { return }
-            navigate { path = proposed }
+            navigate {
+                #if targetEnvironment(simulator)
+                Self.navigationReadback?.record("native-commit", from: path, to: proposed)
+                #endif
+                path = proposed
+            }
         })
     }
 
@@ -248,6 +289,9 @@ struct HanlinCompactChatWorkspace: View {
             if !compact { showsHistory = false }
         }
         .onChange(of: path) { oldPath, newPath in
+            #if targetEnvironment(simulator)
+            Self.navigationReadback?.record("path-observed", from: oldPath, to: newPath)
+            #endif
             showsHistory = false
             isCompactComposerInputActive = false
             sessionBridge.expectedActiveSessionID = activeChatID
@@ -701,7 +745,15 @@ struct HanlinCompactChatWorkspace: View {
                         },
                         onOpenLibrary: {
                             guard isCompact else { return }
-                            navigate { path.append(.allConversations) }
+                            #if targetEnvironment(simulator)
+                            Self.navigationReadback?.begin(current: path)
+                            #endif
+                            navigate {
+                                #if targetEnvironment(simulator)
+                                Self.navigationReadback?.record("view-all-commit", from: path, to: path + [.allConversations])
+                                #endif
+                                path.append(.allConversations)
+                            }
                         },
                         onTogglePin: onTogglePin,
                         onEditRecord: onEditRecord,
