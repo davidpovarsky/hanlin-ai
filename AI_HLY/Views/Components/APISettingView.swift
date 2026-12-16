@@ -187,27 +187,7 @@ private struct EditKeyContent: View {
     }
 
     var body: some View {
-        HanlinProviderKeyEditor(
-            providerName: getCompanyName(for: key),
-            iconAssetName: key.from == .custom ? nil : getCompanyIcon(for: key.company ?? "Unknown"),
-            helpURL: key.from == .custom ? nil : URL(string: key.help),
-            credential: Binding(
-                get: { credentialDraft.text },
-                set: { credentialDraft.replaceText($0); compactPublicationNeedsRetry = false }
-            ),
-            requestURL: requestURLBinding,
-            apiTest: apiTest,
-            balanceInquiry: balanceInquiry,
-            canSave: credentialDraft.isReadyToSave,
-            needsPublicationRetry: compactPublicationNeedsRetry,
-            onCancel: { selectedKey = nil },
-            onSave: { saveOrRetryCompactPublication() },
-            onManageModels: shouldShowModelRefresh(for: key) ? { showModelManagement = true } : nil
-        ) {
-            ProviderCredentialStorageNotice(canMigrate: credentialDraft.canMigrate(key)) {
-                saveOrRetryCompactPublication(migrate: true)
-            }
-        }
+        providerEditor
         .credentialSaveAlert($credentialError)
         .onAppear {
             if credentialDraft.recordID != key.persistentModelID {
@@ -223,6 +203,42 @@ private struct EditKeyContent: View {
         .sheet(isPresented: $showModelManagement) {
             ModelManagementView(apiKey: key, configurationOverride: .init(provider: key, credential: credentialDraft.text))
         }
+    }
+
+    private var providerEditor: HanlinProviderKeyEditor<ProviderCredentialStorageNotice> {
+        HanlinProviderKeyEditor<ProviderCredentialStorageNotice>(
+            providerName: getCompanyName(for: key),
+            iconAssetName: key.from == .custom ? nil : getCompanyIcon(for: key.company ?? "Unknown"),
+            helpURL: key.from == .custom ? nil : URL(string: key.help),
+            credential: credentialBinding,
+            requestURL: requestURLBinding,
+            apiTest: apiTest,
+            balanceInquiry: balanceInquiry,
+            canSave: credentialDraft.isReadyToSave,
+            needsPublicationRetry: compactPublicationNeedsRetry,
+            onCancel: { selectedKey = nil },
+            onSave: { saveOrRetryCompactPublication() },
+            onManageModels: modelManagementAction
+        ) {
+            ProviderCredentialStorageNotice(canMigrate: credentialDraft.canMigrate(key)) {
+                saveOrRetryCompactPublication(migrate: true)
+            }
+        }
+    }
+
+    private var credentialBinding: Binding<String> {
+        Binding(
+            get: { credentialDraft.text },
+            set: {
+                credentialDraft.replaceText($0)
+                compactPublicationNeedsRetry = false
+            }
+        )
+    }
+
+    private var modelManagementAction: (@MainActor () -> Void)? {
+        guard shouldShowModelRefresh(for: key) else { return nil }
+        return { showModelManagement = true }
     }
 
     private var requestURLBinding: Binding<String>? {
