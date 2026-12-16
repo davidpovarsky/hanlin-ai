@@ -147,6 +147,10 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                         "nativeEditable": editor.isEditable,
                         "nativeAccessibilityElement": editor.isAccessibilityElement,
                         "nativeAccessibilityElementsHidden": editor.accessibilityElementsHidden,
+                        "selectionLocation": editor.selectedRange.location,
+                        "selectionLength": editor.selectedRange.length,
+                        "textUTF16Length": editor.textStorage.length,
+                        "hasMarkedText": editor.markedTextRange != nil,
                         "allSelected": editor.selectedRange.location == 0 && editor.selectedRange.length > 0
                             && editor.selectedRange.length == editor.textStorage.length,
                         "scrollEnabled": editor.isScrollEnabled,
