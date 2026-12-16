@@ -79,6 +79,13 @@ typealias HanlinComposerDraft = HanlinChatUI.HanlinComposerDraft
 
 @MainActor
 struct HanlinChatDraftSnapshot {
+    struct QuoteDraft {
+        weak var record: ChatRecords?
+        let contextID: ObjectIdentifier?
+        let ownerID: UUID
+        let quotes: [HanlinMessageQuote]
+    }
+
     var message: String
     var selectedImages: [UIImage]
     var selectedDocumentURLs: [URL]
@@ -96,6 +103,7 @@ struct HanlinChatDraftSnapshot {
     var imageReversePrompt: String
     var temporaryRecord: Bool = false
     var capabilityAttachments: [HanlinCapabilityAttachment] = []
+    var quoteDraft: QuoteDraft? = nil
 }
 
 /// A mounted form lends its original input commit boundary to the existing
@@ -544,6 +552,17 @@ final class HanlinActiveComposerSessionBridge {
         if endpoint.capabilityDraft?.capabilityAttachments.isEmpty == true {
             endpoint.capabilityDraft?.capabilityAttachments = cached.capabilityAttachments
         }
+        // An already mounted draft owns its quote removals, even when empty.
+        if activeEndpoint?.sessionID != endpoint.sessionID,
+           let saved = cached.quoteDraft, let draft = endpoint.capabilityDraft,
+           saved.record === endpoint.chatRecord, endpoint.chatRecord.id == endpoint.sessionID,
+           !endpoint.chatRecord.isDeleted,
+           saved.contextID == endpoint.chatRecord.modelContext.map({ ObjectIdentifier($0) }),
+           saved.ownerID != draft.snapshot.ownerID, draft.quoteSnapshot.isEmpty {
+            for quote in saved.quotes {
+                _ = draft.attachQuote(quote)
+            }
+        }
         endpoint.ifKnowledge.wrappedValue = cached.ifKnowledge
         endpoint.ifSearch.wrappedValue = cached.ifSearch
         endpoint.ifToolUse.wrappedValue = cached.ifToolUse
@@ -569,6 +588,11 @@ final class HanlinActiveComposerSessionBridge {
         }
         if let current = activeEndpoint,
            current.registrationToken != endpoint.registrationToken || current.sessionID != endpoint.sessionID {
+            if current.sessionID != endpoint.sessionID {
+                // The new chat can register before the old chat unregisters.
+                // Capture its live quotes without recreating a cleared draft.
+                perChatDrafts[current.sessionID]?.quoteDraft = captureQuoteDraft(from: current)
+            }
             cancelNavigationPreparation()
         }
         restoreCachedDraftIfNeeded(into: endpoint)
@@ -665,8 +689,19 @@ final class HanlinActiveComposerSessionBridge {
             selectedImageSize: endpoint.selectedImageSize.wrappedValue,
             imageReversePrompt: endpoint.imageReversePrompt.wrappedValue,
             temporaryRecord: endpoint.temporaryRecord,
-            capabilityAttachments: endpoint.capabilityDraft?.capabilitySnapshot ?? []
+            capabilityAttachments: endpoint.capabilityDraft?.capabilitySnapshot ?? [],
+            quoteDraft: captureQuoteDraft(from: endpoint)
         )
+    }
+
+    private func captureQuoteDraft(from endpoint: Endpoint) -> HanlinChatDraftSnapshot.QuoteDraft? {
+        guard endpoint.chatRecord.id == endpoint.sessionID, !endpoint.chatRecord.isDeleted,
+              let draft = endpoint.capabilityDraft else { return nil }
+        let quotes = draft.quoteSnapshot.filter { $0.conversationID == endpoint.sessionID }
+        guard !quotes.isEmpty else { return nil }
+        return .init(record: endpoint.chatRecord,
+            contextID: endpoint.chatRecord.modelContext.map { ObjectIdentifier($0) },
+            ownerID: draft.snapshot.ownerID, quotes: quotes)
     }
 
     func clearCachedDraft(for sessionID: UUID) {

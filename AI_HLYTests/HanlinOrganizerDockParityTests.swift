@@ -9,6 +9,7 @@
 
 import CryptoKit
 import Foundation
+import HanlinPresentationKit
 import SwiftUI
 import SwiftData
 import Testing
@@ -848,6 +849,87 @@ struct ChatComposerSessionBridgeTests {
         #expect(restoredSearchA == true)
     }
 
+
+    @Test("Quote-only drafts return to their original chat in either registration order", arguments: [false, true])
+    func quoteOnlyDraftSurvivesConversationSwitch(registersBeforeDisappearance: Bool) throws {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let chatA = UUID(), chatB = UUID()
+        let excerpt = "שלום 👩🏽‍💻"
+        let rendered = excerpt + " — " + excerpt
+        let range = (rendered as NSString).range(of: excerpt, options: .backwards)
+        let quoteA = try #require(HanlinMessageQuote(conversationID: chatA, messageID: UUID(),
+            text: excerpt, sourceBlockID: "original-block", sourcePartID: "original-part",
+            renderedText: rendered, range: range))
+        let quoteB = try #require(HanlinMessageQuote(conversationID: chatB, messageID: UUID(), text: "Only in B"))
+
+        let draftA = HanlinComposerDraft()
+        var endpointA = Self.makeTestEndpoint(sessionID: chatA, message: .constant(""))
+        endpointA.capabilityDraft = draftA
+        bridge.expectedActiveSessionID = chatA
+        bridge.register(endpoint: endpointA)
+        // Quote-only changes occur on the mounted draft without an endpoint update.
+        #expect(draftA.attachQuote(quoteA))
+        #expect(draftA.attachQuote(quoteB))
+
+        let draftB = HanlinComposerDraft()
+        var endpointB = Self.makeTestEndpoint(sessionID: chatB, message: .constant(""))
+        endpointB.capabilityDraft = draftB
+        bridge.expectedActiveSessionID = chatB
+        if registersBeforeDisappearance { bridge.register(endpoint: endpointB) }
+        bridge.unregister(sessionID: chatA, token: endpointA.registrationToken)
+        if !registersBeforeDisappearance { bridge.register(endpoint: endpointB) }
+        #expect(draftB.quoteSnapshot.isEmpty)
+        #expect(draftB.attachQuote(quoteB))
+
+        let reopenedA = HanlinComposerDraft()
+        var remountedA = Self.makeTestEndpoint(sessionID: chatA, message: .constant(""))
+        remountedA.chatRecord = endpointA.chatRecord
+        remountedA.capabilityDraft = reopenedA
+        bridge.expectedActiveSessionID = chatA
+        bridge.register(endpoint: remountedA)
+        #expect(reopenedA.text.isEmpty)
+        #expect(reopenedA.quoteSnapshot == [quoteA])
+        #expect(reopenedA.quoteSnapshot.first?.hasExactRenderedRange == true)
+        #expect(draftB.quoteSnapshot == [quoteB])
+
+        reopenedA.removeQuote(id: quoteA.id)
+        bridge.register(endpoint: remountedA)
+        #expect(reopenedA.quoteSnapshot.isEmpty)
+        bridge.unregister(sessionID: chatA, token: remountedA.registrationToken)
+        var emptyRemount = Self.makeTestEndpoint(sessionID: chatA, message: .constant(""))
+        emptyRemount.chatRecord = remountedA.chatRecord
+        emptyRemount.capabilityDraft = HanlinComposerDraft()
+        bridge.register(endpoint: emptyRemount)
+        #expect(emptyRemount.capabilityDraft?.quoteSnapshot.isEmpty == true)
+    }
+
+    @Test("Quote cache rejects a replacement row and stays cleared after temporary deletion", arguments: [false, true])
+    func quoteCacheCannotBorrowOriginalRowOrRecreateClearedDraft(clearsTemporaryDraft: Bool) throws {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let chat = UUID(), otherChat = UUID()
+        let quote = try #require(HanlinMessageQuote(conversationID: chat, messageID: UUID(), text: "Original quote"))
+        var endpoint = Self.makeTestEndpoint(sessionID: chat, message: .constant(""))
+        endpoint.temporaryRecord = clearsTemporaryDraft
+        let originalDraft = HanlinComposerDraft()
+        endpoint.capabilityDraft = originalDraft
+        #expect(originalDraft.attachQuote(quote))
+        bridge.expectedActiveSessionID = chat
+        bridge.register(endpoint: endpoint)
+
+        if clearsTemporaryDraft { bridge.clearCachedDraft(for: chat) }
+        bridge.expectedActiveSessionID = otherChat
+        bridge.register(endpoint: Self.makeTestEndpoint(sessionID: otherChat, message: .constant("")))
+        bridge.unregister(sessionID: chat, token: endpoint.registrationToken)
+        if clearsTemporaryDraft { #expect(bridge.perChatDrafts[chat] == nil) }
+
+        var replacement = Self.makeTestEndpoint(sessionID: chat, message: .constant(""))
+        if clearsTemporaryDraft { replacement.chatRecord = endpoint.chatRecord }
+        let draft = HanlinComposerDraft()
+        replacement.capabilityDraft = draft
+        bridge.expectedActiveSessionID = chat
+        bridge.register(endpoint: replacement)
+        #expect(draft.quoteSnapshot.isEmpty)
+    }
 
     @Test("Draft restoration preserves the UUID-resolved model after catalog reorder or deletion", arguments: [false, true])
     func cachedDraftKeepsStableModelSelection(selectedModelWasDeleted: Bool) {
