@@ -3262,6 +3262,23 @@ final class AgentRuntimeConversationUITests: XCTestCase {
               newConversationIsSelected(), editors.count == 1,
               input.exists, input.isEnabled, input.isHittable else {
             attachScreenshot("new-chat-editor-unreachable", in: app)
+            let editorCount = editors.count
+            let editorPresent = editorCount > 0 && input.exists
+            let diagnostic = XCTAttachment(string: """
+                selectedTitleExists=\(title.exists)
+                transcriptExists=\(transcript.exists)
+                userBubbleExists=\(userBubble.exists)
+                historyDoneExists=\(historyDone.exists)
+                compactHomeExists=\(compactHome.exists)
+                nativeEditorCount=\(editorCount)
+                editorExists=\(editorPresent)
+                editorEnabled=\(editorPresent && input.isEnabled)
+                editorHittable=\(editorPresent && input.isHittable)
+                editorFrame=\(editorPresent ? input.frame : .null)
+                """)
+            diagnostic.name = "new-chat-editor-and-destination-state"
+            diagnostic.lifetime = .keepAlways
+            add(diagnostic)
             XCTFail("The newly selected conversation must expose one enabled, hittable native editor",
                     file: file, line: line)
             return
