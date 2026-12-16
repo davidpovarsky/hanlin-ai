@@ -54,6 +54,40 @@ final class HanlinCoreAIModelImportUITests: XCTestCase {
         tap("hanlin-coreai-import-done")
     }
 
+    func testOnlineModelFormLocalizesAndRejectsEmptyNameInEnglish() throws {
+        try checkOnlineModelForm(language: "en", locale: "en_US",
+                                 title: "Add Online Model", section: "Basic Information",
+                                 save: "Save", error: "Enter the system name.", confirm: "Confirm")
+    }
+
+    func testOnlineModelFormLocalizesAndRejectsEmptyNameInHebrew() throws {
+        try checkOnlineModelForm(language: "he", locale: "he_IL",
+                                 title: "הוספת מודל מקוון", section: "מידע בסיסי",
+                                 save: "שמירה", error: "יש להזין את שם המערכת.", confirm: "אישור")
+    }
+
+    private func checkOnlineModelForm(language: String, locale: String, title: String,
+                                      section: String, save: String, error: String,
+                                      confirm: String) throws {
+        launch(language: language, locale: locale)
+        openModels()
+        tap("hanlin-models-add-menu")
+        tap("hanlin-models-add-online-model")
+        XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts[section].exists)
+        attach("hanlin-sdk-online-model-form-" + language)
+        let saveButton = app.buttons[save].firstMatch
+        XCTAssertTrue(saveButton.isHittable)
+        saveButton.tap()
+        let validation = app.alerts.firstMatch
+        XCTAssertTrue(validation.waitForExistence(timeout: 5))
+        XCTAssertTrue(validation.staticTexts[error].exists)
+        let confirmButton = validation.buttons[confirm]
+        XCTAssertTrue(confirmButton.isHittable)
+        confirmButton.tap()
+        XCTAssertTrue(app.navigationBars[title].exists)
+    }
+
     func testInvalidExportShowsOriginalFailureWithoutPublishingModel() throws {
         let folder = try requiredFolderComponents("HANLIN_COREAI_UI_INVALID_FOLDER_COMPONENTS")
         launch()

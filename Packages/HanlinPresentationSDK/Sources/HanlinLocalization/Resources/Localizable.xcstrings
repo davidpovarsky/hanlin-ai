@@ -1,6 +1,272 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    "模型厂商设置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Provider Settings"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות ספקי המודלים"
+          }
+        }
+      }
+    },
+    "廉价": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheap"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זול"
+          }
+        }
+      }
+    },
+    "适中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בינוני"
+          }
+        }
+      }
+    },
+    "昂贵": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expensive"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יקר"
+          }
+        }
+      }
+    },
+    "A valid API key is required for %@. Add one in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A valid API key is required for %@. Add one in Settings."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נדרש מפתח API תקף עבור %@. אפשר להוסיף אותו בהגדרות."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 需要有效的 API 密钥。请在设置中添加。"
+          }
+        }
+      }
+    },
+    "文本生成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text Generation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת טקסט"
+          }
+        }
+      }
+    },
+    "视觉理解": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vision"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבנה חזותית"
+          }
+        }
+      }
+    },
+    "工具使用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tool Use"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בכלים"
+          }
+        }
+      }
+    },
+    "Testing sends a request to the selected provider and may incur charges.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testing sends a request to the selected provider and may incur charges."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבדיקה שולחת בקשה לספק שנבחר ועשויה להיות כרוכה בתשלום."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试会向所选供应商发送请求，并可能产生费用。"
+          }
+        }
+      }
+    },
+    "The model could not be saved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model could not be saved."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת המודל נכשלה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存模型失败。"
+          }
+        }
+      }
+    },
+    "Select a model vendor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a model vendor"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת ספק מודל"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择模型厂商"
+          }
+        }
+      }
+    },
+    "Model capability detection failed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model capability detection failed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זיהוי יכולות המודל נכשל."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "探测模型能力失败。"
+          }
+        }
+      }
+    },
+    "Enter the system name.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the system name."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין את שם המערכת."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请填写系统名称。"
+          }
+        }
+      }
+    },
+    "Enter the display name.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the display name."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין שם תצוגה."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请填写显示名称。"
+          }
+        }
+      }
+    },
     "Close action center": {
       "extractionState": "manual",
       "localizations": {
@@ -812,7 +1078,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "API Key"
+            "value": "מפתח API"
           }
         }
       }
@@ -19978,7 +20244,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Price"
+            "value": "מחיר"
           }
         }
       }
@@ -20344,7 +20610,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Close"
+            "value": "סגירה"
           }
         }
       }
@@ -20687,7 +20953,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Feature Support"
+            "value": "יכולות נתמכות"
           }
         }
       }
@@ -21103,7 +21369,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Image Generation"
+            "value": "יצירת תמונות"
           }
         }
       }
@@ -21199,7 +21465,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Based on the %@"
+            "value": "מבוסס על המודל %@"
           }
         }
       }
@@ -21215,7 +21481,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basic Information"
+            "value": "מידע בסיסי"
           }
         }
       }
@@ -21940,7 +22206,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thinking"
+            "value": "חשיבה"
           }
         }
       }
@@ -21956,7 +22222,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controllable Thinking Mode"
+            "value": "שליטה במצב החשיבה"
           }
         }
       }
@@ -21972,7 +22238,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore Default Sorting"
+            "value": "שחזור סדר ברירת המחדל"
           }
         }
       }
@@ -22507,7 +22773,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Tool Usage"
+            "value": "תמיכה בשימוש בכלים"
           }
         }
       }
@@ -22523,7 +22789,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Text Generation"
+            "value": "תמיכה ביצירת טקסט"
           }
         }
       }
@@ -22539,7 +22805,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Deep Thinking"
+            "value": "תמיכה בחשיבה מעמיקה"
           }
         }
       }
@@ -22555,7 +22821,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support Visual Understanding"
+            "value": "תמיכה בהבנה חזותית"
           }
         }
       }
@@ -22603,7 +22869,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Text"
+            "value": "טקסט"
           }
         }
       }
@@ -23057,7 +23323,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agent Name"
+            "value": "שם הסוכן"
           }
         }
       }
@@ -23497,7 +23763,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local"
+            "value": "מקומי"
           }
         }
       }
@@ -23913,7 +24179,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic Model Capability Detection"
+            "value": "זיהוי אוטומטי של יכולות המודל"
           }
         }
       }
@@ -24057,7 +24323,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fetching model list..."
+            "value": "טוען מודלים…"
           }
         }
       }
@@ -24121,7 +24387,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note: API fees may be incurred during automatic model capability detection."
+            "value": "זיהוי אוטומטי של יכולות המודל עשוי להיות כרוך בחיובי API."
           }
         }
       }
@@ -24265,7 +24531,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deep Thinking"
+            "value": "חשיבה"
           }
         }
       }
@@ -24281,7 +24547,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add"
+            "value": "הוספה"
           }
         }
       }
@@ -24617,7 +24883,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generate Image"
+            "value": "יצירת תמונות"
           }
         }
       }
@@ -25366,7 +25632,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Agent Name"
+            "value": "עריכת שם הסוכן"
           }
         }
       }
@@ -25446,7 +25712,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Model Name"
+            "value": "עריכת שם המודל"
           }
         }
       }
@@ -25814,7 +26080,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatic model capability detection"
+            "value": "זיהוי אוטומטי של יכולות המודל"
           }
         }
       }
@@ -26374,7 +26640,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Speech"
+            "value": "קול"
           }
         }
       }
@@ -26422,7 +26688,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Speech Generation"
+            "value": "יצירת קול"
           }
         }
       }
@@ -26985,7 +27251,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Identity Selection"
+            "value": "בחירת סוג"
           }
         }
       }
@@ -27567,7 +27833,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error"
+            "value": "שגיאה"
           }
         }
       }
@@ -27764,7 +28030,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Default Hidden Model"
+            "value": "הסתרת המודל כברירת מחדל"
           }
         }
       }
