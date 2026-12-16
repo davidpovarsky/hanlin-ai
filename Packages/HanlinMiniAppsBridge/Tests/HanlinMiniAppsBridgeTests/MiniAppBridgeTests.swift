@@ -42,6 +42,24 @@ private func invocation(id: UUID = UUID(), text: String = "שלום 🙂") -> Mi
     #expect(try receiver.result(id: original.id) == output)
 }
 
+@Test func textInputRoundTripsExactSelectionAndKeepsCaretEmpty() throws {
+    let (root, store) = try fixture()
+    defer { try? FileManager.default.removeItem(at: root) }
+    let selected = "בְּרֵאשִׁית 👩‍💻 e\u{301}\nשָׁלוֹם RTL"
+    let explicit = invocation(text: selected)
+    let document = MiniAppSourceContext(appID: "org.otzaria.app", displayName: "Original",
+                                        documentText: "Unselected fixture text")
+    let caret = MiniAppInvocation(appID: "search", source: document,
+                                  inputs: [.init(kind: .text, text: "")], operation: .insert)
+    let noText = MiniAppInvocation(appID: "search", source: document)
+    let wholeDocument = MiniAppInvocation(appID: "editor", source: document, operation: .replaceDocument)
+    for request in [explicit, caret, noText, wholeDocument] { try store.enqueue(request) }
+    #expect(try store.request(id: explicit.id)?.textInput?.utf8.elementsEqual(selected.utf8) == true)
+    #expect(try store.request(id: caret.id)?.textInput == "")
+    #expect(try store.request(id: noText.id)?.textInput == nil)
+    #expect(try store.request(id: wholeDocument.id)?.textInput == document.documentText)
+}
+
 @Test func duplicateDeliveryCannotOverwriteOrReplayCompletedResult() throws {
     let (root, store) = try fixture()
     defer { try? FileManager.default.removeItem(at: root) }

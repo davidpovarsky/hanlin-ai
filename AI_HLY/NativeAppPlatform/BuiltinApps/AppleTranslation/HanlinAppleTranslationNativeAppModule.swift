@@ -2,6 +2,7 @@
 import Foundation
 import HanlinMiniAppCore
 import HanlinPlatformContracts
+import HanlinScriptDeviceServices
 import SwiftUI
 
 @MainActor
@@ -55,8 +56,23 @@ struct HanlinAppleTranslationMiniAppProvider: HanlinCompiledMiniAppProvider, Sen
 
     @MainActor
     func makeRootView(context: HanlinMiniAppHostContext) -> AnyView {
-        AnyView(NativeAppSessionContainerView(request: NativeAppLaunchRequest(
-            appID: HanlinAppleTranslationRoute.appID, presentationStyle: .fullScreen)))
+        do {
+            let route: NativeAppRoute?
+            if case let .object(input) = context.sharedInput,
+               case let .string(text) = input["text"], !text.isEmpty {
+                var translation = HanlinTranslationRequest(operation: .translateText)
+                translation.mode = .interactive
+                translation.text = text
+                route = try HanlinAppleTranslationRoute.route(request: translation)
+            } else {
+                route = nil
+            }
+            return AnyView(NativeAppSessionContainerView(request: NativeAppLaunchRequest(
+                appID: HanlinAppleTranslationRoute.appID, presentationStyle: .fullScreen, initialRoute: route)))
+        } catch {
+            return AnyView(ContentUnavailableView(HanlinAppleTranslationText.value("unavailable"),
+                systemImage: "translate", description: Text(error.localizedDescription)))
+        }
     }
 }
 #endif
