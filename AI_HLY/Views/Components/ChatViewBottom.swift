@@ -1591,9 +1591,9 @@ struct ChatViewBottom: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         suggestionRow(capabilities: capabilities, models: models)
                     }
+                    .accessibilityIdentifier("hanlin-composer-capability-suggestions")
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityIdentifier("hanlin-composer-capability-suggestions")
             }
         }
     }
