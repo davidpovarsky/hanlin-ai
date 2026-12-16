@@ -1,6 +1,9 @@
+import CryptoKit
 import Foundation
 import HanlinChatCore
+import HanlinHostContracts
 import HanlinLocalization
+import Observation
 import SwiftData
 
 /// Owns the original schema, persistence and bootstrap for the embedded UI.
@@ -11,6 +14,63 @@ public final class HanlinApplicationContext {
     public let modelContainer: ModelContainer
     let dataManager: AppDataManager
     let applicationLifecycle = HanlinApplicationLifecycleState()
+    private(set) var hostedConversations: [UUID: HanlinHostedConversation] = [:]
+
+    /// Present the original ChatView with authority issued by an embedding
+    /// editor. The application catalog remains shared. Authority never follows
+    /// "the current editor" or a route opened by another scene.
+    public func openHostedConversation(session: HanlinHostSession,
+        store: (any HanlinConversationStore)? = nil,
+        messageAction: HanlinHostedMessageAction? = nil,
+        validate: @escaping @MainActor () throws -> Void,
+        services: @escaping HanlinApplicationHostServicesFactory) throws -> HanlinHostedConversation {
+        try validate()
+        let id = session.conversationID
+        let digest = try HanlinHostedConversation.scopeDigest(session, externalStore: store != nil)
+        guard hostedConversations[id] == nil else { throw HanlinHostError.duplicateInvocation }
+        dataManager.preloadDataIfNeeded()
+        let context = modelContainer.mainContext
+        let existing = try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+        guard existing.count <= 1 else { throw HanlinApplicationError.duplicateConversation(id) }
+        try validate()
+        if let record = existing.first {
+            // Never adopt another host's row merely because its UUID matches.
+            guard record.hostedScopeDigest == digest else { throw HanlinHostError.staleContext }
+            if let bytes = record.agentSDKRecordData {
+                guard store == nil else { throw HanlinHostError.staleContext }
+                let history = try JSONDecoder().decode(HanlinConversationRecord.self, from: bytes)
+                try history.validate()
+                guard history.namespace == session.context.namespace, history.conversationID == id else {
+                    throw HanlinHostError.staleContext
+                }
+            }
+        } else {
+            do {
+                _ = try HanlinConversationCreation.create(in: context, conversationID: id, hostedScopeDigest: digest)
+            } catch HanlinApplicationError.noChatModelReady {
+                // An empty catalog must still admit the original composer and
+                // picker. Provider readiness is checked again by the real send.
+                let row = ChatRecords(id: id, name: HanlinConversationCreation.defaultTitle,
+                    type: "chat", lastEdited: Date(), useModel: -1)
+                row.hostedScopeDigest = digest
+                context.insert(row)
+                do { try context.save() }
+                catch { context.delete(row); throw error }
+            }
+        }
+        try validate()
+        guard hostedConversations[id] == nil else { throw HanlinHostError.duplicateInvocation }
+        let mount = HanlinHostedConversation(application: self, session: session, store: store,
+            messageAction: messageAction, validate: validate, services: services)
+        hostedConversations[id] = mount
+        return mount
+    }
+
+    fileprivate func retire(_ mount: HanlinHostedConversation) {
+        let id = mount.session.conversationID
+        guard hostedConversations[id] === mount else { return }
+        hostedConversations.removeValue(forKey: id)
+    }
 
     /// Supply a container when the host owns persistence. Include
     /// `HanlinApplicationContext.schema` in that container's schema; no separate
@@ -73,6 +133,7 @@ public final class HanlinApplicationContext {
         let records = try modelContainer.mainContext.fetch(FetchDescriptor<ChatRecords>(
             sortBy: [SortDescriptor(\ChatRecords.lastEdited, order: .reverse)]))
         return records.compactMap { record in
+            guard record.hostedScopeDigest == nil else { return nil }
             guard record.id != nil else { return nil }
             return HanlinConversationSummary(record)
         }
@@ -114,7 +175,8 @@ enum HanlinConversationCreation {
     static var defaultTitle: String { String(localized: "New chat", bundle: HanlinLocalization.bundle) }
 
     static func create(in context: ModelContext, title: String? = nil, modelID: UUID? = nil,
-                       requiresProvider: Bool = true) throws -> ChatRecords {
+                       requiresProvider: Bool = true, conversationID: UUID = UUID(),
+                       hostedScopeDigest: Data? = nil) throws -> ChatRecords {
         let models = try context.fetch(FetchDescriptor<AllModels>(
             sortBy: [SortDescriptor(\AllModels.position, order: .forward)]))
         let providers = try context.fetch(FetchDescriptor<APIKeys>())
@@ -131,9 +193,10 @@ enum HanlinConversationCreation {
         }
         let suppliedTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines)
         let hasCustomTitle = !(suppliedTitle?.isEmpty ?? true)
-        let record = ChatRecords(name: hasCustomTitle ? suppliedTitle : defaultTitle,
+        let record = ChatRecords(id: conversationID, name: hasCustomTitle ? suppliedTitle : defaultTitle,
             type: "chat", lastEdited: Date(), useModel: selectedIndex)
         record.selectedModelID = models[selectedIndex].id
+        record.hostedScopeDigest = hostedScopeDigest
         record.metadataWasManuallyEdited = hasCustomTitle
         try HanlinAgentPresentation.applyToNewConversation(record,
             profile: models[selectedIndex].agentProfileSnapshot(), context: context)
@@ -145,5 +208,99 @@ enum HanlinConversationCreation {
             throw error
         }
         return record
+    }
+}
+
+/// The native editor supplies the destination and receipt correlation only.
+/// Message selection, immutable source bytes and execution belong to ChatView.
+@MainActor
+public struct HanlinHostedMessageAction {
+    let title: String
+    let alias: String
+    let available: (UUID) -> Bool
+    let request: (HanlinHostInteractionOrigin, String) async throws -> HanlinHostInteractionRequest
+    let started: (HanlinHostInteractionRequest, UUID) throws -> Void
+    let finished: (HanlinHostInteractionRequest) -> Void
+
+    public init(title: String, alias: String, available: @escaping (UUID) -> Bool,
+                request: @escaping (HanlinHostInteractionOrigin, String) async throws -> HanlinHostInteractionRequest,
+                started: @escaping (HanlinHostInteractionRequest, UUID) throws -> Void,
+                finished: @escaping (HanlinHostInteractionRequest) -> Void) {
+        self.title = title
+        self.alias = alias
+        self.available = available
+        self.request = request
+        self.started = started
+        self.finished = finished
+    }
+}
+
+/// The original UI owns admission, model selection and streaming. This lease
+/// provides the host only the exact route, activity and cancellation boundary.
+@Observable @MainActor
+public final class HanlinHostedConversation {
+    /// Frame the original UTF-8 fields, preserving order and nil values.
+    /// A new live scene needs its own validation, never a persisted grant.
+    static func scopeDigest(_ session: HanlinHostSession, externalStore: Bool) throws -> Data {
+        let scope = session.context
+        let namespace = scope.namespace
+        let fields: [String?] = ["v1", session.conversationID.uuidString, namespace.app, namespace.account,
+            namespace.workspace, namespace.space, scope.objectReference, scope.sourceRevision,
+            externalStore ? "external" : "application"] + scope.selectionReferences.map { Optional($0) }
+        return Data(SHA256.hash(data: try JSONEncoder().encode(fields)))
+    }
+
+    public let application: HanlinApplicationContext
+    public let session: HanlinHostSession
+    let store: (any HanlinConversationStore)?
+    let messageAction: HanlinHostedMessageAction?
+    let services: HanlinApplicationHostServicesFactory
+    private let check: @MainActor () throws -> Void
+    private(set) var revoked = false
+    private weak var owner: HanlinAppAgentSessionOwner?
+    private var drain: Task<Void, Error>?
+    public var isActive: Bool { !revoked && owner?.hasHostedActivity == true }
+
+    fileprivate init(application: HanlinApplicationContext, session: HanlinHostSession,
+        store: (any HanlinConversationStore)?, messageAction: HanlinHostedMessageAction?,
+        validate: @escaping @MainActor () throws -> Void,
+        services: @escaping HanlinApplicationHostServicesFactory) {
+        self.application = application
+        self.session = session
+        self.store = store
+        self.messageAction = messageAction
+        self.check = validate
+        self.services = services
+    }
+
+    func validate() throws {
+        guard !revoked else { throw HanlinHostError.staleContext }
+        try check()
+        guard !revoked, application.hostedConversations[session.conversationID] === self else {
+            throw HanlinHostError.staleContext
+        }
+    }
+
+    func attach(_ candidate: HanlinAppAgentSessionOwner, sceneID: UUID) throws {
+        try validate()
+        guard session.context.sceneID == sceneID, owner == nil || owner === candidate else {
+            throw HanlinHostError.staleContext
+        }
+        owner = candidate
+    }
+
+    public func revoke() {
+        guard !revoked else { return }
+        revoked = true
+        HanlinConversationRunLease.revoke(container: application.modelContainer, conversationID: session.conversationID)
+        drain = Task { @MainActor [self, owner] in
+            defer { self.application.retire(self) }
+            try await owner?.invalidateAndDrain()
+        }
+    }
+
+    public func revokeAndDrain() async throws {
+        revoke()
+        try await drain?.value
     }
 }

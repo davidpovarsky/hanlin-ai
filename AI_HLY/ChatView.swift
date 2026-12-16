@@ -51,7 +51,9 @@ struct ChatView: View {
     @State private var isObserving = false                 // 是否处于观察模式
     @State private var isRetry = false                     // 是否为重试请求
     @State private var retryMessagesOverride: [ChatMessages]?
-    @State private var sessionScopeID = UUID()
+    @State private var localSessionScopeID = UUID()
+    @Environment(\.hanlinHostedSceneID) private var hostedSceneID
+    private var sessionScopeID: UUID { hostedSceneID ?? localSessionScopeID }
 
     private var effectiveChatSessionID: UUID {
         chatRecord.id ?? sessionScopeID
@@ -1747,6 +1749,41 @@ struct ChatView: View {
     }
 
     // 创建聊天信息
+    @ViewBuilder
+    private func hostedMessageAction(_ message: ChatMessages) -> some View {
+        if hostedSceneID != nil, message.role == "assistant", !isResponding,
+           agentSessionOwner.completedHostedRows.contains(message.id),
+           let lease = HanlinApplicationContextRegistry.context(for: context.container)?
+            .hostedConversations[effectiveChatSessionID],
+           lease.session.context.sceneID == hostedSceneID,
+           let action = lease.messageAction, action.available(message.id),
+           let text = message.text, !text.isEmpty {
+            Button(action.title, systemImage: "doc.badge.plus") {
+                Task { @MainActor in
+                    do {
+                        try lease.validate()
+                        _ = try await agentSessionOwner.executeInlineTool(rowID: message.id,
+                            partID: "host." + action.alias, alias: action.alias, arguments: .object([:]),
+                            hosted: lease, source: {
+                                guard !message.isDeleted, !chatRecord.isDeleted,
+                                      chatTemps.contains(where: { $0 === message }),
+                                      message.text?.utf8.elementsEqual(text.utf8) == true else {
+                                    throw HanlinHostError.staleContext
+                                }
+                                return text
+                            }, onEvent: { _ in })
+                    } catch {
+                        guard !lease.revoked, !Task.isCancelled else { return }
+                        capabilitySendError = AgentDiagnosticsRedactor.sanitize(error.localizedDescription)
+                        showsCapabilitySendError = true
+                    }
+                }
+            }
+            .font(.callout)
+            .disabled(lease.isActive)
+        }
+    }
+
     private func createChatBubble(for msg: ChatMessages) -> AnyView {
         // 是否是最后一条助手消息
         let isLastAssistant = chatTemps.last(where: { $0.role == "assistant" })?.id == msg.id
@@ -1942,6 +1979,7 @@ struct ChatView: View {
                 }
             }
         )
+        hostedMessageAction(msg)
         }
         .environment(\.nativeUIRetainedFileAccess, NativeUIRetainedFileAccess.original(
             owner: agentSessionOwner, conversation: chatRecord, conversationID: effectiveChatSessionID,
