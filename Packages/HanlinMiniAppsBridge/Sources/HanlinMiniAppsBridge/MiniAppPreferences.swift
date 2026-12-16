@@ -13,7 +13,7 @@ public struct MiniAppPreferences: Codable, Hashable, Sendable {
     public mutating func normalize() {
         var seen = Set<String>()
         favorites = favorites.filter { seen.insert($0).inserted }
-        hidden.subtract(favorites)
+        hidden.removeAll() // Migration: all installed apps are visible.
     }
 
     public mutating func setFavorite(_ appID: String, _ favorite: Bool) {
@@ -22,8 +22,9 @@ public struct MiniAppPreferences: Codable, Hashable, Sendable {
     }
 
     public mutating func setVisible(_ appID: String, _ visible: Bool) {
-        if visible { hidden.remove(appID) }
-        else { hidden.insert(appID); favorites.removeAll { $0 == appID } }
+        // Compatibility for older clients: visibility is not a product preference.
+        // In particular, an old hide request must not remove a favorite.
+        hidden.removeAll()
     }
 
     public mutating func moveFavorites(fromOffsets offsets: IndexSet, toOffset destination: Int) {
@@ -48,7 +49,7 @@ public struct MiniAppPreferences: Codable, Hashable, Sendable {
     public func orderedItems(_ catalog: [MiniAppCatalogItem], includeHidden: Bool = false) -> [MiniAppCatalogItem] {
         let byID = Dictionary(catalog.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let first = favorites.compactMap { byID[$0] }
-        let rest = catalog.filter { !favorites.contains($0.id) && (includeHidden || !hidden.contains($0.id)) }
+        let rest = catalog.filter { !favorites.contains($0.id) }
         return first + rest
     }
 }
