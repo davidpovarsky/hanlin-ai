@@ -23,7 +23,7 @@ extension HanlinApplicationContext {
             return
         }
         let task = Task { @MainActor [self] in
-            if HanlinNativeA2UIAcceptanceProvider.isEnabled {
+            if configuration.embeddedHost || HanlinNativeA2UIAcceptanceProvider.isEnabled {
                 dataManager.preloadDataIfNeeded()
                 return
             }
@@ -56,7 +56,7 @@ extension HanlinApplicationContext {
 
     /// For hosts managing their own lifecycle. Embedded SDK views call this automatically.
     public func handleScenePhase(_ phase: ScenePhase) async {
-        guard !HanlinNativeA2UIAcceptanceProvider.isEnabled else { return }
+        guard !configuration.embeddedHost, !HanlinNativeA2UIAcceptanceProvider.isEnabled else { return }
         await prepareApplication()
         await RuntimeLifecycleBridge.handleScenePhase(phase)
         await agentTriggers.setForeground(phase == .active)

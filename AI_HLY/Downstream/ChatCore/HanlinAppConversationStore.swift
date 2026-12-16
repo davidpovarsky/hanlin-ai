@@ -19,6 +19,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     private weak var conversation: ChatRecords?
     private let temporary: Bool
     private var transientRecord: HanlinConversationRecord?
+    // Capture once, never re-resolve against a successor's account or mount.
+    private let executionLease: HanlinHostedConversation?
 
     init(context: ModelContext, conversation: ChatRecords, namespace: HanlinConversationNamespace,
          conversationID: UUID, temporary: Bool, childConversationID: UUID? = nil) {
@@ -28,6 +30,9 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         self.conversationID = childConversationID ?? conversationID
         self.childStorageGeneration = conversation.agentChildStorageGeneration
         self.temporary = temporary
+        let mount = HanlinApplicationContextRegistry.context(for: context.container)?
+            .hostedConversations[conversationID]
+        executionLease = childConversationID == nil && mount?.store != nil ? mount : nil
     }
 
     func requireOriginalConversation() throws -> ChatRecords {
@@ -58,7 +63,28 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     }
 
     func load(_ id: UUID, namespace: HanlinConversationNamespace) async throws -> HanlinConversationRecord? {
-        try readOriginalRecord(id, namespace: namespace)
+        if let lease = executionLease, let store = lease.store {
+            try validateLease(lease, id: id, namespace: namespace)
+            let value = try await store.load(id, namespace: namespace)
+            try validateLease(lease, id: id, namespace: namespace)
+            if let value {
+                try value.validate()
+                guard value.conversationID == id, value.namespace == namespace else { throw HanlinHostError.invalidRecord }
+            }
+            transientRecord = value
+            return value
+        }
+        return try readOriginalRecord(id, namespace: namespace)
+    }
+
+    private func validateLease(_ lease: HanlinHostedConversation, id: UUID,
+                               namespace: HanlinConversationNamespace) throws {
+        guard !temporary, !isChild, id == conversationID, namespace == self.namespace,
+              lease.session.conversationID == id, lease.session.context.namespace == namespace else {
+            throw HanlinHostError.staleContext
+        }
+        _ = try requireOriginalConversation()
+        try lease.validate()
     }
 
     /// Captures the exact original CAS record without yielding during an owner's history clear.
@@ -73,6 +99,10 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         let row = try requireOriginalConversation()
         let record: HanlinConversationRecord?
         if isChild { record = try childRecords(in: row)[id] }
+        else if let lease = executionLease {
+            try validateLease(lease, id: id, namespace: namespace)
+            record = transientRecord
+        }
         else if temporary { record = transientRecord }
         else if let bytes = row.agentSDKRecordData {
             guard bytes.count <= 4 * 1_048_576 else { throw HanlinHostError.storageLimitExceeded }
@@ -87,6 +117,13 @@ final class HanlinAppConversationStore: HanlinConversationStore {
 
     func save(_ record: HanlinConversationRecord, replacing revision: UInt64?) async throws {
         try record.validate()
+        if let lease = executionLease, let store = lease.store {
+            try validateLease(lease, id: record.conversationID, namespace: record.namespace)
+            try await store.save(record, replacing: revision)
+            try validateLease(lease, id: record.conversationID, namespace: record.namespace)
+            transientRecord = record
+            return
+        }
         let old = try readOriginalRecord(record.conversationID, namespace: record.namespace)
         guard old?.revision == revision,
               revision.map({ $0 < UInt64.max && record.revision == $0 + 1 }) ?? (record.revision == 0) else {
@@ -118,6 +155,13 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     }
 
     func delete(_ id: UUID, namespace: HanlinConversationNamespace, replacing revision: UInt64) async throws {
+        if let lease = executionLease, let store = lease.store {
+            try validateLease(lease, id: id, namespace: namespace)
+            try await store.delete(id, namespace: namespace, replacing: revision)
+            try validateLease(lease, id: id, namespace: namespace)
+            transientRecord = nil
+            return
+        }
         guard try readOriginalRecord(id, namespace: namespace)?.revision == revision else { throw HanlinHostError.storeConflict }
         let row = try requireOriginalConversation()
         if temporary {
@@ -160,7 +204,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
     /// a producer has not yet made its first save. Resetting to nil would admit that old create.
     /// This is logical conversation-history deletion, not physical-store or account erasure.
     func clearHistory(replacementText: String) throws -> ChatMessages {
-        guard !isChild else { throw HanlinHostError.denied }
+        // A SwiftData-only transaction cannot clear an external CAS history.
+        guard !isChild, executionLease == nil else { throw HanlinHostError.denied }
         let row = try requireOriginalConversation()
         let old = try readOriginalRecord(conversationID, namespace: namespace)
         guard old?.revision != UInt64.max else { throw HanlinHostError.storageLimitExceeded }

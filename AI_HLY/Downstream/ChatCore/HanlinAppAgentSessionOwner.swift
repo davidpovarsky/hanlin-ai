@@ -32,6 +32,8 @@ final class HanlinAppAgentSessionOwner {
     @ObservationIgnored private var modelConfiguration: HanlinChatModelConfiguration?
     @ObservationIgnored private var contextGeneration: UUID?
     private var activeUIRunID: UUID?
+    var hasHostedActivity: Bool { activeUIRunID != nil || inlineToolIsRunning }
+    private(set) var completedHostedRows: Set<UUID> = []
     @ObservationIgnored private var activeReference: HanlinAppAgentRowReference?
     @ObservationIgnored private weak var activeUserOperation: RuntimeUserOperation?
     @ObservationIgnored private var pendingConsentOperation: (requestID: UUID, operation: RuntimeUserOperation)?
@@ -121,6 +123,8 @@ final class HanlinAppAgentSessionOwner {
     }
 
     func executeInlineTool(rowID: UUID, partID: String, alias: String, arguments: HanlinJSONValue,
+                           hosted: HanlinHostedConversation? = nil,
+                           source: (@MainActor () throws -> String)? = nil,
                            onEvent: @escaping @MainActor (AgentEvent) -> Void) async throws -> String {
         // A program may declare several independent Query blocks. Serialize them
         // through the one existing Session; each obtains fresh Host admission.
@@ -131,7 +135,28 @@ final class HanlinAppAgentSessionOwner {
             await previous?.value
             try Task.checkCancellation()
             guard let self else { throw HanlinHostError.cancelled }
-            let request = try inlineInteraction(rowID: rowID, partID: partID, actionID: alias, arguments: arguments)
+            let original = try inlineInteraction(rowID: rowID, partID: partID, actionID: alias, arguments: arguments)
+            let request: HanlinHostInteractionRequest
+            let text: String?
+            if let hosted {
+                try hosted.validate()
+                guard let action = hosted.messageAction, action.alias == alias, let source,
+                      original.origin.session == hosted.session, completedHostedRows.contains(rowID),
+                      action.available(rowID) else { throw HanlinHostError.denied }
+                let bytes = try source()
+                text = bytes
+                request = try await action.request(original.origin, bytes)
+            } else {
+                text = nil
+                request = original
+            }
+            defer { hosted?.messageAction?.finished(request) }
+            try Task.checkCancellation()
+            try hosted?.validate()
+            guard request.origin == original.origin, request.actionID == alias else { throw HanlinHostError.staleContext }
+            if let text, let source {
+                guard try source().utf8.elementsEqual(text.utf8) else { throw HanlinHostError.staleContext }
+            }
             guard let session, let adapter = host?.toolAdapter,
                   let binding = bindings.first(where: { $0.session == session.identity && $0.reference.messageID == rowID }) else { throw HanlinHostError.staleContext }
             let turnLease = try HanlinConversationRunLease.acquire(owner: self)
@@ -164,9 +189,17 @@ final class HanlinAppAgentSessionOwner {
             }
             let reference = "hanlin.app.row.v1:" + (try JSONEncoder().encode(HanlinAppAgentStoredRowReference(reference: binding.reference, session: session.identity))).base64EncodedString()
             let output = try await session.executePresentationTool(request, alias: alias,
-                argumentsJSON: String(decoding: arguments.canonicalJSONData(), as: UTF8.self),
+                argumentsJSON: String(decoding: request.arguments.canonicalJSONData(), as: UTF8.self),
                 presentationReference: reference, onStarted: { [weak self] event in
                     guard let self else { throw HanlinHostError.cancelled }
+                    if let hosted {
+                        try hosted.validate()
+                        guard event.interactionOrigin == request.origin, event.session == hosted.session,
+                              let source, let text, try source().utf8.elementsEqual(text.utf8) else {
+                            throw HanlinHostError.staleContext
+                        }
+                        try hosted.messageAction?.started(request, event.runID)
+                    }
                     try receive(event, uiRunID: binding.reference.uiRunID)
                     emit(.modelRoundStarted(id: event.runID.uuidString))
                 })
@@ -199,6 +232,8 @@ final class HanlinAppAgentSessionOwner {
     func restoreHistory(conversation: ChatRecords, conversationID: UUID, sceneID: UUID,
                         temporary: Bool, modelContext: ModelContext) async throws {
         try Task.checkCancellation()
+        try HanlinApplicationContextRegistry.context(for: modelContext.container)?
+            .hostedConversations[conversationID]?.attach(self, sceneID: sceneID)
         guard !starting, activeUIRunID == nil else { throw HanlinHostError.staleContext }
         let namespace = try Self.namespace(conversationID: conversationID, temporary: temporary, modelContext: modelContext)
         if let session {
@@ -262,7 +297,13 @@ final class HanlinAppAgentSessionOwner {
 
     private static func namespace(conversationID: UUID, temporary: Bool,
                                   modelContext: ModelContext) throws -> HanlinConversationNamespace {
-        try HanlinApplicationContextRegistry.configuration(for: modelContext.container)
+        if let mount = HanlinApplicationContextRegistry.context(for: modelContext.container)?
+            .hostedConversations[conversationID] {
+            guard !temporary else { throw HanlinHostError.staleContext }
+            try mount.validate()
+            return mount.session.context.namespace
+        }
+        return try HanlinApplicationContextRegistry.configuration(for: modelContext.container)
             .namespace(conversationID: conversationID, temporary: temporary)
     }
 
@@ -716,6 +757,9 @@ final class HanlinAppAgentSessionOwner {
             throw HanlinHostError.unresolvedWrite
         }
         historyGeneration = nil
+        let mount = HanlinApplicationContextRegistry.context(for: modelContext.container)?
+            .hostedConversations[request.conversationID]
+        try mount?.attach(self, sceneID: request.sceneID)
         let namespace = try Self.namespace(conversationID: request.conversationID, temporary: request.temporary, modelContext: modelContext)
         let matches = session?.identity.conversationID == request.conversationID
             && session?.identity.context.namespace == namespace && session?.identity.context.sceneID == request.sceneID
@@ -729,13 +773,14 @@ final class HanlinAppAgentSessionOwner {
             if let dataAccess { try requireDataAccess(dataAccess, request: request, modelContext: modelContext) }
             _ = try HanlinAppConversationStore.requireOriginalConversation(context: modelContext,
                 conversation: request.conversation, conversationID: request.conversationID, temporary: request.temporary)
-            let generation = UUID()
+            try mount?.validate()
+            let generation = mount?.session.context.generation ?? UUID()
             contextGeneration = generation
             let originalEngine = try await engineFactory?()
             guard !registration.isRevoked, contextGeneration == generation else { throw HanlinHostError.staleContext }
             let context = HanlinHostContext(namespace: namespace, sceneID: request.sceneID, generation: generation,
                 objectReference: request.conversationID.uuidString, localeIdentifier: localeIdentifier ?? Locale.current.identifier)
-            let identity = HanlinHostSession(conversationID: request.conversationID, context: context)
+            let identity = mount?.session ?? HanlinHostSession(conversationID: request.conversationID, context: context)
             let originalStore: HanlinAppConversationStore
             if let store, store.namespace == namespace,
                store.belongsTo(context: modelContext, conversation: request.conversation, temporary: request.temporary) {
@@ -756,8 +801,11 @@ final class HanlinAppAgentSessionOwner {
             let originalServices = HanlinApplicationHostServices(host: originalHost,
                 capabilities: originalHost, interactions: originalHost)
             let applicationConfiguration = HanlinApplicationContextRegistry.configuration(for: modelContext.container)
-            let services = try await applicationConfiguration.hostServices?(identity, originalServices) ?? originalServices
-            guard contextGeneration == generation else { throw HanlinHostError.staleContext }
+            let factory = mount?.services ?? applicationConfiguration.hostServices
+            try mount?.validate()
+            let services = try await factory?(identity, originalServices) ?? originalServices
+            try mount?.validate()
+            guard !registration.isRevoked, contextGeneration == generation else { throw HanlinHostError.staleContext }
             let originalSession = HanlinAgentSession(identity: identity, host: services.host, engine: originalEngine,
                 store: originalStore, capabilities: services.capabilities, interactions: services.interactions)
             try splitCoordinator.register(session: originalSession, modelContext: modelContext)
@@ -1065,6 +1113,10 @@ final class HanlinAppAgentSessionOwner {
     func producerStreamDrained(uiRunID: UUID) throws {
         guard activeUIRunID == uiRunID, let completion, completion.session == session?.identity else { throw HanlinHostError.staleContext }
         guard case .completed = completion.outcome else { throw HanlinHostError.cancelled }
+        if !inlineToolIsRunning, let reference = activeReference,
+           bindings.contains(where: { $0.reference == reference && $0.canonicalRunID == completion.runID }) {
+            completedHostedRows.insert(reference.messageID)
+        }
         presentation?.producerStreamDrained(runID: completion.runID)
         finishAttachmentRequest(uiRunID: uiRunID)
         // Completed child sessions are durable in the original row; release only idle owners.
@@ -1144,6 +1196,7 @@ final class HanlinAppAgentSessionOwner {
         revocationGeneration = generation
         consent.revoke()
         inlineOrigins.removeAll()
+        completedHostedRows.removeAll()
         for task in inlineToolTasks.values { task.cancel() }
         inlineToolTasks.removeAll(); inlineToolTail = nil
         if let id = activeInlineOperationID { finishInlineOperation(ifCurrent: id, revoke: true) }

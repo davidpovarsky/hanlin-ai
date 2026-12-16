@@ -9,6 +9,42 @@ import Testing
 @MainActor
 @Suite("Original application embedding")
 struct HanlinApplicationEmbeddingTests {
+    @Test
+    func hostedRowsBindExactSourceWithoutPersistingSceneAuthority() throws {
+        let chatID = UUID()
+        func identity(account: String = "owner", space: String = "space", object: String? = "document",
+                      selection: [String] = ["a", "b"], revision: String? = "rev") throws -> HanlinHostSession {
+            let scope = try HanlinConversationNamespace(app: "reader", account: account, workspace: "workspace", space: space)
+            return .init(conversationID: chatID, context: .init(namespace: scope,
+                sceneID: UUID(), generation: UUID(), objectReference: object,
+                selectionReferences: selection, sourceRevision: revision))
+        }
+        let session = try identity()
+        let digest = try HanlinHostedConversation.scopeDigest(session, externalStore: true)
+        let anotherScene = try identity()
+        #expect(session != anotherScene)
+        #expect(try HanlinHostedConversation.scopeDigest(anotherScene, externalStore: true) == digest)
+        #expect(try HanlinHostedConversation.scopeDigest(session, externalStore: false) != digest)
+        let otherScopes = try [identity(account: "other"), identity(space: "other"), identity(object: nil),
+            identity(selection: ["b", "a"]), identity(selection: ["ab"]), identity(revision: nil)]
+        for scope in otherScopes {
+            #expect(try HanlinHostedConversation.scopeDigest(scope, externalStore: true) != digest)
+        }
+    }
+
+    @Test
+    func hostedRowMetadataSurvivesSwiftDataRefetchWithoutChangingLegacyRows() throws {
+        let fixture = try selectionFixture()
+        let row = ChatRecords(name: "Hosted", type: "chat", useModel: -1)
+        row.hostedScopeDigest = Data(repeating: 5, count: 32)
+        fixture.container.mainContext.insert(row)
+        try fixture.container.mainContext.save()
+        let reader = ModelContext(fixture.container)
+        let rows = try reader.fetch(FetchDescriptor<ChatRecords>())
+        #expect(rows.first { $0.id == row.id }?.hostedScopeDigest == row.hostedScopeDigest)
+        #expect(rows.first { $0.id == fixture.record.id }?.hostedScopeDigest == nil)
+        #expect(rows.count == 2)
+    }
     private func container() throws -> ModelContainer {
         try ModelContainer(for: APIKeys.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
