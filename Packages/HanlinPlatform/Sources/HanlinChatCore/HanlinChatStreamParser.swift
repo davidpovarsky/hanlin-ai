@@ -168,7 +168,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             return event
         }
         guard apiType == "anthropic" else {
-            guard var event = parse(line: line) else { return nil }
+            guard var event = parse(line: line, deferringOpenAIStop: true) else { return nil }
             if event.isDone && event.finishReason == "stop" {
                 if pendingOpenAICompletion == nil {
                     pendingOpenAICompletion = HanlinChatStreamEvent(
@@ -221,6 +221,10 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
 
     /// Parses a single SSE line into an optional HanlinChatStreamEvent.
     public func parse(line: String) -> HanlinChatStreamEvent? {
+        parse(line: line, deferringOpenAIStop: false)
+    }
+
+    private func parse(line: String, deferringOpenAIStop: Bool) -> HanlinChatStreamEvent? {
         let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.hasPrefix("data:") else {
             return nil
@@ -246,6 +250,11 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             event = parseGemini(json: json)
         default:
             event = parseOpenAI(json: json)
+        }
+        // Keep an unresolved delimiter buffered until the live transport
+        // reaches [DONE] or normal EOF. A provider error may still follow stop.
+        if deferringOpenAIStop && event.isDone && event.finishReason == "stop" {
+            return event
         }
         if event.isDone || event.finishReason != nil, let tail = finish() {
             if let content = tail.content { event.content = (event.content ?? "") + content }

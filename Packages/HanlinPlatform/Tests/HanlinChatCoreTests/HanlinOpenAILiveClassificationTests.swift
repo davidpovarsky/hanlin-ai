@@ -6,7 +6,7 @@ struct HanlinOpenAILiveClassificationTests {
     @Test func anErrorAfterChoiceStopWinsOverProvisionalCompletion() throws {
         let parser = HanlinChatStreamParser()
         let lines = [
-            #"data: {"choices":[{"delta":{"content":"The word error is answer text","reasoning_content":"Reasoning mentions refusal"},"finish_reason":"stop"}]}"#,
+            #"data: {"choices":[{"delta":{"content":"The word error is answer text<th","reasoning_content":"Reasoning mentions refusal"},"finish_reason":"stop"}]}"#,
             #"data: {"error":{"code":502,"type":"server_error","message":"Synthetic late failure"},"choices":[{"delta":{"content":"Unpublished error payload"},"finish_reason":"stop"}]}"#,
         ]
         var events: [HanlinChatStreamEvent] = []
@@ -49,6 +49,44 @@ struct HanlinOpenAILiveClassificationTests {
 
         let terminal = try terminalEvent(parser, sendsDone: sendsDone)
         #expect(terminal?.isDone == true && terminal?.finishReason == "stop")
+        #expect(parser.finishLive() == nil)
+    }
+
+    @Test(arguments: [true, false], ["Visible<th", "<think>Reason</th"])
+    func unfinishedDelimiterDrainsAtSuccessfulCompletion(_ sendsDone: Bool, _ text: String) throws {
+        let parser = HanlinChatStreamParser()
+        let opening = text.hasPrefix("Visible")
+        let firstPart = String(text.dropLast(2))
+        let lastPart = String(text.suffix(2))
+        let delta = try parser.parseLive(
+            line: #"data: {"choices":[{"delta":{"content":"\#(firstPart)"}}]}"#
+        )
+        #expect(delta?.content == (opening ? "Visible" : nil))
+        #expect(delta?.reasoning == (opening ? nil : "Reason"))
+
+        let stop = try parser.parseLive(
+            line: #"data: {"choices":[{"delta":{"content":"\#(lastPart)"},"finish_reason":"stop"}]}"#
+        )
+        #expect(stop?.content == nil && stop?.reasoning == nil)
+        #expect(stop?.isDone == false && stop?.finishReason == nil)
+
+        let terminal = try terminalEvent(parser, sendsDone: sendsDone)
+        #expect(terminal?.content == (opening ? "<th" : nil))
+        #expect(terminal?.reasoning == (opening ? nil : "</th"))
+        #expect(terminal?.isDone == true && terminal?.finishReason == "stop")
+        #expect(parser.finishLive() == nil)
+    }
+
+    @Test func naturalEOFDrainsAnUnfinishedDelimiterWithoutClaimingCompletion() throws {
+        let parser = HanlinChatStreamParser()
+        let delta = try parser.parseLive(
+            line: #"data: {"choices":[{"delta":{"content":"Visible<th"}}]}"#
+        )
+        #expect(delta?.content == "Visible")
+
+        let tail = parser.finishLive()
+        #expect(tail?.content == "<th")
+        #expect(tail?.isDone == false && tail?.finishReason == nil)
         #expect(parser.finishLive() == nil)
     }
 
