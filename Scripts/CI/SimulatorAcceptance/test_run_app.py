@@ -626,7 +626,7 @@ class FreshSimulatorReadinessTests(unittest.TestCase):
         self.assertIsNone(error)
         self.assertEqual(calls, [
             (["xcrun", "simctl", "get_app_container", self.device, self.bundle, "data"], 30),
-            (["xcrun", "simctl", "listapps", self.device], 30),
+            (["xcrun", "simctl", "listapps", self.device], 90),
             (["/usr/bin/plutil", "-convert", "json", "-o", "-",
               str(self.folder / "freshness-readiness-apps.stdout")], 30),
         ])
@@ -677,7 +677,7 @@ class FreshSimulatorReadinessTests(unittest.TestCase):
         replies = self.readiness() + [self.reply(2, stderr=self.enoent)]
         calls, error = self.invoke(replies)
         self.assertIsNone(error)
-        self.assertEqual([c[1] for c in calls], [30, 120, 30, 30, 30])
+        self.assertEqual([c[1] for c in calls], [30, 120, 90, 30, 30])
         self.assertEqual(calls[1][0], ["xcrun", "simctl", "bootstatus", self.device, "-b"])
         self.assertEqual(calls[2][0], ["xcrun", "simctl", "listapps", self.device])
         self.assertEqual(calls[3][0], ["/usr/bin/plutil", "-convert", "json", "-o", "-",

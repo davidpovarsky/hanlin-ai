@@ -97,8 +97,10 @@ def qualified_app_absence(result, receipt):
 
 def require_fresh_launch_services_catalog(device, bundle_id, folder):
     """Verify an actual installed-app catalog without launching or installing anything."""
+    # The first application catalog can materialize after bootstatus has finished,
+    # while LaunchServices is still initializing on the owned simulator.
     apps, apps_receipt = recorded_freshness_probe(
-        ["xcrun", "simctl", "listapps", device], folder, "freshness-readiness-apps", 30)
+        ["xcrun", "simctl", "listapps", device], folder, "freshness-readiness-apps", 90)
     gate.require(freshness_completed(apps, apps_receipt, 0), "LaunchServices did not return its application catalog")
     # simctl emits an OpenStep property list. The native converter also
     # accepts XML/binary plists and JSON without evaluating any shell text.
