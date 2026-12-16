@@ -55,19 +55,27 @@ private struct HanlinNativeSidebarAction: UIViewRepresentable {
     }
 
     func updateUIView(_ button: UIButton, context: Context) {
-        context.coordinator.action = action
-        var configuration = UIButton.Configuration.glass()
-        configuration.image = UIImage(
-            systemName: systemImage,
-            withConfiguration: UIImage.SymbolConfiguration(pointSize: symbolPointSize, weight: .regular))
-        configuration.baseForegroundColor = .label
-        configuration.cornerStyle = .capsule
-        configuration.contentInsets = NSDirectionalEdgeInsets(top: 7, leading: 7, bottom: 7, trailing: 7)
-        button.configuration = configuration
-        button.accessibilityLabel = title
-        button.accessibilityIdentifier = identifier
-        button.isAccessibilityElement = true
-        button.isEnabled = context.environment.isEnabled
+        let coordinator = context.coordinator
+        coordinator.action = action
+        // Keep the native glass configuration mounted across equivalent updates.
+        // A different symbol or Dynamic Type size needs a new configuration.
+        if coordinator.configuredAppearance?.symbol != systemImage
+            || coordinator.configuredAppearance?.size != symbolPointSize {
+            var configuration = UIButton.Configuration.glass()
+            configuration.image = UIImage(
+                systemName: systemImage,
+                withConfiguration: UIImage.SymbolConfiguration(pointSize: symbolPointSize, weight: .regular))
+            configuration.baseForegroundColor = .label
+            configuration.cornerStyle = .capsule
+            configuration.contentInsets = NSDirectionalEdgeInsets(top: 7, leading: 7, bottom: 7, trailing: 7)
+            coordinator.configuredAppearance = (symbol: systemImage, size: symbolPointSize)
+            button.configuration = configuration
+        }
+        if button.accessibilityLabel != title { button.accessibilityLabel = title }
+        if button.accessibilityIdentifier != identifier { button.accessibilityIdentifier = identifier }
+        if !button.isAccessibilityElement { button.isAccessibilityElement = true }
+        let enabled = context.environment.isEnabled
+        if button.isEnabled != enabled { button.isEnabled = enabled }
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIButton, context: Context) -> CGSize? {
@@ -79,6 +87,7 @@ private struct HanlinNativeSidebarAction: UIViewRepresentable {
     @MainActor
     final class Coordinator: NSObject {
         var action: () -> Void
+        var configuredAppearance: (symbol: String, size: CGFloat)?
 
         init(action: @escaping () -> Void) { self.action = action }
 
