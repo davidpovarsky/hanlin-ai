@@ -50,7 +50,7 @@ public struct MiniAppPicker: View {
     private let authorize: () throws -> Void
     private let embeddedCatalog: (() async throws -> [MiniAppCatalogItem])?
     private let onManagePackages: (() -> Void)?
-    private let onInvoke: ((UUID) -> Void)?
+    private let onInvoke: ((UUID) -> Bool)?
 
     public init(store: MiniAppBridgeStore, source: MiniAppSourceContext, inputs: [MiniAppContent],
                 operation: MiniAppOperation = .display, callbacks: MiniAppCallbacks = .init(),
@@ -59,7 +59,7 @@ public struct MiniAppPicker: View {
                 authorize: @escaping () throws -> Void = {},
                 embeddedCatalog: (() async throws -> [MiniAppCatalogItem])? = nil,
                 onManagePackages: (() -> Void)? = nil,
-                onInvoke: ((UUID) -> Void)? = nil,
+                onInvoke: ((UUID) -> Bool)? = nil,
                 onOpen: @escaping (URL) -> Void = { _ in }, onError: @escaping (Error) -> Void = { _ in }) {
         storage = MiniAppPickerStorage(store: store)
         self.source = source; self.inputs = inputs; self.operation = operation
@@ -246,10 +246,23 @@ public struct MiniAppPicker: View {
                     opensInNewWindow: current.opensInNewWindow)
                 let url = try await storage.enqueue(request)
                 isLaunching = false
+                do { try authorize() }
+                catch {
+                    try await storage.cancelUnopened(request)
+                    throw error
+                }
                 if let onInvoke {
-                    try authorize()
-                    closeHost { onInvoke(request.id) }
-                } else { open(url) }
+                    closeHost {
+                        guard !onInvoke(request.id) else { return }
+                        Task {
+                            do { try await storage.cancelUnopened(request) }
+                            catch { onError(error) }
+                        }
+                    }
+                } else {
+                    dismiss()
+                    onOpen(url)
+                }
             } catch { isLaunching = false; report(error) }
         }
     }
@@ -548,6 +561,10 @@ private actor MiniAppPickerStorage {
     func snapshot() throws -> Snapshot { .init(items: try store.loadCatalog(), preferences: try store.preferences()) }
     func currentPreferences() throws -> MiniAppPreferences { try store.preferences() }
     func enqueue(_ request: MiniAppInvocation) throws -> URL { try store.enqueue(request) }
+    func cancelUnopened(_ request: MiniAppInvocation) throws {
+        try store.complete(.init(requestID: request.id, status: .cancelled))
+        try store.acknowledgeResult(id: request.id, sourceAppID: request.source.appID)
+    }
     func change(_ change: MiniAppPickerChange) throws -> MiniAppPreferences {
         try store.updatePreferences { change.apply(to: &$0) }
         return try store.preferences()
