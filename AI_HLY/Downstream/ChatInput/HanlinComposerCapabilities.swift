@@ -37,13 +37,29 @@ enum HanlinComposerCapabilities {
 
     static func toolCatalog() -> [HanlinComposerCapabilityDescriptor] {
         let entries = NativeToolCatalog.shared.allEntries().filter(\.isVisibleInSettings)
-        var result = entries.compactMap { entry -> HanlinComposerCapabilityDescriptor? in
+        let native = entries.compactMap { entry -> HanlinComposerCapabilityDescriptor? in
             guard let provider = try? NativeToolCanonicalShadowAdapter.providerInstanceID(for: entry) else { return nil }
             return .init(reference: .init(kind: .tool, sourceID: provider.rawValue, capabilityID: entry.name),
                 title: entry.title, summary: entry.summary, systemImage: entry.systemImage,
                 configuration: entry.composerConfiguration)
         }
-        for source in LegacyToolCanonicalAdapter.sources() {
+        return native + legacyToolCatalog()
+    }
+
+    private static var legacyToolProjection: (
+        preferredLanguage: String?, nearbyTitle: String, descriptors: [HanlinComposerCapabilityDescriptor]
+    )?
+
+    private static func legacyToolCatalog() -> [HanlinComposerCapabilityDescriptor] {
+        // These built-in declarations depend on the preferred language and
+        // the localized search-area label. Registered tools stay live.
+        let preferredLanguage = Locale.preferredLanguages.first
+        let nearbyTitle = RuntimeL10n.string("Nearby search area")
+        if let projection = legacyToolProjection, projection.preferredLanguage == preferredLanguage,
+           projection.nearbyTitle == nearbyTitle {
+            return projection.descriptors
+        }
+        let descriptors = LegacyToolCanonicalAdapter.sources().map { source in
             let name = source.toolName
             let declared = source.descriptor.presentation.executionPresentation?.systemImage?
                 .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -59,18 +75,19 @@ enum HanlinComposerCapabilities {
             case "health": "heart"
             default: "wrench.and.screwdriver"
             }
-            result.append(.init(reference: .init(kind: .tool,
+            return HanlinComposerCapabilityDescriptor(reference: .init(kind: .tool,
                 sourceID: LegacyToolCanonicalAdapter.providerInstanceIDString, capabilityID: name),
                 title: source.descriptor.title.preferredValue(), summary: source.descriptor.summary.preferredValue(),
                 systemImage: HanlinToolIdentityKey.displaySymbol(for: HanlinToolIdentityKey.tool(name),
                     declared: declared.flatMap { $0.isEmpty || $0 == "wrench.and.screwdriver" ? nil : $0 } ?? fallback),
                 configuration: name == "search_nearby_locations" ? .init(panels: [
-                    .init(id: "region", title: RuntimeL10n.string("Nearby search area"), fields: [
-                        .init(key: "location", title: RuntimeL10n.string("Nearby search area"), kind: .location, required: true)
+                    .init(id: "region", title: nearbyTitle, fields: [
+                        .init(key: "location", title: nearbyTitle, kind: .location, required: true)
                     ])
-                ]) : nil))
+                ]) : nil)
         }
-        return result
+        legacyToolProjection = (preferredLanguage, nearbyTitle, descriptors)
+        return descriptors
     }
 
     static func catalog() -> [HanlinComposerCapabilityDescriptor] {
