@@ -12,12 +12,13 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
     let onPrimaryBack: (() -> Void)?
     let isEnabled: Binding<Bool>
     private var enabled: Bool { isEnabled.wrappedValue }
-    let sidebar: () -> Sidebar
+    let sidebar: (CGFloat) -> Sidebar
     let content: (EdgeInsets) -> Content
 
     init(isPresented: Binding<Bool>, reservesBackGesture: Bool, aboveDockedKeyboard: Bool = false,
          onPrimaryBack: (() -> Void)? = nil, isEnabled: Binding<Bool> = .constant(true),
-         @ViewBuilder sidebar: @escaping () -> Sidebar, @ViewBuilder content: @escaping (EdgeInsets) -> Content) {
+         @ViewBuilder sidebar: @escaping (CGFloat) -> Sidebar,
+         @ViewBuilder content: @escaping (EdgeInsets) -> Content) {
         _isPresented = isPresented
         self.reservesBackGesture = reservesBackGesture
         self.aboveDockedKeyboard = aboveDockedKeyboard
@@ -70,7 +71,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 // disabled. The removal transition completes the closing motion.
                 if presented || progress > 0 {
                     // Build the native stack only while History participates in the reveal.
-                    sidebar()
+                    sidebar(bottomInset)
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
                         .accessibilityElement(children: .contain)

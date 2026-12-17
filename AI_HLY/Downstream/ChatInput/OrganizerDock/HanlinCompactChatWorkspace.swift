@@ -270,8 +270,8 @@ struct HanlinCompactChatWorkspace: View {
         // the outer workspace owns keyboard avoidance for both children.
         HanlinSidebarReveal(isPresented: $showsHistory, reservesBackGesture: !path.isEmpty,
                             aboveDockedKeyboard: keyboardOverlap > 0,
-                            onPrimaryBack: primaryBackAction, isEnabled: compactPresentation) {
-            historySidebar
+                            onPrimaryBack: primaryBackAction, isEnabled: compactPresentation) { bottomInset in
+            historySidebar(bottomInset: bottomInset)
         } content: { insets in
             workspaceSurface(insets: insets)
         }
@@ -411,7 +411,7 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     @ViewBuilder
-    private var historySidebar: some View {
+    private func historySidebar(bottomInset: CGFloat) -> some View {
         if UIDevice.current.userInterfaceIdiom == .pad {
             // The native list keeps its navigation and search chrome. The
             // reveal host owns the bottom actions and their hit region across
@@ -427,11 +427,16 @@ struct HanlinCompactChatWorkspace: View {
                 historySidebarActions
             }
         } else {
-            NavigationStack {
-                historySidebarContent
-                    .safeAreaInset(edge: .bottom, spacing: 0) {
-                        historySidebarActions
-                    }
+            // Keep the footer outside the searchable navigation stack so its
+            // layout does not update the native search controller's safe area.
+            VStack(spacing: 0) {
+                NavigationStack {
+                    historySidebarContent
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                historySidebarActions
+                    .padding(.bottom, bottomInset)
             }
         }
     }
