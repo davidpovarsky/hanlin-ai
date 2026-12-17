@@ -26,7 +26,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         )).firstMatch
     }
 
-    private func launch(hebrew: Bool, longChat: Bool = false, canvas: Bool = false) {
+    private func launch(hebrew: Bool, longChat: Bool = false, canvas: Bool = false,
+                        observeNativeEditor: Bool = false) {
         XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["-AppleLanguages", hebrew ? "(he)" : "(en)",
                                "-AppleLocale", hebrew ? "he_IL" : "en_US"]
@@ -36,6 +37,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
         if longChat { app.launchEnvironment["HANLIN_SCROLL_BOTTOM_ACCEPTANCE_FIXTURE"] = "1" }
         if canvas { app.launchEnvironment["HANLIN_CANVAS_ACCEPTANCE_FIXTURES"] = "1" }
+        app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] = observeNativeEditor ? "1" : nil
         app.launch()
         XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 15))
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-root-content"]
@@ -230,7 +232,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(vision.waitForExistence(timeout: 10) && vision.isHittable)
     }
 
-    private func showConversationAfterDestination() {
+    private func showConversationAfterDestination(compactReturn: (destination: String, draft: String)? = nil) {
         // Compact history intentionally retains its state under a covering
         // destination. Close its real control before inspecting the obscured
         // editor; wide native split view keeps both columns accessible.
@@ -238,8 +240,51 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         if historyDone.exists {
             tap("hanlin-history-done")
             XCTAssertTrue(historyDone.waitForNonExistence(timeout: 10))
+            if let compactReturn {
+                assertCompactReturnEditor(draft: compactReturn.draft, after: compactReturn.destination)
+                return
+            }
         }
         XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isHittable)
+    }
+
+    private func assertCompactReturnEditor(draft: String, after destination: String) {
+        let editors = app.textViews.matching(NSPredicate(format: "identifier == %@", "hanlin-chat-input"))
+        let input = editors.firstMatch
+        let title = app.navigationBars.staticTexts["Agent Acceptance Chat"].firstMatch
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        let library = app.descendants(matching: .any)["hanlin-personal-library"].firstMatch
+        let settings = app.descendants(matching: .any)["hanlin-settings-list"].firstMatch
+        let history = app.buttons["hanlin-history-done"].firstMatch
+        let compactHome = app.buttons["hanlin-compact-view-all-button"].firstMatch
+
+        func originalDraftIsAvailable() -> Bool {
+            title.exists && transcript.exists && !library.exists && !settings.exists && !history.exists
+                && !compactHome.exists && editors.count == 1 && input.exists && input.isEnabled
+                && (input.value as? String) == draft
+        }
+
+        guard input.waitForExistence(timeout: 10), originalDraftIsAvailable() else {
+            attachWindowState("post149201-\(destination)-original-draft-unavailable")
+            XCTFail("Closing \(destination) and History must expose the original conversation and unchanged draft")
+            return
+        }
+        if input.isHittable { return }
+
+        let touch = HanlinNativeEditorTouchWitness(app: app)
+        guard touch.focusWithOneTap(input, requiresCompactRoute: true, validating: originalDraftIsAvailable) else {
+            if let readback = touch.readback {
+                let diagnostic = XCTAttachment(string: readback)
+                diagnostic.name = "post149201-\(destination)-native-editor-readback"
+                diagnostic.lifetime = .keepAlways
+                add(diagnostic)
+                FileHandle.standardError.write(Data("HANLIN_COMPACT_RETURN_NATIVE_EDITOR \(destination) \(readback)\n".utf8))
+            }
+            attachWindowState("post149201-\(destination)-editor-unreachable")
+            XCTFail("One touch must focus the original native editor after closing \(destination) and History")
+            return
+        }
+        FileHandle.standardError.write(Data("HANLIN_COMPACT_RETURN_NATIVE_TOUCH_VERIFIED \(destination)\n".utf8))
     }
 
     private func selectSeededChat() {
@@ -381,8 +426,9 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTFail("The OS must resize the actual app window. Measured \(window.frame)")
     }
 
-    private func exerciseDestinations(hebrew: Bool, temporary: Bool = false) {
-        launch(hebrew: hebrew)
+    private func exerciseDestinations(hebrew: Bool, temporary: Bool = false,
+                                      verifyCompactReturnTouch: Bool = false) {
+        launch(hebrew: hebrew, observeNativeEditor: verifyCompactReturnTouch)
         assertWindowFilled("hanlin-root-content")
         if temporary {
             // New Chat does not imply temporary mode. Enable the real mode
@@ -416,7 +462,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         attachWindowState(hebrew ? "post149201-settings-whole-screen-he" : "post149201-settings-whole-screen-en")
         tap("hanlin-profile-done")
         XCTAssertTrue(settings.waitForNonExistence(timeout: 10))
-        showConversationAfterDestination()
+        showConversationAfterDestination(compactReturn: verifyCompactReturnTouch ? ("settings", draft) : nil)
         XCTAssertEqual(editor.value as? String, draft)
         if temporary { assertTemporaryMode() }
 
@@ -431,7 +477,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         attachWindowState(hebrew ? "post149201-library-whole-screen-he" : "post149201-library-whole-screen-en")
         tap("hanlin-library-done")
         XCTAssertTrue(library.waitForNonExistence(timeout: 10))
-        showConversationAfterDestination()
+        showConversationAfterDestination(compactReturn: verifyCompactReturnTouch ? ("library", draft) : nil)
         XCTAssertEqual(editor.value as? String, draft)
         if temporary { assertTemporaryMode() }
         assertWindowFilled("hanlin-root-content")
@@ -442,7 +488,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
     }
 
     func testHebrewSidebarOwnsFullScreenDestinationsAndPreservesDraft() {
-        exerciseDestinations(hebrew: true)
+        exerciseDestinations(hebrew: true, verifyCompactReturnTouch: UIDevice.current.userInterfaceIdiom == .phone)
     }
 
     /// Real iPadOS Windowed Apps, not an injected width or trait collection.
