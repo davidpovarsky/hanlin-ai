@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const app = fs.readFileSync(path.join(root, 'App.tsx'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'script.json'), 'utf8'));
+const packageManifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const client = fs.readFileSync(path.join(root, 'src/engines/sefaria/client.js'), 'utf8');
 const transport = fs.readFileSync(path.join(root, 'src/engines/sefaria/nativeTransport.js'), 'utf8');
 
@@ -23,7 +24,6 @@ assert(app.includes('void search(submitted);'),
   'Native keyboard Search action must trigger the query');
 assert(app.includes('</List>\n        </Searchable>'),
   'List must remain directly nested in the native Searchable wrapper');
-assert(app.includes('Hanlin Native Searchable 1.2.0'), 'Visible version label must confirm package update');
 assert(app.includes('<NavigationLink value={'),
   'Search results must be native navigable list rows');
 assert(app.includes('<NavigationDestination value="settings">'),
@@ -44,8 +44,14 @@ assert(!client.includes('executeRuntime('),
   'Search engine must not fall back to broken embedded Node fetch');
 assert(transport.includes('NSURLSession.sharedSession.dataTaskWithRequestCompletionHandler('),
   'Native iOS URLSession must remain wired');
-assert(manifest.version === '1.2.0');
-assert.deepEqual(manifest.capabilities, ['ios-native-api', 'network']);
+assert.match(manifest.version, /^1\.\d+\.\d+$/, 'Search must retain the original v1 package contract');
+assert.equal(manifest.version, packageManifest.version, 'The installer and npm bundle must identify the same version');
+assert.deepEqual([...manifest.capabilities].sort(), ['inter-app.share', 'ios-native-api', 'network']);
+assert(manifest.actions.some(action => action.id === 'search' && action.capability === 'inter-app.share'),
+  'The manifest must authorize the original input-aware Share search action');
+assert(app.includes('hostServices.actions.register({ search:'), 'The mounted Expo app must register the Search action');
+assert(app.includes('setQuery(input.query);') && app.includes('return search(input.query, true);'),
+  'Received Search input must populate the native field and execute the request');
 
 assert(!app.includes('<Toolbar') && !app.includes('<Menu'), 'Nested toolbar/menu wrapper must not be present');
 assert(app.includes("import { View } from 'react-native';"), 'Restore working 1.0.3 React Native View host wrapper');
