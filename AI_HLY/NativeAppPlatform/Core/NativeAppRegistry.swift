@@ -29,7 +29,10 @@ final class NativeAppRegistry {
 
     func allModules() -> [NativeAppModule] {
         ensureBuiltinsRegistered()
-        return modulesByID.values.sorted { $0.manifest.title < $1.manifest.title }
+        return modulesByID.values
+            .map { (module: $0, title: $0.manifest.title) }
+            .sorted { $0.title < $1.title }
+            .map(\.module)
     }
 
     func module(id: String) -> NativeAppModule? {
