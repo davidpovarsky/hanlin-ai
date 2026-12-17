@@ -131,28 +131,39 @@ class NativeArtifactsTests(unittest.TestCase):
                     native.verify_framework_identity(source, {"target": "ExpoUI", "libraries": libraries})
 
     def test_check_and_cached_install_reject_missing_swift_module_without_io(self):
+        spec = importlib.util.spec_from_file_location("swift_metadata_source_fixture",
+            Path(__file__).with_name("test_native_provenance.py"))
+        fixture_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fixture_module)
         for operation in ("check", "install"):
             with self.subTest(operation=operation), tempfile.TemporaryDirectory() as directory:
-                root = Path(directory)
-                source, members = same_xcode_swift_fixture(root / "Packages/HanlinExpoRuntime/Artifacts", "ExpoUI")
-                item = {"target": "ExpoUI", "kind": "xcframework", "installPath": native.TARGETS["ExpoUI"],
+                fixture = fixture_module.NativeSourceFixture(Path(directory))
+                root = fixture.sdk
+                install_path = native.TARGETS["ExpoUI"]
+                # ExpoUI is installed after the pinned source commit and is wholly untracked.
+                source, members = same_xcode_swift_fixture((root / install_path).parent, "ExpoUI")
+                self.assertEqual(fixture.git("ls-files", "--", install_path), "")
+                item = {"target": "ExpoUI", "kind": "xcframework", "installPath": install_path,
                         "checksum": "a" * 64, "libraries": native.framework_libraries(source, "ExpoUI")}
                 catalog = {"state": "published", "releaseTag": "fixture-release",
+                           "inputSHA256": fixture.catalog["inputSHA256"],
                            "artifacts": [item], "supportArtifacts": []}
-                receipt = root / ".hanlin-sdk/native-artifacts-installed.json"
-                native.json_write(receipt, {"paths": {item["installPath"]: item["checksum"]}})
+                receipt = fixture.native_receipt
+                native.json_write(receipt, {"paths": {install_path: item["checksum"]}})
                 before = receipt.read_bytes()
-                members[3].unlink()  # Actual arm64 Simulator import is absent; native bytes still match.
-                with patch.object(native, "verify_source_inputs", return_value="source-fixture"), \
-                        patch.object(native, "source_commit", return_value="source-fixture"), \
-                        patch.object(native, "download", side_effect=AssertionError("Must not download")):
+                missing = next(path for path in members if path.name == "arm64-apple-ios-simulator.swiftmodule")
+                missing.unlink()
+                with patch.object(native, "download", side_effect=AssertionError("Must not download")):
                     with self.assertRaisesRegex(ValueError, "same-Xcode Swift metadata"):
                         if operation == "check":
                             native.verify_installed_source(catalog, root, ["ExpoUI"], False)
                         else:
-                            native.install(catalog, root, root / "cache", ["ExpoUI"], False)
+                            native.install(catalog, root, fixture.cache, ["ExpoUI"], False)
                 self.assertEqual(receipt.read_bytes(), before)
-                self.assertFalse((root / "cache").exists())
+                self.assertFalse(fixture.cache.exists())
+                self.assertFalse(missing.exists())
+                for library in item["libraries"]:
+                    self.assertEqual(native.digest(source / library["binary"]), library["binarySHA256"])
 
     def test_archive_roundtrip_preserves_bytes_permissions_and_internal_symlinks(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -550,9 +561,16 @@ class NativeLibffiInstallTests(unittest.TestCase):
         receipt = fixture.native_receipt.read_bytes()
         self.assertEqual(json.loads(receipt)["paths"], {native.TARGETS["Libffi"]: fixture.libffi_item["checksum"]})
         fixture.git("diff", "--exit-code", "HEAD", "--", native.TARGETS["Libffi"])
-        with patch.object(native, "download", side_effect=AssertionError("Managed Libffi should be reused")):
+        item = fixture.libffi_item
+        archive = fixture.cache / f"{item['checksum']}-{item['archive']}"
+        # The tracked tree is checked against the cached ZIP without extracting it again.
+        with patch.object(native, "download", wraps=native.download) as read_archive, \
+                patch.object(native, "extract_verified", side_effect=AssertionError("Managed Libffi should be reused")):
             self.install(fixture)
+        read_archive.assert_called_once_with(item, fixture.cache)
+        self.assertEqual(self.snapshot(fixture.libffi), after)
         self.assertEqual(fixture.native_receipt.read_bytes(), receipt)
+        self.assertEqual(native.digest(archive), item["checksum"])
 
     def test_dirty_missing_extra_and_mode_changed_source_are_refused(self):
         for mutation in ("dirty", "staged_dirty", "missing", "extra_file", "extra_directory", "mode"):
