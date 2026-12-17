@@ -2,6 +2,16 @@ import HanlinLocalization
 import SwiftUI
 import UIKit
 
+private enum HanlinSidebarRevealTransactionKey: TransactionKey {
+    static let defaultValue = false
+
+    static func removeRevealAnimation(_ transaction: inout Transaction) {
+        if transaction[Self.self] {
+            transaction.animation = nil
+        }
+    }
+}
+
 /// The approved sidebar reference contributes motion only. The caller keeps
 /// ownership of Hanlin's real history, navigation stack, and persistent composer.
 @MainActor
@@ -72,6 +82,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 if presented || progress > 0 {
                     // Build the native stack only while History participates in the reveal.
                     sidebar(bottomInset)
+                        .transaction(HanlinSidebarRevealTransactionKey.removeRevealAnimation)
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
                         .accessibilityElement(children: .contain)
@@ -90,6 +101,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 ZStack {
                     foregroundContent(insets: insets, bottomInset: bottomInset,
                                       accessibilityHidden: presented)
+                        .transaction(HanlinSidebarRevealTransactionKey.removeRevealAnimation)
                 }
                 .frame(width: width, height: geometry.size.height)
                 .background(Color(uiColor: .systemBackground))
@@ -148,6 +160,11 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                         velocity: velocity, width: sidebarWidth, cancelled: cancelled))
                 }))
             .environment(\.layoutDirection, .leftToRight)
+            // Mark the show/hide transaction on the retained container, so the
+            // newly mounted History content can also drop the inherited spring.
+            .transaction(value: presented) {
+                $0[HanlinSidebarRevealTransactionKey.self] = true
+            }
             .animation(settlingAnimation, value: isPresented)
             .onChange(of: geometry.size.width) { _, _ in resetTranslation() }
             .onChange(of: contentDirection) { _, _ in resetTranslation() }
