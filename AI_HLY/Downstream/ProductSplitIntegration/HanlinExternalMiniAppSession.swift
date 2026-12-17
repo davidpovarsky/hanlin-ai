@@ -26,12 +26,15 @@ final class HanlinExternalMiniAppSession {
     private var producedAttachments: Set<UUID> = []
 
     private let storeOverride: MiniAppBridgeStore?
+    private let embeddedReturn: (@MainActor (MiniAppResult) async -> Void)?
     private let openSource: @MainActor (URL) async -> Bool
 
     init(requestID: UUID, store: MiniAppBridgeStore? = nil,
+         embeddedReturn: (@MainActor (MiniAppResult) async -> Void)? = nil,
          openSource: @escaping @MainActor (URL) async -> Bool = HanlinExternalMiniAppSession.openSourceApplication) {
         self.requestID = requestID
         self.storeOverride = store
+        self.embeddedReturn = embeddedReturn
         self.openSource = openSource
     }
 
@@ -241,8 +244,14 @@ final class HanlinExternalMiniAppSession {
     @discardableResult
     func returnToSource() async -> SourceReturnOutcome {
         guard !returning else { return .inProgress }
-        guard let request, let result,
-              let url = request.callbackURL(for: result) else { return .notAvailable }
+        guard let request, let result else { return .notAvailable }
+        if let embeddedReturn {
+            returning = true
+            defer { returning = false }
+            await embeddedReturn(result)
+            return .opened
+        }
+        guard let url = request.callbackURL(for: result) else { return .notAvailable }
         returning = true
         defer { returning = false }
         let opened = await openSource(url)
@@ -358,6 +367,23 @@ public struct HanlinExternalMiniAppView: View {
         self.onClose = onClose
     }
 
+    public init(requestID: UUID, store: MiniAppBridgeStore,
+                onReturn: @escaping @MainActor (MiniAppResult) async -> Void,
+                onClose: @escaping () -> Void) {
+        _lifetime = State(initialValue: HanlinExternalMiniAppLifetime(
+            session: HanlinExternalMiniAppSession(requestID: requestID, store: store, embeddedReturn: onReturn)))
+        self.onClose = onClose
+    }
+
+    public static func embeddedCatalog() async throws -> [MiniAppCatalogItem] {
+        let provider = HanlinMiniAppsProvider()
+        return HanlinExternalMiniAppCatalog.project(try await provider.catalog())
+    }
+
+    public static func embeddedPackageManagement() -> AnyView {
+        AnyView(NavigationStack { HanlinMiniAppsCatalogView() })
+    }
+
     public var body: some View {
         NavigationStack {
             Group {
@@ -427,7 +453,11 @@ enum HanlinExternalMiniAppCatalog {
     }
 
     static func publish(_ items: [HanlinMiniAppCatalogItem]) throws {
-        let projected = items.map { item in
+        try MiniAppBridgeStore().publishCatalog(project(items))
+    }
+
+    static func project(_ items: [HanlinMiniAppCatalogItem]) -> [MiniAppCatalogItem] {
+        items.map { item in
             let symbol: String
             if case .systemSymbol(let name) = item.descriptor.icon { symbol = name }
             else { symbol = "app" }
@@ -443,7 +473,6 @@ enum HanlinExternalMiniAppCatalog {
                 localizedSubtitles: item.descriptor.summary.values,
                 developerOnly: item.descriptor.category == .developer || item.id.rawValue.hasPrefix("hanlin.demo."))
         }
-        try MiniAppBridgeStore().publishCatalog(projected)
     }
 
     private static func iconData(for descriptor: HanlinAppDescriptor) -> Data? {
