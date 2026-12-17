@@ -11,6 +11,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import signal
 import subprocess
 import sys
@@ -232,6 +233,51 @@ def _record_termination(process, record, first_signal=signal.SIGTERM, grace=10):
         raise
 
 
+RESULT_FINALIZATION_SECONDS = 20
+
+
+def completed_test_output(args, log: Path):
+    """Recognize a terminal XCTest transcript for the owned result bundle."""
+    if "test-without-building" not in args or "-resultBundlePath" not in args:
+        return False
+    index = args.index("-resultBundlePath")
+    if index + 1 >= len(args):
+        return False
+    result = Path(args[index + 1])
+    if not result.is_dir():
+        return False
+
+    selected = set()
+    for arg in args:
+        if not str(arg).startswith("-only-testing:"):
+            continue
+        method = str(arg).removeprefix("-only-testing:").split("/")
+        if len(method) != 3 or not all(method):
+            return False
+        target, suite, name = method
+        selected.add(f"{target}.{suite} {name}")
+
+    remaining = selected.copy()
+    named_result = False
+    previous = ""
+    case = re.compile(r"^Test Case '-\[(.+)\]' (?:passed|failed|skipped)\b")
+    try:
+        with log.open(encoding="utf-8", errors="replace") as stream:
+            for line in stream:
+                line = line.strip()
+                if not line:
+                    continue
+                if previous == "Test session results, code coverage, and logs:" and line == str(result):
+                    named_result = True
+                if match := case.match(line):
+                    remaining.discard(match[1])
+                previous = line
+    except OSError:
+        return False
+    return bool(selected and not remaining and named_result
+                and previous in {"** TEST EXECUTE SUCCEEDED **", "** TEST EXECUTE FAILED **"})
+
+
 def logged(args, log: Path, env=None):
     log.parent.mkdir(parents=True, exist_ok=True)
     record = {"argv": [str(a) for a in args], "started_utc": utc(),
@@ -242,7 +288,15 @@ def logged(args, log: Path, env=None):
                                    env=env, start_new_session=True)
         record["owned_process_group"] = process.pid
         try:
-            code = process.wait(timeout=record["deadline_seconds"])
+            try:
+                code = process.wait(timeout=record["deadline_seconds"])
+            except subprocess.TimeoutExpired:
+                if not completed_test_output(args, log):
+                    raise
+                # XCTest finished within the test budget. Let this same
+                # process close its result bundle and return its real status.
+                record["result_finalization_grace_seconds"] = RESULT_FINALIZATION_SECONDS
+                code = process.wait(timeout=RESULT_FINALIZATION_SECONDS)
         except subprocess.TimeoutExpired:
             record["timed_out"] = True
             stream.write("\nCommand timed out; no successful execution is inferred.\n")

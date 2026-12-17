@@ -104,8 +104,10 @@ explicit selectors and add 120 seconds for each additional selector. The
 nine-case baseline took 842.94 seconds before its Stop journey could complete.
 Newer cohorts have up to thirteen selectors, including larger Dynamic Type
 and window-resize journeys. This process budget leaves the original
-assertions and selectors in place. Each bounded subprocess
-owns a process group; a timeout terminates that group and retains an explicit
+assertions and selectors in place. When all selected tests have already reported a
+result and Xcode reports the exact result bundle at the deadline, the same process
+has up to 20 seconds to close that bundle and return its actual status. Each bounded
+subprocess owns a process group; a timeout terminates that group and retains an explicit
 timeout receipt and raw output. A killed manager may not have recorded its
 normal final lease status. The queue owner must reconcile the actual owned
 processes and lease before another run; a timeout is never a success or an

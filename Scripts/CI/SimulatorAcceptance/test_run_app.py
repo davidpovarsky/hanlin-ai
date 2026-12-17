@@ -415,6 +415,49 @@ class OwnedExecutionTests(unittest.TestCase):
         self.assertEqual(execution.deadline(ui_command + selectors), 1680)
         self.assertEqual(execution.deadline(["xcrun", "simctl", "boot"]), 120)
 
+    def test_only_completed_test_transcript_gets_result_finalization_grace(self):
+        samples = ((True, True, 65), (False, True, 124), (True, False, 124))
+        program = (
+            "import pathlib,sys,time;"
+            "pathlib.Path(sys.argv[3]).mkdir();"
+            "print(sys.argv[4], flush=True);"
+            "time.sleep(1.2);"
+            "pathlib.Path(sys.argv[3],'Info.plist').write_text('closed');"
+            "sys.exit(65)"
+        )
+        for has_test_outcome, has_matching_bundle, expected_status in samples:
+            with self.subTest(outcome=has_test_outcome, bundle=has_matching_bundle), \
+                    tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp)
+                result = folder / "Tests.xcresult"
+                log = folder / "test.log"
+                terminal_case = (
+                    "Test Case '-[AI_HLYUITests.Suite testExample]' failed (1.00 seconds)."
+                    if has_test_outcome else
+                    "Test Case '-[AI_HLYUITests.Suite testExample]' started."
+                )
+                named_bundle = result if has_matching_bundle else folder / "Other.xcresult"
+                transcript = f"{terminal_case}\nTest session results, code coverage, and logs:\n\t{named_bundle}\n\n** TEST EXECUTE FAILED **\n"
+                args = [
+                    sys.executable, "-u", "-c", program, "test-without-building",
+                    "-resultBundlePath", str(result), transcript,
+                    "-only-testing:AI_HLYUITests/Suite/testExample",
+                ]
+                with mock.patch.object(execution, "deadline", return_value=1):
+                    status = execution.logged(args, log)
+                record = json.loads(log.with_suffix(".log.process.json").read_text())
+                self.assertEqual(status, expected_status)
+                self.assertEqual(record["deadline_seconds"], 1)
+                self.assertTrue(record["termination"]["owned_process_group_empty"])
+                if expected_status == 65:
+                    self.assertEqual(record["process_exit_code"], 65)
+                    self.assertFalse(record["timed_out"])
+                    self.assertEqual(record["result_finalization_grace_seconds"], 20)
+                    self.assertTrue((result / "Info.plist").is_file())
+                else:
+                    self.assertTrue(record["timed_out"])
+                    self.assertNotIn("result_finalization_grace_seconds", record)
+
     def test_refuses_foreign_process_group(self):
         process = mock.Mock(pid=43210)
         process.poll.return_value = None
