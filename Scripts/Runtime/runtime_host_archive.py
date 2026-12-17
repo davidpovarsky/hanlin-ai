@@ -152,6 +152,8 @@ def input_hash(source: Path, node_fingerprint: str) -> str:
               ("build/generate-yarn-multiline-patch.mjs", Path(__file__).with_name("generate-yarn-multiline-patch.mjs"))]
     for name in ("package.json", "package-lock.json"):
         files.append(("build/HostGrammarTools/" + name, Path(__file__).with_name("HostGrammarTools") / name))
+    skill_ast = REPOSITORY / "AI_HLY/Downstream/AgentSkills/Analysis/Resources/hanlin_typescript_ast.mjs"
+    files.append(("tests/Fixtures/" + skill_ast.name, skill_ast))
     fixture_root = REPOSITORY / "AI_HLYTests/Fixtures/RuntimeNetworkFixtures.bundle"
     for path in sorted(fixture_root.rglob("*")):
         if path.is_file():
