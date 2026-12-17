@@ -55,6 +55,9 @@ jobs:
               raise SystemExit("Native publication requires the completed successful original gate")
           if run["head_repository"]["full_name"] != repository:
               raise SystemExit("The prepared artifact must come from this repository")
+          if (run.get("workflow_id") != 310046367
+                  or run.get("path") != ".github/workflows/build-ios26-unsigned-ipa.yml"):
+              raise SystemExit("The prepared artifact must come from the original Hanlin SDK producer workflow")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write(f"source_sha={run['head_sha']}\n")
           PY
