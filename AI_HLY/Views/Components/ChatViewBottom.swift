@@ -912,11 +912,10 @@ struct ChatViewBottom: View {
 
     private var composerFixedControlCount: Int { showsQuickThinking ? 4 : 3 }
 
-    private var hasComposerAccessories: Bool {
+    private var hasComposerAccessoriesBesidesSuggestions: Bool {
         !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
             || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true)
-            || !capabilityConfigurationsAreValid || !filteredCapabilitySuggestions.isEmpty
-            || (showModelSuggestions && !filteredModels.isEmpty)
+            || !capabilityConfigurationsAreValid
     }
 
     private var morphComposer: some View {
@@ -950,7 +949,9 @@ struct ChatViewBottom: View {
         // Keep one full native line when the accessibility action page is open.
         let usesCompactPanelEditor = dynamicTypeSize.isAccessibilitySize && presentation.isExpanded && !inputExpanded
         let naturalEditorHeight = usesCompactPanelEditor ? minimumLineHeight : compactEditorHeight
-        let hasAccessories = hasComposerAccessories
+        let hasOtherAccessories = hasComposerAccessoriesBesidesSuggestions
+        let hasAccessories = hasOtherAccessories || !filteredCapabilitySuggestions.isEmpty
+            || (showModelSuggestions && !filteredModels.isEmpty)
         let layout = HanlinMorphGeometry.layout(
             availableHeight: availableHeight,
             accessoryNaturalHeight: hasAccessories
@@ -970,10 +971,20 @@ struct ChatViewBottom: View {
         let visibleAccessoryHeight = layout.accessoryHeight
         return VStack(spacing: HanlinMorphStyle.hostSpacing) {
             if hasAccessories, visibleAccessoryHeight > 1 {
-                ScrollView(.vertical, showsIndicators: measuredAttachmentPreviewHeight > visibleAccessoryHeight) {
+                let scrollingAccessories = ScrollView(.vertical,
+                    showsIndicators: measuredAttachmentPreviewHeight > visibleAccessoryHeight) {
                     composerInputAccessories
                 }
-                .frame(height: visibleAccessoryHeight)
+                if hasOtherAccessories {
+                    scrollingAccessories.frame(height: visibleAccessoryHeight)
+                } else {
+                    // Give a fitting suggestion row its full hit area above the editor.
+                    ViewThatFits(in: .vertical) {
+                        composerInputAccessories.fixedSize(horizontal: false, vertical: true)
+                        scrollingAccessories
+                    }
+                    .frame(height: visibleAccessoryHeight, alignment: .top)
+                }
             }
             arrangement {
                 if showCapabilities {
