@@ -48,18 +48,26 @@ public struct MiniAppPicker: View {
     private let includesDeveloperTools: Bool
     private let closeHost: (@escaping () -> Void) -> Void
     private let authorize: () throws -> Void
+    private let embeddedCatalog: (() async throws -> [MiniAppCatalogItem])?
+    private let onManagePackages: (() -> Void)?
+    private let onInvoke: ((UUID) -> Bool)?
 
     public init(store: MiniAppBridgeStore, source: MiniAppSourceContext, inputs: [MiniAppContent],
                 operation: MiniAppOperation = .display, callbacks: MiniAppCallbacks = .init(),
                 chrome: MiniAppPickerChrome? = nil, includesDeveloperTools: Bool = false,
                 closeHost: @escaping (@escaping () -> Void) -> Void = { $0() },
                 authorize: @escaping () throws -> Void = {},
-                onOpen: @escaping (URL) -> Void, onError: @escaping (Error) -> Void = { _ in }) {
+                embeddedCatalog: (() async throws -> [MiniAppCatalogItem])? = nil,
+                onManagePackages: (() -> Void)? = nil,
+                onInvoke: ((UUID) -> Bool)? = nil,
+                onOpen: @escaping (URL) -> Void = { _ in }, onError: @escaping (Error) -> Void = { _ in }) {
         storage = MiniAppPickerStorage(store: store)
         self.source = source; self.inputs = inputs; self.operation = operation
         self.callbacks = callbacks; self.onOpen = onOpen; self.onError = onError
         self.chrome = chrome; self.includesDeveloperTools = includesDeveloperTools
         self.closeHost = closeHost; self.authorize = authorize
+        self.embeddedCatalog = embeddedCatalog; self.onManagePackages = onManagePackages
+        self.onInvoke = onInvoke
     }
 
     public var body: some View {
@@ -90,9 +98,14 @@ public struct MiniAppPicker: View {
                         .padding(.horizontal, 16)
                 }
                 List {
+                    if let onManagePackages {
+                        Button(MiniAppPickerText.string("Apps"), systemImage: "square.and.arrow.down") {
+                            closeHost(onManagePackages)
+                        }
+                    }
                     if isLoading {
                         ProgressView().accessibilityLabel(MiniAppPickerText.string("Loading MiniApps"))
-                    } else if availableCatalog.isEmpty {
+                    } else if availableCatalog.isEmpty && embeddedCatalog == nil {
                         Button(MiniAppPickerText.string("Open MiniApps"), systemImage: "arrow.up.forward.app") {
                             if let url = URL(string: "hanlinminiapps://") { open(url) }
                         }
@@ -211,7 +224,9 @@ public struct MiniAppPicker: View {
     private func refresh() async {
         do {
             let snapshot = try await storage.snapshot()
-            catalog = snapshot.items; preferences = snapshot.preferences; isLoading = false
+            if let embeddedCatalog { catalog = try await embeddedCatalog() }
+            else { catalog = snapshot.items }
+            preferences = snapshot.preferences; isLoading = false
         } catch { isLoading = false; report(error) }
     }
 
@@ -231,7 +246,23 @@ public struct MiniAppPicker: View {
                     opensInNewWindow: current.opensInNewWindow)
                 let url = try await storage.enqueue(request)
                 isLaunching = false
-                open(url)
+                do { try authorize() }
+                catch {
+                    try await storage.cancelUnopened(request)
+                    throw error
+                }
+                if let onInvoke {
+                    closeHost {
+                        guard !onInvoke(request.id) else { return }
+                        Task {
+                            do { try await storage.cancelUnopened(request) }
+                            catch { onError(error) }
+                        }
+                    }
+                } else {
+                    dismiss()
+                    onOpen(url)
+                }
             } catch { isLaunching = false; report(error) }
         }
     }
@@ -530,6 +561,10 @@ private actor MiniAppPickerStorage {
     func snapshot() throws -> Snapshot { .init(items: try store.loadCatalog(), preferences: try store.preferences()) }
     func currentPreferences() throws -> MiniAppPreferences { try store.preferences() }
     func enqueue(_ request: MiniAppInvocation) throws -> URL { try store.enqueue(request) }
+    func cancelUnopened(_ request: MiniAppInvocation) throws {
+        try store.complete(.init(requestID: request.id, status: .cancelled))
+        try store.acknowledgeResult(id: request.id, sourceAppID: request.source.appID)
+    }
     func change(_ change: MiniAppPickerChange) throws -> MiniAppPreferences {
         try store.updatePreferences { change.apply(to: &$0) }
         return try store.preferences()
