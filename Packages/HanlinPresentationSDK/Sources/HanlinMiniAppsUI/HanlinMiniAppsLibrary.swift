@@ -4,12 +4,42 @@ import HanlinMiniAppCore
 import HanlinPlatformContracts
 import SwiftUI
 
+/// The presenting host supplies the action that closes this surface or returns to its own previous screen.
+@MainActor
+public enum HanlinMiniAppsNavigationControl {
+    case close(action: @MainActor () -> Void)
+    case back(action: @MainActor () -> Void)
+
+    /// Install in the presented content's own navigation toolbar.
+    @ToolbarContentBuilder
+    public var toolbarItem: some ToolbarContent {
+        switch self {
+        case .close(let action):
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(role: .close, action: action)
+                    .accessibilityLabel(Text("Close", bundle: HanlinLocalization.bundle))
+                    .accessibilityIdentifier("hanlin-miniapps-navigation-close")
+            }
+            .visibilityPriority(.high)
+        case .back(let action):
+            ToolbarItem(placement: .topBarLeading) {
+                Button(hanlin: "Back", systemImage: "chevron.backward", action: action)
+                    .labelStyle(.iconOnly)
+                    .accessibilityIdentifier("hanlin-miniapps-navigation-back")
+            }
+            .visibilityPriority(.high)
+        }
+    }
+}
+
 @MainActor
 public struct HanlinMiniAppsLibrary: View {
     private let services: HanlinMiniAppsServices
     private let transferView: () -> AnyView
     private let isTransferringProductData: () -> Bool
+    private let navigationControl: HanlinMiniAppsNavigationControl?
     private let onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)?
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.locale) private var locale
     @State private var items: [HanlinMiniAppCatalogItem] = []
     @State private var selection: HanlinAppID?
@@ -41,10 +71,8 @@ public struct HanlinMiniAppsLibrary: View {
     public init(services: HanlinMiniAppsServices,
                 transferView: @escaping () -> AnyView,
                 isTransferringProductData: @escaping () -> Bool) {
-        self.services = services
-        self.transferView = transferView
-        self.isTransferringProductData = isTransferringProductData
-        self.onSelect = nil
+        self.init(services: services, transferView: transferView,
+                  isTransferringProductData: isTransferringProductData, navigationControl: nil)
     }
 
     /// The native owner handles selection/insertion when onSelect is supplied.
@@ -53,9 +81,21 @@ public struct HanlinMiniAppsLibrary: View {
                 transferView: @escaping () -> AnyView,
                 isTransferringProductData: @escaping () -> Bool,
                 onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)?) {
+        self.init(services: services, transferView: transferView,
+                  isTransferringProductData: isTransferringProductData,
+                  navigationControl: nil, onSelect: onSelect)
+    }
+
+    /// Supply the presenting host's close or back action for the library root.
+    public init(services: HanlinMiniAppsServices,
+                transferView: @escaping () -> AnyView,
+                isTransferringProductData: @escaping () -> Bool,
+                navigationControl: HanlinMiniAppsNavigationControl?,
+                onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)? = nil) {
         self.services = services
         self.transferView = transferView
         self.isTransferringProductData = isTransferringProductData
+        self.navigationControl = navigationControl
         self.onSelect = onSelect
     }
 
@@ -76,15 +116,20 @@ public struct HanlinMiniAppsLibrary: View {
             .searchable(text: $search, prompt: Text("Search apps", bundle: HanlinLocalization.bundle))
             .refreshable { await reload() }
             .toolbar {
-                Button(hanlin: "Manage packages", systemImage: "shippingbox") {
-                    do { presentation = PresentedContent(view: try services.packageManagement()) }
-                    catch { self.error = error.localizedDescription }
+                if horizontalSizeClass == .compact, let navigationControl {
+                    navigationControl.toolbarItem
                 }
-                .accessibilityIdentifier("hanlin-miniapps-management")
-                Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") {
-                    showsTransfer = true
+                ToolbarItemGroup {
+                    Button(hanlin: "Manage packages", systemImage: "shippingbox") {
+                        do { presentation = PresentedContent(view: try services.packageManagement()) }
+                        catch { self.error = error.localizedDescription }
+                    }
+                    .accessibilityIdentifier("hanlin-miniapps-management")
+                    Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") {
+                        showsTransfer = true
+                    }
+                    .accessibilityIdentifier("hanlin-miniapps-transfer")
                 }
-                .accessibilityIdentifier("hanlin-miniapps-transfer")
             }
             .overlay {
                 if loading { ProgressView() }
@@ -102,34 +147,10 @@ public struct HanlinMiniAppsLibrary: View {
                 }
             }
         } detail: {
-            if let item = items.first(where: { $0.id == selection }) {
-                Form {
-                    Section(item.descriptor.name.resolved(locale: locale)) {
-                        Text(item.descriptor.description.resolved(locale: locale))
-                        LabeledContent(hanlin: "Runtime", value: item.engine.displayName)
-                        LabeledContent(hanlin: "App identity", value: item.id.rawValue)
-                        Button(hanlin: "Open app", systemImage: "arrow.up.forward.app") {
-                            guard !isOpening else { return }
-                            isOpening = true
-                            Task { @MainActor in
-                                defer { isOpening = false }
-                                do {
-                                    if let onSelect {
-                                        try await onSelect(item)
-                                    } else {
-                                        presentation = PresentedContent(view: try await services.launch(item),
-                                                                        ownsNavigation: true)
-                                    }
-                                }
-                                catch { self.error = error.localizedDescription }
-                            }
-                        }
-                        .disabled(isOpening)
-                        .accessibilityIdentifier("hanlin-miniapps-open")
-                    }
+            libraryDetail.toolbar {
+                if horizontalSizeClass != .compact, let navigationControl {
+                    navigationControl.toolbarItem
                 }
-            } else {
-                ContentUnavailableView(hanlin: "Select an app", systemImage: "square.grid.2x2")
             }
         }
         .task { await reload() }
@@ -138,7 +159,8 @@ public struct HanlinMiniAppsLibrary: View {
                 transferView()
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(hanlin: "Done") { showsTransfer = false }
+                            Button(role: .close) { showsTransfer = false }
+                                .accessibilityLabel(Text("Close", bundle: HanlinLocalization.bundle))
                                 .disabled(isTransferringProductData())
                         }
                     }
@@ -153,7 +175,8 @@ public struct HanlinMiniAppsLibrary: View {
                 NavigationStack {
                     destination.view.toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(hanlin: "Done") { presentation = nil }
+                            Button(role: .close) { presentation = nil }
+                                .accessibilityLabel(Text("Close", bundle: HanlinLocalization.bundle))
                                 .accessibilityIdentifier("hanlin-miniapps-management-close")
                         }
                     }
@@ -163,6 +186,39 @@ public struct HanlinMiniAppsLibrary: View {
         .alert(Text("MiniApps unavailable", bundle: HanlinLocalization.bundle), isPresented: Binding(
             get: { error != nil }, set: { if !$0 { error = nil } }
         )) { Button(hanlin: "OK") { error = nil } } message: { Text(error ?? "") }
+    }
+
+    @ViewBuilder
+    private var libraryDetail: some View {
+        if let item = items.first(where: { $0.id == selection }) {
+            Form {
+                Section(item.descriptor.name.resolved(locale: locale)) {
+                    Text(item.descriptor.description.resolved(locale: locale))
+                    LabeledContent(hanlin: "Runtime", value: item.engine.displayName)
+                    LabeledContent(hanlin: "App identity", value: item.id.rawValue)
+                    Button(hanlin: "Open app", systemImage: "arrow.up.forward.app") {
+                        guard !isOpening else { return }
+                        isOpening = true
+                        Task { @MainActor in
+                            defer { isOpening = false }
+                            do {
+                                if let onSelect {
+                                    try await onSelect(item)
+                                } else {
+                                    presentation = PresentedContent(view: try await services.launch(item),
+                                                                    ownsNavigation: true)
+                                }
+                            }
+                            catch { self.error = error.localizedDescription }
+                        }
+                    }
+                    .disabled(isOpening)
+                    .accessibilityIdentifier("hanlin-miniapps-open")
+                }
+            }
+        } else {
+            ContentUnavailableView(hanlin: "Select an app", systemImage: "square.grid.2x2")
+        }
     }
 
     private func reload() async {

@@ -1,6 +1,7 @@
 import HanlinLocalization
 import HanlinMiniAppsBridge
 import HanlinMiniAppsPicker
+import HanlinMiniAppsUI
 import SwiftUI
 
 /// Presents companion-owned launches separately from requests arriving from Hanlin AI.
@@ -8,16 +9,30 @@ import SwiftUI
 public struct HanlinMiniAppsCatalogView: View {
     @State private var provider: HanlinMiniAppsProvider
     private let onOpenDeveloperStudio: (() -> Void)?
+    private let navigationControl: HanlinMiniAppsNavigationControl?
 
     /// Use after preparing the original application runtime for this host.
     public init(onOpenDeveloperStudio: (() -> Void)? = nil) {
-        _provider = State(initialValue: HanlinMiniAppsProvider())
-        self.onOpenDeveloperStudio = onOpenDeveloperStudio
+        self.init(provider: HanlinMiniAppsProvider(), onOpenDeveloperStudio: onOpenDeveloperStudio)
+    }
+
+    /// Use after preparing the original runtime. The host owns the close or back action.
+    public init(navigationControl: HanlinMiniAppsNavigationControl,
+                onOpenDeveloperStudio: (() -> Void)? = nil) {
+        self.init(provider: HanlinMiniAppsProvider(), navigationControl: navigationControl,
+                  onOpenDeveloperStudio: onOpenDeveloperStudio)
     }
 
     init(provider: HanlinMiniAppsProvider, onOpenDeveloperStudio: (() -> Void)? = nil) {
+        self.init(provider: provider, navigationControl: nil, onOpenDeveloperStudio: onOpenDeveloperStudio)
+    }
+
+    private init(provider: HanlinMiniAppsProvider,
+                 navigationControl: HanlinMiniAppsNavigationControl?,
+                 onOpenDeveloperStudio: (() -> Void)?) {
         _provider = State(initialValue: provider)
         self.onOpenDeveloperStudio = onOpenDeveloperStudio
+        self.navigationControl = navigationControl
     }
     @State private var presentation: PresentedApp?
     @State private var isLaunching = false
@@ -36,20 +51,31 @@ public struct HanlinMiniAppsCatalogView: View {
         Group {
             if catalogReady {
                 catalog
-            } else if let catalogError {
-                ContentUnavailableView {
-                    Label(hanlin: "MiniApps unavailable", systemImage: "exclamationmark.triangle")
-                } description: {
-                    Text(catalogError)
-                } actions: {
-                    Button(hanlin: "Retry") { Task { await refreshCatalog() } }
+            } else if let navigationControl {
+                NavigationStack {
+                    catalogPlaceholder.toolbar { navigationControl.toolbarItem }
                 }
             } else {
-                ProgressView(hanlin: "Loading apps…")
+                catalogPlaceholder
             }
         }
         .task {
             if !catalogReady { await refreshCatalog() }
+        }
+    }
+
+    @ViewBuilder
+    private var catalogPlaceholder: some View {
+        if let catalogError {
+            ContentUnavailableView {
+                Label(hanlin: "MiniApps unavailable", systemImage: "exclamationmark.triangle")
+            } description: {
+                Text(catalogError)
+            } actions: {
+                Button(hanlin: "Retry") { Task { await refreshCatalog() } }
+            }
+        } else {
+            ProgressView(hanlin: "Loading apps…")
         }
     }
 
@@ -60,6 +86,9 @@ public struct HanlinMiniAppsCatalogView: View {
             onLaunchPackage: { packageID in open { try await provider.launch(packageID: packageID) } },
             presentsSourceReader: true
         ) {
+            if let navigationControl {
+                navigationControl.toolbarItem
+            }
             if let onOpenDeveloperStudio {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(String(localized: "Developer Studio", table: "MiniAppsStudio", bundle: HanlinLocalization.bundle),
