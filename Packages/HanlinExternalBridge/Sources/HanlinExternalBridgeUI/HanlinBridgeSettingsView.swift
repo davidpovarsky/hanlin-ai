@@ -108,8 +108,6 @@ public struct HanlinBridgeSettingsView: View {
             }
         } header: {
             copy(.connection)
-        } footer: {
-            copy(.availability)
         }
     }
 

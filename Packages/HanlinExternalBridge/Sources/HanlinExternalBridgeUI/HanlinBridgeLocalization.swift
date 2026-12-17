@@ -2,7 +2,7 @@ import Foundation
 
 enum BridgeCopy: String, CaseIterable {
     case settings, openSettingsHint, status, app, device, clients, noClients
-    case scope, account, workspace, document, connection, availability
+    case scope, account, workspace, document, connection
     case connect, disconnect, retry, revoke, pending, actionFailed
     case permissions, permissionExplanation, selectedText, writeAccess, allowed, notAllowed
     case allowSelection, stopSelection, allowWrites, stopWrites
