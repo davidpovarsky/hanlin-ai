@@ -29,15 +29,94 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
     }
 
     private static var workspaceGeometryKey: UInt8 = 0
+    private static var editorHitWitnessKey: UInt8 = 0
+
+    @MainActor
+    private final class EditorHitWitness {
+        var scheduled = false
+        var readback: EditorHitReadback?
+    }
+
+    private struct EditorHitReadback {
+        let windowID: ObjectIdentifier
+        let frame: CGRect
+        let owners: [String: [String: String]]
+    }
 
     static func observeWorkspaceGeometry(_ editor: UITextView, fields: [String: Double]) {
         guard isEnabled else { return }
         objc_setAssociatedObject(editor, &workspaceGeometryKey, fields as NSDictionary,
                                  .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        observeHistoryForEditorHitWitness(editor, fields: fields)
     }
 
     private static func workspaceGeometry(for editor: UITextView) -> [String: Double]? {
         objc_getAssociatedObject(editor, &workspaceGeometryKey) as? [String: Double]
+    }
+
+    private static func editorHitWitness(for editor: UITextView) -> EditorHitWitness? {
+        objc_getAssociatedObject(editor, &editorHitWitnessKey) as? EditorHitWitness
+    }
+
+    private static func isSettledHistoryReturn(_ fields: [String: Double]?) -> Bool {
+        guard let fields else { return false }
+        return fields["historyPresented"] == 0 && fields["selectedConversation"] == 1
+            && fields["mountedConversationEndpoint"] == 1 && fields["expectedSessionMatchesRoute"] == 1
+            && fields["keyboardOverlap"] == 0
+    }
+
+    private static func observeHistoryForEditorHitWitness(_ editor: UITextView, fields: [String: Double]) {
+        let witness = editorHitWitness(for: editor)
+        if fields["historyPresented"] == 1 {
+            if witness == nil || witness?.scheduled == true {
+                objc_setAssociatedObject(editor, &editorHitWitnessKey, EditorHitWitness(),
+                                         .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+            }
+            return
+        }
+        guard let witness, !witness.scheduled, isSettledHistoryReturn(fields),
+              let window = editor.window else { return }
+        witness.scheduled = true
+
+        // Sample once after the History animation and outside the accessibility getter.
+        // A newer History presentation replaces the witness for this editor.
+        Task { @MainActor [weak editor, weak window] in
+            do { try await Task.sleep(for: .milliseconds(500)) } catch { return }
+            guard let editor, let window, editor.window === window, window.isKeyWindow,
+                  editorHitWitness(for: editor) === witness, !editor.isFirstResponder,
+                  isSettledHistoryReturn(workspaceGeometry(for: editor)),
+                  editor.bounds.width > 5, editor.bounds.height > 8 else { return }
+
+            let bounds = editor.bounds
+            let frame = window.screen.coordinateSpace.convert(editor.convert(bounds, to: window), from: window)
+            let center = CGPoint(x: bounds.midX, y: bounds.midY)
+            let inset = CGPoint(x: bounds.minX + 5, y: bounds.minY + 8)
+            witness.readback = EditorHitReadback(windowID: ObjectIdentifier(window), frame: frame, owners: [
+                "center": hitOwner(at: center, editor: editor, in: window),
+                "topLeftInset": hitOwner(at: inset, editor: editor, in: window)
+            ])
+        }
+    }
+
+    private static func hitOwner(at point: CGPoint, editor: UITextView, in window: UIWindow) -> [String: String] {
+        let location = editor.convert(point, to: window)
+        guard let hit = window.hitTest(location, with: nil) else { return ["relation": "none"] }
+
+        let relation: String
+        if hit === editor { relation = "editor" }
+        else if hit.isDescendant(of: editor) { relation = "editorDescendant" }
+        else if editor.isDescendant(of: hit) { relation = "editorAncestor" }
+        else { relation = "unrelatedView" }
+        return ["relation": relation, "viewType": String(describing: type(of: hit))]
+    }
+
+    private static func editorHitOwners(
+        for editor: UITextView, in window: UIWindow, frame: CGRect
+    ) -> [String: [String: String]]? {
+        guard let readback = editorHitWitness(for: editor)?.readback,
+              window.isKeyWindow, readback.windowID == ObjectIdentifier(window), readback.frame == frame,
+              !editor.isFirstResponder, isSettledHistoryReturn(workspaceGeometry(for: editor)) else { return nil }
+        return readback.owners
     }
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -174,6 +253,9 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                         depth += 1
                     }
                     fields["ancestorGates"] = ancestorGates
+                    if let owners = HanlinDynamicTypeAcceptanceProbe.editorHitOwners(for: editor, in: window, frame: frame) {
+                        fields["hitOwnersAfterHistory"] = owners
+                    }
                     if let layout = HanlinDynamicTypeAcceptanceProbe.composerLayout(for: editor) {
                         fields["composerLayout"] = layout
                         fields["composerLayoutObservationPhase"] = "last-attached-render-inputs"
