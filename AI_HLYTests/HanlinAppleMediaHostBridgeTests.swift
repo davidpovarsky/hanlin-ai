@@ -3,6 +3,7 @@ import AVFoundation
 import Speech
 import SoundAnalysis
 import Testing
+import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 import HanlinScriptDeviceServices
@@ -16,6 +17,25 @@ private actor MediaAttachmentReadProbe {
 @Suite("Original Apple media tool and host bindings", .serialized)
 @MainActor
 struct HanlinAppleMediaHostBridgeTests {
+    @Test func nativeFractionalDefaultsSurviveProviderPreflight() throws {
+        for (kind, literal) in [(AppleNativeTool.Kind.media, "0.1"), (.photos, "0.85")] {
+            let tool = AppleNativeTool(kind: kind)
+            let schema = ToolSchemaDecorator.decorate(schema: tool.openAIToolSchema(),
+                profile: tool.catalogEntry.presentationProfile, progressSummaryRequired: false)
+            let function = try #require(schema["function"] as? [String: Any])
+            let parameters = try #require(function["parameters"] as? [String: Any])
+            let bytes = try JSONSerialization.data(withJSONObject: parameters, options: [.sortedKeys])
+            let json = String(decoding: bytes, as: UTF8.self)
+            #expect(json.contains("\"default\":\(literal),") || json.contains("\"default\":\(literal)}"))
+            #expect(try HanlinHostSchemaValidation.providerSchema(bytes) == bytes)
+        }
+        for raw in [#"{"default":0.10000000000000001}"#, #"{"maximum":9007199254740993}"#] {
+            #expect(throws: HanlinHostSchemaValidation.Failure.lossyProjection) {
+                _ = try HanlinHostSchemaValidation.providerSchema(Data(raw.utf8))
+            }
+        }
+    }
+
     @Test func originalAdaptersInspectSuppliedLocalMedia() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".wav")
         defer { try? FileManager.default.removeItem(at: url) }

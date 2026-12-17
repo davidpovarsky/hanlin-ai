@@ -1,6 +1,11 @@
 import Foundation
 
 extension HanlinAppleCapabilityCatalog {
+    /// Keep the published JSON default exact across Foundation dictionary bridges.
+    public static var photosCompressionQualityDefault: NSDecimalNumber {
+        NSDecimalNumber(mantissa: 85, exponent: -2, isNegative: false)
+    }
+
     static var photosOperations: [HanlinAppleCapabilityDescriptor] {
         let nonempty: [String: Any] = ["type": "string", "minLength": 1]
         let strings: [String: Any] = ["type": "array", "items": string]
@@ -45,7 +50,7 @@ extension HanlinAppleCapabilityCatalog {
             "version": enumeration(HanlinPhotosImageVersion.allCases.map(\.rawValue)),
             "crop": ref("HanlinPhotosCrop"), "networkAccessAllowed": ["type": "boolean", "default": false],
             "format": ["type": "string", "enum": HanlinPhotosImageFormat.allCases.map(\.rawValue), "default": "jpeg"],
-            "compressionQuality": ["type": "number", "minimum": 0, "maximum": 1, "default": 0.85],
+            "compressionQuality": ["type": "number", "minimum": 0, "maximum": 1, "default": photosCompressionQualityDefault],
             "preferHDR": boolean, "targetHDRHeadroom": ["type": "number", "description": "Native headroom: zero (unknown) or at least one."]
         ])
         var assetProperties: [String: Any] = [
