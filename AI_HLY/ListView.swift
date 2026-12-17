@@ -142,11 +142,14 @@ struct ListView: View {
     }
     
     private var useCompactWorkspace: Bool {
+        // The phone uses its native compact stack at every width.
+        if UIDevice.current.userInterfaceIdiom == .phone { return true }
+
         let effectiveWidth = HanlinCompactChatWorkspace.effectiveContainerWidth(
             measuredWidth: measuredContainerWidth
         )
         return HanlinCompactChatWorkspace.shouldUseCompactWorkspace(
-            isPhoneIdiom: UIDevice.current.userInterfaceIdiom == .phone,
+            isPhoneIdiom: false,
             horizontalSizeClass: horizontalSizeClass,
             availableWidth: effectiveWidth
         )
