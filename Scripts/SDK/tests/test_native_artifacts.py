@@ -554,6 +554,65 @@ class NativeLibffiInstallTests(unittest.TestCase):
             self.install(fixture)
         self.assertEqual(fixture.native_receipt.read_bytes(), receipt)
 
+    def sparse_cached_libffi(self, fixture):
+        with (fixture.sdk / ".git/info/exclude").open("a") as excludes:
+            excludes.write(f"\n/{native.TARGETS['Libffi']}/**/*.a\n")
+        fixture.git("status", "--short")
+        fixture.git("sparse-checkout", "set", "--no-cone", "/.gitignore")
+        self.assertFalse((fixture.libffi / "Info.plist").exists())
+        for library in fixture.libffi_item["libraries"]:
+            self.assertTrue((fixture.libffi / library["binary"]).is_file())
+
+    def test_cached_libffi_repairs_sparse_checkout_only_from_matching_release(self):
+        fixture = self.fixture()
+        self.install(fixture)
+        before = self.snapshot(fixture.libffi)
+        receipt = fixture.native_receipt.read_bytes()
+        self.sparse_cached_libffi(fixture)
+        with self.assertRaisesRegex(ValueError, "Incomplete cached Libffi"):
+            native.verify_installed_source(fixture.catalog, fixture.sdk, ["Libffi"], False)
+        self.assertFalse((fixture.libffi / "Info.plist").exists())
+        self.install(fixture)
+        self.assertEqual(self.snapshot(fixture.libffi), before)
+        self.assertEqual(fixture.native_receipt.read_bytes(), receipt)
+        with patch.object(native, "download", side_effect=AssertionError("no repeat download")):
+            self.install(fixture)
+            native.verify_installed_source(fixture.catalog, fixture.sdk, ["Libffi"], False)
+
+        self.sparse_cached_libffi(fixture)
+        binary = fixture.libffi / fixture.libffi_item["libraries"][0]["binary"]
+        original = binary.read_bytes()
+        binary.write_bytes(b"changed archive")
+        with self.assertRaisesRegex(ValueError, "modified installed Libffi slice"):
+            self.install(fixture)
+        self.assertFalse((fixture.libffi / "Info.plist").exists())
+        self.assertEqual(binary.read_bytes(), b"changed archive")
+
+        binary.write_bytes(original)
+        header = fixture.libffi / "ios-arm64/Headers/ffi.h"
+        header.parent.mkdir(parents=True, exist_ok=True)
+        header.write_bytes(b"edited")
+        with self.assertRaises(ValueError):
+            self.install(fixture)
+        self.assertFalse((fixture.libffi / "Info.plist").exists())
+        self.assertEqual(header.read_bytes(), b"edited")
+
+    def test_cached_libffi_refuses_archive_metadata_that_disagrees_with_git(self):
+        fixture = self.fixture()
+        self.install(fixture)
+        header = fixture.prepared_libffi / "ios-arm64/Headers/ffi.h"
+        header.write_bytes(b"different published header")
+        self.repack(fixture)
+        native.json_write(fixture.native_receipt, {"releaseTag": fixture.catalog["releaseTag"], "paths": {
+            native.TARGETS["Libffi"]: fixture.libffi_item["checksum"]}})
+        self.sparse_cached_libffi(fixture)
+        before = self.snapshot(fixture.libffi)
+        receipt = fixture.native_receipt.read_bytes()
+        with self.assertRaisesRegex(ValueError, "Published Libffi metadata differs from pinned source"):
+            self.install(fixture)
+        self.assertEqual(self.snapshot(fixture.libffi), before)
+        self.assertEqual(fixture.native_receipt.read_bytes(), receipt)
+
     def test_dirty_missing_extra_and_mode_changed_source_are_refused(self):
         for mutation in ("dirty", "staged_dirty", "missing", "extra_file", "extra_directory", "mode"):
             with self.subTest(mutation=mutation):
