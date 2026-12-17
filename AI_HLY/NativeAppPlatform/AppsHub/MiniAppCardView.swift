@@ -16,6 +16,8 @@ struct MiniAppCardView: View {
     let icon: HanlinToolIdentityIcon
     let isEditing: Bool
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private var title: String {
         descriptor.name.preferredValue(forLocale: Locale.current.identifier)
     }
@@ -29,6 +31,7 @@ struct MiniAppCardView: View {
     }
 
     var body: some View {
+        let allowsAccessibilityGrowth = isBeta && dynamicTypeSize.isAccessibilitySize
         ZStack {
             LinearGradient(
                 colors: [accent.opacity(0.96), accent.opacity(0.72)],
@@ -38,12 +41,13 @@ struct MiniAppCardView: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top) {
-                    if isBeta {
-                        Text("BETA", bundle: HanlinLocalization.bundle)
-                            .font(HanlinTypography.caption2.weight(.bold))
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 4)
-                            .background(.white.opacity(0.2), in: Capsule())
+                    if isBeta && isEditing {
+                        // Match the catalog's scaled Hide glyph for layout only.
+                        Image(systemName: "minus.circle.fill")
+                            .font(HanlinTypography.title2)
+                            .fixedSize()
+                            .hidden()
+                            .accessibilityHidden(true)
                     }
                     Spacer()
                     icon
@@ -51,17 +55,29 @@ struct MiniAppCardView: View {
                         .background(.background, in: RoundedRectangle(cornerRadius: 9))
                 }
 
-                Spacer(minLength: 8)
-
-                Text(title)
-                    .font(HanlinTypography.title3.weight(.semibold))
-                    .lineLimit(2)
-                    .truncationMode(.tail)
+                VStack(alignment: .leading, spacing: 6) {
+                    if isBeta {
+                        Text("BETA", bundle: HanlinLocalization.bundle)
+                            .font(HanlinTypography.caption2.weight(.bold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 4)
+                            .background(.white.opacity(0.2), in: Capsule())
+                            .layoutPriority(1)
+                    }
+                    Text(title)
+                        .font(HanlinTypography.title3.weight(.semibold))
+                        .lineLimit(2)
+                        .truncationMode(.tail)
+                }
+                .frame(maxHeight: .infinity, alignment: .bottomLeading)
             }
             .foregroundStyle(.white)
             .padding(18)
         }
-        .frame(height: 168)
+        .frame(minHeight: 168, maxHeight: allowsAccessibilityGrowth ? nil : 168)
+        .fixedSize(horizontal: false, vertical: allowsAccessibilityGrowth)
         .clipShape(RoundedRectangle(cornerRadius: 27, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 27, style: .continuous)
