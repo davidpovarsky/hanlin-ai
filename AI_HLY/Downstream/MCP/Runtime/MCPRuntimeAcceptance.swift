@@ -495,6 +495,10 @@ enum MCPRuntimeAcceptance {
                 case .scripting:
                     backend = .scripting
                     targetExists = false
+                case .declaredContribution:
+                    backend = .declaredContribution
+                    // Only the original Host can resolve a declared contribution to execution.
+                    targetExists = false
                 case .legacy:
                     backend = .native
                     targetExists = true

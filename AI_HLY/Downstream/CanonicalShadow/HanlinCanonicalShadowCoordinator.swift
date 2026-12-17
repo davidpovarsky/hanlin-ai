@@ -32,6 +32,7 @@ struct HanlinCanonicalShadowCoordinator {
         case native
         case mcp
         case scripting
+        case declaredContribution = "host-contribution"
     }
 
     struct ToolRouteSource: Sendable {
