@@ -344,27 +344,13 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         let snapshot = try XCTUnwrap(runtime())
         let editor = try XCTUnwrap(correlatedEditor(in: snapshot, input: input))
         let current = editor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
-        if current == draft { return }
+        if current.utf16.elementsEqual(draft.utf16) { return }
         if !current.isEmpty {
-            let selectionOwner = editor.identity
-            // Use UIKit's edit menu first if it is already showing.
-            if !tapNativeSelectAll() {
-                input.typeKey("a", modifierFlags: .command)
-            }
-            if let observed = runtime().flatMap({ correlatedEditor(in: $0, input: input) }),
-               observed.identity == selectionOwner, observed.firstResponder, !observed.allSelected,
-               !tapNativeSelectAll(), !current.contains(where: \.isNewline),
-               input.exists && input.isEnabled && input.isHittable {
-                // UIKit's native paragraph gesture can also select this single
-                // paragraph. Wrapped display lines are not paragraph breaks.
-                input.tap(withNumberOfTaps: 3, numberOfTouches: 1)
-            }
-            let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-                guard let runtime = self.runtime(),
-                      let editor = self.correlatedEditor(in: runtime, input: input) else { return false }
-                return editor.identity == selectionOwner && editor.firstResponder && editor.allSelected
-            }, object: input)
-            guard XCTWaiter.wait(for: [selected], timeout: 10) == .completed else {
+            let draftLength = current.utf16.count
+            XCTAssertEqual(editor.textUTF16Length, draftLength,
+                           "The full original AX value must match native storage before selection.")
+            guard selectNativeDraft(in: input, identity: editor.identity, utf16Length: draftLength,
+                                    allowsParagraphGesture: !current.contains(where: \.isNewline)) else {
                 capture("Native full selection unavailable")
                 attachRawRuntime(name: "Native selection before draft replacement")
                 XCTFail("UIKit must select the entire original draft before replacement.")
@@ -376,12 +362,59 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
             // Keep identity and geometry in one snapshot, but request the full value.
             // XCTest can populate a snapshot with its truncated accessibility value.
             guard let runtime = self.runtime(), let snapshot = try? input.snapshot(),
-                  let editor = self.correlatedEditor(in: runtime, snapshot: snapshot) else { return false }
+                  let actual = self.correlatedEditor(in: runtime, snapshot: snapshot),
+                  actual.identity == editor.identity, actual.firstResponder,
+                  actual.textUTF16Length == draft.utf16.count else { return false }
             let value = input.value as? String
-            return draft.isEmpty ? (editor.isPlaceholder || value == "") : value == draft
+            if draft.isEmpty { return actual.isPlaceholder || value == "" }
+            return value?.utf16.elementsEqual(draft.utf16) == true
         }, object: input)
         XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 10), .completed,
                        "Native editing must produce the exact requested draft.")
+    }
+
+    private func selectNativeDraft(in input: XCUIElement, identity: String, utf16Length: Int,
+                                   allowsParagraphGesture: Bool) -> Bool {
+        func waitForFullSelection() -> Bool {
+            var readback: RuntimeReadback?
+            let selected = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard let runtime = self.runtime(),
+                      let editor = self.correlatedEditor(in: runtime, input: input),
+                      editor.identity == identity, editor.firstResponder, !editor.hasMarkedText,
+                      editor.textUTF16Length == utf16Length, editor.selectionLocation == 0,
+                      editor.selectionLength == utf16Length else { return false }
+                readback = runtime
+                return true
+            }, object: input)
+            guard XCTWaiter.wait(for: [selected], timeout: 3) == .completed, let readback else { return false }
+            attach(readback, name: "Verified native full UTF-16 selection before replacement")
+            return true
+        }
+
+        if !tapNativeSelectAll() { input.typeKey("a", modifierFlags: .command) }
+        if waitForFullSelection() { return true }
+
+        if tapNativeSelectAll() {
+            if waitForFullSelection() { return true }
+        } else if allowsParagraphGesture {
+            let reachable = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard input.exists, input.isEnabled, input.isHittable,
+                      let runtime = self.runtime(),
+                      let editor = self.correlatedEditor(in: runtime, input: input),
+                      editor.identity == identity, editor.firstResponder else { return false }
+                return self.sameFrame(editor.frame.rect, editor.visibleFrame.rect)
+                    && editor.visibleFrame.rect.intersection(runtime.keyboardFrame.rect).height <= 2
+            }, object: input)
+            if XCTWaiter.wait(for: [reachable], timeout: 4) == .completed {
+                // A scrolled mixed-direction paragraph can yield a partial
+                // selection. Give UIKit a chance to finish before trying Select All.
+                input.tap(withNumberOfTaps: 3, numberOfTouches: 1)
+                if waitForFullSelection() { return true }
+            }
+        }
+
+        input.typeKey("a", modifierFlags: .command)
+        return waitForFullSelection()
     }
 
     private func tapNativeSelectAll() -> Bool {
@@ -573,7 +606,10 @@ private struct EditorReadback: Codable {
     let isAccessibilityCategory: Bool
     let adjustsFont: Bool
     let firstResponder: Bool
-    let allSelected: Bool
+    let selectionLocation: Int
+    let selectionLength: Int
+    let textUTF16Length: Int
+    let hasMarkedText: Bool
     let scrollEnabled: Bool
     let isPlaceholder: Bool
     let insetTop: Double
