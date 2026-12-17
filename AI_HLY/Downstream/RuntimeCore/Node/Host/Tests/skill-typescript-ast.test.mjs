@@ -2,7 +2,12 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
-import { analyzeTypeScriptSource } from '../../../../AgentSkills/Analysis/Resources/hanlin_typescript_ast.mjs';
+
+const { analyzeTypeScriptSource } = await import(
+    process.env.HANLIN_RUNTIME_HOST_STAGED_TESTS === '1'
+        ? './Fixtures/hanlin_typescript_ast.mjs'
+        : '../../../../AgentSkills/Analysis/Resources/hanlin_typescript_ast.mjs'
+);
 
 const ts = createRequire(import.meta.url)('typescript');
 

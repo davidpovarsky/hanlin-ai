@@ -55,6 +55,9 @@ cp \
   "${HOST_SOURCE}/PEGJS-LICENSE.txt" \
   "${WORK_ROOT}/"
 cp -R "${HOST_SOURCE}/Tests" "${WORK_ROOT}/Tests"
+# The temporary Host layout has no source-tree AgentSkills ancestor.
+cp "${REPOSITORY_ROOT}/AI_HLY/Downstream/AgentSkills/Analysis/Resources/hanlin_typescript_ast.mjs" \
+  "${WORK_ROOT}/Tests/Fixtures/"
 
 if [[ -f "${HOST_SOURCE}/miniapp-authoring.mjs" ]]; then
   node "${REPOSITORY_ROOT}/Scripts/MiniApps/stage-sdk.mjs" --repository="${REPOSITORY_ROOT}" --output="${WORK_ROOT}/MiniAppSDK"
@@ -68,7 +71,7 @@ readonly SOURCE_INPUTS_HASH="$(python3 "${SCRIPT_DIR}/runtime_host_archive.py" f
   node apply-host-dependency-patches.mjs
   node "${SCRIPT_DIR}/generate-yarn-unicode-patch.mjs" --root "${WORK_ROOT}"
   node "${SCRIPT_DIR}/generate-yarn-multiline-patch.mjs" --root "${WORK_ROOT}" --compiler-root "${GRAMMAR_TOOL_ROOT}"
-  npm test
+  HANLIN_RUNTIME_HOST_STAGED_TESTS=1 npm test
   rm -rf Tests
   find . -type f -print | LC_ALL=C sort | zip -X -q "${OUTPUT_ROOT}/RuntimeHostResources.zip" -@
 )
