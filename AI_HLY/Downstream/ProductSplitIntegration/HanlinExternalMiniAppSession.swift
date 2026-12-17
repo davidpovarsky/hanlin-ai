@@ -376,12 +376,27 @@ public struct HanlinExternalMiniAppView: View {
     }
 
     public static func embeddedCatalog() async throws -> [MiniAppCatalogItem] {
+        HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
         let provider = HanlinMiniAppsProvider()
         return HanlinExternalMiniAppCatalog.project(try await provider.catalog())
     }
 
-    public static func embeddedPackageManagement() -> AnyView {
-        AnyView(NavigationStack { HanlinMiniAppsCatalogView() })
+    public static var embeddedDoneTitle: String {
+        String(localized: "Done", bundle: HanlinLocalization.bundle)
+    }
+
+    public static func embeddedPackageManagement(onDismiss: @escaping () -> Void) -> AnyView {
+        HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
+        return AnyView(HanlinMiniAppsCatalogView().safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Spacer()
+                Button(hanlin: "Done", action: onDismiss)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("hanlin-miniapps-catalog-done")
+            }
+            .padding(.horizontal, 16)
+            .background(.bar)
+        })
     }
 
     public var body: some View {
