@@ -324,18 +324,24 @@ public extension HanlinMiniAppsLibrary {
     /// live transfer lock. Runtime preparation stays with the composition root.
     @MainActor
     init(services: HanlinMiniAppsServices) {
-        self.init(services: services,
-                  transferView: { AnyView(HanlinMiniAppTransferView(mode: .receive)) },
-                  isTransferringProductData: { HanlinScriptingPlatform.shared.isTransferringProductData })
+        self.init(services: services, navigationControl: nil)
     }
 
     /// Uses the original transfer screen and live lock for a native selection flow.
     @MainActor
     init(services: HanlinMiniAppsServices,
          onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)?) {
+        self.init(services: services, navigationControl: nil, onSelect: onSelect)
+    }
+
+    /// Supplies the presenting host's navigation action with the original transfer screen and live lock.
+    @MainActor
+    init(services: HanlinMiniAppsServices,
+         navigationControl: HanlinMiniAppsNavigationControl?,
+         onSelect: (@MainActor (HanlinMiniAppCatalogItem) async throws -> Void)? = nil) {
         self.init(services: services,
                   transferView: { AnyView(HanlinMiniAppTransferView(mode: .receive)) },
                   isTransferringProductData: { HanlinScriptingPlatform.shared.isTransferringProductData },
-                  onSelect: onSelect)
+                  navigationControl: navigationControl, onSelect: onSelect)
     }
 }
