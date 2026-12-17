@@ -104,7 +104,7 @@ public struct HanlinProviderKeyEditor<CredentialStorageNotice: View>: View {
 
     public var body: some View {
         Form {
-            providerIntroduction
+            providerHeader
             Section(header: Text("API Key", bundle: HanlinLocalization.bundle)) {
                 SecureField(String(localized: "请输入密钥", bundle: HanlinLocalization.bundle), text: $credential)
                 credentialStorageNotice
@@ -176,7 +176,7 @@ public struct HanlinProviderKeyEditor<CredentialStorageNotice: View>: View {
         }
     }
 
-    private var providerIntroduction: some View {
+    private var providerHeader: some View {
         Section {
             VStack(alignment: .center) {
                 Image(hanlinAsset: iconAssetName ?? "defaultIcon")
@@ -185,22 +185,15 @@ public struct HanlinProviderKeyEditor<CredentialStorageNotice: View>: View {
                     .frame(width: 50, height: 50)
                     .padding()
 
-                Text("设置 \(providerName) API密钥，以启用该厂商的模型", bundle: HanlinLocalization.bundle)
+                Text(providerName)
                     .font(HanlinTypography.footnote)
                     .multilineTextAlignment(.center)
 
-                if iconAssetName != nil {
-                    if let helpURL {
-                        Link(String(format: String(localized: "🔗 点此获取 %@ API密钥", bundle: HanlinLocalization.bundle), providerName), destination: helpURL)
-                            .font(HanlinTypography.footnote)
-                            .multilineTextAlignment(.center)
-                            .padding(.bottom)
-                    } else {
-                        Text("建议进入其开放平台获取API密钥", bundle: HanlinLocalization.bundle)
-                            .font(HanlinTypography.footnote)
-                            .multilineTextAlignment(.center)
-                            .padding(.bottom)
-                    }
+                if iconAssetName != nil, let helpURL {
+                    Link(String(format: String(localized: "🔗 点此获取 %@ API密钥", bundle: HanlinLocalization.bundle), providerName), destination: helpURL)
+                        .font(HanlinTypography.footnote)
+                        .multilineTextAlignment(.center)
+                        .padding(.bottom)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .center)

@@ -32,19 +32,12 @@ public struct HanlinAddCustomProviderForm<CredentialStorageNotice: View>: View {
     public var body: some View {
         Form {
             Section {
-                VStack(alignment: .center) {
-                    Image(hanlinAsset: "defaultIcon")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 50, height: 50)
-                        .padding()
-
-                    Text(String(localized: "添加自定义 API 供应商，使用兼容 OpenAI 格式的 API 服务", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                Image(hanlinAsset: "defaultIcon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 50, height: 50)
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .center)
             }
 
             Section(header: Text(String(localized: "供应商名称", bundle: HanlinLocalization.bundle))) {
@@ -75,12 +68,6 @@ public struct HanlinAddCustomProviderForm<CredentialStorageNotice: View>: View {
                     .font(HanlinTypography.caption)
                     .foregroundColor(.hanlinHLBluefont)
                 }
-            }
-
-            Section {
-                Text(String(localized: "💡 提示：此功能适用于兼容 OpenAI API 格式的服务，如 LocalAI、Ollama 等本地部署服务，或其他第三方 API 服务", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.footnote)
-                    .foregroundColor(.secondary)
             }
         }
         .navigationTitle(String(localized: "新增自定义供应商", bundle: HanlinLocalization.bundle))

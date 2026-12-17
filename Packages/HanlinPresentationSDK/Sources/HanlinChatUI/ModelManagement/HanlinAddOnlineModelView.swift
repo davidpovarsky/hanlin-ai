@@ -159,10 +159,6 @@ public struct HanlinAddOnlineModelView<ProbeSheet: View>: View {
                             }
                         }
                         .disabled(modelID.isEmpty || !hasSelectedProvider || isProbing)
-
-                        Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.secondary)
                     }
                     HanlinModelCapabilityFields(capabilities: $capabilities)
                 }

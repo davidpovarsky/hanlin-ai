@@ -125,9 +125,9 @@ public struct HanlinProviderModelManagementView<AddedRow: View>: View {
                 } else {
                     // 模型列表
                     List {
-                        Section(footer: Text(String(localized: "注意：自动模型能力探测中可能有一定的API费用消耗", bundle: HanlinLocalization.bundle))) {
+                        Section {
                             Toggle(String(localized: "自动模型能力探测", bundle: HanlinLocalization.bundle), isOn: $autoProbeCapabilities)
-                            .tint(hostSurface.accent ?? .hanlinHLBlue)
+                                .tint(hostSurface.accent ?? .hanlinHLBlue)
                         }
 
                         // 已添加的模型（支持折叠）

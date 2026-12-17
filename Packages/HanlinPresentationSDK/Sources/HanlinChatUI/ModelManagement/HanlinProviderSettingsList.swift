@@ -57,19 +57,12 @@ public struct HanlinProviderSettingsList: View {
     public var body: some View {
         List {
             Section {
-                VStack(alignment: .center) {
-                    Image(systemName: "key.2.on.ring")
-                        .font(HanlinTypography.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundColor(.hanlinHLBluefont)
-                        .padding()
-
-                    Text(String(localized: "点击名称或钥匙设置厂商密钥，并打开厂商开关以使用该厂商的模型", bundle: HanlinLocalization.bundle))
-                        .font(HanlinTypography.footnote)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom)
-                }
-                .frame(maxWidth: .infinity, alignment: .center)
+                Image(systemName: "key.2.on.ring")
+                    .font(HanlinTypography.largeTitle)
+                    .fontWeight(.bold)
+                    .foregroundColor(.hanlinHLBluefont)
+                    .padding()
+                    .frame(maxWidth: .infinity, alignment: .center)
             }
             ForEach(providers) { provider in
                 HStack {
