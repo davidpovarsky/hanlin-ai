@@ -20,10 +20,6 @@ struct MiniAppCardView: View {
         descriptor.name.preferredValue(forLocale: Locale.current.identifier)
     }
 
-    private var subtitle: String {
-        descriptor.summary.preferredValue(forLocale: Locale.current.identifier)
-    }
-
     private var accent: Color {
         Color(nativeAppHex: descriptor.appearance.accentHex?.replacingOccurrences(of: "#", with: "") ?? "5CB88A")
     }
@@ -57,17 +53,10 @@ struct MiniAppCardView: View {
 
                 Spacer(minLength: 8)
 
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title)
-                        .font(HanlinTypography.title3.weight(.semibold))
-                        .lineLimit(2)
-                        .truncationMode(.tail)
-                    Text(subtitle)
-                        .font(HanlinTypography.caption)
-                        .lineLimit(2)
-                        .truncationMode(.tail)
-                        .opacity(0.82)
-                }
+                Text(title)
+                    .font(HanlinTypography.title3.weight(.semibold))
+                    .lineLimit(2)
+                    .truncationMode(.tail)
             }
             .foregroundStyle(.white)
             .padding(18)
