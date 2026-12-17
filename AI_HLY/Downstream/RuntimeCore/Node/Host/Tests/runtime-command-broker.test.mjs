@@ -10,19 +10,35 @@ import {RuntimeCommandBroker} from '../runtime-command-broker.mjs';
 
 async function fixture(t) {
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'hanlin-command-broker-'));
-  t.after(()=>fs.rm(root,{recursive:true,force:true}));
   const jobs=new ExecutionJobs({root:path.join(root,'jobs'),workerURL:new URL('../execution-worker.mjs',import.meta.url)});
+  const executionIDs=new Set();
+  const start=body=>{
+    const executionID=randomUUID();
+    executionIDs.add(executionID);
+    return jobs.start({...body,executionID});
+  };
+  t.after(async()=>{
+    // A failed readiness or pipeline assertion can leave a real Worker waiting
+    // for a command receipt. Settle owned executions before removing journals.
+    await Promise.all([...executionIDs].map(async executionID=>{
+      await jobs.cancel(executionID);
+      for(const request of await jobs.commandRequests(executionID))
+        await jobs.failCommand(executionID,request.id,'Command broker test fixture finished.');
+      await jobs.wait(executionID);
+    }));
+    await fs.rm(root,{recursive:true,force:true});
+  },{timeout:10000});
   await jobs.initialize();
-  return {root,jobs};
+  return {root,jobs,start};
 }
 
 // Drives the same receipt boundary that Swift consumes, using real Node CLI
 // jobs. It is an actual Node-to-Node integration proof, not an ios_system/Python proof.
-async function runShell(jobs,root,script) {
+async function runShell({jobs,root,start},script) {
   const source=`import {executePortableShell} from ${JSON.stringify(new URL('../portable-shell.mjs',import.meta.url).href)};
     const status=await executePortableShell(${JSON.stringify(script)},[],{cwd:process.cwd(),environment:process.env});
     process.exitCode=status; export default status;`;
-  const started=await jobs.start({source,moduleKind:'esm',workspace:root});
+  const started=await start({source,moduleKind:'esm',workspace:root});
   const tasks=new Map();
   const deadline=performance.now()+15000;
   while(!['completed','failed','cancelled','interrupted'].includes(jobs.snapshot(started.executionID).state)) {
@@ -32,7 +48,7 @@ async function runShell(jobs,root,script) {
       tasks.set(request.id,(async()=>{
         assert.ok(request.command==='node'||request.engine==='node',JSON.stringify(request));
         const entryPoint=request.entryPoint??path.resolve(request.cwd,request.arguments[0]);
-        const child=await jobs.start({executionMode:'cli',entryPoint,workspace:request.cwd,moduleKind:'commonjs',
+        const child=await start({executionMode:'cli',entryPoint,workspace:request.cwd,moduleKind:'commonjs',
           arguments:request.entryPoint?request.arguments:request.arguments.slice(1),environment:request.environment,standardInputPath:request.standardInputPath});
         const completed=await jobs.wait(child.executionID);
         const result={exitCode:completed.result.exitCode,stdoutPath:completed.result.outputFiles.stdout.path,stderrPath:completed.result.outputFiles.stderr.path};
@@ -47,11 +63,12 @@ async function runShell(jobs,root,script) {
 }
 
 test('real parent Worker spools a >10MiB Unicode pipeline through actual CLI jobs without output loss',async t=>{
-  const {root,jobs}=await fixture(t);
+  const brokerFixture=await fixture(t);
+  const {root}=brokerFixture;
   const text='שלום 👨‍👩‍👧‍👦\n'.repeat(400000);
   await fs.writeFile(path.join(root,'produce.cjs'),`if(require.main!==module)throw Error('Not CLI main');process.stdout.write('שלום 👨‍👩‍👧‍👦\\n'.repeat(400000));`);
   await fs.writeFile(path.join(root,'copy.cjs'),`if(process.argv[2]!=='arg with spaces'||process.argv[3]!=='עברית')throw Error('argv');process.stdin.pipe(process.stdout);`);
-  const {job,commands}=await runShell(jobs,root,`node produce.cjs | node copy.cjs 'arg with spaces' עברית > 'complete output.txt'`);
+  const {job,commands}=await runShell(brokerFixture,`node produce.cjs | node copy.cjs 'arg with spaces' עברית > 'complete output.txt'`);
   assert.equal(job.state,'completed',JSON.stringify(job)); assert.equal(commands,2);
   const output=await fs.readFile(path.join(root,'complete output.txt'));
   assert.ok(output.length>10*1024*1024); assert.equal(output.toString(),text);
@@ -59,11 +76,12 @@ test('real parent Worker spools a >10MiB Unicode pipeline through actual CLI job
 });
 
 test('npm run uses actual pre/main/post CLI jobs, lifecycle environment and stops at real exit23',async t=>{
-  const {root,jobs}=await fixture(t);
+  const brokerFixture=await fixture(t);
+  const {root}=brokerFixture;
   const scripts={prebuild:'node phase.cjs pre',build:'node phase.cjs build',postbuild:'node phase.cjs post'};
   await fs.writeFile(path.join(root,'package.json'),JSON.stringify({name:'actual-npm-run',version:'1.2.3',scripts}));
   await fs.writeFile(path.join(root,'phase.cjs'),`const fs=require('node:fs');fs.appendFileSync('order.jsonl',JSON.stringify({args:process.argv.slice(2),event:process.env.npm_lifecycle_event,name:process.env.npm_package_name,cwd:process.cwd()})+'\\n');if(process.argv[2]==='fail')process.exitCode=23;`);
-  let actual=await runShell(jobs,root,'npm run build');
+  let actual=await runShell(brokerFixture,'npm run build');
   assert.equal(actual.job.state,'completed',JSON.stringify(actual.job)); assert.equal(actual.commands,3);
   let events=(await fs.readFile(path.join(root,'order.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
   assert.deepEqual(events.map(item=>[item.args,item.event,item.name,item.cwd]),[
@@ -71,7 +89,7 @@ test('npm run uses actual pre/main/post CLI jobs, lifecycle environment and stop
   scripts.build='node phase.cjs fail';
   await fs.writeFile(path.join(root,'package.json'),JSON.stringify({name:'actual-npm-run',version:'1.2.3',scripts}));
   await fs.writeFile(path.join(root,'order.jsonl'),'');
-  actual=await runShell(jobs,root,'npm run build');
+  actual=await runShell(brokerFixture,'npm run build');
   assert.equal(actual.job.state,'failed'); assert.equal(actual.job.result.exitCode,23); assert.equal(actual.commands,2);
   events=(await fs.readFile(path.join(root,'order.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
   assert.deepEqual(events.map(item=>item.args),[['pre'],['fail']]);
@@ -95,11 +113,11 @@ test('durable completion receipt is idempotent across lost/reordered acknowledge
 
 
 test('parent cancellation remains pending until the actual linked-command receipt arrives',async t=>{
-  const {root,jobs}=await fixture(t);
+  const {root,jobs,start}=await fixture(t);
   const source=`import {executePortableShell} from ${JSON.stringify(new URL('../portable-shell.mjs',import.meta.url).href)};await executePortableShell('node pending.cjs',[],{cwd:process.cwd(),environment:process.env});`;
-  const parent=await jobs.start({source,moduleKind:'esm',workspace:root});
-  let requests=[]; const deadline=performance.now()+5000;
-  while(!(requests=await jobs.commandRequests(parent.executionID)).length){assert.ok(performance.now()<deadline);await new Promise(resolve=>setTimeout(resolve,10));}
+  const parent=await start({source,moduleKind:'esm',workspace:root});
+  const requests=await jobs.waitForCommandRequests(AbortSignal.timeout(5000));
+  assert.ok(requests.length>0,'Actual linked command was not ready within 5 seconds.');
   await jobs.cancel(parent.executionID);
   assert.equal(jobs.snapshot(parent.executionID).cancellationRequested,true);
   assert.equal(jobs.snapshot(parent.executionID).state,'running');
@@ -114,8 +132,8 @@ test('parent cancellation remains pending until the actual linked-command receip
 });
 
 test('actual journal write failure returns a failed in-memory status and retains partial output',async t=>{
-  const {root,jobs}=await fixture(t);
-  const parent=await jobs.start({workspace:root,moduleKind:'esm',source:`import {existsSync} from 'node:fs';console.log('BEFORE_REAL_IO_FAILURE');while(!existsSync('release'))await new Promise(resolve=>setTimeout(resolve,10));console.log('AFTER_RELEASE');`});
+  const {root,jobs,start}=await fixture(t);
+  const parent=await start({workspace:root,moduleKind:'esm',source:`import {existsSync} from 'node:fs';console.log('BEFORE_REAL_IO_FAILURE');while(!existsSync('release'))await new Promise(resolve=>setTimeout(resolve,10));console.log('AFTER_RELEASE');`});
   const directory=path.join(root,'jobs',parent.executionID);
   const deadline=performance.now()+5000;
   while(jobs.snapshot(parent.executionID).stdoutBytes===0){
