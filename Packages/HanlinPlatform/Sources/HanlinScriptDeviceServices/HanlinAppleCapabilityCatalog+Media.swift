@@ -1,6 +1,11 @@
 import Foundation
 
 extension HanlinAppleCapabilityCatalog {
+    /// Keep the published JSON default exact across Foundation dictionary bridges.
+    public static var mediaProgressIntervalDefault: NSDecimalNumber {
+        NSDecimalNumber(mantissa: 1, exponent: -1, isNegative: false)
+    }
+
     static var mediaOperations: [HanlinAppleCapabilityDescriptor] {
         let decimal: [String: Any] = ["type": "string", "pattern": "^(0|-?[1-9][0-9]*)$",
             "description": "Canonical decimal Int64; strings preserve exact native coordinates through JavaScript."]
@@ -145,7 +150,7 @@ extension HanlinAppleCapabilityCatalog {
             "metadata": ["type": "array", "items": ["$ref": "#/$defs/HanlinMediaMetadataInput"]],
             "audioTimePitchAlgorithm": ["type": "string", "enum": ["spectral", "timeDomain", "varispeed"]],
             "audioTrackGroupHandling": ["type": "string", "enum": ["defaultHandling", "preserveAlternateTracks"]],
-            "progressIntervalSeconds": ["type": "number", "exclusiveMinimum": 0, "default": 0.1],
+            "progressIntervalSeconds": ["type": "number", "exclusiveMinimum": 0, "default": mediaProgressIntervalDefault],
             "includeEstimates": ["type": "boolean", "default": false],
             "outputMode": ["type": "string", "enum": ["file", "inline"], "default": "file",
                 "description": "File requires a new original-host destination, or exactly one typed frame destination per requested time. Inline explicitly returns encoded Data/base64."],

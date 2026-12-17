@@ -187,6 +187,21 @@ struct AppleNativeTool: NativeTool {
                         (required.isEmpty ? "" : "; requires " + required.joined(separator: ", ")))
                 }
             }
+            // JSONSerialization reads the catalog's exact decimal defaults back as
+            // binary64. Restore just these native declarations before the model
+            // schema is encoded, leaving the provider's exact comparison intact.
+            if kind == .media, var interval = properties["progressIntervalSeconds"] as? [String: Any] {
+                interval["default"] = HanlinAppleCapabilityCatalog.mediaProgressIntervalDefault
+                properties["progressIntervalSeconds"] = interval
+            }
+            if kind == .photos, var options = definitions["HanlinPhotosImageOptions"] as? [String: Any],
+               var fields = options["properties"] as? [String: Any],
+               var quality = fields["compressionQuality"] as? [String: Any] {
+                quality["default"] = HanlinAppleCapabilityCatalog.photosCompressionQualityDefault
+                fields["compressionQuality"] = quality
+                options["properties"] = fields
+                definitions["HanlinPhotosImageOptions"] = options
+            }
             if kind == .health { properties["query"] = Self.healthToolQuerySchema }
             var argumentSchema = NativeToolSchema.object(properties: properties)
             argumentSchema["description"] = operationNotes.joined(separator: "\n")
