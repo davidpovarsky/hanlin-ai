@@ -51,6 +51,11 @@ private struct HanlinNativeSidebarAction: UIViewRepresentable {
         let button = UIButton(type: .system)
         button.addTarget(context.coordinator, action: #selector(Coordinator.activate),
                          for: .primaryActionTriggered)
+        #if targetEnvironment(simulator)
+        if HanlinHistoryRevealReadback.isEnabled {
+            button.addSubview(HanlinHistoryFooterWindowReadback(identifier: identifier))
+        }
+        #endif
         return button
     }
 
@@ -94,6 +99,28 @@ private struct HanlinNativeSidebarAction: UIViewRepresentable {
         @objc func activate() { action() }
     }
 }
+
+#if targetEnvironment(simulator)
+private final class HanlinHistoryFooterWindowReadback: UIView {
+    private let identifier: String
+
+    init(identifier: String) {
+        self.identifier = identifier
+        super.init(frame: .zero)
+        isHidden = true
+        isUserInteractionEnabled = false
+        accessibilityElementsHidden = true
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        guard let window, let button = superview as? UIButton, button.window === window else { return }
+        HanlinHistoryRevealReadback.recordFooterAttachment(identifier: identifier)
+    }
+}
+#endif
 
 struct HanlinPersonalLibraryView: View {
     let onOpenProfile: () -> Void

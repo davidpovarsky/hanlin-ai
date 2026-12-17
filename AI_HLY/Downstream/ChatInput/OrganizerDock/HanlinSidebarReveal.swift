@@ -62,6 +62,13 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(enabled ? "hanlin-sidebar-reveal" : "hanlin-wide-workspace-surface")
+        #if targetEnvironment(simulator)
+        .onAppear {
+            if enabled && HanlinHistoryRevealReadback.isEnabled {
+                HanlinHistoryRevealReadback.recordArmed(isPresented: isPresented)
+            }
+        }
+        #endif
     }
 
     private func surface(insets: EdgeInsets, bottomInset: CGFloat) -> some View {
@@ -73,6 +80,10 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             let presented = enabled && isPresented
             let progress = enabled ? HanlinSidebarDragPolicy.progress(
                 isPresented: presented, translation: translation, width: sidebarWidth) : 0
+            #if targetEnvironment(simulator)
+            let readbackEnabled = enabled && HanlinHistoryRevealReadback.isEnabled
+            let viewportMinX = readbackEnabled ? geometry.frame(in: .global).minX : 0
+            #endif
 
             ZStack(alignment: physicalLeading) {
                 // Keep the conversation mounted, but detach the inactive native
@@ -115,6 +126,10 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 .clipShape(RoundedRectangle(cornerRadius: 20 * progress, style: .continuous))
                 .shadow(color: .black.opacity(reduceMotion ? 0 : 0.13 * progress),
                         radius: 18, x: -4 * direction)
+                #if targetEnvironment(simulator)
+                .modifier(HanlinHistoryRevealEdgeReadback(enabled: readbackEnabled, presented: presented,
+                    viewportMinX: viewportMinX, sidebarWidth: sidebarWidth, direction: direction))
+                #endif
                 .offset(x: direction * sidebarWidth * progress)
                 .zIndex(1)
                 // History owns interaction while the retained chat is shifted.
@@ -162,8 +177,15 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             .environment(\.layoutDirection, .leftToRight)
             // Mark the show/hide transaction on the retained container, so the
             // newly mounted History content can also drop the inherited spring.
-            .transaction(value: presented) {
-                $0[HanlinSidebarRevealTransactionKey.self] = true
+            .transaction(value: presented) { transaction in
+                transaction[HanlinSidebarRevealTransactionKey.self] = true
+                #if targetEnvironment(simulator)
+                if readbackEnabled && presented && HanlinHistoryRevealReadback.claimCompletion() {
+                    transaction.addAnimationCompletion(criteria: .removed) {
+                        Task { @MainActor in HanlinHistoryRevealReadback.recordCompletion() }
+                    }
+                }
+                #endif
             }
             .animation(settlingAnimation, value: isPresented)
             .onChange(of: geometry.size.width) { _, _ in resetTranslation() }
@@ -172,7 +194,12 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { resetTranslation() }
             }
-            .onChange(of: isPresented) { _, _ in translation = 0 }
+            .onChange(of: isPresented) { _, open in
+                #if targetEnvironment(simulator)
+                if readbackEnabled { HanlinHistoryRevealReadback.recordBinding(open) }
+                #endif
+                translation = 0
+            }
         }
         // The window owns the backdrop. Neither list scrolling nor the sidebar's
         // scale, translation and fade can uncover a different color at a corner.
@@ -213,6 +240,88 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
         withTransaction(transaction) { translation = 0 }
     }
 }
+
+#if targetEnvironment(simulator)
+private struct HanlinHistoryRevealEdgeReadback: ViewModifier {
+    let enabled: Bool
+    let presented: Bool
+    let viewportMinX: CGFloat
+    let sidebarWidth: CGFloat
+    let direction: CGFloat
+
+    func body(content: Content) -> some View {
+        if enabled {
+            // The observer sits inside the animated offset to include it in the conversion.
+            content.onGeometryChange(for: CGFloat.self) { foreground in
+                direction * (foreground.frame(in: .global).minX - viewportMinX) / sidebarWidth
+            } action: { measuredProgress in
+                if presented { HanlinHistoryRevealReadback.recordProgress(measuredProgress) }
+            }
+        } else {
+            content
+        }
+    }
+}
+
+/// One bounded readback per AX5 iPhone fixture launch.
+@MainActor
+enum HanlinHistoryRevealReadback {
+    static let isEnabled = {
+        let process = ProcessInfo.processInfo
+        return UIDevice.current.userInterfaceIdiom == .phone
+            && process.environment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] == "1"
+            && zip(process.arguments, process.arguments.dropFirst()).contains { argument, value in
+                argument == "-UIPreferredContentSizeCategoryName"
+                    && value == "UICTContentSizeCategoryAccessibilityXXXL"
+            }
+    }()
+
+    private static var emitted: Set<String> = []
+    private static var completionClaimed = false
+    private static var latestProgress: CGFloat?
+
+    static func recordArmed(isPresented: Bool) {
+        publish("armed", "presented=\(isPresented)")
+    }
+
+    static func recordBinding(_ open: Bool) {
+        if open {
+            publish("binding-opened")
+        } else if emitted.contains("binding-opened") {
+            publish("binding-closed")
+        }
+    }
+
+    static func recordProgress(_ measuredProgress: CGFloat) {
+        guard measuredProgress.isFinite, measuredProgress > 0.005,
+              !emitted.contains("binding-closed") else { return }
+        latestProgress = measuredProgress
+        let detail = String(format: "progress=%.3f", Double(measuredProgress))
+        publish("first-edge", detail)
+        if abs(measuredProgress - 1) < 0.005 { publish("target-edge", detail) }
+    }
+
+    static func claimCompletion() -> Bool {
+        guard !completionClaimed else { return false }
+        completionClaimed = true
+        return true
+    }
+
+    static func recordCompletion() {
+        let value = latestProgress.map { String(format: "%.3f", Double($0)) } ?? "unobserved"
+        publish("transaction-complete", "latestMeasuredProgress=\(value)")
+    }
+
+    static func recordFooterAttachment(identifier: String) {
+        publish("attached-\(identifier)")
+    }
+
+    private static func publish(_ event: String, _ detail: String = "") {
+        guard emitted.insert(event).inserted else { return }
+        NSLog("HANLIN_HISTORY_REVEAL_READBACK %@ %@", event, detail)
+    }
+}
+#endif
 
 /// Only the explicitly owned foreground host participates in native split
 /// chrome reconciliation. History's separate host is never searched or adopted.
