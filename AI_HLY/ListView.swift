@@ -18,11 +18,10 @@ final class HanlinWorkspaceChatMount {
               bridge.expectedActiveSessionID == id else { throw HanlinHostError.staleContext }
         self.record = record
         // Preserve the original unmanaged host. Never infer a different application or scene.
-        guard let context = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
+        guard let sceneID, let context = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
             lifetime = nil
             return
         }
-        guard let sceneID else { throw HanlinHostError.staleContext }
         let validateRecord: @MainActor () throws -> Void = {
             guard record.modelContext === modelContext, !record.isDeleted,
                   record.id == id, history?.migratedConversationIDs.contains(id) != true,
@@ -56,6 +55,50 @@ final class HanlinWorkspaceChatMount {
     }
 
     isolated deinit { retire() }
+}
+
+/// Only the original row must wait for its captured writer. A different chat
+/// can mount immediately while the previous lifetime finishes its terminal save.
+@MainActor @Observable
+final class HanlinWorkspaceChatSelection {
+    private(set) var current: HanlinWorkspaceChatMount?
+    private(set) var waiting: ChatRecords?
+    @ObservationIgnored private var drains: [ObjectIdentifier: Task<Void, any Error>] = [:]
+
+    func leave() {
+        waiting = nil
+        guard let mount = current else { return }
+        current = nil
+        guard let drain = mount.retire() else { return }
+        let key = ObjectIdentifier(mount.record)
+        drains[key] = drain
+        Task { @MainActor [weak self] in
+            _ = await drain.result
+            guard let self, drains[key] == drain else { return }
+            drains[key] = nil
+        }
+    }
+
+    func select(_ record: ChatRecords, modelContext: ModelContext, sceneID: UUID?,
+                bridge: HanlinActiveComposerSessionBridge, history: HanlinSharedHistoryCoordinator?) throws {
+        guard current == nil else { return }
+        if drains[ObjectIdentifier(record)] != nil {
+            if waiting !== record { waiting = record }
+            return
+        }
+        waiting = nil
+        current = try HanlinWorkspaceChatMount(record: record, modelContext: modelContext,
+            sceneID: sceneID, bridge: bridge, history: history)
+    }
+
+    func finishWaiting(for record: ChatRecords) async -> Bool {
+        let key = ObjectIdentifier(record)
+        if let drain = drains[key] {
+            _ = await drain.result
+            if drains[key] == drain { drains[key] = nil }
+        }
+        return !Task.isCancelled && waiting === record
+    }
 }
 
 struct ListView: View {
@@ -112,7 +155,7 @@ struct ListView: View {
     @State private var editingTitle: String = "title"
     
     @Environment(\.hanlinAIExecutionSceneID) private var executionSceneID
-    @State private var displayedChat: HanlinWorkspaceChatMount?
+    @State private var chatSelection = HanlinWorkspaceChatSelection()
     @State private var compactWorkspacePath: [HanlinCompactWorkspaceRoute] = []
     @State private var sessionBridge: HanlinActiveComposerSessionBridge
     @State private var navigationEpoch = UUID()
@@ -232,8 +275,7 @@ struct ListView: View {
 
     private func setWorkspacePath(_ proposed: [HanlinCompactWorkspaceRoute]) {
         if compactWorkspacePath.last != proposed.last {
-            displayedChat?.retire()
-            displayedChat = nil
+            chatSelection.leave()
         }
         if compactWorkspacePath != proposed { compactWorkspacePath = proposed }
         // These are the existing sidebar projections, not a second router.
@@ -255,9 +297,9 @@ struct ListView: View {
         if sessionBridge.expectedActiveSessionID != selectedID {
             sessionBridge.expectedActiveSessionID = selectedID
         }
-        if let record, displayedChat == nil {
+        if let record, chatSelection.current == nil {
             do {
-                displayedChat = try HanlinWorkspaceChatMount(record: record, modelContext: modelContext,
+                try chatSelection.select(record, modelContext: modelContext,
                     sceneID: executionSceneID, bridge: sessionBridge, history: sharedHistory)
             } catch { conversationUnavailable = true }
         }
@@ -393,7 +435,8 @@ struct ListView: View {
         // the same structural position when the window changes width.
         HanlinCompactChatWorkspace(
             chatRecords: visibleLegacyChatRecords,
-            displayedChat: displayedChat,
+            displayedChat: chatSelection.current,
+            waitingChatID: chatSelection.waiting?.id,
             allModels: allModels,
             path: workspacePath,
             searchText: $searchText,
@@ -632,6 +675,13 @@ struct ListView: View {
         }
         .onChange(of: sharedHistoryRoute) { _, route in
             persistSharedHistoryNavigation(route)
+        }
+        .task(id: chatSelection.waiting.map(ObjectIdentifier.init)) {
+            guard let record = chatSelection.waiting, let id = record.id,
+                  await chatSelection.finishWaiting(for: record),
+                  compactWorkspacePath.last == .chat(id), selectedChatRecord === record else { return }
+            // Re-resolve the live route and all original guards after suspension.
+            setWorkspacePath(compactWorkspacePath)
         }
         .onChange(of: compactWorkspacePath) { _, path in
             // Direct original removals (deleted/migrated rows) also update the

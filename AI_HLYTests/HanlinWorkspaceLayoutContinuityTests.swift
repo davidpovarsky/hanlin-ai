@@ -66,14 +66,23 @@ struct HanlinWorkspaceLayoutContinuityTests {
         let application = try #require(HanlinApplicationContextRegistry.soleContext())
         let context = application.modelContainer.mainContext
         let record = ChatRecords(id: UUID(), name: "Workspace mount", type: "chat")
+        let other = ChatRecords(id: UUID(), name: "Independent workspace chat", type: "chat")
         context.insert(record)
+        context.insert(other)
         try context.save()
-        defer { context.delete(record); try? context.save() }
+        defer { context.delete(record); context.delete(other); try? context.save() }
         let id = try #require(record.id)
+        let otherID = try #require(other.id)
         let layout = HanlinWorkspaceLayoutMount(language: .english)
         layout.bridge.expectedActiveSessionID = id
-        let mount = try HanlinWorkspaceChatMount(record: record, modelContext: context,
-            sceneID: layout.sceneID, bridge: layout.bridge, history: nil)
+        let selection = HanlinWorkspaceChatSelection()
+        func select(_ row: ChatRecords) throws {
+            layout.bridge.expectedActiveSessionID = row.id
+            try selection.select(row, modelContext: context, sceneID: layout.sceneID,
+                bridge: layout.bridge, history: nil)
+        }
+        try select(record)
+        let mount = try #require(selection.current)
         let lifetime = try #require(mount.lifetime)
         #expect(lifetime.executionSceneID == layout.sceneID)
         #expect(!lifetime.isBound)
@@ -97,18 +106,53 @@ struct HanlinWorkspaceLayoutContinuityTests {
                 }
                 // Retire from a tracked callback. Joining inside it would deadlock or fail.
                 let drain = try await HanlinConversationLifetime.withOriginalOperation(lifetime: lifetime) {
+                    selection.leave()
                     let task = try #require(mount.retire())
                     #expect(lifetime.isInvalidated)
                     #expect(layout.bridge.activeEndpoint == nil)
-                    layout.bridge.expectedActiveSessionID = nil
+                    try select(other)
+                    #expect(selection.current?.lifetime?.conversationID == otherID)
+                    selection.leave()
+                    try select(record)
+                    // The original tracked operation is still inside A's drain.
+                    #expect(selection.current == nil)
+                    #expect(selection.waiting === record)
                     return task
                 }
+                let ready = await selection.finishWaiting(for: record)
+                try #require(ready)
                 try await drain.value
+                try select(record)
+                let reopened = try #require(selection.current?.lifetime)
+                #expect(reopened !== lifetime)
+                try reopened.validateSource()
+                selection.leave()
+                try await reopened.invalidateAndDrain()
                 #expect(record.messages?.isEmpty ?? true)
             }
         } catch {
             try? await mount.retire()?.value
             throw error
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func embeddedWorkspaceWithoutSceneUsesOriginalChat() async throws {
+        let application = try #require(HanlinApplicationContextRegistry.soleContext())
+        let context = application.modelContainer.mainContext
+        let record = ChatRecords(id: UUID(), name: "Embedded workspace chat", type: "chat")
+        context.insert(record)
+        try context.save()
+        defer { context.delete(record); try? context.save() }
+        let id = try #require(record.id)
+        let bridge = HanlinActiveComposerSessionBridge()
+        let content = ListView(requestedSelection: .constant(.init(conversationID: id)), sessionBridge: bridge)
+            .hanlinApplicationContext(application)
+            .environment(\.hanlinAIExecutionSceneID, nil)
+        try await withHost(content) { _ in
+            try await eventually { bridge.activeEndpoint?.chatRecord === record }
+            #expect(bridge.expectedActiveSessionID == id)
+            #expect(record.messages?.isEmpty ?? true)
         }
     }
 

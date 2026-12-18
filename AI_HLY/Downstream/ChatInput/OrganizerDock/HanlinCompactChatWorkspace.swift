@@ -69,6 +69,7 @@ enum HanlinCompactWorkspaceRoute: Hashable, Sendable {
 struct HanlinCompactChatWorkspace: View {
     let chatRecords: [ChatRecords]
     let displayedChat: HanlinWorkspaceChatMount?
+    let waitingChatID: UUID?
     let allModels: [AllModels]
     @Binding var path: [HanlinCompactWorkspaceRoute]
     @Binding var searchText: String
@@ -578,7 +579,9 @@ struct HanlinCompactChatWorkspace: View {
             }
 
         case .chat(let id):
-            if let displayedChat, let record = chatRecords.first(where: { $0.id == id }),
+            if waitingChatID == id {
+                ProgressView()
+            } else if let displayedChat, let record = chatRecords.first(where: { $0.id == id }),
                displayedChat.record === record {
                 ChatViewWrapper(
                     chatRecord: record,
