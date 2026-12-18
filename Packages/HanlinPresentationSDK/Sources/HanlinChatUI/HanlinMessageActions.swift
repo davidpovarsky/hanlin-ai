@@ -48,6 +48,7 @@ public struct HanlinMessageActionState: Equatable, Sendable {
 public struct HanlinMessageActions {
     public var copy: (() -> Void)?
     public var select: (() -> Void)?
+    public var fork: (() -> Void)?
     public var quote: (() -> Void)?
     public var speech: (() -> Void)?
     public var translate: (() -> Void)?
@@ -68,10 +69,15 @@ public struct HanlinMessageActions {
         self.retry = retry; self.continueResponse = continueResponse; self.quote = quote
     }
 
+    public var forkAction: HanlinMessageAction? {
+        action("fork", "Branch into new chat", "arrow.triangle.branch", fork)
+    }
+
     public var userMenu: [HanlinMessageAction] {
         [
             action("copy", "复制内容", "square.on.square", copy),
             action("select", "选择文本", "text.redaction", select),
+            forkAction,
             action("knowledge", "存为知识", "backpack", saveKnowledge),
             action("delete", "删除消息", "trash", delete)
         ].compactMap { $0 }
@@ -90,6 +96,7 @@ public struct HanlinMessageActions {
                    "character.bubble", translate, enabled: !state.isTranslating),
             action("save-personal", "Save for myself", "bookmark",
                    savePersonal, enabled: state.canSavePersonal),
+            forkAction,
             action("knowledge", "存为知识", "backpack", saveKnowledge),
             action("delete", "删除消息", "trash", delete, role: .destructive)
         ].compactMap { $0 }

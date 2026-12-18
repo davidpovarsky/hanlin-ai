@@ -5,6 +5,10 @@ import SwiftData
 import UIKit
 import HanlinHostContracts
 
+extension EnvironmentValues {
+    @Entry var openConversationFork: (@MainActor (HanlinConversationLifetime, ChatRecords, UUID) throws -> Void)? = nil
+}
+
 /// Owned by the selected route, independent of the detail's width or visibility.
 @MainActor
 final class HanlinWorkspaceChatMount {
@@ -627,6 +631,24 @@ struct ListView: View {
             navigationEpoch = UUID()
             sessionBridge.cancelNavigationPreparation()
         }
+        .environment(\.openConversationFork, { lifetime, target, targetID in
+            let validate: @MainActor () throws -> Void = {
+                guard chatSelection.current?.lifetime === lifetime,
+                      executionSceneID == lifetime.executionSceneID,
+                      sessionBridge.activeEndpoint?.ownsDisplayedLifetime?(lifetime) == true,
+                      !sessionBridge.isTemporaryChat(lifetime.conversationID),
+                      target.id == targetID, !target.isDeleted else { throw HanlinHostError.staleContext }
+                try lifetime.validateMountedSource()
+                try requireDestination(target)
+            }
+            guard sessionBridge.navigationPreparationID == nil,
+                  sessionBridge.navigationFailure == nil else { throw HanlinComposerInputCommitError.busy }
+            try validate()
+            navigate(preservingChat: targetID, validating: validate) {
+                try validate()
+                selectWorkspaceConversation(target)
+            }
+        })
         .environment(\.chatSourceDestination, savedSourceDestination)
         .environment(\.chatOpenSavedSource, { record, destination in
             navigate(preservingChat: destination.chatRecordID, validating: { try requireDestination(record) }) {
