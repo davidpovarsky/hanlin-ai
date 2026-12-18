@@ -24,7 +24,7 @@ public enum AgentActivityVisibilityPolicy {
     }
 
     public static func hidesRoutineMemory(_ step: AgentActivityStep) -> Bool {
-        (step.kind == .toolCall || step.kind == .toolExecution)
+        (step.kind == .toolCall || step.isExecutionLifecycleStep)
             && (step.status == .running || step.status == .completed)
             && step.errorDescription == nil
             && isBuiltInMemory(step.subtitle ?? "", profile: step.presentationProfile)
