@@ -2034,6 +2034,12 @@ struct ChatBubbleView: View {
     private typealias ToggleButton = HanlinChatUI.HanlinActivityToggleButton
 
     @ViewBuilder
+    // When the text bubble owns the message menu, keep attachment menus unchanged.
+    private var attachmentForkAction: HanlinMessageAction? {
+        guard role == "user", text.isEmpty, !temporaryRecord, onFork != nil else { return nil }
+        return originalMessageActions.forkAction
+    }
+
     private func chatBubbleImage() -> some View {
         sharedImageAttachments(isAssistant: false)
     }
@@ -2048,7 +2054,8 @@ struct ChatBubbleView: View {
                 selectedImage = image
                 isImageViewerPresented = true
             }, copyImage: { UIPasteboard.general.image = $0 },
-            saveImage: { UIImageWriteToSavedPhotosAlbum($0, nil, nil, nil) })
+            saveImage: { UIImageWriteToSavedPhotosAlbum($0, nil, nil, nil) },
+            forkAction: attachmentForkAction)
             .sheet(isPresented: $isImageViewerPresented) {
                 if let image = selectedImage {
                     ImageViewer(image: image, isPresented: $isImageViewerPresented)
@@ -2099,7 +2106,8 @@ struct ChatBubbleView: View {
     
     @ViewBuilder
     private func chatBubbleDocument(for documents: [URL]?) -> some View {
-        HanlinMessageDocumentAttachments(documents: documents ?? [], temporaryRecord: temporaryRecord) {
+        HanlinMessageDocumentAttachments(documents: documents ?? [], temporaryRecord: temporaryRecord,
+            forkAction: attachmentForkAction) {
             showDocumentContent = true
         }
         .sheet(isPresented: $showDocumentContent) {
