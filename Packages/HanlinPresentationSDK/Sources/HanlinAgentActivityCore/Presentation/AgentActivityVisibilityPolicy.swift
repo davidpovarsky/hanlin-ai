@@ -8,7 +8,10 @@ public enum AgentActivityVisibilityPolicy {
     ]
 
     public static func isInternalTool(_ name: String, profile: ToolPresentationProfile? = nil) -> Bool {
-        internalToolNames.contains(name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
+        if let profile, name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "read_tool_result" {
+            return name == "read_tool_result" && profile.identity == "hanlin.meta.read_tool_result"
+        }
+        return internalToolNames.contains(name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
             || isBuiltInMemory(name, profile: profile)
     }
 
@@ -28,6 +31,52 @@ public enum AgentActivityVisibilityPolicy {
             && (step.status == .running || step.status == .completed)
             && step.errorDescription == nil
             && isBuiltInMemory(step.subtitle ?? "", profile: step.presentationProfile)
+    }
+
+    // Old snapshots have no producer receipt. Keep their existing display
+    // boundary without treating a registry fallback as trusted provenance.
+    enum ResultReader { case builtIn, historical, external }
+
+    static func resultReader(_ step: AgentActivityStep) -> ResultReader? {
+        guard step.kind == .toolCall || step.isExecutionLifecycleStep,
+              let name = step.subtitle,
+              name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "read_tool_result"
+        else { return nil }
+        guard name == "read_tool_result" else { return .external }
+        switch step.presentationProfile?.identity {
+        case "hanlin.meta.read_tool_result": return .builtIn
+        case nil, "", "semantic.read_tool_result", "generic.read_tool_result",
+             "legacy.read_tool_result": return .historical
+        default: return .external
+        }
+    }
+
+    public static func showsInvocation(_ step: AgentActivityStep) -> Bool {
+        guard step.externalID?.isEmpty == false, !hidesRoutineMemory(step) else { return false }
+        switch resultReader(step) {
+        case .builtIn:
+            return step.status == .pending || step.status == .failed || step.status == .cancelled
+                || step.errorDescription != nil
+        case .historical: return false
+        case .external: return true
+        case nil:
+            return showsInvocation(kind: step.kind.rawValue, toolName: step.subtitle, hasIdentity: true)
+        }
+    }
+
+    // Only the presentation copy is reduced. Even a failed receipt can carry
+    // model-only arguments, slices or references in the original run.
+    static func displayStep(_ step: AgentActivityStep, hasApproval: Bool = false) -> AgentActivityStep? {
+        guard let reader = resultReader(step), reader != .external else { return step }
+        guard showsInvocation(step) || (hasApproval && step.kind == .toolCall) else { return nil }
+        let profile = ToolPresentationProfile.generic(toolName: "read_tool_result")
+        let failed = step.status == .failed || step.errorDescription != nil
+        return AgentActivityStep(id: step.id, externalID: step.externalID, sequence: step.sequence,
+            kind: step.kind, presentationProfile: step.presentationProfile,
+            title: failed ? profile.activity.failedTitle : profile.activity.runningTitle,
+            subtitle: step.subtitle, status: failed ? .failed : step.status,
+            startedAt: step.startedAt, completedAt: step.completedAt,
+            errorDescription: failed ? profile.activity.failedTitle : nil)
     }
 
     public static func showsActivity(kind: String, toolName: String?, hasIdentity: Bool) -> Bool {

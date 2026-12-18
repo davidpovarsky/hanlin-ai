@@ -2,7 +2,6 @@ import Foundation
 
 public enum AgentActivityCompositionPolicy {
     public static func isVisibleActivity(_ step: AgentActivityStep) -> Bool {
-        if AgentActivityVisibilityPolicy.hidesRoutineMemory(step) { return false }
         if step.kind == .progress || step.kind == .planning {
             return AgentActivityTitleBuilder.semanticSummary(for: step) != nil
         }
@@ -11,9 +10,8 @@ public enum AgentActivityCompositionPolicy {
         // for thinking that was never a tool invocation.
         if step.kind == .reasoning,
            AgentActivityTitleBuilder.semanticSummary(for: step) != nil { return true }
-        return AgentActivityVisibilityPolicy.showsActivity(kind: step.kind.rawValue,
-            toolName: step.subtitle,
-            hasIdentity: step.externalID?.isEmpty == false)
+        if step.kind == .reasoning { return step.externalID?.isEmpty == false }
+        return AgentActivityVisibilityPolicy.showsInvocation(step)
     }
 
     private static let transportPhrases = [

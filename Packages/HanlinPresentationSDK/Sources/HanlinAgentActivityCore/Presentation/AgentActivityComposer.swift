@@ -89,9 +89,18 @@ public enum AgentActivityComposer {
   }
 
   public static func compose(_ run: AgentRun) -> AgentDisplayTimeline {
+    let approvals = Dictionary(run.approvals.map { ($0.callID, $0) },
+      uniquingKeysWith: { _, latest in latest })
     let meaningful = run.steps
       .sorted { $0.sequence < $1.sequence }
-      .filter(AgentActivityCompositionPolicy.isVisibleActivity)
+      .compactMap { step -> AgentActivityStep? in
+        if AgentActivityVisibilityPolicy.resultReader(step) != nil {
+          let disposition = step.toolCallID.flatMap { approvals[$0]?.disposition }
+          let hasApproval = disposition == .awaiting || disposition == .providerRequired || disposition == .notApproved
+          return AgentActivityVisibilityPolicy.displayStep(step, hasApproval: hasApproval)
+        }
+        return AgentActivityCompositionPolicy.isVisibleActivity(step) ? step : nil
+      }
 
     var groups: [[AgentActivityStep]] = []
     var identities: [String] = []
@@ -126,8 +135,6 @@ public enum AgentActivityComposer {
       }
     }
 
-    let approvals = Dictionary(run.approvals.map { ($0.callID, $0) },
-      uniquingKeysWith: { _, latest in latest })
     var activities = groups.enumerated().compactMap { index, steps in
       makeActivity(steps, identity: identities[index], approval: approvals[identities[index]])
     }
