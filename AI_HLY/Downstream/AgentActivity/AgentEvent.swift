@@ -99,6 +99,7 @@ struct AgentToolExecution: Sendable {
   var callID: String
   var name: String
   var startedAt: Date
+  var presentationProfile: ToolPresentationProfile? = nil
 }
 struct AgentToolResult: @unchecked Sendable {
   var modelText: String
