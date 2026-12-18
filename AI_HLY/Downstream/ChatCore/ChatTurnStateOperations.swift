@@ -149,7 +149,9 @@ enum ChatTurnStateOperations {
     }
 
     private static func retryRange(targetMessage: ChatMessages, messages: [ChatMessages]) -> Range<Int>? {
-        guard let tempIndex = messages.lastIndex(where: { $0.id == targetMessage.id }) else { return nil }
+        guard targetMessage.forkDisplayOnly != true,
+              let tempIndex = messages.lastIndex(where: { $0.id == targetMessage.id }),
+              messages[tempIndex].forkDisplayOnly != true else { return nil }
         var groupStart = tempIndex
         while groupStart > 0 {
             guard let previous = messages[safe: groupStart - 1] else { break }

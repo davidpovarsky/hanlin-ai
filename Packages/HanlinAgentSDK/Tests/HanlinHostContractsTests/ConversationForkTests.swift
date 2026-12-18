@@ -116,6 +116,53 @@ import Testing
         }
     }
 
+    @Test(arguments: ["search", "error", "information"])
+    func displayPrefixSurvivesReopenWithoutExecutableFields(_ role: String) throws {
+        let encoder = JSONEncoder(), decoder = JSONDecoder()
+        let date = Date(timeIntervalSince1970: 12345)
+        let text = "ראיה 🧪 " + role
+        let engine: String? = role == "search" ? "provider-name" : nil
+        let media = "application/vnd.hanlin.legacy-message+json;version=1"
+        var fields = try ["role": encoder.encode(role), "text": encoder.encode(text),
+            "timestamp": encoder.encode(date), "reasoning": encoder.encode(""),
+            "searchEngine": encoder.encode(engine), "agentRunJSON": encoder.encode("never copy"),
+            "capabilityAttachments": encoder.encode("never copy")]
+        var rows = history
+        let id = UUID()
+        func original() throws -> HanlinSharedConversationMessage {
+            .init(id: id, namespace: scope, role: .system, createdAt: date, text: text,
+                legacyPayload: try encoder.encode(fields), legacyMediaType: media)
+        }
+        rows[0] = try original()
+        #expect(throws: HanlinConversationForkError.invalidUserMessage) {
+            try request(message: id).prepare(in: scope, source: source, history: rows)
+        }
+        for _ in 0..<2 {
+            let plan = try request().prepare(in: scope, source: source, history: rows)
+            let copied = try decoder.decode(HanlinSharedConversationMessage.self, from: encoder.encode(plan.messages[0]))
+            #expect(copied.id != rows[0].id && copied.text.utf8.elementsEqual(text.utf8))
+            #expect(copied.role == .system && copied.legacyMediaType == media && copied.executionReferences.isEmpty)
+            let bytes = try #require(copied.legacyPayload)
+            let result = try decoder.decode([String: Data].self, from: bytes)
+            #expect(Set(result.keys) == ["role", "text", "reasoning", "timestamp", "searchEngine", "forkDisplayOnly"])
+            #expect(try decoder.decode(Bool.self, from: #require(result["forkDisplayOnly"])))
+            #expect(try decoder.decode(String.self, from: #require(result["role"])) == role)
+            #expect(try decoder.decode(String?.self, from: #require(result["searchEngine"])) == engine)
+            rows[0] = copied
+        }
+        var forged = rows
+        forged[1] = .init(id: anchor, namespace: scope, role: .user, createdAt: date, text: text,
+            legacyPayload: rows[0].legacyPayload, legacyMediaType: media)
+        #expect(throws: HanlinConversationForkError.invalidHistory) {
+            try request().prepare(in: scope, source: source, history: forged)
+        }
+        fields["text"] = try encoder.encode("mismatch")
+        rows[0] = try original()
+        #expect(throws: HanlinConversationForkError.invalidHistory) {
+            try request().prepare(in: scope, source: source, history: rows)
+        }
+    }
+
     @Test func rejectStalePartialAmbiguousOrForeignInput() throws {
         let rows = history
         #expect(throws: HanlinConversationForkError.staleSource) {

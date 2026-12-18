@@ -151,6 +151,8 @@ class ChatMessages {
     var toolContent: String? = nil
     var toolName: String? = nil
     var toolContentExpanded: Bool? = false
+    /// Nil for existing and live rows. Only an inert prefix copy gets this marker.
+    var forkDisplayOnly: Bool? = nil
     var forkDocumentsData: Data? = nil
     var documents: [String]? = nil
     var document_text: String? = nil

@@ -461,6 +461,8 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
         let id, group: UUID
         let timestamp: Date
         let role, text, reasoning, tool, documentText: String?
+        let searchEngine: String?
+        let forkDisplayOnly: Bool?
         let images, audio, owned: Data?
         let documents: [String]?
     }
@@ -482,7 +484,8 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
             guard row.record === source else { throw HanlinHostError.invalidRecord }
             hash.update(data: try encoder.encode(RevisionRow(id: row.id, group: row.groupID,
                 timestamp: row.timestamp, role: row.role, text: row.text, reasoning: row.reasoning,
-                tool: row.toolContent, documentText: row.document_text, images: row.images,
+                tool: row.toolContent, documentText: row.document_text,
+                searchEngine: row.searchEngine, forkDisplayOnly: row.forkDisplayOnly, images: row.images,
                 audio: row.audioData, owned: row.forkDocumentsData, documents: row.documents)))
         }
         let revision = hash.finalize().prefix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
@@ -548,11 +551,12 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
             title: source.name ?? "", createdAt: rows.first?.timestamp ?? source.lastEdited,
             updatedAt: source.lastEdited, revision: revision, messageCount: prefix.count, memberships: [])
         let messages = try prefix.map { row -> HanlinSharedConversationMessage in
-            guard let role = HanlinSharedMessageRole(rawValue: row.role ?? "") else {
-                throw HanlinHostError.invalidRecord
-            }
+            let display = HanlinConversationForkRequest.isDisplayRole(row.role)
+            guard row.forkDisplayOnly != true || display,
+                  let role = display ? .system : HanlinSharedMessageRole(rawValue: row.role ?? "")
+            else { throw HanlinHostError.invalidRecord }
             return .init(id: row.id, namespace: scope, role: role, createdAt: row.timestamp,
-                text: row.text ?? row.toolContent ?? "", reasoning: row.reasoning ?? "")
+                text: row.text ?? (display ? "" : row.toolContent ?? ""), reasoning: row.reasoning ?? "")
         }
         let plan = try request.prepare(in: scope, source: summary, history: messages,
             resolveTargetNamespace: { try configuration.namespace(conversationID: $0, temporary: false) })
@@ -563,10 +567,14 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
             try Task.checkCancellation()
             let group = groups[row.groupID] ?? UUID()
             groups[row.groupID] = group
-            let clone = ChatMessages(id: projection.id, role: projection.role.rawValue, text: projection.text,
+            let display = HanlinConversationForkRequest.isDisplayRole(row.role)
+            let clone = ChatMessages(id: projection.id, role: display ? row.role : projection.role.rawValue,
+                text: display ? row.text : projection.text,
                 images_text: row.images_text, reasoning: projection.reasoning, document_text: row.document_text,
+                searchEngine: display ? row.searchEngine : nil,
                 modelName: row.modelName, modelDisplayName: row.modelDisplayName, groupID: group,
                 timestamp: row.timestamp)
+            if display { clone.forkDisplayOnly = true }
             try clone.copyForkMedia(from: row, readDocument: readDocument)
             copied.append(clone)
         }

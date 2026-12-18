@@ -2,6 +2,12 @@ import Foundation
 
 /// Fork through the selected user, assistant or tool message (inclusive). No UI-supplied transcript or target ID.
 public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
+    /// Legacy presentation rows have no execution role. Their shared carrier is
+    /// the exporter's existing system envelope, never a selectable boundary.
+    public static func isDisplayRole(_ role: String?) -> Bool {
+        role == "search" || role == "error" || role == "information"
+    }
+
     public let namespace: HanlinConversationNamespace
     public let sourceID: UUID
     public let sourceRevision: UInt64
@@ -84,7 +90,8 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
         let targetID = UUID()
         let targetNamespace = try destination(targetID)
         var ownership: [UUID: UUID] = [:]
-        let messages = prefix.map { message in
+        let messages = try prefix.map { message in
+            let display = try Self.displayPayload(for: message)
             let attachments = message.attachments.map { original in
                 let id = UUID()
                 ownership[id] = original.id
@@ -95,10 +102,51 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
             // legacy state, model attempts, pending calls, grants or run records.
             return HanlinSharedConversationMessage(id: UUID(), namespace: targetNamespace, role: message.role,
                 createdAt: message.createdAt, text: message.text, reasoning: message.reasoning,
-                model: message.model, attachments: attachments, citations: message.citations)
+                model: message.model, attachments: attachments, citations: message.citations,
+                legacyPayload: display, legacyMediaType: display == nil ? nil : message.legacyMediaType)
         }
         return HanlinConversationForkPlan(receipt: .init(request: self, targetID: targetID), targetNamespace: targetNamespace,
             messages: messages, sourceAttachmentByTargetID: ownership)
+    }
+
+    /// Rebuild only allowlisted display values from the locked canonical row.
+    /// A source envelope is never copied wholesale, even on a second fork.
+    private static func displayPayload(for message: HanlinSharedConversationMessage) throws -> Data? {
+        guard message.legacyMediaType == "application/vnd.hanlin.legacy-message+json;version=1",
+              let bytes = message.legacyPayload else { return nil }
+        let decoder = JSONDecoder()
+        guard let fields = try? decoder.decode([String: Data].self, from: bytes) else {
+            if message.role == .system { throw HanlinConversationForkError.invalidHistory }
+            return nil
+        }
+        guard message.role == .system else {
+            guard fields["forkDisplayOnly"] == nil else { throw HanlinConversationForkError.invalidHistory }
+            return nil
+        }
+        func read<T: Decodable>(_ key: String, _ type: T.Type) throws -> T {
+            guard let data = fields[key] else { throw HanlinConversationForkError.invalidHistory }
+            return try decoder.decode(type, from: data)
+        }
+        let role = try read("role", String.self)
+        guard isDisplayRole(role) else {
+            guard fields["forkDisplayOnly"] == nil else { throw HanlinConversationForkError.invalidHistory }
+            return nil
+        }
+        if fields["forkDisplayOnly"] != nil, try !read("forkDisplayOnly", Bool.self) {
+            throw HanlinConversationForkError.invalidHistory
+        }
+        guard try read("text", String.self).utf8.elementsEqual(message.text.utf8),
+              try read("reasoning", String.self).utf8.elementsEqual(message.reasoning.utf8),
+              try read("timestamp", Date.self) == message.createdAt else {
+            throw HanlinConversationForkError.invalidHistory
+        }
+        let encoder = JSONEncoder()
+        return try encoder.encode([
+            "role": encoder.encode(role), "text": encoder.encode(message.text),
+            "reasoning": encoder.encode(message.reasoning), "timestamp": encoder.encode(message.createdAt),
+            "searchEngine": encoder.encode(read("searchEngine", String?.self)),
+            "forkDisplayOnly": encoder.encode(true)
+        ])
     }
 }
 

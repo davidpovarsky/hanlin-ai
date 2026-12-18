@@ -263,6 +263,13 @@ private struct HanlinLegacyDisplayFields {
               try read("text", as: String.self).utf8.elementsEqual(message.text.utf8),
               try read("reasoning", as: String.self).utf8.elementsEqual(message.reasoning.utf8),
               try read("timestamp", as: Date.self) == message.createdAt else { throw HanlinHostError.invalidRecord }
+        let marked = try fields["forkDisplayOnly"].map { try JSONDecoder().decode(Bool.self, from: $0) } == true
+        if marked {
+            guard message.role == .system, HanlinConversationForkRequest.isDisplayRole(role),
+                  message.executionReferences.isEmpty else { throw HanlinHostError.invalidRecord }
+            return try .init(id: message.id, role: role, text: message.text, reasoning: message.reasoning,
+                searchEngine: read("searchEngine", as: String?.self), timestamp: message.createdAt)
+        }
         let snapshot = try HanlinConversationMessageSnapshot(id: message.id, role: message.role.rawValue,
             text: message.text, reasoning: message.reasoning,
             reasoningTime: read("reasoningTime", as: String?.self),

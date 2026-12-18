@@ -123,8 +123,11 @@ enum HanlinLegacyConversationExporter {
         }
          // Capture only value snapshots on the owning actor. Encoding and hashing
         // operate away from the UI actor and never touch a live ModelContext.
-        let messages = rows.map { row in
-            HanlinLegacyMessageSource(snapshot: .init(row), originalFields: [
+        let messages = try rows.map { row in
+            guard row.forkDisplayOnly != true || HanlinConversationForkRequest.isDisplayRole(row.role)
+            else { throw HanlinHostError.invalidRecord }
+            return HanlinLegacyMessageSource(snapshot: .init(row), originalFields: [
+                "forkDisplayOnly": row.forkDisplayOnly == true ? try JSONEncoder().encode(true) : nil,
                 "audioData": row.audioData, "routeInfoData": row.routeInfoData,
                 "mailMessageData": row.mailMessageData,
                 "capabilityAttachmentsData": row.capabilityAttachmentsData,

@@ -438,6 +438,7 @@ struct HanlinLocalForkTests {
         do {
             let db = try open(schema)
             let state = try Store.history(sourceID, in: db.mainContext)
+            #expect(state.rows.allSatisfy { $0.forkDisplayOnly == nil })
             request = .init(namespace: scope, sourceID: sourceID, sourceRevision: state.revision,
                 userMessageID: userID, requestID: UUID())
             var checks = 0
