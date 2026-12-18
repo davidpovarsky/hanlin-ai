@@ -214,9 +214,11 @@ struct AgentSkillsExposureTests {
             executeScripting: { _, _ in NativeToolResult(modelText: "", outcome: .failed) }
         )
         let events = ManagedAtomicArray<AgentEvent>()
+        let stream = ManagedAtomicArray<StreamData>()
         let adapter = HanlinAISDKToolAdapter(session: session,
             preparedTools: .init(authority: authority, executors: executors),
-            currentLanguage: "he", callbacks: .init(onAgentEvent: { events.append($0) }))
+            currentLanguage: "he", callbacks: .init(onStreamData: { stream.append($0) },
+                onAgentEvent: { events.append($0) }))
         let definitions = try adapter.allToolDefinitions()
         let name = ReadToolResultTool.toolName
         let definition = try #require(definitions.first { $0.name == name })
@@ -224,6 +226,7 @@ struct AgentSkillsExposureTests {
         let args = #"{"reference":"ref_secret","identity":"hanlin.meta.read_tool_result"}"#
         let output = try await definition.execute(args, "reader")
         try #require(events.count == 4)
+        #expect(stream.count == 0)
         guard case .toolCallStarted(let start) = events[0],
               case .toolCallCompleted(let end) = events[1],
               case .toolExecutionStarted(let execution) = events[2],
@@ -245,6 +248,7 @@ struct AgentSkillsExposureTests {
         let ref = try #require(session.resultStore.store("stored content"))
         let read = try await definition.execute(#"{"reference":"\#(ref)"}"#, "success")
         try #require(events.count == 8)
+        #expect(stream.count == 0)
         guard case .toolCallStarted(let successfulCall) = events[4],
               case .toolExecutionCompleted(_, let success) = events[7] else {
             Issue.record("Missing successful result read")
