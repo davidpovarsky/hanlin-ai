@@ -10,7 +10,6 @@ import HanlinLocalization
 //
 
 import SwiftUI
-import SwiftData
 
 @MainActor
 struct SettingsView: View {
@@ -23,29 +22,8 @@ struct SettingsView: View {
     @State private var showSafariGuide: Bool = false
     @State private var showSafariCost: Bool = false
     @State private var nativeAssistantToolGroups: [NativeAssistantToolGroup] = []
-    
-    @Query var apiKeys: [APIKeys]
-    @Query var searchKeys: [SearchKeys]
-    @Query var userInfos: [UserInfo]
-    
+
     var body: some View {
-        
-        let noAPIKeys = apiKeys
-            .filter { $0.company != "LOCAL" }
-            .allSatisfy { $0.isHidden || ($0.resolvedKey?.isEmpty ?? true) }
-        
-        let noSearchKeys = !searchKeys.contains {
-            $0.isUsing && ($0.company == "AUTOMATIC_KEYLESS" || !($0.resolvedKey?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true))
-        }
-
-        // 检测是否缺少优化模型
-        let userInfo = userInfos.first
-        let noOptimizationModel = (userInfo?.optimizationTextModel.isEmpty ?? true) ||
-                                  (userInfo?.optimizationVisualModel.isEmpty ?? true)
-
-        // 检测是否缺少向量模型
-        let noEmbeddingModel = userInfo?.chooseEmbeddingModel?.isEmpty ?? true
-
         NavigationStack {
             List {
                 Section(header: Text(String(localized: "个性化", bundle: HanlinLocalization.bundle))) {
@@ -70,27 +48,6 @@ struct SettingsView: View {
                         Label(String(localized: "翻译词典", bundle: HanlinLocalization.bundle), systemImage: "character.book.closed")
                     }
                 }
-                if noAPIKeys {
-                    Section {
-                        Text(String(localized: "指引：暂无开启的大模型厂商，点击下方“模型”中的“模型密钥”设置大模型密钥和厂商的启用状态", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.hanlinHLRed)
-                    }
-                }
-                if noOptimizationModel {
-                    Section {
-                        Text(String(localized: "指引：点击下方“优化模型”设置文本优化模型和视觉优化模型，以启用提示词优化、系统消息优化、图片内容识别等功能", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.hanlinHLRed)
-                    }
-                }
-                if noEmbeddingModel {
-                    Section {
-                        Text(String(localized: "指引：点击下方“向量模型“设置向量嵌入模型，以启用知识背包检索功能", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.hanlinHLRed)
-                    }
-                }
                 Section(header: Text(String(localized: "模型", bundle: HanlinLocalization.bundle))) {
                     Button { showsModels = true } label: {
                         Label(hanlin: "Models", systemImage: "square.stack.3d.up")
@@ -107,13 +64,6 @@ struct SettingsView: View {
                     }
                     NavigationLink(destination: SelectTTSModelView().onAppear { isPushed = true }.onDisappear { isPushed = false }.toolbar(.hidden, for: .tabBar)) {
                         Label(String(localized: "语音模型", bundle: HanlinLocalization.bundle), systemImage: "waveform")
-                    }
-                }
-                if noSearchKeys {
-                    Section {
-                        Text(String(localized: "指引：点击下方“工具”中的“联网搜索”设置搜索引擎密钥和需要使用的搜索引擎", bundle: HanlinLocalization.bundle))
-                            .font(HanlinTypography.caption)
-                            .foregroundColor(.hanlinHLRed)
                     }
                 }
                 Section(header: Text(String(localized: "工具", bundle: HanlinLocalization.bundle))) {
