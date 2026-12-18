@@ -94,6 +94,28 @@ import Testing
         #expect(throws: HanlinConversationForkError.wrongNamespace) { try request().replay(stored, in: other) }
     }
 
+    @Test func assistantAndToolBoundariesKeepOnlyInertInclusivePrefix() throws {
+        let original = history
+        let rows = [original[1], original[0], original[2]]
+        for index in [1, 2] {
+            let fork = HanlinConversationForkRequest(namespace: scope, sourceID: sourceID, sourceRevision: 3,
+                                                     messageID: rows[index].id, requestID: key)
+            let plan = try fork.prepare(in: scope, source: source, history: rows) { try namespace($0) }
+            #expect(plan.messages.map(\.role) == rows[...index].map(\.role))
+            #expect(plan.messages.map(\.text) == rows[...index].map(\.text))
+            #expect(plan.messages.allSatisfy { $0.namespace == plan.targetNamespace })
+            #expect(plan.targetNamespace != scope)
+            #expect(Set(plan.messages.map(\.id)).isDisjoint(with: rows.map(\.id)))
+            #expect(plan.messages.allSatisfy { $0.executionReferences.isEmpty && $0.legacyPayload == nil })
+            let data = try JSONEncoder().encode(plan.receipt)
+            let receipt = try JSONDecoder().decode(HanlinConversationForkReceipt.self, from: data)
+            #expect(try request(message: rows[index].id).replay(receipt, in: scope) == plan.receipt.targetID)
+            #expect(throws: HanlinConversationForkError.requestConflict) {
+                try request().replay(receipt, in: scope)
+            }
+        }
+    }
+
     @Test func rejectStalePartialAmbiguousOrForeignInput() throws {
         let rows = history
         #expect(throws: HanlinConversationForkError.staleSource) {
@@ -105,15 +127,22 @@ import Testing
         #expect(throws: HanlinConversationForkError.invalidHistory) {
             try request().prepare(in: scope, source: source, history: [rows[0], rows[1], rows[1]])
         }
-        for id in [rows[0].id, rows[2].id, UUID()] {
+        var system = rows
+        system[2] = .init(id: rows[2].id, namespace: scope, role: .system, createdAt: .now, text: "system")
+        for id in [rows[2].id, UUID()] {
             #expect(throws: HanlinConversationForkError.invalidUserMessage) {
-                try request(message: id).prepare(in: scope, source: source, history: rows)
+                try request(message: id).prepare(in: scope, source: source, history: system)
             }
         }
         #expect(throws: HanlinConversationForkError.wrongNamespace) {
             try request().prepare(in: other, source: source, history: rows)
         }
         var mixed = rows
+        mixed[2] = .init(id: UUID(), namespace: other, role: .assistant, createdAt: .now, text: "foreign")
+        #expect(throws: HanlinConversationForkError.wrongNamespace) {
+            try request().prepare(in: scope, source: source, history: mixed)
+        }
+        mixed = rows
         mixed[0] = .init(id: UUID(), namespace: other, role: .user, createdAt: .now, text: "foreign")
         #expect(throws: HanlinConversationForkError.wrongNamespace) {
             try request().prepare(in: scope, source: source, history: mixed)

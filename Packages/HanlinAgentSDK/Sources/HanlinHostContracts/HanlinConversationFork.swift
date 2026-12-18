@@ -1,12 +1,20 @@
 import Foundation
 
-/// Fork through the selected user message (inclusive). No UI-supplied transcript or target ID.
+/// Fork through the selected user, assistant or tool message (inclusive). No UI-supplied transcript or target ID.
 public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
     public let namespace: HanlinConversationNamespace
     public let sourceID: UUID
     public let sourceRevision: UInt64
+    /// Retain the original Codable key for durable receipts and existing clients.
     public let userMessageID: UUID
+    public var messageID: UUID { userMessageID }
     public let requestID: UUID
+
+    public init(namespace: HanlinConversationNamespace, sourceID: UUID, sourceRevision: UInt64,
+                messageID: UUID, requestID: UUID) {
+        self.init(namespace: namespace, sourceID: sourceID, sourceRevision: sourceRevision,
+                  userMessageID: messageID, requestID: requestID)
+    }
 
     public init(namespace: HanlinConversationNamespace, sourceID: UUID, sourceRevision: UInt64,
                 userMessageID: UUID, requestID: UUID) {
@@ -63,11 +71,16 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
         guard history.count == source.messageCount, Set(history.map(\.id)).count == history.count else {
             throw HanlinConversationForkError.invalidHistory
         }
-        guard let index = history.firstIndex(where: { $0.id == userMessageID }),
-              history[index].role == .user else { throw HanlinConversationForkError.invalidUserMessage }
+        guard history.allSatisfy({ $0.namespace == scope }) else { throw HanlinConversationForkError.wrongNamespace }
+        guard let index = history.firstIndex(where: { $0.id == messageID }) else {
+            throw HanlinConversationForkError.invalidUserMessage
+        }
+        switch history[index].role {
+        case .user, .assistant, .tool: break
+        case .system: throw HanlinConversationForkError.invalidUserMessage
+        }
 
         let prefix = history[...index]
-        guard prefix.allSatisfy({ $0.namespace == scope }) else { throw HanlinConversationForkError.wrongNamespace }
         let targetID = UUID()
         let targetNamespace = try destination(targetID)
         var ownership: [UUID: UUID] = [:]
