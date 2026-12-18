@@ -17,11 +17,9 @@ import HanlinPlatformContracts
 @MainActor
 enum HanlinConversationHistory {
     static func hasSavedDraft(for record: ChatRecords) -> Bool {
-        // Validate legacy payloads rather than treating arbitrary Data as a draft.
-        let hasCapabilities = record.capabilityDraftData.flatMap {
-            try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
-        }?.isEmpty == false
-        return HanlinConversationDraftStatus.hasContent(text: record.input, hasAttachments: hasCapabilities)
+        let saved = HanlinDraftPersistence.savedAttachments(for: record)
+        return HanlinConversationDraftStatus.hasContent(text: record.input,
+            hasAttachments: !saved.capabilities.isEmpty || !saved.quotes.isEmpty)
     }
 
     static func searchText(for message: ChatMessages) -> String? {
