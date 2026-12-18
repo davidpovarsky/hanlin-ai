@@ -609,10 +609,16 @@ final class HanlinAISDKToolAdapter {
                         && logical.providerInstanceID.rawValue == "hanlin.meta"
                         && logical.localToolID.rawValue == ReadToolResultTool.toolName
                 } ?? (self.session.hostSession == nil)
-                if hostMatches, self.preparedTools.authority.resolution(alias: ReadToolResultTool.toolName) == nil {
-                    profile.identity = "hanlin.meta.read_tool_result"
+                let trustedRoute = hostMatches
+                    && self.preparedTools.authority.resolution(alias: ReadToolResultTool.toolName) == nil
+                let readerIdentity = "hanlin.meta.read_tool_result"
+                if trustedRoute {
+                    profile.identity = readerIdentity
                 }
                 let parsedCall = AgentToolCall.parse(id: callID, name: ReadToolResultTool.toolName, argumentsJSON: argumentsJSON, presentationProfile: profile)
+                // The event lifecycle carries the profile and safe failure text.
+                // Legacy stream messages lose that provenance and can expose a reference.
+                let useLegacyStream = !trustedRoute || parsedCall.presentationProfile.identity != readerIdentity
                 let roundID = await self.resolveRoundID()
                 if let recorder = self.diagnosticsRecorder, let roundID {
                     await recorder.recordToolCall(roundID: roundID, call: parsedCall)
@@ -628,8 +634,10 @@ final class HanlinAISDKToolAdapter {
                     startedAt: executionStart,
                     presentationProfile: parsedCall.presentationProfile
                 )))
-                let isZh = self.currentLanguage.hasPrefix("zh")
-                self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "读取结果..." : "Reading tool result..."))
+                if useLegacyStream {
+                    let isZh = self.currentLanguage.hasPrefix("zh")
+                    self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "读取结果..." : "Reading tool result..."))
+                }
                 let result = ReadToolResultTool.execute(
                     argumentsJSON: argumentsJSON,
                     session: self.session
@@ -656,11 +664,13 @@ final class HanlinAISDKToolAdapter {
                         sourceResultID: self.sourceResultID(for: callID)
                     )
                 ))
-                self.callbacks.onStreamData?(StreamData(
-                    toolContent: userSummary,
-                    toolName: ReadToolResultTool.toolName,
-                    operationalDescription: userSummary
-                ))
+                if useLegacyStream {
+                    self.callbacks.onStreamData?(StreamData(
+                        toolContent: userSummary,
+                        toolName: ReadToolResultTool.toolName,
+                        operationalDescription: userSummary
+                    ))
+                }
                 if let recorder = self.diagnosticsRecorder, let roundID = await self.resolveRoundID() {
                     await recorder.completeToolCall(
                         roundID: roundID,
