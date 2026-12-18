@@ -536,10 +536,18 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
         if let winner { return winner }
 
         let (source, rows, revision) = try history(request.sourceID, in: context)
+        // Validate the entire snapshot, including IDs beyond the selected boundary.
+        // Only the inclusive prefix needs a role representable by the shared contract.
+        guard revision == request.sourceRevision else { throw HanlinConversationForkError.staleSource }
+        guard Set(rows.map(\.id)).count == rows.count else { throw HanlinConversationForkError.invalidHistory }
+        guard let anchor = rows.firstIndex(where: { $0.id == request.messageID }) else {
+            throw HanlinConversationForkError.invalidUserMessage
+        }
+        let prefix = rows[...anchor]
         let summary = HanlinSharedConversationSummary(conversationID: request.sourceID, origin: scope,
             title: source.name ?? "", createdAt: rows.first?.timestamp ?? source.lastEdited,
-            updatedAt: source.lastEdited, revision: revision, messageCount: rows.count, memberships: [])
-        let messages = try rows.map { row -> HanlinSharedConversationMessage in
+            updatedAt: source.lastEdited, revision: revision, messageCount: prefix.count, memberships: [])
+        let messages = try prefix.map { row -> HanlinSharedConversationMessage in
             guard let role = HanlinSharedMessageRole(rawValue: row.role ?? "") else {
                 throw HanlinHostError.invalidRecord
             }
@@ -551,7 +559,7 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
         let target = ChatRecords(id: plan.receipt.targetID, name: source.name, type: source.type)
         var groups: [UUID: UUID] = [:]
         var copied: [ChatMessages] = []
-        for (row, projection) in zip(rows, plan.messages) {
+        for (row, projection) in zip(prefix, plan.messages) {
             try Task.checkCancellation()
             let group = groups[row.groupID] ?? UUID()
             groups[row.groupID] = group

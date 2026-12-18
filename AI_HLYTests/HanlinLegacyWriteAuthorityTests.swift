@@ -373,6 +373,44 @@ struct HanlinLocalForkTests {
         } catch is Store.LockBusy {}
     }
 
+    @Test(arguments: ["search", "error", "unknown"])
+    func unsupportedRoleAfterAnchorDoesNotBlockFork(role: String) throws {
+        let schema = Schema([ChatRecords.self, ChatMessages.self, HanlinLocalForkReceipt.self])
+        let db = try ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let sourceID = UUID()
+        let source = ChatRecords(id: sourceID, name: "Prefix", type: "chat")
+        let anchor = ChatMessages(role: "assistant", text: "keep", timestamp: Date(timeIntervalSince1970: 1))
+        let later = ChatMessages(role: role, text: "omit", timestamp: Date(timeIntervalSince1970: 2))
+        source.messages = [later, anchor]
+        db.mainContext.insert(source)
+        try db.mainContext.save()
+
+        let config = HanlinApplicationConfiguration.hanlin
+        let scope = try config.namespace(conversationID: sourceID, temporary: false)
+        let state = try Store.history(sourceID, in: db.mainContext)
+        let request = HanlinConversationForkRequest(namespace: scope, sourceID: sourceID,
+            sourceRevision: state.revision, messageID: anchor.id, requestID: UUID())
+        let receipt = try Store.commit(request, in: db, configuration: config,
+            readDocument: { _ in throw HanlinHostError.denied }, validate: {})
+        let target = try Store.history(receipt.targetID, in: ModelContext(db))
+        #expect(target.rows.count == 1)
+        #expect(target.rows.first?.text == "keep")
+        #expect(target.rows.first?.role == "assistant")
+        let original = try Store.history(sourceID, in: ModelContext(db))
+        #expect(original.revision == state.revision)
+        #expect(original.rows.last?.role == role)
+
+        later.text = "changed"
+        try db.mainContext.save()
+        let stale = HanlinConversationForkRequest(namespace: scope, sourceID: sourceID,
+            sourceRevision: state.revision, messageID: anchor.id, requestID: UUID())
+        do {
+            _ = try Store.commit(stale, in: db, configuration: config,
+                readDocument: { _ in throw HanlinHostError.denied }, validate: {})
+            Issue.record("A suffix edit bypassed source revision validation")
+        } catch HanlinConversationForkError.staleSource {}
+    }
+
     @Test func migrationRollbackReplayAndIndependentDocuments() throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
