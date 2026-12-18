@@ -298,13 +298,47 @@ struct HanlinDraftPersistence: View {
         guard let stored = try? decoder.decode(StoredAttachments.self, from: data),
               stored.version == 1, let id = record.id, !stored.quotes.isEmpty,
               stored.quotes.allSatisfy({ $0.conversationID == id }) else { return ([], []) }
-        let sources = Set((record.messages ?? []).filter { !$0.isDeleted && $0.role == "assistant" }.map(\.id))
-        return (stored.capabilities, stored.quotes.filter { quote in
-            sources.contains(quote.messageID) && HanlinMessageQuote(id: quote.id,
+        return (stored.capabilities, liveQuotes(stored.quotes, in: record))
+    }
+
+    static func liveQuotes(_ quotes: [HanlinMessageQuote], in record: ChatRecords) -> [HanlinMessageQuote] {
+        guard !quotes.isEmpty, !record.isDeleted, let id = record.id else { return [] }
+        let sources = Set((record.messages ?? []).compactMap { row -> UUID? in
+            guard !row.isDeleted, row.role == "assistant", row.record === record,
+                  row.modelContext === record.modelContext else { return nil }
+            return row.id
+        })
+        return quotes.filter { quote in
+            quote.conversationID == id && sources.contains(quote.messageID) && HanlinMessageQuote(id: quote.id,
                 conversationID: id, messageID: quote.messageID, text: quote.text,
                 sourceBlockID: quote.sourceBlockID, sourcePartID: quote.sourcePartID,
                 renderedText: quote.renderedText, range: quote.range) != nil
-        })
+        }
+    }
+
+    /// Called only inside the original store's deletion scope, before its save.
+    /// A nil set means clear history. Never write the mounted composer's snapshot here.
+    static func removeStoredQuotes(from record: ChatRecords, messageIDs: Set<UUID>? = nil) throws {
+        guard let data = record.capabilityDraftData,
+              let stored = try? JSONDecoder().decode(StoredAttachments.self, from: data),
+              stored.version == 1 else { return }
+        let remaining = stored.quotes.filter {
+            $0.conversationID == record.id && messageIDs?.contains($0.messageID) == false
+        }
+        guard remaining.count != stored.quotes.count else { return }
+        record.capabilityDraftData = try capabilityData(for: stored.capabilities, quotes: remaining)
+    }
+
+    /// A text-only save cannot interpret or clear a newer attachment schema.
+    /// Explicit replacement supplies encoded bytes. Admitted sends clear the row
+    /// directly in stageSendingMessages, so no cached copy can resurrect it.
+    static func preservingUnknownAttachments(_ existing: Data?, replacingWith encoded: Data?) -> Data? {
+        guard encoded == nil, let existing else { return encoded }
+        let decoder = JSONDecoder()
+        if (try? decoder.decode([HanlinCapabilityAttachment].self, from: existing)) != nil { return nil }
+        guard let stored = try? decoder.decode(StoredAttachments.self, from: existing),
+              stored.version == 1 else { return existing }
+        return nil
     }
 
     // The terminal displayed owner compares this SAME canonical byte contract
@@ -335,33 +369,32 @@ struct HanlinDraftPersistence: View {
         stillCurrent: () throws -> Bool = { true }
     ) throws -> Bool {
         try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
-        let data = try capabilityData(for: attachments, quotes: temporary ? [] : quotes.filter { $0.conversationID == record.id })
-        let sameText = record.input.map { $0.utf8.elementsEqual(text.utf8) } == true
-        let samePreview = preview.map { value in
-            record.infoDescription.map { $0.utf8.elementsEqual(value.utf8) } == true
-        } ?? true
-        // Matching in-memory values are not proof of a prior successful save.
-        // Retry this original row's pending changes through the same authority.
-        let originalObject = ObjectIdentifier(record)
-        let originalHasPendingChanges = (context.changedModelsArray + context.insertedModelsArray)
-            .contains { ObjectIdentifier($0) == originalObject }
-        let needsUpdate = !sameText || record.capabilityDraftData != data || !samePreview
-            || originalHasPendingChanges
-        func update() {
+        func updateIfNeeded() throws -> Bool {
+            let encoded = try capabilityData(for: attachments,
+                quotes: temporary ? [] : liveQuotes(quotes, in: record))
+            let data = preservingUnknownAttachments(record.capabilityDraftData, replacingWith: encoded)
+            let sameText = record.input.map { $0.utf8.elementsEqual(text.utf8) } == true
+            let samePreview = preview.map { value in
+                record.infoDescription.map { $0.utf8.elementsEqual(value.utf8) } == true
+            } ?? true
+            // Matching in-memory values are not proof of a prior successful save.
+            // Retry this original row's pending changes through the same authority.
+            let originalObject = ObjectIdentifier(record)
+            let originalHasPendingChanges = (context.changedModelsArray + context.insertedModelsArray)
+                .contains { ObjectIdentifier($0) == originalObject }
+            let needsUpdate = !sameText || record.capabilityDraftData != data || !samePreview
+                || originalHasPendingChanges
+            guard needsUpdate else { return false }
             record.input = text
             record.capabilityDraftData = data
             if let preview { record.infoDescription = preview }
-        }
-        if temporary && record.modelContext == nil {
-            guard needsUpdate else { return false }
-            update()
             return true
         }
-        // Even a byte-identical no-op must validate this captured authority.
+        if temporary && record.modelContext == nil { return try updateIfNeeded() }
+        // Authority validation can synchronously re-enter the composer. Read
+        // live sources and opaque bytes only after that validation returns.
         return try scope.perform(on: record, in: context) { save in
-            // Authority validation can synchronously re-enter the composer.
-            guard try stillCurrent(), needsUpdate else { return false }
-            update()
+            guard try stillCurrent(), try updateIfNeeded() else { return false }
             try save()
             return true
         }

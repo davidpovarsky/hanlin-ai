@@ -899,8 +899,27 @@ struct ChatComposerSessionBridgeTests {
         var emptyRemount = Self.makeTestEndpoint(sessionID: chatA, message: .constant(""))
         emptyRemount.chatRecord = remountedA.chatRecord
         emptyRemount.capabilityDraft = HanlinComposerDraft()
+        let emptyDraft = try #require(emptyRemount.capabilityDraft)
+        #expect(bridge.restorableQuotes(sessionID: chatA, record: emptyRemount.chatRecord, draft: emptyDraft) == [])
         bridge.register(endpoint: emptyRemount)
         #expect(emptyRemount.capabilityDraft?.quoteSnapshot.isEmpty == true)
+        #expect(emptyDraft.hasEditedQuotes)
+    }
+
+    @Test("An unavailable endpoint before first mount leaves durable quotes eligible")
+    func unavailableProjectionDoesNotCountAsRemovingTheLastQuote() {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let id = UUID()
+        bridge.expectedActiveSessionID = id
+        var unavailable = Self.makeTestEndpoint(sessionID: id, message: .constant(""))
+        unavailable.isReadyToSend = false
+        unavailable.capabilityDraft = HanlinComposerDraft()
+        #expect(bridge.registerUnavailableEndpointIfVacant(unavailable))
+        let fresh = HanlinComposerDraft()
+        #expect(bridge.perChatDrafts[id] != nil)
+        #expect(bridge.restorableQuotes(sessionID: id, record: unavailable.chatRecord, draft: fresh) == nil)
+        bridge.unregister(sessionID: id, token: unavailable.registrationToken)
+        #expect(bridge.restorableQuotes(sessionID: id, record: unavailable.chatRecord, draft: fresh) == nil)
     }
 
     @Test("Quote cache rejects a replacement row and stays cleared after temporary deletion", arguments: [false, true])
@@ -927,6 +946,7 @@ struct ChatComposerSessionBridgeTests {
         let draft = HanlinComposerDraft()
         replacement.capabilityDraft = draft
         bridge.expectedActiveSessionID = chat
+        #expect(bridge.restorableQuotes(sessionID: chat, record: replacement.chatRecord, draft: draft) == nil)
         bridge.register(endpoint: replacement)
         #expect(draft.quoteSnapshot.isEmpty)
     }

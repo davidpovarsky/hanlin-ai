@@ -229,19 +229,58 @@ struct HanlinDraftPersistenceLifecycleTests {
         row.capabilityDraftData = try HanlinDraftPersistence.capabilityData(for: [attachment], quotes: [quote])
         let mixed = HanlinDraftPersistence.savedAttachments(for: row)
         #expect(mixed.capabilities == [attachment] && mixed.quotes == [quote])
+        let removed = try #require(HanlinMessageQuote(conversationID: id, messageID: UUID(), text: "removed"))
+        row.capabilityDraftData = try HanlinDraftPersistence.capabilityData(for: [attachment], quotes: [removed, quote])
+        #expect(HanlinDraftPersistence.liveQuotes([removed, quote], in: row) == [quote])
+        try HanlinDraftPersistence.removeStoredQuotes(from: row, messageIDs: [removed.messageID])
+        let kept = try HanlinDraftPersistence.capabilityData(for: [attachment], quotes: [quote])
+        #expect(row.capabilityDraftData == kept)
+        try HanlinDraftPersistence.removeStoredQuotes(from: row)
+        let legacy = try HanlinDraftPersistence.capabilityData(for: [attachment])
+        #expect(row.capabilityDraftData == legacy)
+    }
+
+    @Test
+    func unknownAttachmentVersionSurvivesAutosaveAndTextOnlyDeparture() async throws {
+        let fixture = try Fixture(text: "Original committed draft")
+        defer { fixture.close() }
+        let bytes = Data(#"{"version":42,"capabilities":[],"quotes":[],"future":"opaque"}"#.utf8)
+        fixture.record.capabilityDraftData = bytes
+        try fixture.context.save()
+        try await fixture.admit()
+        let saved = HanlinDraftPersistence.savedAttachments(for: fixture.record)
+        #expect(saved.capabilities.isEmpty && saved.quotes.isEmpty)
+        let writer = fixture.writer()
+        let origin = fixture.origin
+        try writer.resume(draft: fixture.draft, record: fixture.record, context: fixture.context,
+            origin: origin, sceneAdmitted: true)
+        let pending = try #require(try writer.begin(draft: fixture.draft, record: fixture.record,
+            context: fixture.context, origin: origin, sceneAdmitted: true, temporary: false))
+        try writer.save(pending, draft: fixture.draft, record: fixture.record,
+            context: fixture.context, origin: origin, sceneAdmitted: true, temporary: false)
+        writer.finish(pending)
+        #expect(try fixture.persistedDraft().capabilities == bytes)
+        fixture.draft.text = "טקסט בלבד 🐳"
+        try writer.flushLatest(draft: fixture.draft, record: fixture.record, context: fixture.context,
+            origin: origin, sceneAdmitted: true, temporary: false, commitPendingConversationChanges: true)
+        let result = try fixture.persistedDraft()
+        #expect(result.text == fixture.draft.text && result.capabilities == bytes)
     }
 
     @Test
     func removingLastQuoteInvalidatesDelayedSaveAndFlushesAnEmptyDraft() async throws {
         let fixture = try Fixture(text: "")
         defer { fixture.close() }
+        let source = ChatMessages(role: "assistant", text: "שלום 🐳 edited", record: fixture.record)
+        fixture.context.insert(source)
+        try fixture.context.save()
         try await fixture.admit()
         let writer = fixture.writer()
         let origin = fixture.origin
         try writer.resume(draft: fixture.draft, record: fixture.record, context: fixture.context,
             origin: origin, sceneAdmitted: true)
         let id = try #require(fixture.record.id)
-        let quote = try #require(HanlinMessageQuote(conversationID: id, messageID: UUID(), text: "שלום 🐳"))
+        let quote = try #require(HanlinMessageQuote(conversationID: id, messageID: source.id, text: "שלום 🐳"))
         fixture.draft.attachQuote(quote)
         try writer.flushLatest(draft: fixture.draft, record: fixture.record, context: fixture.context,
             origin: origin, sceneAdmitted: true, temporary: false)

@@ -437,7 +437,9 @@ struct ChatView: View {
                 composerDraft.capabilityAttachments = saved.capabilities
                 // The bridge registers below. Let its live snapshot (including a
                 // last removal) win over a potentially older on-disk snapshot.
-                if !composerDraft.hasEditedQuotes, sessionBridge?.perChatDrafts[effectiveChatSessionID] == nil {
+                if !composerDraft.hasEditedQuotes,
+                   sessionBridge?.restorableQuotes(sessionID: effectiveChatSessionID,
+                       record: chatRecord, draft: composerDraft) == nil {
                     for quote in saved.quotes { composerDraft.attachQuote(quote) }
                 }
             }
@@ -2741,6 +2743,7 @@ struct ChatView: View {
     }
 
     private func applyClearedHistory(_ replacement: ChatMessages) {
+        composerDraft.clearQuotes()
         guard chatTemps.count != 1 || chatTemps.first?.id != replacement.id else { return }
         allMessages = [replacement]
         loadedMessageCount = 1
@@ -2802,7 +2805,8 @@ struct ChatView: View {
         return { text, selection in
             guard ownsCurrentMutationOrigin, admitsCurrentExecutionScene,
                   currentMutationOrigin == origin, effectiveChatSessionID == conversationID,
-                  allMessages.contains(where: { $0.id == rowID && $0.role == "assistant" }),
+                  !row.isDeleted, row.record === chatRecord,
+                  chatRecord.messages?.contains(where: { $0 === row && $0.role == "assistant" }) == true,
                   let quote = HanlinMessageQuote(conversationID: conversationID, messageID: rowID,
                     text: text, sourceBlockID: selection?.sourceBlockID,
                     renderedText: selection?.renderedText, range: selection?.range) else { return }
@@ -2864,7 +2868,7 @@ struct ChatView: View {
         let quoteData: Data?
         do {
             let capturedQuotes = nativeInteraction == nil && !ifObservingMode && continuationText == nil && !isRetry
-                ? composerDraft.quoteSnapshot.filter { $0.conversationID == effectiveChatSessionID } : []
+                ? HanlinDraftPersistence.liveQuotes(composerDraft.quoteSnapshot, in: chatRecord) : []
             quoteData = capturedQuotes.isEmpty ? nil : try JSONEncoder().encode(capturedQuotes)
             if nativeInteraction != nil || ifObservingMode || continuationText != nil {
                 capabilityAttachments = []
@@ -3270,10 +3274,11 @@ struct ChatView: View {
         guard !isResponding, !agentSessionOwner.inlineToolIsRunning else { return }
         let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
         do {
-            _ = try ChatTurnStateOperations.deleteMessages(
+            guard try ChatTurnStateOperations.deleteMessages(
                 targetMessage: message, originalGroup: originalGroup, chatTemps: &chatTemps,
                 record: chatRecord, context: context, temporary: TemporaryRecord, scope: writeScope
-            )
+            ) else { return }
+            discardUnavailableQuotes()
         } catch {
             persistenceFailure = (
                 String(localized: "chat_delete_failed_title", table: "ConversationPersistence",
@@ -3281,6 +3286,12 @@ struct ChatView: View {
                 error.localizedDescription
             )
         }
+    }
+
+    private func discardUnavailableQuotes() {
+        let quotes = composerDraft.quoteSnapshot
+        let live = Set(HanlinDraftPersistence.liveQuotes(quotes, in: chatRecord).map(\.id))
+        for quote in quotes where !live.contains(quote.id) { composerDraft.removeQuote(id: quote.id) }
     }
 
     private func retryRequest(for message: ChatMessages) {
@@ -3300,6 +3311,7 @@ struct ChatView: View {
                 targetMessage: message, chatTemps: &chatTemps, record: chatRecord,
                 context: context, temporary: TemporaryRecord, scope: writeScope
             ) else { return }
+            discardUnavailableQuotes()
         } catch {
             persistenceFailure = (
                 String(localized: "chat_retry_failed_title", table: "ConversationPersistence",
