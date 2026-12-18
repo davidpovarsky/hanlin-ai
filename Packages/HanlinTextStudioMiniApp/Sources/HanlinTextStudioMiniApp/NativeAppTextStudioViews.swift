@@ -94,7 +94,7 @@ public struct NativeAppTextStudioRootView: View {
         }
         .id(store.instanceInputEpoch)
         .disabled(store.isInstanceOwned && !store.instanceEditingEnabled)
-        .navigationTitle("Text Studio")
+        .navigationTitle(Text("Text Studio", tableName: "TextStudio", bundle: .module))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -202,10 +202,12 @@ public struct NativeAppTextStudioEditorView: View {
                         }
                     }
                 }
-                Button("Sample") {
+                Button {
                     store.performInputAction(expected: inputEpoch) {
                         store.draft = sample
                     }
+                } label: {
+                    Text("Insert Sample Text", tableName: "TextStudio", bundle: .module)
                 }
                 Button("Clear", role: .destructive) {
                     store.performInputAction(expected: inputEpoch) {
@@ -213,7 +215,7 @@ public struct NativeAppTextStudioEditorView: View {
                     }
                 }
                 Spacer()
-                Text("\(store.draft.count) characters")
+                Text("\(store.draft.count) characters", tableName: "TextStudio", bundle: .module)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if !store.isInstanceOwned {
