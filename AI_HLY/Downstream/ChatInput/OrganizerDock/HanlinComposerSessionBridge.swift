@@ -541,6 +541,15 @@ final class HanlinActiveComposerSessionBridge {
         quoteSends.reduce(into: Set<UUID>()) { $0.formUnion($1.pendingIDs(for: draft, record: record)) }
     }
 
+    // A successor writer has no local receipt. Only an existing owner of the
+    // staged generation can attach its terminal comparison to that receipt.
+    func observeQuoteRetirement(_ capture: HanlinDraftPersistence.CapturedWriter.Retirement,
+                                of draft: HanlinComposerDraft, record: ChatRecords, excluding local: QuoteSend?) {
+        for receipt in quoteSends where receipt !== local {
+            receipt.observeRetirement(capture, of: draft, record: record)
+        }
+    }
+
     func acknowledgeQuotes(_ receipt: QuoteSend, record: ChatRecords, conversationID: UUID) {
         defer { forgetQuoteSend(receipt) }
         guard let saved = perChatDrafts[conversationID]?.quoteDraft,

@@ -1241,7 +1241,7 @@ struct HanlinRetryWriteAuthorityTests {
         }
     }
 
-    enum QuoteHandoff: CaseIterable { case beforeCommit, afterCommit, independentOwner }
+    enum QuoteHandoff: CaseIterable { case beforeCommit, retireBeforeCommit, afterCommit, independentOwner }
 
     @Test(arguments: [false, true], QuoteHandoff.allCases)
     func quoteCommitFollowsOnlyTheInheritedDraftAcrossHandoff(
@@ -1288,13 +1288,19 @@ struct HanlinRetryWriteAuthorityTests {
                 fresh.attachQuote(sent)
                 bridge.expectedActiveSessionID = id
                 bridge.register(endpoint: back)
+                let independent = HanlinDraftPersistence.CapturedWriter(draft: fresh, record: f.original,
+                    context: f.context, origin: origin, scope: scope, bridge: bridge)
+                let retirement = independent.captureRetirement(fresh)
                 try scope.perform(on: f.original, in: f.context) { save in try save() }
                 #expect(original.quoteSnapshot == [edited])
                 #expect(fresh.quoteSnapshot == [sent])
                 #expect(bridge.perChatDrafts[id]?.quoteDraft?.quotes == [sent])
+                #expect(try retirement.matches(fresh))
+                fresh.removeQuote(id: sent.id)
+                #expect(try !retirement.matches(fresh))
                 return
             }
-            if handoff == .beforeCommit {
+            if handoff == .beforeCommit || handoff == .retireBeforeCommit {
                 bridge.expectedActiveSessionID = id
                 bridge.register(endpoint: back)
                 #expect(fresh.quoteSnapshot == [sent, edited])
@@ -1302,9 +1308,20 @@ struct HanlinRetryWriteAuthorityTests {
                     context: f.context, origin: origin, scope: scope, bridge: bridge)
                 try successor.resume(draft: fresh, record: f.original, context: f.context,
                     origin: origin, sceneAdmitted: true)
+                if handoff == .retireBeforeCommit {
+                    let retirement = successor.captureRetirement(fresh)
+                    successor.pause()
+                    try scope.perform(on: f.original, in: f.context) { save in try save() }
+                    #expect(fresh.quoteSnapshot == [edited])
+                    try #require(try retirement.matches(fresh))
+                }
                 try successor.flushLatest(draft: fresh, record: f.original, context: f.context,
-                    origin: origin, sceneAdmitted: true, temporary: false)
-                #expect(try f.persistedDraft().text == "New input")
+                    origin: origin, sceneAdmitted: true, temporary: false,
+                    commitPendingConversationChanges: handoff == .retireBeforeCommit)
+                let persisted = try f.persistedDraft()
+                #expect(persisted.text == "New input")
+                let expected = try HanlinDraftPersistence.capabilityData(for: [], quotes: [edited])
+                #expect(persisted.capabilities == expected)
                 #expect(HanlinDraftPersistence.savedAttachments(for: f.original).quotes == [edited])
             } else {
                 try scope.perform(on: f.original, in: f.context) { save in try save() }

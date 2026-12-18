@@ -120,7 +120,10 @@ struct HanlinDraftPersistence: View {
 
         func captureRetirement(_ draft: HanlinComposerDraft) -> Retirement {
             let capture = Retirement(draft)
-            if draft === originalDraft { quoteSend?.observeRetirement(capture, of: draft) }
+            guard draft === originalDraft, let record = originalRecord,
+                  let context = originalContext, record.modelContext === context else { return capture }
+            quoteSend?.observeRetirement(capture, of: draft, record: record)
+            bridge?.observeQuoteRetirement(capture, of: draft, record: record, excluding: quoteSend)
             return capture
         }
 
@@ -163,9 +166,10 @@ struct HanlinDraftPersistence: View {
                     }
             }
 
-            func observeRetirement(_ capture: Retirement, of draft: HanlinComposerDraft) {
+            func observeRetirement(_ capture: Retirement, of draft: HanlinComposerDraft, record: ChatRecords) {
                 let id = draft.snapshot.ownerID
-                guard observer != nil, owners[id]?.draft === draft else { return }
+                guard owners[id]?.draft === draft, follows(record),
+                      draft.quoteSnapshot.contains(where: { quoteIDs.contains($0.id) }) else { return }
                 owners[id]?.retirement = capture
             }
 
