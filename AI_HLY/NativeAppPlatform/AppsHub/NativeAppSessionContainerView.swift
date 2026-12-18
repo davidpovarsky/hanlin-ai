@@ -39,10 +39,7 @@ struct NativeAppSessionContainerView: View {
                     module.makeRootView(context: context, route: request.initialRoute)
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
-                                Button(hanlin: "Close") {
-                                    session.close()
-                                    dismiss()
-                                }
+                                closeButton(identifier: "hanlin-miniapps-app-close")
                             }
                         }
                 }
@@ -56,10 +53,7 @@ struct NativeAppSessionContainerView: View {
                     )
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button(hanlin: "Close") {
-                                session.close()
-                                dismiss()
-                            }
+                            closeButton(identifier: "hanlin-miniapps-app-unavailable-close")
                         }
                     }
                 }
@@ -68,5 +62,14 @@ struct NativeAppSessionContainerView: View {
         .onDisappear {
             session.close()
         }
+    }
+
+    private func closeButton(identifier: String) -> some View {
+        Button(role: .close) {
+            session.close()
+            dismiss()
+        }
+        .accessibilityLabel(Text("Close", bundle: HanlinLocalization.bundle))
+        .accessibilityIdentifier(identifier)
     }
 }
