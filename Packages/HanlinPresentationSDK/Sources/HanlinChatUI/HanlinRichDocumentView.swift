@@ -133,12 +133,14 @@ final class HanlinRichDocumentSession {
 public struct HanlinRichDocumentEditor: View {
     @Binding private var document: HanlinRichDocument
     private let actions: [HanlinRichDocumentAction]
+    private let presentsComponentChooserOnEntryIfEmpty: Bool
     private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let suppliedController: HanlinRichDocumentController?
     @State private var ownedController = HanlinRichDocumentController()
     @State private var insertion: HanlinRichDocumentTemplate?
     @State private var choosingTemplate = false
     @State private var pendingInsertion: HanlinRichDocumentTemplate?
+    @State private var hasHandledEntryAppearance = false
     @State private var editingText = false
     @State private var textDrafts: [String: String] = [:]
     @State private var arrangingContent = false
@@ -146,21 +148,25 @@ public struct HanlinRichDocumentEditor: View {
     @State private var error: String?
 
     private var controller: HanlinRichDocumentController { suppliedController ?? ownedController }
+    private var isSourceEmpty: Bool { document.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
+    /// Set `presentsComponentChooserOnEntryIfEmpty` to open the component chooser on
+    /// the first appearance of an empty editor. Dismissing it leaves the editor open.
     public init(document: Binding<HanlinRichDocument>, controller: HanlinRichDocumentController? = nil,
                 actions: [HanlinRichDocumentAction] = [],
+                presentsComponentChooserOnEntryIfEmpty: Bool = false,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
         _document = document; self.actions = actions; self.perform = perform
         self.suppliedController = controller
+        self.presentsComponentChooserOnEntryIfEmpty = presentsComponentChooserOnEntryIfEmpty
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Button {
-                    pendingInsertion = nil
-                    choosingTemplate = true
-                } label: { Label { localized("Add content") } icon: { Image(systemName: "plus.circle") } }
+                Button(action: openTemplateChooser) {
+                    Label { localized("Add content") } icon: { Image(systemName: "plus.circle") }
+                }
                 .accessibilityIdentifier("hanlin-rich-document-add")
                 .disabled(controller.isCommitting)
                 Spacer()
@@ -186,15 +192,16 @@ public struct HanlinRichDocumentEditor: View {
                     .disabled(controller.isCommitting)
                 }
             }
-            if document.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if isSourceEmpty {
                 ContentUnavailableView {
                     Label { localized("Rich content") } icon: { Image(systemName: "doc.richtext") }
-                } description: { localized("Add text, checklists, cards, tables, charts or forms.") }
+                }
             } else {
                 HanlinRichDocumentView(document: document, controller: controller, onChange: { document = $0 }, perform: perform)
             }
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }
+        .onAppear(perform: presentTemplateChooserOnEntry)
         .sheet(isPresented: $choosingTemplate, onDismiss: finishTemplateSelection) {
             templatePickerSheet
         }
@@ -208,6 +215,20 @@ public struct HanlinRichDocumentEditor: View {
         }
         .sheet(isPresented: $editingText) { textEditorSheet }
         .sheet(isPresented: $arrangingContent) { arrangementSheet }
+    }
+
+    private func presentTemplateChooserOnEntry() {
+        guard !hasHandledEntryAppearance else { return }
+        hasHandledEntryAppearance = true
+        guard presentsComponentChooserOnEntryIfEmpty, isSourceEmpty,
+              document.plainText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !controller.isCommitting else { return }
+        openTemplateChooser()
+    }
+
+    private func openTemplateChooser() {
+        pendingInsertion = nil
+        choosingTemplate = true
     }
 
     private var templatePickerSheet: some View {
@@ -230,6 +251,7 @@ public struct HanlinRichDocumentEditor: View {
                         pendingInsertion = nil
                         choosingTemplate = false
                     } label: { localized("Cancel") }
+                    .accessibilityIdentifier("hanlin-rich-template-chooser-cancel")
                 }
             }
         }
