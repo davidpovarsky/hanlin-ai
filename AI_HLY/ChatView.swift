@@ -2662,7 +2662,7 @@ struct ChatView: View {
         if draftWriter == nil {
             draftWriter = HanlinDraftPersistence.CapturedWriter(draft: composerDraft, record: chatRecord,
                 context: context, origin: origin,
-                scope: HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context))
+                scope: HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context), bridge: sessionBridge)
         }
         do {
             try draftWriter?.resume(draft: composerDraft, record: chatRecord, context: context,
@@ -2953,12 +2953,17 @@ struct ChatView: View {
             modelID: requestModelName
         )
         groupBeginMessage.agentRun = agentCoordinator.run
+        let awaitsQuoteSave = !originalTemporary && quoteData != nil
         do {
+            if awaitsQuoteSave {
+                guard userMessage != nil, draftWriter?.matches(draft: composerDraft, record: originalRecord, context: originalContext,
+                    origin: draftPersistenceOrigin) == true else { throw HanlinHostError.staleContext }
+            }
             try ChatTurnStateOperations.stageSendingMessages(user: userMessage, assistant: assistantPlaceholder,
                 chatTemps: &chatTemps, record: originalRecord, context: originalContext,
                 temporary: originalTemporary,
                 clearCapabilityDraft: !ifObservingMode && !isRetry && continuationText == nil && nativeInteraction == nil,
-                scope: turnWriteScope)
+                quoteWriter: draftWriter, scope: turnWriteScope)
         } catch {
             turnLease.release()
             inputPreparationError = error.localizedDescription
@@ -2977,7 +2982,7 @@ struct ChatView: View {
                 message = ""
                 if nativeInteraction == nil {
                     composerDraft.clearCapabilities()
-                    composerDraft.clearQuotes()
+                    if !awaitsQuoteSave { composerDraft.clearQuotes() }
                 }
                 selectedImages.removeAll()
                 selectedDocumentURLs = []

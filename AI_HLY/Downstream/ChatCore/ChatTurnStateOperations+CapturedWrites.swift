@@ -135,6 +135,7 @@ extension ChatTurnStateOperations {
         context: ModelContext,
         temporary: Bool,
         clearCapabilityDraft: Bool,
+        quoteWriter: HanlinDraftPersistence.CapturedWriter? = nil,
         scope: HanlinApplicationLegacyWriteAuthority.MutationScope
     ) throws {
         try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
@@ -161,6 +162,10 @@ extension ChatTurnStateOperations {
             if clearCapabilityDraft { record.capabilityDraftData = nil }
         } else {
             try scope.perform(on: record, in: context) { _ in
+                if clearCapabilityDraft, !temporary, let user, user.quoteAttachmentsData != nil {
+                    guard let quoteWriter else { throw HanlinHostError.staleContext }
+                    try quoteWriter.stageQuotes(user: user, record: record, context: context)
+                }
                 for row in added {
                     row.record = record
                     context.insert(row)

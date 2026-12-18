@@ -1,3 +1,4 @@
+import Combine
 import SwiftData
 import SwiftUI
 import HanlinChatUI
@@ -89,6 +90,110 @@ struct HanlinDraftPersistence: View {
     /// capture. SwiftUI still owns the task; this is not another task queue/store.
     @MainActor
     final class CapturedWriter {
+        /// One receipt for the exact user row staged under the turn's original
+        /// authority. It observes commits only and never performs a save.
+        @MainActor
+        final class QuoteSend {
+            private struct Owner {
+                weak var draft: HanlinComposerDraft?
+            }
+            private var owners: [UUID: Owner] = [:]
+            private weak var user: ChatMessages?
+            private weak var record: ChatRecords?
+            private weak var context: ModelContext?
+            private weak var bridge: HanlinActiveComposerSessionBridge?
+            private let userID: UUID
+            private let conversationID: UUID
+            let quoteIDs: Set<UUID>
+            private var observer: AnyCancellable?
+
+            init(user: ChatMessages, record: ChatRecords, context: ModelContext,
+                 conversationID: UUID, draft: HanlinComposerDraft, bridge: HanlinActiveComposerSessionBridge?) {
+                self.user = user
+                self.record = record
+                self.context = context
+                self.bridge = bridge
+                self.userID = user.id
+                self.conversationID = conversationID
+                quoteIDs = Set(user.replyQuotes.map(\.id))
+                owners[draft.snapshot.ownerID] = Owner(draft: draft)
+                observer = NotificationCenter.default.publisher(for: ModelContext.didSave, object: context)
+                    .sink { [weak self] notification in
+                        // All writes to this exact main context run on MainActor.
+                        let key = ModelContext.NotificationKey.insertedIdentifiers
+                        let value = notification.userInfo?[key.rawValue] ?? notification.userInfo?[key]
+                        let inserted = (value as? Set<PersistentIdentifier>)
+                            ?? Set((value as? [PersistentIdentifier]) ?? [])
+                        MainActor.assumeIsolated { self?.didSave(inserted) }
+                    }
+            }
+
+            func owns(_ ownerID: UUID) -> Bool { owners[ownerID] != nil }
+
+            private func follows(_ row: ChatRecords) -> Bool {
+                guard observer != nil, let context, let user, record === row,
+                      !row.isDeleted, row.modelContext === context, row.id == conversationID,
+                      !user.isDeleted, user.modelContext === context, user.record === row,
+                      user.id == userID, user.role == "user" else { return false }
+                return true
+            }
+
+            func inherit(from ownerID: UUID, into draft: HanlinComposerDraft, record: ChatRecords) {
+                guard owns(ownerID), follows(record) else { return }
+                owners[draft.snapshot.ownerID] = Owner(draft: draft)
+            }
+
+            func pendingIDs(for draft: HanlinComposerDraft, record: ChatRecords) -> Set<UUID> {
+                guard owns(draft.snapshot.ownerID), follows(record), let context, let user,
+                      context.insertedModelsArray.contains(where: { $0 === user }) else { return [] }
+                return quoteIDs
+            }
+
+            private func didSave(_ inserted: Set<PersistentIdentifier>) {
+                guard let record, let user, follows(record) else {
+                    observer = nil
+                    bridge?.forgetQuoteSend(self)
+                    return
+                }
+                guard inserted.contains(user.persistentModelID),
+                      Set(user.replyQuotes.map(\.id)) == quoteIDs else { return }
+                observer = nil
+                bridge?.acknowledgeQuotes(self, record: record, conversationID: conversationID)
+                for (id, owner) in owners {
+                    guard let draft = owner.draft, draft.snapshot.ownerID == id else { continue }
+                    for quote in draft.quoteSnapshot where quoteIDs.contains(quote.id) {
+                        draft.removeQuote(id: quote.id)
+                    }
+                }
+            }
+        }
+
+        private weak var bridge: HanlinActiveComposerSessionBridge?
+        private var quoteSend: QuoteSend?
+
+        func stageQuotes(user: ChatMessages, record: ChatRecords, context: ModelContext) throws {
+            guard mounted, !isRetired, let draft = originalDraft, let id = record.id,
+                  matches(draft: draft, record: record, context: context, origin: origin),
+                  !user.replyQuotes.isEmpty,
+                  user.replyQuotes == HanlinDraftPersistence.liveQuotes(draft.quoteSnapshot, in: record)
+            else { throw HanlinHostError.staleContext }
+            guard unsent(user.replyQuotes, draft: draft, record: record).count == user.replyQuotes.count
+            else { throw HanlinHostError.unresolvedWrite }
+            let receipt = QuoteSend(user: user, record: record, context: context,
+                conversationID: id, draft: draft, bridge: bridge)
+            invalidatePending()
+            quoteSend = receipt
+            bridge?.trackQuoteSend(receipt)
+        }
+
+        private func unsent(_ quotes: [HanlinMessageQuote], draft: HanlinComposerDraft,
+                            record: ChatRecords) -> [HanlinMessageQuote] {
+            guard !quotes.isEmpty else { return [] }
+            let staged = quoteSend?.pendingIDs(for: draft, record: record) ?? []
+            let inherited = bridge?.pendingQuoteIDs(for: draft, record: record) ?? []
+            return quotes.filter { !staged.contains($0.id) && !inherited.contains($0.id) }
+        }
+
         struct Pending {
             fileprivate let id = UUID()
             fileprivate let writerID: UUID
@@ -124,7 +229,9 @@ struct HanlinDraftPersistence: View {
 
         init(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
              origin: ChatTurnStateOperations.MutationOrigin,
-             scope: HanlinApplicationLegacyWriteAuthority.MutationScope) {
+             scope: HanlinApplicationLegacyWriteAuthority.MutationScope,
+             bridge: HanlinActiveComposerSessionBridge? = nil) {
+            self.bridge = bridge
             originalDraft = draft; originalRecord = record; originalContext = context
             self.origin = origin; self.scope = scope
         }
@@ -188,11 +295,14 @@ struct HanlinDraftPersistence: View {
                 try requireBinding(draft: draft, record: record, context: context,
                                    origin: origin, sceneAdmitted: sceneAdmitted)
                 guard try matchesSnapshot(pending, draft: draft, temporary: temporary) else { return false }
+                let remaining = unsent(pending.quotes, draft: draft, record: record)
                 var validated = false
                 let changed = try HanlinDraftPersistence.persistOriginalDraft(
-                    text: pending.text, attachments: pending.attachments, quotes: pending.quotes,
+                    text: pending.text, attachments: pending.attachments,
+                    quotes: remaining,
                     record: record, in: context, scope: scope, temporary: temporary) {
                         guard self.pendingForSave?.id == pending.id,
+                              remaining == self.unsent(pending.quotes, draft: draft, record: record),
                               self.acceptsCallbacks(draft: draft, record: record, context: context,
                                   origin: origin, sceneAdmitted: sceneAdmitted) else { return false }
                         validated = try self.matchesSnapshot(pending, draft: draft, temporary: temporary)
@@ -230,13 +340,16 @@ struct HanlinDraftPersistence: View {
                 let snapshot = draft.snapshot
                 let attachments = draft.capabilitySnapshot
                 let quotes = draft.quoteSnapshot
+                let remaining = unsent(quotes, draft: draft, record: record)
                 let bytes = try HanlinDraftPersistence.capabilityData(for: attachments, quotes: quotes)
                 let changed = try HanlinDraftPersistence.persistOriginalDraft(
-                    text: snapshot.text, attachments: attachments, quotes: quotes,
+                    text: snapshot.text, attachments: attachments,
+                    quotes: remaining,
                     record: record, in: context, scope: scope, temporary: temporary, preview: preview) {
                         try self.requireBinding(draft: draft, record: record, context: context,
                             origin: origin, sceneAdmitted: sceneAdmitted)
                         guard draft.snapshot.revision == snapshot.revision,
+                              remaining == self.unsent(quotes, draft: draft, record: record),
                               try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot,
                                   quotes: draft.quoteSnapshot) == bytes else { throw HanlinHostError.staleContext }
                         return true

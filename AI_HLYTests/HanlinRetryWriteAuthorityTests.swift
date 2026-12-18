@@ -6,6 +6,7 @@ import HanlinPersistenceAdapters
 import HanlinPlatformContracts
 import HanlinPresentationKit
 import SwiftData
+import SwiftUI
 import Testing
 @testable import AI_Hanlin
 
@@ -1111,7 +1112,7 @@ struct HanlinRetryWriteAuthorityTests {
         }
     }
 
-    enum QuoteSendBoundary: CaseIterable { case batch, deniedBatch, draftFlushBeforeDenial }
+    enum QuoteSendBoundary: CaseIterable { case batch, deniedBatch, draftFlushBeforeDenial, commitAfterDenial }
 
     @Test(arguments: QuoteSendBoundary.allCases)
     func quoteSendReceiptDependsOnTheCommittedUserRow(_ boundary: QuoteSendBoundary) async throws {
@@ -1125,17 +1126,20 @@ struct HanlinRetryWriteAuthorityTests {
             try f.context.save()
             let answer = "Receipt fixture answer"
             var deniedAtSave = false
+            var allowRecovery = false
             _ = try await f.authority.admitLegacyWrite(for: id, sceneID: f.hostContext.sceneID,
                 configuration: f.configuration, modelContext: f.context, store: f.sqlite, access: f.access) {
                     [weak f] in
                     guard let f else { throw HanlinHostError.staleContext }
                     // finish sets the preview inside the mutation, just before the guarded save.
-                    if boundary != .batch && f.original.infoDescription == answer {
+                    if !allowRecovery && boundary != .batch && f.original.infoDescription == answer {
                         deniedAtSave = true
                         throw HanlinHostError.unresolvedWrite
                     }
                 }
             let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let (composer, origin, writer) = try capturedDraftWriter(f, text: "Original question")
+            composer.attachQuote(quote)
             let user = ChatMessages(role: "user", text: "Original question")
             user.quoteAttachmentsData = try JSONEncoder().encode([quote])
             let assistant = ChatMessages(role: "assistant", text: "", reasoning: "")
@@ -1146,14 +1150,17 @@ struct HanlinRetryWriteAuthorityTests {
             let admitted = before.union([user.id, assistant.id])
             try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
                 chatTemps: &visible, record: f.original, context: f.context, temporary: false,
-                clearCapabilityDraft: true, scope: scope)
+                clearCapabilityDraft: true, quoteWriter: writer, scope: scope)
+            #expect(composer.quoteSnapshot == [quote])
             #expect(try f.persistedIDs(f.original) == before)
             #expect(try f.persistedDraft().capabilities == draft)
             let projection = HanlinConversationStreamProjection(record: f.original, context: f.context,
                 messages: visible, assistant: assistant, coordinator: coordinator, legacyWriteScope: scope)
             if boundary == .draftFlushBeforeDenial {
-                try HanlinDraftPersistence.persistOriginalDraft(text: "New input", attachments: [],
-                    record: f.original, in: f.context, scope: scope)
+                composer.text = "New input"
+                try writer.flushLatest(draft: composer, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true, temporary: false)
+                #expect(composer.quoteSnapshot.isEmpty)
                 #expect(try f.persistedIDs(f.original) == admitted)
             }
             projection.consume(StreamData(content: answer))
@@ -1165,18 +1172,104 @@ struct HanlinRetryWriteAuthorityTests {
             }
             #expect((projection.persistenceFailure != nil) == (boundary != .batch))
             let persisted = try f.persistedDraft()
-            if boundary == .deniedBatch {
+            if boundary == .deniedBatch || boundary == .commitAfterDenial {
                 #expect(try f.persistedIDs(f.original) == before)
                 #expect(persisted.capabilities == draft && persisted.text == "Original question")
                 // A failed save does not discard these inserts. A composer restoration
                 // that triggers a fresh draft write can commit the very same user row.
                 #expect(f.context.insertedModelsArray.contains { $0 === user })
+                #expect(composer.quoteSnapshot == [quote])
+                if boundary == .commitAfterDenial {
+                    allowRecovery = true
+                    try scope.perform(on: f.original, in: f.context) { save in try save() }
+                    #expect(try f.persistedIDs(f.original) == admitted)
+                    #expect(try f.persistedDraft().capabilities == nil)
+                    #expect(composer.quoteSnapshot.isEmpty)
+                }
             } else {
                 #expect(try f.persistedIDs(f.original) == admitted)
                 #expect(persisted.capabilities == nil)
+                #expect(composer.quoteSnapshot.isEmpty)
                 if boundary == .draftFlushBeforeDenial { #expect(persisted.text == "New input") }
             }
             #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
+    enum QuoteHandoff: CaseIterable { case beforeCommit, afterCommit, independentOwner }
+
+    @Test(arguments: [false, true], QuoteHandoff.allCases)
+    func quoteCommitFollowsOnlyTheInheritedDraftAcrossHandoff(
+        _ registerBeforeDeparture: Bool, _ handoff: QuoteHandoff
+    ) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let id = try #require(f.original.id)
+            let other = try #require(f.foreign.id)
+            let bridge = HanlinActiveComposerSessionBridge()
+            let sent = try #require(HanlinMessageQuote(conversationID: id, messageID: f.target.id, text: "Original"))
+            let edited = try #require(HanlinMessageQuote(conversationID: id, messageID: f.laterAssistant.id, text: "Later"))
+            let original = HanlinComposerDraft()
+            original.attachQuote(sent)
+            var first = ChatComposerSessionBridgeTests.makeTestEndpoint(sessionID: id, message: .constant(""))
+            first.chatRecord = f.original
+            first.capabilityDraft = original
+            bridge.expectedActiveSessionID = id
+            bridge.register(endpoint: first)
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let origin = ChatTurnStateOperations.MutationOrigin(record: f.original, context: f.context,
+                temporary: false, sceneID: f.hostContext.sceneID, suppliedSceneID: f.hostContext.sceneID, route: bridge)
+            let writer = HanlinDraftPersistence.CapturedWriter(draft: original, record: f.original,
+                context: f.context, origin: origin, scope: scope, bridge: bridge)
+            try writer.resume(draft: original, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true)
+            let user = ChatMessages(role: "user", text: "Question")
+            user.quoteAttachmentsData = try JSONEncoder().encode([sent])
+            var visible = f.messages
+            try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: ChatMessages(role: "assistant"),
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                clearCapabilityDraft: true, quoteWriter: writer, scope: scope)
+            original.attachQuote(edited)
+            let second = ChatComposerSessionBridgeTests.makeTestEndpoint(sessionID: other, message: .constant(""))
+            bridge.expectedActiveSessionID = other
+            if registerBeforeDeparture { bridge.register(endpoint: second) }
+            bridge.unregister(sessionID: id, token: first.registrationToken)
+            if !registerBeforeDeparture { bridge.register(endpoint: second) }
+            let fresh = HanlinComposerDraft(text: "New input")
+            var back = ChatComposerSessionBridgeTests.makeTestEndpoint(sessionID: id, message: .constant(""))
+            back.chatRecord = f.original
+            back.capabilityDraft = fresh
+            if handoff == .independentOwner {
+                fresh.attachQuote(sent)
+                bridge.expectedActiveSessionID = id
+                bridge.register(endpoint: back)
+                try scope.perform(on: f.original, in: f.context) { save in try save() }
+                #expect(original.quoteSnapshot == [edited])
+                #expect(fresh.quoteSnapshot == [sent])
+                #expect(bridge.perChatDrafts[id]?.quoteDraft?.quotes == [sent])
+                return
+            }
+            if handoff == .beforeCommit {
+                bridge.expectedActiveSessionID = id
+                bridge.register(endpoint: back)
+                #expect(fresh.quoteSnapshot == [sent, edited])
+                let successor = HanlinDraftPersistence.CapturedWriter(draft: fresh, record: f.original,
+                    context: f.context, origin: origin, scope: scope, bridge: bridge)
+                try successor.resume(draft: fresh, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true)
+                try successor.flushLatest(draft: fresh, record: f.original, context: f.context,
+                    origin: origin, sceneAdmitted: true, temporary: false)
+                #expect(try f.persistedDraft().text == "New input")
+                #expect(HanlinDraftPersistence.savedAttachments(for: f.original).quotes == [edited])
+            } else {
+                try scope.perform(on: f.original, in: f.context) { save in try save() }
+                bridge.expectedActiveSessionID = id
+                bridge.register(endpoint: back)
+            }
+            #expect(original.quoteSnapshot == [edited])
+            #expect(fresh.quoteSnapshot == [edited] && fresh.text == "New input")
+            #expect(bridge.perChatDrafts[id]?.quoteDraft?.quotes == [edited])
+            #expect(try f.persistedIDs(f.original).contains(user.id))
         }
     }
 

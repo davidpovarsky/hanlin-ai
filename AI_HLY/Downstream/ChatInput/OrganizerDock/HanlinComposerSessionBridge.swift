@@ -526,10 +526,40 @@ final class HanlinActiveComposerSessionBridge {
 
     // MARK: - Endpoint Registration & Generation Protection (§4.3)
 
+    typealias QuoteSend = HanlinDraftPersistence.CapturedWriter.QuoteSend
+    @ObservationIgnored private var quoteSends: [QuoteSend] = []
+
+    func trackQuoteSend(_ receipt: QuoteSend) {
+        quoteSends.append(receipt)
+    }
+
+    func forgetQuoteSend(_ receipt: QuoteSend) {
+        quoteSends.removeAll { $0 === receipt }
+    }
+
+    func pendingQuoteIDs(for draft: HanlinComposerDraft, record: ChatRecords) -> Set<UUID> {
+        quoteSends.reduce(into: Set<UUID>()) { $0.formUnion($1.pendingIDs(for: draft, record: record)) }
+    }
+
+    func acknowledgeQuotes(_ receipt: QuoteSend, record: ChatRecords, conversationID: UUID) {
+        defer { forgetQuoteSend(receipt) }
+        guard let saved = perChatDrafts[conversationID]?.quoteDraft,
+              saved.record === record, saved.contextID == record.modelContext.map({ ObjectIdentifier($0) }),
+              receipt.owns(saved.ownerID) else { return }
+        let remaining = saved.quotes.filter { !receipt.quoteIDs.contains($0.id) }
+        perChatDrafts[conversationID]?.quoteDraft = .init(record: record, contextID: saved.contextID,
+            ownerID: saved.ownerID, quotes: remaining)
+    }
+
     /// Nil means this mount must fall back to the row. An empty array records
     /// the original owner's removal of the final quote.
     func restorableQuotes(sessionID: UUID, record: ChatRecords,
                           draft: HanlinComposerDraft) -> [HanlinMessageQuote]? {
+        quoteSource(sessionID: sessionID, record: record, draft: draft)?.quotes
+    }
+
+    private func quoteSource(sessionID: UUID, record: ChatRecords,
+                             draft: HanlinComposerDraft) -> (owner: UUID, quotes: [HanlinMessageQuote])? {
         guard expectedActiveSessionID == nil || expectedActiveSessionID == sessionID,
               pendingFirstTurn?.targetChatID != sessionID, record.id == sessionID, !record.isDeleted,
               !draft.hasEditedQuotes, draft.quoteSnapshot.isEmpty,
@@ -547,7 +577,7 @@ final class HanlinActiveComposerSessionBridge {
         guard let saved = candidate, saved.record === record,
               saved.contextID == record.modelContext.map({ ObjectIdentifier($0) }),
               saved.ownerID != draft.snapshot.ownerID else { return nil }
-        return HanlinDraftPersistence.liveQuotes(saved.quotes, in: record)
+        return (saved.ownerID, HanlinDraftPersistence.liveQuotes(saved.quotes, in: record))
     }
 
     func restoreCachedDraftIfNeeded(into endpoint: Endpoint) {
@@ -577,9 +607,12 @@ final class HanlinActiveComposerSessionBridge {
             endpoint.capabilityDraft?.capabilityAttachments = cached.capabilityAttachments
         }
         if let draft = endpoint.capabilityDraft,
-           let quotes = restorableQuotes(sessionID: endpoint.sessionID, record: endpoint.chatRecord, draft: draft) {
-            if quotes.isEmpty { draft.clearQuotes() }
-            for quote in quotes { draft.attachQuote(quote) }
+           let source = quoteSource(sessionID: endpoint.sessionID, record: endpoint.chatRecord, draft: draft) {
+            if source.quotes.isEmpty { draft.clearQuotes() }
+            for quote in source.quotes { draft.attachQuote(quote) }
+            for receipt in quoteSends {
+                receipt.inherit(from: source.owner, into: draft, record: endpoint.chatRecord)
+            }
         }
         endpoint.ifKnowledge.wrappedValue = cached.ifKnowledge
         endpoint.ifSearch.wrappedValue = cached.ifSearch

@@ -638,7 +638,7 @@ struct CompactChatRouteTests {
 @Suite("7A.5 ChatComposerSessionBridgeTests — Live Endpoint Registration, Stale Unregister Guard & Per-Chat Drafts", .serialized)
 struct ChatComposerSessionBridgeTests {
 
-    private static func makeTestEndpoint(
+    static func makeTestEndpoint(
         sessionID: UUID,
         token: UUID = UUID(),
         isReadyToSend: Bool = true,
