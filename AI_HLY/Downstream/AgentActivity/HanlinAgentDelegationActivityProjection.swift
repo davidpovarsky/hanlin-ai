@@ -23,6 +23,13 @@ final class HanlinAgentDelegationActivityProjection {
         var startedExecutions = Set<String>()
         var completedExecutions = Set<String>()
         var structuredSequence = HanlinChatStructuredPartSequence()
+        // A buffered provider event must not downgrade an admitted Host receipt.
+        func hasVerifiedRead(_ id: String) -> Bool {
+            guard let call = calls[id] else { return false }
+            return call.name == ReadToolResultTool.toolName
+                && call.presentationProfile.identity == ReadToolResultTool.presentationIdentity
+        }
+
         init(snapshot: AgentDelegationActivity, session: HanlinHostSession?) {
             self.snapshot = snapshot; self.session = session
         }
@@ -138,12 +145,14 @@ final class HanlinAgentDelegationActivityProjection {
                         title: value.title, url: value.url, wasReturnedToModel: true))
             }))
         case .toolCallArgumentsStarted(let id, let name):
+            guard !child.hasVerifiedRead(id) else { break }
             let call = AgentToolCall.parse(id: id, name: name, argumentsJSON: "{}")
             child.calls[id] = call
             applyHost(.toolCallStarted(call), to: child)
         case .toolCallArgumentsDelta(let id, let delta):
             child.accumulator?.apply(.toolCallArgumentsDelta(id: id, delta: delta))
         case .toolCall(let value):
+            guard !child.hasVerifiedRead(value.id) else { break }
             let call = AgentToolCall.parse(id: value.id, name: value.name, argumentsJSON: value.argumentsJSON)
             child.calls[value.id] = call
             child.accumulator?.apply(.toolCallCompleted(call))
