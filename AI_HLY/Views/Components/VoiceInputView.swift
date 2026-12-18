@@ -52,8 +52,8 @@ struct VoiceInputView: View {
     @State private var showErrorAlert: Bool = false
     @State private var errorMessage: String = ""
 
-    private func label(_ english: String, _ hebrew: String) -> String {
-        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    private func voiceText(_ key: String.LocalizationValue) -> String {
+        String(localized: key, table: "NavonHost", locale: locale)
     }
 
     private func sendAndRead() {
@@ -112,7 +112,7 @@ struct VoiceInputView: View {
         return VStack {
             HanlinVoiceUI(snapshot: .init(connection: failed ? .failed : .connected,
                 activity: activity, transcript: transcript,
-                errorMessage: failed ? label("No spoken reply available", "אין תשובה זמינה להקראה") : nil),
+                errorMessage: failed ? voiceText("No spoken reply available") : nil),
                 actions: .init(interrupt: { reader.stopSpeech() }, end: {
                     leaveTurn(cancel: true)
                     voiceExpanded = false
@@ -122,14 +122,14 @@ struct VoiceInputView: View {
                     HStack {
                         ProgressView()
                             .accessibilityHidden(true)
-                        Text(label("Cancel audio preparation", "ביטול הכנת השמע"))
+                        Text(voiceText("Cancel audio preparation"))
                     }
                 }
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("hanlin-voice-cancel-audio-preparation")
             }
             if pendingGroup == nil {
-                Button(label("Back to dictation", "חזרה להכתבה")) { leaveTurn() }
+                Button(voiceText("Back to dictation")) { leaveTurn() }
                     .accessibilityIdentifier("hanlin-voice-dictation")
                     .buttonStyle(.bordered)
             }
@@ -142,11 +142,10 @@ struct VoiceInputView: View {
         VStack(spacing: 0) {
             if observer != nil { voiceTurn } else { dictation }
         }
-        .alert(label("Unable to open Settings", "לא ניתן לפתוח את ההגדרות"), isPresented: $settingsUnavailable) {
-            Button(label("OK", "אישור"), role: .cancel) {}
+        .alert(voiceText("Unable to open Settings"), isPresented: $settingsUnavailable) {
+            Button(String(localized: "OK", bundle: HanlinLocalization.bundle, locale: locale), role: .cancel) {}
         } message: {
-            Text(label("Open Settings, choose Apps, then Hanlin to review microphone and speech recognition permissions.",
-                       "יש לפתוח את ההגדרות, לבחור ביישומים ואז ב־Hanlin כדי לבדוק את הרשאות המיקרופון וזיהוי הדיבור."))
+            Text(voiceText("Open Settings, choose Apps, then Hanlin to review microphone and speech recognition permissions."))
         }
         .onAppear { [draft = $message, presentation = $voiceExpanded] in
             speechRecognizer.viewDidAppear { text in
@@ -383,17 +382,15 @@ struct VoiceInputView: View {
 
             if onVoiceSend != nil, speechRecognizer.phase == .idle,
                !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Button(label("Send and read reply aloud", "שליחה והקראת התשובה"), action: sendAndRead)
+                Button(voiceText("Send and read reply aloud"), action: sendAndRead)
                     .buttonStyle(.borderedProminent)
                     .disabled(isOptimizing)
                     .accessibilityIdentifier("hanlin-voice-send-read")
-                Text(label("The selected speech provider may receive the reply.",
-                           "התשובה עשויה להישלח לספק ההקראה שנבחר."))
+                Text(voiceText("The selected speech provider may receive the reply."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if admissionFailed {
-                    Text(label("Message not sent. Check the chat and try again.",
-                               "ההודעה לא נשלחה. כדאי לבדוק את השיחה ולנסות שוב."))
+                    Text(voiceText("Message not sent. Check the chat and try again."))
                 }
             }
             Spacer()

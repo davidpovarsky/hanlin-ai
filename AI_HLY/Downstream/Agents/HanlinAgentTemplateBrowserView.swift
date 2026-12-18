@@ -72,11 +72,9 @@ struct HanlinAgentTemplateBrowserView: View {
             } else if let entries {
                 if entries.isEmpty {
                     ContentUnavailableView(text("No saved agent templates"),
-                        systemImage: "person.crop.rectangle.stack",
-                        description: Text(text("Save another agent to use its configuration as a template.")))
+                        systemImage: "person.crop.rectangle.stack")
                 } else if visibleEntries.isEmpty {
-                    ContentUnavailableView(text("No matching templates"), systemImage: "magnifyingglass",
-                        description: Text(text("Search by name, summary, role, model, provider or agent ID.")))
+                    ContentUnavailableView(text("No matching templates"), systemImage: "magnifyingglass")
                 } else {
                     ForEach(visibleEntries) { entry in
                         switch entry.content {
@@ -229,8 +227,6 @@ private struct HanlinAgentTemplatePreviewView: View {
                     HanlinAgentTemplateJSONView(preview: preview)
                 }
                 .accessibilityIdentifier("hanlin-agent-template-complete-configuration")
-            } footer: {
-                Text(text("Inspect the complete saved configuration, including schemas, tools, teams, workflows and home content. Saved credentials are hidden in this preview."))
             }
 
             Section {

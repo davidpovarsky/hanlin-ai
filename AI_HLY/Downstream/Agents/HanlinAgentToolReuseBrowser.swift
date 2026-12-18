@@ -66,12 +66,10 @@ struct HanlinAgentToolReuseBrowser: View {
                             description: Text(text("Your draft is unchanged. Refresh to retry the saved agents.")))
                     } else {
                         ContentUnavailableView(text("No enabled saved actions"),
-                            systemImage: "person.crop.circle.badge.plus",
-                            description: Text(text("Enable a reusable action in another saved agent to review it here.")))
+                            systemImage: "person.crop.circle.badge.plus")
                     }
                 } else if visible.isEmpty {
-                    ContentUnavailableView(text("No matching actions"), systemImage: "magnifyingglass",
-                        description: Text(text("Search by agent, action, summary, model or ID.")))
+                    ContentUnavailableView(text("No matching actions"), systemImage: "magnifyingglass")
                 } else {
                     ForEach(visible) { candidate in
                         NavigationLink {

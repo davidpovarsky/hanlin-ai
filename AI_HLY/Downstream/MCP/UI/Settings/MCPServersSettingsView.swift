@@ -47,8 +47,7 @@ struct MCPServersSettingsView: View {
                 if provider.servers.isEmpty {
                     ContentUnavailableView(
                         MCPL10n.string("No MCP servers configured"),
-                        systemImage: "server.rack",
-                        description: Text(MCPL10n.string("Add a trusted HTTPS MCP service or install a JavaScript MCP package."))
+                        systemImage: "server.rack"
                     )
                     .accessibilityIdentifier("hanlin-mcp-empty-state")
                 }

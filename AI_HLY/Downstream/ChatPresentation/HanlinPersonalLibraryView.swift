@@ -215,9 +215,9 @@ private struct HanlinCanvasLibraryView: View {
                     Text((record.canvas?.title.isEmpty == false ? record.canvas?.title : nil) ?? String(localized: "Canvas", bundle: HanlinLocalization.bundle))
                     Text(record.name ?? String(localized: "Chat", bundle: HanlinLocalization.bundle))
                         .font(HanlinTypography.caption).foregroundStyle(.secondary)
-                    Text("Open in conversation", bundle: HanlinLocalization.bundle).font(HanlinTypography.caption2).foregroundStyle(.secondary)
                 }
             }
+            .accessibilityHint(Text("Open in conversation", bundle: HanlinLocalization.bundle))
             .accessibilityIdentifier("hanlin-library-canvas-\(record.id?.uuidString ?? "unavailable")")
         }
         .navigationTitle(Text("Canvas", bundle: HanlinLocalization.bundle))
@@ -225,8 +225,7 @@ private struct HanlinCanvasLibraryView: View {
         .searchable(text: $query)
         .overlay {
             if records.isEmpty {
-                ContentUnavailableView(hanlin: "No canvases", systemImage: "doc.richtext",
-                    description: Text("Canvases remain in their original conversations.", bundle: HanlinLocalization.bundle))
+                ContentUnavailableView(hanlin: "No canvases", systemImage: "doc.richtext")
             }
         }
     }

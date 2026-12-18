@@ -38,11 +38,9 @@ struct HanlinAgentWorkflowLibraryView: View {
             Section {
                 if workflows.isEmpty {
                     ContentUnavailableView(text("No workflows yet"),
-                        systemImage: "point.3.connected.trianglepath.dotted",
-                        description: Text(text("Create reusable steps for this agent.")))
+                        systemImage: "point.3.connected.trianglepath.dotted")
                 } else if visibleWorkflows.isEmpty {
-                    ContentUnavailableView(text("No matching workflows"), systemImage: "magnifyingglass",
-                        description: Text(text("Search by title, summary or workflow ID.")))
+                    ContentUnavailableView(text("No matching workflows"), systemImage: "magnifyingglass")
                 }
                 ForEach(visibleWorkflows) { workflow in
                     Button {
