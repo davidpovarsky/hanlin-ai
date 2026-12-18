@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import HanlinHostContracts
 import HanlinPersistenceAdapters
@@ -349,6 +350,28 @@ struct HanlinLegacyWriteAuthorityTests {
 @Suite("Local SwiftData fork", .serialized)
 struct HanlinLocalForkTests {
     typealias Store = HanlinLocalConversationForkStore
+
+    @Test func authorizedReaderAndLockContention() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appending(path: "file.txt")
+        try Data([1, 3, 5]).write(to: url)
+        #expect(try Store.readDocument(url, authorizedBy: [url]) == Data([1, 3, 5]))
+        do {
+            _ = try Store.readDocument(url, authorizedBy: [directory.appending(path: "other.txt")])
+            Issue.record("An unrelated document grant was accepted")
+        } catch CocoaError.fileReadNoPermission {}
+        let schema = Schema([ChatRecords.self, ChatMessages.self, HanlinLocalForkReceipt.self])
+        let db = try ModelContainer(for: schema,
+            configurations: ModelConfiguration(url: directory.appending(path: "chat.store"), cloudKitDatabase: .none))
+        let descriptor = try #require(try Store.acquireWriteLock(db))
+        defer { Darwin.close(descriptor) }
+        do {
+            if let foreign = try Store.acquireWriteLock(db) { Darwin.close(foreign) }
+            Issue.record("A competing writer acquired the same store")
+        } catch is Store.LockBusy {}
+    }
 
     @Test func migrationRollbackReplayAndIndependentDocuments() throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)

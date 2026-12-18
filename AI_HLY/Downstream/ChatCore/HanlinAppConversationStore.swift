@@ -1,3 +1,4 @@
+import Darwin
 import CryptoKit
 import Foundation
 import HanlinHostContracts
@@ -241,7 +242,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         // A never-inserted temporary conversation remains entirely ephemeral.
         if temporary && row.modelContext == nil {
             let replacement = ChatMessages(role: "information", text: replacementText,
-                reasoning: "", modelDisplayName: "系统", record: row)
+                reasoning: "", modelDisplayName: "ç³»ç»Ÿ", record: row)
             row.messages = [replacement]
             row.infoDescription = replacementText
             transientRecord = cleared
@@ -258,7 +259,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         do {
             for message in row.messages ?? [] { context.delete(message) }
             let replacement = ChatMessages(role: "information", text: replacementText,
-                reasoning: "", modelDisplayName: "系统", record: row)
+                reasoning: "", modelDisplayName: "ç³»ç»Ÿ", record: row)
             context.insert(replacement)
             row.messages = [replacement]
             row.infoDescription = replacementText
@@ -363,12 +364,63 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
     private let lifetime: HanlinConversationLifetime
     private let readAuthorizedDocument: ReadDocument
 
-    /// The importer must verify the URL against its live grants. Persisted URL
-    /// strings alone are never sufficient authority to open a file.
-    init(lifetime: HanlinConversationLifetime, readAuthorizedDocument: @escaping ReadDocument) {
+    /// Pass the original live URLs from the native picker, never URL strings
+    /// reconstructed from a transcript. A denied or expired grant aborts the fork.
+    init(lifetime: HanlinConversationLifetime, authorizedDocuments: [URL] = []) {
         self.lifetime = lifetime
-        self.readAuthorizedDocument = readAuthorizedDocument
+        self.readAuthorizedDocument = { try Self.readDocument($0, authorizedBy: authorizedDocuments) }
     }
+
+    static func readDocument(_ stored: URL, authorizedBy grants: [URL]) throws -> Data {
+        guard stored.isFileURL, let selected = grants.first(where: {
+            $0.isFileURL && $0.absoluteString.utf8.elementsEqual(stored.absoluteString.utf8)
+        }) else { throw CocoaError(.fileReadNoPermission) }
+        // The picker also supplies app-local copies without a security scope.
+        let scoped = selected.startAccessingSecurityScopedResource()
+        defer { if scoped { selected.stopAccessingSecurityScopedResource() } }
+        let descriptor = Darwin.open(selected.path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK)
+        guard descriptor >= 0 else { throw CocoaError(.fileReadNoPermission) }
+        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+        defer { try? handle.close() }
+        var before = stat(), after = stat()
+        guard fstat(descriptor, &before) == 0, before.st_mode & S_IFMT == S_IFREG else {
+            throw CocoaError(.fileReadUnsupportedScheme)
+        }
+        let data = try handle.readToEnd() ?? Data()
+        guard fstat(descriptor, &after) == 0, before.st_size == data.count,
+              before.st_size == after.st_size, before.st_mtimespec.tv_sec == after.st_mtimespec.tv_sec,
+              before.st_mtimespec.tv_nsec == after.st_mtimespec.tv_nsec else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        return data
+    }
+
+    /// All local fork writers use the same persistent sidecar inode. A crash
+    /// releases the descriptor. Never remove the lock file while another process
+    /// may be using it. This does not serialize CloudKit on different devices.
+    static func acquireWriteLock(_ container: ModelContainer) throws -> Int32? {
+        guard container.configurations.count == 1, let config = container.configurations.first else {
+            throw HanlinHostError.invalidContext
+        }
+        guard !config.isStoredInMemoryOnly else { return nil }
+        let lock = config.url.resolvingSymlinksInPath().appendingPathExtension("fork.lock")
+        let fd = Darwin.open(lock.path, O_RDWR | O_CREAT | O_CLOEXEC | O_NOFOLLOW, mode_t(0o600))
+        guard fd >= 0 else { throw CocoaError(.fileLocking) }
+        var info = stat()
+        guard fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_nlink == 1 else {
+            Darwin.close(fd)
+            throw CocoaError(.fileLocking)
+        }
+        guard flock(fd, LOCK_EX | LOCK_NB) == 0 else {
+            let busy = errno == EWOULDBLOCK
+            Darwin.close(fd)
+            if busy { throw LockBusy() }
+            throw CocoaError(.fileLocking)
+        }
+        return fd
+    }
+
+    struct LockBusy: Error {}
 
     private func authorize(_ sourceID: UUID) throws -> HanlinApplicationConfiguration {
         let app = lifetime.context
@@ -392,9 +444,17 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
     }
 
     func forkConversation(_ request: HanlinConversationForkRequest) async throws -> HanlinConversationForkReceipt {
-        let config = try authorize(request.sourceID)
-        return try Self.commit(request, in: lifetime.context.modelContainer, configuration: config,
-            lifetime: lifetime, readDocument: readAuthorizedDocument, validate: { _ = try self.authorize(request.sourceID) })
+        while true {
+            try Task.checkCancellation()
+            let config = try authorize(request.sourceID)
+            do {
+                return try Self.commit(request, in: lifetime.context.modelContainer, configuration: config,
+                    lifetime: lifetime, readDocument: readAuthorizedDocument,
+                    validate: { _ = try self.authorize(request.sourceID) })
+            } catch is LockBusy {
+                try await Task.sleep(for: .milliseconds(40))
+            }
+        }
     }
 
     private struct RevisionRow: Encodable {
@@ -458,6 +518,8 @@ final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore 
         try validate()
         let scope = try configuration.namespace(conversationID: request.sourceID, temporary: false)
         guard request.namespace == scope else { throw HanlinConversationForkError.wrongNamespace }
+        let descriptor = try acquireWriteLock(container)
+        defer { if let descriptor { Darwin.close(descriptor) } }
         let context = ModelContext(container)
         context.autosaveEnabled = false
         let key = request.requestID
