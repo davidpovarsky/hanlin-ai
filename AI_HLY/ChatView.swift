@@ -2612,8 +2612,7 @@ struct ChatView: View {
         let originalContext = context
         let originalOrigin = draftPersistenceOrigin
         let originalTemporary = TemporaryRecord
-        let draftRevision = originalDraft.snapshot.revision
-        let draftCapabilities = Result { try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot, quotes: originalDraft.quoteSnapshot) }
+        let retirement = writer?.captureRetirement(originalDraft)
 
         writer?.pause()
         presentation.retireSnapshotCallbacks()
@@ -2639,8 +2638,7 @@ struct ChatView: View {
             do { try projection?.requireNoPersistenceFailure() } catch { failure = failure ?? error }
             do {
                 guard let writer,
-                      originalDraft.snapshot.revision == draftRevision,
-                      try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot, quotes: originalDraft.quoteSnapshot) == draftCapabilities.get(),
+                      let retirement, try retirement.matches(originalDraft),
                       originalRecord === chatRecord, originalContext === context,
                       originalOrigin == draftPersistenceOrigin,
                       originalTemporary == TemporaryRecord else { throw HanlinHostError.staleContext }

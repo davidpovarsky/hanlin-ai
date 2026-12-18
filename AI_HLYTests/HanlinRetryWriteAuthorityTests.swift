@@ -1196,6 +1196,51 @@ struct HanlinRetryWriteAuthorityTests {
         }
     }
 
+    enum RetirementEdit: CaseIterable { case none, removeSent, removeNew, changeText }
+
+    @Test(arguments: RetirementEdit.allCases)
+    func cancellationBeforeFirstBatchPreservesOnlyAuthorizedRetirementChanges(_ edit: RetirementEdit) async throws {
+        try await withFixture { f in
+            try await f.admit()
+            let id = try #require(f.original.id)
+            let sent = try #require(HanlinMessageQuote(conversationID: id, messageID: f.target.id, text: "Original"))
+            let next = try #require(HanlinMessageQuote(conversationID: id, messageID: f.laterAssistant.id, text: "Later"))
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let (composer, origin, writer) = try capturedDraftWriter(f, text: "Question")
+            composer.attachQuote(sent)
+            let user = ChatMessages(role: "user", text: "Question")
+            user.quoteAttachmentsData = try JSONEncoder().encode([sent])
+            let assistant = ChatMessages(role: "assistant", text: "", reasoning: "")
+            let coordinator = AgentRunCoordinator(groupID: assistant.groupID, providerID: "fixture", modelID: "original")
+            assistant.agentRun = coordinator.run
+            var visible = f.messages
+            try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                clearCapabilityDraft: true, quoteWriter: writer, scope: scope)
+            let projection = HanlinConversationStreamProjection(record: f.original, context: f.context,
+                messages: visible, assistant: assistant, coordinator: coordinator, legacyWriteScope: scope)
+            composer.text = "Next draft"
+            composer.attachQuote(next)
+            let retirement = writer.captureRetirement(composer)
+            writer.pause()
+            if edit == .removeSent { composer.removeQuote(id: sent.id) }
+            projection.cancel()
+            try projection.requireNoPersistenceFailure()
+            #expect(try f.persistedIDs(f.original).contains(user.id))
+            #expect(composer.quoteSnapshot == [next])
+            if edit == .removeNew { composer.removeQuote(id: next.id) }
+            if edit == .changeText { composer.text = "Changed" }
+            let valid = try retirement.matches(composer)
+            #expect(valid == (edit == .none))
+            guard valid else { return }
+            try writer.flushLatest(draft: composer, record: f.original, context: f.context,
+                origin: origin, sceneAdmitted: true, temporary: false, commitPendingConversationChanges: true)
+            let stored = try f.persistedDraft()
+            let expected = try HanlinDraftPersistence.capabilityData(for: [], quotes: [next])
+            #expect(stored.text == "Next draft" && stored.capabilities == expected)
+        }
+    }
+
     enum QuoteHandoff: CaseIterable { case beforeCommit, afterCommit, independentOwner }
 
     @Test(arguments: [false, true], QuoteHandoff.allCases)

@@ -90,12 +90,47 @@ struct HanlinDraftPersistence: View {
     /// capture. SwiftUI still owns the task; this is not another task queue/store.
     @MainActor
     final class CapturedWriter {
+        /// Only the staged receipt can advance the terminal byte comparison,
+        /// and only from the exact state captured before cancellation.
+        @MainActor
+        final class Retirement {
+            private let ownerID: UUID
+            private let revision: UUID
+            private var bytes: Result<Data?, Error>
+
+            init(_ draft: HanlinComposerDraft) {
+                ownerID = draft.snapshot.ownerID
+                revision = draft.snapshot.revision
+                bytes = Result { try HanlinDraftPersistence.capabilityData(
+                    for: draft.capabilitySnapshot, quotes: draft.quoteSnapshot) }
+            }
+
+            func matches(_ draft: HanlinComposerDraft) throws -> Bool {
+                guard draft.snapshot.ownerID == ownerID, draft.snapshot.revision == revision else { return false }
+                return try HanlinDraftPersistence.capabilityData(
+                    for: draft.capabilitySnapshot, quotes: draft.quoteSnapshot) == bytes.get()
+            }
+
+            fileprivate func acknowledge(_ ids: Set<UUID>, in draft: HanlinComposerDraft) {
+                guard (try? matches(draft)) == true else { return }
+                bytes = Result { try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot,
+                    quotes: draft.quoteSnapshot.filter { !ids.contains($0.id) }) }
+            }
+        }
+
+        func captureRetirement(_ draft: HanlinComposerDraft) -> Retirement {
+            let capture = Retirement(draft)
+            if draft === originalDraft { quoteSend?.observeRetirement(capture, of: draft) }
+            return capture
+        }
+
         /// One receipt for the exact user row staged under the turn's original
         /// authority. It observes commits only and never performs a save.
         @MainActor
         final class QuoteSend {
             private struct Owner {
                 weak var draft: HanlinComposerDraft?
+                weak var retirement: Retirement?
             }
             private var owners: [UUID: Owner] = [:]
             private weak var user: ChatMessages?
@@ -126,6 +161,12 @@ struct HanlinDraftPersistence: View {
                             ?? Set((value as? [PersistentIdentifier]) ?? [])
                         MainActor.assumeIsolated { self?.didSave(inserted) }
                     }
+            }
+
+            func observeRetirement(_ capture: Retirement, of draft: HanlinComposerDraft) {
+                let id = draft.snapshot.ownerID
+                guard observer != nil, owners[id]?.draft === draft else { return }
+                owners[id]?.retirement = capture
             }
 
             func owns(_ ownerID: UUID) -> Bool { owners[ownerID] != nil }
@@ -161,6 +202,7 @@ struct HanlinDraftPersistence: View {
                 bridge?.acknowledgeQuotes(self, record: record, conversationID: conversationID)
                 for (id, owner) in owners {
                     guard let draft = owner.draft, draft.snapshot.ownerID == id else { continue }
+                    owner.retirement?.acknowledge(quoteIDs, in: draft)
                     for quote in draft.quoteSnapshot where quoteIDs.contains(quote.id) {
                         draft.removeQuote(id: quote.id)
                     }
