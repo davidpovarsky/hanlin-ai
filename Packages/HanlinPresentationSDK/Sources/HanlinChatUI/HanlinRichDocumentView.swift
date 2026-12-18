@@ -149,6 +149,7 @@ final class HanlinRichDocumentSession {
 public struct HanlinRichDocumentEditor: View {
     @Binding private var document: HanlinRichDocument
     private let actions: [HanlinRichDocumentAction]
+    private let presentsComponentChooserOnEntryIfEmpty: Bool
     private let configuration: OpenUIRendererConfiguration
     private let perform: @MainActor (PresentationAction) async throws -> PresentationValue
     private let validateBinding: @MainActor () throws -> Void
@@ -156,6 +157,9 @@ public struct HanlinRichDocumentEditor: View {
     private let suppliedController: HanlinRichDocumentController?
     @State private var ownedController = HanlinRichDocumentController()
     @State private var insertion: HanlinRichDocumentTemplate?
+    @State private var choosingTemplate = false
+    @State private var pendingInsertion: HanlinRichDocumentTemplate?
+    @State private var hasHandledEntryAppearance = false
     @State private var editingText = false
     @State private var textDrafts: [String: String] = [:]
     @State private var arrangingContent = false
@@ -163,12 +167,17 @@ public struct HanlinRichDocumentEditor: View {
     @State private var error: String?
 
     private var controller: HanlinRichDocumentController { suppliedController ?? ownedController }
+    private var isSourceEmpty: Bool { document.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     /// A host whose native draft stage can reject an edit supplies applyDocument.
     /// It updates this same binding or throws; success is not a persistence ACK.
+    ///
+    /// Set `presentsComponentChooserOnEntryIfEmpty` to open the component chooser on
+    /// the first appearance of an empty editor. Dismissing it leaves the editor open.
     public init(document: Binding<HanlinRichDocument>, controller: HanlinRichDocumentController? = nil,
                 configuration: OpenUIRendererConfiguration = .bundled,
                 actions: [HanlinRichDocumentAction] = [],
+                presentsComponentChooserOnEntryIfEmpty: Bool = false,
                 validateBinding: @escaping @MainActor () throws -> Void = {},
                 applyDocument: (@MainActor (HanlinRichDocument) throws -> Void)? = nil,
                 perform: @escaping @MainActor (PresentationAction) async throws -> PresentationValue) {
@@ -177,17 +186,15 @@ public struct HanlinRichDocumentEditor: View {
         self.applyDocument = applyDocument
         self.configuration = configuration
         self.suppliedController = controller
+        self.presentsComponentChooserOnEntryIfEmpty = presentsComponentChooserOnEntryIfEmpty
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Menu {
-                    ForEach(HanlinRichDocumentTemplate.allCases.filter { $0 != .action || !actions.isEmpty }) { template in
-                        Button { afterPendingInput { insertion = template } } label: {
-                            Label { templateLabel(template) } icon: { Image(systemName: template.systemImage) }
-                        }
-                        .accessibilityIdentifier("hanlin-rich-template-\(template.rawValue)")
+                    templateChoices { template in
+                        afterPendingInput { insertion = template }
                     }
                 } label: { Label { localized("Add content") } icon: { Image(systemName: "plus.circle") } }
                 .accessibilityIdentifier("hanlin-rich-document-add")
@@ -215,16 +222,20 @@ public struct HanlinRichDocumentEditor: View {
                     .disabled(controller.isCommitting)
                 }
             }
-            if document.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            if isSourceEmpty {
                 ContentUnavailableView {
                     Label { localized("Rich content") } icon: { Image(systemName: "doc.richtext") }
-                } description: { localized("Add text, checklists, cards, tables, charts or forms.") }
+                }
             } else {
                 HanlinRichDocumentView(document: document, controller: controller, configuration: configuration, onChange: { document = $0 }, perform: perform)
             }
             if let error { localized(error).font(.callout).foregroundStyle(.red).accessibilityIdentifier("hanlin-rich-editor-error") }
         }
         .hanlinRichDocumentInputHost(controller)
+        .onAppear(perform: presentTemplateChooserOnEntry)
+        .sheet(isPresented: $choosingTemplate, onDismiss: finishTemplateSelection) {
+            templatePickerSheet
+        }
         .sheet(item: $insertion) { template in
             HanlinRichDocumentInsertion(template: template, actions: actions) { input in
                 try await commitAuthoringInput()
@@ -236,6 +247,51 @@ public struct HanlinRichDocumentEditor: View {
         }
         .sheet(isPresented: $editingText) { textEditorSheet.hanlinRichDocumentInputHost(controller) }
         .sheet(isPresented: $arrangingContent) { arrangementSheet.hanlinRichDocumentInputHost(controller) }
+    }
+
+    private func presentTemplateChooserOnEntry() {
+        guard !hasHandledEntryAppearance else { return }
+        hasHandledEntryAppearance = true
+        guard presentsComponentChooserOnEntryIfEmpty, isSourceEmpty,
+              document.plainText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !controller.isCommitting else { return }
+        choosingTemplate = true
+    }
+
+    private var templatePickerSheet: some View {
+        NavigationStack {
+            List {
+                templateChoices { template in
+                    pendingInsertion = template
+                    choosingTemplate = false
+                }
+            }
+            .navigationTitle(Text("Add content", bundle: HanlinLocalization.bundle))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        pendingInsertion = nil
+                        choosingTemplate = false
+                    } label: { localized("Cancel") }
+                    .accessibilityIdentifier("hanlin-rich-template-chooser-cancel")
+                }
+            }
+        }
+    }
+
+    private func templateChoices(_ select: @escaping (HanlinRichDocumentTemplate) -> Void) -> some View {
+        ForEach(HanlinRichDocumentTemplate.allCases.filter { $0 != .action || !actions.isEmpty }) { template in
+            Button { select(template) } label: {
+                Label { templateLabel(template) } icon: { Image(systemName: template.systemImage) }
+            }
+            .accessibilityIdentifier("hanlin-rich-template-\(template.rawValue)")
+        }
+    }
+
+    private func finishTemplateSelection() {
+        guard let template = pendingInsertion else { return }
+        pendingInsertion = nil
+        afterPendingInput { insertion = template }
     }
 
     /// The same native owner must survive the original input frontier. The
