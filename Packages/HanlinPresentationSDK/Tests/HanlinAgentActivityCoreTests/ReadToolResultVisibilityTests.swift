@@ -64,25 +64,40 @@ struct ReadToolResultVisibilityTests {
     }
 
     @Test
-    func historicalAndExternalProfiles() throws {
-        var run = receipt(.completed)
+    func markerRequiresExactName() {
+        let run = receipt(.completed)
         var renamed = run.steps[0]
         renamed.subtitle = "READ_TOOL_RESULT"
         #expect(AgentActivityCompositionPolicy.isVisibleActivity(renamed))
         #expect(!AgentActivityVisibilityPolicy.isInternalTool("READ_TOOL_RESULT", profile: renamed.presentationProfile))
-        let profiles: [ToolPresentationProfile?] = [nil, ToolPresentationProfileRegistry.resolve(toolName: name)]
+    }
+
+    @Test(arguments: ["read_tool_result", "READ_TOOL_RESULT", "  READ_TOOL_RESULT\n", " read_tool_result "])
+    func restoredAliasPreservesHistoricalBoundary(alias: String) throws {
+        var run = receipt(.completed)
+        run.steps[1].kind = .toolExecution
+        let profiles: [ToolPresentationProfile?] = [
+            nil, ToolPresentationProfileRegistry.resolve(toolName: alias),
+            ToolPresentationProfileRegistry.resolve(toolName: name)
+        ]
         for profile in profiles {
-            for index in run.steps.indices { run.steps[index].presentationProfile = profile }
+            for index in run.steps.indices {
+                run.steps[index].subtitle = alias
+                run.steps[index].presentationProfile = profile
+            }
             let restored = try JSONDecoder().decode(AgentRun.self, from: JSONEncoder().encode(run))
             #expect(AgentActivityComposer.compose(restored).activities.isEmpty)
             #expect(AgentActivityToolProjection.projectToolEntries(from: restored).isEmpty)
             #expect(restored.steps.last?.presentationProfile?.identity == profile?.identity)
+            #expect(restored.steps.last?.output == "private slice")
         }
+        let identity = "mcp.\(UUID().uuidString).\(alias)"
         for index in run.steps.indices {
-            run.steps[index].presentationProfile?.identity = "mcp.fixture.read_tool_result"
+            run.steps[index].presentationProfile?.identity = identity
         }
-        #expect(AgentActivityComposer.compose(run).activities.count == 1)
-        let entry = try #require(AgentActivityToolProjection.projectToolEntries(from: run).first)
+        let restored = try JSONDecoder().decode(AgentRun.self, from: JSONEncoder().encode(run))
+        #expect(AgentActivityComposer.compose(restored).activities.count == 1)
+        let entry = try #require(AgentActivityToolProjection.projectToolEntries(from: restored).first)
         #expect(!entry.isMetaSkillOrDiscoveryTool)
         #expect(entry.output == "private slice")
     }

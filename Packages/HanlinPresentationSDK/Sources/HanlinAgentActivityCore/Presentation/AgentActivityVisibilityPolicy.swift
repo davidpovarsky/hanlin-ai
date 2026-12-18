@@ -42,13 +42,19 @@ public enum AgentActivityVisibilityPolicy {
               let name = step.subtitle,
               name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "read_tool_result"
         else { return nil }
-        guard name == "read_tool_result" else { return .external }
-        switch step.presentationProfile?.identity {
-        case "hanlin.meta.read_tool_result": return .builtIn
-        case nil, "", "semantic.read_tool_result", "generic.read_tool_result",
-             "legacy.read_tool_result": return .historical
-        default: return .external
+        guard let identity = step.presentationProfile?.identity, !identity.isEmpty else { return .historical }
+        if identity == "hanlin.meta.read_tool_result" {
+            return name == "read_tool_result" ? .builtIn : .external
         }
+        // Older registry snapshots lowercased the supplied alias without
+        // necessarily trimming it. Only match the known fallback identities.
+        if identity == "semantic.\(name.lowercased())" || identity == "semantic.read_tool_result" {
+            return .historical
+        }
+        if name == "read_tool_result", identity == "generic.read_tool_result" || identity == "legacy.read_tool_result" {
+            return .historical
+        }
+        return .external
     }
 
     public static func showsInvocation(_ step: AgentActivityStep) -> Bool {
