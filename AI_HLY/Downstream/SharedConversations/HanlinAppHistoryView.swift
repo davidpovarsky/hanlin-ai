@@ -203,11 +203,7 @@ private struct HanlinAppHistoryContent: View {
                 query.isEmpty
                     ? HanlinSharedHistoryText.value("empty", "No conversations yet")
                     : HanlinSharedHistoryText.value("no_matches", "No matching conversations"),
-                systemImage: query.isEmpty ? "bubble.left.and.bubble.right" : "magnifyingglass",
-                description: Text(query.isEmpty
-                    ? HanlinSharedHistoryText.value("empty_body",
-                        "Shared conversations from this app will appear here.")
-                    : HanlinSharedHistoryText.value("no_matches_body", "Try a different search.")))
+                systemImage: query.isEmpty ? "bubble.left.and.bubble.right" : "magnifyingglass")
         }
     }
 

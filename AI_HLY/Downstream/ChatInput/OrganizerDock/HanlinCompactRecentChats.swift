@@ -73,7 +73,7 @@ struct HanlinCompactRecentChats: View {
             Button(action: onOpenLibrary) {
                 HStack(spacing: 4) {
                     Text(String(localized: "View All", bundle: HanlinLocalization.bundle))
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(HanlinTypography.fixed(size: 11, weight: .semibold))
                 }
                 .font(HanlinTypography.fixed(size: 14, weight: .medium))
@@ -96,7 +96,7 @@ struct HanlinCompactRecentChats: View {
                 Image(systemName: "bubble.left.and.bubble.right")
                     .font(HanlinTypography.subheadline)
                     .foregroundStyle(Color.hanlinHLBluefont)
-                Text(String(localized: "No recent conversations yet. Type a message below to start.", bundle: HanlinLocalization.bundle))
+                Text("empty", tableName: "SharedHistory", bundle: HanlinLocalization.bundle)
                     .font(HanlinTypography.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -124,7 +124,7 @@ struct HanlinCompactRecentChats: View {
                             onTogglePin(record)
                         } label: {
                             Label(
-                                record.isPinned ? "取消置顶" : "置顶消息",
+                                hanlin: record.isPinned ? "取消置顶" : "置顶消息",
                                 systemImage: record.isPinned ? "pin.slash" : "pin"
                             )
                         }
