@@ -403,18 +403,7 @@ final class HanlinConversationStreamProjection {
         }
         let reasoningContent = assistantMessage.reasoning?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if hasCanonicalParts { textContent = assistantMessage.text ?? "" }
-        let hasRichContent = hasStructuredContent || !assistantMessage.imageArray.isEmpty
-            || assistantMessage.codeBlockData?.isEmpty == false
-            || assistantMessage.knowledgeCard?.isEmpty == false
-            || assistantMessage.htmlContent?.isEmpty == false
-            || assistantMessage.events?.isEmpty == false
-            || assistantMessage.healthData?.isEmpty == false
-            || assistantMessage.locationsInfo?.isEmpty == false
-            || assistantMessage.routeInfos?.isEmpty == false
-            || assistantMessage.audioAssets?.isEmpty == false
-            || assistantMessage.nativeUIBlocks.isEmpty == false
-            || assistantMessage.showCanvas == true
-            || agentCoordinator.run.transcriptItems.contains(where: { $0.kind == .userVisibleToolResult })
+        let hasRichContent = hasStructuredContent || hasRichResponseContent(in: assistantMessage)
         operationalState = ""
         operationalDescription = ""
         if textContent.isEmpty && reasoningContent.isEmpty && !hasRichContent {
@@ -484,17 +473,38 @@ final class HanlinConversationStreamProjection {
         completionStatus = "failed"
         agentCoordinator.fail(error)
         groupBeginMessage.agentRun = agentCoordinator.run
-        if let row = messages.last(where: { $0.role == "assistant" }) {
-            row.text = "⚠️ " + String(format: String(localized: "Response error: %@", bundle: HanlinLocalization.bundle), error.localizedDescription)
-            row.role = "error"
-            row.modelDisplayName = "system"
+        let row = assistantMessage
+        if row.role == "assistant", messages.contains(where: { $0 === row }) {
+            let hasText = row.text?.contains(where: { !$0.isWhitespace }) == true
+            let hasReasoning = row.reasoning?.contains(where: { !$0.isWhitespace }) == true
+            if !hasText && !hasReasoning && !hasRichResponseContent(in: row) {
+                row.text = "⚠️ " + String(format: String(localized: "Response error: %@", bundle: HanlinLocalization.bundle), error.localizedDescription)
+                row.role = "error"
+                row.modelDisplayName = "system"
+            }
+            if row !== groupBeginMessage {
+                try insert(row)
+            }
         }
         operationalState = ""
         operationalDescription = ""
         try insert(groupBeginMessage)
-        // Persist the original error projection in the same save as the failed
-        // run status; the old view saved before setting the visible error text.
         try save()
+    }
+
+    private func hasRichResponseContent(in row: ChatMessages) -> Bool {
+        !row.imageArray.isEmpty
+            || row.codeBlockData?.isEmpty == false
+            || row.knowledgeCard?.isEmpty == false
+            || row.htmlContent?.isEmpty == false
+            || row.events?.isEmpty == false
+            || row.healthData?.isEmpty == false
+            || row.locationsInfo?.isEmpty == false
+            || row.routeInfos?.isEmpty == false
+            || row.audioAssets?.isEmpty == false
+            || !row.nativeUIBlocks.isEmpty
+            || row.showCanvas == true
+            || agentCoordinator.run.transcriptItems.contains(where: { $0.kind == .userVisibleToolResult })
     }
 
     func cancel() {
