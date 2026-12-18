@@ -2091,7 +2091,13 @@ struct ChatBubbleView: View {
             showDocumentContent = true
         }
         .sheet(isPresented: $showDocumentContent) {
-            FileContentViewer(content: (documentText ?? "暂无内容").trimmingCharacters(in: .whitespacesAndNewlines))
+            if let content = documentText?.trimmingCharacters(in: .whitespacesAndNewlines), !content.isEmpty {
+                FileContentViewer(content: content)
+            } else {
+                ContentUnavailableView {
+                    Label(hanlin: "暂无内容", systemImage: "doc.text")
+                }
+            }
         }
     }
 

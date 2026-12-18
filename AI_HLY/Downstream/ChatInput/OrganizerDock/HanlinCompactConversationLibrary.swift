@@ -63,17 +63,15 @@ struct HanlinCompactConversationLibrary: View {
                     .id(ObjectIdentifier(sharedHistory))
             }
             if filteredRecords.isEmpty && sharedHistory == nil {
-                ContentUnavailableView(
-                    searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                        ? String(localized: "No Conversations", bundle: HanlinLocalization.bundle)
-                        : String(localized: "No Matching Conversations", bundle: HanlinLocalization.bundle),
-                    systemImage: "magnifyingglass",
-                    description: Text(
-                        searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                            ? String(localized: "Start a new chat from the home screen.", bundle: HanlinLocalization.bundle)
-                            : String(localized: "Try a different keyword.", bundle: HanlinLocalization.bundle)
-                    )
-                )
+                let isSearchEmpty = searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                ContentUnavailableView {
+                    Label {
+                        Text(isSearchEmpty ? "empty" : "no_matches",
+                             tableName: "SharedHistory", bundle: HanlinLocalization.bundle)
+                    } icon: {
+                        Image(systemName: "magnifyingglass")
+                    }
+                }
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
                 .padding(.top, 28)
@@ -180,7 +178,7 @@ struct HanlinCompactConversationLibrary: View {
                 onTogglePin(record)
             } label: {
                 Label(
-                    record.isPinned ? "取消置顶" : "置顶消息",
+                    hanlin: record.isPinned ? "取消置顶" : "置顶消息",
                     systemImage: record.isPinned ? "pin.slash" : "pin"
                 )
             }
@@ -208,7 +206,7 @@ struct HanlinCompactConversationLibrary: View {
                 onTogglePin(record)
             } label: {
                 Label(
-                    record.isPinned ? "取消置顶" : "置顶消息",
+                    hanlin: record.isPinned ? "取消置顶" : "置顶消息",
                     systemImage: record.isPinned ? "pin.slash" : "pin"
                 )
             }

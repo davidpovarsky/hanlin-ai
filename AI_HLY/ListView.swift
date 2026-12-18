@@ -803,7 +803,8 @@ struct ListView: View {
                 Button {
                     togglePin(record)
                 } label: {
-                    Label(record.isPinned ? "取消置顶" : "置顶消息", systemImage: record.isPinned ? "pin.slash" : "pin")
+                    Label(hanlin: record.isPinned ? "取消置顶" : "置顶消息",
+                          systemImage: record.isPinned ? "pin.slash" : "pin")
                 }
                 
                 Button(role: .destructive) {
@@ -830,7 +831,7 @@ struct ListView: View {
                 togglePin(record)
             } label: {
                 Label(
-                    record.isPinned ? "取消置顶" : "置顶消息",
+                    hanlin: record.isPinned ? "取消置顶" : "置顶消息",
                     systemImage: record.isPinned ? "pin.slash" : "pin"
                 )
             }
