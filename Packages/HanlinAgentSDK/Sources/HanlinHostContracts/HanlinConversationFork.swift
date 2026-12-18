@@ -30,10 +30,32 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
         return receipt.targetID
     }
 
-    /// Only on a receipt miss. Supply the canonical ordered history from the same transaction.
-    /// This pure projection neither acquires attachment ownership nor authorizes a write.
+    /// For hosts that share a space across conversations.
     public func prepare(in scope: HanlinConversationNamespace, source: HanlinSharedConversationSummary,
                         history: [HanlinSharedConversationMessage]) throws -> HanlinConversationForkPlan {
+        try project(in: scope, source: source, history: history) { _ in scope }
+    }
+
+    /// For hosts whose space is the conversation UUID. Resolve from trusted host state
+    /// inside the transaction, never from a caller-selected destination or a source grant.
+    public func prepare(in scope: HanlinConversationNamespace, source: HanlinSharedConversationSummary,
+                        history: [HanlinSharedConversationMessage],
+                        resolveTargetNamespace: (UUID) throws -> HanlinConversationNamespace) throws -> HanlinConversationForkPlan {
+        guard scope.space == sourceID.uuidString else { throw HanlinConversationForkError.wrongNamespace }
+        return try project(in: scope, source: source, history: history) { targetID in
+            let target = try resolveTargetNamespace(targetID)
+            let expected = try HanlinConversationNamespace(app: scope.app, account: scope.account,
+                workspace: scope.workspace, space: targetID.uuidString)
+            guard target == expected else { throw HanlinConversationForkError.wrongNamespace }
+            return target
+        }
+    }
+
+    /// Only on a receipt miss. Supply the canonical ordered history from the same transaction.
+    /// This pure projection neither acquires attachment ownership nor authorizes a write.
+    private func project(in scope: HanlinConversationNamespace, source: HanlinSharedConversationSummary,
+                         history: [HanlinSharedConversationMessage],
+                         destination: (UUID) throws -> HanlinConversationNamespace) throws -> HanlinConversationForkPlan {
         guard scope == namespace, source.origin == scope else { throw HanlinConversationForkError.wrongNamespace }
         guard source.conversationID == sourceID, source.revision == sourceRevision else {
             throw HanlinConversationForkError.staleSource
@@ -44,9 +66,12 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
         guard let index = history.firstIndex(where: { $0.id == userMessageID }),
               history[index].role == .user else { throw HanlinConversationForkError.invalidUserMessage }
 
+        let prefix = history[...index]
+        guard prefix.allSatisfy({ $0.namespace == scope }) else { throw HanlinConversationForkError.wrongNamespace }
+        let targetID = UUID()
+        let targetNamespace = try destination(targetID)
         var ownership: [UUID: UUID] = [:]
-        let messages = try history[...index].map { message in
-            guard message.namespace == scope else { throw HanlinConversationForkError.wrongNamespace }
+        let messages = prefix.map { message in
             let attachments = message.attachments.map { original in
                 let id = UUID()
                 ownership[id] = original.id
@@ -55,11 +80,11 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
             }
             // Tool history is display-only. Never transfer execution references, opaque
             // legacy state, model attempts, pending calls, grants or run records.
-            return HanlinSharedConversationMessage(id: UUID(), namespace: scope, role: message.role,
+            return HanlinSharedConversationMessage(id: UUID(), namespace: targetNamespace, role: message.role,
                 createdAt: message.createdAt, text: message.text, reasoning: message.reasoning,
                 model: message.model, attachments: attachments, citations: message.citations)
         }
-        return HanlinConversationForkPlan(receipt: .init(request: self, targetID: UUID()),
+        return HanlinConversationForkPlan(receipt: .init(request: self, targetID: targetID), targetNamespace: targetNamespace,
             messages: messages, sourceAttachmentByTargetID: ownership)
     }
 }
@@ -75,6 +100,7 @@ public struct HanlinConversationForkReceipt: Codable, Hashable, Sendable {
 
 public struct HanlinConversationForkPlan: Sendable {
     public let receipt: HanlinConversationForkReceipt
+    public let targetNamespace: HanlinConversationNamespace
     public let messages: [HanlinSharedConversationMessage]
     /// Each occurrence gets independent ownership, even when immutable blob bytes are shared.
     public let sourceAttachmentByTargetID: [UUID: UUID]

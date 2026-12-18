@@ -3,7 +3,11 @@ import HanlinHostContracts
 import Testing
 
 @Suite struct ConversationForkTests {
-    private let scope = try! HanlinConversationNamespace(app: "navon", account: "a", workspace: "w", space: "s")
+    private var scope: HanlinConversationNamespace { try! namespace(sourceID) }
+
+    private func namespace(_ id: UUID, account: String = "a") throws -> HanlinConversationNamespace {
+        try HanlinConversationNamespace(app: "navon", account: account, workspace: "w", space: id.uuidString)
+    }
     private let other = try! HanlinConversationNamespace(app: "navon", account: "a", workspace: "w", space: "other")
     private let sourceID = UUID()
     private let anchor = UUID()
@@ -34,6 +38,8 @@ import Testing
     @Test func freshIdentitiesIndependentBlobsAndInertToolHistory() throws {
         let rows = history
         let plan = try request().prepare(in: scope, source: source, history: rows)
+        #expect(plan.targetNamespace == scope)
+        #expect(plan.messages.allSatisfy { $0.namespace == scope })
         #expect(plan.receipt.targetID != sourceID)
         #expect(plan.messages.map(\.text) == ["result", "fork"])
         #expect(Set(plan.messages.map(\.id)).isDisjoint(with: rows.map(\.id)))
@@ -44,6 +50,36 @@ import Testing
         #expect(Set(copies.map(\.id)).count == 2)
         #expect(copies.allSatisfy { $0.id != original.id && $0.sha256 == original.sha256 })
         #expect(copies.allSatisfy { plan.sourceAttachmentByTargetID[$0.id] == original.id })
+    }
+
+    @Test func conversationSpaceComesFromSingleDestinationAndReplayStaysSourceScoped() throws {
+        let rows = history
+        var resolved: [UUID] = []
+        let plan = try request().prepare(in: scope, source: source, history: rows) { id in
+            resolved.append(id)
+            return try namespace(id)
+        }
+        let target = plan.receipt.targetID
+        #expect(resolved == [target])
+        #expect(target != sourceID)
+        #expect(try plan.targetNamespace == namespace(target))
+        #expect(plan.messages.allSatisfy { $0.namespace == plan.targetNamespace })
+        #expect(rows.allSatisfy { $0.namespace == scope })
+        #expect(try request().replay(plan.receipt, in: scope) == target)
+        #expect(throws: HanlinConversationForkError.wrongNamespace) {
+            try request().replay(plan.receipt, in: plan.targetNamespace)
+        }
+    }
+
+    @Test func rejectForeignAccountAndWrongConversationSpace() throws {
+        #expect(throws: HanlinConversationForkError.wrongNamespace) {
+            try request().prepare(in: scope, source: source, history: history) { id in
+                try namespace(id, account: "foreign")
+            }
+        }
+        #expect(throws: HanlinConversationForkError.wrongNamespace) {
+            try request().prepare(in: scope, source: source, history: history) { _ in scope }
+        }
     }
 
     @Test func durableReceiptBindsRetryToOriginalIntent() throws {
