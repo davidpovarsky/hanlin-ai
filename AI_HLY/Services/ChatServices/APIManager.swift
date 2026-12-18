@@ -5203,6 +5203,13 @@ extension APIManager {
             modelContext: context, access: access, engine: engine, childConversationID: delegation.id, adapter: adapter,
             fallbackResolver: resolveHostOperation == nil
                 ? manager.makeAgentFallbackResolver(profile: profile, request: original, access: access) : nil)
+        let previousHostResult = child.onHostResult
+        child.onHostResult = { [weak owner = agentSessionOwner, weak adapter] event in
+            previousHostResult?(event)
+            guard let owner, owner.isCurrentDelegation(delegation.id, uiRunID: original.uiRunID),
+                  let events = adapter?.takeDelegatedReadFailure(event) else { return }
+            owner.onDelegationActivityEvents?(delegation.id, events)
+        }
         let previousCompletion = child.onRunCompletion
         child.onRunCompletion = { [manager] completion in
             withExtendedLifetime(manager) { previousCompletion?(completion) }

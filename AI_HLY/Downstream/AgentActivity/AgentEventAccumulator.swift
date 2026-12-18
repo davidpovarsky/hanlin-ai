@@ -215,6 +215,11 @@ struct AgentEventAccumulator {
         apply(.toolCallStarted(call))
       }
       updateStep(externalID: externalID) { step in
+        // Upgrade the same provisional child call in place when its Host receipt arrives.
+        if step.subtitle == call.name, call.name == ReadToolResultTool.toolName,
+           call.presentationProfile.identity == ReadToolResultTool.presentationIdentity {
+          step.presentationProfile = call.presentationProfile
+        }
         step.input = ToolProgressSummary.userFacingArguments(
           from: call.sanitizedArgumentsJSON,
           visibleKeys: call.presentationProfile.activity.visibleArgumentKeys

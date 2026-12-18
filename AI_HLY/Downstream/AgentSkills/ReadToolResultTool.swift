@@ -2,6 +2,7 @@ import Foundation
 
 public enum ReadToolResultTool {
     public static let toolName = "read_tool_result"
+    static let presentationIdentity = "hanlin.meta.read_tool_result"
 
     public static var schema: [String: Any] {
         [

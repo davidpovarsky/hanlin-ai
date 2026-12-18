@@ -586,11 +586,9 @@ final class HanlinAISDKToolAdapter {
         )
     }
 
-    private static let readerIdentity = "hanlin.meta.read_tool_result"
-
     // A provider can reuse a call ID in a different session, run or step.
     // Keep only the original Host identity until the matching error arrives.
-    private var rejectedReads: [String: HanlinHostCallIdentity] = [:]
+    private var rejectedReads: [String: (call: HanlinHostCallIdentity, resultID: UUID)] = [:]
 
     func readRejectionHandler(_ invocation: HanlinHostInvocation, entry: HanlinHostTool)
         -> (@MainActor () -> Void)? {
@@ -606,19 +604,39 @@ final class HanlinAISDKToolAdapter {
         let receipt = HanlinHostCallIdentity(session: invocation.session,
             runID: invocation.runID, step: invocation.step, providerCallID: invocation.providerCallID,
             invocationID: invocation.request.id, logicalToolID: logical)
-        return { self.rejectedReads[receipt.providerCallID] = receipt }
+        let resultID = invocation.resultID
+        return { self.rejectedReads[receipt.providerCallID] = (receipt, resultID) }
     }
 
     func takeRejectedReadProfile(session: HanlinHostSession, runID: UUID, step: Int,
                                  callID: String, name: String) -> ToolPresentationProfile? {
         guard name == ReadToolResultTool.toolName, session == self.session.hostSession,
-              let receipt = rejectedReads[callID], receipt.session == session,
+              let receipt = rejectedReads[callID]?.call, receipt.session == session,
               receipt.runID == runID, receipt.step == step,
               preparedTools.authority.resolution(alias: name) == nil else { return nil }
         rejectedReads[callID] = nil
         var profile = ToolPresentationProfileRegistry.resolve(toolName: name)
-        profile.identity = Self.readerIdentity
+        profile.identity = ReadToolResultTool.presentationIdentity
         return profile
+    }
+
+    /// Delegated sessions deliver the original Host receipt before the SDK result.
+    /// Project a failed validation attempt without claiming dispatch or running the tool.
+    func takeDelegatedReadFailure(_ event: HanlinHostResultEvent) -> [AgentEvent]? {
+        let id = event.call.providerCallID
+        let name = ReadToolResultTool.toolName
+        guard let receipt = rejectedReads[id], receipt.call == event.call, receipt.resultID == event.resultID,
+              event.result.effectState == .notDispatched,
+              case .failed(let failure) = event.result.result.outcome, failure.code == .invalidArguments,
+              let profile = takeRejectedReadProfile(session: event.call.session, runID: event.call.runID,
+                  step: event.call.step, callID: id, name: name) else { return nil }
+        let call = AgentToolCall.parse(id: id, name: name, argumentsJSON: "{}", presentationProfile: profile)
+        let execution = AgentToolExecution(id: id + ":execution", callID: id, name: name,
+            startedAt: event.result.result.completedAt, presentationProfile: profile)
+        let error = AgentSafeError(message: ReadToolResultTool.failureSummary(language: currentLanguage))
+        // The accumulator starts a missing call on completion and upgrades a provisional one.
+        return [.toolCallCompleted(call), .toolExecutionStarted(execution),
+                .toolExecutionFailed(id: execution.id, error: error)]
     }
 
     private func makeReadToolResultDefinition() throws -> HanlinAISDKToolDefinition {
@@ -647,12 +665,12 @@ final class HanlinAISDKToolAdapter {
                 let trustedRoute = hostMatches
                     && self.preparedTools.authority.resolution(alias: ReadToolResultTool.toolName) == nil
                 if trustedRoute {
-                    profile.identity = Self.readerIdentity
+                    profile.identity = ReadToolResultTool.presentationIdentity
                 }
                 let parsedCall = AgentToolCall.parse(id: callID, name: ReadToolResultTool.toolName, argumentsJSON: argumentsJSON, presentationProfile: profile)
                 // The event lifecycle carries the profile and safe failure text.
                 // Legacy stream messages lose that provenance and can expose a reference.
-                let useLegacyStream = !trustedRoute || parsedCall.presentationProfile.identity != Self.readerIdentity
+                let useLegacyStream = !trustedRoute || parsedCall.presentationProfile.identity != ReadToolResultTool.presentationIdentity
                 let roundID = await self.resolveRoundID()
                 if let recorder = self.diagnosticsRecorder, let roundID {
                     await recorder.recordToolCall(roundID: roundID, call: parsedCall)
