@@ -255,6 +255,7 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         // No await separates this checkpoint, the deletion and the final save.
         if context.hasChanges { try save() }
         do {
+            try HanlinDraftPersistence.removeStoredQuotes(from: row)
             for message in row.messages ?? [] { context.delete(message) }
             let replacement = ChatMessages(role: "information", text: replacementText,
                 reasoning: "", modelDisplayName: "系统", record: row)

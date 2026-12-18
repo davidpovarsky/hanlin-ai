@@ -88,8 +88,7 @@ enum ChatTurnStateOperations {
             record.messages = (record.messages ?? []).filter { !removedObjects.contains(ObjectIdentifier($0)) }
         } else {
             try scope.perform(on: record, in: context) { save in
-                for row in removed where row.modelContext === context { context.delete(row) }
-                try save()
+                try deleteStoredMessages(removed, from: record, in: context, save: save)
             }
         }
         // A failed admission/save leaves the caller's array intact and prevents
@@ -138,14 +137,32 @@ enum ChatTurnStateOperations {
             record.messages = (record.messages ?? []).filter { !removedObjects.contains(ObjectIdentifier($0)) }
         } else {
             try scope.perform(on: record, in: context) { save in
-                for row in originalGroup where row.modelContext === context { context.delete(row) }
-                try save()
+                try deleteStoredMessages(originalGroup, from: record, in: context, save: save)
             }
         }
         // Failed admission/save preserves the displayed list. Do not roll back
         // unrelated edits, or report a successful delete before durable save.
         chatTemps.removeAll { removedObjects.contains(ObjectIdentifier($0)) }
         return true
+    }
+
+    private static func deleteStoredMessages(
+        _ rows: [ChatMessages], from record: ChatRecords, in context: ModelContext,
+        save: () throws -> Void
+    ) throws {
+        // Match clearOriginalHistory's checkpoint inside the captured write scope.
+        // Detached display rows do not own a persisted quote source.
+        let stored = rows.filter { $0.modelContext === context }
+        guard !stored.isEmpty else { return try save() }
+        if context.hasChanges { try save() }
+        do {
+            try HanlinDraftPersistence.removeStoredQuotes(from: record, messageIDs: Set(stored.map(\.id)))
+            for row in stored { context.delete(row) }
+            try save()
+        } catch {
+            context.rollback()
+            throw error
+        }
     }
 
     private static func retryRange(targetMessage: ChatMessages, messages: [ChatMessages]) -> Range<Int>? {

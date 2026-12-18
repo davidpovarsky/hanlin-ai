@@ -4,6 +4,7 @@ import HanlinHostContracts
 import HanlinChatUI
 import HanlinPersistenceAdapters
 import HanlinPlatformContracts
+import HanlinPresentationKit
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -236,6 +237,83 @@ struct HanlinRetryWriteAuthorityTests {
             #expect((temporary.messages ?? []).map(\.id) == [user.id])
             #expect(temporary.modelContext == nil && !f.context.hasChanges)
             #expect(try f.persistedIDs(f.original) == Set(f.messages.map(\.id)))
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
+    enum QuoteRemoval: CaseIterable { case single, retry, history }
+
+    @Test(arguments: QuoteRemoval.allCases)
+    func quoteRemovalRollsBackAtSaveAndCommitsWithItsSource(_ operation: QuoteRemoval) async throws {
+        try await withFixture { f in
+            let id = try #require(f.original.id)
+            let removed = try #require(HanlinMessageQuote(conversationID: id, messageID: f.target.id,
+                text: "Original response"))
+            let kept = try #require(HanlinMessageQuote(conversationID: id, messageID: f.user.id,
+                text: "Retry original message"))
+            let capability = HanlinCapabilityAttachment(
+                reference: .init(kind: .tool, sourceID: "draft-fixture", capabilityID: "review", revision: "1"),
+                title: "Original selected capability", actionID: "inspect",
+                configuration: .object([:]), presentationIconKey: "magnifyingglass")
+            let before = try HanlinDraftPersistence.capabilityData(for: [capability], quotes: [removed, kept])
+            let after = try HanlinDraftPersistence.capabilityData(for: [capability],
+                quotes: operation == .history ? [] : [kept])
+            f.original.input = "Unsent"
+            f.original.capabilityDraftData = before
+            try f.context.save()
+            let ids = f.messages.map(\.id)
+            var visible = f.messages
+            var reject = true
+            var reachedSave = false
+            _ = try await f.authority.admitLegacyWrite(for: id, sceneID: f.hostContext.sceneID,
+                configuration: f.configuration, modelContext: f.context, store: f.sqlite, access: f.access) {
+                    [weak f] in
+                    guard let f else { throw HanlinHostError.staleContext }
+                    if reject && f.original.capabilityDraftData == after &&
+                        f.context.deletedModelsArray.contains(where: { $0 === f.target }) {
+                        reachedSave = true
+                        throw HanlinHostError.unresolvedWrite
+                    }
+                }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let store = HanlinAppConversationStore(context: f.context, conversation: f.original,
+                namespace: f.hostContext.namespace, conversationID: id, temporary: false,
+                legacyWriteAuthority: f.authority)
+            @MainActor func remove() throws -> [UUID] {
+                switch operation {
+                case .single:
+                    _ = try ChatTurnStateOperations.deleteMessages(targetMessage: f.target,
+                        originalGroup: [f.target], chatTemps: &visible, record: f.original,
+                        context: f.context, temporary: false, scope: scope)
+                    return ids.filter { $0 != removed.messageID }
+                case .retry:
+                    _ = try ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: f.target,
+                        chatTemps: &visible, record: f.original, context: f.context, temporary: false, scope: scope)
+                    return [kept.messageID]
+                case .history:
+                    return [try store.clearHistory(replacementText: "Cleared").id]
+                }
+            }
+            f.original.name = "Pending title"
+            do {
+                _ = try remove()
+                Issue.record("Unexpected successful save")
+                return
+            } catch HanlinHostError.unresolvedWrite {}
+            #expect(reachedSave)
+            #expect(!f.context.hasChanges)
+            #expect(f.original.name == "Pending title")
+            #expect(f.original.capabilityDraftData == before)
+            #expect(visible.map(\.id) == ids)
+            #expect(Set((f.original.messages ?? []).map(\.id)) == Set(ids))
+            #expect(try f.persistedIDs(f.original) == Set(ids))
+            #expect(try f.persistedDraft().capabilities == before)
+            reject = false
+            let expected = try remove()
+            if operation != .history { #expect(visible.map(\.id) == expected) }
+            #expect(try f.persistedIDs(f.original) == Set(expected))
+            #expect(try f.persistedDraft().capabilities == after)
+            #expect(try f.persistedDraft().text == "Unsent")
             #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
         }
     }
