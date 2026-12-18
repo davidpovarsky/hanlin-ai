@@ -5564,7 +5564,10 @@ extension APIManager {
                 guard let toolAdapter, let preparedAssistantTools else { throw HanlinAppleProviderError.unsupportedTools }
                 if !isError { hasCompletedToolAction = true }
                 if !toolAdapter.completedCallIDs.contains(callID) {
-                    let profile = preparedAssistantTools.presentationProfile(for: name)
+                    let rejectedRead = isError ? toolAdapter.takeRejectedReadProfile(
+                        session: agentEvent.session, runID: agentEvent.runID, step: agentEvent.step,
+                        callID: callID, name: name) : nil
+                    let profile = rejectedRead ?? preparedAssistantTools.presentationProfile(for: name)
                         ?? ToolPresentationProfileRegistry.resolve(toolName: name)
                     let parsedCall = AgentToolCall.parse(
                         id: callID,
@@ -5581,7 +5584,9 @@ extension APIManager {
                     let finalErrorText = modelText.isEmpty ? fallbackErrorText : modelText
                     let executionID = "\(callID):execution"
 
-                    let safeError = AgentSafeError(message: finalErrorText)
+                    let userError = rejectedRead == nil ? finalErrorText
+                        : ReadToolResultTool.failureSummary(language: currentLanguage)
+                    let safeError = AgentSafeError(message: userError)
                     let errorBlocks: [NativeUIBlock] = safeError.message.isEmpty ? [] : [
                         NativeUIBlock(
                             type: .error,
@@ -5602,7 +5607,7 @@ extension APIManager {
                         resultEvent = .toolExecutionCompleted(
                             id: executionID,
                             result: AgentToolResult(
-                                modelText: safeError.message,
+                                modelText: rejectedRead == nil ? safeError.message : finalErrorText,
                                 userText: safeError.message,
                                 richResultBlocks: errorBlocks,
                                 hasLegacyPresentationPayload: false,
@@ -5622,7 +5627,8 @@ extension APIManager {
                             id: executionID,
                             callID: callID,
                             name: name,
-                            startedAt: Date()
+                            startedAt: Date(),
+                            presentationProfile: rejectedRead
                         )),
                         resultEvent
                     ]))
@@ -5638,7 +5644,7 @@ extension APIManager {
                             roundID: stepID,
                             callID: callID,
                             resultForModel: finalErrorText,
-                            resultForUser: finalErrorText,
+                            resultForUser: userError,
                             duration: 0,
                             outcome: .invalidArguments,
                             diagnostics: diag,
