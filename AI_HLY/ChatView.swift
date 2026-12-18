@@ -2500,7 +2500,8 @@ struct ChatView: View {
             operationalState: operationalState,
             operationalDescription: operationalDescription,
             onFork: forkAction(for: msg),
-            onRetry: (msg.role == "assistant" || msg.role == "error") ? { retryRequest(for: msg) } : nil,
+            onRetry: (msg.role == "assistant" || (msg.role == "error" && msg.forkDisplayOnly != true))
+                ? { retryRequest(for: msg) } : nil,
             onContinue: msg.role == "assistant" && msg.modelFinishReason == "length" ? {
                 guard !isResponding else { return }
                 handleMessageSending(ifObservingMode: false, continuationText: String(localized: "Continue from where the answer stopped. Preserve the previous answer and do not repeat completed actions or tool calls.", bundle: HanlinLocalization.bundle))

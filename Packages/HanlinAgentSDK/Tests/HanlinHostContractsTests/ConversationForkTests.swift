@@ -163,6 +163,26 @@ import Testing
         }
     }
 
+    @Test func opaqueSystemPrefixFallsBackButMalformedDisplayMarkersFail() throws {
+        let media = "application/vnd.hanlin.legacy-message+json;version=1"
+        func copy(_ payload: Data) throws -> HanlinSharedConversationMessage {
+            var rows = history
+            rows[0] = .init(id: UUID(), namespace: scope, role: .system, createdAt: .now, text: "legacy",
+                            legacyPayload: payload, legacyMediaType: media)
+            return try request().prepare(in: scope, source: source, history: rows).messages[0]
+        }
+        for payload in [Data([1]), Data("{}".utf8), Data(#"{"role":"AA=="}"#.utf8)] {
+            let copied = try copy(payload)
+            #expect(copied.role == .system && copied.text == "legacy")
+            #expect(copied.legacyPayload == nil && copied.legacyMediaType == nil)
+        }
+        for json in [#"{"forkDisplayOnly":true}"#, #"{"forkDisplayOnly":"dHJ1ZQ=="}"#] {
+            #expect(throws: HanlinConversationForkError.invalidHistory) {
+                try copy(Data(json.utf8))
+            }
+        }
+    }
+
     @Test func rejectStalePartialAmbiguousOrForeignInput() throws {
         let rows = history
         #expect(throws: HanlinConversationForkError.staleSource) {

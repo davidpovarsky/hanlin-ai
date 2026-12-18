@@ -116,7 +116,12 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
               let bytes = message.legacyPayload else { return nil }
         let decoder = JSONDecoder()
         guard let fields = try? decoder.decode([String: Data].self, from: bytes) else {
-            if message.role == .system { throw HanlinConversationForkError.invalidHistory }
+            // Opaque legacy rows keep canonical text. A malformed marked envelope
+            // must never be downgraded to ordinary history.
+            if let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any],
+               object["forkDisplayOnly"] != nil {
+                throw HanlinConversationForkError.invalidHistory
+            }
             return nil
         }
         guard message.role == .system else {
@@ -127,8 +132,7 @@ public struct HanlinConversationForkRequest: Codable, Hashable, Sendable {
             guard let data = fields[key] else { throw HanlinConversationForkError.invalidHistory }
             return try decoder.decode(type, from: data)
         }
-        let role = try read("role", String.self)
-        guard isDisplayRole(role) else {
+        guard let role = try? read("role", String.self), isDisplayRole(role) else {
             guard fields["forkDisplayOnly"] == nil else { throw HanlinConversationForkError.invalidHistory }
             return nil
         }
