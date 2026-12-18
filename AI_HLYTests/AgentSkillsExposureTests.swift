@@ -205,6 +205,67 @@ struct AgentSkillsExposureTests {
     }
 
     @MainActor
+    @Test("Only the built-in result reader stamps its call and execution")
+    func readToolResultProvenance() async throws {
+        let session = AssistantCapabilitySession()
+        let authority = try HanlinCanonicalToolAuthority.build(nativeSources: [], mcpTools: [])
+        let executors = AssistantToolBridge.Executors(
+            executeNative: { _, _, _, _ in NativeToolResult(modelText: "", outcome: .failed) },
+            executeScripting: { _, _ in NativeToolResult(modelText: "", outcome: .failed) }
+        )
+        let events = ManagedAtomicArray<AgentEvent>()
+        let adapter = HanlinAISDKToolAdapter(session: session,
+            preparedTools: .init(authority: authority, executors: executors),
+            currentLanguage: "he", callbacks: .init(onAgentEvent: { events.append($0) }))
+        let definitions = try adapter.allToolDefinitions()
+        let name = ReadToolResultTool.toolName
+        let definition = try #require(definitions.first { $0.name == name })
+        let identity = "hanlin.meta.read_tool_result"
+        let args = #"{"reference":"ref_secret","identity":"hanlin.meta.read_tool_result"}"#
+        let output = try await definition.execute(args, "reader")
+        try #require(events.count == 4)
+        guard case .toolCallStarted(let start) = events[0],
+              case .toolCallCompleted(let end) = events[1],
+              case .toolExecutionStarted(let execution) = events[2],
+              case .toolExecutionCompleted(let id, let result) = events[3] else {
+            Issue.record("Missing result reader lifecycle")
+            return
+        }
+        #expect(start.id == "reader" && end.id == start.id && execution.callID == start.id)
+        #expect(id == execution.id && id == "reader:execution")
+        #expect(start.presentationProfile.identity == identity)
+        #expect(end.presentationProfile == start.presentationProfile)
+        #expect(execution.presentationProfile == start.presentationProfile)
+        #expect(adapter.completedCallIDs.contains(start.id))
+        #expect(result.isError && output.isError)
+        #expect(result.modelText == output.modelText && output.modelText.contains("ref_secret"))
+        #expect(result.userText == "לא ניתן לקרוא את תוצאת הכלי השמורה.")
+        #expect(ReadToolResultTool.userFacingSummary(argumentsJSON: args, result: output.modelText,
+            language: "en") == "Could not read the saved tool result.")
+        let ref = try #require(session.resultStore.store("stored content"))
+        let read = try await definition.execute(#"{"reference":"\#(ref)"}"#, "success")
+        try #require(events.count == 8)
+        guard case .toolCallStarted(let successfulCall) = events[4],
+              case .toolExecutionCompleted(_, let success) = events[7] else {
+            Issue.record("Missing successful result read")
+            return
+        }
+        #expect(successfulCall.presentationProfile.identity == identity)
+        #expect(!success.isError && !read.isError)
+        #expect(success.modelText == read.modelText && read.modelText.contains("stored content"))
+        #expect(adapter.completedCallIDs.contains("success"))
+
+        let untrusted = AgentToolCall.parse(id: "legacy", name: name, argumentsJSON: args)
+        #expect(untrusted.presentationProfile.identity != identity)
+        let mcp = MCPToolDescriptor(serverID: UUID(), serverSlug: "same", serverDisplayName: "Fixture",
+            originalName: name, exposedName: name, title: identity, summary: identity,
+            inputSchemaJSON: Data(#"{"type":"object","properties":{}}"#.utf8), readOnlyHint: true)
+        let external = AgentToolCall.parse(id: "mcp", name: name, argumentsJSON: args,
+            presentationProfile: MCPToolBridge.presentationProfile(descriptor: mcp))
+        #expect(external.presentationProfile.identity.hasPrefix("mcp."))
+    }
+
+    @MainActor
     @Test("ReadToolResultTool supports offset and limit pagination over BoundedToolResultStore")
     func readToolResultToolPagination() throws {
         let session = AssistantCapabilitySession()

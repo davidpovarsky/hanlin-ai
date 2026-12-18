@@ -73,13 +73,9 @@ public enum ReadToolResultTool {
         let isZh = language.hasPrefix("zh")
         let isHe = language.hasPrefix("he")
         if result.hasPrefix("Error:") {
-            if isZh {
-                return result
-            } else if isHe {
-                return result.replacingOccurrences(of: "Error:", with: "שגיאה:")
-            } else {
-                return result
-            }
+            if isZh { return "无法读取已保存的工具结果。" }
+            if isHe { return "לא ניתן לקרוא את תוצאת הכלי השמורה." }
+            return "Could not read the saved tool result."
         }
         if let data = argumentsJSON.data(using: .utf8),
            let args = try? JSONDecoder().decode(Arguments.self, from: data) {

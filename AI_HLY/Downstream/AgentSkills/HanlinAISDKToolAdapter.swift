@@ -600,7 +600,18 @@ final class HanlinAISDKToolAdapter {
                 guard let self else {
                     return HanlinAISDKToolExecutionOutput(modelText: "Tool adapter deallocated", isError: true)
                 }
-                let profile = ToolPresentationProfileRegistry.resolve(toolName: ReadToolResultTool.toolName)
+                // Only this built-in executor issues the identity. Fail open for visibility
+                // if a prepared alias conflicts or the Host route belongs to another tool.
+                var profile = ToolPresentationProfileRegistry.resolve(toolName: ReadToolResultTool.toolName)
+                let hostMatches = Self.originalHostInvocation.map { invocation in
+                    let logical = invocation.request.logicalToolID
+                    return self.sourceResultID(for: callID) != nil
+                        && logical.providerInstanceID.rawValue == "hanlin.meta"
+                        && logical.localToolID.rawValue == ReadToolResultTool.toolName
+                } ?? (self.session.hostSession == nil)
+                if hostMatches, self.preparedTools.authority.resolution(alias: ReadToolResultTool.toolName) == nil {
+                    profile.identity = "hanlin.meta.read_tool_result"
+                }
                 let parsedCall = AgentToolCall.parse(id: callID, name: ReadToolResultTool.toolName, argumentsJSON: argumentsJSON, presentationProfile: profile)
                 let roundID = await self.resolveRoundID()
                 if let recorder = self.diagnosticsRecorder, let roundID {
@@ -614,7 +625,8 @@ final class HanlinAISDKToolAdapter {
                     id: executionID,
                     callID: callID,
                     name: ReadToolResultTool.toolName,
-                    startedAt: executionStart
+                    startedAt: executionStart,
+                    presentationProfile: parsedCall.presentationProfile
                 )))
                 let isZh = self.currentLanguage.hasPrefix("zh")
                 self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "读取结果..." : "Reading tool result..."))
