@@ -343,7 +343,7 @@ struct VoiceInputView: View {
                         }
                     }
                     .disabled(isOptimizing || speechRecognizer.isRecording)
-                    .accessibilityLabel(String(localized: "优化提示词", bundle: HanlinLocalization.bundle))
+                    .accessibilityLabel(voiceText("Optimize prompt"))
                     .onChange(of: message) {
                         if optimized && (message != optimizedMessage) {
                             optimized = false
@@ -370,7 +370,7 @@ struct VoiceInputView: View {
                         .padding(12)
                 }
                 .disabled(isOptimizing || speechRecognizer.isRecording)
-                .accessibilityLabel(String(localized: "插入", bundle: HanlinLocalization.bundle))
+                .accessibilityLabel(voiceText("Insert"))
             }
             .background(
                 BlurView(style: .systemUltraThinMaterial)

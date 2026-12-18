@@ -140,13 +140,13 @@ struct NativeAppsLaunchPresentation: ViewModifier {
             )) {
                 ScriptingApplicationContainerView(platform: session.platform)
             }
-            .alert(Text("Script App Error", bundle: HanlinLocalization.bundle), isPresented: Binding(
+            .alert(Text("App Error", tableName: "NavonHost"), isPresented: Binding(
                 get: { failureMessage != nil },
                 set: { if !$0 { clearFailure() } }
             )) {
                 Button(hanlin: "OK") { clearFailure() }
             } message: {
-                Text(failureMessage ?? "The app could not be opened.")
+                if let failureMessage { Text(verbatim: failureMessage) }
             }
     }
 }
