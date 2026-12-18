@@ -1111,6 +1111,75 @@ struct HanlinRetryWriteAuthorityTests {
         }
     }
 
+    enum QuoteSendBoundary: CaseIterable { case batch, deniedBatch, draftFlushBeforeDenial }
+
+    @Test(arguments: QuoteSendBoundary.allCases)
+    func quoteSendReceiptDependsOnTheCommittedUserRow(_ boundary: QuoteSendBoundary) async throws {
+        try await withFixture { f in
+            let id = try #require(f.original.id)
+            let quote = try #require(HanlinMessageQuote(conversationID: id, messageID: f.target.id,
+                text: "Original response"))
+            let draft = try #require(try HanlinDraftPersistence.capabilityData(for: [], quotes: [quote]))
+            f.original.input = "Original question"
+            f.original.capabilityDraftData = draft
+            try f.context.save()
+            let answer = "Receipt fixture answer"
+            var deniedAtSave = false
+            _ = try await f.authority.admitLegacyWrite(for: id, sceneID: f.hostContext.sceneID,
+                configuration: f.configuration, modelContext: f.context, store: f.sqlite, access: f.access) {
+                    [weak f] in
+                    guard let f else { throw HanlinHostError.staleContext }
+                    // finish sets the preview inside the mutation, just before the guarded save.
+                    if boundary != .batch && f.original.infoDescription == answer {
+                        deniedAtSave = true
+                        throw HanlinHostError.unresolvedWrite
+                    }
+                }
+            let scope = f.authority.capturedScope(for: f.original, in: f.context)
+            let user = ChatMessages(role: "user", text: "Original question")
+            user.quoteAttachmentsData = try JSONEncoder().encode([quote])
+            let assistant = ChatMessages(role: "assistant", text: "", reasoning: "")
+            let coordinator = AgentRunCoordinator(groupID: assistant.groupID, providerID: "fixture", modelID: "original")
+            assistant.agentRun = coordinator.run
+            var visible = f.messages
+            let before = Set(visible.map(\.id))
+            let admitted = before.union([user.id, assistant.id])
+            try ChatTurnStateOperations.stageSendingMessages(user: user, assistant: assistant,
+                chatTemps: &visible, record: f.original, context: f.context, temporary: false,
+                clearCapabilityDraft: true, scope: scope)
+            #expect(try f.persistedIDs(f.original) == before)
+            #expect(try f.persistedDraft().capabilities == draft)
+            let projection = HanlinConversationStreamProjection(record: f.original, context: f.context,
+                messages: visible, assistant: assistant, coordinator: coordinator, legacyWriteScope: scope)
+            if boundary == .draftFlushBeforeDenial {
+                try HanlinDraftPersistence.persistOriginalDraft(text: "New input", attachments: [],
+                    record: f.original, in: f.context, scope: scope)
+                #expect(try f.persistedIDs(f.original) == admitted)
+            }
+            projection.consume(StreamData(content: answer))
+            do {
+                try projection.finish()
+                #expect(boundary == .batch)
+            } catch HanlinHostError.unresolvedWrite {
+                #expect(boundary != .batch && deniedAtSave)
+            }
+            #expect((projection.persistenceFailure != nil) == (boundary != .batch))
+            let persisted = try f.persistedDraft()
+            if boundary == .deniedBatch {
+                #expect(try f.persistedIDs(f.original) == before)
+                #expect(persisted.capabilities == draft && persisted.text == "Original question")
+                // A failed save does not discard these inserts. A composer restoration
+                // that triggers a fresh draft write can commit the very same user row.
+                #expect(f.context.insertedModelsArray.contains { $0 === user })
+            } else {
+                #expect(try f.persistedIDs(f.original) == admitted)
+                #expect(persisted.capabilities == nil)
+                if boundary == .draftFlushBeforeDenial { #expect(persisted.text == "New input") }
+            }
+            #expect(try f.persistedIDs(f.foreign) == [f.foreignMessage.id])
+        }
+    }
+
     @Test(arguments: AdmissionFailure.allCases)
     func sendPreparationCannotAttachRowsOrClearDraftThroughAClosedCapture(_ failure: AdmissionFailure) async throws {
         try await withFixture { f in
