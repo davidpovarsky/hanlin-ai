@@ -9,6 +9,54 @@ import Testing
 @MainActor
 @Suite("Shared original local tool execution", .serialized)
 struct HanlinOriginalToolExecutionTests {
+    @Test func invalidReadRetainsOnlyTheMatchingHostRoute() async throws {
+        let session = try OriginalLocalExecutionFixture.make().invocation.session
+        let capabilities = AssistantCapabilitySession(isTemporaryChat: true)
+        try capabilities.bindHostSession(session)
+        let authority = try HanlinCanonicalToolAuthority.build(nativeSources: [], mcpTools: [])
+        let executors = AssistantToolBridge.Executors(
+            executeNative: { _, _, _, _ in NativeToolResult(modelText: "", outcome: .failed) },
+            executeScripting: { _, _ in NativeToolResult(modelText: "", outcome: .failed) })
+        let adapter = HanlinAISDKToolAdapter(session: capabilities,
+            preparedTools: .init(authority: authority, executors: executors),
+            callbacks: .init(onAgentEvent: { _ in Issue.record("Rejected input entered the executor") }))
+        let snapshot = try HanlinOriginalToolCatalog.make(source: adapter, context: session.context)
+        let name = ReadToolResultTool.toolName
+        let entry = try #require(snapshot.catalog.tools.first { $0.route.alias == name })
+        let executor = HanlinOriginalToolExecution(source: { adapter }, context: { $0.context },
+            catalog: { _ in snapshot.catalog }, definitionForAlias: { snapshot.definitions[$0] },
+            validateCurrent: { _ in }, confirmInvocation: { _, _ in false })
+        let request = HanlinToolInvocationRequest(id: try .init(validating: UUID().uuidString),
+            logicalToolID: entry.route.logicalToolID, aliasUsed: name,
+            descriptorRevision: entry.route.descriptorRevision, routingTableRevision: snapshot.catalog.revision,
+            arguments: .object([:]), origin: .assistantModel, deadline: Date().addingTimeInterval(30),
+            limits: try .init())
+        let run = UUID()
+        let invocation = HanlinHostInvocation(request: request, session: session, runID: run, step: 1,
+            providerCallID: "reader", writeGuarantee: .readOnly, originalArgumentsJSON: Data("{}".utf8))
+        let result = try await executor.execute(invocation, progress: { _ in })
+        #expect(result.effectState == .notDispatched)
+        #expect(adapter.completedCallIDs.isEmpty)
+        #expect(capabilities.hostCallIdentities.isEmpty)
+        #expect(adapter.takeRejectedReadProfile(session: session, runID: UUID(), step: 1,
+            callID: "reader", name: name) == nil)
+        #expect(adapter.takeRejectedReadProfile(session: session, runID: run, step: 2,
+            callID: "reader", name: name) == nil)
+        let profile = adapter.takeRejectedReadProfile(session: session, runID: run, step: 1,
+            callID: "reader", name: name)
+        #expect(profile?.identity == "hanlin.meta.read_tool_result")
+        #expect(adapter.takeRejectedReadProfile(session: session, runID: run, step: 1,
+            callID: "reader", name: name) == nil)
+
+        let other = HanlinLogicalToolID(providerInstanceID: try .init(validating: "external.fixture"),
+            localToolID: entry.route.logicalToolID.localToolID)
+        let shadow = HanlinHostTool(route: .init(alias: name, logicalToolID: other,
+            descriptorRevision: entry.route.descriptorRevision), descriptor: entry.descriptor,
+            writeGuarantee: .readOnly, originalInputSchemaJSON: entry.originalInputSchemaJSON)
+        let handler = adapter.readRejectionHandler(invocation, entry: shadow)
+        #expect(handler == nil)
+    }
+
     @Test func originalLocalDefinitionRetainsHostCallScopeAndReceipt() async throws {
         let fixture = try OriginalLocalExecutionFixture.make()
         let result = try await fixture.executor.execute(fixture.invocation, progress: { _ in })
