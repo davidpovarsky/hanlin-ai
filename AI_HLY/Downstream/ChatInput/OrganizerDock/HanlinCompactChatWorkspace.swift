@@ -732,8 +732,6 @@ struct HanlinCompactChatWorkspace: View {
                         onDraft: { sessionBridge.homeMessage = $0; isCompactComposerInputActive = true },
                         onSend: { sessionBridge.homeMessage = $0; sendHomeDraft() })
                         .id(profile.id)
-                } else {
-                    welcomeHeroSection
                 }
 
                 Spacer(minLength: 16)
@@ -783,21 +781,6 @@ struct HanlinCompactChatWorkspace: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(isCompact ? "hanlin-compact-home-screen" : "hanlin-wide-home-screen")
-    }
-
-    private var welcomeHeroSection: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(String(localized: "Start a conversation or continue recent work", bundle: HanlinLocalization.bundle))
-                .font(HanlinTypography.fixed(size: 24, weight: .semibold))
-                .foregroundStyle(.primary)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Text(String(localized: "Type below to start a new chat immediately, or open the organizer dock for attachments, modes, tools, skills, and MCP.", bundle: HanlinLocalization.bundle))
-                .font(HanlinTypography.subheadline)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.top, 4)
     }
 
     // MARK: - Single Persistent Anchored Composer (ContentView.swift lines 382-405)
