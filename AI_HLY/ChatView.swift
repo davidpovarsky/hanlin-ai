@@ -128,6 +128,16 @@ struct ChatView: View {
             bundle: HanlinLocalization.bundle)
     }
 
+    private func renewComposerRegistration(unregister: Bool = false) {
+        // A cover can unregister the composer while the selected lifetime stays
+        // mounted. Cancel its lock waiter before relinquishing this registration.
+        pendingFork?.cancel()
+        if unregister {
+            sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
+        }
+        composerRegistrationToken = UUID()
+    }
+
     private func retireChangedExecutionScene() {
         if case .retired = executionSceneAdmission { return }
         guard !retainsOriginalExecutionScene else { return }
@@ -140,7 +150,7 @@ struct ChatView: View {
         // Revoke retained input/Home callbacks before asking the original owner
         // to cancel. This is not a producer join or an admission of the new scope.
         executionSceneAdmission = .retired(homeInputID: homeInputID)
-        composerRegistrationToken = UUID()
+        renewComposerRegistration()
         if homeInputID == nil {
             if isResponding { handleCancellation() } else { agentSessionOwner.cancel() }
         }
@@ -1106,7 +1116,7 @@ struct ChatView: View {
             }
             bindDisplayedConversationLifetime()
             if admitsCurrentExecutionScene {
-                composerRegistrationToken = UUID()
+                renewComposerRegistration()
                 handleOnAppear()
                 prepareDraftPersistence()
                 // Inline and external composers share the mounted chat's send endpoint.
@@ -1115,7 +1125,7 @@ struct ChatView: View {
             } else {
                 if case .retired = executionSceneAdmission {
                     let previousRegistration = composerRegistrationToken
-                    composerRegistrationToken = UUID()
+                    renewComposerRegistration()
                     sessionBridge?.replaceOwnedUnavailableEndpoint(makeExternalComposerEndpoint(),
                         replacing: previousRegistration)
                 } else {
@@ -1201,9 +1211,7 @@ struct ChatView: View {
             if let sessionBridge, sessionBridge.expectedActiveSessionID != effectiveChatSessionID {
                 agentSessionOwner.cancel()
             }
-            sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
-            // Retire direct/SDK composer callbacks as well as bridge registrations.
-            composerRegistrationToken = UUID()
+            renewComposerRegistration(unregister: true)
             if horizontalSizeClass == .compact || isExternalCompactComposerHost {
                 NotificationCenter.default.post(name: .hideTabBar, object: false) // 显示 TabBar
             }
@@ -2675,8 +2683,7 @@ struct ChatView: View {
         presentation.retireSnapshotCallbacks()
         invalidateChatImport()
         cancelSourceScroll()
-        sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
-        composerRegistrationToken = UUID()
+        renewComposerRegistration(unregister: true)
         handleCancellation()
         let producerTail = api?.retainedAgentProducerTail
 
