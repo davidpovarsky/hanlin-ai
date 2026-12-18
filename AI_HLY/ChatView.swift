@@ -432,9 +432,15 @@ struct ChatView: View {
         // including an intentionally empty draft. Only this mount hydrates once.
         if draftWriter == nil {
             message = chatRecord.input ?? ""
-            composerDraft.capabilityAttachments = chatRecord.capabilityDraftData.flatMap {
-                try? JSONDecoder().decode([HanlinCapabilityAttachment].self, from: $0)
-            } ?? []
+            if !TemporaryRecord, chatRecord.modelContext === context {
+                let saved = HanlinDraftPersistence.savedAttachments(for: chatRecord)
+                composerDraft.capabilityAttachments = saved.capabilities
+                // The bridge registers below. Let its live snapshot (including a
+                // last removal) win over a potentially older on-disk snapshot.
+                if !composerDraft.hasEditedQuotes, sessionBridge?.perChatDrafts[effectiveChatSessionID] == nil {
+                    for quote in saved.quotes { composerDraft.attachQuote(quote) }
+                }
+            }
         }
         temperature = chatRecord.temperature
         topP = chatRecord.topP
@@ -2605,7 +2611,7 @@ struct ChatView: View {
         let originalOrigin = draftPersistenceOrigin
         let originalTemporary = TemporaryRecord
         let draftRevision = originalDraft.snapshot.revision
-        let draftCapabilities = Result { try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot) }
+        let draftCapabilities = Result { try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot, quotes: originalDraft.quoteSnapshot) }
 
         writer?.pause()
         presentation.retireSnapshotCallbacks()
@@ -2632,7 +2638,7 @@ struct ChatView: View {
             do {
                 guard let writer,
                       originalDraft.snapshot.revision == draftRevision,
-                      try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot) == draftCapabilities.get(),
+                      try HanlinDraftPersistence.capabilityData(for: originalDraft.capabilitySnapshot, quotes: originalDraft.quoteSnapshot) == draftCapabilities.get(),
                       originalRecord === chatRecord, originalContext === context,
                       originalOrigin == draftPersistenceOrigin,
                       originalTemporary == TemporaryRecord else { throw HanlinHostError.staleContext }

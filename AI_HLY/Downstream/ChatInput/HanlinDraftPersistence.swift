@@ -1,6 +1,7 @@
 import SwiftData
 import SwiftUI
 import HanlinChatUI
+import HanlinPresentationKit
 import HanlinHostContracts
 import HanlinPlatformContracts
 
@@ -59,7 +60,7 @@ struct HanlinDraftPersistence: View {
                               draftObject: ObjectIdentifier(draft), revision: draft.snapshot.revision,
                               temporary: temporary, sceneAdmitted: sceneAdmitted,
                               attachments: draft.capabilitySnapshot,
-                              capabilityBytes: try? Self.capabilityData(for: draft.capabilitySnapshot))) {
+                              capabilityBytes: try? Self.capabilityData(for: draft.capabilitySnapshot, quotes: draft.quoteSnapshot))) {
                 // Capture the original recipient so teardown never retargets an older task.
                 let observe = taskObserver
                 defer { observe?(.finished(activationID: activationID)) }
@@ -94,6 +95,7 @@ struct HanlinDraftPersistence: View {
             fileprivate let revision: UUID
             fileprivate let text: String
             fileprivate let attachments: [HanlinCapabilityAttachment]
+            fileprivate let quotes: [HanlinMessageQuote]
             fileprivate let capabilityBytes: Data?
             fileprivate let temporary: Bool
         }
@@ -166,7 +168,8 @@ struct HanlinDraftPersistence: View {
                 let snapshot = draft.snapshot
                 let attachments = draft.capabilitySnapshot
                 let pending = Pending(writerID: id, revision: snapshot.revision, text: snapshot.text,
-                    attachments: attachments, capabilityBytes: try HanlinDraftPersistence.capabilityData(for: attachments),
+                    attachments: attachments, quotes: draft.quoteSnapshot,
+                    capabilityBytes: try HanlinDraftPersistence.capabilityData(for: attachments, quotes: draft.quoteSnapshot),
                     temporary: temporary)
                 delayedWrite = .init(pending: pending)
                 return pending
@@ -185,9 +188,17 @@ struct HanlinDraftPersistence: View {
                 try requireBinding(draft: draft, record: record, context: context,
                                    origin: origin, sceneAdmitted: sceneAdmitted)
                 guard try matchesSnapshot(pending, draft: draft, temporary: temporary) else { return false }
+                var validated = false
                 let changed = try HanlinDraftPersistence.persistOriginalDraft(
-                    text: pending.text, attachments: pending.attachments,
-                    record: record, in: context, scope: scope, temporary: temporary)
+                    text: pending.text, attachments: pending.attachments, quotes: pending.quotes,
+                    record: record, in: context, scope: scope, temporary: temporary) {
+                        guard self.pendingForSave?.id == pending.id,
+                              self.acceptsCallbacks(draft: draft, record: record, context: context,
+                                  origin: origin, sceneAdmitted: sceneAdmitted) else { return false }
+                        validated = try self.matchesSnapshot(pending, draft: draft, temporary: temporary)
+                        return validated
+                    }
+                guard validated else { return false }
                 // Only an actual guarded successful save/no-op recovers an earlier failure.
                 failure = nil
                 return changed
@@ -216,9 +227,20 @@ struct HanlinDraftPersistence: View {
             do {
                 try requireBinding(draft: draft, record: record, context: context,
                                    origin: origin, sceneAdmitted: sceneAdmitted)
+                let snapshot = draft.snapshot
+                let attachments = draft.capabilitySnapshot
+                let quotes = draft.quoteSnapshot
+                let bytes = try HanlinDraftPersistence.capabilityData(for: attachments, quotes: quotes)
                 let changed = try HanlinDraftPersistence.persistOriginalDraft(
-                    text: draft.snapshot.text, attachments: draft.capabilitySnapshot,
-                    record: record, in: context, scope: scope, temporary: temporary, preview: preview)
+                    text: snapshot.text, attachments: attachments, quotes: quotes,
+                    record: record, in: context, scope: scope, temporary: temporary, preview: preview) {
+                        try self.requireBinding(draft: draft, record: record, context: context,
+                            origin: origin, sceneAdmitted: sceneAdmitted)
+                        guard draft.snapshot.revision == snapshot.revision,
+                              try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot,
+                                  quotes: draft.quoteSnapshot) == bytes else { throw HanlinHostError.staleContext }
+                        return true
+                    }
                 // An initialized rich MESSAGE can be dirty while the draft/RECORD
                 // is byte-identical. Terminal callers join the original queue,
                 // then commit through this SAME captured writer authority.
@@ -242,7 +264,7 @@ struct HanlinDraftPersistence: View {
         private func matchesSnapshot(_ pending: Pending, draft: HanlinComposerDraft, temporary: Bool) throws -> Bool {
             guard !temporary, temporary == pending.temporary,
                   draft.snapshot.revision == pending.revision else { return false }
-            return try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot) == pending.capabilityBytes
+            return try HanlinDraftPersistence.capabilityData(for: draft.capabilitySnapshot, quotes: draft.quoteSnapshot) == pending.capabilityBytes
         }
 
         private func requireBinding(draft: HanlinComposerDraft, record: ChatRecords, context: ModelContext,
@@ -260,12 +282,41 @@ struct HanlinDraftPersistence: View {
         }
     }
 
+    // Retain the original array format unless a quote requires the versioned payload.
+    private struct StoredAttachments: Codable {
+        let version: Int
+        let capabilities: [HanlinCapabilityAttachment]
+        let quotes: [HanlinMessageQuote]
+    }
+
+    static func savedAttachments(for record: ChatRecords) -> (capabilities: [HanlinCapabilityAttachment], quotes: [HanlinMessageQuote]) {
+        guard !record.isDeleted, let data = record.capabilityDraftData else { return ([], []) }
+        let decoder = JSONDecoder()
+        if let legacy = try? decoder.decode([HanlinCapabilityAttachment].self, from: data) {
+            return (legacy, [])
+        }
+        guard let stored = try? decoder.decode(StoredAttachments.self, from: data),
+              stored.version == 1, let id = record.id, !stored.quotes.isEmpty,
+              stored.quotes.allSatisfy({ $0.conversationID == id }) else { return ([], []) }
+        let sources = Set((record.messages ?? []).filter { !$0.isDeleted && $0.role == "assistant" }.map(\.id))
+        return (stored.capabilities, stored.quotes.filter { quote in
+            sources.contains(quote.messageID) && HanlinMessageQuote(id: quote.id,
+                conversationID: id, messageID: quote.messageID, text: quote.text,
+                sourceBlockID: quote.sourceBlockID, sourcePartID: quote.sourcePartID,
+                renderedText: quote.renderedText, range: quote.range) != nil
+        })
+    }
+
     // The terminal displayed owner compares this SAME canonical byte contract
     // before asking the captured writer to commit its final snapshot.
-    static func capabilityData(for attachments: [HanlinCapabilityAttachment]) throws -> Data? {
-        guard !attachments.isEmpty else { return nil }
+    static func capabilityData(for attachments: [HanlinCapabilityAttachment],
+                               quotes: [HanlinMessageQuote] = []) throws -> Data? {
+        guard !attachments.isEmpty || !quotes.isEmpty else { return nil }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
+        if !quotes.isEmpty {
+            return try encoder.encode(StoredAttachments(version: 1, capabilities: attachments, quotes: quotes))
+        }
         return try encoder.encode(attachments)
     }
 
@@ -275,14 +326,16 @@ struct HanlinDraftPersistence: View {
     static func persistOriginalDraft(
         text: String,
         attachments: [HanlinCapabilityAttachment],
+        quotes: [HanlinMessageQuote] = [],
         record: ChatRecords,
         in context: ModelContext,
         scope: HanlinApplicationLegacyWriteAuthority.MutationScope,
         temporary: Bool = false,
-        preview: String? = nil
+        preview: String? = nil,
+        stillCurrent: () throws -> Bool = { true }
     ) throws -> Bool {
         try HanlinConversationMutation.requireOriginal(record, in: context, temporary: temporary)
-        let data = try capabilityData(for: attachments)
+        let data = try capabilityData(for: attachments, quotes: temporary ? [] : quotes.filter { $0.conversationID == record.id })
         let sameText = record.input.map { $0.utf8.elementsEqual(text.utf8) } == true
         let samePreview = preview.map { value in
             record.infoDescription.map { $0.utf8.elementsEqual(value.utf8) } == true
@@ -306,7 +359,8 @@ struct HanlinDraftPersistence: View {
         }
         // Even a byte-identical no-op must validate this captured authority.
         return try scope.perform(on: record, in: context) { save in
-            guard needsUpdate else { return false }
+            // Authority validation can synchronously re-enter the composer.
+            guard try stillCurrent(), needsUpdate else { return false }
             update()
             try save()
             return true

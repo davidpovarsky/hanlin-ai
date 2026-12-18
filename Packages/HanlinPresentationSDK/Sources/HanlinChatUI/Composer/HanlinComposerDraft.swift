@@ -12,6 +12,7 @@ public final class HanlinComposerDraft {
     public private(set) var snapshot: NativeMultilineTextEditor.TextState
     public var capabilityAttachments: [HanlinCapabilityAttachment]
     public private(set) var quotes: [HanlinMessageQuote] = []
+    @ObservationIgnored public private(set) var hasEditedQuotes = false
     public struct QuoteNavigationRequest: Equatable, Sendable {
         public let id = UUID()
         public let quote: HanlinMessageQuote
@@ -68,12 +69,19 @@ public final class HanlinComposerDraft {
     @discardableResult
     public func attachQuote(_ quote: HanlinMessageQuote) -> Bool {
         guard !quote.text.isEmpty, !quotes.contains(where: { $0.sameSelection(as: quote) }) else { return false }
+        hasEditedQuotes = true
         quotes.append(quote)
         return true
     }
 
-    public func removeQuote(id: UUID) { quotes.removeAll { $0.id == id } }
-    public func clearQuotes() { quotes.removeAll() }
+    public func removeQuote(id: UUID) {
+        hasEditedQuotes = true
+        quotes.removeAll { $0.id == id }
+    }
+    public func clearQuotes() {
+        hasEditedQuotes = true
+        quotes.removeAll()
+    }
 
     public func clearCapabilities() {
         capabilityAttachments.removeAll()
