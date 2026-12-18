@@ -8,12 +8,14 @@ import HanlinPresentationKit
 public struct HanlinMessageDocumentAttachments: View {
     private let documents: [URL]?
     private let temporaryRecord: Bool
+    private let forkAction: HanlinMessageAction?
     private let onOpen: (() -> Void)?
     private let inlineMaxWidth: CGFloat?
     private let thumbnail: UIImage?
     @Environment(\.layoutDirection) private var direction
     public init(documents: [URL], temporaryRecord: Bool = false, inlineMaxWidth: CGFloat? = nil,
-                thumbnail: UIImage? = nil, onOpen: (() -> Void)? = nil) {
+                thumbnail: UIImage? = nil, forkAction: HanlinMessageAction? = nil, onOpen: (() -> Void)? = nil) {
+        self.forkAction = forkAction
         self.documents = documents; self.temporaryRecord = temporaryRecord; self.onOpen = onOpen
         self.inlineMaxWidth = inlineMaxWidth; self.thumbnail = thumbnail
     }
@@ -66,6 +68,9 @@ public struct HanlinMessageDocumentAttachments: View {
                         Button(action: onOpen) {
                             Label(hanlin: "文件文本", systemImage: "text.document")
                         }
+                    }
+                    if !temporaryRecord, let forkAction {
+                        HanlinMessageActionMenu(actions: [forkAction])
                     }
                 }
                 .cornerRadius(14)
