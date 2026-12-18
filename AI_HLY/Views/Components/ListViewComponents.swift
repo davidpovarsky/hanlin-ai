@@ -311,10 +311,11 @@ struct ChatViewWrapper: View {
     private let splitCoordinator = HanlinAppSplitOriginCoordinator.shared
     var chatRecord: ChatRecords
     var matchedMessageID: UUID?
+    var lifetime: HanlinConversationLifetime? = nil
 
     var body: some View {
         ChatView(chatRecord: chatRecord, matchedMessageID: matchedMessageID,
-            executionSceneID: executionSceneID)
+            executionSceneID: executionSceneID, lifetime: lifetime)
             .task(id: splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id) {
                 guard let request = splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID),
                       request.chat == chatRecord.id else { return }
@@ -324,6 +325,9 @@ struct ChatViewWrapper: View {
                       splitCoordinator.acceptedOrigin(forReceivingWindowID: receivingWindowID)?.id == request.id,
                       let rows = try? modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })),
                       rows.count == 1, rows.first === chatRecord else { return }
+                if let lifetime {
+                    do { try lifetime.validateMountedSource() } catch { return }
+                }
                 splitCoordinator.acknowledgeAcceptedOrigin(requestID: request.id, receivingWindowID: receivingWindowID)
             }
     }

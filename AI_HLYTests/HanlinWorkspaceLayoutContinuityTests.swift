@@ -61,6 +61,57 @@ private struct HanlinWorkspaceLayoutRoot: View {
 struct HanlinWorkspaceLayoutContinuityTests {
     enum Focus: Sendable { case home, composer }
 
+    @Test(.timeLimit(.minutes(1)))
+    func registeredChatRetainsOriginalOwnerAndDrainsOnRouteRetirement() async throws {
+        let application = try #require(HanlinApplicationContextRegistry.soleContext())
+        let context = application.modelContainer.mainContext
+        let record = ChatRecords(id: UUID(), name: "Workspace mount", type: "chat")
+        context.insert(record)
+        try context.save()
+        defer { context.delete(record); try? context.save() }
+        let id = try #require(record.id)
+        let layout = HanlinWorkspaceLayoutMount(language: .english)
+        layout.bridge.expectedActiveSessionID = id
+        let mount = try HanlinWorkspaceChatMount(record: record, modelContext: context,
+            sceneID: layout.sceneID, bridge: layout.bridge, history: nil)
+        let lifetime = try #require(mount.lifetime)
+        #expect(lifetime.executionSceneID == layout.sceneID)
+        #expect(!lifetime.isBound)
+        let content = NavigationStack {
+            ChatViewWrapper(chatRecord: record, matchedMessageID: nil, lifetime: lifetime)
+        }
+            .modelContainer(application.modelContainer)
+            .environment(\.hanlinAIExecutionSceneID, layout.sceneID)
+            .environment(\.hanlinComposerSessionBridge, layout.bridge)
+        do {
+            try await withHost(content) { host in
+                try await eventually { lifetime.isBound && layout.bridge.activeEndpoint?.sessionID == id }
+                let endpoint = try #require(layout.bridge.activeEndpoint)
+                for width: CGFloat in [560, 800] {
+                    host.view.bounds.size.width = width
+                    host.view.layoutIfNeeded()
+                    await Task.yield()
+                    try lifetime.validateMountedSource()
+                    #expect(layout.bridge.activeEndpoint?.registrationToken == endpoint.registrationToken)
+                    #expect(layout.bridge.activeEndpoint?.chatRecord === record)
+                }
+                // Retire from a tracked callback. Joining inside it would deadlock or fail.
+                let drain = try await HanlinConversationLifetime.withOriginalOperation(lifetime: lifetime) {
+                    let task = try #require(mount.retire())
+                    #expect(lifetime.isInvalidated)
+                    #expect(layout.bridge.activeEndpoint == nil)
+                    layout.bridge.expectedActiveSessionID = nil
+                    return task
+                }
+                try await drain.value
+                #expect(record.messages?.isEmpty ?? true)
+            }
+        } catch {
+            try? await mount.retire()?.value
+            throw error
+        }
+    }
+
     @Test(.timeLimit(.minutes(1)), arguments:
         [HanlinWorkspaceLayoutLanguage.english, .hebrew], [Focus.home, .composer])
     func originalChatHomeAndComposerRemainMountedAcrossColumnAndHeightChanges(
