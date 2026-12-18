@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import HanlinHostContracts
 import SwiftData
@@ -339,4 +340,184 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             agentHomeStates: old.agentHomeStates), replacing: old.revision)
     }
 
+}
+
+
+/// A receipt outlives both conversations. No inverse relationship or cascade.
+@Model
+final class HanlinLocalForkReceipt {
+    var requestID: UUID = UUID()
+    var payload: Data = Data()
+
+    init(_ receipt: HanlinConversationForkReceipt) throws {
+        requestID = receipt.request.requestID
+        payload = try JSONEncoder().encode(receipt)
+    }
+}
+
+/// The local writer runs synchronously on the original app's main actor. Never
+/// construct it as a fallback for an injected or managed store.
+@MainActor
+final class HanlinLocalConversationForkStore: HanlinAtomicConversationForkStore {
+    typealias ReadDocument = @MainActor (URL) throws -> Data
+    private let lifetime: HanlinConversationLifetime
+    private let readAuthorizedDocument: ReadDocument
+
+    /// The importer must verify the URL against its live grants. Persisted URL
+    /// strings alone are never sufficient authority to open a file.
+    init(lifetime: HanlinConversationLifetime, readAuthorizedDocument: @escaping ReadDocument) {
+        self.lifetime = lifetime
+        self.readAuthorizedDocument = readAuthorizedDocument
+    }
+
+    private func authorize(_ sourceID: UUID) throws -> HanlinApplicationConfiguration {
+        let app = lifetime.context
+        let config = app.configuration
+        guard case .hanlin = config.storage, config.legacyWriteAuthority == nil,
+              config.appIdentifier == "hanlin", config.accountIdentifier == "local-personal-library",
+              config.workspaceIdentifier == "swiftdata",
+              HanlinApplicationContextRegistry.context(for: app.modelContainer) === app,
+              lifetime.conversationID == sourceID else { throw HanlinHostError.denied }
+        try lifetime.validateMountedSource()
+        guard !app.modelContainer.mainContext.hasChanges else { throw HanlinHostError.unresolvedWrite }
+        return config
+    }
+
+    func currentRevision() throws -> UInt64 {
+        let id = lifetime.conversationID
+        _ = try authorize(id)
+        let reader = ModelContext(lifetime.context.modelContainer)
+        reader.autosaveEnabled = false
+        return try Self.history(id, in: reader).revision
+    }
+
+    func forkConversation(_ request: HanlinConversationForkRequest) async throws -> HanlinConversationForkReceipt {
+        let config = try authorize(request.sourceID)
+        return try Self.commit(request, in: lifetime.context.modelContainer, configuration: config,
+            lifetime: lifetime, readDocument: readAuthorizedDocument, validate: { _ = try self.authorize(request.sourceID) })
+    }
+
+    private struct RevisionRow: Encodable {
+        let id, group: UUID
+        let timestamp: Date
+        let role, text, reasoning, tool, documentText: String?
+        let images, audio, owned: Data?
+        let documents: [String]?
+    }
+
+    /// The agent CAS alone omits legacy-only messages and edits.
+    static func history(_ id: UUID, in context: ModelContext) throws
+        -> (source: ChatRecords, rows: [ChatMessages], revision: UInt64) {
+        let matches = try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id }))
+        guard matches.count == 1, let source = matches.first else { throw HanlinHostError.staleContext }
+        let rows = (source.messages ?? []).sorted {
+            $0.timestamp == $1.timestamp ? $0.id.uuidString < $1.id.uuidString : $0.timestamp < $1.timestamp
+        }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        var hash = SHA256()
+        hash.update(data: try encoder.encode(source.agentSDKRecordData))
+        hash.update(data: try encoder.encode(source.lastEdited))
+        for row in rows {
+            guard row.record === source else { throw HanlinHostError.invalidRecord }
+            hash.update(data: try encoder.encode(RevisionRow(id: row.id, group: row.groupID,
+                timestamp: row.timestamp, role: row.role, text: row.text, reasoning: row.reasoning,
+                tool: row.toolContent, documentText: row.document_text, images: row.images,
+                audio: row.audioData, owned: row.forkDocumentsData, documents: row.documents)))
+        }
+        let revision = hash.finalize().prefix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
+        return (source, rows, revision)
+    }
+
+    private static var saving = false
+
+    static func commit(_ request: HanlinConversationForkRequest, in container: ModelContainer,
+                       configuration: HanlinApplicationConfiguration,
+                       lifetime: HanlinConversationLifetime? = nil, readDocument: ReadDocument,
+                       validate: () throws -> Void) throws -> HanlinConversationForkReceipt {
+        guard !saving, configuration.legacyWriteAuthority == nil,
+              case .hanlin = configuration.storage else { throw HanlinHostError.denied }
+        if let registered = HanlinApplicationContextRegistry.context(for: container) {
+            guard let lifetime, lifetime.context === registered, lifetime.conversationID == request.sourceID,
+                  registered.configuration.legacyWriteAuthority == nil,
+                  case .hanlin = registered.configuration.storage,
+                  try registered.configuration.namespace(conversationID: request.sourceID, temporary: false) == request.namespace
+            else { throw HanlinHostError.denied }
+            try lifetime.validateMountedSource()
+        } else {
+            // The transaction fixture uses a standalone, unregistered container.
+            #if DEBUG
+            guard lifetime == nil else { throw HanlinHostError.denied }
+            #else
+            throw HanlinHostError.denied
+            #endif
+        }
+        saving = true
+        defer { saving = false }
+        try Task.checkCancellation()
+        try validate()
+        let scope = try configuration.namespace(conversationID: request.sourceID, temporary: false)
+        guard request.namespace == scope else { throw HanlinConversationForkError.wrongNamespace }
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        let key = request.requestID
+        let receipts = try context.fetch(FetchDescriptor<HanlinLocalForkReceipt>(
+            predicate: #Predicate { $0.requestID == key }))
+        var winner: HanlinConversationForkReceipt?
+        for entry in receipts {
+            let receipt = try JSONDecoder().decode(HanlinConversationForkReceipt.self, from: entry.payload)
+            guard receipt.request.namespace == scope else { continue }
+            _ = try request.replay(receipt, in: scope)
+            guard winner == nil || winner == receipt else { throw HanlinConversationForkError.requestConflict }
+            winner = receipt
+        }
+        if let winner { return winner }
+
+        let (source, rows, revision) = try history(request.sourceID, in: context)
+        let summary = HanlinSharedConversationSummary(conversationID: request.sourceID, origin: scope,
+            title: source.name ?? "", createdAt: rows.first?.timestamp ?? source.lastEdited,
+            updatedAt: source.lastEdited, revision: revision, messageCount: rows.count, memberships: [])
+        let messages = try rows.map { row -> HanlinSharedConversationMessage in
+            guard let role = HanlinSharedMessageRole(rawValue: row.role ?? "") else {
+                throw HanlinHostError.invalidRecord
+            }
+            return .init(id: row.id, namespace: scope, role: role, createdAt: row.timestamp,
+                text: row.text ?? row.toolContent ?? "", reasoning: row.reasoning ?? "")
+        }
+        let plan = try request.prepare(in: scope, source: summary, history: messages,
+            resolveTargetNamespace: { try configuration.namespace(conversationID: $0, temporary: false) })
+        let target = ChatRecords(id: plan.receipt.targetID, name: source.name, type: source.type)
+        var groups: [UUID: UUID] = [:]
+        var copied: [ChatMessages] = []
+        for (row, projection) in zip(rows, plan.messages) {
+            try Task.checkCancellation()
+            let group = groups[row.groupID] ?? UUID()
+            groups[row.groupID] = group
+            let clone = ChatMessages(id: projection.id, role: projection.role.rawValue, text: projection.text,
+                images_text: row.images_text, reasoning: projection.reasoning, document_text: row.document_text,
+                modelName: row.modelName, modelDisplayName: row.modelDisplayName, groupID: group,
+                timestamp: row.timestamp)
+            try clone.copyForkMedia(from: row, readDocument: readDocument)
+            copied.append(clone)
+        }
+        target.messages = copied
+        let receipt = try HanlinLocalForkReceipt(plan.receipt)
+        do {
+            context.insert(target)
+            context.insert(receipt)
+            try validate()
+            let check = ModelContext(container)
+            check.autosaveEnabled = false
+            guard try history(request.sourceID, in: check).revision == revision else {
+                throw HanlinConversationForkError.staleSource
+            }
+            try Task.checkCancellation()
+            try lifetime?.validateMountedSource()
+            try context.save()
+            return plan.receipt
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
 }

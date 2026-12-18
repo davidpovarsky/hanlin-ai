@@ -66,7 +66,7 @@ class AppDataManager: ObservableObject {
     } else {
         config = ModelConfiguration(isStoredInMemoryOnly: nativeAcceptance, cloudKitDatabase: (isTesting || nativeAcceptance) ? .none : .automatic)
     }
-        return try ModelContainer(for: schema, configurations: [config])
+        return try ModelContainer(for: Schema(modelTypes + [HanlinLocalForkReceipt.self]), configurations: [config])
     }
 
     // 异步预加载所有数据

@@ -344,3 +344,81 @@ struct HanlinLegacyWriteAuthorityTests {
         }
     }
 }
+
+@MainActor
+@Suite("Local SwiftData fork", .serialized)
+struct HanlinLocalForkTests {
+    typealias Store = HanlinLocalConversationForkStore
+
+    @Test func migrationRollbackReplayAndIndependentDocuments() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appending(path: "conversation.store")
+        let sourceID = UUID(), userID = UUID()
+        let old = [ChatRecords.self, ChatMessages.self] as [any PersistentModel.Type]
+        func open(_ types: [any PersistentModel.Type]) throws -> ModelContainer {
+            try ModelContainer(for: Schema(types), configurations: ModelConfiguration(url: url, cloudKitDatabase: .none))
+        }
+        do {
+            let legacy = try open(old)
+            let row = ChatRecords(id: sourceID, name: "שלום", type: "chat")
+            let user = ChatMessages(id: userID, role: "user", text: "A", documents: ["file:///sample.pdf"],
+                agentRunJSON: "never replay", timestamp: Date(timeIntervalSince1970: 1))
+            row.messages = [user, ChatMessages(role: "assistant", text: "later", timestamp: Date(timeIntervalSince1970: 2))]
+            legacy.mainContext.insert(row)
+            try legacy.mainContext.save()
+        }
+        let schema = old + [HanlinLocalForkReceipt.self]
+        let config = HanlinApplicationConfiguration.hanlin
+        let scope = try config.namespace(conversationID: sourceID, temporary: false)
+        let request: HanlinConversationForkRequest
+        let winner: HanlinConversationForkReceipt
+        do {
+            let db = try open(schema)
+            let state = try Store.history(sourceID, in: db.mainContext)
+            request = .init(namespace: scope, sourceID: sourceID, sourceRevision: state.revision,
+                userMessageID: userID, requestID: UUID())
+            var checks = 0
+            do {
+                _ = try Store.commit(request, in: db, configuration: config, readDocument: { _ in Data([42]) }) {
+                    checks += 1
+                    if checks == 2 { throw CancellationError() }
+                }
+                Issue.record("Cancellation committed a fork")
+            } catch is CancellationError {}
+            let fresh = ModelContext(db)
+            #expect(try fresh.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
+            #expect(try fresh.fetchCount(FetchDescriptor<HanlinLocalForkReceipt>()) == 0)
+            winner = try Store.commit(request, in: db, configuration: config,
+                readDocument: { _ in Data([42]) }, validate: {})
+            let conflict = HanlinConversationForkRequest(namespace: scope, sourceID: sourceID,
+                sourceRevision: state.revision, userMessageID: UUID(), requestID: request.requestID)
+            do {
+                _ = try Store.commit(conflict, in: db, configuration: config,
+                    readDocument: { _ in throw HanlinHostError.denied }, validate: {})
+                Issue.record("Request identifier reused for different content")
+            } catch HanlinConversationForkError.requestConflict {}
+            let target = try Store.history(winner.targetID, in: ModelContext(db))
+            #expect(target.rows.count == 1)
+            let clone = try #require(target.rows.first)
+            #expect(clone.id != userID)
+            #expect(clone.agentRunJSON == nil)
+            #expect(clone.documents == nil)
+            let bytes = try #require(clone.forkDocumentsData)
+            let docs = try JSONDecoder().decode([HanlinForkDocument].self, from: bytes)
+            #expect(docs.first?.data == Data([42]))
+            state.rows.first?.text = "edited"
+            try db.mainContext.save()
+        }
+        let reopened = try open(schema)
+        let target = try Store.history(winner.targetID, in: reopened.mainContext)
+        reopened.mainContext.delete(target.source)
+        try reopened.mainContext.save()
+        let replay = try Store.commit(request, in: reopened, configuration: config,
+            readDocument: { _ in throw HanlinHostError.denied }, validate: {})
+        #expect(replay == winner)
+        #expect(try reopened.mainContext.fetchCount(FetchDescriptor<ChatRecords>()) == 1)
+        #expect(try reopened.mainContext.fetchCount(FetchDescriptor<HanlinLocalForkReceipt>()) == 1)
+    }
+}

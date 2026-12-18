@@ -151,6 +151,7 @@ class ChatMessages {
     var toolContent: String? = nil
     var toolName: String? = nil
     var toolContentExpanded: Bool? = false
+    var forkDocumentsData: Data? = nil
     var documents: [String]? = nil
     var document_text: String? = nil
     var resources: [Resource]? = nil
@@ -205,9 +206,13 @@ class ChatMessages {
     // 文件地址
     var documentURLs: [URL]? {
         get {
+            if let data = forkDocumentsData {
+                return try? JSONDecoder().decode([HanlinForkDocument].self, from: data).map { try $0.previewURL() }
+            }
             return documents?.compactMap { URL(string: $0) }
         }
         set {
+            forkDocumentsData = nil
             documents = newValue?.compactMap { $0.absoluteString }
         }
     }
@@ -297,5 +302,49 @@ class ChatMessages {
         self.record = record
         self.imageArray = images ?? []
         self.routeInfos = routeInfos
+    }
+}
+
+struct HanlinForkDocument: Codable {
+    let id: UUID
+    let name: String
+    let data: Data
+
+    /// Reconstruct a disposable preview only after commit. The durable bytes
+    /// are owned by the message, never by this URL or the original importer.
+    func previewURL() throws -> URL {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("HanlinForkDocuments", isDirectory: true)
+            .appendingPathComponent(id.uuidString, isDirectory: true)
+        guard !name.isEmpty, name != ".", name != "..", !name.contains("/"),
+              !name.contains("\u{0}") else { throw CocoaError(.fileWriteInvalidFileName) }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let url = directory.appendingPathComponent(name)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        return url
+    }
+}
+
+extension ChatMessages {
+    @MainActor
+    func copyForkMedia(from source: ChatMessages, readDocument: @MainActor (URL) throws -> Data) throws {
+        let decoder = JSONDecoder()
+        if let images = source.images { _ = try decoder.decode([Data].self, from: images) }
+        if let audio = source.audioData { _ = try decoder.decode([AudioAsset].self, from: audio) }
+        images = source.images
+        audioData = source.audioData
+        var owned: [HanlinForkDocument] = []
+        if let stored = source.forkDocumentsData {
+            for document in try decoder.decode([HanlinForkDocument].self, from: stored) {
+                owned.append(.init(id: UUID(), name: document.name, data: document.data))
+            }
+        } else {
+            for path in source.documents ?? [] {
+                guard let url = URL(string: path), url.isFileURL else { throw CocoaError(.fileReadUnsupportedScheme) }
+                let bytes = try readDocument(url)
+                owned.append(.init(id: UUID(), name: url.lastPathComponent, data: bytes))
+            }
+        }
+        if !owned.isEmpty { forkDocumentsData = try JSONEncoder().encode(owned) }
     }
 }
