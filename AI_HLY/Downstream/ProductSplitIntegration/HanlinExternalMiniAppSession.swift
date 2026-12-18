@@ -2,6 +2,7 @@ import Foundation
 import HanlinLocalization
 import HanlinMiniAppsBridge
 import HanlinMiniAppCore
+import HanlinMiniAppsUI
 import HanlinPlatformContracts
 import Observation
 import SwiftUI
@@ -387,7 +388,7 @@ public struct HanlinExternalMiniAppView: View {
 
     public static func embeddedPackageManagement(onDismiss: @escaping @MainActor () -> Void) -> AnyView {
         HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
-        return AnyView(HanlinMiniAppsCatalogView(provider: HanlinMiniAppsProvider(), onDismiss: onDismiss))
+        return AnyView(HanlinMiniAppsCatalogView(navigationControl: .close(action: onDismiss)))
     }
 
     public var body: some View {
@@ -415,13 +416,14 @@ public struct HanlinExternalMiniAppView: View {
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(session.request != nil && session.result == nil
-                           ? label("Cancel", "ביטול") : label("Apps", "אפליקציות")) {
+                    Button(role: .close) {
                         if session.request == nil || session.result != nil { session.close(); onClose() }
                         else { Task { await session.cancel() } }
                     }
-                        .disabled(session.returning)
-                        .accessibilityIdentifier("miniapps.external.cancel")
+                    .accessibilityLabel(Text(session.request != nil && session.result == nil
+                        ? label("Cancel", "ביטול") : label("Apps", "אפליקציות")))
+                    .disabled(session.returning)
+                    .accessibilityIdentifier("miniapps.external.cancel")
                 }
                 if session.request != nil {
                     ToolbarItem(placement: .confirmationAction) {

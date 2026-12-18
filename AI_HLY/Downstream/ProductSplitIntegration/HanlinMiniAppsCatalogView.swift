@@ -1,6 +1,7 @@
 import HanlinLocalization
 import HanlinMiniAppsBridge
 import HanlinMiniAppsPicker
+import HanlinMiniAppsUI
 import SwiftUI
 
 /// Presents companion-owned launches separately from requests arriving from Hanlin AI.
@@ -8,18 +9,30 @@ import SwiftUI
 public struct HanlinMiniAppsCatalogView: View {
     @State private var provider: HanlinMiniAppsProvider
     private let onOpenDeveloperStudio: (() -> Void)?
-    private let onDismiss: (@MainActor () -> Void)?
+    private let navigationControl: HanlinMiniAppsNavigationControl?
 
     /// Use after preparing the original application runtime for this host.
     public init(onOpenDeveloperStudio: (() -> Void)? = nil) {
         self.init(provider: HanlinMiniAppsProvider(), onOpenDeveloperStudio: onOpenDeveloperStudio)
     }
 
-    init(provider: HanlinMiniAppsProvider, onOpenDeveloperStudio: (() -> Void)? = nil,
-         onDismiss: (@MainActor () -> Void)? = nil) {
+    /// Use after preparing the original runtime. The host owns the close or back action.
+    public init(navigationControl: HanlinMiniAppsNavigationControl,
+                onOpenDeveloperStudio: (() -> Void)? = nil) {
+        self.init(provider: HanlinMiniAppsProvider(), navigationControl: navigationControl,
+                  onOpenDeveloperStudio: onOpenDeveloperStudio)
+    }
+
+    init(provider: HanlinMiniAppsProvider, onOpenDeveloperStudio: (() -> Void)? = nil) {
+        self.init(provider: provider, navigationControl: nil, onOpenDeveloperStudio: onOpenDeveloperStudio)
+    }
+
+    private init(provider: HanlinMiniAppsProvider,
+                 navigationControl: HanlinMiniAppsNavigationControl?,
+                 onOpenDeveloperStudio: (() -> Void)?) {
         _provider = State(initialValue: provider)
         self.onOpenDeveloperStudio = onOpenDeveloperStudio
-        self.onDismiss = onDismiss
+        self.navigationControl = navigationControl
     }
     @State private var presentation: PresentedApp?
     @State private var isLaunching = false
@@ -38,10 +51,10 @@ public struct HanlinMiniAppsCatalogView: View {
         Group {
             if catalogReady {
                 catalog
-            } else if onDismiss != nil {
+            } else if let navigationControl {
                 NavigationStack {
                     catalogPreparation
-                        .toolbar { embeddedDismissToolbar }
+                        .toolbar { navigationControl.toolbarItem }
                 }
             } else {
                 catalogPreparation
@@ -64,16 +77,6 @@ public struct HanlinMiniAppsCatalogView: View {
             }
         } else {
             ProgressView(hanlin: "Loading apps…")
-        }
-    }
-
-    @ToolbarContentBuilder
-    private var embeddedDismissToolbar: some ToolbarContent {
-        if let onDismiss {
-            ToolbarItem(placement: .confirmationAction) {
-                Button(hanlin: "Done", action: onDismiss)
-                    .accessibilityIdentifier("hanlin-miniapps-catalog-done")
-            }
         }
     }
 
@@ -103,7 +106,7 @@ public struct HanlinMiniAppsCatalogView: View {
                 Button(hanlin: "Transfer from Hanlin", systemImage: "arrow.down.doc") { showsTransfer = true }
                     .accessibilityIdentifier("hanlin-miniapps-transfer")
             }
-            embeddedDismissToolbar
+            if let navigationControl { navigationControl.toolbarItem }
         }
         .refreshable { await refreshCatalog() }
         .sheet(isPresented: Binding(get: { preferencesStore != nil },
@@ -121,7 +124,8 @@ public struct HanlinMiniAppsCatalogView: View {
                 HanlinMiniAppTransferView(mode: .receive)
                     .toolbar {
                         ToolbarItem(placement: .confirmationAction) {
-                            Button(hanlin: "Done") { showsTransfer = false }
+                            Button(role: .close) { showsTransfer = false }
+                                .accessibilityLabel(Text("Close", bundle: HanlinLocalization.bundle))
                                 .disabled(provider.platform.isTransferringProductData)
                         }
                     }

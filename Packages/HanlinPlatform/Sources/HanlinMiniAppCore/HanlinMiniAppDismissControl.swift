@@ -31,7 +31,7 @@ private struct HanlinMiniAppDismissControl: ViewModifier {
         content.toolbar {
             if showsControl {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(role: .close) { dismiss() }
                         .accessibilityIdentifier("hanlin-miniapps-app-close")
                 }
             }
