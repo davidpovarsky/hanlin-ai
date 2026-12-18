@@ -75,10 +75,10 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showsPackagePicker = true } label: {
-                        Label(hanlin: "Add App", systemImage: "plus")
+                        Label(catalogText("Add App"), systemImage: "plus")
                     }
                     .accessibilityIdentifier("hanlin-apps-add")
-                    .accessibilityLabel(Text("Import Package", bundle: HanlinLocalization.bundle))
+                    .accessibilityLabel(catalogText("Import Package"))
                     .disabled(scriptingPlatform.activity == .importing || scriptingPlatform.activity == .installing)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -102,7 +102,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                 }
                 if isEditingApps {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button(allVisibleSelected ? copy("Deselect All", "בטל בחירה") : copy("Select All", "בחר הכל")) {
+                        Button(allVisibleSelected ? catalogText("Deselect All") : catalogText("Select All")) {
                             if allVisibleSelected { selectedIDs.subtract(visibleIDs) }
                             else { selectedIDs.formUnion(visibleIDs) }
                         }
@@ -110,7 +110,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                         .accessibilityIdentifier("hanlin-apps-select-all")
                     }
                     ToolbarItemGroup(placement: .bottomBar) {
-                        Text(copy("Selected: ", "נבחרו: ") + selectedIDs.count.formatted())
+                        Text(catalogText("Selected: \(selectedIDs.count)"))
                             .font(.subheadline)
                             .accessibilityIdentifier("hanlin-apps-selected-count")
                         Spacer()
@@ -119,13 +119,13 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                                 Image(systemName: "star")
                             }
                             .accessibilityIdentifier("hanlin-apps-add-favorites")
-                            .accessibilityLabel(copy("Add to Favorites", "הוספה למועדפים"))
+                            .accessibilityLabel(catalogText("Add to Favorites"))
                             .disabled(!canChangeFavorites || isDeleting)
                             Button { changeFavorites(false) } label: {
                                 Image(systemName: "star.slash")
                             }
                             .accessibilityIdentifier("hanlin-apps-remove-favorites")
-                            .accessibilityLabel(copy("Remove from Favorites", "הסרה ממועדפים"))
+                            .accessibilityLabel(catalogText("Remove from Favorites"))
                             .disabled(!canChangeFavorites || isDeleting)
                         }
                         Button(role: .destructive) {
@@ -133,14 +133,14 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                         } label: {
                             Image(systemName: "trash")
                         }
-                        .accessibilityLabel(copy("Delete Apps", "מחיקת אפליקציות"))
+                        .accessibilityLabel(catalogText("Delete Apps"))
                         .accessibilityIdentifier("hanlin-apps-delete-selected")
                         .disabled(selectedPackageIDs.isEmpty || isDeleting || scriptingPlatform.isTransferringProductData)
                     }
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button { showsTorahCapture = true } label: {
-                        Label(hanlin: "לימוד מצילום", systemImage: "camera.viewfinder")
+                        Label(catalogText("Photo Study"), systemImage: "camera.viewfinder")
                     }
                     .accessibilityIdentifier("hanlin-apps-torah-capture")
                 }
@@ -192,16 +192,16 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                     }
                 }
             }
-            .confirmationDialog(copy("Delete selected apps?", "למחוק את האפליקציות שנבחרו?"),
+            .confirmationDialog(catalogText("Delete selected apps?"),
                                 isPresented: $confirmsDeletion, titleVisibility: .visible) {
-                Button(copy("Delete", "מחיקה"), role: .destructive) {
+                Button(String(localized: "删除", bundle: HanlinLocalization.bundle, locale: locale), role: .destructive) {
                     confirmDeletion()
                 }
-                Button(copy("Cancel", "ביטול"), role: .cancel) { pendingDeletion = [] }
-            } message: {
-                Text(copy("This removes the selected installed packages.", "פעולה זו מסירה את החבילות המותקנות שנבחרו."))
+                Button(String(localized: "Cancel", bundle: HanlinLocalization.bundle, locale: locale), role: .cancel) {
+                    pendingDeletion = []
+                }
             }
-            .alert(copy("Apps", "אפליקציות"), isPresented: Binding(
+            .alert(catalogText("Apps"), isPresented: Binding(
                 get: { actionError != nil }, set: { if !$0 { actionError = nil } }
             )) {
                 Button(hanlin: "OK") { actionError = nil }
@@ -223,9 +223,9 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
             let descriptor = item.descriptor
             return [
                 descriptor.id.rawValue,
-                descriptor.name.preferredValue(forLocale: Locale.current.identifier),
-                descriptor.summary.preferredValue(forLocale: Locale.current.identifier),
-                descriptor.description.preferredValue(forLocale: Locale.current.identifier),
+                descriptor.name.preferredValue(forLocale: locale.identifier),
+                descriptor.summary.preferredValue(forLocale: locale.identifier),
+                descriptor.description.preferredValue(forLocale: locale.identifier),
                 descriptor.category.rawValue
             ].joined(separator: " ").localizedStandardContains(query)
         }
@@ -248,7 +248,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
     }
 
     private func miniAppCard(_ item: HanlinMiniAppCatalogItem) -> some View {
-        let appName = item.descriptor.name.preferredValue(forLocale: Locale.current.identifier)
+        let appName = item.descriptor.name.preferredValue(forLocale: locale.identifier)
         let identity = item.artwork(package: installedPackage(for: item))
         return ZStack(alignment: .topLeading) {
             Button {
@@ -281,7 +281,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                         .background(.white.opacity(0.18), in: Circle())
                 }
                 .padding(12)
-                .accessibilityLabel(Text("App Actions", bundle: HanlinLocalization.bundle))
+                .accessibilityLabel(catalogText("Actions for \(appName)"))
                 .accessibilityIdentifier("hanlin-app-actions-\(item.id.rawValue)")
             }
         }
@@ -325,7 +325,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                                     if !package.enabled {
                                         Text("Disabled", bundle: HanlinLocalization.bundle)
                                     } else if package.entrypoints.contains(where: { $0.kind == .widget }) {
-                                        Text("Widget", bundle: HanlinLocalization.bundle)
+                                        Text(catalogText("Widget"))
                                     }
                                 } label: {
                                     Label(name, systemImage: package.hasLaunchableApp ? "shippingbox" : "square.grid.2x2")
@@ -349,7 +349,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                                 Image(systemName: "ellipsis.circle")
                                     .font(HanlinTypography.title2)
                             }
-                            .accessibilityLabel(Text("App Actions", bundle: HanlinLocalization.bundle))
+                            .accessibilityLabel(catalogText("Actions for \(name)"))
                             .accessibilityIdentifier("hanlin-app-actions-\(package.appID.rawValue)")
                         }
                     }
@@ -357,7 +357,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
                     .background(.background, in: RoundedRectangle(cornerRadius: 16))
                 }
             } header: {
-                Text("Packages", bundle: HanlinLocalization.bundle)
+                Text(catalogText("Packages"))
                     .font(HanlinTypography.title2.bold())
             }
         }
@@ -368,20 +368,20 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
         Button {
             scriptingPackageID = package.record.installedPackageID
         } label: {
-            Label(hanlin: "Package Information", systemImage: "info.circle")
+            Label(catalogText("Package Information"), systemImage: "info.circle")
         }
         .accessibilityIdentifier("hanlin-package-information-menu-item")
         if package.entrypoints.contains(where: { $0.kind == .widget }) {
             Button {
                 scriptingPackageID = package.record.installedPackageID
             } label: {
-                Label(hanlin: "Configure Widget", systemImage: "square.grid.2x2")
+                Label(catalogText("Configure Widget"), systemImage: "square.grid.2x2")
             }
             .accessibilityIdentifier("hanlin-configure-widget-menu-item")
         }
         if isRemovable(package) {
             Button(role: .destructive) { requestDeletion([package.record.installedPackageID]) } label: {
-                Label(copy("Delete App", "מחיקת אפליקציה"), systemImage: "trash")
+                Label(catalogText("Delete App"), systemImage: "trash")
             }
         }
     }
@@ -399,21 +399,21 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
         }
         if let pkg = installedPackage(for: item) {
             Button { scriptingPackageID = pkg.record.installedPackageID } label: {
-                Label(hanlin: "Package Information", systemImage: "info.circle")
+                Label(catalogText("Package Information"), systemImage: "info.circle")
             }
             .accessibilityIdentifier("hanlin-package-information-menu-item")
         }
-        Button { informationItem = item } label: { Label(hanlin: "App Information", systemImage: "info.circle") }
+        Button { informationItem = item } label: { Label(catalogText("App Information"), systemImage: "info.circle") }
         if item.engine != .swift, let package = removablePackage(for: item.id) {
             Divider()
             Button(role: .destructive) { requestDeletion([package.record.installedPackageID]) } label: {
-                Label(copy("Delete App", "מחיקת אפליקציה"), systemImage: "trash")
+                Label(catalogText("Delete App"), systemImage: "trash")
             }
         }
     }
 
-    private func copy(_ english: String, _ hebrew: String) -> String {
-        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    private func catalogText(_ key: String.LocalizationValue) -> String {
+        String(localized: HanlinLocalization.resource(key, table: "MiniAppsCatalog", locale: locale))
     }
 
     private var availableIDs: Set<HanlinAppID> {
@@ -499,7 +499,7 @@ public struct NativeAppsCatalogView<AdditionalToolbar: ToolbarContent>: View {
         }
         await refreshCatalog()
         if failures > 0 {
-            actionError = copy("Some apps could not be deleted.", "לא ניתן היה למחוק חלק מהאפליקציות.")
+            actionError = catalogText("Some apps could not be deleted.")
         }
     }
 }
@@ -532,32 +532,37 @@ private struct MiniAppDescriptorDetailView: View {
     let package: HanlinStoredPackageSnapshot?
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
             List {
-                Section(hanlin: "Mini App") {
+                Section(catalogText("Mini App")) {
                     let identity = item.artwork(package: package)
                     HanlinToolIdentityEditor(key: identity.key, symbol: identity.symbol, icons: identity.icons)
-                    LabeledContent(hanlin: "Name", value: item.descriptor.name.preferredValue(forLocale: Locale.current.identifier))
-                    LabeledContent(hanlin: "ID", value: item.id.rawValue)
-                    LabeledContent(hanlin: "Engine", value: item.engine.displayName)
-                    LabeledContent(hanlin: "Version", value: item.descriptor.version.rawValue)
+                    LabeledContent(catalogText("Name"), value: item.descriptor.name.preferredValue(forLocale: locale.identifier))
+                    LabeledContent(catalogText("ID"), value: item.id.rawValue)
+                    LabeledContent(catalogText("Engine"), value: item.engine.displayName)
+                    LabeledContent(catalogText("Version"), value: item.descriptor.version.rawValue)
                 }
-                Section(hanlin: "Canonical entrypoints") {
+                Section(catalogText("Entry points")) {
                     ForEach(Array(item.descriptor.entryPoints.enumerated()), id: \.offset) { _, entrypoint in
                         LabeledContent(entrypoint.kind.rawValue, value: entrypoint.runtimeProfile?.rawValue ?? "compiled-swift")
                     }
                 }
-                Section(hanlin: "Capabilities") {
+                Section(catalogText("Capabilities")) {
                     ForEach(item.descriptor.capabilities, id: \.id) { capability in
                         Text(capability.id.rawValue)
                     }
                 }
             }
-            .navigationTitle(Text("App Information", bundle: HanlinLocalization.bundle))
+            .navigationTitle(catalogText("App Information"))
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(hanlin: "Done") { dismiss() } } }
         }
+    }
+
+    private func catalogText(_ key: String.LocalizationValue) -> String {
+        String(localized: HanlinLocalization.resource(key, table: "MiniAppsCatalog", locale: locale))
     }
 }
 
