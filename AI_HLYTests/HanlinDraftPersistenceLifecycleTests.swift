@@ -265,6 +265,11 @@ struct HanlinDraftPersistenceLifecycleTests {
             origin: origin, sceneAdmitted: true, temporary: false, commitPendingConversationChanges: true)
         let result = try fixture.persistedDraft()
         #expect(result.text == fixture.draft.text && result.capabilities == bytes)
+        fixture.draft.capabilityAttachments = [HanlinCapabilityAttachment(
+            reference: .init(kind: .tool, sourceID: "cache", capabilityID: "read"), title: "Replayed")]
+        try writer.flushLatest(draft: fixture.draft, record: fixture.record, context: fixture.context,
+            origin: origin, sceneAdmitted: true, temporary: false)
+        #expect(try fixture.persistedDraft().capabilities == bytes)
     }
 
     @Test

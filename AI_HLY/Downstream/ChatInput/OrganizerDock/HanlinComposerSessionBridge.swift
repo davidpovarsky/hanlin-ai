@@ -531,13 +531,23 @@ final class HanlinActiveComposerSessionBridge {
     func restorableQuotes(sessionID: UUID, record: ChatRecords,
                           draft: HanlinComposerDraft) -> [HanlinMessageQuote]? {
         guard expectedActiveSessionID == nil || expectedActiveSessionID == sessionID,
-              pendingFirstTurn?.targetChatID != sessionID, activeEndpoint?.sessionID != sessionID,
-              let saved = perChatDrafts[sessionID]?.quoteDraft,
-              saved.record === record, record.id == sessionID, !record.isDeleted,
+              pendingFirstTurn?.targetChatID != sessionID, record.id == sessionID, !record.isDeleted,
+              !draft.hasEditedQuotes, draft.quoteSnapshot.isEmpty,
+              let cached = perChatDrafts[sessionID] else { return nil }
+
+        // Same-row handoff may precede unregister and the final autosave.
+        // Consult the outgoing owner before its last published snapshot.
+        let candidate: HanlinChatDraftSnapshot.QuoteDraft?
+        if let current = activeEndpoint, current.sessionID == sessionID {
+            guard current.chatRecord === record else { return nil }
+            candidate = captureQuoteDraft(from: current)
+        } else {
+            candidate = cached.quoteDraft
+        }
+        guard let saved = candidate, saved.record === record,
               saved.contextID == record.modelContext.map({ ObjectIdentifier($0) }),
-              saved.ownerID != draft.snapshot.ownerID, !draft.hasEditedQuotes,
-              draft.quoteSnapshot.isEmpty else { return nil }
-        return record.modelContext == nil ? saved.quotes : HanlinDraftPersistence.liveQuotes(saved.quotes, in: record)
+              saved.ownerID != draft.snapshot.ownerID else { return nil }
+        return HanlinDraftPersistence.liveQuotes(saved.quotes, in: record)
     }
 
     func restoreCachedDraftIfNeeded(into endpoint: Endpoint) {
@@ -703,13 +713,20 @@ final class HanlinActiveComposerSessionBridge {
     }
 
     private func captureQuoteDraft(from endpoint: Endpoint) -> HanlinChatDraftSnapshot.QuoteDraft? {
-        guard endpoint.chatRecord.id == endpoint.sessionID, !endpoint.chatRecord.isDeleted,
-              let draft = endpoint.capabilityDraft else { return nil }
-        let quotes = draft.quoteSnapshot.filter { $0.conversationID == endpoint.sessionID }
-        guard !quotes.isEmpty || (draft.hasEditedQuotes && draft.quoteSnapshot.isEmpty) else { return nil }
-        return .init(record: endpoint.chatRecord,
-            contextID: endpoint.chatRecord.modelContext.map { ObjectIdentifier($0) },
-            ownerID: draft.snapshot.ownerID, quotes: quotes)
+        guard endpoint.chatRecord.id == endpoint.sessionID, !endpoint.chatRecord.isDeleted else { return nil }
+        let contextID = endpoint.chatRecord.modelContext.map { ObjectIdentifier($0) }
+        if let draft = endpoint.capabilityDraft {
+            let quotes = draft.quoteSnapshot.filter { $0.conversationID == endpoint.sessionID }
+            if !quotes.isEmpty || (draft.hasEditedQuotes && draft.quoteSnapshot.isEmpty) {
+                return .init(record: endpoint.chatRecord, contextID: contextID,
+                    ownerID: draft.snapshot.ownerID, quotes: quotes)
+            }
+        }
+        // An unavailable projection has no new draft to publish. Keep only a
+        // matching original snapshot, including an explicit empty removal.
+        guard !endpoint.isReadyToSend, let saved = perChatDrafts[endpoint.sessionID]?.quoteDraft,
+              saved.record === endpoint.chatRecord, saved.contextID == contextID else { return nil }
+        return saved
     }
 
     func clearCachedDraft(for sessionID: UUID) {

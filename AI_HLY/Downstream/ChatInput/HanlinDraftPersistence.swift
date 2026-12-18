@@ -329,16 +329,15 @@ struct HanlinDraftPersistence: View {
         record.capabilityDraftData = try capabilityData(for: stored.capabilities, quotes: remaining)
     }
 
-    /// A text-only save cannot interpret or clear a newer attachment schema.
-    /// Explicit replacement supplies encoded bytes. Admitted sends clear the row
-    /// directly in stageSendingMessages, so no cached copy can resurrect it.
+    /// Replayed capabilities are indistinguishable from user edits here. Keep
+    /// unknown bytes until an explicit store clear or admitted send removes them.
     static func preservingUnknownAttachments(_ existing: Data?, replacingWith encoded: Data?) -> Data? {
-        guard encoded == nil, let existing else { return encoded }
+        guard let existing else { return encoded }
         let decoder = JSONDecoder()
-        if (try? decoder.decode([HanlinCapabilityAttachment].self, from: existing)) != nil { return nil }
+        if (try? decoder.decode([HanlinCapabilityAttachment].self, from: existing)) != nil { return encoded }
         guard let stored = try? decoder.decode(StoredAttachments.self, from: existing),
               stored.version == 1 else { return existing }
-        return nil
+        return encoded
     }
 
     // The terminal displayed owner compares this SAME canonical byte contract

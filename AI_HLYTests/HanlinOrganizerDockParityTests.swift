@@ -865,6 +865,8 @@ struct ChatComposerSessionBridgeTests {
         let draftA = HanlinComposerDraft()
         var endpointA = Self.makeTestEndpoint(sessionID: chatA, message: .constant(""))
         endpointA.capabilityDraft = draftA
+        endpointA.chatRecord.messages = [ChatMessages(id: quoteA.messageID, role: "assistant",
+            text: rendered, record: endpointA.chatRecord)]
         bridge.expectedActiveSessionID = chatA
         bridge.register(endpoint: endpointA)
         // Quote-only changes occur on the mounted draft without an endpoint update.
@@ -904,6 +906,45 @@ struct ChatComposerSessionBridgeTests {
         bridge.register(endpoint: emptyRemount)
         #expect(emptyRemount.capabilityDraft?.quoteSnapshot.isEmpty == true)
         #expect(emptyDraft.hasEditedQuotes)
+    }
+
+    @Test("Same-row handoff reads live quotes before unregister", arguments: [false, true])
+    func liveOwnerPrecedesStaleSnapshot(removesLast: Bool) throws {
+        let bridge = HanlinActiveComposerSessionBridge()
+        let id = UUID()
+        bridge.expectedActiveSessionID = id
+        var first = Self.makeTestEndpoint(sessionID: id, message: .constant(""))
+        let row = first.chatRecord
+        let owner = HanlinComposerDraft()
+        first.capabilityDraft = owner
+        let quote = try #require(HanlinMessageQuote(conversationID: id, messageID: UUID(), text: "שלום 🐳"))
+        row.messages = [ChatMessages(id: quote.messageID, role: "assistant", text: quote.text, record: row)]
+        if removesLast { owner.attachQuote(quote) }
+        bridge.register(endpoint: first)
+        if removesLast { owner.removeQuote(id: quote.id) } else { owner.attachQuote(quote) }
+
+        let fresh = HanlinComposerDraft()
+        var second = Self.makeTestEndpoint(sessionID: id, message: .constant(""))
+        second.chatRecord = row
+        second.capabilityDraft = fresh
+        let expected = removesLast ? [] : [quote]
+        #expect(bridge.restorableQuotes(sessionID: id, record: row, draft: fresh) == expected)
+        bridge.register(endpoint: second)
+        bridge.unregister(sessionID: id, token: first.registrationToken)
+        #expect(fresh.hasEditedQuotes && fresh.quoteSnapshot == expected)
+
+        bridge.unregister(sessionID: id, token: second.registrationToken)
+        var unavailable = Self.makeTestEndpoint(sessionID: id, message: .constant(""))
+        unavailable.chatRecord = row
+        unavailable.isReadyToSend = false
+        unavailable.capabilityDraft = HanlinComposerDraft()
+        #expect(bridge.registerUnavailableEndpointIfVacant(unavailable))
+        let next = HanlinComposerDraft()
+        #expect(bridge.restorableQuotes(sessionID: id, record: row, draft: next) == expected)
+        bridge.unregister(sessionID: id, token: unavailable.registrationToken)
+        #expect(bridge.restorableQuotes(sessionID: id, record: row, draft: next) == expected)
+        row.messages = []
+        #expect(bridge.restorableQuotes(sessionID: id, record: row, draft: next) == [])
     }
 
     @Test("An unavailable endpoint before first mount leaves durable quotes eligible")
