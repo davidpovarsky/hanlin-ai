@@ -322,7 +322,7 @@ struct VoiceInputView: View {
         case .authorizing, .preparing: return .connecting
         case .failed: return .failed
         case .running: return .connected
-        case .idle:
+        case .stopping, .idle:
             if pendingGroup != nil || awaitingAudio || muted { return .connected }
             return speechRecognizer.errorMessage == nil ? .idle : .failed
         }

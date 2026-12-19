@@ -1823,7 +1823,7 @@ struct ChatViewBottom: View {
         .frame(minHeight: HanlinMorphStyle.launcherSize)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-composer-surface")
-        .accessibilityHidden(isWorkspaceObscured)
+        .hanlinComposerSurfaceHidden(isWorkspaceObscured)
     }
 
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
@@ -2423,5 +2423,12 @@ struct ChatViewBottom: View {
         DispatchQueue.main.async {
             self.selectedURLs = uniqueURLs
         }
+    }
+}
+
+// Resolve on View before the concrete ModifiedContent overload is in scope.
+private extension View {
+    nonisolated func hanlinComposerSurfaceHidden(_ hidden: Bool) -> some View {
+        self.accessibilityHidden(hidden)
     }
 }
