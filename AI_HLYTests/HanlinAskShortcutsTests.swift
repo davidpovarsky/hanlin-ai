@@ -1124,6 +1124,48 @@ struct HanlinAskTemporaryConversationTests {
         }
     }
 
+    @Test func temporaryComposerOwnsOnlyItsCopiesAndReturnsTheCurrentSelection() async throws {
+        try await withFixture { f in
+            let first = try f.create(), second = try f.create()
+            let fileManager = FileManager.default
+            let input = fileManager.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".txt")
+            let data = Data("Temporary input".utf8)
+            try data.write(to: input)
+            defer { try? fileManager.removeItem(at: input) }
+            let files = try first.stageDocuments([input, input])
+            let pasted = try first.stagePaste(data, extension: "txt")
+            let other = try #require(second.stageDocuments([input]).first)
+            #expect(files[0] != files[1])
+            #expect(try first.ownsAttachment(pasted))
+            #expect(try !first.ownsAttachment(other))
+            let prefix = "HanlinConversation-" + first.sceneID.uuidString + "-"
+            func reservations() throws -> Set<String> {
+                Set(try fileManager.contentsOfDirectory(atPath: fileManager.temporaryDirectory.path)
+                    .filter { $0.hasPrefix(prefix) })
+            }
+            let before = try reservations()
+            #expect(throws: (any Error).self) {
+                try first.stageDocuments([input, input.appendingPathExtension("missing")])
+            }
+            #expect(try reservations() == before)
+            var rejected: [URL] = []
+            let refused = try first.returnDocuments(files) { rejected = $0; return false }
+            #expect(!refused && rejected.allSatisfy { !fileManager.fileExists(atPath: $0.path) })
+            var returned: [URL] = []
+            let accepted = try first.returnDocuments([input, pasted]) { returned = $0; return true }
+            #expect(accepted && returned.count == 2 && returned.first == input)
+            let regular = try #require(returned.last)
+            defer { if regular != input { try? fileManager.removeItem(at: regular) } }
+            try f.verifyNeverInserted(first)
+            try await f.application.closeTemporaryConversation(first.conversationID)
+            try await first.close()
+            #expect(try reservations().isEmpty)
+            #expect(try Data(contentsOf: regular) == data)
+            #expect(try Data(contentsOf: other) == data)
+            #expect(try Data(contentsOf: input) == data)
+        }
+    }
+
     @Test func ownedInputCopiesRemainReadableUntilTheOriginalProducerIsJoined() async throws {
         try await withFixture { f in
             let owner = try f.create()

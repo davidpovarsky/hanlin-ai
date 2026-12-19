@@ -432,6 +432,39 @@ struct ChatViewBottom: View {
     @State private var isEmbeddingModelError: Bool = false
     @State private var sessionFallbackChatID = UUID()
 
+    @State private var attachmentFailure: String?
+
+    private func privateAttachmentOwner() throws -> HanlinTemporaryConversationOwner {
+        guard TemporaryRecord, !isResponding, let id = chatRecord.id,
+              let application = HanlinApplicationContextRegistry.context(for: context.container),
+              let owner = try? application.temporaryConversationOwner(id),
+              owner.record === chatRecord, owner.context === context else { throw CancellationError() }
+        return owner
+    }
+
+    private var pickedDocuments: Binding<[URL]> {
+        guard TemporaryRecord else { return $selectedDocumentURLs }
+        return Binding(get: { selectedDocumentURLs }, set: { urls in
+            do { selectedDocumentURLs = try privateAttachmentOwner().stageDocuments(urls) }
+            catch { attachmentFailure = error.localizedDescription }
+        })
+    }
+
+    private func pasteDocument(_ url: URL) {
+        guard TemporaryRecord, url.isFileURL else { selectedDocumentURLs.append(url); return }
+        do {
+            let files = try privateAttachmentOwner().stageDocuments([url])
+            selectedDocumentURLs.append(contentsOf: files)
+        } catch { attachmentFailure = error.localizedDescription }
+    }
+
+    private func pasteDocumentData(_ data: Data, _ suffix: String) {
+        do {
+            let file = try privateAttachmentOwner().stagePaste(data, extension: suffix)
+            selectedDocumentURLs.append(file)
+        } catch { attachmentFailure = error.localizedDescription }
+    }
+
     private var effectiveDockContextKey: String {
         dockContextKey ?? chatRecord.id?.uuidString ?? sessionFallbackChatID.uuidString
     }
@@ -600,7 +633,7 @@ struct ChatViewBottom: View {
                 .ignoresSafeArea()
         }
         .sheet(isPresented: $showDocumentPicker) {
-            DocumentPicker(selectedDocumentURLs: $selectedDocumentURLs)
+            DocumentPicker(selectedDocumentURLs: pickedDocuments, asCopy: !TemporaryRecord)
                 .ignoresSafeArea()
         }
         .fullScreenCover(item: $documentPreview) { preview in
@@ -612,6 +645,10 @@ struct ChatViewBottom: View {
                 documentPreview = nil
             }
         }
+        .alert(Text("App Error", tableName: "NavonHost"), isPresented: Binding(
+            get: { attachmentFailure != nil }, set: { if !$0 { attachmentFailure = nil } })) {
+            Button(hanlin: "OK") { attachmentFailure = nil }
+        } message: { Text(attachmentFailure ?? "") }
         .sheet(isPresented: $showShareInbox) {
             NavigationStack {
                 ChavrusaShareInboxView(platform: .shared, useInChat: { batchID in
@@ -619,12 +656,22 @@ struct ChatViewBottom: View {
                           originalContext == effectiveDockContextKey, showShareInbox, !isResponding else {
                         throw CancellationError()
                     }
-                    let prepared = try await ChavrusaShareInbox.shared.prepareDraft(
-                        batchID: batchID, availableFileSlots: 5 - selectedDocumentURLs.count)
+                    let owner = TemporaryRecord ? try privateAttachmentOwner() : nil
+                    let slots = 5 - selectedDocumentURLs.count
+                    let prepared: HanlinSharedDraft
+                    if let owner {
+                        prepared = try await owner.preparePrivateDraft(batchID: batchID, availableFileSlots: slots)
+                    } else {
+                        prepared = try await ChavrusaShareInbox.shared.prepareDraft(
+                            batchID: batchID, availableFileSlots: slots)
+                    }
                     do {
                         try Task.checkCancellation()
                         guard showShareInbox, originalContext == effectiveDockContextKey, !isResponding else {
                             throw CancellationError()
+                        }
+                        if let owner {
+                            guard try privateAttachmentOwner() === owner else { throw CancellationError() }
                         }
                         guard selectedDocumentURLs.count + prepared.files.count <= 5 else {
                             throw ChavrusaShareDraftError.fileLimit
@@ -1650,7 +1697,8 @@ struct ChatViewBottom: View {
                 maxHeight: editorMaximum,
                 usesAutomaticLineLimits: !inputExpanded,
                 onPasteImage: { selectedImages.append($0) },
-                onPasteFile: { selectedDocumentURLs.append($0) },
+                onPasteFile: pasteDocument,
+                onPasteFileData: TemporaryRecord ? pasteDocumentData : nil,
                 onSendMessage: {
                     if Self.shouldEnableSend(
                         message: message,

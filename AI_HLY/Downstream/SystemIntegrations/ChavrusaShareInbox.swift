@@ -56,7 +56,7 @@ actor ChavrusaShareInbox {
 
     /// Prepare a whole batch before the main actor changes the original Composer.
     /// Source batches stay immutable; cancellation removes only this operation's copy.
-    func prepareDraft(batchID: UUID, availableFileSlots: Int) throws -> ChavrusaSharedDraft {
+    func prepareDraft(batchID: UUID, availableFileSlots: Int, privateDirectory: URL? = nil) throws -> ChavrusaSharedDraft {
         try Task.checkCancellation()
         let store = try ownedStore()
         let batch = try store.batch(batchID)
@@ -77,21 +77,28 @@ actor ChavrusaShareInbox {
             if !complete, let staging { try? FileManager.default.removeItem(at: staging) }
         }
         if !attachments.isEmpty {
-            // Original ChatMessages stores attachment URLs; keep accepted copies
-            // in application support so a sent message survives temporary-file eviction.
-            let support = try FileManager.default.url(for: .applicationSupportDirectory,
-                in: .userDomainMask, appropriateFor: nil, create: true)
-            let parent = support.appending(path: "SharedChatAttachments", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true,
-                attributes: [.posixPermissions: 0o700])
-            let values = try parent.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
-            guard values.isDirectory == true, values.isSymbolicLink != true else {
-                throw HanlinShareInboxError.invalidPath
+            let directory: URL
+            if let privateDirectory {
+                // The conversation owner registered this directory before the
+                // async copy. Only that owner can discard it or drain it on close.
+                directory = privateDirectory
+            } else {
+                // Original ChatMessages stores attachment URLs; keep accepted copies
+                // in application support so a sent message survives temporary-file eviction.
+                let support = try FileManager.default.url(for: .applicationSupportDirectory,
+                    in: .userDomainMask, appropriateFor: nil, create: true)
+                let parent = support.appending(path: "SharedChatAttachments", directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true,
+                    attributes: [.posixPermissions: 0o700])
+                let values = try parent.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+                guard values.isDirectory == true, values.isSymbolicLink != true else {
+                    throw HanlinShareInboxError.invalidPath
+                }
+                directory = parent.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+                try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
+                    attributes: [.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+                staging = directory
             }
-            let directory = parent.appending(path: UUID().uuidString, directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
-                attributes: [.posixPermissions: 0o700, .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
-            staging = directory
             for item in attachments {
                 try Task.checkCancellation()
                 let source = try store.ownedFile(batchID: batchID, itemID: item.id)

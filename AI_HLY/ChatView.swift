@@ -24,7 +24,7 @@ struct HanlinPrivateInput {
     let text: String
     let capabilities: [HanlinCapabilityAttachment]
     let images: [UIImage]
-    let documents: [URL]
+    var documents: [URL]
     let urls: [String]
     let prompts: [PromptRepo]
     let modelID: UUID?
@@ -1607,11 +1607,21 @@ struct ChatView: View {
         if let privateChat {
             HanlinPrivateModeButton(isPrivate: true) {
                 guard canChoosePrivateMode, admitsCurrentExecutionScene else { return }
-                guard privateChat.restore(privateInput) else {
-                    inputPreparationError = executionSceneUnavailableMessage
-                    return
-                }
-                startNewConversation?()
+                var input = privateInput
+                do {
+                    for url in input.documents where url.isFileURL && !privateChat.initial.documents.contains(url) {
+                        guard try privateChat.owner.ownsAttachment(url) else { throw HanlinHostError.staleContext }
+                    }
+                    let accepted = try privateChat.owner.returnDocuments(input.documents) { documents in
+                        input.documents = documents
+                        return privateChat.restore(input)
+                    }
+                    guard accepted else {
+                        inputPreparationError = executionSceneUnavailableMessage
+                        return
+                    }
+                    startNewConversation?()
+                } catch { inputPreparationError = error.localizedDescription }
             }
         } else {
             HanlinPrivateChatEntry(capture: {

@@ -26,6 +26,29 @@ struct ShareInboxHostIntegrationTests {
         #expect(try Data(contentsOf: store.ownedFile(batchID: id, itemID: item.id)) == Data(contentsOf: source))
     }
 
+    @Test func privateInboxStagesOnlyInsideTheRegisteredTemporaryOwner() async throws {
+        let (store, batchID, source, item) = try makeDraftFile(ordinal: 0)
+        defer { removeOwnedBatch(store, id: batchID, source: source) }
+        let batch = try store.commit(batchID, items: [item])
+        let app = try #require(HanlinApplicationContextRegistry.soleContext())
+        let id = try app.createTemporaryConversation()
+        let owner = try app.temporaryConversationOwner(id)
+        do {
+            let draft = try await owner.preparePrivateDraft(batchID: batchID, availableFileSlots: 1)
+            let copy = try #require(draft.files.first)
+            #expect(draft.stagingDirectory == nil)
+            #expect(try owner.ownsAttachment(copy))
+            #expect(try Data(contentsOf: copy) == Data(contentsOf: source))
+            try await app.closeTemporaryConversation(id)
+            #expect(!FileManager.default.fileExists(atPath: copy.path))
+            #expect(try store.batch(batchID) == batch)
+            #expect(try Data(contentsOf: store.ownedFile(batchID: batchID, itemID: item.id)) == Data(contentsOf: source))
+        } catch {
+            if !owner.isClosed { try? await app.closeTemporaryConversation(id) }
+            throw error
+        }
+    }
+
     @Test func invalidCapacityRejectedItemsAndTamperedBytesCannotChangeTheSourceBatch() async throws {
         let (store, id, source, item) = try makeDraftFile(ordinal: 0)
         defer { removeOwnedBatch(store, id: id, source: source) }
