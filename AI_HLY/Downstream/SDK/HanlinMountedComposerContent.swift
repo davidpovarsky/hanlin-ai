@@ -21,6 +21,14 @@ struct HanlinMountedComposerContent: View {
             onSendUser: endpoint.requestSendUser,
             onVoiceSend: endpoint.requiresInputCommit || !endpoint.isReadyToSend ? nil : endpoint.onVoiceSend,
             onVoiceCancel: endpoint.onVoiceCancel,
+            liveRegistration: endpoint.registrationToken,
+            validateLiveEndpoint: {
+                try endpoint.validateInputOwner?()
+                let index = endpoint.selectedModelIndex.wrappedValue
+                return endpoint.isReadyToSend && !endpoint.requiresInputCommit && endpoint.currentMessage.isEmpty
+                    && endpoint.modelTemp.indices.contains(index)
+                    && endpoint.readCurrentSelectedModelID?() == endpoint.modelTemp[index].id
+            },
             onSendObserve: endpoint.requestSendObserve,
             onCancel: endpoint.onCancel,
             selectedModelIndex: endpoint.selectedModelIndex,

@@ -838,18 +838,73 @@ struct HanlinCompactChatWorkspace: View {
               sessionBridge.homeSelectedDocumentURLs.isEmpty, sessionBridge.homeSelectedURLs.isEmpty,
               sessionBridge.homeSelectedPrompts.isEmpty, sessionBridge.homeDraft.capabilityAttachments.isEmpty,
               sessionBridge.homeDraft.quotes.isEmpty,
-              allModels.indices.contains(index), !allModels[index].isHidden else { return nil }
+              allModels.indices.contains(index), !allModels[index].isHidden,
+              HanlinLiveAdmissionDecision.mayRequest(modelAvailable: allModels[index].supportsTextGen,
+                  hasForm: ChatViewBottom.requiresLiveForm(allModels[index]),
+                  hasDraft: !sessionBridge.homeDraft.text.isEmpty) else { return nil }
         return allModels[index].id
     }
 
-    private func requestHomeLive() -> UUID? {
+    private func requestHomeLive() -> ChatViewBottom.LiveAdmission? {
         guard let modelID = homeLiveModelID,
-              let record = onCreateAuthorizedNewChat(modelID),
-              let id = record.id, record.modelContext === modelContext,
-              !record.isDeleted, record.messages?.isEmpty != false else { return nil }
-        record.selectedModelID = modelID
-        path.append(.chat(id))
-        return id
+              HanlinDefaultChatPolicy.creationModelIndex(in: allModels, providers: apiKeys,
+                                                         selectedModelID: modelID) != nil else { return nil }
+        // The Home route has no owner/form to flush. The bridge performs this
+        // continuation synchronously and rejects a replaced navigation epoch.
+        var request: ChatViewBottom.LiveAdmission?
+        navigate(validating: {
+            guard homeLiveModelID == modelID else { throw HanlinComposerInputCommitError.replaced }
+        }) {
+            guard let record = onCreateAuthorizedNewChat(modelID),
+                  let id = record.id, record.modelContext === modelContext,
+                  record.selectedModelID == modelID, !record.isDeleted,
+                  record.messages?.isEmpty != false else { throw HanlinComposerInputCommitError.destinationUnavailable }
+            let originalEpoch = navigationEpoch
+            let originalContext = modelContext
+            let originalBridge = sessionBridge
+            let createdAt = record.lastEdited
+            request = .init(sessionID: id, modelID: modelID, record: record, rollback: {
+                // Never delete a foreign row, an adopted draft, or a conversation
+                // with any committed content. Check the persisted copy as well.
+                guard sessionBridge === originalBridge, navigationEpoch == originalEpoch,
+                      modelContext === originalContext, record.modelContext === originalContext,
+                      !record.isDeleted, record.id == id, !originalContext.hasChanges,
+                      !originalBridge.temporaryChatIDs.contains(id),
+                      HanlinConversationRunStatus.shared.activeRunID(container: originalContext.container,
+                                                                  conversationID: id) == nil else { return }
+                if let live = originalBridge.activeEndpoint, live.sessionID == id {
+                    guard live.chatRecord === record, !live.requiresInputCommit,
+                          live.currentMessage.isEmpty, !live.isResponding.wrappedValue,
+                          live.selectedImages.wrappedValue.isEmpty, live.selectedDocumentURLs.wrappedValue.isEmpty,
+                          live.selectedURLs.wrappedValue.isEmpty, live.selectedPrompts.wrappedValue.isEmpty,
+                          live.capabilityDraft?.quotes.isEmpty != false,
+                          live.capabilityDraft?.capabilityAttachments.isEmpty != false else { return }
+                }
+                if let draft = originalBridge.perChatDrafts[id] {
+                    guard draft.message.isEmpty, draft.selectedImages.isEmpty, draft.selectedDocumentURLs.isEmpty,
+                          draft.selectedURLs.isEmpty, draft.selectedPrompts.isEmpty,
+                          draft.capabilityAttachments.isEmpty, draft.quoteDraft?.quotes.isEmpty != false else { return }
+                }
+                func untouched(_ row: ChatRecords) -> Bool {
+                    row.lastEdited == createdAt && row.selectedModelID == modelID && !row.isPinned &&
+                    !row.metadataWasManuallyEdited && row.messages?.isEmpty != false && row.input?.isEmpty != false &&
+                    row.capabilityDraftData == nil && row.agentCreationDraftData == nil &&
+                    row.agentSDKRecordData == nil && row.revisionGraphData == nil && row.hostSourceAssociationData == nil
+                }
+                let reader = ModelContext(originalContext.container)
+                guard untouched(record),
+                      let rows = try? reader.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })),
+                      rows.count == 1, let saved = rows.first, saved.persistentModelID == record.persistentModelID,
+                      untouched(saved) else { return }
+                onDeleteRecord(record)
+                if record.modelContext == nil || record.isDeleted {
+                    originalBridge.clearCachedDraft(for: id)
+                    if path == [.chat(id)] { path = [] }
+                }
+            })
+            path = [.chat(id)]
+        }
+        return request
     }
 
     private func anchoredComposer(availableSize: CGSize, workspaceInsets: EdgeInsets) -> some View {
@@ -902,6 +957,16 @@ struct HanlinCompactChatWorkspace: View {
             onVoiceSend: endpoint?.requiresInputCommit == false && endpoint?.isReadyToSend == true ? endpoint?.onVoiceSend : nil,
             onVoiceCancel: endpoint?.onVoiceCancel,
             onRequestHomeLive: homeLiveModelID == nil ? nil : { requestHomeLive() },
+            liveRegistration: endpoint?.registrationToken,
+            validateLiveEndpoint: {
+                guard let endpoint, sessionBridge.ownsAdmittedComposer(sessionID: endpoint.sessionID,
+                    token: endpoint.registrationToken) else { return false }
+                try endpoint.validateInputOwner?()
+                let index = endpoint.selectedModelIndex.wrappedValue
+                return endpoint.isReadyToSend && !endpoint.requiresInputCommit && endpoint.currentMessage.isEmpty
+                    && endpoint.modelTemp.indices.contains(index)
+                    && endpoint.readCurrentSelectedModelID?() == endpoint.modelTemp[index].id
+            },
             onSendObserve: {
                 if let activeID = activeChatID {
                     sessionBridge.requestSendObserve(expectedSessionID: activeID)

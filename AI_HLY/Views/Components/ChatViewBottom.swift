@@ -303,7 +303,16 @@ struct ChatViewBottom: View {
     let onSendUser: () -> Void
     var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
     var onVoiceCancel: (@MainActor (UUID) -> Void)? = nil
-    var onRequestHomeLive: (@MainActor () -> UUID?)? = nil
+    struct LiveAdmission {
+        let sessionID: UUID
+        let modelID: UUID
+        let record: ChatRecords
+        let rollback: @MainActor () -> Void
+    }
+
+    var onRequestHomeLive: (@MainActor () -> LiveAdmission?)? = nil
+    var liveRegistration: UUID? = nil
+    var validateLiveEndpoint: (@MainActor () throws -> Bool)? = nil
     let onSendObserve: () -> Void
     let onCancel: () -> Void
 
@@ -387,7 +396,10 @@ struct ChatViewBottom: View {
     @State private var showModelMenuSheet = false
     @State private var voiceExpanded = false
     @State private var liveSessionID: UUID?
-    @State private var pendingLiveID: UUID?
+    @State private var pendingLive: LiveAdmission?
+    @State private var pendingRegistration: UUID?
+    @Environment(\.scenePhase) private var liveScenePhase
+    @Query private var liveProviders: [APIKeys]
     @State private var liveUnavailable = false
     @State private var showImagePicker = false
     @State private var showCameraPicker = false
@@ -549,15 +561,20 @@ struct ChatViewBottom: View {
                 capabilitySelectionRequest = .init(text: edit.text, range: edit.selection, ownerID: current.ownerID)
             }
         }
-        .onChange(of: pendingLiveID) { _, id in
-            if let id, readyLiveID == id { startLive(id) }
+        .onChange(of: liveRegistration) { _, _ in resolvePendingLive() }
+        .onChange(of: readyLiveID) { _, _ in resolvePendingLive() }
+        .onChange(of: canEnterLive) { _, _ in resolvePendingLive() }
+        .onChange(of: liveScenePhase) { _, phase in
+            if phase != .active { cancelPendingLive() }
         }
-        .onChange(of: readyLiveID) { _, id in
-            guard let id, pendingLiveID == id else { return }
-            startLive(id)
-        }
-        .onChange(of: canEnterLive) { _, allowed in
-            if !allowed { pendingLiveID = nil }
+        .onDisappear { cancelPendingLive() }
+        .task(id: pendingLive?.sessionID) {
+            guard let id = pendingLive?.sessionID else { return }
+            resolvePendingLive()
+            // A missing mount must terminate. Time is never evidence of readiness.
+            do { try await Task.sleep(for: .seconds(15)) } catch { return }
+            guard pendingLive?.sessionID == id else { return }
+            resolvePendingLive(cancelled: true)
         }
         .alert(String(localized: "Live unavailable", table: "ComposerLive", bundle: HanlinLocalization.bundle),
                isPresented: $liveUnavailable) {
@@ -678,7 +695,8 @@ struct ChatViewBottom: View {
             capabilityFocusReturn = nil
             showModelSuggestions = false
             filteredModels = []
-            if pendingLiveID?.uuidString != newKey { pendingLiveID = nil }
+            if pendingLive?.sessionID.uuidString != newKey { cancelPendingLive() }
+            else { resolvePendingLive() }
             if liveSessionID?.uuidString != newKey { voiceExpanded = false }
             inputExpanded = false
             popupCoordinator.dockState.handleContextKeyChange(newKey)
@@ -1863,7 +1881,7 @@ struct ChatViewBottom: View {
     private var composerMicrophoneControl: some View {
         Button(action: {
             isFeedBack.toggle()
-            pendingLiveID = nil
+            guard pendingLive == nil else { cancelPendingLive(); return }
             liveSessionID = nil
             voiceExpanded = true
         }) {
@@ -1879,22 +1897,66 @@ struct ChatViewBottom: View {
         .hanlinFeedback(.impact, trigger: isFeedBack)
     }
 
+    static func requiresLiveForm(_ model: AllModels) -> Bool {
+        guard model.identity == "agent" else { return false }
+        guard let profile = model.agentProfile else { return true }
+        return profile.home.kind == .openUI
+    }
+
     private var canEnterLive: Bool {
-        !isResponding && !isWorkspaceObscured && !isMultiSelectMode && message.isEmpty
+        liveScenePhase == .active && !isResponding && !isWorkspaceObscured && !isMultiSelectMode
+            && message.isEmpty && (readCurrentMessageState?()?.text.isEmpty ?? true)
             && polishRequest == nil && !showShareInbox && !hasComposerAccessoriesBesidesSuggestions
             && modelTemp.indices.contains(selectedModelIndex)
-            && !modelTemp[selectedModelIndex].isHidden
+            && !modelTemp[selectedModelIndex].isHidden && modelTemp[selectedModelIndex].supportsTextGen
+            && (!chatTemps.isEmpty || !Self.requiresLiveForm(modelTemp[selectedModelIndex]))
     }
 
     private var readyLiveID: UUID? {
-        guard canEnterLive, onVoiceSend != nil, onVoiceCancel != nil,
+        guard canEnterLive, liveRegistration != nil, onVoiceSend != nil, onVoiceCancel != nil,
               let id = chatRecord.id, effectiveDockContextKey == id.uuidString else { return nil }
         return id
     }
 
+    private func cancelPendingLive(report: Bool = false) {
+        guard let request = pendingLive else { return }
+        pendingLive = nil
+        pendingRegistration = nil
+        request.rollback()
+        if report { liveUnavailable = true }
+    }
+
+    private func resolvePendingLive(cancelled: Bool = false) {
+        guard let request = pendingLive else { return }
+        if !cancelled && effectiveDockContextKey == "new" { return }
+        let matchingModel = modelTemp.indices.contains(selectedModelIndex)
+            && modelTemp[selectedModelIndex].id == request.modelID
+        let disposition = HanlinLiveAdmissionDecision.resolve(
+            ownsRoute: effectiveDockContextKey == request.sessionID.uuidString && liveScenePhase == .active,
+            registered: liveRegistration != nil,
+            matchesRegistration: pendingRegistration == nil || pendingRegistration == liveRegistration,
+            matchesSource: chatRecord === request.record && matchingModel && !TemporaryRecord,
+            acceptsInput: canEnterLive, ready: readyLiveID == request.sessionID, cancelled: cancelled)
+        switch disposition {
+        case .waitForMount:
+            if let liveRegistration { pendingRegistration = liveRegistration }
+        case .reject: cancelPendingLive(report: true)
+        case .start: startLive(request.sessionID)
+        }
+    }
+
     private func startLive(_ id: UUID) {
-        guard readyLiveID == id, !voiceExpanded else { return }
-        pendingLiveID = nil
+        guard readyLiveID == id, !voiceExpanded,
+              let validateLiveEndpoint, (try? validateLiveEndpoint()) == true,
+              VoiceInputView.supportsLiveRecognition,
+              HanlinDefaultChatPolicy.creationModelIndex(in: modelTemp, providers: liveProviders,
+                  selectedModelID: modelTemp[selectedModelIndex].id) != nil else {
+            cancelPendingLive()
+            liveUnavailable = true
+            return
+        }
+        pendingLive = nil
+        pendingRegistration = nil
         liveSessionID = id
         voiceExpanded = true
     }
@@ -1902,9 +1964,16 @@ struct ChatViewBottom: View {
     private var composerPrimaryControl: some View {
         let action = HanlinComposerPrimaryAction.resolve(isResponding: isResponding,
             hasText: !message.isEmpty, hasAttachments: hasComposerAccessoriesBesidesSuggestions,
-            canStartLive: canEnterLive && pendingLiveID == nil && (readyLiveID != nil || onRequestHomeLive != nil))
+            canStartLive: canEnterLive && pendingLive == nil && (readyLiveID != nil || onRequestHomeLive != nil))
         return Group {
-            if action == .stop {
+            if pendingLive != nil && action != .stop {
+                Button { cancelPendingLive() } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .frame(width: composerActionSize, height: composerActionSize)
+                }
+                .accessibilityLabel(String(localized: "Cancel", bundle: HanlinLocalization.bundle))
+                .accessibilityIdentifier("hanlin-live-admission-cancel")
+            } else if action == .stop {
                 Button(action: onCancel) {
                     Image(systemName: "stop.fill")
                         .font(HanlinTypography.fixed(size: 15, weight: .bold))
@@ -1945,7 +2014,7 @@ struct ChatViewBottom: View {
                         return
                     }
                     if let id = readyLiveID { startLive(id) }
-                    else if let id = onRequestHomeLive?() { pendingLiveID = id }
+                    else if let request = onRequestHomeLive?() { pendingLive = request }
                     else { liveUnavailable = true }
                 } label: {
                     Image(systemName: "waveform")
