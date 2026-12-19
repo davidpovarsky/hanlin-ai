@@ -33,8 +33,14 @@ struct HanlinVoicePlacement: Equatable {
         self.row = row
     }
 
-    func matches(session: UUID, registration: UUID, group: UUID?, row: UUID) -> Bool {
-        mode == .inline && self.session == session && self.registration == registration
+    func showsVoiceOrb(session: UUID, registration: UUID, group: UUID?) -> Bool {
+        (mode == .sheet || mode == .minimizing) && self.group != nil && self.group == group
+            && self.session == session && self.registration == registration
+    }
+
+    func matches(session: UUID, registration: UUID, group: UUID?, row: UUID, role: String?) -> Bool {
+        (role == "assistant" || role == "error") && mode == .inline
+            && self.session == session && self.registration == registration
             && self.group == group && self.row == row
     }
 
@@ -65,6 +71,7 @@ final class HanlinLivePresentation {
     var placement: HanlinVoicePlacement
     var snapshot: HanlinVoiceSnapshot?
     var actions: HanlinVoiceActions?
+    var submitPartial: (@MainActor () -> Void)?
 
     init(session: UUID, registration: UUID) {
         placement = HanlinVoicePlacement(session: session, registration: registration)
@@ -73,11 +80,37 @@ final class HanlinLivePresentation {
     func clear() {
         snapshot = nil
         actions = nil
+        submitPartial = nil
     }
 
     func expand() {
         clear()
         placement.expand()
+    }
+}
+
+/// The recorder stays with VoiceInputView. Both locations use the same
+/// presentation rules and the same generation-checked commit action.
+private struct HanlinVoiceMediaControls: View {
+    let snapshot: HanlinVoiceSnapshot
+    let submit: (@MainActor () -> Void)?
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack {
+            if snapshot.phase == .listening, let submit {
+                Button(action: submit) {
+                    Image(systemName: "arrow.up.circle.fill").font(.title)
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel(locale.language.languageCode?.identifier == "he" ? "שליחה" : "Send")
+                .accessibilityIdentifier("hanlin-live-submit")
+            }
+            if snapshot.phase == .speaking {
+                VoiceOutputPicker().frame(width: 44, height: 44)
+                    .accessibilityIdentifier("hanlin-live-route")
+            }
+        }
     }
 }
 
@@ -96,6 +129,7 @@ struct HanlinInlineVoice: View {
                 .accessibilityLabel(locale.language.languageCode?.identifier == "he" ? "הרחבת השיחה הקולית" : "Expand voice")
                 .accessibilityIdentifier("hanlin-live-expand")
                 HanlinVoiceUI(snapshot: snapshot, actions: actions, size: .inChat)
+                HanlinVoiceMediaControls(snapshot: snapshot, submit: presentation.submitPartial)
             }
         }
     }
@@ -294,6 +328,18 @@ struct VoiceInputView: View {
         }
     }
 
+    private var submitLivePartial: (@MainActor () -> Void)? {
+        guard speechRecognizer.isRecording, !muted, !paused,
+              !speechRecognizer.recognizedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let generation = speechRecognizer.currentGeneration
+        return {
+            guard voiceExpanded, !paused, !muted, speechRecognizer.isRecording,
+                  speechRecognizer.currentGeneration == generation,
+                  !speechRecognizer.recognizedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+            speechRecognizer.stopRecording(commitTranscription: true)
+        }
+    }
+
     private var livePane: some View {
         let recording = speechRecognizer.isRecording
         let state = liveConnection
@@ -334,21 +380,7 @@ struct VoiceInputView: View {
             }
             HanlinVoiceUI(snapshot: snapshot, actions: actions,
                           size: verticalSize == .compact ? .compact : .full)
-            HStack {
-                if recording && !speechRecognizer.recognizedText.isEmpty {
-                    Button {
-                        speechRecognizer.stopRecording(commitTranscription: true)
-                    } label: {
-                        Image(systemName: "arrow.up.circle.fill").font(.title)
-                    }
-                    .accessibilityLabel(locale.language.languageCode?.identifier == "he" ? "שליחה" : "Send")
-                    .accessibilityIdentifier("hanlin-live-submit")
-                    .frame(minWidth: 44, minHeight: 44)
-                }
-                if reader.isSpeaking {
-                    VoiceOutputPicker().frame(width: 44, height: 44)
-                }
-            }
+            HanlinVoiceMediaControls(snapshot: snapshot, submit: submitLivePartial)
         }
         return Group {
             if let presentation {
@@ -372,11 +404,13 @@ struct VoiceInputView: View {
                         guard placement.mode == .inline else { return }
                         presentation.snapshot = snapshot
                         presentation.actions = actions
+                        presentation.submitPartial = submitLivePartial
                     }
                     .onChange(of: snapshot) { _, value in
                         guard presentation.placement.mode == .inline else { return }
                         presentation.snapshot = value
                         presentation.actions = actions
+                        presentation.submitPartial = submitLivePartial
                     }
             } else {
                 sheetContent

@@ -1667,7 +1667,12 @@ struct ChatView: View {
                 }
             }
             .transformEnvironment(\.hanlinResponseMotion) {
-                $0.thinking = thinkingAnimation
+                // A medium sheet can leave both the title and the original
+                // activity row visible. Keep their content, suppress only the Orb.
+                let voiceOrb = liveVoicePresentation?.placement.showsVoiceOrb(
+                    session: effectiveChatSessionID, registration: composerRegistrationToken,
+                    group: activeAgentRun?.groupID) == true
+                $0.thinking = voiceOrb ? .original : thinkingAnimation
                 $0.streaming = streamingAnimation
             }
             .alert(Text("Rename conversation", bundle: HanlinLocalization.bundle), isPresented: $isEditingTitle) {
@@ -2702,9 +2707,9 @@ struct ChatView: View {
         // 1. 构造基础气泡
         let bubble = VStack(alignment: .leading, spacing: 8) {
         HanlinPresentationProfileStyleNotice(issues: rowStyle.issues)
-        if msg.role == "assistant", let presentation = liveVoicePresentation,
+        if let presentation = liveVoicePresentation,
            presentation.placement.matches(session: effectiveChatSessionID, registration: composerRegistrationToken,
-                                          group: msg.groupID, row: msg.id) {
+                                          group: msg.groupID, row: msg.id, role: msg.role) {
             HanlinInlineVoice(presentation: presentation)
                 .id(ObjectIdentifier(presentation))
         }
