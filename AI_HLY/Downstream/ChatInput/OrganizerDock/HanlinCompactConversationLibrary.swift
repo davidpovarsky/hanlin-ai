@@ -18,6 +18,7 @@ import HanlinHostContracts
 struct HanlinCompactConversationLibrary: View {
     @FocusState private var searchFocused: Bool
     @State private var searchPresented = false
+    @Query(filter: #Predicate<AllModels> { $0.identity == "agent" }) private var agents: [AllModels]
     let chatRecords: [ChatRecords]
     @Binding var searchText: String
     let matchedSnippets: [UUID: (AttributedString, UUID)]
@@ -160,6 +161,7 @@ struct HanlinCompactConversationLibrary: View {
         } label: {
             ChatRowView(
                 record: record,
+                agentIcon: HanlinConversationHistory.agentIcon(for: record, models: agents),
                 searchText: searchText,
                 matchedSnippet: snippet,
                 isSelected: selectedConversationID != nil && selectedConversationID == record.id

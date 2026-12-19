@@ -16,6 +16,26 @@ import HanlinPlatformContracts
 /// occur once; date buckets use the user's calendar rather than 24-hour offsets.
 @MainActor
 enum HanlinConversationHistory {
+    static func agentIcon(for record: ChatRecords, models: [AllModels]) -> String? {
+        guard let id = record.selectedModelID,
+              let model = models.first(where: { $0.id == id }), model.identity == "agent",
+              let profile = model.agentProfile else { return nil }
+        return profile.icon.isEmpty ? "person.crop.circle" : profile.icon
+    }
+
+    static func activity(for id: UUID, in context: ModelContext) -> HanlinConversationActivity {
+        let container = context.container
+        return HanlinConversationActivity(
+            activeRunID: HanlinConversationRunStatus.shared.activeRunID(container: container, conversationID: id),
+            hasUnread: HanlinConversationCompletions.shared.isUnread(container: container, conversationID: id),
+            hasFailed: HanlinConversationRunStatus.shared.failedRunID(container: container, conversationID: id) != nil)
+    }
+
+    static func activity(for record: ChatRecords) -> HanlinConversationActivity {
+        guard !record.isDeleted, let id = record.id, let context = record.modelContext else { return .idle }
+        return activity(for: id, in: context)
+    }
+
     static func hasSavedDraft(for record: ChatRecords) -> Bool {
         let saved = HanlinDraftPersistence.savedAttachments(for: record)
         return HanlinConversationDraftStatus.hasContent(text: record.input,
@@ -107,12 +127,13 @@ struct ChatRowView: View {
     var matchedSnippet: AttributedString?
     var isSelected: Bool
 
-    private var selectedIcon: String { record.icon ?? "bubble.left.circle" }
+    private let agentIcon: String?
     private var selectedColor: Color { Color.from(name: record.color ?? ".hlBlue") }
 
-    init(record: ChatRecords, searchText: String, matchedSnippet: AttributedString? = nil,
+    init(record: ChatRecords, agentIcon: String? = nil, searchText: String, matchedSnippet: AttributedString? = nil,
          isSelected: Bool = false) {
         self.record = record
+        self.agentIcon = agentIcon
         self.searchText = searchText
         self.matchedSnippet = matchedSnippet
         self.isSelected = isSelected
@@ -120,12 +141,14 @@ struct ChatRowView: View {
 
     var body: some View {
         HStack(alignment: dynamicTypeSize.isAccessibilitySize ? .top : .center, spacing: 10) {
-            Image(systemName: selectedIcon)
-                .font(HanlinTypography.body)
-                .foregroundStyle(selectedColor)
-                .frame(minWidth: iconWidth)
-                .fixedSize()
-                .accessibilityHidden(true)
+            if let agentIcon {
+                Image(systemName: agentIcon)
+                    .font(HanlinTypography.body)
+                    .foregroundStyle(selectedColor)
+                    .frame(minWidth: iconWidth)
+                    .fixedSize()
+                    .accessibilityHidden(true)
+            }
 
             VStack(alignment: .leading, spacing: 3) {
                 conversationHeading
@@ -204,6 +227,7 @@ struct ChatRowView: View {
         highlightedChatName()
             // Keep the title legible over the custom pale selection fill.
             .foregroundStyle(Color(uiColor: .label))
+            .hanlinConversationActivity(HanlinConversationHistory.activity(for: record))
     }
 
     private var conversationDate: some View {

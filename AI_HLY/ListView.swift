@@ -931,6 +931,7 @@ struct ListView: View {
         } label: {
             ChatRowView(
                 record: record,
+                agentIcon: HanlinConversationHistory.agentIcon(for: record, models: allModels),
                 searchText: searchText,
                 matchedSnippet: snippet,
                 isSelected: selectedChatRecord === record
