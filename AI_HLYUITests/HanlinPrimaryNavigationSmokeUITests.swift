@@ -15,7 +15,6 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
         app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
         app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
-        app.launch()
     }
 
     override func tearDownWithError() throws { app.terminate() }
@@ -60,6 +59,7 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
     }
 
     func testWholeAppPrimaryNavigationSmoke() throws {
+        app.launch()
         let navigation = HanlinSidebarAcceptanceNavigation(app: app)
         let input = navigation.openSeededConversation()
         let draft = "PRIMARY_NAV_UNSENT_" + UUID().uuidString
@@ -152,6 +152,8 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
 
 
     func testComposeToolbarCreatesAnotherConversationWithoutClearingOriginal() throws {
+        app.launchEnvironment["HANLIN_SCROLL_BOTTOM_ACCEPTANCE_FIXTURE"] = "1"
+        app.launch()
         let navigation = HanlinSidebarAcceptanceNavigation(app: app)
         let input = navigation.openSeededConversation()
         let draft = "TOOLBAR_PRESERVE_" + UUID().uuidString
@@ -161,8 +163,11 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         let more = item("hanlin-chat-more-menu")
         XCTAssertTrue(more.waitForExistence(timeout: 10))
         XCTAssertFalse(item("hanlin-temporary-chat-toggle").exists,
-                       "Secondary mode action must not occupy the chat toolbar")
+                       "A conversation with messages must expose New Chat in this slot")
         tap("hanlin-chat-compose-new")
+        let privateEntry = app.navigationBars.buttons["hanlin-temporary-chat-toggle"].firstMatch
+        XCTAssertTrue(privateEntry.waitForExistence(timeout: 10) && privateEntry.isHittable)
+        XCTAssertFalse(privateEntry.isSelected)
         let changed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             navigation.editor.exists && navigation.editor.isEnabled &&
                 navigation.editor.value as? String != draft

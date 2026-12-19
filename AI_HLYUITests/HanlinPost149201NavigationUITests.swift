@@ -85,10 +85,11 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         openSidebar()
         let actions = app.descendants(matching: .any)["hanlin-sidebar-actions"].firstMatch
         XCTAssertTrue(actions.waitForExistence(timeout: 10))
-        XCTAssertEqual(actions.buttons.count, 2, "The sidebar has only Settings and direct Vision")
+        XCTAssertEqual(actions.buttons.count, 2, "The footer contains New Chat and Settings")
         XCTAssertFalse(app.buttons["hanlin-sidebar-profile"].firstMatch.exists)
-        for id in ["hanlin-vision-tab", "hanlin-settings-tab"] {
-            let button = app.buttons[id].firstMatch
+        XCTAssertFalse(actions.buttons["hanlin-vision-tab"].exists, "Vision belongs to the sidebar toolbar")
+        for id in ["hanlin-sidebar-new-chat", "hanlin-settings-tab"] {
+            let button = actions.buttons[id].firstMatch
             XCTAssertTrue(button.isHittable, id)
             XCTAssertGreaterThanOrEqual(button.frame.width, 44, id)
             XCTAssertGreaterThanOrEqual(button.frame.height, 44, id)
@@ -218,8 +219,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
     }
 
     private func openSidebar() {
-        let vision = app.buttons["hanlin-vision-tab"].firstMatch
-        if vision.exists && vision.isHittable { return }
+        let footerNew = app.buttons["hanlin-sidebar-new-chat"].firstMatch
+        if footerNew.exists && footerNew.isHittable { return }
         let compact = app.buttons["hanlin-history-open"].firstMatch
         if compact.exists && compact.isHittable {
             compact.tap()
@@ -229,7 +230,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             XCTAssertTrue(show.waitForExistence(timeout: 5) && show.isHittable)
             show.tap()
         }
-        XCTAssertTrue(vision.waitForExistence(timeout: 10) && vision.isHittable)
+        XCTAssertTrue(footerNew.waitForExistence(timeout: 10) && footerNew.isHittable)
     }
 
     private func showConversationAfterDestination(compactReturn: (destination: String, draft: String)? = nil) {
@@ -426,22 +427,10 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTFail("The OS must resize the actual app window. Measured \(window.frame)")
     }
 
-    private func exerciseDestinations(hebrew: Bool, temporary: Bool = false,
-                                      verifyCompactReturnTouch: Bool = false) {
+    private func exerciseDestinations(hebrew: Bool, verifyCompactReturnTouch: Bool = false) {
         launch(hebrew: hebrew, observeNativeEditor: verifyCompactReturnTouch)
         assertWindowFilled("hanlin-root-content")
-        if temporary {
-            // New Chat does not imply temporary mode. Enable the real mode
-            // explicitly and leave the message unsent before opening a modal.
-            openSidebar()
-            tap("hanlin-new-chat-button")
-            XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isEnabled)
-            tap("hanlin-chat-more-menu")
-            tap("hanlin-temporary-chat-toggle")
-            assertTemporaryMode()
-        } else {
-            selectSeededChat()
-        }
+        selectSeededChat()
         let draft = "POST149201_UNSENT_" + UUID().uuidString
         XCTAssertTrue(editor.isHittable)
         editor.tap()
@@ -464,7 +453,6 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(settings.waitForNonExistence(timeout: 10))
         showConversationAfterDestination(compactReturn: verifyCompactReturnTouch ? ("settings", draft) : nil)
         XCTAssertEqual(editor.value as? String, draft)
-        if temporary { assertTemporaryMode() }
 
         openSidebar()
         tap("hanlin-settings-tab")
@@ -479,7 +467,6 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(library.waitForNonExistence(timeout: 10))
         showConversationAfterDestination(compactReturn: verifyCompactReturnTouch ? ("library", draft) : nil)
         XCTAssertEqual(editor.value as? String, draft)
-        if temporary { assertTemporaryMode() }
         assertWindowFilled("hanlin-root-content")
     }
 
@@ -614,22 +601,40 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         attachWindowState("ipad-restored-wide-native-sidebar-and-preserved-draft-en")
     }
 
-    private func assertTemporaryMode(file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists,
-                      "The actual temporary mode must stay enabled", file: file, line: line)
-        assertTemporaryMenuValue("on", file: file, line: line)
+    private var privateModeIndicator: XCUIElement {
+        app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch
     }
 
-    private func assertTemporaryMenuValue(_ expected: String, file: StaticString = #filePath, line: UInt = #line) {
-        let menu = app.buttons["hanlin-chat-more-menu"].firstMatch
-        XCTAssertTrue(menu.waitForExistence(timeout: 10), file: file, line: line)
-        menu.tap()
-        let toggle = app.descendants(matching: .any)["hanlin-temporary-chat-toggle"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 10), file: file, line: line)
-        XCTAssertEqual(toggle.value as? String, expected, "Original mode state in native More menu",
-                       file: file, line: line)
-        app.navigationBars.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-        XCTAssertTrue(toggle.waitForNonExistence(timeout: 5), file: file, line: line)
+    private func assertPrivateMode(_ enabled: Bool, file: StaticString = #filePath, line: UInt = #line) {
+        let toggle = app.navigationBars.buttons["hanlin-temporary-chat-toggle"].firstMatch
+        let newChat = app.navigationBars.buttons["hanlin-chat-compose-new"].firstMatch
+        if enabled {
+            XCTAssertTrue(privateModeIndicator.waitForExistence(timeout: 10), file: file, line: line)
+        } else {
+            XCTAssertTrue(privateModeIndicator.waitForNonExistence(timeout: 10), file: file, line: line)
+        }
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            toggle.exists && toggle.isHittable && toggle.isEnabled && toggle.isSelected == enabled
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed,
+                       "The top toolbar must report the current private mode", file: file, line: line)
+        XCTAssertFalse(newChat.exists, "New Chat and Private cannot share the visible toolbar", file: file, line: line)
+    }
+
+    private func assertDraft(_ draft: String, file: StaticString = #filePath, line: UInt = #line) {
+        let input = editor
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hittable == true AND value == %@", draft), object: input)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed,
+                       "The visible composer must own the expected unsent draft", file: file, line: line)
+    }
+
+    private func assertEmptyDraft(file: StaticString = #filePath, line: UInt = #line) {
+        let input = editor
+        XCTAssertTrue(input.waitForExistence(timeout: 10) && input.isHittable && input.isEnabled, file: file, line: line)
+        let value = input.value as? String ?? ""
+        XCTAssertTrue(value.isEmpty || value == input.placeholderValue,
+                      "New Chat must start with an empty composer", file: file, line: line)
     }
 
     private struct UpgradedStoreInput {
@@ -758,18 +763,86 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
     }
 
-    func testTemporaryChatIsDeletedWhenLibrarySelectsAnotherConversation() {
+    func testToolbarNewPrivateAndExplicitOffPreserveBothDrafts() {
+        launch(hebrew: false, longChat: true)
+        selectSeededChat()
+        let originalDraft = "Original conversation draft"
+        editor.tap()
+        editor.typeText(originalDraft)
+        assertDraft(originalDraft)
+
+        XCTAssertFalse(app.navigationBars.buttons["hanlin-temporary-chat-toggle"].exists,
+                       "An existing transcript must offer New Chat")
+        tap("hanlin-chat-compose-new")
+        assertPrivateMode(false)
+        assertEmptyDraft()
+
+        let regularDraft = "Regular draft"
+        let privateEdit = " with a private edit"
+        editor.tap()
+        editor.typeText(regularDraft)
+        assertDraft(regularDraft)
+        tap("hanlin-temporary-chat-toggle")
+        assertPrivateMode(true)
+        assertDraft(regularDraft)
+        // Tap beyond the restored one-line draft to append at its end.
+        editor.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        editor.typeText(privateEdit)
+        assertDraft(regularDraft + privateEdit)
+        attach("post149201-private-toolbar-on")
+
+        tap("hanlin-temporary-chat-toggle")
+        assertPrivateMode(false)
+        assertDraft(regularDraft + privateEdit)
+        attach("post149201-private-explicit-off-draft")
+
+        openSidebar()
+        tap("hanlin-sidebar-new-chat")
+        assertPrivateMode(false)
+        assertEmptyDraft()
+        selectSeededChat()
+        assertDraft(originalDraft)
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        let originalMessage = transcript.textViews.matching(NSPredicate(
+            format: "label == %@ OR value == %@", "POST149101_SCROLL_LAST", "POST149101_SCROLL_LAST")).firstMatch
+        XCTAssertTrue(originalMessage.waitForExistence(timeout: 10),
+                      "Reopening the original conversation must restore its existing transcript")
+    }
+
+    func testClosingPrivateDraftDoesNotChangeOriginalOrBreakCanvasNavigation() {
         launch(hebrew: false, canvas: true)
         openSidebar()
-        let original = app.descendants(matching: .any)["hanlin-chat-row-Architecture Review Notes"].firstMatch
-        XCTAssertTrue(original.waitForExistence(timeout: 10) && original.isHittable)
-        original.tap()
-        XCTAssertTrue(editor.waitForExistence(timeout: 10))
-        tap("hanlin-chat-more-menu")
-        tap("hanlin-temporary-chat-toggle")
-        assertTemporaryMode()
+        let architecture = app.descendants(matching: .any)["hanlin-chat-row-Architecture Review Notes"].firstMatch
+        XCTAssertTrue(architecture.waitForExistence(timeout: 10) && architecture.isHittable)
+        architecture.tap()
+        XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isHittable)
+        let originalDraft = "Architecture draft before new chat"
         editor.tap()
-        editor.typeText("Temporary draft must leave with its original chat")
+        editor.typeText(originalDraft)
+        assertDraft(originalDraft)
+
+        openSidebar()
+        tap("hanlin-sidebar-new-chat")
+        assertPrivateMode(false)
+        assertEmptyDraft()
+        let regularDraft = "Draft before close"
+        editor.tap()
+        editor.typeText(regularDraft)
+        assertDraft(regularDraft)
+        tap("hanlin-temporary-chat-toggle")
+        assertPrivateMode(true)
+        assertDraft(regularDraft)
+        // Tap beyond the restored one-line draft to append at its end.
+        editor.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        editor.typeText(" with a discarded edit")
+        assertDraft(regularDraft + " with a discarded edit")
+
+        // The private cover's Close action currently exposes its English label.
+        let close = app.navigationBars.buttons["Close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10) && close.isHittable)
+        close.tap()
+        assertPrivateMode(false)
+        assertDraft(regularDraft)
 
         openSidebar()
         tap("hanlin-settings-tab")
@@ -782,20 +855,17 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         XCTAssertTrue(destination.waitForExistence(timeout: 10) && destination.isHittable)
         destination.tap()
         XCTAssertTrue(canvasList.waitForNonExistence(timeout: 10))
-        XCTAssertTrue(editor.waitForExistence(timeout: 10))
-        XCTAssertFalse(app.descendants(matching: .any)["hanlin-temporary-chat-mode"].firstMatch.exists)
-        assertTemporaryMenuValue("off")
-        XCTAssertNotEqual(editor.value as? String, "Temporary draft must leave with its original chat")
-        openSidebar()
-        XCTAssertTrue(original.waitForNonExistence(timeout: 10),
-                      "Actual departure through the library must delete the temporary original conversation")
-        XCTAssertTrue(app.descendants(matching: .any)["hanlin-chat-row-Agent Acceptance Chat"].firstMatch.exists,
-                      "The selected destination must remain its original persistent conversation")
-        attach("post149201-temporary-chat-deleted-on-actual-library-departure")
-    }
+        let target = app.navigationBars.staticTexts["Agent Acceptance Chat"].firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 10), "Canvas must return to its linked conversation")
+        XCTAssertTrue(editor.waitForExistence(timeout: 10) && editor.isEnabled)
+        XCTAssertFalse(privateModeIndicator.exists)
+        XCTAssertNotEqual(editor.value as? String, regularDraft + " with a discarded edit")
 
-    func testTemporaryUnsentChatSurvivesFullScreenSettingsAndLibrary() {
-        exerciseDestinations(hebrew: false, temporary: true)
+        openSidebar()
+        XCTAssertTrue(architecture.waitForExistence(timeout: 10) && architecture.isHittable)
+        architecture.tap()
+        assertDraft(originalDraft)
+        attach("post149201-private-close-canvas-original-preserved")
     }
 
     private func exerciseArrowBounds(hebrew: Bool) {
