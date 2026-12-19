@@ -10,18 +10,104 @@ import HanlinChatUI
 import SwiftUI
 import AVKit
 import SwiftData
+import Observation
 @preconcurrency import Speech
 @preconcurrency import AVFoundation
 import Combine
 import HanlinScriptDeviceServices
 
 // MARK: - 语音输入界面
+/// The owner stays mounted in the composer. Only its presentation moves.
+/// Do not expose a row until the system has actually dismissed the sheet.
+struct HanlinVoicePlacement: Equatable {
+    enum Mode { case sheet, minimizing, inline, ended }
+    let session: UUID
+    let registration: UUID
+    private(set) var mode: Mode = .sheet
+    private(set) var group: UUID?
+    private(set) var row: UUID?
+
+    mutating func admit(group: UUID, row: UUID) {
+        guard mode != .ended else { return }
+        self.group = group
+        self.row = row
+    }
+
+    func matches(session: UUID, registration: UUID, group: UUID?, row: UUID) -> Bool {
+        mode == .inline && self.session == session && self.registration == registration
+            && self.group == group && self.row == row
+    }
+
+    mutating func minimize() {
+        guard mode == .sheet, row != nil else { return }
+        mode = .minimizing
+    }
+
+    mutating func dismissed() {
+        if mode == .minimizing { mode = .inline }
+    }
+
+    mutating func expand() {
+        if mode == .inline { mode = .sheet }
+    }
+
+    @discardableResult mutating func end() -> Bool {
+        guard mode != .ended else { return false }
+        mode = .ended
+        group = nil
+        row = nil
+        return true
+    }
+}
+
+@MainActor @Observable
+final class HanlinLivePresentation {
+    var placement: HanlinVoicePlacement
+    var snapshot: HanlinVoiceSnapshot?
+    var actions: HanlinVoiceActions?
+
+    init(session: UUID, registration: UUID) {
+        placement = HanlinVoicePlacement(session: session, registration: registration)
+    }
+
+    func clear() {
+        snapshot = nil
+        actions = nil
+    }
+
+    func expand() {
+        clear()
+        placement.expand()
+    }
+}
+
+/// A row has no lifecycle authority over capture or the original turn.
+struct HanlinInlineVoice: View {
+    let presentation: HanlinLivePresentation
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        if let snapshot = presentation.snapshot, let actions = presentation.actions {
+            VStack(spacing: 0) {
+                Button { presentation.expand() } label: {
+                    Image(systemName: "arrow.up.left.and.arrow.down.right")
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(locale.language.languageCode?.identifier == "he" ? "הרחבת השיחה הקולית" : "Expand voice")
+                .accessibilityIdentifier("hanlin-live-expand")
+                HanlinVoiceUI(snapshot: snapshot, actions: actions, size: .inChat)
+            }
+        }
+    }
+}
+
 struct VoiceInputView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
     @Environment(\.verticalSizeClass) private var verticalSize
     let live: Bool
+    let presentation: HanlinLivePresentation?
     @State private var turns = HanlinVoiceTurnTranscript()
     @State private var muted = false
     @State private var paused = false
@@ -41,11 +127,13 @@ struct VoiceInputView: View {
     @StateObject private var speechRecognizer: SpeechRecognizer
 
     init(message: Binding<String>, voiceExpanded: Binding<Bool>, live: Bool = false,
+         presentation: HanlinLivePresentation? = nil,
          onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil,
          onVoiceCancel: (@MainActor (UUID) -> Void)? = nil,
          onLiveDenied: (@MainActor () -> Void)? = nil,
          speechRecognizer: @autoclosure @escaping () -> SpeechRecognizer = SpeechRecognizer()) {
         self.live = live
+        self.presentation = presentation
         _message = message
         _voiceExpanded = voiceExpanded
         self.onVoiceSend = onVoiceSend
@@ -110,7 +198,10 @@ struct VoiceInputView: View {
                     reader.speak(text: text)
                 case .cancelled:
                     leaveTurn()
-                    if live { paused = true }
+                    if live {
+                        paused = true
+                        if presentation != nil { voiceExpanded = false }
+                    }
                 case .failed:
                     turns.reply(groupID, text: "", final: true)
                     turnFailed = true
@@ -118,6 +209,7 @@ struct VoiceInputView: View {
             }
         }
         if live {
+            events.livePresentation = presentation
             events.onApprovalFocus = {
                 // The existing chat bubble owns consent. Return to it without
                 // answering the request, cancelling its lease or resuming audio.
@@ -135,7 +227,7 @@ struct VoiceInputView: View {
     }
 
     private func listen() {
-        guard live, scenePhase == .active, voiceExpanded, !muted, pendingGroup == nil,
+        guard live, presentation?.placement.mode != .ended, scenePhase == .active, voiceExpanded, !muted, pendingGroup == nil,
               !speechRecognizer.isRecording, reader.playbackState == .idle else { return }
         guard message.isEmpty, onVoiceSend != nil, onVoiceCancel != nil else {
             admissionFailed = true
@@ -151,6 +243,10 @@ struct VoiceInputView: View {
     }
 
     private func stopLive() {
+        if let presentation {
+            guard presentation.placement.end() else { return }
+            presentation.clear()
+        }
         paused = true
         awaitingAudio = false
         speechRecognizer.viewDidDisappear()
@@ -227,7 +323,15 @@ struct VoiceInputView: View {
             stopLive()
             voiceExpanded = false
         }, openMicrophoneSettings: openSettings)
-        return VStack(spacing: 0) {
+        let sheetContent = VStack(spacing: 0) {
+            if let presentation, presentation.placement.row != nil {
+                Button { presentation.placement.minimize() } label: {
+                    Image(systemName: "arrow.down.right.and.arrow.up.left")
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(locale.language.languageCode?.identifier == "he" ? "מזעור לתוך השיחה" : "Minimize into chat")
+                .accessibilityIdentifier("hanlin-live-minimize")
+            }
             HanlinVoiceUI(snapshot: snapshot, actions: actions,
                           size: verticalSize == .compact ? .compact : .full)
             HStack {
@@ -244,6 +348,38 @@ struct VoiceInputView: View {
                 if reader.isSpeaking {
                     VoiceOutputPicker().frame(width: 44, height: 44)
                 }
+            }
+        }
+        return Group {
+            if let presentation {
+                Color.clear.frame(width: 0, height: 0)
+                    .sheet(isPresented: Binding(
+                        get: { presentation.placement.mode == .sheet },
+                        set: { showing in
+                            if !showing && presentation.placement.mode == .sheet {
+                                stopLive()
+                                voiceExpanded = false
+                            }
+                        }
+                    ), onDismiss: {
+                        presentation.placement.dismissed()
+                    }) {
+                        sheetContent
+                            .presentationDetents([.medium, .large])
+                            .presentationDragIndicator(.visible)
+                    }
+                    .onChange(of: presentation.placement, initial: true) { _, placement in
+                        guard placement.mode == .inline else { return }
+                        presentation.snapshot = snapshot
+                        presentation.actions = actions
+                    }
+                    .onChange(of: snapshot) { _, value in
+                        guard presentation.placement.mode == .inline else { return }
+                        presentation.snapshot = value
+                        presentation.actions = actions
+                    }
+            } else {
+                sheetContent
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { note in
@@ -312,8 +448,7 @@ struct VoiceInputView: View {
     }
 
     var body: some View {
-        // Keep recording and playback lifetime attached to the sheet, even
-        // when its content switches between dictation and an admitted turn.
+        // Recording and playback belong to this stable owner, never the chat row.
         VStack(spacing: 0) {
             if live { livePane }
             else if observer != nil { voiceTurn }
@@ -348,7 +483,11 @@ struct VoiceInputView: View {
             }
         }
         .onDisappear {
-            if live { stopLive(); return }
+            if live {
+                stopLive()
+                if presentation != nil { voiceExpanded = false }
+                return
+            }
             leaveTurn()
             speechRecognizer.viewDidDisappear()
         }
@@ -359,6 +498,7 @@ struct VoiceInputView: View {
                 if live {
                     if newPhase == .inactive && microphonePermission == .requesting { return }
                     stopLive()
+                    if presentation != nil { voiceExpanded = false }
                 } else {
                     leaveTurn()
                     speechRecognizer.handleAppInactive()

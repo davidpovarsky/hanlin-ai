@@ -196,6 +196,7 @@ final class HanlinConversationTurnEvents {
     private var onEvent: (@MainActor (HanlinConversationTurnEvent) -> Void)?
 
     let isLive: Bool
+    weak var livePresentation: HanlinLivePresentation?
     private var onPartial: (@MainActor (UUID, String) -> Void)?
     private var revokeLiveLease: (@MainActor () -> Void)?
     var onApprovalFocus: (@MainActor () -> Void)?

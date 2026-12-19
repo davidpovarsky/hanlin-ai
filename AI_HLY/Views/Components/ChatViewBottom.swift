@@ -396,6 +396,7 @@ struct ChatViewBottom: View {
     @State private var showModelMenuSheet = false
     @State private var voiceExpanded = false
     @State private var liveSessionID: UUID?
+    @State private var liveVoiceOwner: HanlinLivePresentation?
     @State private var pendingLive: LiveAdmission?
     @State private var presentedHomeLive: LiveAdmission?
     @State private var homePermissionDenied = false
@@ -597,7 +598,19 @@ struct ChatViewBottom: View {
                 capabilitySelectionRequest = .init(text: edit.text, range: edit.selection, ownerID: current.ownerID)
             }
         }
-        .onChange(of: liveRegistration) { _, _ in resolvePendingLive() }
+        .onChange(of: liveRegistration) { _, registration in
+            if let owner = liveVoiceOwner, owner.placement.registration != registration {
+                voiceExpanded = false
+            }
+            resolvePendingLive()
+        }
+        .onChange(of: voiceExpanded) { _, active in
+            guard !active, liveVoiceOwner != nil else { return }
+            abandonPresentedHomeLive()
+            liveVoiceOwner = nil
+            liveSessionID = nil
+            if homePermissionDenied { liveUnavailable = true }
+        }
         .onChange(of: readyLiveID) { _, _ in resolvePendingLive() }
         .onChange(of: canEnterLive) { _, _ in resolvePendingLive() }
         .onChange(of: liveScenePhase) { _, phase in
@@ -629,24 +642,20 @@ struct ChatViewBottom: View {
                 homePermissionDenied = false
             }
         }
-        .sheet(isPresented: $voiceExpanded, onDismiss: {
-            abandonPresentedHomeLive()
-            liveSessionID = nil
-            if homePermissionDenied { liveUnavailable = true }
-        }) {
-            let displayedReceipt = presentedHomeLive?.receipt
-            VoiceInputView(message: $message, voiceExpanded: $voiceExpanded,
-                live: liveSessionID != nil,
-                onVoiceSend: isMultiSelectMode || isResponding || !capabilityConfigurationsAreValid ||
-                    !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty || !selectedPrompts.isEmpty ||
-                    !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true) ? nil : voiceSubmission,
-                onVoiceCancel: onVoiceCancel,
-                onLiveDenied: {
-                    guard let displayedReceipt, presentedHomeLive?.receipt === displayedReceipt else { return }
-                    homePermissionDenied = true
-                    abandonPresentedHomeLive()
-                })
-                .id(liveSessionID?.uuidString ?? effectiveDockContextKey)
+        .background {
+            if voiceExpanded, let owner = liveVoiceOwner,
+               owner.placement.registration == liveRegistration,
+               owner.placement.session.uuidString == effectiveDockContextKey {
+                voiceContent(owner)
+                    .id(ObjectIdentifier(owner))
+            }
+        }
+        .sheet(isPresented: Binding(
+            get: { voiceExpanded && liveVoiceOwner == nil },
+            set: { if liveVoiceOwner == nil { voiceExpanded = $0 } }
+        )) {
+            voiceContent(nil)
+                .id(effectiveDockContextKey)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
@@ -1958,6 +1967,10 @@ struct ChatViewBottom: View {
     private var composerMicrophoneControl: some View {
         Button(action: {
             isFeedBack.toggle()
+            if let owner = liveVoiceOwner {
+                owner.expand()
+                return
+            }
             guard pendingLive == nil else { cancelPendingLive(); return }
             liveSessionID = nil
             voiceExpanded = true
@@ -1993,6 +2006,25 @@ struct ChatViewBottom: View {
         guard canEnterLive, liveRegistration != nil, onVoiceSend != nil, onVoiceCancel != nil,
               let id = chatRecord.id, effectiveDockContextKey == id.uuidString else { return nil }
         return id
+    }
+
+    private func voiceContent(_ owner: HanlinLivePresentation?) -> some View {
+        let displayedReceipt = presentedHomeLive?.receipt
+        let presented = Binding<Bool>(
+            get: { voiceExpanded && liveVoiceOwner === owner },
+            set: { if liveVoiceOwner === owner { voiceExpanded = $0 } }
+        )
+        return VoiceInputView(message: $message, voiceExpanded: presented,
+                live: owner != nil, presentation: owner,
+                onVoiceSend: isMultiSelectMode || isResponding || !capabilityConfigurationsAreValid ||
+                    !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty || !selectedPrompts.isEmpty ||
+                    !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true) ? nil : voiceSubmission,
+                onVoiceCancel: onVoiceCancel,
+                onLiveDenied: {
+                    guard let displayedReceipt, presentedHomeLive?.receipt === displayedReceipt else { return }
+                    homePermissionDenied = true
+                    abandonPresentedHomeLive()
+                })
     }
 
     private var voiceSubmission: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? {
@@ -2044,7 +2076,7 @@ struct ChatViewBottom: View {
     }
 
     private func startLive(_ id: UUID) {
-        guard readyLiveID == id, !voiceExpanded,
+        guard readyLiveID == id, !voiceExpanded, let liveRegistration,
               let validateLiveEndpoint, (try? validateLiveEndpoint()) == true,
               VoiceInputView.supportsLiveRecognition,
               HanlinDefaultChatPolicy.creationModelIndex(in: modelTemp, providers: liveProviders,
@@ -2057,6 +2089,7 @@ struct ChatViewBottom: View {
         pendingLive = nil
         pendingRegistration = nil
         liveSessionID = id
+        liveVoiceOwner = HanlinLivePresentation(session: id, registration: liveRegistration)
         voiceExpanded = true
     }
 
@@ -2108,6 +2141,10 @@ struct ChatViewBottom: View {
                 let enabled = action == .live
                 Button {
                     guard enabled else { return }
+                    if let owner = liveVoiceOwner {
+                        owner.expand()
+                        return
+                    }
                     guard VoiceInputView.supportsLiveRecognition else {
                         liveUnavailable = true
                         return

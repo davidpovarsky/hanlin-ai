@@ -140,10 +140,16 @@ public struct HanlinVoiceUI: View {
         self.actions = actions
         self.size = size
         self.tint = tint
+        _showTranscript = State(initialValue: size != .inChat)
+    }
+
+    @ViewBuilder private func voiceContainer<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        if size == .inChat { content() }
+        else { ScrollView { content() } }
     }
 
     public var body: some View {
-        ScrollView {
+        voiceContainer {
             VStack(spacing: size != .full ? 12 : 24) {
                 VStack(spacing: 12) {
                     if size != .inChat {

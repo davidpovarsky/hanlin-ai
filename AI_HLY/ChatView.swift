@@ -598,6 +598,7 @@ struct ChatView: View {
 
     @Environment(\.hanlinCompactSendFocus) private var releaseCompactSendFocus
     @State private var composerRegistrationToken = UUID()
+    @State private var liveVoicePresentation: HanlinLivePresentation?
     @State private var composerInputCommit: HanlinComposerInputCommit?
     @State private var inputPreparationError: String?
     @State private var measuredWorkspaceSize: CGSize = .zero
@@ -809,6 +810,10 @@ struct ChatView: View {
             onSelectModel: selectModel,
             onSendUser: { handleMessageSending(ifObservingMode: false) },
             onVoiceSend: { draft, events in
+                if let route = events.livePresentation?.placement {
+                    guard route.mode != .ended, route.session == conversationID,
+                          route.registration == registration else { return }
+                }
                 guard ownsCurrentMutationOrigin, !loadHistoryMessages, !isResponding,
                       !isRetry, !isObserving, !isMultiSelectMode, currentInput.wrappedValue == nil,
                       (events.isLive ? (message.isEmpty && selectedURLs.isEmpty) : draft == message),
@@ -2697,6 +2702,12 @@ struct ChatView: View {
         // 1. 构造基础气泡
         let bubble = VStack(alignment: .leading, spacing: 8) {
         HanlinPresentationProfileStyleNotice(issues: rowStyle.issues)
+        if msg.role == "assistant", let presentation = liveVoicePresentation,
+           presentation.placement.matches(session: effectiveChatSessionID, registration: composerRegistrationToken,
+                                          group: msg.groupID, row: msg.id) {
+            HanlinInlineVoice(presentation: presentation)
+                .id(ObjectIdentifier(presentation))
+        }
         if msg.role == "user", !msg.capabilityAttachments.isEmpty {
             HanlinCapabilityAttachmentSummary(attachments: msg.capabilityAttachments)
         }
@@ -3325,6 +3336,12 @@ struct ChatView: View {
             return
         }
 
+        if let presentation = voiceEvents?.livePresentation,
+           presentation.placement.session == originalConversationID,
+           presentation.placement.registration == composerRegistrationToken {
+            presentation.placement.admit(group: thisGroupID, row: assistantPlaceholder.id)
+            liveVoicePresentation = presentation
+        }
         voiceEvents?.admit(groupID: thisGroupID, revoke: { [weak turnLease] in turnLease?.revoke() })
         // Admission completed before publishing the original composer/run state.
         // Keep the existing batched stream persistence; do not add a startup save.

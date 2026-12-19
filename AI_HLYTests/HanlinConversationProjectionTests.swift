@@ -197,3 +197,43 @@ struct HanlinLiveVoiceEventsTests {
         #expect(seen == ["visible"])
     }
 }
+
+struct HanlinVoicePlacementTests {
+    @Test func sheetAndInlineNeverMountTogetherAndOnlyForTheAdmittedRow() {
+        let session = UUID(), token = UUID(), group = UUID(), row = UUID()
+        var route = HanlinVoicePlacement(session: session, registration: token)
+        route.minimize()
+        #expect(route.mode == .sheet)
+        route.admit(group: group, row: row)
+        route.minimize()
+        #expect(route.mode == .minimizing)
+        #expect(!route.matches(session: session, registration: token, group: group, row: row))
+        route.dismissed()
+        #expect(route.mode != .sheet)
+        #expect(route.matches(session: session, registration: token, group: group, row: row))
+        #expect(!route.matches(session: UUID(), registration: token, group: group, row: row))
+        #expect(!route.matches(session: session, registration: UUID(), group: group, row: row))
+        #expect(!route.matches(session: session, registration: token, group: UUID(), row: row))
+        #expect(!route.matches(session: session, registration: token, group: group, row: UUID()))
+        route.admit(group: UUID(), row: UUID())
+        #expect(!route.matches(session: session, registration: token, group: group, row: row))
+        route.expand()
+        route.dismissed()
+        #expect(route.mode == .sheet)
+    }
+
+    @Test func lateDismissalAndDuplicateTerminalCannotReviveTheOwner() {
+        let session = UUID(), token = UUID()
+        var route = HanlinVoicePlacement(session: session, registration: token)
+        route.admit(group: UUID(), row: UUID())
+        route.minimize()
+        let firstEnd = route.end()
+        let secondEnd = route.end()
+        #expect(firstEnd && !secondEnd)
+        route.dismissed()
+        route.admit(group: UUID(), row: UUID())
+        route.expand()
+        #expect(route.mode == .ended)
+        #expect(route.group == nil && route.row == nil)
+    }
+}
