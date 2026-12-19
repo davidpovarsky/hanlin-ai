@@ -114,6 +114,8 @@ struct ChatBubbleView: View {
     let operationalState: String
     let operationalDescription: String
     let onFork: (() -> Void)?
+    let revision: HanlinMessageRevisionControls?
+    @State private var editingRevision: HanlinMessageRevisionControls?
     let onRetry: (() -> Void)?     // 重新请求回调
     let onContinue: (() -> Void)?
     let onDelete: (() -> Void)?    // 新增：删除回调
@@ -208,6 +210,7 @@ struct ChatBubbleView: View {
         operationalState: String,
         operationalDescription: String,
         onFork: (() -> Void)? = nil,
+        revision: HanlinMessageRevisionControls? = nil,
         onRetry: (() -> Void)?,
         onContinue: (() -> Void)? = nil,
         onDelete: (() -> Void)?
@@ -260,6 +263,7 @@ struct ChatBubbleView: View {
         self.operationalState = operationalState
         self.operationalDescription = operationalDescription
         self.onFork = onFork
+        self.revision = revision
         self.onRetry = onRetry
         self.onContinue = onContinue
         self.onDelete = onDelete
@@ -522,8 +526,19 @@ struct ChatBubbleView: View {
                                             temporaryRecord: temporaryRecord) {
                         HanlinMessageActionMenu(actions: originalMessageActions.userMenu)
                     }
+                } else if let revision {
+                    Button { editingRevision = revision } label: {
+                        Image(systemName: "pencil")
+                    }
+                    .accessibilityLabel(String(localized: "Edit", table: "MessageRevision", bundle: HanlinLocalization.bundle))
+                }
+                if let revision {
+                    HanlinRevisionPicker(index: revision.index, count: revision.count, select: revision.select)
                 }
             }
+        }
+        .sheet(item: $editingRevision) { captured in
+            HanlinRevisionEditor(text: captured.text, submit: captured.submit)
         }
     }
     
@@ -1541,6 +1556,9 @@ struct ChatBubbleView: View {
               delete: onDelete == nil ? nil : { showDeleteConfirmation = true },
               retry: onRetry, continueResponse: onContinue)
         actions.fork = onFork
+        if let revision {
+            actions.edit = { editingRevision = revision }
+        }
         if role == "assistant", attachReplyQuote != nil {
             actions.quote = { quoteFullResponse() }
         }

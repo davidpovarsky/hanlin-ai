@@ -48,6 +48,7 @@ public struct HanlinMessageActionState: Equatable, Sendable {
 public struct HanlinMessageActions {
     public var copy: (() -> Void)?
     public var select: (() -> Void)?
+    public var edit: (() -> Void)?
     public var fork: (() -> Void)?
     public var quote: (() -> Void)?
     public var speech: (() -> Void)?
@@ -77,6 +78,10 @@ public struct HanlinMessageActions {
         [
             action("copy", "复制内容", "square.on.square", copy),
             action("select", "选择文本", "text.redaction", select),
+            edit.map { perform in
+                HanlinMessageAction(id: "edit", title: HanlinRevisionText.edit,
+                                    symbol: "pencil") { perform() }
+            },
             forkAction,
             action("knowledge", "存为知识", "backpack", saveKnowledge),
             action("delete", "删除消息", "trash", delete)
@@ -108,6 +113,75 @@ public struct HanlinMessageActions {
         guard let perform else { return nil }
         return .init(id: id, title: String(localized: key, bundle: HanlinLocalization.bundle),
                      symbol: symbol, role: role, isEnabled: enabled) { perform() }
+    }
+}
+
+private enum HanlinRevisionText {
+    static let edit = String(localized: "Edit", table: "MessageRevision", bundle: HanlinLocalization.bundle)
+}
+
+/// The host supplies ordered alternatives and owns the write transaction.
+public struct HanlinRevisionPicker: View {
+    private let index: Int
+    private let count: Int
+    private let select: (Int) -> Void
+
+    public init(index: Int, count: Int, select: @escaping (Int) -> Void) {
+        self.index = index
+        self.count = count
+        self.select = select
+    }
+
+    public var body: some View {
+        if count > 1 {
+            HStack(spacing: 4) {
+                Button { select(index - 1) } label: {
+                    Image(systemName: "chevron.backward").frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel(String(localized: "Previous version", table: "MessageRevision", bundle: HanlinLocalization.bundle))
+                .disabled(index == 0)
+                Text(verbatim: "\(index + 1)/\(count)").monospacedDigit()
+                Button { select(index + 1) } label: {
+                    Image(systemName: "chevron.forward").frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel(String(localized: "Next version", table: "MessageRevision", bundle: HanlinLocalization.bundle))
+                .disabled(index + 1 >= count)
+            }
+            .buttonStyle(.plain)
+            .font(.footnote)
+        }
+    }
+}
+
+public struct HanlinRevisionEditor: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var text: String
+    private let submit: (String) -> Void
+
+    public init(text: String, submit: @escaping (String) -> Void) {
+        _text = State(initialValue: text)
+        self.submit = submit
+    }
+
+    public var body: some View {
+        NavigationStack {
+            TextEditor(text: $text)
+                .padding()
+                .navigationTitle(HanlinRevisionText.edit)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(String(localized: "Cancel", table: "MessageRevision", bundle: HanlinLocalization.bundle)) { dismiss() }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "Send", table: "MessageRevision", bundle: HanlinLocalization.bundle)) {
+                            submit(text)
+                            dismiss()
+                        }
+                        .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                }
+        }
     }
 }
 
