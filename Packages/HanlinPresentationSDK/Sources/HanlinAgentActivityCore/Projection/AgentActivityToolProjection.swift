@@ -68,7 +68,8 @@ public enum AgentActivityToolProjection {
             let canonicalToolName = (reader == .builtIn ? step.subtitle : toolNameByCallID[rawCallID])
                 ?? step.subtitle
                 ?? (stepTitle.isEmpty ? "tool" : stepTitle)
-            let isMeta = reader == nil && ClassicProjectedToolCallEntry.isMetaTool(canonicalToolName)
+            let isMeta = reader == nil
+                && AgentActivityVisibilityPolicy.isMetaTool(canonicalToolName, profile: step.presentationProfile)
             if reader == .builtIn { payloadByCallID[rawCallID] = nil }
 
             let rawOutput: String = {
