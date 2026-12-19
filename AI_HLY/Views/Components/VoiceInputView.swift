@@ -114,6 +114,14 @@ struct VoiceInputView: View {
                 }
             }
         }
+        if live {
+            events.onApprovalFocus = {
+                // The existing chat bubble owns consent. Return to it without
+                // answering the request, cancelling its lease or resuming audio.
+                leaveTurn()
+                voiceExpanded = false
+            }
+        }
         observer = events
         onVoiceSend(draft, events)
         if events.admittedGroupID == nil {
@@ -149,13 +157,14 @@ struct VoiceInputView: View {
 
     private func interruptLive() {
         awaitingAudio = false
-        observer?.invalidate()
+        let interrupted = observer
         observer = nil
         if let group = pendingGroup {
             pendingGroup = nil
             turns.reply(group, text: "", final: true)
-            onVoiceCancel?(group)
+            if interrupted?.cancelLive(groupID: group) != true { onVoiceCancel?(group) }
         }
+        interrupted?.invalidate()
         reader.stopSpeech()
         if !muted {
             if onVoiceSend != nil { listen() }
@@ -254,10 +263,13 @@ struct VoiceInputView: View {
 
     private func leaveTurn(cancel: Bool = false) {
         guard let observer else { return }
-        observer.invalidate()
         self.observer = nil
         reader.stopSpeech()
-        if cancel, let pendingGroup { onVoiceCancel?(pendingGroup) }
+        if cancel, let pendingGroup, !observer.cancelLive(groupID: pendingGroup) {
+            observer.invalidate()
+            onVoiceCancel?(pendingGroup)
+        }
+        observer.invalidate()
         pendingGroup = nil
         turns = .init()
     }

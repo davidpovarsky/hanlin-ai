@@ -157,6 +157,25 @@ struct HanlinConversationTurnEventsTests {
 
 @MainActor
 struct HanlinLiveVoiceEventsTests {
+    @Test func leaseRevocationAndApprovalFocusAreMutuallyExclusive() {
+        var revoked = 0, focused = 0
+        let group = UUID()
+        for wantsFocus in [true, false] {
+            let events = HanlinConversationTurnEvents(isLive: true) { _ in }
+            events.onApprovalFocus = { focused += 1 }
+            events.admit(groupID: group, revoke: { revoked += 1 })
+            events.focusApproval(groupID: UUID())
+            #expect(!events.cancelLive(groupID: UUID()))
+            if wantsFocus { events.focusApproval(groupID: group) }
+            #expect(events.cancelLive(groupID: group) == !wantsFocus)
+            events.focusApproval(groupID: group)
+            #expect(!events.cancelLive(groupID: group))
+            #expect(!events.finish(groupID: group, outcome: .completed(text: "late")))
+        }
+        #expect(revoked == 1)
+        #expect(focused == 1)
+    }
+
     @Test func onlyTheCurrentLiveGroupMayPublishVisiblePartials() {
         let group = UUID()
         var seen: [String] = []

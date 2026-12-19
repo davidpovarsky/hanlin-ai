@@ -3315,7 +3315,7 @@ struct ChatView: View {
             return
         }
 
-        voiceEvents?.admit(groupID: thisGroupID)
+        voiceEvents?.admit(groupID: thisGroupID, revoke: { [weak turnLease] in turnLease?.revoke() })
         // Admission completed before publishing the original composer/run state.
         // Keep the existing batched stream persistence; do not add a startup save.
         isFeedBack.toggle()
@@ -3356,7 +3356,8 @@ struct ChatView: View {
         activeAgentMessage = groupBeginMessage
         
         // 进行API请求
-        let canDetach = conversationLifetime?.allowsWorkspaceContinuation == true && !originalTemporary &&
+        let canDetach = voiceEvents?.isLive != true && conversationLifetime?.allowsWorkspaceContinuation == true &&
+            !originalTemporary &&
             originalRecord.id == originalConversationID && sessionBridge?.isTemporaryChat(originalConversationID) != true
         let originalDisplayedSource = HanlinWorkspaceLifetimeBinding(conversationLifetime,
             producerRunID: canDetach ? agentCoordinator.runID : nil)
@@ -3404,6 +3405,10 @@ struct ChatView: View {
                     chatTemps: chatTemps, record: originalRecord, context: originalContext,
                     temporary: originalTemporary, scope: turnWriteScope, commit: false)
                 activeAgentRun = agentCoordinator.run
+                if approval.disposition == .awaiting, originalOwner.pendingApprovalRowID == rowID,
+                   originalOwner.consent.pending?.activityID == approval.id {
+                    voiceEvents?.focusApproval(groupID: thisGroupID)
+                }
             } catch {
                 // Preserve the original nonthrowing Owner callback and retain its
                 // first writer failure on the same projection checked at completion.
