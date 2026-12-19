@@ -148,6 +148,76 @@ struct HanlinAgentDelegationActivityTests {
         #expect(projected.steps.first { $0.isExecutionLifecycleStep }?.startedAt == execution.startedAt)
     }
 
+    @Test func rejectedChildReadUpgradesProvisionalCallExactlyOnce() async throws {
+        let owner = UUID(), parent = UUID(), id = UUID(), run = UUID(), identity = try session()
+        let sink = Sink(id: owner)
+        let projection = HanlinAgentDelegationActivityProjection(ownerRunID: owner, eventSink: sink.receive)
+        projection.receive(.started(delegationID: id, parentRunID: parent, profile: profile("Child"),
+            role: "", session: identity, parentToolCallID: "parent"))
+        let capabilities = AssistantCapabilitySession(isTemporaryChat: true)
+        try capabilities.bindHostSession(identity)
+        let authority = try HanlinCanonicalToolAuthority.build(nativeSources: [], mcpTools: [])
+        let executors = AssistantToolBridge.Executors(
+            executeNative: { _, _, _, _ in NativeToolResult(modelText: "", outcome: .failed) },
+            executeScripting: { _, _ in NativeToolResult(modelText: "", outcome: .failed) })
+        let adapter = HanlinAISDKToolAdapter(session: capabilities,
+            preparedTools: .init(authority: authority, executors: executors), currentLanguage: "he")
+        let snapshot = try HanlinOriginalToolCatalog.make(source: adapter, context: identity.context)
+        let name = ReadToolResultTool.toolName
+        let tool = try #require(snapshot.catalog.tools.first { $0.route.alias == name })
+        let executor = HanlinOriginalToolExecution(source: { adapter }, context: { $0.context },
+            catalog: { _ in snapshot.catalog }, definitionForAlias: { snapshot.definitions[$0] },
+            validateCurrent: { _ in }, confirmInvocation: { _, _ in false })
+        let request = HanlinToolInvocationRequest(id: try .init(validating: UUID().uuidString),
+            logicalToolID: tool.route.logicalToolID, aliasUsed: name,
+            descriptorRevision: tool.route.descriptorRevision, routingTableRevision: snapshot.catalog.revision,
+            arguments: .object([:]), origin: .assistantModel, deadline: Date().addingTimeInterval(30),
+            limits: try .init())
+        let invocation = HanlinHostInvocation(request: request, session: identity, runID: run, step: 0,
+            providerCallID: "reader", writeGuarantee: .readOnly, originalArgumentsJSON: Data("{}".utf8))
+        func send(_ sequence: UInt64, _ event: HanlinAISDKStreamEvent) {
+            projection.receiveProgress(delegationID: id, parentRunID: parent, session: identity,
+                runID: run, step: 0, sequence: sequence, event: event)
+        }
+        send(0, .toolCallArgumentsStarted(id: "reader", name: name))
+        send(1, .toolCall(.init(id: "reader", name: name, argumentsJSON: "{}")))
+        let provisional = try #require(sink.accumulator.run.delegations.first?.run?.steps.first)
+        #expect(provisional.presentationProfile?.identity != ReadToolResultTool.presentationIdentity)
+        let result = try await executor.execute(invocation, progress: { _ in })
+        #expect(result.effectState == .notDispatched)
+        let call = HanlinHostCallIdentity(session: identity, runID: run, step: 0, providerCallID: "reader",
+            invocationID: request.id, logicalToolID: request.logicalToolID)
+        let wrong = try HanlinHostResultEvent(resultID: UUID(), call: call, result: result)
+        #expect(adapter.takeDelegatedReadFailure(wrong) == nil)
+        let event = try HanlinHostResultEvent(resultID: invocation.resultID, call: call, result: result)
+        let batch = try #require(adapter.takeDelegatedReadFailure(event))
+        projection.receiveToolEvents(batch, delegationID: id)
+        #expect(adapter.takeDelegatedReadFailure(event) == nil)
+        send(2, .toolCall(.init(id: "reader", name: name, argumentsJSON: "{}")))
+        send(3, .toolResult(callID: "reader", name: name, modelText: "raw ref_secret", resultReference: nil, isError: true))
+        send(4, .toolCall(.init(id: "legacy", name: name, argumentsJSON: "{}")))
+        send(5, .toolResult(callID: "legacy", name: name, modelText: "legacy", resultReference: nil, isError: true))
+        let mcp = MCPToolDescriptor(serverID: UUID(), serverSlug: "same", serverDisplayName: "Fixture",
+            originalName: name, exposedName: name, title: name, summary: name,
+            inputSchemaJSON: Data(#"{"type":"object","properties":{}}"#.utf8))
+        let external = AgentToolCall.parse(id: "mcp", name: name, argumentsJSON: "{}",
+            presentationProfile: MCPToolBridge.presentationProfile(descriptor: mcp))
+        projection.receiveToolEvents([.toolCallStarted(external), .toolCallCompleted(external)], delegationID: id)
+        let projected = try #require(sink.accumulator.run.delegations.first?.run)
+        let reads = projected.steps.filter { $0.toolCallID == "reader" }
+        try #require(reads.count == 2)
+        #expect(reads[0].id == provisional.id)
+        #expect(reads[0].externalID == "call:reader")
+        #expect(reads[1].externalID == "execution:reader:execution")
+        #expect(reads.allSatisfy { $0.presentationProfile?.identity == "hanlin.meta.read_tool_result" })
+        #expect(reads[1].status == .failed)
+        #expect(reads[1].errorDescription == ReadToolResultTool.failureSummary(language: "he"))
+        #expect(projected.steps.filter { $0.toolCallID == "legacy" }.count == 1)
+        let legacy = projected.steps.first { $0.toolCallID == "legacy" }
+        #expect(legacy?.presentationProfile?.identity != ReadToolResultTool.presentationIdentity)
+        #expect(projected.steps.last?.presentationProfile?.identity == external.presentationProfile.identity)
+    }
+
     @Test func actualCoordinatorAdmissionFailureHasNoFabricatedSessionOrRun() async throws {
         let owner = UUID(), canonicalParent = UUID(), identity = try session()
         var parentProfile = profile("Parent")

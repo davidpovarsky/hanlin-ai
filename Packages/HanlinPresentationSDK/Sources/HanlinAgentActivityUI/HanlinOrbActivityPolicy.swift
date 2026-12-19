@@ -140,11 +140,7 @@ public enum HanlinOrbActivityPolicy {
         let round = run.pendingModelRequestID
             ?? run.transcriptItems.filter { $0.roundID != nil }
                 .max(by: { $0.sequence < $1.sequence })?.roundID
-        let boundary = run.steps.filter {
-            !AgentActivityVisibilityPolicy.hidesRoutineMemory($0) &&
-            AgentActivityVisibilityPolicy.showsInvocation(kind: $0.kind.rawValue,
-                toolName: $0.subtitle, hasIdentity: $0.externalID?.isEmpty == false)
-        }.map(\.sequence).max() ?? -1
+        let boundary = run.steps.filter(AgentActivityVisibilityPolicy.showsInvocation).map(\.sequence).max() ?? -1
         let latest = run.steps.filter { step in
             guard [.progress, .planning, .reasoning].contains(step.kind),
                   step.status != .failed, step.status != .cancelled,

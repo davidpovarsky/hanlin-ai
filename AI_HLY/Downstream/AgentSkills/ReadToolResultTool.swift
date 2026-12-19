@@ -2,6 +2,7 @@ import Foundation
 
 public enum ReadToolResultTool {
     public static let toolName = "read_tool_result"
+    static let presentationIdentity = "hanlin.meta.read_tool_result"
 
     public static var schema: [String: Any] {
         [
@@ -65,6 +66,12 @@ public enum ReadToolResultTool {
         return header
     }
 
+    static func failureSummary(language: String) -> String {
+        if language.hasPrefix("zh") { return "无法读取已保存的工具结果。" }
+        if language.hasPrefix("he") { return "לא ניתן לקרוא את תוצאת הכלי השמורה." }
+        return "Could not read the saved tool result."
+    }
+
     public static func userFacingSummary(
         argumentsJSON: String,
         result: String,
@@ -72,15 +79,7 @@ public enum ReadToolResultTool {
     ) -> String {
         let isZh = language.hasPrefix("zh")
         let isHe = language.hasPrefix("he")
-        if result.hasPrefix("Error:") {
-            if isZh {
-                return result
-            } else if isHe {
-                return result.replacingOccurrences(of: "Error:", with: "שגיאה:")
-            } else {
-                return result
-            }
-        }
+        if result.hasPrefix("Error:") { return failureSummary(language: language) }
         if let data = argumentsJSON.data(using: .utf8),
            let args = try? JSONDecoder().decode(Arguments.self, from: data) {
             let ref = args.reference.trimmingCharacters(in: .whitespacesAndNewlines)

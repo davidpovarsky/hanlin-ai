@@ -91,7 +91,21 @@ final class HanlinOriginalToolExecution {
                 if validationPlans.count >= 8 { validationPlans.removeAll() }
                 validationPlans[definition.inputSchemaData] = plan
             }
-            try plan.validate(argumentsJSON: original)
+            #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
+            // Bind the original Host route before validation. Only a schema rejection
+            // publishes this receipt to the existing SDK failure callback.
+            let rejectedRead = definition.name == ReadToolResultTool.toolName
+                ? (source() as? HanlinAISDKToolAdapter)?.readRejectionHandler(invocation, entry: entry)
+                : nil
+            #endif
+            do {
+                try plan.validate(argumentsJSON: original)
+            } catch HanlinHostSchemaValidation.Failure.invalidArguments {
+                #if !HANLIN_ASSISTANT_CAPABILITIES_SDK
+                rejectedRead?()
+                #endif
+                throw HanlinHostSchemaValidation.Failure.invalidArguments
+            }
             try HanlinHostSchemaValidation.requirePortableProjection(
                 originalJSON: original, projected: invocation.request.arguments)
             // Audit the exact existing metadata extraction now and again immediately before the

@@ -586,6 +586,59 @@ final class HanlinAISDKToolAdapter {
         )
     }
 
+    // A provider can reuse a call ID in a different session, run or step.
+    // Keep only the original Host identity until the matching error arrives.
+    private var rejectedReads: [String: (call: HanlinHostCallIdentity, resultID: UUID)] = [:]
+
+    func readRejectionHandler(_ invocation: HanlinHostInvocation, entry: HanlinHostTool)
+        -> (@MainActor () -> Void)? {
+        let logical = invocation.request.logicalToolID
+        guard invocation.session == session.hostSession,
+              invocation.request.aliasUsed == ReadToolResultTool.toolName,
+              logical.providerInstanceID.rawValue == "hanlin.meta",
+              logical.localToolID.rawValue == ReadToolResultTool.toolName,
+              entry.descriptor.owner == .system, entry.descriptor.logicalID == logical,
+              entry.writeGuarantee == .readOnly, invocation.writeGuarantee == .readOnly,
+              entry.route.alias == invocation.request.aliasUsed, entry.route.logicalToolID == logical,
+              preparedTools.authority.resolution(alias: ReadToolResultTool.toolName) == nil else { return nil }
+        let receipt = HanlinHostCallIdentity(session: invocation.session,
+            runID: invocation.runID, step: invocation.step, providerCallID: invocation.providerCallID,
+            invocationID: invocation.request.id, logicalToolID: logical)
+        let resultID = invocation.resultID
+        return { self.rejectedReads[receipt.providerCallID] = (receipt, resultID) }
+    }
+
+    func takeRejectedReadProfile(session: HanlinHostSession, runID: UUID, step: Int,
+                                 callID: String, name: String) -> ToolPresentationProfile? {
+        guard name == ReadToolResultTool.toolName, session == self.session.hostSession,
+              let receipt = rejectedReads[callID]?.call, receipt.session == session,
+              receipt.runID == runID, receipt.step == step,
+              preparedTools.authority.resolution(alias: name) == nil else { return nil }
+        rejectedReads[callID] = nil
+        var profile = ToolPresentationProfileRegistry.resolve(toolName: name)
+        profile.identity = ReadToolResultTool.presentationIdentity
+        return profile
+    }
+
+    /// Delegated sessions deliver the original Host receipt before the SDK result.
+    /// Project a failed validation attempt without claiming dispatch or running the tool.
+    func takeDelegatedReadFailure(_ event: HanlinHostResultEvent) -> [AgentEvent]? {
+        let id = event.call.providerCallID
+        let name = ReadToolResultTool.toolName
+        guard let receipt = rejectedReads[id], receipt.call == event.call, receipt.resultID == event.resultID,
+              event.result.effectState == .notDispatched,
+              case .failed(let failure) = event.result.result.outcome, failure.code == .invalidArguments,
+              let profile = takeRejectedReadProfile(session: event.call.session, runID: event.call.runID,
+                  step: event.call.step, callID: id, name: name) else { return nil }
+        let call = AgentToolCall.parse(id: id, name: name, argumentsJSON: "{}", presentationProfile: profile)
+        let execution = AgentToolExecution(id: id + ":execution", callID: id, name: name,
+            startedAt: event.result.result.completedAt, presentationProfile: profile)
+        let error = AgentSafeError(message: ReadToolResultTool.failureSummary(language: currentLanguage))
+        // The accumulator starts a missing call on completion and upgrades a provisional one.
+        return [.toolCallCompleted(call), .toolExecutionStarted(execution),
+                .toolExecutionFailed(id: execution.id, error: error)]
+    }
+
     private func makeReadToolResultDefinition() throws -> HanlinAISDKToolDefinition {
         let schema = ReadToolResultTool.schema
         let parameters = (schema["function"] as? [String: Any])?["parameters"] as? [String: Any] ?? [:]
@@ -600,8 +653,24 @@ final class HanlinAISDKToolAdapter {
                 guard let self else {
                     return HanlinAISDKToolExecutionOutput(modelText: "Tool adapter deallocated", isError: true)
                 }
-                let profile = ToolPresentationProfileRegistry.resolve(toolName: ReadToolResultTool.toolName)
+                // Only this built-in executor issues the identity. Fail open for visibility
+                // if a prepared alias conflicts or the Host route belongs to another tool.
+                var profile = ToolPresentationProfileRegistry.resolve(toolName: ReadToolResultTool.toolName)
+                let hostMatches = Self.originalHostInvocation.map { invocation in
+                    let logical = invocation.request.logicalToolID
+                    return self.sourceResultID(for: callID) != nil
+                        && logical.providerInstanceID.rawValue == "hanlin.meta"
+                        && logical.localToolID.rawValue == ReadToolResultTool.toolName
+                } ?? (self.session.hostSession == nil)
+                let trustedRoute = hostMatches
+                    && self.preparedTools.authority.resolution(alias: ReadToolResultTool.toolName) == nil
+                if trustedRoute {
+                    profile.identity = ReadToolResultTool.presentationIdentity
+                }
                 let parsedCall = AgentToolCall.parse(id: callID, name: ReadToolResultTool.toolName, argumentsJSON: argumentsJSON, presentationProfile: profile)
+                // The event lifecycle carries the profile and safe failure text.
+                // Legacy stream messages lose that provenance and can expose a reference.
+                let useLegacyStream = !trustedRoute || parsedCall.presentationProfile.identity != ReadToolResultTool.presentationIdentity
                 let roundID = await self.resolveRoundID()
                 if let recorder = self.diagnosticsRecorder, let roundID {
                     await recorder.recordToolCall(roundID: roundID, call: parsedCall)
@@ -614,10 +683,13 @@ final class HanlinAISDKToolAdapter {
                     id: executionID,
                     callID: callID,
                     name: ReadToolResultTool.toolName,
-                    startedAt: executionStart
+                    startedAt: executionStart,
+                    presentationProfile: parsedCall.presentationProfile
                 )))
-                let isZh = self.currentLanguage.hasPrefix("zh")
-                self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "读取结果..." : "Reading tool result..."))
+                if useLegacyStream {
+                    let isZh = self.currentLanguage.hasPrefix("zh")
+                    self.callbacks.onStreamData?(StreamData(operationalState: isZh ? "读取结果..." : "Reading tool result..."))
+                }
                 let result = ReadToolResultTool.execute(
                     argumentsJSON: argumentsJSON,
                     session: self.session
@@ -644,11 +716,13 @@ final class HanlinAISDKToolAdapter {
                         sourceResultID: self.sourceResultID(for: callID)
                     )
                 ))
-                self.callbacks.onStreamData?(StreamData(
-                    toolContent: userSummary,
-                    toolName: ReadToolResultTool.toolName,
-                    operationalDescription: userSummary
-                ))
+                if useLegacyStream {
+                    self.callbacks.onStreamData?(StreamData(
+                        toolContent: userSummary,
+                        toolName: ReadToolResultTool.toolName,
+                        operationalDescription: userSummary
+                    ))
+                }
                 if let recorder = self.diagnosticsRecorder, let roundID = await self.resolveRoundID() {
                     await recorder.completeToolCall(
                         roundID: roundID,

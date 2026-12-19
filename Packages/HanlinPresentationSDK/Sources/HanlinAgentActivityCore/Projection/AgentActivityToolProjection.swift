@@ -57,18 +57,22 @@ public enum AgentActivityToolProjection {
             }
         }
 
-        for step in toolSteps {
+        for original in toolSteps {
+            guard let step = AgentActivityVisibilityPolicy.displayStep(original) else { continue }
             guard step.status == .completed || step.status == .failed || step.status == .running || step.status == .cancelled else { continue }
             let rawCallID = step.toolCallID ?? step.externalID ?? step.id.uuidString
             if AgentActivityVisibilityPolicy.hidesRoutineMemory(step),
                statusByCallID[rawCallID] != .failed { continue }
             let stepTitle = step.title.trimmingCharacters(in: .whitespacesAndNewlines)
-            let canonicalToolName = toolNameByCallID[rawCallID]
+            let reader = AgentActivityVisibilityPolicy.resultReader(step)
+            let canonicalToolName = (reader == .builtIn ? step.subtitle : toolNameByCallID[rawCallID])
                 ?? step.subtitle
                 ?? (stepTitle.isEmpty ? "tool" : stepTitle)
-            let isMeta = ClassicProjectedToolCallEntry.isMetaTool(canonicalToolName)
+            let isMeta = reader == nil && ClassicProjectedToolCallEntry.isMetaTool(canonicalToolName)
+            if reader == .builtIn { payloadByCallID[rawCallID] = nil }
 
             let rawOutput: String = {
+                if reader == .builtIn { return step.errorDescription ?? "" }
                 if let out = step.output?.trimmingCharacters(in: .whitespacesAndNewlines), !out.isEmpty {
                     return out
                 }

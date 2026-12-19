@@ -40,11 +40,7 @@ public enum AgentActivityTitleBuilder {
         }
         let currentRound = run.pendingModelRequestID
             ?? run.transcriptItems.filter { $0.roundID != nil }.max(by: { $0.sequence < $1.sequence })?.roundID
-        let invocationBoundary = run.steps.filter {
-            !AgentActivityVisibilityPolicy.hidesRoutineMemory($0) &&
-            AgentActivityVisibilityPolicy.showsInvocation(kind: $0.kind.rawValue,
-                toolName: $0.subtitle, hasIdentity: $0.externalID?.isEmpty == false)
-        }.map(\.sequence).max() ?? -1
+        let invocationBoundary = run.steps.filter(AgentActivityVisibilityPolicy.showsInvocation).map(\.sequence).max() ?? -1
         let candidates = run.steps.filter { step in
             if activeStepIDs.contains(step.id) { return step.status == .running }
             // Progress is a timestamped receipt, so completed here means that
