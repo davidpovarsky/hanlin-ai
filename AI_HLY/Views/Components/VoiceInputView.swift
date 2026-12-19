@@ -25,7 +25,6 @@ struct VoiceInputView: View {
     @State private var turns = HanlinVoiceTurnTranscript()
     @State private var muted = false
     @State private var paused = false
-    @State private var retrying = false
     @State private var awaitingAudio = false
     @State private var speakerLevel = 0.0
     @Binding var message: String
@@ -124,7 +123,7 @@ struct VoiceInputView: View {
         }
     }
 
-    private func listen(retry: Bool = false) {
+    private func listen() {
         guard live, scenePhase == .active, voiceExpanded, !muted, pendingGroup == nil,
               !speechRecognizer.isRecording, reader.playbackState == .idle else { return }
         guard message.isEmpty, onVoiceSend != nil, onVoiceCancel != nil else {
@@ -134,7 +133,6 @@ struct VoiceInputView: View {
         paused = false
         admissionFailed = false
         turnFailed = false
-        retrying = retry
         speechRecognizer.viewDidAppear(live: true) { text in
             guard voiceExpanded, !paused, !muted else { return }
             sendAndRead(text)
@@ -179,7 +177,7 @@ struct VoiceInputView: View {
         if admissionFailed || turnFailed || reader.playbackState == .failed { return .failed }
         if paused { return .idle }
         switch speechRecognizer.phase {
-        case .authorizing, .preparing: return retrying ? .reconnecting : .connecting
+        case .authorizing, .preparing: return .connecting
         case .failed: return .failed
         case .running: return .connected
         case .idle:
@@ -205,7 +203,7 @@ struct VoiceInputView: View {
             observer = nil
             reader.stopSpeech()
             awaitingAudio = false
-            listen(retry: true)
+            listen()
         }, toggleMute: {
             muted.toggle()
             if muted {
