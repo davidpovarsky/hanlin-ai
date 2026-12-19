@@ -3419,6 +3419,17 @@ struct ChatView: View {
         let producer = startOriginalDisplayedTask {
             defer { turnLease.release() }
             var voiceReply: String?
+            @MainActor
+            func visibleVoiceText(canonical: Bool) -> String? {
+                #if HANLIN_A2UI_POC
+                if canonical {
+                    return a2uiPresentation?.liveVoiceText(uiRunID: agentCoordinator.runID,
+                                                          rowID: groupBeginMessage.id)
+                }
+                #endif
+                guard turnProjection.assistantMessage.role == "assistant" else { return nil }
+                return turnProjection.assistantMessage.text
+            }
             var diagnostic: (status: String, error: (any Error)?)?
             @MainActor
             func consumeOriginalResponse() async {
@@ -3476,13 +3487,13 @@ struct ChatView: View {
                         turnProjection.consume(data, hasCanonicalParts: canonical)
                         // A detached producer may still own its write lease. Its
                         // stream must never appear in another displayed session.
-                        if let voiceEvents, voiceEvents.isLive, !canonical, !Task.isCancelled,
+                        if let voiceEvents, voiceEvents.isLive, !Task.isCancelled,
                            activeAgentRun?.groupID == thisGroupID, admitsCurrentExecutionScene,
                            observedMutationOrigin == originalOrigin, currentMutationOrigin == originalOrigin,
                            sessionBridge == nil || sessionBridge?.expectedActiveSessionID == originalConversationID,
-                           turnProjection.assistantMessage.role == "assistant" {
+                           turnProjection.completionStatus != "failed" {
                             voiceEvents.update(groupID: thisGroupID,
-                                               visibleReply: turnProjection.assistantMessage.text ?? "")
+                                               visibleReply: visibleVoiceText(canonical: canonical) ?? "")
                         }
                         activeAgentRun = agentCoordinator.run
                         #if HANLIN_A2UI_POC
@@ -3521,7 +3532,7 @@ struct ChatView: View {
                             try turnProjection.finish(hasCanonicalParts: canonical, hasStructuredContent: structured)
                             if voiceEvents != nil, turnProjection.completionStatus == "completed",
                                agentCoordinator.run.status == .completed, !turnLease.isRevoked {
-                                voiceReply = turnProjection.assistantMessage.text
+                                voiceReply = visibleVoiceText(canonical: canonical)
                             }
                             if turnProjection.completionStatus == "completed", outPutFeedBackEnabled { isOutPut.toggle() }
                         } catch {
