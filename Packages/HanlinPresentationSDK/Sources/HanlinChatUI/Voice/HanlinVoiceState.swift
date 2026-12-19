@@ -100,3 +100,34 @@ public struct HanlinVoiceSnapshot: Equatable, Sendable {
         level.isFinite ? min(1, max(0, level)) : 0
     }
 }
+
+/// One sheet owns one in-memory transcript. A second turn cannot replace
+/// an earlier final, and a late delta cannot revive a retired reply.
+public struct HanlinVoiceTurnTranscript: Sendable {
+    public private(set) var entries: [HanlinVoiceTranscript] = []
+    public private(set) var pending: UUID?
+    private var captureID = UUID()
+
+    public init() {}
+
+    public func displaying(_ partial: String) -> [HanlinVoiceTranscript] {
+        guard pending == nil, !partial.isEmpty else { return entries }
+        return entries + [.init(id: captureID.uuidString, speaker: .user, text: partial, isFinal: false)]
+    }
+
+    public mutating func admit(_ group: UUID, text: String) {
+        guard pending == nil else { return }
+        pending = group
+        entries.append(.init(id: captureID.uuidString, speaker: .user, text: text, isFinal: true))
+        captureID = UUID()
+    }
+
+    public mutating func reply(_ group: UUID, text: String, final: Bool) {
+        guard group == pending else { return }
+        if entries.last?.id == group.uuidString { entries.removeLast() }
+        if !text.isEmpty {
+            entries.append(.init(id: group.uuidString, speaker: .agent, text: text, isFinal: final))
+        }
+        if final { pending = nil }
+    }
+}

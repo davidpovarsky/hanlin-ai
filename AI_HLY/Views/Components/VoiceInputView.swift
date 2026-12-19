@@ -8,6 +8,7 @@ import HanlinChatUI
 //
 
 import SwiftUI
+import AVKit
 import SwiftData
 @preconcurrency import Speech
 @preconcurrency import AVFoundation
@@ -19,6 +20,14 @@ struct VoiceInputView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
+    @Environment(\.verticalSizeClass) private var verticalSize
+    let live: Bool
+    @State private var turns = HanlinVoiceTurnTranscript()
+    @State private var muted = false
+    @State private var paused = false
+    @State private var retrying = false
+    @State private var awaitingAudio = false
+    @State private var speakerLevel = 0.0
     @Binding var message: String
     @Binding var voiceExpanded: Bool
     var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
@@ -27,15 +36,15 @@ struct VoiceInputView: View {
     @StateObject private var reader = TextToSpeech()
     @State private var observer: HanlinConversationTurnEvents?
     @State private var pendingGroup: UUID?
-    @State private var transcript: [HanlinVoiceTranscript] = []
     @State private var turnFailed = false
     @State private var admissionFailed = false
     @StateObject private var speechRecognizer: SpeechRecognizer
 
-    init(message: Binding<String>, voiceExpanded: Binding<Bool>,
+    init(message: Binding<String>, voiceExpanded: Binding<Bool>, live: Bool = false,
          onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil,
          onVoiceCancel: (@MainActor (UUID) -> Void)? = nil,
          speechRecognizer: @autoclosure @escaping () -> SpeechRecognizer = SpeechRecognizer()) {
+        self.live = live
         _message = message
         _voiceExpanded = voiceExpanded
         self.onVoiceSend = onVoiceSend
@@ -52,15 +61,32 @@ struct VoiceInputView: View {
     @State private var showErrorAlert: Bool = false
     @State private var errorMessage: String = ""
 
+    /// Probe only at entry, before creating a new Home session. Authorization
+    /// remains in the existing recorder and can still lead to Settings.
+    static var supportsLiveRecognition: Bool {
+        let locale = SpeechRecognizer.resolveDefaultLocale()
+        return (try? HanlinAppleSpeechService.nativeLegacyRecognizer(locale: locale))?.isAvailable == true
+    }
+
     private func voiceText(_ key: String.LocalizationValue) -> String {
         String(localized: key, table: "NavonHost", locale: locale)
     }
 
-    private func sendAndRead() {
-        guard let onVoiceSend, observer == nil, scenePhase == .active,
-              speechRecognizer.phase == .idle, !isOptimizing else { return }
-        let draft = message
-        let events = HanlinConversationTurnEvents { event in
+    private func sendAndRead(_ spoken: String? = nil) {
+        guard let onVoiceSend, observer == nil, scenePhase == .active, voiceExpanded,
+              speechRecognizer.phase == .idle, !isOptimizing,
+              !live || (!muted && !paused && message.isEmpty && onVoiceCancel != nil) else {
+            if live { admissionFailed = true }
+            return
+        }
+        let draft = spoken ?? message
+        guard !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            if live { paused = true }
+            return
+        }
+        let events = HanlinConversationTurnEvents(isLive: live, onPartial: { group, text in
+            turns.reply(group, text: text, final: false)
+        }) { event in
             switch event {
             case .admitted(let groupID):
                 pendingGroup = groupID
@@ -68,30 +94,163 @@ struct VoiceInputView: View {
                 turnFailed = false
                 original = ""
                 optimized = false
-                transcript = [.init(id: "user", speaker: .user, text: draft, isFinal: true)]
+                turns.admit(groupID, text: draft)
             case .finished(let groupID, let outcome):
                 guard pendingGroup == groupID else { return }
                 pendingGroup = nil
                 guard scenePhase == .active, voiceExpanded else { return }
                 switch outcome {
                 case .completed(let text):
-                    transcript.append(.init(id: "agent", speaker: .agent, text: text, isFinal: true))
+                    turns.reply(groupID, text: text, final: true)
                     reader.setContextIfNeeded(modelContext)
                     reader.updateSelectedModel()
+                    awaitingAudio = live
                     reader.speak(text: text)
                 case .cancelled:
                     leaveTurn()
+                    if live { paused = true }
                 case .failed:
+                    turns.reply(groupID, text: "", final: true)
                     turnFailed = true
                 }
             }
         }
+        observer = events
         onVoiceSend(draft, events)
-        if events.admittedGroupID != nil {
-            observer = events
-        } else {
+        if events.admittedGroupID == nil {
             events.invalidate()
+            observer = nil
             admissionFailed = true
+        }
+    }
+
+    private func listen(retry: Bool = false) {
+        guard live, scenePhase == .active, voiceExpanded, !muted, pendingGroup == nil,
+              !speechRecognizer.isRecording, reader.playbackState == .idle else { return }
+        guard message.isEmpty, onVoiceSend != nil, onVoiceCancel != nil else {
+            admissionFailed = true
+            return
+        }
+        paused = false
+        admissionFailed = false
+        turnFailed = false
+        retrying = retry
+        speechRecognizer.viewDidAppear(live: true) { text in
+            guard voiceExpanded, !paused, !muted else { return }
+            sendAndRead(text)
+        }
+    }
+
+    private func stopLive() {
+        paused = true
+        awaitingAudio = false
+        speechRecognizer.viewDidDisappear()
+        leaveTurn(cancel: true)
+        turns = .init()
+    }
+
+    private func interruptLive() {
+        awaitingAudio = false
+        observer?.invalidate()
+        observer = nil
+        if let group = pendingGroup {
+            pendingGroup = nil
+            turns.reply(group, text: "", final: true)
+            onVoiceCancel?(group)
+        }
+        reader.stopSpeech()
+        if !muted {
+            if onVoiceSend != nil { listen() }
+            else { paused = true }
+        }
+    }
+
+    private var microphonePermission: HanlinVoicePermission {
+        switch speechRecognizer.permissionStatus {
+        case .notDetermined: .unknown
+        case .requesting: .requesting
+        case .authorized: .granted
+        case .denied: .denied
+        case .restricted: .restricted
+        }
+    }
+
+    private var liveConnection: HanlinVoiceConnection {
+        if admissionFailed || turnFailed || reader.playbackState == .failed { return .failed }
+        if paused { return .idle }
+        switch speechRecognizer.phase {
+        case .authorizing, .preparing: return retrying ? .reconnecting : .connecting
+        case .failed: return .failed
+        case .running: return .connected
+        case .idle:
+            if pendingGroup != nil || awaitingAudio || muted { return .connected }
+            return speechRecognizer.errorMessage == nil ? .idle : .failed
+        }
+    }
+
+    private var livePane: some View {
+        let recording = speechRecognizer.isRecording
+        let state = liveConnection
+        let activity: HanlinVoiceActivity = reader.isSpeaking ? .speaking :
+            (pendingGroup != nil || reader.isAsking ? .thinking : (recording ? .listening : .waiting))
+        let snapshot = HanlinVoiceSnapshot(connection: state, activity: activity,
+            permission: microphonePermission, isMuted: muted,
+            microphoneLevel: Double(speechRecognizer.audioLevel) * 35, speakerLevel: speakerLevel,
+            transcript: turns.displaying(recording ? speechRecognizer.recognizedText : ""),
+            errorMessage: speechRecognizer.errorMessage ?? (admissionFailed || turnFailed || reader.playbackState == .failed
+                ? voiceText("No spoken reply available") : nil))
+        let actions = HanlinVoiceActions(start: {
+            muted = false
+            observer?.invalidate()
+            observer = nil
+            reader.stopSpeech()
+            awaitingAudio = false
+            listen(retry: true)
+        }, toggleMute: {
+            muted.toggle()
+            if muted {
+                speechRecognizer.stopRecording()
+            } else if pendingGroup == nil && !awaitingAudio {
+                listen()
+            }
+        }, interrupt: interruptLive, end: {
+            stopLive()
+            voiceExpanded = false
+        }, openMicrophoneSettings: openSettings)
+        return VStack(spacing: 0) {
+            HanlinVoiceUI(snapshot: snapshot, actions: actions,
+                          size: verticalSize == .compact ? .compact : .full)
+            HStack {
+                if recording && !speechRecognizer.recognizedText.isEmpty {
+                    Button {
+                        speechRecognizer.stopRecording(commitTranscription: true)
+                    } label: {
+                        Image(systemName: "arrow.up.circle.fill").font(.title)
+                    }
+                    .accessibilityLabel(locale.language.languageCode?.identifier == "he" ? "שליחה" : "Send")
+                    .accessibilityIdentifier("hanlin-live-submit")
+                    .frame(minWidth: 44, minHeight: 44)
+                }
+                if reader.isSpeaking {
+                    VoiceOutputPicker().frame(width: 44, height: 44)
+                }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { note in
+            guard awaitingAudio,
+                  let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
+            // A system interruption is never consent to reopen the microphone.
+            paused = true
+            awaitingAudio = false
+            reader.stopSpeech()
+            observer = nil
+        }
+        .onChange(of: reader.playbackState) { _, state in
+            guard awaitingAudio, state == .idle || state == .failed else { return }
+            awaitingAudio = false
+            observer = nil
+            if state == .idle && !muted && !paused { listen() }
         }
     }
 
@@ -102,7 +261,7 @@ struct VoiceInputView: View {
         reader.stopSpeech()
         if cancel, let pendingGroup { onVoiceCancel?(pendingGroup) }
         pendingGroup = nil
-        transcript = []
+        turns = .init()
     }
 
     private var voiceTurn: some View {
@@ -111,9 +270,12 @@ struct VoiceInputView: View {
             (reader.playbackState == .speaking ? .speaking : .waiting)
         return VStack {
             HanlinVoiceUI(snapshot: .init(connection: failed ? .failed : .connected,
-                activity: activity, transcript: transcript,
+                activity: activity, speakerLevel: speakerLevel, transcript: turns.entries,
                 errorMessage: failed ? voiceText("No spoken reply available") : nil),
-                actions: .init(interrupt: { reader.stopSpeech() }, end: {
+                actions: .init(interrupt: {
+                    if pendingGroup != nil { leaveTurn(cancel: true) }
+                    else { reader.stopSpeech() }
+                }, end: {
                     leaveTurn(cancel: true)
                     voiceExpanded = false
                 }))
@@ -140,7 +302,18 @@ struct VoiceInputView: View {
         // Keep recording and playback lifetime attached to the sheet, even
         // when its content switches between dictation and an admitted turn.
         VStack(spacing: 0) {
-            if observer != nil { voiceTurn } else { dictation }
+            if live { livePane }
+            else if observer != nil { voiceTurn }
+            else { dictation }
+        }
+        .task(id: reader.playbackState) {
+            guard !Task.isCancelled else { return }
+            speakerLevel = 0
+            while reader.isSpeaking, !Task.isCancelled, let sample = reader.samplePlaybackLevel() {
+                speakerLevel = sample
+                do { try await Task.sleep(for: .milliseconds(50)) } catch { return }
+            }
+            if !Task.isCancelled { speakerLevel = 0 }
         }
         .alert(voiceText("Unable to open Settings"), isPresented: $settingsUnavailable) {
             Button(String(localized: "OK", bundle: HanlinLocalization.bundle, locale: locale), role: .cancel) {}
@@ -148,12 +321,14 @@ struct VoiceInputView: View {
             Text(voiceText("Open Settings, choose Apps, then Hanlin to review microphone and speech recognition permissions."))
         }
         .onAppear { [draft = $message, presentation = $voiceExpanded] in
+            if live { listen(); return }
             speechRecognizer.viewDidAppear { text in
                 guard presentation.wrappedValue else { return }
                 draft.wrappedValue += text
             }
         }
         .onDisappear {
+            if live { stopLive(); return }
             leaveTurn()
             speechRecognizer.viewDidDisappear()
         }
@@ -161,8 +336,13 @@ struct VoiceInputView: View {
             if newPhase == .active {
                 speechRecognizer.recheckPermissionsOnForeground()
             } else {
-                leaveTurn()
-                speechRecognizer.handleAppInactive()
+                if live {
+                    if newPhase == .inactive && microphonePermission == .requesting { return }
+                    stopLive()
+                } else {
+                    leaveTurn()
+                    speechRecognizer.handleAppInactive()
+                }
             }
         }
     }
@@ -382,7 +562,7 @@ struct VoiceInputView: View {
 
             if onVoiceSend != nil, speechRecognizer.phase == .idle,
                !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Button(voiceText("Send and read reply aloud"), action: sendAndRead)
+                Button(voiceText("Send and read reply aloud"), action: { sendAndRead() })
                     .buttonStyle(.borderedProminent)
                     .disabled(isOptimizing)
                     .accessibilityIdentifier("hanlin-voice-send-read")
@@ -728,7 +908,10 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
     }
 
     // MARK: - 视图与前后台生命周期
-    func viewDidAppear(onCommittedTranscription: (@MainActor (String) -> Void)? = nil) {
+    private var isLiveCapture = false
+
+    func viewDidAppear(live: Bool = false, onCommittedTranscription: (@MainActor (String) -> Void)? = nil) {
+        isLiveCapture = live
         self.onCommittedTranscription = onCommittedTranscription
         isVisible = true
         requestPermissionsAndStartIfAuthorized()
@@ -970,14 +1153,15 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
         let fileName = "recording-\(UUID().uuidString).caf"
         let fileURL = tempDir.appendingPathComponent(fileName)
         var audioFile: AVAudioFile? = nil
-        do {
-            audioFile = try AVAudioFile(forWriting: fileURL, settings: recordingFormat.settings)
-            self.tempRecordingURL = fileURL
-            self.recordedAudioURL = fileURL
-        } catch {
-            self.tempRecordingURL = nil
-            self.recordedAudioURL = nil
-            audioFile = nil
+        if !isLiveCapture {
+            do {
+                audioFile = try AVAudioFile(forWriting: fileURL, settings: recordingFormat.settings)
+                self.tempRecordingURL = fileURL
+                self.recordedAudioURL = fileURL
+            } catch {
+                self.tempRecordingURL = nil
+                self.recordedAudioURL = nil
+            }
         }
         self.audioFile = audioFile
 
@@ -1055,6 +1239,9 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
         if let text { recognizedText = text }
         if hasError || isFinal {
             stopRecording(commitTranscription: isFinal && !hasError)
+            if hasError && isLiveCapture {
+                errorMessage = String(localized: "语音识别服务暂不可用", bundle: HanlinLocalization.bundle)
+            }
         }
     }
 
@@ -1087,6 +1274,7 @@ final class SpeechRecognizer: NSObject, ObservableObject, SFSpeechRecognizerDele
         } else if case .preparing = phase {
             phase = .idle
         }
+        if isLiveCapture { recognizedText = "" }
         if !transcription.isEmpty { completion?(transcription) }
     }
 
@@ -1343,4 +1531,11 @@ internal final class AudioTapSink: @unchecked Sendable {
         }
         lock.unlock()
     }
+}
+
+
+// Let the system own available playback routes and the picker interaction.
+private struct VoiceOutputPicker: UIViewRepresentable {
+    func makeUIView(context: Context) -> AVRoutePickerView { AVRoutePickerView(frame: .zero) }
+    func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}
 }

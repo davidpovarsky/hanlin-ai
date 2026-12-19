@@ -154,3 +154,27 @@ struct HanlinConversationTurnEventsTests {
         #expect(repeatedTerminal == false)
     }
 }
+
+@MainActor
+struct HanlinLiveVoiceEventsTests {
+    @Test func onlyTheCurrentLiveGroupMayPublishVisiblePartials() {
+        let group = UUID()
+        var seen: [String] = []
+        let events = HanlinConversationTurnEvents(isLive: true, onPartial: { _, text in
+            seen.append(text)
+        }) { _ in }
+        events.update(groupID: group, visibleReply: "before")
+        events.admit(groupID: group)
+        events.update(groupID: UUID(), visibleReply: "foreign")
+        events.update(groupID: group, visibleReply: "visible")
+        events.finish(groupID: group, outcome: .cancelled)
+        events.update(groupID: group, visibleReply: "late")
+        let detached = HanlinConversationTurnEvents(isLive: true, onPartial: { _, text in
+            seen.append(text)
+        }) { _ in }
+        detached.admit(groupID: group)
+        detached.invalidate()
+        detached.update(groupID: group, visibleReply: "detached")
+        #expect(seen == ["visible"])
+    }
+}

@@ -195,7 +195,13 @@ final class HanlinConversationTurnEvents {
     private(set) var admittedGroupID: UUID?
     private var onEvent: (@MainActor (HanlinConversationTurnEvent) -> Void)?
 
-    init(onEvent: @escaping @MainActor (HanlinConversationTurnEvent) -> Void) {
+    let isLive: Bool
+    private var onPartial: (@MainActor (UUID, String) -> Void)?
+
+    init(isLive: Bool = false, onPartial: (@MainActor (UUID, String) -> Void)? = nil,
+         onEvent: @escaping @MainActor (HanlinConversationTurnEvent) -> Void) {
+        self.isLive = isLive
+        self.onPartial = onPartial
         self.onEvent = onEvent
     }
 
@@ -207,17 +213,25 @@ final class HanlinConversationTurnEvents {
         return true
     }
 
+    /// Display-only, from the admitted assistant row. Never use partials for TTS.
+    func update(groupID: UUID, visibleReply: String) {
+        guard isLive, admittedGroupID == groupID, onEvent != nil else { return }
+        onPartial?(groupID, visibleReply)
+    }
+
     @discardableResult
     func finish(groupID: UUID, outcome: HanlinConversationTurnOutcome) -> Bool {
         guard admittedGroupID == groupID, let onEvent else { return false }
         // Close before calling the host so reentrant or late work cannot emit twice.
         self.onEvent = nil
+        onPartial = nil
         onEvent(.finished(groupID: groupID, outcome: outcome))
         return true
     }
 
     /// Close observation without cancelling or otherwise altering the original turn.
     func invalidate() {
+        onPartial = nil
         onEvent = nil
     }
 }
