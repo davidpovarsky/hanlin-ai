@@ -52,6 +52,7 @@ struct ChatShimmerModifier: ViewModifier {
     let colors: [Color]?
     let startedAt: Date?
     let stoppedAt: Date?
+    let sweepDuration: Double?
 
     @State private var hasAppeared = false
 
@@ -65,7 +66,8 @@ struct ChatShimmerModifier: ViewModifier {
     @Environment(\.hanlinHostSurface) private var hostSurface
 
     init(isActive: Bool = true, colors: [Color]? = nil,
-         startedAt: Date? = nil, stoppedAt: Date? = nil) {
+         startedAt: Date? = nil, stoppedAt: Date? = nil, sweepDuration: Double? = nil) {
+        self.sweepDuration = sweepDuration
         self.isActive = isActive
         self.colors = colors
         self.startedAt = startedAt
@@ -85,7 +87,7 @@ struct ChatShimmerModifier: ViewModifier {
                             let width = geometry.size.width.isFinite ? max(0, geometry.size.width) : 0
                             let height = geometry.size.height.isFinite ? max(0, geometry.size.height) : 0
                             let beamWidth = width
-                            let duration = motion.shimmerDuration
+                            let duration = sweepDuration ?? motion.shimmerDuration
                             let seconds = max(0, (stoppedAt ?? timeline.date)
                                 .timeIntervalSince(startedAt ?? Date(timeIntervalSinceReferenceDate: 0)))
                             let progress = seconds.truncatingRemainder(dividingBy: duration) / duration
