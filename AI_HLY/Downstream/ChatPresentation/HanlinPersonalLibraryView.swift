@@ -14,20 +14,20 @@ struct HanlinConversationSelection: Identifiable {
 /// The same compact sidebar controls in narrow and wide workspaces.
 struct HanlinSidebarActions: View {
     let onOpenSettings: () -> Void
-    let onOpenVision: () -> Void
+    let onNewChat: () -> Void
     @Environment(\.locale) private var locale
     @ScaledMetric(relativeTo: .title2) private var symbolPointSize: CGFloat = 22
 
     var body: some View {
         HStack {
             HanlinNativeSidebarAction(
-                title: String(localized: "视觉", bundle: HanlinLocalization.bundle, locale: locale),
-                systemImage: "eye", symbolPointSize: symbolPointSize,
-                identifier: "hanlin-vision-tab", action: onOpenVision)
+                title: String(localized: "New chat", bundle: HanlinLocalization.bundle, locale: locale),
+                systemImage: "plus.bubble.fill", symbolPointSize: min(symbolPointSize, 36),
+                identifier: "hanlin-sidebar-new-chat", action: onNewChat, prominent: true)
             Spacer(minLength: 12)
             HanlinNativeSidebarAction(
                 title: String(localized: "Settings", bundle: HanlinLocalization.bundle, locale: locale),
-                systemImage: "gearshape", symbolPointSize: symbolPointSize,
+                systemImage: "person.crop.circle.fill", symbolPointSize: min(symbolPointSize + 6, 42),
                 identifier: "hanlin-settings-tab", action: onOpenSettings)
         }
         .padding(.horizontal, 16)
@@ -44,6 +44,7 @@ private struct HanlinNativeSidebarAction: UIViewRepresentable {
     let symbolPointSize: CGFloat
     let identifier: String
     let action: () -> Void
+    var prominent = false
 
     func makeCoordinator() -> Coordinator { Coordinator(action: action) }
 
@@ -66,11 +67,11 @@ private struct HanlinNativeSidebarAction: UIViewRepresentable {
         // A different symbol or Dynamic Type size needs a new configuration.
         if coordinator.configuredAppearance?.symbol != systemImage
             || coordinator.configuredAppearance?.size != symbolPointSize {
-            var configuration = UIButton.Configuration.glass()
+            var configuration = prominent ? UIButton.Configuration.prominentGlass() : UIButton.Configuration.glass()
             configuration.image = UIImage(
                 systemName: systemImage,
                 withConfiguration: UIImage.SymbolConfiguration(pointSize: symbolPointSize, weight: .regular))
-            configuration.baseForegroundColor = .label
+            if !prominent { configuration.baseForegroundColor = .label }
             configuration.cornerStyle = .capsule
             configuration.contentInsets = NSDirectionalEdgeInsets(top: 7, leading: 7, bottom: 7, trailing: 7)
             coordinator.configuredAppearance = (symbol: systemImage, size: symbolPointSize)

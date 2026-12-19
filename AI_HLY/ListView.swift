@@ -538,7 +538,7 @@ struct ListView: View {
                             .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                             .safeAreaInset(edge: .bottom, spacing: 0) {
                                 HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
-                                    onOpenVision: { navigateFromSidebar(perform: onOpenVision) })
+                                    onNewChat: addNewChat)
                             }
                             .toolbar { commonToolbar }
                     }
@@ -833,6 +833,12 @@ struct ListView: View {
 
     @ToolbarContentBuilder
     private var commonToolbar: some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            Button { navigateFromSidebar(perform: onOpenVision) } label: {
+                Label(hanlin: "视觉", systemImage: "eye")
+            }
+            .accessibilityIdentifier("hanlin-vision-tab")
+        }
         ToolbarItem(placement: .navigationBarTrailing) {
             Button {
                 addNewChat()

@@ -448,6 +448,12 @@ struct HanlinCompactChatWorkspace: View {
             .navigationTitle(Text("History", bundle: HanlinLocalization.bundle))
             .toolbar {
                 if showsHistory {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { navigate { onOpenVision() } } label: {
+                            Label(hanlin: "视觉", systemImage: "eye")
+                        }
+                        .accessibilityIdentifier("hanlin-vision-tab")
+                    }
                     ToolbarItem(placement: .cancellationAction) {
                         Button(hanlin: "Done") { showsHistory = false }
                             .accessibilityIdentifier("hanlin-history-done")
@@ -458,7 +464,15 @@ struct HanlinCompactChatWorkspace: View {
 
     private var historySidebarActions: some View {
         HanlinSidebarActions(onOpenSettings: { navigate { onOpenProfile() } },
-            onOpenVision: { navigate { onOpenVision() } })
+            onNewChat: {
+                guard isCompact, showsHistory else { return }
+                navigate {
+                    let record = try createChatForNavigation()
+                    guard let id = record.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
+                    showsHistory = false
+                    path = [.chat(id)]
+                }
+            })
             .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
             .accessibilityHidden(true, isEnabled: !showsHistory)
     }
