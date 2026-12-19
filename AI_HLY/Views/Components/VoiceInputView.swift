@@ -33,8 +33,8 @@ struct HanlinVoicePlacement: Equatable {
         self.row = row
     }
 
-    func showsVoiceOrb(session: UUID, registration: UUID, group: UUID?) -> Bool {
-        (mode == .sheet || mode == .minimizing) && self.group != nil && self.group == group
+    func showsVoiceOrb(session: UUID, registration: UUID) -> Bool {
+        (mode == .sheet || mode == .minimizing)
             && self.session == session && self.registration == registration
     }
 

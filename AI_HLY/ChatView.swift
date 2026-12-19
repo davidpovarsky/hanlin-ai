@@ -1670,8 +1670,7 @@ struct ChatView: View {
                 // A medium sheet can leave both the title and the original
                 // activity row visible. Keep their content, suppress only the Orb.
                 let voiceOrb = liveVoicePresentation?.placement.showsVoiceOrb(
-                    session: effectiveChatSessionID, registration: composerRegistrationToken,
-                    group: activeAgentRun?.groupID) == true
+                    session: effectiveChatSessionID, registration: composerRegistrationToken) == true
                 $0.thinking = voiceOrb ? .original : thinkingAnimation
                 $0.streaming = streamingAnimation
             }
