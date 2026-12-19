@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import SwiftUI
 import HanlinChatUI
 import HanlinHostContracts
@@ -220,6 +221,17 @@ private struct HanlinAppHistoryContent: View {
 }
 
 private struct HanlinSharedHistoryRow: View {
+    @Environment(\.modelContext) private var context
+
+    /// A published summary from another host must not inherit activity
+    /// from a local conversation whose UUID merely happens to match.
+    private var activity: HanlinConversationActivity {
+        let configuration = HanlinApplicationContextRegistry.configuration(for: context.container)
+        guard let namespace = try? configuration.namespace(conversationID: summary.conversationID, temporary: false),
+              summary.origin == namespace else { return .idle }
+        return HanlinConversationHistory.activity(for: summary.conversationID, in: context)
+    }
+
     let summary: HanlinSharedConversationSummary
     let applicationTitle: String
     @Environment(\.hanlinHostSurface) private var surface
@@ -232,6 +244,7 @@ private struct HanlinSharedHistoryRow: View {
                 .font(surface.font(for: .headline) ?? .headline)
                 .foregroundStyle(surface.foreground ?? .primary)
                 .lineLimit(2)
+                .hanlinConversationActivity(activity)
             HStack {
                 Text(applicationTitle)
                     .lineLimit(1)

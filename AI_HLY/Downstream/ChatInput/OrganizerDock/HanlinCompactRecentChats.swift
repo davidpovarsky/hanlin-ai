@@ -15,6 +15,7 @@ import HanlinChatUI
 
 @MainActor
 struct HanlinCompactRecentChats: View {
+    @Query(filter: #Predicate<AllModels> { $0.identity == "agent" }) private var agents: [AllModels]
     let chatRecords: [ChatRecords]
     let temporaryChatIDs: Set<UUID>
     let libraryZoom: Namespace.ID
@@ -109,7 +110,8 @@ struct HanlinCompactRecentChats: View {
                     Button {
                         onSelectConversation(record)
                     } label: {
-                        HanlinRecentConversationRow(record: record)
+                        HanlinRecentConversationRow(record: record,
+                            agentIcon: HanlinConversationHistory.agentIcon(for: record, models: agents))
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("hanlin-compact-recent-row-\(index)")
@@ -151,6 +153,7 @@ struct HanlinCompactRecentChats: View {
 
 struct HanlinRecentConversationRow: View {
     let record: ChatRecords
+    var agentIcon: String? = nil
 
     private var hasDraft: Bool { HanlinConversationHistory.hasSavedDraft(for: record) }
     private var draftLabel: String { String(localized: "Draft", bundle: HanlinLocalization.bundle) }
@@ -161,11 +164,15 @@ struct HanlinRecentConversationRow: View {
     }
 
     var body: some View {
+        let activity = HanlinConversationHistory.activity(for: record)
         HStack(spacing: 10) {
-            Image(systemName: record.icon ?? "bubble.left.circle.fill")
-                .font(HanlinTypography.fixed(size: 17, weight: .medium))
-                .foregroundStyle(Color.from(name: record.color ?? ".hlBlue"))
-                .frame(width: 24, height: 24)
+            if let agentIcon {
+                Image(systemName: agentIcon)
+                    .font(HanlinTypography.fixed(size: 17, weight: .medium))
+                    .foregroundStyle(Color.from(name: record.color ?? ".hlBlue"))
+                    .frame(width: 24, height: 24)
+                    .accessibilityHidden(true)
+            }
 
             Text(titleText)
                 .font(HanlinTypography.fixed(size: 17, weight: .regular))
@@ -185,6 +192,8 @@ struct HanlinRecentConversationRow: View {
                     )
                 )
 
+                .hanlinConversationActivity(activity)
+
             if record.isPinned {
                 Image(systemName: "pin.fill")
                     .font(HanlinTypography.fixed(size: 11, weight: .semibold))
@@ -197,7 +206,8 @@ struct HanlinRecentConversationRow: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityLabel(titleText)
-        .accessibilityValue(Text(verbatim: hasDraft ? draftLabel : ""))
+        .accessibilityValue(Text(verbatim: [hasDraft ? draftLabel : "", activity.accessibilityText]
+            .filter { !$0.isEmpty }.joined(separator: ", ")))
         .accessibilityIdentifier("hanlin-chat-row-\(record.name ?? "")")
     }
 }
