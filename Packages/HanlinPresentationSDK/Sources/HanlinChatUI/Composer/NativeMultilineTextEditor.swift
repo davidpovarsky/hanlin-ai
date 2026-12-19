@@ -119,6 +119,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     var usesAutomaticLineLimits = false
     var onPasteImage: ((UIImage) -> Void)?
     var onPasteFile: ((URL) -> Void)?
+    var onPasteFileData: ((Data, String) -> Void)?
     var onSendMessage: (() -> Void)?
     var onMentionTriggered: (() -> Void)?
     var onCapabilityQueryChange: ((HanlinComposerCapabilityQuery?) -> Void)?
@@ -144,6 +145,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
                 usesAutomaticLineLimits: Bool = false,
                 onPasteImage: ((UIImage) -> Void)? = nil,
                 onPasteFile: ((URL) -> Void)? = nil,
+                onPasteFileData: ((Data, String) -> Void)? = nil,
                 onSendMessage: (() -> Void)? = nil,
                 onMentionTriggered: (() -> Void)? = nil,
                 onFocusChange: ((Bool) -> Void)? = nil,
@@ -156,6 +158,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         self.minHeight = minHeight; self.maxHeight = maxHeight
         self.usesAutomaticLineLimits = usesAutomaticLineLimits
         self.onPasteImage = onPasteImage; self.onPasteFile = onPasteFile
+        self.onPasteFileData = onPasteFileData
         self.onSendMessage = onSendMessage; self.onMentionTriggered = onMentionTriggered
         self.onFocusChange = onFocusChange
         self.onLifecycleEvent = onLifecycleEvent
@@ -418,6 +421,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
 
         textView.onPasteImage = onPasteImage
         textView.onPasteFile = onPasteFile
+        textView.onPasteFileData = onPasteFileData
         textView.onSendMessage = onSendMessage
         textView.accessibilityIdentifier = "hanlin-chat-input"
         textView.isAccessibilityElement = true
@@ -443,6 +447,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         onLifecycleEvent?(uiView, .attached)
         uiView.onPasteImage = onPasteImage
         uiView.onPasteFile = onPasteFile
+        uiView.onPasteFileData = onPasteFileData
         uiView.onSendMessage = onSendMessage
 
         // Remember the latest font even while an IME owns marked text. A real
@@ -922,6 +927,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
 public final class MultilineInnerTextView: UITextView {
     var onPasteImage: ((UIImage) -> Void)?
     var onPasteFile: ((URL) -> Void)?
+    var onPasteFileData: ((Data, String) -> Void)?
     var onSendMessage: (() -> Void)?
     var onCompositionEnded: ((UITextView) -> Void)?
 
@@ -1058,6 +1064,11 @@ public final class MultilineInnerTextView: UITextView {
                 guard let data = value as? Data,
                       let ext = extMapping[uti] else { continue }
 
+                // A private host stages bytes directly inside its own session.
+                if let onPasteFileData {
+                    onPasteFileData(data, ext)
+                    return
+                }
                 let tmpURL = FileManager.default.temporaryDirectory
                     .appendingPathComponent("\(UUID().uuidString).\(ext)")
                 do {

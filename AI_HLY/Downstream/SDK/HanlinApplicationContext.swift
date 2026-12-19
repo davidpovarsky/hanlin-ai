@@ -449,6 +449,109 @@ final class HanlinTemporaryConversationOwner {
         return false
     }
 
+    /// Keep the reservation alive through the Inbox actor's last write,
+    /// even when dismissal revokes the source during a verified copy.
+    func preparePrivateDraft(batchID: UUID, availableFileSlots: Int) async throws -> HanlinSharedDraft {
+        let directory = try reserveAttachmentDirectory()
+        let copy = Task {
+            try await ChavrusaShareInbox.shared.prepareDraft(batchID: batchID,
+                availableFileSlots: availableFileSlots, privateDirectory: directory)
+        }
+        trackRetirement(Task { _ = await copy.result })
+        do {
+            let prepared = try await withTaskCancellationHandler {
+                try await copy.value
+            } onCancel: { copy.cancel() }
+            try Task.checkCancellation()
+            try requireCurrent()
+            guard try prepared.files.allSatisfy({ try ownsAttachment($0) }) else {
+                throw HanlinHostError.staleContext
+            }
+            return prepared
+        } catch {
+            if !isClosed { try discardUnadmittedAttachmentDirectory(directory) }
+            throw error
+        }
+    }
+
+    /// Picker and paste sources are borrowed. Never remove or move them.
+    func stageDocuments(_ sources: [URL]) throws -> [URL] {
+        guard !sources.isEmpty else { return [] }
+        let directory = try reserveAttachmentDirectory()
+        do {
+            return try sources.map { source in
+                try Task.checkCancellation()
+                guard source.isFileURL else { throw HanlinHostError.invalidArguments }
+                let access = source.startAccessingSecurityScopedResource()
+                defer { if access { source.stopAccessingSecurityScopedResource() } }
+                return try Self.copyDocument(source, into: directory)
+            }
+        } catch {
+            try discardUnadmittedAttachmentDirectory(directory)
+            throw error
+        }
+    }
+
+    func stagePaste(_ data: Data, extension suffix: String) throws -> URL {
+        guard !suffix.isEmpty, suffix.allSatisfy({ $0.isLetter || $0.isNumber }) else {
+            throw HanlinHostError.invalidArguments
+        }
+        let directory = try reserveAttachmentDirectory()
+        do {
+            let destination = directory.appendingPathComponent(UUID().uuidString).appendingPathExtension(suffix)
+            try data.write(to: destination, options: .withoutOverwriting)
+            return destination
+        } catch {
+            try discardUnadmittedAttachmentDirectory(directory)
+            throw error
+        }
+    }
+
+    private static func copyDocument(_ source: URL, into directory: URL) throws -> URL {
+        let manager = FileManager.default
+        let attributes = try manager.attributesOfItem(atPath: source.path)
+        guard attributes[.type] as? FileAttributeType == .typeRegular else { throw HanlinHostError.invalidArguments }
+        let folder = directory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: folder, withIntermediateDirectories: false)
+        let destination = folder.appendingPathComponent(source.lastPathComponent)
+        try manager.copyItem(at: source, to: destination)
+        let copied = try manager.attributesOfItem(atPath: destination.path)
+        guard copied[.type] as? FileAttributeType == .typeRegular else { throw HanlinHostError.invalidArguments }
+        return destination
+    }
+
+    /// Only explicit return to a regular unsent draft may promote session
+    /// copies. Files borrowed from that draft retain their original URLs.
+    func returnDocuments(_ documents: [URL], accept: ([URL]) -> Bool) throws -> Bool {
+        try requireCurrent()
+        let owned = try documents.map { try ownsAttachment($0) }
+        guard owned.contains(true) else { return accept(documents) }
+        let manager = FileManager.default
+        let support = try manager.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                      appropriateFor: nil, create: true)
+        let root = support.appendingPathComponent("SharedChatAttachments", isDirectory: true)
+        try manager.createDirectory(at: root, withIntermediateDirectories: true,
+                                    attributes: [.posixPermissions: 0o700])
+        guard try manager.attributesOfItem(atPath: root.path)[.type] as? FileAttributeType == .typeDirectory
+        else { throw HanlinHostError.staleContext }
+        let directory = root.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: directory, withIntermediateDirectories: false,
+                                    attributes: [.posixPermissions: 0o700])
+        let export = try OwnedAttachmentDirectory(url: directory)
+        do {
+            let urls = try zip(documents, owned).map { url, isOwned in
+                isOwned ? try Self.copyDocument(url, into: directory) : url
+            }
+            try requireCurrent()
+            if accept(urls) { return true }
+        } catch {
+            try export.removeIfOriginal()
+            throw error
+        }
+        try export.removeIfOriginal()
+        return false
+    }
+
     private struct OwnedAttachmentDirectory {
         let url: URL
         let fileNumber: UInt64
