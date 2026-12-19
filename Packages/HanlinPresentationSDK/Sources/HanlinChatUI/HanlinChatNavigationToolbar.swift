@@ -2,6 +2,31 @@
 import SwiftUI
 import HanlinLocalization
 
+/// The host admits an isolated draft or explicitly returns its unsent input.
+public struct HanlinPrivateModeButton: View {
+    private let isPrivate: Bool
+    private let action: @MainActor () -> Void
+
+    public init(isPrivate: Bool, action: @escaping @MainActor () -> Void) {
+        self.isPrivate = isPrivate
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            Label {
+                Text(" 临 时 对 话 模 式 ", bundle: HanlinLocalization.bundle)
+            } icon: {
+                Image(systemName: isPrivate ? "lock.fill" : "lock.open")
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .labelStyle(.iconOnly)
+        }
+        .accessibilityAddTraits(isPrivate ? .isSelected : [])
+        .accessibilityIdentifier("hanlin-temporary-chat-toggle")
+    }
+}
+
 /// Modular native toolbar. The host owns its destination, menus and principal
 /// content; the SDK never creates, clears or renames a conversation on its own.
 /// The system owns placement, glass grouping, RTL and overflow.

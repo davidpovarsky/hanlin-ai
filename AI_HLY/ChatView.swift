@@ -17,6 +17,108 @@ import UniformTypeIdentifiers
 import HanlinHostContracts
 import HanlinPlatformContracts
 
+/// Snapshot of the unsent input only. Never share a draft object with an
+/// observing persistent writer while the private composer is open.
+@MainActor
+struct HanlinPrivateInput {
+    let text: String
+    let capabilities: [HanlinCapabilityAttachment]
+    let images: [UIImage]
+    let documents: [URL]
+    let urls: [String]
+    let prompts: [PromptRepo]
+    let modelID: UUID?
+}
+
+@MainActor
+final class HanlinPrivateChatSession: Identifiable {
+    let id = UUID()
+    let application: HanlinApplicationContext
+    let owner: HanlinTemporaryConversationOwner
+    let state: HanlinDisplayedTurnState
+    let initial: HanlinPrivateInput
+    let restore: (HanlinPrivateInput) -> Bool
+    var started = false
+    private var closing = false
+
+    init(application: HanlinApplicationContext, input: HanlinPrivateInput,
+         restore: @escaping (HanlinPrivateInput) -> Bool) throws {
+        let id = try application.createTemporaryConversation(modelID: input.modelID)
+        let owner = try application.temporaryConversationOwner(id)
+        self.application = application
+        self.owner = owner
+        self.initial = input
+        self.restore = restore
+        state = HanlinDisplayedTurnState()
+        state.agentSessionOwner = owner.sessionOwner
+        state.richPresentation = owner.richPresentation
+        state.composerDraft.text = input.text
+        state.composerDraft.capabilityAttachments = input.capabilities
+    }
+
+    isolated deinit { close() }
+
+    func close() {
+        guard !closing else { return }
+        closing = true
+        let application = application, conversationID = owner.conversationID
+        Task { @MainActor in
+            do { try await application.closeTemporaryConversation(conversationID) }
+            catch { print("Temporary conversation cleanup failed: \\(type(of: error))") }
+        }
+    }
+}
+
+/// Both Home and an empty managed chat enter the original ChatView using
+/// the SDK's never-inserted owner. Regular history remains untouched.
+@MainActor
+struct HanlinPrivateChatEntry: View {
+    @Environment(\.modelContext) private var context
+    @State private var session: HanlinPrivateChatSession?
+    @State private var failure: String?
+    let capture: () -> HanlinPrivateInput?
+    let restore: (HanlinPrivateInput) -> Bool
+
+    init(capture: @escaping () -> HanlinPrivateInput?, restore: @escaping (HanlinPrivateInput) -> Bool) {
+        self.capture = capture
+        self.restore = restore
+    }
+
+    private func close() {
+        session?.close()
+        session = nil
+    }
+
+    var body: some View {
+        HanlinPrivateModeButton(isPrivate: false) {
+            guard session == nil, let input = capture(),
+                  let application = HanlinApplicationContextRegistry.context(for: context.container) else { return }
+            do { session = try HanlinPrivateChatSession(application: application, input: input, restore: restore) }
+            catch { failure = error.localizedDescription }
+        }
+        .fullScreenCover(item: Binding(get: { session }, set: { if $0 == nil { close() } })) { privateChat in
+            NavigationStack {
+                ChatView(chatRecord: privateChat.owner.record, executionSceneID: privateChat.owner.sceneID,
+                    privateChat: privateChat)
+                    .environment(\.hanlinExternalCompactComposerHost, false)
+                    .environment(\.hanlinComposerSessionBridge, nil)
+                    .environment(\.hanlinStartNewConversation, { close() })
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button { close() } label: {
+                                Label(hanlin: "Close", systemImage: "xmark")
+                            }
+                        }
+                    }
+            }
+        }
+        .alert(Text("Conversation unavailable", bundle: HanlinLocalization.bundle),
+               isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
+            Button(hanlin: "OK") { failure = nil }
+        } message: { Text(failure ?? "") }
+    }
+}
+
 /// Reference state belongs to the original conversation lifetime. Reopening an
 /// active route projects its existing rows and Stop target without a new request.
 @MainActor @Observable
@@ -48,6 +150,7 @@ struct ChatView: View {
     var surface: HanlinConversationSurface = .full
     var externalComposerBottomInset: CGFloat? = nil
     var availableComposerWorkspaceSize: CGSize? = nil
+    private let privateChat: HanlinPrivateChatSession?
     private let executionSceneID: UUID?
     private let conversationLifetime: HanlinConversationLifetime?
     @State private var turnState: HanlinDisplayedTurnState
@@ -71,8 +174,16 @@ struct ChatView: View {
     init(chatRecord: ChatRecords, surface: HanlinConversationSurface = .full,
          externalComposerBottomInset: CGFloat? = nil, availableComposerWorkspaceSize: CGSize? = nil,
          matchedMessageID: UUID? = nil, executionSceneID: UUID?,
-         lifetime: HanlinConversationLifetime? = nil) {
+         lifetime: HanlinConversationLifetime? = nil, privateChat: HanlinPrivateChatSession? = nil) {
+        self.privateChat = privateChat
         self.chatRecord = chatRecord
+        if let privateChat {
+            _TemporaryRecord = State(initialValue: true)
+            _selectedImages = State(initialValue: privateChat.initial.images)
+            _selectedDocumentURLs = State(initialValue: privateChat.initial.documents)
+            _selectedURLs = State(initialValue: privateChat.initial.urls)
+            _selectedPrompts = State(initialValue: privateChat.initial.prompts)
+        }
         self.surface = surface
         self.externalComposerBottomInset = externalComposerBottomInset
         self.availableComposerWorkspaceSize = availableComposerWorkspaceSize
@@ -80,7 +191,7 @@ struct ChatView: View {
         self.executionSceneID = executionSceneID
         self.conversationLifetime = lifetime
         let retainedState = lifetime?.allowsWorkspaceContinuation == true ? lifetime?.turnState : nil
-        _turnState = State(initialValue: retainedState ?? HanlinDisplayedTurnState())
+        _turnState = State(initialValue: privateChat?.state ?? retainedState ?? HanlinDisplayedTurnState())
         _sessionScopeID = State(initialValue: executionSceneID ?? UUID())
         _executionSceneAdmission = State(initialValue: executionSceneID == nil ? .legacy : .provided)
     }
@@ -162,6 +273,11 @@ struct ChatView: View {
 
     private var admitsCurrentExecutionScene: Bool {
         guard retainsOriginalExecutionScene else { return false }
+        if let privateChat {
+            guard privateChat.owner.record === chatRecord, privateChat.owner.context === context,
+                  privateChat.owner.sceneID == sessionScopeID, TemporaryRecord,
+                  (try? privateChat.owner.requireCurrent()) != nil else { return false }
+        }
         guard let conversationLifetime else { return true }
         guard conversationLifetime.admits(owner: agentSessionOwner, sourceID: sessionScopeID) else { return false }
         do { try conversationLifetime.validateMountedSource(); return true }
@@ -515,7 +631,7 @@ struct ChatView: View {
         // 同步参数设置
         // Reappearance must not overwrite an unsaved or failed original draft,
         // including an intentionally empty draft. Only this mount hydrates once.
-        if draftWriter == nil {
+        if draftWriter == nil, privateChat == nil {
             message = chatRecord.input ?? ""
             if !TemporaryRecord, chatRecord.modelContext === context {
                 let saved = HanlinDraftPersistence.savedAttachments(for: chatRecord)
@@ -1202,7 +1318,7 @@ struct ChatView: View {
             if admitsCurrentExecutionScene {
                 renewComposerRegistration()
                 handleOnAppear()
-                prepareDraftPersistence()
+                if privateChat == nil { prepareDraftPersistence() }
                 // Inline and external composers share the mounted chat's send endpoint.
                 // Imported first turns must also dispatch in the wide iPad layout.
                 sessionBridge?.register(endpoint: makeExternalComposerEndpoint())
@@ -1326,7 +1442,7 @@ struct ChatView: View {
                     .accessibilityLabel(Text("Hanlin", bundle: HanlinLocalization.bundle))
             }
             // Temporary mode remains clearly visible even with a brand/Orb
-            // principal. The toggle itself belongs exclusively to More.
+            // principal, including after the first private turn.
             if TemporaryRecord {
                 Image(systemName: "exclamationmark.bubble.fill")
                     .font(.caption)
@@ -1345,14 +1461,6 @@ struct ChatView: View {
         }
         .disabled(!admitsCurrentExecutionScene || TemporaryRecord)
         .accessibilityIdentifier("hanlin-rename-conversation")
-        Button {
-            TemporaryRecord.toggle()
-        } label: {
-            Label(hanlin: " 临 时 对 话 模 式 ", systemImage: TemporaryRecord ? "checkmark.bubble.fill" : "bubble.left")
-        }
-        .accessibilityIdentifier("hanlin-temporary-chat-toggle")
-        .accessibilityValue(TemporaryRecord ? "on" : "off")
-
         Picker(selection: $thinkingAnimation) {
             Text("Original thinking", bundle: HanlinLocalization.bundle).tag(HanlinThinkingAnimation.original)
             Text("Dot Orb in chat", bundle: HanlinLocalization.bundle).tag(HanlinThinkingAnimation.dotOrb)
@@ -1481,11 +1589,60 @@ struct ChatView: View {
         }
     }
 
+    private var canChoosePrivateMode: Bool {
+        !isResponding && activeTurnProjection == nil && !agentSessionOwner.inlineToolIsRunning &&
+            privateChat?.started != true && chatTemps.isEmpty && (chatRecord.messages ?? []).isEmpty &&
+            chatRecord.revisionArchiveData == nil && composerDraft.quoteSnapshot.isEmpty
+    }
+
+    private var privateInput: HanlinPrivateInput {
+        HanlinPrivateInput(text: message, capabilities: composerDraft.capabilitySnapshot,
+            images: selectedImages, documents: selectedDocumentURLs, urls: selectedURLs,
+            prompts: selectedPrompts, modelID: chatRecord.selectedModelID)
+    }
+
+    @ViewBuilder private var privateEntry: some View {
+        if let privateChat {
+            HanlinPrivateModeButton(isPrivate: true) {
+                guard canChoosePrivateMode, admitsCurrentExecutionScene else { return }
+                guard privateChat.restore(privateInput) else {
+                    inputPreparationError = executionSceneUnavailableMessage
+                    return
+                }
+                startNewConversation?()
+            }
+        } else {
+            HanlinPrivateChatEntry(capture: {
+                guard canChoosePrivateMode, admitsCurrentExecutionScene, ownsCurrentMutationOrigin,
+                      !TemporaryRecord else { return nil }
+                return privateInput
+            }, restore: { input in
+                guard canChoosePrivateMode, admitsCurrentExecutionScene, ownsCurrentMutationOrigin,
+                      !TemporaryRecord else { return false }
+                message = input.text
+                composerDraft.capabilityAttachments = input.capabilities
+                selectedImages = input.images
+                selectedDocumentURLs = input.documents
+                selectedURLs = input.urls
+                selectedPrompts = input.prompts
+                if let id = input.modelID, let index = modelTemp.firstIndex(where: { $0.id == id }) {
+                    selectModel(at: index)
+                }
+                return true
+            })
+        }
+    }
+
     private var navigationWorkspace: some View {
         lifecycleWorkspace
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                HanlinChatNavigationToolbar(onNewChat: startNewConversation,
+                if canChoosePrivateMode, startNewConversation != nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        privateEntry.disabled(!admitsCurrentExecutionScene || sessionBridge?.navigationPreparationID != nil)
+                    }
+                }
+                HanlinChatNavigationToolbar(onNewChat: canChoosePrivateMode ? nil : startNewConversation,
                     newChatEnabled: admitsCurrentExecutionScene && sessionBridge?.navigationPreparationID == nil) {
                     conversationToolbarTitle
                 } actions: {
@@ -2674,7 +2831,7 @@ struct ChatView: View {
     /// Observe selection as well as disappearance because Library can choose a
     /// different conversation while this original view is already covered.
     private func discardTemporaryConversationIfUnselected() {
-        guard TemporaryRecord, sessionBridge?.isTransitioningLayoutMode != true else { return }
+        guard privateChat == nil, TemporaryRecord, sessionBridge?.isTransitioningLayoutMode != true else { return }
         if let sessionBridge, sessionBridge.expectedActiveSessionID == effectiveChatSessionID { return }
         if discardedTemporarySessionID == effectiveChatSessionID {
             // unregister may have taken its final snapshot after the route
@@ -2858,7 +3015,7 @@ struct ChatView: View {
 
     private func openHistory() {
         // Explicit terminal retirement owns its final throwing flush.
-        guard conversationLifetime?.isInvalidated != true, !chatRecord.isDeleted else { return }
+        guard privateChat == nil, conversationLifetime?.isInvalidated != true, !chatRecord.isDeleted else { return }
         do {
             guard let draftWriter else { throw HanlinHostError.staleContext }
             _ = try draftWriter.flushLatest(draft: composerDraft, record: chatRecord, context: context,
@@ -3142,6 +3299,12 @@ struct ChatView: View {
                     temporary: originalTemporary,
                     clearCapabilityDraft: !ifObservingMode && !isRetry && continuationText == nil && nativeInteraction == nil,
                     quoteWriter: draftWriter, scope: turnWriteScope)
+                if let privateChat {
+                    if let userMessage { try privateChat.owner.admit(userMessage) }
+                    try privateChat.owner.admit(assistantPlaceholder)
+                    try privateChat.owner.replaceProjection(chatTemps)
+                    privateChat.started = true
+                }
             }
         } catch {
             turnLease.release()
@@ -3208,7 +3371,7 @@ struct ChatView: View {
         
         let turnProjection = HanlinConversationStreamProjection(record: originalRecord, context: originalContext,
             messages: chatTemps, assistant: assistantPlaceholder, coordinator: agentCoordinator, lease: turnLease,
-            legacyWriteScope: turnWriteScope)
+            legacyWriteScope: turnWriteScope, temporaryOwner: privateChat?.owner)
         activeTurnProjection = turnProjection
         if canDetach {
             turnLease.publish(container: originalContext.container, conversationID: originalConversationID,
@@ -3367,7 +3530,7 @@ struct ChatView: View {
                         if turnProjection.completionStatus == "completed", !turnLease.isRevoked, !Task.isCancelled {
                             // Release the primary model before background metadata, especially LOCAL.
                             turnLease.release()
-                            autoGenerateTitleIfNeeded(fallbackModelID: requestModelID)
+                            if !originalTemporary { autoGenerateTitleIfNeeded(fallbackModelID: requestModelID) }
                         }
                     }
 
@@ -3418,7 +3581,8 @@ struct ChatView: View {
                 voiceEvents.finish(groupID: thisGroupID, outcome: outcome)
             }
         }
-        if producer == nil { turnLease.revoke() }
+        if let producer { privateChat?.owner.trackRetirement(producer) }
+        else { turnLease.revoke() }
     }
 
     // 打断操作

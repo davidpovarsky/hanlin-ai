@@ -62,6 +62,33 @@ struct HanlinWorkspaceLayoutContinuityTests {
     enum Focus: Sendable { case home, composer }
 
     @Test(.timeLimit(.minutes(1)))
+    func privateToolbarDraftStaysDetachedUntilExplicitReturn() async throws {
+        let app = try #require(HanlinApplicationContextRegistry.soleContext())
+        let context = app.modelContainer.mainContext
+        let original = HanlinComposerDraft(text: "Original input")
+        let input = HanlinPrivateInput(text: original.text, capabilities: [], images: [],
+            documents: [], urls: [], prompts: [], modelID: nil)
+        let session = try HanlinPrivateChatSession(application: app, input: input, restore: { value in
+            original.text = value.text
+            return true
+        })
+        let owner = session.owner
+        let id = owner.conversationID
+        #expect(session.state.agentSessionOwner === owner.sessionOwner)
+        #expect(owner.record.modelContext == nil)
+        #expect(session.state.composerDraft.text == original.text)
+        session.state.composerDraft.text = "Private edit"
+        #expect(original.text == "Original input")
+        #expect(try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })).isEmpty)
+        let returned = HanlinPrivateInput(text: session.state.composerDraft.text, capabilities: [],
+            images: [], documents: [], urls: [], prompts: [], modelID: nil)
+        #expect(session.restore(returned))
+        #expect(original.text == "Private edit")
+        try await app.closeTemporaryConversation(id)
+        #expect(try context.fetch(FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })).isEmpty)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
     func threeWorkspaceTurnsRetainTheirOwnProjectionAndStopOnlyOne() async throws {
         let app = try #require(HanlinApplicationContextRegistry.soleContext())
         let context = app.modelContainer.mainContext

@@ -502,19 +502,34 @@ struct HanlinCompactChatWorkspace: View {
                                     .accessibilityLabel(Text("正在加载...", bundle: HanlinLocalization.bundle))
                             }
                         }
-                        ToolbarItem(placement: .navigationBarTrailing) {
-                            Button {
-                                guard isCompact else { return }
-                                navigate {
-                                    let created = try createChatForNavigation()
-                                    guard let id = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
-                                    path.append(.chat(id))
-                                }
-                            } label: {
-                                Label(hanlin: "New chat", systemImage: "square.and.pencil")
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        HanlinPrivateChatEntry(capture: {
+                            guard path.isEmpty, sessionBridge.expectedActiveSessionID == nil,
+                                  sessionBridge.navigationPreparationID == nil, !homeIsResponding,
+                                  sessionBridge.homeDraft.quoteSnapshot.isEmpty else { return nil }
+                            let index = sessionBridge.homeSelectedModelIndex
+                            return HanlinPrivateInput(text: sessionBridge.homeMessage,
+                                capabilities: sessionBridge.homeDraft.capabilitySnapshot,
+                                images: sessionBridge.homeSelectedImages,
+                                documents: sessionBridge.homeSelectedDocumentURLs,
+                                urls: sessionBridge.homeSelectedURLs, prompts: sessionBridge.homeSelectedPrompts,
+                                modelID: allModels.indices.contains(index) ? allModels[index].id : nil)
+                        }, restore: { input in
+                            guard path.isEmpty, sessionBridge.expectedActiveSessionID == nil,
+                                  sessionBridge.navigationPreparationID == nil, !homeIsResponding else { return false }
+                            sessionBridge.homeMessage = input.text
+                            sessionBridge.homeDraft.capabilityAttachments = input.capabilities
+                            sessionBridge.homeSelectedImages = input.images
+                            sessionBridge.homeSelectedDocumentURLs = input.documents
+                            sessionBridge.homeSelectedURLs = input.urls
+                            sessionBridge.homeSelectedPrompts = input.prompts
+                            if let id = input.modelID, let index = allModels.firstIndex(where: { $0.id == id }) {
+                                sessionBridge.homeSelectedModelIndex = index
                             }
-                            .accessibilityIdentifier("hanlin-new-chat-button")
-                        }
+                            return true
+                        })
+                        .disabled(loadHistoryMessages || sessionBridge.navigationPreparationID != nil)
                     }
                 }
                 .navigationDestination(for: HanlinCompactWorkspaceRoute.self) { route in
