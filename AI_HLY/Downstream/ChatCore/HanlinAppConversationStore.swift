@@ -243,6 +243,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
         if temporary && row.modelContext == nil {
             let replacement = ChatMessages(role: "information", text: replacementText,
                 reasoning: "", modelDisplayName: "ç³»ç»Ÿ", record: row)
+            row.revisionGraphData = nil
+            row.revisionArchiveData = nil
             row.messages = [replacement]
             row.infoDescription = replacementText
             transientRecord = cleared
@@ -262,6 +264,8 @@ final class HanlinAppConversationStore: HanlinConversationStore {
             let replacement = ChatMessages(role: "information", text: replacementText,
                 reasoning: "", modelDisplayName: "ç³»ç»Ÿ", record: row)
             context.insert(replacement)
+            row.revisionGraphData = nil
+            row.revisionArchiveData = nil
             row.messages = [replacement]
             row.infoDescription = replacementText
             if !temporary { row.agentSDKRecordData = bytes }

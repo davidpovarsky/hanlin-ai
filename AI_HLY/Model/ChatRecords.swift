@@ -23,6 +23,9 @@ public struct CanvasData: Codable, Hashable, Sendable {
 
 @Model
 class ChatRecords {
+    /// Nil on legacy records. The second field contains only inactive payloads.
+    var revisionGraphData: Data? = nil
+    @Attribute(.externalStorage) var revisionArchiveData: Data? = nil
     var capabilityDraftData: Data? = nil
     /// A new agent remains an editable draft on its original authoring conversation until explicitly saved.
     var agentCreationDraftData: Data? = nil
