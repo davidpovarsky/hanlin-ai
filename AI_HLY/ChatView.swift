@@ -2585,6 +2585,11 @@ struct ChatView: View {
             operationalState: operationalState,
             operationalDescription: operationalDescription,
             onFork: forkAction(for: msg),
+            revision: HanlinMessageRevisionControls.make(for: msg, record: chatRecord,
+                enabled: !isResponding && !agentSessionOwner.inlineToolIsRunning &&
+                    ownsCurrentMutationOrigin && admitsCurrentExecutionScene,
+                submit: { edit in handleMessageSending(ifObservingMode: false, revisionEdit: edit) },
+                select: selectRevision),
             onRetry: (msg.role == "assistant" || (msg.role == "error" && msg.forkDisplayOnly != true))
                 ? { retryRequest(for: msg) } : nil,
             onContinue: msg.role == "assistant" && msg.modelFinishReason == "length" ? {
@@ -2962,7 +2967,8 @@ struct ChatView: View {
     }
 
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil,
-                                      voiceEvents: HanlinConversationTurnEvents? = nil) {
+                                      voiceEvents: HanlinConversationTurnEvents? = nil,
+                                      revisionEdit: HanlinMessageRevisionEdit? = nil) {
         guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene else {
             inputPreparationError = executionSceneUnavailableMessage
@@ -3007,6 +3013,10 @@ struct ChatView: View {
         #else
         nativeInteraction = richInteraction
         #endif
+        if revisionEdit != nil {
+            guard !isResponding, !isRetry, !isObserving, !ifObservingMode, nativeInteraction == nil,
+                  continuationText == nil, voiceEvents == nil else { return }
+        }
         if nativeInteraction != nil { isRetry = false; isObserving = false; retryMessagesOverride = nil }
 
         let capabilityAttachments: [HanlinCapabilityAttachment]
@@ -3014,10 +3024,12 @@ struct ChatView: View {
         let capabilityData: Data?
         let quoteData: Data?
         do {
-            let capturedQuotes = nativeInteraction == nil && !ifObservingMode && continuationText == nil && !isRetry
+            let capturedQuotes = revisionEdit == nil && nativeInteraction == nil && !ifObservingMode && continuationText == nil && !isRetry
                 ? HanlinDraftPersistence.liveQuotes(composerDraft.quoteSnapshot, in: chatRecord) : []
             quoteData = capturedQuotes.isEmpty ? nil : try JSONEncoder().encode(capturedQuotes)
-            if nativeInteraction != nil || ifObservingMode || continuationText != nil {
+            if let revisionEdit {
+                capabilityAttachments = try revisionEdit.source.decodedCapabilityAttachments()
+            } else if nativeInteraction != nil || ifObservingMode || continuationText != nil {
                 capabilityAttachments = []
             } else if isRetry {
                 capabilityAttachments = try (retryMessagesOverride ?? chatTemps)
@@ -3054,8 +3066,21 @@ struct ChatView: View {
         
         // Prepare the existing original rows detached. Rejected admission must
         // leave the managed relationship, capability draft and visible list intact.
+        let revisionPlan: HanlinMessageRevisionPlan?
+        do {
+            revisionPlan = try revisionEdit.map {
+                try HanlinMessageRevisions.prepare($0, record: originalRecord, modelName: requestModelName,
+                    modelDisplayName: modelTemp[selectedModelIndex].displayName)
+            }
+        } catch {
+            turnLease.release()
+            inputPreparationError = error.localizedDescription
+            return
+        }
         var userMessage: ChatMessages?
-        if !ifObservingMode, !isRetry, !isObserving {
+        if let revisionPlan {
+            userMessage = revisionPlan.user
+        } else if !ifObservingMode, !isRetry, !isObserving {
             let row = ChatMessages(
                 role: "user",
                 text: continuationText ?? message,
@@ -3074,7 +3099,7 @@ struct ChatView: View {
             row.quoteAttachmentsData = quoteData
             userMessage = row
         }
-        let requestHistory = retryMessagesOverride ?? (chatTemps + [userMessage].compactMap { $0 })
+        let requestHistory = revisionPlan?.requestHistory ?? retryMessagesOverride ?? (chatTemps + [userMessage].compactMap { $0 })
         let messagesToSend = HanlinConversationStreamProjection.requestMessages(
             from: requestHistory, limit: maxMessagesNum, conversationID: originalConversationID)
 
@@ -3105,11 +3130,19 @@ struct ChatView: View {
                 guard userMessage != nil, draftWriter?.matches(draft: composerDraft, record: originalRecord, context: originalContext,
                     origin: draftPersistenceOrigin) == true else { throw HanlinHostError.staleContext }
             }
-            try ChatTurnStateOperations.stageSendingMessages(user: userMessage, assistant: assistantPlaceholder,
-                chatTemps: &chatTemps, record: originalRecord, context: originalContext,
-                temporary: originalTemporary,
-                clearCapabilityDraft: !ifObservingMode && !isRetry && continuationText == nil && nativeInteraction == nil,
-                quoteWriter: draftWriter, scope: turnWriteScope)
+            if let revisionPlan {
+                try HanlinMessageRevisions.commit(revisionPlan, assistant: assistantPlaceholder,
+                    record: originalRecord, context: originalContext, temporary: originalTemporary, scope: turnWriteScope)
+                chatTemps = revisionPlan.requestHistory + [assistantPlaceholder]
+                allMessages = chatTemps
+                loadedMessageCount = chatTemps.count
+            } else {
+                try ChatTurnStateOperations.stageSendingMessages(user: userMessage, assistant: assistantPlaceholder,
+                    chatTemps: &chatTemps, record: originalRecord, context: originalContext,
+                    temporary: originalTemporary,
+                    clearCapabilityDraft: !ifObservingMode && !isRetry && continuationText == nil && nativeInteraction == nil,
+                    quoteWriter: draftWriter, scope: turnWriteScope)
+            }
         } catch {
             turnLease.release()
             inputPreparationError = error.localizedDescription
@@ -3124,7 +3157,7 @@ struct ChatView: View {
         operationalState = ""
         operationalDescription = ""
         if !ifObservingMode {
-            if !isRetry && continuationText == nil {
+            if revisionPlan == nil && !isRetry && continuationText == nil {
                 message = ""
                 if nativeInteraction == nil {
                     composerDraft.clearCapabilities()
@@ -3255,8 +3288,9 @@ struct ChatView: View {
                         topP: topP,
                         maxTokens: maxTokens,
                         canvasData: chatRecord.canvas ?? CanvasData(),
-                        selectedURLs: nativeInteraction == nil ? selectedURLs : [],
-                        selectedPromptsContent: nativeInteraction == nil ? selectedPrompts.compactMap { $0.content } : [],
+                        selectedURLs: revisionPlan == nil && nativeInteraction == nil ? selectedURLs : [],
+                        selectedPromptsContent: revisionPlan.map { $0.user.promptUse?.map(\.content) ?? [] }
+                            ?? (nativeInteraction == nil ? selectedPrompts.compactMap { $0.content } : []),
                         systemMessage: useSystemMessage ? "Default" : systemMessage,
                         selectedImageSize: selectedImageSize,
                         imageReversePrompt: imageReversePrompt,
@@ -3466,6 +3500,21 @@ struct ChatView: View {
         for quote in quotes where !live.contains(quote.id) { composerDraft.removeQuote(id: quote.id) }
     }
 
+    private func selectRevision(_ target: HanlinMessageRevisionTarget) {
+        guard ownsCurrentMutationOrigin, admitsCurrentExecutionScene, !isResponding,
+              !agentSessionOwner.inlineToolIsRunning else { return }
+        do {
+            let rows = try HanlinMessageRevisions.select(target, record: chatRecord,
+                context: context, temporary: TemporaryRecord)
+            allMessages = rows
+            loadedMessageCount = rows.count
+            chatTemps = rows
+            discardUnavailableQuotes()
+        } catch {
+            inputPreparationError = error.localizedDescription
+        }
+    }
+
     private func retryRequest(for message: ChatMessages) {
         guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene else {
@@ -3479,6 +3528,11 @@ struct ChatView: View {
         // the displayed history. A later admission cannot revive this scope.
         let writeScope = HanlinApplicationLegacyWriteAuthority.capture(for: chatRecord, in: context)
         do {
+            if chatRecord.revisionArchiveData != nil {
+                let edit = try HanlinMessageRevisions.retry(message, record: chatRecord)
+                handleMessageSending(ifObservingMode: false, revisionEdit: edit)
+                return
+            }
             guard try ChatTurnStateOperations.cleanupTurnForRetry(
                 targetMessage: message, chatTemps: &chatTemps, record: chatRecord,
                 context: context, temporary: TemporaryRecord, scope: writeScope
