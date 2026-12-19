@@ -949,6 +949,33 @@ final class VoiceRecordingLifecycleTests: XCTestCase {
         XCTAssertEqual(recognizer.phase, .idle)
     }
 
+    func testLiveCaptureKeepsOnlyFinalTextAndRejectsPreviousGenerations() throws {
+        let fixture = VoiceSheetFixture(allowsSyntheticRecording: true)
+        fixture.microphonePermission.set(.granted)
+        let recognizer = fixture.recognizer
+        defer { recognizer.viewDidDisappear() }
+        var sent: [String] = []
+        recognizer.viewDidAppear(live: true) { sent.append($0) }
+        let first = recognizer.currentGeneration
+        XCTAssertTrue(recognizer.isRecording)
+        XCTAssertNil(recognizer.recordedAudioURL)
+        recognizer.receiveRecognitionUpdate("של", isFinal: false, hasError: false, generation: first)
+        XCTAssertTrue(sent.isEmpty)
+        XCTAssertEqual(recognizer.recognizedText, "של")
+        recognizer.receiveRecognitionUpdate("שלום", isFinal: true, hasError: false, generation: first)
+        XCTAssertEqual(sent, ["שלום"])
+        XCTAssertTrue(recognizer.recognizedText.isEmpty)
+        XCTAssertFalse(recognizer.testHasRecordingResources)
+        recognizer.viewDidAppear(live: true) { sent.append($0) }
+        XCTAssertNil(recognizer.recordedAudioURL)
+        recognizer.receiveRecognitionUpdate("stale", isFinal: true, hasError: false, generation: first)
+        XCTAssertTrue(recognizer.isRecording)
+        recognizer.receiveRecognitionUpdate("second", isFinal: true, hasError: false,
+                                            generation: recognizer.currentGeneration)
+        XCTAssertEqual(sent, ["שלום", "second"])
+        XCTAssertFalse(recognizer.audioSessionActivated)
+    }
+
     func testVR22_OwnRecordingCategoryChangeDoesNotStopMicrophone() throws {
         let category = SendableBox<AVAudioSession.Category>(.record)
         let deactivations = SendableBox<Int>(0)

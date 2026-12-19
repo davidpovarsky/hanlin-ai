@@ -195,29 +195,62 @@ final class HanlinConversationTurnEvents {
     private(set) var admittedGroupID: UUID?
     private var onEvent: (@MainActor (HanlinConversationTurnEvent) -> Void)?
 
-    init(onEvent: @escaping @MainActor (HanlinConversationTurnEvent) -> Void) {
+    let isLive: Bool
+    private var onPartial: (@MainActor (UUID, String) -> Void)?
+    private var revokeLiveLease: (@MainActor () -> Void)?
+    var onApprovalFocus: (@MainActor () -> Void)?
+
+    init(isLive: Bool = false, onPartial: (@MainActor (UUID, String) -> Void)? = nil,
+         onEvent: @escaping @MainActor (HanlinConversationTurnEvent) -> Void) {
+        self.isLive = isLive
+        self.onPartial = onPartial
         self.onEvent = onEvent
     }
 
     @discardableResult
-    func admit(groupID: UUID) -> Bool {
+    func admit(groupID: UUID, revoke: (@MainActor () -> Void)? = nil) -> Bool {
         guard admittedGroupID == nil, let onEvent else { return false }
         admittedGroupID = groupID
+        if isLive { revokeLiveLease = revoke }
         onEvent(.admitted(groupID: groupID))
         return true
+    }
+
+    /// End only the originally admitted live producer, even if its composer
+    /// has been replaced. Close callbacks before revocation can reenter.
+    func cancelLive(groupID: UUID) -> Bool {
+        guard isLive, admittedGroupID == groupID, let revokeLiveLease else { return false }
+        invalidate()
+        revokeLiveLease()
+        return true
+    }
+
+    func focusApproval(groupID: UUID) {
+        guard isLive, admittedGroupID == groupID, let onApprovalFocus else { return }
+        invalidate()
+        onApprovalFocus()
+    }
+
+    /// Display-only, from the admitted assistant row. Never use partials for TTS.
+    func update(groupID: UUID, visibleReply: String) {
+        guard isLive, admittedGroupID == groupID, onEvent != nil else { return }
+        onPartial?(groupID, visibleReply)
     }
 
     @discardableResult
     func finish(groupID: UUID, outcome: HanlinConversationTurnOutcome) -> Bool {
         guard admittedGroupID == groupID, let onEvent else { return false }
         // Close before calling the host so reentrant or late work cannot emit twice.
-        self.onEvent = nil
+        invalidate()
         onEvent(.finished(groupID: groupID, outcome: outcome))
         return true
     }
 
     /// Close observation without cancelling or otherwise altering the original turn.
     func invalidate() {
+        revokeLiveLease = nil
+        onApprovalFocus = nil
+        onPartial = nil
         onEvent = nil
     }
 }

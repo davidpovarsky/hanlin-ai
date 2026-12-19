@@ -811,7 +811,8 @@ struct ChatView: View {
             onVoiceSend: { draft, events in
                 guard ownsCurrentMutationOrigin, !loadHistoryMessages, !isResponding,
                       !isRetry, !isObserving, !isMultiSelectMode, currentInput.wrappedValue == nil,
-                      draft == message, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                      (events.isLive ? (message.isEmpty && selectedURLs.isEmpty) : draft == message),
+                      !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                       selectedImages.isEmpty, selectedDocumentURLs.isEmpty, selectedPrompts.isEmpty,
                       composerDraft.capabilitySnapshot.isEmpty, composerDraft.quotes.isEmpty else { return }
                 do { try requireCurrentRegistration() } catch { return }
@@ -820,7 +821,8 @@ struct ChatView: View {
                           live.registrationToken == registration, live.isReadyToSend,
                           !live.requiresInputCommit else { return }
                 }
-                handleMessageSending(ifObservingMode: false, voiceEvents: events)
+                handleMessageSending(ifObservingMode: false, voiceEvents: events,
+                                     liveTranscript: events.isLive ? draft : nil)
                 if events.admittedGroupID != nil, let live = bridge?.activeEndpoint,
                    live.registrationToken == registration, live.sessionID == conversationID {
                     bridge?.snapshotDraft(from: live)
@@ -3125,6 +3127,7 @@ struct ChatView: View {
 
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil,
                                       voiceEvents: HanlinConversationTurnEvents? = nil,
+                                      liveTranscript: String? = nil,
                                       revisionEdit: HanlinMessageRevisionEdit? = nil) {
         guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene else {
@@ -3240,7 +3243,7 @@ struct ChatView: View {
         } else if !ifObservingMode, !isRetry, !isObserving {
             let row = ChatMessages(
                 role: "user",
-                text: continuationText ?? message,
+                text: continuationText ?? liveTranscript ?? message,
                 images: continuationText == nil ? selectedImages : [],
                 reasoning: "",
                 documents: continuationText == nil ? selectedDocumentURLs.map { $0.absoluteString } : [],
@@ -3312,7 +3315,7 @@ struct ChatView: View {
             return
         }
 
-        voiceEvents?.admit(groupID: thisGroupID)
+        voiceEvents?.admit(groupID: thisGroupID, revoke: { [weak turnLease] in turnLease?.revoke() })
         // Admission completed before publishing the original composer/run state.
         // Keep the existing batched stream persistence; do not add a startup save.
         isFeedBack.toggle()
@@ -3353,7 +3356,8 @@ struct ChatView: View {
         activeAgentMessage = groupBeginMessage
         
         // 进行API请求
-        let canDetach = conversationLifetime?.allowsWorkspaceContinuation == true && !originalTemporary &&
+        let canDetach = voiceEvents?.isLive != true && conversationLifetime?.allowsWorkspaceContinuation == true &&
+            !originalTemporary &&
             originalRecord.id == originalConversationID && sessionBridge?.isTemporaryChat(originalConversationID) != true
         let originalDisplayedSource = HanlinWorkspaceLifetimeBinding(conversationLifetime,
             producerRunID: canDetach ? agentCoordinator.runID : nil)
@@ -3401,6 +3405,10 @@ struct ChatView: View {
                     chatTemps: chatTemps, record: originalRecord, context: originalContext,
                     temporary: originalTemporary, scope: turnWriteScope, commit: false)
                 activeAgentRun = agentCoordinator.run
+                if approval.disposition == .awaiting, originalOwner.pendingApprovalRowID == rowID,
+                   originalOwner.consent.pending?.activityID == approval.id {
+                    voiceEvents?.focusApproval(groupID: thisGroupID)
+                }
             } catch {
                 // Preserve the original nonthrowing Owner callback and retain its
                 // first writer failure on the same projection checked at completion.
@@ -3416,6 +3424,17 @@ struct ChatView: View {
         let producer = startOriginalDisplayedTask {
             defer { turnLease.release() }
             var voiceReply: String?
+            @MainActor
+            func visibleVoiceText(canonical: Bool) -> String? {
+                #if HANLIN_A2UI_POC
+                if canonical {
+                    return a2uiPresentation?.liveVoiceText(uiRunID: agentCoordinator.runID,
+                                                          rowID: groupBeginMessage.id)
+                }
+                #endif
+                guard turnProjection.assistantMessage.role == "assistant" else { return nil }
+                return turnProjection.assistantMessage.text
+            }
             var diagnostic: (status: String, error: (any Error)?)?
             @MainActor
             func consumeOriginalResponse() async {
@@ -3471,6 +3490,16 @@ struct ChatView: View {
                         #endif
                         turnProjection.messages = chatTemps
                         turnProjection.consume(data, hasCanonicalParts: canonical)
+                        // A detached producer may still own its write lease. Its
+                        // stream must never appear in another displayed session.
+                        if let voiceEvents, voiceEvents.isLive, !Task.isCancelled,
+                           activeAgentRun?.groupID == thisGroupID, admitsCurrentExecutionScene,
+                           observedMutationOrigin == originalOrigin, currentMutationOrigin == originalOrigin,
+                           sessionBridge == nil || sessionBridge?.expectedActiveSessionID == originalConversationID,
+                           turnProjection.completionStatus != "failed" {
+                            voiceEvents.update(groupID: thisGroupID,
+                                               visibleReply: visibleVoiceText(canonical: canonical) ?? "")
+                        }
                         activeAgentRun = agentCoordinator.run
                         #if HANLIN_A2UI_POC
                         a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
@@ -3508,7 +3537,7 @@ struct ChatView: View {
                             try turnProjection.finish(hasCanonicalParts: canonical, hasStructuredContent: structured)
                             if voiceEvents != nil, turnProjection.completionStatus == "completed",
                                agentCoordinator.run.status == .completed, !turnLease.isRevoked {
-                                voiceReply = turnProjection.assistantMessage.text
+                                voiceReply = visibleVoiceText(canonical: canonical)
                             }
                             if turnProjection.completionStatus == "completed", outPutFeedBackEnabled { isOutPut.toggle() }
                         } catch {

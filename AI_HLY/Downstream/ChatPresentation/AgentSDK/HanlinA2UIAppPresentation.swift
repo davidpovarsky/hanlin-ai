@@ -100,6 +100,7 @@ final class HanlinA2UIAppPresentation: HanlinAppAgentPresentationConsumer, Hanli
     }
 
     private var live: HanlinA2UIAgentPresentationAdapter?
+    private var voiceSourceInvalidated = false
     private var history: HanlinA2UIAgentPresentationAdapter?
     private var rows: [Row: BoundRow] = [:]
     @ObservationIgnored private var preparation: Preparation?
@@ -231,6 +232,7 @@ final class HanlinA2UIAppPresentation: HanlinAppAgentPresentationConsumer, Hanli
         pendingAction = nil
         preparation = nil
         self.session = session
+        voiceSourceInvalidated = false
         live = HanlinA2UIAgentPresentationAdapter(session: session) { [weak self] request, key in
             self?.enqueue(request, key: key)
         }
@@ -297,6 +299,7 @@ final class HanlinA2UIAppPresentation: HanlinAppAgentPresentationConsumer, Hanli
 
     func invalidated(_ original: HanlinHostSession) {
         guard live?.identity == original else { return }
+        voiceSourceInvalidated = true
         pendingAction = nil
         if preparation?.session == original { preparation = nil }
         for (key, origin) in toolRoutes where origin.session == original {
@@ -368,6 +371,16 @@ final class HanlinA2UIAppPresentation: HanlinAppAgentPresentationConsumer, Hanli
         historicalRows = visible
         rows = combined
         committed = true
+    }
+
+    /// Only the active registered model projection can supply voice text.
+    /// Its plainText joins markdown parts and omits surfaces and unavailable parts.
+    func liveVoiceText(uiRunID: UUID, rowID: UUID) -> String? {
+        guard !voiceSourceInvalidated,
+              let binding = rows[Row(rowID: rowID, uiRunID: uiRunID)]?.binding,
+              let live, live.identity == binding.session, session?.identity == binding.session else { return nil }
+        return live.source?.registeredProjection(runID: binding.canonicalRunID,
+                                                 messageID: binding.reference.messageID)?.plainText
     }
 
     func projection(uiRunID: UUID?, rowID: UUID, text: String) -> HanlinChatContentProjection? {

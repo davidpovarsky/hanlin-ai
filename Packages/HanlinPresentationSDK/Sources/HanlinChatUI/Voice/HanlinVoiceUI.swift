@@ -119,7 +119,7 @@ private struct HanlinVoiceContour: Shape {
 /// snapshot and commands from its existing session (Hanlin or CommunicationKit).
 @MainActor
 public struct HanlinVoiceUI: View {
-    public enum Size { case compact, full }
+    public enum Size { case compact, full, inChat }
     public let snapshot: HanlinVoiceSnapshot
     public let actions: HanlinVoiceActions
     public let size: Size
@@ -144,12 +144,14 @@ public struct HanlinVoiceUI: View {
 
     public var body: some View {
         ScrollView {
-            VStack(spacing: size == .compact ? 12 : 24) {
+            VStack(spacing: size != .full ? 12 : 24) {
                 VStack(spacing: 12) {
-                    HanlinVoiceOrb(phase: snapshot.phase, level: snapshot.visibleLevel, tint: tint)
-                        .frame(maxWidth: size == .compact ? 104 : 232)
+                    if size != .inChat {
+                        HanlinVoiceOrb(phase: snapshot.phase, level: snapshot.visibleLevel, tint: tint)
+                            .frame(maxWidth: size == .compact ? 104 : 232)
+                    }
                     Text(statusText)
-                        .font(size == .compact ? .headline : .title2.weight(.semibold))
+                        .font(size != .full ? .headline : .title2.weight(.semibold))
                         .accessibilityIdentifier("hanlin-voice-state")
                     if snapshot.connection == .connecting || snapshot.connection == .reconnecting {
                         ProgressView()
@@ -221,7 +223,7 @@ public struct HanlinVoiceUI: View {
                 }
             }
             .frame(maxWidth: 540)
-            .padding(size == .compact ? 12 : 24)
+            .padding(size != .full ? 12 : 24)
             .frame(maxWidth: .infinity)
         }
         .scrollIndicators(.hidden)
@@ -245,11 +247,11 @@ public struct HanlinVoiceUI: View {
             if let route = actions.chooseAudioRoute {
                 control(word("Audio", "שמע"), "speaker.wave.2", action: route)
             }
-            if snapshot.activity == .speaking, let interrupt = actions.interrupt {
+            if snapshot.activity == .speaking || snapshot.activity == .thinking, let interrupt = actions.interrupt {
                 control(word("Interrupt", "הפסקת דיבור"), "pause.fill", action: interrupt)
             }
         }
-        if snapshot.connection == .connecting || snapshot.connection == .connected || snapshot.connection == .reconnecting {
+        if snapshot.connection != .ended {
             if let end = actions.end {
                 control(word("End", "סיום"), "phone.down.fill", action: end, destructive: true)
                     .accessibilityIdentifier("hanlin-voice-end")

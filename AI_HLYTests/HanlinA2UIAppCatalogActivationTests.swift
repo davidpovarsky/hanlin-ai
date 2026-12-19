@@ -208,6 +208,9 @@ struct HanlinA2UIAppCatalogActivationTests {
                 "The actual provider request must contain the prepared configuration, not just an offered profile.")
         let live = try #require(presentation.projection(uiRunID: uiRun, rowID: message, text: "BeforeAfter"))
         try assertOriginalSurfaces(live, readOnly: false)
+        #expect(presentation.liveVoiceText(uiRunID: uiRun, rowID: message) == "BeforeAfter")
+        #expect(presentation.liveVoiceText(uiRunID: UUID(), rowID: message) == nil)
+        #expect(presentation.liveVoiceText(uiRunID: uiRun, rowID: UUID()) == nil)
         let originalBytes = try #require(conversation.agentSDKRecordData)
         let record = try JSONDecoder().decode(HanlinConversationRecord.self, from: originalBytes)
         let binding = try #require(owner.bindings.first)
@@ -216,10 +219,12 @@ struct HanlinA2UIAppCatalogActivationTests {
         try reader.replay(record, bindings: owner.bindings)
         let restored = try #require(reader.projection(uiRunID: uiRun, rowID: message, text: "BeforeAfter"))
         try assertOriginalSurfaces(restored, readOnly: true)
+        #expect(reader.liveVoiceText(uiRunID: uiRun, rowID: message) == nil)
         #expect(reader.pendingAction == nil)
         #expect(conversation.agentSDKRecordData == originalBytes && conversation.input == "Unsent activation draft")
         #expect(await log.systems.count == 1, "Replay must never call the provider.")
         await owner.invalidate()
+        #expect(presentation.liveVoiceText(uiRunID: uiRun, rowID: message) == nil)
     }
 
     @Test(.timeLimit(.minutes(1)))

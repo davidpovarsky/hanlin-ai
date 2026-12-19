@@ -154,3 +154,46 @@ struct HanlinConversationTurnEventsTests {
         #expect(repeatedTerminal == false)
     }
 }
+
+@MainActor
+struct HanlinLiveVoiceEventsTests {
+    @Test func leaseRevocationAndApprovalFocusAreMutuallyExclusive() {
+        var revoked = 0, focused = 0
+        let group = UUID()
+        for wantsFocus in [true, false] {
+            let events = HanlinConversationTurnEvents(isLive: true) { _ in }
+            events.onApprovalFocus = { focused += 1 }
+            events.admit(groupID: group, revoke: { revoked += 1 })
+            events.focusApproval(groupID: UUID())
+            #expect(!events.cancelLive(groupID: UUID()))
+            if wantsFocus { events.focusApproval(groupID: group) }
+            #expect(events.cancelLive(groupID: group) == !wantsFocus)
+            events.focusApproval(groupID: group)
+            #expect(!events.cancelLive(groupID: group))
+            #expect(!events.finish(groupID: group, outcome: .completed(text: "late")))
+        }
+        #expect(revoked == 1)
+        #expect(focused == 1)
+    }
+
+    @Test func onlyTheCurrentLiveGroupMayPublishVisiblePartials() {
+        let group = UUID()
+        var seen: [String] = []
+        let events = HanlinConversationTurnEvents(isLive: true, onPartial: { _, text in
+            seen.append(text)
+        }) { _ in }
+        events.update(groupID: group, visibleReply: "before")
+        events.admit(groupID: group)
+        events.update(groupID: UUID(), visibleReply: "foreign")
+        events.update(groupID: group, visibleReply: "visible")
+        events.finish(groupID: group, outcome: .cancelled)
+        events.update(groupID: group, visibleReply: "late")
+        let detached = HanlinConversationTurnEvents(isLive: true, onPartial: { _, text in
+            seen.append(text)
+        }) { _ in }
+        detached.admit(groupID: group)
+        detached.invalidate()
+        detached.update(groupID: group, visibleReply: "detached")
+        #expect(seen == ["visible"])
+    }
+}

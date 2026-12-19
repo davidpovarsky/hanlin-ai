@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import HanlinChatUI
 
@@ -54,5 +55,40 @@ struct HanlinVoiceStateTests {
         ]
         let snapshot = HanlinVoiceSnapshot(connection: .connected, transcript: entries)
         #expect(snapshot.transcript == entries)
+    }
+}
+
+struct HanlinLiveTranscriptTests {
+    @Test func twoTurnsReplacePartialsAndRejectLateReplies() {
+        var turns = HanlinVoiceTurnTranscript()
+        let first = UUID(), second = UUID()
+        let partial = turns.displaying("של")
+        #expect(turns.entries.isEmpty)
+        turns.admit(first, text: "שלום")
+        #expect(turns.entries.first?.id == partial.first?.id)
+        turns.admit(second, text: "duplicate")
+        turns.reply(second, text: "wrong", final: true)
+        turns.reply(first, text: "he", final: false)
+        turns.reply(first, text: "hell", final: false)
+        #expect(turns.entries.count == 2)
+        #expect(turns.entries.last?.isFinal == false)
+        turns.reply(first, text: "hello", final: true)
+        turns.admit(second, text: "again")
+        turns.reply(first, text: "late", final: false)
+        turns.reply(second, text: "yes", final: true)
+        #expect(turns.entries.map(\.text) == ["שלום", "hello", "again", "yes"])
+        #expect(Set(turns.entries.map(\.id)).count == 4)
+        #expect(turns.entries.allSatisfy { $0.isFinal })
+    }
+
+    @Test func interruptedReplyDoesNotLeakIntoNextTurn() {
+        var turns = HanlinVoiceTurnTranscript()
+        let group = UUID()
+        turns.admit(group, text: "one")
+        turns.reply(group, text: "unfinished", final: false)
+        turns.reply(group, text: "", final: true)
+        turns.reply(group, text: "stale", final: true)
+        #expect(turns.pending == nil)
+        #expect(turns.displaying("שניים").map(\.text) == ["one", "שניים"])
     }
 }

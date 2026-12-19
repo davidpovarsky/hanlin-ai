@@ -145,6 +145,13 @@ final class TextToSpeech: NSObject, ObservableObject {
         }
     }
 
+    // Only a native player has a meter. AVSpeechSynthesizer delegate
+    // events describe activity, never PCM amplitude.
+    func samplePlaybackLevel() -> Double? {
+        guard playbackState == .speaking else { return nil }
+        return (providerPlayer as? NativeProviderSpeechPlayer)?.sampleLevel()
+    }
+
     func stopSpeech() {
         finishSpeech(.idle)
     }
@@ -430,6 +437,18 @@ private final class NativeProviderSpeechPlayer: NSObject, ProviderSpeechPlayer, 
         self.onFinish = onFinish
         super.init()
         player.delegate = self
+    }
+
+    func sampleLevel() -> Double? {
+        guard player.isPlaying, player.numberOfChannels > 0 else { return nil }
+        player.isMeteringEnabled = true
+        player.updateMeters()
+        var power = 0.0
+        for channel in 0..<player.numberOfChannels {
+            let db = Double(player.averagePower(forChannel: channel))
+            if db.isFinite && db > -160 { power += pow(10, min(0, db) / 10) }
+        }
+        return sqrt(power / Double(player.numberOfChannels))
     }
 
     func play() -> Bool {
