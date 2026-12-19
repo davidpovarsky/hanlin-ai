@@ -10,6 +10,7 @@ public struct HanlinMessageImageAttachments: View {
     private let images: [UIImage]?
     private let isAssistant: Bool
     private let temporaryRecord: Bool
+    private let forkAction: HanlinMessageAction?
     private let onOpen: ((UIImage) -> Void)?
     private let copyImage: ((UIImage) -> Void)?
     private let saveImage: ((UIImage) -> Void)?
@@ -20,7 +21,9 @@ public struct HanlinMessageImageAttachments: View {
 
     public init(images: [UIImage], isAssistant: Bool = false, temporaryRecord: Bool = false,
                 onOpen: ((UIImage) -> Void)? = nil, copyImage: ((UIImage) -> Void)? = nil,
-                saveImage: ((UIImage) -> Void)? = nil, inlineMaxWidth: CGFloat? = nil, sendFrameKeys: [String] = [], sendFrameStore: HanlinSendFrameStore? = nil) {
+                saveImage: ((UIImage) -> Void)? = nil, inlineMaxWidth: CGFloat? = nil, sendFrameKeys: [String] = [], sendFrameStore: HanlinSendFrameStore? = nil,
+                forkAction: HanlinMessageAction? = nil) {
+        self.forkAction = forkAction
         self.images = images; self.isAssistant = isAssistant
         self.temporaryRecord = temporaryRecord; self.onOpen = onOpen
         self.copyImage = copyImage; self.saveImage = saveImage
@@ -46,6 +49,7 @@ public struct HanlinMessageImageAttachments: View {
                 title: String(localized: "保存图片", bundle: HanlinLocalization.bundle),
                 symbol: "square.and.arrow.down") { saveImage(image) })
         }
+        if !isAssistant, !temporaryRecord, let forkAction { actions.append(forkAction) }
         return actions
     }
 

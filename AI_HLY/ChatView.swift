@@ -62,6 +62,8 @@ struct ChatView: View {
     @State private var draftPersistenceActivation = UUID()
     @State private var capabilitySendError = ""
     @State private var showsCapabilitySendError = false
+    @Environment(\.openConversationFork) private var openConversationFork
+    @State private var pendingFork: Task<Void, Never>?
     @State private var persistenceFailure: (title: String, message: String)?
 
     // One owner for native edits, restored drafts and send clears. Keeping the
@@ -126,6 +128,16 @@ struct ChatView: View {
             bundle: HanlinLocalization.bundle)
     }
 
+    private func renewComposerRegistration(unregister: Bool = false) {
+        // A cover can unregister the composer while the selected lifetime stays
+        // mounted. Cancel its lock waiter before relinquishing this registration.
+        pendingFork?.cancel()
+        if unregister {
+            sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
+        }
+        composerRegistrationToken = UUID()
+    }
+
     private func retireChangedExecutionScene() {
         if case .retired = executionSceneAdmission { return }
         guard !retainsOriginalExecutionScene else { return }
@@ -138,7 +150,7 @@ struct ChatView: View {
         // Revoke retained input/Home callbacks before asking the original owner
         // to cancel. This is not a producer join or an admission of the new scope.
         executionSceneAdmission = .retired(homeInputID: homeInputID)
-        composerRegistrationToken = UUID()
+        renewComposerRegistration()
         if homeInputID == nil {
             if isResponding { handleCancellation() } else { agentSessionOwner.cancel() }
         }
@@ -1112,7 +1124,7 @@ struct ChatView: View {
             }
             bindDisplayedConversationLifetime()
             if admitsCurrentExecutionScene {
-                composerRegistrationToken = UUID()
+                renewComposerRegistration()
                 handleOnAppear()
                 prepareDraftPersistence()
                 // Inline and external composers share the mounted chat's send endpoint.
@@ -1121,7 +1133,7 @@ struct ChatView: View {
             } else {
                 if case .retired = executionSceneAdmission {
                     let previousRegistration = composerRegistrationToken
-                    composerRegistrationToken = UUID()
+                    renewComposerRegistration()
                     sessionBridge?.replaceOwnedUnavailableEndpoint(makeExternalComposerEndpoint(),
                         replacing: previousRegistration)
                 } else {
@@ -1177,6 +1189,7 @@ struct ChatView: View {
             }
         }
         .onChange(of: TemporaryRecord) { _, newValue in
+            pendingFork?.cancel()
             draftWriter?.invalidatePending()
             if isResponding { handleCancellation() }
             agentSessionOwner.cancel()
@@ -1206,9 +1219,7 @@ struct ChatView: View {
             if let sessionBridge, sessionBridge.expectedActiveSessionID != effectiveChatSessionID {
                 agentSessionOwner.cancel()
             }
-            sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
-            // Retire direct/SDK composer callbacks as well as bridge registrations.
-            composerRegistrationToken = UUID()
+            renewComposerRegistration(unregister: true)
             if horizontalSizeClass == .compact || isExternalCompactComposerHost {
                 NotificationCenter.default.post(name: .hideTabBar, object: false) // 显示 TabBar
             }
@@ -2262,6 +2273,63 @@ struct ChatView: View {
         return .object(["submitted": .bool(true)])
     }
 
+    private func forkAction(for row: ChatMessages) -> (() -> Void)? {
+        guard let lifetime = conversationLifetime, let openConversationFork,
+              let role = row.role, ["user", "assistant", "tool"].contains(role),
+              row.record === chatRecord, !row.isDeleted, !TemporaryRecord,
+              !lifetime.isInvalidated, lifetime.isBound,
+              let bridge = sessionBridge, !bridge.isTemporaryChat(lifetime.conversationID)
+        else { return nil }
+        let config = lifetime.context.configuration
+        guard case .hanlin = config.storage, config.legacyWriteAuthority == nil,
+              config.appIdentifier == "hanlin", config.accountIdentifier == "local-personal-library",
+              config.workspaceIdentifier == "swiftdata" else { return nil }
+
+        let sourceID = lifetime.conversationID
+        let messageID = row.id
+        let registration = composerRegistrationToken
+        let isCurrent: @MainActor () -> Bool = {
+            ownsCurrentMutationOrigin && admitsCurrentExecutionScene && !TemporaryRecord &&
+                chatRecord.id == sourceID && !bridge.isTemporaryChat(sourceID) &&
+                bridge.activeEndpoint?.registrationToken == registration &&
+                bridge.activeEndpoint?.ownsDisplayedLifetime?(lifetime) == true &&
+                !row.isDeleted && row.record === chatRecord && row.id == messageID && row.role == role
+        }
+        let reportFailure: @MainActor () -> Void = {
+            guard isCurrent() else { return }
+            persistenceFailure = (String(localized: "Branch into new chat", bundle: HanlinLocalization.bundle),
+                String(localized: "Conversation unavailable", bundle: HanlinLocalization.bundle))
+        }
+        return {
+            guard isCurrent(), pendingFork == nil, bridge.navigationPreparationID == nil,
+                  bridge.navigationFailure == nil else { return }
+            // Never reconstruct picker grants from transcript URLs.
+            let store = HanlinLocalConversationForkStore(lifetime: lifetime)
+            do {
+                let namespace = try config.namespace(conversationID: sourceID, temporary: false)
+                let request = HanlinConversationForkRequest(namespace: namespace, sourceID: sourceID,
+                    sourceRevision: try store.currentRevision(), messageID: messageID, requestID: UUID())
+                pendingFork = startOriginalDisplayedTask {
+                    defer {
+                        if !lifetime.isInvalidated { pendingFork = nil }
+                    }
+                    guard !Task.isCancelled, isCurrent() else { return }
+                    do {
+                        let receipt = try await store.forkConversation(request)
+                        guard !Task.isCancelled, isCurrent() else { return }
+                        let targetID = try request.replay(receipt, in: namespace)
+                        let target = try lifetime.context.record(targetID)
+                        guard isCurrent(), target.id == targetID, !target.isDeleted else {
+                            throw HanlinHostError.staleContext
+                        }
+                        try openConversationFork(lifetime, target, targetID)
+                    } catch { if !Task.isCancelled { reportFailure() } }
+                }
+                if pendingFork == nil { reportFailure() }
+            } catch { reportFailure() }
+        }
+    }
+
     // 创建聊天信息
     private func createChatBubble(for msg: ChatMessages) -> AnyView {
         // 是否是最后一条助手消息
@@ -2439,7 +2507,9 @@ struct ChatView: View {
             isResponding: isResponding,
             operationalState: operationalState,
             operationalDescription: operationalDescription,
-            onRetry: (msg.role == "assistant" || msg.role == "error") ? { retryRequest(for: msg) } : nil,
+            onFork: forkAction(for: msg),
+            onRetry: (msg.role == "assistant" || (msg.role == "error" && msg.forkDisplayOnly != true))
+                ? { retryRequest(for: msg) } : nil,
             onContinue: msg.role == "assistant" && msg.modelFinishReason == "length" ? {
                 guard !isResponding else { return }
                 handleMessageSending(ifObservingMode: false, continuationText: String(localized: "Continue from where the answer stopped. Preserve the previous answer and do not repeat completed actions or tool calls.", bundle: HanlinLocalization.bundle))
@@ -2575,7 +2645,8 @@ struct ChatView: View {
 
     /// This replaces the original Task at its call site; it starts no second
     /// producer. Registration and creation share one MainActor turn.
-    private func startOriginalDisplayedTask(_ operation: @escaping @MainActor () async -> Void) {
+    @discardableResult
+    private func startOriginalDisplayedTask(_ operation: @escaping @MainActor () async -> Void) -> Task<Void, Never>? {
         let lifetime = conversationLifetime
         let taskID = UUID()
         var registered = lifetime == nil
@@ -2594,8 +2665,10 @@ struct ChatView: View {
             } catch {
                 task.cancel()
                 lifetime.rememberWriteFailure(error)
+                return nil
             }
         }
+        return task
     }
 
     /// Capture the actual original writers before handleCancellation clears
@@ -2618,8 +2691,7 @@ struct ChatView: View {
         presentation.retireSnapshotCallbacks()
         invalidateChatImport()
         cancelSourceScroll()
-        sessionBridge?.unregister(sessionID: effectiveChatSessionID, token: composerRegistrationToken)
-        composerRegistrationToken = UUID()
+        renewComposerRegistration(unregister: true)
         handleCancellation()
         let producerTail = api?.retainedAgentProducerTail
 

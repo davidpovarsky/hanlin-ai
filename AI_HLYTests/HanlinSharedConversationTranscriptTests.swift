@@ -32,6 +32,79 @@ struct HanlinSharedConversationTranscriptTests {
         }
     }
 
+    @Test func forkDisplayRowsSurviveReopenAndExportButNeverEnterTheNextRequest() async throws {
+        typealias Store = HanlinLocalConversationForkStore
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        func open() throws -> ModelContainer {
+            let schema = Schema([ChatRecords.self, ChatMessages.self, HanlinLocalForkReceipt.self])
+            return try ModelContainer(for: schema, configurations: ModelConfiguration(
+                url: root.appending(path: "local.store"), cloudKitDatabase: .none))
+        }
+        let sourceID = UUID(), roles = ["user", "search", "error", "information", "assistant"]
+        let config = HanlinApplicationConfiguration.hanlin
+        let scope = try config.namespace(conversationID: sourceID, temporary: false)
+        let targetID: UUID
+        do {
+            let db = try open()
+            let source = ChatRecords(id: sourceID, name: "Original", type: "chat")
+            let rows = roles.enumerated().map { index, role in
+                ChatMessages(role: role, text: "ראיה " + role, searchEngine: role == "search" ? "provider-name" : nil,
+                    timestamp: Date(timeIntervalSince1970: Double(index + 1)))
+            }
+            rows[1].agentRunJSON = "never replay"
+            source.messages = rows
+            db.mainContext.insert(source)
+            try db.mainContext.save()
+            func fork(_ id: UUID, _ revision: UInt64) throws -> UUID {
+                let request = HanlinConversationForkRequest(namespace: scope, sourceID: sourceID,
+                    sourceRevision: revision, messageID: id, requestID: UUID())
+                return try Store.commit(request, in: db, configuration: config,
+                    readDocument: { _ in throw HanlinHostError.denied }, validate: {}).targetID
+            }
+            let initial = try Store.history(sourceID, in: db.mainContext).revision
+            for row in rows[1...3] {
+                do {
+                    _ = try fork(row.id, initial)
+                    Issue.record("A display row was selected as the fork boundary")
+                } catch HanlinConversationForkError.invalidUserMessage {}
+            }
+            for edit in 0..<2 {
+                let revision = try Store.history(sourceID, in: db.mainContext).revision
+                if edit == 0 { rows[1].searchEngine = "updated" } else { rows[1].text = "updated search" }
+                try db.mainContext.save()
+                do {
+                    _ = try fork(rows[4].id, revision)
+                    Issue.record("A display edit bypassed source revision validation")
+                } catch HanlinConversationForkError.staleSource {}
+            }
+            targetID = try fork(rows[4].id, Store.history(sourceID, in: db.mainContext).revision)
+            #expect(rows.allSatisfy { $0.forkDisplayOnly == nil })
+            #expect(HanlinConversationStreamProjection.requestMessages(from: rows, limit: 5).map(\.role) == roles)
+        }
+        let db = try open()
+        let target = try Store.history(targetID, in: db.mainContext)
+        #expect(target.rows.compactMap(\.role) == roles)
+        #expect(target.rows.map { $0.forkDisplayOnly == true } == [false, true, true, true, false])
+        #expect(target.rows[1].searchEngine == "updated" && target.rows[1].agentRunJSON == nil)
+        let input = HanlinConversationStreamProjection.requestMessages(from: target.rows, limit: 2)
+        #expect(input.map(\.role) == ["user", "assistant"])
+        var visible = target.rows
+        let retried = ChatTurnStateOperations.cleanupTurnForRetry(targetMessage: target.rows[2], chatTemps: &visible)
+        #expect(!retried && visible.count == roles.count)
+        let shared = root.appending(path: "shared")
+        let host = try Host(shared, space: targetID.uuidString)
+        let exported = try await HanlinLegacyConversationExporter.export(target.source, namespace: host.store.context.namespace)
+        _ = try await exported.importAndVerify(into: host.store)
+        let receiver = try Host(shared)
+        let page = try await receiver.installation.transcriptPage(conversationID: targetID, originApp: "hanlin")
+        #expect(page.rows.map { $0.snapshot.role } == roles)
+        #expect(page.rows.map { $0.snapshot.text } == target.rows.compactMap(\.text))
+        #expect(page.rows[1].snapshot.searchEngine == "updated")
+        #expect(page.rows.allSatisfy { $0.snapshot.agentRunJSON == nil && $0.message.executionReferences.isEmpty })
+    }
+
     @Test func actualSwiftDataExportProjectsDisplayAndRetainsOriginalContent() async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }

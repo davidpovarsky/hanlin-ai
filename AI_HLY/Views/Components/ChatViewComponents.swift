@@ -113,6 +113,7 @@ struct ChatBubbleView: View {
     let isResponding: Bool
     let operationalState: String
     let operationalDescription: String
+    let onFork: (() -> Void)?
     let onRetry: (() -> Void)?     // 重新请求回调
     let onContinue: (() -> Void)?
     let onDelete: (() -> Void)?    // 新增：删除回调
@@ -206,6 +207,7 @@ struct ChatBubbleView: View {
         isResponding: Bool,
         operationalState: String,
         operationalDescription: String,
+        onFork: (() -> Void)? = nil,
         onRetry: (() -> Void)?,
         onContinue: (() -> Void)? = nil,
         onDelete: (() -> Void)?
@@ -257,6 +259,7 @@ struct ChatBubbleView: View {
         self.isResponding = isResponding
         self.operationalState = operationalState
         self.operationalDescription = operationalDescription
+        self.onFork = onFork
         self.onRetry = onRetry
         self.onContinue = onContinue
         self.onDelete = onDelete
@@ -381,6 +384,14 @@ struct ChatBubbleView: View {
                 assistantMessageView()
                 Spacer()
             }
+        case "tool":
+            // Historical output is inert, including when copied into a branch.
+            informationMessageView()
+                .contextMenu {
+                    if let fork = originalMessageActions.forkAction {
+                        HanlinMessageActionMenu(actions: [fork])
+                    }
+                }
         case "information":
             informationMessageView()
         case "error":
@@ -1529,6 +1540,7 @@ struct ChatBubbleView: View {
               saveKnowledge: { createAndSaveKnowledgeRecord(with: text) },
               delete: onDelete == nil ? nil : { showDeleteConfirmation = true },
               retry: onRetry, continueResponse: onContinue)
+        actions.fork = onFork
         if role == "assistant", attachReplyQuote != nil {
             actions.quote = { quoteFullResponse() }
         }
@@ -1974,7 +1986,7 @@ struct ChatBubbleView: View {
     // MARK: - 信息型消息
     @ViewBuilder
     private func informationMessageView() -> some View {
-        Text(text)
+        Text(verbatim: role == "tool" && text.isEmpty ? toolContent : text)
             .font(HanlinTypography.caption)
             .foregroundColor(.secondary)
             .multilineTextAlignment(.center)
@@ -2022,6 +2034,12 @@ struct ChatBubbleView: View {
     private typealias ToggleButton = HanlinChatUI.HanlinActivityToggleButton
 
     @ViewBuilder
+    // When the text bubble owns the message menu, keep attachment menus unchanged.
+    private var attachmentForkAction: HanlinMessageAction? {
+        guard role == "user", text.isEmpty, !temporaryRecord, onFork != nil else { return nil }
+        return originalMessageActions.forkAction
+    }
+
     private func chatBubbleImage() -> some View {
         sharedImageAttachments(isAssistant: false)
     }
@@ -2036,7 +2054,8 @@ struct ChatBubbleView: View {
                 selectedImage = image
                 isImageViewerPresented = true
             }, copyImage: { UIPasteboard.general.image = $0 },
-            saveImage: { UIImageWriteToSavedPhotosAlbum($0, nil, nil, nil) })
+            saveImage: { UIImageWriteToSavedPhotosAlbum($0, nil, nil, nil) },
+            forkAction: attachmentForkAction)
             .sheet(isPresented: $isImageViewerPresented) {
                 if let image = selectedImage {
                     ImageViewer(image: image, isPresented: $isImageViewerPresented)
@@ -2087,7 +2106,8 @@ struct ChatBubbleView: View {
     
     @ViewBuilder
     private func chatBubbleDocument(for documents: [URL]?) -> some View {
-        HanlinMessageDocumentAttachments(documents: documents ?? [], temporaryRecord: temporaryRecord) {
+        HanlinMessageDocumentAttachments(documents: documents ?? [], temporaryRecord: temporaryRecord,
+            forkAction: attachmentForkAction) {
             showDocumentContent = true
         }
         .sheet(isPresented: $showDocumentContent) {

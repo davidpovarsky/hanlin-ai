@@ -570,7 +570,8 @@ final class HanlinConversationStreamProjection {
 
     static func requestMessages(from messages: [ChatMessages], limit: Int,
                                 conversationID: UUID? = nil) -> [RequestMessage] {
-        messages.suffix(limit < 0 ? 999 : limit).map { chat in
+        // Filter before truncation so an inert row cannot displace a live turn.
+        messages.filter { $0.forkDisplayOnly != true }.suffix(limit < 0 ? 999 : limit).map { chat in
             let baseText = HanlinComposerCapabilities.messageText(for: chat)
             let scope = conversationID ?? chat.record?.id
             let text = chat.role == "user" && scope != nil

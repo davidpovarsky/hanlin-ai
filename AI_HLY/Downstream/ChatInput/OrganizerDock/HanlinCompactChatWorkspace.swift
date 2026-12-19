@@ -68,6 +68,8 @@ enum HanlinCompactWorkspaceRoute: Hashable, Sendable {
 @MainActor
 struct HanlinCompactChatWorkspace: View {
     let chatRecords: [ChatRecords]
+    let displayedChat: HanlinWorkspaceChatMount?
+    let waitingChatID: UUID?
     let allModels: [AllModels]
     @Binding var path: [HanlinCompactWorkspaceRoute]
     @Binding var searchText: String
@@ -577,10 +579,14 @@ struct HanlinCompactChatWorkspace: View {
             }
 
         case .chat(let id):
-            if let record = chatRecords.first(where: { $0.id == id }) {
+            if waitingChatID == id {
+                ProgressView()
+            } else if let displayedChat, let record = chatRecords.first(where: { $0.id == id }),
+               displayedChat.record === record {
                 ChatViewWrapper(
                     chatRecord: record,
-                    matchedMessageID: matchedMessageIDByChat[id] ?? matchedSnippets[id]?.1
+                    matchedMessageID: matchedMessageIDByChat[id] ?? matchedSnippets[id]?.1,
+                    lifetime: displayedChat.lifetime
                 )
                 .environment(\.hanlinExternalCompactComposerHost, true)
                 .environment(\.hanlinExternalDockHeight, 0)
@@ -632,7 +638,7 @@ struct HanlinCompactChatWorkspace: View {
                         .frame(width: 0, height: 0)
                         .accessibilityHidden(true)
                 }
-                .id(id)
+                .id(ObjectIdentifier(displayedChat))
             } else {
                 ContentUnavailableView(
                     String(localized: "Conversation Not Found", bundle: HanlinLocalization.bundle),

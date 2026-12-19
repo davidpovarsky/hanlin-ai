@@ -5,6 +5,106 @@ import SwiftData
 import UIKit
 import HanlinHostContracts
 
+extension EnvironmentValues {
+    @Entry var openConversationFork: (@MainActor (HanlinConversationLifetime, ChatRecords, UUID) throws -> Void)? = nil
+}
+
+/// Owned by the selected route, independent of the detail's width or visibility.
+@MainActor
+final class HanlinWorkspaceChatMount {
+    let record: ChatRecords
+    let lifetime: HanlinConversationLifetime?
+    private var drain: Task<Void, any Error>?
+
+    init(record: ChatRecords, modelContext: ModelContext, sceneID: UUID?,
+         bridge: HanlinActiveComposerSessionBridge, history: HanlinSharedHistoryCoordinator?) throws {
+        guard let id = record.id, record.modelContext === modelContext, !record.isDeleted,
+              bridge.expectedActiveSessionID == id else { throw HanlinHostError.staleContext }
+        self.record = record
+        // Preserve the original unmanaged host. Never infer a different application or scene.
+        guard let sceneID, let context = HanlinApplicationContextRegistry.context(for: modelContext.container) else {
+            lifetime = nil
+            return
+        }
+        let validateRecord: @MainActor () throws -> Void = {
+            guard record.modelContext === modelContext, !record.isDeleted,
+                  record.id == id, history?.migratedConversationIDs.contains(id) != true,
+                  history?.isValid != false else { throw HanlinHostError.staleContext }
+        }
+        guard try context.record(id) === record else { throw HanlinHostError.staleContext }
+        lifetime = try HanlinConversationLifetime(context: context, conversationID: id,
+            executionSceneID: sceneID, validateFinalWriteAuthority: validateRecord,
+            validateSource: { [weak bridge] in
+                guard bridge?.expectedActiveSessionID == id else { throw HanlinHostError.staleContext }
+                try validateRecord()
+            })
+    }
+
+    // Close admission before navigation can unregister or cancel the original owner.
+    // The external join must not inherit a producer's task-local execution.
+    @discardableResult
+    func retire() -> Task<Void, any Error>? {
+        guard let lifetime else { return nil }
+        if let drain { return drain }
+        lifetime.invalidate()
+        let task = Task.detached {
+            do { try await lifetime.invalidateAndDrain() }
+            catch {
+                print("Workspace conversation drain failed: \(type(of: error))")
+                throw error
+            }
+        }
+        drain = task
+        return task
+    }
+
+    isolated deinit { retire() }
+}
+
+/// Only the original row must wait for its captured writer. A different chat
+/// can mount immediately while the previous lifetime finishes its terminal save.
+@MainActor @Observable
+final class HanlinWorkspaceChatSelection {
+    private(set) var current: HanlinWorkspaceChatMount?
+    private(set) var waiting: ChatRecords?
+    @ObservationIgnored private var drains: [ObjectIdentifier: Task<Void, any Error>] = [:]
+
+    func leave() {
+        waiting = nil
+        guard let mount = current else { return }
+        current = nil
+        guard let drain = mount.retire() else { return }
+        let key = ObjectIdentifier(mount.record)
+        drains[key] = drain
+        Task { @MainActor [weak self] in
+            _ = await drain.result
+            guard let self, drains[key] == drain else { return }
+            drains[key] = nil
+        }
+    }
+
+    func select(_ record: ChatRecords, modelContext: ModelContext, sceneID: UUID?,
+                bridge: HanlinActiveComposerSessionBridge, history: HanlinSharedHistoryCoordinator?) throws {
+        guard current == nil else { return }
+        if drains[ObjectIdentifier(record)] != nil {
+            if waiting !== record { waiting = record }
+            return
+        }
+        waiting = nil
+        current = try HanlinWorkspaceChatMount(record: record, modelContext: modelContext,
+            sceneID: sceneID, bridge: bridge, history: history)
+    }
+
+    func finishWaiting(for record: ChatRecords) async -> Bool {
+        let key = ObjectIdentifier(record)
+        if let drain = drains[key] {
+            _ = await drain.result
+            if drains[key] == drain { drains[key] = nil }
+        }
+        return !Task.isCancelled && waiting === record
+    }
+}
+
 struct ListView: View {
     @Binding var requestedSelection: HanlinConversationSelection?
     let onOpenProfile: () -> Void
@@ -58,6 +158,8 @@ struct ListView: View {
     @State private var editingColor: Color = .hanlinHLBlue
     @State private var editingTitle: String = "title"
     
+    @Environment(\.hanlinAIExecutionSceneID) private var executionSceneID
+    @State private var chatSelection = HanlinWorkspaceChatSelection()
     @State private var compactWorkspacePath: [HanlinCompactWorkspaceRoute] = []
     @State private var sessionBridge: HanlinActiveComposerSessionBridge
     @State private var navigationEpoch = UUID()
@@ -176,6 +278,9 @@ struct ListView: View {
     }
 
     private func setWorkspacePath(_ proposed: [HanlinCompactWorkspaceRoute]) {
+        if compactWorkspacePath.last != proposed.last {
+            chatSelection.leave()
+        }
         if compactWorkspacePath != proposed { compactWorkspacePath = proposed }
         // These are the existing sidebar projections, not a second router.
         // They never write back into the path from an onChange callback.
@@ -186,6 +291,7 @@ struct ListView: View {
             record = visibleLegacyChatRecords.first { $0.id == id }
                 ?? (selectedChatRecord?.id == id && selectedChatRecord?.modelContext === modelContext
                     && !migratedConversationIDs.contains(id) ? selectedChatRecord : nil)
+                ?? newlyCreatedWorkspaceRecord(id)
         } else { record = nil }
         if selectedChatRecord !== record { selectedChatRecord = record }
         let history = proposed.last?.sharedHistoryRoute
@@ -195,6 +301,21 @@ struct ListView: View {
         if sessionBridge.expectedActiveSessionID != selectedID {
             sessionBridge.expectedActiveSessionID = selectedID
         }
+        if let record, chatSelection.current == nil {
+            do {
+                try chatSelection.select(record, modelContext: modelContext,
+                    sceneID: executionSceneID, bridge: sessionBridge, history: sharedHistory)
+            } catch { conversationUnavailable = true }
+        }
+    }
+
+    // The compact first-turn path can arrive before @Query publishes its insert.
+    private func newlyCreatedWorkspaceRecord(_ id: UUID) -> ChatRecords? {
+        guard !migratedConversationIDs.contains(id) else { return nil }
+        var request = FetchDescriptor<ChatRecords>(predicate: #Predicate { $0.id == id })
+        request.fetchLimit = 2
+        guard let rows = try? modelContext.fetch(request), rows.count == 1 else { return nil }
+        return rows.first
     }
 
     private func selectWorkspaceConversation(_ record: ChatRecords?) {
@@ -318,6 +439,8 @@ struct ListView: View {
         // the same structural position when the window changes width.
         HanlinCompactChatWorkspace(
             chatRecords: visibleLegacyChatRecords,
+            displayedChat: chatSelection.current,
+            waitingChatID: chatSelection.waiting?.id,
             allModels: allModels,
             path: workspacePath,
             searchText: $searchText,
@@ -389,10 +512,10 @@ struct ListView: View {
                 if let selectedChatRecord, ObjectIdentifier(selectedChatRecord) == change.originalRow {
                     self.selectedChatRecord = nil
                 }
-                compactWorkspacePath.removeAll { route in
-                    if case .chat(let id) = route { return id == change.conversationID }
-                    return false
-                }
+                setWorkspacePath(compactWorkspacePath.filter { route in
+                    if case .chat(let id) = route { return id != change.conversationID }
+                    return true
+                })
                 if sessionBridge.expectedActiveSessionID == change.conversationID {
                     sessionBridge.expectedActiveSessionID = nil
                 }
@@ -508,6 +631,24 @@ struct ListView: View {
             navigationEpoch = UUID()
             sessionBridge.cancelNavigationPreparation()
         }
+        .environment(\.openConversationFork, { lifetime, target, targetID in
+            let validate: @MainActor () throws -> Void = {
+                guard chatSelection.current?.lifetime === lifetime,
+                      executionSceneID == lifetime.executionSceneID,
+                      sessionBridge.activeEndpoint?.ownsDisplayedLifetime?(lifetime) == true,
+                      !sessionBridge.isTemporaryChat(lifetime.conversationID),
+                      target.id == targetID, !target.isDeleted else { throw HanlinHostError.staleContext }
+                try lifetime.validateMountedSource()
+                try requireDestination(target)
+            }
+            guard sessionBridge.navigationPreparationID == nil,
+                  sessionBridge.navigationFailure == nil else { throw HanlinComposerInputCommitError.busy }
+            try validate()
+            navigate(preservingChat: targetID, validating: validate) {
+                try validate()
+                selectWorkspaceConversation(target)
+            }
+        })
         .environment(\.chatSourceDestination, savedSourceDestination)
         .environment(\.chatOpenSavedSource, { record, destination in
             navigate(preservingChat: destination.chatRecordID, validating: { try requireDestination(record) }) {
@@ -536,10 +677,10 @@ struct ListView: View {
                 selectedChatRecord = nil
                 sessionBridge.expectedActiveSessionID = nil
             }
-            compactWorkspacePath.removeAll { route in
-                if case .chat(let id) = route { return migratedIDs.contains(id) }
-                return false
-            }
+            setWorkspacePath(compactWorkspacePath.filter { route in
+                if case .chat(let id) = route { return !migratedIDs.contains(id) }
+                return true
+            })
             if let id = editingRecord?.id, migratedIDs.contains(id) {
                 editingRecord = nil
                 showIconSheet = false
@@ -556,6 +697,13 @@ struct ListView: View {
         }
         .onChange(of: sharedHistoryRoute) { _, route in
             persistSharedHistoryNavigation(route)
+        }
+        .task(id: chatSelection.waiting.map(ObjectIdentifier.init)) {
+            guard let record = chatSelection.waiting, let id = record.id,
+                  await chatSelection.finishWaiting(for: record),
+                  compactWorkspacePath.last == .chat(id), selectedChatRecord === record else { return }
+            // Re-resolve the live route and all original guards after suspension.
+            setWorkspacePath(compactWorkspacePath)
         }
         .onChange(of: compactWorkspacePath) { _, path in
             // Direct original removals (deleted/migrated rows) also update the
