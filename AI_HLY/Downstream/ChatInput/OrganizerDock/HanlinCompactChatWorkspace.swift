@@ -815,6 +815,29 @@ struct HanlinCompactChatWorkspace: View {
         return endpoint
     }
 
+    private var homeLiveModelID: UUID? {
+        let index = sessionBridge.homeSelectedModelIndex
+        guard path.isEmpty, !showsHistory, sessionBridge.expectedActiveSessionID == nil,
+              sessionBridge.activeEndpoint == nil, sessionBridge.navigationPreparationID == nil,
+              sessionBridge.pendingFirstTurn?.isPendingHandoff != true,
+              sessionBridge.homeMessage.isEmpty, sessionBridge.homeSelectedImages.isEmpty,
+              sessionBridge.homeSelectedDocumentURLs.isEmpty, sessionBridge.homeSelectedURLs.isEmpty,
+              sessionBridge.homeSelectedPrompts.isEmpty, sessionBridge.homeDraft.capabilityAttachments.isEmpty,
+              sessionBridge.homeDraft.quotes.isEmpty,
+              allModels.indices.contains(index), !allModels[index].isHidden else { return nil }
+        return allModels[index].id
+    }
+
+    private func requestHomeLive() -> UUID? {
+        guard let modelID = homeLiveModelID,
+              let record = onCreateAuthorizedNewChat(modelID),
+              let id = record.id, record.modelContext === modelContext,
+              !record.isDeleted, record.messages?.isEmpty != false else { return nil }
+        record.selectedModelID = modelID
+        path.append(.chat(id))
+        return id
+    }
+
     private func anchoredComposer(availableSize: CGSize, workspaceInsets: EdgeInsets) -> some View {
         let endpoint = mountedEndpointForActiveRoute
         #if targetEnvironment(simulator)
@@ -864,6 +887,7 @@ struct HanlinCompactChatWorkspace: View {
             },
             onVoiceSend: endpoint?.requiresInputCommit == false && endpoint?.isReadyToSend == true ? endpoint?.onVoiceSend : nil,
             onVoiceCancel: endpoint?.onVoiceCancel,
+            onRequestHomeLive: homeLiveModelID == nil ? nil : { requestHomeLive() },
             onSendObserve: {
                 if let activeID = activeChatID {
                     sessionBridge.requestSendObserve(expectedSessionID: activeID)

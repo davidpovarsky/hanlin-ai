@@ -303,6 +303,7 @@ struct ChatViewBottom: View {
     let onSendUser: () -> Void
     var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
     var onVoiceCancel: (@MainActor (UUID) -> Void)? = nil
+    var onRequestHomeLive: (@MainActor () -> UUID?)? = nil
     let onSendObserve: () -> Void
     let onCancel: () -> Void
 
@@ -366,7 +367,6 @@ struct ChatViewBottom: View {
     var composerCapabilities: [HanlinComposerCapabilityDescriptor] = []
 
     @Environment(\.hanlinHostSurface) private var hostSurface
-    @Environment(\.hanlinChatAppearance) private var composerAppearance
     @Environment(\.hanlinOriginalThinkingOverlayController) private var thinkingOverlay
     @Environment(\.hanlinOriginalThinkingControlEnabled) private var quickThinkingEnabled
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -386,6 +386,9 @@ struct ChatViewBottom: View {
     @State private var polishRequest: HanlinPolish.Request?
     @State private var showModelMenuSheet = false
     @State private var voiceExpanded = false
+    @State private var liveSessionID: UUID?
+    @State private var pendingLiveID: UUID?
+    @State private var liveUnavailable = false
     @State private var showImagePicker = false
     @State private var showCameraPicker = false
     @State private var showDocumentPicker = false
@@ -406,7 +409,6 @@ struct ChatViewBottom: View {
     @State private var textEditorHeight: CGFloat = HanlinMorphStyle.editorMinimumHeight
     @State private var compactEditorHeight: CGFloat = HanlinMorphStyle.editorMinimumHeight
     @State private var measuredAttachmentPreviewHeight: CGFloat = 0
-    @State private var measuredCapabilitiesHeight: CGFloat = 42
     @State private var measuredMorphToolbarHeight: CGFloat = 44
     @State private var popupCoordinator = HanlinComposerPopupCoordinator()
     @State private var selectedMCPCountForChat: Int = 0
@@ -547,12 +549,28 @@ struct ChatViewBottom: View {
                 capabilitySelectionRequest = .init(text: edit.text, range: edit.selection, ownerID: current.ownerID)
             }
         }
-        .sheet(isPresented: $voiceExpanded) {
+        .onChange(of: pendingLiveID) { _, id in
+            if let id, readyLiveID == id { startLive(id) }
+        }
+        .onChange(of: readyLiveID) { _, id in
+            guard let id, pendingLiveID == id else { return }
+            startLive(id)
+        }
+        .onChange(of: canEnterLive) { _, allowed in
+            if !allowed { pendingLiveID = nil }
+        }
+        .alert(String(localized: "Live unavailable", table: "ComposerLive", bundle: HanlinLocalization.bundle),
+               isPresented: $liveUnavailable) {
+            Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {}
+        }
+        .sheet(isPresented: $voiceExpanded, onDismiss: { liveSessionID = nil }) {
             VoiceInputView(message: $message, voiceExpanded: $voiceExpanded,
+                live: liveSessionID != nil,
                 onVoiceSend: isMultiSelectMode || isResponding || !capabilityConfigurationsAreValid ||
-                    !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedPrompts.isEmpty ||
+                    !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty || !selectedPrompts.isEmpty ||
                     !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true) ? nil : onVoiceSend,
                 onVoiceCancel: onVoiceCancel)
+                .id(liveSessionID?.uuidString ?? effectiveDockContextKey)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
@@ -660,7 +678,8 @@ struct ChatViewBottom: View {
             capabilityFocusReturn = nil
             showModelSuggestions = false
             filteredModels = []
-            voiceExpanded = false
+            if pendingLiveID?.uuidString != newKey { pendingLiveID = nil }
+            if liveSessionID?.uuidString != newKey { voiceExpanded = false }
             inputExpanded = false
             popupCoordinator.dockState.handleContextKeyChange(newKey)
             popupCoordinator.closeAll()
@@ -942,7 +961,7 @@ struct ChatViewBottom: View {
         NativeMultilineTextEditor.minimumLineHeight(surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
     }
 
-    private var composerFixedControlCount: Int { showsQuickThinking ? 4 : 3 }
+    private var composerFixedControlCount: Int { showsQuickThinking ? 3 : 2 }
 
     private var hasComposerAccessoriesBesidesSuggestions: Bool {
         !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
@@ -954,35 +973,21 @@ struct ChatViewBottom: View {
         let presentation = HanlinMorphPresentation(
             isExpanded: popupCoordinator.activePopup == .general || popupCoordinator.activePopup == .tools,
             activePage: popupCoordinator.morphRoute)
-        // Resolve the live capability catalog once for this render. All three
-        // placements and their existing children use the same inputs.
         let model = currentModelSnapshot
         let visibleCapabilities = detachedCapabilities(for: model)
-        let showCapabilities = !presentation.isExpanded && !visibleCapabilities.isEmpty
         let availableHeight = morphAvailableHeight
         let minimumLineHeight = minimumComposerLineHeight
         let fixedControlCount = composerFixedControlCount
-        let sideWidth = showCapabilities ? HanlinMorphGeometry.capabilitySideWidth(
-            availableWidth: availableWorkspaceSize.width,
-            availableHeight: availableHeight,
-            capabilitiesHeight: measuredCapabilitiesHeight,
-            capabilityCount: visibleCapabilities.count,
-            minimumLineHeight: minimumLineHeight,
-            fixedControlCount: fixedControlCount) : nil
-        let stackedCapabilities = showCapabilities && sideWidth == nil
-        let sideCapabilityWidth = sideWidth.map { $0 + HanlinMorphStyle.hostSpacing } ?? 0
-        let stackedCapabilityHeight = stackedCapabilities
-            ? measuredCapabilitiesHeight + HanlinMorphStyle.hostSpacing : 0
         let accessibleModelRowHeight = max(HanlinMorphStyle.inputControlHitSize,
                                            (accessibleModelLineHeight * 2).rounded(.up) + 8)
         // Keep a full editor line and the action targets in short keyboard viewports.
-        let modelRowFits = availableHeight - stackedCapabilityHeight >= minimumLineHeight
+        let modelRowFits = availableHeight >= minimumLineHeight
             + accessibleModelRowHeight + HanlinMorphStyle.inputControlHitSize * 2
         let modelRowHeight = dynamicTypeSize.isAccessibilitySize && !presentation.isExpanded && modelRowFits
             ? accessibleModelRowHeight : 0
         let controlWidth = presentation.isExpanded || modelRowHeight > 0 ? nil : HanlinMorphGeometry.controlsSideWidth(
-            availableWidth: availableWorkspaceSize.width - sideCapabilityWidth,
-            availableHeight: availableHeight - stackedCapabilityHeight,
+            availableWidth: availableWorkspaceSize.width,
+            availableHeight: availableHeight,
             minimumLineHeight: minimumLineHeight,
             fixedControlCount: fixedControlCount)
         // Keep one full native line when the accessibility action page is open.
@@ -995,18 +1000,13 @@ struct ChatViewBottom: View {
             availableHeight: availableHeight - modelRowHeight,
             accessoryNaturalHeight: hasAccessories
                 ? (measuredAttachmentPreviewHeight > 1 ? measuredAttachmentPreviewHeight : attachmentOverheadHeightEstimate) : 0,
-            capabilitiesHeight: stackedCapabilities ? measuredCapabilitiesHeight : 0,
+            capabilitiesHeight: 0,
             naturalEditorHeight: naturalEditorHeight,
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: presentation.isExpanded,
             isEditorExpanded: inputExpanded,
             minimumLineHeight: minimumLineHeight,
             controlsBesideEditor: controlWidth != nil)
-        // Keep both original children in one structural location while changing
-        // their arrangement. Rotation must retain the native editor and its caret.
-        let arrangement = sideWidth == nil
-            ? AnyLayout(VStackLayout(spacing: HanlinMorphStyle.hostSpacing))
-            : AnyLayout(HStackLayout(alignment: .bottom, spacing: HanlinMorphStyle.hostSpacing))
         let visibleAccessoryHeight = layout.accessoryHeight
         return VStack(spacing: HanlinMorphStyle.hostSpacing) {
             if hasAccessories, visibleAccessoryHeight > 1 {
@@ -1025,86 +1025,65 @@ struct ChatViewBottom: View {
                     .frame(height: visibleAccessoryHeight, alignment: .top)
                 }
             }
-            arrangement {
-                if showCapabilities {
-                    HanlinDetachedCapabilityChips(
-                        capabilities: visibleCapabilities,
-                        availableWidth: sideWidth.map { max(0, $0 - HanlinMorphStyle.capabilityHorizontalInset * 2) }
-                            ?? (availableWorkspaceSize.width > 0 ? availableWorkspaceSize.width : popupCoordinator.measuredContainerSize.width),
-                        canDisable: canDisableCapability,
-                        actionTitle: capabilityActionTitle,
-                        open: openCapability,
-                        disable: disableCapability
-                    )
-                    .padding(.horizontal, HanlinMorphStyle.capabilityHorizontalInset)
-                    .frame(width: sideWidth)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
-                        guard height.isFinite, height > 1, abs(height - measuredCapabilitiesHeight) > 1 else { return }
-                        measuredCapabilitiesHeight = height
+            HanlinMorphComposer(
+                isExpanded: morphExpanded,
+                activePage: morphPage,
+                presentation: presentation,
+                availableHeight: availableHeight,
+                accessoryHeight: layout.hostOverhead,
+                inputHeight: layout.inputHeight + modelRowHeight,
+                inputSpacingScale: layout.inputSpacingScale,
+                title: { page in
+                    switch page {
+                    case nil: return String(localized: "Action Center", bundle: HanlinLocalization.bundle)
+                    case .general(.search): return String(localized: "Search & Knowledge", bundle: HanlinLocalization.bundle)
+                    case .general(.thinking): return String(localized: "Thinking & Planning", bundle: HanlinLocalization.bundle)
+                    case .general(.creative): return String(localized: "Creative & Audio", bundle: HanlinLocalization.bundle)
+                    case .general(.prompts): return String(localized: "Prompt Templates", bundle: HanlinLocalization.bundle)
+                    case .general(.parameters): return String(localized: "Model Parameters", bundle: HanlinLocalization.bundle)
+                    case .general(.imageSize): return String(localized: "Image Settings", bundle: HanlinLocalization.bundle)
+                    case .general(.miniApps): return String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle)
+                    case .general(.capabilities): return String(localized: "hanlin.composer.capabilities.title", bundle: HanlinLocalization.bundle)
+                    case .tools(.none): return String(localized: "Tools, Skills & MCP", bundle: HanlinLocalization.bundle)
+                    case .tools(.some(.toolsCatalog)): return String(localized: "Tools", bundle: HanlinLocalization.bundle)
+                    case .tools(.some(.skillsCenter)): return String(localized: "Skills", bundle: HanlinLocalization.bundle)
+                    case .tools(.some(.mcpServers)): return String(localized: "MCP Servers", bundle: HanlinLocalization.bundle)
                     }
-                    .disabled(isResponding)
-                    .transition(.identity)
+                },
+                subtitle: { _ in "" },
+                backIdentifier: { page in
+                    switch page {
+                    case .general: return "hanlin-general-subpage-back"
+                    case .tools: return "hanlin-tools-subpage-back"
+                    }
+                },
+                onOpen: { isInputActive.wrappedValue = false },
+                onBackgroundTap: {
+                    showTemperatureSlider = false
+                    showTopPSlider = false
+                    showMaxTokensSlider = false
+                    showMaxMessagesNumSlider = false
+                },
+                onToolbarHeightChange: { height in
+                    if height.isFinite, height > 1, abs(measuredMorphToolbarHeight - height) > 1 { measuredMorphToolbarHeight = height }
+                },
+                isEnabled: true,
+                capabilityConfirmation: capabilityConfirmation,
+                home: { generalDrawerView(model: model, enabledCapabilities: visibleCapabilities, morphHomeOnly: true) },
+                detail: { route in
+                    switch route {
+                    case .general: generalDrawerView(model: model, enabledCapabilities: visibleCapabilities)
+                    case .tools: toolsDrawerView(model: model, enabledCapabilities: visibleCapabilities)
+                    }
+                },
+                input: {
+                    inputFieldSection(layout: layout, sideWidth: controlWidth, modelRowHeight: modelRowHeight,
+                                      usesCompactPanelEditor: usesCompactPanelEditor,
+                                      minimumLineHeight: minimumLineHeight, naturalEditorHeight: naturalEditorHeight)
                 }
-                HanlinMorphComposer(
-                    isExpanded: morphExpanded,
-                    activePage: morphPage,
-                    presentation: presentation,
-                    availableHeight: availableHeight,
-                    accessoryHeight: layout.hostOverhead,
-                    inputHeight: layout.inputHeight + modelRowHeight,
-                    inputSpacingScale: layout.inputSpacingScale,
-                    title: { page in
-                        switch page {
-                        case nil: return String(localized: "Action Center", bundle: HanlinLocalization.bundle)
-                        case .general(.search): return String(localized: "Search & Knowledge", bundle: HanlinLocalization.bundle)
-                        case .general(.thinking): return String(localized: "Thinking & Planning", bundle: HanlinLocalization.bundle)
-                        case .general(.creative): return String(localized: "Creative & Audio", bundle: HanlinLocalization.bundle)
-                        case .general(.prompts): return String(localized: "Prompt Templates", bundle: HanlinLocalization.bundle)
-                        case .general(.parameters): return String(localized: "Model Parameters", bundle: HanlinLocalization.bundle)
-                        case .general(.imageSize): return String(localized: "Image Settings", bundle: HanlinLocalization.bundle)
-                        case .general(.miniApps): return String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle)
-                        case .general(.capabilities): return String(localized: "hanlin.composer.capabilities.title", bundle: HanlinLocalization.bundle)
-                        case .tools(.none): return String(localized: "Tools, Skills & MCP", bundle: HanlinLocalization.bundle)
-                        case .tools(.some(.toolsCatalog)): return String(localized: "Tools", bundle: HanlinLocalization.bundle)
-                        case .tools(.some(.skillsCenter)): return String(localized: "Skills", bundle: HanlinLocalization.bundle)
-                        case .tools(.some(.mcpServers)): return String(localized: "MCP Servers", bundle: HanlinLocalization.bundle)
-                        }
-                    },
-                    subtitle: { _ in "" },
-                    backIdentifier: { page in
-                        switch page {
-                        case .general: return "hanlin-general-subpage-back"
-                        case .tools: return "hanlin-tools-subpage-back"
-                        }
-                    },
-                    onOpen: { isInputActive.wrappedValue = false },
-                    onBackgroundTap: {
-                        showTemperatureSlider = false
-                        showTopPSlider = false
-                        showMaxTokensSlider = false
-                        showMaxMessagesNumSlider = false
-                    },
-                    onToolbarHeightChange: { height in
-                        if height.isFinite, height > 1, abs(measuredMorphToolbarHeight - height) > 1 { measuredMorphToolbarHeight = height }
-                    },
-                    isEnabled: true,
-                    capabilityConfirmation: capabilityConfirmation,
-                    home: { generalDrawerView(model: model, enabledCapabilities: visibleCapabilities, morphHomeOnly: true) },
-                    detail: { route in
-                        switch route {
-                        case .general: generalDrawerView(model: model, enabledCapabilities: visibleCapabilities)
-                        case .tools: toolsDrawerView(model: model, enabledCapabilities: visibleCapabilities)
-                        }
-                    },
-                    input: {
-                        inputFieldSection(layout: layout, sideWidth: controlWidth, modelRowHeight: modelRowHeight,
-                                          usesCompactPanelEditor: usesCompactPanelEditor,
-                                          minimumLineHeight: minimumLineHeight, naturalEditorHeight: naturalEditorHeight)
-                    }
-                )
-                .frame(minWidth: 0, maxWidth: .infinity)
-                .animation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86), value: inputExpanded)
-            }
+            )
+            .frame(minWidth: 0, maxWidth: .infinity)
+            .animation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86), value: inputExpanded)
         }
         .onChange(of: popupCoordinator.dockState.mode) { _, mode in
             popupCoordinator.syncFromDockModeChange(mode)
@@ -1308,80 +1287,6 @@ struct ChatViewBottom: View {
                 }
             }
         )
-    }
-
-    private func canDisableCapability(_ capability: HanlinDetachedCapability) -> Bool {
-        capability.canDisable(from: activeChips(for: currentModelSnapshot))
-    }
-
-    private func capabilityActionTitle(_ capability: HanlinDetachedCapability) -> String {
-        switch capability.contextAction(imageGenerationActive: currentModelSnapshot.supportsImageGen) {
-        case .disableChatToolUse:
-            return String(localized: "Turn off tool use in this chat", bundle: HanlinLocalization.bundle)
-        case .chooseModel:
-            return String(localized: "Change model to disable image generation", bundle: HanlinLocalization.bundle)
-        default:
-            return String(format: String(localized: "Turn off %@", bundle: HanlinLocalization.bundle), capability.title)
-        }
-    }
-
-    private func openCapability(_ capability: HanlinDetachedCapability) {
-        guard !isResponding else { return }
-        let focus = isInputActive.wrappedValue
-        withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.79)) {
-            switch capability {
-            case .tools, .skills, .mcp, .runtimes:
-                popupCoordinator.open(.tools, isInputCurrentlyFocused: focus)
-            case .search, .thinking, .creative:
-                popupCoordinator.open(.general, isInputCurrentlyFocused: focus)
-            }
-        }
-        switch capability {
-        case .search: popupCoordinator.pushGeneralSubroute(.search, reduceMotion: true)
-        case .thinking: popupCoordinator.pushGeneralSubroute(.thinking, reduceMotion: true)
-        case .creative: popupCoordinator.pushGeneralSubroute(.creative, reduceMotion: true)
-        case .skills: popupCoordinator.pushToolsSubroute(.skillsCenter, reduceMotion: true)
-        case .mcp: popupCoordinator.pushToolsSubroute(.mcpServers, reduceMotion: true)
-        case .runtimes: popupCoordinator.pushToolsSubroute(.toolsCatalog, reduceMotion: true)
-        case .tools: break
-        }
-        isInputActive.wrappedValue = false
-    }
-
-    private func disableCapability(_ capability: HanlinDetachedCapability) {
-        guard !isResponding, canDisableCapability(capability) else { return }
-        switch capability {
-        case .search: ifSearch = false; ifKnowledge = false
-        case .thinking: ifThink = false; ifPlanning = false
-        case .creative:
-            if capability.contextAction(imageGenerationActive: currentModelSnapshot.supportsImageGen) == .chooseModel {
-                if !popupCoordinator.isModelPresented {
-                    popupCoordinator.open(.model, isInputCurrentlyFocused: isInputActive.wrappedValue)
-                }
-            } else {
-                ifAudio = false
-            }
-        case .tools, .skills, .runtimes: ifToolUse = false
-        case .mcp:
-            let chatID = effectiveMCPChatID
-            let temporary = TemporaryRecord
-            Task { @MainActor in
-                await capabilityMCPProvider.setSelection([], chatID: chatID, temporary: temporary)
-                let revision = capabilityMCPProvider.selectionRevision(chatID: chatID, temporary: temporary)
-                do {
-                    let actual = try await capabilityMCPProvider.readSelection(chatID: chatID, temporary: temporary)
-                    guard !Task.isCancelled, activeMCPCountContext?.chatID == chatID,
-                          activeMCPCountContext?.temporary == temporary,
-                          capabilityMCPProvider.selectionRevision(chatID: chatID, temporary: temporary) == revision else { return }
-                    if !actual.isEmpty { capabilityUpdateError = String(localized: "MCP selection could not be updated.", bundle: HanlinLocalization.bundle) }
-                } catch {
-                    guard !Task.isCancelled, activeMCPCountContext?.chatID == chatID,
-                          activeMCPCountContext?.temporary == temporary,
-                          capabilityMCPProvider.selectionRevision(chatID: chatID, temporary: temporary) == revision else { return }
-                    capabilityUpdateError = error.localizedDescription
-                }
-            }
-        }
     }
 
     // MARK: - 图片预览区域
@@ -1700,7 +1605,7 @@ struct ChatViewBottom: View {
                 "availableWidth": Double(availableWorkspaceSize.width),
                 "availableHeight": Double(morphAvailableHeight),
                 "minimumLineHeight": Double(minimumLineHeight),
-                "capabilitiesHeight": Double(measuredCapabilitiesHeight),
+                "capabilitiesHeight": 0,
                 "naturalEditorHeight": Double(naturalEditorHeight),
                 "measuredCompactEditorHeight": Double(compactEditorHeight),
                 "editorHeight": Double(layout.editorHeight),
@@ -1843,7 +1748,6 @@ struct ChatViewBottom: View {
                 .disabled(!quickThinkingEnabled || isResponding || isWorkspaceObscured)
                 .accessibilityIdentifier("hanlin-composer-thinking-shortcut")
             }
-            composerToolsControl
             composerMicrophoneControl
             composerPrimaryControl
                 .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
@@ -1907,59 +1811,6 @@ struct ChatViewBottom: View {
         .hanlinFeedback(.impact, trigger: isFeedBack)
     }
 
-    private var composerToolsControl: some View {
-        let accent = composerAppearance.resolvedComposerControlAccent(hostAccent:hostSurface.accent,
-            fallback:TemporaryRecord ? .primary : .hanlinHLBluefont)
-        let isToolsOpen = popupCoordinator.dockState.mode == .tools
-        let isToolsActive = ifToolUse && currentModelSnapshot.supportsToolUse
-        let toolsActiveBadgeCount = HanlinComposerActionBridge.activeToolsShortcutCount(
-            capability: currentModelSnapshot,
-            ifToolUse: ifToolUse,
-            activeMCPServerCount: selectedMCPCountForChat
-        )
-        return Button {
-            isFeedBack.toggle()
-            popupCoordinator.toggle(.tools, isInputCurrentlyFocused: isInputActive.wrappedValue)
-        } label: {
-            ZStack(alignment: .topTrailing) {
-                Image(systemName: (isToolsOpen || isToolsActive) ? "hammer.circle.fill" : "hammer.circle")
-                    .font(HanlinTypography.fixed(size: min(size_20 + 5, 36), weight: .regular))
-                    .foregroundStyle(
-                        isToolsOpen ? accent : (isToolsActive ? (TemporaryRecord ? Color.primary : Color.hanlinHLBrown) : Color.secondary)
-                    )
-                    .frame(width: composerActionSize, height: composerActionSize)
-                    .background(
-                        (isToolsOpen || isToolsActive)
-                        ? (isToolsActive ? Color.hanlinHLBrown : (TemporaryRecord ? Color.primary : Color.hanlinHLBlue)).opacity(0.14)
-                        : Color.secondary.opacity(0.08),
-                        in: Circle()
-                    )
-                    .overlay(
-                        Circle()
-                            .stroke(
-                                (isToolsOpen || isToolsActive)
-                                ? (isToolsActive ? Color.hanlinHLBrown : accent).opacity(0.32)
-                                : Color.clear,
-                                lineWidth: 0.8
-                            )
-                    )
-
-                if toolsActiveBadgeCount > 0 {
-                    Circle()
-                        .fill(isToolsActive ? Color.hanlinHLBrown : accent)
-                        .frame(width: 7, height: 7)
-                        .offset(x: -1, y: 1)
-                }
-            }
-            .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(String(localized: "Tools, Skills & MCP", bundle: HanlinLocalization.bundle))
-        .accessibilityIdentifier("hanlin-composer-tools-direct")
-        .hanlinFeedback(.impact, trigger: isFeedBack)
-    }
-
     private func composerModelControl(showsFullAccessibilityTitle: Bool) -> some View {
         let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
         let isModelOpen = popupCoordinator.isModelPresented
@@ -2012,6 +1863,8 @@ struct ChatViewBottom: View {
     private var composerMicrophoneControl: some View {
         Button(action: {
             isFeedBack.toggle()
+            pendingLiveID = nil
+            liveSessionID = nil
             voiceExpanded = true
         }) {
             Image(systemName: "microphone")
@@ -2026,9 +1879,32 @@ struct ChatViewBottom: View {
         .hanlinFeedback(.impact, trigger: isFeedBack)
     }
 
+    private var canEnterLive: Bool {
+        !isResponding && !isWorkspaceObscured && !isMultiSelectMode && message.isEmpty
+            && polishRequest == nil && !showShareInbox && !hasComposerAccessoriesBesidesSuggestions
+            && modelTemp.indices.contains(selectedModelIndex)
+            && !modelTemp[selectedModelIndex].isHidden
+    }
+
+    private var readyLiveID: UUID? {
+        guard canEnterLive, onVoiceSend != nil, onVoiceCancel != nil,
+              let id = chatRecord.id, effectiveDockContextKey == id.uuidString else { return nil }
+        return id
+    }
+
+    private func startLive(_ id: UUID) {
+        guard readyLiveID == id, !voiceExpanded else { return }
+        pendingLiveID = nil
+        liveSessionID = id
+        voiceExpanded = true
+    }
+
     private var composerPrimaryControl: some View {
-        Group {
-            if isResponding {
+        let action = HanlinComposerPrimaryAction.resolve(isResponding: isResponding,
+            hasText: !message.isEmpty, hasAttachments: hasComposerAccessoriesBesidesSuggestions,
+            canStartLive: canEnterLive && pendingLiveID == nil && (readyLiveID != nil || onRequestHomeLive != nil))
+        return Group {
+            if action == .stop {
                 Button(action: onCancel) {
                     Image(systemName: "stop.fill")
                         .font(HanlinTypography.fixed(size: 15, weight: .bold))
@@ -2036,14 +1912,10 @@ struct ChatViewBottom: View {
                         .frame(width: composerActionSize, height: composerActionSize)
                         .background(Color.hanlinHLRed, in: Circle())
                 }
+                .accessibilityLabel(String(localized: "Stop", table: "ComposerLive", bundle: HanlinLocalization.bundle))
                 .accessibilityIdentifier("hanlin-chat-stop")
                 .animation(.spring(response: 0.4, dampingFraction: 0.78), value: isResponding)
-            } else if !selectedImages.isEmpty
-                        || !selectedDocumentURLs.isEmpty
-                        || !selectedPrompts.isEmpty
-                        || !attachedCapabilities.isEmpty
-                        || !(capabilityDraft?.quotes.isEmpty ?? true)
-                        || !message.isEmpty {
+            } else if action == .send {
                 let sendEnabled = Self.shouldEnableSend(
                     message: message,
                     selectedImagesCount: selectedImages.count,
@@ -2059,22 +1931,33 @@ struct ChatViewBottom: View {
                         .frame(width: composerActionSize, height: composerActionSize)
                         .background(sendButtonColor, in: Circle())
                 }
+                .accessibilityLabel(String(localized: "Send", table: "ComposerLive", bundle: HanlinLocalization.bundle))
                 .accessibilityIdentifier("hanlin-chat-send")
                 .animation(.spring(response: 0.4, dampingFraction: 0.78), value: sendEnabled)
                 .disabled(!sendEnabled)
                 .opacity(sendEnabled ? 1 : 0.42)
             } else {
-                Button(action: onSendObserve) {
-                    Image(systemName: "eye.fill")
+                let enabled = action == .live
+                Button {
+                    guard enabled else { return }
+                    guard VoiceInputView.supportsLiveRecognition else {
+                        liveUnavailable = true
+                        return
+                    }
+                    if let id = readyLiveID { startLive(id) }
+                    else if let id = onRequestHomeLive?() { pendingLiveID = id }
+                    else { liveUnavailable = true }
+                } label: {
+                    Image(systemName: "waveform")
                         .font(HanlinTypography.fixed(size: 15, weight: .bold))
                         .foregroundStyle(.white)
                         .frame(width: composerActionSize, height: composerActionSize)
-                        .background(observeButtonColor, in: Circle())
+                        .background(sendButtonColor, in: Circle())
                 }
-                .accessibilityIdentifier("hanlin-chat-observe")
-                .animation(.spring(response: 0.4, dampingFraction: 0.78), value: canObserveCurrentChat)
-                .disabled(!canObserveCurrentChat)
-                .opacity(canObserveCurrentChat ? 1 : 0.42)
+                .accessibilityLabel(String(localized: "Live", table: "ComposerLive", bundle: HanlinLocalization.bundle))
+                .accessibilityIdentifier("hanlin-chat-live")
+                .disabled(!enabled)
+                .opacity(enabled ? 1 : 0.42)
             }
         }
         .buttonStyle(.plain)
@@ -2117,11 +2000,6 @@ struct ChatViewBottom: View {
 
     private var sendButtonColor: Color {
         TemporaryRecord ? .primary : HanlinMorphStyle.azure
-    }
-
-    private var observeButtonColor: Color {
-        if respondIndex == 2 { return .hanlinHLRed }
-        return canObserveCurrentChat ? (TemporaryRecord ? .primary : .hanlinHLBluefont) : .gray
     }
 
     private func checkSearchAvailability() -> Bool {
