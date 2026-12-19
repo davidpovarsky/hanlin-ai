@@ -8,11 +8,25 @@ public enum AgentActivityVisibilityPolicy {
     ]
 
     public static func isInternalTool(_ name: String, profile: ToolPresentationProfile? = nil) -> Bool {
-        if let profile, name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "read_tool_result" {
-            return name == "read_tool_result" && profile.identity == "hanlin.meta.read_tool_result"
+        isMetaTool(name, profile: profile) || isBuiltInMemory(name, profile: profile)
+    }
+
+    static func isMetaTool(_ name: String, profile: ToolPresentationProfile?) -> Bool {
+        let normalized = name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard internalToolNames.contains(normalized) else { return false }
+        guard let profile else { return true }
+        if normalized == "read_tool_result" {
+            return name == normalized && profile.identity == "hanlin.meta.read_tool_result"
         }
-        return internalToolNames.contains(name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
-            || isBuiltInMemory(name, profile: profile)
+
+        // Existing helpers and older snapshots carry the original registry fallback.
+        // An explicit provider profile takes precedence over the helper's name.
+        let identity = profile.identity
+        return identity.isEmpty
+            || identity == "semantic.\(name.lowercased())"
+            || identity == "semantic.\(normalized)"
+            || identity == "generic.\(name)"
+            || identity == "generic.\(normalized)"
     }
 
     private static func isBuiltInMemory(_ name: String, profile: ToolPresentationProfile?) -> Bool {
@@ -66,7 +80,8 @@ public enum AgentActivityVisibilityPolicy {
         case .historical: return false
         case .external: return true
         case nil:
-            return showsInvocation(kind: step.kind.rawValue, toolName: step.subtitle, hasIdentity: true)
+            return !isMetaTool(step.subtitle ?? "", profile: step.presentationProfile)
+                && isInvocationKind(step.kind.rawValue)
         }
     }
 
@@ -101,7 +116,10 @@ public enum AgentActivityVisibilityPolicy {
     }
 
     public static func showsInvocation(kind: String, toolName: String?, hasIdentity: Bool) -> Bool {
-        guard hasIdentity, !isInternalTool(toolName ?? "") else { return false }
+        hasIdentity && !isInternalTool(toolName ?? "") && isInvocationKind(kind)
+    }
+
+    private static func isInvocationKind(_ kind: String) -> Bool {
         switch kind {
         case "toolCall", "toolExecution", "webSearch", "sourceRead", "documentRead",
              "codeExecution", "map", "calendar", "health", "nativeApp":
