@@ -17,6 +17,28 @@ import UniformTypeIdentifiers
 import HanlinHostContracts
 import HanlinPlatformContracts
 
+/// Reference state belongs to the original conversation lifetime. Reopening an
+/// active route projects its existing rows and Stop target without a new request.
+@MainActor @Observable
+final class HanlinDisplayedTurnState {
+    let composerDraft = HanlinComposerDraft()
+    var draftWriter: HanlinDraftPersistence.CapturedWriter?
+    var isResponding = false
+    var isCancelled = false
+    var respondIndex = 0
+    var isObserving = false
+    var operationalState: String = ""
+    var operationalDescription: String = ""
+    var apiManager: APIManager?
+    var agentSessionOwner = HanlinAppAgentSessionOwner()
+    var richPresentation = HanlinAppRichPresentation()
+    var activeAgentCoordinator: AgentRunCoordinator?
+    var activeTurnProjection: HanlinConversationStreamProjection?
+    var activeAgentRun: AgentRun?
+    var activeAgentMessage: ChatMessages?
+    var chatTemps: [ChatMessages] = []
+}
+
 // 聊天界面
 @MainActor
 struct ChatView: View {
@@ -28,6 +50,12 @@ struct ChatView: View {
     var availableComposerWorkspaceSize: CGSize? = nil
     private let executionSceneID: UUID?
     private let conversationLifetime: HanlinConversationLifetime?
+    @State private var turnState: HanlinDisplayedTurnState
+
+    private var continuingWorkspaceTurn: Bool {
+        guard let runID = activeAgentCoordinator?.runID else { return false }
+        return conversationLifetime?.canContinue(runID: runID) == true
+    }
     @Environment(\.hanlinDraftPersistenceTaskObserver) private var externalDraftTaskObserver
 
     // Preserve the original construction API for ordinary/unmanaged hosts.
@@ -51,14 +79,19 @@ struct ChatView: View {
         self.matchedMessageID = matchedMessageID
         self.executionSceneID = executionSceneID
         self.conversationLifetime = lifetime
+        let retainedState = lifetime?.allowsWorkspaceContinuation == true ? lifetime?.turnState : nil
+        _turnState = State(initialValue: retainedState ?? HanlinDisplayedTurnState())
         _sessionScopeID = State(initialValue: executionSceneID ?? UUID())
         _executionSceneAdmission = State(initialValue: executionSceneID == nil ? .legacy : .provided)
     }
 
     @Environment(\.scenePhase) private var chatScenePhase
     // 输入与会话状态相关
-    @State private var composerDraft = HanlinComposerDraft()
-    @State private var draftWriter: HanlinDraftPersistence.CapturedWriter?
+    private var composerDraft: HanlinComposerDraft { turnState.composerDraft }
+    private var draftWriter: HanlinDraftPersistence.CapturedWriter? {
+        get { turnState.draftWriter }
+        nonmutating set { turnState.draftWriter = newValue }
+    }
     @State private var draftPersistenceActivation = UUID()
     @State private var capabilitySendError = ""
     @State private var showsCapabilitySendError = false
@@ -85,11 +118,23 @@ struct ChatView: View {
             draft.text = $0
         })
     }
-    @State private var isResponding = false                // 是否处于系统响应状态
-    @State private var isCancelled = false                 // 是否被打断
-    @State private var respondIndex = 0                    // 当前响应请求的索引
+    private var isResponding: Bool {
+        get { turnState.isResponding }
+        nonmutating set { turnState.isResponding = newValue }
+    }
+    private var isCancelled: Bool {
+        get { turnState.isCancelled }
+        nonmutating set { turnState.isCancelled = newValue }
+    }
+    private var respondIndex: Int {
+        get { turnState.respondIndex }
+        nonmutating set { turnState.respondIndex = newValue }
+    }
     @FocusState private var isInputActive: Bool            // 输入框是否聚焦
-    @State private var isObserving = false                 // 是否处于观察模式
+    private var isObserving: Bool {
+        get { turnState.isObserving }
+        nonmutating set { turnState.isObserving = newValue }
+    }
     @State private var isRetry = false                     // 是否为重试请求
     @State private var retryMessagesOverride: [ChatMessages]?
     @State private var sessionScopeID: UUID
@@ -184,7 +229,7 @@ struct ChatView: View {
         let currentScene = $sessionScopeID
         let currentAdmission = $executionSceneAdmission
         let currentTemporary = $TemporaryRecord
-        let responding = $isResponding
+        let responding = $turnState.isResponding
         return .init(owner: agentSessionOwner, conversation: conversation, conversationID: conversationID,
             sceneID: sceneID, temporary: temporary, modelContext: modelContext, selectionID: selectionID,
             requireCurrentProfile: { [weak conversation, weak modelContext] in
@@ -263,11 +308,24 @@ struct ChatView: View {
     @State private var useSystemMessage: Bool = true        // 是否自定义系统消息
     @State private var systemMessage: String = ""           // 是否系统消息内容
     @State private var showSystemMessageSheet = false       // 打开系统消息设置
-    @State private var operationalState: String = ""        // 操作状态文本
-    @State private var operationalDescription: String = ""  // 操作描述文本
-    @State private var apiManager: APIManager?
-    @State private var agentSessionOwner = HanlinAppAgentSessionOwner()
-    @State private var richPresentation = HanlinAppRichPresentation()
+    private var operationalState: String {
+        get { turnState.operationalState }
+        nonmutating set { turnState.operationalState = newValue }
+    }
+    private var operationalDescription: String {
+        get { turnState.operationalDescription }
+        nonmutating set { turnState.operationalDescription = newValue }
+    }
+    private var apiManager: APIManager? {
+        get { turnState.apiManager }
+        nonmutating set { turnState.apiManager = newValue }
+    }
+    private var agentSessionOwner: HanlinAppAgentSessionOwner {
+        get { turnState.agentSessionOwner }
+    }
+    private var richPresentation: HanlinAppRichPresentation {
+        get { turnState.richPresentation }
+    }
     @State private var showsResearchSources = false
     @State private var workflowPanelProfileID: UUID?
     @State private var showsAgentWorkspace = false
@@ -298,11 +356,23 @@ struct ChatView: View {
         return .init(id: model.id, company: model.company, name: model.name)
     }
     #endif
-    @State private var activeAgentCoordinator: AgentRunCoordinator?
-    @State private var activeTurnProjection: HanlinConversationStreamProjection?
+    private var activeAgentCoordinator: AgentRunCoordinator? {
+        get { turnState.activeAgentCoordinator }
+        nonmutating set { turnState.activeAgentCoordinator = newValue }
+    }
+    private var activeTurnProjection: HanlinConversationStreamProjection? {
+        get { turnState.activeTurnProjection }
+        nonmutating set { turnState.activeTurnProjection = newValue }
+    }
     @State private var agentRunReadCache = HanlinAgentRunReadCache()
-    @State private var activeAgentRun: AgentRun?
-    @State private var activeAgentMessage: ChatMessages?
+    private var activeAgentRun: AgentRun? {
+        get { turnState.activeAgentRun }
+        nonmutating set { turnState.activeAgentRun = newValue }
+    }
+    private var activeAgentMessage: ChatMessages? {
+        get { turnState.activeAgentMessage }
+        nonmutating set { turnState.activeAgentMessage = newValue }
+    }
 
     // URL解析与多选操作相关
     @State private var selectedURLs: [String] = []          // 解析出的 URL 列表
@@ -415,7 +485,10 @@ struct ChatView: View {
     @State private var composerInputCommit: HanlinComposerInputCommit?
     @State private var inputPreparationError: String?
     @State private var measuredWorkspaceSize: CGSize = .zero
-    @State private var chatTemps: [ChatMessages] = []
+    private var chatTemps: [ChatMessages] {
+        get { turnState.chatTemps }
+        nonmutating set { turnState.chatTemps = newValue }
+    }
     @State private var modelTemp: [AllModels] = []
     @State private var hasLoadedModelCatalog = false
     @Query private var userInfos: [UserInfo]
@@ -479,7 +552,7 @@ struct ChatView: View {
         
         allMessages = sortedMessages
         loadedMessageCount = min(targetCount, sortedMessages.count)
-        chatTemps = Array(sortedMessages.suffix(loadedMessageCount))
+        if !isResponding { chatTemps = Array(sortedMessages.suffix(loadedMessageCount)) }
         topVisibleMessageID = chatTemps.first?.id
         
         chatTitle = chatRecord.name ?? "Unknown"
@@ -555,9 +628,10 @@ struct ChatView: View {
 
     private func makeExternalComposerEndpoint() -> HanlinActiveComposerSessionBridge.Endpoint {
         let registration = composerRegistrationToken
+        let stopRunID = activeAgentCoordinator?.runID
         let currentRegistration = $composerRegistrationToken
         let currentAdmission = $executionSceneAdmission
-        let currentOwner = $agentSessionOwner
+        let currentOwner = $turnState.agentSessionOwner
         let currentScene = $sessionScopeID
         let displayedScene = sessionScopeID
         let currentInput = $composerInputCommit
@@ -585,7 +659,7 @@ struct ChatView: View {
             needScrollToBottomButton: $needScrollToBottomButton,
             isMultiSelectMode: $isMultiSelectMode,
             selectedMessageIDs: $selectedMessageIDs,
-            chatTemps: $chatTemps,
+            chatTemps: $turnState.chatTemps,
             showTemperatureSlider: $showTemperatureSlider,
             temperature: $temperature,
             showTopPSlider: $showTopPSlider,
@@ -643,7 +717,7 @@ struct ChatView: View {
             },
             onSendObserve: { handleMessageSending(ifObservingMode: true) },
             onCancel: {
-                guard ownsCurrentMutationOrigin else { return }
+                guard ownsCurrentMutationOrigin, activeAgentCoordinator?.runID == stopRunID else { return }
                 do { try requireCurrentRegistration() }
                 catch { return }
                 handleCancellation()
@@ -691,6 +765,7 @@ struct ChatView: View {
     }
 
     private struct ComposerBridgeSyncState: Equatable {
+        var runID: UUID?
         var showScrollToBottomButton: Bool
         var temporaryRecord: Bool
         var respondIndex: Int
@@ -716,6 +791,7 @@ struct ChatView: View {
 
     private var composerBridgeSyncState: ComposerBridgeSyncState {
         ComposerBridgeSyncState(
+            runID: activeAgentCoordinator?.runID,
             showScrollToBottomButton: showScrollToBottomButton,
             temporaryRecord: TemporaryRecord,
             respondIndex: respondIndex,
@@ -1101,7 +1177,7 @@ struct ChatView: View {
             HanlinDraftPersistence(draft: composerDraft, record: chatRecord, temporary: TemporaryRecord,
                 writer: draftWriter, activationID: draftPersistenceActivation,
                 origin: draftPersistenceOrigin, sceneAdmitted: admitsCurrentExecutionScene,
-                onFailure: { [currentWriter = $draftWriter, failure = $persistenceFailure] writerID, error in
+                onFailure: { [currentWriter = $turnState.draftWriter, failure = $persistenceFailure] writerID, error in
                     guard currentWriter.wrappedValue?.id == writerID,
                           currentWriter.wrappedValue?.isRetired == false else { return }
                     failure.wrappedValue = (
@@ -1206,7 +1282,7 @@ struct ChatView: View {
             observedMutationRouteID = current
             if sessionBridge != nil, current != effectiveChatSessionID {
                 invalidateChatImport()
-                agentSessionOwner.cancel()
+                if !continuingWorkspaceTurn { agentSessionOwner.cancel() }
                 discardTemporaryConversationIfUnselected()
             }
         }
@@ -1216,14 +1292,15 @@ struct ChatView: View {
         .onDisappear {
             // The workspace router supplies actual selection ownership. A sheet/full-screen
             // result that leaves that original selection mounted does not revoke its Session.
-            if let sessionBridge, sessionBridge.expectedActiveSessionID != effectiveChatSessionID {
+            if let sessionBridge, sessionBridge.expectedActiveSessionID != effectiveChatSessionID,
+               !continuingWorkspaceTurn {
                 agentSessionOwner.cancel()
             }
             renewComposerRegistration(unregister: true)
             if horizontalSizeClass == .compact || isExternalCompactComposerHost {
                 NotificationCenter.default.post(name: .hideTabBar, object: false) // 显示 TabBar
             }
-            openHistory()
+            if !continuingWorkspaceTurn || admitsCurrentExecutionScene { openHistory() }
             draftWriter?.pause()
             discardTemporaryConversationIfUnselected()
         }
@@ -2969,7 +3046,6 @@ struct ChatView: View {
         let originalOwner = agentSessionOwner
         let originalConversationID = effectiveChatSessionID
         let originalSceneID = sessionScopeID
-        let originalDisplayedSource = HanlinWorkspaceLifetimeBinding(conversationLifetime)
         let turnWriteScope = HanlinApplicationLegacyWriteAuthority.capture(for: originalRecord, in: originalContext)
         let turnLease: HanlinConversationRunLease
         do {
@@ -3081,6 +3157,10 @@ struct ChatView: View {
         activeAgentMessage = groupBeginMessage
         
         // 进行API请求
+        let canDetach = conversationLifetime?.allowsWorkspaceContinuation == true && !originalTemporary &&
+            originalRecord.id == originalConversationID && sessionBridge?.isTemporaryChat(originalConversationID) != true
+        let originalDisplayedSource = HanlinWorkspaceLifetimeBinding(conversationLifetime,
+            producerRunID: canDetach ? agentCoordinator.runID : nil)
         let originalSDKRequest: HanlinAppAgentSessionOwner.Request?
         if let conversationID = originalRecord.id {
             originalSDKRequest = .init(conversation: originalRecord, conversationID: conversationID,
@@ -3097,13 +3177,26 @@ struct ChatView: View {
             messages: chatTemps, assistant: assistantPlaceholder, coordinator: agentCoordinator, lease: turnLease,
             legacyWriteScope: turnWriteScope)
         activeTurnProjection = turnProjection
+        if canDetach {
+            turnLease.publish(container: originalContext.container, conversationID: originalConversationID,
+                runID: agentCoordinator.runID) { [weak lifetime = conversationLifetime] in
+                lifetime?.onTurnEnded?()
+            }
+        }
+        let ownsProducer: @MainActor () -> Bool = { [weak originalOwner] in
+            guard !turnLease.isRevoked, activeTurnProjection === turnProjection,
+                  activeAgentCoordinator === agentCoordinator, agentSessionOwner === originalOwner,
+                  originalRecord === chatRecord, originalContext === context,
+                  originalTemporary == TemporaryRecord else { return false }
+            return !canDetach || conversationLifetime?.canContinue(runID: agentCoordinator.runID) == true
+        }
         originalOwner.onApprovalEvent = { [weak originalOwner, weak requestAPIManager] rowID, approval in
             guard let originalOwner, rowID == groupBeginMessage.id, activeTurnProjection === turnProjection,
                   activeAgentCoordinator === agentCoordinator, !turnLease.isRevoked else { return }
             do {
-                guard admitsCurrentExecutionScene, observedMutationOrigin == originalOrigin,
-                      currentMutationOrigin == originalOrigin, agentSessionOwner === originalOwner,
-                      sessionBridge == nil || sessionBridge?.expectedActiveSessionID == originalConversationID
+                guard ownsProducer(), canDetach || (admitsCurrentExecutionScene &&
+                    observedMutationOrigin == originalOrigin && currentMutationOrigin == originalOrigin &&
+                    (sessionBridge == nil || sessionBridge?.expectedActiveSessionID == originalConversationID))
                 else { throw HanlinHostError.staleContext }
                 try turnProjection.requireNoPersistenceFailure()
                 agentCoordinator.consume([.toolApprovalChanged(approval)])
@@ -3124,7 +3217,7 @@ struct ChatView: View {
             handleCancellation()
         }
 
-        startOriginalDisplayedTask {
+        let producer = startOriginalDisplayedTask {
             defer { turnLease.release() }
             var voiceReply: String?
             var diagnostic: (status: String, error: (any Error)?)?
@@ -3137,7 +3230,7 @@ struct ChatView: View {
                     )
                     let assistantToolScope = try HanlinComposerCapabilities.scope(originalToolScope,
                         attachments: capabilityAttachments, catalog: capabilityCatalog)
-                    guard activeAgentCoordinator === agentCoordinator, !Task.isCancelled else { return }
+                    guard ownsProducer(), !Task.isCancelled else { turnLease.revoke(); return }
                     #if HANLIN_A2UI_POC
                     if let originalAction, a2uiPresentation?.isCurrent(originalAction) != true {
                         throw HanlinHostError.staleContext
@@ -3172,7 +3265,7 @@ struct ChatView: View {
 
                     // 接受流式数据
                     let presentationBuffer = HanlinChatStreamBuffer { data in
-                        guard !isCancelled, activeAgentCoordinator === agentCoordinator else { return }
+                        guard !isCancelled, ownsProducer() else { turnLease.revoke(); return }
                         #if HANLIN_A2UI_POC
                         let canonical = a2uiPresentation?.hasCanonicalParts(
                             uiRunID: agentCoordinator.runID, rowID: groupBeginMessage.id) == true
@@ -3199,7 +3292,7 @@ struct ChatView: View {
                     presentationBuffer.flush()
 
                     await MainActor.run {
-                        guard activeAgentCoordinator === agentCoordinator else { return }
+                        guard ownsProducer(), !Task.isCancelled else { turnLease.revoke(); return }
                         isObserving = false
                         isResponding = false
                         respondIndex = 0
@@ -3233,6 +3326,7 @@ struct ChatView: View {
                         operationalDescription = turnProjection.operationalDescription
                         activeAgentRun = agentCoordinator.run
                         autoFollowController.runEnded()
+                        originalOwner.onApprovalEvent = nil
                         activeAgentCoordinator = nil
                         activeAgentMessage = nil
                         activeTurnProjection = nil
@@ -3246,7 +3340,7 @@ struct ChatView: View {
                 } catch {
                     // 响应异常处理
                     await MainActor.run {
-                        guard activeAgentCoordinator === agentCoordinator else { return }
+                        guard ownsProducer(), !Task.isCancelled else { turnLease.revoke(); return }
                         turnProjection.fail(error)
                         diagnostic = ("failed", error)
                         #if HANLIN_A2UI_POC
@@ -3257,6 +3351,7 @@ struct ChatView: View {
                         operationalDescription = turnProjection.operationalDescription
                         activeAgentRun = agentCoordinator.run
                         autoFollowController.runEnded()
+                        originalOwner.onApprovalEvent = nil
                         activeAgentCoordinator = nil
                         activeAgentMessage = nil
                         activeTurnProjection = nil
@@ -3289,6 +3384,7 @@ struct ChatView: View {
                 voiceEvents.finish(groupID: thisGroupID, outcome: outcome)
             }
         }
+        if producer == nil { turnLease.revoke() }
     }
 
     // 打断操作
@@ -3310,6 +3406,7 @@ struct ChatView: View {
         // Only the original captured turn may persist an interruption. A call
         // without its projection must not capture a fresh transcript writer.
         if let projection = activeTurnProjection {
+            agentSessionOwner.onApprovalEvent = nil
             projection.messages = chatTemps
             projection.cancel()
             chatTemps = projection.messages

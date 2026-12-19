@@ -35,7 +35,10 @@ struct HanlinWorkspaceLifetimeBinding {
     private weak var lifetime: HanlinConversationLifetime?
     private let wasSupplied: Bool
 
-    init(_ lifetime: HanlinConversationLifetime?) {
+    private let producerRunID: UUID?
+
+    init(_ lifetime: HanlinConversationLifetime?, producerRunID: UUID? = nil) {
+        self.producerRunID = producerRunID
         self.lifetime = lifetime
         wasSupplied = lifetime != nil
     }
@@ -45,7 +48,11 @@ struct HanlinWorkspaceLifetimeBinding {
                         owner: HanlinAppAgentSessionOwner? = nil) throws -> HanlinConversationLifetime? {
         guard wasSupplied else { return nil }
         guard let lifetime else { throw HanlinHostError.staleContext }
-        try lifetime.validateMountedSource()
+        if let producerRunID, lifetime.turnState.activeAgentCoordinator != nil {
+            try lifetime.validateProducer(runID: producerRunID)
+        } else {
+            try lifetime.validateMountedSource()
+        }
         guard application == nil || lifetime.context === application,
               conversationID == nil || lifetime.conversationID == conversationID else {
             throw HanlinHostError.staleContext

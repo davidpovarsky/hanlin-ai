@@ -37,6 +37,27 @@ public final class HanlinConversationLifetime {
     @ObservationIgnored private let validateEmbeddingSource: @MainActor () throws -> Void
     @ObservationIgnored private let validateEmbeddingFinalWriteAuthority: @MainActor () throws -> Void
     @ObservationIgnored private var binding: Binding?
+    @ObservationIgnored lazy var turnState = HanlinDisplayedTurnState()
+    @ObservationIgnored var allowsWorkspaceContinuation = false
+    @ObservationIgnored var onTurnEnded: (@MainActor () -> Void)?
+
+    /// Only the original producer may continue while the route is absent.
+    /// Composer, Home, inline actions and navigation still require a mounted source.
+    func validateProducer(runID: UUID) throws {
+        guard !isInvalidated, allowsWorkspaceContinuation,
+              binding?.owner === turnState.agentSessionOwner,
+              turnState.activeAgentCoordinator?.runID == runID,
+              HanlinConversationRunStatus.shared.activeRunID(container: context.modelContainer,
+                  conversationID: conversationID) == runID else { throw HanlinHostError.staleContext }
+        try validateEmbeddingFinalWriteAuthority()
+        try validateIdentity()
+    }
+
+    func canContinue(runID: UUID) -> Bool {
+        do { try validateProducer(runID: runID); return true }
+        catch { return false }
+    }
+
     @ObservationIgnored private var terminalDrain: TerminalDrain?
     @ObservationIgnored private var retirement: Task<Void, any Error>?
     @ObservationIgnored private var originalTasks: [UUID: Task<Void, Never>] = [:]
@@ -120,6 +141,11 @@ public final class HanlinConversationLifetime {
         if let binding {
             guard binding.owner === owner, binding.sourceID == sourceID else {
                 throw HanlinHostError.staleContext
+            }
+            // After a workspace remount the same producer is still authoritative,
+            // but retirement must capture the newly mounted draft and endpoint.
+            if allowsWorkspaceContinuation {
+                self.binding = Binding(owner: owner, sourceID: sourceID, validate: validate, retire: retire)
             }
             return
         }

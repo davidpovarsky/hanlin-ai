@@ -384,6 +384,9 @@ final class HanlinConversationStreamProjection {
             try finishRows(hasCanonicalParts: hasCanonicalParts,
                            hasStructuredContent: hasStructuredContent, saving: save)
         }
+        if completionStatus == "completed", agentCoordinator.run.status == .completed {
+            lease?.markCommitted()
+        }
     }
 
     private func finishRows(hasCanonicalParts: Bool, hasStructuredContent: Bool,
@@ -392,7 +395,7 @@ final class HanlinConversationStreamProjection {
         var completionSeenBlocks = Set<String>()
         ClassicChatAgentProjection.syncAgentRunProjection(agentCoordinator.run,
             into: assistantMessage, seenToolContentBlocks: &completionSeenBlocks)
-        guard messages.contains(where: { $0 === assistantMessage }) else { return }
+        guard messages.contains(where: { $0 === assistantMessage }) else { throw HanlinHostError.staleContext }
         if hasCanonicalParts { assistantMessage = groupBeginMessage }
         var textContent = assistantMessage.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if !hasCanonicalParts, textContent.isEmpty,

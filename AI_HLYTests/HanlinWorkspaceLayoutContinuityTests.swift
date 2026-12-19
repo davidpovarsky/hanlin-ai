@@ -62,6 +62,74 @@ struct HanlinWorkspaceLayoutContinuityTests {
     enum Focus: Sendable { case home, composer }
 
     @Test(.timeLimit(.minutes(1)))
+    func threeWorkspaceTurnsRetainTheirOwnProjectionAndStopOnlyOne() async throws {
+        let app = try #require(HanlinApplicationContextRegistry.soleContext())
+        let context = app.modelContainer.mainContext
+        let bridge = HanlinActiveComposerSessionBridge()
+        let scene = UUID()
+        let selection = HanlinWorkspaceChatSelection()
+        let rows = (0..<3).map { ChatRecords(id: UUID(), name: "Concurrent \($0)", type: "chat") }
+        var leases: [HanlinConversationRunLease] = []
+        var mounts: [HanlinWorkspaceChatMount] = []
+        var streams: [HanlinConversationStreamProjection] = []
+        defer {
+            for lease in leases { lease.revoke() }
+            for record in rows { context.delete(record) }
+            try? context.save()
+        }
+        for record in rows { context.insert(record) }
+        try context.save()
+        func select(_ record: ChatRecords) throws {
+            bridge.expectedActiveSessionID = record.id
+            try selection.select(record, modelContext: context, sceneID: scene, bridge: bridge, history: nil)
+        }
+        for (index, record) in rows.enumerated() {
+            try select(record)
+            let mount = try #require(selection.current)
+            mounts.append(mount)
+            let lifetime = try #require(mount.lifetime)
+            let state = lifetime.turnState
+            try lifetime.bind(owner: state.agentSessionOwner, sourceID: scene, record: record,
+                modelContext: context, sceneID: scene, validate: {}, retire: { {} })
+            let id = try #require(record.id)
+            let lease = try HanlinConversationRunLease.acquire(container: app.modelContainer, conversationID: id)
+            leases.append(lease)
+            let assistant = ChatMessages(role: "assistant", text: "", record: record)
+            context.insert(assistant)
+            let coordinator = AgentRunCoordinator(groupID: assistant.groupID, providerID: "fixture", modelID: "fixture")
+            let stream = HanlinConversationStreamProjection(record: record, context: context,
+                messages: [assistant], assistant: assistant, coordinator: coordinator, lease: lease)
+            streams.append(stream)
+            state.activeAgentCoordinator = coordinator
+            state.activeTurnProjection = stream
+            lease.publish(container: app.modelContainer, conversationID: id, runID: coordinator.runID) {
+                lifetime.onTurnEnded?()
+            }
+            stream.consume(StreamData(content: "start-\(index)"))
+            selection.leave()
+            bridge.expectedActiveSessionID = nil
+            #expect(throws: HanlinHostError.staleContext) { try lifetime.validateMountedSource() }
+            try lifetime.validateProducer(runID: coordinator.runID)
+            #expect(throws: HanlinHostError.staleContext) { try lifetime.validateProducer(runID: UUID()) }
+        }
+        try select(rows[0])
+        #expect(selection.current === mounts[0])
+        #expect(selection.current?.lifetime?.turnState.activeTurnProjection === streams[0])
+        leases[0].revoke()
+        streams[0].consume(StreamData(content: "late"))
+        #expect(streams[0].assistantMessage.text == "start-0")
+        for i in 1...2 {
+            let lifetime = try #require(mounts[i].lifetime)
+            try lifetime.validateProducer(runID: streams[i].agentCoordinator.runID)
+            streams[i].consume(StreamData(content: "-end"))
+            try streams[i].finish()
+            #expect(streams[i].assistantMessage.text == "start-\(i)-end")
+            #expect(streams[i].assistantMessage.record === rows[i])
+        }
+        for mount in mounts { try await mount.retire()?.value }
+    }
+
+    @Test(.timeLimit(.minutes(1)))
     func registeredChatRetainsOriginalOwnerAndDrainsOnRouteRetirement() async throws {
         let application = try #require(HanlinApplicationContextRegistry.soleContext())
         let context = application.modelContainer.mainContext

@@ -38,6 +38,7 @@ final class HanlinWorkspaceChatMount {
                 guard bridge?.expectedActiveSessionID == id else { throw HanlinHostError.staleContext }
                 try validateRecord()
             })
+        lifetime?.allowsWorkspaceContinuation = true
     }
 
     // Close admission before navigation can unregister or cancel the original owner.
@@ -69,10 +70,43 @@ final class HanlinWorkspaceChatSelection {
     private(set) var waiting: ChatRecords?
     @ObservationIgnored private var drains: [ObjectIdentifier: Task<Void, any Error>] = [:]
 
+    @ObservationIgnored private var running: [ObjectIdentifier: HanlinWorkspaceChatMount] = [:]
+
     func leave() {
         waiting = nil
         guard let mount = current else { return }
         current = nil
+        if let lifetime = mount.lifetime, let runID = lifetime.turnState.activeAgentCoordinator?.runID,
+           lifetime.canContinue(runID: runID) {
+            let key = ObjectIdentifier(mount.record)
+            running[key] = mount
+            lifetime.onTurnEnded = { [weak self, weak mount] in
+                // The synchronous projection finish must return before draining its task.
+                Task { @MainActor [weak self, weak mount] in
+                    guard let self, let mount, running[key] === mount else { return }
+                    running[key] = nil
+                    retire(mount)
+                }
+            }
+            return
+        }
+        retire(mount)
+    }
+
+    func revokeBackgroundTurns(migrated: Set<UUID>? = nil) {
+        for (key, mount) in running {
+            if let migrated, let id = mount.record.id, !migrated.contains(id) { continue }
+            running[key] = nil
+            if let lifetime = mount.lifetime {
+                HanlinConversationRunLease.revoke(container: lifetime.context.modelContainer,
+                    conversationID: lifetime.conversationID)
+            }
+            retire(mount)
+        }
+    }
+
+    private func retire(_ mount: HanlinWorkspaceChatMount) {
+        mount.lifetime?.onTurnEnded = nil
         guard let drain = mount.retire() else { return }
         let key = ObjectIdentifier(mount.record)
         drains[key] = drain
@@ -86,6 +120,18 @@ final class HanlinWorkspaceChatSelection {
     func select(_ record: ChatRecords, modelContext: ModelContext, sceneID: UUID?,
                 bridge: HanlinActiveComposerSessionBridge, history: HanlinSharedHistoryCoordinator?) throws {
         guard current == nil else { return }
+        if let mount = running.removeValue(forKey: ObjectIdentifier(record)) {
+            if let lifetime = mount.lifetime, lifetime.executionSceneID == sceneID,
+               lifetime.context.modelContainer === modelContext.container,
+               bridge.expectedActiveSessionID == lifetime.conversationID,
+               (try? lifetime.validateMountedSource()) != nil {
+                lifetime.onTurnEnded = nil
+                current = mount
+                waiting = nil
+                return
+            }
+            retire(mount)
+        }
         if drains[ObjectIdentifier(record)] != nil {
             if waiting !== record { waiting = record }
             return
@@ -673,6 +719,7 @@ struct ListView: View {
             initializeWorkspaceRouteIfNeeded()
         }
         .onChange(of: migratedConversationIDs) { _, migratedIDs in
+            chatSelection.revokeBackgroundTurns(migrated: migratedIDs)
             if let id = selectedChatRecord?.id, migratedIDs.contains(id) {
                 selectedChatRecord = nil
                 sessionBridge.expectedActiveSessionID = nil
@@ -688,7 +735,9 @@ struct ListView: View {
             matchedSnippets = matchedSnippets.filter { !migratedIDs.contains($0.key) }
             infoDescriptionCache = infoDescriptionCache.filter { !migratedIDs.contains($0.key) }
         }
+        .onChange(of: executionSceneID) { _, _ in chatSelection.revokeBackgroundTurns() }
         .onChange(of: sharedHistoryContext) { previous, current in
+            chatSelection.revokeBackgroundTurns()
             if current == nil, previous != nil {
                 clearSharedHistoryNavigation()
             } else if current != nil {

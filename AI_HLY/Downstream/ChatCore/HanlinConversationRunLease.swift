@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import HanlinHostContracts
 import SwiftData
 
@@ -35,6 +36,32 @@ final class HanlinConversationRunLease {
     private let token = UUID()
     private var onRevocation: (@MainActor () -> Void)?
     private(set) var isRevoked = false
+
+    private var endRun: (@MainActor (Bool) -> Void)?
+    private var didCommit = false
+
+    func publish(container: ModelContainer, conversationID: UUID, runID: UUID,
+                 ended: @escaping @MainActor () -> Void) {
+        guard key == Key(container: ObjectIdentifier(container), conversationID: conversationID),
+              Self.active[key]?.lease === self, !isRevoked, endRun == nil else { return }
+        let status = HanlinConversationRunStatus.shared
+        status.begin(container: container, conversationID: conversationID, runID: runID)
+        endRun = { committed in
+            status.end(container: container, conversationID: conversationID, runID: runID, committed: committed)
+            ended()
+        }
+    }
+
+    func markCommitted() {
+        guard !isRevoked, Self.active[key]?.lease === self else { return }
+        didCommit = true
+    }
+
+    private func finishPublication() {
+        let callback = endRun
+        endRun = nil
+        callback?(didCommit && !isRevoked && !Task.isCancelled)
+    }
 
     private init(key: Key) { self.key = key }
 
@@ -78,6 +105,7 @@ final class HanlinConversationRunLease {
         let key = Key(container: ObjectIdentifier(container), conversationID: conversationID)
         let lease = active.removeValue(forKey: key)?.lease
         lease?.isRevoked = true
+        lease?.finishPublication()
         let matching = owners.filter {
             $0.value.container === container && $0.value.conversationID == conversationID
         }
@@ -105,5 +133,36 @@ final class HanlinConversationRunLease {
         onRevocation = nil
         guard Self.active[key]?.lease?.token == token else { return }
         Self.active.removeValue(forKey: key)
+        finishPublication()
+    }
+}
+
+/// Only active, persistent UI turns are discoverable. The lease owns removal,
+/// including Stop and destructive mutation. No message data crosses this boundary.
+@MainActor @Observable
+final class HanlinConversationRunStatus {
+    static let shared = HanlinConversationRunStatus()
+
+    private struct Key: Hashable {
+        let container: ObjectIdentifier
+        let conversationID: UUID
+    }
+
+    private var runs: [Key: UUID] = [:]
+    @ObservationIgnored var onCommittedCompletion: (@MainActor (ModelContainer, UUID, UUID) -> Void)?
+
+    func activeRunID(container: ModelContainer, conversationID: UUID) -> UUID? {
+        runs[Key(container: ObjectIdentifier(container), conversationID: conversationID)]
+    }
+
+    fileprivate func begin(container: ModelContainer, conversationID: UUID, runID: UUID) {
+        runs[Key(container: ObjectIdentifier(container), conversationID: conversationID)] = runID
+    }
+
+    fileprivate func end(container: ModelContainer, conversationID: UUID, runID: UUID, committed: Bool) {
+        let key = Key(container: ObjectIdentifier(container), conversationID: conversationID)
+        guard runs[key] == runID else { return }
+        runs[key] = nil
+        if committed { onCommittedCompletion?(container, conversationID, runID) }
     }
 }
