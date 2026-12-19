@@ -7,6 +7,7 @@
 
 import AVFoundation
 import Combine
+import HanlinScriptDeviceServices
 import Foundation
 import SwiftData
 
@@ -190,7 +191,7 @@ final class TextToSpeech: NSObject, ObservableObject {
             DispatchQueue.main.async { [weak self] in
                 guard let self, activeRequest?.id == request.id else { return }
                 voiceLookupWork = nil
-                startSiriSpeech(request, voice: voice)
+                prepareLocalPlayback(request, voice: voice)
             }
         }
         voiceLookupWork = work
@@ -204,6 +205,42 @@ final class TextToSpeech: NSObject, ObservableObject {
                 ?? AVSpeechSynthesisVoice(language: "zh-CN")
         }
         return AVSpeechSynthesisVoice(language: language.hasPrefix("en") ? "en-US" : language)
+    }
+
+    private func prepareLocalPlayback(_ request: SpeechRequest, voice: AVSpeechSynthesisVoice?) {
+        // Preserve immediate streaming for long answers and system-selected voices.
+        guard let voice, request.text.utf8.count <= 1024 else {
+            startSiriSpeech(request, voice: voice)
+            return
+        }
+        providerTask = Task { @MainActor [weak self] in
+            do {
+                let pcm = try await HanlinAppleSpeechSynthesisService.chatPlaybackPCM(
+                    text: request.text, voiceIdentifier: voice.identifier)
+                guard !Task.isCancelled, let self, activeRequest?.id == request.id else { return }
+                providerTask = nil
+                let wav = makeWavFile(fromPCM: pcm.bytes, sampleRate: pcm.sampleRate)
+                let player = try NativeProviderSpeechPlayer(data: wav, localSpeech: true) { [weak self] success in
+                    guard let self, activeRequest?.id == request.id, providerPlayer != nil else { return }
+                    finishSpeech(success ? .idle : .failed)
+                }
+                providerPlayer = player
+                let started = player.play()
+                guard providerPlayer === player, activeRequest?.id == request.id else { return }
+                if started {
+                    updateState(.speaking)
+                    return
+                }
+                providerPlayer = nil
+                player.stop()
+            } catch {
+                // An unsupported voice, format, timeout or decoder may fall back
+                // only before playback and only for the still-current request.
+            }
+            guard !Task.isCancelled, let self, activeRequest?.id == request.id else { return }
+            providerTask = nil
+            startSiriSpeech(request, voice: voice)
+        }
     }
 
     private func startSiriSpeech(_ request: SpeechRequest, voice: AVSpeechSynthesisVoice?) {
@@ -428,11 +465,14 @@ protocol ProviderSpeechPlayer: AnyObject {
 private final class NativeProviderSpeechPlayer: NSObject, ProviderSpeechPlayer, AVAudioPlayerDelegate {
     private let player: AVAudioPlayer
     private let onFinish: @MainActor (Bool) -> Void
-    private let audioSession = SpeechPlaybackAudioSession(category: .ambient)
+    private let audioSession: SpeechPlaybackAudioSession
 
     var duration: TimeInterval { player.duration }
 
-    init(data: Data, onFinish: @escaping @MainActor (Bool) -> Void) throws {
+    init(data: Data, localSpeech: Bool = false, onFinish: @escaping @MainActor (Bool) -> Void) throws {
+        audioSession = localSpeech
+            ? SpeechPlaybackAudioSession(category: .playback, options: [.interruptSpokenAudioAndMixWithOthers])
+            : SpeechPlaybackAudioSession(category: .ambient)
         player = try AVAudioPlayer(data: data)
         self.onFinish = onFinish
         super.init()

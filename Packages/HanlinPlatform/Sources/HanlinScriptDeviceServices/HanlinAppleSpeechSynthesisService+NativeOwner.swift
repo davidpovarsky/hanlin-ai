@@ -46,5 +46,68 @@ actor HanlinSpeechSynthesisNativeOwner {
             throw error
         }
     }
+
+    func chatPlayback(text: String, voiceIdentifier: String) async throws -> (bytes: Data, sampleRate: Int) {
+        try Task.checkCancellation()
+        guard let voice = AVSpeechSynthesisVoice(identifier: voiceIdentifier) else {
+            throw HanlinSpeechPlaybackPCM.Failure.format
+        }
+        let synthesizer = AVSpeechSynthesizer()
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = voice
+        utterance.rate = 0.48
+        utterance.pitchMultiplier = 1.1
+        utterance.volume = 1
+        let sink = HanlinChatSpeechSink()
+        do {
+            let audio = try await withTaskCancellationHandler {
+                try Task.checkCancellation()
+                return try await withCheckedThrowingContinuation { continuation in
+                    guard sink.gate.install(continuation) else { return }
+                    synthesizer.write(utterance) { sink.receive($0) }
+                }
+            } onCancel: { sink.gate.finish(.failure(CancellationError())) }
+            withExtendedLifetime(synthesizer) {}
+            try Task.checkCancellation()
+            return audio
+        } catch {
+            synthesizer.stopSpeaking(at: .immediate)
+            throw error
+        }
+    }
+}
+
+/// Native buffers never escape this synchronous callback. Only copied PCM
+/// crosses executors. The existing gate arbitrates cancellation, EOF and error.
+final class HanlinChatSpeechSink: @unchecked Sendable {
+    let gate = HanlinSpeechSynthesisLookupGate<(bytes: Data, sampleRate: Int)>()
+    private let lock = NSLock()
+    private var audio = HanlinSpeechPlaybackPCM()
+
+    func receive(_ buffer: AVAudioBuffer) {
+        lock.lock()
+        defer { lock.unlock() }
+        guard gate.isPending else { return }
+        do {
+            guard let pcm = buffer as? AVAudioPCMBuffer else { throw HanlinSpeechPlaybackPCM.Failure.format }
+            if pcm.frameLength == 0 {
+                gate.finish(.success(try audio.result()))
+                return
+            }
+            guard pcm.format.channelCount == 1, pcm.frameLength <= pcm.frameCapacity else {
+                throw HanlinSpeechPlaybackPCM.Failure.format
+            }
+            let count = Int(pcm.frameLength)
+            if let samples = pcm.int16ChannelData {
+                try audio.append(UnsafeBufferPointer(start: samples[0], count: count), rate: pcm.format.sampleRate)
+            } else if let samples = pcm.floatChannelData {
+                try audio.append(UnsafeBufferPointer(start: samples[0], count: count), rate: pcm.format.sampleRate)
+            } else {
+                throw HanlinSpeechPlaybackPCM.Failure.format
+            }
+        } catch {
+            gate.finish(.failure(error))
+        }
+    }
 }
 #endif

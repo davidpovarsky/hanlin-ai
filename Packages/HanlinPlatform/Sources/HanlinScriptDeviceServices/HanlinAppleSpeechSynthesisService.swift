@@ -140,6 +140,15 @@ extension HanlinAppleSpeechSynthesisService {
     }
     private static let voiceLookup = DispatchQueue(label: "Hanlin.nativeSpeechSynthesis.voiceLookup", qos: .userInitiated)
 
+    /// No file destination, resource staging, cache or remote provider.
+    public static func chatPlaybackPCM(text: String, voiceIdentifier: String) async throws
+        -> (bytes: Data, sampleRate: Int) {
+        guard !text.isEmpty, text.utf8.count <= 1024 else { throw HanlinSpeechPlaybackPCM.Failure.size }
+        return try await withDeadline(seconds: 3) {
+            try await HanlinSpeechSynthesisNativeOwner().chatPlayback(text: text, voiceIdentifier: voiceIdentifier)
+        }
+    }
+
     private static func withDeadline<Value: Sendable>(seconds: Double,
         operation: @escaping @Sendable () async throws -> Value) async throws -> Value {
         try await withThrowingTaskGroup(of: Value.self) { group in
