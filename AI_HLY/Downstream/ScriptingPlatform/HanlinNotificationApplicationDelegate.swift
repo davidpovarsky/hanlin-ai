@@ -54,6 +54,8 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification) async -> Int {
+        if notification.request.identifier.hasPrefix(HanlinConversationCompletions.prefix),
+           notification.request.trigger == nil { return 0 }
         await receive(notification.request.content.userInfo)
         await HanlinAgentNotificationIngress.deliver(HanlinAgentNotificationIngress.notification(notification, actionID: nil))
         // No original delegate meant no foreground presentation. Preserve that
@@ -71,6 +73,13 @@ private final class HanlinNotificationCenterDelegate: NSObject, UNUserNotificati
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse) async {
+        let identifier = response.notification.request.identifier
+        if identifier.hasPrefix(HanlinConversationCompletions.prefix), response.notification.request.trigger == nil {
+            if response.actionIdentifier == UNNotificationDefaultActionIdentifier {
+                await HanlinConversationCompletions.shared.tapped(identifier)
+            }
+            return
+        }
         if response.actionIdentifier != UNNotificationDismissActionIdentifier {
             await receive(response.notification.request.content.userInfo)
         }

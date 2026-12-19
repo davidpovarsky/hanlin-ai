@@ -39,6 +39,11 @@ final class HanlinConversationRunLease {
 
     private var endRun: (@MainActor (Bool) -> Void)?
     private var didCommit = false
+    private var onFailure: (@MainActor () -> Void)?
+    func markFailed() {
+        guard !isRevoked, Self.active[key]?.lease === self, !Task.isCancelled else { return }
+        onFailure?()
+    }
 
     func publish(container: ModelContainer, conversationID: UUID, runID: UUID,
                  ended: @escaping @MainActor () -> Void) {
@@ -46,6 +51,7 @@ final class HanlinConversationRunLease {
               Self.active[key]?.lease === self, !isRevoked, endRun == nil else { return }
         let status = HanlinConversationRunStatus.shared
         status.begin(container: container, conversationID: conversationID, runID: runID)
+        onFailure = { status.fail(container: container, conversationID: conversationID, runID: runID) }
         endRun = { committed in
             status.end(container: container, conversationID: conversationID, runID: runID, committed: committed)
             ended()
@@ -60,6 +66,7 @@ final class HanlinConversationRunLease {
     private func finishPublication() {
         let callback = endRun
         endRun = nil
+        onFailure = nil
         callback?(didCommit && !isRevoked && !Task.isCancelled)
     }
 
@@ -149,6 +156,27 @@ final class HanlinConversationRunStatus {
     }
 
     private var runs: [Key: UUID] = [:]
+    private final class Failure {
+        weak var container: ModelContainer?
+        let runID: UUID
+        init(_ container: ModelContainer, _ runID: UUID) {
+            self.container = container
+            self.runID = runID
+        }
+    }
+    private var failures: [Key: Failure] = [:]
+
+    func failedRunID(container: ModelContainer, conversationID: UUID) -> UUID? {
+        let failure = failures[Key(container: ObjectIdentifier(container), conversationID: conversationID)]
+        return failure?.container === container ? failure?.runID : nil
+    }
+
+    fileprivate func fail(container: ModelContainer, conversationID: UUID, runID: UUID) {
+        let key = Key(container: ObjectIdentifier(container), conversationID: conversationID)
+        guard runs[key] == runID else { return }
+        failures[key] = Failure(container, runID)
+    }
+
     @ObservationIgnored var onCommittedCompletion: (@MainActor (ModelContainer, UUID, UUID) -> Void)?
 
     func activeRunID(container: ModelContainer, conversationID: UUID) -> UUID? {
@@ -156,7 +184,9 @@ final class HanlinConversationRunStatus {
     }
 
     fileprivate func begin(container: ModelContainer, conversationID: UUID, runID: UUID) {
-        runs[Key(container: ObjectIdentifier(container), conversationID: conversationID)] = runID
+        let key = Key(container: ObjectIdentifier(container), conversationID: conversationID)
+        failures[key] = nil
+        runs[key] = runID
     }
 
     fileprivate func end(container: ModelContainer, conversationID: UUID, runID: UUID, committed: Bool) {

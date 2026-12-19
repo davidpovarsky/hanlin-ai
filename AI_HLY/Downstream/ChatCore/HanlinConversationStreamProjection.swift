@@ -377,7 +377,10 @@ final class HanlinConversationStreamProjection {
     /// Original completion projection. UI-only feedback and scrolling remain
     /// with the caller; every persisted payload is finalized here once.
     func finish(hasCanonicalParts: Bool = false, hasStructuredContent: Bool = false) throws {
-        defer { lease?.release() }
+        defer {
+            if completionStatus == "failed" { lease?.markFailed() }
+            lease?.release()
+        }
         try requireNoPersistenceFailure()
         guard lease?.isRevoked != true else { throw CancellationError() }
         try mutate { save in
@@ -466,7 +469,10 @@ final class HanlinConversationStreamProjection {
     }
 
     func fail(_ error: Error) {
-        defer { lease?.release() }
+        defer {
+            if !(error is CancellationError), error as? HanlinHostError != .cancelled { lease?.markFailed() }
+            lease?.release()
+        }
         guard lease?.isRevoked != true else { return }
         do { try mutate { save in try failRows(error, saving: save) } }
         catch { appendPersistenceError(error) }

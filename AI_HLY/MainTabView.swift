@@ -1,3 +1,6 @@
+import CryptoKit
+import Observation
+import UserNotifications
 import HanlinChatUI
 import HanlinLocalization
 //
@@ -55,6 +58,11 @@ struct MainTabView: View {
             onOpenVision: { showsVision = true },
             onOpenLibrary: { modal = .library })
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .modifier(HanlinCompletionOverlay(
+            visibleID: sessionBridge.activeEndpoint?.sessionID == sessionBridge.expectedActiveSessionID
+                ? sessionBridge.expectedActiveSessionID : nil,
+            covered: modal != nil || showsVision || torahRouter.isPresentingReader,
+            open: { requestedConversation = HanlinConversationSelection(conversationID: $0) }))
         .background {
             HanlinRootContentIdentityProbe()
                 // Measure the scene independently of the keyboard; only this
@@ -350,5 +358,232 @@ struct GlassView: View {
             .fill(Color.clear)
             .glassEffect(in: .rect(cornerRadius: 26))
             .allowsHitTesting(false)
+    }
+}
+
+/// Persist identifiers only. Titles are resolved from the original account at
+/// presentation time, never from a notification payload or a previous account.
+struct HanlinCompletionInbox: Codable {
+    struct Item: Identifiable, Codable, Equatable {
+        let id: UUID
+        let conversationID: UUID
+    }
+
+    private(set) var unread: [Item] = []
+    private var recent: [UUID] = []
+
+    mutating func commit(_ item: Item, visible: Bool) -> Bool {
+        guard !recent.contains(item.id), !unread.contains(where: { $0.id == item.id }) else { return false }
+        recent.append(item.id)
+        if recent.count > 512 { recent.removeFirst(recent.count - 512) }
+        guard !visible else { return false }
+        unread.append(item)
+        return true
+    }
+
+    mutating func viewed(_ conversationID: UUID) {
+        unread.removeAll { $0.conversationID == conversationID }
+    }
+}
+
+@MainActor @Observable
+final class HanlinConversationCompletions {
+    typealias Item = HanlinCompletionInbox.Item
+    static let shared = HanlinConversationCompletions()
+    nonisolated static let prefix = "hanlin.committed-turn."
+    private struct Window {
+        let container: ObjectIdentifier
+        let visible: UUID?
+        let active: Bool
+        let covered: Bool
+    }
+
+    private var windows: [UUID: Window] = [:]
+    private var inboxes: [String: HanlinCompletionInbox] = [:]
+    private var queue: [String: [Item]] = [:]
+    private var pendingTap: String?
+
+    private init() {
+        HanlinConversationRunStatus.shared.onCommittedCompletion = { [weak self] container, conversationID, runID in
+            self?.committed(container: container, item: Item(id: runID, conversationID: conversationID))
+        }
+    }
+
+    private func scope(_ container: ModelContainer) -> String? {
+        guard let config = HanlinApplicationContextRegistry.context(for: container)?.configuration,
+              let encoded = try? JSONEncoder().encode([config.appIdentifier, config.accountIdentifier,
+                                                      config.workspaceIdentifier]) else { return nil }
+        return Self.prefix + SHA256.hash(data: encoded).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private func load(_ key: String) {
+        guard inboxes[key] == nil else { return }
+        let saved = UserDefaults.standard.data(forKey: key)
+        inboxes[key] = saved.flatMap { try? JSONDecoder().decode(HanlinCompletionInbox.self, from: $0) }
+            ?? HanlinCompletionInbox()
+    }
+
+    private func save(_ key: String) {
+        guard let inbox = inboxes[key], let data = try? JSONEncoder().encode(inbox) else { return }
+        UserDefaults.standard.set(data, forKey: key)
+    }
+
+    func isUnread(container: ModelContainer, conversationID: UUID) -> Bool {
+        guard let key = scope(container) else { return false }
+        return inboxes[key]?.unread.contains { $0.conversationID == conversationID } == true
+    }
+
+    func update(window: UUID, container: ModelContainer, conversationID: UUID?, active: Bool, covered: Bool) {
+        windows[window] = Window(container: ObjectIdentifier(container), visible: conversationID,
+                                 active: active, covered: covered)
+        guard let key = scope(container) else { return }
+        load(key)
+        guard active, !covered, let conversationID,
+              let unread = inboxes[key]?.unread.filter({ $0.conversationID == conversationID }),
+              !unread.isEmpty else { return }
+        inboxes[key]?.viewed(conversationID)
+        queue[key]?.removeAll { $0.conversationID == conversationID }
+        save(key)
+        let identifiers = unread.map { key + "." + $0.id.uuidString }
+        if let pendingTap, identifiers.contains(pendingTap) { self.pendingTap = nil }
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: identifiers)
+        center.removeDeliveredNotifications(withIdentifiers: identifiers)
+    }
+
+    func remove(window: UUID) { windows[window] = nil }
+
+    private func committed(container: ModelContainer, item: Item) {
+        guard let key = scope(container) else { return }
+        load(key)
+        let foreground = windows.values.filter { $0.container == ObjectIdentifier(container) && $0.active }
+        let visible = foreground.contains { !$0.covered && $0.visible == item.conversationID }
+        let accepted = inboxes[key]?.commit(item, visible: visible) == true
+        save(key)
+        guard accepted else { return }
+        if !foreground.isEmpty {
+            queue[key, default: []].append(item)
+            return
+        }
+        Task { @MainActor [weak self] in
+            let center = UNUserNotificationCenter.current()
+            let settings = await center.notificationSettings()
+            guard let self, scope(container) == key, inboxes[key]?.unread.contains(item) == true else { return }
+            if windows.values.contains(where: { $0.container == ObjectIdentifier(container) && $0.active }) {
+                queue[key, default: []].append(item)
+                return
+            }
+            guard settings.authorizationStatus == .authorized else { return }
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "Response ready", table: "NavonHost")
+            let request = UNNotificationRequest(identifier: key + "." + item.id.uuidString,
+                content: content, trigger: nil)
+            try? await center.add(request)
+        }
+    }
+
+    private func presenter(_ window: UUID, container: ModelContainer) -> Bool {
+        windows.filter { $0.value.container == ObjectIdentifier(container) && $0.value.active && !$0.value.covered }
+            .keys.min(by: { $0.uuidString < $1.uuidString }) == window
+    }
+
+    func banner(window: UUID, container: ModelContainer) -> Item? {
+        guard presenter(window, container: container), let key = scope(container) else { return nil }
+        return queue[key]?.first
+    }
+
+    func dismiss(_ item: Item, container: ModelContainer) {
+        guard let key = scope(container) else { return }
+        queue[key]?.removeAll { $0.id == item.id }
+    }
+
+    func tapped(_ identifier: String) { pendingTap = identifier }
+
+    func tappedItem(window: UUID, container: ModelContainer) -> Item? {
+        guard let pendingTap, presenter(window, container: container), let key = scope(container) else { return nil }
+        return inboxes[key]?.unread.first { key + "." + $0.id.uuidString == pendingTap }
+    }
+
+    func consumeTap(_ item: Item, container: ModelContainer) {
+        if let key = scope(container), pendingTap == key + "." + item.id.uuidString { pendingTap = nil }
+    }
+}
+
+private struct HanlinCompletionOverlay: ViewModifier {
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var phase
+    @State private var window = UUID()
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    private let completions = HanlinConversationCompletions.shared
+    let visibleID: UUID?
+    let covered: Bool
+    let open: (UUID) -> Void
+
+    private struct Visibility: Equatable {
+        let active: Bool
+        let covered: Bool
+        let visibleID: UUID?
+        let container: ObjectIdentifier
+    }
+
+    func body(content: Content) -> some View {
+        let container = context.container
+        let visibility = Visibility(active: phase == .active, covered: covered, visibleID: visibleID,
+                                    container: ObjectIdentifier(container))
+        let tap = completions.tappedItem(window: window, container: container)
+        content
+            .onChange(of: visibility, initial: true) { _, state in
+                completions.update(window: window, container: container, conversationID: state.visibleID,
+                                   active: state.active, covered: state.covered)
+            }
+            .onDisappear { completions.remove(window: window) }
+            .onChange(of: tap, initial: true) { _, item in
+                guard let item, completions.tappedItem(window: window, container: container) == item else { return }
+                completions.consumeTap(item, container: container)
+                open(item.conversationID)
+            }
+            .overlay(alignment: .top) {
+                if phase == .active, !covered, let item = completions.banner(window: window, container: container) {
+                    banner(item, container: container)
+                        .id(item.id)
+                        .task(id: item.id) {
+                            guard !voiceOver else { return }
+                            do { try await Task.sleep(for: .seconds(6)) } catch { return }
+                            completions.dismiss(item, container: container)
+                        }
+                }
+            }
+    }
+
+    @ViewBuilder private func banner(_ item: HanlinCompletionInbox.Item, container: ModelContainer) -> some View {
+        if let app = HanlinApplicationContextRegistry.context(for: container),
+           let record = try? app.record(item.conversationID), !record.isDeleted {
+            HStack {
+                VStack(alignment: .leading) {
+                    Text(record.name ?? String(localized: "Conversation", bundle: HanlinLocalization.bundle))
+                        .font(.headline).lineLimit(1)
+                    Text("Response ready", tableName: "NavonHost").font(.subheadline)
+                }
+                Spacer()
+                Button {
+                    completions.dismiss(item, container: container)
+                    open(item.conversationID)
+                } label: { Text("Open", tableName: "NavonHost") }
+                .buttonStyle(.borderedProminent)
+                Button {
+                    completions.dismiss(item, container: container)
+                } label: {
+                    Image(systemName: "xmark").frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel(Text("Dismiss", tableName: "NavonHost"))
+            }
+            .padding(.leading)
+            .padding(.vertical, 8)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+            .padding(.horizontal)
+            .accessibilityIdentifier("hanlin-conversation-completion")
+        } else {
+            Color.clear.frame(height: 0).onAppear { completions.dismiss(item, container: container) }
+        }
     }
 }
