@@ -307,7 +307,7 @@ struct ChatViewBottom: View {
         let sessionID: UUID
         let modelID: UUID
         let record: ChatRecords
-        let rollback: @MainActor () -> Void
+        let receipt: HanlinHomeLiveReceipt
     }
 
     var onRequestHomeLive: (@MainActor () -> LiveAdmission?)? = nil
@@ -397,6 +397,9 @@ struct ChatViewBottom: View {
     @State private var voiceExpanded = false
     @State private var liveSessionID: UUID?
     @State private var pendingLive: LiveAdmission?
+    @State private var presentedHomeLive: LiveAdmission?
+    @State private var homePermissionDenied = false
+    @Environment(\.openURL) private var liveOpenURL
     @State private var pendingRegistration: UUID?
     @Environment(\.scenePhase) private var liveScenePhase
     @Query private var liveProviders: [APIKeys]
@@ -599,8 +602,13 @@ struct ChatViewBottom: View {
         .onChange(of: canEnterLive) { _, _ in resolvePendingLive() }
         .onChange(of: liveScenePhase) { _, phase in
             if phase != .active { cancelPendingLive() }
+            // The system permission prompt itself can make the scene inactive.
+            if phase == .background { abandonPresentedHomeLive() }
         }
-        .onDisappear { cancelPendingLive() }
+        .onDisappear {
+            cancelPendingLive()
+            abandonPresentedHomeLive()
+        }
         .task(id: pendingLive?.sessionID) {
             guard let id = pendingLive?.sessionID else { return }
             resolvePendingLive()
@@ -611,15 +619,33 @@ struct ChatViewBottom: View {
         }
         .alert(String(localized: "Live unavailable", table: "ComposerLive", bundle: HanlinLocalization.bundle),
                isPresented: $liveUnavailable) {
-            Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {}
+            if homePermissionDenied {
+                Button(String(localized: "Settings", bundle: HanlinLocalization.bundle)) {
+                    homePermissionDenied = false
+                    if let url = URL(string: UIApplication.openSettingsURLString) { liveOpenURL(url) }
+                }
+            }
+            Button(String(localized: "OK", bundle: HanlinLocalization.bundle), role: .cancel) {
+                homePermissionDenied = false
+            }
         }
-        .sheet(isPresented: $voiceExpanded, onDismiss: { liveSessionID = nil }) {
+        .sheet(isPresented: $voiceExpanded, onDismiss: {
+            abandonPresentedHomeLive()
+            liveSessionID = nil
+            if homePermissionDenied { liveUnavailable = true }
+        }) {
+            let displayedReceipt = presentedHomeLive?.receipt
             VoiceInputView(message: $message, voiceExpanded: $voiceExpanded,
                 live: liveSessionID != nil,
                 onVoiceSend: isMultiSelectMode || isResponding || !capabilityConfigurationsAreValid ||
                     !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty || !selectedPrompts.isEmpty ||
-                    !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true) ? nil : onVoiceSend,
-                onVoiceCancel: onVoiceCancel)
+                    !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true) ? nil : voiceSubmission,
+                onVoiceCancel: onVoiceCancel,
+                onLiveDenied: {
+                    guard let displayedReceipt, presentedHomeLive?.receipt === displayedReceipt else { return }
+                    homePermissionDenied = true
+                    abandonPresentedHomeLive()
+                })
                 .id(liveSessionID?.uuidString ?? effectiveDockContextKey)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
@@ -744,7 +770,10 @@ struct ChatViewBottom: View {
             filteredModels = []
             if pendingLive?.sessionID.uuidString != newKey { cancelPendingLive() }
             else { resolvePendingLive() }
-            if liveSessionID?.uuidString != newKey { voiceExpanded = false }
+            if liveSessionID?.uuidString != newKey {
+                abandonPresentedHomeLive()
+                voiceExpanded = false
+            }
             inputExpanded = false
             popupCoordinator.dockState.handleContextKeyChange(newKey)
             popupCoordinator.closeAll()
@@ -1966,11 +1995,32 @@ struct ChatViewBottom: View {
         return id
     }
 
+    private var voiceSubmission: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? {
+        guard let send = onVoiceSend else { return nil }
+        guard let request = presentedHomeLive else { return send }
+        return { text, events in
+            guard presentedHomeLive?.receipt === request.receipt, liveSessionID == request.sessionID,
+                  chatRecord === request.record, events.admittedGroupID == nil else { return }
+            send(text, events)
+            if events.admittedGroupID != nil {
+                request.receipt.turnAdmitted()
+                if presentedHomeLive?.receipt === request.receipt { presentedHomeLive = nil }
+            }
+        }
+    }
+
+    private func abandonPresentedHomeLive() {
+        guard let request = presentedHomeLive else { return }
+        presentedHomeLive = nil
+        voiceExpanded = false
+        request.receipt.abandon()
+    }
+
     private func cancelPendingLive(report: Bool = false) {
         guard let request = pendingLive else { return }
         pendingLive = nil
         pendingRegistration = nil
-        request.rollback()
+        request.receipt.abandon()
         if report { liveUnavailable = true }
     }
 
@@ -2003,6 +2053,7 @@ struct ChatViewBottom: View {
             liveUnavailable = true
             return
         }
+        presentedHomeLive = pendingLive
         pendingLive = nil
         pendingRegistration = nil
         liveSessionID = id

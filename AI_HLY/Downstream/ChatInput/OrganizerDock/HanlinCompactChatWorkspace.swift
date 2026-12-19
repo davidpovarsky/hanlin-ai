@@ -863,11 +863,10 @@ struct HanlinCompactChatWorkspace: View {
             let originalContext = modelContext
             let originalBridge = sessionBridge
             let createdAt = record.lastEdited
-            request = .init(sessionID: id, modelID: modelID, record: record, rollback: {
+            request = .init(sessionID: id, modelID: modelID, record: record, receipt: HanlinHomeLiveReceipt {
                 // Never delete a foreign row, an adopted draft, or a conversation
                 // with any committed content. Check the persisted copy as well.
-                guard sessionBridge === originalBridge, navigationEpoch == originalEpoch,
-                      modelContext === originalContext, record.modelContext === originalContext,
+                guard record.modelContext === originalContext,
                       !record.isDeleted, record.id == id, !originalContext.hasChanges,
                       !originalBridge.temporaryChatIDs.contains(id),
                       HanlinConversationRunStatus.shared.activeRunID(container: originalContext.container,
@@ -899,7 +898,10 @@ struct HanlinCompactChatWorkspace: View {
                 onDeleteRecord(record)
                 if record.modelContext == nil || record.isDeleted {
                     originalBridge.clearCachedDraft(for: id)
-                    if path == [.chat(id)] { path = [] }
+                    // Parent disappearance can retire the route before the sheet.
+                    // It must not block cleanup or restore a different scene.
+                    if navigationEpoch == originalEpoch, sessionBridge === originalBridge,
+                       modelContext === originalContext, path == [.chat(id)] { path = [] }
                 }
             })
             path = [.chat(id)]

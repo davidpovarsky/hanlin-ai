@@ -31,6 +31,7 @@ struct VoiceInputView: View {
     @Binding var voiceExpanded: Bool
     var onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil
     var onVoiceCancel: (@MainActor (UUID) -> Void)? = nil
+    private let onLiveDenied: (@MainActor () -> Void)?
     @Environment(\.locale) private var locale
     @StateObject private var reader = TextToSpeech()
     @State private var observer: HanlinConversationTurnEvents?
@@ -42,12 +43,14 @@ struct VoiceInputView: View {
     init(message: Binding<String>, voiceExpanded: Binding<Bool>, live: Bool = false,
          onVoiceSend: (@MainActor (String, HanlinConversationTurnEvents) -> Void)? = nil,
          onVoiceCancel: (@MainActor (UUID) -> Void)? = nil,
+         onLiveDenied: (@MainActor () -> Void)? = nil,
          speechRecognizer: @autoclosure @escaping () -> SpeechRecognizer = SpeechRecognizer()) {
         self.live = live
         _message = message
         _voiceExpanded = voiceExpanded
         self.onVoiceSend = onVoiceSend
         self.onVoiceCancel = onVoiceCancel
+        self.onLiveDenied = onLiveDenied
         _speechRecognizer = StateObject(wrappedValue: speechRecognizer())
     }
 
@@ -315,6 +318,13 @@ struct VoiceInputView: View {
             if live { livePane }
             else if observer != nil { voiceTurn }
             else { dictation }
+        }
+        .onChange(of: speechRecognizer.permissionStatus, initial: true) { _, permission in
+            guard live, voiceExpanded else { return }
+            switch permission {
+            case .denied, .restricted: onLiveDenied?()
+            default: break
+            }
         }
         .task(id: reader.playbackState) {
             guard !Task.isCancelled else { return }

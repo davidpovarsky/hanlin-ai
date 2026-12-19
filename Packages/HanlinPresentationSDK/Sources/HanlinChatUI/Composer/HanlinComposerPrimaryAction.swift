@@ -27,3 +27,22 @@ public enum HanlinLiveAdmissionDecision: Equatable, Sendable {
         return ready ? .start : .waitForMount
     }
 }
+
+/// One identity per Home launch, shared by the navigation and sheet callbacks.
+/// Detach before invoking cleanup because deleting a row can dismiss the sheet.
+@MainActor
+public final class HanlinHomeLiveReceipt {
+    private var revert: (@MainActor () -> Void)?
+
+    public init(revert: @escaping @MainActor () -> Void) {
+        self.revert = revert
+    }
+
+    public func turnAdmitted() { revert = nil }
+
+    public func abandon() {
+        let cleanup = revert
+        revert = nil
+        cleanup?()
+    }
+}

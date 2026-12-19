@@ -29,3 +29,55 @@ struct HanlinLiveAdmissionTests {
         }
     }
 }
+
+@MainActor
+@Suite("Provisional Home voice ownership")
+struct HanlinHomeLiveReceiptTests {
+    @Test(arguments: ["denied", "restricted", "dismiss", "background", "cancel"])
+    func abandonBeforeFirstTurnIsIdempotent(_ terminal: String) {
+        var discarded: [String] = []
+        let receipt = HanlinHomeLiveReceipt { discarded.append(terminal) }
+        receipt.abandon()
+        receipt.abandon()
+        #expect(discarded == [terminal])
+    }
+
+    @Test(arguments: [true, false])
+    func navigationEpochOnlyFencesTheOldRoute(parentFirst: Bool) {
+        var routeIsOriginal = true
+        var removed = 0
+        var navigated = false
+        let receipt = HanlinHomeLiveReceipt {
+            removed += 1
+            if routeIsOriginal { navigated = true }
+        }
+        if parentFirst { routeIsOriginal = false }
+        receipt.abandon()
+        routeIsOriginal = false
+        receipt.abandon()
+        #expect(removed == 1)
+        #expect(navigated == !parentFirst)
+    }
+
+    @Test func admittedTurnSurvivesDismissAndBackground() {
+        var removed = false
+        let receipt = HanlinHomeLiveReceipt { removed = true }
+        receipt.turnAdmitted()
+        receipt.abandon()
+        receipt.abandon()
+        #expect(!removed)
+    }
+
+    @Test func guardedDraftAndReplacementArePreserved() {
+        var hasDraft = false
+        var removed = false
+        let original = HanlinHomeLiveReceipt { if !hasDraft { removed = true } }
+        let replacement = HanlinHomeLiveReceipt { removed = true }
+        hasDraft = true
+        original.abandon()
+        replacement.turnAdmitted()
+        original.abandon()
+        replacement.abandon()
+        #expect(!removed)
+    }
+}
