@@ -811,7 +811,8 @@ struct ChatView: View {
             onVoiceSend: { draft, events in
                 guard ownsCurrentMutationOrigin, !loadHistoryMessages, !isResponding,
                       !isRetry, !isObserving, !isMultiSelectMode, currentInput.wrappedValue == nil,
-                      draft == message, !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                      (events.isLive ? (message.isEmpty && selectedURLs.isEmpty) : draft == message),
+                      !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                       selectedImages.isEmpty, selectedDocumentURLs.isEmpty, selectedPrompts.isEmpty,
                       composerDraft.capabilitySnapshot.isEmpty, composerDraft.quotes.isEmpty else { return }
                 do { try requireCurrentRegistration() } catch { return }
@@ -820,7 +821,8 @@ struct ChatView: View {
                           live.registrationToken == registration, live.isReadyToSend,
                           !live.requiresInputCommit else { return }
                 }
-                handleMessageSending(ifObservingMode: false, voiceEvents: events)
+                handleMessageSending(ifObservingMode: false, voiceEvents: events,
+                                     liveTranscript: events.isLive ? draft : nil)
                 if events.admittedGroupID != nil, let live = bridge?.activeEndpoint,
                    live.registrationToken == registration, live.sessionID == conversationID {
                     bridge?.snapshotDraft(from: live)
@@ -3125,6 +3127,7 @@ struct ChatView: View {
 
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil,
                                       voiceEvents: HanlinConversationTurnEvents? = nil,
+                                      liveTranscript: String? = nil,
                                       revisionEdit: HanlinMessageRevisionEdit? = nil) {
         guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene else {
@@ -3240,7 +3243,7 @@ struct ChatView: View {
         } else if !ifObservingMode, !isRetry, !isObserving {
             let row = ChatMessages(
                 role: "user",
-                text: continuationText ?? message,
+                text: continuationText ?? liveTranscript ?? message,
                 images: continuationText == nil ? selectedImages : [],
                 reasoning: "",
                 documents: continuationText == nil ? selectedDocumentURLs.map { $0.absoluteString } : [],
@@ -3471,6 +3474,16 @@ struct ChatView: View {
                         #endif
                         turnProjection.messages = chatTemps
                         turnProjection.consume(data, hasCanonicalParts: canonical)
+                        // A detached producer may still own its write lease. Its
+                        // stream must never appear in another displayed session.
+                        if let voiceEvents, voiceEvents.isLive, !canonical, !Task.isCancelled,
+                           activeAgentRun?.groupID == thisGroupID, admitsCurrentExecutionScene,
+                           observedMutationOrigin == originalOrigin, currentMutationOrigin == originalOrigin,
+                           sessionBridge == nil || sessionBridge?.expectedActiveSessionID == originalConversationID,
+                           turnProjection.assistantMessage.role == "assistant" {
+                            voiceEvents.update(groupID: thisGroupID,
+                                               visibleReply: turnProjection.assistantMessage.text ?? "")
+                        }
                         activeAgentRun = agentCoordinator.run
                         #if HANLIN_A2UI_POC
                         a2uiPresentation?.synchronizeTools(agentCoordinator.run, isLive: true)
