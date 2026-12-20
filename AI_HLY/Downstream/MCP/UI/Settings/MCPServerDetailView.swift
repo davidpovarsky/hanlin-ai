@@ -125,7 +125,7 @@ struct MCPServerAppIcon: View {
         if let assetName = matchedAssetName {
             ZStack {
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(colorScheme == .dark ? Color(.secondarySystemBackground) : Color.white)
+                    .fill(colorScheme == .dark ? Color.white.opacity(0.12) : Color.white)
                 Image(hanlinAsset: assetName)
                     .renderingMode(.original)
                     .resizable()
@@ -345,8 +345,8 @@ struct MCPServerDetailView: View {
                     } icon: {
                         MCPLivelySettingsIcon(
                             symbol: "power",
-                            topColor: activationMode == .off ? Color(.systemGray3) : Color(red: 0.20, green: 0.78, blue: 0.45),
-                            bottomColor: activationMode == .off ? Color(.systemGray) : Color(red: 0.08, green: 0.56, blue: 0.32)
+                            topColor: activationMode == .off ? Color.gray.opacity(0.72) : Color(red: 0.20, green: 0.78, blue: 0.45),
+                            bottomColor: activationMode == .off ? Color.gray : Color(red: 0.08, green: 0.56, blue: 0.32)
                         )
                     }
                 }
@@ -513,7 +513,7 @@ struct MCPServerDetailView: View {
                             .font(.system(size: 20))
                             .symbolRenderingMode(.palette)
                             .foregroundStyle(.white, Color.accentColor)
-                            .background(Circle().fill(Color(.systemBackground)).padding(2))
+                            .background(.background, in: Circle().inset(by: 2))
                             .offset(x: 4, y: 4)
                     }
                 }
