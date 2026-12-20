@@ -1692,15 +1692,11 @@ struct ChatViewBottom: View {
     private func inputFieldSection(layout: HanlinMorphGeometry.Layout, sideWidth: CGFloat?, modelRowHeight: CGFloat,
                                    usesCompactPanelEditor: Bool, minimumLineHeight: CGFloat,
                                    naturalEditorHeight: CGFloat) -> some View {
-        let inputArrangement = sideWidth == nil
-            ? AnyLayout(VStackLayout(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale))
-            : AnyLayout(HStackLayout(alignment: .bottom, spacing: HanlinMorphStyle.inputControlsSpacing))
         let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
         let editorMaximum = inputExpanded || usesCompactPanelEditor
             ? layout.editorHeight : layout.editorMaximumHeight
-        let showsExpansionControl = !message.isEmpty
-        #if targetEnvironment(simulator)
         let diagnosticLayout: [String: Double]?
+        #if targetEnvironment(simulator)
         if HanlinDynamicTypeAcceptanceProbe.isEnabled {
             // Capture the exact local values used below, before UIKit calls back.
             // Use the same layout values as the rendered composer.
@@ -1725,59 +1721,36 @@ struct ChatViewBottom: View {
         } else {
             diagnosticLayout = nil
         }
+        #else
+        diagnosticLayout = nil
         #endif
+        let editor = nativeComposerEditor(editorMinimum: editorMinimum, editorMaximum: editorMaximum,
+                                          diagnosticLayout: diagnosticLayout)
+        return arrangedComposerInput(editor: editor, layout: layout, sideWidth: sideWidth,
+                                     modelRowHeight: modelRowHeight)
+            .accessibilityHidden(isWorkspaceObscured)
+    }
+
+    private func arrangedComposerInput(editor: NativeMultilineTextEditor, layout: HanlinMorphGeometry.Layout,
+                                       sideWidth: CGFloat?, modelRowHeight: CGFloat) -> some View {
+        let inputArrangement = sideWidth == nil
+            ? AnyLayout(VStackLayout(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale))
+            : AnyLayout(HStackLayout(alignment: .bottom, spacing: HanlinMorphStyle.inputControlsSpacing))
+        let field = decoratedComposerEditor(editor, layout: layout)
+        let controls = composerInputControls(spacingScale: layout.inputSpacingScale, modelRowHeight: modelRowHeight)
         return inputArrangement {
-            NativeMultilineTextEditor(
-                text: $message,
-                textHeight: $textEditorHeight,
-                placeholderText: String(localized: "Input", bundle: HanlinLocalization.bundle),
-                minHeight: editorMinimum,
-                maxHeight: editorMaximum,
-                usesAutomaticLineLimits: !inputExpanded,
-                onPasteImage: { selectedImages.append($0) },
-                onPasteFile: pasteDocument,
-                onPasteFileData: TemporaryRecord ? pasteDocumentData : nil,
-                onSendMessage: {
-                    if Self.shouldEnableSend(
-                        message: message,
-                        selectedImagesCount: selectedImages.count,
-                        selectedDocumentsCount: selectedDocumentURLs.count,
-                        selectedPromptsCount: selectedPrompts.count,
-                        selectedCapabilitiesCount: attachedCapabilities.count + (capabilityDraft?.quotes.count ?? 0),
-                        isResponding: isResponding
-                    ) && capabilityConfigurationsAreValid { onSendUser() }
-                },
-                onMentionTriggered: { updateModelSuggestions() },
-                onFocusChange: { focused in
-                    #if DEBUG || HANLIN_TESTING
-                    if ProcessInfo.processInfo.environment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] == "1" {
-                        print("HANLIN_COMPOSER_HOST_FOCUS event=native-callback nativeFocused=\(focused) boundFocused=\(isInputActive.wrappedValue)")
-                    }
-                    #endif
-                    if focused { capabilityFocusReturn = nil }
-                    popupCoordinator.dockState.handleInputFocusChange(focused, preserveExpandedDrawer: true)
-                },
-                onLifecycleEvent: { view, event in
-                    promptEditor.observe(view, event: event)
-                    onNativeEditorLifecycle?(view, event)
-                    #if targetEnvironment(simulator)
-                    if case .attached = event, let diagnosticLayout {
-                        HanlinDynamicTypeAcceptanceProbe.observeComposerLayout(view, fields: diagnosticLayout)
-                    }
-                    #endif
-                },
-                readCurrentTextState: readCurrentMessageState,
-                onCapabilityQueryChange: { query in
-                    if capabilityQuery != query {
-                        capabilityQuery = query
-                        updateModelSuggestions()
-                    }
-                },
-                selectionRequest: capabilitySelectionRequest
-            )
-            .frame(height: layout.editorHeight)
-            .focused(isInputActive)
-            .accessibilityIdentifier("hanlin-chat-input")
+            field
+            controls.frame(width: sideWidth)
+        }
+        .frame(minHeight: HanlinMorphStyle.launcherSize)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-composer-surface")
+    }
+
+    private func decoratedComposerEditor(_ editor: NativeMultilineTextEditor,
+                                          layout: HanlinMorphGeometry.Layout) -> some View {
+        let showsExpansionControl = !message.isEmpty
+        return focusedComposerEditor(editor, height: layout.editorHeight)
             // Hide the SwiftUI accessibility leaf as well as the native editor.
             // The workspace keeps the same editor, draft and keyboard owner mounted.
             .accessibilityHidden(isWorkspaceObscured)
@@ -1792,38 +1765,93 @@ struct ChatViewBottom: View {
                         .padding(.top, 2)
                 }
             }
-            .onChange(of: message) {
-                let focusText = capabilityFocusReturn?.selection.text
-                    ?? (capabilitySelectionRequest?.requestsFocus == true ? capabilitySelectionRequest?.text : nil)
-                if let focusText, !focusText.utf8.elementsEqual(message.utf8) {
-                    cancelCapabilityFocusReturn()
-                }
-                if message.isEmpty {
-                    inputExpanded = false
-                    compactEditorHeight = HanlinMorphStyle.editorMinimumHeight
-                    capabilityQuery = nil
-                    showModelSuggestions = false
-                    filteredModels = []
-                }
-                popupCoordinator.dockState.handleDraftTextChange(message)
-                debounceWorkItem?.cancel()
-                // Persistence still has one owner; this is only local lookup.
-                let draft = message
-                let work = DispatchWorkItem {
-                    guard message == draft else { return }
-                    updateModelSuggestions()
-                    extractURLs(from: draft)
-                }
-                debounceWorkItem = work
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
-            }
-            composerInputControls(spacingScale: layout.inputSpacingScale, modelRowHeight: modelRowHeight)
-                .frame(width: sideWidth)
+            .onChange(of: message) { composerMessageChanged() }
+    }
+
+    private func focusedComposerEditor(_ editor: NativeMultilineTextEditor, height: CGFloat) -> some View {
+        editor
+            .frame(height: height)
+            .focused(isInputActive)
+            .accessibilityIdentifier("hanlin-chat-input")
+    }
+
+    private func composerMessageChanged() {
+        let focusText = capabilityFocusReturn?.selection.text
+            ?? (capabilitySelectionRequest?.requestsFocus == true ? capabilitySelectionRequest?.text : nil)
+        if let focusText, !focusText.utf8.elementsEqual(message.utf8) {
+            cancelCapabilityFocusReturn()
         }
-        .frame(minHeight: HanlinMorphStyle.launcherSize)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("hanlin-composer-surface")
-        .hanlinComposerSurfaceHidden(isWorkspaceObscured)
+        if message.isEmpty {
+            inputExpanded = false
+            compactEditorHeight = HanlinMorphStyle.editorMinimumHeight
+            capabilityQuery = nil
+            showModelSuggestions = false
+            filteredModels = []
+        }
+        popupCoordinator.dockState.handleDraftTextChange(message)
+        debounceWorkItem?.cancel()
+        // Persistence still has one owner; this is only local lookup.
+        let draft = message
+        let work = DispatchWorkItem {
+            guard message == draft else { return }
+            updateModelSuggestions()
+            extractURLs(from: draft)
+        }
+        debounceWorkItem = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
+    }
+
+    private func nativeComposerEditor(editorMinimum: CGFloat, editorMaximum: CGFloat,
+                                      diagnosticLayout: [String: Double]?) -> NativeMultilineTextEditor {
+        let pasteData: ((Data, String) -> Void)? = TemporaryRecord ? pasteDocumentData : nil
+        return NativeMultilineTextEditor(
+            text: $message,
+            textHeight: $textEditorHeight,
+            placeholderText: String(localized: "Input", bundle: HanlinLocalization.bundle),
+            minHeight: editorMinimum,
+            maxHeight: editorMaximum,
+            usesAutomaticLineLimits: !inputExpanded,
+            onPasteImage: { selectedImages.append($0) },
+            onPasteFile: pasteDocument,
+            onPasteFileData: pasteData,
+            onSendMessage: {
+                if Self.shouldEnableSend(
+                    message: message,
+                    selectedImagesCount: selectedImages.count,
+                    selectedDocumentsCount: selectedDocumentURLs.count,
+                    selectedPromptsCount: selectedPrompts.count,
+                    selectedCapabilitiesCount: attachedCapabilities.count + (capabilityDraft?.quotes.count ?? 0),
+                    isResponding: isResponding
+                ) && capabilityConfigurationsAreValid { onSendUser() }
+            },
+            onMentionTriggered: { updateModelSuggestions() },
+            onFocusChange: { focused in
+                #if DEBUG || HANLIN_TESTING
+                if ProcessInfo.processInfo.environment["HANLIN_COMPOSER_EDIT_DIAGNOSTICS"] == "1" {
+                    print("HANLIN_COMPOSER_HOST_FOCUS event=native-callback nativeFocused=\(focused) boundFocused=\(isInputActive.wrappedValue)")
+                }
+                #endif
+                if focused { capabilityFocusReturn = nil }
+                popupCoordinator.dockState.handleInputFocusChange(focused, preserveExpandedDrawer: true)
+            },
+            onLifecycleEvent: { view, event in
+                promptEditor.observe(view, event: event)
+                onNativeEditorLifecycle?(view, event)
+                #if targetEnvironment(simulator)
+                if case .attached = event, let diagnosticLayout {
+                    HanlinDynamicTypeAcceptanceProbe.observeComposerLayout(view, fields: diagnosticLayout)
+                }
+                #endif
+            },
+            readCurrentTextState: readCurrentMessageState,
+            onCapabilityQueryChange: { query in
+                if capabilityQuery != query {
+                    capabilityQuery = query
+                    updateModelSuggestions()
+                }
+            },
+            selectionRequest: capabilitySelectionRequest
+        )
     }
 
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
@@ -2423,12 +2451,5 @@ struct ChatViewBottom: View {
         DispatchQueue.main.async {
             self.selectedURLs = uniqueURLs
         }
-    }
-}
-
-// Resolve on View before the concrete ModifiedContent overload is in scope.
-private extension View {
-    nonisolated func hanlinComposerSurfaceHidden(_ hidden: Bool) -> some View {
-        self.accessibilityHidden(hidden)
     }
 }
