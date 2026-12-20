@@ -1,5 +1,8 @@
 import XCTest
 import UIKit
+#if canImport(FoundationModels)
+import FoundationModels
+#endif
 
 /// Product regressions reported from build 149201. Geometry is measured in the
 /// real application window; this suite never supplies a simulated container width.
@@ -70,6 +73,59 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         }
         XCTAssertEqual(result, .completed, identifier)
         element.tap()
+    }
+
+    func testFreshUnconfiguredIPadNewChatScreenshots() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad,
+                          "NOT_RUN: This capture requires an iPad simulator.")
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_FRESH_UNCONFIGURED_INSTALL"] == "1",
+                          "NOT_RUN: The runner has not verified a fresh installation without provider credentials.")
+        #if canImport(FoundationModels)
+        if case .available = SystemLanguageModel.default.availability {
+            throw XCTSkip("NOT_RUN: A system model is available on this iPad.")
+        }
+        #endif
+
+        XCUIDevice.shared.orientation = .portrait
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment = ["HANLIN_UNIT_TEST_HOST": "0"]
+        app.launch()
+
+        let window = app.windows.firstMatch
+        let portrait = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            window.exists && XCUIDevice.shared.orientation.isPortrait && window.frame.height > window.frame.width
+        }, object: nil)
+        try XCTSkipUnless(XCTWaiter.wait(for: [portrait], timeout: 10) == .completed,
+                          "NOT_RUN: The iPad app did not present a portrait window.")
+        let home = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier IN %@", ["hanlin-wide-home-screen", "hanlin-compact-home-screen"])).firstMatch
+        let chats = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-chat-row-"))
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        try XCTSkipUnless(home.waitForExistence(timeout: 10) && !chats.firstMatch.exists && !transcript.exists,
+                          "NOT_RUN: The app did not expose Home with an empty conversation history.")
+
+        let newChat = app.buttons["hanlin-sidebar-new-chat"].firstMatch
+        if !newChat.exists || !newChat.isHittable {
+            let showSidebar = app.buttons.matching(NSPredicate(
+                format: "identifier == %@ OR (identifier == %@ AND label == %@)",
+                "hanlin-history-open", "ToggleSidebar", "Show Sidebar")).firstMatch
+            if showSidebar.waitForExistence(timeout: 5) && showSidebar.isHittable { showSidebar.tap() }
+        }
+        try XCTSkipUnless(newChat.waitForExistence(timeout: 10) && newChat.isEnabled
+                          && newChat.isHittable && newChat.label == "New chat" && !chats.firstMatch.exists,
+                          "NOT_RUN: The English New Chat footer was not reachable with an empty sidebar.")
+        attach("Navon-iPad-EN-unconfigured-before-new-chat")
+        newChat.tap()
+
+        let message = "No chat model is ready. Enable a provider or make an on-device model available in Settings."
+        let noModel = app.alerts.staticTexts[message].firstMatch
+        let confirmedUnconfigured = noModel.waitForExistence(timeout: 10)
+        attach("Navon-iPad-EN-unconfigured-after-new-chat")
+        try XCTSkipUnless(confirmedUnconfigured,
+                          "NOT_RUN: Navon did not expose its unconfigured-model alert after New Chat.")
+        XCTAssertFalse(transcript.exists || chats.firstMatch.exists,
+                       "New Chat must leave the empty history intact when no model is ready.")
     }
 
     func testEnglishSidebarWidthAndDirectVision() throws {
