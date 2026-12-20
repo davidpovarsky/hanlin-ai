@@ -298,6 +298,11 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
     }
     private var requestID = 0
     private var presentedID = 0
+    // UIKit can call layout/viewDidAppear while unwinding a nested popover.
+    // A previously presented generation must never be presented a second time.
+    private weak var lastPresentedOwner: (any HanlinModelPopoverPresentation)?
+    private var lastPresentedGeneration: Int?
+    private var dismissalInFlight = false
 
     init(source: HanlinModelHostedView<Source>, content: HanlinModelHostedView<Content>, contentSize: CGSize,
          onPresentationChange: (@MainActor (UUID, Bool) -> Void)?) {
@@ -392,9 +397,15 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
         self.onResizeCompleted = onResizeCompleted
         self.onPresentationChange = onPresentationChange
         self.presentation = presentation
+        // Bind the real source after every SwiftUI hosting handoff. A background
+        // probe can still belong to the compact editor during modal presentation.
+        if let thinking = presentation as? HanlinThinkingOverlayController {
+            thinking.sourceItemView = sourceHost.view
+            thinking.activePresenter = self
+        }
         requestID = presentationID
         if requested, presentedOwner === presentation, presentedID == requestID {
-            if let host = popupHost {
+            if let host = popupHost, !dismissalInFlight, !host.isBeingDismissed {
                 host.rootView = content
                 let generation = presentedID
                 host.resize(to: contentSize, animated: animatedResize) { [weak self, weak host] in
@@ -410,18 +421,24 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
     private func reconcilePresentation() {
         if let popupHost {
             guard !requested || presentedOwner !== presentation || requestID != presentedID else { return }
-            guard !popupHost.isBeingPresented, !popupHost.isBeingDismissed else { return }
+            guard !dismissalInFlight, !popupHost.isBeingPresented, !popupHost.isBeingDismissed else { return }
+            dismissalInFlight = true
             popupHost.dismiss(animated: true) { [weak self, weak popupHost] in
                 guard let self, let popupHost else { return }
                 self.didDismiss(popupHost)
             }
             return
         }
-        guard requested, isViewLoaded, view.window != nil,
+        guard requested, !dismissalInFlight,
+              lastPresentedOwner !== presentation || lastPresentedGeneration != requestID,
+              isViewLoaded, view.window != nil,
               sourceHost.view.window != nil,
               sourceToolbar.bounds.width.isFinite, sourceToolbar.bounds.height.isFinite,
               sourceToolbar.bounds.width > 0, sourceToolbar.bounds.height > 0,
               presentedViewController == nil else { return }
+        #if targetEnvironment(simulator)
+        hanlinThinkingTrace("present \(String(describing: type(of: presentation))) \(requestID) anchor \(sourceHost.view.convert(sourceHost.view.bounds, to: view.window)) controller \(ObjectIdentifier(self))")
+        #endif
         let host = HanlinModelSizingHost(content: content)
         host.modalPresentationStyle = .popover
         host.view.backgroundColor = .clear
@@ -436,6 +453,11 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
         // that tap through could toggle a freshly dismissed picker open again.
         popover.passthroughViews = []
         popover.delegate = self
+        #if targetEnvironment(simulator)
+        NSLog("HanlinPopover present owner=%@ generation=%d", String(describing: type(of: presentation)), requestID)
+        #endif
+        lastPresentedOwner = presentation
+        lastPresentedGeneration = requestID
         presentedOwner = presentation
         presentedID = requestID
         popupHost = host
@@ -460,6 +482,9 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
         onPresentationChange?(keyboardOwnershipID, true)
         present(host, animated: true) { [weak self, weak host] in
             guard let host else { return }
+            #if targetEnvironment(simulator)
+            hanlinThinkingTrace("didPresent \(generation) \(host.view.convert(host.view.bounds, to: host.view.window))")
+            #endif
             // The source can be dismantled while UIKit is still presenting.
             guard let self, self.popupHost === host else {
                 if !host.isBeingDismissed { host.dismiss(animated: false) }
@@ -476,6 +501,15 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
 
     public func adaptivePresentationStyle(for controller: UIPresentationController) -> UIModalPresentationStyle { .none }
 
+    public func presentationControllerWillDismiss(_ presentationController: UIPresentationController) {
+        guard let host = popupHost, presentationController.presentedViewController === host else { return }
+        dismissalInFlight = true
+        host.transitionCoordinator?.notifyWhenInteractionChanges { [weak self, weak host] context in
+            guard context.isCancelled, let self, let host, self.popupHost === host else { return }
+            self.dismissalInFlight = false
+        }
+    }
+
     public func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
         guard let host = popupHost, presentationController.presentedViewController === host else { return }
         didDismiss(host)
@@ -487,14 +521,27 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
         backdropTap = nil
         let owner = presentedOwner
         let generation = presentedID
+        #if targetEnvironment(simulator)
+        hanlinThinkingTrace("didDismiss \(generation) \(ObjectIdentifier(self))")
+        #endif
+        dismissalInFlight = true
+        owner?.modelDidDismiss(presentationID: generation)
         popupHost = nil
         presentedOwner = nil
-        owner?.modelDidDismiss(presentationID: generation)
+        dismissalInFlight = false
         onPresentationChange?(keyboardOwnershipID, false)
         reconcilePresentation()
     }
 
     func shutdown() {
+        #if targetEnvironment(simulator)
+        hanlinThinkingTrace("shutdown \(ObjectIdentifier(self)) open \(popupHost != nil)")
+        #endif
+        if let owner = presentation as? HanlinThinkingOverlayController, owner.activePresenter === self {
+            owner.activePresenter = nil
+            owner.sourceItemView = nil
+            owner.dismiss(reduceMotion: true)
+        }
         backdropTap?.detach()
         backdropTap = nil
         presentation = nil
@@ -506,4 +553,17 @@ public final class HanlinModelPopoverController<Source: View, Content: View>: UI
     }
 }
 
+
+extension HanlinModelPopoverController: HanlinThinkingPresenter {
+    // The expanded editor hosts the toolbar out-of-tree. The active source
+    // handles the tap directly, without waiting for a chat-host body update.
+    func updateThinkingPresentation(_ owner: HanlinThinkingOverlayController) {
+        guard presentation === owner, owner.activePresenter === self else { return }
+        requestID = owner.modelPresentationGeneration
+        #if targetEnvironment(simulator)
+        hanlinThinkingTrace("active \(ObjectIdentifier(self)) loaded \(isViewLoaded) window \(view.window != nil) source \(sourceHost.view.window != nil) bounds \(sourceToolbar.bounds) busy \(dismissalInFlight) covering \(presentedViewController != nil)")
+        #endif
+        reconcilePresentation()
+    }
+}
 #endif

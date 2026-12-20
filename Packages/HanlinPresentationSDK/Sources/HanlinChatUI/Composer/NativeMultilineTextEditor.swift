@@ -111,12 +111,14 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         case detached
     }
 
+    var expandedInputConfiguration: ExpandedInputConfiguration?
     @Binding var text: String
     @Binding var textHeight: CGFloat
     var placeholderText: String = String(localized: "Message", bundle: HanlinLocalization.bundle)
     var minHeight: CGFloat = 38
     var maxHeight: CGFloat = 140
     var usesAutomaticLineLimits = false
+    var onNaturalHeightChange: ((CGFloat) -> Void)?
     var onPasteImage: ((UIImage) -> Void)?
     var onPasteFile: ((URL) -> Void)?
     var onPasteFileData: ((Data, String) -> Void)?
@@ -143,6 +145,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
                 placeholderText: String = String(localized: "Message", bundle: HanlinLocalization.bundle),
                 minHeight: CGFloat = 38, maxHeight: CGFloat = 140,
                 usesAutomaticLineLimits: Bool = false,
+                onNaturalHeightChange: ((CGFloat) -> Void)? = nil,
                 onPasteImage: ((UIImage) -> Void)? = nil,
                 onPasteFile: ((URL) -> Void)? = nil,
                 onPasteFileData: ((Data, String) -> Void)? = nil,
@@ -157,6 +160,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         self.placeholderText = placeholderText
         self.minHeight = minHeight; self.maxHeight = maxHeight
         self.usesAutomaticLineLimits = usesAutomaticLineLimits
+        self.onNaturalHeightChange = onNaturalHeightChange
         self.onPasteImage = onPasteImage; self.onPasteFile = onPasteFile
         self.onPasteFileData = onPasteFileData
         self.onSendMessage = onSendMessage; self.onMentionTriggered = onMentionTriggered
@@ -403,13 +407,19 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         return fallbackWidth
     }
 
-    public func makeUIView(context: Context) -> MultilineInnerTextView {
+    public func makeUIView(context: Context) -> HanlinEditorMount {
         let textView = MultilineInnerTextView()
         textView.delegate = context.coordinator
         context.coordinator.updatePreferredFont(Self.editorFont(surface: context.environment.hanlinHostSurface,
             dynamicTypeSize: context.environment.dynamicTypeSize), in: textView)
         textView.onCompositionEnded = { [weak coordinator = context.coordinator] view in
             coordinator?.compositionEnded(in: view)
+        }
+        textView.onLayoutWidthChange = { [weak coordinator = context.coordinator] view in
+            Task { @MainActor [weak coordinator, weak view] in
+                guard let view else { return }
+                coordinator?.remeasureWidthIfNeeded(in: view)
+            }
         }
         textView.adjustsFontForContentSizeCategory = true
         textView.backgroundColor = .clear
@@ -437,10 +447,14 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         }
 
         onLifecycleEvent?(textView, .attached)
-        return textView
+        return HanlinEditorMount(editor: textView)
     }
 
-    public func updateUIView(_ uiView: MultilineInnerTextView, context: Context) {
+    public func updateUIView(_ mount: HanlinEditorMount, context: Context) {
+        let uiView = mount.editor
+        var configuration = expandedInputConfiguration
+        configuration?.environment = context.environment
+        mount.update(configuration)
         // Honor SwiftUI interaction ownership even while an IME composition is active.
         uiView.isUserInteractionEnabled = context.environment.isEnabled
         context.coordinator.rebind(to: self, in: uiView)
@@ -449,6 +463,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         uiView.onPasteFile = onPasteFile
         uiView.onPasteFileData = onPasteFileData
         uiView.onSendMessage = onSendMessage
+        uiView.focusedPlaceholder = context.environment.hanlinPanelShowsPlaceholder ? placeholderText : nil
 
         // Remember the latest font even while an IME owns marked text. A real
         // composition end applies it even when cancellation makes no Binding write.
@@ -463,8 +478,14 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         context.coordinator.updateHeight(in: uiView, deferred: true)
     }
 
+    public static func dismantleUIView(_ mount: HanlinEditorMount, coordinator: Coordinator) {
+        mount.detach()
+        dismantleUIView(mount.editor, coordinator: coordinator)
+    }
+
     public static func dismantleUIView(_ uiView: MultilineInnerTextView, coordinator: Coordinator) {
         uiView.onCompositionEnded = nil
+        uiView.onLayoutWidthChange = nil
         coordinator.detach()
         coordinator.parent.onLifecycleEvent?(uiView, .detached)
     }
@@ -504,7 +525,14 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             let font: UIFont?
             let insets: UIEdgeInsets
         }
-        private var cachedMeasurement: (key: MeasurementKey, height: CGFloat, scrolling: Bool)?
+        private var cachedMeasurement: (key: MeasurementKey, height: CGFloat, scrolling: Bool, natural: CGFloat)?
+        private var publishedNaturalHeight: CGFloat?
+
+        private func publishNaturalHeight(_ height: CGFloat) {
+            guard let publish = parent.onNaturalHeightChange, height != publishedNaturalHeight else { return }
+            publishedNaturalHeight = height
+            publish(height)
+        }
 
         fileprivate func updatePreferredFont(_ font: UIFont, in textView: UITextView) {
             preferredFont = font
@@ -519,9 +547,18 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         }
 
         fileprivate func compositionEnded(in textView: UITextView) {
-            guard applyPreferredFont(in: textView) else { return }
+            let changedFont = applyPreferredFont(in: textView)
+            guard changedFont || cachedMeasurement?.key != measurementKey(for: textView) else { return }
             // Measurement already keys on UIFont; keep the same text, selection
             // and responder and defer only the existing height publication.
+            updateHeight(in: textView, deferred: true)
+        }
+
+        // updateUIView may precede the final UIKit layout (rotation, split view,
+        // or the editor control appearing). Never publish a stale wrapping height.
+        fileprivate func remeasureWidthIfNeeded(in textView: UITextView) {
+            guard isAttached, textView.markedTextRange == nil,
+                  cachedMeasurement?.key != measurementKey(for: textView) else { return }
             updateHeight(in: textView, deferred: true)
         }
 
@@ -549,6 +586,10 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         /// A native edit and its SwiftUI acknowledgement share one measurement.
         /// Unrelated streaming/tool updates cannot force the same TextKit layout.
         fileprivate func updateHeight(in textView: UITextView, deferred: Bool) {
+            guard (textView as? MultilineInnerTextView)?.usesExpandedViewport != true else {
+                heightUpdateTask?.cancel()
+                return
+            }
             let key = measurementKey(for: textView)
             let height: CGFloat
             if let cachedMeasurement, cachedMeasurement.key == key {
@@ -557,14 +598,21 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
                     textView.isScrollEnabled = cachedMeasurement.scrolling
                 }
             } else {
-                height = parent.measuredHeight(for: textView, isEmpty: key.isEmpty)
-                cachedMeasurement = (key, height, textView.isScrollEnabled)
+                var natural: CGFloat = 0
+                let observe: ((MeasurementTrace) -> Void)? = parent.onNaturalHeightChange == nil ? nil : { trace in
+                    if !key.isEmpty { natural = trace.fitting }
+                }
+                height = parent.measuredHeight(for: textView, isEmpty: key.isEmpty, observeMeasurement: observe)
+                cachedMeasurement = (key, height, textView.isScrollEnabled, natural)
             }
             heightUpdateTask?.cancel()
             heightUpdateTask = nil
-            guard abs(parent.textHeight - height) > 1 else { return }
+            let natural = cachedMeasurement?.natural ?? 0
+            let changed = abs(parent.textHeight - height) > 1
+            guard changed || (parent.onNaturalHeightChange != nil && publishedNaturalHeight != natural) else { return }
             if !deferred {
-                parent.textHeight = height
+                publishNaturalHeight(natural)
+                if changed { parent.textHeight = height }
                 return
             }
             // Never write SwiftUI state during updateUIView. Re-check the native
@@ -574,6 +622,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
                 await Task.yield()
                 guard !Task.isCancelled, let self, let textView, self.isAttached,
                       self.measurementKey(for: textView) == key else { return }
+                self.publishNaturalHeight(natural)
                 if abs(self.parent.textHeight - height) > 1 { self.parent.textHeight = height }
                 self.heightUpdateTask = nil
             }
@@ -742,6 +791,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
             // unchanged model value over that edit and move the insertion point.
             // Actual sends, restored drafts and conversation changes still reconcile.
             let shouldReconcile = modelChanged || wasPlaceholder != placeholder
+                || (placeholder && wasPlaceholder && textView.text != parent.placeholderText)
             if shouldReconcile && (!(textView.text ?? "").utf8.elementsEqual(desired.utf8) || (wasPlaceholder && !placeholder)) {
                 #if DEBUG || HANLIN_TESTING
                 traceEdit("model-reconcile", in: textView, detail: "placeholder=\(placeholder) wasPlaceholder=\(wasPlaceholder)")
@@ -841,6 +891,7 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
         }
 
         public func textViewDidChange(_ textView: UITextView) {
+            textView.setNeedsLayout()
             invalidateMeasurement()
             guard !isRebindingOwner else { return }
             guard textView.markedTextRange == nil else {
@@ -924,12 +975,61 @@ public struct NativeMultilineTextEditor: UIViewRepresentable {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var hanlinPanelShowsPlaceholder: Bool = false
+}
+
 public final class MultilineInnerTextView: UITextView {
+    // Focus clears the native placeholder text to protect draft and IME state.
+    // While the panel stays open, draw the hint without inserting it into text.
+    fileprivate var focusedPlaceholder: String? {
+        didSet { if oldValue != focusedPlaceholder { setNeedsLayout() } }
+    }
+    private var focusedHint: UILabel?
+
+    private func layoutFocusedHint() {
+        guard let hint = focusedPlaceholder, isFirstResponder, !usesExpandedViewport,
+              !hasText, markedTextRange == nil else {
+            focusedHint?.isHidden = true
+            return
+        }
+        let label: UILabel
+        if let focusedHint { label = focusedHint } else {
+            label = UILabel()
+            label.isAccessibilityElement = false
+            label.isUserInteractionEnabled = false
+            label.textColor = .placeholderText
+            addSubview(label)
+            focusedHint = label
+        }
+        label.text = hint
+        label.font = font
+        label.textAlignment = textAlignment
+        label.frame = CGRect(x: textContainerInset.left, y: textContainerInset.top,
+            width: max(0, bounds.width - textContainerInset.left - textContainerInset.right),
+            height: ceil(label.font.lineHeight))
+        label.isHidden = false
+    }
+
+    var usesExpandedViewport = false {
+        didSet { if !usesExpandedViewport { lastLayoutWidth = 0 } }
+    }
     var onPasteImage: ((UIImage) -> Void)?
     var onPasteFile: ((URL) -> Void)?
     var onPasteFileData: ((Data, String) -> Void)?
     var onSendMessage: (() -> Void)?
     var onCompositionEnded: ((UITextView) -> Void)?
+
+    var onLayoutWidthChange: ((UITextView) -> Void)?
+    private var lastLayoutWidth: CGFloat = 0
+
+    public override func layoutSubviews() {
+        super.layoutSubviews()
+        layoutFocusedHint()
+        guard bounds.width > 20, bounds.width != lastLayoutWidth else { return }
+        lastLayoutWidth = bounds.width
+        onLayoutWidthChange?(self)
+    }
 
     public override func unmarkText() {
         let wasComposing = markedTextRange != nil

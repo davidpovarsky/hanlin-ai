@@ -122,6 +122,7 @@ public struct HanlinInferenceValueControl: View {
                 .animation(reduceMotion ? nil : .snappy(duration: 0.16),value: touching)
             }
             .frame(height: 52)
+            .hanlinPanelDragControl()
             HStack {
                 Text(format(spec.minimum))
                 Spacer()

@@ -341,6 +341,7 @@ extension EnvironmentValues {
     @Entry var hanlinApplicationThinkingLevelControl: HanlinApplicationThinkingLevelControl? = nil
     @Entry var hanlinOriginalThinkingOverlayController: HanlinThinkingOverlayController? = nil
     @Entry var hanlinOriginalThinkingControlEnabled = false
+    @Entry var hanlinOriginalThinkingDepthPicker: HanlinThinkingDepthContent<AnyView>? = nil
 }
 
 public extension View {
@@ -448,27 +449,27 @@ struct HanlinOriginalThinkingOverlayHost: ViewModifier {
         })
     }
 
+    private var depthPicker: HanlinThinkingDepthContent<AnyView>? {
+        guard let provider else { return nil }
+        let snapshot = scope
+        let generation = presentationGeneration
+        return HanlinThinkingDepthContent(
+            title: labels[displayedLevel] ?? "", closeLabel: localized("Close"), controller: controller
+        ) { accent in
+            AnyView(provider.content(options: options,
+                selection: selection(snapshot: snapshot, generation: generation),
+                accent: accent, labels: labels)
+                .accessibilityLabel(localized("Thinking Depth"))
+                .accessibilityIdentifier("hanlin-quick-thinking-length-picker"))
+        }
+    }
+
     func body(content: Content) -> some View {
         content
             .environment(\.hanlinOriginalThinkingOverlayController,
                          supportsControl ? controller : nil)
             .environment(\.hanlinOriginalThinkingControlEnabled, scope.permitsInput)
-            .hanlinThinkingOverlay(controller, enabled: scope.permitsInput) {
-                if let provider {
-                    let snapshot = scope
-                    let generation = presentationGeneration
-                    HanlinThinkingDepthContent(
-                        title: capability.displayName + " · " + (labels[displayedLevel] ?? ""),
-                        closeLabel: localized("Close"), controller: controller
-                    ) { accent in
-                        provider.content(options: options,
-                            selection: selection(snapshot: snapshot, generation: generation),
-                            accent: accent, labels: labels)
-                            .accessibilityLabel(localized("Thinking Depth"))
-                            .accessibilityIdentifier("hanlin-quick-thinking-length-picker")
-                    }
-                }
-            }
+            .environment(\.hanlinOriginalThinkingDepthPicker, depthPicker)
             .onChange(of: scope, initial: true) { _, next in
                 if currentScope != next {
                     presentationGeneration = UUID()

@@ -1,13 +1,37 @@
 #if canImport(SwiftUI) && canImport(UIKit)
 import SwiftUI
+import UIKit
 import Observation
 import HanlinPresentationKit
+
+#if targetEnvironment(simulator)
+@MainActor
+func hanlinThinkingTrace(_ entry: String) {
+    guard ProcessInfo.processInfo.arguments.contains("-LabModelControlFixture") else { return }
+    let url = URL.documentsDirectory.appendingPathComponent("HanlinThinkingTrace.log")
+    let text = "\(Date().timeIntervalSince1970) \(entry)\n"
+    guard let data = text.data(using: .utf8) else { return }
+    if let file = try? FileHandle(forWritingTo: url) {
+        defer { try? file.close() }
+        _ = try? file.seekToEnd()
+        try? file.write(contentsOf: data)
+    } else {
+        try? data.write(to: url)
+    }
+}
+#endif
+
+@MainActor
+protocol HanlinThinkingPresenter: AnyObject {
+    func updateThinkingPresentation(_ owner: HanlinThinkingOverlayController)
+}
 
 /// Geometry only: the original slider floats above its source control.
 /// The host does not create a presentation, card, or second glass track.
 public enum HanlinThinkingOverlayGeometry {
     public static let preferredWidth: CGFloat = 320
     public static let contentHeight: CGFloat = 68
+    public static let pickerSize = CGSize(width: 320, height: 148)
     public static let clearance: CGFloat = 10
 
     public static func frame(anchor: CGRect, viewport: CGRect) -> CGRect {
@@ -30,7 +54,55 @@ public enum HanlinThinkingOverlayGeometry {
 /// inference engine and provider selection. It owns only the transient
 /// overlay geometry and its private, in-memory backdrop.
 @MainActor @Observable
-public final class HanlinThinkingOverlayController {
+public final class HanlinThinkingOverlayController: HanlinModelPopoverPresentation {
+    public var isModelPresented: Bool { isPresented }
+    public private(set) var modelPresentationGeneration = 0
+    @ObservationIgnored private weak var activeEditor: UITextView?
+    @ObservationIgnored weak var sourceItemView: UIView?
+    @ObservationIgnored weak var activePresenter: (any HanlinThinkingPresenter)?
+    @ObservationIgnored private var nativeRequest = false
+    @ObservationIgnored private weak var nativeWindow: UIWindow?
+    @ObservationIgnored private var backdropView: UIImageView?
+
+    public func modelDidDismiss(presentationID: Int) {
+        #if targetEnvironment(simulator)
+        hanlinThinkingTrace("owner dismiss \(presentationID) current \(modelPresentationGeneration)")
+        #endif
+        guard presentationID == modelPresentationGeneration else { return }
+        dismiss()
+    }
+
+    fileprivate func prepareSource() {
+        guard !isPresented else { return }
+        nativeRequest = true
+        guard let source = sourceItemView, let window = source.window else {
+            nativeWindow = nil
+            activeEditor = nil
+            capture.probe = nil
+            return
+        }
+        nativeWindow = window
+        capture.probe = window
+        viewport = window.bounds
+        sourceFrame = source.convert(source.bounds, to: window)
+        func responder(in view: UIView) -> UITextView? {
+            if view.isFirstResponder { return view as? UITextView }
+            for child in view.subviews {
+                if let editor = responder(in: child) { return editor }
+            }
+            return nil
+        }
+        activeEditor = responder(in: window)
+    }
+
+    fileprivate func presentationChanged(_ visible: Bool) {
+        guard !visible, !isPresented else { return }
+        defer { activeEditor = nil }
+        guard let editor = activeEditor, let window = nativeWindow, window.isKeyWindow,
+              editor.window === window, !editor.isFirstResponder,
+              editor.isEditable, editor.isUserInteractionEnabled else { return }
+        editor.becomeFirstResponder()
+    }
     public private(set) var isPresented = false
     public private(set) var sourceFrame: CGRect = .zero
     public private(set) var viewport: CGRect = .zero
@@ -46,19 +118,60 @@ public final class HanlinThinkingOverlayController {
     }
 
     public func present(reduceMotion: Bool = false, reduceTransparency: Bool = false) {
-        guard !isPresented, !sourceFrame.isEmpty, !viewport.isEmpty else { return }
-        let control = HanlinThinkingOverlayGeometry.frame(anchor: sourceFrame, viewport: viewport)
+        // Only the legacy floating overlay requires SwiftUI coordinate data.
+        // UIKit has its UIBarButtonItem even before backdrop layout is available.
+        guard !isPresented, nativeRequest || (!sourceFrame.isEmpty && !viewport.isEmpty) else { return }
+        modelPresentationGeneration &+= 1
+        #if targetEnvironment(simulator)
+        NSLog("HanlinPopover thinking request generation=%d attached=%d", modelPresentationGeneration, nativeWindow != nil ? 1 : 0)
+        #endif
+        var control = HanlinThinkingOverlayGeometry.frame(anchor: sourceFrame, viewport: viewport)
+        if nativeRequest {
+            let bottom = control.maxY
+            control.size.height = HanlinThinkingOverlayGeometry.pickerSize.height
+            control.origin.y = max(viewport.minY, bottom - control.height)
+        }
         backdrop = reduceTransparency ? nil : capture.capture(control: control, viewport: viewport, anchor: sourceFrame)
-        withAnimation(reduceMotion ? nil : .smooth(duration: 0.24)) { isPresented = true }
+        if let backdrop, let window = nativeWindow, let host = window.rootViewController?.view {
+            // Blur the live editor's window, even when the editor is in the modal.
+            let image = UIImageView(image: backdrop.image)
+            image.frame = host.convert(backdrop.frame, from: window)
+            image.isUserInteractionEnabled = false
+            image.isAccessibilityElement = false
+            host.addSubview(image)
+            backdropView = image
+        }
+        if nativeRequest {
+            isPresented = true
+            #if targetEnvironment(simulator)
+            hanlinThinkingTrace("request \(modelPresentationGeneration) anchor \(sourceFrame) viewport \(viewport) presenter \(activePresenter != nil)")
+            #endif
+            activePresenter?.updateThinkingPresentation(self)
+        } else {
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.24)) { isPresented = true }
+        }
     }
 
     public func dismiss(reduceMotion: Bool = false) {
         guard isPresented else { discardBackdrop(); return }
-        withAnimation(reduceMotion ? nil : .smooth(duration: 0.22)) { isPresented = false }
+        modelPresentationGeneration &+= 1
+        if nativeRequest {
+            isPresented = false
+            #if targetEnvironment(simulator)
+            hanlinThinkingTrace("owner close \(modelPresentationGeneration)")
+            #endif
+        } else {
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.22)) { isPresented = false }
+        }
+        nativeRequest = false
         discardBackdrop()
     }
 
-    public func discardBackdrop() { backdrop = nil }
+    public func discardBackdrop() {
+        backdropView?.removeFromSuperview()
+        backdropView = nil
+        backdrop = nil
+    }
 
     public func updateSource(_ frame: CGRect, reduceMotion: Bool = false) {
         guard sourceFrame != frame else { return }
@@ -83,6 +196,9 @@ public struct HanlinThinkingDepthButton: View {
     let controller: HanlinThinkingOverlayController
     let accent: Color?
     let onTap: () -> Void
+    private var picker: AnyView?
+    private var sourceID = "hanlin-composer-thinking-shortcut"
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     public init(fraction: Double, label: String, value: String,
                 controller: HanlinThinkingOverlayController, accent: Color? = nil, onTap: @escaping () -> Void) {
@@ -90,16 +206,61 @@ public struct HanlinThinkingDepthButton: View {
         self.controller = controller; self.accent = accent; self.onTap = onTap
     }
 
-    public var body: some View {
-        Button(action: onTap) {
-            HanlinThinkingDepthGlyph(fraction: fraction, accent:accent)
-                .frame(width:44,height:44)
+    public func levelPicker<Picker: View>(sourceID: String,
+        @ViewBuilder content: () -> Picker) -> Self {
+        var result = self
+        result.sourceID = sourceID
+        result.picker = AnyView(content())
+        return result
+    }
+
+    private var glyph: some View {
+        HanlinThinkingDepthGlyph(fraction: fraction, accent: accent)
+    }
+
+    private func source<Label: View>(_ content: Label) -> some View {
+        Button {
+            #if targetEnvironment(simulator)
+            hanlinThinkingTrace("tap \(ObjectIdentifier(controller)) open \(controller.isPresented)")
+            #endif
+            if picker != nil { controller.prepareSource() }
+            onTap()
+        } label: {
+            content
+                .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
         .accessibilityValue(value)
-        .hanlinThinkingOverlaySource(controller)
+    }
+
+    public var body: some View {
+        if let picker {
+            // The same UIBarButtonItem stays alive for both UIKit morph directions.
+            HanlinNativeModelPopover(presentation: controller,
+                presentationID: controller.modelPresentationGeneration,
+                contentSize: HanlinThinkingOverlayGeometry.pickerSize, onResizeCompleted: { _, _ in },
+                onPresentationChange: { _, visible in controller.presentationChanged(visible) }) {
+                glyph
+            } content: { picker }
+            .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
+            // The bar item consumes 8pt at each side of a 44pt toolbar.
+            // Keep its animated glyph as the morph source and give the entire
+            // outer square to exactly one accessible button, including edges.
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .overlay { source(Color.clear).accessibilityIdentifier(sourceID) }
+            .onChange(of: reduceTransparency) { _, value in if value { controller.discardBackdrop() } }
+            .onDisappear {
+                #if targetEnvironment(simulator)
+                hanlinThinkingTrace("source disappeared \(ObjectIdentifier(controller))")
+                #endif
+                if controller.sourceItemView?.window == nil { controller.dismiss(reduceMotion: true) }
+            }
+        } else {
+            source(glyph).hanlinThinkingOverlaySource(controller)
+        }
     }
 }
 
@@ -114,6 +275,7 @@ public struct HanlinThinkingDepthContent<Slider: View>: View {
     let accessibilityID: String
     let titleID: String
     let slider: (Color) -> Slider
+    private var modelControl: AnyView?
     @Environment(\.hanlinChatAppearance) private var appearance
     @Environment(\.hanlinHostSurface) private var surface
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -126,22 +288,46 @@ public struct HanlinThinkingDepthContent<Slider: View>: View {
         self.accessibilityID = accessibilityID; self.titleID = titleID
     }
 
+    public func model<Model: View>(@ViewBuilder content: () -> Model) -> Self {
+        var result = self
+        result.modelControl = AnyView(content())
+        return result
+    }
+
     public var body: some View {
-        VStack(spacing:8) {
+        VStack(spacing: modelControl == nil ? 8 : 0) {
             Text(title)
-                .font(appearance.headlineFont ?? .subheadline.weight(.semibold))
+                .font(appearance.headlineFont ?? (modelControl == nil ? .subheadline.weight(.semibold) : .title3.weight(.bold)))
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
                 .accessibilityIdentifier(titleID)
+            if let modelControl {
+                modelControl.frame(height: HanlinMorphStyle.inputControlHitSize)
+            }
             slider(appearance.resolvedComposerControlAccent(explicit:explicitAccent,
                 hostAccent:surface.accent,fallback:HanlinMorphStyle.azure))
         }
-        .padding(.horizontal,8)
+        .padding(.horizontal, modelControl == nil ? 8 : 16)
         .frame(maxWidth:.infinity,maxHeight:.infinity)
         .accessibilityElement(children:.contain)
         .accessibilityIdentifier(accessibilityID)
         .accessibilityAction(.escape) { controller.dismiss(reduceMotion:reduceMotion) }
         .accessibilityAction(named:closeLabel) { controller.dismiss(reduceMotion:reduceMotion) }
+    }
+}
+
+public struct HanlinThinkingModelLabel: View {
+    private let title: String
+    public init(_ title: String) { self.title = title }
+    public var body: some View {
+        HStack(spacing: 5) {
+            Text(verbatim: title).lineLimit(1).minimumScaleFactor(0.8)
+            Image(systemName: "chevron.forward").font(.caption.weight(.medium)).accessibilityHidden(true)
+        }
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
+        .frame(height: HanlinMorphStyle.inputControlHitSize)
+        .contentShape(Rectangle())
     }
 }
 

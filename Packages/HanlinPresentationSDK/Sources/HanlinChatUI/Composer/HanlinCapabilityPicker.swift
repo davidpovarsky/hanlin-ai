@@ -8,20 +8,27 @@ public struct HanlinCapabilityPicker: View {
     public let capabilities: [HanlinComposerCapabilityDescriptor]
     public let attachments: [HanlinCapabilityAttachment]
     public let onSelect: (HanlinComposerCapabilityDescriptor, String?) -> Void
+    private let pinnedOnly: Bool
+    @AppStorage(HanlinHomePins.key) private var homePins = HanlinHomePins()
     @State private var query = ""
     @State private var editingIcon: HanlinComposerCapabilityDescriptor?
     @FocusState private var searchIsFocused: Bool
 
     public init(capabilities: [HanlinComposerCapabilityDescriptor],
                 attachments: [HanlinCapabilityAttachment],
+                pinnedOnly: Bool = false,
                 onSelect: @escaping (HanlinComposerCapabilityDescriptor, String?) -> Void) {
         self.capabilities = capabilities
         self.attachments = attachments
+        self.pinnedOnly = pinnedOnly
         self.onSelect = onSelect
     }
 
     private var filtered: [HanlinComposerCapabilityDescriptor] {
-        Self.matchingCapabilities(capabilities, query: query)
+        if pinnedOnly {
+            return homePins.available(capabilities) { "capability." + $0.id }
+        }
+        return Self.matchingCapabilities(capabilities, query: query)
     }
 
     /// Search the original parent and its existing actions, returning the same
@@ -45,20 +52,23 @@ public struct HanlinCapabilityPicker: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            TextField(String(localized: "hanlin.composer.capabilities.search", bundle: HanlinLocalization.bundle),
-                      text: $query)
-                .textFieldStyle(.roundedBorder)
-                .focused($searchIsFocused)
-                .hanlinComposerFieldFocus(searchIsFocused)
-                .accessibilityIdentifier("hanlin-capability-search")
+            if !pinnedOnly {
+                TextField(String(localized: "hanlin.composer.capabilities.search", bundle: HanlinLocalization.bundle),
+                          text: $query)
+                    .textFieldStyle(.roundedBorder)
+                    .focused($searchIsFocused)
+                    .hanlinComposerFieldFocus(searchIsFocused)
+                    .hanlinPanelDragControl()
+                    .accessibilityIdentifier("hanlin-capability-search")
+            }
             if filtered.isEmpty {
-                ContentUnavailableView.search(text: query)
+                if !pinnedOnly { ContentUnavailableView.search(text: query) }
             } else {
                 ForEach(filtered) { capability in
                     if capability.actions.isEmpty {
                         Button { onSelect(capability, nil) } label: { row(capability) }
                             .buttonStyle(.plain)
-                            .contextMenu { editButton(capability) }
+                            .hanlinHomePin("capability." + capability.id) { editButton(capability) }
                             .accessibilityIdentifier("hanlin-capability-attach-\(capability.id)")
                     } else {
                         Menu {
@@ -84,6 +94,7 @@ public struct HanlinCapabilityPicker: View {
                             Divider()
                             editButton(capability)
                         } label: { row(capability) }
+                        .hanlinHomePin("capability." + capability.id) { editButton(capability) }
                         .accessibilityIdentifier("hanlin-capability-attach-\(capability.id)")
                     }
                 }
