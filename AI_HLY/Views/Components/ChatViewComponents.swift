@@ -308,7 +308,7 @@ struct ChatBubbleView: View {
             contentView()
                 .environment(\.chatSourceDestination, savedSourceSurface == .original ? selectionSourceDestination : nil)
         }
-        .frame(maxWidth: .infinity, alignment: role == "information" ? .center : (role == "user" ? .trailing : .leading))
+        .frame(maxWidth: .infinity, alignment: messageFrameAlignment)
         .onGeometryChange(for: CGFloat.self) { proxy in
             proxy.size.width
         } action: { newWidth in
@@ -396,7 +396,14 @@ struct ChatBubbleView: View {
     }
 
     private var messageAlignment: HorizontalAlignment {
-        role == "information" ? .center : (role == "user" ? .trailing : .leading)
+        if role == "information" { return .center }
+        guard role == "user" else { return .leading }
+        // Sent rows stay on the physical right. The SDK resolves paragraph bidi independently.
+        return previewLayoutDirection == .rightToLeft ? .leading : .trailing
+    }
+
+    private var messageFrameAlignment: Alignment {
+        Alignment(horizontal: messageAlignment, vertical: .center)
     }
 
     // MARK: - 主要内容区
@@ -520,43 +527,41 @@ struct ChatBubbleView: View {
     @State private var animateIn = false
     @ViewBuilder
     private func userMessageView() -> some View {
-        HStack {
-            Spacer()
-            VStack(alignment: .trailing, spacing: 6) {
-                
-                if let images = images, !images.isEmpty {
-                    chatBubbleImage()
-                        .frame(maxWidth: effectiveContainerWidth * 0.75, alignment: .trailing)
-                        .accessibilityElement(children: .contain)
-                        .accessibilityIdentifier("hanlin-user-image-attachment")
+        VStack(alignment: messageAlignment, spacing: 6) {
+
+            if let images = images, !images.isEmpty {
+                chatBubbleImage()
+                    .frame(maxWidth: effectiveContainerWidth * 0.75, alignment: messageFrameAlignment)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("hanlin-user-image-attachment")
+            }
+
+            if let document = uploadDocument, !document.isEmpty {
+                chatBubbleDocument(for: document)
+                    .frame(maxWidth: effectiveContainerWidth * 0.5, alignment: messageFrameAlignment)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("hanlin-user-document-attachment")
+            }
+
+            if let prompts = prompts, !prompts.isEmpty {
+                chatBubblePrompt()
+                    .frame(maxWidth: effectiveContainerWidth * 0.75, alignment: messageFrameAlignment)
+            }
+
+            if !text.isEmpty || !replyQuotes.isEmpty {
+                HanlinUserMessageBubble(text: text, containerWidth: effectiveContainerWidth,
+                                        temporaryRecord: temporaryRecord, physicalRight: true,
+                                        quotes: replyQuotes, onOpenQuote: onOpenQuote) {
+                    HanlinMessageActionMenu(actions: originalMessageActions.userMenu)
                 }
-                
-                if let document = uploadDocument, !document.isEmpty {
-                    chatBubbleDocument(for: document)
-                        .frame(maxWidth: effectiveContainerWidth * 0.5, alignment: .trailing)
-                        .accessibilityElement(children: .contain)
-                        .accessibilityIdentifier("hanlin-user-document-attachment")
+            } else if let revision {
+                Button { editingRevision = revision } label: {
+                    Image(systemName: "pencil")
                 }
-                
-                if let prompts = prompts, !prompts.isEmpty {
-                    chatBubblePrompt()
-                        .frame(maxWidth: effectiveContainerWidth * 0.75, alignment: .trailing)
-                }
-                
-                if !text.isEmpty || !replyQuotes.isEmpty {
-                    HanlinUserMessageBubble(text: text, containerWidth: effectiveContainerWidth,
-                                            temporaryRecord: temporaryRecord, quotes: replyQuotes, onOpenQuote: onOpenQuote) {
-                        HanlinMessageActionMenu(actions: originalMessageActions.userMenu)
-                    }
-                } else if let revision {
-                    Button { editingRevision = revision } label: {
-                        Image(systemName: "pencil")
-                    }
-                    .accessibilityLabel(String(localized: "Edit", table: "MessageRevision", bundle: HanlinLocalization.bundle))
-                }
-                if let revision {
-                    HanlinRevisionPicker(index: revision.index, count: revision.count, select: revision.select)
-                }
+                .accessibilityLabel(String(localized: "Edit", table: "MessageRevision", bundle: HanlinLocalization.bundle))
+            }
+            if let revision {
+                HanlinRevisionPicker(index: revision.index, count: revision.count, select: revision.select)
             }
         }
         .sheet(item: $editingRevision) { captured in
