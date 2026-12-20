@@ -111,6 +111,64 @@ struct ChatAutoFollowTests {
         continuation.finish()
     }
 
+    @Test(arguments: [true, false])
+    func readingActivityCancelsPendingBottomAndStaysPutAcrossRelayout(pinned: Bool) async {
+        let gate = Gate()
+        let controller = ChatAutoFollowController(waitBeforeScroll: { await gate.wait() })
+        controller.updatePosition(.init(layout: Self.longLayout, contentOffsetY: pinned ? 682 : 100))
+        if !pinned { controller.pauseFollowing(reason: "manualReading") }
+        var bottomCalls = 0
+        let queued = controller.scheduleScroll(animated: true, force: pinned) { _ in bottomCalls += 1 }
+        if pinned { await gate.waitForStart(1) }
+        controller.activityDisclosureWillToggle()
+        gate.release()
+        await queued?.value
+        controller.userInteractionEnded() // Late idle callback from a touch, not a new drag.
+        for height in [2_005.0, 2_400, 3_100, 2_900, 2_001, 900, 3_200] {
+            controller.updatePosition(.init(layout: .init(contentHeight: height, viewportHeight: 1_318,
+                topInset: 108, bottomInset: 0), contentOffsetY: pinned ? 682 : 100))
+            #expect(controller.scheduleScroll(animated: false) { _ in bottomCalls += 1 } == nil)
+        }
+        #expect(controller.mode == .pausedByUser)
+        #expect(controller.showsScrollToBottomButton)
+        #expect(bottomCalls == 0)
+        controller.resumeFollowing()
+        let resumed = controller.scheduleScroll(animated: false) { _ in bottomCalls += 1 }
+        await gate.waitForStart(pinned ? 2 : 1)
+        gate.release()
+        await resumed?.value
+        #expect(bottomCalls == 1)
+    }
+
+    @Test func disclosureDuringTrackingBeatsStaleIdleAndNextRealDragCanResume() {
+        let controller = ChatAutoFollowController()
+        controller.updatePosition(.init(layout: Self.longLayout, contentOffsetY: 682))
+        controller.userInteractionBegan()
+        controller.activityDisclosureWillToggle()
+        controller.userInteractionEnded()
+        #expect(!controller.shouldRequestScrollForVisualUpdate())
+        controller.userInteractionBegan()
+        controller.updateNearBottom(true)
+        controller.userInteractionEnded()
+        #expect(controller.shouldRequestScrollForVisualUpdate())
+    }
+
+    @Test func loadingHistoryPreservesLiveIdentityAndExcludesRemovedSuffix() {
+        let ids = (0..<6).map { _ in UUID() }
+        let fetched = ids.prefix(5).map { ($0, "old") }
+        let mounted = [(ids[2], "live"), (ids[4], "latest"), (ids[5], "streaming")]
+        let page = ChatAutoFollowController.prependingHistory(fetched, loaded: 2, through: 4,
+                                                              to: mounted, id: { $0.0 })
+        #expect(page.map { $0.0 } == [ids[1], ids[2], ids[4], ids[5]])
+        #expect(page.map { $0.1 } == ["old", "live", "latest", "streaming"])
+        let denied = ChatAutoFollowController.prependingHistory(fetched, loaded: 4, through: 5,
+            to: page, id: { $0.0 }, admitting: { $0.0 != ids[0] })
+        #expect(denied.map { $0.0 } == page.map { $0.0 })
+        let next = ChatAutoFollowController.prependingHistory(fetched, loaded: 4, through: 5,
+                                                              to: page, id: { $0.0 })
+        #expect(next.map { $0.0 } == [ids[0], ids[1], ids[2], ids[4], ids[5]])
+    }
+
     private static let longLayout = ChatAutoFollowLayout(
         contentHeight: 2_000, viewportHeight: 1_318, topInset: 108, bottomInset: 0)
 

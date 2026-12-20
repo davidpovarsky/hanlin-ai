@@ -178,6 +178,25 @@ public final class ChatAutoFollowController {
         }
     }
 
+    /// Opening or closing a branch is an explicit request to read at the
+    /// tapped header. Invalidate even a queued forced jump before its first
+    /// height change. Only a new gesture, jump or turn can resume following.
+    public func activityDisclosureWillToggle() {
+        pauseFollowing(reason: "activityDisclosure")
+    }
+
+    /// Load just the missing page, never the stale fetched copy of an
+    /// already mounted row. The current suffix owns streaming and edits.
+    public static func prependingHistory<Row>(_ history: [Row], loaded: Int, through requested: Int,
+                                              to current: [Row], id: (Row) -> UUID,
+                                              admitting: (Row) -> Bool = { _ in true }) -> [Row] {
+        let end = history.count - min(max(0, loaded), history.count)
+        let start = history.count - min(max(0, requested), history.count)
+        guard start < end else { return current }
+        var mounted = Set(current.map(id))
+        return history[start..<end].filter { admitting($0) && mounted.insert(id($0)).inserted } + current
+    }
+
     public func pauseFollowing(reason: String) {
         cancelPendingScroll()
         state.mode = .pausedByUser

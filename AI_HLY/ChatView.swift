@@ -698,16 +698,26 @@ struct ChatView: View {
         }
     }
     
-    private func loadMoreMessages() {
-        // 每次增加10条，但不超过所有消息总数
-        let newCount = min(allMessages.count, loadedMessageCount + 15)
-        if newCount > loadedMessageCount {
-            loadedMessageCount = newCount
-            // 从 allMessages 中取出最新 newCount 条（即后面的 newCount 条），保持顺序
-            chatTemps = Array(allMessages.suffix(newCount))
-        }
+    private func prependHistory(through requested: Int) {
+        let count = min(allMessages.count, requested)
+        guard count > loadedMessageCount, !chatRecord.isDeleted else { return }
+        let mounted = chatTemps
+        let combined = ChatAutoFollowController.prependingHistory(allMessages, loaded: loadedMessageCount,
+            through: count, to: mounted, id: { $0.id }, admitting: { !$0.isDeleted && $0.record === chatRecord })
+        loadedMessageCount = count
+        // Preserve the same LazyVStack IDs and let its native visible anchor
+        // account for the prepended rows without jumping to a row boundary.
+        if combined.count > mounted.count { chatTemps = combined }
     }
-    
+
+    private func loadMoreMessages() {
+        guard ownsCurrentMutationOrigin, loadedMessageCount < allMessages.count else { return }
+        cancelSourceScroll()
+        pendingNativeScrollIdle = nil
+        autoFollowController.pauseFollowing(reason: "history")
+        prependHistory(through: loadedMessageCount + 15)
+    }
+
     static func calculateDynamicBottomPadding(
         measuredComposerHeight: CGFloat,
         hasURLs: Bool,
@@ -1927,8 +1937,7 @@ struct ChatView: View {
         autoFollowController.pauseFollowing(reason: "savedSource")
         let count = allMessages.count - index
         if count > loadedMessageCount {
-            loadedMessageCount = min(allMessages.count, max(count + 5, loadedMessageCount))
-            chatTemps = Array(allMessages.suffix(loadedMessageCount))
+            prependHistory(through: count + 5)
         }
         pendingSourceScroll = id
         scheduleSourceScroll(using: proxy)
@@ -2096,6 +2105,12 @@ struct ChatView: View {
             .task(id: effectiveMatchedMessageID) {
                 revealMatchedSource(using: scrollViewProxy)
             }
+            .environment(\.hanlinActivityDisclosureWillToggle, {
+                guard ownsCurrentMutationOrigin else { return }
+                cancelSourceScroll()
+                pendingNativeScrollIdle = nil
+                autoFollowController.activityDisclosureWillToggle()
+            })
             .environment(\.chatMarkdownSelectionActivity, { id, active in
                 if active, !nativeSelectionIDs.contains(id) {
                     nativeSelectionIDs.insert(id)
@@ -2271,6 +2286,7 @@ struct ChatView: View {
         force: Bool = false,
         measuredLayout: ChatAutoFollowLayout? = nil
     ) {
+        guard force || autoFollowController.shouldRequestScrollForVisualUpdate() else { return }
         guard pendingSourceScroll == nil, force || nativeSelectionIDs.isEmpty else {
             traceAutoFollowBoundary("request-blocked-by-selection-or-source")
             return

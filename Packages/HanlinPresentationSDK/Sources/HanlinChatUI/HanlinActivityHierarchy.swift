@@ -84,6 +84,12 @@ public struct HanlinActivityDisclosureArrow: View {
     }
 }
 
+public extension EnvironmentValues {
+    /// Only explicit label actions claim the reading position. Automatic
+    /// lifecycle changes and tool progress continue to follow normally.
+    @Entry var hanlinActivityDisclosureWillToggle: (@MainActor () -> Void)? = nil
+}
+
 /// Native DisclosureGroup continues to own interaction and accessibility.
 /// Its label supplies the adjacent arrow; only the approved V17 spacing/guide
 /// is customized. Height reveal stays in the existing shared component.
@@ -91,6 +97,7 @@ public struct HanlinActivityDisclosureStyle: DisclosureGroupStyle {
     private let depth: Int
     private let isTool: Bool
     private let isInteractive: Bool
+    @Environment(\.hanlinActivityDisclosureWillToggle) private var willToggle
     @Environment(\.hanlinActivityBranchVisible) private var branchIsVisible
 
     public init(depth: Int = 1, isTool: Bool = false, isInteractive: Bool = true) {
@@ -100,7 +107,9 @@ public struct HanlinActivityDisclosureStyle: DisclosureGroupStyle {
     public func makeBody(configuration: Configuration) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Button {
-                if isInteractive { configuration.isExpanded.toggle() }
+                guard isInteractive else { return }
+                willToggle?()
+                configuration.isExpanded.toggle()
             } label: {
                 configuration.label.contentShape(Rectangle())
             }

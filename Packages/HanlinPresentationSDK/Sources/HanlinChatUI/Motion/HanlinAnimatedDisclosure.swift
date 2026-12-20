@@ -381,13 +381,16 @@ private struct ChatDisclosureLayout: Layout {
     }
 
     private func naturalSize(of subview: LayoutSubview, width: CGFloat?) -> CGSize {
-        let measured = subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
+        // The native root publishes updated natural geometry for nested
+        // content and Dynamic Type changes. A width mismatch (including
+        // rotation) still probes the child until that measurement arrives.
+        // Do not probe and discard a second hosting measurement per pass.
         if let width, let nativeNaturalSize,
            abs(nativeNaturalSize.width - width) < 1,
            nativeNaturalSize.height.isFinite, nativeNaturalSize.height >= 0 {
             return CGSize(width: width, height: nativeNaturalSize.height)
         }
-        return measured
+        return subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
