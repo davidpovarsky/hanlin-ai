@@ -312,7 +312,7 @@ struct HanlinComposerGeneralActionsView: View {
             } label: {
                 HStack(spacing: 8) {
                     HanlinLivelyIconBadge(symbol: "tray.and.arrow.down.fill", palette: .slate, size: 22)
-                    Text(hanlin: "Shared Items")
+                    Text("Shared Items", bundle: HanlinLocalization.bundle)
                         .font(HanlinTypography.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                     Spacer(minLength: 0)
