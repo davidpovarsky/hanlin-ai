@@ -3669,7 +3669,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         }
 
         let compactViewAll = app.buttons["hanlin-compact-view-all-button"].firstMatch
-        let seededRow = app.descendants(matching: .any)["hanlin-chat-row-Agent Acceptance Chat"].firstMatch
+        let seededRowID = "hanlin-chat-row-Agent Acceptance Chat"
+        let seededRow = app.descendants(matching: .any)[seededRowID].firstMatch
         let recentRow = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
             "hanlin-compact-recent-row-", "Agent Acceptance Chat"
@@ -3741,10 +3742,13 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         if currentChatIsReady() || selectVisibleSeededRow() { return }
 
         let compactHistory = app.buttons["hanlin-history-open"].firstMatch
+        var rowToSelect = seededRow
         if compactViewAll.exists && compactViewAll.isHittable {
-            // The full library is a real navigation destination. A retained
-            // drawer can expose its row before it has a finite activation point.
+            // Wait for the seeded button inside the destination so the retained
+            // Home representation cannot satisfy the row's existence check.
             compactViewAll.tap()
+            let library = app.descendants(matching: .any)["hanlin-compact-conversation-library"].firstMatch
+            rowToSelect = library.buttons[seededRowID].firstMatch
         } else if compactHistory.exists && compactHistory.isHittable {
             compactHistory.tap()
         } else {
@@ -3758,22 +3762,22 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             }
         }
 
-        XCTAssertTrue(seededRow.waitForExistence(timeout: 15),
+        XCTAssertTrue(rowToSelect.waitForExistence(timeout: 15),
             "The original seeded conversation row must be available", file: file, line: line)
-        guard seededRow.exists else { return }
+        guard rowToSelect.exists else { return }
         let hittable = XCTNSPredicateExpectation(predicate: NSPredicate { object, _ in
             guard let row = object as? XCUIElement, row.exists else { return false }
             let frame = row.frame
             return frame.minX.isFinite && frame.minY.isFinite && !frame.isEmpty && row.isHittable
-        }, object: seededRow)
+        }, object: rowToSelect)
         let ready = XCTWaiter.wait(for: [hittable], timeout: 5)
         XCTAssertEqual(ready, .completed,
             "The seeded row must be visible before selection", file: file, line: line)
         guard ready == .completed else { return }
-        XCTAssertTrue(seededRow.isEnabled, "The visible conversation row must be enabled",
+        XCTAssertTrue(rowToSelect.isEnabled, "The visible conversation row must be enabled",
                       file: file, line: line)
-        guard seededRow.isEnabled else { return }
-        seededRow.tap()
+        guard rowToSelect.isEnabled else { return }
+        rowToSelect.tap()
         _ = waitForSelectedChat()
     }
 
