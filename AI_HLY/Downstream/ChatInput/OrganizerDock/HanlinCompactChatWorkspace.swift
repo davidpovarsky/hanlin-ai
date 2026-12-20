@@ -455,8 +455,7 @@ struct HanlinCompactChatWorkspace: View {
                         .accessibilityIdentifier("hanlin-vision-tab")
                     }
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(hanlin: "Done") { showsHistory = false }
-                            .accessibilityIdentifier("hanlin-history-done")
+                        historyToggle(open: true)
                     }
                 }
             }
@@ -478,13 +477,30 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     private var historyButton: some View {
-        Button {
-            guard isCompact else { return }
-            showsHistory = true
+        historyToggle(open: false)
+    }
+
+    private func historyToggle(open: Bool) -> some View {
+        let activity = HanlinConversationHistory.sidebarActivity(records: chatRecords,
+            current: activeChatID, context: modelContext)
+        return Button {
+            guard isCompact, showsHistory == open else { return }
+            showsHistory.toggle()
         } label: {
-            Label(hanlin: "History", systemImage: "sidebar.left")
+            CompactHistoryGlyph(activity: activity)
         }
-        .accessibilityIdentifier("hanlin-history-open")
+        .accessibilityLabel(Text(open ? "Hide Sidebar" : "Show Sidebar", bundle: HanlinLocalization.bundle))
+        .accessibilityValue(Text(verbatim: activity.accessibilityText))
+        .accessibilityIdentifier(open ? "hanlin-history-done" : "hanlin-history-open")
+    }
+
+    private struct CompactHistoryGlyph: View {
+        @Environment(\.hanlinSidebarProgress) private var progress
+        let activity: HanlinConversationActivity
+
+        var body: some View {
+            HanlinSidebarGlyph(progress: progress, activity: activity)
+        }
     }
 
     // MARK: - Navigation Root (ContentView.swift lines 349-380)

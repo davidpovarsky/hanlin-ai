@@ -5,6 +5,20 @@ import SwiftData
 import UIKit
 import HanlinHostContracts
 
+extension HanlinConversationHistory {
+    static func sidebarActivity(records: [ChatRecords], current: UUID?, context: ModelContext) -> HanlinConversationActivity {
+        let ids = records.lazy.compactMap { record -> UUID? in
+            guard record.modelContext === context, !record.isDeleted else { return nil }
+            return record.id
+        }
+        let container = context.container
+        return .sidebar(ids: ids, excluding: current,
+                        unread: HanlinConversationCompletions.shared.unreadConversationIDs(container: container)) {
+            HanlinConversationRunStatus.shared.activeRunID(container: container, conversationID: $0)
+        }
+    }
+}
+
 extension EnvironmentValues {
     @Entry var openConversationFork: (@MainActor (HanlinConversationLifetime, ChatRecords, UUID) throws -> Void)? = nil
 }
@@ -530,6 +544,8 @@ struct ListView: View {
             HanlinNativeWorkspaceSplit(columnVisibility: columnVisibility,
                                        preferredCompactColumn: $preferredCompactColumn,
                                        compactPresentation: useCompactWorkspace,
+                                       activity: useCompactWorkspace ? .idle : HanlinConversationHistory.sidebarActivity(
+                                           records: visibleLegacyChatRecords, current: selectedChatRecord?.id, context: modelContext),
                                        showSidebarTitle: String(localized: "Show Sidebar", bundle: HanlinLocalization.bundle),
                                        hideSidebarTitle: String(localized: "Hide Sidebar", bundle: HanlinLocalization.bundle)) {
                 NavigationStack {
@@ -1221,6 +1237,7 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
     let columnVisibility: Binding<NavigationSplitViewVisibility>
     let preferredCompactColumn: Binding<NavigationSplitViewColumn>
     let compactPresentation: Bool
+    let activity: HanlinConversationActivity
     let showSidebarTitle: String
     let hideSidebarTitle: String
     let sidebar: Sidebar
@@ -1229,6 +1246,7 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
     init(columnVisibility: Binding<NavigationSplitViewVisibility>,
          preferredCompactColumn: Binding<NavigationSplitViewColumn>,
          compactPresentation: Bool,
+         activity: HanlinConversationActivity,
          showSidebarTitle: String,
          hideSidebarTitle: String,
          @ViewBuilder sidebar: () -> Sidebar,
@@ -1236,6 +1254,7 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
         self.columnVisibility = columnVisibility
         self.preferredCompactColumn = preferredCompactColumn
         self.compactPresentation = compactPresentation
+        self.activity = activity
         self.showSidebarTitle = showSidebarTitle
         self.hideSidebarTitle = hideSidebarTitle
         self.sidebar = sidebar()
@@ -1292,6 +1311,66 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
         private var appliedCompactPresentation: Bool?
         private var applyingPresentation = false
         private var reconcilingChrome = false
+        private let glyph = WideSidebarGlyphState()
+        private var observation: CADisplayLink?
+        private var transitionID: UUID?
+        private weak var sidebarButton: UIButton?
+
+        func refreshGlyph(environment: EnvironmentValues) {
+            glyph.environment = environment
+            glyph.activity = parent.activity
+            if parent.compactPresentation || environment.scenePhase != .active || environment.accessibilityReduceMotion {
+                finishTracking()
+            }
+        }
+
+        private func finishTracking() {
+            transitionID = nil
+            observation?.invalidate()
+            observation = nil
+            glyph.tracking = false
+            glyph.progress = split?.isShowing(.primary) == true ? 1 : 0
+        }
+
+        func splitViewController(_ svc: UISplitViewController, willChangeTo displayMode: UISplitViewController.DisplayMode) {
+            finishTracking()
+            guard svc === split, !parent.compactPresentation, !svc.isCollapsed,
+                  let transition = svc.transitionCoordinator else { return }
+            let id = UUID()
+            transitionID = id
+            let accepted = transition.animate(alongsideTransition: nil) { [weak self] _ in
+                guard let self, self.transitionID == id else { return }
+                self.finishTracking()
+                self.reconcileNativeChrome()
+            }
+            guard transitionID == id else { return }
+            guard accepted else { finishTracking(); return }
+            if transition.isInteractive, glyph.environment.scenePhase == .active,
+               !glyph.environment.accessibilityReduceMotion {
+                // Observe the existing UIKit transition, including reversals and cancellation.
+                let link = CADisplayLink(target: self, selector: #selector(samplePrimary(_:)))
+                observation = link
+                link.add(to: .main, forMode: .common)
+            } else {
+                glyph.progress = displayMode == .secondaryOnly ? 0 : 1
+            }
+        }
+
+        @objc private func samplePrimary(_ link: CADisplayLink) {
+            guard observation === link else { link.invalidate(); return }
+            guard let split, split.viewIfLoaded?.window != nil, !split.isCollapsed,
+                  let view = sidebarHost?.viewIfLoaded, view.window === split.view.window else {
+                finishTracking()
+                return
+            }
+            let column = view.layer.presentation() ?? view.layer
+            let root = split.view.layer.presentation() ?? split.view.layer
+            glyph.tracking = true
+            glyph.progress = HanlinSidebarGlyphLayout.visibleFraction(
+                column: column.convert(column.bounds, to: root), viewport: root.bounds,
+                open: split.isShowing(.primary))
+        }
+
         private var sidebarGroup: UIBarButtonItemGroup?
         private weak var sidebarNavigationItem: UINavigationItem?
 
@@ -1333,7 +1412,7 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
             if sidebarGroup == nil {
                 // A column-style split uses the public column actions. Its
                 // classic displayModeButtonItem does not control these columns.
-                let action = UIAction(title: "", image: UIImage(systemName: "sidebar.left")) { [weak self, weak split] _ in
+                let action = UIAction(title: "") { [weak self, weak split] _ in
                     guard let self, let split, self.split === split,
                           split.viewIfLoaded?.window != nil, !split.isCollapsed,
                           !self.parent.compactPresentation,
@@ -1341,12 +1420,30 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
                     if split.isShowing(.primary) { split.hide(.primary) }
                     else { split.show(.primary) }
                 }
-                let button = UIBarButtonItem(primaryAction: action)
-                button.accessibilityIdentifier = "ToggleSidebar"
+                let control = UIButton(type: .system, primaryAction: action)
+                control.accessibilityIdentifier = "ToggleSidebar"
+                let icon = UIHostingConfiguration { WideSidebarGlyph(state: glyph) }
+                    .margins(.all, 0).background { Color.clear }.makeContentView()
+                icon.isUserInteractionEnabled = false
+                icon.isAccessibilityElement = false
+                icon.translatesAutoresizingMaskIntoConstraints = false
+                control.addSubview(icon)
+                NSLayoutConstraint.activate([
+                    control.widthAnchor.constraint(equalToConstant: 44),
+                    control.heightAnchor.constraint(equalToConstant: 44),
+                    icon.centerXAnchor.constraint(equalTo: control.centerXAnchor),
+                    icon.centerYAnchor.constraint(equalTo: control.centerYAnchor),
+                    icon.widthAnchor.constraint(equalToConstant: 28),
+                    icon.heightAnchor.constraint(equalToConstant: 28)
+                ])
+                sidebarButton = control
+                let button = UIBarButtonItem(customView: control)
                 sidebarGroup = UIBarButtonItemGroup(barButtonItems: [button], representativeItem: nil)
             }
             guard let sidebarGroup else { return }
-            sidebarGroup.barButtonItems.first?.accessibilityLabel =
+            if transitionID == nil { glyph.progress = split.isShowing(.primary) ? 1 : 0 }
+            sidebarButton?.accessibilityValue = parent.activity.accessibilityText
+            sidebarButton?.accessibilityLabel =
                 split.isShowing(.primary) ? parent.hideSidebarTitle : parent.showSidebarTitle
             if sidebarNavigationItem !== item {
                 removeSidebarItem()
@@ -1358,6 +1455,7 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
         }
 
         func removeSidebarItem() {
+            finishTracking()
             if let sidebarGroup, let sidebarNavigationItem {
                 sidebarNavigationItem.leadingItemGroups =
                     sidebarNavigationItem.leadingItemGroups.filter { $0 !== sidebarGroup }
@@ -1490,6 +1588,7 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
         coordinator.secondarySlot = secondarySlot
         coordinator.compactSlot = compactSlot
         coordinator.split = controller
+        coordinator.refreshGlyph(environment: context.environment)
         detailHost.didLayout = { [weak coordinator] in
             coordinator?.reconcileNativeChrome()
         }
@@ -1510,6 +1609,7 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
 
     func updateUIViewController(_ controller: UISplitViewController, context: Context) {
         context.coordinator.parent = self
+        context.coordinator.refreshGlyph(environment: context.environment)
         // Keep both hosting controllers and the entire detail subtree alive.
         // The original model context, window authority, preferences and
         // animation transaction travel together across this UIKit boundary.
@@ -1530,5 +1630,21 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
         coordinator.secondarySlot?.mountWorkspace = nil
         coordinator.compactSlot?.mountWorkspace = nil
         coordinator.split = nil
+    }
+}
+
+@MainActor @Observable
+private final class WideSidebarGlyphState {
+    var environment = EnvironmentValues()
+    var activity: HanlinConversationActivity = .idle
+    var progress: CGFloat = 0
+    var tracking = false
+}
+
+private struct WideSidebarGlyph: View {
+    let state: WideSidebarGlyphState
+    var body: some View {
+        HanlinSidebarGlyph(progress: state.progress, activity: state.activity, tracksGeometry: state.tracking)
+            .environment(\.self, state.environment)
     }
 }

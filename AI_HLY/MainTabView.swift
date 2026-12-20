@@ -428,6 +428,11 @@ final class HanlinConversationCompletions {
         UserDefaults.standard.set(data, forKey: key)
     }
 
+    func unreadConversationIDs(container: ModelContainer) -> Set<UUID> {
+        guard let key = scope(container), let inbox = inboxes[key] else { return [] }
+        return Set(inbox.unread.map(\.conversationID))
+    }
+
     func isUnread(container: ModelContainer, conversationID: UUID) -> Bool {
         guard let key = scope(container) else { return false }
         return inboxes[key]?.unread.contains { $0.conversationID == conversationID } == true

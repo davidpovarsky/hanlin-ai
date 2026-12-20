@@ -2,6 +2,10 @@ import HanlinLocalization
 import SwiftUI
 import UIKit
 
+extension EnvironmentValues {
+    @Entry var hanlinSidebarProgress: CGFloat = 0
+}
+
 private enum HanlinSidebarRevealTransactionKey: TransactionKey {
     static let defaultValue = false
 
@@ -93,6 +97,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 if presented || progress > 0 {
                     // Build the native stack only while History participates in the reveal.
                     sidebar(bottomInset)
+                        .environment(\.hanlinSidebarProgress, progress)
                         .transaction(HanlinSidebarRevealTransactionKey.removeRevealAnimation)
                         .environment(\.layoutDirection, contentDirection)
                         .frame(width: sidebarWidth, height: geometry.size.height)
@@ -112,6 +117,7 @@ struct HanlinSidebarReveal<Sidebar: View, Content: View>: View {
                 ZStack {
                     foregroundContent(insets: insets, bottomInset: bottomInset,
                                       accessibilityHidden: presented)
+                        .environment(\.hanlinSidebarProgress, progress)
                         .transaction(HanlinSidebarRevealTransactionKey.removeRevealAnimation)
                 }
                 .frame(width: width, height: geometry.size.height)
