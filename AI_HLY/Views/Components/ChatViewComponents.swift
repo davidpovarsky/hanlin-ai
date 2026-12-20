@@ -29,6 +29,20 @@ import HanlinPresentationKit
 import HanlinRichUI
 
 
+extension EnvironmentValues {
+    @Entry var hanlinMessageToast: Binding<HanlinToast?> = .constant(nil)
+}
+
+private extension HanlinToast {
+    static func copied(in locale: Locale) -> HanlinToast {
+        switch locale.language.languageCode?.identifier {
+        case "he": HanlinToast("ההודעה הועתקה")
+        case "en": HanlinToast("Message copied")
+        default: HanlinToast(HanlinQuoteCopyStrings.copied)
+        }
+    }
+}
+
 // Original implementations are shared with standalone SDK consumers.
 typealias LoadingGradientText = HanlinChatUI.LoadingGradientText
 typealias ChatScrollImmediateContentTouches = HanlinChatUI.ChatScrollImmediateContentTouches
@@ -60,6 +74,8 @@ struct ChatBubbleView: View {
     @Environment(\.locale) private var previewLocale
     @Environment(\.layoutDirection) private var previewLayoutDirection
     @Environment(\.colorScheme) private var previewColorScheme
+    @Environment(\.hanlinMessageToast) private var chatToast
+    @Environment(\.locale) private var copyLocale
     @Environment(\.dynamicTypeSize) private var previewDynamicTypeSize
     #if HANLIN_A2UI_POC
     @Environment(\.hanlinA2UIResultProjectionSource) private var a2uiProjectionSource
@@ -69,6 +85,8 @@ struct ChatBubbleView: View {
     @State private var handledSavedSourceID: UUID?
     let temporaryRecord: Bool
     let id: UUID
+    let replyQuotes: [HanlinMessageQuote]
+    let onOpenQuote: ((HanlinMessageQuote) -> Void)?
     let text: String               // 回复内容
     let saveTranlatedText: String? // 保存的翻译
     let images: [UIImage]?         // 图片数组
@@ -166,6 +184,8 @@ struct ChatBubbleView: View {
         containerWidth: CGFloat = 0,
         id: UUID,
         text: String,
+        replyQuotes: [HanlinMessageQuote] = [],
+        onOpenQuote: ((HanlinMessageQuote) -> Void)? = nil,
         saveTranlatedText: String?,
         images: [UIImage]?,
         imagesText: String?,
@@ -218,6 +238,8 @@ struct ChatBubbleView: View {
         self.temporaryRecord = temporaryRecord
         self._containerWidth = State(initialValue: containerWidth)
         self.id = id
+        self.replyQuotes = replyQuotes
+        self.onOpenQuote = onOpenQuote
         self.text = text
         self.saveTranlatedText = saveTranlatedText
         self.images = images
@@ -521,9 +543,9 @@ struct ChatBubbleView: View {
                         .frame(maxWidth: effectiveContainerWidth * 0.75, alignment: .trailing)
                 }
                 
-                if !text.isEmpty {
+                if !text.isEmpty || !replyQuotes.isEmpty {
                     HanlinUserMessageBubble(text: text, containerWidth: effectiveContainerWidth,
-                                            temporaryRecord: temporaryRecord) {
+                                            temporaryRecord: temporaryRecord, quotes: replyQuotes, onOpenQuote: onOpenQuote) {
                         HanlinMessageActionMenu(actions: originalMessageActions.userMenu)
                     }
                 } else if let revision {
@@ -2164,7 +2186,10 @@ struct ChatBubbleView: View {
     private func copyToClipboard() {
         Task { @MainActor in
             let payload = await renderedAnswerClipboard()
-            if HanlinRenderedMessageClipboard.copy(payload) { messageCopyFeedback.recordCopy() }
+            if HanlinRenderedMessageClipboard.copy(payload) {
+                messageCopyFeedback.recordCopy()
+                chatToast.wrappedValue = .copied(in: copyLocale)
+            }
         }
     }
 
@@ -2762,6 +2787,8 @@ private func highlightPythonCode(_ code: String) -> NSAttributedString {
 
 // MARK: 选择文本组件（带复制、全选及存为知识操作）
 struct TextSelectionView: View {
+    @Environment(\.locale) private var copyLocale
+    @State private var selectionToast: HanlinToast?
     private typealias WritingTool = HanlinWritingTool
     private struct WritingRequest: Identifiable {
         let id = UUID()
@@ -2826,6 +2853,7 @@ struct TextSelectionView: View {
                 }, selectAllRequest: $shouldSelectAll)
                 .environment(\.chatMarkdownDidRender, nil)
         }
+        .hanlinToast($selectionToast)
         .sheet(isPresented: $isSheetPresented) {
             if let record = recordToWrite {
                 NavigationStack {
@@ -2885,7 +2913,10 @@ struct TextSelectionView: View {
                     messageID: excerptSource?.messageID ?? UUID())
                 payload = await HanlinRenderedMessageClipboard.payload(markdown: text, identity: identity)
             }
-            if HanlinRenderedMessageClipboard.copy(payload) { copyFeedback.recordCopy() }
+            if HanlinRenderedMessageClipboard.copy(payload) {
+                copyFeedback.recordCopy()
+                selectionToast = .copied(in: copyLocale)
+            }
         }
     }
     

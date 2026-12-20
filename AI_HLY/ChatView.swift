@@ -368,6 +368,7 @@ struct ChatView: View {
     }
 
     @State private var chatTitle = String(localized: "新群聊", bundle: HanlinLocalization.bundle)                 // 群聊标题
+    @State private var chatToast: HanlinToast?
     @State private var isEditingTitle = false              // 是否正在编辑群聊标题
     @State private var newChatTitle = ""                   // 编辑群聊标题时的临时变量
     @AppStorage("hanlin.responseMotion.thinking") private var thinkingAnimation: HanlinThinkingAnimation = .original
@@ -1652,6 +1653,8 @@ struct ChatView: View {
 
     private var navigationWorkspace: some View {
         lifecycleWorkspace
+            .environment(\.hanlinMessageToast, $chatToast)
+            .hanlinToast($chatToast)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if canChoosePrivateMode, startNewConversation != nil {
@@ -2715,16 +2718,13 @@ struct ChatView: View {
         if msg.role == "user", !msg.capabilityAttachments.isEmpty {
             HanlinCapabilityAttachmentSummary(attachments: msg.capabilityAttachments)
         }
-        if msg.role == "user" {
-            ForEach(msg.replyQuotes.filter { $0.conversationID == effectiveChatSessionID }) { quote in
-                HanlinMessageQuoteView(quote: quote, onOpen: { openReplyQuote(quote) })
-            }
-        }
         ChatBubbleView(
             temporaryRecord: TemporaryRecord,
             containerWidth: chatContainerWidth,
             id: msg.id,
             text: bubbleText,
+            replyQuotes: msg.role == "user" ? msg.replyQuotes.filter { $0.conversationID == effectiveChatSessionID } : [],
+            onOpenQuote: { openReplyQuote($0) },
             saveTranlatedText: msg.translatedText,
             images: msg.imageArray,
             imagesText: msg.images_text,

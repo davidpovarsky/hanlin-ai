@@ -32,12 +32,22 @@ public struct HanlinCopyFeedbackGlyph: View {
             Image(systemName: "square.on.square")
                 .foregroundStyle(.secondary)
                 .opacity(isCopied ? 0 : 1)
-            Image(systemName: "checkmark")
-                .foregroundStyle(appearance.resolvedComposerControlAccent(hostAccent: host.accent))
+            let tint = appearance.resolvedComposerControlAccent(hostAccent: host.accent)
+            Circle().fill(tint.opacity(0.13))
+                .frame(width: 24, height: 24)
                 .opacity(isCopied ? 1 : 0)
+                .scaleEffect(isCopied || reduceMotion ? 1 : 0.75)
+            Path { path in
+                path.move(to: CGPoint(x: 1, y: 7))
+                path.addLine(to: CGPoint(x: 5.2, y: 11.2))
+                path.addLine(to: CGPoint(x: 14, y: 2))
+            }
+            .trim(from: 0, to: isCopied ? 1 : 0)
+            .stroke(tint, style: StrokeStyle(lineWidth: 2.8, lineCap: .round, lineJoin: .round))
+            .frame(width: 15, height: 14)
         }
         .animation(allowsAnimation && !reduceMotion && motion.isAnimated && scenePhase == .active
-                   ? .easeInOut(duration: 0.18) : nil, value: isCopied)
+                   ? .easeInOut(duration: isCopied ? 0.31 : 0.16) : nil, value: isCopied)
         .accessibilityHidden(true)
     }
 }

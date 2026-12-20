@@ -3,6 +3,7 @@ import SwiftUI
 import Foundation
 import UIKit
 import HanlinLocalization
+import HanlinPresentationKit
 
 /// Resolve the paragraph base once from the message, rather than from
 /// the surrounding application's language. Unicode first-strong direction
@@ -44,6 +45,8 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
     public let text: String
     public let containerWidth: CGFloat
     public let temporaryRecord: Bool
+    private let quotes: [HanlinMessageQuote]
+    private let onOpenQuote: ((HanlinMessageQuote) -> Void)?
     private let menu: Menu
     private let physicalRight: Bool
     private let sendFrameKey: String?
@@ -52,7 +55,9 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
     @Environment(\.hanlinChatAppearance) private var appearance
 
     public init(text: String, containerWidth: CGFloat, temporaryRecord: Bool = false,
-                physicalRight: Bool = false, sendFrameKey: String? = nil, sendFrameStore: HanlinSendFrameStore? = nil, @ViewBuilder contextMenu: () -> Menu) {
+                physicalRight: Bool = false, quotes: [HanlinMessageQuote] = [],
+                onOpenQuote: ((HanlinMessageQuote) -> Void)? = nil, sendFrameKey: String? = nil, sendFrameStore: HanlinSendFrameStore? = nil, @ViewBuilder contextMenu: () -> Menu) {
+        self.quotes = quotes; self.onOpenQuote = onOpenQuote
         self.text = text; self.containerWidth = containerWidth
         self.temporaryRecord = temporaryRecord; self.physicalRight = physicalRight; menu = contextMenu()
         self.sendFrameKey = sendFrameKey; self.sendFrameStore = sendFrameStore
@@ -66,8 +71,16 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
     }
 
     public var body: some View {
-        HStack {
-            HanlinUserMessageText(text: text, rightToLeft: messageRTL)
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(quotes) { quote in
+                HanlinMessageQuoteView(quote: quote,
+                    ink: temporaryRecord ? (appearance.temporaryMessageForeground ?? Color(.systemBackground))
+                        : (appearance.userMessageForeground ?? .white),
+                    onOpen: onOpenQuote.map { open in { open(quote) } })
+            }
+            if !text.isEmpty {
+                HanlinUserMessageText(text: text, rightToLeft: messageRTL)
+            }
         }
         .padding(10)
         .background(temporaryRecord
@@ -83,8 +96,7 @@ public struct HanlinUserMessageBubble<Menu: View>: View {
         .contextMenu { menu }
         .fixedSize(horizontal: false, vertical: true)
         .hanlinSendFrame(sendFrameKey, store: sendFrameStore)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(text)
+        .accessibilityElement(children: quotes.isEmpty ? .combine : .contain)
         .accessibilityIdentifier("hanlin-user-bubble")
         .frame(maxWidth: containerWidth * 0.75, alignment: physicalRight && direction == .rightToLeft ? .leading : .trailing)
         .transition(sendFrameKey == nil ? .move(edge: .trailing).combined(with: .opacity) : .identity)

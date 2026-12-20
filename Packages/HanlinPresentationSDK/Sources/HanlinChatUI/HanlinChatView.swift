@@ -1,5 +1,6 @@
 #if canImport(SwiftUI) && canImport(UIKit)
 import SwiftUI
+import UIKit
 import HanlinPresentationKit
 
 /// The canonical Hanlin workspace layout, extracted from ChatView. The existing
@@ -47,6 +48,61 @@ public struct HanlinChatView<Transcript: View, Composer: View>: View {
             if let bodyFont = appearance.bodyFont { font = bodyFont }
         }
         .background { appearance.conversationBackground }
+    }
+}
+
+/// A new identity restarts the dismissal interval even when the same action repeats.
+public struct HanlinToast: Identifiable, Sendable {
+    public let id = UUID()
+    public let title: String
+    public let symbol: String
+    public let duration: Duration
+
+    public init(_ title: String, symbol: String = "checkmark.circle.fill", duration: Duration = .seconds(2)) {
+        self.title = title
+        self.symbol = symbol
+        self.duration = duration
+    }
+}
+
+public extension View {
+    func hanlinToast(_ toast: Binding<HanlinToast?>) -> some View {
+        overlay(alignment: .top) { HanlinToastPresenter(toast: toast) }
+    }
+}
+
+private struct HanlinToastPresenter: View {
+    @Binding var toast: HanlinToast?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.chatMotion) private var motion
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var host
+
+    var body: some View {
+        ZStack {
+            if let item = toast {
+                HStack(spacing: 9) {
+                    Image(systemName: item.symbol)
+                        .foregroundStyle(appearance.resolvedComposerControlAccent(hostAccent: host.accent))
+                    Text(item.title).font(.subheadline.weight(.medium))
+                }
+                .padding(.horizontal, 17).padding(.vertical, 11)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .shadow(color: .black.opacity(0.13), radius: 10, y: 4)
+                .padding(.top, 10)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("hanlin-toast")
+                .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: -9)))
+            }
+        }
+        .allowsHitTesting(false)
+        .animation(motion.isAnimated ? .easeInOut(duration: 0.23) : nil, value: toast?.id)
+        .task(id: toast?.id) {
+            guard let item = toast else { return }
+            UIAccessibility.post(notification: .announcement, argument: item.title)
+            do { try await Task.sleep(for: item.duration) } catch { return }
+            if toast?.id == item.id { toast = nil }
+        }
     }
 }
 
