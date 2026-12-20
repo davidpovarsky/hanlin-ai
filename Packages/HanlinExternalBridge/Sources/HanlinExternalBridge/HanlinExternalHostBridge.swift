@@ -23,7 +23,14 @@ public actor HanlinExternalHostBridge {
     private var preparationID = UUID()
     private var pendingSession: HanlinHostSession?
     private var retiredSessionIDs = Set<UUID>()
+    // Only active executions consume admission capacity. Keep a short replay
+    // window for full payloads, then retain only IDs for this activation.
+    // Original receipts remain with the dispatcher and gateway ledger.
+    private static let maximumInFlight = 64
+    private static let replayWindow = 64
     private var calls: [UUID: Reserved] = [:]
+    private var completed: [UUID] = []
+    private var retiredRequests = Set<UUID>()
 
     public init(host: any HanlinHostIntegration, dispatcher: HanlinHostDispatcher) {
         self.host = host
@@ -146,6 +153,8 @@ public actor HanlinExternalHostBridge {
         active = nil
         // Clear owned payload/idempotency state before yielding to host cancellation.
         calls.removeAll()
+        completed.removeAll()
+        retiredRequests.removeAll()
         if let session {
             retiredSessionIDs.insert(session.id)
             await dispatcher.invalidate(session)
@@ -158,7 +167,7 @@ public actor HanlinExternalHostBridge {
         if let old = calls[request.requestID] {
             return try await replay(old, for: request)
         }
-        guard calls.count < 64 else { throw HanlinExternalBridgeError.invalidEnvelope }
+        try checkAdmission(request.requestID)
         let liveCatalog = try await host.catalog(for: state.activation.session.context)
         try liveCatalog.validate()
         guard let afterAwait = active else { throw HanlinExternalBridgeError.offline }
@@ -191,8 +200,11 @@ public actor HanlinExternalHostBridge {
         if let old = calls[request.requestID] {
             return try await replay(old, for: request)
         }
-        guard calls.count < 64 else { throw HanlinExternalBridgeError.invalidEnvelope }
+        try checkAdmission(request.requestID)
         calls[request.requestID] = .init(request: request)
+        // Cancellation and failed delivery also end admission, but must never
+        // make a dispatched mutation eligible for another execution.
+        defer { finish(request) }
         let response: HanlinJSONValue
         do {
             let result = try await dispatcher.dispatch(
@@ -219,6 +231,24 @@ public actor HanlinExternalHostBridge {
         try await validateDelivery(request)
         calls[request.requestID]?.response = response
         return response
+    }
+
+    private func checkAdmission(_ id: UUID) throws {
+        guard !retiredRequests.contains(id) else { throw HanlinExternalBridgeError.unresolvedWrite }
+        guard calls.count - completed.count < Self.maximumInFlight else {
+            throw HanlinExternalBridgeError.invalidEnvelope
+        }
+    }
+
+    private func finish(_ request: HanlinBridgeInvocation) {
+        // A suspended operation can resume after a successor reused the ID.
+        guard calls[request.requestID]?.request.sessionID == request.sessionID else { return }
+        completed.append(request.requestID)
+        if completed.count > Self.replayWindow {
+            let oldest = completed.removeFirst()
+            calls.removeValue(forKey: oldest)
+            retiredRequests.insert(oldest)
+        }
     }
 
     private func replay(_ reserved: Reserved, for request: HanlinBridgeInvocation) async throws -> HanlinJSONValue {
