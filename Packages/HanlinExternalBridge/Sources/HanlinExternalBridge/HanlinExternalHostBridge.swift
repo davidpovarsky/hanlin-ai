@@ -42,7 +42,6 @@ public actor HanlinExternalHostBridge {
         let access = activation.access
         guard access.sessionID == session.id, access.context == session.context,
               access.expiresAt > now, !access.allowedAliases.isEmpty,
-              access.allowedAliases.count <= 128,
               access.allowsSelection || session.context.selectionReferences.isEmpty else {
             throw HanlinExternalBridgeError.denied
         }
@@ -55,11 +54,12 @@ public actor HanlinExternalHostBridge {
         guard preparationID == ticket, catalog.context == current else {
             throw HanlinExternalBridgeError.staleRoute
         }
+        let authorizedAliases = Set(access.allowedAliases.map { Data($0.utf8) })
         let tools = catalog.tools.filter { tool in
-            access.allowedAliases.contains(where: { HanlinBridgeWire.exact($0, tool.route.alias) }) &&
+            authorizedAliases.contains(Data(tool.route.alias.utf8)) &&
             (access.allowsWrites || tool.writeGuarantee == .readOnly)
         }
-        guard !tools.isEmpty, tools.count <= HanlinBridgeWire.maximumTools else { throw HanlinExternalBridgeError.denied }
+        guard !tools.isEmpty else { throw HanlinExternalBridgeError.denied }
         let locale = current.localeIdentifier
         let summaries = tools.map {
             HanlinBridgeToolSummary(id: $0.route.alias, title: $0.descriptor.title.preferredValue(forLocale: locale),

@@ -18,6 +18,24 @@ import HanlinPlatformContracts
         #expect(await f.host.lastGrantCount == 0)
     }
 
+    @Test func largeCatalogIncludesAllGrantedAliasesAndFiltersWrites() async throws {
+        let context = try BridgeFixture.context()
+        let aliases = (0..<160).map { "bridge_read_\($0)" }
+        let host = BridgeTestHost(context: context, extraReadAliases: aliases)
+        let bridge = HanlinExternalHostBridge(host: host, dispatcher: .init(host: host))
+        let session = HanlinHostSession(conversationID: UUID(), context: context)
+        let access = HanlinExternalAccess(session: session, allowedAliases: Set(aliases + ["bridge_edit"]),
+                                          expiresAt: .now.addingTimeInterval(60))
+        let (wire, summaries, _) = try await bridge.prepare(.init(session: session, access: access),
+                                                            device: BridgeFixture.device())
+        guard case .object(let registration) = wire, case .array(let tools)? = registration["tools"] else {
+            Issue.record("Expected registered tools")
+            return
+        }
+        #expect(tools.count == aliases.count)
+        #expect(Set(summaries.map(\.id)) == Set(aliases))
+    }
+
     @Test func catalogIsPlainSchemaAndFiltersWrites() async throws {
         let c = try BridgeFixture.context()
         let host = BridgeTestHost(context: c)
