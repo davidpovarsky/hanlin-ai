@@ -1,0 +1,159 @@
+// Original lines 412-460
+            self.panRecognizer?.isEnabled = true
+            self.container.clipsToBounds = true
+            if self.isFlat {
+                self.dim.backgroundColor = .clear
+            } else {
+                self.dim.backgroundColor = UIColor(white: 0.0, alpha: 0.25)
+            }
+            if isStandaloneModal || isLandscape || (self.isFlat && !flatReceivesModalTransition) {
+                self.container.cornerRadius = 0.0
+            } else {
+                var cornerRadius: CGFloat = 10.0
+                if let controller = controllers.first, controller._hasGlassStyle {
+                    cornerRadius = 38.0
+                }
+                self.container.cornerRadius = cornerRadius
+            }
+
+            if #available(iOS 11.0, *) {
+                if layout.safeInsets.bottom.isZero {
+                    self.container.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
+                } else {
+                    self.container.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+                }
+            }
+
+            var topInset: CGFloat
+            if isStandaloneModal || isLandscape {
+                topInset = 0.0
+                containerLayout = layout
+
+                let unscaledFrame = CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: containerLayout.size)
+                containerScale = 1.0
+                containerFrame = unscaledFrame
+            } else {
+                topInset = 10.0
+                if self.isFlat {
+                    topInset = 0.0
+                } else if let statusBarHeight = layout.statusBarHeight {
+                    topInset += statusBarHeight
+                }
+
+                let effectiveStatusBarHeight: CGFloat?
+                if self.isFlat {
+                    effectiveStatusBarHeight = layout.statusBarHeight
+                } else {
+                    effectiveStatusBarHeight = nil
+                }
+
+                containerLayout = ContainerViewLayout(size: CGSize(width: layout.size.width, height: layout.size.height - topInset), metrics: layout.metrics, deviceMetrics: layout.deviceMetrics, intrinsicInsets: UIEdgeInsets(top: 0.0, left: layout.intrinsicInsets.left, bottom: layout.intrinsicInsets.bottom, right: layout.intrinsicInsets.right), safeInsets: UIEdgeInsets(top: 0.0, left: layout.safeInsets.left, bottom: layout.safeInsets.bottom, right: layout.safeInsets.right), reservedCorners: layout.reservedCorners.offsettingTop(by: topInset), division: layout.division.map { $0.offsetBy(dx: 0.0, dy: -topInset) }, additionalInsets: layout.additionalInsets, statusBarHeight: effectiveStatusBarHeight, inputHeight: layout.inputHeight, inputHeightIsInteractivellyChanging: layout.inputHeightIsInteractivellyChanging, inVoiceOver: layout.inVoiceOver, presentedInFormSheet: false)
+// Original lines 527-569
+    func animateIn(transition: ContainedViewLayoutTransition) {
+        if let controller = self.container.controllers.first, case .standaloneModal = controller.navigationPresentation {
+        } else if self.isFlat {
+        } else {
+            transition.updateAlpha(node: self.dim, alpha: 1.0)
+            transition.animatePositionAdditive(node: self.container, offset: CGPoint(x: 0.0, y: self.bounds.height + self.container.bounds.height / 2.0 - (self.container.position.y - self.bounds.height)))
+        }
+    }
+
+    func dismiss(transition: ContainedViewLayoutTransition, completion: @escaping () -> Void) -> ContainedViewLayoutTransition {
+        for controller in self.container.controllers {
+            controller.viewWillDisappear(transition.isAnimated)
+        }
+
+        if let firstController = self.container.controllers.first, case .standaloneModal = firstController.navigationPresentation {
+            for controller in self.container.controllers {
+                controller.setIgnoreAppearanceMethodInvocations(true)
+                controller.displayNode.removeFromSupernode()
+                controller.setIgnoreAppearanceMethodInvocations(false)
+                controller.viewDidDisappear(transition.isAnimated)
+            }
+            completion()
+            return transition
+        } else {
+            if transition.isAnimated && !self.isFlat {
+                let alphaTransition: ContainedViewLayoutTransition = .animated(duration: 0.25, curve: .easeInOut)
+                let positionTransition: ContainedViewLayoutTransition = .animated(duration: 0.25, curve: .easeInOut)
+                alphaTransition.updateAlpha(node: self.dim, alpha: 0.0, beginWithCurrentState: true)
+                if let lastController = self.container.controllers.last as? MinimizableController, lastController.isMinimized {
+                    self.dim.layer.removeAllAnimations()
+                }
+                positionTransition.updatePosition(node: self.container, position: CGPoint(x: self.container.position.x, y: self.bounds.height + self.container.bounds.height / 2.0 + self.bounds.height), beginWithCurrentState: true, completion: { [weak self] _ in
+                    guard let strongSelf = self else {
+                        return
+                    }
+                    for controller in strongSelf.container.controllers {
+                        controller.viewDidDisappear(transition.isAnimated)
+                    }
+                    completion()
+                })
+                return positionTransition
+            } else {
+                for controller in self.container.controllers {
+// Original lines 461-524
+                // Beside a status island (iPhone Duo, unfolded portrait) a modal covered by another one stays where it
+                // is rather than sliding back.
+                let coveredByModalTransition: CGFloat = layout.topBarStatusIsland != nil ? 0.0 : coveredByModalTransition
+                let unscaledFrame = CGRect(origin: CGPoint(x: 0.0, y: topInset - coveredByModalTransition * 10.0), size: containerLayout.size)
+                let maxScale: CGFloat = (containerLayout.size.width - 16.0 * 2.0) / containerLayout.size.width
+                containerScale = 1.0 * (1.0 - coveredByModalTransition) + maxScale * coveredByModalTransition
+                var maxScaledTopInset: CGFloat = topInset - 10.0
+                if flatReceivesModalTransition {
+                    maxScaledTopInset = 0.0
+                    if let statusBarHeight = layout.statusBarHeight {
+                        maxScaledTopInset += statusBarHeight
+                    }
+                }
+                let scaledTopInset: CGFloat = topInset * (1.0 - coveredByModalTransition) + maxScaledTopInset * coveredByModalTransition
+                containerFrame = unscaledFrame.offsetBy(dx: 0.0, dy: scaledTopInset - (unscaledFrame.midY - containerScale * unscaledFrame.height / 2.0))
+            }
+        } else {
+            self.panRecognizer?.isEnabled = false
+            if self.isFlat && !flatReceivesModalTransition {
+                self.dim.backgroundColor = .clear
+                self.container.clipsToBounds = true
+                self.container.cornerRadius = 0.0
+                if #available(iOS 11.0, *) {
+                    self.container.layer.maskedCorners = []
+                }
+            } else {
+                self.dim.backgroundColor = UIColor(white: 0.0, alpha: 0.4)
+                self.container.clipsToBounds = true
+                self.container.cornerRadius = 38.0
+                if #available(iOS 11.0, *) {
+                    self.container.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner, .layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+                }
+            }
+
+            let verticalInset: CGFloat = 44.0
+
+            let maxSide = max(layout.size.width, layout.size.height)
+            let minSide = min(layout.size.width, layout.size.height)
+            var containerSize = CGSize(width: min(layout.size.width - 20.0, floor(maxSide / 2.0)), height: min(layout.size.height, minSide) - verticalInset * 2.0)
+            if let preferredSize = controllers.last?.preferredContentSizeForLayout(layout) {
+                containerSize = preferredSize
+            }
+            containerFrame = CGRect(origin: CGPoint(x: floor((layout.size.width - containerSize.width) / 2.0), y: floor((layout.size.height - containerSize.height) / 2.0)), size: containerSize)
+            containerScale = 1.0
+
+            var inputHeight: CGFloat?
+            if let inputHeightValue = layout.inputHeight {
+                inputHeight = max(0.0, inputHeightValue - (layout.size.height - containerFrame.maxY))
+            }
+
+            let effectiveStatusBarHeight: CGFloat?
+            if self.isFlat {
+                effectiveStatusBarHeight = layout.statusBarHeight
+            } else {
+                effectiveStatusBarHeight = nil
+            }
+
+            containerLayout = ContainerViewLayout(size: containerSize, metrics: layout.metrics, deviceMetrics: layout.deviceMetrics, intrinsicInsets: UIEdgeInsets(), safeInsets: UIEdgeInsets(), reservedCorners: .none, division: nil, additionalInsets: UIEdgeInsets(), statusBarHeight: effectiveStatusBarHeight, inputHeight: inputHeight, inputHeightIsInteractivellyChanging: layout.inputHeightIsInteractivellyChanging, inVoiceOver: layout.inVoiceOver, presentedInFormSheet: true)
+        }
+        transition.updateFrameAsPositionAndBounds(node: self.container, frame: containerFrame.offsetBy(dx: 0.0, dy: layout.size.height))
+        transition.updateTransformScale(node: self.container, scale: containerScale)
+        self.container.update(layout: containerLayout, canBeClosed: true, controllers: controllers, transition: transition)
+
+        self.isUpdatingState = false

@@ -1,6 +1,18 @@
 #if canImport(UIKit) && canImport(SwiftUI)
 import SwiftUI
 import HanlinLocalization
+
+private extension HanlinLocalization {
+    /// A host can switch its chat language independently of the device language.
+    static func modelPickerBundle(for locale: Locale) -> Bundle {
+        let resources = HanlinLocalization.bundle
+        guard let code = Bundle.preferredLocalizations(from: resources.localizations,
+            forPreferences: [locale.identifier]).first,
+            let path = resources.path(forResource: code, ofType: "lproj") else { return resources }
+        return Bundle(path: path) ?? resources
+    }
+}
+
 import HanlinPresentationKit
 
 /// A host-projected section. Indices are opaque to the UI: the host retains identity and selection authority.
@@ -27,6 +39,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
     @Binding private var searchText: String
     private let showsCloseButton: Bool
     private let explicitAccentColor: Color?
+    @Environment(\.locale) private var locale
     @Environment(\.hanlinChatAppearance) private var appearance
     @Environment(\.hanlinHostSurface) private var hostSurface
     private var accentColor: Color {
@@ -88,7 +101,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(String(localized: "Close", bundle: HanlinLocalization.bundle))
+            .accessibilityLabel(String(localized: "Close", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale))
             .accessibilityIdentifier("hanlin-model-picker-close")
             .keyboardShortcut(.cancelAction)
         }
@@ -99,7 +112,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
     private var compactRootPage: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Label(String(localized: "Select Model", bundle: HanlinLocalization.bundle), systemImage: "cpu")
+                Label(String(localized: "Select Model", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale), systemImage: "cpu")
                     .font(HanlinTypography.subheadline.weight(.semibold))
                     .foregroundStyle(accentColor)
                 Spacer()
@@ -119,9 +132,9 @@ public struct HanlinModelPickerContent<Row: View>: View {
 
             if visibleCount == 0 {
                 ContentUnavailableView(
-                    String(localized: "No models available", bundle: HanlinLocalization.bundle),
+                    String(localized: "No models available", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale),
                     systemImage: "sparkles",
-                    description: Text(String(localized: "Please configure models in Settings", bundle: HanlinLocalization.bundle))
+                    description: Text(String(localized: "Please configure models in Settings", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale))
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -151,7 +164,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
                             .frame(width: HanlinControlMetrics.iconSize, height: HanlinControlMetrics.iconSize)
                             .background(accentColor.opacity(0.12), in: Circle())
 
-                        Text(String(format: String(localized: "All Models (%lld)", bundle: HanlinLocalization.bundle), visibleCount))
+                        Text(String(format: String(localized: "All Models (%lld)", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale), visibleCount))
                             .font(HanlinTypography.subheadline.weight(.medium))
                             .foregroundStyle(.primary)
 
@@ -187,7 +200,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
                     HStack(spacing: 4) {
                         Image(systemName: "chevron.backward")
                             .font(HanlinTypography.subheadline.weight(.semibold))
-                        Text(String(localized: "Back", bundle: HanlinLocalization.bundle))
+                        Text(String(localized: "Back", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale))
                             .font(HanlinTypography.subheadline.weight(.medium))
                     }
                     .foregroundStyle(accentColor)
@@ -200,7 +213,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
 
                 Spacer()
 
-                Text(String(format: String(localized: "All Models (%lld)", bundle: HanlinLocalization.bundle), resultCount))
+                Text(String(format: String(localized: "All Models (%lld)", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale), resultCount))
                     .font(HanlinTypography.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
 
@@ -212,7 +225,7 @@ public struct HanlinModelPickerContent<Row: View>: View {
 
             HanlinSearchField(
                 text: $searchText,
-                prompt: String(localized: "Search models", bundle: HanlinLocalization.bundle),
+                prompt: String(localized: "Search models", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale),
                 accessibilityIdentifier: "hanlin-model-picker-search",
                 tint: accentColor
             )
@@ -252,6 +265,7 @@ public struct HanlinModelPickerRow<Icon: View, Badges: View>: View {
     private let compact: Bool
     private let isEnabled: Bool
     private let explicitAccentColor: Color?
+    @Environment(\.locale) private var locale
     @Environment(\.hanlinChatAppearance) private var appearance
     @Environment(\.hanlinHostSurface) private var hostSurface
     private var accentColor: Color {
@@ -381,6 +395,7 @@ public struct HanlinModelCapsuleLabel<Icon: View>: View {
     private let temporaryRecord: Bool
     private let isOpen: Bool
     private let explicitAccent: Color?
+    @Environment(\.locale) private var locale
     @Environment(\.hanlinChatAppearance) private var appearance
     @Environment(\.hanlinHostSurface) private var hostSurface
     private var accent: Color {
@@ -405,41 +420,27 @@ public struct HanlinModelCapsuleLabel<Icon: View>: View {
                 icon
                     .fixedSize(horizontal: true, vertical: true)
                 Text(modelTitle)
-                    .font(HanlinTypography.caption.weight(.medium))
-                    .foregroundStyle(accent)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .minimumScaleFactor(0.8)
-                    .frame(maxWidth: 132, alignment: .leading)
             } else {
                 Image(systemName: "cpu")
                     .font(HanlinTypography.fixed(size: 12, weight: .semibold))
                     .foregroundStyle(.secondary)
                 Text(modelsEmpty
-                     ? String(localized: "Loading models…", table: "ToolIdentity", bundle: HanlinLocalization.bundle)
-                     : String(localized: "Choose model", table: "ToolIdentity", bundle: HanlinLocalization.bundle))
-                    .font(HanlinTypography.caption.weight(.medium))
+                     ? String(localized: "Loading models…", table: "ToolIdentity", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale)
+                     : String(localized: "Choose model", table: "ToolIdentity", bundle: HanlinLocalization.modelPickerBundle(for: locale), locale: locale))
+                    .font(.subheadline.weight(.medium))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.tail)
                     .minimumScaleFactor(0.8)
             }
-            Image(systemName: "chevron.up.chevron.down")
-                .font(HanlinTypography.fixed(size: 9, weight: .bold))
-                .foregroundStyle(accent.opacity(0.75))
-                .fixedSize(horizontal: true, vertical: true)
         }
-        .padding(.horizontal, 7)
-        .padding(.vertical, 5)
-        .frame(minHeight: 28)
-        .background(
-            accent.opacity(isOpen ? 0.2 : 0.11),
-            in: Capsule()
-        )
-        .overlay(
-            Capsule()
-                .stroke(accent.opacity(isOpen ? 0.45 : 0.22), lineWidth: 0.7)
-        )
+        .frame(minHeight: HanlinMorphStyle.inputControlHitSize)
+        .contentShape(Rectangle())
     }
 }
 #endif

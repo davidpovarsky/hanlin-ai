@@ -263,37 +263,6 @@ private struct HanlinComposerFilePreview: Identifiable {
     let file: URL
 }
 
-/// Gives the model button the available width while keeping the action targets together.
-private struct AccessibilityComposerControlLayout: Layout {
-    let modelRowHeight: CGFloat
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let height = HanlinMorphStyle.inputControlHitSize
-        let actionsWidth = CGFloat(max(0, subviews.count - 1)) * (height + HanlinMorphStyle.inputControlsSpacing)
-        let modelWidth = subviews.first?.sizeThatFits(.unspecified).width ?? 0
-        return CGSize(width: proposal.width ?? max(actionsWidth, modelWidth), height: modelRowHeight + height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        guard let model = subviews.first else { return }
-        let modelSize = model.sizeThatFits(.init(width: bounds.width, height: modelRowHeight))
-        let modelWidth = min(bounds.width, modelSize.width)
-        model.place(at: CGPoint(x: bounds.minX + modelWidth / 2, y: bounds.minY + modelRowHeight / 2),
-                    anchor: .center, proposal: .init(width: modelWidth, height: modelRowHeight))
-
-        let actions = subviews.dropFirst()
-        let budget = HanlinMorphGeometry.controlRowBudget(width: bounds.width, fixedControlCount: actions.count,
-                                                          spacing: HanlinMorphStyle.inputControlsSpacing)
-        let height = HanlinMorphStyle.inputControlHitSize
-        for (index, action) in actions.enumerated() {
-            let x = bounds.maxX - CGFloat(actions.count - index - 1) * (budget.controlWidth + budget.spacing)
-                - budget.controlWidth / 2
-            action.place(at: CGPoint(x: x, y: bounds.minY + modelRowHeight + height / 2),
-                         anchor: .center, proposal: .init(width: budget.controlWidth, height: height))
-        }
-    }
-}
-
 struct ChatViewBottom: View {
     var chatRecord: ChatRecords
     let modelTemp: [AllModels]
@@ -378,10 +347,11 @@ struct ChatViewBottom: View {
     @Environment(\.hanlinHostSurface) private var hostSurface
     @Environment(\.hanlinOriginalThinkingOverlayController) private var thinkingOverlay
     @Environment(\.hanlinOriginalThinkingControlEnabled) private var quickThinkingEnabled
+    @Environment(\.hanlinOriginalThinkingDepthPicker) private var depthPicker
+    @State private var thinkingModelPopup = HanlinComposerPopupCoordinator(fixedModelPopoverSize: HanlinNativeModelPopoverGeometry.preferredSize)
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.locale) private var thinkingLocale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric(relativeTo: .caption) private var accessibleModelLineHeight: CGFloat = 16
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.hanlinCapabilityCustomPanelProvider) private var capabilityCustomPanels
@@ -392,9 +362,12 @@ struct ChatViewBottom: View {
     @State private var canvasPresentation: HanlinCanvasPresentation?
     @State private var toolsManagementDestination: HanlinToolsManagementDestination?
     @State private var inputExpanded = false
+    @State private var naturalTextHeight: CGFloat = 0
+    @Environment(\.layoutDirection) private var editorDirection
     @State private var polishRequest: HanlinPolish.Request?
     @State private var showModelMenuSheet = false
     @State private var voiceExpanded = false
+    @State private var expansionRevealScale: CGFloat = 1.0
     @State private var liveSessionID: UUID?
     @State private var liveVoiceOwner: HanlinLivePresentation?
     @State private var pendingLive: LiveAdmission?
@@ -605,6 +578,10 @@ struct ChatViewBottom: View {
             resolvePendingLive()
         }
         .onChange(of: voiceExpanded) { _, active in
+            if !active && !reduceMotion {
+                expansionRevealScale = 0.4
+                withAnimation(.spring(duration: 0.5)) { expansionRevealScale = 1.0 }
+            }
             guard !active, liveVoiceOwner != nil else { return }
             abandonPresentedHomeLive()
             liveVoiceOwner = nil
@@ -1064,12 +1041,15 @@ struct ChatViewBottom: View {
         NativeMultilineTextEditor.minimumLineHeight(surface: hostSurface, dynamicTypeSize: dynamicTypeSize)
     }
 
-    private var composerFixedControlCount: Int { showsQuickThinking ? 3 : 2 }
+    @State private var quoteHeight: CGFloat = 56
+
+    private var hasExternalComposerAccessories: Bool {
+        !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
+            || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty || !capabilityConfigurationsAreValid
+    }
 
     private var hasComposerAccessoriesBesidesSuggestions: Bool {
-        !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
-            || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true)
-            || !capabilityConfigurationsAreValid
+        hasExternalComposerAccessories || !(capabilityDraft?.quotes.isEmpty ?? true)
     }
 
     private var morphComposer: some View {
@@ -1080,36 +1060,26 @@ struct ChatViewBottom: View {
         let visibleCapabilities = detachedCapabilities(for: model)
         let availableHeight = morphAvailableHeight
         let minimumLineHeight = minimumComposerLineHeight
-        let fixedControlCount = composerFixedControlCount
-        let accessibleModelRowHeight = max(HanlinMorphStyle.inputControlHitSize,
-                                           (accessibleModelLineHeight * 2).rounded(.up) + 8)
-        // Keep a full editor line and the action targets in short keyboard viewports.
-        let modelRowFits = availableHeight >= minimumLineHeight
-            + accessibleModelRowHeight + HanlinMorphStyle.inputControlHitSize * 2
-        let modelRowHeight = dynamicTypeSize.isAccessibilitySize && !presentation.isExpanded && modelRowFits
-            ? accessibleModelRowHeight : 0
-        let controlWidth = presentation.isExpanded || modelRowHeight > 0 ? nil : HanlinMorphGeometry.controlsSideWidth(
-            availableWidth: availableWorkspaceSize.width,
-            availableHeight: availableHeight,
-            minimumLineHeight: minimumLineHeight,
-            fixedControlCount: fixedControlCount)
+        let hasQuote = !(capabilityDraft?.quotes.isEmpty ?? true)
+        let headroom = HanlinMorphGeometry.inputHeadroom(isExpanded: presentation.isExpanded, hasQuote: hasQuote)
         // Keep one full native line when the accessibility action page is open.
         let usesCompactPanelEditor = dynamicTypeSize.isAccessibilitySize && presentation.isExpanded && !inputExpanded
         let naturalEditorHeight = usesCompactPanelEditor ? minimumLineHeight : compactEditorHeight
-        let hasOtherAccessories = hasComposerAccessoriesBesidesSuggestions
+        let quotedHeight = (capabilityDraft?.quotes.isEmpty ?? true) ? 0 : quoteHeight + 8
+        let hasOtherAccessories = hasExternalComposerAccessories
         let hasAccessories = hasOtherAccessories || !filteredCapabilitySuggestions.isEmpty
             || (showModelSuggestions && !filteredModels.isEmpty)
         let layout = HanlinMorphGeometry.layout(
-            availableHeight: availableHeight - modelRowHeight,
+            availableHeight: availableHeight - headroom - quotedHeight,
             accessoryNaturalHeight: hasAccessories
                 ? (measuredAttachmentPreviewHeight > 1 ? measuredAttachmentPreviewHeight : attachmentOverheadHeightEstimate) : 0,
             capabilitiesHeight: 0,
             naturalEditorHeight: naturalEditorHeight,
             toolbarHeight: measuredMorphToolbarHeight,
             isPanelExpanded: presentation.isExpanded,
-            isEditorExpanded: inputExpanded,
+            isEditorExpanded: false,
             minimumLineHeight: minimumLineHeight,
-            controlsBesideEditor: controlWidth != nil)
+            controlsBesideEditor: false)
         let visibleAccessoryHeight = layout.accessoryHeight
         return VStack(spacing: HanlinMorphStyle.hostSpacing) {
             if hasAccessories, visibleAccessoryHeight > 1 {
@@ -1134,7 +1104,7 @@ struct ChatViewBottom: View {
                 presentation: presentation,
                 availableHeight: availableHeight,
                 accessoryHeight: layout.hostOverhead,
-                inputHeight: layout.inputHeight + modelRowHeight,
+                inputHeight: layout.inputHeight + headroom + quotedHeight,
                 inputSpacingScale: layout.inputSpacingScale,
                 title: { page in
                     switch page {
@@ -1180,13 +1150,15 @@ struct ChatViewBottom: View {
                     }
                 },
                 input: {
-                    inputFieldSection(layout: layout, sideWidth: controlWidth, modelRowHeight: modelRowHeight,
-                                      usesCompactPanelEditor: usesCompactPanelEditor,
-                                      minimumLineHeight: minimumLineHeight, naturalEditorHeight: naturalEditorHeight)
+                    HanlinComposerRows(isExpanded: presentation.isExpanded, spacing: 0, hasQuote: hasQuote) {
+                        if !inputExpanded { composerQuoteCard }
+                        inputFieldSection(layout: layout, extraHeight: headroom + quotedHeight,
+                                          usesCompactPanelEditor: usesCompactPanelEditor,
+                                          minimumLineHeight: minimumLineHeight, naturalEditorHeight: naturalEditorHeight)
+                    }
                 }
             )
             .frame(minWidth: 0, maxWidth: .infinity)
-            .animation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86), value: inputExpanded)
         }
         .onChange(of: popupCoordinator.dockState.mode) { _, mode in
             popupCoordinator.syncFromDockModeChange(mode)
@@ -1310,12 +1282,6 @@ struct ChatViewBottom: View {
     // downstream composer host can position them without copying their state.
     private var composerInputAccessories: some View {
         VStack(spacing: 6) {
-            if let draft = capabilityDraft {
-                ForEach(draft.quotes) { quote in
-                    HanlinMessageQuoteView(quote: quote, onOpen: { draft.requestQuoteNavigation(quote) },
-                        onRemove: { draft.removeQuote(id: quote.id) })
-                }
-            }
             imagePreviewSection
             documentPreviewSection
             linkPreviewSection
@@ -1689,11 +1655,11 @@ struct ChatViewBottom: View {
     }
 
     // MARK: - 输入栏及底部按钮区域
-    private func inputFieldSection(layout: HanlinMorphGeometry.Layout, sideWidth: CGFloat?, modelRowHeight: CGFloat,
+    private func inputFieldSection(layout: HanlinMorphGeometry.Layout, extraHeight: CGFloat,
                                    usesCompactPanelEditor: Bool, minimumLineHeight: CGFloat,
                                    naturalEditorHeight: CGFloat) -> some View {
-        let editorMinimum = inputExpanded ? layout.editorHeight : HanlinMorphStyle.editorMinimumHeight
-        let editorMaximum = inputExpanded || usesCompactPanelEditor
+        let editorMinimum = HanlinMorphStyle.editorMinimumHeight
+        let editorMaximum = usesCompactPanelEditor
             ? layout.editorHeight : layout.editorMaximumHeight
         let diagnosticLayout: [String: Double]?
         #if targetEnvironment(simulator)
@@ -1711,12 +1677,12 @@ struct ChatViewBottom: View {
                 "editorMaximumHeight": Double(layout.editorMaximumHeight),
                 "nativeEditorMinimum": Double(editorMinimum),
                 "nativeEditorMaximum": Double(editorMaximum),
-                "inputHeight": Double(layout.inputHeight + modelRowHeight),
+                "inputHeight": Double(layout.inputHeight + extraHeight),
                 "inputSpacingScale": Double(layout.inputSpacingScale),
                 "hostOverhead": Double(layout.hostOverhead),
                 "accessoryHeight": Double(layout.accessoryHeight),
                 "isEditorExpanded": inputExpanded ? 1 : 0,
-                "controlsBesideEditor": sideWidth == nil ? 0 : 1
+                "controlsBesideEditor": 0
             ]
         } else {
             diagnosticLayout = nil
@@ -1726,22 +1692,17 @@ struct ChatViewBottom: View {
         #endif
         let editor = nativeComposerEditor(editorMinimum: editorMinimum, editorMaximum: editorMaximum,
                                           diagnosticLayout: diagnosticLayout)
-        return arrangedComposerInput(editor: editor, layout: layout, sideWidth: sideWidth,
-                                     modelRowHeight: modelRowHeight)
-            .accessibilityHidden(isWorkspaceObscured)
-    }
-
-    private func arrangedComposerInput(editor: NativeMultilineTextEditor, layout: HanlinMorphGeometry.Layout,
-                                       sideWidth: CGFloat?, modelRowHeight: CGFloat) -> some View {
-        let inputArrangement = sideWidth == nil
-            ? AnyLayout(VStackLayout(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale))
-            : AnyLayout(HStackLayout(alignment: .bottom, spacing: HanlinMorphStyle.inputControlsSpacing))
-        let field = decoratedComposerEditor(editor, layout: layout)
-        let controls = composerInputControls(spacingScale: layout.inputSpacingScale, modelRowHeight: modelRowHeight)
-        return inputArrangement {
-            field
-            controls.frame(width: sideWidth)
+        return VStack(spacing: HanlinMorphStyle.inputControlsSpacing * layout.inputSpacingScale) {
+            decoratedComposerEditor(editor, layout: layout)
+                .frame(maxWidth: .infinity)
+            if inputExpanded {
+                Color.clear.frame(height: HanlinMorphStyle.inputControlHitSize
+                    + HanlinMorphStyle.inputControlsInset * layout.inputSpacingScale).accessibilityHidden(true)
+            } else {
+                composerInputControls(spacingScale: layout.inputSpacingScale)
+            }
         }
+        .accessibilityHidden(isWorkspaceObscured)
         .frame(minHeight: HanlinMorphStyle.launcherSize)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-composer-surface")
@@ -1749,30 +1710,46 @@ struct ChatViewBottom: View {
 
     private func decoratedComposerEditor(_ editor: NativeMultilineTextEditor,
                                           layout: HanlinMorphGeometry.Layout) -> some View {
-        let showsExpansionControl = !message.isEmpty
+        let showsExpansionControl = HanlinMorphGeometry.showsEditorExpansion(text: message,
+            naturalHeight: naturalTextHeight, isExpanded: inputExpanded, isBusy: voiceExpanded || isWorkspaceObscured)
         return focusedComposerEditor(editor, height: layout.editorHeight)
             // Hide the SwiftUI accessibility leaf as well as the native editor.
             // The workspace keeps the same editor, draft and keyboard owner mounted.
             .accessibilityHidden(isWorkspaceObscured)
             // The corner button never intercepts the native selection/caret area.
-            .padding(.trailing, showsExpansionControl ? HanlinMorphStyle.inputControlHitSize : 0)
-            .padding(.horizontal, HanlinMorphStyle.inputEditorHorizontalInset)
+            .padding(editorDirection == .rightToLeft ? .leading : .trailing, showsExpansionControl ? HanlinMorphStyle.inputControlHitSize : 0)
+            .padding(.horizontal, HanlinMorphStyle.panelInset - 4)
             .padding(.top, HanlinMorphStyle.inputTopInset * layout.inputSpacingScale)
-            .overlay(alignment: .topTrailing) {
-                if showsExpansionControl {
+            .overlay(alignment: editorDirection == .rightToLeft ? .topLeading : .topTrailing) {
+                if showsExpansionControl && !inputExpanded {
                     composerExpandEditorControl
-                        .padding(.trailing, 3)
+                        .scaleEffect(expansionRevealScale)
+                        .padding(editorDirection == .rightToLeft ? .leading : .trailing, 3)
                         .padding(.top, 2)
                 }
             }
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.3), value: showsExpansionControl)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.12), value: voiceExpanded && isWorkspaceObscured)
             .onChange(of: message) { composerMessageChanged() }
+    }
+
+    @ViewBuilder private var composerQuoteCard: some View {
+        if let draft = capabilityDraft, !draft.quotes.isEmpty {
+            HanlinDraftQuotes(quotes: draft.quotes, height: $quoteHeight,
+                onOpen: { inputExpanded = false; draft.requestQuoteNavigation($0) }, onRemove: { draft.removeQuote(id: $0) })
+                .padding(.horizontal, HanlinMorphStyle.panelInset).padding(.top, HanlinMorphStyle.inputTopInset)
+        }
     }
 
     private func focusedComposerEditor(_ editor: NativeMultilineTextEditor, height: CGFloat) -> some View {
         editor
+            .expandedInput(isPresented: $inputExpanded) {
+                composerQuoteCard
+            } actions: {
+                composerInputControls(spacingScale: 0).modelContext(context)
+            }
             .frame(height: height)
             .focused(isInputActive)
-            .accessibilityIdentifier("hanlin-chat-input")
     }
 
     private func composerMessageChanged() {
@@ -1817,7 +1794,8 @@ struct ChatViewBottom: View {
             placeholderText: String(localized: "Input", bundle: HanlinLocalization.bundle),
             minHeight: editorMinimum,
             maxHeight: editorMaximum,
-            usesAutomaticLineLimits: !inputExpanded,
+            usesAutomaticLineLimits: true,
+            onNaturalHeightChange: { naturalTextHeight = $0 },
             onPasteImage: { selectedImages.append($0) },
             onPasteFile: pasteDocument,
             onPasteFileData: pasteData,
@@ -1863,15 +1841,10 @@ struct ChatViewBottom: View {
 
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
 
-    private func composerInputControls(spacingScale: CGFloat, modelRowHeight: CGFloat) -> some View {
-        let usesModelRow = modelRowHeight > 0
-        let layout = usesModelRow
-            ? AnyLayout(AccessibilityComposerControlLayout(modelRowHeight: modelRowHeight))
-            : AnyLayout(HanlinComposerControlLayout(adjacentToModel: showsQuickThinking ? 1 : 0))
-        return layout {
-            composerModelControl(showsFullAccessibilityTitle: usesModelRow)
-                .frame(height: usesModelRow ? modelRowHeight : HanlinMorphStyle.inputControlHitSize)
-            if let thinkingOverlay, showsQuickThinking {
+    private func composerInputControls(spacingScale: CGFloat) -> some View {
+        HanlinComposerControlLayout(spacing: 4, adjacentToModel: showsQuickThinking ? 1 : 0) {
+            composerModelControl()
+            if let thinkingOverlay, let depthPicker, showsQuickThinking {
                 HanlinThinkingDepthButton(
                     fraction: HanlinQuickThinkingSelection.fraction(
                         .init(enabled: ifThink, length: thinkingLength),
@@ -1884,15 +1857,20 @@ struct ChatViewBottom: View {
                     popupCoordinator.close(.model)
                     thinkingOverlay.toggle(reduceMotion: reduceMotion, reduceTransparency: reduceTransparency)
                 }
+                .levelPicker(sourceID: "hanlin-composer-thinking-shortcut") {
+                    depthPicker.model {
+                        composerModelControl(thinkingCaption: true).modelContext(context)
+                            .frame(maxWidth: 256)
+                    }
+                }
                 .disabled(!quickThinkingEnabled || isResponding || isWorkspaceObscured)
-                .accessibilityIdentifier("hanlin-composer-thinking-shortcut")
             }
             composerMicrophoneControl
             composerPrimaryControl
                 .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
         }
         .frame(minWidth: 0, maxWidth: .infinity)
-        .frame(height: HanlinMorphStyle.inputControlHitSize + modelRowHeight)
+        .frame(height: HanlinMorphStyle.inputControlHitSize)
         .padding(.horizontal, HanlinMorphStyle.inputControlsInset)
         .padding(.bottom, HanlinMorphStyle.inputControlsInset * spacingScale)
         .accessibilityElement(children: .contain)
@@ -1926,31 +1904,28 @@ struct ChatViewBottom: View {
                               revision: current.revision, text: current.text, selection: selection)
     }
 
-    private var composerExpandEditorControl: some View {
-        Button {
-            isFeedBack.toggle()
-            inputExpanded.toggle()
-        } label: {
-            Image(systemName: inputExpanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
-                .font(HanlinTypography.subheadline)
-                .foregroundStyle(.secondary)
-                .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(inputExpanded ? String(localized: "Collapse", bundle: HanlinLocalization.bundle) : String(localized: "Expand Long Text Editor", bundle: HanlinLocalization.bundle))
-        .accessibilityIdentifier("hanlin-composer-expand-editor")
-        .contextMenu {
+    @ViewBuilder
+    private var polishMenuAction: some View {
+        if !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             Button(String(localized: "即时润色", bundle: HanlinLocalization.bundle),
                    systemImage: "wand.and.stars", action: beginPolish)
                 .disabled(isResponding)
                 .accessibilityIdentifier("hanlin-composer-polish")
         }
+    }
+
+    private var composerExpandEditorControl: some View {
+        HanlinEditorExpansionButton(isExpanded: inputExpanded) {
+            isFeedBack.toggle()
+            inputExpanded.toggle()
+        }
+        .contextMenu { polishMenuAction }
         .accessibilityAction(named: Text("即时润色", bundle: HanlinLocalization.bundle), beginPolish)
         .hanlinFeedback(.impact, trigger: isFeedBack)
     }
 
-    private func composerModelControl(showsFullAccessibilityTitle: Bool) -> some View {
+    private func composerModelControl(thinkingCaption: Bool = false) -> some View {
+        let popupCoordinator = thinkingCaption ? thinkingModelPopup : self.popupCoordinator
         let accent: Color = TemporaryRecord ? .primary : .hanlinHLBluefont
         let isModelOpen = popupCoordinator.isModelPresented
         let chooseModel = String(localized: "Choose model", table: "ToolIdentity", bundle: HanlinLocalization.bundle)
@@ -1971,8 +1946,8 @@ struct ChatViewBottom: View {
                 isFeedBack.toggle()
                 popupCoordinator.toggle(.model, isInputCurrentlyFocused: isInputActive.wrappedValue)
             } label: {
-                if dynamicTypeSize.isAccessibilitySize {
-                    accessibleComposerModelLabel(title: showsFullAccessibilityTitle ? modelTitle : nil, accent: accent)
+                if thinkingCaption {
+                    HanlinThinkingModelLabel(modelTitle)
                 } else {
                     composerModelCapsuleLabel(isOpen: isModelOpen, accent: accent)
                 }
@@ -1980,7 +1955,7 @@ struct ChatViewBottom: View {
             .buttonStyle(.plain)
             .accessibilityLabel(Text(verbatim: modelTitle))
             .accessibilityHint(Text(verbatim: chooseModel))
-            .accessibilityIdentifier("hanlin-composer-model-picker")
+            .accessibilityIdentifier(thinkingCaption ? "hanlin-thinking-model-button" : "hanlin-composer-model-picker")
             .hanlinFeedback(.selection, trigger: isSelect)
         } content: {
             HanlinModelPickerPopover(
@@ -2169,6 +2144,8 @@ struct ChatViewBottom: View {
                 }
                 .accessibilityLabel(String(localized: "Send", table: "ComposerLive", bundle: HanlinLocalization.bundle))
                 .accessibilityIdentifier("hanlin-chat-send")
+                .contextMenu { polishMenuAction }
+                .accessibilityAction(named: Text("即时润色", bundle: HanlinLocalization.bundle), beginPolish)
                 .animation(.spring(response: 0.4, dampingFraction: 0.78), value: sendEnabled)
                 .disabled(!sendEnabled)
                 .opacity(sendEnabled ? 1 : 0.42)
@@ -2202,24 +2179,6 @@ struct ChatViewBottom: View {
         }
         .buttonStyle(.plain)
         .hanlinFeedback(.impact, trigger: isFeedBack)
-    }
-
-    private func accessibleComposerModelLabel(title: String?, accent: Color) -> some View {
-        HStack(spacing: 6) {
-            if let title {
-                Text(verbatim: title)
-                    .font(HanlinTypography.caption.weight(.medium))
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-            }
-            Image(systemName: "chevron.up.chevron.down")
-                .font(HanlinTypography.fixed(size: 14, weight: .semibold))
-                .accessibilityHidden(true)
-        }
-        .foregroundStyle(accent)
-        .padding(.horizontal, 8)
-        .frame(minWidth: HanlinMorphStyle.inputControlHitSize, minHeight: HanlinMorphStyle.inputControlHitSize)
-        .contentShape(Rectangle())
     }
 
     @ViewBuilder

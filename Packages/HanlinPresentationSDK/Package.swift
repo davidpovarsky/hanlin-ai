@@ -78,7 +78,9 @@ let package = Package(
                     .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js"),
                     .copy("CodeFences/Resources/HanlinCodeFenceRenderer.css"),
                     .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js.LEGAL.txt"),
-                    .copy("CodeFences/Resources/HanlinCodeFenceThirdPartyLicenses.txt")
+                    .copy("CodeFences/Resources/HanlinCodeFenceThirdPartyLicenses.txt"),
+                    .process("Composer/TelegramEditor.xcassets"),
+                    .copy("Composer/HanlinTelegramCredits.txt")
                 ]),
         .target(name: "HanlinA2UI", dependencies: [
             "HanlinPresentationKit", "HanlinLocalization", "HanlinRichUI", "HanlinChatUI",

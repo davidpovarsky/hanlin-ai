@@ -1,0 +1,87 @@
+// Original lines 4563-4625
+        let isExpandInputEnabled = self.isExpandInputAvailable(interfaceState)
+
+        if isExpandInputEnabled {
+            let expandButton: (button: HighlightTrackingButton, icon: UIImageView)
+            if let current = self.expandButton {
+                expandButton = current
+            } else {
+                expandButton = (HighlightTrackingButton(), GlassBackgroundView.ContentImageView())
+                self.expandButton = expandButton
+                expandButton.button.highligthedChanged = { [weak self] highlighted in
+                    guard let self, let expandButton = self.expandButton else {
+                        return
+                    }
+                    if highlighted {
+                        expandButton.icon.alpha = 0.6
+                    } else {
+                        let transition: ContainedViewLayoutTransition = .animated(duration: 0.25, curve: .easeInOut)
+                        transition.updateAlpha(layer: expandButton.icon.layer, alpha: 1.0)
+                    }
+                }
+                expandButton.button.addTarget(self, action: #selector(self.openExpandedInputButtonPressed), for: .touchUpInside)
+                expandButton.button.addSubview(expandButton.icon)
+                expandButton.icon.image = UIImage(bundleImageName: "Chat/Context Menu/Expand")?.withRenderingMode(.alwaysTemplate)
+                self.textInputContainerBackgroundView.contentView.addSubview(expandButton.icon)
+                self.textInputContainerBackgroundView.contentView.addSubview(expandButton.button)
+            }
+            expandButton.icon.tintColor = interfaceState.theme.chat.inputPanel.inputControlColor
+            if let image = expandButton.icon.image {
+                let expandButtonSize = CGSize(width: 40.0, height: 40.0)
+                let expandButtonFrame = CGRect(origin: CGPoint(x: textInputContainerBackgroundFrame.width - expandButtonSize.width - 3.0, y: textInputNodeClippingContainerFrame.minY), size: expandButtonSize)
+                transition.updateFrame(view: expandButton.button, frame: expandButtonFrame)
+                transition.updateFrame(view: expandButton.icon, frame: image.size.centered(in: expandButtonFrame))
+            }
+            // The expand button always sits in the top-right corner, above the send button — never inline with the
+            // text row. It appears whenever the field is tall enough (multi-line) to have room above the send
+            // button, on all panel widths.
+            let isTallPanel = actualTextFieldFrame.height >= 70.0
+            let inputHasText = !(self.richTextInputNode?.inputContentIsEmptyWhitespaceTrimmed ?? true)
+            // Not while the words are still coming in: it comes up once the dictation is over.
+            let isDictating = self.dictationStorage?.isDictating ?? false
+
+            // Out of sight while the live card's second field goes down into the field or comes up out of it (it comes
+            // back in its corner once the field has landed: `updateCornerControlsAfterLiveMove`).
+            let isHiddenForLiveMove = self.dictationStorage?.hidesCornerControls ?? false
+            let cornerAlpha: CGFloat = (isTallPanel && inputHasText && !isDictating && !isHiddenForLiveMove) ? 1.0 : 0.0
+            self.heightDependentExpandButtonAlpha = isTallPanel ? 1.0 : 0.0
+            if self.isExpandButtonHiddenForDictation != isDictating {
+                self.isExpandButtonHiddenForDictation = isDictating
+                if !isDictating, cornerAlpha > 0.0, transition.isAnimated {
+                    expandButton.icon.layer.animateSpring(from: 0.4 as NSNumber, to: 1.0 as NSNumber, keyPath: "transform.scale", duration: 0.5)
+                }
+            }
+            // Going for the move: at once, where it is (it would otherwise fade over the whole move, riding the edge).
+            let alphaTransition: ContainedViewLayoutTransition = isHiddenForLiveMove && transition.isAnimated ? .animated(duration: 0.12, curve: .easeInOut) : transition
+            if alphaTransition.isAnimated, (expandButton.icon.alpha == 0.0) != (cornerAlpha == 0.0) {
+                // In and out of focus, as the field's other buttons.
+                chatInputDictationAnimateBlur(layer: expandButton.icon.layer, from: cornerAlpha > 0.0 ? 6.0 : 0.0, to: cornerAlpha > 0.0 ? 0.0 : 6.0, duration: isHiddenForLiveMove ? 0.12 : 0.3)
+            } else if cornerAlpha > 0.0, expandButton.icon.alpha == 0.0 {
+                // Shown again at once: the blur its way out left on it goes.
+                expandButton.icon.layer.filters = nil
+            }
+            ComponentTransition(alphaTransition).setAlpha(view: expandButton.button, alpha: cornerAlpha)
+            ComponentTransition(alphaTransition).setAlpha(view: expandButton.icon, alpha: cornerAlpha)
+// Original lines 4776-4778
+    @objc private func openExpandedInputButtonPressed() {
+        self.interfaceInteraction?.openExpandedInput()
+    }
+// Original lines 6740-6757
+        }
+        return self.isExpandInputAvailable(self.presentationInterfaceState) ? 44.0 : 0.0
+    }
+
+    /// Whether the field offers the expanded rich editor. Not while a media message's caption is edited: a caption
+    /// is text + entities only, and, as in Telegram Android, the editor of rich blocks is not offered for it
+    /// (issue #236; the edit itself never saves a caption as a rich message, `chatComposerEditRoute`).
+    private func isExpandInputAvailable(_ interfaceState: ChatPresentationInterfaceState?) -> Bool {
+        guard self.enableRichTextInput && self.isAIEnabled else {
+            return false
+        }
+        if case .media = interfaceState?.editMessageState?.content {
+            return false
+        }
+        return true
+    }
+
+    private func resolveIsAgentCollapsed(_ interfaceState: ChatPresentationInterfaceState) -> Bool {

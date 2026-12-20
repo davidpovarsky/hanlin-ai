@@ -57,6 +57,7 @@ public extension HanlinMessageQuote {
 
 /// Used in both composer and sent messages. No visible label/title.
 public struct HanlinMessageQuoteView: View {
+    private let ink: Color?
     public let quote: HanlinMessageQuote
     public let onOpen: (() -> Void)?
     public let onRemove: (() -> Void)?
@@ -64,28 +65,24 @@ public struct HanlinMessageQuoteView: View {
     @Environment(\.hanlinHostSurface) private var host
     @Environment(\.layoutDirection) private var direction
 
-    public init(quote: HanlinMessageQuote, onOpen: (() -> Void)? = nil,
+    public init(quote: HanlinMessageQuote, ink: Color? = nil, onOpen: (() -> Void)? = nil,
                 onRemove: (() -> Void)? = nil) {
-        self.quote = quote; self.onOpen = onOpen; self.onRemove = onRemove
+        self.ink = ink; self.quote = quote; self.onOpen = onOpen; self.onRemove = onRemove
     }
 
     private var accent: Color { appearance.resolvedComposerControlAccent(hostAccent: host.accent) }
     private var excerpt: some View {
         Text(quote.text)
             .font(.subheadline)
-            .foregroundStyle(.primary)
+            .foregroundStyle(ink ?? .primary)
             .multilineTextAlignment(.leading)
             .lineLimit(3)
+            .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .environment(\.layoutDirection, HanlinMessageDirection.isRightToLeft(
-                quote.text, fallback: direction == .rightToLeft) ? .rightToLeft : .leftToRight)
     }
 
     public var body: some View {
         HStack(alignment: .center, spacing: 8) {
-            RoundedRectangle(cornerRadius: 1.5).fill(accent)
-                .frame(width: 3)
-                .accessibilityHidden(true)
             if let onOpen {
                 Button(action: onOpen) { excerpt.contentShape(Rectangle()) }
                     .buttonStyle(.plain)
@@ -105,11 +102,54 @@ public struct HanlinMessageQuoteView: View {
                 .accessibilityIdentifier("hanlin-quote-remove")
             }
         }
-        .padding(8)
-        .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 9))
+        .padding(.leading, 12)
+        .padding(.trailing, onRemove == nil ? 10 : 2)
+        .padding(.vertical, 6)
+        .overlay(alignment: .leading) {
+            Capsule().fill(ink ?? accent).frame(width: 3).padding(.vertical, 6)
+                .allowsHitTesting(false)
+        }
+        .background((ink ?? accent).opacity(ink == nil ? 0.09 : 0.16),
+                    in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .environment(\.layoutDirection, HanlinMessageDirection.isRightToLeft(
+            quote.text, fallback: direction == .rightToLeft) ? .rightToLeft : .leftToRight)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-quote")
+    }
+}
+
+/// Reports the actual laid-out cards, including Dynamic Type and line wrapping.
+/// Excess quotes scroll inside the composer without moving the send controls.
+public struct HanlinDraftQuotes: View {
+    private let quotes: [HanlinMessageQuote]
+    private let onOpen: (HanlinMessageQuote) -> Void
+    private let onRemove: (UUID) -> Void
+    @Binding private var height: CGFloat
+
+    public init(quotes: [HanlinMessageQuote], height: Binding<CGFloat>,
+                onOpen: @escaping (HanlinMessageQuote) -> Void, onRemove: @escaping (UUID) -> Void) {
+        self.quotes = quotes
+        self._height = height
+        self.onOpen = onOpen
+        self.onRemove = onRemove
+    }
+
+    public var body: some View {
+        ScrollView {
+            VStack(spacing: 5) {
+                ForEach(quotes) { quote in
+                    HanlinMessageQuoteView(quote: quote, onOpen: { onOpen(quote) },
+                                           onRemove: { onRemove(quote.id) })
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .onGeometryChange(for: CGFloat.self) { ceil($0.size.height) } action: { value in
+                if value.isFinite && value > 0 { height = min(152, value) }
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(height: height)
     }
 }
 #endif

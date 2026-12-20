@@ -200,6 +200,7 @@ private struct HanlinCapabilityFieldView: View {
                         .textFieldStyle(.roundedBorder)
                         .focused($textIsFocused)
                         .hanlinComposerFieldFocus(textIsFocused)
+                        .hanlinPanelDragControl()
                         .accessibilityIdentifier("hanlin-capability-input-\(field.key)")
                 }
             case .toggle:
@@ -380,6 +381,7 @@ struct HanlinCapabilityNumberField: View {
                 .textFieldStyle(.roundedBorder)
                 .focused($inputIsFocused)
                 .hanlinComposerFieldFocus(inputIsFocused)
+                .hanlinPanelDragControl()
                 .multilineTextAlignment(.trailing)
                 .frame(minWidth: 80, idealWidth: 100, maxWidth: usesRemainingWidth ? .infinity : 150)
                 .accessibilityIdentifier(accessibilityID)

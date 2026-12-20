@@ -222,8 +222,16 @@ struct HanlinComposerGeneralActionsView: View {
     /// The approved Morph home's hierarchy, backed by production actions.
     /// The older Organizer page below remains available to its own host; its
     /// prompt gallery, duplicated toggles and inner padding are not this page.
-    private var morphHomePage: some View {
-        VStack(alignment: .leading, spacing: HanlinMorphStyle.panelContentSpacing) {
+    @AppStorage(HanlinHomePins.key) private var homePins = HanlinHomePins()
+
+    private enum HomeAction: String, Identifiable {
+        case capabilities, camera, photos, files, prompts, share
+        var id: String { "tile." + rawValue }
+    }
+
+    @ViewBuilder private func homeAction(_ item: HomeAction) -> some View {
+        switch item {
+        case .capabilities:
             if capabilityDraft != nil {
                 Button {
                     editingCapabilityID.wrappedValue = nil
@@ -236,32 +244,22 @@ struct HanlinComposerGeneralActionsView: View {
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("hanlin-composer-open-capabilities")
             }
-            Text(String(localized: "Add Content", bundle: HanlinLocalization.bundle))
-                .font(HanlinTypography.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            morphAttachmentLayout {
-                if !capability.isLocal {
-                    attachmentTile(title: String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera.fill",
-                                   identifier: "hanlin-general-camera", disabled: isResponding || selectedImages.count >= 5) {
-                        onOpenCamera()
-                    }
-                    attachmentTile(title: String(localized: "Photos", bundle: HanlinLocalization.bundle), systemImage: "photo.on.rectangle",
-                                   identifier: "hanlin-general-photos", disabled: isResponding || selectedImages.count >= 5) {
-                        onOpenPhotoLibrary()
-                    }
-                }
-                attachmentTile(title: String(localized: "Files", bundle: HanlinLocalization.bundle), systemImage: "doc.fill",
-                               identifier: "hanlin-general-files", disabled: isResponding || selectedDocumentURLs.count >= 5) {
-                    onOpenDocumentPicker()
-                }
+        case .camera:
+            attachmentTile(title: String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera.fill",
+                           identifier: "hanlin-general-camera", disabled: isResponding || selectedImages.count >= 5) {
+                onOpenCamera()
             }
-            #if targetEnvironment(simulator)
-            attachmentAcceptanceFixtures
-            #endif
-            Text(String(localized: "hanlin.morph.agentCapabilitiesTitle", bundle: HanlinLocalization.bundle))
-                .font(HanlinTypography.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            capabilityTiles
+        case .photos:
+            attachmentTile(title: String(localized: "Photos", bundle: HanlinLocalization.bundle), systemImage: "photo.on.rectangle",
+                           identifier: "hanlin-general-photos", disabled: isResponding || selectedImages.count >= 5) {
+                onOpenPhotoLibrary()
+            }
+        case .files:
+            attachmentTile(title: String(localized: "Files", bundle: HanlinLocalization.bundle), systemImage: "doc.fill",
+                           identifier: "hanlin-general-files", disabled: isResponding || selectedDocumentURLs.count >= 5) {
+                onOpenDocumentPicker()
+            }
+        case .prompts:
             Button {
                 coordinator.pushGeneralSubroute(.prompts, reduceMotion: true)
             } label: {
@@ -274,9 +272,7 @@ struct HanlinComposerGeneralActionsView: View {
             .buttonStyle(.plain)
             .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
             .accessibilityIdentifier("hanlin-general-prompts-button")
-
-            // The production share inbox is the only additional home action.
-            // It uses the existing import flow and never substitutes demo data.
+        case .share:
             Button {
                 onOpenShareInbox()
             } label: {
@@ -288,6 +284,33 @@ struct HanlinComposerGeneralActionsView: View {
             .foregroundStyle(HanlinMorphStyle.azure)
             .disabled(isResponding)
             .accessibilityIdentifier("hanlin-general-share-inbox")
+        }
+    }
+
+    private func homeActions(_ items: [HomeAction], pinned: Bool) -> some View {
+        ForEach(items.filter { homePins.contains($0.id) == pinned }) { item in
+            homeAction(item).hanlinHomePin(item.id)
+        }
+    }
+
+    private var morphHomePage: some View {
+        let attachments: [HomeAction] = capability.isLocal ? [.files] : [.camera, .photos, .files]
+        return VStack(alignment: .leading, spacing: HanlinMorphStyle.panelContentSpacing) {
+            if let capabilityDraft, composerCapabilities.contains(where: { homePins.contains("capability." + $0.id) }) {
+                HanlinCapabilityPicker(capabilities: composerCapabilities,
+                    attachments: capabilityDraft.capabilityAttachments, pinnedOnly: true,
+                    onSelect: { onAttachCapability?($0, $1) })
+            }
+            homeActions([.capabilities, .prompts, .share], pinned: true)
+            morphAttachmentLayout { homeActions(attachments, pinned: true) }
+            capabilityGrid(pinned: true)
+            homeActions([.capabilities], pinned: false)
+            morphAttachmentLayout { homeActions(attachments, pinned: false) }
+            #if targetEnvironment(simulator)
+            attachmentAcceptanceFixtures
+            #endif
+            capabilityGrid(pinned: false)
+            homeActions([.prompts, .share], pinned: false)
         }
     }
 
@@ -605,46 +628,60 @@ struct HanlinComposerGeneralActionsView: View {
                     }
                     .padding(.horizontal, 2)
                 }
+                .hanlinPanelDragControl()
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-drawer-saved-prompts-slot")
     }
 
-    private var capabilityTiles: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: HanlinMorphStyle.cardMinimumWidth, maximum: HanlinMorphStyle.cardMaximumWidth),
-                                    spacing: HanlinMorphStyle.cardSpacing)], spacing: HanlinMorphStyle.cardSpacing) {
-            // Preserve the original PanelPage order; detached active chips
-            // have a separate order and do not define this nine-card catalogue.
-            ForEach([HanlinDetachedCapability.search, .thinking, .creative, .tools, .skills, .mcp]) { item in
-                morphCapabilityTile(title: item.title, subtitle: item.subtitle, symbol: item.symbol,
-                                    identifier: "tool-\(item.id)", enabled: enabledCapabilities.contains(item)) {
-                    switch item {
-                    case .search: coordinator.pushGeneralSubroute(.search, reduceMotion: true)
-                    case .thinking: coordinator.pushGeneralSubroute(.thinking, reduceMotion: true)
-                    case .creative: coordinator.pushGeneralSubroute(.creative, reduceMotion: true)
-                    case .tools: coordinator.switchFromGeneralToTools()
-                    case .skills:
-                        coordinator.switchFromGeneralToTools()
-                        coordinator.pushToolsSubroute(.skillsCenter, reduceMotion: true)
-                    case .mcp:
-                        coordinator.switchFromGeneralToTools()
-                        coordinator.pushToolsSubroute(.mcpServers, reduceMotion: true)
-                    case .runtimes:
-                        coordinator.switchFromGeneralToTools()
-                        coordinator.pushToolsSubroute(.toolsCatalog, reduceMotion: true)
+    private var capabilityTiles: some View { capabilityGrid(pinned: nil) }
+
+    @ViewBuilder private func capabilityGrid(pinned: Bool?) -> some View {
+        let items = [HanlinDetachedCapability.search, .thinking, .creative, .tools, .skills, .mcp]
+            .filter { item in pinned.map { homePins.contains("tile." + item.id) == $0 } ?? true }
+        let showApps = miniAppsSession != nil && (pinned.map { homePins.contains("tile.miniApps") == $0 } ?? true)
+        let showParameters = pinned.map { homePins.contains("tile.parameters") == $0 } ?? true
+        if !items.isEmpty || showApps || showParameters {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: HanlinMorphStyle.cardMinimumWidth, maximum: HanlinMorphStyle.cardMaximumWidth),
+                                        spacing: HanlinMorphStyle.cardSpacing)], spacing: HanlinMorphStyle.cardSpacing) {
+                // Preserve the original PanelPage order; detached active chips
+                // have a separate order and do not define this nine-card catalogue.
+                ForEach(items) { item in
+                    morphCapabilityTile(title: item.title, subtitle: item.subtitle, symbol: item.symbol,
+                                        identifier: "tool-\(item.id)", enabled: enabledCapabilities.contains(item)) {
+                        switch item {
+                        case .search: coordinator.pushGeneralSubroute(.search, reduceMotion: true)
+                        case .thinking: coordinator.pushGeneralSubroute(.thinking, reduceMotion: true)
+                        case .creative: coordinator.pushGeneralSubroute(.creative, reduceMotion: true)
+                        case .tools: coordinator.switchFromGeneralToTools()
+                        case .skills:
+                            coordinator.switchFromGeneralToTools()
+                            coordinator.pushToolsSubroute(.skillsCenter, reduceMotion: true)
+                        case .mcp:
+                            coordinator.switchFromGeneralToTools()
+                            coordinator.pushToolsSubroute(.mcpServers, reduceMotion: true)
+                        case .runtimes:
+                            coordinator.switchFromGeneralToTools()
+                            coordinator.pushToolsSubroute(.toolsCatalog, reduceMotion: true)
+                        }
                     }
+                    .hanlinHomePin("tile." + item.id)
                 }
-            }
-            if miniAppsSession != nil {
-                morphCapabilityTile(title: String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle), subtitle: String(localized: "Interfaces in chat", bundle: HanlinLocalization.bundle),
-                                    symbol: "square.grid.2x2", identifier: "tool-miniApps") {
-                    coordinator.pushGeneralSubroute(.miniApps, reduceMotion: true)
+                if showApps {
+                    morphCapabilityTile(title: String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle), subtitle: String(localized: "Interfaces in chat", bundle: HanlinLocalization.bundle),
+                                        symbol: "square.grid.2x2", identifier: "tool-miniApps") {
+                        coordinator.pushGeneralSubroute(.miniApps, reduceMotion: true)
+                    }
+                    .hanlinHomePin("tile.miniApps")
                 }
-            }
-            morphCapabilityTile(title: String(localized: "Model Parameters", bundle: HanlinLocalization.bundle), subtitle: String(localized: "Model controls", bundle: HanlinLocalization.bundle),
-                                symbol: "slider.horizontal.3", identifier: "tool-parameters") {
-                coordinator.pushGeneralSubroute(.parameters, reduceMotion: true)
+                if showParameters {
+                    morphCapabilityTile(title: String(localized: "Model Parameters", bundle: HanlinLocalization.bundle), subtitle: String(localized: "Model controls", bundle: HanlinLocalization.bundle),
+                                        symbol: "slider.horizontal.3", identifier: "tool-parameters") {
+                        coordinator.pushGeneralSubroute(.parameters, reduceMotion: true)
+                    }
+                    .hanlinHomePin("tile.parameters")
+                }
             }
         }
     }
@@ -953,6 +990,7 @@ struct HanlinComposerGeneralActionsView: View {
                         .tint(accentColor)
                         .onChange(of: maxMessagesNum) { _, _ in onSaveParameters() }
                         .accessibilityIdentifier("hanlin-param-maxmessages-slider")
+                        .hanlinPanelDragControl()
                     }
                 }
                 .padding(14)

@@ -1,3 +1,6 @@
+#if targetEnvironment(simulator)
+import Combine
+#endif
 import HanlinLocalization
 // Adapted from Hanlin_Composer_MorphView_Bubble_Experiment.swift, SHA-256:
 // 51bb10cdf71ee1c10cac8108f602eee4b34e78967de23dc437985aa89db9bbbb.
@@ -25,10 +28,8 @@ public struct HanlinMorphPresentation<Page: Hashable> {
 }
 
 public enum HanlinMorphGeometry {
-    /// Keep the original rear drawer's rounded shoulder on the send side
-    /// even when the action panel reaches the bottom-aligned launcher.
-    /// Logical trailing is the physical left edge in RTL.
-    public static let panelTrailingInset: CGFloat = 10
+    /// Reference panel spans the same outer bounds as the composer row.
+    public static let panelTrailingInset: CGFloat = 0
 
     /// Reserve native action targets before asking the model label to fit.
     /// The parent width is the actual local row, after all shell insets.
@@ -150,8 +151,10 @@ public enum HanlinMorphGeometry {
         let scale: CGFloat = isPanelExpanded || line == 0 ? 1
             : min(1, max(0, (available - fixed - line) / (outer + inner)))
         let editorAndAccessories = max(0, available - fixed - (outer + inner) * scale)
+        let preservedAccessories = accessoryNaturalHeight > 1
+            ? finiteHeight(accessoryNaturalHeight) + HanlinMorphStyle.hostSpacing : 0
         let desiredEditor = isEditorExpanded
-            ? max(HanlinMorphStyle.expandedEditorMinimumHeight, available * HanlinMorphStyle.expandedEditorFraction)
+            ? max(editorMinimum, editorAndAccessories - preservedAccessories)
             : max(HanlinMorphStyle.editorMinimumHeight, finiteHeight(naturalEditorHeight))
         let editorHeight = max(editorMinimum, min(max(line, desiredEditor), editorAndAccessories))
         let accessoryLimit = max(0, editorAndAccessories - editorHeight - HanlinMorphStyle.hostSpacing)
@@ -175,18 +178,20 @@ public enum HanlinMorphGeometry {
         return min(naturalHeight, maxHeight)
     }
 
-    /// Extend the original panel material to the bottom launcher's top edge.
-    /// A remaining gap can enclose a hole where all three native glass shapes
-    /// meet. The equal outer negative inset preserves the panel content's layout.
+    /// The panel's lower material edge follows the *launcher*, not the top
+    /// of a variable-height editor. Only the material extends; the page,
+    /// scroll viewport and touch area stay above the editor.
     public static func panelGlassExtension(inputHeight: CGFloat) -> CGFloat {
-        max(0, finiteHeight(inputHeight) - HanlinMorphStyle.launcherSize
-            + HanlinMorphStyle.panelInputSpacing)
+        HanlinMorphStyle.panelInputSpacing
+            + max(0, finiteHeight(inputHeight) - HanlinMorphStyle.launcherSize)
     }
 
     public static func launcherPanelGap(inputHeight: CGFloat) -> CGFloat {
-        HanlinMorphStyle.panelInputSpacing
-            + max(0, finiteHeight(inputHeight) - HanlinMorphStyle.launcherSize)
-            - panelGlassExtension(inputHeight: inputHeight)
+        launcherShoulderClearance(extensionHeight: panelGlassExtension(inputHeight: inputHeight))
+    }
+
+    fileprivate static func launcherShoulderClearance(extensionHeight: CGFloat) -> CGFloat {
+        min(max(0, extensionHeight), 2)
     }
 
     public static func pageBudget(availableHeight: CGFloat, accessoryHeight: CGFloat, inputHeight: CGFloat, toolbarHeight: CGFloat) -> CGFloat {
@@ -240,9 +245,24 @@ public enum HanlinMorphGeometry {
     /// Even a short draft fills the expanded surface; longer text scrolls there.
     public static func expandedEditorHeight(availableHeight: CGFloat, editorBudget: CGFloat) -> CGFloat {
         let budget = finiteHeight(editorBudget)
-        let desired = max(HanlinMorphStyle.expandedEditorMinimumHeight,
-                          finiteHeight(availableHeight) * HanlinMorphStyle.expandedEditorFraction)
-        return min(budget, desired)
+        return min(budget, finiteHeight(availableHeight))
+    }
+
+    public enum PanelIntent: Equatable, Sendable { case close, back }
+
+    /// Lock the initial direction before the native scroll view starts moving.
+    /// A reversal or a short release never commits the captured intent.
+    public static func panelIntent(translation: CGSize, fromHeader: Bool, hasParent: Bool,
+                                   layoutDirection: LayoutDirection, committing: Bool) -> PanelIntent? {
+        let x = translation.width, y = translation.height
+        guard x.isFinite, y.isFinite else { return nil }
+        if fromHeader, y > (committing ? 54 : 0), y > abs(x) * 1.35 { return .close }
+        guard hasParent else { return nil }
+        // An unreserved part of a nested page has only one horizontal
+        // destination. Both physical directions return exactly one level.
+        let travel = abs(x)
+        guard travel > abs(y) * 1.2 else { return nil }
+        return !committing || travel > 65 ? .back : nil
     }
 
     public static func isBackSwipe(horizontal: CGFloat, vertical: CGFloat) -> Bool {
@@ -317,6 +337,28 @@ public struct HanlinComposerControlLayout: Layout {
     }
 }
 
+private enum PanelCoordinateSpace: Hashable { case content }
+
+private struct PanelControlFrames: PreferenceKey {
+    static var defaultValue: [CGRect] { [] }
+    static func reduce(value: inout [CGRect], nextValue: () -> [CGRect]) {
+        value.append(contentsOf: nextValue())
+    }
+}
+
+public extension View {
+    /// Give a nested slider, text field or horizontal list ownership of its drags.
+    func hanlinPanelDragControl() -> some View {
+        background {
+            GeometryReader { proxy in
+                Color.clear.preference(key: PanelControlFrames.self,
+                    value: [proxy.frame(in: .named(PanelCoordinateSpace.content))])
+            }
+            .allowsHitTesting(false)
+        }
+    }
+}
+
 /// Reference shell with caller-supplied, live content. This view owns no draft,
 /// model, attachment or action state.
 @MainActor
@@ -369,7 +411,20 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         let maximum: CGFloat
         let returning: Bool
     }
-    @State private var swipeOffset: CGFloat = 0
+    @State private var controlFrames: [CGRect] = []
+    private struct PanelDrag {
+        let id = UUID()
+        let route: HanlinMorphPageID<Page>
+        let intent: HanlinMorphGeometry.PanelIntent?
+        let initialX: CGFloat
+        var offset: CGFloat = 0
+    }
+    @GestureState private var panelGestureActive = false
+    @State private var panelDrag: PanelDrag?
+    private var swipeOffset: CGFloat {
+        guard let drag = panelDrag, drag.route == pageID, !reduceMotion else { return 0 }
+        return drag.offset
+    }
     @State private var measuredToolbarHeight: CGFloat = 44
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -465,9 +520,13 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             let geometry = drawerGeometry(at: progress)
             let totalHeight = geometry.map { $0.height + $0.gap + composerRowHeight }
             return ZStack(alignment: .top) {
+                // With no tray the foreground has its own intrinsic height.
+                // Switching to a fixed row-sized frame on the first close
+                // sample repositions the outgoing page behind the launcher.
+                // Only a real tray needs the shared, explicit layer bounds.
                 HanlinOrganizerDockLayers(
-                    panelHeight: totalHeight ?? (renderedIsExpanded ? nil : composerRowHeight),
-                    composerHeight: totalHeight ?? (renderedIsExpanded ? nil : composerRowHeight)
+                    panelHeight: totalHeight,
+                    composerHeight: totalHeight
                 ) {
                     if let geometry { rearDrawerMaterial(geometry) }
                 } composer: {
@@ -482,6 +541,12 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .padding(.horizontal, HanlinMorphStyle.horizontalInset)
         .padding(.top, HanlinMorphStyle.topInset * spacingScale)
         .padding(.bottom, HanlinMorphStyle.bottomInset * spacingScale)
+        #if targetEnvironment(simulator)
+        .onReceive(NotificationCenter.default.publisher(for: Notification.Name("HanlinLabMorphQA"))) { _ in
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains("-LabMorphFixture") || (arguments.contains("-LabPanelOpen5913") && !renderedIsExpanded) { toggleLauncher() }
+        }
+        #endif
         .onChange(of: renderedActivePage) { _, page in
             if page != activeDrawerPage && drawerDrag == nil && !drawerSettling {
                 drawerProgress = 0
@@ -489,6 +554,16 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         }
         .onChange(of: renderedIsExpanded) { _, expanded in
             if !expanded && drawerDrag == nil && !drawerSettling { drawerProgress = 0 }
+        }
+        .onChange(of: panelGestureActive) { _, active in
+            // Keep the initial route and axis alive until onEnded runs. If UIKit
+            // cancels, restore just this drag on the next main-actor turn.
+            guard !active, let id = panelDrag?.id else { return }
+            Task { @MainActor in
+                await Task.yield()
+                guard !panelGestureActive, panelDrag?.id == id else { return }
+                resetPanelDrag()
+            }
         }
         .onChange(of: drawerGestureActive) { _, active in
             // GestureState may reset just before onEnded. Defer cancellation
@@ -506,35 +581,100 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private func foregroundGlass(geometry: HanlinDrawerMorphGeometry?, progress: CGFloat) -> some View {
-        GlassEffectContainer(spacing: geometry?.foregroundMergeDistance ?? HanlinMorphStyle.glassMergeDistance) {
-            VStack(spacing: 0) {
-                if let geometry {
-                    // This effect keeps the native panel's glass identity
-                    // throughout the entire pull. It travels toward the
-                    // plus in the ORIGINAL glass container.
-                    nativeDrawerMaterial(geometry)
-                        .padding(.bottom, geometry.gap)
-                } else if renderedIsExpanded {
-                    panel
-                        .padding(.bottom, HanlinMorphStyle.panelInputSpacing)
-                        .transition(.asymmetric(
-                            insertion: .opacity.combined(with: .move(edge: .bottom)),
-                            removal: .opacity.combined(with: .scale(scale: 0.94, anchor: .bottom))
-                        ))
-                }
-                composerRow(progress: progress)
+        let useDrawer = geometry != nil && (progress > 0 || activeRoute || drawerDrag != nil || drawerSettling)
+        // The page owns the dock's intrinsic height. Its clip ends at the top
+        // of the input slot, outside all matched-geometry transformations.
+        return VStack(spacing: geometry?.gap ?? 0) {
+            if !useDrawer { anchoredPanel }
+            if let geometry, useDrawer {
+                Color.clear.frame(height: geometry.height).allowsHitTesting(false).accessibilityHidden(true)
             }
-            .overlay {
-                // This is an overlay, not another layout participant: the
-                // original input and plus keep their size and hit targets.
-                if let sendOverlay { sendOverlay }
+            Color.clear
+                .frame(height: (useDrawer ? 0 : (geometry?.height ?? 0)) + composerRowHeight)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+        .background {
+            // Only materials participate in the glass merge. Keep the editor,
+            // button and panel surface together in the original container.
+            GlassEffectContainer(spacing: geometry?.foregroundMergeDistance ?? HanlinMorphStyle.glassMergeDistance) {
+                VStack(spacing: geometry?.gap ?? 0) {
+                    if let geometry, useDrawer {
+                        nativeDrawerMaterial(geometry)
+                    } else {
+                        panelSurface
+                            .padding(.top, geometry?.height ?? 0)
+                    }
+                    composerRow(progress: progress)
+                        .environment(\.hanlinPanelShowsPlaceholder, renderedIsExpanded)
+                }
             }
         }
-        // The glass container composites its surfaces together. Keep the button
-        // above that composite, aligned with the material slot in the bottom row.
+        .overlay {
+            if let sendOverlay { sendOverlay }
+        }
         .overlay(alignment: .bottomLeading) {
             composerLauncher(progress: progress)
         }
+    }
+
+    private var anchoredPanel: some View {
+        let open = renderedIsExpanded
+        return VStack(spacing: 0) {
+            if open {
+                panel
+                    .transition(.asymmetric(
+                        insertion: .opacity.combined(with: .move(edge: .bottom)),
+                        removal: .opacity.combined(with: .scale(scale: 0.94, anchor: .bottom))
+                    ))
+            }
+        }
+        .frame(maxWidth: .infinity)
+        // This is the first child of the dock VStack. Its bottom is the
+        // editor's top, even while the input height or keyboard changes.
+        // Clip the transitioning page in that slot before adding the material.
+        // Only the glass can extend past the slot and merge with the launcher.
+        .clipped()
+        // Match the moving horizontal edges without resizing the page or
+        // its controls. The vertical boundary remains the fixed input slot.
+        .mask { Rectangle().padding(panelSideInsets) }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.16)) { content in
+            content.opacity(open ? 1 : 0)
+        }
+        .allowsHitTesting(open)
+        .accessibilityHidden(!open)
+    }
+
+    private var collapsedPanelInset: CGFloat { min(12, inputHeight * 0.25) }
+
+    private var panelSideInsets: EdgeInsets {
+        let open = renderedIsExpanded
+        return EdgeInsets(
+            top: 0,
+            leading: open ? 0 : HanlinMorphStyle.launcherSize + HanlinMorphStyle.launcherInputSpacing + collapsedPanelInset,
+            bottom: 0,
+            trailing: open ? HanlinMorphGeometry.panelTrailingInset : collapsedPanelInset
+        )
+    }
+
+    private var panelSurface: some View {
+        let open = renderedIsExpanded
+        let inset = collapsedPanelInset
+        let extra = open ? HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight)
+                         : max(0, inputHeight - 2 * inset)
+        let gap = open ? HanlinMorphStyle.panelInputSpacing : 0
+        let top = open ? 0 : inset
+        return Color.clear
+            .glassEffect(!open && sendMaterial != nil ? .identity : .regular,
+                         in: HanlinPanelMaterialShape(extensionHeight: open ? extra : 0,
+                                                      rightToLeft: layoutDirection == .rightToLeft))
+            .glassEffectID("composer-panel", in: glassNamespace)
+            .glassEffectTransition(.matchedGeometry)
+            .padding(.top, top)
+            .padding(.bottom, gap - extra - top)
+            .padding(panelSideInsets)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     private var composerRowHeight: CGFloat { max(HanlinMorphStyle.launcherSize, inputHeight) }
@@ -558,6 +698,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous)
             .strokeBorder(blue.opacity(0.26), lineWidth: 0.7)
             .mask { Rectangle().padding(.bottom, max(0, g.nativeExtension - (g.nativeOwnsSurface ? 0 : 5))) }
+            .opacity(1 - g.foregroundMergeDistance / HanlinMorphStyle.glassMergeDistance * (g.nativeOwnsSurface ? 1 : 0))
     }
 
     private func rearDrawerMaterial(_ g: HanlinDrawerMorphGeometry) -> some View {
@@ -586,7 +727,8 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             .frame(maxWidth: .infinity)
             .frame(height: g.height + g.nativeExtension)
             .glassEffect(g.nativeOwnsSurface ? .regular : .identity,
-                in: RoundedRectangle(cornerRadius: g.cornerRadius, style: .continuous))
+                in: HanlinPanelMaterialShape(extensionHeight: g.nativeExtension, radius: g.cornerRadius,
+                                             rightToLeft: layoutDirection == .rightToLeft))
             .glassEffectID("composer-panel", in: glassNamespace)
             .overlay {
                 if g.nativeOwnsSurface { drawerOutline(g) }
@@ -643,6 +785,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             .accessibilityHidden(viewport <= 4)
         }
         .padding(g.contentInset)
+        .coordinateSpace(name: PanelCoordinateSpace.content)
+        .onPreferenceChange(PanelControlFrames.self) { [$controlFrames] frames in $controlFrames.wrappedValue = frames }
+        .simultaneousGesture(panelGesture(headerHeight: 0), isEnabled: activeRoute && !drawerSettling)
         .frame(height: g.height, alignment: .top)
         .frame(maxWidth: .infinity)
         // Content stops above the foreground. The material underneath
@@ -653,20 +798,18 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .padding(.trailing, g.trailingInset)
     }
 
+    private func returnFromDrawer() {
+        withAnimation(reduceMotion ? nil : .smooth(duration: 0.30)) {
+            activePage = nil
+            isExpanded = true
+            drawerProgress = 0
+        }
+        onOpen()
+    }
+
     private func drawerToolbar(_ drawer: HanlinOrganizerDrawer) -> some View {
         HStack(spacing: 10) {
-            Button {
-                // The attached-files route is a detail page of the SAME
-                // action center. Back returns to its ordinary native home;
-                // it must neither close the composer nor reopen the drawer.
-                withAnimation(reduceMotion ? nil : .smooth(duration: 0.30)) {
-                    activePage = nil
-                    isExpanded = true
-                    drawerProgress = 0
-                    swipeOffset = 0
-                }
-                onOpen()
-            } label: {
+            Button(action: returnFromDrawer) {
                 Image(systemName: "chevron.backward")
                     .font(HanlinTypography.subheadline.weight(.semibold))
                     .frame(width: HanlinControlMetrics.minimumHitTarget, height: HanlinControlMetrics.minimumHitTarget)
@@ -822,7 +965,6 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             drawerProgress = open ? 1 : 0
             isExpanded = open
             activePage = open ? page : nil
-            swipeOffset = 0
         } completion: {
             drawerSettling = false
             if !open && lastDrawerMeasurement > 0 {
@@ -854,12 +996,17 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private func composerRow(progress: CGFloat) -> some View {
-        HStack(alignment: .bottom, spacing: HanlinMorphStyle.launcherInputSpacing) {
+        // Native glass owns the entire joined contour. Fade independent
+        // outlines before they can draw through an adjacent glass surface.
+        let outline = presentsDrawer
+            ? 1 - HanlinDrawerMorphGeometry.smooth((progress - 0.28) / 0.72)
+            : (renderedIsExpanded ? CGFloat.zero : 1)
+        return HStack(alignment: .bottom, spacing: HanlinMorphStyle.launcherInputSpacing) {
             Circle().fill(.clear)
                 .frame(width: HanlinMorphStyle.launcherSize, height: HanlinMorphStyle.launcherSize)
                 .glassEffect(.regular, in: Circle())
                 .glassEffectID("composer-launcher", in: glassNamespace)
-                .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8) }
+                .overlay { Circle().strokeBorder(blue.opacity(0.30), lineWidth: 0.8).opacity(outline) }
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
 
@@ -887,19 +1034,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
                     if sendMaterial == nil {
                     RoundedRectangle(cornerRadius: HanlinMorphStyle.inputCornerRadius, style: .continuous)
                         .strokeBorder(blue.opacity(0.30), lineWidth: 0.8)
-                        // An overlapping material must not draw a second
-                        // border through the editor's text and controls.
-                        .mask {
-                            ZStack(alignment: .trailing) {
-                                Rectangle().padding(.top,
-                                    max(0, panelGlassExtension - HanlinMorphStyle.panelInputSpacing)
-                                    * (presentsDrawer ? HanlinDrawerMorphGeometry.clamp(progress) : (renderedIsExpanded ? 1 : 0)))
-                                // Preserve the exposed rounded shoulder on
-                                // the send side rather than masking the
-                                // entire upper edge into one vertical wall.
-                                Rectangle().frame(width: HanlinMorphGeometry.panelTrailingInset)
-                            }
-                        }
+                        .opacity(outline)
                         .allowsHitTesting(false)
                     }
                 }
@@ -921,13 +1056,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         let opening = !renderedIsExpanded
         withAnimation(reduceMotion ? nil : .spring(response: 0.48, dampingFraction: 0.79)) {
             isExpanded = opening
-            if !opening { activePage = nil; swipeOffset = 0 }
+            if !opening { activePage = nil }
         }
         if opening { onOpen() }
-    }
-
-    private var panelGlassExtension: CGFloat {
-        HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight)
     }
 
     private var spacingScale: CGFloat {
@@ -937,8 +1068,9 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
     }
 
     private var panel: some View {
-        let recovered = (1 - spacingScale) * (HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
-            + HanlinMorphStyle.panelContentSpacing + HanlinMorphStyle.panelInset * 2)
+        let recovered = HanlinMorphStyle.panelInset + HanlinMorphStyle.panelInputSpacing
+            + (1 - spacingScale) * (HanlinMorphStyle.topInset + HanlinMorphStyle.bottomInset
+                + HanlinMorphStyle.panelContentSpacing + HanlinMorphStyle.panelInset)
         let normalBudget = HanlinMorphGeometry.pageBudget(
             availableHeight: availableHeight + recovered, accessoryHeight: accessoryHeight,
             inputHeight: inputHeight, toolbarHeight: measuredToolbarHeight
@@ -970,33 +1102,14 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             }
             .environment(\.hanlinPinnedCapabilityConfirmation, capabilityConfirmation != nil)
             .id(capabilityConfirmation?.id)
-            .overlay(alignment: .leading) {
-                if renderedActivePage != nil {
-                    Color.clear.frame(width: 24).contentShape(Rectangle())
-                        .highPriorityGesture(edgeBackGesture)
-                        .accessibilityHidden(true)
-                }
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, HanlinMorphStyle.panelInset)
-        .padding(.vertical, HanlinMorphStyle.panelInset * spacingScale)
-        // Only the existing native material reaches down to the original
-        // bottom-aligned plus. Content stays above the editor and keeps its
-        // measured page budget. No fourth glass surface or enlarged merge
-        // radius is introduced, and the launcher does not move.
-        .padding(.bottom, panelGlassExtension)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.panelCornerRadius, style: .continuous))
-        .glassEffectID("composer-panel", in: glassNamespace)
-        .glassEffectTransition(.matchedGeometry)
-        .overlay {
-            RoundedRectangle(cornerRadius: HanlinMorphStyle.panelCornerRadius, style: .continuous)
-                .strokeBorder(blue.opacity(0.26), lineWidth: 0.7)
-                .mask { Rectangle().padding(.bottom, panelGlassExtension) }
-                .allowsHitTesting(false)
-        }
-        .padding(.bottom, -panelGlassExtension)
-        .padding(.trailing, HanlinMorphGeometry.panelTrailingInset)
+        .padding(.top, HanlinMorphStyle.panelInset * spacingScale)
+        .contentShape(Rectangle())
+        .coordinateSpace(name: PanelCoordinateSpace.content)
+        .onPreferenceChange(PanelControlFrames.self) { [$controlFrames] frames in $controlFrames.wrappedValue = frames }
+        .simultaneousGesture(panelGesture(headerHeight: measuredToolbarHeight + HanlinMorphStyle.panelInset * spacingScale))
         // Keep the panel addressable without replacing the native toolbar and
         // page controls' own identifiers in the accessibility hierarchy.
         .accessibilityElement(children: .contain)
@@ -1028,13 +1141,7 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
             if let capabilityConfirmation {
                 capabilityConfirmation
             }
-            Button {
-                withAnimation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86)) {
-                    isExpanded = false
-                    activePage = nil
-                    swipeOffset = 0
-                }
-            } label: {
+            Button(action: closePanel) {
                 Image(systemName: "chevron.down").font(HanlinTypography.subheadline.weight(.medium))
                     .frame(width: HanlinControlMetrics.minimumHitTarget,
                            height: HanlinControlMetrics.minimumHitTarget)
@@ -1059,31 +1166,110 @@ public struct HanlinMorphComposer<Page: Hashable, Home: View, Detail: View, Inpu
         .transaction { $0.animation = nil }
     }
 
-    private func goBack() {
-        swipeOffset = 0
-        activePage = nil
+    private func closePanel() {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.86)) {
+            isExpanded = false
+            activePage = nil
+        }
     }
 
-    private var edgeBackGesture: some Gesture {
-        DragGesture(minimumDistance: 10, coordinateSpace: .local)
+    private func goBack() {
+        if activeRoute { returnFromDrawer() }
+        else { activePage = nil }
+    }
+
+    private func resetPanelDrag() {
+        withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.84)) {
+            panelDrag = nil
+        }
+    }
+
+    // The organizer's original pull recognizer owns vertical motion on that route.
+    // Observe the regular panel alongside its scroll views, without an edge overlay.
+    private func panelGesture(headerHeight: CGFloat) -> some Gesture {
+        DragGesture(minimumDistance: 12, coordinateSpace: .local)
+            .updating($panelGestureActive) { _, active, _ in active = true }
             .onChanged { value in
-                let dx = layoutDirection == .rightToLeft
-                    ? value.translation.width : -value.translation.width
-                if dx < 0 && abs(dx) > abs(value.translation.height) * 1.2 {
-                    let offset = max(-180, dx)
-                    swipeOffset = layoutDirection == .rightToLeft ? offset : -offset
+                if panelDrag == nil {
+                    // Capture ownership once. A carousel moving under the finger
+                    // must not turn a scroll into navigation midway through.
+                    let reserved = controlFrames.contains { $0.contains(value.startLocation) }
+                    let intent = reserved ? nil : HanlinMorphGeometry.panelIntent(translation: value.translation,
+                        fromHeader: headerHeight > 0 && value.startLocation.y <= headerHeight,
+                        hasParent: renderedActivePage != nil, layoutDirection: layoutDirection, committing: false)
+                    panelDrag = PanelDrag(route: pageID, intent: intent, initialX: value.translation.width)
                 }
+                guard panelDrag?.route == pageID, panelDrag?.intent == .back else { return }
+                // SwiftUI mirrors offset(x:) in RTL, while DragGesture gives
+                // the physical delta. Compensate once, at the rendering edge.
+                panelDrag?.offset = layoutDirection == .rightToLeft ? -value.translation.width : value.translation.width
             }
             .onEnded { value in
-                if HanlinMorphGeometry.isBackSwipe(horizontal: value.translation.width,
-                    vertical: value.translation.height, layoutDirection: layoutDirection) {
-                    goBack()
-                } else {
-                    withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.84)) {
-                        swipeOffset = 0
-                    }
+                guard isEnabled, isExpanded, activePage == renderedActivePage,
+                      let drag = panelDrag, drag.route == pageID, let intent = drag.intent,
+                      intent != .back || drag.initialX * value.translation.width > 0,
+                      HanlinMorphGeometry.panelIntent(translation: value.translation,
+                        fromHeader: headerHeight > 0 && value.startLocation.y <= headerHeight,
+                        hasParent: renderedActivePage != nil, layoutDirection: layoutDirection,
+                        committing: true) == intent else {
+                    resetPanelDrag()
+                    return
+                }
+                panelDrag = nil
+                switch intent {
+                case .close: closePanel()
+                case .back: goBack()
                 }
             }
+    }
+}
+
+/// The page ends above the editor. Only its launcher-side shoulder descends
+/// to meet the circle. Extending the entire width erases the opposite waist.
+private struct HanlinPanelMaterialShape: Shape {
+    var extensionHeight: CGFloat
+    var radius: CGFloat = HanlinMorphStyle.panelCornerRadius
+    // Glass material can consume the path outside SwiftUI's mirroring pass.
+    // Reflect it once in local coordinates for both hosts.
+    let rightToLeft: Bool
+    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+    var animatableData: AnimatablePair<CGFloat, CGFloat> {
+        get { AnimatablePair(extensionHeight, radius) }
+        set { extensionHeight = newValue.first; radius = newValue.second }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let extra = min(max(0, extensionHeight), max(0, rect.height - 2 * radius))
+        let r = min(max(0, radius), rect.height / 2, rect.width / 4)
+        let left = rect.minX, right = rect.maxX, top = rect.minY
+        let clearance = HanlinMorphGeometry.launcherShoulderClearance(extensionHeight: extra)
+        // The circular launcher needs tighter contact at the three-way join
+        // than the wide editor. Keep the center underneath its upper edge.
+        let bottom = rect.maxY - max(clearance, extra - HanlinMorphStyle.panelInputSpacing + 5)
+        let shoulder = rect.maxY - clearance
+        let reach = max(2 * r, rect.width - 3 * r)
+        let bend = min(r, (shoulder - bottom) / 2)
+        var path = Path()
+        path.move(to: CGPoint(x: left + r, y: top))
+        path.addArc(tangent1End: CGPoint(x: right, y: top),
+                    tangent2End: CGPoint(x: right, y: bottom), radius: r)
+        path.addArc(tangent1End: CGPoint(x: right, y: bottom),
+                    tangent2End: CGPoint(x: left, y: bottom), radius: r)
+        if bend > 0 {
+            let x = left + reach
+            path.addArc(tangent1End: CGPoint(x: x, y: bottom),
+                        tangent2End: CGPoint(x: x, y: shoulder), radius: bend)
+            path.addArc(tangent1End: CGPoint(x: x, y: shoulder),
+                        tangent2End: CGPoint(x: left, y: shoulder), radius: bend)
+        }
+        path.addArc(tangent1End: CGPoint(x: left, y: shoulder),
+                    tangent2End: CGPoint(x: left, y: top), radius: r)
+        path.addArc(tangent1End: CGPoint(x: left, y: top),
+                    tangent2End: CGPoint(x: right, y: top), radius: r)
+        path.closeSubpath()
+        guard rightToLeft else { return path }
+        return path.applying(CGAffineTransform(a: -1, b: 0, c: 0, d: 1,
+                                               tx: rect.minX + rect.maxX, ty: 0))
     }
 }
 
@@ -1151,7 +1337,7 @@ private struct HanlinMorphMeasuredPages<ID: Hashable, Content: View>: View {
                     child
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.vertical, 2)
+                        .padding(.top, 2)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { value in
                             guard value.isFinite, value > 1 else { return }
                             if abs(value - (measuredHeights[id] ?? 0)) > 0.5 {

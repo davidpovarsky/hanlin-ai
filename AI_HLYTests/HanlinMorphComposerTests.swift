@@ -100,22 +100,15 @@ struct HanlinMorphComposerTests {
         #expect(HanlinMorphGeometry.editorBudget(availableHeight: 100, accessoryHeight: 100, inputHeight: 300, editorHeight: 200, toolbarHeight: 60, isExpanded: true) == 0)
     }
 
-    @Test("Panel material reaches the bottom launcher before native glass blending")
+    @Test("Panel glass reaches the launcher while the content remains above the editor")
     func originalLauncherConnection() {
-        // Keep the real minimum chrome and grown-editor matrix. A gap below
-        // the merge distance can still enclose a void among three rounded
-        // surfaces, so their material bounds must meet before native blending.
+        #expect(HanlinMorphStyle.panelInputSpacing == 13)
+        #expect(HanlinMorphStyle.glassMergeDistance == 32)
+        #expect(HanlinMorphGeometry.panelTrailingInset == 0)
         for inputHeight in [CGFloat(52), 70, 102, 150, 240, 500, 900] {
-            let extensionHeight = HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight)
-            let panelContentBottom: CGFloat = 300
-            let launcherTop = panelContentBottom + 13 + max(0, inputHeight - 52)
-            let materialBottom = panelContentBottom + extensionHeight
-            #expect(launcherTop - materialBottom == 0)
-            #expect(launcherTop - materialBottom < HanlinMorphStyle.glassMergeDistance)
-            #expect(HanlinMorphGeometry.launcherPanelGap(inputHeight: inputHeight) == 0)
+            #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: inputHeight) == 13 + inputHeight - 52)
+            #expect(HanlinMorphGeometry.launcherPanelGap(inputHeight: inputHeight) == 2)
         }
-        #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: 52) == 13)
-        #expect(HanlinMorphGeometry.panelGlassExtension(inputHeight: 102) == 63)
         #expect(HanlinMorphStyle.launcherInputSpacing < HanlinMorphStyle.glassMergeDistance)
         #expect(HanlinMorphStyle.panelInputSpacing < HanlinMorphStyle.glassMergeDistance)
     }
@@ -144,6 +137,41 @@ struct HanlinMorphComposerTests {
             if accessory > 1 { #expect(page == 80) }
             #expect(external + 52 + 44 + 85 + page <= available)
         }
+    }
+
+    @Test("Only a deliberate downward drag from the header closes the action center")
+    func panelDismissal() {
+        func result(_ x: CGFloat, _ y: CGFloat, header: Bool = true) -> HanlinMorphGeometry.PanelIntent? {
+            HanlinMorphGeometry.panelIntent(translation: .init(width: x, height: y), fromHeader: header,
+                hasParent: false, layoutDirection: .rightToLeft, committing: true)
+        }
+        #expect(result(10, 80) == .close)
+        #expect(result(0, 100, header: false) == nil)
+        #expect(result(0, 54) == nil)
+        #expect(result(0, -100) == nil)
+        #expect(result(80, 90) == nil)
+        #expect(result(.nan, 80) == nil)
+        #expect(result(0, .infinity) == nil)
+    }
+
+    @Test("Back swipes require a parent route and cannot begin as vertical scrolling",
+          arguments: [LayoutDirection.leftToRight, .rightToLeft])
+    func panelNavigation(_ direction: LayoutDirection) {
+        let sign: CGFloat = direction == .rightToLeft ? -1 : 1
+        func intent(_ x: CGFloat, _ y: CGFloat, parent: Bool = true,
+                    release: Bool = true) -> HanlinMorphGeometry.PanelIntent? {
+            HanlinMorphGeometry.panelIntent(translation: .init(width: sign * x, height: y), fromHeader: false,
+                hasParent: parent, layoutDirection: direction, committing: release)
+        }
+        #expect(intent(15, 1, release: false) == .back)
+        #expect(intent(10, 25, release: false) == nil)
+        #expect(intent(70, 8) == .back)
+        #expect(intent(70, 8, parent: false) == nil)
+        #expect(intent(-80, 1) == .back)
+        #expect(intent(-65, 1) == nil)
+        #expect(intent(-80, 1, parent: false) == nil)
+        #expect(intent(25, 1) == nil)
+        #expect(intent(85, 95) == nil)
     }
 
     @Test("The source back gesture requires a predominantly horizontal leftward drag")
@@ -231,7 +259,7 @@ struct HanlinMorphComposerTests {
 
     @Test("Expanded editor stays within the keyboard-adjusted remaining budget")
     func expandedEditorFitsRemainingViewport() {
-        #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: 900, editorBudget: 650) == 630)
+        #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: 900, editorBudget: 650) == 650)
         #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: 400, editorBudget: 169) == 169)
         #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: 200, editorBudget: 50) == 50)
         #expect(HanlinMorphGeometry.expandedEditorHeight(availableHeight: 0, editorBudget: 0) == 0)
