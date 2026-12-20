@@ -1803,7 +1803,14 @@ struct ChatViewBottom: View {
 
     private func nativeComposerEditor(editorMinimum: CGFloat, editorMaximum: CGFloat,
                                       diagnosticLayout: [String: Double]?) -> NativeMultilineTextEditor {
-        let pasteData: ((Data, String) -> Void)? = TemporaryRecord ? pasteDocumentData : nil
+        let pasteData: ((Data, String) -> Void)?
+        if TemporaryRecord {
+            pasteData = { (data: Data, suffix: String) -> Void in
+                self.pasteDocumentData(data, suffix)
+            }
+        } else {
+            pasteData = nil
+        }
         return NativeMultilineTextEditor(
             text: $message,
             textHeight: $textEditorHeight,
