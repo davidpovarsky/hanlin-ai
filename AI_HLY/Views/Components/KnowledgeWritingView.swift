@@ -107,13 +107,18 @@ struct KnowledgeWritingView: View {
                 }
             
             // MARK: — 按钮区（叠加在编辑区上方）
-            VStack {
+            VStack(spacing: 10) {
                 if isEditMode {
                     buttonActions()
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .padding(12)
+                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.75)
+                        )
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
                 } else {
-                    VStack(spacing: 12) {
-                        // 向量化构建按钮
+                    VStack(spacing: 10) {
                         Button(action: startEmbedding) {
                             Group {
                                 if isEmbedding {
@@ -121,59 +126,53 @@ struct KnowledgeWritingView: View {
                                 } else if knowledgeRecord.isEmbedding || embeddingCompleted {
                                     Label(String(localized: "已成功构建向量", bundle: HanlinLocalization.bundle), systemImage: "checkmark.circle.fill")
                                 } else {
-                                    Label(String(localized: "构建以允许聊天召回", bundle: HanlinLocalization.bundle), systemImage: "compass.drawing")
+                                    Label(String(localized: "构建以允许聊天召回", bundle: HanlinLocalization.bundle), systemImage: "sparkles")
                                 }
                             }
+                            .font(HanlinTypography.subheadline.weight(.semibold))
                             .frame(maxWidth: .infinity)
-                            .frame(height: 44)
-                            .foregroundColor((knowledgeRecord.isEmbedding || embeddingCompleted) ? .hanlinHLGreen : .hanlinHLBluefont)
+                            .frame(height: 36)
                         }
-                        .buttonStyle(.plain)
-                        .background((knowledgeRecord.isEmbedding || embeddingCompleted)
-                                    ? Color.hanlinHLGreen.opacity(0.1)
-                                    : Color.hanlinHLBluefont.opacity(0.1))
-                        .cornerRadius(20)
+                        .buttonStyle(.borderedProminent)
+                        .buttonBorderShape(.capsule)
+                        .tint((knowledgeRecord.isEmbedding || embeddingCompleted) ? .hanlinHLGreen : .hanlinHLBlue)
                         .disabled(isEmbedding || knowledgeRecord.isEmbedding)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
                         
-                        // 嵌入模型滑动选择
-                        ScrollViewReader { proxy in
-                            ScrollView(.horizontal, showsIndicators: false) {
-                                HStack(spacing: 10) {
-                                    ForEach(visibleEmbeddingModels) { model in
-                                        Button {
-                                            isSelect.toggle()
-                                            selectedEmbeddingModel = model
-                                            withAnimation(.spring(response: 0.5, dampingFraction: 0.75)) {
-                                                proxy.scrollTo(model.id, anchor: .center)
+                        if !visibleEmbeddingModels.isEmpty {
+                            ScrollViewReader { proxy in
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 8) {
+                                        ForEach(visibleEmbeddingModels) { model in
+                                            Button {
+                                                isSelect.toggle()
+                                                selectedEmbeddingModel = model
+                                                withAnimation(.spring(response: 0.4, dampingFraction: 0.78)) {
+                                                    proxy.scrollTo(model.id, anchor: .center)
+                                                }
+                                            } label: {
+                                                embeddingModelButton(for: model,
+                                                                     isSelected: selectedEmbeddingModel?.id == model.id)
                                             }
-                                        } label: {
-                                            embeddingModelButton(for: model,
-                                                                 isSelected: selectedEmbeddingModel?.id == model.id)
+                                            .buttonStyle(.plain)
+                                            .hanlinFeedback(.selection, trigger: isSelect)
                                         }
-                                        .hanlinFeedback(.selection, trigger: isSelect)
                                     }
+                                    .padding(.horizontal, 2)
                                 }
+                                .transition(.opacity.combined(with: .move(edge: .bottom)))
                             }
-                            .cornerRadius(20)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
                         }
                     }
                 }
             }
-            .padding(12)
-            .background(
-                GlassView(style: .systemThinMaterial)
-                    .clipShape(RoundedRectangle(cornerRadius: 26))
-                    .shadow(color: .hanlinHLBlue, radius: 1)
-            )
-            .padding(.horizontal, 12)
-            .padding(.bottom, 6)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 10)
             .offset(y: (isViewLoaded || !isEditMode) ? 0 : 60)
             .opacity((isViewLoaded || !isEditMode) ? 1 : 0)
-            .animation(.spring(response: 0.5, dampingFraction: 0.7), value: showPhotoSourceOptions)
-            .animation(.spring(response: 0.5, dampingFraction: 0.7), value: showWebInput)
-            .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isViewLoaded || !isEditMode)
+            .animation(.spring(response: 0.45, dampingFraction: 0.78), value: showPhotoSourceOptions)
+            .animation(.spring(response: 0.45, dampingFraction: 0.78), value: showWebInput)
+            .animation(.spring(response: 0.45, dampingFraction: 0.78), value: isViewLoaded || !isEditMode)
         }
         .toolbar(.hidden, for: .tabBar)
         // MARK: — 生命周期 & 导航
@@ -255,8 +254,8 @@ struct KnowledgeWritingView: View {
                     .opacity(isEditingTitle ? 1 : 0)
                 }
             }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(isEditMode ? String(localized: "保存", bundle: HanlinLocalization.bundle) : String(localized: "编辑", bundle: HanlinLocalization.bundle)) {
                     if isEditMode {
                         cancelPendingDraftSave()
                         guard saveVisibleDraft() else { return }
@@ -265,9 +264,6 @@ struct KnowledgeWritingView: View {
                         isEditMode.toggle()
                         isViewLoaded = isEditMode
                     }
-                } label: {
-                    Text(isEditMode ? String(localized: "保存", bundle: HanlinLocalization.bundle) : String(localized: "编辑", bundle: HanlinLocalization.bundle))
-                        .foregroundColor(.hanlinHLBluefont)
                 }
             }
         }

@@ -1,11 +1,5 @@
 import HanlinLocalization
-//
-//  KnowledgeListView.swift
-//  AI_Hanlin
-//
-//  Created by 哆啦好多梦 on 28/3/25.
-//
-
+import HanlinPresentationKit
 import SwiftUI
 import SwiftData
 
@@ -18,96 +12,100 @@ struct KnowledgeListView: View {
     @State private var searchText: String = ""
     @State private var recordTemp: [KnowledgeRecords] = []
     @State private var loadHistoryMessages: Bool = false
-    @State private var navigationPath: [KnowledgeRecords] = []
+    @State private var createdRecord: KnowledgeRecords? = nil
     
     @State private var showIconSheet: Bool = false
     @State private var editingRecord: KnowledgeRecords? = nil
-    @State private var editingIcon: String = "document.circle"
+    @State private var editingIcon: String = "doc.text.fill"
     @State private var editingColor: Color = .hanlinHLBlue
     @State private var editingTitle: String = "Title"
     
-    @State private var searchTask: Task<Void, Never>? = nil
-    @ScaledMetric(relativeTo: .body) var size_48: CGFloat = 48
-    
     var body: some View {
-        NavigationStack(path: $navigationPath) {
-            content
-                .navigationTitle(String(localized: "知识背包", bundle: HanlinLocalization.bundle))
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("hanlin-knowledge-list")
-                .safeAreaInset(edge: .bottom) {
-                    Color.clear.frame(height: 75)
-                }
-                .toolbar {
-                    if isPresentedInSheet {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button(hanlin: "Done") { dismiss() }
-                                .accessibilityIdentifier("hanlin-library-knowledge-done")
-                        }
-                    }
-                    ToolbarItem(placement: .navigationBarTrailing) {
-                        Button {
-                            addNewKnowledge()
-                        } label: {
-                            Image(systemName: "document.badge.plus")
-                        }
-                    }
-                    ToolbarItem(placement: .navigationBarLeading) {
-                        if loadHistoryMessages {
-                            HStack {
-                                ProgressView().font(HanlinTypography.caption)
-                                Text(String(localized: "正在加载...", bundle: HanlinLocalization.bundle)).font(HanlinTypography.caption)
-                            }
-                        }
-                    }
-                }
-                .onAppear {
-                    handleOnAppear()
-                    searchText = ""
-                }
-                .sheet(isPresented: $showIconSheet) {
-                    IconAndColorPicker(
-                        selectedIcon: $editingIcon,
-                        selectedColor: $editingColor,
-                        title: $editingTitle
-                    )
-                    .onDisappear {
-                        if let editingRecord = editingRecord {
-                            editingRecord.icon = editingIcon
-                            editingRecord.color = editingColor.name
-                            editingRecord.name = editingTitle
-                            do {
-                                try modelContext.save()
-                            } catch {
-                                print("Error saving icon or color: \(error.localizedDescription)")
-                            }
-                        }
-                    }
-                }
+        if isPresentedInSheet {
+            NavigationStack {
+                knowledgeContent
+            }
+        } else {
+            knowledgeContent
         }
     }
-    
-    @ViewBuilder
-    private var content: some View {
+
+    private var knowledgeContent: some View {
         List {
-            knowledgeRecordsSection
+            if !recordTemp.isEmpty {
+                Section {
+                    ForEach(recordTemp, id: \.id) { record in
+                        knowledgeRecordRow(for: record)
+                    }
+                }
+            }
         }
-        .listStyle(.plain)
+        .listStyle(.insetGrouped)
+        .hanlinReadableSettingsLayout()
+        .overlay {
+            if recordTemp.isEmpty, !loadHistoryMessages {
+                ContentUnavailableView {
+                    VStack(spacing: 12) {
+                        HanlinLivelyIconBadge(symbol: "books.vertical.fill", palette: .oceanBlue, size: 52)
+                        Text(String(localized: "知识背包", bundle: HanlinLocalization.bundle))
+                    }
+                } actions: {
+                    Button {
+                        addNewKnowledge()
+                    } label: {
+                        Label(String(localized: "新知识", bundle: HanlinLocalization.bundle), systemImage: "plus")
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+            }
+        }
         .searchable(text: $searchText, prompt: String(localized: "搜索知识文档", bundle: HanlinLocalization.bundle))
         .onChange(of: searchText) { searchRecords() }
-        .refreshable {
-            handleOnAppear()
-        }
-        .navigationDestination(for: KnowledgeRecords.self) { record in
+        .refreshable { handleOnAppear() }
+        .navigationTitle(String(localized: "知识背包", bundle: HanlinLocalization.bundle))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("hanlin-knowledge-list")
+        .navigationDestination(item: $createdRecord) { record in
             KnowledgeWritingView(knowledgeRecord: record)
         }
-    }
-    
-    // MARK: - 知识记录列表
-    private var knowledgeRecordsSection: some View {
-        Section {
-            ForEach(recordTemp, id: \.id) { record in
-                knowledgeRecordRow(for: record)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    addNewKnowledge()
+                } label: {
+                    Image(systemName: "plus")
+                        .accessibilityLabel(String(localized: "新知识", bundle: HanlinLocalization.bundle))
+                }
+            }
+            if isPresentedInSheet {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(hanlin: "Done") { dismiss() }
+                        .accessibilityIdentifier("hanlin-library-knowledge-done")
+                }
+            }
+            if loadHistoryMessages {
+                ToolbarItem(placement: .topBarLeading) {
+                    ProgressView().controlSize(.small)
+                }
+            }
+        }
+        .onAppear {
+            handleOnAppear()
+            searchText = ""
+        }
+        .sheet(isPresented: $showIconSheet) {
+            IconAndColorPicker(
+                selectedIcon: $editingIcon,
+                selectedColor: $editingColor,
+                title: $editingTitle
+            )
+            .onDisappear {
+                if let editingRecord = editingRecord {
+                    editingRecord.icon = editingIcon
+                    editingRecord.color = editingColor.name
+                    editingRecord.name = editingTitle
+                    try? modelContext.save()
+                }
             }
         }
     }
@@ -122,9 +120,7 @@ struct KnowledgeListView: View {
     private func formattedDate(_ date: Date) -> String {
         let calendar = Calendar.current
         let dateFormatter = DateFormatter()
-        
         if calendar.isDateInToday(date) {
-            // 如果是今天，显示具体时间
             dateFormatter.dateFormat = "HH:mm"
             return dateFormatter.string(from: date)
         } else if calendar.isDateInYesterday(date) {
@@ -133,49 +129,66 @@ struct KnowledgeListView: View {
                   calendar.isDate(date, inSameDayAs: twoDaysAgo) {
             return String(localized: "前天", bundle: HanlinLocalization.bundle)
         } else {
-            // 超过前天，显示“月-日”
             dateFormatter.dateFormat = "MM-dd"
             return dateFormatter.string(from: date)
         }
     }
-    
-    @ViewBuilder
-    private func backgroundView(for record: KnowledgeRecords) -> some View {
-        if record.isPinned {
-            BlurView(style: .systemUltraThinMaterial)
-                .clipShape(RoundedRectangle(cornerRadius: 20))
-                .shadow(color: Color.from(name: record.color ?? "hlBlue"), radius: 1)
-                .padding(3)
-        } else {
-            Color.clear
+
+    private func badgeSymbol(for record: KnowledgeRecords) -> String {
+        let raw = record.icon ?? ""
+        if raw.isEmpty || raw == "document.circle" || raw == "doc.circle" {
+            return "doc.text.fill"
         }
+        return raw
+    }
+
+    private func displayName(for record: KnowledgeRecords) -> String {
+        let raw = record.name
+        if raw.hasPrefix("文本知识_") || raw.hasPrefix("群聊知识_") {
+            let content = markdownToPlainText(record.content ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            if let firstLine = content.split(separator: "\n", maxSplits: 1).first {
+                let snippet = String(firstLine).trimmingCharacters(in: .whitespacesAndNewlines)
+                if !snippet.isEmpty {
+                    return String(snippet.prefix(48))
+                }
+            }
+        }
+        return raw
     }
     
     @ViewBuilder
     private func knowledgeRecordRow(for record: KnowledgeRecords) -> some View {
-        NavigationLink(destination: {
-            KnowledgeViewWrapper(KnowledgeRecord: record)
-        }) {
-            HStack {
-                Image(systemName: record.icon ?? "document.circle")
-                    .resizable()
-                    .frame(width: size_48, height: size_48)
-                    .foregroundColor(Color.from(name: record.color ?? "hlBlue"))
-                    .background(Circle().fill(Color(.clear)))
-                    .clipShape(Circle())
+        NavigationLink(destination: KnowledgeViewWrapper(KnowledgeRecord: record)) {
+            HStack(spacing: 12) {
+                ZStack(alignment: .topTrailing) {
+                    HanlinLivelyIconBadge(
+                        symbol: badgeSymbol(for: record),
+                        palette: HanlinBadgePalette.from(colorName: record.color),
+                        size: 38
+                    )
+                    if record.isPinned {
+                        Image(systemName: "pin.fill")
+                            .font(.system(size: 10, weight: .bold))
+                            .foregroundStyle(.white)
+                            .padding(3)
+                            .background(Color.hanlinHLBlue, in: Circle())
+                            .offset(x: 4, y: -4)
+                    }
+                }
                 
-                VStack(alignment: .leading) {
-                    HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
                         Text(highlightedName(for: record))
-                            .font(HanlinTypography.headline)
+                            .font(HanlinTypography.body.weight(.semibold))
                             .lineLimit(1)
                             .truncationMode(.tail)
                         
-                        Spacer()
+                        Spacer(minLength: 8)
                         
                         Text(formattedDate(record.lastEdited))
                             .font(HanlinTypography.caption)
-                            .foregroundColor(.gray)
+                            .foregroundStyle(.secondary)
                     }
                     
                     if let content = record.content, !content.isEmpty {
@@ -185,67 +198,52 @@ struct KnowledgeListView: View {
                             .replacingOccurrences(of: "\r", with: " ")
                             .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
                         
-                        let limitedContent = String(processedContent.prefix(100))
-                        
-                        Text(limitedContent)
+                        Text(String(processedContent.prefix(120)))
                             .font(HanlinTypography.caption)
+                            .foregroundStyle(.secondary)
                             .lineLimit(2)
                             .truncationMode(.tail)
-                            .foregroundColor(.gray)
                     }
                 }
             }
-            .padding(.vertical, 8)
+            .padding(.vertical, 3)
             .contextMenu {
                 Button {
-                    // 编辑图标操作
                     editingRecord = record
-                    editingIcon   = record.icon ?? "bubble.left.circle"
-                    editingColor  = Color.from(name: record.color ?? ".hlBlue")
-                    editingTitle  = record.name
+                    editingIcon = record.icon ?? "doc.text.fill"
+                    editingColor = Color.from(name: record.color ?? "hlBlue")
+                    editingTitle = record.name
                     showIconSheet = true
                 } label: {
                     Label(String(localized: "编辑图标", bundle: HanlinLocalization.bundle), systemImage: "paintbrush")
                 }
                 
-                Button {
-                    togglePin(record)
-                } label: {
+                Button { togglePin(record) } label: {
                     Label(record.isPinned ? String(localized: "取消置顶", bundle: HanlinLocalization.bundle) : String(localized: "置顶知识", bundle: HanlinLocalization.bundle), systemImage: record.isPinned ? "pin.slash" : "pin")
                 }
                 
-                Button(role: .destructive) {
-                    deleteKnowledge(record)
-                } label: {
+                Button(role: .destructive) { deleteKnowledge(record) } label: {
                     Label(String(localized: "删除知识", bundle: HanlinLocalization.bundle), systemImage: "trash")
                 }
             }
         }
-        .padding(.horizontal)
-        .padding(.vertical, 5)
-        .listRowInsets(EdgeInsets())
-        .listRowBackground(backgroundView(for: record))
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button(role: .destructive) {
-                deleteKnowledge(record)
-            } label: {
+            Button(role: .destructive) { deleteKnowledge(record) } label: {
                 Label(String(localized: "删除知识", bundle: HanlinLocalization.bundle), systemImage: "trash")
             }
             .tint(.hanlinHLRed)
         }
         .swipeActions(edge: .leading, allowsFullSwipe: true) {
-            Button {
-                togglePin(record)
-            } label: {
+            Button { togglePin(record) } label: {
                 Label(record.isPinned ? String(localized: "取消置顶", bundle: HanlinLocalization.bundle) : String(localized: "置顶知识", bundle: HanlinLocalization.bundle), systemImage: record.isPinned ? "pin.slash" : "pin")
             }
             .tint(.hanlinHLBlue)
             
             Button {
                 editingRecord = record
-                editingIcon = record.icon ?? "bubble.left.circle"
+                editingIcon = record.icon ?? "doc.text.fill"
                 editingColor = Color.from(name: record.color ?? "hlBlue")
-                editingTitle  = record.name
+                editingTitle = record.name
                 showIconSheet = true
             } label: {
                 Label(String(localized: "编辑图标", bundle: HanlinLocalization.bundle), systemImage: "paintbrush")
@@ -254,7 +252,6 @@ struct KnowledgeListView: View {
         }
     }
     
-    // MARK: - 数据加载与搜索
     private func handleOnAppear() {
         loadHistoryMessages = true
         Task {
@@ -275,35 +272,32 @@ struct KnowledgeListView: View {
     
     private func searchRecords() {
         if searchText.isEmpty {
-            recordTemp = knowledgeRecords.sorted { $0.lastEdited > $1.lastEdited }
+            recordTemp = sortKnowledgeRecords(knowledgeRecords)
         } else {
             let lowerSearch = searchText.lowercased()
             let filtered = knowledgeRecords.filter { record in
-                let name = record.name
+                let name = displayName(for: record)
                 let content = record.content ?? ""
                 return name.lowercased().contains(lowerSearch)
+                    || record.name.lowercased().contains(lowerSearch)
                     || name.toPinyin().lowercased().contains(lowerSearch)
                     || content.lowercased().contains(lowerSearch)
                     || content.toPinyin().lowercased().contains(lowerSearch)
             }
-            recordTemp = filtered.sorted { $0.lastEdited > $1.lastEdited }
+            recordTemp = sortKnowledgeRecords(filtered)
         }
     }
     
     private func highlightedName(for record: KnowledgeRecords) -> AttributedString {
-        let name = record.name
+        let name = displayName(for: record)
         var attributedString = AttributedString(name)
         let trimmedSearch = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        
-        if trimmedSearch.isEmpty {
-            return attributedString
-        }
+        guard !trimmedSearch.isEmpty else { return attributedString }
         
         let lowerSearch = trimmedSearch.lowercased()
         let lowerName = name.lowercased()
         var matchFound = false
         
-        // 1. 直接在原始字符串中查找匹配内容
         var searchRange = lowerName.startIndex..<lowerName.endIndex
         while let range = lowerName.range(of: lowerSearch, options: .caseInsensitive, range: searchRange) {
             let nsRange = NSRange(range, in: name)
@@ -314,40 +308,31 @@ struct KnowledgeListView: View {
             matchFound = true
         }
         
-        // 2. 如果未在原始字符串中找到，则尝试通过拼音匹配（前提：需实现 toPinyin() 方法）
         if !matchFound {
             let pinyin = name.toPinyin()
             let lowerPinyin = pinyin.lowercased()
             if let rangeInPinyin = lowerPinyin.range(of: lowerSearch, options: .caseInsensitive) {
-                // 为每个汉字构建在拼音中的映射区间
                 var mapping: [Range<Int>] = []
                 var currentIndex = 0
                 for char in name {
-                    let charPinyin = String(char).toPinyin()
-                    let length = charPinyin.count
+                    let length = String(char).toPinyin().count
                     mapping.append(currentIndex..<currentIndex+length)
                     currentIndex += length
                 }
-                
                 let startOffset = lowerPinyin.distance(from: lowerPinyin.startIndex, to: rangeInPinyin.lowerBound)
                 let endOffset = lowerPinyin.distance(from: lowerPinyin.startIndex, to: rangeInPinyin.upperBound)
-                
-                for (i, charRange) in mapping.enumerated() {
-                    if charRange.overlaps(startOffset..<endOffset) {
-                        let charIndex = name.index(name.startIndex, offsetBy: i)
-                        let nsRange = NSRange(charIndex...charIndex, in: name)
-                        if let attrRange = Range(nsRange, in: attributedString) {
-                            attributedString[attrRange].foregroundColor = .hanlinHLBlue
-                        }
+                for (i, charRange) in mapping.enumerated() where charRange.overlaps(startOffset..<endOffset) {
+                    let charIndex = name.index(name.startIndex, offsetBy: i)
+                    let nsRange = NSRange(charIndex...charIndex, in: name)
+                    if let attrRange = Range(nsRange, in: attributedString) {
+                        attributedString[attrRange].foregroundColor = .hanlinHLBlue
                     }
                 }
             }
         }
-        
         return attributedString
     }
     
-    // MARK: - 置顶、删除、新增操作
     private func togglePin(_ record: KnowledgeRecords) {
         record.isPinned.toggle()
         do {
@@ -360,23 +345,13 @@ struct KnowledgeListView: View {
     
     private func deleteKnowledge(_ record: KnowledgeRecords) {
         DispatchQueue.main.async {
-            // 从临时数组中移除记录
             recordTemp.removeAll { $0.id == record.id }
-            
-            // 删除记录关联的所有向量数据
             if let chunks = record.chunks {
-                for chunk in chunks {
-                    modelContext.delete(chunk)
-                }
+                for chunk in chunks { modelContext.delete(chunk) }
             }
-            
-            // 删除记录本身
             modelContext.delete(record)
-            
             do {
-                // 4. 更新所有 ChatMessages 中对应卡片的 isWritten = false
-                let chatDescriptor = FetchDescriptor<ChatMessages>(predicate: nil)
-                let allMessages = try modelContext.fetch(chatDescriptor)
+                let allMessages = try modelContext.fetch(FetchDescriptor<ChatMessages>(predicate: nil))
                 for msg in allMessages {
                     if var cards = msg.knowledgeCard,
                        let idx = cards.firstIndex(where: { $0.id == record.id }) {
@@ -384,10 +359,7 @@ struct KnowledgeListView: View {
                         msg.knowledgeCard = cards
                     }
                 }
-                
-                let chatRecordDescriptor = FetchDescriptor<ChatRecords>(predicate: nil)
-                let allChatRecords = try modelContext.fetch(chatRecordDescriptor)
-                
+                let allChatRecords = try modelContext.fetch(FetchDescriptor<ChatRecords>(predicate: nil))
                 for recordItem in allChatRecords {
                     if let canvas = recordItem.canvas, canvas.id == record.id {
                         var modified = canvas
@@ -395,8 +367,6 @@ struct KnowledgeListView: View {
                         recordItem.canvas = modified
                     }
                 }
-                
-                // 5. 持久化所有改动
                 try modelContext.save()
             } catch {
                 print("Error deleting knowledge or updating messages: \(error.localizedDescription)")
@@ -405,23 +375,20 @@ struct KnowledgeListView: View {
     }
     
     private func addNewKnowledge() {
-        
         let newKnowledge = KnowledgeRecords(
             name: String(localized: "新知识", bundle: HanlinLocalization.bundle),
             lastEdited: Date(),
             content: ""
         )
-        
         do {
             modelContext.insert(newKnowledge)
             try modelContext.save()
             DispatchQueue.main.async {
                 recordTemp.insert(newKnowledge, at: 0)
-                navigationPath.append(newKnowledge)
+                createdRecord = newKnowledge
             }
         } catch {
             print("Error saving new knowledge: \(error.localizedDescription)")
         }
     }
 }
-

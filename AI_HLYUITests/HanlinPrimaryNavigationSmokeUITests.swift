@@ -93,7 +93,7 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
 
         tap("hanlin-library-knowledge")
         XCTAssertTrue(item("hanlin-knowledge-list").waitForExistence(timeout: 10))
-        tap("hanlin-library-knowledge-done")
+        returnToLibrary()
         tap("hanlin-library-memory")
         XCTAssertTrue(item("hanlin-memory-archive").waitForExistence(timeout: 10))
         returnToLibrary()
@@ -105,7 +105,7 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         returnToLibrary()
         tap("hanlin-library-saved")
         XCTAssertTrue(app.navigationBars["Saved messages"].firstMatch.waitForExistence(timeout: 10))
-        app.buttons["Done"].firstMatch.tap()
+        returnToLibrary()
         XCTAssertTrue(item("hanlin-personal-library").waitForExistence(timeout: 10))
         tap("hanlin-library-done")
         XCTAssertTrue(item("hanlin-personal-library").waitForNonExistence(timeout: 10))

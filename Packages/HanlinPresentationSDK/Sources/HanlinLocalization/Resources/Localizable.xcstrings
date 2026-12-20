@@ -485,7 +485,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld characters"
+            "value": "%lld תווים"
           }
         }
       }
@@ -7859,7 +7859,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התאמת פרמטרי מודל"
+            "value": "התאמת פרמטרים"
           }
         },
         "zh-Hans": {
@@ -21087,7 +21087,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Memory Function"
+            "value": "הפעלת זיכרון"
           }
         }
       }
@@ -21663,7 +21663,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Embeddings Ready"
+            "value": "מוכן לאחזור בשיחה"
           }
         }
       }
@@ -22683,7 +22683,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add"
+            "value": "הוספה"
           }
         }
       }
@@ -23577,7 +23577,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Build for Chat Recall"
+            "value": "בניית אינדקס לשיחה"
           }
         }
       }
@@ -23865,7 +23865,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "כיצד צריכות דוגמניות לפנות אליך?"
+            "value": "איך המודל יפנה אליך?"
           }
         }
       }
@@ -23945,7 +23945,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מה צריך לשים לב לגבי דגמים?"
+            "value": "על מה המודל צריך להקפיד?"
           }
         }
       }
@@ -24105,7 +24105,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note: Setting user information will make model responses more tailored to your preferences but will consume more tokens."
+            "value": "הגדרת פרטי משתמש מתאימה את התשובות להעדפות שלך, אך צורכת מעט יותר טוקנים."
           }
         }
       }
@@ -24393,7 +24393,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear All"
+            "value": "ניקוי הכל"
           }
         }
       }
@@ -24489,7 +24489,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instill New Memories"
+            "value": "הוספת זיכרון חדש"
           }
         }
       }
@@ -25174,7 +25174,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Approx. %lld tokens"
+            "value": "כ-%lld טוקנים"
           }
         }
       }
@@ -25286,7 +25286,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Content"
+            "value": "עריכת תוכן"
           }
         }
       }
@@ -25414,7 +25414,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Title"
+            "value": "עריכת כותרת"
           }
         }
       }
@@ -26070,7 +26070,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Memory Archive feature works in chat: supported models will automatically remember your preferences during conversations and proactively recall them when needed."
+            "value": "ארכיון הזיכרונות מאפשר למודלים נתמכים לזכור את ההעדפות שלך ולהשתמש בהן אוטומטית בשיחות."
           }
         }
       }
@@ -26086,7 +26086,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Memory Editing"
+            "value": "עריכת זיכרון"
           }
         }
       }
@@ -26731,7 +26731,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please enter your nickname"
+            "value": "הכנס כינוי"
           }
         }
       }
@@ -27567,7 +27567,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error"
+            "value": "שגיאה"
           }
         }
       }
@@ -30215,6 +30215,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "流式显示动画"
+          }
+        }
+      }
+    },
+    "优化": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שיפור ניסוח"
+          }
+        }
+      }
+    },
+    "翻译": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תרגום"
+          }
+        }
+      }
+    },
+    "恢复原文": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חזרה למקור"
           }
         }
       }

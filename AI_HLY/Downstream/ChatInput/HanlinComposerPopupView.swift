@@ -213,75 +213,161 @@ struct HanlinComposerGeneralActionsView: View {
     // MARK: - Root Page
 
     /// The approved Morph home's hierarchy, backed by production actions.
-    /// The older Organizer page below remains available to its own host; its
-    /// prompt gallery, duplicated toggles and inner padding are not this page.
+    /// Keeps the Morph bubble shell unchanged while presenting media attachments,
+    /// quick Parameters & Saved Prompts cards, and a clean ChatGPT-style unified
+    /// capability list with lively Hanlin Ocean Blue icons.
     private var morphHomePage: some View {
-        VStack(alignment: .leading, spacing: HanlinMorphStyle.panelContentSpacing) {
+        VStack(alignment: .leading, spacing: 11) {
             if capabilityDraft != nil {
                 Button {
                     editingCapabilityID.wrappedValue = nil
                     coordinator.pushGeneralSubroute(.capabilities, reduceMotion: reduceMotion)
                 } label: {
-                    Label(String(localized: "hanlin.composer.capabilities.attach", bundle: HanlinLocalization.bundle),
-                          systemImage: "at.badge.plus")
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(spacing: 10) {
+                        HanlinLivelyIconBadge(symbol: "at.badge.plus", palette: .oceanBlue, size: 28)
+                        Text(String(localized: "hanlin.composer.capabilities.attach", bundle: HanlinLocalization.bundle))
+                            .font(HanlinTypography.subheadline.weight(.medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Spacer(minLength: 4)
+                        Image(systemName: "chevron.forward")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                    }
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 8)
+                    .contentShape(Rectangle())
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
                 .accessibilityIdentifier("hanlin-composer-open-capabilities")
             }
-            Text(String(localized: "Add Content", bundle: HanlinLocalization.bundle))
-                .font(HanlinTypography.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+
+            // 1. Top row: Camera, Photos, Files (preserved position, upgraded with lively icons)
             HStack(spacing: 9) {
                 if !capability.isLocal {
-                    attachmentTile(title: String(localized: "Camera", bundle: HanlinLocalization.bundle), systemImage: "camera.fill",
-                                   identifier: "hanlin-general-camera", disabled: isResponding || selectedImages.count >= 5) {
+                    attachmentTile(
+                        title: String(localized: "Camera", bundle: HanlinLocalization.bundle),
+                        systemImage: "camera.fill",
+                        palette: .oceanBlue,
+                        identifier: "hanlin-general-camera",
+                        disabled: isResponding || selectedImages.count >= 5
+                    ) {
                         onOpenCamera()
                     }
-                    attachmentTile(title: String(localized: "Photos", bundle: HanlinLocalization.bundle), systemImage: "photo.on.rectangle",
-                                   identifier: "hanlin-general-photos", disabled: isResponding || selectedImages.count >= 5) {
+                    attachmentTile(
+                        title: String(localized: "Photos", bundle: HanlinLocalization.bundle),
+                        systemImage: "photo.on.rectangle.angled",
+                        palette: .azureSky,
+                        identifier: "hanlin-general-photos",
+                        disabled: isResponding || selectedImages.count >= 5
+                    ) {
                         onOpenPhotoLibrary()
                     }
                 }
-                attachmentTile(title: String(localized: "Files", bundle: HanlinLocalization.bundle), systemImage: "doc.fill",
-                               identifier: "hanlin-general-files", disabled: isResponding || selectedDocumentURLs.count >= 5) {
+                attachmentTile(
+                    title: String(localized: "Files", bundle: HanlinLocalization.bundle),
+                    systemImage: "doc.fill",
+                    palette: .cobalt,
+                    identifier: "hanlin-general-files",
+                    disabled: isResponding || selectedDocumentURLs.count >= 5
+                ) {
                     onOpenDocumentPicker()
                 }
             }
+
             #if targetEnvironment(simulator)
             attachmentAcceptanceFixtures
             #endif
-            Text(String(localized: "hanlin.morph.agentCapabilitiesTitle", bundle: HanlinLocalization.bundle))
-                .font(HanlinTypography.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            capabilityTiles
-            Button {
-                coordinator.pushGeneralSubroute(.prompts, reduceMotion: true)
-            } label: {
-                Label(String(localized: "Saved Prompts", bundle: HanlinLocalization.bundle), systemImage: "text.book.closed.fill")
-                    .font(HanlinTypography.subheadline.weight(.medium))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(11)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
-            .accessibilityIdentifier("hanlin-general-prompts-button")
 
-            // The production share inbox is the only additional home action.
-            // It uses the existing import flow and never substitutes demo data.
+            // 2. Quick utility duo: Model Parameters & Saved Prompts
+            HStack(spacing: 9) {
+                morphQuickUtilityCard(
+                    title: String(localized: "Model Parameters", bundle: HanlinLocalization.bundle),
+                    subtitle: String(format: "Temp %.1f", temperature),
+                    symbol: "slider.horizontal.3",
+                    palette: .cobalt,
+                    identifier: "tool-parameters"
+                ) {
+                    coordinator.pushGeneralSubroute(.parameters, reduceMotion: true)
+                }
+
+                morphQuickUtilityCard(
+                    title: String(localized: "Saved Prompts", bundle: HanlinLocalization.bundle),
+                    subtitle: availablePrompts.isEmpty ? nil : "\(availablePrompts.count)",
+                    symbol: "text.book.closed.fill",
+                    palette: .amber,
+                    identifier: "hanlin-general-prompts-button"
+                ) {
+                    coordinator.pushGeneralSubroute(.prompts, reduceMotion: true)
+                }
+            }
+
+            // 3. Unified compact ChatGPT-style capability list
+            capabilityTiles
+
+            // Shared inbox action
             Button {
                 onOpenShareInbox()
             } label: {
-                Label(hanlin: "Shared Items", systemImage: "tray.and.arrow.down")
-                    .frame(maxWidth: .infinity, minHeight: HanlinControlMetrics.minimumHitTarget, alignment: .leading)
+                HStack(spacing: 8) {
+                    HanlinLivelyIconBadge(symbol: "tray.and.arrow.down.fill", palette: .slate, size: 22)
+                    Text(hanlin: "Shared Items")
+                        .font(HanlinTypography.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
+                .padding(.horizontal, 4)
+                .contentShape(Rectangle())
             }
-            .font(HanlinTypography.caption)
             .buttonStyle(.plain)
-            .foregroundStyle(HanlinMorphStyle.azure)
             .disabled(isResponding)
             .accessibilityIdentifier("hanlin-general-share-inbox")
         }
+    }
+
+    private func morphQuickUtilityCard(
+        title: String,
+        subtitle: String?,
+        symbol: String,
+        palette: HanlinBadgePalette,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 9) {
+                HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 30, isDimmed: isResponding)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title)
+                        .font(HanlinTypography.caption.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(HanlinTypography.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 9)
+            .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.tint(HanlinMorphStyle.blue.opacity(0.10)).interactive(),
+                     in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .strokeBorder(HanlinMorphStyle.azure.opacity(0.20), lineWidth: 0.75)
+                .allowsHitTesting(false)
+        }
+        .disabled(isResponding)
+        .accessibilityIdentifier(identifier)
     }
 
     #if targetEnvironment(simulator)
@@ -605,13 +691,18 @@ struct HanlinComposerGeneralActionsView: View {
     }
 
     private var capabilityTiles: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: HanlinMorphStyle.cardMinimumWidth, maximum: HanlinMorphStyle.cardMaximumWidth),
-                                    spacing: HanlinMorphStyle.cardSpacing)], spacing: HanlinMorphStyle.cardSpacing) {
-            // Preserve the original PanelPage order; detached active chips
-            // have a separate order and do not define this nine-card catalogue.
-            ForEach([HanlinDetachedCapability.search, .thinking, .creative, .tools, .skills, .mcp]) { item in
-                morphCapabilityTile(title: item.title, subtitle: item.subtitle, symbol: item.symbol,
-                                    identifier: "tool-\(item.id)", enabled: enabledCapabilities.contains(item)) {
+        let items: [HanlinDetachedCapability] = [.search, .thinking, .creative, .tools, .skills, .mcp]
+        return VStack(spacing: 0) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                morphCapabilityRow(
+                    title: item.title,
+                    subtitle: item.subtitle,
+                    symbol: capabilityBadgeSymbol(for: item),
+                    palette: capabilityBadgePalette(for: item),
+                    identifier: "tool-\(item.id)",
+                    enabled: enabledCapabilities.contains(item),
+                    showsDivider: index < items.count - 1 || miniAppsSession != nil
+                ) {
                     switch item {
                     case .search: coordinator.pushGeneralSubroute(.search, reduceMotion: true)
                     case .thinking: coordinator.pushGeneralSubroute(.thinking, reduceMotion: true)
@@ -630,58 +721,104 @@ struct HanlinComposerGeneralActionsView: View {
                 }
             }
             if miniAppsSession != nil {
-                morphCapabilityTile(title: String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle), subtitle: String(localized: "Interfaces in chat", bundle: HanlinLocalization.bundle),
-                                    symbol: "square.grid.2x2", identifier: "tool-miniApps") {
+                morphCapabilityRow(
+                    title: String(localized: "hanlin.morph.miniAppsTitle", bundle: HanlinLocalization.bundle),
+                    subtitle: String(localized: "Interfaces in chat", bundle: HanlinLocalization.bundle),
+                    symbol: "square.grid.2x2.fill",
+                    palette: .azureSky,
+                    identifier: "tool-miniApps",
+                    enabled: false,
+                    showsDivider: false
+                ) {
                     coordinator.pushGeneralSubroute(.miniApps, reduceMotion: true)
                 }
             }
-            morphCapabilityTile(title: String(localized: "Model Parameters", bundle: HanlinLocalization.bundle), subtitle: String(localized: "Model controls", bundle: HanlinLocalization.bundle),
-                                symbol: "slider.horizontal.3", identifier: "tool-parameters") {
-                coordinator.pushGeneralSubroute(.parameters, reduceMotion: true)
-            }
+        }
+        .glassEffect(.regular.tint(HanlinMorphStyle.blue.opacity(0.06)),
+                     in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(HanlinMorphStyle.azure.opacity(0.18), lineWidth: 0.75)
+                .allowsHitTesting(false)
         }
     }
 
-    private func morphCapabilityTile(title: String, subtitle: String, symbol: String,
-                                     identifier: String, enabled: Bool = false,
-                                     action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 7) {
-                HStack(spacing: 4) {
-                    Image(systemName: symbol).font(HanlinTypography.title3)
-                    Spacer(minLength: 0)
-                    if enabled {
-                        Image(systemName: "checkmark.circle.fill").font(HanlinTypography.caption).accessibilityHidden(true)
+    private func capabilityBadgeSymbol(for item: HanlinDetachedCapability) -> String {
+        switch item {
+        case .search: "globe"
+        case .thinking: "brain.head.profile.fill"
+        case .creative: "paintbrush.pointed.fill"
+        case .tools: "hammer.fill"
+        case .skills: "sparkles"
+        case .mcp: "puzzlepiece.extension.fill"
+        case .runtimes: "terminal.fill"
+        }
+    }
+
+    private func capabilityBadgePalette(for item: HanlinDetachedCapability) -> HanlinBadgePalette {
+        switch item {
+        case .search: .azureSky
+        case .thinking: .sapphire
+        case .creative: .royalPurple
+        case .tools: .oceanBlue
+        case .skills: .cobalt
+        case .mcp: .teal
+        case .runtimes: .emerald
+        }
+    }
+
+    private func morphCapabilityRow(
+        title: String,
+        subtitle: String,
+        symbol: String,
+        palette: HanlinBadgePalette,
+        identifier: String,
+        enabled: Bool = false,
+        showsDivider: Bool = true,
+        action: @escaping () -> Void
+    ) -> some View {
+        VStack(spacing: 0) {
+            Button(action: action) {
+                HStack(spacing: 11) {
+                    HanlinLivelyIconBadge(symbol: symbol, palette: palette, size: 30, isDimmed: isResponding)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(title)
+                            .font(HanlinTypography.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                        Text(subtitle)
+                            .font(HanlinTypography.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                     }
+                    Spacer(minLength: 8)
+                    if enabled {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(HanlinTypography.subheadline)
+                            .foregroundStyle(HanlinMorphStyle.azure)
+                            .accessibilityHidden(true)
+                    }
+                    Image(systemName: "chevron.forward")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
                 }
-                Text(title)
-                    .font(HanlinTypography.subheadline.weight(.semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                Text(subtitle)
-                    .font(HanlinTypography.caption2)
-                    .foregroundStyle(.white.opacity(0.88))
-                    .lineLimit(1)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity, minHeight: HanlinMorphStyle.cardMinimumHeight, alignment: .leading)
-            .padding(.horizontal, HanlinMorphStyle.cardHorizontalInset)
-            .padding(.vertical, HanlinMorphStyle.cardVerticalInset)
+            .buttonStyle(.plain)
+            .disabled(isResponding)
+            .accessibilityIdentifier(identifier)
+            .accessibilityValue(enabled ? String(localized: "Enabled", bundle: HanlinLocalization.bundle) : String(localized: "Open settings", bundle: HanlinLocalization.bundle))
+
+            if showsDivider {
+                Divider()
+                    .padding(.leading, 53)
+                    .opacity(0.6)
+            }
         }
-        .buttonStyle(.plain)
-        .background(HanlinMorphStyle.blue, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
-        .glassEffect(.regular.tint(HanlinMorphStyle.blue.opacity(0.55)).interactive(),
-                     in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous)
-                .strokeBorder(HanlinMorphStyle.azure.opacity(0.58), lineWidth: 1)
-                .allowsHitTesting(false)
-        }
-        // The shell's three IDs alone own opening/closing. Tile IDs must not
-        // take over that morph as a detail page replaces them.
-        .disabled(isResponding)
-        .accessibilityIdentifier(identifier)
-        .accessibilityValue(enabled ? String(localized: "Enabled", bundle: HanlinLocalization.bundle) : String(localized: "Open settings", bundle: HanlinLocalization.bundle))
     }
 
     @ViewBuilder
@@ -1031,22 +1168,22 @@ struct HanlinComposerGeneralActionsView: View {
     private func attachmentTile(
         title: String,
         systemImage: String,
+        palette: HanlinBadgePalette = .oceanBlue,
         identifier: String,
         disabled: Bool,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            VStack(spacing: 7) {
-                Image(systemName: systemImage)
-                    .font(HanlinTypography.title3)
-                    .foregroundStyle(disabled ? Color.secondary : HanlinMorphStyle.azure)
+            VStack(spacing: 6) {
+                HanlinLivelyIconBadge(symbol: systemImage, palette: palette, size: 30, isDimmed: disabled)
                 Text(title)
-                    .font(HanlinTypography.subheadline.weight(.medium))
+                    .font(HanlinTypography.caption.weight(.semibold))
                     .foregroundStyle(disabled ? .secondary : .primary)
                     .lineLimit(1)
             }
             .frame(maxWidth: .infinity, minHeight: HanlinMorphStyle.attachmentMinimumHeight)
-            .padding(.horizontal, 3)
+            .padding(.horizontal, 4)
+            .padding(.vertical, 6)
             .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
         }
         .buttonStyle(.plain)

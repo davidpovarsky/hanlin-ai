@@ -214,7 +214,7 @@ struct EditTranslationView: View {
     @State private var toastMessage = ""
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text(String(localized: "编辑翻译词汇", bundle: HanlinLocalization.bundle))) {
                     TextField(String(localized: "内容1", bundle: HanlinLocalization.bundle), text: $contentOne)
