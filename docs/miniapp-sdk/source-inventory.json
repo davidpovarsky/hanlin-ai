@@ -1,21 +1,6 @@
 {
-  "sourceCommit": "34c976f1a18915c0dcd994c88c94737e98b93718",
-  "uncommittedSourcePaths": [
-    "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
-    "Generated/SwiftUIBridge/bridge-manifest.ts",
-    "Package.swift",
-    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
-    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
-    "Packages/HanlinExpoUI/package.json",
-    "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
-    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
-    "Scripts/Expo/dependency-lock.json",
-    "Scripts/Expo/package-lock.json",
-    "Scripts/Expo/package.json",
-    "Scripts/ExpoNativeAPI/dependency-lock.json",
-    "Scripts/NativeScript/package.json",
-    "Tools/SwiftUIBridge/configuration.json"
-  ],
+  "sourceCommit": "bd1063eb0b0e3f41b8f24604cde6b527c49040bb",
+  "uncommittedSourcePaths": [],
   "schemaVersion": 1,
   "auditParser": {
     "package": "@typescript/typescript6",
@@ -1383,7 +1368,7 @@
       },
       "consumer": {
         "source": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
-        "sha256": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1"
+        "sha256": "e8abeeab7ca6dc08b2106be67901ed53796850ce565541f3a6a57b0b7d81ffad"
       },
       "status": "source authorities; installed JS/native/store/prepared-consumer execution is separate evidence",
       "osRendering": "not inferred from state commit or reload request"
@@ -16503,14 +16488,14 @@
         },
         {
           "source": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
-          "sha256": "88eaefa67a733beb153d2c0d3310de2e23ae85c80bf854f22b161c0b9e49ebeb",
-          "line": 114,
+          "sha256": "94ea461561be25638034d2c37578b5f1c06bc8b8d60390d81e6e58ca4cc01e44",
+          "line": 115,
           "anchor": "systemContext.currentMode == .foreground"
         },
         {
           "source": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
-          "sha256": "88eaefa67a733beb153d2c0d3310de2e23ae85c80bf854f22b161c0b9e49ebeb",
-          "line": 223,
+          "sha256": "94ea461561be25638034d2c37578b5f1c06bc8b8d60390d81e6e58ca4cc01e44",
+          "line": 224,
           "anchor": "userGesturePresent: true, canPresentUI: canPresentUI"
         }
       ]
@@ -16534,7 +16519,7 @@
   "sources": [
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
-      "sha256": "73a2dde37d460ff79e2d9e61adc4097b17744195889eb80fa62d41801cf3bfe1"
+      "sha256": "40816226225fa1a5d09279e26537c6d08037d380c53b98eda50157b45dc49455"
     },
     {
       "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
@@ -16558,7 +16543,7 @@
     },
     {
       "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
-      "sha256": "fb364f5f7cc5e75d7f010524fc6de67ad70096e78e41bc1fad53ebab51928f17"
+      "sha256": "d54b7fbfea22a101d2d4a45abad7e59c86a44cf5acd7e49cfcebeb3b67ca6967"
     },
     {
       "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
@@ -16598,11 +16583,11 @@
     },
     {
       "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
-      "sha256": "88eaefa67a733beb153d2c0d3310de2e23ae85c80bf854f22b161c0b9e49ebeb"
+      "sha256": "94ea461561be25638034d2c37578b5f1c06bc8b8d60390d81e6e58ca4cc01e44"
     },
     {
       "path": "Package.swift",
-      "sha256": "b2cb4d27ac8810cd7623b061b614037ca9aef25ea16d8b96a9c0d229bc17fb7f"
+      "sha256": "7c601294af4114120120411bfaa6cb3728bff7f41e669ea974c1470ebcf5b998"
     },
     {
       "path": "Packages/HanlinExpoNativeAPI/Package.swift",
@@ -16806,7 +16791,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
-      "sha256": "ce6ffa10ae66d327e6a7b697b7074ece7ef37a6029edd1b219e804328d5bd8d1"
+      "sha256": "e8abeeab7ca6dc08b2106be67901ed53796850ce565541f3a6a57b0b7d81ffad"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
