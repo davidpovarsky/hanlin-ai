@@ -163,7 +163,11 @@ struct RuntimeCenterView<ToolSettings: View>: View {
 }
 
 struct RuntimePackagesView<ToolSettings: View>: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private let toolSettings: ToolSettings
+    @State private var nodePackageCount: Int?
+    @State private var pythonPackageCount: Int?
+    @State private var environmentCount: Int?
 
     init(@ViewBuilder toolSettings: () -> ToolSettings) {
         self.toolSettings = toolSettings()
@@ -172,17 +176,83 @@ struct RuntimePackagesView<ToolSettings: View>: View {
     var body: some View {
         List {
             Section(RuntimeL10n.string("Installed packages")) {
-                NavigationLink(RuntimeL10n.string("Node.js packages")) { NodePackagesView() }
-                NavigationLink(RuntimeL10n.string("Python packages")) { PythonPackagesView() }
+                NavigationLink {
+                    NodePackagesView()
+                } label: {
+                    LabeledContent {
+                        if let nodePackageCount {
+                            Text(countLabel(nodePackageCount))
+                                .foregroundStyle(.secondary)
+                        }
+                    } label: {
+                        Label {
+                            Text(RuntimeL10n.string("Node.js packages"))
+                        } icon: {
+                            RuntimeBrandIconBadge(kind: .nodePackages, size: 30)
+                        }
+                    }
+                }
+
+                NavigationLink {
+                    PythonPackagesView()
+                } label: {
+                    LabeledContent {
+                        if let pythonPackageCount {
+                            Text(countLabel(pythonPackageCount))
+                                .foregroundStyle(.secondary)
+                        }
+                    } label: {
+                        Label {
+                            Text(RuntimeL10n.string("Python packages"))
+                        } icon: {
+                            RuntimeBrandIconBadge(kind: .pythonPackages, size: 30)
+                        }
+                    }
+                }
+
+                NavigationLink {
+                    RuntimeEnvironmentView()
+                } label: {
+                    LabeledContent {
+                        if let environmentCount {
+                            Text(countLabel(environmentCount))
+                                .foregroundStyle(.secondary)
+                        }
+                    } label: {
+                        Label {
+                            Text(RuntimeL10n.string("Environment variables"))
+                        } icon: {
+                            RuntimeBrandIconBadge(kind: .environment, size: 30)
+                        }
+                    }
+                }
             }
-            Section(RuntimeL10n.string("Execution settings")) {
-                NavigationLink(RuntimeL10n.string("Environment variables")) { RuntimeEnvironmentView() }
-            }
-            Section(RuntimeL10n.string("Tool permissions")) {
+
+            Section {
                 toolSettings
+            } header: {
+                Text(RuntimeL10n.string("Tool permissions"))
+            } footer: {
+                Text(RuntimeL10n.string("Code and shell tools request your confirmation before running sensitive commands."))
             }
         }
+        .listStyle(.insetGrouped)
+        .contentMargins(.horizontal, horizontalSizeClass == .regular ? 72 : 0, for: .scrollContent)
         .navigationTitle(RuntimeL10n.string("Packages & Tools"))
+        .task { await loadCounts() }
+    }
+
+    private func countLabel(_ count: Int) -> String {
+        count == 0 ? RuntimeL10n.string("None") : "\(count)"
+    }
+
+    private func loadCounts() async {
+        async let nodeItems = try? AppRuntimeCore.shared.nodePackages.installed()
+        async let pythonItems = try? AppRuntimeCore.shared.pythonPackages.installed()
+        async let envItems = try? AppRuntimeCore.shared.environment.items()
+        nodePackageCount = (await nodeItems)?.count
+        pythonPackageCount = (await pythonItems)?.count
+        environmentCount = (await envItems)?.count
     }
 }
 
