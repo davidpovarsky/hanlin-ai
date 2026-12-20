@@ -96,12 +96,23 @@ public actor HanlinExternalHostBridge {
             "allowsWrites": .bool(access.allowsWrites),
             "tools": .array(wireTools)
         ])
-        _ = try body.canonicalJSONData()
         let finalContext = try await host.context(for: session)
         guard preparationID == ticket, finalContext == session.context else {
             throw HanlinExternalBridgeError.staleRoute
         }
         return (body, summaries, catalog)
+    }
+
+    func validatePendingCatalog(_ activation: HanlinExternalActivation, catalog: HanlinHostCatalog) async throws {
+        let ticket = preparationID
+        let context = try await host.context(for: activation.session)
+        guard context == activation.session.context else { throw HanlinExternalBridgeError.staleRoute }
+        let current = try await host.catalog(for: context)
+        try current.validate()
+        guard ticket == preparationID, pendingSession == activation.session, active == nil,
+              activation.access.expiresAt > .now, current.context == context, current.revision == catalog.revision else {
+            throw HanlinExternalBridgeError.staleRoute
+        }
     }
 
     func admit(_ activation: HanlinExternalActivation, catalog: HanlinHostCatalog,

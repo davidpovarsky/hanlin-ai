@@ -7,6 +7,48 @@ import HanlinPlatformContracts
 
 @Suite(.timeLimit(.minutes(1)))
 struct HanlinExternalBridgeClientTests {
+    @Test(arguments: ["success", "changed", "invalidAck"])
+    func stagedRegistrationValidatesEveryPageBeforeConnecting(_ outcome: String) async throws {
+        let f = try ClientFixture(extraReadAliases: (0..<1800).map { "bridge_read_\($0)" })
+        await f.start()
+        let registration = await f.channel.next("/v1/devices/register")
+        guard case .object(let header) = registration.body, header["catalogSize"] == .integer(1802),
+              header["tools"] == .array([]) else {
+            Issue.record("Expected staged registration")
+            await f.channel.finish()
+            return
+        }
+        await f.channel.reply(registration, body: f.lease("large"))
+        var offset = 0
+        while offset < 1802 {
+            let post = await f.channel.next("/v1/devices/catalog")
+            guard case .object(let page) = post.body, case .array(let tools)? = page["tools"] else {
+                throw ClientTestError.invalidFixture
+            }
+            #expect(try post.body.canonicalJSONData().count <= HanlinBridgeWire.maximumBytes)
+            #expect(page["offset"] == .integer(Int64(offset)))
+            #expect(await f.channel.count("/v1/devices/poll") == 0)
+            offset += tools.count
+            if outcome == "changed" { await f.host.changeCatalog() }
+            await f.channel.reply(post, body: .object([
+                "accepted": .bool(true), "offset": .integer(Int64(outcome == "invalidAck" ? 0 : offset)),
+                "complete": .bool(offset == 1802)
+            ]))
+            if outcome != "success" { break }
+        }
+        if outcome == "success" {
+            _ = await f.channel.next("/v1/devices/poll")
+            #expect(await f.channel.count("/v1/devices/catalog") > 1)
+            #expect(await f.client.currentState().allowedTools.count == 1802)
+        } else {
+            _ = await f.channel.next("/v1/devices/revoke")
+            #expect(await f.channel.count("/v1/devices/poll") == 0)
+            #expect(await f.channel.count("/v1/devices/catalog") == 1)
+        }
+        await f.client.setAvailability(.background)
+        await f.channel.finish()
+    }
+
     @Test(arguments: [#"{"accepted":false}"#, #"{}"#])
     func invalidOrMissingAcknowledgementRetiresRouteWithoutRepeatingWrite(_ acknowledgement: String) async throws {
         try await withClientFixture { f in
@@ -227,9 +269,9 @@ private struct ClientFixture: Sendable {
     let client: HanlinExternalBridgeClient
     let provider: HanlinExternalBridgeClient.SessionProvider
 
-    init() throws {
+    init(extraReadAliases: [String] = []) throws {
         let context = try BridgeFixture.context()
-        let host = BridgeTestHost(context: context)
+        let host = BridgeTestHost(context: context, extraReadAliases: extraReadAliases)
         let bridge = HanlinExternalHostBridge(host: host, dispatcher: HanlinHostDispatcher(host: host))
         let channel = ScriptedBridgeChannel()
         self.host = host
@@ -239,7 +281,7 @@ private struct ClientFixture: Sendable {
         provider = {
             let session = HanlinHostSession(conversationID: conversationID, context: context)
             return .init(session: session, access: .init(session: session,
-                allowedAliases: ["bridge_read", "bridge_edit"], allowsWrites: true,
+                allowedAliases: Set(extraReadAliases + ["bridge_read", "bridge_edit"]), allowsWrites: true,
                 expiresAt: .now.addingTimeInterval(300)))
         }
     }

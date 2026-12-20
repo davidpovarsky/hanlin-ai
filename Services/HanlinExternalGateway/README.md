@@ -216,6 +216,19 @@ own business-level reconciliation.
 - Closed receipt metadata is retained for seven days, capped at 50,000 records.
   Active reservations are never evicted to admit new writes. Capacity failure
   rejects new work. Routes are ephemeral; restart makes old routes offline.
+- The native bridge limits simultaneous dispatch to 64 operations, independently
+  of completed work. It keeps the last 64 completed envelopes for immediate
+  replay and one UUID per older request until suspension. Retired IDs require
+  reconciliation against the original host or gateway ledger and cannot dispatch
+  again. Suspension discards the activation's replay state.
+- Single-request device registration remains supported. If a catalog exceeds
+  one wire envelope, register with empty tools and a positive catalogSize.
+  POST ordered pages to /v1/devices/catalog with routeID, sessionID, offset and
+  tools. Each response has accepted, offset (the next position) and complete.
+  Only the final page publishes the route. Reject stale offsets without appending,
+  revoke interrupted uploads, and start a fresh registration after failure.
+  Pending routes expire on the original lease. The shared serialized catalog
+  budget equals maxRoutes times 512 KiB across pending and active routes.
 - At most 100 live routes, eight per account, 1,000 in-memory
   invocation metadata records. Completed in-memory metadata expires after five
   minutes. Default input limit is 512 KiB, arguments 128 KiB, native result 256 KiB,

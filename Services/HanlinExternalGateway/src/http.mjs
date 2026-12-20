@@ -143,7 +143,7 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       }
       if (request.method === 'GET' && url.pathname === '/health') return json({ status: 'ok', wireVersion: 1 });
       if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' });
-      if (!['/mcp', '/v1/devices/register', '/v1/devices/poll', '/v1/devices/heartbeat', '/v1/devices/result', '/v1/devices/revoke'].includes(url.pathname)) fail('not_found', 404);
+      if (!['/mcp', '/v1/devices/register', '/v1/devices/catalog', '/v1/devices/poll', '/v1/devices/heartbeat', '/v1/devices/result', '/v1/devices/revoke'].includes(url.pathname)) fail('not_found', 404);
       const token = bearerToken(request.headers);
       const principal = await verifyToken(token);
       tokenLimiter.take(JSON.stringify([principal.tenantID, principal.subject, principal.clientID]));
@@ -157,6 +157,7 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       }
       switch (url.pathname) {
         case '/v1/devices/register': return json(broker.register(principal, value));
+        case '/v1/devices/catalog': return json(broker.appendCatalog(principal, value));
         case '/v1/devices/heartbeat': return json(broker.heartbeat(principal, value));
         case '/v1/devices/poll': {
           const authorizeDevice = async () => {

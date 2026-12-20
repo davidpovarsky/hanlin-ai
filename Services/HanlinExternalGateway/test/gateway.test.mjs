@@ -651,3 +651,36 @@ test('large authorized catalogs paginate across wire versions and reject stale o
   const changed = await f.rpc('tools/list', { cursor: first.nextCursor });
   assert.equal(changed.value.error.code, -32602);
 });
+
+test('registration over 512 KiB is atomic and bound to the original device and ordered offset', async t => {
+  const f = await fixture(t);
+  const tools = Array.from({ length: 240 }, (_, i) => ({
+    ...registration().tools[0], alias: 'book.' + i, logicalToolID: 'reader:' + i, description: 'x'.repeat(3000)
+  }));
+  assert.ok(Buffer.byteLength(JSON.stringify(tools)) > 524288);
+  const route = await f.register(registration({ catalogSize: tools.length, tools: [] }));
+  const body = { routeID: route.routeID, sessionID: route.payload.session.id };
+  const post = (offset, page, token = 'device') =>
+    f.req('/v1/devices/catalog', { token, body: { ...body, offset, tools: page } });
+  assert.equal((await post(0, tools.slice(0, 120), 'wrong-device')).status, 404);
+  const device = f.tokens.get('device');
+  for (const changed of [{ client_id: 'replacement' }, { account_id: 'replacement' }, { tenant_id: 'replacement' }]) {
+    f.tokens.set('device', { ...device, ...changed });
+    assert.equal((await post(0, [tools[0]])).status, 404);
+  }
+  f.tokens.set('device', { ...device, active: false });
+  assert.equal((await post(0, [tools[0]])).status, 401);
+  f.tokens.set('device', device);
+  assert.deepEqual((await post(0, tools.slice(0, 120))).value, { accepted: true, offset: 120, complete: false });
+  assert.equal((await names(f)).length, 2);
+  assert.equal((await post(0, [tools[0]])).status, 409);
+  assert.equal((await post(120, [tools[120], tools[0]])).status, 400);
+  assert.deepEqual((await post(120, tools.slice(120))).value, { accepted: true, offset: 240, complete: true });
+  assert.equal((await post(240, [tools[0]])).status, 409);
+  assert.ok((await names(f)).length > 2);
+  const partial = await f.register(registration({ catalogSize: 2, tools: [] }));
+  const abandoned = { routeID: partial.routeID, sessionID: partial.payload.session.id };
+  assert.equal((await f.req('/v1/devices/revoke', { token: 'device', body: abandoned })).status, 200);
+  assert.equal((await f.req('/v1/devices/catalog', { token: 'device',
+    body: { ...abandoned, offset: 0, tools: tools.slice(0, 2) } })).status, 409);
+});
