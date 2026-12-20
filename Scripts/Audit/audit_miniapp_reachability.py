@@ -70,6 +70,48 @@ class TrackedSources:
         return self.read_bytes(file).decode("utf-8-sig")
 
 
+PRIVATE_OWNER = "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift"
+COMPOSER = "AI_HLY/Views/Components/ChatViewBottom.swift"
+INBOX = "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift"
+
+
+def audit_private_share(swift: dict[str, str]) -> None:
+    """The temporary owner changes the copy destination only, never the source grant."""
+    owner = swift[PRIVATE_OWNER]
+    if owner.count("ChavrusaShareInbox") != 1:
+        raise ValueError("Re-audit temporary owner Share Inbox access")
+
+    def ordered(source, *anchors):
+        # Keep the curated Swift anchors in producer order. Ignore comment-only lines.
+        text = " ".join(line.split("//", 1)[0] for line in source.splitlines())
+        text = " ".join(text.split())
+        for anchor in anchors:
+            _, found, text = text.partition(anchor)
+            if not found:
+                raise ValueError(f"Private Share Inbox contract changed: {anchor}")
+
+    ordered(swift[COMPOSER], "owner.record === chatRecord, owner.context === context",
+            "let owner = TemporaryRecord ? try privateAttachmentOwner() : nil",
+            "if let owner { prepared = try await owner.preparePrivateDraft(batchID: batchID, availableFileSlots: slots)",
+            "guard try privateAttachmentOwner() === owner else", "selectedDocumentURLs.append(contentsOf: prepared.files)")
+    ordered(owner, "final class HanlinTemporaryConversationOwner",
+            "func reserveAttachmentDirectory() throws -> URL { try requireCurrent()",
+            "attachmentDirectories[url] = owned", "func preparePrivateDraft(batchID: UUID, availableFileSlots: Int) "
+            "async throws -> HanlinSharedDraft { let directory = try reserveAttachmentDirectory() let copy = Task { "
+            "try await ChavrusaShareInbox.shared.prepareDraft(batchID: batchID, availableFileSlots: availableFileSlots, "
+            "privateDirectory: directory) } trackRetirement(Task { _ = await copy.result })",
+            "try Task.checkCancellation() try requireCurrent() guard try prepared.files.allSatisfy({ try ownsAttachment($0) })",
+            "try discardUnadmittedAttachmentDirectory(directory)", "func close() async throws",
+            "await producer.value", "for owned in attachmentDirectories.values { try owned.removeIfOriginal() }")
+    ordered(swift[INBOX], "func prepareDraft(batchID:", "let store = try ownedStore() let batch = try store.batch(batchID)",
+            "guard attachments.count <= max(0, min(5, availableFileSlots))",
+            "if let privateDirectory { directory = privateDirectory } else",
+            "let source = try store.ownedFile(batchID: batchID, itemID: item.id)",
+            "try copyVerifiedFile(source, item: item, to: destination)", "func copyVerifiedFile(",
+            "open(source.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)", "guard count == item.bytes,",
+            'hash.finalize().map({ String(format: "%02x", $0) }).joined() == item.sha256')
+
+
 def build() -> dict:
     sources = TrackedSources(ROOT)
     sdk = json.loads(sources.read_text("docs/miniapp-sdk/source-inventory.json"))
@@ -179,6 +221,8 @@ def build() -> dict:
     ref("expoTimelineGeneric", "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetsIntegration.swift", "        WidgetCenter.shared.reloadTimelines(ofKind: genericWidgetKind)")
     ref("expoGenericConfiguration", "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift", "AppIntentConfiguration(kind: HanlinExpoWidgetsIntegration.genericWidgetKind,")
     ref("shareSDKFacade", "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift", "func prepareSharedDraft(")
+    ref("sharePrivateOwner", PRIVATE_OWNER, "try await ChavrusaShareInbox.shared.prepareDraft(batchID: batchID,")
+    ref("sharePrivateSelection", COMPOSER, "prepared = try await owner.preparePrivateDraft(")
     ref("shareComposer", "AI_HLY/Views/Components/ChatViewBottom.swift", "ChavrusaShareInboxView(platform: .shared, useInChat:")
     ref("hostControlButtonRegistration", "HanlinScriptingWidgets/HanlinScriptingWidgets.swift", "ScriptWidgetButtonControlWidget()")
     ref("hostControlToggleRegistration", "HanlinScriptingWidgets/HanlinScriptingWidgets.swift", "ScriptWidgetControlWidget()")
@@ -235,9 +279,11 @@ def build() -> dict:
     sources.prefetch(tracked)
     swift = {p: sources.read_text(p) for p in tracked}
     share_references = [p for p in tracked if p.startswith("AI_HLY/") and "ChavrusaShareInbox" in swift[p]]
+    audit_private_share(swift)
     if share_references != [
         "AI_HLY/Downstream/Agents/HanlinApplicationAgentTriggers.swift",
         "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+        PRIVATE_OWNER,
         "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
         "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift",
         "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
@@ -262,7 +308,7 @@ def build() -> dict:
         entitlements[file] = {"declared": plistlib.loads(data), "sha256": hashlib.sha256(data).hexdigest(),
                               "exportedSignatureVerified": False}
     paths = {
-        "share": {"target": "ChavrusaChatShare / HanlinMiniAppsShare", "refs": ["sharePrincipal", "miniAppsSharePrincipal", "shareWrite", "shareOwnedStore", "shareProviderCopy", "shareRead", "shareReview", "shareSelection", "shareSDKFacade", "shareComposer", "extensionQueue", "extensionReceipts", "resume", "resumeDispatch", "headless", "nativeActionDispatch", "expoActionDispatch"],
+        "share": {"target": "ChavrusaChatShare / HanlinMiniAppsShare", "refs": ["sharePrincipal", "miniAppsSharePrincipal", "shareWrite", "shareOwnedStore", "shareProviderCopy", "shareRead", "shareReview", "shareSelection", "shareSDKFacade", "shareComposer", "sharePrivateSelection", "sharePrivateOwner", "extensionQueue", "extensionReceipts", "resume", "resumeDispatch", "headless", "nativeActionDispatch", "expoActionDispatch"],
                   "stop": "Owned share batches feed a Host chooser of installed NativeScript or Expo declared share actions, bound to installation/generation/entry/action. Resume dispatch uses the request broker; NativeScript invokes its registered action and Expo uses its foreground session action channel. An authored handler can call the canonical Host facade. Durable action receipts exist, but the original share ingress does not return a generic RuntimeExecutionResult automatically.", "owner": "INT-04"},
         "translation": {"target": "ChavrusaChatTranslationProvider / HanlinMiniAppsTranslationProvider", "refs": ["translationSnapshot", "translationContinuation", "translationAction", "extensionIntent", "extensionQueue", "resume", "resumeDispatch", "headless", "nativeActionDispatch", "expoActionDispatch", "nativeTranslation"],
                         "stop": "A declared NativeScript/Expo foreground action can carry selected text through an App Intent and the same Host action dispatch. Separately, native presentation programs render/edit/finish translation in the extension through original widget engines; that local presentation is not a canonical Host runtime passthrough. Neither route implies per-surface executed receipt coverage.", "owner": "INT-02/INT-03"},
