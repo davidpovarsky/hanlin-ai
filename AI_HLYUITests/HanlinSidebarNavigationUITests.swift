@@ -490,9 +490,10 @@ final class HanlinSidebarNavigationUITests: XCTestCase {
         launch(language: "he", locale: "he_IL")
         drag(fromX: 0.80, toX: 0.05, y: 0.25)
         assertOpen()
-        let newChat = app.buttons["hanlin-new-chat-button"].firstMatch
-        XCTAssertTrue(newChat.waitForExistence(timeout: 10))
-        XCTAssertLessThan(newChat.frame.midX, close.frame.midX,
+        let vision = app.buttons["hanlin-vision-tab"].firstMatch
+        XCTAssertTrue(vision.waitForExistence(timeout: 10) && vision.isHittable)
+        XCTAssertFalse(app.buttons["hanlin-new-chat-button"].exists)
+        XCTAssertLessThan(vision.frame.midX, close.frame.midX,
             "History contents and the reveal edge must both follow RTL.")
         tap("hanlin-settings-tab")
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-settings-list"]

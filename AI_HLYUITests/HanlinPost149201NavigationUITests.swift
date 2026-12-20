@@ -75,7 +75,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         element.tap()
     }
 
-    func testFreshUnconfiguredIPadNewChatScreenshots() throws {
+    func testFreshUnconfiguredIPadEmptyHomePrivateAndSidebar() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad,
                           "NOT_RUN: This capture requires an iPad simulator.")
         try XCTSkipUnless(ProcessInfo.processInfo.environment["HANLIN_FRESH_UNCONFIGURED_INSTALL"] == "1",
@@ -105,27 +105,23 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         try XCTSkipUnless(home.waitForExistence(timeout: 10) && !chats.firstMatch.exists && !transcript.exists,
                           "NOT_RUN: The app did not expose Home with an empty conversation history.")
 
-        let newChat = app.buttons["hanlin-sidebar-new-chat"].firstMatch
-        if !newChat.exists || !newChat.isHittable {
-            let showSidebar = app.buttons.matching(NSPredicate(
-                format: "identifier == %@ OR (identifier == %@ AND label == %@)",
-                "hanlin-history-open", "ToggleSidebar", "Show Sidebar")).firstMatch
-            if showSidebar.waitForExistence(timeout: 5) && showSidebar.isHittable { showSidebar.tap() }
-        }
-        try XCTSkipUnless(newChat.waitForExistence(timeout: 10) && newChat.isEnabled
-                          && newChat.isHittable && newChat.label == "New chat" && !chats.firstMatch.exists,
-                          "NOT_RUN: The English New Chat footer was not reachable with an empty sidebar.")
-        attach("Navon-iPad-EN-unconfigured-before-new-chat")
-        newChat.tap()
-
-        let message = "No chat model is ready. Enable a provider or make an on-device model available in Settings."
-        let noModel = app.alerts.staticTexts[message].firstMatch
-        let confirmedUnconfigured = noModel.waitForExistence(timeout: 10)
-        attach("Navon-iPad-EN-unconfigured-after-new-chat")
-        try XCTSkipUnless(confirmedUnconfigured,
-                          "NOT_RUN: Navon did not expose its unconfigured-model alert after New Chat.")
+        assertPrivateMode(false)
+        assertEmptyDraft()
+        attach("Navon-iPad-EN-unconfigured-empty-home-private")
+        openSidebar()
+        assertSidebarCommands()
         XCTAssertFalse(transcript.exists || chats.firstMatch.exists,
-                       "New Chat must leave the empty history intact when no model is ready.")
+                       "Opening History must not create a conversation.")
+        attach("Navon-iPad-EN-unconfigured-empty-history")
+    }
+
+    private func assertSidebarCommands() {
+        XCTAssertFalse(app.buttons["hanlin-sidebar-new-chat"].exists)
+        XCTAssertFalse(app.buttons["hanlin-new-chat-button"].exists)
+        let toggles = app.buttons.matching(NSPredicate(format: "identifier IN %@ OR label IN %@",
+            ["ToggleSidebar", "hanlin-history-done"], ["Hide Sidebar", "הסתרת סרגל הצד"]))
+        XCTAssertEqual(toggles.count, 1, "Only one sidebar close action may be exposed")
+        XCTAssertTrue(toggles.firstMatch.isHittable)
     }
 
     func testEnglishSidebarWidthAndDirectVision() throws {
@@ -141,15 +137,14 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         openSidebar()
         let actions = app.descendants(matching: .any)["hanlin-sidebar-actions"].firstMatch
         XCTAssertTrue(actions.waitForExistence(timeout: 10))
-        XCTAssertEqual(actions.buttons.count, 2, "The footer contains New Chat and Settings")
+        assertSidebarCommands()
+        XCTAssertEqual(actions.buttons.count, 1, "Only the account opens Settings from the footer")
         XCTAssertFalse(app.buttons["hanlin-sidebar-profile"].firstMatch.exists)
         XCTAssertFalse(actions.buttons["hanlin-vision-tab"].exists, "Vision belongs to the sidebar toolbar")
-        for id in ["hanlin-sidebar-new-chat", "hanlin-settings-tab"] {
-            let button = actions.buttons[id].firstMatch
-            XCTAssertTrue(button.isHittable, id)
-            XCTAssertGreaterThanOrEqual(button.frame.width, 44, id)
-            XCTAssertGreaterThanOrEqual(button.frame.height, 44, id)
-        }
+        let settings = actions.buttons["hanlin-settings-tab"].firstMatch
+        XCTAssertTrue(settings.isHittable)
+        XCTAssertGreaterThanOrEqual(settings.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(settings.frame.height, 44)
         try assertSidebarRowUsesAvailableWidth(hebrew ? "sidebar-width-he" : "sidebar-width-en")
         tap("hanlin-vision-tab")
         let close = app.buttons["hanlin-vision-close"].firstMatch
@@ -275,8 +270,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
     }
 
     private func openSidebar() {
-        let footerNew = app.buttons["hanlin-sidebar-new-chat"].firstMatch
-        if footerNew.exists && footerNew.isHittable { return }
+        let footerSettings = app.buttons["hanlin-settings-tab"].firstMatch
+        if footerSettings.exists && footerSettings.isHittable { return }
         let compact = app.buttons["hanlin-history-open"].firstMatch
         if compact.exists && compact.isHittable {
             compact.tap()
@@ -286,7 +281,7 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
             XCTAssertTrue(show.waitForExistence(timeout: 5) && show.isHittable)
             show.tap()
         }
-        XCTAssertTrue(footerNew.waitForExistence(timeout: 10) && footerNew.isHittable)
+        XCTAssertTrue(footerSettings.waitForExistence(timeout: 10) && footerSettings.isHittable)
     }
 
     private func showConversationAfterDestination(compactReturn: (destination: String, draft: String)? = nil) {
@@ -852,8 +847,9 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         assertDraft(regularDraft + privateEdit)
         attach("post149201-private-explicit-off-draft")
 
-        openSidebar()
-        tap("hanlin-sidebar-new-chat")
+        selectSeededChat()
+        assertDraft(originalDraft)
+        tap("hanlin-chat-compose-new")
         assertPrivateMode(false)
         assertEmptyDraft()
         selectSeededChat()
@@ -878,7 +874,11 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         assertDraft(originalDraft)
 
         openSidebar()
-        tap("hanlin-sidebar-new-chat")
+        // Use a distinct, already empty record. The original draft-only record
+        // exposes Private in its toolbar and cannot create another conversation.
+        let other = app.descendants(matching: .any)["hanlin-chat-row-MCP Server Diagnostics"].firstMatch
+        XCTAssertTrue(other.waitForExistence(timeout: 10) && other.isHittable)
+        other.tap()
         assertPrivateMode(false)
         assertEmptyDraft()
         let regularDraft = "Draft before close"

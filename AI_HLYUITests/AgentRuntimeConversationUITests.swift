@@ -451,7 +451,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let identity = app.staticTexts["hanlin-phase2-chat-id"].firstMatch
         XCTAssertTrue(identity.waitForExistence(timeout: 5))
         let oldID = identity.label
-        let newChat = chatListToolbarButton("hanlin-new-chat-button", in: app)
+        let newChat = app.navigationBars.buttons["hanlin-chat-compose-new"].firstMatch
         XCTAssertTrue(newChat.isHittable)
         newChat.tap()
         let replaced = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
@@ -561,7 +561,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         // This replaces the actual conversation/reader, rather than merely
         // presenting a sheet over the still-mounted chat.
         let requestCount = app.staticTexts["hanlin-phase2-request-count"].label
-        revealAndTap(chatListToolbarButton("hanlin-new-chat-button", in: app))
+        revealAndTap(app.navigationBars.buttons["hanlin-chat-compose-new"].firstMatch)
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-info-bubble"].firstMatch.waitForExistence(timeout: 10))
         let replaced = expectation(for: NSPredicate { _, _ in
             identity.exists && identity.label != originalChat && UUID(uuidString: identity.label) != nil
@@ -1050,7 +1050,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(done.waitForExistence(timeout: 10))
         tapElement(done)
         XCTAssertTrue(done.waitForNonExistence(timeout: 10))
-        let newChat = chatListToolbarButton("hanlin-new-chat-button", in: app)
+        let newChat = app.navigationBars.buttons["hanlin-chat-compose-new"].firstMatch
         tapElement(newChat)
         assertEmptyComposer(in: app, conversationTitle: "צ׳אט חדש",
                             fallbackPlaceholder: "קלט", requireNativeEmptyState: true)

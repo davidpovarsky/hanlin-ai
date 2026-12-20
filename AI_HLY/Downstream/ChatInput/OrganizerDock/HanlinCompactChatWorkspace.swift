@@ -462,22 +462,14 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     private var historySidebarActions: some View {
-        HanlinSidebarActions(onOpenSettings: { navigate { onOpenProfile() } },
-            onNewChat: {
-                guard isCompact, showsHistory else { return }
-                navigate {
-                    let record = try createChatForNavigation()
-                    guard let id = record.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
-                    showsHistory = false
-                    path = [.chat(id)]
-                }
-            })
+        HanlinSidebarActions(onOpenSettings: { navigate { onOpenProfile() } })
             .background(Color.hanlinHLSidebarBackground.ignoresSafeArea(.container, edges: .bottom))
             .accessibilityHidden(true, isEnabled: !showsHistory)
     }
 
     private var historyButton: some View {
         historyToggle(open: false)
+            .opacity(showsHistory ? 0 : 1)
     }
 
     private func historyToggle(open: Bool) -> some View {
@@ -715,15 +707,15 @@ struct HanlinCompactChatWorkspace: View {
                     path = origin.parentPath + [.chat(id)]
                 }
             },
-            onAddNewChat: {
-                guard origin == .allConversations || isCompact && showsHistory else { return }
+            onAddNewChat: origin == .allConversations ? {
+                guard path.last == .allConversations else { return }
                 navigate {
                     let created = try createChatForNavigation()
                     guard let id = created.id else { throw HanlinComposerInputCommitError.destinationUnavailable }
                     showsHistory = false
                     path = origin.parentPath + [.chat(id)]
                 }
-            },
+            } : nil,
             onTogglePin: onTogglePin,
             onEditRecord: onEditRecord,
             onDeleteRecord: { record in

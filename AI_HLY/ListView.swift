@@ -553,8 +553,7 @@ struct ListView: View {
                         sidebarContent
                             .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                             .safeAreaInset(edge: .bottom, spacing: 0) {
-                                HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) },
-                                    onNewChat: addNewChat)
+                                HanlinSidebarActions(onOpenSettings: { navigateFromSidebar(perform: onOpenProfile) })
                             }
                             .toolbar { commonToolbar }
                     }
@@ -562,6 +561,9 @@ struct ListView: View {
             } detail: {
                 retainedWorkspaceDetail
             }
+            // Fill the scene with the native split, not just the outer SwiftUI safe rect.
+            // Both child hosting controllers still receive UIKit safe areas and keyboard insets.
+            .ignoresSafeArea(.container, edges: .vertical)
         }
     }
 
@@ -854,14 +856,6 @@ struct ListView: View {
                 Label(hanlin: "视觉", systemImage: "eye")
             }
             .accessibilityIdentifier("hanlin-vision-tab")
-        }
-        ToolbarItem(placement: .navigationBarTrailing) {
-            Button {
-                addNewChat()
-            } label: {
-                Label(hanlin: "New chat", systemImage: "plus.bubble")
-            }
-            .accessibilityIdentifier("hanlin-new-chat-button")
         }
         if loadHistoryMessages {
             ToolbarItem(placement: .topBarLeading) {
@@ -1220,12 +1214,6 @@ struct ListView: View {
         }
     }
 
-    private func addNewChat() {
-        navigateFromSidebar {
-            let newChat = try createAuthorizedNewChatRecordThrowing()
-            selectWorkspaceConversation(newChat)
-        }
-    }
 }
 
 
@@ -1384,7 +1372,20 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
         func reconcileNativeChrome() {
             guard !reconcilingChrome, let host = detailHost, let split else { return }
             reconcilingChrome = true
-            defer { reconcilingChrome = false }
+            defer {
+                // The detail toggle controls both column states. Keep UIKit's fallback
+                // only while a wide navigation stack has no installed Hanlin item.
+                let installed = sidebarGroup.map { group in
+                    sidebarNavigationItem?.leadingItemGroups.contains(where: { $0 === group }) == true
+                } ?? false
+                let hideSystemItem = parent.compactPresentation || installed
+                if hideSystemItem && split.displayModeButtonVisibility != .never {
+                    split.displayModeButtonVisibility = .never
+                } else if !hideSystemItem && split.displayModeButtonVisibility != .automatic {
+                    split.displayModeButtonVisibility = .automatic
+                }
+                reconcilingChrome = false
+            }
             let canShowSidebar = !parent.compactPresentation && !split.isCollapsed &&
                 host.parent === secondarySlot
             if !canShowSidebar { removeSidebarItem() }
@@ -1408,7 +1409,10 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
                 outer.setNavigationBarHidden(true, animated: false)
             }
             guard canShowSidebar else { return }
-            guard let item = navigation.topViewController?.navigationItem else { return }
+            guard let item = navigation.topViewController?.navigationItem else {
+                removeSidebarItem()
+                return
+            }
             if sidebarGroup == nil {
                 // A column-style split uses the public column actions. Its
                 // classic displayModeButtonItem does not control these columns.
@@ -1507,7 +1511,6 @@ private struct HanlinNativeWorkspaceSplit<Sidebar: View, Detail: View>: UIViewCo
                 appliedVisibility = visibility
                 appliedCompactPresentation = parent.compactPresentation
                 split.presentsWithGesture = !parent.compactPresentation
-                split.displayModeButtonVisibility = parent.compactPresentation ? .never : .automatic
                 split.preferredDisplayMode = displayMode(for: visibility)
             }
 

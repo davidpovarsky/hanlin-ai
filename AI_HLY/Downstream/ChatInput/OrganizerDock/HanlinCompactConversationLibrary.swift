@@ -24,7 +24,7 @@ struct HanlinCompactConversationLibrary: View {
     let matchedSnippets: [UUID: (AttributedString, UUID)]
     let forceRefresh: Bool
     let onSelectConversation: (ChatRecords, UUID?) -> Void
-    let onAddNewChat: () -> Void
+    let onAddNewChat: (() -> Void)?
     let onTogglePin: (ChatRecords) -> Void
     let onEditRecord: (ChatRecords) -> Void
     let onDeleteRecord: (ChatRecords) -> Void
@@ -125,7 +125,7 @@ struct HanlinCompactConversationLibrary: View {
             onRefresh()
         }
         .toolbar {
-            if isPresented {
+            if isPresented, let onAddNewChat {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         endSearch()
