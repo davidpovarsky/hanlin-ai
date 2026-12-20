@@ -684,3 +684,55 @@ test('registration over 512 KiB is atomic and bound to the original device and o
   assert.equal((await f.req('/v1/devices/catalog', { token: 'device',
     body: { ...abandoned, offset: 0, tools: tools.slice(0, 2) } })).status, 409);
 });
+
+test('route discovery pages a single large scene and multiple apps across heartbeats', async t => {
+  const f = await fixture(t);
+  const tools = Array.from({ length: 660 }, (_, i) => ({
+    ...registration().tools[0], alias: 'read.' + i, logicalToolID: 'מסמך'.repeat(55) + i
+  }));
+  const route = await f.register(registration({ tools }));
+  const other = registration({ appName: 'Pinkha', tools: [] });
+  other.session.context.namespace.app = 'pinkha';
+  f.tokens.set('pinkha', claims({ client_id: 'native-pinkha', scope: SCOPES.device, device_id: 'ipad-a', app_id: 'pinkha' }));
+  const second = await f.req('/v1/devices/register', { token: 'pinkha', body: other });
+  assert.equal(second.status, 200);
+  const list = (cursor, token = 'client') =>
+    f.modern('tools/call', { name: 'hanlin_list_routes', arguments: { cursor } }, { token });
+  let page = await list();
+  assert.ok(Buffer.byteLength(page.text) < 524288);
+  const first = page.value.result.structuredContent;
+  assert.ok(first.nextCursor);
+  const received = [...first.routes];
+  const body = { routeID: route.routeID, sessionID: route.payload.session.id };
+  const heartbeat = await f.req('/v1/devices/heartbeat', { token: 'device', body: {
+    ...body, capabilityRevision: route.payload.capabilityRevision
+  } });
+  assert.equal(heartbeat.status, 200);
+  let cursor = first.nextCursor;
+  while (cursor) {
+    page = await list(cursor);
+    assert.ok(Buffer.byteLength(page.text) < 524288);
+    const result = page.value.result.structuredContent;
+    received.push(...result.routes);
+    cursor = result.nextCursor;
+  }
+  assert.equal(received.at(-1).routeID, second.value.routeID);
+  assert.deepEqual(received.at(-1).tools, []);
+  assert.deepEqual(received.filter(r => r.routeID === route.routeID).flatMap(r => r.tools.map(x => x.alias)),
+    tools.map(x => x.alias));
+  for (const token of ['read', 'other']) {
+    assert.equal((await list(first.nextCursor, token)).value.result.structuredContent.error, 'invalid_route_cursor');
+  }
+  await f.req('/v1/devices/revoke', { token: 'device', body });
+  assert.equal((await list(first.nextCursor)).value.result.structuredContent.error, 'invalid_route_cursor');
+});
+
+test('one account can use available scenes beyond eight while respecting shared capacity', async t => {
+  const f = await fixture(t, { broker: { maxRoutes: 9 } });
+  for (let i = 0; i < 9; i++) await f.register();
+  const result = await f.rpc('tools/call', { name: 'hanlin_list_routes', arguments: {} });
+  assert.equal(result.value.result.structuredContent.routes.length, 9);
+  const overflow = await f.req('/v1/devices/register', { token: 'device', body: registration() });
+  assert.equal(overflow.status, 429);
+  assert.equal(overflow.value.error, 'route_capacity');
+});

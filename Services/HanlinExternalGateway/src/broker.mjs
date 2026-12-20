@@ -66,7 +66,7 @@ export class DeviceBroker {
     const index = validateTools(body.tools);
     this.sweep();
     if (this.closed) fail('gateway_stopping', 503);
-    if (this.routes.size >= this.maxRoutes || [...this.routes.values()].filter(route => sameAccount(principal, route.principal)).length >= 8) fail('route_capacity', 429);
+    if (this.routes.size >= this.maxRoutes) fail('route_capacity', 429);
     // Register is not an implicit context replacement. The prior scene must first
     // be explicitly revoked or expire; a retry cannot hijack a live scene.
     if ([...this.routes.values()].some(route => sameAccount(principal, route.principal) && route.deviceID === body.deviceID && uuid(route.session.context.sceneID) === uuid(body.session.context.sceneID))) fail('scene_already_registered', 409);

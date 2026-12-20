@@ -173,7 +173,12 @@ requiring reconciliation, even if a malformed caller labels it successful.
 ## MCP routing and replay semantics
 
 `hanlin_list_routes` lists authorized active app/device/scene routes, without
-selected text or document bodies. Each native tool is exposed with a deterministic
+selected text or document bodies. Call with `{}` for the first page. Small results retain
+the original `{ routes }` shape. While `nextCursor` is present, pass it as `cursor`
+on the next call and concatenate tool lists for each `routeID`. A large scene may
+span pages. Lease renewal does not invalidate the cursor. If the authorized route
+set or permissions change, discard partial results and restart on
+`invalid_route_cursor`. Each native tool is exposed with a deterministic
 MCP name derived from app, logical tool identity and schema revision. The wrapper
 requires **routeID**, **requestID**, and native **arguments**, plus optional
 **expectedRevision**. There is never an arbitrary default device or scene.
@@ -229,7 +234,7 @@ own business-level reconciliation.
   revoke interrupted uploads, and start a fresh registration after failure.
   Pending routes expire on the original lease. The shared serialized catalog
   budget equals maxRoutes times 512 KiB across pending and active routes.
-- At most 100 live routes, eight per account, 1,000 in-memory
+- At most 100 live routes by default across accounts, 1,000 in-memory
   invocation metadata records. Completed in-memory metadata expires after five
   minutes. Default input limit is 512 KiB, arguments 128 KiB, native result 256 KiB,
   and each tools/list page 512 KiB including a framing allowance. Follow

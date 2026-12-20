@@ -38,6 +38,47 @@ function listPage(tools, principal, cursor) {
   return { tools: tools.slice(start, end), ...(end < tools.length ? { nextCursor: `${end}.${snapshot}` } : {}) };
 }
 
+// Each route contributes one position per authorized tool, or one for an empty
+// scene. A heartbeat renews a lease without changing the discovery snapshot.
+function routePage(routes, principal, cursor) {
+  const snapshot = digest([principal.tenantID, principal.accountID, principal.subject,
+    principal.clientID, [...principal.scopes].sort(),
+    routes.map(({ leaseExpiresAt, ...route }) => route)]);
+  let skip = 0;
+  if (cursor !== undefined) {
+    skip = Number(cursor.split('.')[0]);
+    if (!Number.isSafeInteger(skip) || skip <= 0 || cursor !== `${skip}.${snapshot}`) {
+      fail('invalid_route_cursor');
+    }
+  }
+
+  // toolResult includes structured JSON and its escaped text equivalent.
+  // Each byte can appear at most three times across those representations.
+  let remaining = Math.floor((maxBodyBytes - 1024) / 3);
+  const page = [];
+  let offset = skip;
+  for (const route of routes) {
+    const count = Math.max(1, route.tools.length);
+    if (skip >= count) {
+      skip -= count;
+      continue;
+    }
+    const part = { ...route, tools: [] };
+    remaining -= Buffer.byteLength(JSON.stringify(part)) + 1;
+    for (let i = skip; i < count; i++) {
+      const tool = route.tools[i];
+      if (tool) remaining -= Buffer.byteLength(JSON.stringify(tool)) + 1;
+      if (remaining < 0) return { routes: page, nextCursor: `${offset}.${snapshot}` };
+      if (i === skip) page.push(part);
+      if (tool) part.tools.push(tool);
+      offset++;
+    }
+    skip = 0;
+  }
+  if (cursor !== undefined && !page.length) fail('invalid_route_cursor');
+  return { routes: page };
+}
+
 class Limiter {
   constructor(limit, clock) { this.limit = limit; this.clock = clock; this.entries = new Map(); }
   take(key) {
@@ -92,21 +133,30 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       server.registerTool(name, { ...descriptor, inputSchema: fromJsonSchema(descriptor.inputSchema, schemaValidator) }, handler);
     }
     register('hanlin_list_routes', {
-      title: 'Available Hanlin and iTorah windows', description: 'List only live app windows in this authenticated account; choose the exact route for every native tool call.',
-      inputSchema: objectSchema({}),
+      title: 'Available Hanlin and iTorah windows', description: 'List only live app windows in this authenticated account; follow nextCursor until absent and combine tools by routeID. Restart on invalid_route_cursor.',
+      inputSchema: { type: 'object', additionalProperties: false, properties: {
+        cursor: { type: 'string', description: 'Omit for the first page. Then supply the previous nextCursor.' }
+      } },
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
-    }, async () => toolResult({ routes: broker.listRoutes(principal) }));
+    }, async ({ cursor }) => {
+      try { return toolResult(routePage(broker.listRoutes(principal), principal, cursor)); }
+      catch (error) { return errorResult(error); }
+    });
     register('hanlin_get_receipt', {
       title: 'Reconcile an earlier native operation', description: 'Read metadata of this client’s original request. Does not repeat an operation or return document contents.',
       inputSchema: objectSchema({ requestID: { type: 'string', format: 'uuid' } }),
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
     }, async ({ requestID }) => { try { return toolResult(broker.receipt(principal, requestID)); } catch (error) { return errorResult(error); } });
-    for (const tool of broker.catalog(principal)) {
-      if (authInfo.extra.method === 'tools/list') {
+    // Route pages and receipts do not require constructing every native schema.
+    const { method, toolName } = authInfo.extra;
+    const needsCatalog = method === 'tools/list' ||
+      (method === 'tools/call' && toolName !== 'hanlin_list_routes' && toolName !== 'hanlin_get_receipt');
+    for (const tool of needsCatalog ? broker.catalog(principal) : []) {
+      if (method === 'tools/list') {
         listed.push(tool);
         continue;
       }
-      if (tool.name !== authInfo.extra.toolName) continue;
+      if (tool.name !== toolName) continue;
       register(tool.name, tool, async (args, context) => {
         try {
           // The originating grant must still authorize dispatch when the device
