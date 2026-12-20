@@ -47,7 +47,7 @@ export class DeviceBroker {
     if (body.deviceID !== principal.deviceID || body.session.context.namespace.app !== principal.appID || body.session.context.namespace.account !== principal.accountID) fail('device_scope_mismatch', 403);
     if ((body.allowsSelection !== undefined && typeof body.allowsSelection !== 'boolean') || (body.allowsWrites !== undefined && typeof body.allowsWrites !== 'boolean')) fail('invalid_opt_in', 400);
     if (body.session.context.selectionReferences.length && body.allowsSelection !== true) fail('selection_not_authorized', 403);
-    if (!Array.isArray(body.tools) || body.tools.length > 64) fail('invalid_catalog', 400);
+    if (!Array.isArray(body.tools)) fail('invalid_catalog', 400);
     const aliases = new Set(), identities = new Set();
     for (const tool of body.tools) {
       strictKeys(tool, ['alias', 'logicalToolID', 'title', 'description', 'inputSchema', 'readOnly', 'requiresSelection'], ['alias', 'logicalToolID', 'description', 'inputSchema', 'readOnly']);
@@ -175,9 +175,7 @@ export class DeviceBroker {
         _meta: { securitySchemes: [{ type: 'oauth2', scopes: tool.readOnly ? [SCOPES.read] : [SCOPES.read, SCOPES.write] }], 'com.hanlin/logicalToolID': tool.logicalToolID }
       });
     }
-    const catalog = [...result.values()];
-    if (Buffer.byteLength(JSON.stringify(catalog)) > 524288) fail('catalog_output_limit', 413);
-    return catalog;
+    return [...result.values()];
   }
 
   async invoke(principal, name, envelope, argumentsJSON, signal, authorize) {

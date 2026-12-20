@@ -216,10 +216,12 @@ own business-level reconciliation.
 - Closed receipt metadata is retained for seven days, capped at 50,000 records.
   Active reservations are never evicted to admit new writes. Capacity failure
   rejects new work. Routes are ephemeral; restart makes old routes offline.
-- At most 100 live routes, eight per account, 64 tools per route, 1,000 in-memory
+- At most 100 live routes, eight per account, 1,000 in-memory
   invocation metadata records. Completed in-memory metadata expires after five
   minutes. Default input limit is 512 KiB, arguments 128 KiB, native result 256 KiB,
-  and catalog projection 512 KiB. Private payloads remain transient only.
+  and each tools/list page 512 KiB including a framing allowance. Follow
+  nextCursor until absent. An invalid or stale cursor requires a fresh list
+  from the beginning. Each page rechecks the caller and current catalog. Private payloads remain transient only.
 - Per-account/client and per-socket rate limits apply. The service is loopback
   behind the approved TLS proxy, so configure the proxy's public connection/IP
   limits as well; forwarded headers do not grant authority.

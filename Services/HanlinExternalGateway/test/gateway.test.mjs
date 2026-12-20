@@ -614,3 +614,40 @@ test('route revocation during final device authorization suppresses prepared com
   const result = await call.pending;
   assert.equal(result.value.result.structuredContent.effectState, 'notDispatched');
 });
+
+test('large authorized catalogs paginate across wire versions and reject stale or foreign cursors', async t => {
+  const f = await fixture(t);
+  const template = registration().tools[0];
+  const tools = Array.from({ length: 160 }, (_, i) => ({
+    ...template, alias: 'document.read' + i, logicalToolID: 'documents:read' + i,
+    description: 'x'.repeat(2500), readOnly: i !== 159
+  }));
+  const route = await f.register(registration({ tools }));
+  const first = (await f.rpc('tools/list')).value.result;
+  assert.ok(first.nextCursor);
+  const second = (await f.modern('tools/list', { cursor: first.nextCursor })).value.result;
+  assert.equal(second.nextCursor, undefined);
+  const listed = [...first.tools, ...second.tools];
+  assert.equal(listed.length, tools.length + 2);
+  assert.equal(new Set(listed.map(tool => tool.name)).size, listed.length);
+  assert.equal(listed.at(-1)._meta['com.hanlin/logicalToolID'], 'documents:read159');
+  const requestID = randomUUID();
+  const pending = f.rpc('tools/call', { name: listed.at(-1).name, arguments: {
+    routeID: route.routeID, requestID, arguments: {}, expectedRevision: 'revision-1'
+  } });
+  const poll = await f.req('/v1/devices/poll', { token: 'device', body: {
+    routeID: route.routeID, sessionID: route.payload.session.id
+  } });
+  assert.equal(poll.value.commands.length, 1);
+  const [command] = poll.value.commands;
+  assert.equal(command.requestID, requestID);
+  await f.req('/v1/devices/result', { token: 'device', body: nativeResult(route, command, 'confirmedCommitted') });
+  assert.equal((await pending).value.result.isError, false);
+  for (const token of ['read', 'other']) {
+    const denied = await f.rpc('tools/list', { cursor: first.nextCursor }, { token });
+    assert.equal(denied.value.error.code, -32602);
+  }
+  await f.register(registration());
+  const changed = await f.rpc('tools/list', { cursor: first.nextCursor });
+  assert.equal(changed.value.error.code, -32602);
+});
