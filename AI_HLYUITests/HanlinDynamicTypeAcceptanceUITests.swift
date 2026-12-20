@@ -160,10 +160,29 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         attach(panelReadback.runtime, name: "\(language)-\(swiftUICategory)-panel-runtime")
         capture("\(language)-\(swiftUICategory)-original-Morph-panel", isLandscape: false)
 
+        let toolsTile = app.buttons["tool-tools"].firstMatch
+        tapCompleteRowInComposer(toolsTile, named: "Tools tile in the + palette")
+        let tools = app.descendants(matching: .any)["hanlin-composer-tools-popover"].firstMatch
+        XCTAssertTrue(tools.waitForExistence(timeout: 10), "The + palette must open Tools, Skills & MCP.")
+        let toolsReadback = try observed(input, category: category, swiftUICategory: swiftUICategory)
+        XCTAssertEqual(toolsReadback.editor.identity, editorIdentity)
+        XCTAssertTrue((input.value as? String)?.utf16.elementsEqual(draft.utf16) == true,
+                      "Opening Tools must preserve the exact original draft.")
+        assertInside(panel.frame, window: toolsReadback.runtime.windowFrame.rect, name: "Tools panel")
+        XCTAssertGreaterThanOrEqual(panel.frame.minY, try observedNavigationBottom(toolsReadback) - 2,
+                                    "Tools must remain below the actual navigation bar.")
+        capture("\(language)-\(swiftUICategory)-tools-from-plus", isLandscape: false)
+        let toolsBack = app.buttons["hanlin-tools-subpage-back"].firstMatch
+        waitUntilReachable(toolsBack, named: "hanlin-tools-subpage-back")
+        toolsBack.tap()
+        XCTAssertTrue(tools.waitForNonExistence(timeout: 10))
+        let general = app.descendants(matching: .any)["hanlin-composer-general-popover"].firstMatch
+        XCTAssertTrue(general.waitForExistence(timeout: 10), "Back must return to the original + palette.")
+
         // Exercise a real action near the end of the original scroll content.
         // An in-bounds outer panel and a reachable Close button are insufficient.
         let prompts = app.buttons["hanlin-general-prompts-button"].firstMatch
-        tapCompleteRowInComposer(prompts)
+        tapCompleteRowInComposer(prompts, named: "Saved Prompts action")
         let back = app.buttons["hanlin-general-subpage-back"].firstMatch
         waitUntilReachable(back, named: "hanlin-general-subpage-back")
         let detail = try observed(input, category: category, swiftUICategory: swiftUICategory)
@@ -258,11 +277,10 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                                     "The original editor must remain below the actual navigation bar.")
         XCTAssertGreaterThanOrEqual(launcher.frame.minY, navigationBottom - 2,
                                     "The original action launcher must remain below the actual navigation bar.")
-        let chips = app.descendants(matching: .any)["active-tool-chips-above-composer"].firstMatch
-        XCTAssertTrue(chips.waitForExistence(timeout: 10), "The original seeded capability chips must remain present.")
-        assertInside(chips.frame, window: value.runtime.windowFrame.rect, name: "Original capability chips")
-        XCTAssertGreaterThanOrEqual(chips.frame.minY, navigationBottom - 2,
-                                    "The original capability chips must not cover the navigation title or buttons.")
+        let detachedChips = app.descendants(matching: .any)["active-tool-chips-above-composer"].firstMatch
+        XCTAssertFalse(detachedChips.exists, "Default tools must stay in the + palette.")
+        let attachments = app.descendants(matching: .any)["hanlin-capability-attachments"].firstMatch
+        XCTAssertFalse(attachments.exists, "The fixture has no explicitly attached capabilities.")
         let keyboardTop = min(keyboard.frame.minY, value.runtime.keyboardFrame.rect.minY)
         XCTAssertLessThanOrEqual(input.frame.maxY, keyboardTop + 2,
                                  "The actual keyboard must not cover the original editor.")
@@ -479,7 +497,7 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                        "A real visible software keyboard is required; hardware-only input is not acceptance.")
     }
 
-    private func tapCompleteRowInComposer(_ element: XCUIElement) {
+    private func tapCompleteRowInComposer(_ element: XCUIElement, named name: String) {
         let viewport = app.scrollViews["hanlin-composer-page-scroll"].firstMatch
         let window = app.windows.firstMatch
         XCTAssertTrue(viewport.waitForExistence(timeout: 5))
@@ -490,7 +508,7 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                 let row = element.frame
                 if element.isEnabled, element.isHittable,
                    bounds.insetBy(dx: -2, dy: -2).contains(row) {
-                    assertInside(row, window: bounds, name: "Complete original Saved Prompts action")
+                    assertInside(row, window: bounds, name: name)
                     element.tap()
                     return
                 }
@@ -503,7 +521,7 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
                 viewport.swipeUp()
             }
         }
-        XCTFail("Could not reach the complete original action: " + element.identifier)
+        XCTFail("Could not reach the complete original action: " + name)
     }
 
     private func waitUntilReachable(_ element: XCUIElement, named name: String,
