@@ -1053,7 +1053,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let newChat = chatListToolbarButton("hanlin-new-chat-button", in: app)
         tapElement(newChat)
         assertEmptyComposer(in: app, conversationTitle: "צ׳אט חדש",
-                            fallbackPlaceholder: "אפשר לשאול כל שאלה")
+                            fallbackPlaceholder: "קלט", requireNativeEmptyState: true)
         XCTAssertFalse(app.descendants(matching: .any)["hanlin-info-bubble"].firstMatch.exists)
         XCTAssertFalse(app.staticTexts["New Group Chat"].exists)
         attachScreenshot("post149101-Hebrew-empty-chat-and-sidebar", in: app)
@@ -3251,7 +3251,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     private func assertEmptyComposer(in app: XCUIApplication, conversationTitle: String,
-                                     fallbackPlaceholder: String,
+                                     fallbackPlaceholder: String, requireNativeEmptyState: Bool = false,
                                      file: StaticString = #filePath, line: UInt = #line) {
         let title = app.navigationBars.descendants(matching: .any).matching(
             NSPredicate(format: "label == %@", conversationTitle)).firstMatch
@@ -3324,6 +3324,25 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             return
         }
 
+        if requireNativeEmptyState {
+            guard let state = nativeComposerTextState(matching: input, readback: touch.readback) else {
+                XCTFail("The native probe must identify the selected composer by identifier and frame",
+                        file: file, line: line)
+                return
+            }
+            XCTAssertTrue(newConversationIsSelected() && editors.count == 1,
+                          "The native readback must belong to the only editor in the new chat", file: file, line: line)
+            let storageIsEmpty = state.length == 0 && state.value.isEmpty
+            // UITextView stores the rendered placeholder in its text storage.
+            let showsCanonicalPlaceholder = state.isPlaceholder && state.length == fallbackPlaceholder.utf16.count
+                && state.value.utf16.elementsEqual(fallbackPlaceholder.utf16)
+            XCTAssertTrue(storageIsEmpty || showsCanonicalPlaceholder,
+                          "Expected empty native storage or the canonical placeholder, got '\(state.value)' "
+                              + "(length=\(state.length), isPlaceholder=\(state.isPlaceholder))",
+                          file: file, line: line)
+            return
+        }
+
         // The original native editor displays its placeholder in UITextView.text
         // while unfocused. XCTest may therefore expose that exact text as value.
         let placeholder = input.placeholderValue.flatMap { $0.isEmpty ? nil : $0 }
@@ -3337,6 +3356,29 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(value.isEmpty || value == placeholder,
                       "Expected an empty composer or its exact placeholder, got: '\(value)'",
                       file: file, line: line)
+    }
+
+    private func nativeComposerTextState(matching input: XCUIElement, readback: String?)
+        -> (value: String, length: Int, isPlaceholder: Bool)? {
+        guard let snapshot = try? input.snapshot(), !snapshot.frame.isEmpty,
+              let value = snapshot.value as? String, let readback,
+              let payload = try? JSONSerialization.jsonObject(with: Data(readback.utf8)) as? [String: Any],
+              payload["schema"] as? Int == 1, payload["status"] as? String == "ready",
+              let editors = payload["editors"] as? [[String: Any]] else { return nil }
+        let frame = snapshot.frame
+        let axDimensions = [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)]
+        let matches = editors.filter { editor in
+            guard editor["identifier"] as? String == snapshot.identifier,
+                  let dimensions = editor["frame"] as? [String: Double] else { return false }
+            let values = ["x", "y", "width", "height"].compactMap { dimensions[$0] }
+            return values.count == axDimensions.count
+                && zip(values, axDimensions).allSatisfy { abs($0.0 - $0.1) <= 2 }
+        }
+        guard matches.count == 1, let editor = matches.first,
+              let identity = editor["identity"] as? String, !identity.isEmpty,
+              let length = editor["textUTF16Length"] as? Int,
+              let isPlaceholder = editor["isPlaceholder"] as? Bool else { return nil }
+        return (value, length, isPlaceholder)
     }
 
     private func sendPrompt(_ text: String, in app: XCUIApplication,
