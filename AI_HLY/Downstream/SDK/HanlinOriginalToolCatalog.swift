@@ -48,7 +48,7 @@ enum HanlinOriginalToolCatalog {
         // JSON dictionaries must be canonical before hashing or unchanged schemas spuriously
         // change the catalog generation. No process-random Hasher is used for public revision.
         let canonicalTools = try tools.map { tool in
-            var canonicalTool: [String: HanlinJSONValue] = [
+            var canonicalTool: HanlinObject<HanlinJSONValue> = [
                 "alias": .string(tool.route.alias),
                 // Effect-policy changes invalidate snapshots even when schema and descriptor stay equal.
                 "writeGuarantee": .string(tool.writeGuarantee.rawValue),
