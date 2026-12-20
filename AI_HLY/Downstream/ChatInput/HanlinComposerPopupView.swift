@@ -674,6 +674,8 @@ struct HanlinComposerGeneralActionsView: View {
             .frame(maxWidth: .infinity, minHeight: HanlinMorphStyle.cardMinimumHeight, alignment: .leading)
             .padding(.horizontal, HanlinMorphStyle.cardHorizontalInset)
             .padding(.vertical, HanlinMorphStyle.cardVerticalInset)
+            // The plain label owns the entire painted card, including space beside short titles.
+            .contentShape(.interaction, RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
         }
         .buttonStyle(.plain)
         .background(HanlinMorphStyle.blue, in: RoundedRectangle(cornerRadius: HanlinMorphStyle.cardCornerRadius, style: .continuous))
