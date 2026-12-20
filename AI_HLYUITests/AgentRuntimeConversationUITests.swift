@@ -2227,32 +2227,44 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(removeDoc.waitForExistence(timeout: 5))
         tapElement(removeDoc)
 
-        // 2. Direct 1-Tap Tools / Skills / MCP button opens Tools popover directly without General `+`
-        let toolsDirect = app.descendants(matching: .any)["hanlin-composer-tools-direct"].firstMatch
-        XCTAssertTrue(toolsDirect.waitForExistence(timeout: 5), "Direct Tools/Skills/MCP button must exist in composer")
-        tapElement(toolsDirect)
+        // 2. Open the Tools / Skills / MCP drawer through the existing + palette.
+        XCTAssertFalse(app.descendants(matching: .any)["hanlin-composer-tools-direct"].firstMatch.exists,
+                       "Tools must live inside the + palette")
+        tapElement(generalMenu)
+        let generalPopover = app.descendants(matching: .any)["hanlin-composer-general-popover"].firstMatch
+        XCTAssertTrue(generalPopover.waitForExistence(timeout: 5), "The + palette must open before choosing Tools")
+        let pageScroll = app.scrollViews["hanlin-composer-page-scroll"].firstMatch
+        XCTAssertTrue(pageScroll.waitForExistence(timeout: 5), "Composer pages must offer their native scroll surface")
+
+        let toolsTile = app.buttons["tool-tools"].firstMatch
+        for _ in 0..<4 where !toolsTile.isHittable { pageScroll.swipeUp() }
+        XCTAssertTrue(toolsTile.exists && toolsTile.isHittable, "Tools must be reachable inside the + palette")
+        toolsTile.tap()
 
         let toolsPopover = app.descendants(matching: .any)["hanlin-composer-tools-popover"].firstMatch
-        XCTAssertTrue(toolsPopover.waitForExistence(timeout: 5), "Direct Tools button must open Tools root popover in 1 tap")
-        XCTAssertFalse(
-            app.descendants(matching: .any)["hanlin-composer-general-popover"].firstMatch.exists,
-            "General popover must not be open when Tools popover is open"
-        )
+        XCTAssertTrue(toolsPopover.waitForExistence(timeout: 5), "The Tools tile must open the Tools, Skills & MCP root")
+        XCTAssertTrue(generalPopover.waitForNonExistence(timeout: 5), "The Tools page must replace the + home page")
 
-        // Navigate into Native Tools subpage inside Tools popover and back
+        // Navigate into the Native Tools catalog and return to the Tools root.
         let nativeToolsRow = app.buttons["hanlin-tools-open-catalog"].firstMatch
         XCTAssertTrue(nativeToolsRow.waitForExistence(timeout: 5), "Native Tools row must exist in Tools popover")
-        tapElement(nativeToolsRow)
+        for _ in 0..<4 where !nativeToolsRow.isHittable { pageScroll.swipeUp() }
+        XCTAssertTrue(nativeToolsRow.isHittable, "Native Tools catalog must be reachable")
+        nativeToolsRow.tap()
         let nativeToolsPage = app.descendants(matching: .any)["hanlin-tools-catalog-page"].firstMatch
         XCTAssertTrue(nativeToolsPage.waitForExistence(timeout: 5), "Native Tools subpage did not appear")
         let backBtn = app.buttons["hanlin-tools-subpage-back"].firstMatch
         XCTAssertTrue(backBtn.waitForExistence(timeout: 5), "Back button must exist in Native Tools subpage")
         tapElement(backBtn)
+        XCTAssertTrue(nativeToolsPage.waitForNonExistence(timeout: 5), "Back must leave the native catalog")
+        XCTAssertTrue(toolsPopover.exists && nativeToolsRow.waitForExistence(timeout: 5),
+                      "Back must restore the Tools root")
 
-        // Dismiss Tools popover
-        XCTAssertTrue(toolsPopover.exists, "Tools popover must still exist after returning from subpage")
-        tapElement(toolsDirect)
-        XCTAssertTrue(toolsPopover.waitForNonExistence(timeout: 5), "Tools popover must dismiss on tap")
+        let closeTools = app.buttons["composer-toolbar-close"].firstMatch
+        XCTAssertTrue(closeTools.waitForExistence(timeout: 5) && closeTools.isHittable,
+                      "The Tools drawer must provide its native close action")
+        closeTools.tap()
+        XCTAssertTrue(toolsPopover.waitForNonExistence(timeout: 5), "The native close action must dismiss Tools")
 
         let input = chatInputElement(in: app)
         tapElement(input)
@@ -2260,20 +2272,24 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             tapElement(input)
         }
 
-        // 3. Verify multiline input and non-overlapping two-entry composer controls
-        input.typeText("Line 1 of multiline composer test\nLine 2 of multiline composer test\nLine 3 of multiline composer test")
+        // 3. Verify the multiline draft and the geometry of the current composer controls.
+        let draft = "Line 1 of multiline composer test\nLine 2 of multiline composer test\nLine 3 of multiline composer test"
+        input.typeText(draft)
+        XCTAssertEqual(input.value as? String, draft, "The editor must preserve all three lines")
 
         let modelPicker = app.descendants(matching: .any)["hanlin-composer-model-picker"].firstMatch
         let sendButton = app.buttons["hanlin-chat-send"].firstMatch
         XCTAssertTrue(modelPicker.waitForExistence(timeout: 5), "Compact model picker capsule must exist in composer")
         XCTAssertTrue(sendButton.waitForExistence(timeout: 5), "Send button must exist in composer")
+        XCTAssertTrue(generalMenu.isHittable && modelPicker.isHittable && sendButton.isHittable,
+                      "The +, Model Picker and Send controls must remain reachable with a multiline draft")
         XCTAssertFalse(
-            generalMenu.frame.intersects(toolsDirect.frame),
-            "General `+` button and Direct Tools button must never overlap"
+            generalMenu.frame.intersects(modelPicker.frame),
+            "General + button and Model Picker capsule must never overlap"
         )
         XCTAssertFalse(
-            toolsDirect.frame.intersects(modelPicker.frame),
-            "Direct Tools button and Model Picker capsule must never overlap"
+            generalMenu.frame.intersects(sendButton.frame),
+            "General + and Send buttons must never overlap"
         )
         XCTAssertFalse(
             modelPicker.frame.intersects(sendButton.frame),
