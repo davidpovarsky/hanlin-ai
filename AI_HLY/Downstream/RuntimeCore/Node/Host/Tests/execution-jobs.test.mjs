@@ -171,16 +171,25 @@ test('Host command wait wakes for actual requests and aborts without cancelling 
   const source=`import {executePortableShell} from ${JSON.stringify(new URL('../portable-shell.mjs',import.meta.url).href)};
     await executePortableShell('node fixture.cjs',[],{cwd:process.cwd(),environment:process.env});`;
   const header=await jobs.start({...body,source});
-  const requests=await waiting;
-  assert.equal(requests.length,1);assert.equal(requests[0].parentExecutionID,header.executionID);
-  assert.equal(jobs.snapshot(header.executionID).state,'running');
-  const response=path.join(path.dirname(requests[0].standardInputPath),'response.json');
-  await fs.writeFile(response,JSON.stringify({exitCode:0}));
-  assert.equal((await jobs.wait(header.executionID)).state,'completed');
-  assert.deepEqual(await jobs.allCommandRequests(),[]);
-  const controller=new AbortController();
-  const next=jobs.waitForCommandRequests(controller.signal);controller.abort();
-  assert.deepEqual(await next,[]);
+  try {
+    const requests=await waiting;
+    assert.equal(requests.length,1);assert.equal(requests[0].parentExecutionID,header.executionID);
+    assert.equal(jobs.snapshot(header.executionID).state,'running');
+    const response=path.join(path.dirname(requests[0].standardInputPath),'response.json');
+    await fs.writeFile(response,JSON.stringify({exitCode:0}));
+    assert.equal((await jobs.wait(header.executionID)).state,'completed');
+    assert.deepEqual(await jobs.allCommandRequests(),[]);
+    const controller=new AbortController();
+    const next=jobs.waitForCommandRequests(controller.signal);controller.abort();
+    assert.deepEqual(await next,[]);
+  } finally {
+    // This fixture owns command completion. Release any request left by a failed assertion.
+    await jobs.cancel(header.executionID);
+    for (const request of await jobs.commandRequests(header.executionID)) {
+      await jobs.failCommand(header.executionID, request.id, 'Host command wait fixture ended before replying.');
+    }
+    await jobs.wait(header.executionID);
+  }
 });
 
 test('full stdout and stderr survive preview limits and store reopen with verified hashes', async t => {
