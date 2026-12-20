@@ -118,6 +118,13 @@ test('OAuth resource metadata and missing auth challenge expose no native conten
   const denied = await f.rpc('tools/list', {}, { token: null });
   assert.equal(denied.status, 401); assert.match(denied.headers['www-authenticate'], /resource_metadata=/u);
   assert.equal(denied.headers['cache-control'], 'no-store');
+  assert.deepEqual(metadata.value.scopes_supported, [SCOPES.read, SCOPES.write]);
+  const connectorScope = denied.headers['www-authenticate'].match(/scope="([^"]+)"/u)?.[1];
+  assert.equal(connectorScope, metadata.value.scopes_supported.join(' '));
+
+  const deviceDenied = await f.req('/v1/devices/register', { token: null });
+  assert.equal(deviceDenied.status, 401);
+  assert.doesNotMatch(deviceDenied.headers['www-authenticate'], /scope="hanlin.tools/u);
 });
 
 test('trusted introspection rejects revoked, expired, wrong-audience, wrong-issuer and missing account claims', async t => {

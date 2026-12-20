@@ -53,6 +53,9 @@ resource server; it does not issue tokens or implement an account/password store
 Protected Resource Metadata is available at
 `/.well-known/oauth-protected-resource/mcp` (root alias also supported) and names
 the configured issuer. The resource/audience is exactly `<public-origin>/mcp`.
+Metadata and the initial `/mcp` challenge advertise the connector read and write
+scopes for a single consent screen. Native device registration uses a separate
+scope outside the public MCP discovery and authorization flow.
 
 ### Required introspection response
 

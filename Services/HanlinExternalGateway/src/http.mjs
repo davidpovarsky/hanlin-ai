@@ -6,6 +6,7 @@ import { SCOPES, authResponse, bearerToken, requireScope, sameAccount } from './
 import { digest, GatewayError, fail, parseWireJSON } from './errors.mjs';
 
 const maxBodyBytes = 524288;
+const connectorScopes = [SCOPES.read, SCOPES.write];
 const objectSchema = properties => ({ type: 'object', additionalProperties: false, properties, required: Object.keys(properties) });
 const toolResult = value => ({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value });
 const errorResult = error => ({ isError: true, content: [{ type: 'text', text: error instanceof GatewayError ? error.code : 'gateway_error' }], structuredContent: { error: error instanceof GatewayError ? error.code : 'gateway_error', ...(error instanceof GatewayError && error.details ? error.details : {}) } });
@@ -189,7 +190,7 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       if (url.search) fail('query_parameters_not_supported', 400);
       ipLimiter.take(remoteAddress);
       if (request.method === 'GET' && ['/.well-known/oauth-protected-resource', '/.well-known/oauth-protected-resource/mcp'].includes(url.pathname)) {
-        return json({ resource, authorization_servers: [issuer], scopes_supported: Object.values(SCOPES), bearer_methods_supported: ['header'], resource_name: 'Hanlin × iTorah native tools' });
+        return json({ resource, authorization_servers: [issuer], scopes_supported: connectorScopes, bearer_methods_supported: ['header'], resource_name: 'Hanlin × iTorah native tools' });
       }
       if (request.method === 'GET' && url.pathname === '/health') return json({ status: 'ok', wireVersion: 1 });
       if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' });
@@ -226,7 +227,9 @@ export function createGatewayHTTP({ broker, verifyToken, publicURL, issuer, allo
       }
     } catch (error) {
       if (error instanceof GatewayError && ['invalid_token', 'insufficient_scope'].includes(error.code)) {
-        const auth = authResponse(error, resourceMetadataURL); return json(auth.body, auth.status, auth.headers);
+        const initialScope = url.pathname === '/mcp' ? connectorScopes.join(' ') : undefined;
+        const auth = authResponse(error, resourceMetadataURL, initialScope);
+        return json(auth.body, auth.status, auth.headers);
       }
       return json({ error: error instanceof GatewayError ? error.code : 'gateway_error', ...(error instanceof GatewayError && error.details ? { details: error.details } : {}) }, error instanceof GatewayError ? error.status : 500, error?.status === 429 ? { 'Retry-After': '60' } : {});
     }
