@@ -36,6 +36,16 @@ SDK_INPUTS = {
     "Examples/ActionsLab/Info.plist": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
     "Examples/ActionsLab/Group.entitlements": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
 }
+# Match one complete original input profile; never combine hashes across releases.
+# The second profile is canonical SDK580beb56669020ad9771ee669d3dd78df8c791a9.
+SDK_INPUT_PROFILES = (
+    SDK_INPUTS,
+    {
+        **SDK_INPUTS,
+        "Examples/ActionsLab/generate.py": "94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b",
+        "Examples/ActionsLab/project.yml": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185",
+    },
+)
 FIXTURE_INPUTS = {
     "HanlinSystemShareLab.swift": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
     "HanlinMiniAppsQA/HanlinSystemShareViewController.swift": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
@@ -127,9 +137,12 @@ def prepare_actions_lab(*, sdk_root: Path, sdk_revision: str,
 
     sdk_inputs = checkout_inputs(sdk_root, sdk_revision, SDK_SELECTORS)
     hanlin_inputs = checkout_inputs(hanlin_root, hanlin_revision, HANLIN_SELECTORS)
-    for relative, expected in SDK_INPUTS.items():
-        if sdk_inputs.get(relative, {}).get("sha256") != expected:
-            raise ValueError("Unsupported or missing original SDK input: " + relative)
+    if not any(
+        all(sdk_inputs.get(relative, {}).get("sha256") == expected
+            for relative, expected in profile.items())
+        for profile in SDK_INPUT_PROFILES
+    ):
+        raise ValueError("Unsupported or incomplete original SDK input profile")
     for relative in HANLIN_SELECTORS:
         if relative not in hanlin_inputs:
             raise ValueError("Missing original Hanlin input: " + relative)
