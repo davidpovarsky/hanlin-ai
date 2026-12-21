@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (test/openui-refresh-uikit-daniel-v5-c82b4f9b)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/openui-refresh-uikit-daniel-v5-c82b4f9b` · גרסה `fb301fbc0c` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `test/openui-refresh-uikit-daniel-v5-c82b4f9b` · גרסה `21b30a6d89` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
