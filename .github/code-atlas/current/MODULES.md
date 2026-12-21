@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (integration/hanlin-reviewed-sync-20261211)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/hanlin-reviewed-sync-20261211` · גרסה `27a1442b94` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/hanlin-reviewed-sync-20261211` · גרסה `4f27e8f153` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
