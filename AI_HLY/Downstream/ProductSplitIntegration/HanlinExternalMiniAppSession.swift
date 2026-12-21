@@ -385,7 +385,7 @@ public struct HanlinExternalMiniAppView: View {
         String(localized: "Done", bundle: HanlinLocalization.bundle)
     }
 
-    public static func embeddedPackageManagement(onDismiss: @escaping () -> Void) -> AnyView {
+    public static func embeddedPackageManagement(onDismiss: @escaping @MainActor () -> Void) -> AnyView {
         HanlinNativeScriptProductionBootstrap.prepareEmbeddedProviders()
         return AnyView(HanlinMiniAppsCatalogView().safeAreaInset(edge: .top, spacing: 0) {
             HStack {
