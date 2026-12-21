@@ -25,3 +25,17 @@ untracked `.reports/` folder of your worktree, and reference them from Asana by 
 
 `CODE_ATLAS.md` maps describe their recorded reference versions; offloaded evidence paths listed there
 are available at the commit above.
+
+## Additional offload (2026-12-21)
+
+| | |
+|---|---|
+| Offload date | 2026-12-21 |
+| Branch | `fix/expo-resource-output-20261214-3be487f3` |
+| Parent commit before offload | `2430923a5ca54c8b7ff3e13307d995859ed1109a` |
+| Files offloaded | 1 (2,118 bytes) |
+| Server archive | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/fix__expo-resource-output-20261214-3be487f3/evidence.tar.zst` |
+| Archive SHA256 | `ade0b6d96bacb41d8f4c2c097ecf0f6d862b3c94b59740faebbab97959ca50c7` |
+| Manifest | `/mnt/development/projects/agent-evidence/repo-offload-20261221/hanlin-ai/fix__expo-resource-output-20261214-3be487f3/MANIFEST.tsv` |
+
+Restore: `git checkout 2430923a5ca54c8b7ff3e13307d995859ed1109a -- <path>` or extract the archive above.
