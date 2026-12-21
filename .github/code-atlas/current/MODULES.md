@@ -1,6 +1,6 @@
 # hanlin-ai · מפת תיקיות מימוש חיה (fix/expo-resource-output-20261214-3be487f3)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/expo-resource-output-20261214-3be487f3` · גרסה `2430923a5c` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/expo-resource-output-20261214-3be487f3` · גרסה `d8de8b98d0` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
