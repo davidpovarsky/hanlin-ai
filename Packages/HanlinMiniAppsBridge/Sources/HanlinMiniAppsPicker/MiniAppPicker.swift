@@ -7,6 +7,19 @@ import AppKit
 #endif
 import HanlinMiniAppsBridge
 
+/// A source app supplies its existing window header and search field.
+@MainActor
+public struct MiniAppPickerChrome {
+    public let header: (String, Bool, @escaping () -> Void) -> AnyView
+    public let searchField: (Binding<String>) -> AnyView
+
+    public init(header: @escaping (String, Bool, @escaping () -> Void) -> AnyView,
+                searchField: @escaping (Binding<String>) -> AnyView) {
+        self.header = header
+        self.searchField = searchField
+    }
+}
+
 /// The same native chooser is embedded by every source app. It only writes the
 /// transport request and opens MiniApps; no runtime enters the source process.
 @MainActor
@@ -21,6 +34,8 @@ public struct MiniAppPicker: View {
     @State private var errorMessage: String?
     @State private var isLoading = true
     @State private var isLaunching = false
+    @State private var query = ""
+    @State private var showsPreferences = false
 
     private let storage: MiniAppPickerStorage
     private let source: MiniAppSourceContext
@@ -29,16 +44,87 @@ public struct MiniAppPicker: View {
     private let callbacks: MiniAppCallbacks
     private let onOpen: (URL) -> Void
     private let onError: (Error) -> Void
+    private let chrome: MiniAppPickerChrome?
+    private let includesDeveloperTools: Bool
+    private let closeHost: (@escaping () -> Void) -> Void
+    private let authorize: () throws -> Void
 
     public init(store: MiniAppBridgeStore, source: MiniAppSourceContext, inputs: [MiniAppContent],
                 operation: MiniAppOperation = .display, callbacks: MiniAppCallbacks = .init(),
+                chrome: MiniAppPickerChrome? = nil, includesDeveloperTools: Bool = false,
+                closeHost: @escaping (@escaping () -> Void) -> Void = { $0() },
+                authorize: @escaping () throws -> Void = {},
                 onOpen: @escaping (URL) -> Void, onError: @escaping (Error) -> Void = { _ in }) {
         storage = MiniAppPickerStorage(store: store)
         self.source = source; self.inputs = inputs; self.operation = operation
         self.callbacks = callbacks; self.onOpen = onOpen; self.onError = onError
+        self.chrome = chrome; self.includesDeveloperTools = includesDeveloperTools
+        self.closeHost = closeHost; self.authorize = authorize
     }
 
     public var body: some View {
+        Group {
+            if let chrome { hostedPicker(chrome) }
+            else { standalonePicker }
+        }
+        .task { await refresh() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await refresh() } }
+        }
+    }
+
+    private func hostedPicker(_ chrome: MiniAppPickerChrome) -> some View {
+        VStack(spacing: 0) {
+            chrome.header(MiniAppPickerText.string(showsPreferences ? "Apps" : "MiniApps"), showsPreferences) {
+                if showsPreferences { showsPreferences = false }
+                else { closeHost({}) }
+            }
+            if showsPreferences {
+                MiniAppPickerEditor(catalog: availableCatalog, preferences: $preferences,
+                    onLaunch: nil, hosted: true, onChange: change)
+            } else {
+                chrome.searchField($query)
+                if let selection = source.selection, !selection.text.isEmpty {
+                    Text(selection.text).font(.subheadline).foregroundStyle(.secondary)
+                        .lineLimit(3).frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 16)
+                }
+                List {
+                    if isLoading {
+                        ProgressView().accessibilityLabel(MiniAppPickerText.string("Loading MiniApps"))
+                    } else if availableCatalog.isEmpty {
+                        Button(MiniAppPickerText.string("Open MiniApps"), systemImage: "arrow.up.forward.app") {
+                            if let url = URL(string: "hanlinminiapps://") { open(url) }
+                        }
+                    } else {
+                        ForEach(visibleItems) { item in
+                            Button { launch(item) } label: {
+                                Label {
+                                    Text(item.title(locale: locale))
+                                } icon: {
+                                    MiniAppPickerIcon(item: item, size: 32)
+                                }
+                            }
+                            .accessibilityIdentifier("miniapps-launch-\(item.id)")
+                            .disabled(isLaunching)
+                        }
+                        Button(MiniAppPickerText.string("More"), systemImage: "ellipsis.circle") {
+                            showsPreferences = true
+                        }
+                        .accessibilityIdentifier("miniapps-more")
+                    }
+                }
+                .listStyle(.plain)
+            }
+        }
+        .alert(MiniAppPickerText.string("MiniApps"), isPresented: Binding(
+            get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } }
+        )) {
+            Button(MiniAppPickerText.string("OK"), role: .cancel) { errorMessage = nil }
+        } message: { Text(errorMessage ?? "") }
+    }
+
+    private var standalonePicker: some View {
         NavigationStack(path: $path) {
             List {
                 if let title = source.documentTitle {
@@ -85,7 +171,7 @@ public struct MiniAppPicker: View {
             }
             .navigationTitle(MiniAppPickerText.string("MiniApps"))
             .navigationDestination(for: Route.self) { _ in
-                MiniAppPickerEditor(catalog: catalog.filter { $0.accepts(inputs) }, preferences: $preferences,
+                MiniAppPickerEditor(catalog: availableCatalog, preferences: $preferences,
                     onLaunch: launch, onChange: change)
             }
             .toolbar {
@@ -102,14 +188,22 @@ public struct MiniAppPicker: View {
                 Button(MiniAppPickerText.string("OK"), role: .cancel) { errorMessage = nil }
             } message: { Text(errorMessage ?? "") }
         }
-        .task { await refresh() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await refresh() } }
+    }
+
+    private var availableCatalog: [MiniAppCatalogItem] {
+        catalog.filter { item in
+            item.accepts(inputs) && (includesDeveloperTools || !item.isDeveloperOnly)
+        }
+    }
+
+    private var visibleItems: [MiniAppCatalogItem] {
+        preferences.orderedItems(availableCatalog).filter {
+            query.isEmpty || $0.title(locale: locale).localizedStandardContains(query)
         }
     }
 
     private var quickItems: [MiniAppCatalogItem] {
-        let visible = preferences.orderedItems(catalog).filter { $0.accepts(inputs) }
+        let visible = visibleItems
         let favorites = visible.filter { preferences.favorites.contains($0.id) }
         return favorites.isEmpty ? Array(visible.prefix(6)) : favorites
     }
@@ -127,14 +221,29 @@ public struct MiniAppPicker: View {
         Task {
             do {
                 let current = try await storage.currentPreferences()
+                try authorize()
+                // Search displays results. Other tools retain the source's
+                // original operation contract, including custom file returns.
+                let acceptedOperation: MiniAppOperation = item.actionID == "search" &&
+                    item.supportedOperations.contains(.display) ? .display : operation
                 let request = MiniAppInvocation(appID: item.id, actionID: item.actionID,
-                    source: source, inputs: inputs, operation: operation, callbacks: callbacks,
+                    source: source, inputs: inputs, operation: acceptedOperation, callbacks: callbacks,
                     opensInNewWindow: current.opensInNewWindow)
                 let url = try await storage.enqueue(request)
                 isLaunching = false
-                dismiss()
-                onOpen(url)
+                open(url)
             } catch { isLaunching = false; report(error) }
+        }
+    }
+
+    private func open(_ url: URL) {
+        do { try authorize() }
+        catch { report(error); return }
+        if chrome != nil {
+            closeHost { onOpen(url) }
+        } else {
+            dismiss()
+            onOpen(url)
         }
     }
 
@@ -168,7 +277,7 @@ public struct MiniAppPreferencesView: View {
         Group {
             if loading { ProgressView() }
             else {
-                MiniAppPickerEditor(catalog: catalog, preferences: $preferences,
+                MiniAppPickerEditor(catalog: catalog.filter { !$0.isDeveloperOnly }, preferences: $preferences,
                     onLaunch: nil, onChange: change)
             }
         }
@@ -211,14 +320,16 @@ private struct MiniAppPickerEditor: View {
     @State private var isSaving = false
     @State private var errorMessage: String?
     let catalog: [MiniAppCatalogItem]
+    let hosted: Bool
     let onLaunch: ((MiniAppCatalogItem) -> Void)?
     let onChange: (MiniAppPickerChange) async throws -> MiniAppPreferences
 
     init(catalog: [MiniAppCatalogItem], preferences: Binding<MiniAppPreferences>,
-         onLaunch: ((MiniAppCatalogItem) -> Void)?,
+         onLaunch: ((MiniAppCatalogItem) -> Void)?, hosted: Bool = false,
          onChange: @escaping (MiniAppPickerChange) async throws -> MiniAppPreferences) {
         self.catalog = catalog; _preferences = preferences
         self.onLaunch = onLaunch; self.onChange = onChange
+        self.hosted = hosted
     }
 
     var body: some View {
@@ -232,6 +343,11 @@ private struct MiniAppPickerEditor: View {
 
     private var editorList: some View {
         List {
+            if hosted {
+                #if os(iOS)
+                EditButton().accessibilityIdentifier("miniapps-editor-edit").disabled(isSaving)
+                #endif
+            }
             Section(MiniAppPickerText.string("Favorites")) {
                 ForEach(favorites) { item in
                     if let onLaunch, !isEditing {
@@ -344,6 +460,18 @@ private struct MiniAppPickerEditor: View {
             defer { isSaving = false }
             do { preferences = try await onChange(change) }
             catch { errorMessage = MiniAppPickerText.error(error) }
+        }
+    }
+}
+
+private extension MiniAppCatalogItem {
+    var isDeveloperOnly: Bool {
+        if developerOnly == true || id.hasPrefix("hanlin.demo.") { return true }
+        let identifiers = [id, title] + Array(localizedTitles.values)
+        return identifiers.contains {
+            let tokenized = $0.lowercased().replacingOccurrences(of: "-", with: " ")
+                .replacingOccurrences(of: ".", with: " ")
+            return tokenized.contains("python benchmark") || tokenized.contains("runtime benchmark")
         }
     }
 }

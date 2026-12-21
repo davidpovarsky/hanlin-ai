@@ -14,16 +14,18 @@ public struct MiniAppCatalogItem: Codable, Hashable, Identifiable, Sendable {
     /// PNG data projected from the original icon; optional for schema-v1 compatibility.
     public let iconData: Data?
     public let localizedSubtitles: [String: String]?
+    public let developerOnly: Bool?
 
     public init(id: String, title: String, subtitle: String? = nil, systemImage: String = "app",
                 supportedContentTypes: [String] = [],
                 supportedOperations: [MiniAppOperation] = [.display], actionID: String? = nil,
                 localizedTitles: [String: String] = [:], iconData: Data? = nil,
-                localizedSubtitles: [String: String]? = nil) {
+                localizedSubtitles: [String: String]? = nil, developerOnly: Bool? = nil) {
         self.id = id; self.title = title; self.subtitle = subtitle; self.systemImage = systemImage
         self.supportedContentTypes = supportedContentTypes; self.supportedOperations = supportedOperations
         self.actionID = actionID; self.localizedTitles = localizedTitles
         self.iconData = iconData; self.localizedSubtitles = localizedSubtitles
+        self.developerOnly = developerOnly
     }
 
     public func title(locale: Locale) -> String {
@@ -133,6 +135,14 @@ public struct MiniAppInvocation: Codable, Hashable, Identifiable, Sendable {
         self.id = id; self.appID = appID; self.actionID = actionID; self.source = source
         self.inputs = inputs; self.operation = operation; self.callbacks = callbacks
         self.opensInNewWindow = opensInNewWindow; self.createdAt = createdAt
+    }
+
+    /// A supplied empty text input represents a caret. The document snapshot
+    /// is only an input for an explicitly whole-document operation.
+    public var textInput: String? {
+        inputs.first { $0.kind == .text && $0.text != nil }?.text
+            ?? source.selection?.text
+            ?? (operation == .replaceDocument ? source.documentText : nil)
     }
 
     public func callbackURL(for result: MiniAppResult) -> URL? {

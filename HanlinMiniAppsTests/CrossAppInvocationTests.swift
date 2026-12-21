@@ -59,6 +59,28 @@ final class CrossAppInvocationTests: XCTestCase {
         XCTAssertEqual(try store.result(id: second.id)?.text, "B")
         XCTAssertEqual(try store.result(id: second.id)?.operation, .insert)
     }
+
+    func testPinkhaSelectionLimitsRuntimeContextWithoutChangingReturnWitness() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let text = "בְּרֵאשִׁית 👩‍💻 e\u{301}\nשָׁלוֹם"
+        let original = MiniAppInvocation(appID: "search",
+            source: .init(appID: "io.anytype.app", displayName: "Pinkha", documentID: "fixture",
+                revision: "12", selection: .init(location: 3, length: text.utf16.count, text: text),
+                documentText: "unselected fixture", sceneID: "fixture-scene",
+                metadata: ["pinkha.engine": "heart", "anytype.blocks": "return witness"]),
+            inputs: [.init(kind: .text, text: text)])
+        _ = try store.enqueue(original)
+        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store)
+        try session.restoreRequest()
+        let serialized = try await session.perform("miniapps.context", payload: "{}")
+        let scoped = try JSONDecoder().decode(MiniAppInvocation.self, from: Data(serialized.utf8))
+        XCTAssertTrue(scoped.textInput?.utf8.elementsEqual(text.utf8) == true)
+        XCTAssertNil(scoped.source.documentText)
+        XCTAssertNil(scoped.source.metadata["anytype.blocks"])
+        XCTAssertEqual(scoped.source.sceneID, original.source.sceneID)
+        XCTAssertEqual(try store.request(id: original.id), original)
+    }
     func testCancelAndDisplayDoneReturnNoDocumentMutation() async throws {
         let (root, store) = try fixture()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -89,6 +111,16 @@ final class CrossAppInvocationTests: XCTestCase {
         let result = try JSONDecoder().decode([String: String].self, from: Data(read.utf8))
         XCTAssertEqual(Data(base64Encoded: try XCTUnwrap(result["base64"])), bytes)
         XCTAssertEqual(item.name, "מקור.bin")
+        let unrelated = request("different window")
+        _ = try store.enqueue(unrelated)
+        let other = HanlinExternalMiniAppSession(requestID: unrelated.id, store: store)
+        try other.restoreRequest()
+        do {
+            _ = try await other.perform("miniapps.readAttachment", payload: "{\"id\":\"\(id.uuidString)\"}")
+            XCTFail("A second invocation read an attachment from the first.")
+        } catch let error as MiniAppBridgeError {
+            XCTAssertEqual(error, .invalidAttachment)
+        }
     }
     func testUnavailableCallbackRetainsResultForSourceRecovery() async throws {
         let (root, store) = try fixture()

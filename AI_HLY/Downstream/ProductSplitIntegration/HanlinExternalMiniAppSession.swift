@@ -22,6 +22,8 @@ final class HanlinExternalMiniAppSession {
     private var platform: HanlinScriptingPlatform?
     private var provider: HanlinMiniAppsProvider?
     private var loadGeneration = UUID()
+    private var startedInputAction = false
+    private var producedAttachments: Set<UUID> = []
 
     private let storeOverride: MiniAppBridgeStore?
     private let openSource: @MainActor (URL) async -> Bool
@@ -94,7 +96,9 @@ final class HanlinExternalMiniAppSession {
                 })
             try Task.checkCancellation()
             guard loadGeneration == generation, result == nil else { throw CancellationError() }
-            view = launchedView
+            view = AnyView(launchedView.task(id: request.id) { [weak self] in
+                await self?.deliverForegroundInput(request, item: item, generation: generation)
+            })
         } catch {
             ownedPlatform?.dismissActiveApplication()
             guard loadGeneration == generation else { return }
@@ -118,14 +122,39 @@ final class HanlinExternalMiniAppSession {
         }
     }
 
+    private func deliverForegroundInput(_ request: MiniAppInvocation, item: HanlinMiniAppCatalogItem,
+                                        generation: UUID) async {
+        guard loadGeneration == generation, !startedInputAction, result == nil,
+              item.engine == .expo, let platform,
+              let text = request.textInput, !text.isEmpty,
+              let action = HanlinExternalMiniAppCatalog.foregroundInputAction(for: item),
+              request.actionID == nil || request.actionID == action.id.rawValue else { return }
+        startedInputAction = true
+        do {
+            // The running Expo view registers its own handlers after mounting.
+            // Its session's action channel waits for registration and the actual reply.
+            _ = try await platform.executeHeadlessAction(
+                caller: item.id, targetAppID: item.id, action: action.id,
+                capability: .init(validating: "inter-app.share"),
+                payload: .object(["query": .string(text), "text": .string(text)]),
+                invocationID: request.id)
+        } catch is CancellationError {
+            // Closing or replacing the invocation also closes its action channel.
+        } catch {
+            guard loadGeneration == generation, result == nil else { return }
+            self.error = error.localizedDescription
+        }
+    }
+
     func perform(_ operation: String, payload: String) async throws -> String {
         guard let request else { throw failure("The shared request is not ready.") }
         switch operation {
         case "miniapps.context":
-            return String(decoding: try JSONEncoder().encode(request), as: UTF8.self)
+            return String(decoding: try JSONEncoder().encode(Self.runtimeContext(request)), as: UTF8.self)
         case "miniapps.readAttachment":
             let input = try JSONDecoder().decode([String: String].self, from: Data(payload.utf8))
-            guard let rawID = input["id"], let id = UUID(uuidString: rawID) else {
+            guard let rawID = input["id"], let id = UUID(uuidString: rawID),
+                  request.inputs.contains(where: { $0.attachmentID == id }) || producedAttachments.contains(id) else {
                 throw MiniAppBridgeError.invalidAttachment
             }
             let data = try Data(contentsOf: mailbox().attachmentURL(id: id))
@@ -136,6 +165,7 @@ final class HanlinExternalMiniAppSession {
                 throw MiniAppBridgeError.invalidAttachment
             }
             let item = try mailbox().writeAttachment(data, name: input["name"], typeIdentifier: input["typeIdentifier"])
+            if let id = item.attachmentID { producedAttachments.insert(id) }
             return String(decoding: try JSONEncoder().encode(item), as: UTF8.self)
         case "miniapps.complete":
             try await completeJSON(Data(payload.utf8), returnsToSource: false)
@@ -266,16 +296,30 @@ final class HanlinExternalMiniAppSession {
     }
 
     static func inputValue(_ request: MiniAppInvocation) -> HanlinValue {
-        let text = request.inputs.compactMap(\.text).first
-            ?? request.source.selection?.text ?? request.source.documentText ?? ""
         return .object([
-            "text": .string(text),
+            "text": .string(request.textInput ?? ""),
             "requestID": .string(request.id.uuidString),
             "operation": .string(request.operation.rawValue),
             "sourceAppID": .string(request.source.appID),
             "documentID": request.source.documentID.map(HanlinValue.string) ?? .null,
-            "contextJSON": .string(String(decoding: (try? JSONEncoder().encode(request)) ?? Data(), as: UTF8.self))
+            "contextJSON": .string(String(decoding: (try? JSONEncoder().encode(runtimeContext(request))) ?? Data(), as: UTF8.self))
         ])
+    }
+
+    static func runtimeContext(_ request: MiniAppInvocation) -> MiniAppInvocation {
+        let origin = request.source
+        guard origin.metadata["pinkha.engine"] != nil, request.operation != .replaceDocument else { return request }
+        var metadata = origin.metadata
+        // Pinkha keeps the source snapshot to validate and apply returns. The
+        // selected-text destination only needs its explicitly shared input.
+        metadata.removeValue(forKey: "anytype.blocks")
+        let scoped = MiniAppSourceContext(appID: origin.appID, displayName: origin.displayName,
+            documentID: origin.documentID, documentTitle: origin.documentTitle, revision: origin.revision,
+            selection: origin.selection, kind: origin.kind, locator: origin.locator, sceneID: origin.sceneID,
+            metadata: metadata)
+        return .init(id: request.id, appID: request.appID, actionID: request.actionID,
+            source: scoped, inputs: request.inputs, operation: request.operation, callbacks: request.callbacks,
+            opensInNewWindow: request.opensInNewWindow, createdAt: request.createdAt)
     }
 
     private func failure(_ message: String) -> NSError {
@@ -375,6 +419,13 @@ public struct HanlinExternalMiniAppView: View {
 
 @MainActor
 enum HanlinExternalMiniAppCatalog {
+    static func foregroundInputAction(for item: HanlinMiniAppCatalogItem) -> HanlinActionDescriptor? {
+        guard item.engine == .expo else { return nil }
+        return item.descriptor.actions.first {
+            $0.id.rawValue == "search" && $0.capabilities.contains { $0.rawValue == "inter-app.share" }
+        }
+    }
+
     static func publish(_ items: [HanlinMiniAppCatalogItem]) throws {
         let projected = items.map { item in
             let symbol: String
@@ -386,9 +437,11 @@ enum HanlinExternalMiniAppCatalog {
                 systemImage: symbol,
                 supportedOperations: item.id.rawValue == "nativeapp.textstudio"
                     ? [.display, .insert, .replaceSelection, .replaceDocument] : [.display, .custom],
+                actionID: foregroundInputAction(for: item)?.id.rawValue,
                 localizedTitles: item.descriptor.name.values,
                 iconData: iconData(for: item.descriptor),
-                localizedSubtitles: item.descriptor.summary.values)
+                localizedSubtitles: item.descriptor.summary.values,
+                developerOnly: item.descriptor.category == .developer || item.id.rawValue.hasPrefix("hanlin.demo."))
         }
         try MiniAppBridgeStore().publishCatalog(projected)
     }

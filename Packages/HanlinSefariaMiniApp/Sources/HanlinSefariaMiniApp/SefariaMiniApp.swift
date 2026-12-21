@@ -121,7 +121,11 @@ public struct SefariaMiniAppProvider: HanlinCompiledMiniAppProvider, Sendable {
     #if canImport(SwiftUI)
     @MainActor
     public func makeRootView(context: HanlinMiniAppHostContext) -> AnyView {
-        AnyView(NavigationStack {
+        if case let .object(input) = context.sharedInput,
+           case let .string(query) = input["text"], !query.isEmpty {
+            return AnyView(NativeAppSefariaRootView(initialQuery: query))
+        }
+        return AnyView(NavigationStack {
             NativeAppSefariaRootView()
                 .hanlinMiniAppDismissControl()
         })
